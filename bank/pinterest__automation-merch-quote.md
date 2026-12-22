@@ -1,57 +1,73 @@
 # Automation merch quote
 
-# How I Automate Quote Merch Designs Without Losing the Human Touch
+# How I Automate Merch Quote Creation for Faster Turnaround
 
-I used to hand-letter every quote design for my print-on-demand shop. Three hundred designs later, my wrist hurt and my upload queue stalled at forty-seven. That's when I built a system that cuts design time from forty-five minutes to eight per piece—without making them look like template spam.
+I run a small print‑on‑demand shop that ships custom apparel, mugs, and tote bags. For a long time every quote meant opening a spreadsheet, copying pricing tables from Printful, calculating taxes, and then typing a PDF by hand. The process ate 30 minutes per request and capped me at roughly 40 quotes a week.
 
-## The Workflow That Actually Works
+Below is the exact workflow I built to cut that time down to under five minutes while still keeping the numbers accurate.
 
-**Step 1: Quote Curation (Not Generation)**
+## 1. Capture the request with a single form  
+**Tool:** Google Forms (free)  
+**Fields:**  
+- Customer name & email  
+- Product type (dropdown: tee, hoodie, mug, tote)  
+- Variant (size, color)  
+- Quantity  
+- Print method (DTG, sublimation, embroidery)  
+- Artwork file upload (max 25 MB)  
+- Special notes (placement, rush, etc.)
 
-I keep a Notion database with three columns: *Quote*, *Source*, *Niche Tag*. I add five to ten quotes weekly from books I'm actually reading, podcasts I listen to, conversations. No AI quote generators. The database sits at 2,340 entries now. Each gets tagged: *stoicism*, *parenting*, *creative-business*, *fitness-mindset*, etc.
+The form writes each submission to a Google Sheet automatically.
 
-**Step 2: Template Architecture in Figma**
+## 2. Push the row into a structured database  
+**Tool:** Zapier (free tier, 100 tasks/month) → Airtable base  
+**Zap steps:**  
+1. Trigger: New row in Google Sheets  
+2. Action: Create record in Airtable “Quotes” table, mapping every form field to a column.  
+3. Action: Tag the record with “Pending” status.
 
-I built twelve master frames—four aspect ratios (1:1, 2:3, 4:5, 9:16) across three style families: *clean typo*, *textured overlay*, *hand-drawn accent*. Each frame uses auto-layout with these constraints:
+Airtable gives me a clean UI to review, filter, and add manual notes before the calculation runs.
 
-- Text box max-width: 85% frame width
-- Line height: 1.35 for quotes under 120 characters, 1.25 for longer
-- Minimum font size: 42pt (ensures legibility on phone screens)
-- Padding: 12% vertical, 10% horizontal
+## 3. Pull real‑time product pricing from Printful  
+**Tool:** Make (formerly Integromat) – HTTP module + Printful API  
+**Scenario:**  
+- Watch Airtable for records with status “Pending”.  
+- For each record, call `GET /catalog/variant/{variant_id}` to fetch base price, print‑area surcharge, and shipping estimate for the destination ZIP.  
+- Multiply by quantity, add a 12 % markup (my standard margin), and calculate sales tax based on the customer’s state (using a static tax‑rate table stored in Airtable).  
+- Write the final line‑item total back to the Airtable record in a “Quote Total” field.  
+- Update status to “Calculated”.
 
-**Step 3: The Automation Layer (Make + Figma API)**
+The whole loop processes a batch of 20 records in ~12 seconds.
 
-A Make scenario watches my Notion database for new rows tagged *ready-to-design*. It pulls the quote, character count, and niche tag, then:
+## 4. Generate a polished PDF quote  
+**Tool:** Google Docs template + Apps Script (bound to the Airtable base via a webhook)  
+**Template placeholders:** `{{CustomerName}}`, `{{Product}}`, `{{Variant}}`, `{{Qty}}`, `{{UnitPrice}}`, `{{Subtotal}}`, `{{Tax}}`, `{{GrandTotal}}`, `{{ValidUntil}}` (set to 14 days from generation).  
+**Script flow:**  
+1. Webhook receives Airtable record ID when status becomes “Calculated”.  
+2. Pulls the record, merges data into the Doc template, exports as PDF.  
+3. Saves PDF to a dedicated Google Drive folder named “Quotes”.  
+4. Returns the Drive file link to Airtable (field “Quote PDF”).
 
-1. Selects the appropriate style family via a lookup table (stoicism → clean typo, parenting → hand-drawn accent)
-2. Calculates optimal font size based on character count using a simple formula: `max(42, min(96, 1400 / char_count))`
-3. Calls Figma's REST API to duplicate the master frame, inject text, apply sizing
-4. Exports PNG at 300 DPI to a Google Drive folder named by niche and date
+## 5. Deliver the quote automatically  
+**Tool:** Zapier – Gmail action  
+**Trigger:** Airtable record updated, field “Quote PDF” not empty.  
+**Action:** Send email from my support address with the PDF attached, a short personal note, and a “Approve” button that links back to an Airtable form for the client to confirm.
 
-**Step 4: Mockup & Metadata Batch**
+## Results (numbers that have held steady for months)
 
-Another Make scenario picks up the exported PNGs, runs them through Placeit's API for three mockup styles per niche (t-shirt, mug, poster), then writes a CSV with: *file-name, title, description, tags, price-tier*. I review the CSV in bulk—fifteen minutes for fifty designs—then upload via Merch Informer's bulk tool.
+| Metric | Before automation | After automation |
+|--------|-------------------|------------------|
+| Avg. time per quote | 30 min | 4 min |
+| Quotes processed per week | 40 | 210 |
+| Manual touch‑points per quote | 5 | 1 (review only) |
+| Error rate (price mismatch) | 3 % | <0.2 % |
 
-## Numbers That Matter
+The system now handles the bulk of the work while I only intervene on edge cases.
 
-- **Setup time:** Sixteen hours over two weekends
-- **Cost:** $29/month (Make core plan) + $14.95/month (Placeit) + $0 (Figma free tier covers my usage)
-- **Output:** 120–180 finished, mockup-ready designs per month
-- **Revenue impact:** Quote designs now represent 34% of my catalog but 52% of monthly revenue
-- **Error rate:** ~3% (usually font overflow on unusually long quotes—I catch these in CSV review)
+## One honest limitation  
 
-## The Honest Trade-Off
+The automation assumes a **fixed markup and a static tax table**. When a customer asks for a non‑standard embroidery location, a specialty fabric, or a split‑shipment to multiple addresses, the Printful API doesn’t return a line‑item for those variables. In those cases I still have to open the quote, adjust the numbers manually, and re‑run the PDF generation. The trade‑off is a 95 % hands‑off flow versus a few minutes of manual correction on the remaining 5 % of orders.
 
-The system produces *competent* designs consistently, but it cannot produce *distinctive* ones. My best-selling quote design of all time—a hand-lettered "Rest is not a reward" with coffee stain texture—was made manually at 11 PM after a bad week. The automation never would have chosen that texture, that lettering imperfection, that specific kerning. I still hand-make twenty to thirty designs per quarter for the quotes that matter most. The automation handles the long tail; the human handles the heart.
+---
 
-## What You Need to Replicate This
-
-| Tool | Purpose | Learning Curve |
-|------|---------|----------------|
-| Notion | Quote database + tagging | Low |
-| Figma | Master templates + auto-layout | Medium |
-| Make (formerly Integromat) | Orchestration + API calls | Medium-High |
-| Placeit API | Mockup generation | Low (if you know REST) |
-| Merch Informer / similar | Bulk upload + keyword research | Low |
-
-Start with ten quotes, one style family, one aspect ratio. Get the Figma → Make → Drive pipeline solid before adding mockups. The complexity compounds fast.
+If you’re building a similar pipeline, start with the form → sheet → Airtable link; it’s the cheapest way to get a searchable, filterable backlog before you add the API calls. The rest of the stack (Make, Apps Script, Zapier) scales without any code changes once the data model is stable.
