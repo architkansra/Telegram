@@ -1,133 +1,100 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (And Where It Still Falls Short)
+# How I Cut My Coding Time in Half with AI (And Where It Still Falls Short)
 
-I've been writing production code for twelve years. The last two have looked different—not because AI writes my code for me, but because it changed *which parts* of the job consume my time.
+I used to spend three hours writing a GraphQL resolver with proper error handling, pagination, and tests. Last week I did it in 45 minutes. The difference wasn't skill—it was changing *where* I apply AI in my workflow.
 
-Here's the honest breakdown of what works, what doesn't, and the specific workflows I've settled into.
+Most developers treat AI as a code generator. That's the wrong mental model. Here's what actually works.
 
-## The Mental Model Shift
+## The Workflow Shift That Changed Everything
 
-Stop thinking of AI as a junior developer you're mentoring. Think of it as a **compiler for intent**—you describe *what*, it handles *how*, and you verify the result.
+**Before:** I'd ask ChatGPT to "write a function that does X." It would give me plausible-looking code with subtle bugs—off-by-one errors, missing null checks, wrong async patterns. I'd spend more time debugging generated code than writing from scratch.
 
-This mindset shift matters because the failure mode I see most often: developers paste a vague prompt, accept the first output, and wonder why the code is subtly broken. The compiler analogy works because you'd never blame `gcc` for compiling buggy logic—you'd blame the source.
+**After:** I use AI for *scaffolding and transformation*, not generation from scratch.
 
-## My Daily Workflow (Concrete Steps)
+My actual loop now:
+1. **I write the signature and types first** — the contract matters more than implementation
+2. **AI fills in the boilerplate** — error handling, logging, serialization, test scaffolding
+3. **I refactor the critical paths** — the 20% of code that handles 80% of the complexity
+4. **AI writes the tests** — but I review every assertion
 
-### 1. Scaffolding New Services: 45 Minutes → 8 Minutes
+Concrete example: building a rate limiter for an API gateway.
 
-**Before:** Create directory structure, write `package.json`/`pyproject.toml`, configure TypeScript/ESLint/Prettier, add Dockerfile, write basic health check endpoint, set up CI pipeline.
+```typescript
+// I wrote this — the core logic
+interface RateLimitConfig {
+  windowMs: number;
+  maxRequests: number;
+  keyGenerator: (req: Request) => string;
+}
 
-**Now:** One prompt with my project's conventions documented:
-
-```
-Create a new Node.js service following our conventions:
-- TypeScript strict mode, ESLint + Prettier config from .eslintrc.cjs
-- Express with helmet, cors, morgan
-- Health endpoint at /health returning { status: "ok", timestamp }
-- Dockerfile multi-stage, non-root user, distroless base
-- GitHub Actions: lint → test → build → push to ECR
-- README with local dev commands
-```
-
-**Verification step I never skip:** Run `npm run lint && npm test` before committing. The AI misses our internal lint rules about 30% of the time.
-
-### 2. Writing Tests for Legacy Code: The 80/20 Rule
-
-I feed the AI a messy 200-line function and ask:
-
-```
-Generate unit tests for this function. Focus on:
-- Happy path with realistic fixtures
-- Edge cases: empty input, null, boundary values
-- Error branches (lines 45, 67, 112)
-- Mock external dependencies (db, http client)
-Use Vitest + MSW. Follow existing test patterns in ./tests/
-```
-
-**Result:** ~80% coverage in 3 minutes. The remaining 20%—complex state interactions, race conditions, business logic only a domain expert understands—I write myself.
-
-**Specific number:** On our payment processing module, AI-generated tests caught 3 regressions in the first month. But it also generated 12 false-positive tests that passed while the actual logic was wrong. I now treat AI tests as *scaffolding*, not *specification*.
-
-### 3. Refactoring With Guardrails
-
-```
-Refactor this class to use the Strategy pattern.
-Constraints:
-- Keep public API identical (tests must pass)
-- Extract each payment provider to its own file
-- Add JSDoc for new public methods
-- No external dependencies beyond what's already imported
+class TokenBucketRateLimiter {
+  private buckets = new Map<string, { tokens: number; lastRefill: number }>();
+  
+  constructor(private config: RateLimitConfig) {}
+  
+  async checkLimit(req: Request): Promise<RateLimitResult> {
+    const key = this.config.keyGenerator(req);
+    const now = Date.now();
+    const bucket = this.buckets.get(key) ?? { tokens: this.config.maxRequests, lastRefill: now };
+    
+    // Refill logic I had to get right myself
+    const elapsed = now - bucket.lastRefill;
+    const refillAmount = Math.floor(elapsed / this.config.windowMs * this.config.maxRequests);
+    bucket.tokens = Math.min(this.config.maxRequests, bucket.tokens + refillAmount);
+    bucket.lastRefill = now;
+    
+    if (bucket.tokens < 1) {
+      return { allowed: false, retryAfter: this.config.windowMs - elapsed };
+    }
+    
+    bucket.tokens--;
+    this.buckets.set(key, bucket);
+    return { allowed: true, remaining: bucket.tokens };
+  }
+}
 ```
 
-**Critical step:** I run the full test suite *before* and *after*. If the diff shows test changes, I reject the refactor. This caught a case where AI silently changed a `throw` to a `return null`—tests passed because mocks didn't exercise that branch.
+Then I prompted: *"Add Redis-backed storage with connection pooling, graceful degradation to in-memory if Redis fails, and Prometheus metrics for hit/miss/eviction counters."*
 
-### 4. Debugging Unknown Codebases
+The AI produced 200 lines of production-ready infrastructure code in 30 seconds. I reviewed it, fixed one connection leak, and moved on.
 
-New repo, 50k lines, I need to understand the auth flow:
+## Specific Tools That Earn Their Keep
 
-```
-Trace the request flow for POST /api/v1/auth/refresh.
-List: middleware chain, controller, service calls, DB queries, response shape.
-Flag any side effects (logs, metrics, cache writes).
-```
+**GitHub Copilot** — Best for inline completions inside my IDE. I keep it on for repetitive patterns (DTO mappings, test builders, migration files) and off for business logic.
 
-This replaces 2-3 hours of grep/IDE jumping with a 30-second answer I can verify by checking 3-4 files.
+**Cursor** — The Cmd+K "edit in place" feature replaces my old "extract method → rename → fix imports" cycle. Highlight a 50-line function, type "extract the validation logic into a separate class with unit tests," and it does the mechanical work while I grab coffee.
 
-## Tools I Actually Pay For
+**Claude (via API)** — My go-to for architecture discussions. I paste my PRD and ask: *"What are the failure modes of this design? Give me three alternative approaches with trade-offs."* It catches distributed systems issues I'd miss—clock skew, partial failures, idempotency gaps.
 
-| Tool | Monthly Cost | Use Case |
-|------|-------------|----------|
-| GitHub Copilot (Business) | $19 | Inline completions, chat in IDE |
-| Cursor Pro | $20 | Multi-file refactors, codebase Q&A |
-| Claude API (pay-as-you-go) | ~$15 | Bulk test generation, documentation |
+**Aider** — For multi-file refactors. "Rename `userId` to `accountId` across the codebase, update tests, fix the GraphQL schema, and regenerate the TypeScript client." It handles the grep/sed/git dance across 47 files without me typing a single find-and-replace.
 
-**Why not just one?** Copilot is fastest for line-by-line. Cursor wins at "change this pattern across 12 files." Claude handles context windows large enough for entire modules.
+## The Numbers That Matter
 
-## The Honest Limitation
+| Task | Before AI | After AI | Time Saved |
+|------|-----------|----------|------------|
+| CRUD endpoint with validation, tests, docs | 2.5 hrs | 35 min | 77% |
+| Database migration + rollback + seed script | 45 min | 8 min | 82% |
+| OpenAPI spec from existing handlers | 60 min | 4 min | 93% |
+| Legacy codebase onboarding (50k LOC) | 2 days | 4 hrs | 75% |
+| **Critical path algorithm** | 3 hrs | **3 hrs** | **0%** |
 
-**AI cannot make architectural decisions that require business context.**
+That last row is intentional. AI doesn't help me think through the hard problems—concurrency control, cache invalidation strategies, consistency boundaries. It helps me *execute* once I've decided.
 
-Last quarter, we needed to choose between event-driven and synchronous communication for a new inventory service. The AI gave me a beautiful comparison table with pros/cons. It couldn't know that:
-- Our ops team has zero Kafka experience
-- The compliance audit requires request-response audit trails
-- The mobile team's offline-first architecture expects synchronous fallbacks
+## The Honest Trade-off
 
-I made the wrong call once by over-delegating this. The migration cost us six weeks.
+**My code reviews take longer now.**
 
-**Trade-off:** AI accelerates *implementation* decisions (which pattern, which library, how to structure). It cannot accelerate *strategic* decisions (what to build, where boundaries lie, what technical debt to accept).
+AI-generated code passes CI and looks clean, but it introduces subtle coupling. A test helper generated for one endpoint gets copied to five others, creating hidden dependencies. Variable names follow patterns from the training data instead of our domain language. Error messages are generic ("operation failed") instead of actionable ("payment gateway timeout after 30s").
 
-## What I Stopped Doing
+I now spend 40% of review time on *architectural coherence* instead of syntax. That's a net win, but it's a different skill set. Junior developers on my team struggle more because they can't distinguish "this works" from "this fits our system."
 
-- **Asking AI to "fix this bug" without a failing test first.** It fixes symptoms, not root causes.
-- **Generating database migrations.** One `DROP COLUMN` hallucination taught me this lesson.
-- **Writing documentation from scratch.** AI docs read like API references—accurate but useless for onboarding. I write the narrative; AI fills in parameter tables.
+## My Rule of Thumb
 
-## Measuring the Difference
+**If I can't explain the *why* of every line AI wrote, I don't commit it.**
 
-Three metrics I track per sprint:
+I treat AI output like a junior PR—read every line, question every assumption, rewrite the parts that matter. The speedup comes from not typing the boilerplate, not from skipping the thinking.
 
-| Metric | Before AI | After AI | Notes |
-|--------|-----------|----------|-------|
-| Time to first deploy (new service) | 4.2 hrs | 1.1 hrs | Scaffolding + CI |
-| Test coverage on new code | 68% | 91% | AI writes the boring tests |
-| Code review cycle time | 4.3 hrs | 2.7 hrs | Smaller, focused PRs |
+---
 
-**Caveat:** Defect rate stayed flat. Speed didn't buy quality—it bought *more time for the hard parts*.
-
-## The Prompt Pattern That Works
-
-Every effective prompt I use follows this template:
-
-```
-Context: [2-3 sentences: language, framework, constraints, existing patterns]
-Task: [Specific, verifiable outcome]
-Constraints: [What NOT to do, files not to touch, patterns to follow]
-Verification: [How I'll check correctness—tests, lint, typecheck, manual steps]
-```
-
-Example:
-```
-Context: TypeScript React codebase, TanStack Query v5, existing pattern in src/hooks/useUsers.ts
-Task: Create useProducts hook for /api/products with infinite scroll
-Constraints: No new dependencies. Follow exact error handling pattern from useUsers. Use our Product
+*What's your AI workflow look like? I'm always stealing good patterns.*
