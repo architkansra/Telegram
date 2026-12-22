@@ -1,90 +1,102 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Pay My Rent
+# Building Automation Side Hustles That Actually Pay the Bills
 
-I didn't set out to build a portfolio of automation income streams. I just got tired of doing the same manual tasks for clients and started scripting my way out of them. Three years later, those scripts pay my rent in a mid-sized Midwestern city.
+I've built three automation side projects that collectively generate $2,400–$3,100 monthly. None required venture funding, none went viral, and two of them started as scripts I wrote to avoid doing repetitive work at my day job.
 
-Here's the breakdown of each one, what it actually takes to maintain, and the trade-off nobody talks about.
-
-## 1. E-commerce Order Routing for a Niche Supplement Brand
-
-**What it does:** Pulls orders from Shopify, checks inventory across three warehouses, assigns each line item to the optimal fulfillment location based on stock levels and shipping zones, then pushes tracking back to Shopify and emails the customer.
-
-**Stack:** Python, Shopify Admin API, ShipStation API, PostgreSQL on a $5 DigitalOcean droplet, cron every 15 minutes.
-
-**Revenue:** $1,400/month retainer from the brand owner. They'd pay more but I capped it—this runs on 200 lines of code and I don't want to own their entire ops stack.
-
-**Maintenance:** ~2 hours/month. Mostly API version bumps and the occasional warehouse adding a new SKU format.
-
-**The hard part:** The brand owner changes 3PLs every 18 months. Each migration means rewriting the warehouse abstraction layer. I charge a separate $2,500 migration fee now because the last one took a weekend.
-
-## 2. Lead Enrichment Pipeline for a B2B Agency
-
-**What it does:** Takes raw form submissions from their Webflow site, enriches each lead with Clearbit + Apollo data, scores them against their ICP criteria, routes high-score leads to Slack with a formatted card, dumps the rest into a weekly CSV for their SDR team.
-
-**Stack:** n8n (self-hosted on Railway, $20/month), Clearbit API, Apollo API, Webflow webhooks, Slack webhook.
-
-**Revenue:** $800/month + $150 per 1,000 leads over 5,000/month. They're at ~7,200 leads/month currently.
-
-**Maintenance:** ~1 hour/month. n8n updates occasionally break a node. Clearbit's enrichment schema changed once and I had to remap 12 fields.
-
-**The hard part:** The agency's ICP definition changes quarterly. I built a Google Sheet they edit as the "source of truth" for scoring rules—company size, tech stack, role keywords. The n8n workflow reads that sheet on every run. They break it about once a quarter by deleting a column. I added validation but sheets are sheets.
-
-## 3. Content Repurposing Engine for a Course Creator
-
-**What it does:** Watches a Google Drive folder for new video uploads. Transcribes via Whisper (local, GPU instance), chunks the transcript by topic using an LLM, generates: 3 LinkedIn posts, 5 tweets, 1 newsletter section, 2 YouTube Shorts scripts, and a blog post outline. Drops everything into a Notion database with status tags.
-
-**Stack:** Python, faster-whisper on a RunPod A100 (spin up/down per job, ~$0.30/video), GPT-4o for chunking/generation, Google Drive API, Notion API. Triggered by a Cloud Run job polling Drive every hour.
-
-**Revenue:** $2,200/month. They produce 8-12 videos/month. I charge per video after 10.
-
-**Maintenance:** ~3 hours/month. Prompt tuning is the real work. The creator's voice shifts, their audience reacts differently to certain formats, and I'm constantly adjusting the few-shot examples in the prompts.
-
-**The hard part:** Whisper hallucinates proper names. The creator has a unique framework name ("The AMPLIFY Method") that Whisper hears as "the amplify method" or "the amp method." I built a post-processing regex pass with a custom dictionary, but new terms appear every course launch.
+Here's what actually works, what wastes time, and the numbers behind each.
 
 ---
 
-## The Trade-off Nobody Mentions
+## The Three Projects
 
-**You become the single point of failure for someone else's business process.**
+### 1. E-commerce Listing Sync ($1,200–$1,600/mo)
 
-All three clients have my phone number. When the Shopify webhook fails at 2 AM because Shopify changed their rate limit headers, I'm the one who fixes it. When n8n eats a webhook payload and the agency misses a hot lead, they text me. When the course creator launches a $50K cohort and the Drive watcher misses the first video, I'm debugging RunPod cold starts at midnight.
+A Python service that keeps inventory, pricing, and descriptions synchronized across Shopify, Etsy, and Amazon for 12 small sellers. Each pays $99–$149/month.
 
-I've automated the *work* but not the *responsibility*.
+**Stack:** FastAPI, PostgreSQL, Celery/Redis, hosted on a $40/mo DigitalOcean droplet. Webhooks from each platform trigger updates; a nightly cron reconciles drift.
 
-**Mitigations I've built:**
-- Every pipeline has a dead-letter queue (a simple Postgres table) and a daily digest email showing failures
-- I document runbooks in Notion for each client—API keys, server IPs, how to manually re-run a job
-- I'm slowly moving the two Python pipelines to Temporal so retries and visibility are built in, but that's a 40-hour migration per pipeline
+**The hard part:** Platform API rate limits. Etsy allows 100 requests/second but bursts get you banned. Amazon SP-API requires a security review that took 6 weeks. Shopify's webhook retry logic is documented poorly—I lost 3 days debugging why inventory wasn't decrementing on refunds.
 
-**What I'd do differently:** Charge a higher retainer that includes an SLA, or build a second developer into the bus factor from day one. Currently I'm the bus factor.
+**Maintenance:** ~3 hours/month. Mostly handling API version deprecations and one seller who manually edits listings on Etsy then wonders why they revert.
 
----
+### 2. Invoice Data Extraction for Agencies ($700–$900/mo)
 
-## Numbers Summary
+Six marketing agencies upload PDF invoices to a shared Google Drive folder. A Cloud Function extracts line items, categorizes by client/project, and appends to a master Google Sheet they use for utilization reporting.
 
-| Hustle | Monthly Revenue | Monthly Hours | Infra Cost | Stack Complexity |
-|--------|----------------|---------------|------------|------------------|
-| Order routing | $1,400 | 2 | $5 | Low |
-| Lead enrichment | $1,100* | 1 | $20 | Medium |
-| Content engine | $2,200 | 3 | ~$40 | High |
-| **Total** | **$4,700** | **6** | **~$65** | — |
+**Stack:** Google Cloud Functions (Python), Document AI for OCR, Google Sheets API. $12/mo in Cloud costs.
 
-*Includes overage fees at current volume.
+**The hard part:** Document AI struggles with handwritten notes and tables spanning pages. I built a fallback that flags low-confidence extractions and emails the agency admin. About 8% of invoices need manual review.
 
----
+**Maintenance:** ~1 hour/month. Agencies change invoice formats quarterly; I update the parsing rules when they complain.
 
-## How to Start Without Quitting Your Job
+### 3. Appointment No-Show Recovery ($500–$600/mo)
 
-1. **Pick one manual process you already do at work.** Not a hypothetical. Something you've done 20+ times.
-2. **Script the happy path only.** Hardcode the inputs. Get it running locally.
-3. **Add one observability hook.** Log to a file, send a Slack message, write a row to a sheet. Just know when it ran and if it succeeded.
-4. **Find someone who hates that process.** Offer to run it for them free for a month. Get feedback. Then charge.
-5. **Don't generalize.** Build for their exact workflow. Generalization is where maintenance explodes.
+Three dental practices and one med-spa. When a patient no-shows, the practice management system (Dentrix, Eaglesoft, or a custom one) triggers a webhook. My service waits 15 minutes, then sends an automated SMS with a one-click reschedule link. 23% conversion rate.
+
+**Stack:** Node.js on Railway ($20/mo), Twilio for SMS ($0.0075/message), SQLite for state. HIPAA-compliant because I don't store PHI—just appointment IDs and phone numbers.
+
+**The hard part:** Each PMS has different webhook payloads. One sends patient name in `patient.firstName`, another in `pt_name`. I maintain a normalization layer per integration. Also: carrier filtering blocks ~12% of SMS. I added email fallback for those.
+
+**Maintenance:** ~2 hours/month. Mostly adding new practices and tweaking message timing.
 
 ---
 
-## Tools I Actually Use Daily
+## How I Found These
 
-- **n8n** (self-hosted) — visual workflows for anything with webhooks/APIs. Beats Zapier on cost and control once you pass ~10k executions/month.
-- **RunPod**
+I didn't browse "side hustle ideas" lists. I looked at:
+
+1. **My own day job pain** — The listing sync started because I managed a friend's Shopify store and hated copying prices to Etsy manually.
+2. **Friends' complaints** — The invoice extractor came from a beer conversation with an agency owner who spent 6 hours monthly copying PDF data.
+3. **Adjacent industries** — The no-show recovery came from my dentist mentioning their front desk calls no-shows manually.
+
+**Pattern:** Every project solves a *specific, recurring, measurable* problem for a *specific type of business* that already spends money on software.
+
+---
+
+## The Acquisition Playbook
+
+| Channel | Customers Acquired | Cost | Time to First Paying Customer |
+|---------|-------------------|------|-------------------------------|
+| Direct outreach to warm contacts | 8 | $0 | 2–4 weeks |
+| Cold email (50/week, highly targeted) | 4 | $120 (Apollo + Lemlist) | 6–10 weeks |
+| Referral from existing customers | 6 | $0 | 3–8 weeks |
+| Upwork/agency marketplaces | 0 | $200 in connects | N/A |
+
+**Cold email that worked:** Subject: "Etsy/Shopify inventory drift" — 2 sentences referencing their specific store, 1 sentence about the problem, 1 sentence about my solution, 1 question. 34% reply rate. No templates, no "quick call?" asks.
+
+**What failed:** Posting in Facebook groups, Reddit, Product Hunt, launching on AppSumo. Zero paying customers from any.
+
+---
+
+## Pricing Model That Stuck
+
+Monthly subscription, no contracts, cancel anytime. Three tiers per product based on volume (SKUs, invoices, appointments). Annual discount = 2 months free.
+
+**Why not usage-based?** Predictable revenue lets me plan capacity. Customers prefer predictable bills. The one agency on usage-based pricing churned at month 4 because their volume spiked and they felt nickel-and-dimed.
+
+**Why not lifetime deals?** I need ongoing revenue to justify maintenance. Lifetime customers become support burdens without revenue.
+
+---
+
+## The Honest Trade-Offs
+
+**You are on call.** When Shopify's API goes down at 2 AM, your customers' syncs fail. They email you. I've been woken up 4 times in 18 months. I added PagerDuty ($25/mo) and a status page, but the buck stops with you.
+
+**Platform risk is real.** Etsy could change their API terms tomorrow. One policy change could kill 40% of my listing sync revenue. I mitigate by keeping costs low (single droplet, no employees) and maintaining 6 months of runway.
+
+**Growth hits a ceiling.** At ~$3k MRR, you're doing all the sales, support, and engineering. Hiring a contractor for support costs $1,500/mo and introduces quality risk. I've chosen to stay small rather than manage people.
+
+**Taxes are annoying.** Four 1099s, quarterly estimated payments, home office deduction calculations. Budget 5–8 hours/quarter or hire a CPA ($300/quarter).
+
+---
+
+## What I'd Do Differently
+
+1. **Charge more from day one.** First listing sync customer paid $49/mo. Same feature set now costs $129. Grandfathering early customers creates a two-tier support burden.
+2. **Build admin tooling earlier.** I spent 6 months manually running SQL to debug customer issues. A simple internal dashboard (Retool, $100/mo) would have paid for itself in week 2.
+3. **Document the "why" not just the "how."** My code has comments. My architecture decisions live in my head. When I revisit the invoice parser after 8 months, I waste hours reconstructing context.
+
+---
+
+## Starter

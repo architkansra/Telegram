@@ -1,67 +1,152 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building Production Workflows Without Spending a Dollar
+# Zero-Cost Automation: Running Production Workflows Without a Monthly Bill
 
-I've run a solo consulting practice for six years. My monthly software budget is $0. Not "low"—zero. Every automation I use in production, from client onboarding to invoice generation to deployment pipelines, runs on free tiers, open-source tools, or self-hosted infrastructure I control.
+I've been running automated workflows for side projects and client work for years without paying for CI/CD, scheduling, or hosting. The trick isn't finding one magical free platform—it's stitching together several free tiers that each do one thing well. Here's the actual stack I use, the specific limits I hit, and the one trade-off I accept.
 
-Here's how I built it, what it actually costs in time, and where the model breaks.
+## The Stack That Costs $0/Month
 
-## The Stack That Costs Nothing
+| Layer | Tool | Free Tier Limit | What I Use It For |
+|-------|------|-----------------|-------------------|
+| Compute | Oracle Cloud Always Free | 4 ARM cores, 24 GB RAM, 200 GB block storage | Always-on VM for cron, n8n, Uptime Kuma |
+| CI/CD | GitHub Actions | 2,000 minutes/month (private repos) | Build, test, deploy on push |
+| Hosting | Cloudflare Pages | Unlimited sites, 500 builds/month | Static sites, edge functions |
+| Database | Supabase | 500 MB Postgres, 1 GB file storage | App data, auth, realtime |
+| Monitoring | Uptime Kuma (self-hosted) | Unlimited checks on your VM | HTTP/TCP/keyword checks, status page |
+| Workflow | n8n (self-hosted) | Unlimited on your VM | Webhook handlers, ETL, notifications |
+| DNS/Edge | Cloudflare | Unlimited zones, workers (100k/day) | DNS, WAF, cache, Workers |
 
-**Infrastructure:** Oracle Cloud Free Tier (2 AMD EPYC VMs, 4 ARM Ampere cores, 24 GB RAM total). I run a Kubernetes cluster on the ARM instances using k3s. The AMD instances handle databases and reverse proxies. Uptime over the last 18 months: 99.7%, with the only downtime coming from my own bad YAML.
+All of these have stayed free for years. Oracle's "Always Free" tier is the only one that requires a credit card at signup (for verification), but it never bills.
 
-**Automation Engine:** n8n self-hosted on Kubernetes. The community edition handles 2,000+ executions monthly across 47 workflows. Memory footprint: ~400 MB. I use the SQLite backend (built-in) because my workflow count stays under 100. If I hit 200+, I'll migrate to Postgres—also free on the same cluster.
+## A Real Pipeline: Content → Build → Deploy → Monitor
 
-**CI/CD:** GitHub Actions (2,000 free minutes/month on private repos). My build-deploy-test pipeline for three microservices averages 1,200 minutes. I parallelize jobs and cache Docker layers aggressively. The trick: `actions/cache` with a key based on `package-lock.json` hash saves ~60% of build time.
+Here's a concrete workflow I run for a documentation site. Every piece is version-controlled and reproducible.
 
-**Monitoring:** Prometheus + Grafana stack via kube-prometheus-stack Helm chart. Alertmanager routes to Telegram (free bot API) and email (SendGrid free tier: 100 emails/day). I track 12 custom metrics per service. Dashboard load time: <2 seconds.
+### 1. Repository Structure
 
-**Secrets:** Bitwarden self-hosted (Vaultwarden, actually—Rust rewrite, ~10 MB RAM). Syncs across devices, browser extension works, CLI (`bw`) integrates into deployment scripts. Zero cost, full control.
+```
+docs-site/
+├── .github/workflows/deploy.yml
+├── package.json
+├── src/
+│   ├── content/          # Markdown files
+│   ├── components/       # Astro components
+│   └── pages/            # Routes
+├── scripts/
+│   └── validate-links.mjs
+└── n8n-workflows/
+    └── webhook-handler.json
+```
 
-## A Real Workflow: Client Onboarding
+### 2. GitHub Actions: Build + Deploy (`.github/workflows/deploy.yml`)
 
-When a prospect signs a proposal (PandaDoc webhook → n8n), this chain fires:
+```yaml
+name: Deploy to Cloudflare Pages
 
-1. **Create GitHub repo** from template (Terraform + Kubernetes manifests) — `gh api` call
-2. **Provision DNS** via Cloudflare API (A record + CNAME for www) — 2 API calls
-3. **Generate TLS cert** via cert-manager (Let's Encrypt, automatic) — zero touch
-4. **Spin up namespace + deploy** via ArgoCD (watches the new repo) — ~3 minutes
-5. **Create Stripe customer + subscription** (metered billing) — idempotent API call
-6. **Send Slack notification** to #launches channel with links — formatted markdown
-7. **Log to Airtable** (free tier: 1,200 records) for CRM sync — single `PATCH`
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
-Total latency: 4–6 minutes. Human steps eliminated: 12. Time saved per client: ~45 minutes.
+permissions:
+  contents: read
+  deployments: write
 
-The n8n workflow has 23 nodes. Three are custom Function nodes (JavaScript) for data transformation. Two are HTTP Request nodes with retry logic (exponential backoff, max 3 attempts). One is an Error Trigger that posts to a dedicated "failures" Slack channel with full payload context.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Validate internal links
+        run: node scripts/validate-links.mjs
+      
+      - name: Build
+        run: npm run build
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: docs-site
+          directory: dist
+          branch: main
+```
 
-## The Hidden Cost: Maintenance Hours
+**Minutes used per deploy**: ~2-3 minutes. At 2,000 minutes/month, that's ~800 deploys—plenty for a documentation site.
 
-Here's the trade-off nobody mentions in "free tier" tutorials.
+### 3. The Link Validator (`scripts/validate-links.mjs`)
 
-**Oracle Cloud** reclaims idle ARM instances after 7 days of <10% CPU utilization. I run a cron job (GitHub Action, daily) that spins a dummy workload for 5 minutes. Without it, I lose nodes. Lost two clusters before automating this.
+This catches broken internal links before they deploy. It's 40 lines, no dependencies:
 
-**GitHub Actions** minutes don't roll over. December is tight—holiday deployments + year-end client work burned 1,950 minutes last year. I now batch non-urgent builds to the first week of each month.
+```javascript
+import { readFileSync } from 'fs';
+import { globSync } from 'glob';
+import { resolve } from 'path';
 
-**n8n upgrades** break workflows roughly once per quarter. The 0.200 → 0.210 migration renamed `Set` node output structure. Three workflows failed silently (no error, just empty data). I now pin the Docker image (`n8nio/n8n:0.234.1`) and test upgrades in a staging namespace first.
+const files = globSync('dist/**/*.html');
+const allIds = new Set();
+const errors = [];
 
-**Cert-manager + Cloudflare** DNS-01 challenges fail when Cloudflare's API rate limit hits (1,200 requests/5 minutes). I added a 30-second `sleep` in the cert-manager `ClusterIssuer` webhook config. Hacky. Works.
+// Collect all IDs
+for (const file of files) {
+  const html = readFileSync(file, 'utf-8');
+  const matches = html.matchAll(/id="([^"]+)"/g);
+  for (const match of matches) {
+    allIds.add(match[1]);
+  }
+}
 
-**Vaultwarden** doesn't support organizations in the free version. I share credentials via exported JSON + age encryption (`age -r <pubkey> secrets.json`). Manual step. Annoying. Acceptable for solo work.
+// Check anchor links
+for (const file of files) {
+  const html = readFileSync(file, 'utf-8');
+  const matches = html.matchAll(/href="#([^"]+)"/g);
+  for (const match of matches) {
+    if (!allIds.has(match[1])) {
+      errors.push(`${file} -> #${match[1]} (missing)`);
+    }
+  }
+}
 
-## When This Model Stops Working
+if (errors.length) {
+  console.error('Broken internal links:\n', errors.join('\n'));
+  process.exit(1);
+}
+console.log('All internal links valid');
+```
 
-At ~50 concurrent client deployments, the Oracle Free Tier hits network egress limits (10 TB/month). My current average: 2.3 TB. At 15 TB, I'd need to negotiate or migrate.
+### 4. Oracle Cloud VM Setup (One-Time, ~20 Minutes)
 
-GitHub Actions becomes a bottleneck at ~15 microservices with parallel test suites. I've modeled it: 22 services × 8 min build × 15 deploys/day = 2,640 minutes. The $4/month per 1,000 extra minutes is the first money I'd spend.
+```bash
+# 1. Create instance: VM.Standard.A1.Flex, 4 OCPU, 24 GB RAM, Ubuntu 22.04
+# 2. SSH in, then:
 
-n8n's SQLite backend corrupts under concurrent write load above ~50 workflows executing simultaneously. Postgres migration is a 2-hour job I've documented but not executed.
+# Docker + Compose
+curl -fsSL https://get.docker.com | sh
+sudo usermod -aG docker $USER
+newgrp docker
 
-## The Rule I Follow
+# Directory for persistent data
+mkdir -p ~/services/{n8n,uptime-kuma,postgres}
 
-**Automate the painful, document the fragile, pay for the critical.**
+# docker-compose.yml
+cat > ~/services/docker-compose.yml << 'EOF'
+version: '3.8'
 
-Painful: repetitive API choreography (onboarding, DNS, secrets). Automated.
-Fragile: Oracle instance reclamation, cert-manager rate limits, n8n upgrade breaks. Documented in a private wiki with runbooks.
-Critical: Client data, uptime, deploy reliability. Still free—but I'd pay before letting them fail.
-
-The system isn't free. It costs 3–4 hours monthly in maintenance, debugging, and upgrade testing. But it scales to $15k MRR without a single subscription invoice. That math works for me. Your threshold will differ.
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    restart

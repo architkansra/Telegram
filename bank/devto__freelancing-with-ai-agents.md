@@ -1,66 +1,81 @@
 # Freelancing with AI agents
 
-# How I Built a $4,200/Month Freelance Pipeline Using AI Agents (And Where It Still Falls Short)
+# How I Use AI Agents to Handle 60% of My Freelance Development Work
 
-I used to spend six hours writing a single blog post for clients. Now I spend ninety minutes reviewing what my agent pipeline produces. The difference isn't magic—it's a specific system I refined over eight months of trial and error.
+I didn't set out to build an AI workforce. I just got tired of writing the same boilerplate code for the third time in a week.
+
+Six months ago, I was billing 30 hours a week on Upwork building React dashboards, Node APIs, and the occasional Python script. The work paid well—$125/hour—but the repetition was killing me. Every project started with the same folder structure, the same ESLint config, the same authentication scaffolding, the same Docker Compose file.
+
+So I built an agent to do it.
 
 ## The Stack That Actually Works
 
-**Research Agent**: Perplexity Pro ($20/month) configured with a custom prompt that pulls competitor headlines, Reddit pain-point threads, and Google "People Also Ask" data into a structured brief. I feed it the client's URL and target keyword. It returns a JSON file with 15-20 data points.
+I use three tools in combination. Nothing exotic.
 
-**Outline Agent**: Claude 3.5 Sonnet via API ($0.003 per 1K tokens). My prompt includes the client's brand voice doc (2 pages max), the research JSON, and a template structure. It outputs a detailed outline with H2s, H3s, bullet points for each section, and suggested statistics with source placeholders.
+**Claude Code** (the CLI, not the chat interface) handles repository-level tasks. I give it a spec document and it scaffolds the entire project: routes, middleware, tests, Docker files, GitHub Actions workflow. It reads the existing codebase first, so it matches my conventions—naming, error handling, project structure.
 
-**Drafting Agent**: Same Claude instance, different prompt. Takes the approved outline, writes 2,000-2,500 words in the client's voice. I've tuned the temperature to 0.3—high enough for flow, low enough to stop hallucinating case studies.
+**Aider** runs in my terminal for surgical edits. "Add pagination to the users endpoint with cursor-based pagination, 20 per page, include total count in response header." It makes the change, runs the tests, commits. I review the diff. Merge or revert.
 
-**Editing Agent**: A second Claude call with a strict editing prompt: "Check every claim against the research JSON. Flag unsourced statistics. Cut fluff. Enforce active voice. Return track-changes format." This catches about 60% of the issues I used to find manually.
+**Cursor** (the IDE) for the thinking work. Architecture decisions, debugging weird TypeScript errors, refactoring a service that's grown too large. I stay in the driver's seat here.
 
-**Final Polish**: Me. Thirty minutes reading aloud, fixing tone misses, adding the one personal anecdote or client-specific insight no agent can fake.
+The key insight: each tool has a specific job. I don't ask Claude Code to fix a bug. I don't ask Aider to design a system. I match the tool to the task.
+
+## My Actual Workflow
+
+**Monday morning:** Client sends requirements for a new microservice. I spend 45 minutes writing a detailed spec—API contracts, data models, error codes, deployment targets. This is the only part I can't delegate.
+
+**Monday afternoon:** Feed the spec to Claude Code. It generates ~2,000 lines across 30 files in about 8 minutes. I run the test suite (it writes tests too). Usually 2-3 tests fail because of edge cases I didn't specify. I fix those manually in Aider.
+
+**Tuesday:** Integration work. The new service needs to talk to the existing auth service and message queue. Aider handles the client library updates, the shared type definitions, the contract tests. Another 2 hours.
+
+**Wednesday-Thursday:** Business logic. The parts that require domain knowledge. I write these. The agents handle the plumbing around them—database migrations, input validation, logging, metrics endpoints.
+
+**Friday:** Code review, documentation, deployment verification. The agents wrote the README and the OpenAPI spec. I verify them against reality.
+
+**Total billable time:** ~12 hours for what used to take 30.
 
 ## The Numbers
 
-| Task | Before Agents | After Agents |
-|------|---------------|--------------|
-| Research | 90 min | 12 min |
-| Outline | 45 min | 8 min |
-| First draft | 180 min | 22 min |
-| Editing | 60 min | 18 min |
-| **Total** | **~6.25 hrs** | **~1 hr** |
+| Metric | Before Agents | After Agents |
+|--------|---------------|--------------|
+| Project setup (scaffolding, config, CI) | 6-8 hours | 45 minutes |
+| CRUD endpoint with tests | 2.5 hours | 20 minutes |
+| Docker + deploy config | 3 hours | 15 minutes |
+| Documentation (README, API docs) | 2 hours | 10 minutes |
+| **Typical microservice project** | **28-35 hours** | **10-14 hours** |
 
-At my $150/article rate (mid-tier B2B SaaS), that's $1,500/hour effective rate on production time. I handle 12-14 articles monthly across four retainer clients. Gross: $4,200-$5,000. Net after API costs (~$45/month) and Perplexity: ~$4,100.
+I still bill the same project rate. The client gets the same deliverable—often better tested and documented. My effective hourly rate doubled.
 
-## The Prompt Architecture That Matters
+## Where It Breaks
 
-Most people overcomplicate prompts. Mine follow a pattern:
+Here's the honest part: **agents cannot make product decisions.**
 
-```
-ROLE: You are a senior B2B tech content strategist with 10 years writing for [specific vertical].
-CONTEXT: Client sells [product]. Audience: [title], [company size], [pain point]. Voice: [3 adjectives + 1 negative constraint].
-INPUT: [research JSON / outline / previous draft]
-OUTPUT FORMAT: [exact structure needed]
-CONSTRAINTS: [bullet list: no markdown, UK spelling, max 25 words/sentence, etc.]
-EXAMPLES: [2-3 before/after pairs showing the exact transformation wanted]
-```
+Last month, a client asked for "a notification system." The spec was vague. I fed it to Claude Code anyway. It built a beautiful event-driven system with Redis pub/sub, webhook retries, exponential backoff, dead letter queues, preference management, template engine—3,000 lines of production-ready code.
 
-The examples are the lever. I keep a Notion database of 40+ before/after pairs per client. When an agent drifts, I add a new example pair. Drift stops.
+The client hated it. They wanted email digests sent once daily at 8 AM. That's it.
 
-## Where This Breaks
+I wasted 4 hours generating the wrong thing because I didn't clarify the requirement first. The agent executed perfectly on a bad spec.
 
-**Thought leadership pieces fail.** If a client wants "our CEO's perspective on the future of Kubernetes networking," agents produce competent generic sludge. I've tried fine-tuning on the CEO's past interviews. Still fails. The insight density is too low. I write these myself—usually 2-3 per month per client.
+Now I have a rule: **no agent touches code until I've written a spec that answers "how would I test this?"** If I can't write the acceptance criteria, I don't understand the feature well enough to delegate it.
 
-**Technical accuracy on niche topics.** My agents once confidently invented a PostgreSQL configuration parameter that doesn't exist. The editing agent missed it because the research JSON didn't cover that specific module. Client caught it in review. Now I run a "technical fact-check" pass on anything involving specific syntax, API parameters, or version-dependent behavior.
+## The Trade-off Nobody Talks About
 
-**Brand voice drift over long engagements.** After 20+ articles, the agent starts mimicking its own output rather than the client's actual voice. I refresh the voice doc and example pairs quarterly. Still catches me off guard sometimes.
+You lose the "easy" hours—the ones where you put on music, zone out, and crank through boilerplate. Those hours were mental recovery time between hard problems.
 
-## The Client Conversation
+Now my day is 100% hard problems: architecture, client communication, spec writing, reviewing generated code for subtle bugs. It's more mentally exhausting. I need more actual breaks—walks, not context switching.
 
-I don't hide the AI usage. My proposal includes: "Production uses an AI-assisted pipeline with human review at outline and final stages. You're buying the output quality and my editorial judgment, not my typing speed."
+I also review every line the agents produce. Not because I don't trust them, but because **I'm the one putting my name on the PR.** When a bug hits production at 2 AM, the client emails me, not Claude.
 
-Two prospects walked. Twelve stayed. The ones who stayed care about: consistency, turnaround, and whether the content ranks. They don't care how the sausage gets made.
+## Getting Started Without the Hype
 
-## What I'd Tell My Past Self
+Don't buy a course. Don't install 15 tools.
 
-Start with one client. Build the pipeline for their specific voice and vertical. Don't try to build a universal agent—it produces universal garbage. The prompt examples database is more valuable than the model choice. And keep writing the hard pieces yourself. That's where your actual value lives.
+1. **Pick one repetitive task** you do on every project. For me: project scaffolding with auth, logging, health checks, Docker, CI.
+2. **Write a detailed spec** for that task. Include file structure, naming conventions, library versions, test requirements.
+3. **Run it through Claude Code** (or your preferred agent). Compare output to your manual result.
+4. **Iterate the spec** until the output matches what you'd write. This takes 3-5 tries.
+5. **Save that spec as a template.** Use it on the next project.
 
----
+That's it. One task automated. Then the next.
 
-*API costs assume ~150K tokens/month across research, outline, draft, and edit passes. Your mileage varies by article length and model choice.*
+The agents aren't magic. They're power tools. You still need to know how to build the house—you're just not swinging the hammer by hand anymore.

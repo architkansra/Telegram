@@ -1,151 +1,111 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half with AI (And Where It Still Falls Short)
+# How I Cut My Coding Time in Half with AI (And Where It Still Fails Me)
 
-I used to spend three hours writing a GraphQL resolver with proper error handling, pagination, and tests. Last month I did it in 45 minutes. The difference wasn't skill—it was knowing exactly what to delegate and what to keep.
+I used to spend 40 hours a week writing code. Now I spend about 22. The other 18 go to architecture decisions, code review, and fixing the subtle bugs AI introduces when I'm not paying attention.
 
-## The Setup That Actually Works
+Here's the actual workflow that got me there.
 
-I don't use chat interfaces for coding. I use **Cursor** with **Claude 3.5 Sonnet** as the default model, and I've configured three custom rules that save me hours every week:
+## The Setup That Matters
 
-```json
-// .cursor/rules/typescript.mdc
----
-description: TypeScript patterns for this codebase
-globs: ["**/*.ts", "**/*.tsx"]
-alwaysApply: true
----
-- Prefer `type` over `interface` unless extending
-- Use `zod` for runtime validation, infer types from schemas
-- Never use `any` — use `unknown` and narrow
-- Export types from `@/types` barrel file
+I use **Cursor** as my daily driver with **Claude 3.5 Sonnet** as the default model. I tried Copilot, Codeium, and Continue.dev — Cursor's composer mode (Cmd+I) lets me edit multiple files in one context window, which changed everything for refactoring.
+
+My `.cursorrules` file is 84 lines. The three rules that actually matter:
+
+```
+- Never generate code without existing tests passing first
+- Prefer explicit types over inference in public APIs
+- Ask before adding new dependencies
 ```
 
-```json
-// .cursor/rules/testing.mdc
----
-description: Testing standards
-globs: ["**/*.test.ts", "**/*.spec.ts"]
-alwaysApply: true
----
-- Use Vitest, not Jest
-- Test behavior, not implementation
-- One `describe` per function under test
-- Mock at module boundary with `vi.mock`
-```
+Without these, the AI drifts into "helpful" patterns that don't match my codebase conventions.
 
-```json
-// .cursor/rules/architecture.mdc
----
-description: Project structure rules
-globs: ["**/*"]
-alwaysApply: true
----
-- Colocate: component + test + styles + stories in same folder
-- Server actions in `app/actions/`, utilities in `lib/`
-- No barrel exports except `types/` and `lib/`
-```
+## My Actual Loop
 
-These rules mean I never have to explain our conventions. The model just follows them.
+**1. Spec first, generate second**
 
-## My Actual Workflow
-
-### 1. Specification First (5 minutes)
-
-I write a `SPEC.md` before touching code:
+I write a `SPEC.md` for any feature over ~50 lines. Example from last month — a webhook retry system with exponential backoff:
 
 ```markdown
-## Feature: User Export API
-
-### Input
-- GET /api/users/export
-- Query params: format (csv|json), since (ISO date), role (optional)
-
-### Output
-- Streamed response, appropriate Content-Type
-- Filename: `users-export-{date}.{format}`
-
-### Edge Cases
-- Empty result set → empty file with headers
-- Invalid date → 400 with Zod error format
-- 10k+ rows → stream, don't buffer
-- Unauthorized → 401, forbidden → 403
-
-### Tests Needed
-- Happy path CSV and JSON
-- Each validation error
-- Streaming behavior with large dataset
-- Auth middleware integration
+## Webhook Retry Spec
+- Max 3 retries, base delay 2s, max delay 60s
+- Jitter: ±25% of calculated delay
+- Idempotency key required on initial request
+- Dead letter queue after final failure
+- Metrics: retry_count, final_status, latency_ms
 ```
 
-This takes five minutes. It forces me to think through edge cases *before* the model hallucinates them.
+I paste this into Composer with: "Implement this in `services/webhook-retry.ts` following existing patterns in `services/`." The first pass is usually 80% correct.
 
-### 2. Scaffold with Context (2 minutes)
+**2. Test-driven correction**
 
-In Cursor, I hit `Cmd+K` on the spec file and prompt:
+I don't trust the first pass. I write the failing tests *before* looking at the implementation:
 
-> Create the route handler, service layer, and tests per SPEC.md. Follow all .cursor/rules. Use the existing `prisma` client from `lib/db.ts` and `createExportStream` from `lib/export.ts`.
-
-The model generates:
-- `app/api/users/export/route.ts` (15 lines, delegates to service)
-- `lib/services/user-export.ts` (60 lines, streaming logic)
-- `lib/services/user-export.test.ts` (80 lines, 7 test cases)
-
-### 3. Review and Fix (10 minutes)
-
-I read every line. Typical fixes:
-- The model forgot to close the stream on error → add `finally` block
-- It used `Date.now()` for filename → replace with `new Date().toISOString().split('T')[0]`
-- Test used `vi.fn()` for Prisma → swap to `vi.mock('@/lib/db')` per our rules
-
-### 4. Run Tests and Iterate (3 minutes)
-
-```bash
-pnpm test lib/services/user-export.test.ts
-# 7 passing, 1 failing → streaming test times out
+```typescript
+// webhook-retry.test.ts
+it('respects max delay cap with jitter', async () => {
+  const delays = [];
+  for (let i = 0; i < 100; i++) {
+    delays.push(calculateDelay(3, 2000, 60000)); // attempt 3
+  }
+  expect(Math.max(...delays)).toBeLessThanOrEqual(60000 * 1.25);
+});
 ```
 
-The streaming test failed because the mock didn't simulate backpressure. Fixed in 30 seconds by adding a `ReadableStream` that yields chunks with `setTimeout`.
+Running tests (`npm test -- --watch`) catches the hallucinated math functions, wrong import paths, and the time it invented a `RetryConfig` interface that doesn't exist.
 
-**Total: 20 minutes vs. 3 hours.**
+**3. Surgical fixes via chat**
 
-## Where This Breaks Down
+Instead of regenerating, I highlight the broken function and ask: "The jitter calculation exceeds maxDelay at attempt 3. Fix it in place." This preserves the 80% that works.
 
-**The model cannot design your data model.**
+**4. Manual review for the last 20%**
 
-I asked it to "design a schema for a multi-tenant billing system with usage-based pricing, trials, and proration." It gave me 200 lines of Prisma schema that looked reasonable but had a fatal flaw: it stored prices as `Float` instead of `Decimal`, and the proration logic required reading every invoice line item to calculate—no aggregate column.
+I read every generated line. The AI consistently misses:
+- Race conditions in distributed systems
+- Memory leaks in long-running processes
+- Error messages that leak internal state to clients
 
-I spent two hours fixing that schema. The model doesn't understand your business constraints, your scale, or your migration path. It only knows syntax.
+## Concrete Time Savings
 
-**Honest trade-off:** I move faster on implementation, but I spend *more* time upfront on architecture decisions. The net win is real, but it's not "AI does the work for me." It's "AI types the boilerplate while I make the hard calls."
+| Task | Before AI | With AI | Notes |
+|------|-----------|---------|-------|
+| Boilerplate CRUD endpoint | 45 min | 8 min | Including tests |
+| Database migration + types | 30 min | 6 min | Prisma + Zod schemas |
+| Refactor 5-file module | 2.5 hrs | 45 min | Composer multi-edit |
+| Debug mystery TypeScript error | 20 min | 5 min | "Explain this error" in chat |
+| Write comprehensive README | 60 min | 12 min | Still needs my voice |
 
-## Tools I Actually Pay For
+The 18 hours saved don't disappear — they shift to higher-leverage work: talking to product, designing the next module, mentoring.
 
-| Tool | Cost | Why |
-|------|------|-----|
-| Cursor Pro | $20/mo | Inline edit, rules, tab completion |
-| Claude 3.5 Sonnet API | ~$15/mo | Better reasoning than GPT-4o for code |
-| GitHub Copilot | $10/mo | Fallback when Cursor lags (rare) |
+## The Trade-off I Didn't Expect
 
-Total: ~$45/month. My rate is $150/hr. If this saves me 20 minutes a day, it pays for itself in two days.
+**My debugging muscle atrophied.**
 
-## What I Don't Use
+Six months ago, I'd trace a race condition through logs, add strategic `console.log` statements, reproduce locally, fix. Now I paste the error into chat, get a plausible fix, apply it, move on. When the AI *can't* solve it (about 1 in 15 hard bugs), I'm slower than I used to be because I've lost the habit of systematic investigation.
 
-- **ChatGPT/Claude web UI** for coding — context switching kills flow
-- **Auto-commit agents** — I review every diff
-- **PR description generators** — they miss the "why"
-- **Codebase-wide refactoring prompts** — too risky without surgical precision
+I now schedule one "no-AI Friday" per month — pick a gnarly bug, solve it with only `git bisect`, logs, and the debugger. Keeps the skill sharp.
 
-## The Real Productivity Gain
+## What I Won't Delegate
 
-It's not typing speed. It's **cognitive load**.
+- **Database schema changes** — AI doesn't understand my migration history or rollback strategy
+- **Auth/authorization logic** — One subtle bug = security incident
+- **Public API contracts** — Breaking changes cost downstream teams days
+- **Performance-critical hot paths** — AI optimizes for readability, not cache locality
 
-Before: Hold the entire feature in working memory — types, error cases, test scenarios, streaming logic, auth checks.
+## Tools Worth the Money
 
-After: Offload the mechanical translation to the model. Keep only the decisions that matter: *Is this the right abstraction? Does this handle backpressure? What happens when the DB times out?*
+- **Cursor Pro** ($20/mo) — Composer alone justifies it
+- **Raycast AI** ($8/mo) — Quick questions without leaving keyboard
+- **GitHub Copilot Chat** (included) — Decent fallback when Cursor hits rate limits
 
-I still make mistakes. The model still hallucinates. But I catch them in the 10-minute review because I'm not exhausted from writing the boilerplate.
+Skip: Local LLMs (too slow for flow), expensive API keys (diminishing returns past Sonnet), "AI code review" bots (noisy, low signal).
+
+## The Metric I Track
+
+`git log --oneline --since="4 weeks ago" --author="me" | wc -l`
+
+My commit count dropped from ~180/month to ~95. But lines changed per commit went from ~40 to ~180. Fewer, larger, more coherent changes. That's the real productivity signal.
 
 ---
 
-**Bottom line:** Treat AI like a senior intern who types fast, knows every API, but has zero context on your business. Give it tight specs, enforce conventions via rules, and never skip the review. That's the whole system.
+*If you try this: start with one repo, one feature branch, one SPEC.md. Don't migrate your whole workflow at once. The friction of learning the tooling exceeds the savings for the first two weeks.*

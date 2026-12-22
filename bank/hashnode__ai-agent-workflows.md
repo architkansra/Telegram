@@ -2,87 +2,95 @@
 
 # Building Reliable AI Agent Workflows: What Actually Works in Production
 
-I've spent the last two years moving AI agents from notebook experiments into systems that handle real traffic. The gap between "it works on my machine" and "it handles 10,000 requests a day without hallucinating a refund policy" is wider than most tutorials suggest.
+I've spent the last two years moving AI agents from "cool demo" to "handles customer support tickets at 3 AM without waking me up." The gap between those states is wider than most tutorials suggest. Here's what I've learned the hard way.
 
-## The Architecture That Survived Contact with Reality
+## The Architecture That Survives Contact with Reality
 
-My production setup centers on three principles: deterministic orchestration, explicit state management, and ruthless observability.
+Most agent frameworks push you toward a single monolithic loop: plan → act → observe → repeat. That works for blog posts. It fails when your agent needs to process a refund, check inventory, email a vendor, and update a CRM—all while the user waits.
 
-**Orchestration layer:** I use LangGraph (not LangChain's older chains) because its state graph model forces me to define every transition explicitly. Each node is a pure function: input state → output state. No hidden context, no magic. A typical graph has 8-12 nodes for a moderately complex task like "research a topic and draft a blog post."
-
-**State schema:** I define a Pydantic model for the entire workflow state upfront. Every field is typed, every field has a default. This catches bugs at graph-compile time that would otherwise surface at 3 AM in production.
-
-```python
-class ResearchState(BaseModel):
-    topic: str
-    search_queries: list[str] = []
-    raw_results: list[SearchResult] = []
-    synthesized_notes: str = ""
-    outline: Outline | None = None
-    draft: str = ""
-    revision_count: int = 0
-    errors: list[str] = []
-```
-
-**Tool calling:** I wrap every external call (search API, browser, database) in a retryable function with a 30-second timeout and exactly three retries with exponential backoff. The agent never calls tools directly—tools are nodes in the graph. This means I can swap SerpAPI for Tavily or add a cache layer without touching the reasoning logic.
-
-## The Prompt Strategy That Reduced Hallucinations by 73%
-
-I measured this. Across 2,000 workflow runs, structured prompting with few-shot examples cut hallucinated citations from 31% to 8%.
-
-**System prompt template (abridged):**
+What works: **explicit state machines with human-in-the-loop checkpoints.**
 
 ```
-You are a research agent. Your job: given a topic, produce a factual outline with citations.
-
-Rules:
-1. Every claim in your outline must have a source citation in [n] format
-2. If you cannot verify a claim, omit it
-3. Use only the provided search results
-4. Output valid JSON matching the Outline schema
-
-Examples:
-[3 few-shot examples with correct citation format]
+User Request → Classify Intent → Route to Specialist Agent → 
+Execute with Tool Calls → Validate Output → 
+[Human Review if confidence < 0.85] → 
+Commit or Rollback → Notify User
 ```
 
-The key insight: few-shot examples must show *corrections*. One example shows the model catching its own hallucination and removing the unsupported claim. This teaches the pattern better than positive examples alone.
+Each box above is a separate, testable component. The classifier is a fine-tuned 7B model (costs $0.0002 per request). The specialist agents are single-purpose: one handles refunds, one handles inventory, one handles CRM updates. They share nothing but a structured context object.
 
-**Temperature:** 0.1 for research nodes, 0.7 for drafting nodes. I learned this the hard way after a 0.7 research node invented a non-existent AWS service.
+## Tool Design: The Difference Between "Works" and "Debuggable"
 
-## Human-in-the-Loop Without the Bottleneck
+Early on, I gave agents generic tools like `search_database(query: string)`. The agent would hallucinate column names, join wrong tables, and return 50,000 rows.
 
-Full automation is a myth for anything user-facing. My compromise: automated execution with checkpoints at irreversible actions.
+Now every tool has:
+- **Strict input schema** (Zod, validated before execution)
+- **Deterministic output shape** (always returns `{ data: T, metadata: { rowCount, executionMs, source } }`)
+- **Idempotency keys** for any write operation
+- **Explicit failure modes** documented in the tool description
 
-**Checkpoint types:**
-- **Pre-publish:** Any content going to a CMS or email list pauses for 30-second review
-- **Financial:** Refunds, credits, billing changes require explicit approval
-- **External write:** Database mutations, API posts, file deletions
+Example tool signature:
+```typescript
+interface RefundToolInput {
+  orderId: string;           // UUID, validated
+  amountCents: number;       // positive integer, max order total
+  reasonCode: 'damaged' | 'wrong_item' | 'late' | 'other';
+  idempotencyKey: string;    // client-generated, prevents double-charge
+}
+```
 
-Implementation: the graph yields a `Checkpoint` object instead of continuing. A tiny FastAPI endpoint receives the approval, updates the state with `approved: true`, and resumes the graph from that node. Average human review time: 47 seconds. The system processes 200+ workflows daily with one part-time reviewer.
+The agent doesn't "decide" the schema. The schema *constrains* the agent. This eliminates an entire class of runtime errors.
 
-## Observability That Actually Helps Debug
+## Memory That Doesn't Explode
 
-LangSmith (or any OpenTelemetry-compatible tracer) is non-negotiable. I instrument:
+Naive conversation history grows unbounded. At 100+ turns, context window pressure forces the model to forget the original request.
 
-1. **Every node input/output** — full state snapshots
-2. **Token usage per node** — caught a runaway loop burning $400 in one afternoon
-3. **Tool latency percentiles** — p95 > 10s triggers an alert
-4. **Error categorization** — `retryable` vs `fatal` vs `human_review`
+My pattern: **three-tier memory with explicit summarization.**
 
-The dashboard I actually use daily: a simple table showing workflow ID, status, current node, token cost, and latency. Fancy traces are for postmortems. The table is for operations.
+| Tier | Retention | Trigger | Storage |
+|------|-----------|---------|---------|
+| Working | Last 8 turns | Always | In-context |
+| Episodic | Session summary | Every 10 turns or tool error | Vector DB (pinecone) |
+| Semantic | User preferences, facts | Explicit extraction | Postgres + embeddings |
+
+The summarization agent runs asynchronously. It receives the last 20 turns and outputs:
+```json
+{
+  "userGoal": "Refund order #8842 for damaged item",
+  "actionsTaken": ["verified order", "initiated refund", "emailed label"],
+  "pending": ["awaiting carrier pickup scan"],
+  "constraints": ["user prefers email updates, not SMS"]
+}
+```
+
+This fits in 300 tokens. The main agent only sees working memory + the latest summary.
+
+## Evaluation: You Cannot Ship Without It
+
+I run three eval suites before any deploy:
+
+1. **Unit evals** (per tool): 50 golden inputs → expected outputs. Runs in CI. Must pass 100%.
+2. **Trajectory evals** (per specialist): 200 real user sessions (anonymized). Compare agent action sequence vs. human expert. Target: ≥92% action match.
+3. **End-to-end evals** (full workflow): 50 complex multi-step scenarios. Human grades outcome: success / partial / fail. Target: ≤3% fail rate.
+
+The trajectory evals caught a bug where the refund agent would *approve* a refund but forget to *trigger* the payment processor webhook. Unit tests passed. Only the full trajectory revealed it.
 
 ## The Honest Trade-off
 
-**This architecture adds 40-60% latency overhead** compared to a single LLM call with tools. A research+draft workflow that takes 12 seconds in a naive implementation takes 18-22 seconds here. The graph compilation, state validation, checkpoint serialization, and tracing all add up.
+**This architecture adds latency.** A simple refund that took 2 seconds with a monolithic prompt now takes 8-12 seconds: classifier (200ms) → specialist (3s) → tool calls (2-4s) → validator (500ms) → summarizer (async, 1s).
 
-For batch jobs, I accept it. For user-facing chat, I don't use this pattern—I use a simpler ReAct loop with a 3-tool limit. The workflow architecture is for *reliability-critical* tasks where "it mostly works" isn't good enough.
+For customer-facing chat, that's noticeable. I mitigate it with:
+- Streaming partial responses ("I've verified your order, now processing the refund...")
+- Parallel tool execution where independent
+- Caching classifier results for repeat intents
 
-## What I'd Build Differently Next Time
+But I cannot eliminate it. If your use case demands sub-3-second responses for complex multi-system actions, this pattern won't fit. You'll need a more tightly coupled, less observable architecture—and you'll pay for it in debugging time later.
 
-I'd invest earlier in a **local evaluation harness**. I have 200+ golden-set examples now, but for the first six months I relied on vibe checks. A pytest suite that runs the full graph against fixtures and asserts on output schema + key facts would have caught three production regressions before users saw them.
+## What I'd Build Next
 
-The harness doesn't need to be fancy. Mine is 150 lines of pytest + a JSONL file of (input, expected_partial_output) pairs. Runs in CI on every push.
+If I started over, I'd invest earlier in:
+- **Structured logging with trace IDs** spanning all agents and tools (OpenTelemetry)
+- **A/B testing framework** for prompt variations (currently manual)
+- **Automated regression detection** on trajectory evals (currently manual review)
 
----
-
-*If you're building agent workflows, start with the state schema. Everything else follows from there.*
+The agents that survive production aren't the smartest. They're the ones you can inspect, replay, and fix when they inevitably break at 3 AM.
