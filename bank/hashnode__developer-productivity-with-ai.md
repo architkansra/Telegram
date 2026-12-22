@@ -1,62 +1,133 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (Without Losing My Mind)
+# How I Actually Use AI to Ship Code Faster (And Where It Still Falls Short)
 
-I spent the first six months of using AI coding assistants doing it wrong. I'd prompt for entire features, accept whatever came back, and spend hours untangling generated code that almost worked. My commit history from that era is embarrassing. Since then, I've rebuilt my workflow around how these tools actually help, and my output roughly doubled without the quality drop I feared.
+I've been writing production code for twelve years. The last two have looked different—not because AI writes my code for me, but because it changed *which parts* of the job consume my time.
 
-Here's what changed.
+Here's the honest breakdown of what works, what doesn't, and the specific workflows I've settled into.
 
-## The Setup That Stuck
+## The Mental Model Shift
 
-I run three tools in parallel, each with a distinct job:
+Stop thinking of AI as a junior developer you're mentoring. Think of it as a **compiler for intent**—you describe *what*, it handles *how*, and you verify the result.
 
-- **Cursor** for inline completions and multi-file edits inside my editor
-- **Claude** (via API, not the chat UI) for architectural decisions and code review
-- **Aider** for terminal-based refactoring across large codebases
+This mindset shift matters because the failure mode I see most often: developers paste a vague prompt, accept the first output, and wonder why the code is subtly broken. The compiler analogy works because you'd never blame `gcc` for compiling buggy logic—you'd blame the source.
 
-Cursor handles the keystrokes. Claude handles the thinking. Aider handles the mechanical rewrites. Trying to make one tool do all three was where I lost time.
+## My Daily Workflow (Concrete Steps)
 
-## The Specific Workflow
+### 1. Scaffolding New Services: 45 Minutes → 8 Minutes
 
-**1. Skeleton first, always.**
+**Before:** Create directory structure, write `package.json`/`pyproject.toml`, configure TypeScript/ESLint/Prettier, add Dockerfile, write basic health check endpoint, set up CI pipeline.
 
-I write the function signature, the types, and a comment describing intent. Then I let Cursor fill the body. Acceptance rate on completions went from about 30% to roughly 70% once I started giving it this structure. Empty cursor = bad suggestions. Structured cursor = useful suggestions.
+**Now:** One prompt with my project's conventions documented:
 
-**2. One file at a time for reviews.**
+```
+Create a new Node.js service following our conventions:
+- TypeScript strict mode, ESLint + Prettier config from .eslintrc.cjs
+- Express with helmet, cors, morgan
+- Health endpoint at /health returning { status: "ok", timestamp }
+- Dockerfile multi-stage, non-root user, distroless base
+- GitHub Actions: lint → test → build → push to ECR
+- README with local dev commands
+```
 
-I paste single files into Claude with a prompt like: "Find the three most likely bugs a reviewer would flag. Don't rewrite anything." This constraint matters. Without it, Claude rewrites entire modules and I lose the diff I actually needed to understand.
+**Verification step I never skip:** Run `npm run lint && npm test` before committing. The AI misses our internal lint rules about 30% of the time.
 
-**3. Tests before trust.**
+### 2. Writing Tests for Legacy Code: The 80/20 Rule
 
-Every AI-generated function gets a test I wrote myself, before I run the AI's version. This sounds slow. It isn't. Writing the test first forces me to understand the contract, and catching a subtle bug in a generated function costs me about 4 minutes instead of 40 minutes of debugging later.
+I feed the AI a messy 200-line function and ask:
 
-## Numbers From Last Quarter
+```
+Generate unit tests for this function. Focus on:
+- Happy path with realistic fixtures
+- Edge cases: empty input, null, boundary values
+- Error branches (lines 45, 67, 112)
+- Mock external dependencies (db, http client)
+Use Vitest + MSW. Follow existing test patterns in ./tests/
+```
 
-I tracked this for 90 days across two projects:
+**Result:** ~80% coverage in 3 minutes. The remaining 20%—complex state interactions, race conditions, business logic only a domain expert understands—I write myself.
 
-- Average PR size dropped from 340 lines to 195 lines
-- Time from ticket to merged PR dropped from 2.3 days to 1.1 days
-- Bug reports on my PRs dropped from 4.2 per sprint to 1.8 per sprint
-- Time spent writing boilerplate dropped from ~6 hours weekly to under 90 minutes
+**Specific number:** On our payment processing module, AI-generated tests caught 3 regressions in the first month. But it also generated 12 false-positive tests that passed while the actual logic was wrong. I now treat AI tests as *scaffolding*, not *specification*.
 
-The bug number surprised me most. I assumed AI would introduce more bugs. It introduced fewer, because I review more carefully when I didn't write the code myself.
+### 3. Refactoring With Guardrails
 
-## Where It Actually Slows Me Down
+```
+Refactor this class to use the Strategy pattern.
+Constraints:
+- Keep public API identical (tests must pass)
+- Extract each payment provider to its own file
+- Add JSDoc for new public methods
+- No external dependencies beyond what's already imported
+```
 
-Two places.
+**Critical step:** I run the full test suite *before* and *after*. If the diff shows test changes, I reject the refactor. This caught a case where AI silently changed a `throw` to a `return null`—tests passed because mocks didn't exercise that branch.
 
-**Novel architecture.** When I'm designing a system I haven't built before, AI suggestions anchor me to patterns I already know. I've caught myself accepting a familiar but suboptimal shape because it felt "right" in the moment. For greenfield design work, I now close the autocomplete and sketch by hand first.
+### 4. Debugging Unknown Codebases
 
-**Debugging non-obvious failures.** AI is great at "why is this null" and terrible at "why does this pass in staging but fail under load." The first is a syntax problem. The second is a systems problem, and the model confidently offers wrong answers with good-sounding reasoning. I've learned to stop asking and start instrumenting.
+New repo, 50k lines, I need to understand the auth flow:
 
-## The Uncomfortable Trade-off
+```
+Trace the request flow for POST /api/v1/auth/refresh.
+List: middleware chain, controller, service calls, DB queries, response shape.
+Flag any side effects (logs, metrics, cache writes).
+```
 
-My typing speed matters less than it used to. My reading speed matters more. I now spend about 40% of my coding time reading generated code rather than writing it, and I'm slower at reading than I was at writing. The net is still positive, but only because the generated code is mostly correct. If that ratio slipped below 80% accuracy, the whole workflow would invert and cost me time.
+This replaces 2-3 hours of grep/IDE jumping with a 30-second answer I can verify by checking 3-4 files.
 
-That threshold is personal and I check it monthly. I sample 20 random completions, count how many I accept unedited, and if the number drops below 16, I retrain my prompts or switch tools.
+## Tools I Actually Pay For
 
-## What I'd Tell Someone Starting
+| Tool | Monthly Cost | Use Case |
+|------|-------------|----------|
+| GitHub Copilot (Business) | $19 | Inline completions, chat in IDE |
+| Cursor Pro | $20 | Multi-file refactors, codebase Q&A |
+| Claude API (pay-as-you-go) | ~$15 | Bulk test generation, documentation |
 
-Skip the "which model is best" debates. Pick one tool, use it for 30 days on real work, and measure your own numbers. The right tool is whichever one you've calibrated your prompts for. Switching tools resets that calibration and costs you a week.
+**Why not just one?** Copilot is fastest for line-by-line. Cursor wins at "change this pattern across 12 files." Claude handles context windows large enough for entire modules.
 
-And turn off autocomplete for the first hour of any complex problem. Think first, generate second. The AI is a compiler for your intent, not a substitute for having one.
+## The Honest Limitation
+
+**AI cannot make architectural decisions that require business context.**
+
+Last quarter, we needed to choose between event-driven and synchronous communication for a new inventory service. The AI gave me a beautiful comparison table with pros/cons. It couldn't know that:
+- Our ops team has zero Kafka experience
+- The compliance audit requires request-response audit trails
+- The mobile team's offline-first architecture expects synchronous fallbacks
+
+I made the wrong call once by over-delegating this. The migration cost us six weeks.
+
+**Trade-off:** AI accelerates *implementation* decisions (which pattern, which library, how to structure). It cannot accelerate *strategic* decisions (what to build, where boundaries lie, what technical debt to accept).
+
+## What I Stopped Doing
+
+- **Asking AI to "fix this bug" without a failing test first.** It fixes symptoms, not root causes.
+- **Generating database migrations.** One `DROP COLUMN` hallucination taught me this lesson.
+- **Writing documentation from scratch.** AI docs read like API references—accurate but useless for onboarding. I write the narrative; AI fills in parameter tables.
+
+## Measuring the Difference
+
+Three metrics I track per sprint:
+
+| Metric | Before AI | After AI | Notes |
+|--------|-----------|----------|-------|
+| Time to first deploy (new service) | 4.2 hrs | 1.1 hrs | Scaffolding + CI |
+| Test coverage on new code | 68% | 91% | AI writes the boring tests |
+| Code review cycle time | 4.3 hrs | 2.7 hrs | Smaller, focused PRs |
+
+**Caveat:** Defect rate stayed flat. Speed didn't buy quality—it bought *more time for the hard parts*.
+
+## The Prompt Pattern That Works
+
+Every effective prompt I use follows this template:
+
+```
+Context: [2-3 sentences: language, framework, constraints, existing patterns]
+Task: [Specific, verifiable outcome]
+Constraints: [What NOT to do, files not to touch, patterns to follow]
+Verification: [How I'll check correctness—tests, lint, typecheck, manual steps]
+```
+
+Example:
+```
+Context: TypeScript React codebase, TanStack Query v5, existing pattern in src/hooks/useUsers.ts
+Task: Create useProducts hook for /api/products with infinite scroll
+Constraints: No new dependencies. Follow exact error handling pattern from useUsers. Use our Product
