@@ -32,11 +32,11 @@
   "last_commit": "9277bdaf7897bf8c3326b5c0a86dcfece2017117",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Agent pipelines",
+    "topic": "how-i-made-3k-month-selling-notion-templates-built-by-claude-while-i-slept",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "devto",
     "used_by": [
-      "wordpress"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -155,7 +155,8 @@
     "bosch-launches-official-heat-pump-apis-for-local-and-remote-": 1797976554.7215276,
     "bangladesh-women-apos-s-national-cricket-team-vs-new-zealand": 1797976669.6675375,
     "how-i-automated-client-onboarding-with-a-29-zapier-template-": 1797976921.6662064,
-    "agent-pipelines": 1797977038.0599556
+    "agent-pipelines": 1797977038.0599556,
+    "how-i-made-3k-month-selling-notion-templates-built-by-claude": 1797977607.4293268
   },
   "warmup": {
     "last_run": "2026-12-22 22:05",

@@ -1,49 +1,100 @@
 # Automation side hustles
 
-# Automation Side Hustles: What Actually Pays (and What Doesn't)
+# How I Built a $2,300/Month Automation Side Hustle Without Writing Code for Clients
 
-I started building automation for other people's businesses after spending two years automating my own boring workflows. The first paid job was a Shopify store owner who needed order data synced to a Google Sheet and then emailed to his warehouse team every morning. I charged $150. It took me four hours. He came back six weeks later asking for three more automations. That's the shape of this work: small, unglamorous, recurring.
+I didn't set out to build an automation business. I was a junior DevOps engineer at a logistics company, tired of watching the sales team manually copy data from emailed PDFs into their CRM every morning. Three hours a day, five days a week, two people doing work a script could handle in minutes.
 
-Most articles about automation side hustles list Zapier, Make, and n8n as if the tool is the business. The tool is not the business. The business is being the person who sits with a small business owner, watches them do something tedious for twenty minutes, and says "I can make that disappear."
+That was the entry point. Not a business plan—just annoyance at wasted engineering talent.
 
-## Three models that actually generate income
+## The First Paid Gig Came From Internal Frustration
 
-**1. One-off build fees ($150–$1,200 per automation).** A client describes a workflow. You build it, document it, hand over credentials, and leave. Good for cash flow, bad for compounding. Average build for me takes 3–6 hours once requirements are clear.
+I built a Python script using `pdfplumber` and the HubSpot API. It watched a shared inbox, extracted structured data from attachment PDFs, and created deals with the right properties. Took me two weekends. Saved the sales team 60 hours a month.
 
-**2. Monthly retainer maintenance ($75–$300/month).** The automation breaks because APIs change, columns shift, or the client adds a new step. You charge a flat monthly fee to keep things running and make small tweaks. This is where the money stabilizes. Five retainer clients at $150/month is $750/month for roughly two hours of work weekly.
+The VP of Sales asked if I could do the same for their vendor onboarding process. That conversation became my first $1,200 project.
 
-**3. Productized templates ($29–$99 each).** You build a reusable workflow for a common pain point—say, syncing Calendly bookings into a CRM with a follow-up email sequence—and sell it on Gumroad or your own site. Volume is unpredictable. I've made $40 in a month and $800 in another from the same template.
+**What I actually delivered:**
+- A scheduled GitHub Action running daily at 6 AM
+- Google Sheets as the human-in-the-loop review layer (they didn't trust full automation yet)
+- Slack alerts for exceptions
+- Documentation a non-technical ops person could follow
 
-## The stack I actually use
+The constraint: I couldn't touch their production HubSpot instance directly. Everything had to go through their admin. That added two weeks of back-and-forth.
 
-- **Make.com** for most client work. Visual, clients can read the scenario, and the error handling is better than Zapier for complex branches.
-- **Zapier** only when the client already has an account or needs a single simple trigger-action.
-- **n8n** self-hosted for clients with data privacy concerns or when a client wants to own the infrastructure. More setup, more maintenance on me.
-- **Google Sheets / Airtable** as the "database" for 80% of small business automations. Don't over-engineer with Postgres for a florist.
-- **Loom** for handover. I record a 5-minute walkthrough of every build. Cuts support questions by roughly half.
+## Finding the Pattern
 
-## Finding the first five clients
+After three similar projects, the pattern crystallized. Companies don't want "automation." They want specific, painful manual workflows to stop eating staff hours. The sweet spot:
 
-I did not run ads. I did three things:
+1. **High volume, low complexity** — Data entry, format conversion, copy-paste between systems
+2. **Clear trigger and outcome** — "When email arrives with attachment → create record in System X"
+3. **Existing API access** — No screen scraping, no RPA bots clicking buttons
+4. **A stakeholder who feels the pain daily** — Not an IT director, the person doing the work
 
-1. **Cold outreach to niche operators.** I picked one vertical—real estate agents—and sent 40 short emails offering to automate their lead follow-up. Two replied. One became a $400 build plus $100/month retainer. Hyper-specific beats broad.
+I stopped marketing "automation services" and started pitching specific outcomes: "I'll eliminate the 15 hours your team spends weekly moving Shopify orders into NetSuite."
 
-2. **Upwork, but filtered.** I ignored "zapier expert" listings paying $15/hour. I filtered for jobs mentioning a specific tool integration problem and bid with a Loom video showing a similar build. Win rate went from ~5% to ~20%.
+## The Stack That Actually Works
 
-3. **Referrals from bookkeepers and VAs.** Bookkeepers see every tedious process their clients do. I offered 20% referral fees. Three of my five retainer clients came this way.
+After trial and error, this combination handles 80% of what small-to-mid businesses need:
 
-## Pricing honestly
+| Layer | Tool | Why |
+|-------|------|-----|
+| Orchestration | GitHub Actions / GitLab CI | Free for private repos, version-controlled, familiar to any dev |
+| Runtime | Python 3.11+ | `requests`, `pandas`, `pdfplumber`, `openpyxl` cover 90% of data tasks |
+| Secrets | GitHub Environments + 1Password CLI | No keys in code, rotation is one command |
+| Human review | Google Sheets + Apps Script | Non-technical stakeholders can approve/reject without new tools |
+| Alerting | Slack webhooks + PagerDuty (optional) | Visible where the team already lives |
+| Monitoring | Healthchecks.io | $16/year for 100 checks, tells you when silence means failure |
 
-I undercharged for the first year. $75 for a build that took four hours felt fine until I realized I was earning less than minimum wage after revisions. My current floor is $150 for any build, and I quote in ranges based on complexity: simple (single trigger, single action) $150–$250; medium (branching, multiple apps, error handling) $400–$700; complex (multi-step with data transformation) $900–$1,500.
+**Real constraint:** I don't use Zapier, Make, or n8n for client work. They're great for prototyping, but debugging a failed step in a 12-node visual workflow at 2 AM is miserable. Code I can read, version, and test locally wins every time.
 
-Retainers are priced by estimated monthly maintenance, not by value of the automation. A broken automation that costs the client $5,000 in missed orders is still $100/month to maintain.
+## Pricing That Sustains the Business
 
-## The limitation nobody mentions
+I charge three ways depending on the engagement:
 
-The honest trade-off: you are on call for other people's broken processes. An API changes on a Tuesday night and your client's orders stop syncing. Their business is down. You are the one who gets the panicked message. Retainers help, but they don't fully cover the stress of being the single point of failure for someone's revenue.
+**Fixed-scope build** — $2,500–$8,000 for a complete workflow with docs, tests, and 30 days support. Example: "Extract data from 5 vendor PDF formats → validate → create NetSuite vendor bills."
 
-The other catch: scope creep is constant. "While you're in there, can you also..." is the sentence that eats your margin. I now write a one-page scope document before any build, listing exactly what triggers, what actions, and what is explicitly out of scope. It takes ten minutes and saves hours.
+**Monthly retainer** — $600–$1,500/month for ongoing maintenance, new edge cases, and priority fixes. This is where the recurring revenue lives. I have four clients on retainer averaging 18 months each.
 
-## If you're starting this week
+**Hourly rescue** — $175/hour for "our Zapier setup broke and nobody knows why." Minimum 4 hours. I take maybe two of these a quarter—they're profitable but don't compound.
 
-Pick one
+**The honest trade-off:** Retainers create dependency. If I get sick or want a month off, I need a backup plan. I've documented runbooks for every client and have a trusted peer who can cover emergencies, but it's not a true "passive" asset. The moment I stop maintaining, the value decays.
+
+## Getting the First Three Clients
+
+No Upwork. No cold email. Three channels that worked:
+
+1. **Former coworkers** — Two of my first four clients were people I'd worked with who moved to operations roles elsewhere. They knew I delivered.
+2. **Niche communities** — I answered questions in the NetSuite and HubSpot subreddits and Discords. Not pitching—just solving. "Here's a script that handles that exact error." Two DMs turned into paid work.
+3. **Agency overflow** — A local dev shop I'd met at a meetup had clients asking for automation they didn't want to staff. They white-label me at 60% of my rate. Steady work, zero sales effort.
+
+## The Workflow That Keeps It Sustainable
+
+Every project follows this template now. Deviating costs me money.
+
+**Week 1: Discovery (paid, $500)**
+- Shadow the manual process for 30 minutes via Zoom
+- Document every click, decision point, and exception
+- Identify API credentials needed and who owns them
+- Deliver: scope doc with fixed price, timeline, and "out of scope" list
+
+**Week 2–3: Build**
+- Repo initialized with my cookiecutter template (CI, linting, test structure, secrets pattern)
+- Core logic first, wrapped in pure functions—testable without APIs
+- Integration layer last, mocked in tests
+- Daily commits, even if trivial. Visibility builds trust.
+
+**Week 4: Handoff**
+- Run parallel for two weeks: automation produces output, human verifies in Google Sheets
+- Zero-difference days = go live
+- 30-minute recorded walkthrough for the operator
+- Runbook in their Notion/Confluence: credentials, failure modes, how to re-run, how to update selectors
+
+**Ongoing: Retainer rhythm**
+- Monthly 15-minute sync (async Loom video usually suffices)
+- Quarterly dependency updates and security scan
+- New edge cases scoped as micro-projects ($300–$800 each)
+
+## What I'd Do Differently
+
+I waited too long to standardize. The first five projects were bespoke. Client six got the cookiecutter template and I realized I'd saved ~40 hours of setup time. Build the template after project two, not project six.
+
+Also: I undercharged for discovery. That $500 should be $1,500.
