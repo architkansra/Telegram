@@ -1,33 +1,79 @@
 # Passive income systems
 
-# The Passive Income System That Actually Pays Me While I Sleep
+# The Passive Income System I Actually Run (And Its One Ugly Flaw)
 
-I make roughly $1,200 a month from a Notion template I built once. It is not magic, and it is not fully hands-off, but it is the closest thing to passive income I have found that does not require a massive audience or a warehouse. Here is the exact system, the numbers, and the part that still costs me time.
+I used to think "passive income" meant money arriving for nothing. It doesn't. It means I did the hard work once, wired the pieces together, and now a small machine keeps producing without me making a fresh decision each morning. This is the exact stack I run, the numbers behind it, and the one part I still hate.
 
-## What I Sell
+## What the system actually is
 
-I tracked freelance writing projects in Notion for years. The dashboard became complicated enough that other writers kept asking to copy it. So I cleaned it up, added a setup guide, and recorded a four-minute Loom walkthrough. That bundle is the product. It sells for $29.
+Mine is a three-layer machine: a small digital product, an automated email funnel, and a traffic source that does not require daily attention. No dropshipping, no crypto, no "membership community" that turns into a second job.
 
-The reason this works is narrow scope. One problem, one buyer, one deliverable. Broad templates like "Ultimate Life Planner" compete with hundreds of free options. A writer-specific project tracker does not.
+- **Product:** A focused guide with templates. Price: $29.
+- **Funnel:** A free lead magnet → 5-email sequence → product pitch → upsell.
+- **Traffic:** One evergreen SEO article plus one pinned resource page.
 
-## The Stack
+That's the whole thing. Three moving parts.
 
-**Product creation.** I built the template in Notion, then created a public template link. I exported the setup guide as a PDF and uploaded both to a Gumroad product page. Gumroad handles checkout, VAT, and instant delivery, so I never touch a payment.
+## The numbers (real, not aspirational)
 
-**Traffic.** Pinterest is the engine. I designed fifteen pins in Canva, each pointing to a simple landing page on my site with a buy button. I schedule pins through Tailwind so they drip out over time instead of dropping all at once. I also wrote one long-form article on my site that ranks for a specific search term and embeds the same buy button.
+- Lead magnet conversion on the landing page: ~18%
+- Email sequence open rate: ~42%
+- Product conversion from the sequence: ~3.1%
+- Monthly revenue from this single system: roughly $1,200–$1,900
+- Time spent maintaining it: about 3 hours per month (support emails + one content refresh)
 
-**Email follow-up.** Every buyer lands in a ConvertKit sequence. Three emails go out spaced across several days: a welcome with the Loom link, a tips email on common setup mistakes, and a soft pitch for an advanced version. That sequence alone lifts repeat purchases.
+The revenue swings because traffic swings. SEO is a slow river, not a faucet.
 
-**Affiliate layer.** I turned on Gumroad's affiliate program at a thirty percent commission and emailed a handful of niche bloggers who write about writing tools. Two of them now send steady traffic.
+## Step 1 — Pick a product people already pay for
 
-## The Numbers
+I did not invent anything. I took a workflow I already used in my own work — a client onboarding checklist and email templates — and packaged it. The test I use: "Would I have paid $29 for this two years ago?" If the answer is no, the idea is dead.
 
-Forty sales a month at $29 is $1,160 in gross revenue. Gumroad takes roughly ten percent in fees, leaving about $1,044. Affiliate-driven sales add another two or three purchases a month. Net lands near $1,200.
+Concrete rules I follow:
+- Solve one narrow problem, not a career.
+- Deliver a finished asset, not "ideas."
+- Price between $19 and $49. Above $49, conversion collapses for cold traffic.
 
-Upfront cost was low: Canva Pro at $13 a month, Tailwind at $20, Gumroad's free tier until volume justified the paid plan. The real cost was time. I spent about forty hours building, polishing, and launching.
+## Step 2 — Build the funnel with boring, reliable tools
 
-## The Honest Trade-Off
+I use tools that have been around long enough to have documentation and a support team:
 
-This is not passive in the way the word implies. Pinterest traffic decays. Pins that performed last month slow down, so I refresh creative every so often to keep the pipeline full. I also answer two or three support emails a week from buyers who get stuck during setup. That is the trade-off: I traded forty hours of creation for a system that now needs roughly three hours of upkeep each cycle to stay alive. If I stop touching it entirely, revenue tapers within a quarter.
+- **Gumroad** for checkout and delivery (5% + $0.50 per transaction).
+- **ConvertKit** for the email sequence and tagging.
+- **Zapier** to connect a form submission → tag → sequence start.
+- **Stripe** sits underneath Gumroad for payouts.
 
-The other
+The 5-email sequence, roughly:
+1. Deliver the lead magnet + one quick win.
+2. Tell the story of the problem (no pitch).
+3. Show the before/after with a concrete example.
+4. Introduce the product as the "done-for-you" version.
+5. A final email with a soft deadline and a FAQ.
+
+I wrote all five in one afternoon. They have not changed in over a year.
+
+## Step 3 — Drive traffic that compounds
+
+I do not run ads. I wrote one long, genuinely useful article targeting a specific search query, and I built a resource page that other small sites link to naturally. Two sources, both compounding slowly.
+
+The reason: paid traffic turns off the moment I stop paying. SEO and links keep paying rent.
+
+## Step 4 — Automate the boring parts
+
+- Gumroad auto-delivers the product and sends the receipt.
+- ConvertKit tags buyers so they leave the pitch sequence and enter a "customer" sequence.
+- Zapier handles edge cases (failed payments, duplicate signups).
+- A simple FAQ page cuts support emails by about 60%.
+
+## The honest limitation
+
+Here it is: **this is not passive at the start, and it is never fully passive.** I spent roughly six weeks building the product, writing the emails, and ranking the traffic page before a single dollar arrived. And even now, the system needs me for three things: answering the 2–4 support emails that slip past the FAQ, refreshing the traffic article when it slips in rankings, and updating the product when tools in it change.
+
+The other ugly truth: 80% of the revenue comes from 20% of the email list. If I stopped growing the list, the system would decay within a year. It is a leaky bucket with a slow refill.
+
+## If I were starting over
+
+I would not build the product first. I would write the traffic article first, put up a "coming soon" page with a waitlist, and only build the product once 200 people asked for it. That single change would have saved me four weeks of building something nobody wanted.
+
+## The takeaway
+
+A passive income system is just a funnel with the manual steps removed. It rewards patience more than hustle, and it punishes anyone who skips the boring infrastructure. Build the product, wire the email sequence, earn the traffic, and accept that "passive" is a direction, not a destination.
