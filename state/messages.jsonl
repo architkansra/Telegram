@@ -1,92 +1,3 @@
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T06:02:00Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-21T06:02:00Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T06:03:38Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-21T06:03:38Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 11/30, queue total 6, bank total 0", "ts": "2026-12-21T06:03:40Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-21T06:49:10Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-21T06:49:10Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T06:49:10Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T06:49:10Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-21T06:49:23Z"}
-{"type": "last_brain_guard", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-21T06:52:44Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T06:53:03Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T06:54:11Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-21T06:54:11Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T06:54:56Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-21T06:54:56Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T06:56:17Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-21T06:56:17Z"}
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "ollama local bhi fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-21T06:58:12Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-21T06:58:12Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T06:59:01Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-21T06:59:01Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T06:59:52Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-21T06:59:52Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 6/30, queue total 1, bank total 0", "ts": "2026-12-21T06:59:54Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-21T07:44:17Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-21T07:44:17Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T07:44:17Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T07:44:17Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-21T07:44:33Z"}
-{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-21T07:48:25Z"}
-{"type": "reserve_brain_used", "id": "pollinations", "work": "pollinations", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T07:48:35Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-21T07:48:35Z"}
-{"type": "reserve_brain_used", "id": "pollinations", "work": "pollinations", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T07:48:48Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-21T07:48:48Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T07:49:54Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-21T07:49:54Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T07:50:28Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-21T07:50:28Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T07:51:00Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-21T07:51:00Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T07:51:38Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-21T07:51:38Z"}
-{"type": "reserve_bank2_used", "id": "anyapi", "work": "anyapi", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2026-12-21T07:53:12Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-21T07:53:12Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T07:53:54Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-21T07:53:54Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T07:54:25Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-21T07:54:25Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 9/30, queue total 6, bank total 0", "ts": "2026-12-21T07:54:27Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-21T08:00:55Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-21T08:00:55Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T08:00:55Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T08:00:55Z"}
-{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-21T08:01:14Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T08:02:09Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-21T08:02:09Z"}
-{"type": "last_brain_guard", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-21T08:04:57Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T08:06:30Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-21T08:06:30Z"}
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "ollama local bhi fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-21T08:07:40Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-21T08:07:40Z"}
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "ollama local bhi fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-21T08:09:22Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-21T08:09:22Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T08:10:20Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-21T08:10:20Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T08:12:20Z"}
-{"type": "survival_bake_reject", "id": "devto", "work": "devto", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2026-12-21T08:12:20Z"}
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "ollama local bhi fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-21T08:14:27Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-21T08:14:27Z"}
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "ollama local bhi fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-21T08:15:54Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-21T08:15:54Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T08:17:37Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-21T08:17:37Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T08:18:53Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-21T08:18:53Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-21T08:18:56Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-21T08:19:00Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T08:20:01Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-21T08:20:01Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T08:21:14Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-21T08:21:14Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-21T08:21:16Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-21T08:40:16Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-21T08:40:16Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T08:40:16Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T08:40:16Z"}
-{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-21T08:42:03Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T08:42:41Z"}
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-21T08:42:41Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T08:45:34Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-21T08:45:34Z"}
@@ -398,3 +309,92 @@
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T23:37:35Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-21T23:37:35Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 7/30, queue total 1, bank total 0", "ts": "2026-12-21T23:37:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $20,767 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Eclipse — $20,150 bacha, 3.50/1k, instagram,tiktok", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $17,487 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $15,532 bacha, 1/1k, instagram,tiktok", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $11,898 bacha, 2.00/1k, instagram,tiktok", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $9,145 bacha, 2.25/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $8,597 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $8,280 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $7,441 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $7,380 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $7,084 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClipLaunch — $7,040 bacha, ⁦$1–$1.50⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $6,356 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "The Clip Ship — $5,694 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,260 bacha, 1.50/1k, tiktok", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $2,918 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Irubyanaclips — $1,915 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $1,844 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $1,500 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Global Southing Podcast — $1,091 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 22 naye, 18 bade-budget", "ts": "2026-12-21T23:37:46Z"}
+{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-21T23:38:55Z"}
+{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: redirected to /accounts/login/", "ts": "2026-12-21T23:38:58Z"}
+{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: redirected to /accounts/login/", "ts": "2026-12-21T23:39:02Z"}
+{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: redirected to /accounts/login/", "ts": "2026-12-21T23:39:11Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "17 sources, 44 naye videos ready, kind={'youtube': 19, 'kick': 5, 'manual': 12, 'twitch': 6, 'instagram': 3, 'tiktok': 15}, searches=1", "ts": "2026-12-21T23:39:12Z"}
+{"type": "clip_ready", "id": "clip_pipeline", "work": "clip_pipeline", "detail": "WE WON!🥹🏆🔥 #fyp #viral #lacy #core  ready (drafts/clips/reach/7720863158302166286.mp4)", "ts": "2026-12-21T23:39:22Z"}
+{"type": "clip_cycle", "id": "clip_pipeline", "work": "clip_pipeline", "detail": "1 clip bana, targets 44", "ts": "2026-12-21T23:39:23Z"}
+{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-21T23:39:35Z"}
+{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-21T23:39:36Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-21T23:39:38Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-21T23:39:38Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T23:39:38Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T23:39:38Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: China vows measures against US laws to restrict AI", "ts": "2026-12-21T23:39:40Z"}
+{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2026-12-21T23:39:40Z"}
+{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "qwen2.5:3b cached — offline tank ready", "ts": "2026-12-21T23:39:41Z"}
+{"type": "clip_team", "id": "council", "work": "council", "detail": "{'kilo': '**Assessment:** `yt-dlp` download failed for the Reach campaign video *“I Let AI Control My Stream For 24 Hours..”*. No new skills should be installed or executed without owner approval. All", "ts": "2026-12-21T23:39:54Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-21T23:39:55Z"}
+{"type": "clip_team", "id": "council", "work": "council", "detail": "{'kilo': \"**Clipping Team Council — Fallback Plan**\\n\\n**Obstacle:** `yt-dlp` download fail  \\n**Campaign:** Clipping Culture  \\n**Video:** *How To Actually Make Money with Whop Clipping - It's Simple", "ts": "2026-12-21T23:39:56Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-21T23:39:56Z"}
+{"type": "clip_team", "id": "council", "work": "council", "detail": "{'kilo': '**Clipping team council — safe fallback plan**\\n\\n**Obstacle:** `yt-dlp` download failed for *Start a $30k/month Clipping Agency on Whop (step-by-step)*.  \\n**Constraint:** Public/read-only ", "ts": "2026-12-21T23:39:56Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-21T23:39:56Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-21T23:39:57Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-21T23:39:57Z"}
+{"type": "clip_team", "id": "council", "work": "council", "detail": "{'kilo': '**Clipping Team Council — Safe Fallback Plan**\\n\\n**Obstacle:** `yt-dlp` download failed for *Opening Christmas Presents From My Viewers!*  \\n**Campaign:** Reach  \\n**Constraint:** Public re", "ts": "2026-12-21T23:40:05Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-21T23:40:05Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T23:40:19Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-21T23:40:19Z"}
+{"type": "last_brain_guard", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-21T23:42:29Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T23:42:49Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T23:43:29Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T23:44:32Z"}
+{"type": "last_brain_guard", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-21T23:45:54Z"}
+{"type": "post_gate_remake", "id": "telegram_channel_post", "work": "telegram_channel_post", "detail": "final gate reject: lack of specific, checkable detail in the trigger section; the text is too long and incomplete for a phone screen fixati - usi waqt remake", "ts": "2026-12-21T23:45:54Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T23:46:31Z"}
+{"type": "runs", "id": "tick budget se kata (420s): telegram_channel — agli cycle me wahi se continue", "work": "tick budget se kata (420s): telegram_channel — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-21T23:47:17Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T23:48:07Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-21T23:48:07Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T23:49:03Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T23:50:10Z"}
+{"type": "last_brain_guard", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-21T23:50:50Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T23:51:12Z"}
+{"type": "post_gate_remake", "id": "affiliate_deal_post", "work": "affiliate_deal_post", "detail": "final gate reject: {\"verdict\": \"reject\", \"issues\": [\"[1] This piece is likely an affiliate deal post, and it will argue the benefits of Goo - usi waqt remake", "ts": "2026-12-21T23:52:12Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T23:52:36Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T23:53:57Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-21T23:53:57Z"}
+{"type": "runs", "id": "tick budget se kata (420s): affiliate_deals — agli cycle me wahi se continue", "work": "tick budget se kata (420s): affiliate_deals — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-21T23:54:38Z"}
+{"type": "ready_queue_pop", "id": "telegraph", "work": "telegraph", "detail": "pre-gated content instant publish (zero brains wait): Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-21T23:54:38Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: China vows measures against US laws to restrict AI", "ts": "2026-12-21T23:54:38Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T23:55:25Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-21T23:55:25Z"}
+{"type": "last_brain_guard", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-21T23:56:08Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T23:57:00Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T23:58:24Z"}
+{"type": "post_gate_pass", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-21T23:59:39Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): China vows measures against US laws to restrict AI", "ts": "2026-12-21T23:59:39Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-22T00:00:18Z"}
+{"type": "bank_bake_reject", "id": "telegraph", "work": "telegraph", "detail": "evergreen draft gate pass nahi hua - freezer skip: Online earning basics", "ts": "2026-12-22T00:00:19Z"}
+{"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: Chinese Researcher Stirs Encryption Fears With Claim of AI Breakthrough - WSJ", "ts": "2026-12-22T00:00:19Z"}
+{"type": "message", "id": "261222-000021-8bab", "target": "6168543054", "title": "✅ Posted: Telegraph article: Chinese Researcher Stirs Encryption Fears With Claim of AI Breakthrough - WSJ", "ok": true, "detail": "", "ts": "2026-12-22T00:00:21Z"}
+{"type": "campaign_join", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "campaign topic: China vows measures against US laws to restrict AI", "ts": "2026-12-22T00:00:21Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-22T00:02:05Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-22T00:02:11Z"}
+{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-22T00:03:31Z"}
+{"type": "runs", "id": "tick budget se kata (420s): stars_paid_media — agli cycle me wahi se continue", "work": "tick budget se kata (420s): stars_paid_media — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-22T00:04:38Z"}
+{"type": "runs", "id": "cycle budget khatam (1500s) — 14 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 14 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-22T00:04:38Z"}

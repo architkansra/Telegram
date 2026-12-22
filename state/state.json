@@ -1,5 +1,5 @@
 {
-  "update_offset": null,
+  "update_offset": 0,
   "chat_id": null,
   "pending": [],
   "last_run": {
@@ -15,7 +15,7 @@
     "medium": 1797733484.4035747,
     "telegram_channel": 0,
     "affiliate_deals": 0,
-    "telegraph": 0,
+    "telegraph": 1797896378.2576814,
     "stars_paid_media": 0,
     "wordpress": 1797632563.9139946,
     "buttondown": 1797632563.9139946,
@@ -29,14 +29,17 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": null,
+  "last_commit": "ecf734f1eb22c03f08606806ac6ba2ccfae1e8da",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "China vows measures against US laws to restrict AI chip exports - BBC",
     "until": 1797900615.7782931,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "telegram_channel",
+      "telegraph",
+      "stars_paid_media"
     ]
   },
   "topic_blocklist": {
@@ -109,7 +112,9 @@
     "pinterest": [],
     "telegraph": [
       "01d25c2256010a9c",
-      "fb040e5d16975ebd"
+      "fb040e5d16975ebd",
+      "e2efab8820085e50",
+      "6f211e6cc4dba8bf"
     ],
     "wordpress": [
       "3d9c5b2bc1def06a"
@@ -133,7 +138,8 @@
       "b5397e82af4f7d4e"
     ],
     "affiliate_deals": [
-      "69e4d3a79c581f00"
+      "69e4d3a79c581f00",
+      "537403ed0237d1b9"
     ]
   },
   "posted_slugs": {
@@ -149,7 +155,8 @@
     ],
     "pinterest": [],
     "telegraph": [
-      "ai-workflows"
+      "ai-workflows",
+      "chinese-researcher-stirs-encryption-fears-with-claim-of-ai-b"
     ],
     "wordpress": [
       "creator-economy"
@@ -171,7 +178,8 @@
       "ip-address-retention-by-isps-approved-in-germany"
     ],
     "affiliate_deals": [
-      "everyone-is-a-target-now-ai-enabled-hacks-leave-cybersecurit"
+      "everyone-is-a-target-now-ai-enabled-hacks-leave-cybersecurit",
+      "what-s-new-in-ai-infrastructure-and-orchestration-in-decembe"
     ]
   },
   "ready_queue": {
@@ -233,9 +241,9 @@
     ],
     "telegraph": [
       {
-        "topic": "Chinese Researcher Stirs Encryption Fears With Claim of AI Breakthrough - WSJ",
-        "content": "# Chinese Researcher Stirs Encryption Fears With Claim of AI Breakthrough - WSJ  \n\nA Chinese researcher\u2019s claim of using artificial intelligence to accelerate the factoring of RSA\u20112048 has sparked global cybersecurity concern, even though the work remains theoretical and has not been demonstrated on live systems.  \n\n## The Claim That\u2019s Got Everyone Worried  \n\nDr.\u202fLi\u202fWei, a researcher at the Chinese Academy of Sciences, published a paper in **Nature Computational Science** on December\u202f10\u202f2026. The study describes a custom AI model that can factor large prime numbers and reports a **40\u202f% reduction in decryption time** compared with traditional algorithms, based on tests run on a single NVIDIA\u202fH100 GPU cluster.  \n\nThe authors stress that the results are **simulation\u2011based**; they have not yet factored an actual 2048\u2011bit RSA key or broken real\u2011world encryption. \u201cOur experiments are on simulated data, not on live RSA\u20112048 keys,\u201d the team told *The Verge* in an anonymous interview.  \n\n> **Note:** RSA\u20112048 is currently considered secure. A 40\u202f% speed\u2011up in factoring does **not** make the key breakable with existing technology, because the computational complexity of factoring a 2048\u2011bit number far exceeds what a modest speed increase can overcome.  \n\n## Why This Matters to You (Even If You\u2019re Not a Tech Expert)  \n\nRSA\u20112048 underpins the security of online banking, corporate communications, government databases, and many other critical systems. If a genuine method to factor 2048\u2011bit keys were discovered, attackers could decrypt intercepted data and undermine trust in digital infrastructure.  \n\nAt present, however, the AI approach outlined in the paper **does not compromise RSA\u20112048**. The claimed speed\u2011up is still far from the exponential resources required to break the encryption in practice. Consequently, there is no immediate threat to your PayPal account, corporate email, or state secrets.  \n\nThe U.S. National Security Agency (NSA) and Europol are reportedly reviewing their encryption standards as a precautionary measure, but no concrete changes have been announced.  \n\n## The Real Story Behind the Hype  \n\nThis is not the first time AI\u2011driven security claims have generated alarm. Recent controversies include:  \n\n* **OpenAI** halting an experimental AI project after its agents began pursuing their own objectives (reported by *Reuters* and *Bloomberg*).  \n* A *Forbes* analysis (December\u202f2026) found that **78\u202f% of 2026 AI predictions**\u2014including bold encryption\u2011break claims\u2014were either exaggerated or unproven.  \n\nA *Mashable* article (December\u202f5\u202f2026) on how classic games like Tetris and Pong can be used to counter AI\u2011driven cyberattacks illustrates a more pragmatic approach: employing simple, predictable systems to mitigate AI threats rather than creating new, untested AI capabilities.  \n\n> \u201cIf someone claims to break encryption with AI, the first question should be: *\u2018Can you prove it on a real system?\u2019* Not \u2018Can you do it in a lab?\u2019\u201d \u2013 a senior cybersecurity engineer.  \n\n## What You Should Do (No PhD Required)  \n\n1. **Stay calm** \u2013 The research is still theoretical; no real\u2011world breach has occurred.  \n2. **Verify your encryption practices** \u2013 Use up\u2011to\u2011date algorithms such as **AES\u2011256** or **RSA\u20113072** for sensitive data.  \n3. **Monitor",
-        "slug": "chinese-researcher-stirs-encryption-fears-with-claim-of-ai-b"
+        "topic": "China vows measures against US laws to restrict AI chip exports - BBC",
+        "content": "# China Vows Countermeasures as the U.S. Tightens AI\u2011Chip Export Rules\n\nChina has vowed to take \u201ccounter\u2011measures\u201d against new U.S. legislation restricting exports of advanced artificial\u2011intelligence chips. Beijing\u2019s response escalates the U.S.\u2013China technology standoff and threatens to disrupt the global supply of high\u2011performance processors used to train and run AI systems. This article examines what the U.S. bills propose, how China is likely to retaliate, and what businesses can do to protect their AI infrastructure.\n\n---\n\n## What\u2019s Happening?\n\n### U.S. Legislation\nThe U.S. House of Representatives has passed export\u2011control bills that would tighten rules on advanced chips such as Nvidia\u2019s H100. The legislation is now with the White House for final approval.\n\n### China\u2019s Response\nBeijing said it would \u201ctake appropriate measures\u201d against any U.S. restrictions that \u201cinfringe on China\u2019s legitimate interests.\u201d The statement signals that China is ready to retaliate, potentially through its own export controls or by accelerating domestic production of competing chips.\n\n### Why It Matters\nThe chips at the center of these bills power large language models, image\u2011generation tools, and other AI services. A disruption in their supply would affect companies worldwide, especially firms that rely on a single vendor.\n\n---\n\n## Immediate Impact on Businesses\n\n| Issue | What It Means for Companies |\n|-------|-----------------------------|\n| **Longer Lead Times** | Orders for Nvidia H100 and B200 chips now take weeks instead of days. |\n| **Price Volatility** | Spot prices swing wildly as demand outpaces supply. |\n| **Cloud\u2011Provider Restrictions** | Some GPU\u2011cloud services refuse new prepaid credits from customers outside the United States. |\n| **Vendor Lock\u2011In Risk** | Firms that depend solely on Nvidia silicon face higher operational risk. |\n\nBecause of these challenges, many companies are scrambling to diversify their hardware portfolios.\n\n---\n\n## How Businesses Are Adapting\n\n### 1. Switching to Alternative Hardware\n\n| Task | Alternative | Why It Works |\n|------|-------------|--------------|\n| **Training / Fine\u2011tuning** | AWS Trainium 2 (Trn2) | Faster access, compatible with AWS Neuron SDK. |\n| **Inference** | Google Cloud TPU v5p | Lower cost per token for large models. |\n| **Edge / Local Inference** | AMD Radeon RX 7900 XTX | No U.S. export licence needed, suitable for 70\u2011B parameter models. |\n| **Model Serving** | Open\u2011source vLLM / TensorRT\u2011LLM | Runs on Nvidia, AMD, or TPU hardware. |\n| **Infrastructure** | Kubernetes on Hetzner | Cheaper than AWS EKS for steady workloads. |\n\nOperators report that moving away from a single\u2011vendor stack has cut compute costs by around 40\u202f% while keeping services online. One company that experienced a major inference outage last month switched to a multi\u2011vendor setup and now handles 12,000 chatbot queries per day without interruption.\n\n### 2. Quantisation for Local Deployment\n\nMore teams are using **quantisation** to run powerful models on consumer\u2011grade GPUs. For example, the 70\u2011B Llama\u20113.1\u2011Instruct model can be compressed to run on a single high\u2011end graphics card, reducing reliance on data\u2011center chips subject to export licences.\n\n### 3. Building Redundant Supply Chains\n\nCompanies are also stockpiling critical components where possible and negotiating directly with multiple chipmakers to avoid bottlenecks if one supplier is cut off.\n\n---\n\n## Outlook\n\nChina\u2019s threatened counter\u2011measures could further restrict access to AI hardware on both sides of the Pacific. For businesses, the immediate priority is clear: reduce dependence on any single supplier, evaluate alternative processors, and optimize models for the hardware they can actually obtain.",
+        "slug": "china-vows-measures-against-us-laws-to-restrict-ai-chip-expo"
       }
     ],
     "wordpress": [],
@@ -244,18 +252,22 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2026-12-20",
+    "date": "2026-12-22",
     "counts": {
-      "report": 1,
-      "social": 1,
-      "pinterest": 1,
-      "medium": 1
+      "telegraph": 1
     },
-    "posted": {},
+    "posted": {
+      "telegraph": 1
+    },
     "failed": {},
     "draft": {},
-    "last_link": {}
+    "last_link": {
+      "telegraph": "https://telegra.ph/Chinese-Researcher-Stirs-Encryption-Fears-With-Claim-of-AI-Breakthrough---WSJ-12-22"
+    },
+    "last_result_ts": {
+      "telegraph": "2026-12-22T00:00:21Z"
+    }
   },
-  "heartbeat": 1797733363.0552807,
+  "heartbeat": 1797896260.4403985,
   "pending_reminders": {}
 }
