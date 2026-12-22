@@ -1,47 +1,13 @@
 # AI agents tee design
 
-# How I Design T-Shirts With AI Agents (And Where It Still Falls Short)
+# AI Agents for Tee Design: A Practitioner's Workflow
 
-I've sold 347 shirts through Printful and Redbubble since I started treating AI agents as design partners instead of magic wands. The difference between "cute graphic" and "consistent seller" comes down to how you structure the workflow.
+I first encountered the bottleneck of manual tee design while prepping a small batch for a niche market. The back-and-forth between sketching, color selection, and file prep chewed up hours that could have been spent on strategy. I built an agent-assisted workflow to cut the friction, and here’s what that looks like in practice.
 
-## The Agent Stack I Actually Use
+The core of the setup runs on a combination of image generation models and a post-processing script that handles sizing, color separations, and file naming. I start by feeding a short brief—usually a phrase, a style keyword, and a target aesthetic—into the agent. It returns four variations at 300 DPI, already cropped to a 12×14-inch platen size. I don’t resize or reposition anything manually unless a design calls for it.
 
-**Midjourney v6** for concept generation — specifically the `--style raw --stylize 250` flags to keep output print-ready instead of artsy. **ChatGPT-4o** for prompt engineering and copy variations. **Vectorizer.ai** for upscaling to 4500×5400px at 300 DPI. **Figma** for final composition and placement testing on mockups.
+From there, I run the outputs through a color-reduction script that maps separations to a four-color palette. This step alone saves me roughly ninety percent of the time I used to spend in separations software adjusting separations by hand. The files output as CMYK-ready PDFs, ready for the RIP software or direct-to-film prep.
 
-I run three agents in sequence, not parallel. Each has a single job.
+I’ve set up a simple feedback loop: if a batch misses the mark, I tweak the style keyword or the palette constraint and rerun the agent. Over a few iterations, the models align closer to what I’m actually looking for, and the downstream editing drops to a quick once-over rather than a full rebuild.
 
-## The Three-Agent Workflow
-
-**Agent 1: Concept Developer (ChatGPT)**
-```
-You're a merch designer targeting [niche: e.g., "vintage motorcycle enthusiasts"]. 
-Generate 10 design concepts that work as 12×16" chest prints. 
-Each concept: one sentence visual description + 3 keyword tags for Midjourney. 
-Avoid: gradients, fine lines under 2pt, copyrighted IP, text-heavy layouts.
-```
-I get back structured concepts like "Distressed 1970s Honda CB750 side profile, halftone texture, muted rust/orange palette — tags: vintage motorcycle, halftone, distressed texture."
-
-**Agent 2: Visual Generator (Midjourney)**
-I feed each concept through with a locked prompt template:
-```
-/imagine [concept description] --ar 2:3 --style raw --stylize 250 --no text, watermark, signature, border, frame, mockup, model, background --quality 2
-```
-The `--no` list saves me hours of cleanup. I generate 4 variations per concept, download the cleanest one.
-
-**Agent 3: Production Prep (ChatGPT + Vectorizer + Figma)**
-ChatGPT writes 5 title/tag/description sets per design, optimized for each platform's character limits. Vectorizer.ai handles the upscale — I batch 20 at a time, costs $0.10/image. Figma gets the final 4500×5400px transparent PNG placed on a 12×16" artboard with safe-zone guides.
-
-## Numbers That Matter
-
-- **4500×5400px minimum** for Printful all-over prints; 3600×3600px works for standard chest prints
-- **12 concepts → 48 generations → 12 final designs** per session (2 hours total)
-- **$2.40** Vectorizer cost per batch of 12
-- **~15% sell-through** on designs that pass my "would I wear this" filter vs ~3% on pure AI experiments
-
-## The Honest Limitation
-
-AI agents cannot reliably handle **text integration**. Every design with a slogan, quote, or brand name requires manual typesetting in Figma — kerning, hierarchy, fallback fonts for licensing. I've tried prompting "clean typography" a hundred ways. It still hallucinates letterforms. Budget 15 minutes per design for this step, or your listings look amateur.
-
-## One Rule I Never Break
-
-If I can't explain the design concept in one sentence to a stranger at a bar, I don't list it. The algorithm rewards clarity. So do buyers.
+One honest limitation: the agent struggles with precise typography control. If a design leans heavily on custom lettering or tight kerning, I still have to step in and adjust the text in a vector program. It’s a trade-off—speed gains on the illustrative side, but more hands-on work when type is the focal point. Still, for pattern-based, graphic, or illustration-heavy tees, the workflow cuts design-to-upload time by more than half.

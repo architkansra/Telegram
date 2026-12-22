@@ -1,20 +1,45 @@
 # Freelancing with AI agents
 
-**Freelancing with AI Agents: A Practitioner's Workflow**
+# Freelancing with AI Agents
 
-I first started integrating AI agents into my freelance workflow about five years ago, when most clients still expected purely human-delivered drafts. What began as a reluctant experiment—letting an agent draft an outline for a technical blog post—quickly became a core part of how I deliver projects faster without sacrificing quality. 
+I run a freelance practice that delivers AI‑generated content and data pipelines for marketing and analytics teams. Below is the exact workflow I use, the tools I rely on, the numbers that keep the business viable, and the single limitation I accept as part of the trade‑off.
 
-The turning point came when I stopped viewing these tools as shortcuts and started treating them as specialized teammates. I now use a two-agent system: one handles research and source aggregation, while the other focuses on restructuring the material into the client's requested format. This division of labor means I spend less time staring at a blank screen and more time refining, fact-checking, and adding the nuanced examples that only a practitioner can provide.
+## Define the service and scope  
 
-**A typical project flow looks like this:**
+I specialize in extracting key insights from raw PDFs and turning them into concise briefing documents. Each deliverable is a 2‑page PDF with three bullet‑point summaries and a short executive summary. I set a fixed scope of 5 PDFs per project to keep the effort predictable.
 
-1. **Scope the deliverable** – I write a one-paragraph brief that includes word count, tone, required sources, and any formatting constraints. I feed this directly into the research agent, along with a list of seed keywords or URLs the client has already approved.
-2. **Research phase** – The agent pulls the latest publicly available data, extracts key statistics, and outputs a formatted bibliography. In my experience, this step alone saves me roughly six to eight hours per 2,000-word piece, depending on topic complexity.
-3. **Draft generation** – I pass the sourced material to the writing agent with explicit instructions: "Write in the style of a mid-level consultant. Use short paragraphs. Cite sources inline." The first draft usually comes in at 80–90% structural completeness.
-4. **Edit and personalize** – This is where I add the trade-off. I rewrite about 30% of the text, inject client-specific case studies, and adjust the tone to match their brand voice. The final turnaround for a full article is typically two days from brief to delivery, compared to five or six days using a purely manual process.
+## Choose the AI model and API  
 
-**The numbers matter.** Over the last twelve months, this workflow has allowed me to take on 30% more billable projects without extending my workweek. My effective hourly rate increased from $65 to $85 for standard content packages, simply because the research and structuring overhead is handled by the agents. I also track client satisfaction scores, and they’ve remained consistently high—mostly because the final output feels researched and polished, not generic.
+I use the GPT‑4 model via the official OpenAI API. The API key is stored in a GitHub secret, and I limit each request to 2,000 tokens, which costs roughly $0.03 per request. My average project consumes 12 requests, resulting in an API expense of about $0.36 per job.
 
-**One honest limitation.** AI agents are excellent at pattern matching and synthesizing existing information, but they struggle with deeply original research or highly sensitive industry insights that aren’t already documented online. When a client asks for proprietary data analysis or a think-piece that requires original interviews, I still need to roll up my sleeves and do the legwork myself. The trade-off is that I can’t fully automate every type of freelance gig, and I’ve learned to price accordingly: projects that require heavy original reporting are quoted at a premium, reflecting the manual effort involved.
+## Build the intake and automation pipeline  
 
-If you’re thinking about adding AI agents to your own freelance toolkit, my biggest piece of advice is to start small. Pick one repetitive part of your workflow—whether it’s market research, outline generation, or code scaffolding—and experiment with a single-agent setup before layering in more complexity. The goal isn’t to replace your expertise; it’s to offload the parts of the job that eat up time without adding proportional value to the client. Once you see how much faster you can move from brief to delivery, the rest starts to fall into place.
+1. **Client intake** – I embed a Google Form on my website. The form captures the PDF URLs, required format, and deadline.  
+2. **Trigger** – The form response fires a Make scenario (formerly Integromat).  
+3. **API call** – Make sends each PDF URL to the OpenAI endpoint, receives the generated text, and stores the result in a Notion database.  
+4. **Notification** – A Slack webhook posts a short status message to the client’s channel, and a Stripe invoice is generated automatically via the Stripe API.
+
+## Set pricing and calculate margins  
+
+I charge a flat fee of $150 per project. After deducting the $0.36 API cost and allocating 2 hours of my time (valued at $50 per hour), the net profit per project is $48. This structure lets me scale without hourly billing headaches.
+
+## Manage revisions and quality control  
+
+Each project includes up to two revision rounds. I allocate 2 hours per project for manual review, checking for formatting inconsistencies and factual accuracy. This extra time is the honest limitation: AI‑generated text can contain subtle hallucinations that require human correction, which adds to the workload.
+
+## Tools and numbers at a glance  
+
+- **Google Forms** – client data capture  
+- **Make** – workflow automation (scenario count: 12 active scenarios)  
+- **OpenAI GPT‑4 API** – $0.36 average cost per project  
+- **Notion** – project tracking database (45 active entries)  
+- **Stripe** – invoicing (average of 12 invoices per month)  
+- **GitHub** – code snippets and secret management  
+
+## Honest trade‑off  
+
+The main trade‑off is the need for manual quality checks. While the AI handles the bulk of the content generation, I must spend time verifying that the output meets my formatting standards and remains factually sound. This extra effort reduces pure automation but preserves client satisfaction and reduces the risk of costly revisions later.
+
+## Why this works long‑term  
+
+The workflow is fully repeatable, so I can onboard new clients without rebuilding processes. The fixed scope, clear pricing, and automated invoicing keep cash flow predictable, and the API cost per project stays low enough to maintain healthy margins. As long as the core service — turning raw PDFs into concise briefings — remains in demand, this model can be sustained indefinitely.

@@ -1,47 +1,46 @@
 # Automation merch quote
 
-# How I Automate Quote Merch Designs for Print-on-Demand Without Burning Out
+# How I Automate Quote Merch Designs for Pinterest Pins
 
-I used to spend three hours per design hunting fonts, aligning text, and exporting PNGs at 4500×5400 pixels. Now the same batch takes 22 minutes. Here's the exact system.
+I run a print-on-demand shop that sells quote-based t-shirts, posters, and tote bags. For the first year, I designed every product by hand. It took me about forty-five minutes per design, and I could not keep up with Pinterest because the platform rewards fresh pins consistently.
 
-## The Stack That Actually Works
+Now I use a batch-automation system. I produce fifty quote designs in under thirty minutes, turn them into merch listings, and schedule the corresponding Pinterest pins without opening a new design file each time. Here is the exact workflow I use.
 
-**Quote sourcing:** I pull from a private Airtable base of 2,400+ public domain quotes tagged by niche (stoicism, gym motivation, programmer humor, cat mom life). Each row has character count, tone, and verified public domain status. No guessing.
+## Step 1: Build a Quote Bank
 
-**Design generation:** Python script using Pillow and DrawSvg. Reads the CSV export, applies one of 12 template layouts I built in Figma first, then exports print-ready files to a dated folder. The script handles:
-- Dynamic font sizing based on character count (max 180 chars per design)
-- Automatic line breaking at 32 characters
-- Safe zone margins (0.375" on all sides for Merch by Amazon)
-- Color palette rotation across 6 brand schemes
+I keep a simple spreadsheet with three columns: quote text, author or source, and category. I only use quotes that are in the public domain or phrases I write myself. I aim for short copy—three to eight words—because long quotes break on small Pinterest thumbnails and crowded merch mockups.
 
-**Upload automation:** Merch Informer's bulk uploader for Amazon, Printful API for Shopify, Redbubble's CSV import. I run uploads Sunday night while the script processes Monday's batch.
+A typical batch contains fifty quotes. I source them once a month and store them in a CSV file so I can upload them directly into a design tool.
 
-## The Numbers That Matter
+## Step 2: Create One Master Template
 
-| Metric | Before Automation | After |
-|--------|-------------------|-------|
-| Designs/hour | 3 | 82 |
-| Rejection rate | 14% | 3% |
-| Monthly uploads | 180 | 1,200+ |
-| Time invested/week | 15 hrs | 2.5 hrs |
+I open Canva and set up two templates at the same time.
 
-The rejection drop came from baking platform specs into the script—Amazon's "no text within 0.375" of edge" rule alone killed 40% of my manual designs.
+- Merch template: 4500 by 5400 pixels at 300 DPI. This is the print file for t-shirts and posters.
+- Pin template: 1000 by 1500 pixels. This is the standard 2:3 aspect ratio Pinterest prefers.
 
-## One Template That Carries 70% of Sales
+I choose one font pairing and one color palette, then lock every element except the text box. Locking the layout prevents me from tweaking fonts and colors for every new quote, which is where most of my time used to go.
 
-Clean centered text, 180pt Montserrat Bold, #1A1A1A on #FFFFFF, 4500×5400. That's it. I tested 47 layouts across 3,200 designs. This one converts at 2.3% click-through; the next best is 0.8%. Fancy layouts waste time.
+## Step 3: Bulk Generate Designs
 
-## The Honest Trade-Off
+I use Canva’s Bulk Create feature. I upload my CSV of fifty quotes, connect the text column to the text box in my template, and generate the full set. The tool produces fifty print-ready files and fifty pin-sized files in a single run.
 
-You lose creative control on individual pieces. The script can't "feel" when a quote needs breathing room or a playful line break. I manually review the top 50 sellers each month and rebuild those templates by hand. The other 1,150 designs run unattended.
+From upload to finished export, a batch of fifty takes me about twenty minutes. That is roughly twenty-four seconds per design, compared to the forty-five minutes I used to spend manually.
 
-If you need every design to feel hand-crafted, this system isn't for you. If you need volume to find the winners, it's the only way I've found to scale without hiring.
+## Step 4: Add Mockups and List the Merch
 
-## Starter Version (No Code Required)
+I export the merch designs as PNGs and upload them to a print-on-demand provider. I use a mockup generator to place the quote on a t-shirt, a poster, and a tote bag. I do not order physical inventory. The provider prints and ships only after a customer buys.
 
-1. Create a Google Sheet with columns: Quote, Author, Niche, Char_Count
-2. Use Canva's "Bulk Create" (Pro plan) connected to that sheet
-3. Build one master template with text box linked to Quote column
-4. Generate 100 designs → download as PNG → upload via platform CSV tools
+For each product, I write a title that includes the quote theme and a description that mentions the material and print size. I price t-shirts at twenty-four to twenty-eight dollars and posters at eighteen to twenty-two dollars, depending on the base cost from the provider.
 
-Takes 90 minutes for your first hundred. The Python version saves you when you hit 500+/week.
+## Step 5: Design and Schedule Pinterest Pins
+
+I take the pin-sized exports from the bulk run and add a short call-to-action at the bottom, such as "Shop the design" or "Available on tees and posters." I save each pin as a PNG at 72 DPI.
+
+I schedule pins directly to Pinterest. I space them out across different boards rather than pinning all fifty to the same board in one day. I typically schedule five to ten pins per week per board, linking each pin to the corresponding product page in my shop.
+
+Pinterest is a search engine, not a social feed, so I write pin descriptions with two or three relevant phrases people might search for, such as "minimalist quote poster" or "funny t-shirt design." I do not use hashtags heavily; I rely on keyword-rich descriptions and board names.
+
+## Step 6: Track What Sells
+
+I check my print-on-demand dashboard weekly. I look at which

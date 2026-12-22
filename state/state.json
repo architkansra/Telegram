@@ -32,11 +32,11 @@
   "last_commit": "668443c5fd51cfd575a9d5b1ba79442d5d5cce0b",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Anthropic updates Claude \u2018constitution\u2019 to curb AI misuse - Al Jazeera",
+    "topic": "US Congress passes AI chip export restrictions in wake of Nvidia scandal - BBC",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "telegraph",
     "used_by": [
-      "devto"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -55,13 +55,15 @@
     "read-the-existential-pleas-ai-agents-are-making-to-philosoph": 1797905646.5050306,
     "opus-5-6-can-t-write-a-tokenizer": 1797906034.285341,
     "hdfc-bank-q3-financial-results": 1797906661.1120763,
-    "anthropic-updates-claude-constitution-to-curb-ai-misuse-al-j": 1797928655.0291452
+    "anthropic-updates-claude-constitution-to-curb-ai-misuse-al-j": 1797928655.0291452,
+    "investigate-ai-threats-with-falcon-guardian-and-crowdstrike-": 1797933235.0678532,
+    "us-congress-passes-ai-chip-export-restrictions-in-wake-of-nv": 1797934381.4521475
   },
   "warmup": {
-    "last_run": "2026-12-22 08:44",
-    "spent": 5,
-    "queue_posts": 11,
-    "bank_posts": 1
+    "last_run": "2026-12-22 10:13",
+    "spent": 14,
+    "queue_posts": 14,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
