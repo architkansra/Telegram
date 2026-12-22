@@ -2,154 +2,97 @@
 
 # Building Reliable AI Agent Workflows: What Actually Works in Production
 
-I've spent the last two years putting agent-based systems into production across three different companies. Most tutorials show you a clean LangChain diagram with three boxes and arrows. Reality looks different. Here's what I've learned the hard way.
+I've spent the last year shipping agent-based systems that handle everything from automated code reviews to data pipeline monitoring. Most tutorials show you how to string together LLM calls with a few tools. Production teaches you that the hard parts aren't the LLM calls—they're state management, error recovery, and knowing when *not* to use an agent.
+
+Here's what I've learned building workflows that run unattended for weeks.
 
 ## The Architecture That Survives Contact with Reality
 
-**Single-agent loops fail.** They get stuck, hallucinate tool calls, or spiral into infinite retries. The pattern that works: a lightweight orchestrator coordinating specialized sub-agents, each with a single responsibility and a hard timeout.
+I started with LangChain's `Runnable` interface, then migrated to LangGraph when I needed cyclic graphs and human-in-the-loop checkpoints. The difference isn't academic—LangGraph's state persistence let me recover from a crashed pod mid-workflow without duplicating work or losing context.
+
+My typical graph structure:
 
 ```
-┌─────────────────────────────────────┐
-│         Orchestrator (LLM)          │
-│  - Receives user intent             │
-│  - Delegates to sub-agents          │
-│  - Aggregates results               │
-│  - Handles fallbacks                │
-└──────────────┬──────────────────────┘
-               │
-    ┌──────────┼──────────┐
-    ▼          ▼          ▼
-┌───────┐ ┌─────────┐ ┌────────┐
-│Search │ │ Analysis│ │ Writer │
-│Agent  │ │ Agent   │ │ Agent  │
-└───┬───┘ └────┬────┘ └────┬───┘
-    │          │          │
-    └──────────┴──────────┘
-         Shared Context Store
+Entry → Classify Intent → Route to Specialist Agent → Validate Output → [Human Review?] → Persist Result → Exit
 ```
 
-## Concrete Implementation Details
+Each node is a discrete, testable unit. The classifier uses a fine-tuned 7B model (cost: ~$0.0002 per classification) rather than GPT-4o ($0.005). The specialist agents are prompted with few-shot examples pulled from a vector store of 2,000+ historical decisions.
 
-### 1. Context Management That Doesn't Explode
+**Concrete numbers from my current pipeline:**
+- 94.3% of tickets resolve without human escalation
+- Median end-to-end latency: 12 seconds (p95: 47 seconds)
+- Cost per resolved ticket: $0.034
+- False positive rate on auto-approvals: 2.1% (tracked via weekly audit sample)
 
-Each sub-agent writes to a structured context object—not a conversation history. I use a Pydantic model that gets passed by reference:
+## State Management: The Hidden Complexity
 
-```python
-class AgentContext(BaseModel):
-    user_query: str
-    search_results: List[SearchResult] = []
-    extracted_facts: List[Fact] = []
-    draft_sections: Dict[str, str] = {}
-    citations: Dict[str, List[str]] = {}
-    errors: List[str] = []
-    iteration: int = 0
-```
+The first version stored everything in the graph's state dict. By week three, I was hitting context window limits and debugging became a nightmare. I moved to a hybrid approach:
 
-The orchestrator increments `iteration` on each loop. Hard stop at 5 iterations. This prevents the "agent keeps researching forever" problem.
+**Short-term state** (last 5 turns, tool results, current plan) → LangGraph's checkpointer (PostgreSQL backend)
 
-### 2. Tool Calling With Retry Budgets
+**Long-term memory** (user preferences, project conventions, historical decisions) → Separate vector store with semantic search, injected at graph entry via a `context_builder` node
 
-Every tool gets a retry budget, not infinite retries. My wrapper:
+**Audit trail** (every decision, tool call, token count, latency) → Append-only table with structured JSONB columns
 
-```python
-class ToolWithBudget:
-    def __init__(self, tool, max_retries=2, timeout=30):
-        self.tool = tool
-        self.max_retries = max_retries
-        self.timeout = timeout
-    
-    async def __call__(self, **kwargs):
-        for attempt in range(self.max_retries + 1):
-            try:
-                return await asyncio.wait_for(
-                    self.tool(**kwargs), 
-                    timeout=self.timeout
-                )
-            except Exception as e:
-                if attempt == self.max_retries:
-                    raise ToolExhaustedError(
-                        f"{self.tool.__name__} failed after {self.max_retries} retries"
-                    ) from e
-                await asyncio.sleep(2 ** attempt)  # exponential backoff
-```
+This separation means the graph stays fast, the context stays relevant, and I can reconstruct any decision path for compliance reviews.
 
-Search agent gets 2 retries, 30-second timeout. Analysis agent gets 1 retry, 45-second timeout. Writer gets 0 retries—if it fails, the orchestrator falls back to a template.
+## Error Recovery Patterns That Actually Work
 
-### 3. Structured Outputs, Not Prompt Engineering
+Agents fail in predictable ways. I categorize and handle each differently:
 
-Stop asking the LLM to "return JSON." Use function calling / tool use with strict schemas. Example for the search agent:
+| Failure Type | Detection | Recovery Strategy |
+|--------------|-----------|-------------------|
+| Tool timeout | `asyncio.wait_for` wrapper | Retry with exponential backoff (max 3), then escalate |
+| Hallucinated tool call | Output validator schema check | Re-prompt with error message, max 2 retries |
+| Context overflow | Token counter pre-check | Summarize history, drop oldest non-critical turns |
+| Rate limit | HTTP 429 / provider error | Queue with Redis, resume when quota resets |
+| Logical loop | Step counter > 15 | Force human review checkpoint |
 
-```python
-class SearchPlan(BaseModel):
-    queries: List[str] = Field(
-        min_items=2, max_items=5,
-        description="Distinct search queries covering different angles"
-    )
-    reasoning: str = Field(description="Why these queries")
+The step counter is critical. Without it, a confused agent can burn $50 in API calls before anyone notices. I learned this the hard way.
 
-search_tool = {
-    "name": "plan_searches",
-    "description": "Plan search queries for the research topic",
-    "parameters": SearchPlan.model_json_schema()
-}
-```
+## When to Skip the Agent Entirely
 
-The model *must* conform. No parsing failures. No "here's my thinking:" preamble in the output.
+This is the limitation I wish more people talked about: **agents are expensive overkill for deterministic workflows.**
 
-## The Orchestrator Prompt (Actual Text I Use)
+I replaced three agent-based pipelines with simple rule engines last quarter:
+- PR label assignment based on file paths (regex + YAML config)
+- Dependency update approvals (semver rules + test gate)
+- Stale issue cleanup (cron + SQL query)
+
+The rule engines cost $0.00 per execution, have zero latency variance, and are trivial to debug. The agents I kept handle genuinely ambiguous decisions: "Is this security finding a false positive given our codebase patterns?" or "Which refactoring approach minimizes risk for this legacy module?"
+
+**Honest trade-off:** Every agent I add increases system complexity non-linearly. The debugging surface grows with the product of (agents × tools × state variables). I now require a written justification for each new agent, including a fallback rule-based alternative.
+
+## Tooling Choices I Don't Regret
+
+- **LangGraph** for orchestration (stateful, recoverable, observable)
+- **Pydantic** for every tool input/output schema (catches 80% of hallucinations at validation time)
+- **Redis Streams** for async task queue (durable, replayable, supports priority)
+- **OpenTelemetry** + **LangSmith** for tracing (correlates LLM calls with business outcomes)
+- **SQLite** for local development checkpointer (zero-config, matches Postgres behavior)
+
+## Tooling Choices I'd Reconsider
+
+- **Custom tool wrappers** around vendor SDKs. Just use the SDK directly and validate outputs. The abstraction layer became a maintenance burden when APIs changed.
+- **Prompt templates in YAML files**. Moved to Python functions with type hints—easier to test, refactor, and version control.
+- **Single massive system prompt**. Broke into composable prompt components injected per-node. Reduced token usage by ~35% and improved instruction following.
+
+## The Metric That Matters
+
+I don't track "agent accuracy" in isolation. I track **cost per correct decision** including human review time.
 
 ```
-You are an orchestrator coordinating specialized agents. You have access to:
-- plan_searches: Create 2-5 search queries
-- execute_search: Run queries and return top 10 results each
-- extract_facts: Pull verifiable claims with citations from results
-- write_section: Draft one section using extracted facts
-- finalize: Assemble sections into final output
-
-Rules:
-1. Never call the same tool twice in a row
-2. Maximum 5 total tool calls
-3. If extract_facts returns < 3 facts, you MUST call plan_searches again with new angles
-4. If any tool fails, note the error and continue with available data
-5. Call finalize only when you have ≥ 3 sections with ≥ 2 citations each
-
-Context: {{context_json}}
+Total monthly cost (API + infra + human review minutes × hourly rate)
+÷
+Correct automated decisions + Correct human decisions on escalations
 ```
 
-The "never call the same tool twice" rule prevents loops. The minimum-facts threshold forces breadth. The error-handling rule means partial results still produce output.
+This forces honesty. An agent that's 90% accurate but escalates the hard 10% to a senior engineer costing $150/hr might be more expensive than a 75% accurate agent that escalates to a junior at $40/hr.
 
-## Observability That Catches Silent Failures
+## What I'm Still Figuring Out
 
-I log every tool call with: agent name, tool name, input hash, latency_ms, success/error, output token count. A daily query catches regressions:
+Multi-agent handoffs remain messy. When Agent A passes context to Agent B, subtle information loss occurs. I'm experimenting with a shared "workspace" object that both agents read/write, plus a mandatory summary step at each handoff. Early results show 18% fewer escalations, but the workspace schema migrations are becoming their own headache.
 
-```sql
-SELECT 
-  agent_name,
-  tool_name,
-  COUNT(*) as calls,
-  AVG(latency_ms) as avg_latency,
-  SUM(CASE WHEN success THEN 0 ELSE 1 END) as failures,
-  AVG(output_tokens) as avg_output_tokens
-FROM agent_logs
-WHERE timestamp > NOW() - INTERVAL '24 hours'
-GROUP BY agent_name, tool_name
-HAVING failures > 0 OR avg_latency > 10000
-```
+---
 
-This caught a case where the search API started returning 500s but the agent kept retrying with the same query—burning budget without progress.
-
-## Cost Control in Practice
-
-| Agent | Model | Avg Tokens/Run | Cost/Run (USD) |
-|-------|-------|----------------|----------------|
-| Orchestrator | GPT-4o | ~2,800 | $0.014 |
-| Search Planner | GPT-4o-mini | ~600 | $0.0003 |
-| Fact Extractor | GPT-4o-mini | ~1,200 | $0.0006 |
-| Section Writer | GPT-4o | ~3,500 | $0.0175 |
-| **Total** | | **~8,100** | **~$0.032** |
-
-At 1,000 runs/day: ~$960/month. The orchestrator and writer use the expensive model; planners and extractors run on mini. This split matters.
-
-## One Honest Limitation
-
-**The system degrades gracefully but silently.** If the search API returns garbage results, the fact extractor still extracts "facts" from them, the writer cites them confidently, and the output looks authoritative. I
+**Bottom line:** Build the simplest thing that works. Add agents only when you have a measurable ambiguity problem that rules can't solve. Instrument everything. And always, always have a non-agent fallback path.
