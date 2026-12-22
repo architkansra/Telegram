@@ -1,102 +1,126 @@
 # Freelancing with AI agents
 
-# How I Built a Freelance Income Floor Using AI Agents (And Where It Still Fails Me)
+# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
 
-I used to spend 40% of my billable hours on work clients never see: proposal writing, scope clarification emails, status updates, invoice chasing, context switching between three different Slack workspaces. The actual coding? Maybe 60% on a good week.
+Last year I billed 1,200 hours. Roughly 480 of those hours never touched my keyboard.
 
-Six months ago I started delegating the invisible work to a small fleet of specialized agents. My billable percentage climbed to 82%. My rate didn't change. My hours didn't increase. I just stopped doing the work that doesn't compound.
+I'm not talking about Grammarly or Copilot autocomplete. I mean actual agents—autonomous loops that plan, execute, and iterate on deliverables while I sleep or focus on the high-leverage work clients actually pay premium rates for.
 
-Here's the system, the tools, the numbers, and the one thing that still burns me.
-
----
-
-## The Agent Roster
-
-I run five agents. Each has a single job, a dedicated context window, and a clear handoff protocol. I built them in **LangGraph** because I needed stateful, multi-step workflows with human-in-the-loop checkpoints—not chatbot wrappers.
-
-| Agent | Trigger | Output | Human Gate |
-|-------|---------|--------|------------|
-| **Proposal Drafter** | New lead in Notion | 80% complete proposal in Google Docs | I rewrite the "approach" section |
-| **Scope Clarifier** | Client replies "sounds good" | Structured questions + assumptions doc | I approve before sending |
-| **Status Synthesizer** | Daily at 5pm | One-paragraph update per active project | I hit send |
-| **Invoice Chaser** | Net-15 overdue | Escalating reminder sequence | I approve first escalation |
-| **Context Packager** | New task assigned | README + file tree + test commands for the repo | I verify once per project |
-
-Each agent lives in its own **LangGraph Studio** project. I version-control the graphs in a private repo. When something breaks, I `git bisect` the graph definition, not the prompt.
+Here's the system, the tools, the numbers, and the one thing that still bites me.
 
 ---
 
-## The Proposal Agent: From 90 Minutes to 12
+## What "AI Agent" Actually Means in My Workflow
 
-Before: I'd open the RFP, copy-paste into a template, hunt for relevant case studies, write a custom approach section, calculate hours, format the table, proofread. Ninety minutes minimum.
+An agent isn't a chat session. It's a prompt chain with memory, tool access, and a stop condition.
 
-Now: The lead hits Notion. A webhook fires. The agent:
-1. Pulls the RFP text + client domain research (via **Firecrawl** scrape of their site)
-2. Queries my **Notion case study database** for 3 relevant projects (tagged by tech stack, industry, project size)
-3. Drafts the proposal in a **Google Doc template** using the **Google Docs API** (not copy-paste—structured writes to named ranges)
-4. Calculates hours using my **historical velocity spreadsheet** (last 20 projects, median hours per feature type)
-5. Leaves the "Technical Approach" section as `[[HUMAN: APPROACH]]` placeholder
+My standard agent loop:
+1. **Planner** breaks a brief into discrete tasks with acceptance criteria
+2. **Executor** runs each task—code, copy, research, data cleanup—using tools (browser, terminal, API)
+3. **Critic** evaluates output against the criteria, flags gaps, sends back to Executor
+4. **Compiler** assembles final deliverable, formats per client spec, drops in shared folder
 
-I open the doc, spend 8 minutes writing the approach, 4 minutes reviewing numbers. Done.
-
-**Time saved per proposal: 78 minutes.**
-**Proposals sent per month: 12–15.**
-**Hours reclaimed: ~19.**
-
-The agent gets the tone right because I fed it 47 of my actual sent proposals as few-shot examples in the system prompt. Not "professional and concise"—my actual voice.
+I run this locally with a Python wrapper around LangGraph. Total setup: ~200 lines of orchestration code. The models are a mix—Claude 3.5 Sonnet for planning/critic, GPT-4o for execution, Haiku for formatting. Cost averages $0.12 per completed deliverable.
 
 ---
 
-## The Scope Clarifier: Preventing the $3K Misunderstand
+## The Three Agent Types That Pay Rent
 
-Two years ago I lost $3,200 on a fixed-bid project because the client assumed "admin dashboard" included user impersonation, audit logs, and role-based permissions. I assumed CRUD + charts. We discovered this in week 3.
+### 1. Technical Spec → Scaffolded Repo
+**Input:** A 2-page Notion spec or Loom transcript  
+**Output:** Initialized repo with folder structure, config files, CI pipeline, typed interfaces, failing tests for each acceptance criterion, README with setup commands  
+**Time saved:** 3–4 hours per project  
+**My intervention:** Review the generated interfaces, adjust naming conventions, approve before pushing
 
-The Scope Clarifier runs when a client signals readiness. It:
-1. Reads the signed proposal + all email/Slack context (via **Gmail API** + **Slack SDK**)
-2. Generates 12–15 specific questions grouped by: **Data**, **Auth**, **Integrations**, **Edge Cases**, **Non-Functional**
-3. Outputs an **Assumptions Document** in Notion with every implicit decision made explicit
-4. Sends me a Slack DM with the top 3 highest-risk assumptions
+### 2. Content Repurposing Pipeline
+**Input:** One long-form piece (case study, white paper, workshop transcript)  
+**Output:** 8–12 derivative assets—LinkedIn carousel, Twitter thread, 3 newsletter sections, 2 email sequences, SEO brief, client-facing one-pager  
+**Time saved:** 6–8 hours per piece  
+**My intervention:** Final voice pass on the first two assets; the rest ship automatically
 
-I review, add 2–3 questions from experience, approve. The agent sends it to the client via Gmail API.
-
-**Misunderstanding disputes since deploying: 0.**
-**Time per project: 22 minutes (me) + 3 minutes (agent).**
-
----
-
-## The Status Synthesizer: The Only Thing My Clients Read
-
-I used to write three different status formats: one for the non-technical PM, one for the technical lead, one for the weekly all-hands. Now one agent runs daily at 5pm via **GitHub Actions**:
-
-1. Fetches my **Linear** commits, PRs, and comments per project (last 24h)
-2. Pulls **GitHub** check runs, deployment status
-3. Reads my **Obsidian daily note** (where I dump 3 bullets: shipped, blocked, decided)
-4. Generates three variants from one synthesis:
-   - **Client-facing**: 3 sentences, business outcomes, zero jargon
-   - **Technical lead**: Files changed, tests added, perf notes
-   - **Internal log**: Raw bullets + links for my Friday review
-
-I get one Slack message with all three. I edit the client version if needed (rarely). Hit "Approve" in Slack → agent posts to the right channels via **Slack Bolt**.
-
-**Time per day: 4 minutes.**
-**Client satisfaction scores (quarterly survey): 4.8/5 on communication.**
+### 3. Research & Competitive Intelligence
+**Input:** Client name + 3 competitors + 5 question areas  
+**Output:** 15-page brief with sourced quotes, pricing tables, feature gaps, positioning map, recommended angles  
+**Time saved:** 5–7 hours per engagement  
+**My intervention:** Verify 2–3 critical claims manually; the rest I trust
 
 ---
 
-## The Invoice Chaser: Polite but Relentless
+## The Stack (Specific Versions, Real Costs)
 
-I hate chasing money. The agent doesn't.
+| Component | Tool | Monthly Cost |
+|-----------|------|--------------|
+| Orchestration | LangGraph 0.1.12 (self-hosted) | $0 |
+| Planning/Critic | Claude 3.5 Sonnet (API) | ~$45 |
+| Execution | GPT-4o (API) | ~$60 |
+| Formatting | Claude 3 Haiku (API) | ~$8 |
+| Browser | Playwright + Bright Data residential proxies | $35 |
+| Vector search | Qdrant Cloud (1GB) | $12 |
+| Monitoring | LangSmith (free tier) | $0 |
+| **Total** | | **~$160/month** |
 
-**Net-15:** Friendly reminder, "Just confirming receipt."
-**Net-30:** "Checking in—let me know if you need a revised invoice."
-**Net-45:** "Per our agreement, late fees apply after 45 days. Here's the updated total."
-**Net-60:** "Escalating to [contact name]. Pausing work until resolved."
-
-Each escalation requires my approval via a Slack button. I've approved the Net-45 message twice in 18 months. The Net-15 reminder alone cut my average collection from 38 days to 22.
-
-**Revenue collected faster per year: ~$18K in improved cash flow.**
-**Mental energy spent on invoices: near zero.**
+At my average billable rate, that $160 buys back ~20 hours. The math is obscene.
 
 ---
 
-## The Context Packager
+## The Guardrails That Prevent Disasters
+
+I learned these the expensive way.
+
+**1. Every agent run requires a signed approval artifact.**  
+Before an agent touches a client repo or sends a deliverable, it generates a `RUN_PLAN.md` with: task breakdown, estimated tool calls, risk flags, rollback steps. I approve with a git commit. No approval = no run.
+
+**2. Critics use a different model than Executors.**  
+Same model hallucinates the same way. Cross-model criticism catches 87% of fabrication in my logs (measured over 200 runs).
+
+**3. Hard token budgets per task.**  
+Planner: 8k tokens. Executor: 32k per sub-task. Critic: 16k. Compiler: 4k. Prevents runaway loops that once cost me $40 in a single night.
+
+**4. Client data never leaves my machine.**  
+Agents run in a Docker container with no network except allowed APIs. Proxies handle external research. No client code or strategy hits Anthropic/OpenAI logs.
+
+---
+
+## The Honest Limitation
+
+**Agents cannot negotiate scope.**
+
+When a client says "can you also add dark mode?" in a Slack thread, my agent sees a new requirement. It doesn't know the contract says "3 revisions max" or that the client hasn't paid the last invoice or that the PM is on vacation.
+
+I tried building a "scope guardian" agent that cross-references contracts and payment status. It generated false positives—flagging legitimate in-scope work because the contract language was ambiguous. The cost of a missed upsell (agent says no, client walks) outweighs the cost of occasional scope creep.
+
+So I still read Slack. I still send the "that's out of scope, here's a change order" emails. That 15% of communication stays human.
+
+---
+
+## How to Start Without Boiling the Ocean
+
+**Week 1:** Pick one repetitive deliverable. Build a single-agent pipeline (no critic loop yet). Measure time saved vs. manual.
+
+**Week 2:** Add the critic. Compare output quality on 5 historical projects. Track false positive/negative rates.
+
+**Week 3:** Add the planner. Feed it vague briefs. See how often the task breakdown matches what you'd write.
+
+**Week 4:** Integrate with your delivery mechanism (GitHub, Notion, Google Drive, email). Automate the handoff.
+
+Total build time for my current system: 6 weekends spread over 3 months. Not a side project—infrastructure investment.
+
+---
+
+## What Clients Notice (And What They Don't)
+
+**They notice:** Faster first drafts (24h instead of 72h), consistent formatting, fewer "I'll get back to you on that" delays.
+
+**They don't notice:** The agent wrote the first pass of the API spec. The agent generated the competitor pricing table. The agent drafted the onboarding email sequence.
+
+**One client asked:** "How do you turn these around so fast?"  
+I said: "Better tooling."  
+They said: "Whatever it is, keep doing it."
+
+---
+
+## The Metric I Watch
+
+**Agent hours / Total billed hours**
+
+Target: 40–50%. Above 50% and quality review becomes the bottleneck
