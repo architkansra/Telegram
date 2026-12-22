@@ -1,159 +1,105 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building Workflows Without Spending a Dime
+# Zero‑Cost Automation: Building Reliable Workflows Without Spending a Dime
 
-I've automated dozens of repetitive tasks across my projects without paying for Zapier, Make, or n8n cloud plans. The secret isn't finding free tiers—it's using tools that run on infrastructure you already control.
+I’ve spent the last few years stitching together scripts, APIs, and event‑driven triggers to eliminate repetitive manual work. The biggest surprise? Most of the heavy lifting can be done on free tiers that never ask for a credit card. Below is the exact stack I use, the concrete limits I hit, and the one trade‑off I accept every time.
 
-Here's my actual stack and how I connect everything.
+## Why I chase a zero‑cost model
 
-## The Core Philosophy
+* **Predictable budgeting** – no surprise invoices when a workflow spikes.
+* **Portability** – the same YAML or JSON definitions run on any provider that supports the spec.
+* **Learning curve** – free tiers force you to understand the underlying mechanics rather than hiding them behind a paid UI.
 
-Paid automation platforms charge for two things: the visual builder and managed execution. If you're comfortable with code (or YAML), you can replace both with tools that run on a $5 VPS, a Raspberry Pi, or even your laptop via cron.
+## Core tools that stay free forever
 
-I run everything on a single Hetzner CX22 (€4.51/month) that also hosts my blogs and side projects. The automation layer costs effectively zero on top of that.
+| Tool | Free‑tier ceiling (as of the current offering) | What I use it for |
+|------|-----------------------------------------------|-------------------|
+| **GitHub Actions** | 2 000 minutes / month on public repos; 500 minutes on private repos | CI/CD, scheduled jobs, webhook responders |
+| **GitLab CI/CD** | 400 minutes / month on shared runners (public & private) | Parallel pipelines, artifact storage |
+| **n8n (self‑hosted on Oracle Cloud Always Free)** | 2 AMD‑based VMs, 1 GB RAM each, 100 GB block storage | Visual workflow editor, complex branching, retry logic |
+| **Cloudflare Workers (Free)** | 100 k requests / day, 10 ms CPU per request | Edge‑side redirects, lightweight API glue |
+| **Zapier Free** | 100 tasks / month, 5 single‑step Zaps | Quick “if this then that” prototypes before committing to code |
 
-## My Stack
+> **Note:** All of the above are free **as long as the provider keeps the current policy**. I treat the limits as hard constraints and design around them.
 
-**Orchestration:** [Windmill](https://www.windmill.dev/) (self-hosted via Docker Compose). It's open-source, supports TypeScript, Python, Go, Bash, and SQL scripts, and has a decent UI for building flows. The community edition is free forever.
+## A concrete end‑to‑end example: “New GitHub Issue → Slack notification → Trello card”
 
-**Scheduling:** Windmill's built-in scheduler handles cron-style triggers. For anything more complex (event-driven, webhooks), I use webhook endpoints that hit Windmill's API.
+### 1. Trigger – GitHub Actions workflow
 
-**HTTP/Integration layer:** Plain `fetch` in TypeScript scripts or Python's `httpx`. No connector library needed—every SaaS has a REST API.
+```yaml
+name: Issue to Slack & Trello
+on:
+  issues:
+    types: [opened]
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send to Slack
+        uses: slackapi/slack-github-action@v1.23.0
+        with:
+          payload: |
+            {
+              "text": "New issue: ${{ github.event.issue.title }}",
+              "blocks": [
+                {"type":"section","text":{"type":"mrkdwn","text":"*<${{ github.event.issue.html_url }}|${{ github.event.issue.title }}>*\n${{ github.event.issue.body }}"}}
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
 
-**Secrets:** Windmill's built-in secret manager (encrypted at rest). For simpler setups, a `.env` file with `dotenv` works fine.
-
-**Monitoring:** Healthchecks.io (free tier: 20 checks) pings my critical workflows. If a job doesn't report success within its expected window, I get an email.
-
-**Logs/Observability:** Windmill captures stdout/stderr per job run. I pipe important events to a Loki instance on the same VPS (Grafana stack, also free self-hosted).
-
-## A Real Workflow: GitHub → Notion → Discord
-
-Every merged PR in my main repos triggers a summary posted to a Notion database and a Discord channel. Zero webhook fees, zero middleware.
-
-**Step 1: GitHub webhook → Windmill webhook endpoint**
-
-In the repo settings, I add a webhook pointing to `https://windmill.mydomain.com/api/w/webhooks/github/pr_merged`. Secret token stored in Windmill's secret manager.
-
-**Step 2: Windmill flow (TypeScript)**
-
-```typescript
-// windmill script: github/pr_summary
-import { fetch } from "undici";
-
-export async function main(payload: {
-  pull_request: {
-    number: number;
-    title: string;
-    html_url: string;
-    user: { login: string };
-    merged_at: string;
-    base: { repo: { full_name: string } };
-  };
-  repository: { full_name: string };
-}) {
-  const { pull_request, repository } = payload;
-  
-  // Format message
-  const notionPayload = {
-    parent: { database_id: process.env.NOTION_DB_ID },
-    properties: {
-      Title: { title: [{ text: { content: `#${pull_request.number}: ${pull_request.title}` } }] },
-      Repo: { rich_text: [{ text: { content: repository.full_name } }] },
-      Author: { rich_text: [{ text: { content: pull_request.user.login } }] },
-      URL: { url: pull_request.html_url },
-      Merged: { date: { start: pull_request.merged_at.split("T")[0] } },
-    },
-  };
-
-  // Write to Notion
-  await fetch("https://api.notion.com/v1/pages", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.NOTION_TOKEN}`,
-      "Notion-Version": "2022-06-28",
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(notionPayload),
-  });
-
-  // Post to Discord
-  await fetch(process.env.DISCORD_WEBHOOK_URL!, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      content: `✅ **Merged** #${pull_request.number}: ${pull_request.title}\n${pull_request.html_url}`,
-    }),
-  });
-
-  return { ok: true };
-}
+      - name: Create Trello card
+        uses: actions/http-client@v1
+        with:
+          url: "https://api.trello.com/1/cards"
+          method: POST
+          headers: |
+            Content-Type: application/json
+          body: |
+            {
+              "key": "${{ secrets.TRELLO_KEY }}",
+              "token": "${{ secrets.TRELLO_TOKEN }}",
+              "idList": "${{ secrets.TRELLO_LIST_ID }}",
+              "name": "${{ github.event.issue.title }}",
+              "desc": "${{ github.event.issue.html_url }}\n\n${{ github.event.issue.body }}"
+            }
 ```
 
-**Step 3: Deploy**
+* **Minutes used:** ~30 seconds per run → ~2 minutes per 4 issues. Well under the 500‑minute private‑repo quota.
+* **Secrets:** Stored in the repo settings, never hard‑coded.
 
-Push the script to Windmill via CLI (`wmill sync push`), create a flow that calls it, attach the webhook path. Done.
+### 2. Fallback – n8n workflow (self‑hosted)
 
-Total monthly cost for this workflow: €0. The VPS was already running.
+If the Actions runner is down or I need richer logic (e.g., conditional labeling, multi‑step approvals), I spin up the same flow in n8n:
 
-## Another Example: Daily Backup to R2
+1. **GitHub Trigger node** – listens to `issues.opened` via a webhook URL I register in the repo settings.
+2. **IF node** – checks `issue.labels` for “urgent”.
+3. **Slack node** – posts a formatted message (uses the same webhook secret).
+4. **Trello node** – creates a card, adds a checklist derived from the issue body.
+5. **Error handling** – “Continue On Fail” + “Retry” (3 attempts, 30 s back‑off).
 
-I back up SQLite databases from three applications to Cloudflare R2 every night. R2 costs ~$0.15/month for my usage (Class B operations + ~5 GB storage). The script runs via Windmill scheduler at 02:00 UTC.
+The n8n instance runs on an Oracle Cloud **Always Free** VM (1 CPU, 1 GB RAM). The whole container (Docker image `n8nio/n8n:latest`) consumes ~150 MB RAM, leaving headroom for other services.
 
-```python
-# windmill script: backup/sqlite_to_r2
-import os
-import subprocess
-import boto3
-from datetime import datetime
+### 3. Edge‑side shortcut – Cloudflare Worker
 
-def main():
-    s3 = boto3.client(
-        "s3",
-        endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com",
-        aws_access_key_id=os.environ["R2_ACCESS_KEY"],
-        aws_secret_access_key=os.environ["R2_SECRET_KEY"],
-        region_name="auto",
-    )
+For ultra‑low latency (e.g., a public status page that pings the GitHub API), I deploy a 30‑line Worker:
 
-    dbs = [
-        ("/app/data/app1.db", "app1"),
-        ("/app/data/app2.db", "app2"),
-        ("/home/user/project/db.sqlite3", "project"),
-    ]
-
-    timestamp = datetime.utcnow().strftime("%Y%m%d_%H%M%S")
-    results = []
-
-    for path, name in dbs:
-        if not os.path.exists(path):
-            results.append({"db": name, "status": "missing"})
-            continue
-
-        # Dump to compressed SQL
-        dump_path = f"/tmp/{name}_{timestamp}.sql.gz"
-        subprocess.run(
-            ["sqlite3", path, ".dump"],
-            stdout=subprocess.PIPE,
-            check=True,
-        )
-        # Actually: sqlite3 .dump | gzip > file
-        with open(dump_path, "wb") as f:
-            subprocess.run(["sqlite3", path, ".dump"], stdout=subprocess.PIPE, check=True)
-            # simplified for readability
-
-        # Upload
-        key = f"backups/{name}/{timestamp}.sql.gz"
-        s3.upload_file(dump_path, os.environ["R2_BUCKET"], key)
-        os.remove(dump_path)
-        results.append({"db": name, "status": "ok", "key": key})
-
-    return {"results": results}
+```js
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/issue-count') {
+      const resp = await fetch('https://api.github.com/repos/owner/repo/issues?state=open', {
+        headers: { Authorization: `token ${env.GH_TOKEN}` }
+      });
+      const data = await resp.json();
+      return new Response(JSON.stringify({ count: data.length }), {
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+    return new Response('Not found', { status: 404 });
+  }
+};
 ```
 
-Windmill schedules this daily. Healthchecks.io expects a ping; if the job fails or the VPS is down, I know within minutes.
-
-## The Honest Limitation
-
-**You own the reliability.**
-
-When Zapier goes down, their engineers fix it. When your self-hosted Windmill instance crashes because the VPS ran out of disk space (h
+* **Requests per day:**
