@@ -1,100 +1,111 @@
 # AI tools for passive income
 
-# How I Built $2,300/Month in Passive Income Using AI Tools (And Where It Actually Breaks)
+# How I Built Three AI-Powered Income Streams That Actually Pay Rent
 
-I didn't set out to build passive income streams. I set out to stop trading hours for dollars on client work that drained me. Three years later, the AI-assisted assets I built generate around $2,300 monthly with roughly four hours of maintenance per month. Here's exactly what works, what doesn't, and the numbers behind each.
+I've been building small software products for eight years. Most failed. Two years ago I started integrating LLMs into the workflow, and three projects now cover my mortgage. Here's exactly what works, what doesn't, and the numbers behind each.
 
-## The Portfolio Breakdown
+## The Three Streams
 
-| Asset Type | Monthly Revenue | Build Time | Monthly Maintenance | Primary AI Tools |
-|------------|----------------|------------|---------------------|------------------|
-| Digital templates (Notion, Airtable) | $890 | 40 hours | 1 hour | Claude, Midjourney |
-| Micro-SaaS (Chrome extension) | $1,120 | 120 hours | 2 hours | GitHub Copilot, GPT-4 |
-| Print-on-demand designs | $290 | 25 hours | 1 hour | Midjourney, DALL-E 3 |
+### 1. Niche SEO Content Site — $2,400/month
 
-Total: ~$2,300/month. Not life-changing. But it covers my mortgage and compounds.
+**What it is:** A 400-article site reviewing industrial water filtration systems for small manufacturers. Boring niche, high commercial intent, almost zero competition.
 
----
+**AI's role:** I use Claude to draft articles from technical specs sheets. My prompt includes the manufacturer's PDF, target keywords, and a style guide I wrote. Output needs 30% rewriting — mostly fixing hallucinated specs and adding comparison tables.
 
-## 1. Digital Templates: The Fastest Path to First Dollar
-
-**What I sell:** Notion systems for freelancers (project tracker, client portal, invoice generator) and Airtable bases for content calendars and SEO tracking.
-
-**Build process:**
-1. Solved my own problem first — built a Notion workspace that actually handled my client workflow
-2. Stripped it down to a template anyone could duplicate in 30 seconds
-3. Used Claude to write the onboarding documentation and Notion formulas
-4. Midjourney for cover images (prompt: "clean minimalist workspace dashboard, soft lighting, professional, 16:9")
-5. Listed on Gumroad and Notion template marketplaces
-
-**Numbers that matter:**
-- 47 templates sold in month one at $29 each = $1,363
-- Month six: 12-15 sales/month consistently
-- Refund rate: 2% (mostly "didn't realize this requires Notion paid plan")
-- Support tickets: ~3/month, mostly "how do I duplicate this?"
-
-**The AI leverage:** Claude wrote 80% of the formula logic and all documentation. What would've taken me 20 hours of formula debugging took 45 minutes of prompting.
-
-**Where it breaks:** Template marketplaces take 10-15% + payment processing. Gumroad takes 10% + $0.30/transaction. On a $29 product, that's ~$3.50 gone per sale. I've started selling direct via Lemon Squeezy (5% + $0.50) but lose marketplace discovery.
-
----
-
-## 2. Micro-SaaS: Higher Ceiling, Way More Work
-
-**What I built:** A Chrome extension that extracts structured data from any webpage — tables, lists, product cards — and exports to CSV/JSON/Notion. Solves my own data collection pain for SEO research.
-
-**Stack:** Manifest V3, React, Tailwind, Supabase for auth/billing, Chrome Web Store distribution.
-
-**AI's actual role:**
-- GitHub Copilot wrote ~60% of boilerplate (manifest config, content script scaffolding, Supabase client setup)
-- GPT-4 debugged the tricky parts: message passing between content script and popup, handling shadow DOM, Manifest V3 service worker lifecycle
-- Claude wrote the landing page copy and FAQ after I fed it user support emails
-
-**Revenue timeline:**
-| Month | MRR | Key Event |
-|-------|-----|-----------|
-| 1 | $0 | Launched, 12 installs |
-| 3 | $47 | First paid user (Pro tier $8/mo) |
-| 6 | $310 | Product Hunt launch (flopped, but HN pickup drove 200 installs) |
-| 12 | $890 | Added team seats ($25/mo) |
-| 18 | $1,120 | Stable, mostly word-of-mouth |
-
-**Maintenance reality:** Chrome Web Store reviews take 2-14 days. Manifest V3 migration broke my extension twice. Supabase pricing changed and I had to rewrite billing logic. Two hours/month is optimistic — some months it's zero, some months it's a weekend fixing a breaking API change.
-
-**The honest trade-off:** This is not passive. It's *deferred* labor. You front-load 120 hours, then pay interest in maintenance forever. The upside: no ceiling. The downside: platform risk (Google could kill Manifest V3 support, change store policies, ban your category).
-
----
-
-## 3. Print-on-Demand: The Most Passive, Lowest Return
-
-**What I sell:** Minimalist typography designs on tees, mugs, posters via Printful → Shopify. No inventory, no shipping.
-
-**AI workflow:**
-1. Midjourney for design concepts (prompt: "minimalist typography poster, single word 'focus', Swiss design style, white background, high contrast --ar 2:3")
-2. DALL-E 3 for variations (better at text rendering)
-3. Upscale with Topaz Gigapixel AI (critical — POD requires 300 DPI, 4500x5400px minimum)
-4. Auto-upload via Printful API (wrote a Python script, Copilot did 90%)
+**The stack:**
+- Content: Claude 3.5 Sonnet via API ($0.003/1K tokens)
+- Publishing: WordPress + custom Python scheduler
+- Keyword research: Ahrefs ($99/month) + manual SERP analysis
+- Hosting: Hetzner CX41 ($40/month)
 
 **Numbers:**
-- 180 designs uploaded over 18 months
-- 40 designs have sold at least once
-- Top 5 designs = 70% of revenue
-- Average order value: $32, my margin: ~$11
-- Ad spend: $0 (pure organic SEO + Pinterest)
+- 400 articles published over 14 months
+- 18,000 monthly sessions (85% organic)
+- 3.2% click-to-affiliate rate
+- $2,400 average monthly affiliate revenue (Amazon Associates + direct vendor programs)
+- 12 hours/month maintenance (updating prices, fixing broken links, adding 5-10 new articles)
 
-**Why it's barely worth it:** $290/month for 180 designs. That's $1.60/design/month. The long tail is brutal. But it truly is passive — zero maintenance once uploaded. No support, no updates, no platform risk beyond Shopify/Printful staying alive.
-
-**The trap:** Everyone tells you "upload 1000 designs." At 15 minutes per design (prompt → upscale → mockup → upload → SEO), that's 250 hours for maybe $500/month. Your hourly rate drops fast.
+**The catch:** Google's helpful content update killed my first attempt at this — a generic "best water filters" site. This one survives because every article references specific NSF certifications, flow-rate charts from manufacturer PDFs, and installation photos I took myself at a client's facility. AI writes the prose. I provide the evidence.
 
 ---
 
-## The Tool Stack I Actually Pay For
+### 2. Micro-SaaS: PDF Invoice Parser for Freelancers — $1,100/month
 
-| Tool | Monthly Cost | Purpose |
-|------|-------------|---------|
-| Claude Pro | $20 | Documentation, formulas, copy, debugging |
-| GitHub Copilot | $10 | Boilerplate, scaffolding, test generation |
-| Midjourney | $30 | Cover art, POD designs |
-| DALL-E 3 (via ChatGPT Plus) | $20 | Text-heavy designs, variations |
-| Topaz Gigapixel | $99 (one-time) | Upscaling for print |
-| Supabase Pro | $25 | Auth, database, edge functions
+**What it is:** Upload a messy client PDF, get structured JSON + a clean invoice you can send back. Built for freelancers who bill hourly but clients send scanned receipts.
+
+**AI's role:** GPT-4o vision extracts line items from uploaded PDFs. I built a validation layer that flags low-confidence extractions for human review. The AI does 87% of the work; the validation layer catches the expensive errors.
+
+**The stack:**
+- Frontend: Next.js + Vercel ($0-20/month)
+- Backend: FastAPI on Railway ($15/month)
+- AI: GPT-4o vision API ($0.01/image average)
+- Auth: Clerk free tier
+- Database: PostgreSQL on Railway
+- Payments: Stripe
+
+**Numbers:**
+- 340 paying users ($9/month or $90/year)
+- $1,100 MRR, 4% monthly churn
+- $180/month API costs (heavy users process 200+ PDFs)
+- 6 hours/week support + feature work
+- Built in 6 weeks (nights/weekends)
+
+**The catch:** Vision API costs scale linearly with usage. My heaviest user costs $12/month in API calls alone. I'll need to fine-tune a smaller model or switch to a local vision model (LLaVA) when MRR hits $3K to protect margins. Also: tax compliance for EU users is a nightmare I underestimated.
+
+---
+
+### 3. Prompt Template Marketplace — $600/month
+
+**What it is:** Curated, tested prompt templates for specific professional use cases. Not "write me a blog post." Think: "convert this SOC2 audit finding into a Jira ticket with acceptance criteria" or "turn this patient intake form into a SOAP note."
+
+**AI's role:** I use AI to *test* prompts at scale — running 50 variations against 20 test cases, scoring outputs against a rubric. The winning prompts become products. AI also writes the documentation and marketing copy.
+
+**The stack:**
+- Platform: Gumroad (10% fee)
+- Testing: Custom Python harness + GPT-4o as judge
+- Delivery: Notion templates + copy-paste prompt blocks
+- Email: ConvertKit ($29/month)
+
+**Numbers:**
+- 47 templates sold (lifetime access, $15-45 each)
+- $600/month average (spiky — launches do $2K, dry months $100)
+- 4 hours/week creating + testing new templates
+- Zero marginal cost per sale
+
+**The catch:** This is the most fragile. If OpenAI changes model behavior, my tested prompts degrade. I version-lock to specific model snapshots and re-test quarterly. Also: Gumroad takes 10% + Stripe fees, so a $15 template nets $12.50. Volume matters.
+
+---
+
+## What I Wish I'd Known
+
+**1. AI writes code, not products.** The invoice parser's AI extraction took two weekends. The authentication, billing, error handling, email notifications, onboarding flow, cancellation logic, and GDPR compliance took six weeks. AI accelerated the *differentiating* feature. The rest is still software engineering.
+
+**2. Distribution > generation.** I can generate 100 articles or 50 prompt templates in a week. Getting them in front of buyers takes months of unglamorous work: outreach, SEO, cold email, listing on directories, asking users for referrals. The AI doesn't do this.
+
+**3. Margins compress fast.** My first month of the invoice parser: 92% margin. Month six: 68% (API costs + support time). Month twelve: 55% (infrastructure scaling + churn replacement). Plan for this or it eats you.
+
+**4. The "passive" part is a lie.** These require 20-25 hours/week combined. Less than consulting, but not zero. The income continues if I stop for two weeks. It dies if I stop for three months.
+
+---
+
+## The Stack I'd Recommend Today
+
+If starting from zero with $500 budget and 10 hours/week:
+
+| Component | Tool | Cost |
+|-----------|------|------|
+| Ideation/validation | Manual Reddit/forum research + keyword tools | $0-99/mo |
+| Content drafting | Claude 3.5 Sonnet API | $20-50/mo |
+| Code generation | Cursor + Claude | $20/mo |
+| Hosting | Railway/Render/Hetzner | $15-40/mo |
+| Payments | Stripe | 2.9% + 30¢ |
+| Email | ConvertKit free tier (1K subs) | $0 |
+| Analytics | Plausible self-hosted | $0 + server |
+
+Total: ~$100-150/month fixed. The rest is your time.
+
+---
+
+## One Honest Limitation
+
+**I have unfair advantages.** I'm a senior engineer with
