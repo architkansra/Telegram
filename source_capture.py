@@ -15,7 +15,7 @@ import html
 import json
 import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import httpx
 
@@ -33,6 +33,7 @@ HEADERS = {
 }
 COOKIES = {"SOCS": "CAI"}
 VIDEOS_PER_SOURCE = 3
+INSTAGRAM_RETRY_COOLDOWN_HOURS = 6
 
 
 def _load_jsonl(path: str) -> list[dict]:
@@ -41,6 +42,23 @@ def _load_jsonl(path: str) -> list[dict]:
             return [json.loads(ln) for ln in handle if ln.strip()]
     except Exception:
         return []
+
+
+def _recent_instagram_failures() -> set[tuple[str, str]]:
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=INSTAGRAM_RETRY_COOLDOWN_HOURS)
+    failed = set()
+    for entry in _load_jsonl(VIDEOS_PATH):
+        if entry.get("kind") != "instagram" or entry.get("status") != "unresolved":
+            continue
+        try:
+            ts = datetime.fromisoformat(str(entry.get("ts", "")).replace("Z", "+00:00"))
+            if ts.tzinfo is None:
+                ts = ts.replace(tzinfo=timezone.utc)
+            if ts >= cutoff:
+                failed.add((str(entry.get("campaign") or ""), str(entry.get("source") or "")))
+        except (TypeError, ValueError):
+            continue
+    return failed
 
 
 def _append_video(entry: dict) -> None:
@@ -484,6 +502,7 @@ async def run_once() -> dict:
     seen = set()
     for entry in _load_jsonl(VIDEOS_PATH):
         seen.add(entry.get("video_id") or entry.get("url"))
+    recent_instagram_failures = _recent_instagram_failures()
     sources = _campaign_sources()
     queue = [(brand, url, "") for brand, url in sources]
     queue.extend(
@@ -594,6 +613,8 @@ async def run_once() -> dict:
                     add_ready(brand, url, vod)
                 continue
             if "instagram.com/" in low:
+                if (brand, url) in recent_instagram_failures:
+                    continue
                 videos, err = await _anything_instagram(url)
                 if err:
                     add_other(brand, url, "instagram", "unresolved")

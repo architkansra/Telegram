@@ -1,10 +1,14 @@
 """MESSAGE ROUTER — har kaam ka apna group, chat scatter khatam.
 
-4 lanes:
+8 lanes:
   clips       — campaign digest + join buttons (CLIP FACTORY)
-  posts       — successful post alerts
+  posts       — post success / kya kamaya
   fails       — failed posts
+  errors      — system errors
   manual      — manual-work reminders
+  suggestions — suggestions / trend ideas
+  money       — money tracking (stars, earnings, payouts)
+  status      — bot dead/freeze/active (WATCHDOG)
 
 Jis group me `/routehere <lane>` likho wo us lane ka ghar ban jata hai.
 Lane bind nahi hai to message owner chat me jata hai (purana behavior).
@@ -16,12 +20,16 @@ import os
 import config
 
 ROUTES_PATH = os.path.join(config.STATE_DIR, "message_routes.json")
-LANES = ("clips", "posts", "fails", "manual")
+LANES = ("clips", "posts", "fails", "errors", "manual", "suggestions", "money", "status")
 LANE_LABELS = {
     "clips": "🎬 CLIP FACTORY — campaigns + join buttons",
-    "posts": "📣 POST SUCCESS ALERTS",
+    "posts": "📣 POST HITS — kya post hua, kya kamaya",
     "fails": "💥 POST FAILS — fail hue posts",
+    "errors": "🔧 SYSTEM ERRORS — bot ke andar kya toota",
     "manual": "🧑‍🔧 MANUAL REMINDERS — tere haath ke kaam",
+    "suggestions": "💡 SUGGESTIONS — ideas + trends",
+    "money": "💰 MONEY TRACKING — kamai/payout ledger",
+    "status": "🚦 BOT STATUS — dead/freeze/alive (watchdog)",
 }
 
 

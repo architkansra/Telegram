@@ -18,8 +18,6 @@ GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:ge
 GEMINI_BIG = "gemini-3.8-flash"
 NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 NIM_MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
-GITHUB_MODELS_URL = "https://models.inference.ai.azure.com/chat/completions"
-GITHUB_MODEL = "gpt-4o-mini"
 MAX_REVIEW_ROUNDS = 3
 
 HUMANIZER_SYSTEM = (
@@ -1157,7 +1155,9 @@ async def _generic_brain(name: str, url: str, key: str, model: str, messages: li
         import errorbox
 
         errorbox.record_brain_fail(name, type(exc).__name__)
-        if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
+        if isinstance(exc, json.JSONDecodeError):
+            _mark_brain_fail(name)
+        elif isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
             _mark_brain_timeout(name)
         logging.warning("%s brain error: %s: %s", name, type(exc).__name__, exc)
     return ""
@@ -1918,38 +1918,6 @@ async def _nim(model: str, messages: list, temperature: float, max_tokens: int) 
         if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
             _mark_brain_timeout("nim")
         logging.warning("nim brain error: %s: %s", type(exc).__name__, exc)
-    return ""
-
-
-async def _github_models(messages: list, temperature: float, max_tokens: int) -> str:
-    if not config.GITHUB_TOKEN or not _cooldown_ok("github_models"):
-        return ""
-    try:
-        async with httpx.AsyncClient(timeout=90) as client:
-            response = await client.post(
-                GITHUB_MODELS_URL,
-                headers={"Authorization": f"Bearer {config.GITHUB_TOKEN}"},
-                json={
-                    "model": GITHUB_MODEL,
-                    "messages": messages,
-                    "temperature": temperature,
-                    "max_tokens": max_tokens,
-                },
-            )
-        if response.status_code == 200:
-            return _content(response.json())
-        import errorbox
-
-        errorbox.record_brain_fail("github_models", f"HTTP {response.status_code}")
-        _mark_brain_status("github_models", response.status_code)
-        logging.warning("github models brain fail (%s): %s", response.status_code, response.text[:120])
-    except Exception as exc:
-        import errorbox
-
-        errorbox.record_brain_fail("github_models", type(exc).__name__)
-        if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
-            _mark_brain_timeout("github_models")
-        logging.warning("github models brain error: %s", exc)
     return ""
 
 

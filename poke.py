@@ -1,12 +1,13 @@
-"""Poke guard: bot off hai to turant start karo.
+"""Poke guard: inactive workflows ko age-based schedule se start karo.
 
-External cron (cron-job.org) har 1 min me poke.yml dispatch karta hai
-(PAT header ke saath). poke.yml ye script chalata hai:
-- bot run active (in_progress/queued) hai => kuch nahi karo
-- bot off hai => bot.yml dispatch (GITHUB_TOKEN se - workflow_dispatch
-  GITHUB_TOKEN ke saath allowed hai, recursion-safe)
-GitHub ka apna scheduler bhi backup hai (poke.yml cron * * * * *).
+External cron (cron-job.org) har 1 min me poke.yml dispatch karta hai.
+Poke bot, fill, aur post ke latest runs check karta hai:
+- kisi bhi workflow ka active/queued run ho to dispatch skip
+- koi run na ho to dispatch
+- latest run ke complete hone ke baad cooldown tak dispatch skip
+GitHub API unknown ho to dispatch skip, duplicate runs nahi banate.
 """
+import datetime as dt
 import json
 import os
 import subprocess
@@ -15,6 +16,11 @@ import sys
 REPO = os.environ.get("GITHUB_REPO", "architkansra/Telegram")
 REF = os.environ.get("GITHUB_REF_NAME", "vibe/telegram-earning-bot-3c4ce3")
 ACTIVE_STATES = {"in_progress", "queued", "waiting", "pending"}
+DEFAULT_COOLDOWNS = {
+    "bot": 30 * 60,
+    "fill": 20 * 60,
+    "post": 10 * 60,
+}
 
 
 def _gh(args: list) -> subprocess.CompletedProcess:
@@ -27,112 +33,105 @@ def _gh(args: list) -> subprocess.CompletedProcess:
     )
 
 
-def bot_active() -> bool:
-    try:
-        return _bot_active_inner()
-    except Exception as exc:
-        print(f"bot_active fail: {type(exc).__name__}: {str(exc)[:120]} - safe-side start karunga")
-        return False
+def _workflow_runs(workflow: str) -> list[dict]:
+    proc = _gh([
+        "api",
+        f"repos/{REPO}/actions/workflows/{workflow}.yml/runs?per_page=10",
+    ])
+    if proc.returncode != 0:
+        raise RuntimeError((proc.stderr or proc.stdout).strip()[:150])
+    return json.loads(proc.stdout).get("workflow_runs", [])
 
 
-def _bot_active_inner() -> bool:
+def _cooldown(workflow: str) -> float:
+    return float(os.environ.get(f"{workflow.upper()}_POKE_COOLDOWN_S", DEFAULT_COOLDOWNS[workflow]))
+
+
+def _needs_poke(workflow: str) -> bool | None:
     try:
-        proc = _gh([
-            "api",
-            f"repos/{REPO}/actions/workflows/bot.yml/runs?per_page=3",
-        ])
+        runs = _workflow_runs(workflow)
+        if any(run.get("status") in ACTIVE_STATES for run in runs):
+            return False
+        if not runs:
+            return True
+        latest = runs[0]
+        stamp = latest.get("updated_at") or latest.get("created_at") or ""
+        completed = dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        if completed.tzinfo is None:
+            completed = completed.replace(tzinfo=dt.timezone.utc)
+        age = dt.datetime.now(dt.timezone.utc) - completed
+        return age.total_seconds() >= _cooldown(workflow)
     except Exception as exc:
-        print(f"run-list fail: {type(exc).__name__}: {str(exc)[:120]} - safe-side se bot start karunga")
+        print(f"{workflow} check fail: {type(exc).__name__}: {str(exc)[:120]} - dispatch skip")
+        return None
+
+
+def bot_active() -> bool | None:
+    try:
+        return any(run.get("status") in ACTIVE_STATES for run in _workflow_runs("bot"))
+    except Exception as exc:
+        print(f"bot_active fail: {type(exc).__name__}: {str(exc)[:120]} - dispatch skip")
+        return None
+
+
+def bot_needs_poke() -> bool | None:
+    return _needs_poke("bot")
+
+
+def fill_needs_poke() -> bool | None:
+    return _needs_poke("fill")
+
+
+def post_needs_poke() -> bool | None:
+    return _needs_poke("post")
+
+
+def _dispatch(workflow: str) -> bool:
+    try:
+        proc = _gh(["workflow", "run", f"{workflow}.yml", "--repo", REPO, "--ref", REF])
+    except Exception as exc:
+        print(f"{workflow} dispatch fail: {type(exc).__name__}: {str(exc)[:120]}")
         return False
     if proc.returncode != 0:
-        print("run-list fail, safe-side se bot start karunga:", proc.stderr[:150])
+        print(f"{workflow} dispatch fail:", (proc.stderr or proc.stdout).strip()[:200])
         return False
-    runs = json.loads(proc.stdout).get("workflow_runs", [])
-    return any(r.get("status") in ACTIVE_STATES for r in runs)
+    return True
 
 
 def dispatch_bot() -> bool:
-    try:
-        proc = _gh(["workflow", "run", "bot.yml", "--repo", REPO, "--ref", REF])
-    except Exception as exc:
-        print(f"dispatch_bot fail: {type(exc).__name__}: {str(exc)[:120]}")
-        return False
-    if proc.returncode != 0:
-        print("dispatch fail:", (proc.stderr or proc.stdout).strip()[:200])
-        return False
-    return True
-
-
-def fill_needs_poke() -> bool:
-    """R238 fix: fill engine (fill.yml) ka GitHub scheduler kabhi fire hi nahi
-    hua (fork = schedules disabled, sab kuch external cron se hai). Poke ab
-    fill ka last-run age check karke khud dispatch karega - ToS-safe pattern
-    (fill 12-min cap, concurrency fill, cancel-in-progress false)."""
-    try:
-        proc = _gh([
-            "api",
-            f"repos/{REPO}/actions/workflows/fill.yml/runs?per_page=1",
-        ])
-        if proc.returncode != 0:
-            print("fill run-list fail, safe-side dispatch try karunga")
-            return True
-        runs = json.loads(proc.stdout).get("workflow_runs", [])
-        if not runs:
-            return True
-        run = runs[0]
-        if run.get("status") in ACTIVE_STATES:
-            return False
-        import datetime as dt
-
-        created = dt.datetime.fromisoformat(
-            run.get("created_at", "").replace("Z", "+00:00")
-        )
-        age = dt.datetime.now(dt.timezone.utc) - created
-        return age.total_seconds() > 20 * 60
-    except Exception as exc:
-        print(f"fill check fail: {type(exc).__name__}: {str(exc)[:120]} - skip")
-        return False
+    return _dispatch("bot")
 
 
 def dispatch_fill() -> bool:
-    try:
-        proc = _gh(["workflow", "run", "fill.yml", "--repo", REPO, "--ref", REF])
-    except Exception as exc:
-        print(f"dispatch_fill fail: {type(exc).__name__}: {str(exc)[:120]}")
-        return False
-    if proc.returncode != 0:
-        print("fill dispatch fail:", (proc.stderr or proc.stdout).strip()[:200])
-        return False
-    return True
+    return _dispatch("fill")
 
 
-
-
+def dispatch_post() -> bool:
+    return _dispatch("post")
 
 
 def main() -> int:
     code = 0
-    try:
-        if bot_active():
-            print("bot chal raha hai - poke skip")
-        else:
-            ok = dispatch_bot()
-            print("bot DISPATCHED - poke done" if ok else "poke fail")
-            code = 0 if ok else 1
-    except Exception as exc:
-        print(f"check fail: {type(exc).__name__}: {str(exc)[:150]} - skip (bomb-safe: galat poke se double-run)")
-        code = 1
-    try:
-        if fill_needs_poke():
-            ok = dispatch_fill()
-            print("fill DISPATCHED - poke done" if ok else "fill poke fail")
-            if not ok:
+    for name, needs_poke, dispatch in (
+        ("bot", bot_needs_poke, dispatch_bot),
+        ("fill", fill_needs_poke, dispatch_fill),
+        ("post", post_needs_poke, dispatch_post),
+    ):
+        try:
+            needed = needs_poke()
+            if needed is None:
+                print(f"{name} status unknown - poke skip")
                 code = 1
-        else:
-            print("fill fresh hai - poke skip")
-    except Exception as exc:
-        print(f"fill poke fail: {type(exc).__name__}: {str(exc)[:150]} - bomb-safe skip")
-        code = 1
+            elif needed:
+                ok = dispatch()
+                print(f"{name} DISPATCHED - poke done" if ok else f"{name} poke fail")
+                if not ok:
+                    code = 1
+            else:
+                print(f"{name} fresh hai - poke skip")
+        except Exception as exc:
+            print(f"{name} poke fail: {type(exc).__name__}: {str(exc)[:150]} - dispatch skip")
+            code = 1
     return code
 
 
