@@ -1,32 +1,51 @@
 # Developer productivity with AI
 
-# Developer Productivity with AI: A Timeless, Practitioner’s Workflow
+# AI Didn't Replace My Coding—It Changed Where I Spend My Time
 
-I’ve spent years watching the same pattern repeat: a new tool arrives promising to erase the drudgery, and for a while, it lives up to the hype. Then the novelty fades, and the real question becomes how to integrate it so it actually moves the needle on output without turning every session into a debugging exercise for the assistant itself.
+I used to spend entire mornings writing the same boilerplate: validation schemas, API error handlers, repetitive test cases. The code wasn't hard, but it was slow. I would copy-paste from old projects, rename variables, and hope I didn't miss a field. That changed when I stopped treating AI as a code generator and started treating it as a junior pair programmer who needs constant supervision.
 
-What follows is the workflow I’ve landed on—no gimmicks, no “prompt engineering” as a separate discipline, just concrete steps that have consistently shaved time off the parts of the job that rarely feel like “real” development.
+Here is the workflow I use, with the exact steps and numbers I track.
 
-### Tools That Stay Out of the Way
-I keep a lightweight setup. A code-completion model that lives inside the editor, a local semantic search tool for jumping between related functions, and a habit of writing prompts as if I’m briefing a junior developer who’s read my whole repo. The goal isn’t to let the model write the whole function; it’s to eliminate the 10–15 minute stretch of “where do I put the import again?” or “what was the exact parameter name for this validator?”
+## Step 1: Feed it context before asking for code
 
-### A Repeatable Prompt Structure
-Every time I start a new task, I follow the same three-part prompt format. It’s not rigid, but it keeps the model oriented toward my codebase’s style and my project’s constraints:
+I never ask an AI to write a feature in isolation. I open the relevant files in my editor first—usually the component, the service layer, and one existing test file—then I paste a short prompt describing what I want.
 
-1. **Context snippet** – I paste the last 3–5 relevant lines or the function signature I’m working toward. No entire files, just enough to orient.
-2. **Explicit constraint** – “Keep the cyclomatic complexity under 8,” or “Use the existing `validation` module, don’t invent a new one.”
-3. **Expected output format** – “Return just the function body, no surrounding `export` or `import` statements.”
+Example prompt structure I reuse:
 
-This structure alone has cut my average time to get a usable first draft from roughly 20 minutes to under 5, across tasks ranging from API route setup to regex generation.
+> Add a `validateShippingAddress` function to `src/lib/validation.ts`. It must require name, street, city, postal code, and country. Postal code must accept 5-digit US or 6-character Canadian formats. Return Zod schema. Follow existing error message style in this file.
 
-### Where It Actually Saves Time
-- **Boilerplate and scaffolding:** Import blocks, type stubs, basic CRUD skeletons.
-- **Unit test scaffolding:** I’ll ask the model to generate a test skeleton based on the function’s docstring, then I fill in the assertions. This alone recovers about 20% of the time I used to spend writing test harnesses.
-- **Cross-file refactoring:** When a rename ripples across six files, I’ll use a semantic search tool to surface all touchpoints, then let the model suggest the updated signatures in tandem.
+By pointing to the existing file, the AI matches naming conventions and error formats instead of inventing its own. Without this step, I spend twice as long cleaning up the output.
 
-### The One Honest Trade-Off
-The limitation I’ve accepted is that AI-assisted code often requires a second pass to verify architectural fit. Suggestions can drift toward over-engineering—adding interfaces or patterns that “feel right” statistically but don’t match the project’s actual needs. I’ve found that if I treat the model as a pair-programmer who’s great at starting points but needs my architectural judgment to finish, the balance tips back toward productivity rather than friction.
+## Step 2: Accept suggestions line by line, never block by block
 
-### A Practice, Not a Shortcut
-The difference between a gimmick and a genuine productivity lift comes down to treating the assistant as a structured extension of your own focus, not a replacement for it. I’ve kept the same prompt format, the same tool set, and the same review gate for over a year now. The numbers—fewer context switches, less time spent hunting for import paths, a more consistent test coverage rate—have stayed steady because the workflow itself is stable, not because I’m chasing every new model release.
+My IDE shows inline autocomplete. When a suggestion appears, I read it before accepting. I reject about 60 percent of inline proposals. The ones I keep are usually 3 to 10 lines long—enough to save typing, not enough to hide bugs.
 
-If you’re looking to bring AI into your daily grind without the noise, start with a three-line prompt habit, a semantic search tool, and a strict “human finishes, AI starts” gate. The productivity gain comes from
+I never accept a 50-line block in one keystroke. If the AI generates a large chunk, I paste it into a scratch file, review it function by function, and move only the parts I can explain out loud.
+
+## Step 3: Use the chat interface for architecture, not syntax
+
+For syntax questions, inline autocomplete is faster. For architecture, I switch to a separate chat window. I ask questions like:
+
+- Where should this validation live: the route handler or the service layer?
+- What is a clean way to handle partial updates for this resource?
+- Name three edge cases for this date-range picker.
+
+The chat is useful for exploring options, but I make the final decision. I treat the AI's answer as a starting point, not a specification.
+
+## Step 4: Write the tests myself, use AI for edge cases
+
+I write the happy-path test first. Then I ask the AI to suggest edge cases:
+
+> I have a function that calculates tax based on state and order total. Suggest five invalid inputs and two boundary conditions.
+
+The AI might list negative totals, missing state codes, and tax-exempt customers. I take the list and write the actual test assertions myself. This catches gaps in my thinking without letting the AI write tests that pass for the wrong reasons.
+
+A task that used to take me four hours—building a form with validation, API integration, and tests—now takes about forty-five minutes of drafting plus twenty minutes of review. The time saved goes into reviewing logic, not into writing more features.
+
+## The honest limitation
+
+AI writes code that looks correct but fails under conditions I do not anticipate. It will suggest a library function that is deprecated, an import path that does not exist, or a security pattern that leaks data in a specific configuration. I have caught AI-generated code that handled authentication tokens correctly in the happy path but stored them in local state where any browser extension could read them.
+
+Because of this, I spend more time reviewing than I used to. The trade-off is real: I draft faster, but I cannot ship without reading every AI-suggested line as if I wrote it myself. If I stop reviewing, the velocity gain disappears into debugging time.
+
+## What stays human

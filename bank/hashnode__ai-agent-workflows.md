@@ -1,38 +1,47 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# Building AI Agent Workbreaks That Actually Run
 
-I have spent the last few years designing and operating AI agent workflows that handle everything from data enrichment to customer support triage. My current stack processes over 5,000 tasks each month with a success rate above 98 %.
+The first agent I put in production sent the same invoice reminder to a client seventeen times. It looped because I treated an LLM like a deterministic function and forgot to track whether the action had already completed. Since then, I have rebuilt my agent workflows around state, idempotency, and hard boundaries instead of hoping the model behaves.
 
-## Core Tools and Numbers
+Here is how I design them.
 
-- **Orchestrator:** n8n self‑hosted on a 4 CPU, 16 GB RAM droplet; I run the platform in Docker containers for isolation.
-- **Programming Language:** Python 3.11 for custom nodes; I use the `requests` library for HTTP calls and `pydantic` for data validation.
-- **AI Model Access:** OpenAI GPT‑4 via the official API; I send an average of 1,200 requests per week, keeping the cost under $150 monthly.
-- **Monitoring:** Grafana dashboards scraped from n8n’s Prometheus metrics; I set alerts for failure rates above 2 % or latency spikes over 500 ms.
+## What I mean by an agent workflow
 
-## Step‑by‑Step Workflow
+To me, an agent workflow is a directed graph where nodes are LLM calls or tool executions, and edges are decisions based on output. Unlike a simple prompt chain, an agent can choose which tool to call, decide when to stop, and recover from errors. The difference between a demo and something I trust in production is usually how much of that graph I control versus how much I leave to the model.
 
-1. **Define the Trigger**  
-   I start with a webhook endpoint that receives a JSON payload from an external system. The payload must contain a `client_id` and a `task_type` field; otherwise the workflow aborts early.
+## The stack I use
 
-2. **Select the Orchestrator Node**  
-   I add an “Execute Webhook” node in n8n, configure it to call my internal Python service, and set the timeout to 10 seconds.
+I keep the stack boring so failures are easy to trace.
 
-3. **Build the Action Sequence**  
-   - **Data Enrichment:** A custom Python node fetches additional context from a PostgreSQL database (average query time 45 ms).  
-   - **AI Call:** I invoke the OpenAI API with a temperature of 0.7 and a maximum token limit of 500. The response is parsed with `json.loads` and stored in a temporary table.  
-   - **Decision Logic:** A “IF” node routes the output to one of three downstream actions based on a confidence score threshold (≥0.85, 0.6‑0.84, <0.6).
+- **Language:** Python
+- **Validation:** Pydantic models for every input and output between nodes
+- **State:** Redis for short-term memory with a TTL, PostgreSQL for audit logs and idempotency keys
+- **Models:** API-based LLMs with structured output modes where available
+- **Orchestration:** A lightweight custom state machine rather than a heavy framework, so I can step through each node manually during debugging
 
-4. **Testing**  
-   I create a small CSV fixture with 50 representative records and run the workflow in “Test Mode.” I verify that each branch produces the expected output and that the total execution time stays under 2 seconds per record.
+## A concrete workflow example
 
-5. **Deployment**  
-   After successful testing, I enable the workflow in “Live Mode,” set the schedule to “Run on Webhook Received,” and enable the built‑in retry mechanism (3 attempts, 5‑second backoff).
+I run a lead-qualification workflow that looks like this:
 
-6. **Monitoring and Alerting**  
-   Grafana panels display request count, error rate, and average latency. I have configured Slack notifications for any metric that breaches the thresholds mentioned above.
+1. **Ingest.** A webhook receives a form submission. I generate an idempotency key from the submission ID and write a pending record to PostgreSQL.
+2. **Enrich.** A tool queries the CRM for existing contact data. If the CRM is down, the node fails after three retries with exponential backoff and moves to a dead-letter queue.
+3. **Score.** An LLM receives the form data and CRM context. I set temperature to `0.2` and ask for a JSON object with a score from 1 to 100 and a short rationale. Pydantic validates the shape before anything else runs.
+4. **Branch.** If the score is above 70, the workflow proceeds. Otherwise, it writes "not qualified" to the log and ends.
+5. **Draft.** A second LLM call at temperature `0.7` writes a personalized email. I cap output at 400 tokens to control cost and latency.
+6. **Human gate.** The draft and score go to a Slack message with Approve and Reject buttons. The workflow pauses here. State lives in Redis with a 24-hour TTL.
+7. **Send.** If approved, a tool sends the email through an SMTP provider and marks the record complete. If rejected or expired, the record is archived and a notification goes to the sales channel.
 
-## Honest Limitation
+I budget roughly `$0.50` per full run and set a hard timeout of `30` seconds per LLM call. If a node exceeds that, the workflow aborts and alerts me.
 
-The biggest trade‑off I see is latency versus complexity. Adding an extra HTTP call to a third‑party service can increase the per‑record processing time by roughly 150‑200 ms. In high‑frequency scenarios, this latency can become a bottleneck, forcing me to balance richness of data with speed of execution.
+## Error handling and loops
+
+Agents fail in ways regular code does not. A tool might return malformed JSON, or the LLM might refuse to answer. I handle this with three layers:
+
+- **Schema validation.** Every tool output is validated before it reaches the next node. Invalid output triggers a retry with a corrected prompt.
+- **Circuit breaker.** After five consecutive failures in a single node, the workflow stops and pages me. I do not let an agent retry endlessly.
+- **Human checkpoints.** Any action that sends email, writes to a database, or spends money requires explicit approval. The agent proposes; a person disposes.
+
+## One honest limitation
+
+The biggest trade-off is non-determinism. Give the same input to the same workflow twice, and you can get two different

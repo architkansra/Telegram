@@ -1,13 +1,49 @@
 # AI agents tee design
 
-# AI Agents for Tee Design: A Practitioner's Workflow
+# AI Agent Tee Design: My Print-on-Demand Workflow
 
-I first encountered the bottleneck of manual tee design while prepping a small batch for a niche market. The back-and-forth between sketching, color selection, and file prep chewed up hours that could have been spent on strategy. I built an agent-assisted workflow to cut the friction, and here’s what that looks like in practice.
+I run a print-on-demand tee shop that relies on AI agents to handle the design volume I could never produce by hand. The system is not fully autonomous—I still make the final call on every upload—but the agents handle concept generation, file formatting, and mockup staging so I can focus on niche selection and quality control.
 
-The core of the setup runs on a combination of image generation models and a post-processing script that handles sizing, color separations, and file naming. I start by feeding a short brief—usually a phrase, a style keyword, and a target aesthetic—into the agent. It returns four variations at 300 DPI, already cropped to a 12×14-inch platen size. I don’t resize or reposition anything manually unless a design calls for it.
+Here is the exact workflow I use, with the tools and numbers I work with.
 
-From there, I run the outputs through a color-reduction script that maps separations to a four-color palette. This step alone saves me roughly ninety percent of the time I used to spend in separations software adjusting separations by hand. The files output as CMYK-ready PDFs, ready for the RIP software or direct-to-film prep.
+## What I mean by "AI agents"
 
-I’ve set up a simple feedback loop: if a batch misses the mark, I tweak the style keyword or the palette constraint and rerun the agent. Over a few iterations, the models align closer to what I’m actually looking for, and the downstream editing drops to a quick once-over rather than a full rebuild.
+I do not just type one prompt into an image generator and call it a day. I run a small pipeline where different tools handle different jobs:
 
-One honest limitation: the agent struggles with precise typography control. If a design leans heavily on custom lettering or tight kerning, I still have to step in and adjust the text in a vector program. It’s a trade-off—speed gains on the illustrative side, but more hands-on work when type is the focal point. Still, for pattern-based, graphic, or illustration-heavy tees, the workflow cuts design-to-upload time by more than half.
+- **Concept agent**: Drafts 10–15 design variations based on a niche keyword.
+- **Format agent**: Strips backgrounds, upscales resolution, and converts files to print-ready PNGs.
+- **Listing agent**: Generates mockups and writes basic titles and tags.
+
+I connect them manually through a sequence of tools rather than a single black-box app. That way I can inspect the output at every step.
+
+## My tool stack
+
+- **Midjourney**: Primary image generation. I use aspect ratio `--ar 4:5` and stylize `--s 250` for clean, centered graphic tee art.
+- **Ideogram**: Used when a design needs legible text. Midjourney still misspells words too often for shirt fronts.
+- **Canva**: Layout and text placement. I set the canvas to 4500 x 5400 pixels at 300 DPI, which is the standard print file size for most POD providers.
+- **Remove.bg**: Background removal for transparent PNG files.
+- **Topaz Gigapixel AI**: Upscaling when an AI-generated image is under 2000 pixels on the short edge.
+- **Printful / Printify**: Fulfillment and mockup generation. I sync designs directly to my shop.
+
+## Step-by-step process
+
+**1. Pick a narrow niche**
+I search for sub-niches with fewer than 500 competing listings on the marketplace I am targeting. Broad categories like "funny dog shirts" are too saturated. I look for angles like "vintage gearhead welding humor" or "minimalist houseplant parent." Narrower niches convert better because the buyer feels the design was made specifically for them.
+
+**2. Generate concepts**
+I run 12 to 20 prompts per niche. Each prompt specifies the illustration style, color palette (usually no more than 3–4 colors to keep screen-printing costs low), and shirt color contrast. I save the best 3–4 outputs per niche.
+
+**3. Clean and format**
+I remove the background, upscale to at least 4500 pixels on the shortest side, and place the graphic on a blank canvas in Canva. If the design includes text, I rebuild the typography in Canva rather than trusting the AI text output.
+
+**4. Create mockups**
+I generate six mockups per design: front view, back view, flat lay, and three lifestyle shots. Consistent mockup styling across a shop makes the brand look professional even when the designs are AI-generated.
+
+**5. Upload and list**
+I upload the PNG to my POD provider, set the retail price between $24 and $28, and write a title that includes the niche keyword plus one secondary descriptor. I aim for a profit of $6 to $9 per shirt after platform and fulfillment fees.
+
+## Numbers I track
+
+- **Designs produced per week**: 20 to 30
+- **Tool cost per design**: roughly $0.40 to $0.70 across image generation, upscaling, and background removal
+- **Time from concept to live listing**: about

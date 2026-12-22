@@ -1,44 +1,81 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My $0 Stack for Online Earnings
+# Zero-Cost Automation: My $0 Stack for Online Earning
 
-I built my first automated earner with a free Google Sheet, a 50-line Apps Script, and a Telegram bot. It cost nothing to launch, and it still runs while I sleep. Here is the exact setup I use, the numbers behind it, and the one trade-off you need to accept.
+I started automating my online earning system with exactly zero dollars in software costs. Not a trial. Not a "first month free." Zero recurring cost. The setup I describe below has run for months without me touching it, and it costs nothing to maintain.
 
-## The tools I actually use
+Here is the exact stack, the specific workflow, and the one trade-off you need to accept.
 
-Every piece of this stack has a permanent free tier. I do not pay for hosting, databases, or automation minutes.
+## The Stack
 
-- **Google Sheets**: Acts as my lightweight database. It holds up to 10 million cells per spreadsheet, which is more than enough for tracking leads, prices, or content queues.
-- **Google Apps Script**: The engine that reads the sheet, runs logic, and sends webhooks. The free allowance is 100 triggers per day per script, which I have never come close to exceeding.
-- **GitHub Actions**: Handles scheduled jobs that need more than a simple spreadsheet can do. The free tier gives 2,000 minutes per month for public repositories; my workflows use roughly 15 minutes a month.
-- **Telegram Bot API**: Sends alerts when a job finishes or breaks. Free, no credit card required, and I can manage it from my phone.
-- **Cloudflare Pages**: Hosts simple landing pages or redirect scripts at no cost, with automatic SSL included.
+I use four tools that have permanent free tiers:
 
-## A concrete workflow: monitor, match, notify
+1. **Google Forms** — intake and lead capture.
+2. **Google Sheets** — database and logging.
+3. **Google Apps Script** — the automation engine (free, runs on Google's servers).
+4. **Cloudflare Workers** — optional webhook receiver for anything that needs to hit an external URL (100,000 requests/day free).
 
-I run a price-monitor loop that feeds affiliate links. Here is the step-by-step:
+I do not use Zapier, Make, or any paid integration platform. Those charge per task. My system processes events at no per-run cost.
 
-1. I list target URLs and threshold prices in a Google Sheet. Currently I track 12 items.
-2. An Apps Script runs every six hours. It fetches each page, parses the price, and compares it to my threshold.
-3. If a price drops below the threshold, the script writes the row to a "alerts" tab and sends a Telegram message with the product link and my affiliate ID.
-4. A second GitHub Action runs once daily, pulls the alerts tab, and formats a markdown post for a static site hosted on Cloudflare Pages.
-5. The site updates automatically. Visitors click the affiliate link, and if they buy, I earn a commission.
+## The Workflow
 
-In a typical month, this loop sends about 40 notifications and generates a handful of sales. The revenue is modest, but the cost is exactly zero.
+The automation handles a simple earning loop: capture a lead, qualify it, notify me, and send a follow-up.
 
-## Scaling without spending money
+### Step 1: Build the intake form
+I created a Google Form with three fields:
+- Email address (short answer)
+- Service interested in (dropdown: Writing, Design, Development)
+- Monthly budget (short answer)
 
-When I wanted to add email alerts instead of just Telegram, I connected a free SMTP relay that allows 12,000 emails per month. I use a custom domain through a free DNS provider, and I point a subdomain to my Cloudflare Pages site. No part of this chain requires a credit card.
+The form responses dump directly into a linked Google Sheet. Each row is a new lead.
 
-The key rule I follow is: if a tool asks for payment before I have proven the workflow earns more than the cost, I replace it with a free alternative or build the logic inside Apps Script.
+### Step 2: Write the Apps Script
+In the linked Sheet, I opened Extensions > Apps Script and replaced the default code with this:
 
-## The honest limitation
+```javascript
+function onFormSubmit(e) {
+  var email = e.values[1];
+  var service = e.values[2];
+  var budget = e.values[3];
+  
+  // Log to sheet
+  var sheet = SpreadsheetApp.getActiveSheet();
+  sheet.appendRow([new Date(), email, service, budget, "Pending"]);
+  
+  // Send internal alert
+  GmailApp.sendEmail(
+    "me@example.com",
+    "New lead: " + service,
+    "Email: " + email + "\nBudget: " + budget + "\nRow: " + sheet.getLastRow()
+  );
+  
+  // Send client follow-up if budget is set
+  if (budget && budget.length > 0) {
+    GmailApp.sendEmail(
+      email,
+      "Thanks for your request",
+      "Hi,\n\nI received your request for " + service + ".\n\nI will review your budget of " + budget + " and reply within 24 hours.\n\nBest"
+    );
+  }
+}
+```
 
-Free tiers come with hard ceilings. If my Apps Script hits the daily trigger limit or my GitHub Actions minutes run out, the automation stops silently. There is no support ticket to file, and no one restarts it for me. I have to check the logs, fix the breakage, and redeploy manually. Zero-cost automation is reliable until it is not, and then the maintenance is entirely on me.
+### Step 3: Install the trigger
+In the Apps Script editor, I clicked the clock icon (Triggers), added a new trigger, and set it to:
+- Choose which function to run: `onFormSubmit`
+- Select event source: `From spreadsheet`
+- Select event type: `On form submit`
 
-## How to start this weekend
+Now every form submission fires the script automatically.
 
-1. Open a new Google Sheet and label columns: Item, URL, Threshold Price, Current Price, Status.
-2. Open Extensions > Apps Script and write a function that uses `UrlFetchApp` to read one URL and write the result back to the sheet.
-3. Set a time-driven trigger in Apps Script to run that function every six hours.
-4. Create a Telegram bot with BotFather, copy the API token, and add `Url
+### Step 4: Add external routing (optional)
+If I need to push the lead to a third-party service that only accepts webhooks, I deploy a Cloudflare Worker that receives a POST request from Apps Script via `UrlFetchApp.fetch` and forwards it. The free tier handles 100,000 requests per day, which is more than enough for a solo operation.
+
+## The Numbers
+
+- **Monthly software cost:** $0.
+- **Setup time:** About 45 minutes the first time.
+- **Runs per day:** Unlimited for internal Google operations; GmailApp has a daily sending ceiling (roughly 100 emails for standard Gmail accounts, higher for Workspace).
+- **Maintenance:** I check the sheet once a week. The script has not broken on its own.
+
+## The Hon

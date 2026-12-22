@@ -32,11 +32,11 @@
   "last_commit": "c140237043a1458e728c7fa6f1ce2c1daf702cf3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "MIT engineers use AI to reduce wear and tear in green hydrogen production - MIT News",
+    "topic": "\"I can't give you that tokenizer\"",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "telegraph",
     "used_by": [
-      "devto"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -58,13 +58,15 @@
     "anthropic-updates-claude-constitution-to-curb-ai-misuse-al-j": 1797928655.0291452,
     "investigate-ai-threats-with-falcon-guardian-and-crowdstrike-": 1797933235.0678532,
     "us-congress-passes-ai-chip-export-restrictions-in-wake-of-nv": 1797934381.4521475,
-    "mit-engineers-use-ai-to-reduce-wear-and-tear-in-green-hydrog": 1797934647.094855
+    "mit-engineers-use-ai-to-reduce-wear-and-tear-in-green-hydrog": 1797934647.094855,
+    "google-gemini-helium-matches-claude-opus-5-5-on-ai-intellige": 1797935819.42262,
+    "i-can-t-give-you-that-tokenizer": 1797936723.559716
   },
   "warmup": {
-    "last_run": "2026-12-22 10:25",
-    "spent": 10,
-    "queue_posts": 6,
-    "bank_posts": 0
+    "last_run": "2026-12-22 10:54",
+    "spent": 21,
+    "queue_posts": 14,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
