@@ -1,51 +1,51 @@
 # AI tools for passive income
 
-# The AI Tools I Actually Use to Build Passive Income (And What Each One Costs Me in Time)
+# Building Semi-Passive Income With AI Tools: What Actually Worked For Me
 
-I make a few hundred dollars a month from income streams I built with AI tools. Not thousands, not a full-time replacement, and not the "I quit my job in 30 days" nonsense you see in thumbnails. I'm a developer who treats this like a side project with a spreadsheet, and after about a year of experimenting I have four streams that actually pay out and a graveyard of six that didn't.
+The first time I paid for an AI subscription, I treated it like a magic wand. I expected a revenue stream to appear. It didn't. What I eventually got instead was a set of boring, repeatable workflows that shave hours off products I already knew how to make. That's the honest version of this topic.
 
-This is the honest breakdown of what works, what each tool costs, and where the hidden time goes.
+I run a one-person software and content business. "Passive income" in my experience is a marketing phrase. What's actually achievable is *semi-passive*: you do concentrated work up front, then spend a few hours a month keeping the machine running. AI tools are genuinely useful for that, but only when you treat them as labor-saving assistants rather than authors.
 
-## Stream 1: Print-on-demand wall art (Midjourney + Printify)
+Here's what has worked, what it cost, and where it broke.
 
-I generate abstract and landscape art in Midjourney, upload the upscaled files to Printify, and connect Printify to an Etsy store. My best month so far was $412 from 11 posters and 4 canvas prints. The economics only work because Midjourney is a flat $30/month and Printify charges per order, so there's no inventory risk.
+## The Four Streams I Actually Built
 
-The part nobody mentions: keyword research eats more time than generation. I spend roughly two hours per batch of 20 designs writing Etsy titles and tags. The images take about 40 minutes. If I skip the SEO work, the designs sit at zero views. The honest ratio is 30% generation, 70% listing optimization.
+### 1. Digital template packs
 
-## Stream 2: A small niche blog monetized with display ads
+I sell small Notion and spreadsheet templates in the $7 to $15 range. Before AI, each pack took me roughly a weekend: outlining, writing instructions, creating demo data, formatting. Now I draft the documentation and sample content with a large language model, then edit heavily. First-pass generation takes about 45 minutes; editing takes another 2 to 3 hours. A pack that used to eat a weekend now eats a long evening.
 
-I write long-form articles with Claude as a drafting assistant, edit them by hand, and publish on a domain I bought for $12. Revenue comes from display advertising once traffic crosses the threshold. It took four months of weekly posts before the first payout arrived. The AI cut my writing time from roughly six hours per article to about two, but I still do all the editing, fact-checking, and internal linking myself.
+The AI does not write the template logic or the design. It writes the *surrounding* material: onboarding text, example entries, FAQ answers, marketing copy. That's the part I found tedious, so that's the part I delegate.
 
-Tools: Claude for drafting, Surfer SEO for on-page structure, and a basic keyword tool. Total monthly cost around $45. The constraint is that I cap myself at one article per week because quality drops fast if I push for more, and thin content doesn't rank.
+### 2. A small SEO content site
 
-## Stream 3: A Notion template pack sold on Gumroad
+I publish long-form comparison and how-to articles monetized with display ads and affiliate links. AI helps me outline, draft sections I'd otherwise stall on, and generate structured data for tables. It does not replace research. Every factual claim gets verified against primary sources, and I write the opinionated parts myself because that's what ranks and what readers trust.
 
-I built a project-tracking template for freelancers, wrote the documentation, and made a short demo video with an AI voiceover tool (ElevenLabs). It sells for $19. Lifetime revenue is around $1,800, which sounds nice until you realize it's spread over many months with long dry spells. The template took one weekend to build. The marketing took three weeks of posting in relevant communities and Reddit threads where I had genuine history.
+Production time per article dropped from about 8 hours to roughly 3.5. Revenue per article is modest and ramps slowly, but the marginal cost of adding one more article is now low enough that the backlog keeps growing.
 
-The lesson: the product is 20% of the work, distribution is 80%. AI helped with the copy and the voiceover, but it couldn't post in communities for me without reading as spam.
+### 3. A micro-SaaS feature, not a full product
 
-## Stream 4: Stock footage and AI-assisted clips (Pika + Runway)
+I didn't build an entire AI company. I added one paid feature to an existing small tool: a "rewrite this in plain English" button powered by an API. Development took two weekends. Maintenance is near zero because the model provider handles the heavy lifting, and I charge a small monthly add-on. It's the closest thing to passive I have, and it works precisely because the scope is tiny.
 
-I generate short atmospheric clips and list them on stock footage marketplaces. Revenue is small, around $30-60 per month, but it's genuinely passive after upload. The catch is that most marketplaces now require disclosure of AI-generated content and some reject it outright, so acceptance rates are low. I expect this stream to shrink as platforms tighten rules.
+### 4. Print-on-demand designs
 
-## What I stopped doing
+I use image generation tools to produce base artwork, then clean it up in a vector editor and upload to a print-on-demand platform. The AI gives me volume; my editing gives me quality. Designs that would have cost $30 to $80 from a freelancer now cost me roughly 20 minutes of cleanup each. Sales are unpredictable, but the cost of being wrong is low.
 
-- **Faceless YouTube channels with AI narration.** The RPMs were too low for the upload effort and the niche I picked was saturated.
-- **AI-generated ebooks on Amazon KDP.** Margins were thin and the quality bar for reviews was brutal.
-- **Automated Twitter/X threads.** Engagement looked good, conversions were zero.
+## The Tool Stack and Real Costs
 
-## The honest trade-off
+Nothing here is free at scale. My recurring bill:
 
-The limitation I promised: AI tools compress production time, but they do not compress the judgment required to choose what to build, who to sell to, and how to get found. Every failed stream I ran cost me real money and real hours, and the failures were almost always distribution and positioning problems, not generation problems. If you have zero appetite for marketing, SEO, and community participation, these tools will just help you produce mediocre content faster.
+- Chat-based AI assistant (pro tier): roughly $20 per month
+- Image generation subscription: roughly $10 to $30 per month depending on usage
+- API usage for the micro-SaaS: $15 to $60 per month, which scales with customers rather than with my time
+- SEO and keyword research tool: roughly $30 per month
 
-## A practical starting path
+Total fixed overhead lands around $60 to $80 per month. That's the number to beat each month before any of this counts as profit. I mention it because most "passive income with AI" content skips the subscription math entirely.
 
-If you're a developer wanting to test this cheaply:
+## The Workflow That Keeps Maintenance Low
 
-1. Pick one stream. Not four. I ran them in parallel and it cost me focus.
-2. Budget $40-60/month for tools and a $15 domain.
-3. Set a three-month checkpoint with a concrete revenue target, even a small one like $50.
-4. Track hours honestly. If a stream pays $30 after 40 hours, that's $0.75/hour and you should kill it.
-5. Keep a spreadsheet. Memory flatters failing projects.
+The trick is not generating more. It's generating *less, better*, and standardizing.
 
-The tools are cheap. The scarce resource is attention and the willingness to do the unglamorous 70% that AI can't do for you.
+1. **One template, many angles.** I keep a prompt library in a plain text file. Every product follows the same generation-then-edit loop so I never start from a blank prompt.
+2. **Batching.** I do all AI-assisted drafting in one block per week. Context switching kills the savings.
+3. **Human gate.** Nothing ships without a full read-through. AI output has a failure mode of being confidently wrong, and for digital products that's a refund or a bad review.
+4. **Version control for prompts.** When a prompt stops producing good output after a model update, I want to know what changed. I keep prompts in git alongside

@@ -1,48 +1,61 @@
 # Automation side hustles
 
-# I Run Three Automation Side Hustles. Here's What Actually Pays.
+# I Make $400–$1,200/Month Selling Small Automations I Built in a Weekend
 
-I started automating other people's boring work as a favor. A friend asked me to move data between two spreadsheets every morning. I wrote a script. He paid me $200 a month to keep it running. That one favor became three separate income streams, and none of them required building a SaaS or finding customers every week.
+I'm a freelance developer with a full-time job. About two years ago I realized my actual marketable skill wasn't "building apps" — it was "gluing APIs together so humans stop doing copy-paste work." That realization turned into a side income stream that's stayed steady across dry months in my consulting business.
 
-This is the field guide I wish I had before I started.
+Here's the model, the tools, and the parts nobody warns you about.
 
-## Stream 1: The "Internal Tool" Retainer
+## What "automation side hustle" actually means
 
-Small businesses run on duct tape. A real estate agent copies leads from a web form into a CRM by hand. A gym owner exports class attendance into a billing system every Monday. These tasks take 20 minutes and nobody wants to do them.
+Forget the fantasy of passive income bots. The real version is this: a small business owner has a task they or an employee do manually every week. You write code or configure a workflow that does it instead. You charge for the build and, ideally, a monthly retainer for hosting and maintenance.
 
-I find these by asking one question in local Facebook groups and Slack communities: "What's a task you do every week that you wish a robot could handle?" The replies are gold.
+Examples from my own book of work:
 
-My stack for this is intentionally boring: Python with Playwright or Selenium for browser automation, `requests` for APIs, and cron or GitHub Actions for scheduling. I charge a setup fee of $300–$800 depending on complexity, plus $75–$150 per month for hosting and maintenance. Most clients have been with me for over a year. The monthly fee is small, but five clients at $100 each is $500 a month for code that runs itself.
+- A property manager who manually copied new lease inquiries from a web form into a Google Sheet, then emailed a welcome packet. I replaced it with a Make.com scenario plus a small Python script that pulls tenant data, fills a PDF template, and emails it. Build: $350. Retainer: $40/month.
+- A solo recruiter who downloaded CSVs from three job boards every Monday and deduplicated them in Excel. I wrote a script that aggregates via API, dedups by email domain, and posts to a Notion database. Build: $600. Retainer: $60/month.
+- A Shopify store owner who manually refunded partial orders and restocked inventory. I built a private app that listens for refund webhooks and updates inventory. Build: $800. Retainer: $75/month.
 
-The trick is scoping. I only automate tasks that are deterministic — if step 4 depends on a human judgment call, I either skip it or build an approval step. Automating judgment leads to unhappy clients and lost retainers.
+None of these are SaaS. They're single-tenant, single-purpose, and that's why they sell.
 
-## Stream 2: Marketplace Automation Scripts
+## The stack I actually use
 
-There's a steady market for niche automation on platforms like Upwork and Fiverr. Not "build me an AI app" — that's a trap. I mean things like "download all invoices from my accounting portal as PDFs," "sync my Notion database with Google Sheets," or "monitor a competitor's price list and email me changes."
+I don't standardize on one tool. I pick based on who will own it after I'm gone.
 
-I productized this. I wrote a template repo with a config file, logging, retry logic, and a simple README. For each gig, I copy the template, swap in the selectors or API calls, and deliver. A typical gig takes 3–6 hours and sells for $150–$400. I also offer a "maintenance" upsell at $25/month, which most clients take because they don't want to touch code.
+- **Make.com (formerly Integromat)** — for clients who want to see and tweak their own workflows. Visual, cheap ($9–$29/month plans), and the debugger is genuinely good. Most of my builds start here.
+- **n8n (self-hosted)** — when a client has data they won't send to third parties. I run it on a $5/month VPS. One-time setup, you own the instance.
+- **Python + cron on a cheap VPS** — for anything needing real logic: PDF generation, fuzzy matching, scraping behind auth. Stack: httpx, pandas, reportlab, python-dotenv. Hosted on a $6 Hetzner or DigitalOcean droplet.
+- **Playwright** — for the ugly cases where a vendor has no API. Browser automation is brittle but sometimes it's the only door.
+- **Zapier** — I almost never recommend it for new builds because task-based pricing punishes high-volume workflows, but clients sometimes already have accounts. I'll use it to avoid forcing a migration.
 
-The honest part: this work is lumpy. Some weeks I get four orders, some weeks zero. It's not a salary. I treat it as a bonus layer on top of the retainers, not as a plan.
+## Pricing that doesn't eat your weekends
 
-## Stream 3: The Paid Integration Listing
+Early on I underpriced. A $150 build that took 12 hours taught me that. My current framework:
 
-This one is slower but compounds. I build a single automation — a connector between two popular tools — and list it as a product. Think "Shopify to Airtable sync" or "Stripe payment alerts to a Discord channel." I host it on a simple server, charge $9/month per user, and let it run.
+- **Discovery call: free, 20 minutes, with a hard rule.** If I can't estimate the build in 20 minutes, I charge $75 for a paid scoping session. Vague clients are the ones who drain you.
+- **Build price = estimated hours × $60–$90**, with a floor of $300. Anything below $300 isn't worth the context-switching and support.
+- **Retainer = hosting cost + 1 hour of support/month**, usually $40–$90. I require a retainer for anything I host. No retainer, no hosting — they get the code and a README.
+- **Change requests are billed separately**, quoted in writing before I touch anything.
 
-It took me four months to get ten paying users on my first listing. Growth was flat for weeks, then a Reddit mention doubled it. I'm not going to pretend this is fast money. But unlike client work, it doesn't demand my time once it's built, and the revenue is the most "passive" of the three.
+The retainer is the part that makes this a real income stream rather than a series of one-off gigs. Ten retainers at $50 average is $500/month for maybe 3 hours of actual work.
 
-## The Stack I'd Recommend Starting With
+## Where clients come from
 
-- **Zapier / Make** for no-code clients who want to own their automation. Good for simple flows, bad for anything with branching logic or auth quirks.
-- **Python + Playwright** for scraping and browser automation. The learning curve is real but the ceiling is high.
-- **GitHub Actions or a $5 VPS** for hosting. Don't over-engineer. A cron job on a cheap box has never failed me.
-- **Sentry or simple email alerts** for when a script breaks. Silent failures kill trust.
+Cold outreach doesn't work well for this. What works:
 
-## The One Limitation Nobody Mentions
+1. **Local business groups** — Facebook groups for real estate agents, accountants, small agency owners. I answer automation questions for free for two weeks, then DM the people whose problems match what I can actually solve.
+2. **Upwork, narrowly** — I don't bid on "build me an app." I search for keywords like "Zapier," "Make.com," "scrape," "CSV," "automate report." Those postings are from people who already know what they want and have budget.
+3. **Referrals from one good client** — my best month came from a single accountant who introduced me to three other accountants. Same industry, same pain points, copy-paste pitch.
 
-Automation side hustles rot. APIs change, websites redesign, auth tokens expire. A script I wrote for a client took six hours to fix after the target site added a new login flow. I quoted a flat fee and ate the cost. Now I build a buffer into every retainer quote and I tell clients upfront: "This will break at some point, and when it does, I fix it — that's what the monthly fee covers."
+## The honest limitation
 
-If you're not willing to maintain what you build, this isn't for you. The money is in the maintenance, not the first script.
+Automation work is unglamorous maintenance disguised as building. APIs change versions. A vendor quietly adds a CAPTCHA and your Playwright script dies at 2am. A client's Google Workspace admin revokes a token and their entire workflow stops. You will be the person woken up by a "why did my emails stop" message.
 
-## Where to Start This Week
+The trade-off I accepted: I keep builds small and stateless, I write runbooks for every scenario (literally a Markdown file in the repo: "if X fails, do Y"), and I cap retainers at a number of clients I can actually support in a single evening. My ceiling is about 15 active retainers. Beyond that, quality drops and I start dreading the inbox.
 
-Pick one repetitive task you do yourself. Automate it fully. Then ask one person in your network if they'd pay to have the same thing done for them. You'll learn more from that single conversation than from any course on "passive income." The demand is obvious once you start looking — most people are still copying and pasting.
+The other thing: this is not a path to quitting your day job unless you productize. Single-tenant custom work doesn't scale past your hours. If you want out, you eventually either build a template product (I haven't) or hire. I'm honest that I haven't cracked that step, and I'm fine with it — $500–$1,200/month of mostly-passive income on top of a salary is a good trade for me.
+
+## If you're starting from zero this week
+
+1. Pick one tool. Make.com if you're visual, Python if you code. Don't learn three at once.
+2. Automate something in your own life first — I started by auto-sorting

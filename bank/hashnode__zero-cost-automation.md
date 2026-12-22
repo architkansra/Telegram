@@ -1,43 +1,65 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Run for $0 a Month
+# Zero-Cost Automation: How I Run Workflows Without Paying a Subscription
 
-When I started automating my own work, I had no budget for it. So I built everything out of free tiers, open-source tools, and a handful of scripts. The surprising part: most of it still runs without a monthly bill. This is the exact stack, the limits I hit, and the one trade-off I would not repeat.
+I stopped paying for automation tools. Not because I object to subscriptions, but because most of what I need to automate costs nothing if you are willing to spend time instead of money. Over the last few years I have moved every repeatable task off paid platforms and onto free tiers, open-source software, and scripts I host myself. The result is a stack that costs exactly zero dollars per month, though it costs me a few hours of maintenance here and there.
 
-## What "zero-cost" actually means
+## What zero-cost actually means
 
-It does not mean zero effort. Every free tier has a ceiling, and every ceiling becomes a cron job you have to babysit. Zero-cost automation is really a trade: you pay with attention instead of money. If you are willing to spend an afternoon on setup and an hour a month on maintenance, you can automate a surprising amount of real work.
+Zero-cost automation does not mean zero-effort automation. It means you pay with setup time, debugging time, and your own server resources instead of a monthly credit-card charge. When something breaks, there is no support ticket to open. You are the developer, the DevOps engineer, and the customer-service department.
 
-## The stack
+The trade-off I accept is reliability versus price. A paid service usually handles uptime, rate limits, and API changes for you. A free tier or self-hosted tool makes those problems yours. I am okay with that for personal workflows and low-volume business tasks. I am not okay with it for mission-critical client infrastructure, which is where I draw the line.
 
-| Layer | Tool | Hard limit I work within |
-|---|---|---|
-| Triggers / scheduling | GitHub Actions | 2,000 minutes/month on private repos; unlimited on public |
-| Glue logic | Google Apps Script | 6 minutes per execution |
-| Workflow UI | n8n (self-hosted) | Depends on the host; I run it on an Oracle Cloud Always Free VM (2 ARM cores, 12 GB RAM, 200 GB storage) |
-| No-code glue | Make (free tier) | 1,000 operations/month |
-| Database | Google Sheets | ~5,000,000 cells per file; fine for small ledgers |
-| Notifications | Telegram Bot API | Free, no practical cap for personal use |
-| Cron pings | cron-job.org | Free; I use it as a backup trigger |
+## The tools I use
 
-Nothing in this list requires a credit card. That was my rule when I started, and I have kept it.
+These are the specific tools in my stack. All have permanent free tiers or are completely open-source.
 
-## Automation 1: Form submission to a tracked lead
+- **GitHub Actions**: 2,000 free minutes per month for private repositories, unlimited for public repositories. I use it to run scripts on a schedule without maintaining a server.
+- **Google Apps Script**: Completely free with a Google account. It runs JavaScript in Google’s cloud and can read/write Sheets, send email, and interact with Gmail.
+- **n8n (self-hosted)**: Source-available workflow automation. I run it on a $5 VPS using Docker. The community version is free; the cloud version is not.
+- **Python**: Standard library plus `requests` and `beautifulsoup4` for scraping and API work.
+- **Cron**: Built into Linux. I use it on the same VPS that runs n8n for jobs that do not need a visual workflow builder.
+- **Discord webhooks and Telegram bots**: Free notification endpoints. I send alerts to myself instead of paying for SMS or push services.
 
-This is the one I would build first if I started over. It replaces a manual copy-paste loop that used to eat 20 minutes a day.
+## A concrete automation I run every day
 
-1. A Tally or Google Form collects a name, email, and one-line request.
-2. A Google Apps Script `onFormSubmit` trigger fires. It writes a row to a "Leads" sheet with a timestamp, source, and a status column defaulting to `new`.
-3. The same script calls the Telegram Bot API with a short message: who, what, and a link to the row.
-4. A second Apps Script runs every morning via a time-based trigger. It scans for rows where `status = new` and older than 24 hours, and sends a single digest message instead of one ping per lead.
+I monitor a product page for price changes and post a message to a private Discord channel when the price drops. Here is the exact flow.
 
-The 6-minute execution cap is the binding constraint here. If your form gets hundreds of submissions in a burst, split the work: write fast in the trigger, do the slow stuff (enrichment, API calls) in the daily batch. I learned that the hard way after one trigger silently failed at 400 submissions.
+### Step 1: Write the checker script
 
-## Automation 2: Weekly content repurposing
+I keep a file called `check_price.py` in a private GitHub repository.
 
-I publish in one place and want excerpts elsewhere. The pipeline:
+```python
+import os
+import requests
+from bs4 import BeautifulSoup
 
-1. GitHub Actions runs a scheduled workflow every Sunday. It fetches my latest published post as Markdown from my CMS export.
-2. A Python step splits it into a 280-character excerpt, a short summary, and a "thread" of 3-5 bullets.
-3. Each piece is pushed to a "Queue" sheet in Google Sheets, one row per item, with a `scheduled_for` date column.
-4. A daily Apps Script reads rows where `scheduled
+URL = os.environ["TARGET_URL"]
+SELECTOR = os.environ["PRICE_SELECTOR"]
+WEBHOOK = os.environ["DISCORD_WEBHOOK"]
+
+headers = {"User-Agent": "Mozilla/5.0 (compatible; PriceBot/1.0)"}
+response = requests.get(URL, headers=headers, timeout=15)
+response.raise_for_status()
+
+soup = BeautifulSoup(response.text, "html.parser")
+price_element = soup.select_one(SELECTOR)
+
+if not price_element:
+    raise SystemExit("Could not find price element on the page.")
+
+current_price = price_element.get_text(strip=True)
+state_file = "last_price.txt"
+
+try:
+    with open(state_file, "r") as f:
+        last_price = f.read().strip()
+except FileNotFoundError:
+    last_price = None
+
+if current_price != last_price:
+    payload = {
+        "content": f"Price changed: {last_price} → {current_price}\n{URL}"
+    }
+    requests.post(WEBHOOK, json=payload, timeout=10)
+    with open(state_file,

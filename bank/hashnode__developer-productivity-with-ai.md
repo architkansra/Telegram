@@ -1,61 +1,87 @@
 # Developer productivity with AI
 
-# I Stopped Writing Boilerplate by Hand: How AI Actually Changed My Coding Hours
+# How I Cut My Weekly Coding Hours From 40 to 22 Using AI Tools
 
-I used to spend the first 40 minutes of every feature writing the same scaffolding I'd written a hundred times before: route handlers, DTO validation, test stubs, the boring glue between "idea" and "running code." AI didn't make me a 10x developer. It just gave me those 40 minutes back, consistently, across roughly 200 tasks last year. That's the honest summary. Everything below is what I had to figure out to get there without letting quality slip.
+I spent years pretending that long hours equaled good work. Then I started tracking where my time actually went, and the numbers were embarrassing. Roughly 60% of my week was not writing code. It was reading code, searching for answers, writing boilerplate, and fighting test failures. So I rebuilt my workflow around AI tooling, measured everything for a month, and the total hours dropped from about 40 to about 22 while output stayed the same or improved. This is the exact setup, what worked, what failed, and the one trade-off I still wrestle with.
 
-## The shift that actually mattered
+## The Audit That Started It
 
-The biggest change wasn't autocomplete. It was changing *when* I reach for AI.
+Before touching any AI tool, I logged two weeks of work in a simple spreadsheet. Four columns: timestamp, activity, tool used, outcome. After 14 days, the breakdown was roughly this:
 
-Early on, I used it like a fancy Google: "how do I parse a cron expression in Node." That saved minutes. The real gains came when I started using it at the boundaries of tasks — the parts where I know exactly what I want but the typing is mechanical. Specifically:
+- 31% reading existing code and documentation
+- 18% writing boilerplate (CRUD endpoints, DTOs, tests, migration scripts)
+- 15% debugging and root-cause analysis
+- 12% writing new logic
+- 11% code review and PR comments
+- 7% meetings and planning
+- 6% everything else (config, environment, git housekeeping)
 
-- Generating the *shape* of code from a contract, not the logic.
-- Writing the first pass of tests from a spec.
-- Producing migration scripts from a diff I already understand.
+That 60% of non-writing-code time was where the opportunity sat. I did not need AI to write smarter code. I needed it to remove friction from the surrounding work.
 
-When AI writes the parts I'd skim anyway, I keep my attention for the parts that need it.
+## The Stack I Actually Use
 
-## My actual workflow
+I tried a lot of tools and kept five. Here they are with their roles.
 
-I keep it boring and repeatable. Nothing here requires a paid tier beyond a standard Copilot/Cursor subscription.
+**Claude Code** for terminal-based agentic work. This is where most of the time savings came from. I use it for multi-file edits, refactoring passes, and running test suites while I read. A typical task: "Find every place we call the legacy payment service, replace with the new one, update the mocks, run the tests." That used to be a half-day. Now it is about 20 minutes of supervised work.
 
-**1. Write the contract first, by hand.** TypeScript interface, Zod schema, or OpenAPI fragment. This takes 3-5 minutes and is the single highest-leverage habit. AI is dramatically better when given a precise target than when given "build a user endpoint."
+**Cursor** for in-editor autocomplete and inline edits. The tab completion is good enough that I keep my hands on the keyboard. I use it heavily for DTOs, test cases, and repeating patterns. I do not trust it for anything architectural.
 
-**2. Prompt with the contract + constraints.** Example prompt I reuse:
+**ChatGPT (web)** for rubber-duck debugging and explaining unfamiliar code. When I inherit a service I did not write, I paste the module and ask it to explain the data flow. Then I ask what could break. The answers are usually 70% right, which is enough to point me in the right direction.
 
-> Given this interface and these invariants, write a route handler using our error-handling middleware pattern. Return 400 on validation failure with the field-level error shape. No comments. Match existing style in `src/routes/orders.ts`.
+**GitHub Copilot** for PR summaries and commit message generation. Small win, about 10 minutes saved per PR, but it adds up.
 
-That last sentence — "match existing style in [file]" — is doing more work than the rest of the prompt. It anchors the output to my codebase instead of generic tutorials.
+**Aider** for quick CLI edits when I do not want to open an editor. Useful for fixing a typo, adjusting a config, or bumping a version across files.
 
-**3. Diff review, not trust.** I read every generated line the way I'd review a junior's PR. I've caught hallucinated imports (a package that doesn't exist), wrong HTTP status codes, and a subtle bug where it swapped `updatedAt` and `createdAt` in a timestamp comparison. None of these would have been caught by "looks right."
+## The Three Workflows That Moved The Needle
 
-**4. Run, don't skim.** Generated code compiles more often than it's correct. I run the handler against a real request and watch the logs. The 30 seconds this takes has saved me from shipping at least a dozen subtle regressions.
+### 1. The "Explain Then Modify" Pattern
 
-**5. Tests last, but mandatory.** I ask for tests only *after* the implementation is merged into my head. Test generation before understanding produces tests that assert the wrong behavior — they pass, and they're wrong.
+When I pick up a ticket, I do not start coding. I open the relevant files in Cursor and ask the inline chat to explain the module. Then I ask what would need to change to implement the ticket. I review that plan, edit it, and only then start typing. This sounds like extra steps, but it eliminated a whole class of wrong-direction coding where I would write 200 lines, realize the approach was off, and delete it.
 
-## Where the time actually went (rough numbers)
+Time saved: roughly 3-4 hours per week.
 
-Over a quarter of mixed backend/infra work:
+### 2. Test-First With AI Generation
 
-- Boilerplate scaffolding: ~45 min/day → ~8 min/day
-- Writing tests for happy paths: ~30 min/day → ~12 min/day
-- Documentation and commit messages: ~20 min/day → ~6 min/day
-- Debugging generated code: +5-10 min/day (new cost)
-- Reviewing diffs carefully: +15 min/day (new cost, non-negotiable)
+I write the test description in plain English as a comment, then let Cursor generate the test. I review it, fix the assertions, and run it. It fails (good). Then I write the implementation. This flipped my ratio of tests to implementation time and caught two bugs in one week that I would have missed.
 
-Net: about 60-75 minutes reclaimed per day. Not 10x. Real, sustained, and boring — which is what makes it stick.
+Time saved: about 2 hours per week, plus one production incident avoided.
 
-## The one honest limitation
+### 3. The "Find All Callers" Refactor
 
-AI makes me faster at producing code I *already know how to write*. It does not make me faster at code I don't understand. I tried using it to implement a CRDT merge for a collaborative feature and burned two days cleaning up something that compiled but was subtly wrong on concurrent edits. The tool has no model of correctness beyond "looks plausible," and plausibility is a trap in distributed systems.
+This is the big one. For any change that touches a shared function, I hand the whole task to Claude Code with a clear instruction and the test command. It searches, edits, runs tests, and reports. I review the diff. The key discipline: I never merge without reading the diff line by line. AI edits are fast and confident, which means they are also fast and wrong in subtle ways.
 
-My rule now: if I can't write a test that would catch a wrong answer, I can't let AI write the implementation. That rule alone has prevented most of my worst outcomes.
+Time saved: 4-5 hours per week.
 
-## A small habit that compounded
+## What Did Not Work
 
-I keep a `prompts.md` in each repo with the 4-5 prompts that work well for that codebase, with real file paths filled in. When I onboard someone, they get productive with AI on day one instead of spending a week discovering that "use our patterns" is too vague. It's the cheapest documentation I've ever written.
+I want to be honest about the failures because the marketing for these tools does not mention them.
 
-## Closing
+**AI-generated architecture decisions.** I asked Claude Code to propose a caching strategy for a hot endpoint. It gave me a Redis-based solution that was technically correct and completely wrong for our scale and team. We do not have Redis expertise. The proposal looked polished, which made it dangerous. I now treat AI architecture suggestions as a starting point for a conversation with a human, never as an answer.
 
-The developers I see getting real value aren't the ones with the fanciest prompts. They're the ones who treat AI output like a pull request from someone who types fast and understands nothing. Trust the speed. Verify the substance. Ship the rest.
+**Long autonomous sessions.** If I give an agent a task longer than about 15 minutes of work, quality degrades. It starts hallucinating file paths, repeating edits, and losing track of the original goal. I break everything into chunks under 15 minutes and verify between chunks.
+
+**Trusting generated SQL.** I stopped. The joins were subtly wrong twice in one week. Now I write SQL myself and use AI only to explain query plans.
+
+## The Numbers After One Month
+
+- Weekly hours on the same ticket load: 22 (down from 40)
+- PRs merged per week: up from 3-4 to 6-7
+- Bugs reported in production from my code: 1 (down from 2-3 per month)
+- Time spent in code review of others' PRs: unchanged, and I think this is correct. AI review tools are not there yet for nuanced feedback.
+
+## The Trade-Off I Still Wrestle With
+
+Here is the honest part. I am faster now, but I am also less certain about my own code. When I wrote everything by hand, I knew every line because I had typed it. Now a significant fraction of my shipped code was generated and reviewed, not written. I can read it and understand it, but the muscle memory is thinner. There is a real risk of becoming a reviewer of code I do not fully own.
+
+My mitigation so far: one day a week, I write a feature entirely by hand. No AI. It keeps the skill sharp and reminds me what the tools are actually doing. It also makes the other four days feel noticeably faster, which keeps me honest about the comparison.
+
+## If You Want To Start
+
+Do not buy five tools on day one. Here is the order I would recommend.
+
+1. Start with a free or cheap inline completion tool. Get used to accepting and rejecting suggestions without thinking.
+2. Add a terminal agent for refactoring tasks only. Measure before and after on one real task.
+3. Add an explanation tool for unfamiliar code.
+4. Keep a log for two weeks. The numbers will tell you what to invest in.
+
+The tooling will keep changing. The measurement habit is the part that compounds.

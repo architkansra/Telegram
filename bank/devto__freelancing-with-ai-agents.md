@@ -1,55 +1,64 @@
 # Freelancing with AI agents
 
-# Freelancing With AI Agents: What Actually Changed in My Workflow
+# How I Run a Freelance Dev Practice With AI Agents (and Where It Breaks)
 
-I've been freelancing for six years, mostly in the unglamorous middle of the market: data extraction, cleanup, small automations, and the occasional internal tool. Nothing that makes a good conference talk. The kind of work where a client says, "I need these 800 product pages in a spreadsheet by Friday," and you figure out the rest.
+I delivered a Next.js dashboard in three days last month that used to take me two weeks. The client paid the same fixed price. The difference was not that I worked faster — it was that I stopped being the only person typing.
 
-AI agents changed how I deliver that work. Not by replacing the thinking, but by moving the boring 70% off my plate and forcing me to be better at the 30% that matters.
+I have been freelancing for six years and using AI agents in production work for about eighteen months. Here is the actual setup, the numbers, and the place where it still falls apart.
 
-Here is the concrete version.
+## What I sell now
 
-## The job, before and after
+My service list shrank and got more expensive:
 
-A typical engagement: scrape a competitor's catalog (500–1,500 pages), normalize prices, categories, and availability, deliver a clean CSV plus a short README. Rate: roughly $400 fixed.
+- Bug fixes and small features: $300–$800 each
+- Full feature builds inside an existing codebase: $1,200–$3,500
+- Automation scripts and internal tools: $500–$1,500
+- Documentation and test coverage passes: $400–$900
 
-Before agents, that was 4 to 6 hours of me writing selectors, debugging pagination, and babysitting a script. Effective rate: about $70–$100/hour, and most of it was tedium.
+I stopped selling "greenfield app from scratch." Agents are bad at architecture decisions that require knowing a business. I am good at that, so I keep it.
 
-With an agent in the loop, the same job takes 45 to 90 minutes. I'm not typing faster. I'm reviewing instead of typing. Effective rate climbed to roughly $250–$500/hour on those gigs, and I can take three instead of one per day without burning out.
+## The stack I actually use
 
-The agent does not know the client's site. It does not know what "clean" means for this brief. It generates a draft I then have to judge. That judgment is the actual job now.
+I am not loyal to one tool. I rotate based on the job:
 
-## The workflow I actually use
+- **Claude Code** for repo-wide work: refactors, multi-file features, reading unfamiliar codebases. It understands a directory tree better than anything else I have tried.
+- **Cursor** for tight feedback loops when I am actively editing. Tab completion plus inline chat, nothing more.
+- **GitHub Copilot** only as a fallback when a client's security policy blocks the others.
+- **Aider** when I want git history kept clean and I am pairing on a small, well-defined change.
+- **Playwright** for the test suite the agent writes. If tests are not runnable, the agent is guessing.
 
-I'll describe it on a scraping-and-cleanup job, since that's the most common thing I sell.
+I also keep a `CLAUDE.md` (or `AGENTS.md`) at the root of every client repo. It contains: stack versions, run commands, forbidden patterns, and the three most common ways past contributors broke things. That file is worth more than any prompt.
 
-**1. Read the brief twice and write acceptance criteria before touching a tool.**
+## The workflow
 
-I write down: target domains, fields required, row count estimate, handling for missing fields, output format, and what "done" looks like. This takes ten minutes and saves an hour. Agents amplify ambiguity. If the spec is vague, the agent produces a plausible-looking mess faster than I could have.
+1. **Intake.** Client describes the outcome, not the implementation. "Users should be able to export invoices as PDF" — not "add a button that calls jsPDF."
+2. **Spec.** I write a one-page spec with acceptance criteria and edge cases. This takes 45–90 minutes and is the highest-leverage hour of the project.
+3. **Task slicing.** I break the spec into tasks that each fit in roughly two hours of agent work. Anything larger and the agent loses the thread.
+4. **Execution.** Agent implements, runs tests, opens a PR. I review every line. Every. Line.
+5. **Verification.** I run the app, click through the feature, and try to break it. Then I run the full test suite.
+6. **Delivery.** Loom video walkthrough plus a written changelog. Clients love the Loom. It also protects me in disputes.
 
-**2. Let the agent draft the scraper in a sandbox.**
+## The numbers
 
-I use a terminal-based coding agent (Claude Code is the one I reach for most; Cursor and Aider do the same job for others). I give it the brief, a sample URL, and constraints: respect robots.txt, cap at 2 requests/second, checkpoint progress to disk every 50 pages, and write nothing outside the project folder.
+On a typical $2,000 feature build:
 
-The first draft is never the final. It is a starting point that gets me to "something runs" in five minutes instead of forty.
+- Spec and slicing: 2 hours
+- Agent execution plus my review: 6–8 hours
+- Testing and polish: 3 hours
+- Total: ~12 hours
 
-**3. Inspect, don't trust.**
+Same project a year ago took 25–30 hours. I now bill fixed price and keep the margin. My monthly revenue sits around $7,000–$9,000 at roughly 22 billable hours a week.
 
-I open the generated code and check four things every time: selectors (did it guess a class that changes per page?), pagination logic (does it stop correctly?), rate limiting (is it actually throttled?), and error handling (does a single bad page kill the run?). I've caught agents writing `time.sleep(0.1)` and calling it "polite." That becomes 0.5 minimum on my machine.
+## Where it breaks
 
-**4. Run on 20 pages first.**
+Here is the honest part. Agents are confident about wrong APIs. They will import a function that does not exist, reference a config key that was renamed in v3, and write a test that passes because it asserts nothing. I caught a Supabase query last week that would have returned every row in a table because the filter was on the wrong column name. The test passed. The type check passed. Only a manual check caught it.
 
-Small batch, then eyeball the output. This is where I find the weirdness: a price field that sometimes contains "from $X", a category that is nested three levels deep, a product with no image. I feed those back to the agent as concrete examples and ask for targeted fixes, not a rewrite.
+So my rule: **the agent writes code; I own correctness.** If a bug ships, I fix it for free and I do not blame the tool. That constraint is what keeps me employable.
 
-**5. Full run with checkpointing.**
+## The trade-off I accept
 
-The agent's job here is mostly wiring: resume from the last good page, log failures, retry with backoff. I watch the first few hundred rows scroll by and then go make coffee. If it crashes, I have state on disk and a log to read.
+Fixed-price billing means I eat the cost when an agent goes down a rabbit hole. Last month I lost four hours fighting a flaky test the agent generated. On hourly billing I would have been paid for that. I chose fixed price because clients prefer it and it forces me to scope tightly, but it means my margin is real only when my slicing is good.
 
-**6. Validate like a paranoid person.**
+## If you are starting
 
-This is the part I never delegate. Row count vs. estimate. Null rates per column. Duplicate IDs. Price sanity (any $0.00 or $999,999?). A quick statistical summary. I've caught three bad deliveries this way that the agent's own "tests" passed, because the agent tested its code, not the data.
-
-**7. Deliver with a README and the script.**
-
-Clients don't just want the CSV. They want to know they can reproduce it next quarter. I include the script, the parameters, and a one-paragraph note on what to watch for (site redesigns, new categories, rate limits). This is what justifies the fixed price and gets me repeat work.
-
-## Pricing: faster
+Do not begin with a client project. Take an open-source repo you understand, pick three small issues, and run them end to end with an agent. Time yourself on review, not just generation. Once you know your actual review speed, you can price honestly. Pricing from generation

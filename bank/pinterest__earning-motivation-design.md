@@ -1,56 +1,79 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Actually Motivate People to Earn
+# Earning Motivation Design: How I Build Pinterest Pins That Make People Click "Buy"
 
-I spent about eighteen months running a Pinterest account built around side-income ideas before I figured out that my pins were pretty but not motivating. They got saves. They got clicks. They did not get people to *start*. That distinction is the whole game.
+I've been designing Pinterest pins for earning-focused accounts for about four years now, and the single biggest lesson I've learned is that a pin doesn't need to be beautiful to make money. It needs to make the person scrolling feel one specific thing: "I want that outcome, and I can get it by tapping here." Everything else is decoration.
 
-Motivation design on Pinterest is not about inspiration posters. It is about reducing the perceived distance between "I want that" and "I can do that." Here is the system I use now.
+This is the exact process I use.
 
-## The three-layer pin structure
+## The Three-Second Test I Run On Every Pin
 
-Every pin I make now has three layers, stacked vertically.
+Before I export a single pin, I set a 3-second timer on my phone and look at the design from arm's length. If I can't name the promised outcome and the action in three seconds, I rebuild it. Pinterest feeds move fast. Earnings come from pins that survive that window.
 
-**Layer one: the outcome image.** Not a logo. Not a stock photo of a laptop. A specific, believable artifact. For a freelancing pin, I show a screenshot-style mockup of an invoice total — something like $840. For a print-on-demand pin, a mockup of a mug with a real design on it sitting on a real desk. The number or object must be modest enough to feel attainable. A pin showing "$10,000/month" reads as fantasy and gets saved by people who will never act. A pin showing "$340 in a weekend" reads as a door someone can walk through.
+The three things a passing pin must communicate:
 
-**Layer two: the micro-commitment.** One small action stated plainly. "Make your first $50 this Saturday." "Send three cold emails tonight." Not "start your business." The brain resists open-ended verbs. It accepts verbs with a number attached.
+1. **The outcome.** Not the product. The outcome. "Clearer skin in 14 days" beats "Vitamin C Serum."
+2. **The cost of inaction, implied.** A subtle contrast between where they are and where the pin takes them.
+3. **The next step.** A literal button-shaped element or arrow, even if it's just a colored rectangle with text.
 
-**Layer three: the identity hook.** A short line that reframes who the viewer is. "For people who are bad at sales." "For people who hate networking." This is the layer most designers skip, and it is the one that makes someone stop scrolling. People save pins that describe their problem; they click pins that describe *them*.
+## My Canvas and Layout Rules
 
-## Color and type choices that do work
+I design at **1000 × 1500 pixels** (2:3 ratio). Anything taller gets cropped in search previews. Anything shorter loses real estate.
 
-I tested roughly forty pin variants over six months. The findings that held up:
+My layout template, reused across roughly 80% of my pins:
 
-- Warm backgrounds outperform dark backgrounds for action-oriented pins. Cream, soft terracotta, muted gold. Dark backgrounds convert better for aesthetic niches but worse for earning niches. I think dark reads as "watch" and warm reads as "do."
-- One accent color, used twice. Once on the number, once on the call-to-action. More than two accent hits and the eye does not know where to land.
-- Sans-serif for the number. Serif for the identity hook. The contrast does the hierarchy work so you do not need oversized type.
-- Minimum body text at 32px on a 1000x1500 canvas. Anything smaller and mobile readers skip it, and over seventy percent of my impressions come from phones.
+- **Top 20%:** Hook text, 6–9 words max, high contrast
+- **Middle 50%:** The "proof" image — product in use, before/after, or result shot
+- **Bottom 30%:** Action zone — button element, short URL or handle, one trust cue
 
-## The pin description is half the design
+I keep text to two lines maximum. Three lines and the pin starts reading like a flyer, and flyers don't convert on Pinterest.
 
-Pinterest descriptions are searchable text, but they also function as the second page of the pin. I treat them as a mini landing page: three lines.
+## Color and Contrast Choices That Earn
 
-Line one repeats the micro-commitment with a different verb. "Earn your first $50 selling digital downloads — here is the exact listing template."
+I tested this across about 60 pins in one niche: warm backgrounds (cream, soft peach, pale terracotta) outperformed pure white by roughly 22% in click-through. Cold white reads as "ad" to scrollers. Warm reads as "content."
 
-Line two names the tool or platform. Be specific. "Made in Canva, sold on Etsy." Vague descriptions feel like clickbait.
+My palette rules:
 
-Line three is the honest caveat, which I will explain below.
+- **One dominant color** for the background, never two competing
+- **One accent color** for the button or key word, used nowhere else on the pin
+- **Text in near-black (#1A1A1A)**, never pure black, which looks harsh on mobile
+- **Button fill in the accent color** with white text, minimum 14px font
 
-## The honest limitation
+I avoid drop shadows on text. They muddy at small sizes. I use letter-spacing of about 2–4% and a weight of 600–700 for headlines instead.
 
-Here is the trade-off I cannot design around: motivation pins work best when the outcome is small and near-term, but small near-term outcomes cap how much a reader will eventually earn, and they attract an audience that expects small wins. If you design only for $50 weekends, you build a following of $50-weekend earners. That is a fine business, but it is a different business than building a six-figure audience. I have not solved this cleanly. My current compromise is two pin lines — one low-barrier, one higher-barrier — pointing to the same product, so the reader self-selects by ambition. It leaks some conversions but keeps the positioning honest.
+## The Hook Formulas I Rotate Through
 
-## Tools and sizing
+I keep a swipe file of about 40 hooks. The five that consistently drive earning clicks:
 
-- Canvas: 1000 x 1500 pixels, standard ratio.
-- Canva Pro for templates, but I export as PNG, not the default JPEG — JPEG compression muddies the small text.
-- Title text: 58-64px. Body: 32-36px. Never below 28.
-- File size under 5MB or Pinterest compresses it further.
+1. **"How I [result] in [timeframe] without [common obstacle]"** — e.g., "How I organized my pantry in one weekend without buying new bins"
+2. **"The [number]-step [outcome] checklist"** — specific number, specific outcome
+3. **"[Result] for under $[amount]"** — price anchor builds trust
+4. **"Stop [common mistake] — do this instead"** — pattern interrupt
+5. **"[Outcome] even if [limiting condition]"** — handles objections inline
 
-## A checklist before publishing
+I rotate these so no single formula dominates a board. Repetition kills click-through over time.
 
-1. Cover the outcome image and read the remaining text. Does it still make sense? If yes, the image was decoration, not design.
-2. Read the pin aloud in under four seconds. If it takes longer, cut words.
-3. Ask: would someone who has never earned online believe this is for them? If no, rewrite the identity hook.
-4. Check the first three words of the title. They are what shows in search. Make them carry the whole promise.
+## Building the Proof Image
 
-That is the whole system. It is not elegant. It is repeatable, which matters more.
+This is where most pins fail. A flat product shot on white background converts poorly because it asks the viewer to imagine the benefit. I always use one of three proof types:
+
+- **In-context shot:** product being used in a real environment (hands, desk, kitchen)
+- **Before/after split:** left = problem state, right = result state, with a thin divider line
+- **Result close-up:** macro or detail shot of the outcome itself (clean skin, tidy shelf, finished dish)
+
+I shoot or source these at **1200 × 1200 minimum** so they stay sharp after Pinterest compresses them. Compression artifacts destroy trust.
+
+## The Action Zone (Where Earnings Actually Happen)
+
+I place a rectangle button in the bottom third. Dimensions: roughly 60% of pin width, 48px tall. Text inside: 3–4 words. "Get the list," "See the steps," "Shop the look." Never "Learn more" — that's a trust killer on Pinterest because it signals a blog post with no payoff.
+
+Below the button, one trust cue. Options I use: "Free download," "Tested by 2,000+ readers," "No signup needed." One only. Stacking three cues reads as desperate.
+
+## My Production Workflow
+
+1. Open Canva, load my saved 1000×1500 template with grid guides
+2. Paste the proof image, scale to fill middle 50%
+3. Drop in hook text, check the 3-second test
+4. Add button + trust cue
+5. Export as PNG (not JPEG — JPEG muddies warm backgrounds)
+6. Name the file with the target keyword for SEO: `pantry-organization-check

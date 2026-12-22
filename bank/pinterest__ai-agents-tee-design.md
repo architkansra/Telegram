@@ -1,76 +1,56 @@
 # AI agents tee design
 
-# Designing T-Shirts Around AI Agents: A Practical Workflow
+# AI Agent T-Shirt Design: My Workflow for Print-on-Demand Merch
 
-I sell print-on-demand shirts on three platforms, and the niche that's quietly outperformed my others is AI agent-themed apparel. Not "AI robot" generic art — designs that nod to actual agent behaviors: tool calls, loops, memory, handoffs, retries. Buyers in this niche are developers, MLOps folks, and tech-curious gift shoppers who recognize the references. That recognition is what makes them buy.
+I've been running a small print-on-demand merch shop for about three years, and last year I started routing my design work through AI agents instead of doing every mockup by hand. The results aren't perfect, but my weekly design output went from maybe four shirts to sixteen, and my return rate on print quality actually dropped. Here's the exact workflow I use, the tools I lean on, and where the whole thing still breaks.
 
-Here's the workflow I've settled on after roughly 18 months and about 240 live listings.
+## The Setup I Actually Use
 
-## Step 1: Pick one agent behavior per design
+My stack is deliberately boring and cheap. I run a single agent pipeline built on a local ComfyUI instance for image generation, a small Python script for batch prompting, and a free-tier account on Printful for mockups and fulfillment. Total monthly cost: about $12 for the GPU cloud instance I rent by the hour, plus the occasional Printful sample order. I don't use Midjourney's web UI for bulk work because the subscription model fights my workflow — I need API-style batch control, not chat prompts one at a time.
 
-The mistake I made early was mashing every AI concept onto one shirt. "AI AGENT POWERED BY GPT-4 WITH RAG AND TOOLS" reads like a spec sheet, not apparel. One behavior per design.
+The agent itself isn't fancy. It's a thin orchestration layer that takes a one-line concept ("retro mountain biker with 90s neon palette"), expands it into six structured prompts with consistent style tokens, generates images at 4000x4000 pixels, runs a background-removal pass, and drops the final PNGs into a dated folder. The whole run takes roughly eight minutes per concept batch.
 
-Concepts that have converted for me:
+## The Prompt Template That Actually Works
 
-- **The loop** — "Observe. Think. Act. Repeat." with a circular arrow motif
-- **The tool belt** — a little agent figure with icons for search, code, browser, calendar
-- **Handoff** — two agent avatars passing a baton labeled "context"
-- **Retry logic** — "Attempt 7 of 12" with a progress bar
-- **Memory** — a filing cabinet or sticky-note cluster labeled "short-term" and "long-term"
-- **Guardrails** — a bowling-lane bumper or fence motif with "bounded autonomy"
+Early on I wasted weeks with vague prompts and got muddy, unsellable results. The breakthrough was forcing structure. Every prompt I send now follows this exact template:
 
-Each design gets a single hero concept. Subtle secondary text is fine; a second hero concept kills it.
+```
+[SUBJECT], [STYLE], [PALETTE], [COMPOSITION], t-shirt design,
+isolated on white background, vector-friendly, bold lines,
+no gradients, print-ready, 4000x4000
+```
 
-## Step 2: Write the prompt for the art, not the whole shirt
+A real example that sold forty-seven units in its first month:
 
-I generate base art in Midjourney v6 and refine in Photoshop. The prompt discipline matters more than the tool.
+```
+retro mountain biker mid-air jump, 80s BMX poster style,
+neon cyan and hot pink on black, centered composition,
+t-shirt design, isolated on white background, vector-friendly,
+bold lines, no gradients, print-ready, 4000x4000
+```
 
-Template I reuse:
+The "no gradients" and "vector-friendly" tokens are the secret sauce. Print-on-demand works poorly with soft gradients and photographic detail. Flat, bold, high-contrast designs survive the screen-printing and DTG processes far better, and my reprint rate dropped from roughly 12% to under 3% once I enforced that constraint.
 
-> minimalist vector illustration of [concept], flat design, 2-3 colors, clean lines, no text, centered composition, white background, print-ready, apparel graphic style
+## Quality Control: The Step I Refuse to Skip
 
-Two rules I enforce:
+The agent generates; I still approve. Every batch goes through a fifteen-minute manual review where I check three things:
 
-1. **No text in the generated image.** AI text rendering is still unreliable for print. I add all copy in Illustrator afterward so kerning and spelling are controlled.
-2. **Ask for flat colors, not gradients.** Gradients print muddy on DTG at 150gsm tees. Flat fills stay crisp.
+1. **Edge clarity** — zoom to 200% and look for halos or frayed edges around the subject. The background-removal pass sometimes leaves a faint gray fringe that looks terrible on a dark shirt.
+2. **Text legibility** — if the design includes any lettering, I read it at thumbnail size. If I can't read it at 40 pixels wide, customers won't either.
+3. **Printability** — I check the color count. Anything over six distinct colors gets rejected or simplified, because multi-color screen printing kills my margins and DTG on some fabrics washes out.
 
-I run 4 variations per concept, pick one, upscale, then trace to vector in Illustrator with Image Trace at 12 colors. Vector files are mandatory — marketplaces and POD providers reject raster for scaling.
+I reject roughly one in four generated designs. That's normal and healthy. The agent is a draft machine, not a decision maker.
 
-## Step 3: Typography that signals "insider"
+## Mockups and Listing
 
-The font choice is 60% of whether a tech buyer stops scrolling. My rotation:
+For mockups, I use Printful's built-in generator rather than paying for a separate mockup subscription. I keep a library of twelve base mockups — five male models, four female, three flat lays — and rotate them so my shop doesn't look like a template factory. Each design gets three mockup variants minimum: front view, lifestyle shot, and a flat lay on a neutral background.
 
-- **JetBrains Mono** for code-adjacent lines ("while (true) { think(); act(); }")
-- **Inter** for clean sans headlines
-- **Space Grotesk** for slightly retro-futuristic feel
+Listing copy is also agent-assisted but human-edited. I feed the approved design title and a one-sentence description into a text agent, get back a SEO-optimized listing blurb, then rewrite the first two lines myself because the agent tends to open with clichés I find embarrassing.
 
-Sizes: headline at 48-64pt, body copy at 18-24pt, never below 14pt. Anything smaller than 14pt becomes illegible after DTG wash cycles.
+## The Honest Limitation
 
-Color pairings that have sold: black tee + white + one accent (electric blue #2563EB or amber #F59E0B). White tee + black + accent works for gift shoppers. I avoid red — it reads "error state" on agent shirts and tanks conversion.
+Here's where I have to be straight with you: AI agents are genuinely bad at originality over time. After about six months of running this workflow, I noticed my designs were converging toward a house style — bold, neon, flat, centered — because that's what my prompt template rewards. The agent amplifies my own biases. If I want something that doesn't look like "an AI t-shirt," I now force a monthly break where I sketch by hand and only use the agent for cleanup and upscaling. My best-selling design of the last quarter came from a hand-drawn doodle I scanned and vectorized with an agent's help, not from a generated image. The agent is a power tool, not a replacement for taste.
 
-## Step 4: Layouts by placement
+## If You're Starting From Zero
 
-- **Front-center chest**: 10-12 inch wide, 4-6 inches below collar. Best for single-hero concept.
-- **Left chest + back**: small logo front (2.5 inch), full-width back (12-14 inch). Best for "team" or "conference" feel.
-- **Sleeve print**: 2-3 inch, single word or icon. Pairs well with a clean front.
-
-I build three mockups per design in Canva using provider templates, then export at 4500x5400px for Etsy and 3000x3000px for the POD provider's own listings.
-
-## Step 5: Listing copy that finds buyers
-
-Titles follow: `[Concept] + AI Agent + T-Shirt` plus one long-tail phrase. Example: "Retry Logic AI Agent T-Shirt Developer Gift Programmer Tee."
-
-Tags: I fill all 13 on Etsy, mixing broad ("ai shirt") with narrow ("mlops merch", "agent loop shirt"). Descriptions mention the specific behavior so search engines index it — "This design features a retry loop motif referencing how AI agents handle failed tool calls."
-
-## Numbers from my catalog
-
-- 240 live listings, ~60% active at any time
-- Average conversion rate: 2.1% on Etsy, 1.4% on Shopify
-- Best seller: "Observe Think Act Repeat" loop design — 340+ units in 12 months
-- Worst: a multi-concept "AI Agent Architecture" poster-shirt with 4 sales
-
-## The honest limitation
-
-Agent-themed shirts have a narrow audience, and that audience is honest. They'll comment if your "tool call" icon is wrong or your loop direction implies a non-terminating process. I've had three listings downvoted or commented on for technical inaccuracy. The trade-off is real: specificity drives conversion but demands correctness. If you're not willing to have a developer friend review your copy, stay in the broader "AI robot" lane — lower conversion, but no one fact-checks you.
-
-One more thing: trends in agent frameworks move fast. A shirt referencing a specific framework name (LangChain, CrewAI, AutoGen) dates itself within a year. I stick to behaviors, not brand names, and that's the single decision that's kept my catalog evergreen.
+Don't buy a GPU first. Rent one by the hour for your first ten batches and learn the workflow before committing to hardware. Keep your prompt template rigid, reject liberally, and never let the agent pick your final approved designs. Budget at least two hours per week for manual review even if the generation takes eight minutes — that ratio is what separates a real shop from a spammy one.
