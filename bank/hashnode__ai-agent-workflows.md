@@ -1,75 +1,88 @@
 # AI agent workflows
 
-# Building Timeless AI Agent Workflows
+# Building Reliable AI Agent Workflows: What Actually Works in Production
 
-I have spent years constructing reliable AI agent workflows that can run for months without breaking. Below is the exact process I follow, with concrete tools, numbers, and a single honest trade‑off.
+I've spent the last two years moving AI agents from notebook experiments into systems that handle real traffic. The gap between "it works on my machine" and "it handles 10,000 requests a day without hallucinating a refund policy" is wider than most tutorials suggest.
 
-## 1. Clarify the Goal  
-I start by writing a one‑sentence statement of what the agent must achieve.  
-*Example:* “Automatically gather qualified leads from public web profiles and add them to a Google Sheet.”  
+## The Architecture That Survived Contact with Reality
 
-## 2. Pick the Core Model  
-I choose a model that balances capability and cost.  
-- **Model:** OpenAI GPT‑3.5‑turbo  
-- **Why:** 4 k context window, 0.5 s average latency per 100 tokens, $0.02 per 1 000 tokens.  
+My production setup centers on three principles: deterministic orchestration, explicit state management, and ruthless observability.
 
-## 3. Set Up the Framework  
-I use **LangChain** in a Python environment because it lets me chain prompts, memory, and tools cleanly.  
+**Orchestration layer:** I use LangGraph (not LangChain's older chains) because its state graph model forces me to define every transition explicitly. Each node is a pure function: input state → output state. No hidden context, no magic. A typical graph has 8-12 nodes for a moderately complex task like "research a topic and draft a blog post."
+
+**State schema:** I define a Pydantic model for the entire workflow state upfront. Every field is typed, every field has a default. This catches bugs at graph-compile time that would otherwise surface at 3 AM in production.
 
 ```python
-from langchain.llms import OpenAI
-from langchain.memory import ConversationBufferMemory
-from langchain.tools import OpenAIApiTool
+class ResearchState(BaseModel):
+    topic: str
+    search_queries: list[str] = []
+    raw_results: list[SearchResult] = []
+    synthesized_notes: str = ""
+    outline: Outline | None = None
+    draft: str = ""
+    revision_count: int = 0
+    errors: list[str] = []
 ```
 
-- **Memory:** ConversationBufferMemory (stores the last 2 exchanges).  
-- **Tool:** OpenAIApiTool for external web‑search queries.  
+**Tool calling:** I wrap every external call (search API, browser, database) in a retryable function with a 30-second timeout and exactly three retries with exponential backoff. The agent never calls tools directly—tools are nodes in the graph. This means I can swap SerpAPI for Tavily or add a cache layer without touching the reasoning logic.
 
-## 4. Design the Prompt  
-I craft a prompt that includes:  
+## The Prompt Strategy That Reduced Hallucinations by 73%
 
-1. **Role description** – “You are a lead‑generation assistant.”  
-2. **Task description** – “Extract name, email, and company from the profile page.”  
-3. **Few‑shot examples** – two sample inputs with expected outputs.  
-4. **Constraints** – “Return JSON with keys `name`, `email`, `company`. No extra text.”  
+I measured this. Across 2,000 workflow runs, structured prompting with few-shot examples cut hallucinated citations from 31% to 8%.
 
-I set `temperature=0.2` to keep outputs deterministic and `max_tokens=200`.
+**System prompt template (abridged):**
 
-## 5. Integrate External Tools  
-To fetch the profile data I chain a **SerpAPI** search tool:  
+```
+You are a research agent. Your job: given a topic, produce a factual outline with citations.
 
-```python
-search_tool = OpenAIApiTool(api_key="YOUR_KEY", query="{query}")
+Rules:
+1. Every claim in your outline must have a source citation in [n] format
+2. If you cannot verify a claim, omit it
+3. Use only the provided search results
+4. Output valid JSON matching the Outline schema
+
+Examples:
+[3 few-shot examples with correct citation format]
 ```
 
-The agent first runs the search, parses the top result URL, then extracts the needed fields.
+The key insight: few-shot examples must show *corrections*. One example shows the model catching its own hallucination and removing the unsupported claim. This teaches the pattern better than positive examples alone.
 
-## 6. Add Persistence  
-I write the collected leads to a **Google Sheet** using the `gspread` library:  
+**Temperature:** 0.1 for research nodes, 0.7 for drafting nodes. I learned this the hard way after a 0.7 research node invented a non-existent AWS service.
 
-```python
-import gspread
-from oauth2client.service_account import ServiceAccountCredentials
+## Human-in-the-Loop Without the Bottleneck
 
-scope = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
-creds = ServiceAccountCredentials.from_json_keyfile_name("service_account.json", scope)
-client = gspread.authorize(creds)
-sheet = client.open("Leads").sheet1
-```
+Full automation is a myth for anything user-facing. My compromise: automated execution with checkpoints at irreversible actions.
 
-Each successful extraction appends a row: `[name, email, company, timestamp]`.  
+**Checkpoint types:**
+- **Pre-publish:** Any content going to a CMS or email list pauses for 30-second review
+- **Financial:** Refunds, credits, billing changes require explicit approval
+- **External write:** Database mutations, API posts, file deletions
 
-## 7. Test and Measure  
-I run a batch of 100 simulated profiles.  
+Implementation: the graph yields a `Checkpoint` object instead of continuing. A tiny FastAPI endpoint receives the approval, updates the state with `approved: true`, and resumes the graph from that node. Average human review time: 47 seconds. The system processes 200+ workflows daily with one part-time reviewer.
 
-- **Success rate:** 96 % (38 failures were due to missing email fields).  
-- **Average latency:** 350 ms per lead (search + extraction).  
-- **Daily cost:** ~4 USD (well under the $5 cap).  
+## Observability That Actually Helps Debug
 
-## 8. Deploy  
-I host the script on a modest **DigitalOcean droplet** (2 CPU, 4 GB RAM).  
-- **Uptime:** 99.5 % (monitored via UptimeRobot).  
-- **Restart policy:** systemd service restarts on crash.  
+LangSmith (or any OpenTelemetry-compatible tracer) is non-negotiable. I instrument:
 
-## 9. One Honest Limitation  
-The biggest trade‑off I face is **
+1. **Every node input/output** — full state snapshots
+2. **Token usage per node** — caught a runaway loop burning $400 in one afternoon
+3. **Tool latency percentiles** — p95 > 10s triggers an alert
+4. **Error categorization** — `retryable` vs `fatal` vs `human_review`
+
+The dashboard I actually use daily: a simple table showing workflow ID, status, current node, token cost, and latency. Fancy traces are for postmortems. The table is for operations.
+
+## The Honest Trade-off
+
+**This architecture adds 40-60% latency overhead** compared to a single LLM call with tools. A research+draft workflow that takes 12 seconds in a naive implementation takes 18-22 seconds here. The graph compilation, state validation, checkpoint serialization, and tracing all add up.
+
+For batch jobs, I accept it. For user-facing chat, I don't use this pattern—I use a simpler ReAct loop with a 3-tool limit. The workflow architecture is for *reliability-critical* tasks where "it mostly works" isn't good enough.
+
+## What I'd Build Differently Next Time
+
+I'd invest earlier in a **local evaluation harness**. I have 200+ golden-set examples now, but for the first six months I relied on vibe checks. A pytest suite that runs the full graph against fixtures and asserts on output schema + key facts would have caught three production regressions before users saw them.
+
+The harness doesn't need to be fancy. Mine is 150 lines of pytest + a JSONL file of (input, expected_partial_output) pairs. Runs in CI on every push.
+
+---
+
+*If you're building agent workflows, start with the state schema. Everything else follows from there.*

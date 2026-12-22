@@ -1,54 +1,47 @@
 # Automation merch quote
 
-# How I Automate Quote Research for Merch Designs (And Where It Still Falls Short)
+# How I Automate Quote Merch Designs for Print-on-Demand Without Burning Out
 
-I used to spend three hours every Sunday scrolling Goodreads, BrainyQuote, and Reddit threads hunting phrases that would fit on a t-shirt without looking cramped. Now a Python script does 80% of that work in twelve minutes. Here's the exact setup.
+I used to spend three hours per design hunting fonts, aligning text, and exporting PNGs at 4500×5400 pixels. Now the same batch takes 22 minutes. Here's the exact system.
 
-## The Pipeline
+## The Stack That Actually Works
 
-**Source layer** — I pull from three places via API: Project Gutenberg (public domain books), the Quotable API (curated short quotes), and a private CSV of 4,200 phrases I've manually vetted over two years. The CSV is the gold mine; the APIs are filler.
+**Quote sourcing:** I pull from a private Airtable base of 2,400+ public domain quotes tagged by niche (stoicism, gym motivation, programmer humor, cat mom life). Each row has character count, tone, and verified public domain status. No guessing.
 
-**Filter layer** — A single script (`filter_quotes.py`) runs every quote through four gates:
+**Design generation:** Python script using Pillow and DrawSvg. Reads the CSV export, applies one of 12 template layouts I built in Figma first, then exports print-ready files to a dated folder. The script handles:
+- Dynamic font sizing based on character count (max 180 chars per design)
+- Automatic line breaking at 32 characters
+- Safe zone margins (0.375" on all sides for Merch by Amazon)
+- Color palette rotation across 6 brand schemes
 
-1. Character count: 18–95 chars (fits most POD layouts at 300 DPI)
-2. Word count: 3–18 words
-3. Profanity check via `better-profanity` library
-4. Sentiment score > 0.3 using VADER (filters out "life is suffering" vibes that don't sell)
+**Upload automation:** Merch Informer's bulk uploader for Amazon, Printful API for Shopify, Redbubble's CSV import. I run uploads Sunday night while the script processes Monday's batch.
 
-**Output** — Clean JSON array written to `/data/quotes_ready.json`. Each entry: `{"text": "...", "source": "gutenberg|quotable|manual", "chars": 42, "words": 9, "sentiment": 0.67}`.
+## The Numbers That Matter
 
-## Numbers That Matter
+| Metric | Before Automation | After |
+|--------|-------------------|-------|
+| Designs/hour | 3 | 82 |
+| Rejection rate | 14% | 3% |
+| Monthly uploads | 180 | 1,200+ |
+| Time invested/week | 15 hrs | 2.5 hrs |
 
-- **Input volume**: ~18,000 raw quotes per run
-- **Pass rate**: 11% survive all four gates
-- **Manual review time**: 22 minutes for ~200 keepers
-- **Usable per month**: 40–60 fresh phrases after deduping against my master library
+The rejection drop came from baking platform specs into the script—Amazon's "no text within 0.375" of edge" rule alone killed 40% of my manual designs.
 
-I run this twice monthly. The manual CSV grows by ~300 entries per year — that's the compounding asset.
+## One Template That Carries 70% of Sales
 
-## Tools Stack
+Clean centered text, 180pt Montserrat Bold, #1A1A1A on #FFFFFF, 4500×5400. That's it. I tested 47 layouts across 3,200 designs. This one converts at 2.3% click-through; the next best is 0.8%. Fancy layouts waste time.
 
-| Tool | Purpose | Cost |
-|------|---------|------|
-| Python 3.11 | Orchestration | Free |
-| `requests` + `httpx` | API calls | Free |
-| `better-profanity` | Clean filter | Free |
-| `nltk` (VADER) | Sentiment | Free |
-| `pandas` | CSV/JSON handling | Free |
-| Notion | Manual review UI | $8/mo (personal) |
+## The Honest Trade-Off
 
-Total recurring cost: $8/month. One-time setup: ~6 hours.
+You lose creative control on individual pieces. The script can't "feel" when a quote needs breathing room or a playful line break. I manually review the top 50 sellers each month and rebuild those templates by hand. The other 1,150 designs run unattended.
 
-## The Honest Limitation
+If you need every design to feel hand-crafted, this system isn't for you. If you need volume to find the winners, it's the only way I've found to scale without hiring.
 
-**Automation cannot detect cultural timing.** 
+## Starter Version (No Code Required)
 
-The script happily serves "essential worker" quotes in 2025, "social distancing" phrases in 2023, and "YOLO" in 2012. I've shipped designs that flopped because the phrase felt *dated* even though it passed every technical filter. The fix is still manual: I scan the output for zeitgeist mismatch before sending to the design queue. No library solves this yet.
+1. Create a Google Sheet with columns: Quote, Author, Niche, Char_Count
+2. Use Canva's "Bulk Create" (Pro plan) connected to that sheet
+3. Build one master template with text box linked to Quote column
+4. Generate 100 designs → download as PNG → upload via platform CSV tools
 
-## One Workflow Tweak That Saved Hours
-
-I added a "style tag" column to the manual CSV: `minimalist`, `vintage`, `typography-heavy`, `illustration-led`. When the design team requests "vintage camping quotes for mugs," I grep that tag instead of re-filtering everything. Cuts review time from 22 to 6 minutes for targeted batches.
-
----
-
-**Next step if you're building this**: Start with the manual CSV. Scrape 200 quotes you personally like, tag them, and run the filter script against *only* that set. You'll learn the pipeline's quirks before scaling to APIs.
+Takes 90 minutes for your first hundred. The Python version saves you when you hit 500+/week.

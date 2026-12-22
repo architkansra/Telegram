@@ -1,28 +1,3 @@
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $7,084 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClipLaunch — $7,040 bacha, ⁦$1–$1.50⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $6,356 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-21T23:37:46Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "The Clip Ship — $5,694 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,260 bacha, 1.50/1k, tiktok", "ts": "2026-12-21T23:37:46Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $2,918 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Irubyanaclips — $1,915 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-21T23:37:46Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $1,844 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-21T23:37:46Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $1,500 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Global Southing Podcast — $1,091 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-21T23:37:46Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 22 naye, 18 bade-budget", "ts": "2026-12-21T23:37:46Z"}
-{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-21T23:38:55Z"}
-{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: redirected to /accounts/login/", "ts": "2026-12-21T23:38:58Z"}
-{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: redirected to /accounts/login/", "ts": "2026-12-21T23:39:02Z"}
-{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: redirected to /accounts/login/", "ts": "2026-12-21T23:39:11Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "17 sources, 44 naye videos ready, kind={'youtube': 19, 'kick': 5, 'manual': 12, 'twitch': 6, 'instagram': 3, 'tiktok': 15}, searches=1", "ts": "2026-12-21T23:39:12Z"}
-{"type": "clip_ready", "id": "clip_pipeline", "work": "clip_pipeline", "detail": "WE WON!🥹🏆🔥 #fyp #viral #lacy #core  ready (drafts/clips/reach/7720863158302166286.mp4)", "ts": "2026-12-21T23:39:22Z"}
-{"type": "clip_cycle", "id": "clip_pipeline", "work": "clip_pipeline", "detail": "1 clip bana, targets 44", "ts": "2026-12-21T23:39:23Z"}
-{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-21T23:39:35Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-21T23:39:36Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-21T23:39:38Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-21T23:39:38Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T23:39:38Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T23:39:38Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: China vows measures against US laws to restrict AI", "ts": "2026-12-21T23:39:40Z"}
 {"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2026-12-21T23:39:40Z"}
 {"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "qwen2.5:3b cached — offline tank ready", "ts": "2026-12-21T23:39:41Z"}
 {"type": "clip_team", "id": "council", "work": "council", "detail": "{'kilo': '**Assessment:** `yt-dlp` download failed for the Reach campaign video *“I Let AI Control My Stream For 24 Hours..”*. No new skills should be installed or executed without owner approval. All", "ts": "2026-12-21T23:39:54Z"}
@@ -398,3 +373,28 @@
 {"type": "post_gate_pass", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-22T04:02:12Z"}
 {"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): I'm going on parental leave [devjournal]", "ts": "2026-12-22T04:02:12Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 27/40, queue total 14, bank total 3", "ts": "2026-12-22T04:03:13Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-22T04:09:26Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-22T04:09:26Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T04:09:26Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T04:09:26Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-22T04:09:56Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-22T04:13:45Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-22T04:14:38Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-22T04:14:54Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-22T04:15:13Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-22T04:15:35Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-22T04:15:53Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-22T04:16:09Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-22T04:16:22Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-22T04:16:36Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-22T04:16:51Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-22T04:17:06Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-22T04:17:17Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-22T04:17:34Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-22T04:17:55Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-22T04:18:18Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-22T04:18:36Z"}
+{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2026-12-22T04:18:49Z"}
+{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2026-12-22T04:19:04Z"}
+{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2026-12-22T04:19:17Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 19/30, queue total 11, bank total 1", "ts": "2026-12-22T04:19:26Z"}

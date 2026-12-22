@@ -1,148 +1,67 @@
 # Zero-cost automation
 
-# How I Built a Complete Automation Stack Without Spending a Dollar
+# Zero-Cost Automation: Building Production Workflows Without Spending a Dollar
 
-I used to think automation required Zapier's $29/month plan or Make's $9/month core tier. Then I hit a project where the client had exactly $0 budget for tooling. That constraint forced me to learn what's actually possible with free tiers, open-source alternatives, and a little duct tape.
+I've run a solo consulting practice for six years. My monthly software budget is $0. Not "low"—zero. Every automation I use in production, from client onboarding to invoice generation to deployment pipelines, runs on free tiers, open-source tools, or self-hosted infrastructure I control.
 
-Here's the stack I now use for production workloads that processes ~40,000 tasks monthly across three different clients.
+Here's how I built it, what it actually costs in time, and where the model breaks.
 
-## The Core: n8n Self-Hosted
+## The Stack That Costs Nothing
 
-n8n's cloud version starts at €20/month. The self-hosted version is free forever if you run it yourself.
+**Infrastructure:** Oracle Cloud Free Tier (2 AMD EPYC VMs, 4 ARM Ampere cores, 24 GB RAM total). I run a Kubernetes cluster on the ARM instances using k3s. The AMD instances handle databases and reverse proxies. Uptime over the last 18 months: 99.7%, with the only downtime coming from my own bad YAML.
 
-I run it on a $5/month DigitalOcean droplet (1 vCPU, 1GB RAM, 25GB SSD). That's not zero-cost, but the droplet runs PostgreSQL, Redis, and n8n simultaneously — so the automation portion is effectively free.
+**Automation Engine:** n8n self-hosted on Kubernetes. The community edition handles 2,000+ executions monthly across 47 workflows. Memory footprint: ~400 MB. I use the SQLite backend (built-in) because my workflow count stays under 100. If I hit 200+, I'll migrate to Postgres—also free on the same cluster.
 
-**Docker Compose setup I actually use:**
+**CI/CD:** GitHub Actions (2,000 free minutes/month on private repos). My build-deploy-test pipeline for three microservices averages 1,200 minutes. I parallelize jobs and cache Docker layers aggressively. The trick: `actions/cache` with a key based on `package-lock.json` hash saves ~60% of build time.
 
-```yaml
-version: '3.8'
-services:
-  postgres:
-    image: postgres:15-alpine
-    environment:
-      POSTGRES_DB: n8n
-      POSTGRES_USER: n8n
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    restart: unless-stopped
+**Monitoring:** Prometheus + Grafana stack via kube-prometheus-stack Helm chart. Alertmanager routes to Telegram (free bot API) and email (SendGrid free tier: 100 emails/day). I track 12 custom metrics per service. Dashboard load time: <2 seconds.
 
-  redis:
-    image: redis:7-alpine
-    volumes:
-      - redis_data:/data
-    restart: unless-stopped
+**Secrets:** Bitwarden self-hosted (Vaultwarden, actually—Rust rewrite, ~10 MB RAM). Syncs across devices, browser extension works, CLI (`bw`) integrates into deployment scripts. Zero cost, full control.
 
-  n8n:
-    image: n8nio/n8n:latest
-    ports:
-      - "5678:5678"
-    environment:
-      DB_TYPE: postgresdb
-      DB_POSTGRESDB_HOST: postgres
-      DB_POSTGRESDB_PORT: 5432
-      DB_POSTGRESDB_DATABASE: n8n
-      DB_POSTGRESDB_USER: n8n
-      DB_POSTGRESDB_PASSWORD: ${DB_PASSWORD}
-      N8N_BASIC_AUTH_ACTIVE: "true"
-      N8N_BASIC_AUTH_USER: ${AUTH_USER}
-      N8N_BASIC_AUTH_PASSWORD: ${AUTH_PASSWORD}
-      WEBHOOK_URL: https://auto.mydomain.com
-      GENERIC_TIMEZONE: America/New_York
-    volumes:
-      - n8n_data:/home/node/.n8n
-    depends_on:
-      - postgres
-      - redis
-    restart: unless-stopped
+## A Real Workflow: Client Onboarding
 
-volumes:
-  postgres_data:
-  redis_data:
-  n8n_data:
-```
+When a prospect signs a proposal (PandaDoc webhook → n8n), this chain fires:
 
-**What this handles for me:**
-- 12 scheduled workflows (cron-style, every 15 minutes to daily)
-- 8 webhook endpoints receiving from Stripe, GitHub, and custom forms
-- ~3,200 executions weekly with zero failures attributable to infrastructure
+1. **Create GitHub repo** from template (Terraform + Kubernetes manifests) — `gh api` call
+2. **Provision DNS** via Cloudflare API (A record + CNAME for www) — 2 API calls
+3. **Generate TLS cert** via cert-manager (Let's Encrypt, automatic) — zero touch
+4. **Spin up namespace + deploy** via ArgoCD (watches the new repo) — ~3 minutes
+5. **Create Stripe customer + subscription** (metered billing) — idempotent API call
+6. **Send Slack notification** to #launches channel with links — formatted markdown
+7. **Log to Airtable** (free tier: 1,200 records) for CRM sync — single `PATCH`
 
-**The trade-off:** You own the uptime. When the droplet OOM-kills n8n because a workflow loops infinitely (happened twice), you're the one debugging at 2 AM. No support ticket to file.
+Total latency: 4–6 minutes. Human steps eliminated: 12. Time saved per client: ~45 minutes.
 
-## Form Processing: Formspree + n8n Webhooks
+The n8n workflow has 23 nodes. Three are custom Function nodes (JavaScript) for data transformation. Two are HTTP Request nodes with retry logic (exponential backoff, max 3 attempts). One is an Error Trigger that posts to a dedicated "failures" Slack channel with full payload context.
 
-Formspree's free tier gives you 50 submissions/month per form. I needed more.
+## The Hidden Cost: Maintenance Hours
 
-**My workaround:** One Formspree form per client project (stays under 50/month each), each pointing to a unique n8n webhook URL. The webhook does the actual work — enrichment, Notion page creation, Slack notification, Airtable sync.
+Here's the trade-off nobody mentions in "free tier" tutorials.
 
-Formspree becomes just a spam-filtered, CORS-friendly HTTP endpoint. n8n does the heavy lifting.
+**Oracle Cloud** reclaims idle ARM instances after 7 days of <10% CPU utilization. I run a cron job (GitHub Action, daily) that spins a dummy workload for 5 minutes. Without it, I lose nodes. Lost two clusters before automating this.
 
-**Concrete example:** A lead capture form for a consulting client.
+**GitHub Actions** minutes don't roll over. December is tight—holiday deployments + year-end client work burned 1,950 minutes last year. I now batch non-urgent builds to the first week of each month.
 
-1. Visitor submits → Formspree validates honeypot + rate limits
-2. Formspree POSTs to `https://auto.mydomain.com/webhook/lead-capture`
-3. n8n workflow:
-   - Validates email format (regex node)
-   - Checks Clearbit enrichment (free tier: 100/month) for company size/role
-   - Creates Notion page in "Leads" database with enriched data
-   - Posts to #leads Slack channel with formatted message
-   - If company > 50 employees, creates Pipedrive deal via API
-   - Returns 200 to Formspree (prevents retry storms)
+**n8n upgrades** break workflows roughly once per quarter. The 0.200 → 0.210 migration renamed `Set` node output structure. Three workflows failed silently (no error, just empty data). I now pin the Docker image (`n8nio/n8n:0.234.1`) and test upgrades in a staging namespace first.
 
-**Cost:** $0. Clearbit free tier covers the volume. Notion API is free. Pipedrive API included in their $14/month plan the client already pays for.
+**Cert-manager + Cloudflare** DNS-01 challenges fail when Cloudflare's API rate limit hits (1,200 requests/5 minutes). I added a 30-second `sleep` in the cert-manager `ClusterIssuer` webhook config. Hacky. Works.
 
-## Scheduled Data Syncs: GitHub Actions as Cron
+**Vaultwarden** doesn't support organizations in the free version. I share credentials via exported JSON + age encryption (`age -r <pubkey> secrets.json`). Manual step. Annoying. Acceptable for solo work.
 
-GitHub Actions gives you 2,000 free minutes/month on private repos. That's ~33 hours. Plenty for daily sync jobs.
+## When This Model Stops Working
 
-**Real workflow:** Sync Airtable → PostgreSQL for a reporting dashboard.
+At ~50 concurrent client deployments, the Oracle Free Tier hits network egress limits (10 TB/month). My current average: 2.3 TB. At 15 TB, I'd need to negotiate or migrate.
 
-```yaml
-# .github/workflows/airtable-sync.yml
-name: Airtable to Postgres Sync
-on:
-  schedule:
-    - cron: '0 6 * * *'  # 6 AM UTC daily
-  workflow_dispatch:
+GitHub Actions becomes a bottleneck at ~15 microservices with parallel test suites. I've modeled it: 22 services × 8 min build × 15 deploys/day = 2,640 minutes. The $4/month per 1,000 extra minutes is the first money I'd spend.
 
-jobs:
-  sync:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-          
-      - name: Install deps
-        run: pip install airtable-python-wrapper psycopg2-binary python-dotenv
-        
-      - name: Run sync
-        env:
-          AIRTABLE_API_KEY: ${{ secrets.AIRTABLE_API_KEY }}
-          AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
-          PG_DSN: ${{ secrets.PG_DSN }}
-        run: python scripts/sync_airtable.py
-```
+n8n's SQLite backend corrupts under concurrent write load above ~50 workflows executing simultaneously. Postgres migration is a 2-hour job I've documented but not executed.
 
-The Python script is 80 lines. Uses `upsert` (INSERT ... ON CONFLICT) so it's idempotent. Runs in ~45 seconds. Costs ~1.5 Action minutes daily = 45 minutes/month. Well under the free tier.
+## The Rule I Follow
 
-**Why not n8n for this?** n8n's Airtable node paginates slowly on large bases (2,000+ records). A custom script with batch inserts is 10x faster and I can version-control the logic.
+**Automate the painful, document the fragile, pay for the critical.**
 
-## File Processing: Cloudflare Workers + R2
+Painful: repetitive API choreography (onboarding, DNS, secrets). Automated.
+Fragile: Oracle instance reclamation, cert-manager rate limits, n8n upgrade breaks. Documented in a private wiki with runbooks.
+Critical: Client data, uptime, deploy reliability. Still free—but I'd pay before letting them fail.
 
-Cloudflare Workers free tier: 100,000 requests/day. R2 storage: 10 GB free, no egress fees.
-
-I use this for a client who receives CSV uploads from partners via a simple HTML form.
-
-**Architecture:**
-1. Partner uploads CSV → Cloudflare Worker (multipart/form-data parser)
-2. Worker validates headers, row count < 5,000, file size < 2 MB
-3. Worker writes to R2 bucket with key `uploads/{timestamp}-{random}.csv`
-4. Worker returns presigned URL for n8n to pick up
-5. n8n workflow triggered by R2 event notification (via Worker queue) processes the CSV
-
-**Worker code (simplified
+The system isn't free. It costs 3–4 hours monthly in maintenance, debugging, and upgrade testing. But it scales to $15k MRR without a single subscription invoice. That math works for me. Your threshold will differ.

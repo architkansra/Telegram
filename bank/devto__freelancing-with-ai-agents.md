@@ -1,89 +1,66 @@
 # Freelancing with AI agents
 
-# How I Built a $4,200/Month Freelance Workflow Using AI Agents (And Where It Still Falls Short)
+# How I Built a $4,200/Month Freelance Pipeline Using AI Agents (And Where It Still Falls Short)
 
-I didn't set out to replace myself with AI. I set out to stop doing the parts of freelancing that don't pay well—proposal writing, scope documentation, status updates, and the endless back-and-forth that eats billable hours.
-
-Six months in, three AI agents handle roughly 60% of my non-coding work. My effective hourly rate went from $85 to $140. But the system has sharp edges I didn't expect.
+I used to spend six hours writing a single blog post for clients. Now I spend ninety minutes reviewing what my agent pipeline produces. The difference isn't magic—it's a specific system I refined over eight months of trial and error.
 
 ## The Stack That Actually Works
 
-**Agent 1: Proposal Drafter (Claude + custom prompt library)**
-- Input: Client's job post, my portfolio links, 3-5 relevant case studies
-- Output: 80% complete proposal in my voice, with specific technical approach
-- Time saved: 45 minutes per proposal
-- Cost: $20/month for Claude Pro + $0 for prompts I wrote
+**Research Agent**: Perplexity Pro ($20/month) configured with a custom prompt that pulls competitor headlines, Reddit pain-point threads, and Google "People Also Ask" data into a structured brief. I feed it the client's URL and target keyword. It returns a JSON file with 15-20 data points.
 
-**Agent 2: Scope & Spec Generator (GPT-4 via API + Notion database)**
-- Input: Discovery call transcript (Otter.ai export), client's rough requirements
-- Output: Technical specification with acceptance criteria, timeline, and risk flags
-- Time saved: 2-3 hours per project
-- Cost: ~$15/month in API calls
+**Outline Agent**: Claude 3.5 Sonnet via API ($0.003 per 1K tokens). My prompt includes the client's brand voice doc (2 pages max), the research JSON, and a template structure. It outputs a detailed outline with H2s, H3s, bullet points for each section, and suggested statistics with source placeholders.
 
-**Agent 3: Status Reporter (Zapier + GPT-3.5-turbo + Slack)**
-- Input: GitHub commits, Jira ticket moves, calendar events
-- Output: Weekly client update drafted in Slack, I edit and send
-- Time saved: 30 minutes/week
-- Cost: $3/month API + Zapier free tier
+**Drafting Agent**: Same Claude instance, different prompt. Takes the approved outline, writes 2,000-2,500 words in the client's voice. I've tuned the temperature to 0.3—high enough for flow, low enough to stop hallucinating case studies.
 
-Total monthly tool cost: ~$38. Revenue attributable to time reclaimed: ~$2,800.
+**Editing Agent**: A second Claude call with a strict editing prompt: "Check every claim against the research JSON. Flag unsourced statistics. Cut fluff. Enforce active voice. Return track-changes format." This catches about 60% of the issues I used to find manually.
 
-## The Prompt Library That Makes It Work
+**Final Polish**: Me. Thirty minutes reading aloud, fixing tone misses, adding the one personal anecdote or client-specific insight no agent can fake.
 
-I don't use generic prompts. I built a Notion database with 47 tested prompts, each tagged by use case. Three examples:
+## The Numbers
 
-**Proposal opening hook:**
-> "Write the first paragraph of a proposal for a [platform] migration project. Client mentioned [specific pain point]. My relevant experience: [2-3 bullet points]. Tone: confident but not salesy. 3 sentences max."
+| Task | Before Agents | After Agents |
+|------|---------------|--------------|
+| Research | 90 min | 12 min |
+| Outline | 45 min | 8 min |
+| First draft | 180 min | 22 min |
+| Editing | 60 min | 18 min |
+| **Total** | **~6.25 hrs** | **~1 hr** |
 
-**Scope clarification question generator:**
-> "Given this transcript [paste], generate 8 specific clarifying questions that would prevent scope creep. Focus on: data migration edge cases, third-party dependencies, and rollback requirements. Format as numbered list."
+At my $150/article rate (mid-tier B2B SaaS), that's $1,500/hour effective rate on production time. I handle 12-14 articles monthly across four retainer clients. Gross: $4,200-$5,000. Net after API costs (~$45/month) and Perplexity: ~$4,100.
 
-**Risk flag template:**
-> "Review this technical spec [paste]. Identify 3-5 risks rated High/Medium/Low with mitigation strategies. Output as markdown table."
+## The Prompt Architecture That Matters
 
-The key: every prompt includes negative constraints ("don't use marketing fluff," "don't assume access to systems you haven't confirmed") and output format specifications.
+Most people overcomplicate prompts. Mine follow a pattern:
 
-## Where the System Breaks
+```
+ROLE: You are a senior B2B tech content strategist with 10 years writing for [specific vertical].
+CONTEXT: Client sells [product]. Audience: [title], [company size], [pain point]. Voice: [3 adjectives + 1 negative constraint].
+INPUT: [research JSON / outline / previous draft]
+OUTPUT FORMAT: [exact structure needed]
+CONSTRAINTS: [bullet list: no markdown, UK spelling, max 25 words/sentence, etc.]
+EXAMPLES: [2-3 before/after pairs showing the exact transformation wanted]
+```
 
-**1. It hallucinates technical constraints.**
-Last month Agent 2 invented a "legacy SOAP API" that didn't exist. I caught it because I'd worked with that client's stack before. A junior freelancer would have baked it into the spec and eaten the rework.
+The examples are the lever. I keep a Notion database of 40+ before/after pairs per client. When an agent drifts, I add a new example pair. Drift stops.
 
-**2. It can't read the room.**
-Agent 1 writes proposals that score 9/10 on technical accuracy but miss the client's actual anxiety—usually budget fear or timeline pressure that only shows up in how they phrase things, not what they say.
+## Where This Breaks
 
-**3. Context window limits on long projects.**
-By week 6 of a 12-week engagement, Agent 3 starts repeating status language and misses new context. I reset its memory weekly now, which adds 10 minutes of manual work.
+**Thought leadership pieces fail.** If a client wants "our CEO's perspective on the future of Kubernetes networking," agents produce competent generic sludge. I've tried fine-tuning on the CEO's past interviews. Still fails. The insight density is too low. I write these myself—usually 2-3 per month per client.
 
-**4. Clients notice the sameness.**
-Two long-term clients separately mentioned my updates "feel templated." I now add one specific, unprompted observation per report—something I noticed in the code review, a dependency update, a performance metric. That 2-minute addition restores the signal that a human is watching.
+**Technical accuracy on niche topics.** My agents once confidently invented a PostgreSQL configuration parameter that doesn't exist. The editing agent missed it because the research JSON didn't cover that specific module. Client caught it in review. Now I run a "technical fact-check" pass on anything involving specific syntax, API parameters, or version-dependent behavior.
 
-## The Economics (Honest Version)
+**Brand voice drift over long engagements.** After 20+ articles, the agent starts mimicking its own output rather than the client's actual voice. I refresh the voice doc and example pairs quarterly. Still catches me off guard sometimes.
 
-| Metric | Before Agents | After Agents |
-|--------|---------------|--------------|
-| Proposals/week | 3 | 8 |
-| Proposal-to-close | 22% | 18% |
-| Hours/admin per project | 6-8 | 2-3 |
-| Effective hourly (billed/admin) | $85 | $140 |
-| Monthly tool cost | $0 | $38 |
-| **Net monthly gain** | — | **~$2,800** |
+## The Client Conversation
 
-The close rate dropped because I'm submitting more proposals, including lower-fit ones. But volume compensates. If I filtered more aggressively pre-submission, the rate would recover—but I'd lose the volume advantage.
+I don't hide the AI usage. My proposal includes: "Production uses an AI-assisted pipeline with human review at outline and final stages. You're buying the output quality and my editorial judgment, not my typing speed."
+
+Two prospects walked. Twelve stayed. The ones who stayed care about: consistency, turnaround, and whether the content ranks. They don't care how the sausage gets made.
 
 ## What I'd Tell My Past Self
 
-Start with one agent. I built all three in parallel and spent two weeks debugging integration issues that would have taken two days if I'd sequenced them.
+Start with one client. Build the pipeline for their specific voice and vertical. Don't try to build a universal agent—it produces universal garbage. The prompt examples database is more valuable than the model choice. And keep writing the hard pieces yourself. That's where your actual value lives.
 
-Use your own writing as training data. I fed each agent 20 of my past proposals, specs, and updates. The voice match improved from "generic consultant" to "indistinguishable from me" in about 50 iterations.
+---
 
-Build a "human checkpoint" into every output. Agent 2's specs go to a Notion page where I must click "Reviewed" before they reach the client. That friction prevents the SOAP API problem.
-
-Don't automate client communication entirely. The weekly status report is the only touchpoint some clients have with me. If it feels robotic, the relationship degrades. I write the "one thing I'm watching" section myself every time.
-
-## The Limitation I Can't Solve
-
-AI agents compress execution time but expand decision time. I now spend more hours evaluating: *Is this proposal worth sending? Does this spec actually match what the client needs? Should I push back on this timeline?*
-
-The tools don't make those calls. They give me leverage on the work between decisions. If you're not good at the decisions yet, agents just help you execute bad strategy faster.
-
-I still write the first proposal to a new client myself. I still lead discovery calls. I still have the hard conversations about scope creep. The agents handle everything between those moments—and that's exactly where they belong.
+*API costs assume ~150K tokens/month across research, outline, draft, and edit passes. Your mileage varies by article length and model choice.*

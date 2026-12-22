@@ -1,41 +1,90 @@
 # Automation side hustles
 
-# Building Automation Side Hustles That Actually Pay Rent
+# How I Built Three Automation Side Hustles That Pay My Rent
 
-I've built three automation side projects that each crossed $1,000/month. Two failed within a year. One still runs with about four hours of maintenance per quarter. Here's what I learned the hard way.
+I didn't set out to build a portfolio of automation income streams. I just got tired of doing the same manual tasks for clients and started scripting my way out of them. Three years later, those scripts pay my rent in a mid-sized Midwestern city.
 
-## The One That Worked: Invoice Reconciliation for Agencies
+Here's the breakdown of each one, what it actually takes to maintain, and the trade-off nobody talks about.
 
-A creative agency owner I knew was spending 15 hours a month matching invoices to purchase orders across three different systems. Their accountant charged $200/hour for cleanup. I built a Python script that pulls from Harvest, QuickBooks, and their project management tool via API, flags mismatches, and outputs a CSV their accountant could import in five minutes.
+## 1. E-commerce Order Routing for a Niche Supplement Brand
 
-**Stack:** Python, `requests`, `pandas`, `openpyxl`, scheduled on a $5 DigitalOcean droplet with cron.
+**What it does:** Pulls orders from Shopify, checks inventory across three warehouses, assigns each line item to the optimal fulfillment location based on stock levels and shipping zones, then pushes tracking back to Shopify and emails the customer.
 
-**Revenue model:** $300/month per agency, three agencies signed up. $10,800/year for roughly 40 hours of initial build and 16 hours/year maintenance.
+**Stack:** Python, Shopify Admin API, ShipStation API, PostgreSQL on a $5 DigitalOcean droplet, cron every 15 minutes.
 
-**The catch:** One agency switched ERPs and the integration broke. I didn't build a config layer—hardcoded field mappings. Rebuilding for their new stack took 20 hours. That's the trade-off: custom integrations pay well but don't scale.
+**Revenue:** $1,400/month retainer from the brand owner. They'd pay more but I capped it—this runs on 200 lines of code and I don't want to own their entire ops stack.
 
-## The Two That Failed
+**Maintenance:** ~2 hours/month. Mostly API version bumps and the occasional warehouse adding a new SKU format.
 
-**1. Automated SEO content generation for local businesses.** Built a pipeline: keyword research → outline generation → GPT-4 draft → human edit → WordPress publish via REST API. Charged $500/month for 20 articles. Three clients signed up. Google's helpful content update killed traffic for all three within six months. I didn't own the distribution channel. Hard lesson.
+**The hard part:** The brand owner changes 3PLs every 18 months. Each migration means rewriting the warehouse abstraction layer. I charge a separate $2,500 migration fee now because the last one took a weekend.
 
-**2. Discord bot for server moderation.** Freemium model: $10/month for advanced logging, auto-mod rules, ticket system. Hit 200 servers in three months. Then Discord changed their intent system and required verification for bots over 100 servers. Verification took six weeks. Half my paying servers migrated to a competitor during the downtime. Platform risk is real.
+## 2. Lead Enrichment Pipeline for a B2B Agency
 
-## What I'd Build Now
+**What it does:** Takes raw form submissions from their Webflow site, enriches each lead with Clearbit + Apollo data, scores them against their ICP criteria, routes high-score leads to Slack with a formatted card, dumps the rest into a weekly CSV for their SDR team.
 
-If I started over, I'd pick problems with three characteristics:
+**Stack:** n8n (self-hosted on Railway, $20/month), Clearbit API, Apollo API, Webflow webhooks, Slack webhook.
 
-1. **The buyer feels pain daily, not occasionally.** Invoice reconciliation happens every month. SEO content is "nice to have."
-2. **The data lives in systems with stable APIs.** QuickBooks, Stripe, GitHub, Linear—these APIs change slowly. Social media platforms change fast.
-3. **The output is a file or dashboard, not a platform dependency.** CSVs, Google Sheets, PDFs, internal dashboards. No app store approval, no API deprecation surprises.
+**Revenue:** $800/month + $150 per 1,000 leads over 5,000/month. They're at ~7,200 leads/month currently.
 
-## A Concrete Starting Point
+**Maintenance:** ~1 hour/month. n8n updates occasionally break a node. Clearbit's enrichment schema changed once and I had to remap 12 fields.
 
-Pick one manual process you've watched someone do in the last week. Time them. If it takes >30 minutes, happens weekly, and involves copying data between two tools with APIs, you have a candidate.
+**The hard part:** The agency's ICP definition changes quarterly. I built a Google Sheet they edit as the "source of truth" for scoring rules—company size, tech stack, role keywords. The n8n workflow reads that sheet on every run. They break it about once a quarter by deleting a column. I added validation but sheets are sheets.
 
-Build the ugliest working version in a weekend. Charge 1/10th of their hourly cost × time saved. If they pay, you have a business. If not, you spent a weekend learning an API.
+## 3. Content Repurposing Engine for a Course Creator
 
-## The Honest Limitation
+**What it does:** Watches a Google Drive folder for new video uploads. Transcribes via Whisper (local, GPU instance), chunks the transcript by topic using an LLM, generates: 3 LinkedIn posts, 5 tweets, 1 newsletter section, 2 YouTube Shorts scripts, and a blog post outline. Drops everything into a Notion database with status tags.
 
-Automation side hustles cap out around $10k–$15k/month unless you hire. You're selling your engineering time disguised as software. The margin looks great until you account for sales, onboarding, support, and the inevitable API breakage. I know two people who crossed $20k/month—both hired a contractor within six months.
+**Stack:** Python, faster-whisper on a RunPod A100 (spin up/down per job, ~$0.30/video), GPT-4o for chunking/generation, Google Drive API, Notion API. Triggered by a Cloud Run job polling Drive every hour.
 
-That's fine. $10k/month for 10 hours/week of maintenance beats most alternatives. Just don't call it passive income.
+**Revenue:** $2,200/month. They produce 8-12 videos/month. I charge per video after 10.
+
+**Maintenance:** ~3 hours/month. Prompt tuning is the real work. The creator's voice shifts, their audience reacts differently to certain formats, and I'm constantly adjusting the few-shot examples in the prompts.
+
+**The hard part:** Whisper hallucinates proper names. The creator has a unique framework name ("The AMPLIFY Method") that Whisper hears as "the amplify method" or "the amp method." I built a post-processing regex pass with a custom dictionary, but new terms appear every course launch.
+
+---
+
+## The Trade-off Nobody Mentions
+
+**You become the single point of failure for someone else's business process.**
+
+All three clients have my phone number. When the Shopify webhook fails at 2 AM because Shopify changed their rate limit headers, I'm the one who fixes it. When n8n eats a webhook payload and the agency misses a hot lead, they text me. When the course creator launches a $50K cohort and the Drive watcher misses the first video, I'm debugging RunPod cold starts at midnight.
+
+I've automated the *work* but not the *responsibility*.
+
+**Mitigations I've built:**
+- Every pipeline has a dead-letter queue (a simple Postgres table) and a daily digest email showing failures
+- I document runbooks in Notion for each client—API keys, server IPs, how to manually re-run a job
+- I'm slowly moving the two Python pipelines to Temporal so retries and visibility are built in, but that's a 40-hour migration per pipeline
+
+**What I'd do differently:** Charge a higher retainer that includes an SLA, or build a second developer into the bus factor from day one. Currently I'm the bus factor.
+
+---
+
+## Numbers Summary
+
+| Hustle | Monthly Revenue | Monthly Hours | Infra Cost | Stack Complexity |
+|--------|----------------|---------------|------------|------------------|
+| Order routing | $1,400 | 2 | $5 | Low |
+| Lead enrichment | $1,100* | 1 | $20 | Medium |
+| Content engine | $2,200 | 3 | ~$40 | High |
+| **Total** | **$4,700** | **6** | **~$65** | — |
+
+*Includes overage fees at current volume.
+
+---
+
+## How to Start Without Quitting Your Job
+
+1. **Pick one manual process you already do at work.** Not a hypothetical. Something you've done 20+ times.
+2. **Script the happy path only.** Hardcode the inputs. Get it running locally.
+3. **Add one observability hook.** Log to a file, send a Slack message, write a row to a sheet. Just know when it ran and if it succeeded.
+4. **Find someone who hates that process.** Offer to run it for them free for a month. Get feedback. Then charge.
+5. **Don't generalize.** Build for their exact workflow. Generalization is where maintenance explodes.
+
+---
+
+## Tools I Actually Use Daily
+
+- **n8n** (self-hosted) — visual workflows for anything with webhooks/APIs. Beats Zapier on cost and control once you pass ~10k executions/month.
+- **RunPod**
