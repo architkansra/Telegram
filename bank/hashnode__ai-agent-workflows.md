@@ -2,112 +2,70 @@
 
 # Building Reliable AI Agent Workflows That Actually Ship
 
-I spent six months last year debugging a document-processing pipeline that kept hallucinating invoice totals. The problem wasn't the model—it was the workflow architecture. Here's what I learned building systems that run unattended in production.
+I spent six months last year debugging a document-processing pipeline that kept hallucinating invoice totals. The fix wasn't a better prompt—it was restructuring how the agents talked to each other. Here's what I learned building workflows that survive contact with production data.
 
-## The Architecture That Works
+## The Architecture That Worked
 
-My production agents follow a three-layer pattern: **planner**, **executor**, **verifier**. Each layer is a separate prompt chain with its own model and temperature setting.
+Three agents. One orchestrator. No circular dependencies.
 
 ```
-User Request → Planner (gpt-4o, temp 0.1) → Structured Plan
-Structured Plan → Executor (gpt-4o-mini, temp 0) → Raw Output
-Raw Output → Verifier (gpt-4o, temp 0.1) → Validated Result / Retry Signal
+Orchestrator → Classifier → Extractor → Validator → Storage
 ```
 
-The planner emits JSON with explicit tool calls and success criteria. The executor runs tools sequentially, passing context forward. The verifier checks output against the original criteria and either approves or returns a structured retry reason.
+Each agent has a single responsibility and a strict contract. The classifier returns `{"document_type": "invoice", "confidence": 0.94}`. The extractor receives that payload and returns structured fields. The validator runs deterministic checks—regex on invoice numbers, date parsing, arithmetic on line items. If validation fails, the orchestrator routes to a human review queue with the exact failure reason.
 
-This cost me about $0.03 per successful document at current pricing. The verifier catches roughly 12% of executor errors before they reach downstream systems.
+No agent calls another agent directly. The orchestrator handles all routing, retries, and dead-letter logic.
 
-## Concrete Tool Integration
+## Concrete Tool Choices
 
-I use a thin wrapper around function calling that enforces schemas:
+**Orchestration:** Temporal. Not LangGraph, not AutoGen. Temporal gives me durable execution, built-in retries with exponential backoff, and visibility into every workflow execution. I can replay a failed run from step three without re-running the expensive OCR step.
+
+**Agent framework:** Instructor + Pydantic for structured outputs. Every agent returns a validated model. If the LLM drifts, the validation error surfaces immediately rather than corrupting downstream state.
+
+**Model routing:** 
+- Classifier: `gpt-4o-mini` (cost: ~$0.0003 per document)
+- Extractor: `gpt-4o` (cost: ~$0.008 per document)  
+- Validator: Zero LLM calls. Pure Python.
+
+**Observability:** Langfuse for tracing, but I export spans to Datadog for alerting. Cost per 10k documents: ~$45 in LLM calls, ~$12 in Temporal Cloud.
+
+## The Retry Strategy That Prevented Cascade Failures
+
+First attempt: exponential backoff starting at 2 seconds, max 3 retries.
+
+Problem: Transient API errors on the extractor would retry, succeed, but the classifier had already timed out waiting. The orchestrator marked the whole workflow failed.
+
+Fix: Separate retry policies per agent. Classifier gets 1 retry (it's cheap). Extractor gets 5 retries with 30-second max backoff. Validator gets 0 retries—it's deterministic.
 
 ```python
-class ToolResult(BaseModel):
-    success: bool
-    data: dict | None = None
-    error: str | None = None
-    retryable: bool = False
-
-def execute_tool(name: str, args: dict) -> ToolResult:
-    try:
-        result = TOOL_REGISTRY[name](**args)
-        return ToolResult(success=True, data=result)
-    except ValidationError as e:
-        return ToolResult(success=False, error=str(e), retryable=False)
-    except TransientError as e:
-        return ToolResult(success=False, error=str(e), retryable=True)
+# Temporal activity options per agent
+classifier_options = ActivityOptions(
+    retry_policy=RetryPolicy(maximum_attempts=2, initial_interval=2)
+)
+extractor_options = ActivityOptions(
+    retry_policy=RetryPolicy(maximum_attempts=6, initial_interval=5, maximum_interval=30)
+)
+validator_options = ActivityOptions(
+    retry_policy=RetryPolicy(maximum_attempts=1)
+)
 ```
 
-Every tool returns this structure. The executor checks `retryable` before deciding whether to re-plan or escalate. Non-retryable failures (bad input, missing permissions) bubble up immediately. Retryable ones (rate limits, temporary network issues) trigger exponential backoff with a max of three attempts.
+## Handling the Long Tail
 
-## State Management That Survives Restarts
+Ten percent of documents break the extractor. Handwritten totals, scanned receipts with coffee stains, multi-page invoices where the total lives on page three.
 
-I store workflow state in PostgreSQL with a simple schema:
+I added a `requires_human_review` boolean to the extractor output. When true, the orchestrator writes the raw OCR text, the partial extraction, and the confidence scores to a Postgres queue. A simple internal tool lets reviewers correct fields and click "Approve"—which re-enters the workflow at the validator step.
 
-```sql
-CREATE TABLE workflow_runs (
-    id UUID PRIMARY KEY,
-    status VARCHAR(20), -- pending, running, completed, failed, retrying
-    current_step INT,
-    plan JSONB,
-    context JSONB,      -- accumulated tool outputs
-    error_history JSONB,
-    created_at TIMESTAMP,
-    updated_at TIMESTAMP
-);
-```
+This handles the long tail without complicating the happy path.
 
-The `context` column accumulates every tool result. When a verifier requests a retry, the planner receives the full context plus the failure reason. This means retries don't start from scratch—they continue with accumulated knowledge.
+## One Honest Trade-off
 
-A typical invoice extraction run touches 4-7 tools and completes in 18-45 seconds. The longest pole is usually OCR on scanned PDFs.
+**Latency.** A document takes 8–12 seconds end-to-end. The orchestrator overhead is ~200ms. The extractor call is 6–9 seconds. For batch processing this is fine. For a user waiting on an upload screen, it feels slow.
 
-## The Limitation Nobody Talks About
+I've experimented with streaming the extractor output field-by-field to show progressive results, but the validator needs the complete structure to run arithmetic checks. The architecture prioritizes correctness over perceived speed. If you need sub-second responses, this pattern won't work—you'd need a fundamentally different approach with speculative execution or cached predictions.
 
-**Context window pressure breaks multi-step agents silently.**
+## What I'd Do Differently
 
-After 8-10 tool calls, the accumulated context plus the original plan plus the conversation history pushes against the 128k limit on gpt-4o. The model starts dropping early tool results from attention, causing it to re-request information it already fetched. I've seen this add 3-5 unnecessary tool calls per run.
+I'd invest earlier in a proper evaluation harness. We ran 2,000 documents through manual review before automating the validator thresholds. A synthetic test suite with known-good extractions would have caught the "invoice date vs due date" confusion two weeks sooner.
 
-My workaround: a summarization step that runs every 5 tool calls, compressing `context` into a 2k token summary while preserving critical extracted values (invoice numbers, totals, dates). It adds one extra LLM call but saves 3-5 tool calls net. The summarizer prompt is brutally specific:
-
-> Extract only: vendor name, invoice number, date, line items (description, qty, unit_price, total), tax, grand_total. Discard everything else.
-
-This works for my domain. It won't work for open-ended research agents where "everything else" might matter later.
-
-## Observability That Pays For Itself
-
-I log every workflow run to a separate analytics table with these fields:
-
-- `total_tool_calls`
-- `retry_count`
-- `verifier_rejections`
-- `total_latency_ms`
-- `total_cost_usd`
-- `final_status`
-
-A weekly query surfaces regressions:
-
-```sql
-SELECT 
-    date_trunc('week', created_at) as week,
-    AVG(total_tool_calls) as avg_tools,
-    AVG(retry_count) as avg_retries,
-    COUNT(*) FILTER (WHERE final_status = 'failed')::float / COUNT(*) as failure_rate
-FROM workflow_runs
-GROUP BY 1
-ORDER BY 1 DESC;
-```
-
-When `avg_tools` jumps from 5.2 to 7.8 without a corresponding feature change, something in the planner prompt drifted. This caught a regression last quarter where a model update made the planner verbose—it started emitting explanatory text instead of pure JSON, confusing the executor.
-
-## Starting Template
-
-If you're building your first production agent workflow, start here:
-
-1. **Define one concrete task** with measurable success criteria (e.g., "extract 12 fields from invoices with 99% accuracy on test set of 200")
-2. **Build the verifier first** — write the validation logic that determines success/failure before you write the planner
-3. **Use the smallest model that passes verification** — gpt-4o-mini handles my executor layer; only the planner and verifier need gpt-4o
-4. **Instrument everything** — you cannot debug what you cannot measure
-5. **Plan for context compression** from day one if your workflow exceeds 5 tool calls
-
-The workflow pattern isn't magic. It's disciplined engineering: clear contracts between stages, observable state, and a verifier that has teeth. Skip any of those and you'll be debugging hallucinated invoice totals at 2 AM.
+Start with 50 hand-labeled examples. Build the eval before you build the second agent.
