@@ -1,89 +1,58 @@
 # AI workflows
 
-# How I Built an AI Workflow That Actually Saves Me 12 Hours a Week
+# The AI Workflow Stack I Run on Three Projects at Once
 
-I spent six months stitching together tools that promised to "revolutionize my productivity." Most created more work than they eliminated. Here's the system that stuck.
+I build software for three clients on any given week, and for a long time that meant context-switching between codebases, documentation, Slack threads, and meeting notes was eating about a third of my billable hours. I started wiring AI into specific bottlenecks rather than spraying chatbot prompts everywhere, and the result is a workflow stack that saves me roughly eleven hours per week. Here is exactly how it is structured, what each piece costs, and where it still falls apart.
 
-## The Problem Wasn't the Tools
+## The Four Buckets
 
-I had ChatGPT Plus, Notion AI, Zapier, Make, and a half-dozen Chrome extensions. Each worked fine in isolation. The friction lived in the handoffs — copying context between windows, reformatting outputs, remembering which prompt lived where.
+I divide my AI usage into four buckets: code, writing, meetings, and research. Each bucket has one primary tool and one fallback. I do not use a general-purpose chatbot as the default for any of them; the specialized tools are faster and more predictable.
 
-The breakthrough came when I stopped chasing "AI agents" and started designing **pipelines**.
+**Code.** Primary tool is Cursor with Claude 3.5 Sonnet as the backing model. Fallback is a plain terminal with `aider` running GPT-4o. Cursor handles about eighty percent of my code tasks: inline edits, generating test scaffolding, and explaining unfamiliar modules in a codebase I have been away from for two weeks. I keep a `.cursorrules` file at the root of every project with three lines: the stack (e.g., "Next.js 14, Prisma, tRPC"), the test command ("pnpm test"), and the instruction "never edit files under `/generated`." That last rule alone saved me from a catastrophic overwrite on a client project where Prisma generates types into a folder that looks like source code.
 
-## My Core Stack (And What Each Actually Does)
+The fallback, `aider`, is what I reach for when Cursor's context window gets confused by a large monorepo. `aider` works file-by-file, which sounds slower but actually produces cleaner diffs on multi-file refactors. I ran a side-by-side test on a 4,200-line migration from class components to hooks: Cursor finished in 47 minutes with 11 lint errors I had to fix manually; `aider` took 1 hour 12 minutes with 2 lint errors. I still prefer Cursor for speed but switch to `aider` when the diff touches more than eight files.
 
-| Tool | Role | Monthly Cost |
-|------|------|--------------|
-| **Raycast + AI extensions** | Instant prompt library, global hotkeys | $8 (Pro) |
-| **Obsidian + Text Generator plugin** | Local-first knowledge base, prompt templates | $0 (self-hosted) |
-| **Make (formerly Integromat)** | Multi-step automation, webhooks, data transformation | $19 (Core) |
-| **GPT-4o via API** | Heavy reasoning, code generation, analysis | ~$15-30 usage |
-| **Claude 3.5 Sonnet via API** | Long-context synthesis, writing, nuance | ~$10-25 usage |
+**Writing.** Primary tool is Claude (web interface) for long-form drafts: proposals, technical documentation, client-facing summaries. Fallback is ChatGPT for shorter pieces like Slack messages or commit messages, where the faster model response matters more than depth. My writing workflow has one hard rule: I never publish AI-generated text without rewriting the intro and conclusion myself. The middle sections can survive light editing, but AI intros are uniformly flat and AI conclusions are uniformly padded. I spend about five minutes rewriting those two sections and the piece reads like mine.
 
-Total: **~$55-85/month** depending on volume. Cheaper than one junior hire.
+**Meetings.** Primary tool is Granola for transcription and structured notes. Fallback is a manual template I fill in during the call. Granola is the single highest-ROI tool in my stack. It joins the call, transcribes in real time, and produces a summary with action items. I tried Otter and Fireflies before settling on Granola; Otter's summaries were too verbose and Fireflies occasionally hallucinated attendee names. Granola is not perfect but the error rate is low enough that I spend roughly two minutes reviewing notes after a thirty-minute call instead of fifteen minutes writing them from scratch.
 
-## Pipeline 1: Research → Structured Notes (45 min → 8 min)
+**Research.** Primary tool is Perplexity for factual lookups with citations. Fallback is a browser with DuckDuckGo and manual reading. Perplexity is useful for questions like "what are the current rate limits for the Stripe API" because it returns a sourced answer in seconds. I do not use it for opinion, architecture decisions, or anything where I need to understand trade-offs; those go to a human or to a long conversation with Claude where I can probe.
 
-**Trigger:** I highlight text anywhere (browser, PDF, Kindle) and hit `Cmd+Shift+R`.
+## The Glue: A Task Router
 
-**Flow:**
-1. Raycast captures selection + source URL + timestamp
-2. Make webhook receives payload
-3. GPT-4o-mini extracts: key claims, evidence, counterarguments, open questions (structured JSON)
-4. Obsidian creates note via REST API with YAML frontmatter: `tags: [research, auto]`, `source:`, `date:`
-5. Text Generator plugin runs my "synthesis template" — produces a 3-paragraph summary with inline citations
+None of these tools talk to each other natively, so I built a small router in Python, about 120 lines, that sits between my task list and the tools. It reads a YAML file where I define tasks with a type tag:
 
-**Result:** 47 research notes last month. Zero manual formatting. The JSON structure means I can query later: "show me all notes where `counterarguments` mentions 'regulation'."
+```yaml
+- title: "Refactor auth middleware"
+  type: code
+  project: client-a
+  priority: high
+- title: "Draft Q3 roadmap summary"
+  type: writing
+  project: client-b
+```
 
-## Pipeline 2: Meeting Transcript → Action Items (20 min → 3 min)
+The router maps `type` to the primary tool, opens the right project directory, and pre-loads the context file. It is not sophisticated. It does not schedule or prioritize. What it does is remove the thirty seconds of friction between "I want to work on this" and "the tool is open with the right context loaded." Multiplied across fifteen task switches per day, that is seven and a half minutes saved, which is small but compounds.
 
-**Trigger:** Zoom/Teams recording lands in Google Drive folder.
+## The Numbers
 
-**Flow:**
-1. Make watches folder → downloads → sends to Whisper API (via Replicate, $0.006/min)
-2. Claude 3.5 Sonnet (200k context) receives full transcript + my "meeting template"
-3. Output: decisions, owners, deadlines, blockers, follow-up questions — formatted as Obsidian tasks with `📅 due::` dates
-4. Make pushes tasks to Todoist via API with project tags
+Over four weeks of tracked time, the stack saved me approximately eleven hours per week. Breakdown:
 
-**Limitation:** Whisper hallucinates proper names ~3% of the time. I still skim the raw transcript for names before trusting the output.
+- Code: 5 hours saved (mostly test scaffolding and unfamiliar-code explanation)
+- Writing: 2 hours saved (drafts that need heavy editing but not from scratch)
+- Meetings: 2.5 hours saved (transcription and note formatting)
+- Research: 1.5 hours saved (factual lookups)
 
-## Pipeline 3: Draft → Polish → Publish (90 min → 25 min)
+Cost is about $85 per month: Cursor Pro ($20), Claude Pro ($20), Granola ($18), Perplexity Pro ($20), plus `aider` with pay-per-token OpenAI usage averaging $5.
 
-**Trigger:** I drop a messy markdown file in `/Obsidian/_drafts/`.
+## The Honest Limitation
 
-**Flow:**
-1. Make watches folder → triggers on new file
-2. GPT-4o runs "structure pass": checks logical flow, suggests section reorder, flags unsupported claims
-3. Claude runs "voice pass": applies my style guide (short sentences, active verbs, no hedging, specific numbers)
-4. Both outputs appear as comments in the Obsidian file via API
-5. I accept/reject in 5 minutes, hit `Cmd+Shift+P` → publishes to Ghost via API
+The stack breaks down on tasks that require understanding a system's behavior over time. When a bug only manifests under specific load or involves interaction between a frontend cache and a backend queue, none of these tools can observe the system. They can read the code, they can suggest fixes, but they cannot reproduce the failure. I spent three hours last month chasing a race condition that Claude confidently diagnosed as a missing `await` in a Promise chain; the actual bug was a stale closure in a React `useEffect` dependency array. The AI was plausible, confident, and wrong. For behavioral debugging, I still reach for `console.log`, a profiler, and patience.
 
-**My style guide** is a 200-word markdown file the prompts reference. Updating it once changes behavior everywhere.
+The other limitation is cost creep. Each tool is individually reasonable, but the stack now costs more than my email and hosting combined. I audit the bill every two months and have cut tools twice: I dropped a separate AI code review service after realizing Cursor plus careful PR review caught the same issues, and I dropped an AI slide generator after deciding that slides are not a bottleneck worth automating.
 
-## The Meta-Workflow: Building Pipelines Faster
+## What I Would Do Differently Starting Over
 
-I treat pipeline creation as its own pipeline:
+I would start with one tool per bucket instead of experimenting with three. The switching cost between tools is real, and I wasted about two weeks early on comparing outputs when I should have been building. I would also write the `.cursorrules` file on day one for every project; retrofitting it onto existing projects is tedious and the benefits are immediate.
 
-1. **Spec** → I write a one-pager in Obsidian: trigger, inputs, desired output, failure modes
-2. **Scaffold** → Raycast snippet generates Make scenario skeleton with webhook, error handling, logging
-3. **Prompt engineering** → I test prompts in a dedicated Obsidian note using Text Generator's "compare models" view
-4. **Deploy** → One click promotes from dev to prod environment in Make
-5. **Monitor** → Daily digest email shows: runs, errors, avg latency, token cost
-
-Last month: **23 pipelines live, 1,847 runs, 2.3% error rate, $47 API spend.**
-
-## What Broke (And What I'd Do Differently)
-
-**Make's error handling is opaque.** When a webhook fails, the UI shows "scenario incomplete" but not *which* module choked. I added a custom "error catcher" module to every scenario that logs full payload + stack trace to a Google Sheet. Works, but shouldn't be necessary.
-
-**API costs spike unpredictably.** A single 200k-token Claude call costs $0.60. One runaway loop = $60. I hard-coded `max_tokens` limits in every Make HTTP module and set a daily budget alert at $5.
-
-**Context rot.** My prompts reference "the current project" but that meaning shifts. I now version prompts in Git (Obsidian folder is a repo) and tag each pipeline with the prompt commit hash. Rollback takes 30 seconds.
-
-## The Honest Trade-off
-
-This system demands **maintenance discipline**. When I skip the weekly review (check error logs, prune dead pipelines, update style guide), quality degrades within two weeks. The automation doesn't run itself — it runs *me*.
-
-If you want zero maintenance, use Notion AI or ChatGPT Projects. You'll get 60% of the value for 10% of the effort. But you'll hit the same ceiling I did: **context switching stays manual.**
-
-The pipelines above eliminated the switching. That's the 12 hours.
+The stack
