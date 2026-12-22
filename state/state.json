@@ -32,11 +32,11 @@
   "last_commit": "d7a8ec68d6908cc644511900b3942272ad35e217",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How a former Barclays analyst built a \u00a312k/month automated competitive-intellige",
+    "topic": "Sanjay Dutt's 'Never Give In' trademark win shows how creators can use AI to aut",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -185,7 +185,8 @@
     "why-my-47-notion-template-outsold-my-297-course-the-pricing-": 1797981029.7130644,
     "openrouter-introduces-verified-zdr": 1797982302.1417754,
     "how-i-built-a-3k-month-ai-content-repurposing-pipeline-using": 1797982576.3906822,
-    "how-a-former-barclays-analyst-built-a-12k-month-automated-co": 1797982988.8129513
+    "how-a-former-barclays-analyst-built-a-12k-month-automated-co": 1797982988.8129513,
+    "sanjay-dutt-s-never-give-in-trademark-win-shows-how-creators": 1797983251.132726
   },
   "warmup": {
     "last_run": "2026-12-22 23:11",
