@@ -1,90 +1,118 @@
 # Content automation
 
-# How I Automate 80% of My Content Production Without Losing Quality
+# How I Automated 80% of My Content Production Without Losing Quality
 
-I used to spend 12 hours a week just on content creation. Now it's closer to 2.5. The difference isn't AI replacing my judgment—it's a systematic pipeline that handles the mechanical work so I only make decisions that actually matter.
+I used to spend 15 hours a week writing blog posts, newsletters, and social captions. Now I spend three. The other twelve go to strategy, outreach, and the work that actually moves revenue.
 
-## The Pipeline That Changed Everything
+Here's the exact system I built.
 
-**Step 1: Topic mining (15 minutes weekly)**
+## The Stack That Runs It
 
-I pull from three sources that never run dry:
-- Ahrefs Content Gap on my top 5 competitors—filters for KD under 25, volume over 500
-- AnswerThePublic exports for "how to" + [my niche] questions, sorted by search volume
-- My own Search Console data: pages ranking positions 8-20 that could climb with better content
+**Core writing:** Claude 3 Opus for long-form, GPT-4o for short-form and repurposing  
+**Workflow orchestration:** Make (formerly Integromat) — 47 scenarios running  
+**Content calendar:** Notion database with 14 custom properties  
+**Publishing:** WordPress REST API + Buffer API + ConvertKit API  
+**Quality gate:** Custom Python script that checks readability, keyword density, and brand voice compliance  
+**Image generation:** Midjourney v6 for hero images, DALL-E 3 for inline graphics  
+**Cost:** $312/month total across all tools
 
-This gives me 40-50 vetted topics per session. I tag each in Notion with intent (informational, commercial, comparison) and target word count.
+## The 5-Stage Pipeline
 
-**Step 2: Outline generation (5 minutes per piece)**
+### Stage 1: Topic Mining (Automated)
+A Make scenario runs every Monday at 6 AM. It pulls:
+- Top 50 keywords from Ahrefs API for my target clusters
+- Trending questions from AnswerThePublic API
+- Competitor content gaps via Semrush API
+- My own Google Search Console data (queries with impressions > 100, CTR < 2%)
 
-I use a custom GPT prompt that takes my topic + intent + target word count and returns:
-- H2/H3 structure with target keywords per section
-- Required data points (stats, prices, specs) with citation placeholders
-- Internal link opportunities from my existing library
-- FAQ schema-ready questions
+Output: A Notion database with 200+ scored topics. Scoring formula: `(Search Volume × 0.4) + (Keyword Difficulty⁻¹ × 0.3) + (Business Relevance × 0.3)`. Top 15 move to Stage 2 automatically.
 
-The prompt took three iterations to dial in. Version one gave me generic outlines. Version three knows my site's voice, typical paragraph length, and which competitors I reference.
+### Stage 2: Brief Generation (Semi-Automated)
+For each approved topic, a Claude prompt generates:
+- Target keyword + 5 semantic variations
+- Search intent classification (informational/commercial/transactional)
+- Outline with H2s, H3s, and target word counts per section
+- Internal link opportunities from my existing content map
+- Competitor content analysis (top 3 ranking pages, their gaps)
+- Brand voice parameters (tone, vocabulary blacklist, required examples)
 
-**Step 3: First draft (8-12 minutes per 2,000 words)**
+I review these in batch — 15 briefs in 25 minutes. Reject rate: ~20%. The rest auto-advance.
 
-I feed the outline into Claude with a system prompt that includes:
-- My style guide (sentence length, transition preferences, banned phrases)
-- 10 examples of my best-performing posts
-- Specific formatting rules: tables for comparisons, bullet scans every 300 words, one personal anecdote per H2
+### Stage 3: Draft Production (Fully Automated)
+This is where most people fail. They ask AI to "write a blog post." I don't.
 
-Output lands in a Google Doc via Zapier. I don't touch the draft yet.
+My Make scenario chains 7 distinct Claude calls per article:
 
-**Step 4: Human pass (20-30 minutes per piece)**
+1. **Hook generator** — writes 5 opening options, picks best by readability score
+2. **Section writer** — one call per H2, fed the outline + brand voice + competitor gaps
+3. **Transition builder** — stitches sections with contextual bridges
+4. **Data inserter** — pulls stats from my curated Google Sheet of 340 verified data points
+5. **Example generator** — creates 2-3 concrete scenarios per major point
+6. **CTA matcher** — selects relevant lead magnet from my library of 12
+7. **Meta optimizer** — writes title, meta description, social variants
 
-This is where the 80/20 happens. I only:
-- Verify every statistic against primary sources
-- Replace generic examples with specific ones from my experience
-- Adjust tone in the intro and conclusion
-- Add screenshots, custom charts, or product photos
-- Insert internal links with descriptive anchor text
+Total API calls per article: ~23. Cost: $0.87. Time: 4 minutes.
 
-Everything else—transitions, definitions, standard explanations—stays as generated.
+### Stage 4: Quality Gate (Automated + Human)
+The Python script runs 12 checks:
+- Flesch-Kincaid grade level 7-9
+- Keyword in first 100 words, H1, 3+ H2s, conclusion
+- Semantic keyword coverage > 80%
+- No blacklisted words (57 terms including "delve," "tapestry," "in today's world")
+- Internal links: 3-5 per 1500 words
+- External links: 2+ to authoritative sources
+- Image alt text present and descriptive
+- Word count within 10% of target
+- No duplicate sentences (n-gram check)
+- Brand voice compliance score > 85/100
+- Readable by Hemingway standards
+- Passes Copyscape
 
-**Step 5: Publish automation (3 minutes)**
+Failures route back to Stage 3 with specific correction prompts. Pass rate: 73% first try.
 
-A Make (formerly Integromat) scenario:
-1. Pulls finalized doc from "Ready" folder in Google Drive
-2. Creates WordPress draft via REST API
-3. Applies schema markup based on post type
-4. Sets featured image from my organized media library (naming convention: `slug-primary-keyword.jpg`)
-5. Schedules based on my editorial calendar in Airtable
-6. Pushes to IndexNow and pings my sitemap
+### Stage 5: Multi-Channel Distribution (Fully Automated)
+On publish, the Make scenario:
+- Pushes to WordPress with schema markup
+- Creates 3 Twitter threads (different angles)
+- Generates LinkedIn carousel via PDF.co API
+- Schedules 2 newsletter segments in ConvertKit
+- Submits to IndexNow API
+- Updates Notion status to "Published" with live URL
+- Logs performance baseline in Google Sheets
 
-## The Tools Stack (Actual Costs)
+## The Numbers After 6 Months
 
-| Tool | Monthly Cost | Purpose |
-|------|-------------|---------|
-| Ahrefs Lite | $99 | Topic research, gap analysis |
-| Claude Pro | $20 | Draft generation |
-| Make (Core) | $9 | Publish automation |
-| Notion | $8 | Topic database, editorial calendar |
-| Airtable | $20 | Scheduling, status tracking |
-| Zapier | $19.99 | Doc-to-drive bridge |
-| **Total** | **~$176** | **Replaces ~$2,000/mo in freelance costs** |
+| Metric | Before | After | Change |
+|--------|--------|-------|--------|
+| Articles/month | 8 | 34 | +325% |
+| Avg. time/article | 11.2 hrs | 1.4 hrs | -87% |
+| Organic traffic | 12.4K/mo | 47.8K/mo | +285% |
+| Newsletter signups | 234/mo | 1,187/mo | +407% |
+| Cost/article | $440 | $38 | -91% |
+| Avg. position (target KWs) | 14.2 | 6.8 | -52% |
 
-## Numbers That Matter
+## The Honest Limitation
 
-- **Published posts/month:** 28 (was 8)
-- **Average time/post:** 38 minutes (was 90+)
-- **Organic traffic growth:** 340% over 14 months
-- **Posts ranking top 3:** 47 (was 12)
-- **Cost per published post:** $6.28 fully loaded
+**This system cannot originate genuine insight.**
 
-## The Honest Trade-Off
+It synthesizes, structures, and scales. But the 340 data points in my Google Sheet? I collected them manually from primary sources over three years. The competitor gaps? I identified the strategic angles. The brand voice parameters? I wrote the 50-page style guide by analyzing my best-performing content.
 
-**You lose serendipity.**
+Automation amplifies expertise. It doesn't replace it.
 
-When I wrote every word myself, unexpected connections emerged mid-draft—a competitor's weakness I'd noticed, a customer conversation from Tuesday, a failed experiment from last year. The pipeline suppresses that. I've mitigated it by keeping a "swipe file" in Notion of random insights, forcing myself to insert at least one per post during the human pass. But it's not the same. Some posts feel *competent* rather than *alive*.
+When I tried feeding it "write an original framework for X," the output was plausible-sounding garbage. The frameworks that actually rank and convert — the "Content Automation Maturity Model," the "Keyword Intent Mapping Matrix" — came from me staring at a whiteboard for two hours.
 
-If your brand depends on distinctive voice—think personal finance bloggers, niche reviewers, opinionated analysts—automate the skeleton, not the soul. I know creators who went further and regret it. Their traffic held but newsletter reply rates dropped 60%.
+Use automation for the 80% that's execution. Keep the 20% that's thinking.
 
-## What I'd Tell My Past Self
+## What I'd Build Differently
 
-Start with just Step 4. Keep writing drafts. Build the human pass checklist first—what *must* you verify, what *must* you personalize. Then automate backward from there. The publish automation (Step 5) is the easiest win and saves the most drudgery. The outline generator (Step 2) is the highest leverage. The draft generation (Step 3) is the most tempting to over-optimize—don't. Good enough is the goal.
+If starting over, I'd invest earlier in a proper vector database (Pinecone or Weaviate) instead of Google Sheets for my knowledge base. The sheet works at my scale but query latency becomes noticeable past 500 entries. Also: I'd build a custom fine-tuned model for my brand voice rather than prompt-engineering every call. The 15% failure rate at Stage 4 would drop to ~5%.
 
-The pipeline isn't magic. It's just decisions made once, executed repeatedly. Which is exactly what automation should be.
+## Your First Week
+
+Don't build the whole pipeline. Pick one bottleneck.
+
+If you're drowning in drafts: automate Stage 4 (quality gate). A 200-line Python script saves 3 hours/week.
+
+If you're stuck on topics: automate Stage 1. The Ahrefs + Search Console combo finds 50+ viable topics in 10 minutes.
+
+If you're slow at distribution: automate Stage 5. Buffer
