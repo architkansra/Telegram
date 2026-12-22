@@ -158,10 +158,10 @@
     "agent-pipelines": 1797977038.0599556
   },
   "warmup": {
-    "last_run": "2026-12-22 21:27",
-    "spent": 15,
-    "queue_posts": 5,
-    "bank_posts": 0
+    "last_run": "2026-12-22 22:05",
+    "spent": 40,
+    "queue_posts": 12,
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
