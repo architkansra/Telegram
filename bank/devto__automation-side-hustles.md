@@ -1,91 +1,49 @@
 # Automation side hustles
 
-# Building a Reliable Automation Side Hustle: My Step‑by‑Step Playbook  
+# Automation Side Hustles: What Actually Pays (and What Doesn't)
 
-I’ve been running a small automation service on the side for a few years. The work is repeatable, the tools are mature, and the cash flow is predictable enough to cover a decent chunk of my living expenses. Below is the exact process I follow, the numbers I track, and the one trade‑off I accept every month.
+I started building automation for other people's businesses after spending two years automating my own boring workflows. The first paid job was a Shopify store owner who needed order data synced to a Google Sheet and then emailed to his warehouse team every morning. I charged $150. It took me four hours. He came back six weeks later asking for three more automations. That's the shape of this work: small, unglamorous, recurring.
 
----
+Most articles about automation side hustles list Zapier, Make, and n8n as if the tool is the business. The tool is not the business. The business is being the person who sits with a small business owner, watches them do something tedious for twenty minutes, and says "I can make that disappear."
 
-## 1. Pick a Niche That Already Uses Repetitive SaaS Workflows  
+## Three models that actually generate income
 
-| Niche | Typical repetitive task | Why it works |
-|-------|------------------------|--------------|
-| E‑commerce sellers (Shopify, WooCommerce) | Order → invoice → shipping label → inventory update | High volume, low tolerance for errors |
-| Digital agencies | Client onboarding → project board creation → time‑tracking sync | Multiple tools, same hand‑off each project |
-| Real‑estate agents | Lead capture → CRM entry → automated follow‑up sequence | Leads come from many sources, need instant routing |
+**1. One-off build fees ($150–$1,200 per automation).** A client describes a workflow. You build it, document it, hand over credentials, and leave. Good for cash flow, bad for compounding. Average build for me takes 3–6 hours once requirements are clear.
 
-I focus on **e‑commerce sellers** because the average store processes 150–300 orders a month and the owner usually lacks the time to stitch together the apps.
+**2. Monthly retainer maintenance ($75–$300/month).** The automation breaks because APIs change, columns shift, or the client adds a new step. You charge a flat monthly fee to keep things running and make small tweaks. This is where the money stabilizes. Five retainer clients at $150/month is $750/month for roughly two hours of work weekly.
 
----
+**3. Productized templates ($29–$99 each).** You build a reusable workflow for a common pain point—say, syncing Calendly bookings into a CRM with a follow-up email sequence—and sell it on Gumroad or your own site. Volume is unpredictable. I've made $40 in a month and $800 in another from the same template.
 
-## 2. Map the End‑to‑End Flow Before Writing Any Code  
+## The stack I actually use
 
-1. **List every manual step** the client performs today.  
-2. **Identify the trigger** (new order, new lead, new form submission).  
-3. **Draw the decision points** (e.g., “if order total > $200 → add free‑gift”).  
-4. **Note the destination apps** (Google Sheets, Airtable, Slack, Email, ShipStation).  
+- **Make.com** for most client work. Visual, clients can read the scenario, and the error handling is better than Zapier for complex branches.
+- **Zapier** only when the client already has an account or needs a single simple trigger-action.
+- **n8n** self-hosted for clients with data privacy concerns or when a client wants to own the infrastructure. More setup, more maintenance on me.
+- **Google Sheets / Airtable** as the "database" for 80% of small business automations. Don't over-engineer with Postgres for a florist.
+- **Loom** for handover. I record a 5-minute walkthrough of every build. Cuts support questions by roughly half.
 
-I sketch this on a whiteboard or in **Excalidraw**; a 5‑minute diagram saves hours of rework later.
+## Finding the first five clients
 
----
+I did not run ads. I did three things:
 
-## 3. Choose a Tool Stack That Balances Speed and Ownership  
+1. **Cold outreach to niche operators.** I picked one vertical—real estate agents—and sent 40 short emails offering to automate their lead follow-up. Two replied. One became a $400 build plus $100/month retainer. Hyper-specific beats broad.
 
-| Layer | Tool | Reason |
-|-------|------|--------|
-| Orchestration | **Make (formerly Integromat)** | Visual scenario builder, 1 000 operations/month free, easy to hand off |
-| Custom logic | **n8n self‑hosted** (Docker on a $5/mo VPS) | Unlimited runs, version‑controlled workflows, no per‑run cost |
-| Data store | **Airtable** (free tier) or **Google Sheets** | Familiar UI for clients, API access for scripts |
-| Notification | **Slack webhook** + **SendGrid** (100 emails/day free) | Real‑time alerts + transactional mail |
-| Monitoring | **Healthchecks.io** (free) | Ping‑based uptime for each scenario |
+2. **Upwork, but filtered.** I ignored "zapier expert" listings paying $15/hour. I filtered for jobs mentioning a specific tool integration problem and bid with a Loom video showing a similar build. Win rate went from ~5% to ~20%.
 
-I keep the **core logic in n8n** so I own the code and can migrate if Make changes pricing. The free tiers cover the first 2–3 clients comfortably.
+3. **Referrals from bookkeepers and VAs.** Bookkeepers see every tedious process their clients do. I offered 20% referral fees. Three of my five retainer clients came this way.
 
----
+## Pricing honestly
 
-## 4. Build a Prototype in One Evening  
+I undercharged for the first year. $75 for a build that took four hours felt fine until I realized I was earning less than minimum wage after revisions. My current floor is $150 for any build, and I quote in ranges based on complexity: simple (single trigger, single action) $150–$250; medium (branching, multiple apps, error handling) $400–$700; complex (multi-step with data transformation) $900–$1,500.
 
-1. **Create a Make scenario** that watches the Shopify “Order Created” webhook.  
-2. **Add a router**:  
-   - Path A → Create row in Airtable (order details).  
-   - Path B → If `total_price > 200` → Call a custom n8n workflow that adds a free‑gift SKU to the order via Shopify Admin API.  
-3. **Add a Slack message** with order summary for the store owner.  
-4. **Test with 5 real orders** (use a test store).  
+Retainers are priced by estimated monthly maintenance, not by value of the automation. A broken automation that costs the client $5,000 in missed orders is still $100/month to maintain.
 
-The whole prototype takes ~2 hours. I charge the client a **$150 setup fee** for this first version.
+## The limitation nobody mentions
 
----
+The honest trade-off: you are on call for other people's broken processes. An API changes on a Tuesday night and your client's orders stop syncing. Their business is down. You are the one who gets the panicked message. Retainers help, but they don't fully cover the stress of being the single point of failure for someone's revenue.
 
-## 5. Package the Automation as a Recurring Service  
+The other catch: scope creep is constant. "While you're in there, can you also..." is the sentence that eats your margin. I now write a one-page scope document before any build, listing exactly what triggers, what actions, and what is explicitly out of scope. It takes ten minutes and saves hours.
 
-| Package | What’s included | Monthly price | Typical hours I spend |
-|---------|----------------|---------------|-----------------------|
-| Starter | One scenario, up to 500 runs/mo, email support | $120 | 1 h monitoring, 0.5 h tweaks |
-| Growth | Up to 3 scenarios, 2 000 runs/mo, quarterly review call | $250 | 2 h monitoring, 1 h optimization |
-| Custom | Unlimited scenarios, dedicated n8n instance, SLA 99.9% | $600 | 4 h monitoring, 2 h dev |
+## If you're starting this week
 
-I bill **monthly via Stripe Subscription**; the recurring revenue is what makes the hustle sustainable.
-
----
-
-## 6. Acquire the First Three Clients Without Cold Email  
-
-1. **Post a case study** on the Shopify Community Forum (show the before/after order‑processing time).  
-2. **Answer 2–3 questions per week** on Reddit r/ecommerce about “automating order fulfilment”.  
-3. **Offer a free 30‑minute audit** to anyone who replies; 1 in 4 converts to a paid Starter plan.  
-
-Result after 8 weeks: **3 Starter clients → $360/mo recurring** plus the $450 setup fees.
-
----
-
-## 7. Track the Numbers That Matter  
-
-| Metric | Target | Current |
-|--------|--------|---------|
-| Monthly recurring revenue (MRR) | $1 000 | $360 |
-| Average revenue per client | $300 | $120 |
-| Time spent on maintenance per client | ≤ 2 h/mo | 1.5 h/mo |
-| Churn rate | < 5 %/yr | 0 % (so far) |
-| Net profit after VPS & tool costs | $800/mo | $250/mo |
-
-I review this spreadsheet every Monday morning; it keeps
+Pick one
