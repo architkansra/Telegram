@@ -1,97 +1,92 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Actually Pay the Bills
+# Building Automation Side Hustles That Actually Pay: What Worked After 18 Months of Trial and Error
 
-I've been building automation tools for clients and my own projects for six years. Most "passive income" advice is garbage. Here's what actually worked for me, the numbers behind each, and where I still lose time.
+I started building automation tools for small businesses in late 2021. My first client paid $300 for a script that moved leads from Facebook Lead Ads into their CRM. Three years later, that same client pays $2,400/month for a suite of automations that handles their entire intake pipeline.
+
+The path wasn't linear. Here's what I learned about turning automation skills into recurring revenue.
+
+## The Market Reality
+
+Most "automation side hustle" content sells courses on building Zapier templates for $47. That market is saturated. The real money is in **vertical-specific automation** — solving one painful workflow for one type of business, then reselling that solution to 20 similar businesses.
+
+My first vertical: local HVAC companies. They all struggle with the same thing — missed calls after hours, manual follow-up on estimates, technicians forgetting to collect reviews. I built a Twilio + Airtable + Make (formerly Integromat) system that:
+- Routes after-hours calls to an SMS intake form
+- Auto-sends estimate follow-ups at 24h, 72h, 7 days
+- Triggers review requests after job completion
+- Logs everything in a dashboard the owner actually checks
+
+Setup time: ~40 hours. Monthly maintenance: ~2 hours. Price point: $497/month per location. I have 14 HVAC clients on this system.
+
+## Finding Your First Vertical
+
+Don't guess. Use this research process:
+
+**1. Pick 3-5 local service industries** (roofing, med spas, pest control, etc.)
+
+**2. Search "[industry] software reviews" + "frustrated" or "hate" on Reddit and Facebook Groups.** Look for complaints about:
+- "I'm losing leads because..."
+- "My team keeps forgetting to..."
+- "I pay for [software] but still have to manually..."
+
+**3. Call 10 business owners.** Not email — call. Ask: "What's the one administrative task that eats your Saturday mornings?" Take notes in their language.
+
+**4. Build a prototype for ONE problem.** Not a platform. One workflow. Charge $297-497/month.
+
+## The Tech Stack That Scales
+
+After trying everything, I standardized on:
+
+| Layer | Tool | Why |
+|-------|------|-----|
+| Orchestration | Make (Integromat) | Visual debugging, error handling, 1000+ modules |
+| Database | Airtable | Clients can view/edit without coding, great API |
+| Communication | Twilio + SendGrid | Reliable delivery, webhook support |
+| Scheduling | Calendly API | Handles timezone hell |
+| Monitoring | Better Uptime | Alerts when scenarios fail |
+
+**Critical rule:** Never build on a platform you can't export from. Every scenario exports to JSON. Every Airtable base has a sync script to PostgreSQL. If Make disappears tomorrow, I can rebuild in n8n or Temporal in a weekend.
+
+## Pricing Model That Prevents Churn
+
+**Monthly retainer + setup fee.** Always.
+
+- Setup: $1,500-3,000 (covers discovery, build, testing, documentation)
+- Monthly: $297-997 depending on complexity
+- Includes: monitoring, 2 hours/month changes, quarterly review call
+
+No hourly. No "unlimited changes." Scope creep kills margins. The quarterly review is where upsells happen — "Hey, we could also automate your technician dispatch..."
+
+## One Honest Limitation
+
+**You become the bottleneck.** 
+
+At 15 clients, I spent 60% of my time on maintenance, 30% on sales, 10% building new stuff. Hiring a junior automation engineer helped, but onboarding took 3 months because every client's Airtable schema is slightly different. Standardization helps (I now use a base template), but each vertical has quirks.
+
+The trade-off: high recurring revenue, low scalability past ~$15k/month without productizing. I'm currently turning the HVAC system into a white-label SaaS to solve this. Time will tell if that works.
+
+## Getting Your First Client This Month
+
+1. **Pick a vertical** using the research method above
+2. **Build a working demo** in Make + Airtable (free tiers cover this)
+3. **Record a 3-minute Loom** showing the workflow end-to-end
+4. **Send 20 personalized videos** to decision-makers: "Built this for [competitor type] businesses. Thought of you because [specific pain point you found in research]. Worth a 10-min call?"
+5. **Close on the call** with setup + first month paid upfront
+
+My response rate on step 4: ~35%. Close rate on calls: ~40%. 
+
+## The Metrics That Matter
+
+Track these weekly:
+- **Active scenarios per client** (should grow over time)
+- **Error rate** (target <2% of runs)
+- **Time-to-first-value** (days from signup to first automated result)
+- **Expansion revenue** (upsells / total MRR)
+
+If expansion revenue <20%, you're not asking enough during quarterly reviews.
 
 ---
 
-## The Three Hustles
+Automation side hustles aren't passive. They're high-leverage service businesses. The leverage comes from reselling the same core logic across similar clients. The work comes from earning trust, maintaining reliability, and constantly finding the next painful workflow to solve.
 
-### 1. Shopify App Micro-SaaS ($2,800/mo)
-
-**What it does:** Syncs inventory between Shopify and a client's legacy ERP via scheduled jobs and webhooks. Two-person team, I handle the backend.
-
-**Stack:** Node.js, PostgreSQL, Redis for job queues, hosted on Railway ($45/mo). Shopify CLI for local development.
-
-**Revenue path:**
-- Month 1-3: Built for one client at $3,500 project fee
-- Month 4: Packaged as private app, charged same client $299/mo maintenance
-- Month 6: Listed on Shopify App Store (unlisted), got 3 more installs at $199/mo
-- Month 12: 14 installs, $2,800/mo recurring
-
-**The real work:** Webhook reliability. Shopify retries failed webhooks for 48 hours with exponential backoff. My first version lost orders during a 6-hour Railway outage. Added idempotency keys and a dead-letter queue in PostgreSQL. Now 99.97% delivery rate over 18 months.
-
-**Time commitment:** 4-6 hours/month maintenance. One major Shopify API version upgrade per year (8-12 hours).
-
----
-
-### 2. Lead Gen Automation for Local Services ($1,200/mo)
-
-**What it does:** Scrapes Google Maps for new plumbing/HVAC/electrical businesses in 12 metro areas, enriches with Hunter.io and Clearbit, pushes qualified leads to Airtable for a sales agency client.
-
-**Stack:** Python (Playwright for scraping), n8n for workflow orchestration, Airtable as CRM, SendGrid for email sequences.
-
-**Revenue path:**
-- Built internal tool for my own freelance outreach
-- Agency owner saw it, paid $1,500 to replicate for their team
-- Switched to $400/mo retainer + $25/qualified lead
-- Now averages 32 qualified leads/month = $1,200/mo
-
-**The real work:** Google Maps changes their DOM structure every 3-4 months. Playwright selectors break. I spend ~3 hours/month fixing selectors. Also: Hunter.io rate limits at 500 requests/month on their starter plan. I rotate across 3 API keys ($49/mo each) to stay under radar.
-
-**Hard limitation:** This is gray-hat. Google's ToS prohibits automated scraping. I've had 2 IPs banned in 2 years. Mitigation: residential proxy rotation ($80/mo via Bright Data), random delays 8-45 seconds between requests, user-agent rotation. Still a risk.
-
----
-
-### 3. Notion Template Marketplace ($650/mo)
-
-**What it does:** I build opinionated Notion templates for specific workflows (content calendars, client onboarding, sprint planning) and sell via Gumroad.
-
-**Stack:** Notion (obviously), Gumroad for payments/delivery, ConvertKit for email follow-up, Figma for cover images.
-
-**Revenue path:**
-- Month 1: 3 templates, $47 total revenue
-- Month 3: 8 templates, $340 (started SEO blog posts targeting "notion template for [niche]")
-- Month 6: 14 templates, $650 (one "agency OS" template at $49 does 60% of revenue)
-
-**The real work:** Template maintenance. Notion rolls out breaking changes (database layouts, formula syntax) ~2x/year. Each update cycle takes 10-15 hours across all templates. Also: Gumroad takes 10% + $0.30/transaction. On a $29 template, I net $25.80.
-
-**Honest trade-off:** This looks passive but requires audience building. The templates only sell because I write 2 technical articles/month that rank for long-tail Notion searches. Stop writing, sales drop 40% within 60 days.
-
----
-
-## The Infrastructure That Makes This Possible
-
-**Shared tooling I built once:**
-- `deploy.sh` — Railway/Render/Fly.io deployment with health checks and rollback
-- `monitor.py` — Uptime checks + Slack alerts for all 3 hustles (costs $0, runs on a $5 DigitalOcean droplet)
-- `invoice-automation.n8n` — Pulls Stripe/Gumroad data, generates PDFs, emails to my accountant quarterly
-
-**Monthly fixed costs:** $287 (hosting, APIs, proxies, email, domains)
-**Monthly variable:** ~$0 (no contractors, no ads)
-**Net:** ~$4,363/mo before tax
-
----
-
-## What Nobody Tells You
-
-**Client concentration risk:** 68% of revenue comes from 2 clients (the Shopify app anchor client + the lead gen agency). If either churns, I lose $2,700/mo overnight. I'm actively diversifying but it's slow.
-
-**Platform dependency:** All three hustles live on someone else's platform (Shopify, Google, Notion). Policy changes can kill revenue instantly. The Shopify app is safest — they have an official marketplace and partner program. The scraper is most vulnerable.
-
-**Maintenance debt compounds:** Year 1 was 15 hours/month total maintenance. Year 3 is 28 hours/month. Each new feature adds surface area for breakage. I now budget 20% of revenue for "technical debt sprints" — one weekend per quarter doing nothing but upgrades and refactors.
-
-**The tax complexity:** Three revenue streams, two countries (I moved mid-year once), mixed B2B/B2C sales. My accountant charges $2,200/year. Worth every penny.
-
----
-
-## If You're Starting Today
-
-**Don't build a SaaS.** Build a tool for one specific client, charge project fee + monthly retainer, then productize. My Shopify app started as a $3,500 custom job.
-
-**Pick boring industries.** Plumbing, HVAC, electrical, dental, chiropractic. They have money, they're not tech-savvy, and they don't churn.
-
-**Automate the boring parts first.** Invoicing, monitoring, deployment, backups. If you're manually running scripts, you don't have a business — you have a job.
-
-**Track hours ruthlessly.** I use Toggl. The lead gen hustle looked like $1,
+Start with one vertical. One workflow. One client. Scale from there.
