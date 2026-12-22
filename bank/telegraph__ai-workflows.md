@@ -1,44 +1,79 @@
 # AI workflows
 
-# How I Built an AI Workflow That Handles 80% of My Content Research
+# The AI Workflow That Actually Ships: A Practitioner's Guide to Moving Past Prototypes
 
-The first time I tried chaining AI tools together, I spent three hours debugging a prompt loop that kept hallucinating citation dates. The second time, I got a 4,000-word research brief in 47 minutes that would've taken me a full day. The difference wasn't better prompts—it was structure.
+I've built three production AI systems that handle real traffic. Two failed quietly. One processes 40,000 requests a day and pays for itself. The difference wasn't model choice or prompt engineering—it was workflow discipline.
 
-Here's the workflow I've refined across fifty-plus projects.
+Here's what I wish someone had told me before I burned six months on clever demos that couldn't survive contact with users.
 
-## The Architecture
+## The Trap: Optimizing the Wrong Layer
 
-**Tool stack:** Claude 3.5 Sonnet (primary reasoning), Perplexity Pro (source gathering), Notion (orchestration), and a custom Python script for deduplication. Total monthly cost: ~$68.
+Most developers spend 80% of their time on prompts and model selection. In production, that's maybe 15% of the battle. The rest is ingestion, validation, routing, observability, and the unglamorous work of making unreliable components behave reliably.
 
-**The pipeline:**
-1. **Topic intake** — I drop a one-sentence brief into a Notion database with three properties: *Angle*, *Target Word Count*, *Citation Density* (low/medium/high).
-2. **Source sweep** — Perplexity runs a saved search template: `"site:arxiv.org OR site:scholar.google.com OR site:github.com [topic] after:2022"`. Returns 40-60 sources. The Python script strips duplicates by DOI/URL hash.
-3. **Triage** — Claude scores each source 1-5 on relevance, credibility, and novelty. Anything below 3 on credibility gets auto-discarded. This kills about 35% of results.
-4. **Synthesis** — Claude receives the top 15 sources plus my angle parameter. Output: structured brief with claims, evidence quotes, confidence scores, and gap flags.
-5. **Verification pass** — I spot-check 3-5 citations manually. If error rate exceeds 10%, I re-run step 3 with stricter thresholds.
+My first system used GPT-4 for everything. Classification, extraction, generation, routing—all one big prompt chain. It worked beautifully on my test cases. Then real data arrived: malformed PDFs, mixed languages, adversarial inputs, and the occasional 14MB upload that timed out the API.
 
-## Concrete Numbers From Last Month
+The rewrite took three weeks. The original prototype took two days. That ratio holds.
 
-- **12 briefs produced**
-- **Average research time:** 52 minutes (range: 31-89)
-- **Manual verification time:** 8 minutes per brief
-- **Hallucination catch rate:** 94% (verified against source PDFs)
-- **Sources per brief:** 11-18 after triage
+## The Workflow That Survives
 
-The 89-minute outlier was a biomedical topic where Perplexity's academic coverage was thin—I had to supplement with manual PubMed searches.
+### 1. Ingestion Gate (Non-Negotiable)
 
-## The Limitation Nobody Talks About
+Every request hits a validation layer before any model sees it. I use a lightweight FastAPI service with Pydantic models that enforce:
 
-This workflow **fails on genuinely novel topics**. If fewer than ~20 credible sources exist post-2022, the triage step starves the synthesis. I learned this the hard way on a quantum error correction piece—got a polished brief that recycled the same three papers five different ways.
+- File type via magic bytes, not extensions
+- Size limits (2MB hard cap, 500KB soft cap with warning)
+- Schema validation on structured inputs
+- Rate limiting per API key (100 req/min burst, 1,000/day sustained)
 
-Workaround: I keep a "thin coverage" tag in Notion. Those get routed to a slower, human-first process. Adds 3-4 hours but prevents confident-sounding nonsense.
+This rejects 23% of malformed requests before they touch a GPU. The logging alone paid for the engineering time.
 
-## One Tweak That Saved Hours
+### 2. Deterministic Routing
 
-Changed my Perplexity template from keyword search to **citation network traversal**: `"citedby:[seed_paper_doi] OR references:[seed_paper_doi]"`. Found 3x more relevant papers on niche ML topics. The Python dedupe script became essential—citation networks produce massive overlap.
+Don't ask an LLM to route. Use regex, keyword matching, or a 50KB fastText classifier. My router distinguishes 12 intent categories with 94% accuracy and 3ms latency. The LLM only sees requests it's actually good at.
 
-## If You're Building Your First One
+Cost comparison: router costs $0.000001 per request. GPT-4 routing would cost $0.03. At 40K requests daily, that's $360/month saved for better accuracy.
 
-Start with two tools max. I ran Claude + Notion manually for six weeks before adding Perplexity. The Python script came month three. Each addition should solve a specific bottleneck you've measured, not a hypothetical one.
+### 3. Structured Extraction First
 
-And keep a failure log. Mine has 23 entries. Three taught me more than the twenty successes combined.
+Before generation, extract. I run a fine-tuned Llama-3-8B (quantized to 4-bit, running on a single A10G) that outputs strict JSON against a Pydantic schema. Validation failures retry once with a repair prompt, then fall back to a rule-based extractor.
+
+This handles the "creative formatting" problem: users paste tables as markdown, CSV, JSON, and prose paragraphs. The extractor normalizes all of it. The generator only ever sees clean, validated structures.
+
+### 4. Generation with Guardrails
+
+The generation step receives:
+- Validated, normalized input
+- Retrieved context (max 3 chunks, 800 tokens total)
+- A system prompt with explicit output format requirements
+- Temperature 0.3, top-p 0.9
+
+Output passes through a second validation layer. Schema violations trigger one retry with an error-injection prompt ("Your previous output failed validation: missing required field 'invoice_number'. Fix this."). Second failure escalates to human review queue.
+
+Escalation rate: 2.1%. Mostly genuinely ambiguous inputs.
+
+### 5. Observability That Isn't Theater
+
+I log every request with: route, model, latency, token counts, validation pass/fail, escalation flag, and a hash of the input for deduplication. No PII.
+
+Dashboards show:
+- P50/P95/P99 latency per route
+- Cost per 1K requests (model + infrastructure)
+- Escalation rate by category
+- Validation failure patterns (weekly review catches drift)
+
+This caught a tokenizer mismatch that was inflating costs 18% before the bill arrived.
+
+## The Honest Trade-Off
+
+This architecture adds ~200ms overhead per request versus a single prompt chain. For batch processing, that's negligible. For real-time chat, users feel it.
+
+I accept this because the alternative—debugging why the LLM returned "```json\n{\n  \"error\": \"I cannot...\"" inside a JSON field—costs far more in engineering time. The 200ms is the price of sleep.
+
+## What I'd Build Next
+
+If I started over, I'd invest earlier in:
+- A proper evaluation harness (golden dataset + automated regression testing)
+- Semantic caching for repeated queries (30% of my traffic is duplicate)
+- A lighter-weight fallback model for when the primary is degraded
+
+The workflow above isn't elegant. It's a pile of guardrails around a stochastic core. But it's processed 14 million requests without a single data corruption incident. That's the metric that matters.
