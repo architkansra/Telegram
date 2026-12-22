@@ -1,96 +1,90 @@
 # Content automation
 
-# Building a Scalable Content‑Automation Pipeline That Actually Works
+# How I Automate 80% of My Content Production Without Losing Quality
 
-I’ve spent the last few years stitching together a handful of off‑the‑shelf tools into a repeatable system that turns raw ideas into published posts without me touching a keyboard for every single article. Below is the exact workflow I use, the tools that make it possible, the numbers that keep it predictable, and the one trade‑off I still wrestle with.
+I used to spend 12 hours a week just on content creation. Now it's closer to 2.5. The difference isn't AI replacing my judgment—it's a systematic pipeline that handles the mechanical work so I only make decisions that actually matter.
 
-## 1. The High‑Level Flow
+## The Pipeline That Changed Everything
 
-1. **Idea capture** – a single Notion database where every topic lives as a row.  
-2. **Research & outline** – a Make (formerly Integromat) scenario that pulls the top 5 SERP results for the target keyword, extracts headings, and writes a structured outline into the same Notion row.  
-3. **Draft generation** – an OpenAI‑powered step (GPT‑4‑turbo) that receives the outline and returns a 1,200‑word draft in Markdown.  
-4. **Human polish** – I review the draft, add proprietary data, and push the final Markdown to a “Ready‑to‑Publish” view.  
-5. **Publish & syndicate** – a Zapier zap watches the “Ready‑to‑Publish” view, creates a new WordPress post, adds featured image from Unsplash (via API), and pushes the same content to Medium and LinkedIn via their respective APIs.
+**Step 1: Topic mining (15 minutes weekly)**
 
-All five steps run automatically once a day; I only intervene at step 4.
+I pull from three sources that never run dry:
+- Ahrefs Content Gap on my top 5 competitors—filters for KD under 25, volume over 500
+- AnswerThePublic exports for "how to" + [my niche] questions, sorted by search volume
+- My own Search Console data: pages ranking positions 8-20 that could climb with better content
 
-## 2. Tool Stack & Why I Chose Each
+This gives me 40-50 vetted topics per session. I tag each in Notion with intent (informational, commercial, comparison) and target word count.
 
-| Step | Tool | Reason |
-|------|------|--------|
-| Idea capture | **Notion** (free plan) | Flexible database, kanban view, easy API access |
-| Research | **Make** + **SerpApi** | Handles pagination, returns clean JSON, 1,000 free calls/month |
-| Drafting | **OpenAI API (GPT‑4‑turbo)** | 4 k token context, low latency, cost ≈ $0.02 per 1 k tokens |
-| Polish & approval | **Notion** (same DB) | Keeps everything in one place, version history |
-| Publish | **Zapier** (Starter plan) + **WordPress REST API**, **Medium API**, **LinkedIn UGC API** | No‑code multi‑platform posting, 750 tasks/month included |
-| Images | **Unsplash Source API** | Royalty‑free, searchable by keyword, no attribution required for commercial use |
+**Step 2: Outline generation (5 minutes per piece)**
 
-## 3. Concrete Numbers That Keep the Pipeline Predictable
+I use a custom GPT prompt that takes my topic + intent + target word count and returns:
+- H2/H3 structure with target keywords per section
+- Required data points (stats, prices, specs) with citation placeholders
+- Internal link opportunities from my existing library
+- FAQ schema-ready questions
 
-| Metric | Value |
-|--------|-------|
-| Ideas added per week | 12‑15 |
-| Automated research calls per idea | 1 (SerpApi) |
-| Tokens consumed per draft | ~2,200 (≈ $0.04) |
-| Average draft length | 1,200 words |
-| Human edit time per article | 12‑18 minutes |
-| Published articles per month | 30‑35 |
-| Total monthly API cost (OpenAI + SerpApi) | ≈ $12 |
-| Zapier tasks used per month | ~350 (well under the 750‑task limit) |
+The prompt took three iterations to dial in. Version one gave me generic outlines. Version three knows my site's voice, typical paragraph length, and which competitors I reference.
 
-These figures have been stable for six months; the only variable is the number of ideas I feed the system.
+**Step 3: First draft (8-12 minutes per 2,000 words)**
 
-## 4. Step‑by‑Step Implementation Details
+I feed the outline into Claude with a system prompt that includes:
+- My style guide (sentence length, transition preferences, banned phrases)
+- 10 examples of my best-performing posts
+- Specific formatting rules: tables for comparisons, bullet scans every 300 words, one personal anecdote per H2
 
-### 4.1 Notion Database Schema
-| Property | Type | Example |
-|----------|------|---------|
-| Title | Title | “How to Reduce Churn in SaaS” |
-| Keyword | Text | “saas churn reduction” |
-| Status | Select | Idea → Research → Draft → Review → Ready |
-| Outline | Long text | (auto‑filled) |
-| Draft | Long text | (auto‑filled) |
-| Final Markdown | Long text | (manual) |
-| Publish Date | Date | (optional, for scheduling) |
+Output lands in a Google Doc via Zapier. I don't touch the draft yet.
 
-### 4.2 Make Scenario – Research & Outline
-1. **Trigger** – “Watch Notion rows” where Status = *Research*.  
-2. **SerpApi Search** – `q={{Keyword}}&num=5`.  
-3. **Iterator** – Loop through each organic result.  
-4. **HTTP Request** – Fetch the page HTML (timeout 8 s).  
-5. **HTML → Text** – Strip tags, keep headings (`h1`‑`h3`).  
-6. **Aggregate** – Concatenate headings into a bullet list.  
-7. **Update Notion** – Write the list into *Outline*, set Status = *Draft*.
+**Step 4: Human pass (20-30 minutes per piece)**
 
-### 4.3 Make Scenario – Draft Generation
-1. **Trigger** – “Watch Notion rows” where Status = *Draft*.  
-2. **OpenAI Completion** – Prompt:  
+This is where the 80/20 happens. I only:
+- Verify every statistic against primary sources
+- Replace generic examples with specific ones from my experience
+- Adjust tone in the intro and conclusion
+- Add screenshots, custom charts, or product photos
+- Insert internal links with descriptive anchor text
 
-```
-You are an expert SEO copywriter. Using the outline below, write a 1,200‑word article in Markdown.
-Include H2/H3 headings, bullet points, and a concise conclusion.
-Outline:
-{{Outline}}
-```  
+Everything else—transitions, definitions, standard explanations—stays as generated.
 
-3. **Parse Response** – Store raw Markdown in *Draft*, set Status = *Review*.
+**Step 5: Publish automation (3 minutes)**
 
-### 4.4 Human Review (Manual)
-- Open the Notion row, read the draft, insert proprietary metrics, case‑study snippets, or internal links.  
-- Paste the polished version into *Final Markdown* and change Status = *Ready*.
+A Make (formerly Integromat) scenario:
+1. Pulls finalized doc from "Ready" folder in Google Drive
+2. Creates WordPress draft via REST API
+3. Applies schema markup based on post type
+4. Sets featured image from my organized media library (naming convention: `slug-primary-keyword.jpg`)
+5. Schedules based on my editorial calendar in Airtable
+6. Pushes to IndexNow and pings my sitemap
 
-### 4.5 Zapier Zap – Publish & Syndicate
-1. **Trigger** – New Notion row with Status = *Ready*.  
-2. **WordPress Action** – Create post:  
-   - Title = *Title*  
-   - Content = *Final Markdown* (converted via “Markdown to HTML” formatter)  
-   - Featured Image = Unsplash search `{{Keyword}}` (randomized).  
-3. **Medium Action** – Create story (same HTML).  
-4. **LinkedIn Action** – Create UGC post with link to WordPress URL.  
-5. **Update Notion** – Set Status = *Published*, store each platform URL.
+## The Tools Stack (Actual Costs)
 
-All actions run sequentially; a single Zap consumes ~10 tasks per article.
+| Tool | Monthly Cost | Purpose |
+|------|-------------|---------|
+| Ahrefs Lite | $99 | Topic research, gap analysis |
+| Claude Pro | $20 | Draft generation |
+| Make (Core) | $9 | Publish automation |
+| Notion | $8 | Topic database, editorial calendar |
+| Airtable | $20 | Scheduling, status tracking |
+| Zapier | $19.99 | Doc-to-drive bridge |
+| **Total** | **~$176** | **Replaces ~$2,000/mo in freelance costs** |
 
-## 5. The One Honest Limitation
+## Numbers That Matter
 
-**Quality control still needs a human eye.**
+- **Published posts/month:** 28 (was 8)
+- **Average time/post:** 38 minutes (was 90+)
+- **Organic traffic growth:** 340% over 14 months
+- **Posts ranking top 3:** 47 (was 12)
+- **Cost per published post:** $6.28 fully loaded
+
+## The Honest Trade-Off
+
+**You lose serendipity.**
+
+When I wrote every word myself, unexpected connections emerged mid-draft—a competitor's weakness I'd noticed, a customer conversation from Tuesday, a failed experiment from last year. The pipeline suppresses that. I've mitigated it by keeping a "swipe file" in Notion of random insights, forcing myself to insert at least one per post during the human pass. But it's not the same. Some posts feel *competent* rather than *alive*.
+
+If your brand depends on distinctive voice—think personal finance bloggers, niche reviewers, opinionated analysts—automate the skeleton, not the soul. I know creators who went further and regret it. Their traffic held but newsletter reply rates dropped 60%.
+
+## What I'd Tell My Past Self
+
+Start with just Step 4. Keep writing drafts. Build the human pass checklist first—what *must* you verify, what *must* you personalize. Then automate backward from there. The publish automation (Step 5) is the easiest win and saves the most drudgery. The outline generator (Step 2) is the highest leverage. The draft generation (Step 3) is the most tempting to over-optimize—don't. Good enough is the goal.
+
+The pipeline isn't magic. It's just decisions made once, executed repeatedly. Which is exactly what automation should be.
