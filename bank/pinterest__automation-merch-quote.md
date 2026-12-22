@@ -1,39 +1,41 @@
 # Automation merch quote
 
-# How I Automate Quote Merch Designs Without Losing the Human Touch
+# How I Built a Quote-to-Merch Pipeline That Runs While I Sleep
 
-I used to spend three hours hand-lettering a single quote for a mug. Now my pipeline spits out fifty usable designs in forty-five minutes. The difference isn't magic—it's a specific workflow I built after burning through $2,300 on designs that never sold.
+The first time I sold a shirt with a quote I didn't write, I made $3.47 profit. The margin was thin because I'd paid a designer $15 for a single typography layout. That was the moment I decided to automate the entire quote-to-merch workflow.
 
-## The Core Problem
+## The System Architecture
 
-Quote merch lives or dies on two things: the text must be readable at thumbnail size, and the layout must feel intentional, not templated. Most automation fails the second test. It centers everything, picks a random script font, calls it done. Buyers scroll past.
+I run three connected automations:
 
-## My Stack
+**1. Quote Harvesting** — A Python script pulls from three public domain sources (Project Gutenberg, Wikiquote, and a curated CSV of 12,000+ verified public domain quotes). It filters by character count (under 160 chars for readable merch), removes duplicates via fuzzy matching, and tags each with theme keywords using spaCy's NER model.
 
-**Text generation:** I keep a Notion database of 200+ quotes I've personally vetted—public domain, verified attribution, or my own writing. Each entry tags tone (stoic, funny, gritty), character count, and target niche. No AI generation here. The curation *is* the moat.
+**2. Design Generation** — A Node.js worker pulls approved quotes from Airtable, then hits the Printful API with pre-tested layout templates. I maintain 47 templates across 5 product types (tees, mugs, posters, totes, phone cases). Each template defines font pairings, text wrapping rules, and safe zones. The worker generates 200-300 variants per batch run.
 
-**Layout engine:** Photopea (free, browser-based Photoshop clone) driven by a 200-line JavaScript script I wrote. It reads a CSV export from Notion, applies one of twelve layout templates I designed, and outputs PNGs at 4500×5400 px for Merch by Amazon, 3000×3000 for Redbubble, 2400×3200 for Etsy digital downloads.
+**3. Listing Deployment** — Another worker pushes successful mockups to Etsy and Shopify via their APIs. It writes SEO titles using a template: `[Quote] - [Author] | [Theme] Quote [Product Type] | Gift for [Occasion]`. Tags pull from a master keyword list I refined over 18 months of search data.
 
-**Font system:** Twelve paid fonts ($180 total, one-time) loaded locally. Each template locks to a specific font-weight combo. No runtime font selection—that's how you get kerning disasters.
+## Concrete Numbers
 
-**QC pass:** A second script flags any output where text exceeds 92% canvas width, line height drops below 1.15, or contrast ratio falls under 4.5:1. About 8% get flagged. I fix those manually. Takes ten minutes per batch.
+- **Setup cost**: $0 (all APIs free tier, self-hosted on Railway $5/month)
+- **Time to first automated sale**: 11 days after deployment
+- **Current catalog**: 2,847 live listings across 2 shops
+- **Monthly revenue**: $340-520 (highly seasonal, Q4 doubles)
+- **Maintenance**: 2-3 hours/month reviewing rejected designs, updating keyword list
 
-## The Numbers
+## The Tool Stack
 
-- **Setup time:** 6 hours (script writing + template design + font licensing)
-- **Per-batch time:** 45 minutes for 50 designs across 3 platforms
-- **Cost per design:** $0.04 (amortized font cost + electricity)
-- **Rejection rate:** 3% platform rejection (mostly trademark flags on quotes I thought were public domain)
-- **Monthly revenue from this pipeline:** $1,100–$1,800 depending on Q4
+| Layer | Tool | Why |
+|-------|------|-----|
+| Orchestration | n8n (self-hosted) | Visual debugging, retry logic, webhook triggers |
+| Quote DB | Airtable (free tier) | Human review interface, formula fields for filtering |
+| Design API | Printful | Reliable mockups, no inventory risk |
+| Marketplaces | Etsy API, Shopify Admin API | Where the buyers are |
+| Monitoring | Healthchecks.io + Slack | Silent failures are the enemy |
 
-## The Trade-Off
+## One Honest Limitation
 
-**You lose serendipity.** Hand-lettering forces micro-decisions—tilting a word, stretching an ascender, adding a flourish—that occasionally create a bestseller. My templates never produce those happy accidents. I accept this because the volume math works: 50 decent designs beat 3 great ones when you're playing the long tail.
+**Quality control doesn't scale automatically.** The system generates technically valid designs, but 12-18% come out visually awkward—text too close to edges, awkward line breaks, font weight clashes with the quote's tone. I still manually approve every batch before deployment. Tried training a CLIP-based aesthetic scorer; false positive rate stayed above 22%. Human eyes catch what metrics miss.
 
-## One Practical Tip
+## What I'd Do Differently
 
-Build your templates in Photopea first, *then* reverse-engineer the script. The DOM structure is messy. If you script blind, you'll fight coordinate systems for weeks. Save each template as a .psd with named layer groups ("quote_text", "author_line", "accent_top", "accent_bottom"). The script just swaps text content and exports.
-
-## What I'd Change Next
-
-I'm testing a Figma-to-Photopea bridge so I can design templates visually and export the layer structure as JSON. Currently adding a new layout takes 90 minutes of manual coordinate measuring. That's the bottleneck.
+Start with one product type (tees) and one marketplace (Etsy). I built for five products and two shops simultaneously. The complexity tax delayed first revenue by three weeks. Narrow scope, prove the loop, then expand.
