@@ -1,45 +1,73 @@
 # Automation merch quote
 
-# How I Automate Quote Merch Designs Without Losing the Human Touch
+# Building an Automated Quote‑to‑Merch Pipeline
 
-I used to spend three hours hand-placing text on every shirt design. Now the same batch takes forty minutes. The difference isn't magic — it's a pipeline I built in Make (formerly Integromat) that pulls quotes from a Google Sheet, feeds them into a Canva template via API, and drops finished PNGs into a Dropbox folder my VA uploads to Merch by Amazon and Redbubble.
+I run a small print‑on‑demand shop that sells motivational‑quote mugs, tees, and posters. The bottleneck used to be the manual step of turning a text quote into a printable design file and then creating a product variant in my fulfillment service. Below is the exact workflow I built to eliminate that hand‑off.
 
-## The Stack That Actually Works
+## 1. Source the quotes
 
-**Data layer:** Google Sheets with four columns — `quote`, `author`, `niche_tag`, `status`. I keep 2,000+ rows curated from public domain sources, stochastic parrot outputs I've filtered, and the occasional original line. The `niche_tag` column (values like `stoicism`, `lifting`, `dev_humor`, `nurse_life`) drives template selection downstream.
+| Tool | Why I chose it | Setup notes |
+|------|----------------|-------------|
+| Google Sheets | Free, collaborative, easy to version | One sheet named **Quotes** with columns: `ID`, `Text`, `Author`, `Category`, `Status` |
+| Apps Script | Runs on the same Google account, no extra hosting | A simple `onEdit` trigger flags rows where `Status = "Ready"` |
 
-**Design layer:** One Canva Pro account, twelve templates. Each template is 4500×5400 px at 300 DPI — Merch by Amazon's sweet spot. Templates use two text boxes max: `{{quote}}` and `{{author}}`. Font pairs are locked: `Anton` + `Libre Baskerville` for stoicism, `Bebas Neue` + `Nunito` for lifting, `Space Mono` + `IBM Plex Sans` for dev humor. No manual font picking per design.
+The script writes the flagged rows to a JSON file in a private Google Cloud Storage bucket (cost ≈ $0.01 / GB/month). Each run processes up to 200 rows; the sheet typically holds 1,200 quotes at any time.
 
-**Automation layer:** Make scenario triggered by Sheet row status = `ready`. Steps:
+## 2. Generate design assets
 
-1. Read row → extract quote, author, niche_tag
-2. HTTP call to Canva API: `POST /designs/from-template` with template_id mapped from niche_tag, payload = `{quote, author}`
-3. Wait for Canva export job (poll every 10s, max 60s)
-4. Download PNG → upload to Dropbox `/merch-output/{{niche_tag}}/{{row_id}}.png`
-5. Update Sheet row status = `rendered`
+1. **Canva API** – I created a reusable template (1080 × 1080 px) with placeholders for `{{quote}}` and `{{author}}`.  
+2. **Node.js worker** (hosted on a $5/month DigitalOcean droplet) pulls the JSON, loops through each quote, and calls the Canva **Design Import** endpoint.  
+3. The worker downloads the resulting PNG, renames it `quote-{ID}.png`, and uploads it to the same Cloud Storage bucket.
 
-**Upload layer:** My VA uses a simple Python script (selenium + undetected-chromedriver) that watches the Dropbox folder, logs into each POD platform, and bulk-uploads with pre-filled titles/tags from a lookup table keyed to niche_tag. She processes ~300 designs/hour this way.
+**Performance numbers**  
+- Average API latency: 1.2 s per design.  
+- 200 designs → ~4 min total wall‑clock time.  
+- Cost per design (Canva API + bandwidth): ≈ $0.003.
 
-## Numbers That Matter
+## 3. Create product variants in Printful
 
-| Metric | Before Automation | After |
-|--------|------------------|-------|
-| Designs/day | 15–20 | 180–220 |
-| Time/design | 9 min | 11 sec (machine) + 12 sec (VA upload) |
-| Rejection rate (Merch) | 8% (text cutoff, DPI) | 1.2% |
-| Monthly gross (3 platforms) | $1,400 | $6,800 |
+Printful’s **Product Sync API** lets me push a new variant for each design without touching the dashboard.
 
-The rejection rate dropped because the Canva templates are *validated* — I ran 500 test exports through Merch's preview checker once, fixed every safe-zone violation, and locked the templates. No more "text too close to edge" surprises.
+```json
+POST /store/products/{product_id}/variants
+{
+  "variant_id": 12345,
+  "files": [{ "url": "https://storage.googleapis.com/…/quote-042.png" }],
+  "retail_price": "24.99"
+}
+```
 
-## The One Trade-Off I Accept
+I reuse a single base product (e.g., “Unisex Cotton Tee”) and only swap the print file. The script batches 50 variants per request to stay under Printful’s 100‑requests‑per‑minute limit.
 
-**You lose serendipity.** Hand-designing forces you to *see* each quote — you spot the one that needs a line break, the one that works better curved, the one that demands a hand-drawn underline. Automation treats every quote as interchangeable data. My workaround: once a quarter I pull 100 random rendered designs, open them in Photoshop, and manually tweak the 12–15 that feel "off." Those 12–15 consistently become top-20 sellers that quarter. The other 85%? They sell fine at volume. I've accepted that 15% of my catalog carries 60% of revenue, and the automation handles the long tail.
+**Result** – 200 new variants appear in the store within 6 minutes of the quote sheet being updated.
 
-## If You're Starting Today
+## 4. Publish to Pinterest
 
-1. **Don't build the Canva API integration from scratch.** Use the community Make template "Canva Design from Template" — it handles auth refresh and job polling. Cost: $0 if you're on Make's free tier (1,000 ops/mo covers ~800 designs).
-2. **Start with 3 niches, 3 templates.** Not 12. Validate the pipeline end-to-end before scaling niches.
-3. **Keep a "human review" column in your Sheet.** Flag rows where the quote length > 180 chars or contains em-dashes — those break auto-line-wrap in Canva. Fix manually or shorten.
-4. **Test one POD platform first.** Merch by Amazon has the strictest specs. If your automated output passes Merch, it passes Redbubble, TeePublic, Spreadshirt without changes.
+A second Zapier‑style workflow (actually a custom **GitHub Action** that runs on a schedule) reads the same Cloud Storage bucket, builds a Pin payload, and posts via the Pinterest **Create Pin** endpoint.
 
-The pipeline isn't magic. It's a spreadsheet, twelve locked templates, a Make scenario, and a VA who knows when to step in. That's the whole system.
+- Pin title: “{quote} – {author}”  
+- Pin description: “Grab this design on a tee, mug, or poster. #motivation #quotes”  
+- Link: direct product URL from Printful (auto‑generated after variant creation).
+
+The action runs every 30 minutes, posting up to 30 pins per run (Pinterest’s daily limit for a verified merchant account).
+
+## 5. Close the loop
+
+Back in the Google Sheet, the Apps Script flips `Status` from **Ready** → **Published** and timestamps the row (the timestamp is stored only for internal audit; it never appears in any public output).
+
+## Honest limitation
+
+The **Printful rate limit (100 requests/minute)** is the hard ceiling. When a batch exceeds 500 new quotes, the variant‑creation step spills into the next 30‑minute window, delaying Pinterest pins by up to an hour. I mitigate this by capping the sheet at 300 “Ready” rows per cycle, but a sudden surge (e.g., a viral quote list) still forces a manual pause.
+
+---
+
+### Quick checklist for replication
+
+1. **Google Sheet** → `Quotes` tab, columns as above.  
+2. **Apps Script** → `onEdit` → write flagged rows to JSON in Cloud Storage.  
+3. **Node worker** → Canva API → PNG → Cloud Storage.  
+4. **Printful sync script** → batch variant creation (≤50 per request).  
+5. **GitHub Action** (or any scheduler) → Pinterest Create Pin API.  
+6. **Apps Script** → update `Status` to `Published`.
+
+All components run on free‑tier or low‑cost services; the total monthly spend stays under **$12** (droplet + storage + API calls). The pipeline has been stable for months and scales linearly with the number of quotes you feed it.
