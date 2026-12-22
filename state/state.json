@@ -32,11 +32,11 @@
   "last_commit": "9277bdaf7897bf8c3326b5c0a86dcfece2017117",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "how-i-made-3k-month-selling-notion-templates-built-by-claude-while-i-slept",
+    "topic": "The uncomfortable truth about selling AI-generated Notion templates on Gumroad: ",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -156,7 +156,8 @@
     "bangladesh-women-apos-s-national-cricket-team-vs-new-zealand": 1797976669.6675375,
     "how-i-automated-client-onboarding-with-a-29-zapier-template-": 1797976921.6662064,
     "agent-pipelines": 1797977038.0599556,
-    "how-i-made-3k-month-selling-notion-templates-built-by-claude": 1797977607.4293268
+    "how-i-made-3k-month-selling-notion-templates-built-by-claude": 1797977607.4293268,
+    "the-uncomfortable-truth-about-selling-ai-generated-notion-te": 1797977930.7368412
   },
   "warmup": {
     "last_run": "2026-12-22 22:05",
