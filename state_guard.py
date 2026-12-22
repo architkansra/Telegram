@@ -73,6 +73,18 @@ def _output(result):
     return (result.stdout + result.stderr).strip()
 
 
+def _ensure_git_identity():
+    for key, value in (("user.name", "earning-bot"), ("user.email", "action@github.com")):
+        current = _run(["git", "config", "--get", key])
+        if current.returncode == 0 and current.stdout.strip():
+            continue
+        if current.returncode not in (0, 1):
+            raise RuntimeError(_output(current) or f"git config --get {key} failed")
+        updated = _run(["git", "config", key, value])
+        if updated.returncode != 0:
+            raise RuntimeError(_output(updated) or f"git config {key} failed")
+
+
 def _cached_changes(paths):
     result = _run(["git", "diff", "--cached", "--quiet", "--", *paths])
     if result.returncode not in (0, 1):
@@ -99,6 +111,11 @@ def sync(branch, paths, message):
         return 1
     if not _cached_changes(paths):
         return 0
+    try:
+        _ensure_git_identity()
+    except (RuntimeError, subprocess.SubprocessError) as exc:
+        print(f"state sync refused: {exc}", file=sys.stderr)
+        return 1
     committed = _run(["git", "commit", "-m", message, "--", *paths])
     if committed.returncode != 0:
         print(_output(committed) or "git commit failed", file=sys.stderr)
