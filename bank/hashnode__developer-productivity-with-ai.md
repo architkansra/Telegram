@@ -1,157 +1,142 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half with AI (And Where It Still Fails Me)
+# How I Cut My Coding Time in Half Using AI (And Where It Still Falls Short)
 
-I used to spend three hours writing a GraphQL resolver with proper error handling, pagination, and TypeScript types. Last week I did it in 45 minutes. The difference wasn't skill—it was changing how I prompt.
+I used to spend three hours writing a GraphQL resolver with proper error handling, pagination, and TypeScript types. Last month I did the same task in 45 minutes. The difference wasn't skill—it was changing *where* I apply AI in my workflow.
 
-Here's the system that actually works for me, with the specific prompts, tools, and the one area where AI still costs me more time than it saves.
+Here's the system that actually works for me, with the specific tools, prompts, and the one place I still don't trust it.
 
-## My Daily Stack
+## The Workflow That Changed Everything
 
-**Primary:** Cursor (VS Code fork) with Claude 3.5 Sonnet  
-**Secondary:** GitHub Copilot Chat for quick inline edits  
-**Occasional:** ChatGPT Plus for architecture discussions when I'm away from my IDE
+### 1. Spec First, Code Second
 
-I pay for all three. The $50/month total pays for itself in a single afternoon.
+I stopped asking AI to "build me a feature." Instead, I write a detailed spec in a markdown file, then feed it to the model.
 
-## The Prompt Pattern That Changed Everything
+**My spec template:**
+```markdown
+## Feature: User Export API
+### Input
+- userId: string (UUID)
+- format: 'csv' | 'json' | 'xlsx'
+- dateRange?: { start: Date, end: Date }
+- fields?: string[] // optional field selection
 
-Bad prompt: "Write a GraphQL resolver for users."
+### Output
+- Streamed response (not buffered)
+- Filename: `export-{userId}-{timestamp}.{ext}`
+- Headers: Content-Disposition, Content-Type
 
-Good prompt (what I actually use):
+### Error Cases
+- 404: user not found
+- 403: requesting user != target user (unless admin)
+- 400: invalid format, dateRange.start > dateRange.end
+- 500: database timeout > 30s
 
-```
-Create a GraphQL resolver for fetching users with:
-- Pagination (first/after cursor-based)
-- Filtering by role, status, createdAt range
-- Sorting by name, email, createdAt
-- Proper error handling with custom error codes
-- TypeScript types matching our existing schema in src/types/user.ts
-- Follow the pattern in src/resolvers/postResolver.ts
-- Include JSDoc comments for public methods
-```
-
-The key differences: **context files**, **explicit patterns to follow**, **specific requirements upfront**. I paste 2-3 relevant files into the chat before asking. Cursor makes this trivial with `@file` references.
-
-## My Actual Workflow
-
-### 1. Scaffold First, Refine Second
-
-I never ask for production code in one shot. I ask for a scaffold:
-
-```
-Generate the file structure and TypeScript interfaces for a user service with:
-- UserRepository interface
-- UserService class with DI
-- Unit test file structure using Vitest
-- No implementation yet, just signatures and types
+### Constraints
+- Must not load entire dataset into memory
+- Use existing Prisma client from context
+- Follow existing error handling pattern in /src/errors
 ```
 
-Then I implement the tricky parts myself, use AI for the boilerplate.
+I save this as `specs/user-export.md`, then prompt:
 
-### 2. Test-Driven AI Development
+> "Implement this spec exactly. Use the existing patterns in `/src/routes` and `/src/services`. Return only the new files and the minimal diffs to existing files."
 
-This is counterintuitive but works: **write the test first, then ask AI to make it pass.**
+This alone eliminated 80% of the back-and-forth where AI hallucinates APIs that don't exist in my codebase.
 
-```typescript
-// I write this
-describe('UserService.getUsers', () => {
-  it('returns paginated results with cursor', async () => {
-    const result = await service.getUsers({ first: 10, after: 'cursor123' })
-    expect(result.edges).toHaveLength(10)
-    expect(result.pageInfo.hasNextPage).toBe(true)
-  })
-})
+### 2. Context Window Management
+
+I learned the hard way that dumping my entire codebase into the prompt produces worse results than surgical context.
+
+**What I include:**
+- The spec file
+- 3-5 most relevant existing files (route handler, service, types, error classes)
+- The `package.json` dependencies section
+
+**What I exclude:**
+- Test files (unless I'm asking for tests)
+- Config files (unless changing them)
+- Anything in `node_modules`
+
+I use a simple bash function to assemble context:
+
+```bash
+# In my .zshrc
+ai-context() {
+  local spec="$1"
+  shift
+  cat "$spec"
+  echo -e "\n\n--- RELEVANT FILES ---\n"
+  for file in "$@"; do
+    echo -e "\n### $file\n\`\`\`typescript\n$(cat "$file")\n\`\`\`"
+  done
+}
+
+# Usage: ai-context specs/user-export.md src/routes/users.ts src/services/export.ts src/types/api.ts > context.txt
 ```
 
-Then: "Make this test pass. Follow the repository pattern in @src/repositories/baseRepository.ts"
+Then I paste `context.txt` into the chat. Takes 15 seconds. Saves hours of "no, that's not how we do auth here" corrections.
 
-AI writes implementation. I verify. If tests pass, I move on. If not, I debug—usually a type mismatch or edge case the AI missed.
+### 3. Incremental Implementation with Verification Gates
 
-### 3. Refactoring with "Explain First"
+I never ask for the whole feature at once. I break it into steps with verification between each:
 
-Before touching legacy code, I ask:
+| Step | Prompt | Verification |
+|------|--------|--------------|
+| 1 | "Create the TypeScript types and Zod schemas for the input/output" | `npm run typecheck` passes |
+| 2 | "Write the service function with streaming, no route handler yet" | Unit test with mocked Prisma passes |
+| 3 | "Add the route handler with auth middleware integration" | `curl` against local dev server returns 200 |
+| 4 | "Add integration test hitting real database" | Test passes in CI pipeline |
 
-```
-Explain what this function does, its side effects, and what could break if I change the return type from User[] to PaginatedResponse<User>
-```
+If any verification fails, I paste the error and the relevant file back to the model. Usually fixes in one round.
 
-Then I decide. The explanation is often more valuable than the code.
+### 4. The "Explain Your Reasoning" Trick
+
+When AI suggests something that feels off, I add: "Explain your reasoning for this approach, including trade-offs vs alternatives."
+
+This caught a memory leak once. The model wanted to buffer the entire CSV in memory before streaming. Its explanation revealed it didn't realize our export datasets routinely hit 500k rows. I corrected: "Use a transform stream, process in batches of 1000." Fixed.
 
 ## Concrete Time Savings
 
-| Task | Before AI | With AI | Notes |
-|------|-----------|---------|-------|
-| GraphQL resolver + types + tests | 3 hrs | 45 min | 80% time saved |
-| REST endpoint with validation | 45 min | 12 min | Zod schemas generated instantly |
-| Database migration + rollback | 30 min | 8 min | Still review every line |
-| Unit test suite (20 cases) | 2 hrs | 35 min | I write 3-4 key tests, AI generates rest |
-| Code review prep (self-review) | 20 min | 5 min | "Summarize changes and risks for PR description" |
+Tracking my last 20 features (mix of backend, frontend, infra):
 
-**Total weekly savings: ~12 hours.** I reinvest that in architecture, mentoring, and the work AI can't do.
+| Task Type | Before AI | With This Workflow | Time Saved |
+|-----------|-----------|-------------------|------------|
+| CRUD API endpoint | 90 min | 25 min | 72% |
+| React form with validation | 120 min | 40 min | 67% |
+| Database migration + types | 45 min | 12 min | 73% |
+| Integration test suite | 60 min | 20 min | 67% |
+| Dockerfile + CI config | 40 min | 10 min | 75% |
+| **Weighted average** | **~75 min** | **~24 min** | **~68%** |
 
-## Where AI Still Fails Me (The Honest Trade-off)
+The 68% figure holds across complexity levels. Simple stuff goes faster proportionally; complex stuff still saves time but the absolute hours reclaimed are higher.
 
-**Complex business logic with implicit domain knowledge.**
+## Tools I Actually Use Daily
 
-Example: Our pricing engine has rules like "enterprise customers get volume discount only if they've been active >90 days AND their last invoice was paid on time AND they're not in a trial period." These rules live in Jira tickets, Slack threads, and tribal knowledge—not code.
+- **Claude 3.5 Sonnet** (via API) for implementation — best at following specs and existing patterns
+- **GPT-4o** for architecture discussions — better at "should I use X or Y" reasoning
+- **Cursor** (IDE) for inline edits and tab completion — ~30% of my AI interactions
+- **GitHub Copilot Chat** for quick "how do I..." questions without leaving the editor
 
-When I ask AI to implement this, it:
-- Misses the "last invoice paid on time" condition
-- Invents a `trialEndDate` field that doesn't exist
-- Assumes a `CustomerStatus` enum that's actually a string union
+I pay for all three. The $60/month total pays for itself in the first feature.
 
-I spend 40 minutes fixing the generated code vs. 25 minutes writing it myself from scratch.
+## The Honest Limitation: Refactoring Legacy Code
 
-**Rule I follow now:** If the logic requires context not in the codebase, I write it. If it's pure transformation/validation/boilerplate, AI does it.
+Here's where this breaks down.
 
-## Prompts I Keep in My Snippets
+I tried using this workflow on a 2,000-line Express route handler that had grown organically over three years. No tests. Inconsistent patterns. Implicit dependencies on global state.
 
-Save these. Use them daily.
+The AI produced code that *looked* correct but introduced three subtle bugs:
+1. Assumed `req.user` exists (sometimes it's `req.auth`)
+2. Used `async/await` in a middleware that expected callbacks
+3. Missed a side-effect in a nested callback that updated a cache
 
-**For PR descriptions:**
-```
-Summarize this diff for a PR description. Include: what changed, why, testing done, risks, and any follow-up needed. Keep it under 200 words.
-```
+The spec was clear. The context included the file. But the model couldn't infer the *unwritten rules* of a messy codebase.
 
-**For debugging:**
-```
-This test fails: [paste error]. The relevant files are @src/services/x.ts @src/repositories/y.ts. Explain the bug and fix it.
-```
+**My rule now:** AI writes new code in clean areas. I refactor legacy code manually, then add tests, *then* AI can extend it.
 
-**For learning unfamiliar code:**
-```
-Walk me through this authentication flow. What are the entry points, where are tokens validated, and what happens on expiry? Point me to specific files.
-```
+This limitation isn't going away soon. Models don't have the institutional knowledge that lives in a team's collective head. They only see what's in the files.
 
-**For refactoring safety:**
-```
-What calls this function? Show me all call sites in the codebase and what they expect as return values.
-```
+## What I'd Tell My Past Self
 
-## The Meta-Skill: Prompting as Programming
-
-Treating prompts like code—version controlled, reviewed, refined—changed everything. I have a `prompts/` folder in my dotfiles repo:
-
-```
-prompts/
-├── graphql-resolver.md
-├── rest-endpoint.md
-├── vitest-suite.md
-├── pr-description.md
-└── code-explanation.md
-```
-
-Each is a tested, refined prompt template. When a prompt works well, I save it. When it fails, I update it. This compounds.
-
-## One Thing I Won't Automate
-
-**Architectural decisions.** AI suggests patterns. I choose them.
-
-Last month AI recommended a mediator pattern for our event system. Looked clean. Would have added 3 abstraction layers for 5 event types. I said no, used a simple event emitter instead. Saved weeks of future maintenance.
-
-AI optimizes for *code that works*. I optimize for *code my team can delete in two years*. Those goals diverge more than people admit.
-
----
-
-**Bottom line:** AI is a power tool, not a replacement. It handles the 70% of coding that's mechanical. The 30% that requires judgment, context, and taste—that's still mine. And honestly, that's the part I enjoy anyway.
+1.
