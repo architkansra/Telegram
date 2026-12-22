@@ -22,5 +22,14 @@ class ClippingDeliveryTest(unittest.TestCase):
         self.assertIn('os.getenv("GITHUB_BRANCH", "main")', poster)
 
 
+    def test_post_workflow_guard_prevents_main_state_commits(self):
+        text = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
+        self.assertIn("if: github.ref_name == 'vibe/telegram-earning-bot-3c4ce3'", text)
+        self.assertIn("if: github.ref_name != 'vibe/telegram-earning-bot-3c4ce3'", text)
+        self.assertIn("dispatch_default:", text)
+        self.assertIn("DEFAULT_BRANCH: vibe/telegram-earning-bot-3c4ce3", text)
+        self.assertIn('--ref "$DEFAULT_BRANCH"', text)
+
+
 if __name__ == "__main__":
     unittest.main()

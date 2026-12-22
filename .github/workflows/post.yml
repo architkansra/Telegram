@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   post:
+    if: github.ref_name == 'vibe/telegram-earning-bot-3c4ce3'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -111,3 +112,13 @@ jobs:
           else
             echo "post run active/queued - chain skip"
           fi
+  dispatch_default:
+    if: github.ref_name != 'vibe/telegram-earning-bot-3c4ce3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Dispatch post on default branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: vibe/telegram-earning-bot-3c4ce3
+        run: gh workflow run post.yml --repo ${{ github.repository }} --ref "$DEFAULT_BRANCH"
