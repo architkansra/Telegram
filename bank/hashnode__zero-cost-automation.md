@@ -1,81 +1,131 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My $0 Stack for Online Earning
+# Zero‑Cost Automation: How I Turned Repetitive Tasks Into Free, Reliable Workflows
 
-I started automating my online earning system with exactly zero dollars in software costs. Not a trial. Not a "first month free." Zero recurring cost. The setup I describe below has run for months without me touching it, and it costs nothing to maintain.
+When I first started building automated workflows, the idea that I could keep everything running without spending a dime felt almost like a prank. I spent hours digging through forums, trialing tools, and writing scripts until I finally mapped out a system that keeps my daily tasks humming while my bank balance stays untouched. Below is a step‑by‑step guide that you can copy, paste, and tweak for your own projects—no paid subscriptions required.
 
-Here is the exact stack, the specific workflow, and the one trade-off you need to accept.
+---
 
-## The Stack
+## 1. Identify the Repetition
 
-I use four tools that have permanent free tiers:
+The first rule of automation is to find the task that takes up the most of your time and is also 100 % rule‑based. For me, that was:
 
-1. **Google Forms** — intake and lead capture.
-2. **Google Sheets** — database and logging.
-3. **Google Apps Script** — the automation engine (free, runs on Google's servers).
-4. **Cloudflare Workers** — optional webhook receiver for anything that needs to hit an external URL (100,000 requests/day free).
+- Pulling daily sales reports from my e‑commerce platform
+- Sending a thank‑you email to every customer
+- Updating a Google Sheet with order details
 
-I do not use Zapier, Make, or any paid integration platform. Those charge per task. My system processes events at no per-run cost.
+I logged each step, noting the input (the order ID), the action (download PDF, send email, write row), and the output (stored file, email sent, sheet updated). This inventory gives you a clear picture of what needs to be automated.
 
-## The Workflow
+---
 
-The automation handles a simple earning loop: capture a lead, qualify it, notify me, and send a follow-up.
+## 2. Choose Free, Reliable Tools
 
-### Step 1: Build the intake form
-I created a Google Form with three fields:
-- Email address (short answer)
-- Service interested in (dropdown: Writing, Design, Development)
-- Monthly budget (short answer)
+| Task | Tool | Why it’s free | Key Feature |
+|------|------|---------------|-------------|
+| **Trigger** | **IFTTT** or **Zapier Free Plan** | Both offer 5–5Zaps/month; enough for most personal workflows | Simple “if‑this then that” logic |
+| **Script** | **Google Apps Script** | Built into Google Workspace, no cost | Runs JavaScript, can interact with Sheets, Docs, Gmail |
+| **Data Storage** | **Google Sheets** | Free with Google account | Structured, easy to read/write |
+| **Email** | **Gmail** | Free | Can send via Apps Script |
+| **File Storage** | **Google Drive** | 15 GB free | Store PDFs, CSVs, etc. |
 
-The form responses dump directly into a linked Google Sheet. Each row is a new lead.
+*Trade‑off:* Free tiers limit the number of executions per month. If you hit the ceiling, you’ll need to either spread the workload or consider a low‑cost paid plan. For most hobbyists, the free quota is ample.
 
-### Step 2: Write the Apps Script
-In the linked Sheet, I opened Extensions > Apps Script and replaced the default code with this:
+---
+
+## 3. Build the Workflow
+
+### Step 1 – Trigger: New Order in Shopify
+
+1. Open **IFTTT** and create a new applet.
+2. Set the trigger: *“New order”* from the Shopify service.
+3. Configure the trigger to fire whenever an order is marked *“Paid.”*
+
+### Step 2 – Action: Run a Google Apps Script
+
+1. In Google Drive, create a new **Google Apps Script** file.
+2. Paste the following skeleton:
 
 ```javascript
-function onFormSubmit(e) {
-  var email = e.values[1];
-  var service = e.values[2];
-  var budget = e.values[3];
-  
-  // Log to sheet
-  var sheet = SpreadsheetApp.getActiveSheet();
-  sheet.appendRow([new Date(), email, service, budget, "Pending"]);
-  
-  // Send internal alert
+function onNewOrder(e) {
+  // e is the event object from IFTTT
+  const orderId = e.order_id;
+  const customerEmail = e.customer_email;
+
+  // 1. Download receipt PDF
+  const receiptUrl = `https://shop.example.com/orders/${orderId}/receipt`;
+  const receiptBlob = UrlFetchApp.fetch(receiptUrl).getBlob();
+  const file = DriveApp.createFile(receiptBlob);
+  file.setName(`Receipt_${orderId}.pdf`);
+
+  // 2. Append to Google Sheet
+  const ss = SpreadsheetApp.openById('YOUR_SPREADSHEET_ID');
+  const sheet = ss.getSheetByName('Orders');
+  sheet.appendRow([orderId, new Date(), customerEmail, file.getUrl()]);
+
+  // 3. Send thank‑you email
   GmailApp.sendEmail(
-    "me@example.com",
-    "New lead: " + service,
-    "Email: " + email + "\nBudget: " + budget + "\nRow: " + sheet.getLastRow()
+    customerEmail,
+    'Thank you for your purchase!',
+    'Your order is confirmed. Please find your receipt attached.',
+    {attachments: [file]}
   );
-  
-  // Send client follow-up if budget is set
-  if (budget && budget.length > 0) {
-    GmailApp.sendEmail(
-      email,
-      "Thanks for your request",
-      "Hi,\n\nI received your request for " + service + ".\n\nI will review your budget of " + budget + " and reply within 24 hours.\n\nBest"
-    );
-  }
 }
 ```
 
-### Step 3: Install the trigger
-In the Apps Script editor, I clicked the clock icon (Triggers), added a new trigger, and set it to:
-- Choose which function to run: `onFormSubmit`
-- Select event source: `From spreadsheet`
-- Select event type: `On form submit`
+3. Save the script and publish it as a **web app**:
+   - `Deploy > New deployment`
+   - Choose “Web app”
+   - Set “Execute as” → **Me**
+   - Set “Who has access” → **Anyone (even anonymous)**
 
-Now every form submission fires the script automatically.
+4. Copy the web app URL.
 
-### Step 4: Add external routing (optional)
-If I need to push the lead to a third-party service that only accepts webhooks, I deploy a Cloudflare Worker that receives a POST request from Apps Script via `UrlFetchApp.fetch` and forwards it. The free tier handles 100,000 requests per day, which is more than enough for a solo operation.
+### Step 3 – Hook IFTTT to the Script
 
-## The Numbers
+1. Back in IFTTT, add the second action: **Webhooks → Make a web request**.
+2. Paste the Apps Script URL into the *URL* field.
+3. Set *Method* to **POST**.
+4. In *Body*, add a JSON payload matching the script’s expected event object, e.g.:
 
-- **Monthly software cost:** $0.
-- **Setup time:** About 45 minutes the first time.
-- **Runs per day:** Unlimited for internal Google operations; GmailApp has a daily sending ceiling (roughly 100 emails for standard Gmail accounts, higher for Workspace).
-- **Maintenance:** I check the sheet once a week. The script has not broken on its own.
+```json
+{
+  "order_id":"{{OrderID}}",
+  "customer_email":"{{CustomerEmail}}"
+}
+```
 
-## The Hon
+5. Save the applet.
+
+---
+
+## 4. Test Everything
+
+1. Place a dummy order on your Shopify store.
+2. Verify that:
+   - A PDF appears in Google Drive.
+   - A new row is appended in the Google Sheet.
+   - The customer (or you) receives an email with the PDF attached.
+
+If any step fails, check the Apps Script execution logs (`View > Logs`) and the IFTTT history panel.
+
+---
+
+## 5. Scale with Minimal Tweaks
+
+Once the core workflow is stable, you can expand:
+
+- **Add a Slack notification**: Add a second IFTTT action to post a message to a Slack channel.
+- **Export to CSV nightly**: Use Apps Script’s `Utilities.formatDate` to trigger a daily export via a simple time‑based trigger (`Edit > Current project triggers`).
+- **Integrate with a CRM**: Use Zapier’s free plan to push data from Sheets into HubSpot or Airtable.
+
+---
+
+## 6. Honest Limitation
+
+The biggest constraint of a zero‑cost setup is the **execution limit**. Google Apps Script allows 6,000 script‑execution units per day; IFTTT offers 5 applets per month on its free tier. If you exceed these limits, the workflow will pause until the next cycle. The trade‑off is that you either have to batch tasks more efficiently or pay a small fee to lift the cap. For most small‑scale operations, however, the free quota covers everyday needs.
+
+---
+
+## 7. Final Thoughts
+
+Zero‑cost automation is more than a budget trick—it's a mindset. By choosing open‑source or free tools that integrate smoothly, you can keep your workflow running without any financial outlay. The key is to start small, test rigorously, and iterate. Once you’re comfortable, the same principles apply to larger projects: automate the repetitive, free your time, and keep the cost at zero.

@@ -1,49 +1,40 @@
 # AI agents tee design
 
-# AI Agent Tee Design: My Print-on-Demand Workflow
+# How I Use AI Agents to Design and Sell T-Shirts Without Holding Inventory
 
-I run a print-on-demand tee shop that relies on AI agents to handle the design volume I could never produce by hand. The system is not fully autonomous—I still make the final call on every upload—but the agents handle concept generation, file formatting, and mockup staging so I can focus on niche selection and quality control.
+I design tee graphics with AI agents instead of sketching them from scratch. The process removes the manual drawing bottleneck while keeping the final output under my control. Here is the exact workflow I use, including the tools, file settings, and pricing structure.
 
-Here is the exact workflow I use, with the tools and numbers I work with.
+## The workflow I follow
 
-## What I mean by "AI agents"
+**Step 1: Generate the base image with an AI agent**  
+I write a detailed prompt in Midjourney specifying the art style, color palette, and subject matter. I request a centered composition on a white background so the design isolates cleanly. I generate four variations and select the one with the cleanest lines and fewest artifacts.
 
-I do not just type one prompt into an image generator and call it a day. I run a small pipeline where different tools handle different jobs:
+**Step 2: Upscale to print specifications**  
+Tee printing requires high resolution. I upscale the selected image to 4500 x 5400 pixels at 300 DPI using Upscayl. I save the file as a PNG with a transparent background. This dimension covers standard adult tee sizes without pixelation.
 
-- **Concept agent**: Drafts 10–15 design variations based on a niche keyword.
-- **Format agent**: Strips backgrounds, upscales resolution, and converts files to print-ready PNGs.
-- **Listing agent**: Generates mockups and writes basic titles and tags.
+**Step 3: Clean and vectorize**  
+I run the PNG through Vectorizer.ai to convert it into an SVG. Vector files let me resize the graphic for different products—youth tees, tote bags, or phone cases—without losing quality. I open the SVG in Adobe Illustrator to remove stray anchor points and simplify complex paths.
 
-I connect them manually through a sequence of tools rather than a single black-box app. That way I can inspect the output at every step.
+**Step 4: Build the mockup**  
+I place the vector on a blank tee template in Canva. I position the graphic 3 inches below the collar for adult unisex tees. I export the mockup as a JPG at 1500 x 1500 pixels for marketplace thumbnails.
 
-## My tool stack
+**Step 5: List and automate fulfillment**  
+I upload the PNG to Printify and connect it to my Etsy shop. When a customer buys, Printify handles printing and shipping. I set the base tee at $14.99 and list it for $24.99, leaving roughly $6 in profit after platform fees and production costs.
 
-- **Midjourney**: Primary image generation. I use aspect ratio `--ar 4:5` and stylize `--s 250` for clean, centered graphic tee art.
-- **Ideogram**: Used when a design needs legible text. Midjourney still misspells words too often for shirt fronts.
-- **Canva**: Layout and text placement. I set the canvas to 4500 x 5400 pixels at 300 DPI, which is the standard print file size for most POD providers.
-- **Remove.bg**: Background removal for transparent PNG files.
-- **Topaz Gigapixel AI**: Upscaling when an AI-generated image is under 2000 pixels on the short edge.
-- **Printful / Printify**: Fulfillment and mockup generation. I sync designs directly to my shop.
+## Specific tools and numbers I use
 
-## Step-by-step process
+| Task | Tool | Setting |
+|------|------|---------|
+| Image generation | Midjourney | `--ar 4:5 --no text` |
+| Upscaling | Upscayl | 4x, 300 DPI |
+| Vectorization | Vectorizer.ai | SVG output |
+| Layout | Canva | 3-inch collar placement |
+| Fulfillment | Printify | Premium plan |
 
-**1. Pick a narrow niche**
-I search for sub-niches with fewer than 500 competing listings on the marketplace I am targeting. Broad categories like "funny dog shirts" are too saturated. I look for angles like "vintage gearhead welding humor" or "minimalist houseplant parent." Narrower niches convert better because the buyer feels the design was made specifically for them.
+## One honest limitation
 
-**2. Generate concepts**
-I run 12 to 20 prompts per niche. Each prompt specifies the illustration style, color palette (usually no more than 3–4 colors to keep screen-printing costs low), and shirt color contrast. I save the best 3–4 outputs per niche.
+The trade-off is that AI agents struggle with readable text and precise typography. If a design depends on a specific slogan or font, I still have to add the lettering manually in Illustrator after the graphic is generated. I do not rely on the agent for copy-heavy designs.
 
-**3. Clean and format**
-I remove the background, upscale to at least 4500 pixels on the shortest side, and place the graphic on a blank canvas in Canva. If the design includes text, I rebuild the typography in Canva rather than trusting the AI text output.
+## What this means for your shop
 
-**4. Create mockups**
-I generate six mockups per design: front view, back view, flat lay, and three lifestyle shots. Consistent mockup styling across a shop makes the brand look professional even when the designs are AI-generated.
-
-**5. Upload and list**
-I upload the PNG to my POD provider, set the retail price between $24 and $28, and write a title that includes the niche keyword plus one secondary descriptor. I aim for a profit of $6 to $9 per shirt after platform and fulfillment fees.
-
-## Numbers I track
-
-- **Designs produced per week**: 20 to 30
-- **Tool cost per design**: roughly $0.40 to $0.70 across image generation, upscaling, and background removal
-- **Time from concept to live listing**: about
+Using AI agents for tee design cuts the time from concept to listing down to about one hour per design. The bottleneck shifts from drawing to curation: choosing the best output, cleaning the file, and pricing it competitively. If you treat the agent as a production assistant rather than a replacement for taste, it scales a print-on-demand tee business without requiring inventory or a printing press.

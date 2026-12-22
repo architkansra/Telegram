@@ -32,11 +32,11 @@
   "last_commit": "e2f6b6124d95782793c46304f7aab5f95f8dcf42",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "DeepSeek prices may be causing Anthropic to influence government regulations",
+    "topic": "Claude won't finish an XSS audit on my own website without \u201cDefense Access\u201d",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -62,13 +62,14 @@
     "google-gemini-helium-matches-claude-opus-5-5-on-ai-intellige": 1797935819.42262,
     "i-can-t-give-you-that-tokenizer": 1797936723.559716,
     "100-hour-workweeks-job-cuts-inside-oracle-s-263-billion-ai-g": 1797937260.4194274,
-    "deepseek-prices-may-be-causing-anthropic-to-influence-govern": 1797937624.513044
+    "deepseek-prices-may-be-causing-anthropic-to-influence-govern": 1797937624.513044,
+    "claude-won-t-finish-an-xss-audit-on-my-own-website-without-d": 1797938167.1730087
   },
   "warmup": {
-    "last_run": "2026-12-22 11:09",
-    "spent": 5,
-    "queue_posts": 14,
-    "bank_posts": 3
+    "last_run": "2026-12-22 11:34",
+    "spent": 16,
+    "queue_posts": 11,
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,

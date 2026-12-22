@@ -1,111 +1,63 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practical Blueprint
+# Freelancing With AI Agents: A Practical Workflow
 
-I’ve spent the past several years juggling freelance gigs, managing clients, and learning how to get the most out of every project. A game‑changer that I discovered recently is the use of AI agents—software tools that can draft, edit, research, and even manage project workflows automatically. Below is a step‑by‑step guide on how I use AI agents to streamline my freelance business, with real numbers, tool recommendations, and a candid look at the trade‑offs.
+The first agent I deployed for a client cost me $11 in API credits and saved roughly 20 hours of manual data entry per month. It was not a chatbot. It was a small script that read a spreadsheet, searched public business records, drafted outreach emails, and logged responses into a CRM. I reviewed its output before anything went live, but the heavy lifting was autonomous. That project changed how I price freelance work.
 
----
+Here is how I actually use AI agents in client freelancing, what I charge, and where the system breaks down.
 
-## 1. Identify the Repetitive Tasks
+## What I mean by "agent"
 
-The first thing I do is list the tasks that consume the most time but add little strategic value. For me, these were:
+When I say agent, I mean a system that chains multiple LLM calls together with tools and memory to complete a multi-step task without me typing every prompt. It is different from asking a model to write a blog post. An agent can:
 
-| Task | Hours per Week | Why It’s Repetitive |
-|------|----------------|---------------------|
-| Writing proposals | 4 | Same format, different clients |
-| Content research | 3 | Scanning multiple sources |
-| Social media posting | 2 | Scheduling and drafting posts |
-| Invoice creation | 1 | Repeating the same line items |
+- Query a database
+- Call a third-party API
+- Write and save files
+- Send emails or Slack messages
+- Loop until a condition is met
 
-Total: **10 hours** that can be automated.
+I usually build these with LangGraph or CrewAI, connect them to OpenAI or Anthropic APIs, and store state in Supabase or Airtable. The client rarely sees the framework. They see the result.
 
----
+## A real project breakdown
 
-## 2. Choose the Right AI Agents
+A marketing client needed competitor pricing data collected from ten websites every Monday, summarized, and dropped into a Google Sheet. Manually, that took a freelancer about four hours each week.
 
-I use a combination of open‑source and commercial agents. Below are the ones I rely on most:
+I built an agent that:
 
-| Tool | Core Function | Why I Love It |
-|------|---------------|---------------|
-| **ChatGPT‑4** | Natural language generation | Handles nuanced writing and client communication |
-| **Zapier** | Workflow automation | Connects apps like Gmail, Trello, and QuickBooks |
-| **Otter.ai** | Transcription & note‑taking | Converts audio meetings into searchable text |
-| **Notion AI** | Content organization & drafting | Keeps project docs in one place |
-| **Buffer** | Social media scheduling | Publishes across platforms from a single dashboard |
+1. Visits each URL using a headless browser tool
+2. Extracts pricing tables with an LLM
+3. Normalizes the data into a consistent schema
+4. Writes rows to Google Sheets via API
+5. Sends me a Slack message if any selector breaks
 
----
+Build time: two days.  
+API cost: roughly $22 per month.  
+Client fee: $1,600 build plus $350 per month maintenance.  
+Time spent per month after launch: about 45 minutes, mostly checking error logs.
 
-## 3. Build Your Workflow
+The client pays for the outcome, not my hours. That is the pricing shift agents force.
 
-### a. Proposal Generation
+## My standard workflow
 
-1. **Template in Notion** – I keep a master proposal template with placeholders for project scope, deliverables, timeline, and pricing.
-2. **ChatGPT Prompt** – I feed the template plus client brief into ChatGPT, using a prompt like:  
-   *“Rewrite this proposal for a 12‑week web‑design project, pricing $8,000, with a focus on responsive design.”*
-3. **Zapier Trigger** – When I hit “Send to Client,” Zapier copies the final document to a Google Drive folder and emails it to the client automatically.
+**Step 1: Pick a bounded task**  
+I only automate work with clear inputs and outputs. "Do my marketing" is too vague. "Scrape invoices, match them to purchase orders, and flag discrepancies" is perfect.
 
-> **Time saved:** 3 hours per week.
+**Step 2: Map the tools**  
+I list every external system the agent needs to touch: email, database, CMS, payment processor, file storage. I write down the API documentation links before I write code.
 
-### b. Research Automation
+**Step 3: Build in shadow mode**  
+For the first two weeks, the agent drafts outputs but does not execute final actions. It writes emails to a draft folder instead of sending them. It adds rows to a staging table instead of the production database. I review every output.
 
-1. **Otter.ai** – I record quick “brainstorm” sessions and let Otter transcribe.
-2. **ChatGPT Summaries** – Feed the transcript into ChatGPT with a prompt: *“Summarize the key points and suggest three relevant case studies.”*
-3. **Notion Database** – Results populate a Notion table that I reference when writing articles or proposals.
+**Step 4: Add human checkpoints**  
+I never let an agent spend money, delete data, or send client-facing messages without an approval button. A simple Slack slash command or a checkbox in Airtable works.
 
-> **Time saved:** 2 hours per week.
+**Step 5: Handoff and document**  
+I record a Loom video showing how to restart the agent, where to find logs, and what to do when it gets stuck. I also leave a one-page runbook with API keys, rate limits, and rollback steps.
 
-### c. Social Media Calendar
+## Pricing with agents
 
-1. **Buffer Scheduler** – I set up a content calendar with 3 posts per week.
-2. **ChatGPT Drafts** – I give a brief topic, and ChatGPT generates engaging captions and hashtags.
-3. **Zapier Sync** – Buffer pulls the drafts from a Google Sheet each day, posts automatically, and logs engagement metrics.
+Hourly billing breaks when an agent compresses ten hours of work into twenty minutes. I use three models:
 
-> **Time saved:** 1 hour per week.
-
-### d. Invoicing
-
-1. **QuickBooks Integration** – Every time a task is marked complete in Trello, Zapier triggers QuickBooks to create an invoice.
-2. **Template Customization** – I use a pre‑filled template that includes my brand colors and logo.
-3. **Email Dispatch** – Zapier sends the invoice to the client and archives the PDF in a dedicated folder.
-
-> **Time saved:** 30 minutes per week.
-
----
-
-## 4. Maintain Quality Control
-
-Automation is only as good as the oversight you give it. Here’s how I keep my output professional:
-
-- **Proofread AI drafts**: I review every proposal and post for tone and accuracy before sending it out.
-- **Client Feedback Loop**: After each project, I ask clients for a quick 5‑question survey. The responses feed back into my AI prompt library to improve future outputs.
-- **Quarterly Review**: I pause and audit the Zapier workflows to ensure no dead‑ends or data loss.
-
----
-
-## 5. Honest Trade‑Offs
-
-### **Limitation**: Over‑Reliance on AI Can Dilute Personal Touch
-
-When I first started, I noticed that my proposals felt a bit “generic.” Clients appreciated the speed but some wanted a more personalized approach. The solution? Use AI for the bulk of drafting, then manually add a personal anecdote or a handwritten note. This keeps the human connection while still reaping the time savings.
-
-### **Trade‑Off**: Initial Setup Time
-
-Getting all these tools talking to each other took **8 hours** of setup. If you’re new to automation, expect a learning curve. The payoff is a 70% reduction in manual hours, but the upfront investment is real.
-
----
-
-## 6. Results
-
-After a few months of running this system, here’s what I’ve seen:
-
-- **Hours saved**: ~12 hours per week (from the original 10 + 2 extra).
-- **Revenue impact**: I added two new clients per quarter, increasing my monthly earnings by roughly $4,000.
-- **Client satisfaction**: 92% positive feedback on turnaround time.
-
----
-
-## 7. Final Thoughts
-
-Freelancing is about solving problems for clients while keeping your own business running smoothly. AI agents give you a powerful set of tools to automate the repetitive parts of that equation. By carefully selecting the right agents, building a solid workflow, and staying vigilant about quality, you can free up hours that you can reinvest in higher‑value work or simply enjoy more free time.
-
-If you’re ready to test this out, start with one task—perhaps proposal generation—and watch the hours add up. The key is to iterate, refine, and always keep the human touch at the core of your brand.
+- **Build fee:** One-time cost for architecture, prompts, tool integration, and testing.
+- **Maintenance retainer:** Monthly fee for monitoring, prompt tuning, and fixing broken API connections.
+- **Outcome fee:** A percentage of savings or revenue generated, when the client

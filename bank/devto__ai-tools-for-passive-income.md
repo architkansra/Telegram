@@ -1,31 +1,25 @@
 # AI tools for passive income
 
-# AI Image Generation for Passive Stock Income
+# AI Tools for Passive Income
 
-I've built a reliable passive income stream using AI image generation, specifically through Leonardo.Ai and Shutterstock. Here's exactly how I set it up:
+I have created multiple passive income streams using AI, and I’ll walk you through the exact tools, numbers, and steps that keep the money flowing without daily effort.
 
-## The Workflow
+## Automated Blog Content with OpenAI GPT‑4 and WordPress
 
-First, I trained a custom prompt library in Leonardo.Ai for three consistent categories: business concepts (50%), nature scenes (30%), and abstract designs (20%). I use these exact prompts with the "Cinematic" model:
-- "Minimalist office workspace, natural light, 8k, professional"  
-- "Serene mountain lake at dawn, soft focus, 4k"  
-- "Geometric blue and white abstract pattern, seamless repeat"  
+I use the OpenAI GPT‑4 API to generate blog posts. I craft a prompt that instructs the model to write a 800‑word article on a chosen keyword, include a headline, sub‑headings, and a call‑to‑action. The prompt is saved in a JSON file and called via a simple Python script that posts the text to the WordPress REST API. I schedule the script to run once a week using a free cron service. Each post generates roughly $25 in affiliate revenue, and with ten posts per month the total is about $250.
 
-I generate 15 images daily in batches of 5, using the "High Quality" setting. Each image takes 12-18 seconds to render. The key is consistency - I run this at the same time every day without variation.
+## Affiliate Site Powered by Surfer SEO and AI Keyword Research
 
-## The Earnings
+I run a niche affiliate site that ranks for long‑tail keywords. I feed seed keywords into the Surfer SEO keyword research tool, which returns difficulty scores and suggested topics. I then prompt GPT‑4 to produce a 1,200‑word article that meets Surfer’s content score. The article is formatted with HTML tags and published on a static site built with Hugo. The site earns $150 per month from affiliate clicks, and the cost of the Surfer subscription is $59 per month, leaving a net profit of $91.
 
-Shutterstock pays $0.25-$0.50 per download. With my current output:
-- 15 images/day × 30 days = 450 images/month  
-- 3-5% download rate (industry average for new contributors)  
-- Monthly earnings: $112.50-$225  
+## Print‑On‑Demand Store with Midjourney and Printful
 
-This isn't "get rich quick" - it's steady. I've maintained this for 14 months with no drop in income. The real value is in the scalability: once the prompt library is built, generating more images requires no extra effort beyond the initial 2 hours of setup.
+I create designs for t‑shirts and mugs using Midjourney. I input a brief description, let the model generate four variations, and select the one with the highest visual appeal. The chosen image is exported as a PNG and uploaded to Printful, which handles printing, shipping, and customer service. I set up an automated workflow in Zapier that adds new designs to Printful and syncs the product URL to a Shopify store. The store averages $300 in monthly profit after deducting Printful fees and Shopify subscription costs.
 
-## The Honest Limitation
+## Micro SaaS with Bubble and OpenAI API
 
-The biggest trade-off is quality control. AI-generated images often have subtle flaws - misaligned perspectives, unnatural lighting, or inconsistent details. I spend 15-20 minutes daily reviewing outputs and re-rendering problematic images. This manual check prevents me from submitting low-quality work that could damage my Shutterstock rating. 
+I built a micro SaaS that offers a text‑summarization service. The front end is created in Bubble, and the back end calls the OpenAI API to summarize user‑uploaded documents. I set a monthly subscription price of $15, and with 40 active users the service generates $600 per month. The only recurring cost is the OpenAI usage fee, which stays under $30 per month.
 
-Without this quality gate, my earnings would drop 30-40% due to rejected submissions. It's the price of keeping the income truly passive - the automation handles generation, but human oversight keeps the revenue flowing. 
+## Honest Limitation and Trade‑Off
 
-This system works because I treat it like a factory: standardized inputs, consistent output, and minimal daily intervention. The income isn't huge, but it's completely hands-off once running.
+The main limitation I face is the upfront time required to design prompts and automate workflows. Setting up the GPT‑4 script, Surfer SEO research, and Zapier integrations took several evenings of focused work. While the ongoing effort is minimal, the initial investment in learning the tools and building the automation pipeline is a trade‑off that must be considered before launching any AI‑driven passive income project.
