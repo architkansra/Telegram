@@ -1,79 +1,49 @@
 # AI workflows
 
-# The AI Workflow That Actually Ships: A Practitioner's Guide to Moving Past Prototypes
+# How I Built an AI Workflow That Actually Saves Me 12 Hours a Week
 
-I've built three production AI systems that handle real traffic. Two failed quietly. One processes 40,000 requests a day and pays for itself. The difference wasn't model choice or prompt engineering—it was workflow discipline.
+I spent six months stitching together tools that promised to automate my content pipeline. Most failed. The one that stuck isn't flashy—it's a boring chain of three specific tools that move work from "idea" to "published" without me touching the repetitive parts.
 
-Here's what I wish someone had told me before I burned six months on clever demos that couldn't survive contact with users.
+## The Pipeline That Survived
 
-## The Trap: Optimizing the Wrong Layer
+**Tool 1: Obsidian + Dataview for capture and triage**  
+Every idea, scraped quote, or half-formed outline lands in a daily note. A Dataview query surfaces anything tagged `#to-process` across the vault. I review once each morning—five minutes, max 20 items. Anything that survives gets a `status:: active` tag and moves to the next stage.
 
-Most developers spend 80% of their time on prompts and model selection. In production, that's maybe 15% of the battle. The rest is ingestion, validation, routing, observability, and the unglamorous work of making unreliable components behave reliably.
+**Tool 2: n8n for the heavy lifting**  
+This is where the actual work happens. My main workflow:
 
-My first system used GPT-4 for everything. Classification, extraction, generation, routing—all one big prompt chain. It worked beautifully on my test cases. Then real data arrived: malformed PDFs, mixed languages, adversarial inputs, and the occasional 14MB upload that timed out the API.
+1. Watches an Obsidian folder (synced via Syncthing) for new `.md` files with `status:: active`
+2. Sends the content to Claude via API with a system prompt that enforces my voice guidelines—no hedging, specific numbers, one concrete example per section
+3. Runs the output through a custom Python script that checks: word count per section (target 180-220), passive voice ratio (under 8%), and that every claim has a source or personal marker
+4. Writes the cleaned draft back to Obsidian with `status:: review`
 
-The rewrite took three weeks. The original prototype took two days. That ratio holds.
+**Tool 3: Notion for final polish and publishing**  
+A second n8n workflow picks up `status:: review` files, pushes to Notion where I do one read-through (usually 8 minutes), then hits the CMS via API. Total touch time per piece: ~15 minutes.
 
-## The Workflow That Survives
+## The Numbers That Matter
 
-### 1. Ingestion Gate (Non-Negotiable)
+- **Setup time:** 40 hours over two weekends
+- **Maintenance:** 30 minutes per month (API key rotations, prompt tweaks)
+- **Failure rate:** 12% of drafts need significant rewrites—usually because the source material was too thin
+- **Cost:** $18/month for API calls, $5/month for n8n cloud, $0 for Obsidian/Syncthing/Notion personal tier
 
-Every request hits a validation layer before any model sees it. I use a lightweight FastAPI service with Pydantic models that enforce:
+## The Honest Trade-off
 
-- File type via magic bytes, not extensions
-- Size limits (2MB hard cap, 500KB soft cap with warning)
-- Schema validation on structured inputs
-- Rate limiting per API key (100 req/min burst, 1,000/day sustained)
+This system eats creativity for breakfast. If I feed it a vague prompt like "write about productivity," it produces competent garbage. The workflow only works when I do the hard thinking first—defining the angle, gathering the specific data, deciding what I actually want to say. The automation handles structure and polish. It cannot handle insight.
 
-This rejects 23% of malformed requests before they touch a GPU. The logging alone paid for the engineering time.
+I learned this after publishing three pieces that felt "right" but got zero engagement. The fourth piece, where I spent 45 minutes researching a specific workflow failure at a previous job and fed those exact details in, outperformed the previous three combined.
 
-### 2. Deterministic Routing
+## What Broke Along the Way
 
-Don't ask an LLM to route. Use regex, keyword matching, or a 50KB fastText classifier. My router distinguishes 12 intent categories with 94% accuracy and 3ms latency. The LLM only sees requests it's actually good at.
+- **Zapier:** Hit the 100-task limit on the free tier within week two. n8n self-hosted on a $4 DigitalOcean droplet solved it.
+- **Notion API rate limits:** Batching writes in groups of 10 with 2-second delays fixed the 429 errors.
+- **Claude context window:** Long-form pieces (>3,000 words) needed chunking. I added a preprocessing step that splits by H2, processes each section, then reassembles.
+- **Obsidian mobile sync:** Syncthing on Android is flaky. I now capture on mobile via a simple Termux script that writes to the watched folder—ugly but reliable.
 
-Cost comparison: router costs $0.000001 per request. GPT-4 routing would cost $0.03. At 40K requests daily, that's $360/month saved for better accuracy.
+## The One Thing I'd Change
 
-### 3. Structured Extraction First
+I'd build a feedback loop. Right now, performance data (views, time on page, scroll depth) lives in Google Analytics, disconnected from the prompt library. Connecting those metrics back to the system prompt—so the model learns which structures actually retain readers—would close the loop. But that's a 20-hour project minimum, and the current 88% success rate is good enough for now.
 
-Before generation, extract. I run a fine-tuned Llama-3-8B (quantized to 4-bit, running on a single A10G) that outputs strict JSON against a Pydantic schema. Validation failures retry once with a repair prompt, then fall back to a rule-based extractor.
+---
 
-This handles the "creative formatting" problem: users paste tables as markdown, CSV, JSON, and prose paragraphs. The extractor normalizes all of it. The generator only ever sees clean, validated structures.
-
-### 4. Generation with Guardrails
-
-The generation step receives:
-- Validated, normalized input
-- Retrieved context (max 3 chunks, 800 tokens total)
-- A system prompt with explicit output format requirements
-- Temperature 0.3, top-p 0.9
-
-Output passes through a second validation layer. Schema violations trigger one retry with an error-injection prompt ("Your previous output failed validation: missing required field 'invoice_number'. Fix this."). Second failure escalates to human review queue.
-
-Escalation rate: 2.1%. Mostly genuinely ambiguous inputs.
-
-### 5. Observability That Isn't Theater
-
-I log every request with: route, model, latency, token counts, validation pass/fail, escalation flag, and a hash of the input for deduplication. No PII.
-
-Dashboards show:
-- P50/P95/P99 latency per route
-- Cost per 1K requests (model + infrastructure)
-- Escalation rate by category
-- Validation failure patterns (weekly review catches drift)
-
-This caught a tokenizer mismatch that was inflating costs 18% before the bill arrived.
-
-## The Honest Trade-Off
-
-This architecture adds ~200ms overhead per request versus a single prompt chain. For batch processing, that's negligible. For real-time chat, users feel it.
-
-I accept this because the alternative—debugging why the LLM returned "```json\n{\n  \"error\": \"I cannot...\"" inside a JSON field—costs far more in engineering time. The 200ms is the price of sleep.
-
-## What I'd Build Next
-
-If I started over, I'd invest earlier in:
-- A proper evaluation harness (golden dataset + automated regression testing)
-- Semantic caching for repeated queries (30% of my traffic is duplicate)
-- A lighter-weight fallback model for when the primary is degraded
-
-The workflow above isn't elegant. It's a pile of guardrails around a stochastic core. But it's processed 14 million requests without a single data corruption incident. That's the metric that matters.
+*This system runs on a $4/month VPS, three API keys, and a refusal to automate the thinking part. Your mileage will vary based on how much you're willing to front-load the hard decisions.*
