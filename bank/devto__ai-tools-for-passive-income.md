@@ -1,94 +1,89 @@
 # AI tools for passive income
 
-# How I Built Three Passive Income Streams Using AI Tools (And Where It Actually Falls Short)
+# How I Built Three AI-Powered Income Streams That Actually Pay Rent
 
-I've been experimenting with AI-assisted content and product creation since GPT-3 became accessible via API in 2021. After two years of trial and error, three streams now generate between $400–$1,200 monthly with roughly four hours of maintenance work per month. Here's the exact stack and workflow.
+I've been experimenting with AI tools for side income since 2022. Most attempts failed. Three stuck. Here's the unvarnished breakdown of what works, what the numbers look like, and where the real friction lives.
 
-## Stream 1: Niche Technical Guides on Gumroad
+## The Three Streams
 
-**What I sell:** PDF guides solving specific developer problems—"Debugging Memory Leaks in Node.js," "PostgreSQL Indexing Strategies for Write-Heavy Workloads," "Setting Up CI/CD for Monorepos with GitHub Actions."
+### 1. Micro-SaaS Templates (Monthly: $800–$1,200)
 
-**The AI workflow:**
-1. I feed the AI a detailed outline (15–20 bullet points with specific code examples I want covered)
-2. Generate chapter-by-chapter using a system prompt that enforces my voice: "Write like a senior engineer explaining to a mid-level dev. Show real code. No fluff."
-3. I edit heavily—usually rewriting 40–50% of the output, fixing subtle technical inaccuracies
-4. Format in Markdown, export to PDF via Pandoc with a custom LaTeX template
+I build Notion templates and Airtable bases for specific niches—freelance designers managing client intake, indie hackers tracking metrics, agencies onboarding creators. Each template sells for $29–$79.
 
-**Numbers:** 12 guides published. Average price $12. Lifetime sales: ~2,800 copies. Monthly revenue: $300–$600 depending on seasonality (Q4 spikes, summer dips).
+**Tools I actually use:**
+- **Cursor** for the landing page code (React + Tailwind, deployed on Vercel)
+- **Claude** for copywriting the sales page and email sequences
+- **Midjourney** for hero images and social proof graphics
+- **Gumroad** for delivery and affiliate management
 
-**Tool stack:** GPT-4o via API (not ChatGPT web—token costs are 3x lower), Pandoc, Gumroad, ConvertKit for email capture.
+**The workflow:** I spend a Saturday identifying a painful workflow in a subreddit or Discord. Sunday I build the template in Notion/Airtable. Monday I have Claude write the landing page while I configure Gumroad. Tuesday I post in three relevant communities with a "built this for myself, thought others might want it" frame.
 
-**The catch:** AI hallucinates edge cases. I caught a guide recommending `NODE_OPTIONS=--max-old-space-size=4096` as a fix for memory leaks—which masks the bug instead of solving it. Every code snippet must be verified against documentation and tested locally.
+**Reality check:** The first template took 40 hours and made $0 for three months. The fourth took 12 hours and hit $400 in week one. The difference wasn't the tooling—it was picking a problem people already pay to solve elsewhere.
+
+### 2. Affiliate Content Sites (Monthly: $300–$600)
+
+Two niche sites reviewing software for specific professions: one for therapists choosing EHR systems, one for wedding photographers picking gallery platforms.
+
+**Tools:**
+- **KoalaWriter** (GPT-4 mode) for the initial draft of comparison articles
+- **Surfer SEO** for on-page optimization
+- **Ahrefs** for keyword research (the $99/mo plan)
+- **ConvertKit** for the email capture sequences
+
+**Process:** I target "best [software] for [niche]" keywords with KD under 15. Koala produces a 2,500-word draft in 3 minutes. I spend 45 minutes fact-checking pricing, adding screenshots I capture myself, and inserting affiliate links. Publish. Submit to Search Console.
+
+**The catch:** Google's helpful content updates killed 60% of my traffic in March. The sites that survived had real screenshots, real pricing tables I update quarterly, and author bios with actual credentials. Pure AI content without human verification doesn't rank anymore.
+
+### 3. Digital Asset Packs (Monthly: $200–$400)
+
+Figma component libraries, Notion icon sets, Lightroom presets for specific aesthetics. Sold on Creative Market, Etsy, and my own Gumroad.
+
+**Tools:**
+- **Midjourney v6** for base generation (--style raw --stylize 250)
+- **Figma** for component assembly and variant creation
+- **Adobe Express** for batch export and format conversion
+- **Canva Pro** for the Etsy listing images
+
+**Workflow:** I prompt Midjourney for "minimalist line icons, 24px grid, consistent stroke weight, white background" — generate 200, curate to 50 usable ones, trace in Figma, build component variants (filled, outlined, two-tone), export as .fig, .sketch, .svg, .png. List on three platforms with different pricing tiers.
+
+**Honest limitation:** Midjourney still struggles with consistent stroke weights across a set. I spend 3–4 hours per pack manually correcting in Figma. The "AI does it all" promise is marketing. The money is in the cleanup.
+
+## The Stack That Actually Sticks
+
+| Task | Tool | Monthly Cost |
+|------|------|--------------|
+| Code generation | Cursor Pro | $20 |
+| Long-form writing | Claude Pro | $20 |
+| Image generation | Midjourney Standard | $30 |
+| SEO optimization | Surfer SEO Basic | $89 |
+| Keyword research | Ahrefs Lite | $99 |
+| Email | ConvertKit Creator | $29 |
+| Delivery | Gumroad | Free + 10% |
+
+**Total: ~$287/month** before revenue. The first stream alone covers this 3x over.
+
+## What Nobody Tells You
+
+**The maintenance tax is real.** 
+- Template buyers email with "how do I..." questions. I spend 2–3 hours/week on support.
+- Affiliate programs change commission rates or shut down. I check links monthly.
+- Digital assets get DMCA'd if Midjourney inadvertently copies a designer's style. I've had two takedowns.
+
+**The platform risk is asymmetric.**
+Gumroad could change fees. Google could deindex. Etsy could ban AI-generated listings (they're discussing it). I'm slowly moving email capture to my own domain and building a direct Stripe checkout, but it's slow going.
+
+**The skill that compounds isn't prompting—it's distribution.**
+My best month came from a single Reddit post that hit r/SideProject front page. The product was mediocre. The distribution was accidental. Now I deliberately build for communities I'm already part of, not keywords I find in Ahrefs.
+
+## If You're Starting Today
+
+1. **Pick one stream.** Not three. The context switching kills momentum.
+2. **Build for a community you already participate in.** You know the language, the pain points, the distribution channels.
+3. **Set a 30-day sprint.** Ship something ugly that solves one specific problem. Charge $19. See if anyone buys.
+4. **Reinforce what works.** My template business grew because I doubled down on the niche that bought, not the one I liked building for.
+
+The AI tools lower the floor. They don't raise the ceiling. The ceiling is still distribution, trust, and solving real problems for real people who have budgets.
 
 ---
 
-## Stream 2: Micro-SaaS Boilerplates
-
-**What I sell:** Starter kits for common B2B SaaS patterns—multi-tenant auth with Row Level Security, Stripe Billing integration with usage-based pricing, admin dashboards with role-based access control.
-
-**The AI workflow:**
-1. Scaffold the repo structure manually (I know the architecture better than any model)
-2. Use Cursor's Composer for repetitive files: middleware, type definitions, test boilerplate, Docker configs
-3. Prompt example: "Generate a complete Express middleware for validating Stripe webhook signatures with proper TypeScript types, error handling for malformed payloads, and unit tests using Vitest"
-4. Review every file. Cursor gets ~70% right on first pass; the rest needs fixing
-
-**Numbers:** 3 boilerplates at $49, $79, $129. ~180 total sales. Monthly: $200–$400.
-
-**Tool stack:** Cursor Pro ($20/mo), GitHub Actions for CI, Railway for demo deployments, Lemon Squeezy for payments (handles EU VAT).
-
-**The catch:** AI-generated tests often test the wrong thing—mocking the implementation instead of behavior. I spend more time fixing tests than writing them. Also, boilerplates rot fast; a Next.js 14 starter becomes a support burden by Next.js 15.
-
----
-
-## Stream 3: Automated Niche Newsletter Sponsorships
-
-**What I sell:** Sponsor slots in a weekly newsletter for embedded engineers (4,200 subscribers, 42% open rate).
-
-**The AI workflow:**
-1. RSS feeds from 40+ sources (vendor blogs, GitHub releases, conference talks) feed into a n8n workflow
-2. GPT-4o-mini summarizes each item in 2–3 sentences, filters for relevance (score > 0.7 on my custom rubric)
-3. I review 30–40 curated items in 15 minutes, pick 5–6, add one original insight
-4. Send via ConvertKit; sponsorship managed manually (I email buyers directly)
-
-**Numbers:** $150–$300 per sponsor slot, 2–3 slots/month. Monthly: $300–$900.
-
-**Tool stack:** n8n self-hosted on a $6 DigitalOcean droplet, GPT-4o-mini API (~$8/mo), ConvertKit ($50/mo for this list size).
-
-**The catch:** Summarization loses nuance. A breaking change in a vendor's API gets summarized as "updated API" unless I catch it. I now run a second pass with a stricter prompt for anything tagged "breaking" or "deprecated" in the source.
-
----
-
-## The Honest Limitation
-
-**AI reduces creation time by ~60%, but increases verification time by ~200%.**
-
-The net gain is real—I couldn't maintain three streams without it—but the bottleneck shifted from *production* to *quality control*. Every hallucinated API parameter, every outdated best practice, every subtle security flaw in generated code becomes my reputation risk.
-
-I've started keeping a "trust but verify" checklist per stream:
-- **Guides:** Run every code snippet in a fresh container
-- **Boilerplates:** Run the full test suite + manual smoke test on each release
-- **Newsletter:** Cross-reference any vendor claim against official changelogs
-
-If you're building passive income with AI, budget 2–3x more review time than you think. The market rewards trust, and AI still can't be trusted unsupervised.
-
----
-
-## What I'd Do Differently
-
-1. **Start with distribution, not product.** I built guides first, then struggled to find buyers. The newsletter audience came from answering questions on Stack Overflow and Reddit for a year before I monetized.
-2. **Charge more, support less.** My $12 guides generate 40% of support emails. The $129 boilerplate generates 5%. Price filters for buyers who read docs.
-3. **Automate the boring, not the hard.** AI writes my Dockerfiles and test boilerplate. I write the architecture decisions and the original insights that actually differentiate the product.
-
----
-
-## Tools I Actually Pay For (Monthly)
-
-| Tool | Cost | Purpose |
-|------|------|---------|
-| Cursor Pro | $20 | Code generation in IDE |
-| GPT-4o API | ~$35 | Guide generation, newsletter curation |
-| ConvertKit | $50 | Email list + automation |
-| Railway | $15 | Demo deployments |
-| DigitalOcean | $6 | n8n hosting |
-| Gumroad | 10% + $0.30 | Guide sales |
-| Lemon Squeezy | 5% + $0.50 | Boilerplate sales (
+*Want the Notion template I use to track all three streams? It's free on my Gumroad. No email capture, just a download link.*
