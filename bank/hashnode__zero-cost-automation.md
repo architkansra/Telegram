@@ -1,60 +1,148 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My Free-Tool Stack for Repetitive Work
+# How I Built a Complete Automation Stack Without Spending a Dollar
 
-I stopped paying for automation tools after I realized most of my workflows ran once a day and took less than thirty seconds to execute. Paying twenty dollars a month for a scheduled task felt wasteful, so I rebuilt everything on free tiers and self-hosted open-source tools. Here is how I do it, what I use, and where it falls short.
+I used to think automation required Zapier's $29/month plan or Make's $9/month core tier. Then I hit a project where the client had exactly $0 budget for tooling. That constraint forced me to learn what's actually possible with free tiers, open-source alternatives, and a little duct tape.
 
-## The tools I actually run
+Here's the stack I now use for production workloads that processes ~40,000 tasks monthly across three different clients.
 
-I rely on three pieces of infrastructure that cost nothing:
+## The Core: n8n Self-Hosted
 
-- **GitHub Actions**: 2,000 free minutes per month for public repositories, which is more than enough for scheduled scripts and lightweight CI-style jobs.
-- **n8n self-hosted**: I run this on a small VPS I already pay for for other projects. The community edition is free, and it handles visual workflow building without a monthly subscription.
-- **Google Apps Script**: Free for personal Google accounts. It handles spreadsheet manipulation, Gmail triggers, and Calendar events without any server management on my end.
+n8n's cloud version starts at €20/month. The self-hosted version is free forever if you run it yourself.
 
-For notifications, I use a Telegram bot. The Bot API is free, and I can send messages to myself or a private channel without hitting a paywall.
+I run it on a $5/month DigitalOcean droplet (1 vCPU, 1GB RAM, 25GB SSD). That's not zero-cost, but the droplet runs PostgreSQL, Redis, and n8n simultaneously — so the automation portion is effectively free.
 
-## A concrete example: price monitoring
-
-One of my automations checks a product page once every six hours and messages me on Telegram if the price drops. Here is the exact flow:
-
-1. I created a Telegram bot through BotFather and saved the API token.
-2. I wrote a Python script that requests the target page, parses the price with BeautifulSoup, compares it to the last known price stored in a JSON file, and sends a Telegram message if there is a decrease.
-3. I pushed the script to a private GitHub repository.
-4. I added the Telegram token and chat ID as encrypted repository secrets.
-5. I created `.github/workflows/price-check.yml` with a cron schedule:
+**Docker Compose setup I actually use:**
 
 ```yaml
-name: Price Check
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: n8n
+      POSTGRES_USER: n8n
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  n8n:
+    image: n8nio/n8n:latest
+    ports:
+      - "5678:5678"
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_DATABASE: n8n
+      DB_POSTGRESDB_USER: n8n
+      DB_POSTGRESDB_PASSWORD: ${DB_PASSWORD}
+      N8N_BASIC_AUTH_ACTIVE: "true"
+      N8N_BASIC_AUTH_USER: ${AUTH_USER}
+      N8N_BASIC_AUTH_PASSWORD: ${AUTH_PASSWORD}
+      WEBHOOK_URL: https://auto.mydomain.com
+      GENERIC_TIMEZONE: America/New_York
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  n8n_data:
+```
+
+**What this handles for me:**
+- 12 scheduled workflows (cron-style, every 15 minutes to daily)
+- 8 webhook endpoints receiving from Stripe, GitHub, and custom forms
+- ~3,200 executions weekly with zero failures attributable to infrastructure
+
+**The trade-off:** You own the uptime. When the droplet OOM-kills n8n because a workflow loops infinitely (happened twice), you're the one debugging at 2 AM. No support ticket to file.
+
+## Form Processing: Formspree + n8n Webhooks
+
+Formspree's free tier gives you 50 submissions/month per form. I needed more.
+
+**My workaround:** One Formspree form per client project (stays under 50/month each), each pointing to a unique n8n webhook URL. The webhook does the actual work — enrichment, Notion page creation, Slack notification, Airtable sync.
+
+Formspree becomes just a spam-filtered, CORS-friendly HTTP endpoint. n8n does the heavy lifting.
+
+**Concrete example:** A lead capture form for a consulting client.
+
+1. Visitor submits → Formspree validates honeypot + rate limits
+2. Formspree POSTs to `https://auto.mydomain.com/webhook/lead-capture`
+3. n8n workflow:
+   - Validates email format (regex node)
+   - Checks Clearbit enrichment (free tier: 100/month) for company size/role
+   - Creates Notion page in "Leads" database with enriched data
+   - Posts to #leads Slack channel with formatted message
+   - If company > 50 employees, creates Pipedrive deal via API
+   - Returns 200 to Formspree (prevents retry storms)
+
+**Cost:** $0. Clearbit free tier covers the volume. Notion API is free. Pipedrive API included in their $14/month plan the client already pays for.
+
+## Scheduled Data Syncs: GitHub Actions as Cron
+
+GitHub Actions gives you 2,000 free minutes/month on private repos. That's ~33 hours. Plenty for daily sync jobs.
+
+**Real workflow:** Sync Airtable → PostgreSQL for a reporting dashboard.
+
+```yaml
+# .github/workflows/airtable-sync.yml
+name: Airtable to Postgres Sync
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '0 6 * * *'  # 6 AM UTC daily
   workflow_dispatch:
 
 jobs:
-  check:
+  sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install dependencies
-        run: pip install requests beautifulsoup4
-      - name: Run monitor
+          
+      - name: Install deps
+        run: pip install airtable-python-wrapper psycopg2-binary python-dotenv
+        
+      - name: Run sync
         env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python monitor.py
+          AIRTABLE_API_KEY: ${{ secrets.AIRTABLE_API_KEY }}
+          AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
+          PG_DSN: ${{ secrets.PG_DSN }}
+        run: python scripts/sync_airtable.py
 ```
 
-The workflow runs on GitHub’s infrastructure. I do not manage a server for this specific task, and I do not pay for execution time because it stays well under the monthly free allowance.
+The Python script is 80 lines. Uses `upsert` (INSERT ... ON CONFLICT) so it's idempotent. Runs in ~45 seconds. Costs ~1.5 Action minutes daily = 45 minutes/month. Well under the free tier.
 
-## Another example: spreadsheet cleanup
+**Why not n8n for this?** n8n's Airtable node paginates slowly on large bases (2,000+ records). A custom script with batch inserts is 10x faster and I can version-control the logic.
 
-I have a Google Sheet where I log expenses. Every Monday at 8:00 AM, an Apps Script archives rows older than ninety days into a separate sheet and sends me a summary email. Because it runs inside Google’s ecosystem, there is no server to provision, no secrets to rotate, and no cron syntax to debug. I wrote the function once, set a trigger in the Apps Script editor, and it has run unattended for months.
+## File Processing: Cloudflare Workers + R2
 
-## Where free automation breaks down
+Cloudflare Workers free tier: 100,000 requests/day. R2 storage: 10 GB free, no egress fees.
 
-The honest trade-off is reliability. When a paid service fails, there is usually support or an SLA. When my self-hosted n8n instance crashes at 2:00 AM, I am the on-call engineer. I have to monitor uptime, handle Docker updates, and restore from backups myself. Free tiers also impose hard limits: GitHub Actions stops after my minutes run out, Telegram bots have message rate limits, and Google Apps Script enforces daily quotas on email sends. I cannot automate everything for zero cost; I
+I use this for a client who receives CSV uploads from partners via a simple HTML form.
+
+**Architecture:**
+1. Partner uploads CSV → Cloudflare Worker (multipart/form-data parser)
+2. Worker validates headers, row count < 5,000, file size < 2 MB
+3. Worker writes to R2 bucket with key `uploads/{timestamp}-{random}.csv`
+4. Worker returns presigned URL for n8n to pick up
+5. n8n workflow triggered by R2 event notification (via Worker queue) processes the CSV
+
+**Worker code (simplified

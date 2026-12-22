@@ -1,42 +1,41 @@
 # Automation side hustles
 
-# How I Run Automation Side Hustles Without Quitting My Day Job
+# Building Automation Side Hustles That Actually Pay Rent
 
-I built my first automation side hustle because I was tired of copying data from one spreadsheet to another by hand. A local retail client paid me $300 to stop doing it manually, and I realized the value was not in the code itself but in removing a repetitive task from someone's weekly routine.
+I've built three automation side projects that each crossed $1,000/month. Two failed within a year. One still runs with about four hours of maintenance per quarter. Here's what I learned the hard way.
 
-Since then, I have run three different automation side hustles at the same time. None of them require full-time hours, and none of them depend on being an expert software engineer. The core pattern is always the same: find a manual workflow that a business already pays someone to perform, build a system that does it faster, and charge for the result.
+## The One That Worked: Invoice Reconciliation for Agencies
 
-## The services I actually sell
+A creative agency owner I knew was spending 15 hours a month matching invoices to purchase orders across three different systems. Their accountant charged $200/hour for cleanup. I built a Python script that pulls from Harvest, QuickBooks, and their project management tool via API, flags mismatches, and outputs a CSV their accountant could import in five minutes.
 
-I stick to three categories because they have clear boundaries and easy-to-prove value.
+**Stack:** Python, `requests`, `pandas`, `openpyxl`, scheduled on a $5 DigitalOcean droplet with cron.
 
-**Price monitoring reports.** I write scripts that check public product pages for price changes on a set schedule. When a competitor drops a price, the system sends an email alert with a screenshot and a link. I charge a one-time setup fee of $250 to $500 per store, plus $40 to $80 per month for monitoring and delivery. Most clients want five to twenty products tracked.
+**Revenue model:** $300/month per agency, three agencies signed up. $10,800/year for roughly 40 hours of initial build and 16 hours/year maintenance.
 
-**Lead list enrichment.** A client gives me a list of website URLs. My automation visits each page, pulls contact information and social profiles, cleans the data, and exports it to a spreadsheet or CRM. I charge $0.50 to $1.50 per record, with a minimum order of 500 records. A typical job takes me two to four hours of setup and earns $400 to $800.
+**The catch:** One agency switched ERPs and the integration broke. I didn't build a config layer—hardcoded field mappings. Rebuilding for their new stack took 20 hours. That's the trade-off: custom integrations pay well but don't scale.
 
-**Invoice and receipt reconciliation.** I connect a client's payment processor to their accounting spreadsheet. When a new payment arrives, the system logs the amount, matches it to an invoice number, and flags anything that does not reconcile. I charge $200 setup and $60 per month per integration.
+## The Two That Failed
 
-## My stack
+**1. Automated SEO content generation for local businesses.** Built a pipeline: keyword research → outline generation → GPT-4 draft → human edit → WordPress publish via REST API. Charged $500/month for 20 articles. Three clients signed up. Google's helpful content update killed traffic for all three within six months. I didn't own the distribution channel. Hard lesson.
 
-I use tools that are stable and well-documented so I do not spend my weekends rewriting everything.
+**2. Discord bot for server moderation.** Freemium model: $10/month for advanced logging, auto-mod rules, ticket system. Hit 200 servers in three months. Then Discord changed their intent system and required verification for bots over 100 servers. Verification took six weeks. Half my paying servers migrated to a competitor during the downtime. Platform risk is real.
 
-- **Python** for scraping and data transformation. I use Playwright for sites that require JavaScript and BeautifulSoup for static HTML.
-- **Make** (formerly Integromat) for scheduling and connecting apps without writing glue code for every single step.
-- **Airtable** or **Google Sheets** as the database and client-facing dashboard.
-- **Stripe** for invoicing and recurring payments.
-- **Gmail API** or **SendGrid** for sending alerts and reports.
-- **GitHub Actions** for running simple Python scripts on a timer without managing a server.
+## What I'd Build Now
 
-I do not build custom dashboards unless the client pays extra. A spreadsheet with filters is usually enough.
+If I started over, I'd pick problems with three characteristics:
 
-## A typical project, step by step
+1. **The buyer feels pain daily, not occasionally.** Invoice reconciliation happens every month. SEO content is "nice to have."
+2. **The data lives in systems with stable APIs.** QuickBooks, Stripe, GitHub, Linear—these APIs change slowly. Social media platforms change fast.
+3. **The output is a file or dashboard, not a platform dependency.** CSVs, Google Sheets, PDFs, internal dashboards. No app store approval, no API deprecation surprises.
 
-Here is how I handle a price-monitoring engagement from first contact to delivery.
+## A Concrete Starting Point
 
-**Step 1: Scope the manual task.** I ask the client to show me exactly what they do now. If they spend two hours every Monday copying prices into a sheet, that is my baseline. I note the websites involved, how many pages, and whether the data is behind a login.
+Pick one manual process you've watched someone do in the last week. Time them. If it takes >30 minutes, happens weekly, and involves copying data between two tools with APIs, you have a candidate.
 
-**Step 2: Write a scraper for one page.** Before I build anything else, I extract data from a single product page and save it to CSV. If the site blocks simple requests, I switch to Playwright. I test the script at least three times to make sure it is not breaking on minor layout differences.
+Build the ugliest working version in a weekend. Charge 1/10th of their hourly cost × time saved. If they pay, you have a business. If not, you spent a weekend learning an API.
 
-**Step 3: Set up the schedule.** I put the script on GitHub Actions or a small server so it runs automatically. I configure Make to watch the output, format an email, and send it to the client. I also write the results to Airtable so the client can see history.
+## The Honest Limitation
 
-**Step 4: Deliver the output, not the
+Automation side hustles cap out around $10k–$15k/month unless you hire. You're selling your engineering time disguised as software. The margin looks great until you account for sales, onboarding, support, and the inevitable API breakage. I know two people who crossed $20k/month—both hired a contractor within six months.
+
+That's fine. $10k/month for 10 hours/week of maintenance beats most alternatives. Just don't call it passive income.

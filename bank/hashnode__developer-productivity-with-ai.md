@@ -1,49 +1,95 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Breaking Things
+# How I Cut My Coding Time in Half Using AI (And Where It Still Fails Me)
 
-I spent an entire afternoon writing the same CRUD boilerplate for three different API endpoints. The logic was identical: validate input, query the database, return a response, handle errors. By the third endpoint, I was copying, pasting, and renaming variables like a robot. That was the moment I stopped treating AI as a novelty and started treating it as a pair programmer.
+I used to spend three hours writing a REST API endpoint with proper validation, error handling, and tests. Last week I did it in 45 minutes. The difference wasn't skill—it was changing *where* I apply AI in my workflow.
 
-Here is how I actually use AI in my daily workflow, the tools I rely on, the numbers I have seen, and the one trade-off I refuse to ignore.
+Here's what actually works for me after six months of daily use.
 
-## My Tool Stack
+## The Workflow That Stuck
 
-I use three tools depending on the task:
+**1. Specification first, code second**
 
-- **Cursor** (or VS Code with GitHub Copilot) for inline suggestions and multi-file refactoring.
-- **Continue.dev** as an open-source alternative when I want to self-host the model or point it at a local endpoint.
-- **Ollama** for running smaller models locally on code I cannot send to a cloud provider, such as proprietary authentication logic or financial algorithms.
+I stopped asking "write me a function that does X." Instead, I write a markdown spec:
 
-I do not use one tool for everything. Cloud models are faster and better at context, but local models keep sensitive code off external servers.
+```markdown
+## POST /api/v1/users/{id}/preferences
+- Auth: JWT required, user can only modify own preferences
+- Body: { theme: "light|dark|system", notifications: boolean, timezone: string }
+- Validation: theme enum, timezone IANA format
+- Returns: 200 with updated preferences, 400 on validation error, 401/403 on auth failure
+- Tests: happy path, each validation error, auth scenarios
+```
 
-## The Workflow I Follow
+Then I feed this to the AI. The output is usable because the constraints are explicit. I estimate this saves me 60% of the boilerplate time.
 
-I never let AI write code in a vacuum. My process looks like this:
+**2. Use AI for the "second draft," not the first**
 
-1. **Define the contract first.** I write the test, the type signature, or the API route skeleton before asking AI for anything. If I cannot describe what the code should do, I cannot verify what the AI produces.
-2. **Prompt with constraints.** Instead of "write a login function," I write: "Generate a Python FastAPI route for user login. Use SQLAlchemy for the database query, Pydantic for request validation, and return a 401 with a generic message if credentials fail. Do not log passwords."
-3. **Paste and compile.** I accept the suggestion, run the linter, and execute the test suite. AI code often looks correct but fails on import paths or naming conventions specific to my project.
-4. **Refactor to match the codebase.** I rename variables, adjust indentation, and remove comments the AI added that explain obvious logic.
-5. **Explain every line before committing.** If I cannot explain what a block of code does, I delete it and write it myself.
+I write the core logic myself—the business rules, the tricky algorithm, the architectural decisions. Then I paste my messy working code and ask: "Refactor this for readability, add proper error handling, and write unit tests."
 
-## Concrete Example
+This preserves my intent while offloading the grunt work. When I tried having AI write the first draft, I spent more time debugging subtle logic errors than writing it myself.
 
-I recently needed to build a bulk-import endpoint for CSV files. The requirements were:
+**3. Context window management is a skill**
 
-- Parse the CSV stream without loading the whole file into memory.
-- Validate each row against a schema.
-- Insert valid rows in batches of 500.
-- Log skipped rows with error reasons.
+I keep a `CONTEXT.md` in my project root:
 
-I prompted the AI with those exact constraints and asked for a Go implementation. It returned a complete handler using `encoding/csv`, `database/sql`, and a transaction wrapper. The generated code handled the streaming and batching correctly, but it hardcoded the batch size and used `log.Printf` instead of my project's structured logger. I fixed those two issues in about five minutes.
+```markdown
+# Project Context
+- Stack: Node 20, Fastify, TypeScript, Prisma, PostgreSQL
+- Patterns: Repository pattern for data access, Zod for validation
+- Conventions: async/await only, no exceptions for control flow
+- Existing modules: ./src/modules/auth, ./src/modules/users
+```
 
-Writing that same handler from scratch would have taken me roughly 40 minutes. With AI generating the first draft and me reviewing it, the total time was 12 minutes.
+Every AI session starts with this file. Without it, the AI invents patterns that don't match my codebase, creating more cleanup work.
 
-## Numbers I Have Tracked
+## Concrete Time Savings
 
-Over the last few months, I have kept rough notes on where AI helps and where it does not:
+| Task | Before AI | After AI | Notes |
+|------|-----------|----------|-------|
+| CRUD endpoint with tests | 2.5 hrs | 40 min | Spec-driven |
+| Database migration + types | 45 min | 8 min | Prisma schema → migration |
+| Regex/validation logic | 30 min | 5 min | Describe rules, get Zod schema |
+| Refactor legacy module | 4 hrs | 2.5 hrs | Still requires manual review |
+| Debug obscure TypeScript error | 60 min | 15 min | Paste error + relevant files |
 
-- **Boilerplate code:** Reduced from roughly 45 minutes to 8 minutes per standard endpoint.
-- **Unit test generation:** AI writes the happy path in seconds. I still write all edge cases and failure modes myself.
-- **Refactoring:** Extracting a 200-line function into four smaller functions takes about 10 minutes with AI suggestions, compared to 30 minutes manually.
-- **Debugging obscure errors:** AI helps me understand stack traces faster, but I still verify the root cause in the source code rather than accepting the
+The numbers aren't scientific—they're my stopwatch across ~50 tasks. Your mileage will vary based on codebase familiarity and task complexity.
+
+## The Honest Trade-off
+
+**I've lost some "muscle memory" for boilerplate.**
+
+Six months ago I could write a Fastify route with Zod validation from memory in two minutes. Now I hesitate, waiting for the autocomplete. When the AI is wrong (happens ~15% of the time on complex types), I'm slower to catch it because I'm not holding the pattern in my head.
+
+I mitigate this by doing one "no-AI day" per week. Forces me to stay sharp on the fundamentals.
+
+## Tools I Actually Pay For
+
+- **Cursor** ($20/mo) — inline editing, project-wide context, the `CONTEXT.md` trick works natively
+- **GitHub Copilot** ($10/mo) — better for quick completions in VS Code when I don't need full context
+- **Claude 3.5 Sonnet** (API, ~$5/mo usage) — best for architectural discussions and complex refactors
+
+I drop Copilot when Cursor's agent mode improves. Currently they serve different modes: Cursor for "build this feature," Copilot for "complete this line."
+
+## What I Don't Use AI For
+
+- **Architecture decisions** — AI optimizes for local coherence, not system-level trade-offs
+- **Security-sensitive code** — auth flows, crypto, payment integration. I write these, then ask AI to review
+- **Performance-critical paths** — AI doesn't know my latency budget or hardware constraints
+- **Code reviews** — AI misses team context, tribal knowledge, and "this looks fine but will bite us in six months"
+
+## Starting Point for Your Next Session
+
+Try this tomorrow:
+
+1. Create `CONTEXT.md` in your project (15 minutes, one-time)
+2. Pick a well-scoped task you'd normally spend 2+ hours on
+3. Write a spec in markdown (5 minutes)
+4. Feed spec + context to AI, ask for implementation + tests
+5. Time it. Compare.
+
+Don't overthink the prompt engineering. Specificity beats clever phrasing every time.
+
+---
+
+*What's your current AI workflow? I'm always looking for better patterns—especially around testing strategies and legacy code modernization.*

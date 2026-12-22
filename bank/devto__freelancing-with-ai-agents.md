@@ -1,52 +1,89 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# How I Built a $4,200/Month Freelance Workflow Using AI Agents (And Where It Still Falls Short)
 
-I charge $175 per hour to build AI agents for small businesses. My first agent was a lead-qualification system that read website form submissions, searched company websites for basic details, scored the lead, and drafted a reply in Gmail. The client paid $2,100 for the build and $300 per month for maintenance. It took me about 14 hours to build and test.
+I didn't set out to replace myself with AI. I set out to stop doing the parts of freelancing that don't pay well—proposal writing, scope documentation, status updates, and the endless back-and-forth that eats billable hours.
 
-Here is how I structure this work, the stack I use, and where it falls short.
+Six months in, three AI agents handle roughly 60% of my non-coding work. My effective hourly rate went from $85 to $140. But the system has sharp edges I didn't expect.
 
-## What I actually build
+## The Stack That Actually Works
 
-I do not sell chatbots. I sell agents that take actions across tools. An agent in my workflow reads an input, decides what to do, uses a tool to act, and waits for my approval before anything irreversible happens.
+**Agent 1: Proposal Drafter (Claude + custom prompt library)**
+- Input: Client's job post, my portfolio links, 3-5 relevant case studies
+- Output: 80% complete proposal in my voice, with specific technical approach
+- Time saved: 45 minutes per proposal
+- Cost: $20/month for Claude Pro + $0 for prompts I wrote
 
-A typical project follows this shape:
+**Agent 2: Scope & Spec Generator (GPT-4 via API + Notion database)**
+- Input: Discovery call transcript (Otter.ai export), client's rough requirements
+- Output: Technical specification with acceptance criteria, timeline, and risk flags
+- Time saved: 2-3 hours per project
+- Cost: ~$15/month in API calls
 
-1. A form submission arrives on a client’s website.
-2. The agent pulls the email and company name.
-3. It searches a public business registry for the company size and industry.
-4. It scores the lead from 1 to 10 based on rules the client gave me.
-5. It drafts an email in Gmail and sends me a Slack message.
-6. I review the draft and hit send myself.
+**Agent 3: Status Reporter (Zapier + GPT-3.5-turbo + Slack)**
+- Input: GitHub commits, Jira ticket moves, calendar events
+- Output: Weekly client update drafted in Slack, I edit and send
+- Time saved: 30 minutes/week
+- Cost: $3/month API + Zapier free tier
 
-The human stays in the loop for sending, billing, and anything involving money or legal commitments.
+Total monthly tool cost: ~$38. Revenue attributable to time reclaimed: ~$2,800.
 
-## My stack
+## The Prompt Library That Makes It Work
 
-I keep the toolbox small so I do not spend my week learning new platforms.
+I don't use generic prompts. I built a Notion database with 47 tested prompts, each tagged by use case. Three examples:
 
-- **Orchestration:** n8n, self-hosted on a $20-per-month VPS. I use it to connect webhooks, APIs, and logic branches without writing a custom backend for every client.
-- **Reasoning:** OpenAI API, GPT-4 class models. I keep temperature low, around 0.2, so the agent follows instructions consistently.
-- **Data store:** Google Sheets or Airtable, depending on what the client already uses. I treat a sheet as the agent’s memory for leads, tasks, or contact records.
-- **Communication:** Gmail API for drafts, Slack API for alerts, and Twilio for SMS when clients want text notifications.
-- **Authentication:** OAuth2 flows handled in n8n so clients connect their own accounts. I never ask for passwords.
+**Proposal opening hook:**
+> "Write the first paragraph of a proposal for a [platform] migration project. Client mentioned [specific pain point]. My relevant experience: [2-3 bullet points]. Tone: confident but not salesy. 3 sentences max."
 
-Monthly tool costs for me run about $60 to $120, depending on API usage. I bill that separately or bake it into a retainer.
+**Scope clarification question generator:**
+> "Given this transcript [paste], generate 8 specific clarifying questions that would prevent scope creep. Focus on: data migration edge cases, third-party dependencies, and rollback requirements. Format as numbered list."
 
-## Pricing model
+**Risk flag template:**
+> "Review this technical spec [paste]. Identify 3-5 risks rated High/Medium/Low with mitigation strategies. Output as markdown table."
 
-I use two models depending on the client.
+The key: every prompt includes negative constraints ("don't use marketing fluff," "don't assume access to systems you haven't confirmed") and output format specifications.
 
-**Project build:** A flat fee based on estimated hours multiplied by my hourly rate. A simple inbound triage agent usually lands between $1,800 and $3,500. Complex multi-tool workflows with custom scrapers can reach $7,000 or more.
+## Where the System Breaks
 
-**Maintenance retainer:** $250 to $500 per month. This covers API error fixes, prompt tuning, and adding one new tool connection per month. Most clients stay on retainer for at least six months because agents break when third-party APIs change or when the client updates their internal process.
+**1. It hallucinates technical constraints.**
+Last month Agent 2 invented a "legacy SOAP API" that didn't exist. I caught it because I'd worked with that client's stack before. A junior freelancer would have baked it into the spec and eaten the rework.
 
-## Steps to get started
+**2. It can't read the room.**
+Agent 1 writes proposals that score 9/10 on technical accuracy but miss the client's actual anxiety—usually budget fear or timeline pressure that only shows up in how they phrase things, not what they say.
 
-If you want to freelance this way, here is the sequence I followed.
+**3. Context window limits on long projects.**
+By week 6 of a 12-week engagement, Agent 3 starts repeating status language and misses new context. I reset its memory weekly now, which adds 10 minutes of manual work.
 
-**Pick one boring task.** Do not start with “automate my entire sales department.” Start with a single repetitive task that moves data between two apps. Examples: qualifying inbound leads, scheduling social media posts, or summarizing support tickets into a spreadsheet.
+**4. Clients notice the sameness.**
+Two long-term clients separately mentioned my updates "feel templated." I now add one specific, unprompted observation per report—something I noticed in the code review, a dependency update, a performance metric. That 2-minute addition restores the signal that a human is watching.
 
-**Map it manually first.** Record yourself doing the task three times. Write down every click, every copy-paste, and every decision point. If you cannot explain the logic in five steps, the agent will fail.
+## The Economics (Honest Version)
 
-**Build in n8n with a webhook trigger.** Connect the input source, add an OpenAI node for the decision step, and connect an output node such as Gmail
+| Metric | Before Agents | After Agents |
+|--------|---------------|--------------|
+| Proposals/week | 3 | 8 |
+| Proposal-to-close | 22% | 18% |
+| Hours/admin per project | 6-8 | 2-3 |
+| Effective hourly (billed/admin) | $85 | $140 |
+| Monthly tool cost | $0 | $38 |
+| **Net monthly gain** | — | **~$2,800** |
+
+The close rate dropped because I'm submitting more proposals, including lower-fit ones. But volume compensates. If I filtered more aggressively pre-submission, the rate would recover—but I'd lose the volume advantage.
+
+## What I'd Tell My Past Self
+
+Start with one agent. I built all three in parallel and spent two weeks debugging integration issues that would have taken two days if I'd sequenced them.
+
+Use your own writing as training data. I fed each agent 20 of my past proposals, specs, and updates. The voice match improved from "generic consultant" to "indistinguishable from me" in about 50 iterations.
+
+Build a "human checkpoint" into every output. Agent 2's specs go to a Notion page where I must click "Reviewed" before they reach the client. That friction prevents the SOAP API problem.
+
+Don't automate client communication entirely. The weekly status report is the only touchpoint some clients have with me. If it feels robotic, the relationship degrades. I write the "one thing I'm watching" section myself every time.
+
+## The Limitation I Can't Solve
+
+AI agents compress execution time but expand decision time. I now spend more hours evaluating: *Is this proposal worth sending? Does this spec actually match what the client needs? Should I push back on this timeline?*
+
+The tools don't make those calls. They give me leverage on the work between decisions. If you're not good at the decisions yet, agents just help you execute bad strategy faster.
+
+I still write the first proposal to a new client myself. I still lead discovery calls. I still have the hard conversations about scope creep. The agents handle everything between those moments—and that's exactly where they belong.
