@@ -1,65 +1,70 @@
 # AI tools for passive income
 
-# How I Built a Small Passive Income Stream With AI Tools (And the Honest Trade-offs)
+# How I Use AI Tools to Build Passive Income Streams That Actually Pay
 
-I spent six months trying to make AI tools actually pay me money without turning into a full-time job. Most of what I tried failed. Three things didn't. This is the breakdown of what worked, what it cost, and where the "passive" part is a lie.
+I've spent the last couple of years quietly building small income streams with AI tools, and the biggest lesson I've learned is that "passive" is a misnomer. What I've actually built is a small portfolio of products that earn money while I sleep, but only because I spent real hours building the systems behind them. Here's the exact playbook I use, with the numbers and tools that matter.
 
-## What I Actually Mean by "Passive"
+## The Core Idea: Sell Once, Distribute Forever
 
-First, a reality check. Nothing here is fully passive. Even the best setup I built requires about four hours a week of maintenance. What makes it "passive" in my book is that the income keeps coming in when I stop actively working on it for a week. That's the bar. If you stop and it stops immediately, it's freelance work with extra steps.
+The model I run is simple: create a digital product once, then use AI to generate variations, marketing assets, and distribution content so the product keeps finding buyers without me writing from scratch each time.
 
-## The Three Streams That Worked
+My current stack looks like this:
 
-### 1. Niche Template Pack on Gumroad
+- **Product creation:** ChatGPT (GPT-4) for outlining and drafting, Claude for editing and tightening
+- **Visuals:** Midjourney for cover images, Canva for templates and packaging
+- **Audio:** ElevenLabs for voiceovers on video explainers
+- **Sales:** Gumroad for checkout and delivery, Stripe for direct payments
+- **Distribution:** Buffer for scheduling social posts, ConvertKit for email sequences
+- **Automation glue:** Make.com connecting Gumroad sales to ConvertKit and Slack notifications
 
-I built a pack of 12 Notion templates for freelance designers — client onboarding, invoice tracking, project timelines, revision logs. I used Claude to draft the template copy and structure, then spent roughly two weekends refining them in Notion myself.
+## Stream 1: Notion Templates ($400–$900/month)
 
-Numbers: $14 price point, 340 sales over five months, about $4,760 gross. Gumroad takes 10% plus payment processing, so roughly $4,200 net. I spent maybe $180 on a Notion template builder and a screenshot tool.
+I build Notion templates for specific niches. Not generic "productivity" ones — those are dead. I target tiny audiences with specific pain points: freelance video editors tracking revisions, indie hackers managing micro-SaaS metrics, tutors organizing student progress.
 
-The "passive" part: after the initial launch post on three communities, sales come in steady at 1–3 per day with zero ongoing effort. The non-passive part: I answer support emails and update templates when Notion changes features. Maybe two hours a week.
+Process:
+1. I interview 5–10 people in the niche in a 20-minute call
+2. I build the template in Notion
+3. I write a 600-word sales page
+4. I record a 3-minute Loom walkthrough
+5. I list it on Gumroad at $29–$49
 
-### 2. AI-Assisted Blog With Display Ads
+AI's role: ChatGPT generates the first draft of the sales page and FAQ. Midjourney makes the thumbnail. I still write the Loom script myself because tone matters for conversion.
 
-I run a small blog in the productivity space. 28 articles, all drafted with AI assistance but heavily edited and rewritten in my own voice. I will not publish pure AI output — readers bounce, and ad networks care about engagement.
+Revenue: my best template earns about $900/month. Average across five templates is closer to $340/month each. The total is roughly $1,700/month after Gumroad fees.
 
-Numbers: about 14,000 pageviews per month, $180–$260 per month in ad revenue depending on season. Hosting costs $12/month. I write two new posts a month, roughly three hours each.
+## Stream 2: Prompt Packs and Mini-Courses ($300–$600/month)
 
-The honest part: this one is borderline passive. The upfront work was enormous — about 120 hours to build the site and write the first batch. The "passive" label only applies after month four.
+I sell curated prompt libraries for specific workflows: "Prompts for freelance copywriters," "Prompts for indie game dev," etc. Each pack is 40–80 prompts organized by use case, with a short video showing each in action.
 
-### 3. Prompt Pack for a Specific Profession
+AI's role here is honest: I use AI to generate the prompts, then I test every single one manually against real tasks. About 30% get rewritten or cut. The final product is maybe 60% AI-generated, 40% hand-refined.
 
-I built a pack of 60 prompts tailored for real estate agents — listing descriptions, follow-up emails, open house scripts. Sold on Gumroad for $9. $1,100 in the first month, then it decayed to about $40/month. I update it quarterly.
+Pricing: $19–$39 per pack. I bundle three packs for $79. Bundles outsell singles 3:1, which tells me buyers want perceived value, not individual prompts.
 
-This one taught me the most important lesson: hyper-specific beats general. "Prompts for writers" sells nothing. "Prompts for real estate agents writing listing descriptions" sells.
+## Stream 3: Automated Content → Affiliate (Highly Variable)
 
-## The Tools I Actually Used
+This is the most passive and the least reliable. I run a small site with comparison-style articles. Each article is drafted by AI, edited by me, and includes affiliate links to tools I actually use. Traffic comes from SEO, not social.
 
-- **Claude** for long-form drafting, template copy, and editing passes
-- **Notion** for template creation and content organization
-- **Gumroad** for digital product delivery and payments
-- **Ahrefs** (free tier) for keyword research on the blog
-- **Canva** for product covers and social graphics
-- **ChatGPT** for quick prompt iteration on the prompt pack
+Numbers: about 12 articles live, 4,000–6,000 monthly visitors, affiliate revenue between $80 and $500 depending on the month. Some months nothing converts. I don't count on this stream.
 
-I tried Midjourney for covers and dropped it. The outputs looked like every other AI cover, and conversion actually improved when I switched to simple text-based Canva designs.
-
-## The Step-by-Step That Actually Matters
-
-1. Pick a niche you can describe in one sentence. "Freelance designers who bill clients" — good. "People who want more money" — worthless.
-2. Find one specific pain point. Mine was: designers hate writing onboarding emails.
-3. Build one product that solves it. Not five. One.
-4. Launch in a community where your buyers already hang out. Not on Twitter hoping for virality. I posted in three Slack communities for designers.
-5. Collect the first 10 sales, then email those buyers asking what's missing. Build version two from their answers.
-6. Only after product one works, consider product two.
+Tools: Surfer SEO for on-page optimization, a simple WordPress setup, and a Make.com workflow that alerts me when a product's price changes so I can update the article.
 
 ## The Honest Limitation
 
-Here's the trade-off nobody talks about: AI tools make it trivially easy to produce *more* content, which means the market is flooding with mediocre digital products. The bar for "good enough to sell" has dropped, and buyers are more skeptical than ever. My conversion rate on the template pack dropped 30% in the last quarter because the market got noisier. I now spend more time on quality signals — real screenshots, specific testimonials, clear refund policies — than on the product itself.
+Here's the trade-off I have to state plainly: **AI multiplies output but doesn't replace judgment.** My worst-performing product was a 200-page ebook I generated in a weekend with heavy AI help. It sold 11 copies. The reason was obvious in hindsight — it was comprehensive but had no point of view, no personality, and no specific reader in mind. Buyers can feel generic content. The products that earn are the ones where I did the niche research, the interviews, and the positioning myself. AI just sped up the production after I knew what to build.
 
-The second limitation: AI-generated content ages badly. Model updates change output quality. Prompts that worked six months ago sometimes produce garbage today. You will maintain these products or they will die.
+Another real limitation: platform risk. Gumroad changed its fee structure once and cut my take-home by roughly 8%. I now keep my own email list as the actual asset. The platform is just the checkout.
 
-## What I'd Tell Myself Starting Over
+## What I'd Do Differently Starting Today
 
-Don't build five products. Build one product that solves one specific problem for one specific person, charge a fair price ($9–$29), launch in a real community, and iterate based on actual buyer feedback. The AI is the easy part. The niche selection and the community launch are the hard parts, and no tool fixes those.
+1. **Pick one niche, not three.** I split focus too long. One niche, three products, one email list. Compound faster.
+2. **Build the audience before the product.** My highest-earning template launched to an email list of 1,200 people. The second-highest launched to 80. Same quality, 15x difference in first-month revenue.
+3. **Charge more.** My $29 templates outsell my $15 ones. Price signals value in digital products. I was leaving money on the table for months.
+4. **Track every sale's source.** I use simple UTM links and a spreadsheet. Knowing that 70% of my revenue comes from Twitter threads and 20% from SEO changed how I spend my time.
 
-If you're starting this weekend, pick one profession you know well enough to write a problem sentence for. Build the smallest thing that solves it. Ship it Monday. Then come back and tell me it was the hardest easy thing you've ever done.
+## The Real Math
+
+Current monthly total across all streams: roughly $2,400–$3,100 after platform fees. Time spent per week: 6–10 hours, mostly on content and customer support emails. Setup time to get here: about four months of consistent work, maybe 15 hours a week.
+
+That's not "passive income" in the influencer sense. It's a small business that happens to be mostly automated once built. If that framing doesn't appeal to you, AI tools won't save you — they'll just help you ship mediocre products faster.
+
+But if you're willing to do the unglamorous work — niche research, interviews, positioning, editing — the tools are genuinely good at removing the production bottlenecks. That's where the real leverage is.
