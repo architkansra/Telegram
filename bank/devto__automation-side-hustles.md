@@ -1,100 +1,81 @@
 # Automation side hustles
 
-# How I Built a $2,300/Month Automation Side Hustle Without Writing Code for Clients
+# How I Built Three Automation Side Hustles That Pay My Rent
 
-I didn't set out to build an automation business. I was a junior DevOps engineer at a logistics company, tired of watching the sales team manually copy data from emailed PDFs into their CRM every morning. Three hours a day, five days a week, two people doing work a script could handle in minutes.
+I didn't set out to build a portfolio of automation income. I started because I was tired of doing the same repetitive tasks for clients who kept asking for the same things over and over.
 
-That was the entry point. Not a business plan—just annoyance at wasted engineering talent.
+Three years later, three distinct automation systems cover my rent and utilities. Here's exactly how each one works, what it earns, and the trade-offs nobody talks about.
 
-## The First Paid Gig Came From Internal Frustration
+---
 
-I built a Python script using `pdfplumber` and the HubSpot API. It watched a shared inbox, extracted structured data from attachment PDFs, and created deals with the right properties. Took me two weekends. Saved the sales team 60 hours a month.
+## Hustle 1: E-commerce Product Feed Management
 
-The VP of Sales asked if I could do the same for their vendor onboarding process. That conversation became my first $1,200 project.
+**Monthly revenue:** $1,200–$1,800  
+**Time investment:** 3–5 hours/month maintenance  
+**Stack:** Python, Google Sheets API, Shopify Admin API, cron on a $5 DigitalOcean droplet
 
-**What I actually delivered:**
-- A scheduled GitHub Action running daily at 6 AM
-- Google Sheets as the human-in-the-loop review layer (they didn't trust full automation yet)
-- Slack alerts for exceptions
-- Documentation a non-technical ops person could follow
+### The problem
+Small Shopify merchants (typically $50K–$500K/year revenue) can't afford enterprise PIM systems. They manage 200–2,000 SKUs across Shopify, Google Merchant Center, Facebook Catalog, and sometimes Amazon. They update prices, inventory, and descriptions manually in spreadsheets, then copy-paste into each platform. Errors cost them sales and ad spend.
 
-The constraint: I couldn't touch their production HubSpot instance directly. Everything had to go through their admin. That added two weeks of back-and-forth.
+### The solution
+I built a sync engine that reads a master Google Sheet (their source of truth), validates required fields, transforms data for each platform's schema, and pushes updates via API. The sheet has columns like `handle`, `title`, `price`, `compare_at_price`, `inventory_qty`, `google_product_category`, `facebook_product_category`, `description_html`, `image_urls` (pipe-delimited).
 
-## Finding the Pattern
+A scheduled job runs every 6 hours. It diffs the sheet against last successful push, only updating changed rows. Failed rows get logged to a separate "errors" tab with the API response code and message. Merchants fix the sheet, next run picks it up.
 
-After three similar projects, the pattern crystallized. Companies don't want "automation." They want specific, painful manual workflows to stop eating staff hours. The sweet spot:
+### Pricing model
+$297/month per store for up to 2,000 SKUs. $97/month for each additional 1,000 SKUs. Setup fee: $1,500 (covers onboarding, sheet template customization, initial QA, 30 days support).
 
-1. **High volume, low complexity** — Data entry, format conversion, copy-paste between systems
-2. **Clear trigger and outcome** — "When email arrives with attachment → create record in System X"
-3. **Existing API access** — No screen scraping, no RPA bots clicking buttons
-4. **A stakeholder who feels the pain daily** — Not an IT director, the person doing the work
+### Client acquisition
+Cold email to stores running Google Shopping ads with disapproved products. I use BuiltWith to find Shopify stores, cross-reference with Google Ads Transparency Center to see active Shopping campaigns, then check their Merchant Center diagnostics via a public endpoint trick. Response rate: ~3%. Close rate: ~40% of replies.
 
-I stopped marketing "automation services" and started pitching specific outcomes: "I'll eliminate the 15 hours your team spends weekly moving Shopify orders into NetSuite."
+### The honest trade-off
+**Platform API changes break things silently.** Shopify's 2023-07 API version deprecated `collects` endpoints. Google Merchant Center added required `gtin` field for certain categories. Facebook Catalog changed image aspect ratio requirements. Each change costs 4–8 hours of debugging and client communication. I budget 15% of revenue for this maintenance tax.
 
-## The Stack That Actually Works
+---
 
-After trial and error, this combination handles 80% of what small-to-mid businesses need:
+## Hustle 2: Lead Enrichment for B2B Agencies
 
-| Layer | Tool | Why |
-|-------|------|-----|
-| Orchestration | GitHub Actions / GitLab CI | Free for private repos, version-controlled, familiar to any dev |
-| Runtime | Python 3.11+ | `requests`, `pandas`, `pdfplumber`, `openpyxl` cover 90% of data tasks |
-| Secrets | GitHub Environments + 1Password CLI | No keys in code, rotation is one command |
-| Human review | Google Sheets + Apps Script | Non-technical stakeholders can approve/reject without new tools |
-| Alerting | Slack webhooks + PagerDuty (optional) | Visible where the team already lives |
-| Monitoring | Healthchecks.io | $16/year for 100 checks, tells you when silence means failure |
+**Monthly revenue:** $800–$1,400  
+**Time investment:** 2 hours/month  
+**Stack:** Node.js, Apollo.io API, Hunter.io API, Clearbit enrichment, Airtable as UI, hosted on Railway ($20/month)
 
-**Real constraint:** I don't use Zapier, Make, or n8n for client work. They're great for prototyping, but debugging a failed step in a 12-node visual workflow at 2 AM is miserable. Code I can read, version, and test locally wins every time.
+### The problem
+Outbound agencies send 5,000–50,000 cold emails/month. Their lists have names and company domains but missing: verified work email, phone, LinkedIn URL, company size, tech stack, funding stage. Manual enrichment at $0.10–$0.30/record adds up fast. They also need deduplication against their CRM.
 
-## Pricing That Sustains the Business
+### The solution
+Agencies drop a CSV in a shared Airtable base. A webhook triggers enrichment: Apollo for email/phone/LinkedIn, Hunter for email verification, Clearbit for company firmographics/tech stack. Results write back to Airtable with confidence scores. Records below 80% email confidence get flagged for manual review.
 
-I charge three ways depending on the engagement:
+Deduplication runs against their HubSpot/Salesforce via API — checks email and domain. New records get a "ready_to_import" view. They one-click sync to CRM.
 
-**Fixed-scope build** — $2,500–$8,000 for a complete workflow with docs, tests, and 30 days support. Example: "Extract data from 5 vendor PDF formats → validate → create NetSuite vendor bills."
+### Pricing model
+$0.08/record enriched, minimum $300/month. Includes 10,000 API calls across all providers. Overage: $0.012/call. Setup: $800 (field mapping, CRM connection, test run).
 
-**Monthly retainer** — $600–$1,500/month for ongoing maintenance, new edge cases, and priority fixes. This is where the recurring revenue lives. I have four clients on retainer averaging 18 months each.
+### Client acquisition
+Partnered with 3 outbound agencies as their "enrichment layer." They white-label it to their clients. I get volume; they get margin. No direct marketing needed.
 
-**Hourly rescue** — $175/hour for "our Zapier setup broke and nobody knows why." Minimum 4 hours. I take maybe two of these a quarter—they're profitable but don't compound.
+### The honest trade-off
+**Data quality varies wildly by industry.** SaaS companies: 90%+ email match rate. Construction, manufacturing, local services: 35–45%. Agencies serving those verticals complain about "bad data" even though the enrichment providers simply don't have coverage. I've lost two agency partners over this. Now I screen verticals during sales calls and set expectations in writing.
 
-**The honest trade-off:** Retainers create dependency. If I get sick or want a month off, I need a backup plan. I've documented runbooks for every client and have a trusted peer who can cover emergencies, but it's not a true "passive" asset. The moment I stop maintaining, the value decays.
+---
 
-## Getting the First Three Clients
+## Hustle 3: Content Repurposing Pipeline for Creators
 
-No Upwork. No cold email. Three channels that worked:
+**Monthly revenue:** $600–$1,100  
+**Time investment:** 4–6 hours/month  
+**Stack:** Python, Whisper (local), GPT-4o API, FFmpeg, AssemblyAI for speaker diarization, Notion API, hosted on a Hetzner CX22 (€5.83/month)
 
-1. **Former coworkers** — Two of my first four clients were people I'd worked with who moved to operations roles elsewhere. They knew I delivered.
-2. **Niche communities** — I answered questions in the NetSuite and HubSpot subreddits and Discords. Not pitching—just solving. "Here's a script that handles that exact error." Two DMs turned into paid work.
-3. **Agency overflow** — A local dev shop I'd met at a meetup had clients asking for automation they didn't want to staff. They white-label me at 60% of my rate. Steady work, zero sales effort.
+### The problem
+Creators with 10K–500K followers produce long-form content (podcasts, YouTube, streams) but struggle to consistently repurpose into Shorts, Reels, TikToks, LinkedIn posts, newsletters, blog posts. They hire editors at $2,000–$5,000/month or do it inconsistently themselves.
 
-## The Workflow That Keeps It Sustainable
+### The solution
+Creator drops raw video/audio in a Google Drive folder. Pipeline:
+1. Whisper (large-v3) transcribes locally — no API costs, runs on GPU instance I spin up per job
+2. GPT-4o segments transcript into "viral chunks" (15–60 seconds) with timestamps, titles, hook scores
+3. FFmpeg cuts clips, adds captions (burned in), resizes to 9:16 and 1:1
+4. GPT-4o writes: LinkedIn post, Twitter thread, newsletter blurb, blog outline, 5 Shorts titles/descriptions/hashtags
+5. Everything lands in a Notion database with status fields: `ready_for_review`, `approved`, `scheduled`, `published`
 
-Every project follows this template now. Deviating costs me money.
+Creator or their VA reviews in Notion, clicks "approve," Zapier pushes to Buffer/Later/Hootsuite.
 
-**Week 1: Discovery (paid, $500)**
-- Shadow the manual process for 30 minutes via Zoom
-- Document every click, decision point, and exception
-- Identify API credentials needed and who owns them
-- Deliver: scope doc with fixed price, timeline, and "out of scope" list
-
-**Week 2–3: Build**
-- Repo initialized with my cookiecutter template (CI, linting, test structure, secrets pattern)
-- Core logic first, wrapped in pure functions—testable without APIs
-- Integration layer last, mocked in tests
-- Daily commits, even if trivial. Visibility builds trust.
-
-**Week 4: Handoff**
-- Run parallel for two weeks: automation produces output, human verifies in Google Sheets
-- Zero-difference days = go live
-- 30-minute recorded walkthrough for the operator
-- Runbook in their Notion/Confluence: credentials, failure modes, how to re-run, how to update selectors
-
-**Ongoing: Retainer rhythm**
-- Monthly 15-minute sync (async Loom video usually suffices)
-- Quarterly dependency updates and security scan
-- New edge cases scoped as micro-projects ($300–$800 each)
-
-## What I'd Do Differently
-
-I waited too long to standardize. The first five projects were bespoke. Client six got the cookiecutter template and I realized I'd saved ~40 hours of setup time. Build the template after project two, not project six.
-
-Also: I undercharged for discovery. That $500 should be $1,500.
+### Pricing model
+$400/month for up to 4 hours source content. $100/hour additional. Includes 20 clips + all written assets
