@@ -1,4 +1,5 @@
 import os
+import re
 import subprocess
 import tempfile
 import unittest
@@ -27,6 +28,18 @@ class WorkflowRegressionTest(unittest.TestCase):
         for name in ("bot", "fill", "post"):
             self.assertIn(f"{name}_needs_poke", poke_source)
             self.assertIn(f"dispatch_{name}", poke_source)
+
+    def test_state_workflows_share_concurrency_and_cookie_secret_wiring(self):
+        groups = []
+        for name in ("bot", "fill", "post"):
+            text = (ROOT / ".github" / "workflows" / f"{name}.yml").read_text(encoding="utf-8")
+            match = re.search(r"(?m)^  group: (.+)$", text)
+            self.assertIsNotNone(match, name)
+            groups.append(match.group(1))
+        self.assertEqual(groups, ["telegram-state"] * 3)
+        for name in ("bot", "post"):
+            text = (ROOT / ".github" / "workflows" / f"{name}.yml").read_text(encoding="utf-8")
+            self.assertIn("YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}", text)
 
     def test_poke_skips_recent_completed_run(self):
         latest = {"status": "completed", "updated_at": datetime.now(timezone.utc).isoformat()}

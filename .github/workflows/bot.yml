@@ -11,7 +11,7 @@ permissions:
   models: read    # R283: GitHub Models free inference brain (GITHUB_TOKEN se)
 
 concurrency:
-  group: telegram-bot
+  group: telegram-state
   cancel-in-progress: false
 
 jobs:
@@ -65,6 +65,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPO: ${{ github.repository }}
           GITHUB_BRANCH: ${{ github.ref_name }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
           CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
@@ -145,6 +146,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPO: ${{ github.repository }}
           GITHUB_BRANCH: ${{ github.ref_name }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
           CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}

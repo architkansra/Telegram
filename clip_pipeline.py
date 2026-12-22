@@ -82,13 +82,37 @@ def _recent_failures() -> set[str]:
     return failed
 
 
-def _record_failure(video_id: str, reason: str) -> None:
+def _youtube_source(url: str) -> str:
+    lowered = (url or "").lower()
+    return "youtube" if "youtube.com" in lowered or "youtu.be" in lowered else ""
+
+
+def _youtube_cookie_blocked() -> bool:
+    if getattr(config, "YOUTUBE_COOKIES", ""):
+        return False
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=6)
+    for entry in _load_failures():
+        reason = (entry.get("reason") or "").lower()
+        source = str(entry.get("source") or "")
+        if "cookie" not in reason or not (source == "youtube" or "youtube.com" in source or "youtu.be" in source):
+            continue
+        try:
+            ts = datetime.fromisoformat(str(entry.get("ts", "")).replace("Z", "+00:00"))
+            if ts >= cutoff:
+                return True
+        except (TypeError, ValueError):
+            continue
+    return False
+
+
+def _record_failure(video_id: str, reason: str, source: str = "") -> None:
     try:
         os.makedirs(STATE_DIR, exist_ok=True)
         with open(_failures_path(), "a", encoding="utf-8") as handle:
             handle.write(json.dumps({
                 "video_id": video_id,
                 "reason": reason[:200],
+                "source": source,
                 "ts": datetime.now(timezone.utc).isoformat(),
             }) + "\n")
     except OSError:
@@ -108,6 +132,24 @@ def _download_section(video: dict) -> str:
     start = video.get("clip_start") or "00:00:00"
     end = video.get("clip_end") or "00:02:15"
     return f"{start}-{end}"
+
+
+def _youtube_cookie_args() -> tuple[list[str], str]:
+    cookie_data = getattr(config, "YOUTUBE_COOKIES", "")
+    if not cookie_data:
+        return [], ""
+    handle = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", prefix="yt-cookies-", delete=False)
+    try:
+        with handle:
+            handle.write(cookie_data)
+        os.chmod(handle.name, 0o600)
+    except Exception:
+        try:
+            os.remove(handle.name)
+        except OSError:
+            pass
+        raise
+    return ["--cookies-from-file", handle.name], handle.name
 
 
 def _ffmpeg_bin() -> str:
@@ -193,6 +235,7 @@ def targets() -> list[dict]:
     manifest = {(m.get("campaign"), m.get("video_id")) for m in valid_entries}
     manifest_video_ids = {m.get("video_id") for m in valid_entries if m.get("status") in ("ready_to_post", "posted")}
     failed = _recent_failures()
+    youtube_blocked = _youtube_cookie_blocked()
     joined_brands = {j.get("brand", "").lower(): j for j in joined}
     out = []
     for v in vids:
@@ -201,6 +244,9 @@ def targets() -> list[dict]:
             continue
         key = (v.get("campaign"), v.get("video_id"))
         if key in manifest or v.get("video_id") in manifest_video_ids:
+            continue
+        url = str(v.get("url") or "")
+        if youtube_blocked and ("youtube.com" in url or "youtu.be" in url):
             continue
         if v.get("video_id") in failed:
             continue
@@ -286,10 +332,14 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
         "--quiet",
         video["url"],
     ]
+    cookie_path = ""
     try:
+        cookie_args, cookie_path = _youtube_cookie_args()
+        if cookie_args:
+            dl_cmd[1:1] = cookie_args
         result = _run_yt_dlp(dl_cmd)
     except (OSError, subprocess.SubprocessError) as exc:
-        _record_failure(vid, f"{type(exc).__name__}: {str(exc)[:120]}")
+        _record_failure(vid, f"{type(exc).__name__}: {str(exc)[:120]}", source=_youtube_source(video.get("url", "")))
         errorbox.record_error(
             "clip_pipeline",
             f"download fail ({vid}): {type(exc).__name__}: {str(exc)[:120]}",
@@ -297,6 +347,12 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
         )
         _discover_skill_help("yt-dlp download fail", campaign, video, _team_retry)
         return None
+    finally:
+        if cookie_path:
+            try:
+                os.remove(cookie_path)
+            except OSError:
+                pass
     if result.returncode != 0 or not os.path.exists(tmp):
         actual = tmp if os.path.exists(tmp) else None
         if not actual:
@@ -306,7 +362,7 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
                     actual = guess
                     break
         if not actual:
-            _record_failure(vid, result.stderr[-120:])
+            _record_failure(vid, result.stderr[-120:], source=_youtube_source(video.get("url", "")))
             errorbox.record_error(
                 "clip_pipeline",
                 f"download fail ({vid}): {result.stderr[-120:]}",
