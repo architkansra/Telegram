@@ -32,11 +32,11 @@
   "last_commit": "d7a8ec68d6908cc644511900b3942272ad35e217",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "building-micro-saas-with-claude-code-sdk-earned-first-500-dollars-in-3-weeks",
+    "topic": "Exclusive | Banks Facing AI-Fueled Cyberattacks Suspected From China, State Actors - WSJ",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -179,7 +179,8 @@
     "how-i-built-a-3-200-mo-micro-saas-using-gpt-4o-and-zero-code": 1797979086.6356523,
     "the-hidden-cost-of-running-50-autonomous-agents-on-railway-r": 1797979125.4963274,
     "tell-hn-upvote-interesting-stories-on-newest": 1797979928.2029889,
-    "building-micro-saas-with-claude-code-sdk-earned-first-500-do": 1797980113.3813708
+    "building-micro-saas-with-claude-code-sdk-earned-first-500-do": 1797980113.3813708,
+    "exclusive-banks-facing-ai-fueled-cyberattacks-suspected-from": 1797980460.6567345
   },
   "warmup": {
     "last_run": "2026-12-22 22:22",

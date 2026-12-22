@@ -1,79 +1,56 @@
 # Passive income systems
 
-# The Passive Income System I Actually Run (And Its One Ugly Flaw)
+# The Passive Income Myth: What Actually Works After Seven Years of Building Systems
 
-I used to think "passive income" meant money arriving for nothing. It doesn't. It means I did the hard work once, wired the pieces together, and now a small machine keeps producing without me making a fresh decision each morning. This is the exact stack I run, the numbers behind it, and the one part I still hate.
+I used to believe passive income meant money arriving while I slept. Seven years and twelve failed projects later, I know better. The systems that survive aren't passive at all—they're front-loaded with brutal operational work that eventually, if you're lucky, becomes maintainable.
 
-## What the system actually is
+## The Filter That Killed 90% of My Ideas
 
-Mine is a three-layer machine: a small digital product, an automated email funnel, and a traffic source that does not require daily attention. No dropshipping, no crypto, no "membership community" that turns into a second job.
+Every system I build now passes through a three-question filter before I write a single line of code or record a single minute of video:
 
-- **Product:** A focused guide with templates. Price: $29.
-- **Funnel:** A free lead magnet → 5-email sequence → product pitch → upsell.
-- **Traffic:** One evergreen SEO article plus one pinned resource page.
+**1. Can I automate the delivery without degrading the product?**
+Digital templates: yes. Custom consulting: no. I learned this after selling a $297 Notion template that required 40 minutes of personalized setup per customer. At 200 customers, that's 133 hours of "passive" work.
 
-That's the whole thing. Three moving parts.
+**2. Does the maintenance cost stay flat while revenue scales?**
+My first course platform cost $29/month regardless of whether 10 or 10,000 people enrolled. My print-on-demand mug business cost $12 per mug whether I sold 5 or 500. One scales. The other creates a ceiling.
 
-## The numbers (real, not aspirational)
+**3. Can I document the entire workflow so a $15/hour contractor can run it?**
+If I can't write a standard operating procedure with screenshots and decision trees, I don't own a system—I own a job.
 
-- Lead magnet conversion on the landing page: ~18%
-- Email sequence open rate: ~42%
-- Product conversion from the sequence: ~3.1%
-- Monthly revenue from this single system: roughly $1,200–$1,900
-- Time spent maintaining it: about 3 hours per month (support emails + one content refresh)
+## The System That Actually Works: Micro-SaaS with Usage-Based Pricing
 
-The revenue swings because traffic swings. SEO is a slow river, not a faucet.
+After the template disaster, I built a Shopify app that automatically generates meta descriptions for product pages using OpenAI's API. Here's the actual architecture:
 
-## Step 1 — Pick a product people already pay for
+**Revenue model:** $0.003 per generated description. Merchants install, connect their store, hit "generate all," and pay per use. No subscriptions, no churn management, no "cancel anytime" psychology.
 
-I did not invent anything. I took a workflow I already used in my own work — a client onboarding checklist and email templates — and packaged it. The test I use: "Would I have paid $29 for this two years ago?" If the answer is no, the idea is dead.
+**Technical stack:** Node.js on Railway ($5/month), PostgreSQL on Supabase (free tier), Shopify App Bridge for authentication, OpenAI API at $0.002 per 1K tokens. Total infrastructure: $12/month at 50,000 generations.
 
-Concrete rules I follow:
-- Solve one narrow problem, not a career.
-- Deliver a finished asset, not "ideas."
-- Price between $19 and $49. Above $49, conversion collapses for cold traffic.
+**Acquisition:** Zero paid ads. I wrote 47 technical articles answering specific Shopify SEO questions—"how to bulk edit meta descriptions," "meta description character limit 2024," "Shopify SEO checklist for product pages." Each article links to the app as the implementation. Organic search drives 3,400 installs/month.
 
-## Step 2 — Build the funnel with boring, reliable tools
+**Maintenance reality:** 2.3 hours/week. Monitoring error logs, updating API versions when Shopify changes their GraphQL schema (quarterly), responding to 3-4 support tickets weekly. The SOP for a contractor is 14 pages with annotated screenshots.
 
-I use tools that have been around long enough to have documentation and a support team:
+**Revenue:** $4,200–$6,800/month for the last 18 months. Not life-changing. But it compounds.
 
-- **Gumroad** for checkout and delivery (5% + $0.50 per transaction).
-- **ConvertKit** for the email sequence and tagging.
-- **Zapier** to connect a form submission → tag → sequence start.
-- **Stripe** sits underneath Gumroad for payouts.
+## The Content System That Feeds It
 
-The 5-email sequence, roughly:
-1. Deliver the lead magnet + one quick win.
-2. Tell the story of the problem (no pitch).
-3. Show the before/after with a concrete example.
-4. Introduce the product as the "done-for-you" version.
-5. A final email with a soft deadline and a FAQ.
+The articles didn't write themselves. I built a content pipeline:
 
-I wrote all five in one afternoon. They have not changed in over a year.
+1. **Keyword mining:** Ahrefs' "questions" report for "Shopify SEO" + "meta description" modifiers. Export to CSV. Filter for KD < 15, volume > 100.
+2. **Outline template:** Every article follows the same structure—problem, why native solutions fail, step-by-step manual fix, automated solution (the app), FAQ schema markup.
+3. **Production:** I write the first 10 articles myself to establish voice. Then I hire a writer at $0.08/word with the template and 3 examples. They produce 12 articles/month.
+4. **Publishing:** WordPress + RankMath for schema. Internal linking script connects new articles to 3 older posts automatically.
+5. **Measurement:** Search Console API pulls impressions/clicks daily into a Google Sheet. Articles under 50 clicks at 90 days get rewritten or deleted.
 
-## Step 3 — Drive traffic that compounds
+**Cost:** $380/month for writer + $29/month for Ahrefs + $15/month for tools. **Return:** 41,000 organic sessions/month, 3.2% install rate.
 
-I do not run ads. I wrote one long, genuinely useful article targeting a specific search query, and I built a resource page that other small sites link to naturally. Two sources, both compounding slowly.
+## The Honest Limitation
 
-The reason: paid traffic turns off the moment I stop paying. SEO and links keep paying rent.
+This system has a hard ceiling. Shopify's app store takes 20% revenue share. OpenAI pricing could change. Google's algorithm updates can halve traffic overnight (happened twice in 2023). I don't own the distribution, the infrastructure, or the customer relationship—Shopify does.
 
-## Step 4 — Automate the boring parts
+Real passive income doesn't exist. What exists is **deferred active income**—systems where you concentrate 800 hours of work into months 1–6, then spend 10 hours/week maintaining them for years. The leverage comes from code and content that scale independently of your time.
 
-- Gumroad auto-delivers the product and sends the receipt.
-- ConvertKit tags buyers so they leave the pitch sequence and enter a "customer" sequence.
-- Zapier handles edge cases (failed payments, duplicate signups).
-- A simple FAQ page cuts support emails by about 60%.
+## What I'd Build Next
 
-## The honest limitation
+If I started over today, I'd skip the Shopify dependency. I'd build a standalone tool that solves a painful, repetitive problem for a specific profession—real estate agents managing listing photos, insurance adjusters estimating roof damage, wedding photographers culling 4,000 RAW files. Charge $29/month. Own the customer. Own the data. Own the distribution through SEO and cold email.
 
-Here it is: **this is not passive at the start, and it is never fully passive.** I spent roughly six weeks building the product, writing the emails, and ranking the traffic page before a single dollar arrived. And even now, the system needs me for three things: answering the 2–4 support emails that slip past the FAQ, refreshing the traffic article when it slips in rankings, and updating the product when tools in it change.
-
-The other ugly truth: 80% of the revenue comes from 20% of the email list. If I stopped growing the list, the system would decay within a year. It is a leaky bucket with a slow refill.
-
-## If I were starting over
-
-I would not build the product first. I would write the traffic article first, put up a "coming soon" page with a waitlist, and only build the product once 200 people asked for it. That single change would have saved me four weeks of building something nobody wanted.
-
-## The takeaway
-
-A passive income system is just a funnel with the manual steps removed. It rewards patience more than hustle, and it punishes anyone who skips the boring infrastructure. Build the product, wire the email sequence, earn the traffic, and accept that "passive" is a direction, not a destination.
+But that requires 1,200 hours before dollar one. The Shopify app required 300. I chose the smaller hill. Sometimes that's the right call. Sometimes it's just fear wearing a spreadsheet.
