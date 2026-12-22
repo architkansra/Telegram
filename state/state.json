@@ -4,7 +4,7 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1797926290.625267,
+    "social": 1797937799.4948146,
     "article": 1797935194.483673,
     "devto": 1797931162.0331721,
     "bluesky": 1797931162.0331721,
@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "c140237043a1458e728c7fa6f1ce2c1daf702cf3",
+  "last_commit": "e2f6b6124d95782793c46304f7aab5f95f8dcf42",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "DeepSeek prices may be causing Anthropic to influence government regulations",
@@ -283,7 +283,7 @@
       "telegraph": 1,
       "stars_paid_media": 1,
       "article": 2,
-      "social": 2
+      "social": 3
     },
     "posted": {
       "telegraph": 1,
@@ -299,6 +299,6 @@
       "article": "2026-12-22T10:28:03Z"
     }
   },
-  "heartbeat": 1797935157.9949503,
+  "heartbeat": 1797937764.1186898,
   "pending_reminders": {}
 }

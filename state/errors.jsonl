@@ -1,4 +1,3 @@
-{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-20T18:57:41Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 2)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T19:47:50Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 3)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T19:48:21Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 4)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T19:48:55Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 2)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T11:03:55Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: DeepSeek prices may be causing Anthropic to influence govern) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T11:07:04Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: telegraph bank+1 (spent 5)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T11:08:30Z"}
+{"type": "error", "work": "social", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-22T11:12:55Z"}
