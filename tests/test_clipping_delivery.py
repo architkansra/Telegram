@@ -19,7 +19,11 @@ class ClippingDeliveryTest(unittest.TestCase):
             text = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
             self.assertNotIn("--ref main", text, name)
         poster = (ROOT / "poster.py").read_text(encoding="utf-8")
-        self.assertIn('os.getenv("GITHUB_BRANCH", "main")', poster)
+        config = (ROOT / "config.py").read_text(encoding="utf-8")
+        warmup = (ROOT / "warmup.py").read_text(encoding="utf-8")
+        self.assertIn('os.getenv("GITHUB_BRANCH", "vibe/telegram-earning-bot-3c4ce3")', poster)
+        self.assertIn('os.getenv("GITHUB_BRANCH", "vibe/telegram-earning-bot-3c4ce3")', config)
+        self.assertIn('getattr(config, "GITHUB_BRANCH", "vibe/telegram-earning-bot-3c4ce3")', warmup)
 
 
     def test_post_workflow_guard_prevents_main_state_commits(self):

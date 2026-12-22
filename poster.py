@@ -22,7 +22,7 @@ def _git_sync(reason: str) -> None:
         import errorbox
         import state_guard
 
-        branch = os.getenv("GITHUB_BRANCH", "main")
+        branch = os.getenv("GITHUB_BRANCH", "vibe/telegram-earning-bot-3c4ce3")
         result = state_guard.sync(branch, ("state/", "bank/", "drafts/clips/"), f"poster autocommit: {reason}")
         if result:
             errorbox.record_error(
