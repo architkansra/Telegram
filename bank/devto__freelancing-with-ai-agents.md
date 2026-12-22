@@ -1,72 +1,62 @@
 # Freelancing with AI agents
 
-# I Built a Freelance Workflow Around AI Agents — Here's What Actually Survived Six Months
+# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
 
-I've been freelancing on Upwork and direct contracts since 2019. Last year I stopped treating AI as a fancy autocomplete and started treating agents as junior contractors I could delegate real sub-tasks to. Six months in, my billable hours went up while my working hours stayed flat. Not because I worked harder — because I stopped doing work an agent could do better and faster than me at 2 AM.
+Six months ago I was turning down work. Not because I didn't want it — because I physically couldn't deliver it on time. Three retainer clients, two one-off projects, and a backlog of proposals meant 60-hour weeks and weekend "catch-up" sessions that never actually caught me up.
 
-This is what survived. Not the hype.
+Then I built an agent system that handles the parts of freelancing that don't require my judgment. Not "AI assistance." Agents. There's a difference.
 
-## The Stack I Actually Use
+## The Setup That Actually Works
 
-I keep it boring on purpose. Boring tools break less.
+I run three agents through a local n8n instance on a $6/month VPS. Each agent has a single, narrowly defined job:
 
-- **LangGraph** for orchestration. State machines are easier to debug than chains of prompts.
-- **Claude** (via API) for anything needing judgment — code review, client-facing drafts, summarizing long threads.
-- **GPT-4o** for structured extraction — pulling requirements out of messy client emails, turning meeting notes into task lists.
-- **Playwright** for browser automation when an agent needs to scrape a competitor's pricing page or check a staging deploy.
-- **SQLite** for state. Not Postgres. I'm one person. SQLite survives everything.
+**Agent 1 — Proposal Drafting**  
+Input: Client brief + my portfolio CSV + rate card. Output: A complete proposal in my voice, with specific deliverables, timeline, and pricing. I review and send. Time saved per proposal: 45 minutes → 8 minutes.
 
-I run agents locally in Docker containers on a $40/month VPS. Total infra cost: about $60/month including API spend. That number matters because it's the threshold I measure everything against.
+**Agent 2 — Project Onboarding**  
+Trigger: Signed contract in HelloSign. Actions: Creates Notion project workspace, populates task database from template, sends client welcome email with calendar link for kickoff, creates Slack channel, invoices 50% deposit via Stripe. Zero manual steps.
 
-## The Three Agents That Earn Their Keep
+**Agent 3 — Status Reporting**  
+Runs every Friday 4 PM. Pulls: GitHub commits, Notion task completion, time entries from Toggl, calendar meetings. Generates a one-page client update in my writing style. I add two sentences of context and hit send. Time: 3 minutes vs. 30 minutes.
 
-### 1. The Scope Reader
+The stack: n8n (orchestration), GPT-4o-mini (drafting), local Llama 3.1 70B via Ollama (sensitive data), Notion API, GitHub API, Stripe API, Toggl API. Total monthly cost: $47 including the VPS.
 
-Clients send 800-word emails where the actual deliverable is buried in paragraph four. I built an agent that reads inbound messages, extracts explicit requirements, flags ambiguity, and outputs a structured brief I review in two minutes instead of twenty.
+## What I Learned the Hard Way
 
-The prompt is not magic. It's a JSON schema with fields: `deliverable`, `deadline_mentioned`, `ambiguous_points`, `suggested_questions`. I force the model to populate every field or say "unknown." Empty fields are the feature, not the bug — they tell me what to ask before I quote a price.
+**Agents need guardrails, not prompts.**  
+My first proposal agent hallucinated a "dedicated Slack channel" deliverable I never offer. Fixed by giving it a JSON schema of allowed deliverables and a "refuse if not in schema" rule. Now it fails loudly instead of hallucinating quietly.
 
-This agent alone probably saves me six hours a week. More importantly, it reduced scope creep on three projects because I caught ambiguous requirements before signing.
+**Context windows are not memory.**  
+The onboarding agent forgot a client's timezone preference between contract signing and kickoff scheduling. Solution: A persistent SQLite database keyed by client email. Every agent reads/writes to it. Now the proposal agent knows the client's budget range before I even open the brief.
 
-### 2. The Code Reviewer
+**Human review points are non-negotiable.**  
+I tried auto-sending status reports. One Friday the agent pulled a reverted commit as "completed work." Client replied confused. Now every agent output lands in a Notion "Review" database. I approve with a checkbox. Adds 2 minutes. Prevents embarrassment.
 
-Before I push a PR to a client repo, an agent reviews it against the client's style guide and a checklist I maintain: error handling, logging, no hardcoded secrets, tests for edge cases. It posts comments like a real reviewer.
+## The Numbers After Three Months
 
-Honest result: it catches about 70% of what a good human reviewer would catch. It misses architectural problems and anything requiring business context. But it catches the embarrassing stuff — the missing null check, the debug console.log, the typo in a variable name. Those are the comments that make you look careless.
+| Metric | Before | After |
+|--------|--------|-------|
+| Proposals sent/month | 4 | 11 |
+| Billable hours/week | 22 | 31 |
+| Admin hours/week | 18 | 6 |
+| Weekend work | Every week | 2×/month |
+| Monthly revenue | $8,400 | $12,600 |
 
-I run this on every commit. Cost per review: roughly $0.03.
+The revenue jump isn't magic. I simply have capacity for more billable work because the administrative drag dropped from 45% of my week to 16%.
 
-### 3. The Status Reporter
+## The Trade-off Nobody Mentions
 
-Every Friday, an agent pulls my git commits, completed tasks from my tracker, and time logs, then drafts a client update email. I read it, edit maybe two sentences, and send.
+**You become a systems maintainer.**  
+When the Notion API changes pagination (happened twice), my onboarding agent breaks. When GPT-4o-mini gets a personality shift, proposals sound "corporate." I spend 3-4 hours/month debugging agent failures. That's 3-4 hours I'm not billing.
 
-Clients love it. I used to forget these entirely, which is why two of my early contracts didn't renew. Now it's automatic and consistent.
+If you hate reading API changelogs or debugging JSON parsing errors, this approach will frustrate you more than the admin work it replaces.
 
-## The Workflow Itself
+## What's Next for Me
 
-Here's the shape of a project now:
+I'm building a fourth agent: **scope creep detection**. It compares current task list against original proposal deliverables, flags additions, and drafts a change order. Early testing catches 80% of scope expansions before they become unpaid work.
 
-1. Client emails. Scope Reader extracts brief. I review, ask clarifying questions, quote.
-2. I code. Code Reviewer checks every commit. I fix what it flags, ignore what's wrong.
-3. Status Reporter drafts weekly updates. I edit and send.
-4. Final delivery. A separate "delivery checker" agent compares the final code against the original brief's requirements list. If something's missing, it tells me before the client does.
+But I'm not automating client calls. Not code reviews. Not architecture decisions. The agents handle the *plumbing*. I keep the *craft*.
 
-That last step is the one I'm proudest of. It's embarrassing how many times I've shipped a feature and forgotten a sub-requirement from week one. The checker catches maybe one in five projects. That's enough to justify its existence.
+---
 
-## The Honest Trade-off
-
-Here's the thing nobody in the "AI will 10x your freelance income" crowd tells you: **agents make you faster at producing, but they don't make clients pay more.**
-
-My hourly rate hasn't changed. What changed is I can take on more projects simultaneously without quality dropping. That's a real gain — my monthly revenue is up about 35% — but it came from capacity, not pricing power. Clients still negotiate hard. The market doesn't care that I used an agent.
-
-The second honest limitation: agents fail silently in ways that cost you trust. Three months ago, the Scope Reader hallucinated a deadline that wasn't in the client's email. I quoted a tighter timeline based on its output, missed it, and had to apologize. Now every agent output that affects a client commitment gets a human read. No exceptions. The time I save on the other end pays for that review.
-
-## What I'd Tell Someone Starting
-
-Don't build agents for things you do once. Build them for things you do weekly and resent. The resentment is the signal — it means the task is repetitive, bounded, and verifiable, which is exactly what agents handle well.
-
-Start with one. The Status Reporter is the easiest win because failure is cheap — a bad draft just gets edited. Don't start with code generation. It's the most tempting and the most dangerous, because bad code ships to production and ruins your reputation.
-
-And measure everything in dollars. My agent stack costs $60/month. If it doesn't save me at least $600/month in time or win me one extra contract, it's a hobby, not a business. Track it like a business.
-
-That's it. No magic. Just boring infrastructure that compounds.
+**Want the n8n workflows?** I've exported sanitized versions (API keys removed, client data stripped) to [this GitHub repo](https://github.com/yourhandle/freelance-agents). README includes setup instructions for the VPS, Ollama, and each integration. PRs welcome if you improve the guardrails.
