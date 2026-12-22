@@ -1,96 +1,70 @@
 # Agent pipelines
 
-# How I Stopped Losing Hours to Multi-Step Agent Pipelines
+# How I Build Agent Pipelines That Actually Ship Work
 
-Agent pipelines sound elegant on paper: one agent gathers research, another drafts content, a third edits, a fourth publishes. In practice, the first time I built one, it took a single blog post and turned it into four hours of babysitting. The research agent hallucinated sources. The drafting agent ignored the brief. The editor agent rewrote everything into corporate mush. And the publisher pushed a broken draft live.
+I spent my first three months with agent frameworks building pipelines that looked impressive in demos and quietly failed in production. The pattern was always the same: one agent would hallucinate a tool call, the next agent would dutifully build on the hallucination, and by the end I had a polished, confident, completely wrong answer. The fix wasn't a better model. It was treating the pipeline like a manufacturing line instead of a conversation.
 
-That was two years ago. Today, the same pipeline produces a usable first draft in about twelve minutes, with my hands on it for maybe three. The difference wasn't a better model. It was architecture.
+## What an Agent Pipeline Actually Is
 
-## The Problem With "Smart" Pipelines
+An agent pipeline is a chain of specialized AI agents where each one has a narrow job, a defined input, and a defined output. Think of it like an assembly line: the cutting station doesn't also paint. The painter doesn't also package. Each station hands off a workpiece, not a chat history.
 
-Most people design agent pipelines like assembly lines: each step passes its entire output to the next. Research agent hands over two thousand words of notes. Drafting agent reads all of it. Editor reads the draft plus the notes. Context explodes. Costs explode. Quality tanks.
+The mistake I made early on was giving every agent the full conversation context and asking them to "help." That produces agents that overlap, contradict, and drift. A real pipeline hands each agent exactly what it needs and nothing more.
 
-The fix was embarrassingly simple: **pass less, not more.**
+## The Five-Stage Pipeline I Run Now
 
-Each stage should receive only what it needs, in a structured format, with an explicit contract about what it must produce.
+After a lot of trial and error, the structure that works for me is five stages. Not always five — sometimes three, sometimes seven — but five is where I default because it maps cleanly to how work actually gets done.
 
-## My Current Five-Stage Pipeline
+**Stage 1 — Intake and normalization.** This agent receives raw input (a user request, a scraped page, an email) and converts it into a structured object. No reasoning, no opinions. Just parsing. I use a cheap, fast model here because the task is mechanical. Input: messy text. Output: a JSON object with fields like `intent`, `entities`, `constraints`, `missing_info`.
 
-Here's what runs every morning before I check email. It's not theoretical. It's a shell script and a folder of prompt templates.
+**Stage 2 — Research and retrieval.** This agent takes the structured object and fills in the gaps using tools: web search, a vector store, an API. Its output is a evidence packet — a list of claims, each with a source. Crucially, it does not synthesize. It only gathers. Mixing gathering and synthesis in one agent is where hallucinations breed.
 
-### Stage 1: Source Collector
+**Stage 3 — Synthesis and drafting.** This is the heavy model. It receives the structured intent and the evidence packet and produces a draft. It is explicitly told: only use claims from the packet. If a needed claim isn't there, mark it `[MISSING]` rather than inventing.
 
-- **Input:** A topic keyword and a list of 5-10 seed URLs I've vetted.
-- **Tool:** A fetcher that pulls raw HTML, strips boilerplate, and saves clean text to `/sources/{topic}/{slug}.md`.
-- **Constraint:** Maximum 3,000 words per source. Anything longer gets truncated at the 3,000-word mark with a note.
-- **Output:** A manifest file listing source files, word counts, and a one-sentence summary of each.
+**Stage 4 — Verification.** A separate agent, often a different model family, checks the draft against the evidence packet. It flags unsupported statements, tone mismatches, and format violations. It returns a pass/fail plus a list of specific issues.
 
-I do not let the agent summarize during collection. Summarizing too early loses nuance. The manifest is just metadata.
+**Stage 5 — Format and delivery.** The final agent takes the verified draft and converts it into the output format the user needs: HTML email, markdown post, JSON payload, whatever. No new content is added here. If something is missing, it errors out rather than filling gaps.
 
-### Stage 2: Research Synthesizer
+## The Handoff Contract
 
-- **Input:** The manifest and the source files, but only up to 8,000 words total. If sources exceed that, I chunk and run synthesis twice, then merge.
-- **Prompt contract:** "Extract the 7 most specific, non-obvious claims supported by the sources. For each, cite the source file and include one direct quote under 25 words. Flag any contradictions between sources."
-- **Output:** A structured JSON file: `claims[]`, each with `claim`, `source`, `quote`, `confidence` (high/medium/low).
+The reason this works is the handoff contract between stages. Every stage has a schema. Not a prompt that says "return JSON" — an actual schema with required fields, enums, and length limits, validated before the next stage runs.
 
-This is the most important stage. Everything downstream depends on it. The JSON contract means later stages don't have to parse prose.
+I use Pydantic models in Python for this. Each stage's output is parsed and validated. If validation fails, the pipeline stops. It does not pass garbage forward. This single discipline eliminated roughly 80% of my downstream errors.
 
-### Stage 3: Outline Builder
+A minimal contract looks like this:
 
-- **Input:** The claims JSON and a target audience description (e.g., "WordPress freelancers who've never automated anything").
-- **Prompt contract:** "Produce an H2/H3 outline with 5-7 sections. Each section must reference at least one claim by index. Include one section for limitations or trade-offs. No section may exceed 400 words in the final draft."
-- **Output:** Markdown outline with claim references in brackets, e.g., `[claim 3]`.
+```python
+from pydantic import BaseModel, Field
+from typing import List
 
-The word-limit constraint is what prevents the drafting agent from wandering. I learned this the hard way.
+class EvidencePacket(BaseModel):
+    claims: List[str] = Field(..., min_length=1)
+    sources: List[str] = Field(..., min_length=1)
+    gaps: List[str] = Field(default_factory=list)
 
-### Stage 4: Drafter
+class Draft(BaseModel):
+    body: str = Field(..., min_length=50, max_length=4000)
+    used_claims: List[int]  # indices into the packet
+    flagged_missing: List[str]
+```
 
-- **Input:** Outline + the specific claims referenced in each section, pulled from the JSON. Not the full claim set. Just the ones the outline uses.
-- **Prompt contract:** "Write the section in first-person practitioner voice. Use the claim as the core fact. Add one concrete detail (number, tool, step) that the sources don't contain but that reflects real experience. Do not invent statistics. If you're uncertain about a detail, write [VERIFY]."
-- **Output:** Draft sections, one file per section.
+Notice that `used_claims` is a list of indices, not a summary. The drafter has to point at specific evidence. That makes verification mechanical: did the drafter actually cite real claims, or did it invent?
 
-The `[VERIFY]` tag is critical. It gives me a greppable list of things to check. Most pipelines fail because agents confidently fill gaps. This one flags them.
+## Tooling and Cost
 
-### Stage 5: Assembler and Quality Gate
+My current stack: LangGraph for orchestration, because its state machine model maps naturally to pipelines. Pydantic for contracts. A Postgres-backed checkpointer so a failed run can resume from the last good stage instead of starting over. For models, I mix tiers: a cheap fast model (roughly $0.15 per million input tokens) for stages 1, 2, and 5, and a stronger model (roughly $15 per million input tokens) for stages 3 and 4.
 
-- **Input:** All section drafts + a style checklist.
-- **Checks (automated, not agentic):**
-  - No banned phrases (I keep a list: "in today's fast-paced world", "game-changer", "delve into", etc.)
-  - Every `[VERIFY]` tag logged to a review file
-  - Word count per section under 400
-  - At least one limitation or trade-off section present
-  - No duplicate sentences across sections (basic trigram comparison)
-- **Output:** Assembled draft + review file. Human approval required before publish.
+A typical five-stage run costs me between $0.02 and $0.18 depending on input length. Latency is 12 to 45 seconds end to end. That is slower than a single-agent chat, but the error rate is dramatically lower, and the output is something I can actually publish or send to a client without hand-editing.
 
-The assembler is a script, not an agent. I stopped trusting LLMs for final assembly after one produced a beautifully formatted post with the wrong headline.
+I set a hard timeout of 90 seconds per stage and 5 minutes per run. If a stage hangs, the pipeline fails loudly rather than silently producing partial output.
+
+## Where I Do Not Use Pipelines
+
+Pipelines are overhead. For simple tasks — drafting a short email, summarizing a single document, answering a factual question — a single agent with good prompting is faster, cheaper, and equally reliable. I reach for a pipeline when at least two of these are true: the task has more than one distinct skill, the output will be used without human review, the input is messy or multi-modal, or the cost of an error is high.
+
+Conversely, if a human is going to read and edit the output anyway, I skip the verification stage entirely. Paying for a verifier on something that will be hand-reviewed is waste.
 
 ## The Honest Limitation
 
-This pipeline works well for **factual, structured content** where sources exist and claims can be extracted. It fails badly for:
+Here is the part I still wrestle with: pipelines optimize for correctness at the cost of adaptability. When a user asks something unexpected — a weird edge case, a request that doesn't fit my intake schema — the pipeline either errors out or forces the request into a shape it doesn't fit. A single conversational agent would just... try something. That flexibility has real value, and I lose it.
 
-- Opinion pieces where the value is in the author's unique perspective. Agents can't synthesize your actual experience. They'll fake it convincingly, which is worse than not having it.
-- Topics with thin or paywalled sources. Garbage in, structured garbage out.
-- Anything requiring real-time data. The pipeline is async by design. If your topic changes weekly, this isn't the right tool.
-
-For those cases, I still write by hand. The pipeline handles maybe 60% of my content volume. The other 40% is better without it.
-
-## Three Mistakes I Made So You Don't Have To
-
-**1. Passing full context everywhere.** Early versions fed every source to every stage. Token costs were 8x higher and quality was lower because later stages got distracted by irrelevant material. Scoped context fixed both.
-
-**2. No contracts between stages.** When Stage 2 produced freeform prose, Stage 3 had to re-interpret it, introducing drift. JSON with explicit fields eliminated an entire class of errors.
-
-**3. Trusting the agent's quality judgment.** I used to have a "final review agent" that approved or rejected drafts. It approved everything, including a post that recommended a tool I'd never used. Automated checks (banned words, word counts, VERIFY tags) are blunt but reliable. LLM judgment calls on its own output are not.
-
-## If You're Starting From Scratch
-
-Don't build five stages on day one. Start with two:
-
-1. **Collector + Synthesizer** producing a claims file.
-2. **Drafter** that consumes claims and produces sections with `[VERIFY]` tags.
-
-Run that manually for two weeks. You'll learn where your sources break, which claims agents misread, and what "concrete detail" actually means for your niche. Then add the outline stage and the assembler.
-
-The pipeline I have now took about six weeks of iteration. The first version took an afternoon and was useless. The difference was every failure taught me where the contract between stages was too loose.
-
-Agent pipelines aren't magic. They're plumbing. Get the interfaces right and the intelligence follows. Get them wrong and you'll spend your saved hours
+My compromise is a "fast path": if the intake agent class
