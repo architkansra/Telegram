@@ -1,69 +1,44 @@
 # AI agent workflows
 
-# How I Structure AI Agent Workflows So They Don't Go Off the Rails
+# How I Built a Reliable AI Agent Workflow That Actually Ships Work
 
-The first agent I shipped ran for eleven minutes, burned through a $40 API bill, and produced a one-paragraph summary that was wrong. It kept calling the same search tool with slightly different queries, never deciding it had enough information. That run taught me the lesson that shapes every workflow I build now: an agent is not a chatbot with tools bolted on. It is a state machine where some transitions happen to be LLM calls.
+The first agent I shipped emailed a client a pricing sheet that didn't exist. It hallucinated a SKU, filled in a discount column, and sent it at 2 AM. I woke up to an apology email I had to write by hand. That failure cost me a weekend and taught me more about agent design than any tutorial.
 
-Here is the structure I use for any agent that has to run unattended.
+Since then I have built agent workflows for four small businesses. The pattern that survived is boring on purpose. This post is that pattern, with the numbers and the mistakes included.
 
-## The four layers I always separate
+## What I mean by an agent workflow
 
-I split every workflow into four distinct layers and I refuse to let them bleed together.
+An agent is not a chatbot with a longer prompt. In my usage it is a small program that can call tools, observe results, and decide the next action. A workflow is the harness around it: memory, retries, human approval gates, logging, and a kill switch. Most of the value lives in the harness, not in the model.
 
-1. **Planner.** Takes the goal and the current state, returns the next action as structured JSON. Never executes anything.
-2. **Executor.** Takes one action, calls the tool, returns raw output. Never interprets it.
-3. **Verifier.** Looks at the raw output and the original goal, decides whether we are done or need another step.
-4. **Guardrails.** Hard limits that cannot be overridden by any model output.
+## The four stages I standardized
 
-The reason for the separation is debugging. When a run goes wrong, I want to read a log that says "Planner chose X, Executor returned Y, Verifier said Z." If the planner and executor share a prompt, I can never tell which one hallucinated.
+Every workflow I ship now has the same four stages. Skipping any one of them is what produced my 2 AM disaster.
 
-## State moves as JSON, not prose
+**1. Plan.** The model receives the task and returns a structured plan: a list of tool calls with arguments, plus a confidence score. I use a strict JSON schema validated with Pydantic. If validation fails, I retry once with the error appended. After two failures I route to a human.
 
-Between steps I pass a typed object, not a paragraph. A typical state for a research agent looks like this:
+**2. Act.** A separate executor runs the planned tool calls. The model never touches APIs directly. The executor checks allow-lists: an agent that can read invoices cannot write refunds. Tool results are truncated to 2,000 tokens before being fed back.
 
-```json
-{
-  "goal": "Summarize the pricing model of Competitor X",
-  "facts": [
-    {"claim": "Charges per seat", "source_url": "...", "confidence": "high"}
-  ],
-  "tried_queries": ["competitor x pricing", "competitor x plans"],
-  "tool_calls_used": 3,
-  "token_budget_remaining": 4200
-}
-```
+**3. Verify.** A second model call checks the output against a rubric I wrote for that task. Did it include all required fields? Does the total match the sum of line items? Is the recipient on the approved list? Failures here loop back to Plan with the rubric's reason attached.
 
-The planner receives this object and must emit an action matching a Pydantic schema. If it emits free text, the run fails loudly instead of drifting. I use Pydantic with `model_validate` on every model output. That single habit eliminated most of my "agent went rogue" incidents.
+**4. Deliver.** Only after verification does anything leave the system. Delivery is idempotent: a UUID key prevents duplicate sends if a retry fires.
 
-## The guardrails I actually enforce
+## The concrete stack
 
-These are hard-coded checks the model cannot talk its way past.
+For a typical client, invoice reconciliation, my stack is:
 
-- **Tool call cap:** 6 calls per run. After that, the verifier is forced to produce a best-effort answer from what it has.
-- **Token budget:** 8,000 tokens total, tracked across planner, executor summaries, and verification. The run aborts with a partial result if exceeded.
-- **Timeout:** 90 seconds wall-clock per run.
-- **Loop detection:** if the same tool is called with arguments that hash to an identical value twice, the run stops. This catches the exact failure mode from my first agent.
-- **Cost ceiling:** $0.25 per run. I log spend per step and kill the run if projected cost crosses it.
+- **Orchestration:** n8n for the outer flow, because non-engineers can read it and fix it at 9 PM.
+- **Planning model:** GPT-4o-mini at temperature 0.1. Cheap, fast, good enough for structured plans. About $0.0004 per plan.
+- **Drafting model:** Claude Sonnet for the final email text. About $0.012 per draft.
+- **State:** Postgres with a `runs` table storing plan, tool results, verification result, and final output. Every run is replayable.
+- **Queue:** Redis with a dead-letter queue. Failed runs land there instead of silently disappearing.
+- **Observability:** OpenTelemetry traces sent to a Grafana dashboard. I log token counts, latency, and which rubric check failed.
 
-## The verifier is a separate model call with a different prompt
+A full run costs roughly $0.018 and takes 9 to 14 seconds. Success rate on the invoice task is 94 percent after three months of tuning. The remaining 6 percent routes to a human inbox with the partial work attached.
 
-My biggest early mistake was letting the planner decide when it was done. The planner always thinks it is done too early. Now the verifier runs a completely different prompt that only asks one question: "Given the goal and these facts, what is still missing?" If the answer is "nothing," the run ends. If it names a gap, that gap becomes the planner's next objective.
+## The honest limitation
 
-This adds one extra LLM call per step, roughly 300 tokens. It is the single highest-ROI change I made. Before adding it, about one in four runs shipped incomplete answers. After, fewer than one in twenty.
+The limitation is prompt drift. The rubric in Verify is itself a prompt, and prompts decay. When a client changes their invoice format or adds a new vendor, the verification rules silently stop matching. I have caught this only because I review the dead-letter queue every Friday. There is no automatic alert for "the model got worse at this task." Anyone selling you fully autonomous agents is selling you a monitoring problem you have not seen yet.
 
-## A concrete example: a competitor-pricing agent
+## If you want to start
 
-Goal: produce a pricing summary for a named competitor.
-
-1. Planner reads state, emits `search_web` with query "competitor X pricing plans".
-2. Executor calls the search API, returns top 5 results as raw snippets.
-3. Verifier checks coverage. Usually it wants the actual pricing page, so it asks for `fetch_page` on the pricing URL.
-4. Executor fetches and returns cleaned text.
-5. Verifier confirms price points are present. Run ends.
-6. A final formatter (not an agent, just a prompt) turns facts into the output shape the caller expects.
-
-Typical run: 4 tool calls, ~6,500 tokens, 18 seconds, about $0.11 with a mid-tier model.
-
-## Model choice and cost
-
-I run the planner and verifier on a capable model (GPT-4o class) because bad planning ruins everything downstream. I run the executor's summarization step on a cheaper model (GPT-4o-mini class) because it is just compressing retrieved text. That split
+Pick one task with a clear right answer and a clear wrong answer. Write the rubric before you write the prompt. Add the human approval gate on day one, not after the first incident. Budget two hours a week to read the dead-letter queue. That habit, more than any framework choice, is what keeps the workflow honest.
