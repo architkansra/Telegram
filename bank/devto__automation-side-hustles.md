@@ -2,87 +2,89 @@
 
 # How I Built Three Automation Side Hustles That Actually Pay the Bills
 
-I've been building automation tools for clients for six years. The first two years I traded time for money — custom scripts, Zapier setups, n8n workflows. It paid okay but capped hard. Then I flipped the model: build once, sell repeatedly. Three of those products now cover my mortgage.
+I started my first automation side hustle in a cramped apartment with a $200 laptop and zero clients. Three years later, the combined revenue covers my mortgage. Here's exactly what I built, the tools I use, and the trade-off nobody talks about.
 
-Here's exactly how each one works, what it earns, and the trade-offs nobody talks about.
+## The Three Hustles
 
----
+### 1. Lead Enrichment for Cold Email Agencies
+**Monthly revenue:** $2,800–$3,400  
+**Time investment:** 4–6 hours/week maintenance  
 
-## Hustle 1: Shopify Order Routing Micro-SaaS
+Agencies pay me to take their raw lead lists (company names, domains) and return enriched data: verified emails, tech stack, funding history, hiring signals. I charge $0.15 per enriched lead with a 1,000-lead minimum.
 
-**What it does:** Routes orders to the nearest fulfillment center based on inventory levels, shipping zones, and carrier rates. Saves merchants 15–30% on shipping.
+**Stack:**
+- Apollo API for base contact data
+- Hunter.io for email verification
+- BuiltWith API for tech stack
+- Crunchbase API for funding data
+- n8n workflows orchestrating the pipeline
+- Google Sheets as the delivery format (clients love sheets)
 
-**Stack:** Node.js, PostgreSQL, hosted on Railway ($20/month). Shopify App Bridge for the admin UI. Webhooks handle real-time inventory sync.
+**The workflow:** Client drops a CSV in a shared Drive folder → n8n picks it up → enriches through each API → deduplicates → validates emails → outputs clean CSV back to Drive → emails client. Total runtime: 12 minutes per 1,000 leads.
 
-**Revenue:** $2,400/month MRR from 18 stores. Churn is 3% monthly — mostly stores that close.
+**Hard lesson:** Apollo rate limits killed my first version. I now run a queue with exponential backoff and a 200-requests-per-minute ceiling. Costs me $47/month in API fees across all three hustles combined.
 
-**How I got the first 5 customers:** Cold-emailed 200 Shopify Plus merchants using BuiltWith data. Offered a 30-day free trial with a setup call. 4 converted. The 5th came from a referral.
+### 2. Competitor Price Monitoring for E-commerce Brands
+**Monthly revenue:** $1,900–$2,200  
+**Time investment:** 2–3 hours/week  
 
-**The hard part:** Shopify's API rate limits. I hit the 2 requests/second limit during Black Friday traffic spikes. Had to implement a queue with BullMQ and Redis. Added $15/month for a Redis instance but saved the business.
+Five Shopify stores pay me to track 50–200 competitor SKUs each. I deliver a daily CSV with price changes, stock status, and "buy box" shifts on Amazon listings.
 
-**Honest limitation:** You're building on rented land. Shopify can change APIs, increase fees, or delist your app. I keep 6 months of runway in reserve specifically for platform risk.
+**Stack:**
+- Playwright (headless Chrome) for JavaScript-heavy sites
+- Oxylabs residential proxies ($300/month for 40GB — shared across all projects)
+- PostgreSQL for historical pricing
+- Metabase dashboards clients can self-serve
+- Cron jobs on a $24/month Hetzner VPS
 
----
+**The workflow:** Sitemap discovery → product URL extraction → scheduled scrapes at 2 AM and 2 PM local time → diff against yesterday's data → flag changes >5% or stock flips → email summary + full CSV.
 
-## Hustle 2: Lead Enrichment API for Cold Email Agencies
+**Hard lesson:** Playwright eats memory. I run 4 browser contexts max, recycle every 50 pages, and restart the whole process every 6 hours via systemd. Learned this after OOM kills lost three days of data.
 
-**What it does:** Takes a domain or email, returns verified contact data — role, seniority, tech stack, funding history, LinkedIn URL. Agencies plug it into their Clay or Apollo workflows.
+### 3. Content Repurposing for Course Creators
+**Monthly revenue:** $1,200–$1,600  
+**Time investment:** 3–4 hours/week (mostly review)  
 
-**Stack:** Python/FastAPI, PostgreSQL, hosted on Fly.io ($35/month). Data sources: Apollo API, Hunter.io, Clearbit (grandfathered plan), plus my own scrapers for tech stack detection.
+Three creators send me long-form videos. I output: 8–12 TikTok/Reels clips, 3–5 YouTube Shorts, a blog post, a newsletter section, and 15 tweet threads. They review once, I post to their Buffer queues.
 
-**Revenue:** $4,100/month from 12 agency clients on usage-based pricing ($0.08/enrichment, $500 minimum).
+**Stack:**
+- Whisper.cpp (local, free) for transcription
+- GPT-4o via OpenAI API for clip selection and copywriting ($80–$120/month)
+- FFmpeg for video slicing
+- Buffer API for scheduling
+- Notion for the review workflow
 
-**How I got the first 3 clients:** Posted a technical writeup on how I built the tech stack detector (Wappalyzer + custom heuristics) in a private Slack for agency owners. Two DM'd me. One introduced me to his mastermind group.
+**The workflow:** Drop video in Drive → Whisper transcribes locally → GPT identifies viral moments with timestamps → FFmpeg cuts clips → GPT writes platform-specific captions → Notion task created for creator approval → Buffer schedules on approval.
 
-**The hard part:** Data freshness. B2B data decays at ~3% per month. I run a nightly re-verification job on the top 50k domains. Costs $180/month in API calls but keeps bounce rates under 4%.
+**Hard lesson:** Whisper.cpp on CPU takes 3x real-time. A 90-minute video = 4.5 hours transcription. I run it overnight on the same Hetzner box. GPU would be faster but the VPS doesn't have one. Trade-off accepted.
 
-**Honest limitation:** This is a commodity market. Apollo, Clay, and ZoomInfo all compete on price. My moat is speed (sub-200ms p99) and the tech stack detector — but that's one feature copy away from irrelevance.
+## The Numbers That Matter
 
----
+| Hustle | Monthly Rev | API/Infra Cost | Net | Hours/Wk |
+|--------|-------------|----------------|-----|----------|
+| Lead Enrichment | $3,100 avg | $180 | $2,920 | 5 |
+| Price Monitoring | $2,050 avg | $340 | $1,710 | 2.5 |
+| Content Repurposing | $1,400 avg | $200 | $1,200 | 3.5 |
+| **Total** | **$6,550** | **$720** | **$5,830** | **11** |
 
-## Hustle 3: Notion → Webflow CMS Sync Tool
+All three run on one Hetzner CX42 (8 vCPU, 16GB RAM, 160GB NVMe) at €32/month. The proxies are the biggest line item.
 
-**What it does:** Two-way sync between Notion databases and Webflow CMS collections. Content teams write in Notion; marketing publishes to Webflow. No manual copy-paste.
+## How I Got the First Client for Each
 
-**Stack:** TypeScript, Next.js API routes, Vercel (hobby plan, free). Notion SDK + Webflow API. Uses Inngest for reliable background jobs.
+**Lead enrichment:** Posted a case study on LinkedIn showing how I enriched 500 leads for a friend's agency in 18 minutes. Tagged the agency owner. His competitor DM'd me same day.
 
-**Revenue:** $1,800/month from 42 users on a $49/month plan. Low churn (1.5%) because switching costs are high — once content workflows are built around it, teams don't leave.
+**Price monitoring:** Cold-emailed 40 Shopify stores using a template that referenced their specific competitor set. Three replied. One converted. Template: "I noticed you compete with [Brand X] and [Brand Y] on [Product Category]. I built a tool that tracks their pricing daily. Want a free week of data?"
 
-**How I got the first 10 users:** Built a free Chrome extension that did one-way Notion → Webflow pushes. Listed it on the Notion template gallery and Webflow marketplace. 300 installs in month one. Upsold 12 to the paid two-way version.
+**Content repurposing:** Reached out to creators whose long-form videos I genuinely watched. Sent them 3 free clips from their latest video with captions ready. Two said yes immediately.
 
-**The hard part:** Notion's API doesn't have webhooks. I poll every 60 seconds. That's 1,440 API calls/day per active workspace. At scale this gets expensive. I'm migrating to a webhook relay service ($0.50/million events) but it adds complexity.
+## The Honest Limitation
 
-**Honest limitation:** Notion and Webflow both lack official webhook support. The polling architecture is a time bomb. If either platform adds native webhooks, my architecture needs a rewrite. If they add native sync, the product dies.
+**Client concentration risk.** My top client across all three hustles represents 38% of revenue. If they churn, I lose $2,200/month overnight. I've been trying to diversify for 14 months — every new client reduces the percentage, but the absolute dollar amount from the big client keeps growing because they keep expanding scope.
 
----
+I don't have a solution yet. The work is too sticky to fire them, and too specialized to replace quickly. This is the reality nobody posts about: automation side hustles are service businesses wearing software clothes. The code scales. The relationships don't.
 
-## The Meta-Pattern Across All Three
+## What I'd Do Differently
 
-| Factor | Hustle 1 | Hustle 2 | Hustle 3 |
-|--------|----------|----------|----------|
-| Platform risk | High (Shopify) | Medium (data providers) | High (Notion + Webflow) |
-| Support load | Low (2 hrs/week) | Medium (5 hrs/week) | Low (1 hr/week) |
-| Code complexity | Medium | High | Low |
-| Time to $1k MRR | 4 months | 2 months | 6 weeks |
-| My hourly rate (now) | $480 | $620 | $340 |
+1. **Standardize the stack sooner.** First hustle used Zapier, second used n8n, third used custom Python. Migrating hustle 1 to n8n last quarter saved me 3 hours/week debugging.
 
-**What I'd do differently:** I built Hustle 1 and 3 as full apps with auth, billing, dashboards. Waste of time. Should have started as bare-metal APIs with Stripe payment links and a Notion page for docs. Hustle 2 started that way — fastest to revenue.
-
-**The one tool I'd buy again:** Inngest for background jobs. Replaced my custom BullMQ + Redis setup across all three. Cut infrastructure costs 40% and eliminated "job stuck" support tickets.
-
----
-
-## If You're Starting Now
-
-Pick **one** platform with:
-- API access (not just webhooks)
-- Existing marketplace or discovery channel
-- Merchants who pay for software (not hobbyists)
-
-Build a **single workflow automation** that saves 5+ hours/week per user. Charge 10% of the time value. Ship in 3 weeks max.
-
-Don't build a platform. Build a lever.
-
----
-
-*Want the tech stack detector code from Hustle 2? It's in a private gist — DM me on Twitter @yourhandle and I'll share the link.*
+2. **Build the admin panel first.** Every hustle needed: client auth, usage tracking,

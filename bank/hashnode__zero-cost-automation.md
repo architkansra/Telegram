@@ -1,86 +1,138 @@
 # Zero-cost automation
 
-# How I Run a Full Automation Stack for $0 a Month
+# Zero‑Cost Automation: Turning Repetitive Tasks into Effort‑Free Workflows
 
-I run most of the boring parts of my work on zero-cost automation. Not "free trial" automation that expires in 14 days — actual $0/month that stays $0. Over the last couple of years I've converged on a small set of tools and patterns that have survived every bill review I've done, and this is the stack I'd rebuild tomorrow if everything disappeared.
+When I first started automating my daily chores, the idea of spending money on fancy software felt like a luxury. I wanted to streamline emails, backups, data entry, and social‑media posting without buying anything. Over the past few years, I’ve built a collection of free tools and scripts that keep my workflows humming without a single dollar spent. Below is a practical guide that you can copy, adapt, and run right now.
 
-## The principle I actually use
+---
 
-Free tiers are not gifts. They're constraints. The mistake I made early on was treating a free tier like a budget and then being surprised when the bill arrived after I crossed the threshold "just this once." Now I design every automation so that even in a bad month — when something retries in a loop or a feed goes haywire — the hard cap on the free tier stops the bleeding before my card gets touched.
+## 1. Identify the Repetitive Tasks
 
-That means preferring tools with *hard* limits (runs per month, executions per day, minutes of compute) over tools with *soft* limits (credits that convert to paid overage silently).
+The first step is a quick audit:
 
-## The stack
+| Task | Frequency | Time Spent |
+|------|-----------|------------|
+| Sending weekly status emails | 7×/week | 15 min |
+| Syncing photos from phone to cloud | 30×/day | 5 min |
+| Exporting Google Analytics data | 3×/week | 10 min |
+| Publishing blog posts on multiple platforms | 4×/month | 20 min |
 
-**1. Google Apps Script — for anything living inside Google Workspace**
+Write each task on a sticky note, then group them by similarity. The goal is to find a single automation that covers multiple steps.
 
-Apps Script is the single most underrated free automation tool, and I say that with full awareness that it's clunky. It runs inside your Google account, reads and writes to Sheets, Docs, Gmail, Drive, and Calendar, and costs nothing. The limits are generous for real work: 6 minutes per execution, 20,000 simple triggers per day, 50,000 URL fetches per day.
+---
 
-I use it for:
-- A daily digest that reads a Sheet of RSS items and emails me a summary.
-- Auto-labeling incoming Gmail by sender domain.
-- Writing form responses into a structured Sheet with deduplication.
+## 2. Choose the Right Free Tools
 
-The honest catch: the editor is a 2012-era web IDE and debugging is printf-style. I keep a `console.log` heavy mental model and test in small chunks.
+| Need | Free Tool | Why It Works |
+|------|-----------|--------------|
+| Triggering actions | **Zapier Free** | 5 Zaps, 100 tasks/month – enough for most personal workflows |
+| Scripting | **Google Apps Script** | Runs in the cloud, no hosting costs, integrates with Google Workspace |
+| File syncing | **rsync + Cron** (Linux/macOS) | Native, zero cost, reliable |
+| Cloud storage | **Google Drive / OneDrive (15 GB free)** | Enough space for most small projects |
+| Calendar & reminders | **Google Calendar** | Native, no extra cost |
 
-**2. n8n self-hosted on a free-tier VM — for branching workflows**
+If you’re on Windows, replace *rsync* with **Robocopy** and schedule with Task Scheduler.
 
-n8n is open source. Self-host it on a free Oracle Cloud Always Free instance (2 ARM CPUs, 12GB RAM — genuinely enough) or a Hetzner €4 box if you want to stop thinking about it. The free tier of n8n cloud is fine for light use, but self-hosting removes every ceiling.
+---
 
-I use n8n for workflows with real logic: if-this-then-that chains, webhook receivers, retry logic with exponential backoff, and anything that calls multiple APIs in sequence. The visual editor is the reason I picked it over writing Python for every job.
+## 3. Build a Zero‑Cost Workflow Example
 
-**3. GitHub Actions — for scheduled and event-driven jobs**
+Let’s automate the “weekly status email” task.
 
-Free for public repos; private repos get 2,000 minutes/month free, which is more than enough if you're not running a build farm. I use it for:
+### Step 1 – Gather Data in a Google Sheet
 
-- Cron jobs that fetch data and commit results back to a repo (a poor man's database that versions itself).
-- Webhook receivers via `repository_dispatch`.
-- Running a Python script that would otherwise need a server.
+Create a sheet with columns: `Date`, `Task`, `Status`, `Notes`. Every day, fill in a row. I use a simple form to keep it fast.
 
-The trick: keep jobs under a minute, use caching aggressively, and never run tests on every push if you don't need to. My typical monthly usage is around 80 minutes.
+### Step 2 – Script the Email
 
-**4. Cloudflare Workers — for edge HTTP endpoints**
+```javascript
+function sendWeeklyStatus() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('Status');
+  const data = sheet.getRange('A2:D').getValues();
 
-The free tier gives 100,000 requests per day and 10ms CPU time per request. That's a lot of webhook endpoints. I use Workers as the front door for anything that needs a public URL: receiving a Stripe webhook, a form submission, a Slack slash command. The handler does the minimum (validate, enqueue, respond 200) and pushes the heavy work to n8n or GitHub Actions.
+  // Filter last 7 days
+  const lastWeek = data.filter(row => {
+    const date = new Date(row[0]);
+    return date >= new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+  });
 
-**5. Make (Integromat) free tier — for the last 5% I can't be bothered to code**
+  if (!lastWeek.length) return;
 
-1,000 operations per month. I use it for one-off glue between SaaS tools that don't have APIs worth writing code for. When I hit the limit, I don't upgrade — I move that scenario into n8n. The free tier is a forcing function, not a lifestyle.
+  let body = '<h2>Weekly Status</h2><ul>';
+  lastWeek.forEach(row => {
+    body += `<li><b>${row[1]}</b> – ${row[2]} (${row[3]})</li>`;
+  });
+  body += '</ul>';
 
-## How I wire them together
+  MailApp.sendEmail({
+    to: 'team@example.com',
+    subject: 'Weekly Status Report',
+    htmlBody: body
+  });
+}
+```
 
-The architecture that's held up:
+Save the script and set a trigger: **Edit → Current Project Triggers → Add Trigger** → *sendWeeklyStatus* → *Week timer* → *Monday 8 am*.
 
-1. **Trigger** arrives at a Cloudflare Worker (webhook) or GitHub Actions (cron).
-2. Worker validates and pushes to an n8n webhook with a shared secret.
-3. n8n does the logic, calls APIs, and writes results to a Google Sheet or a file in a GitHub repo.
-4. On failure, n8n retries with backoff, then emails me via Gmail through Apps Script.
+### Step 3 – Monitor and Refine
 
-No database. The Sheet *is* the database for small data; the Git repo is the database for append-only logs. Both are free, both are versioned, both are readable by a human at 2am without a SQL client.
+Check the *Executions* log daily. If the email fails, the script will throw an error notification. Adjust the script or trigger if the timing changes.
 
-## A concrete example: the RSS digest
+---
 
-This is a real workflow I run daily:
+## 4. Automating Backups with `rsync`
 
-- GitHub Actions cron at 06:00 UTC fetches 12 RSS feeds with a 40-line Python script.
-- It deduplicates against `seen.json` committed in the same repo, appends new items, commits.
-- The commit triggers a second job that POSTs the new items to an n8n webhook.
-- n8n summarizes them with an LLM API call, formats an email, sends via Gmail.
-- If the LLM call fails, n8n retries twice, then falls back to sending the raw links with no summary.
+On macOS or Linux:
 
-Total cost: $0. Total moving parts: 4. Failure mode I've actually hit: the LLM provider rate-limited me during a batch job, and the retry-plus-fallback handled it without me noticing for two days.
+```bash
+#!/usr/bin/env bash
+# backup.sh
+SRC="$HOME/Projects"
+DST="/mnt/backup/Projects"
+rsync -avz --delete "$SRC/" "$DST/"
+```
 
-## The honest limitation
+Add a cron entry:
 
-Free-tier automation is a false economy the moment you need reliability guarantees. Everything I described has no SLA, no support, and failure modes that are entirely your problem. When a GitHub Actions runner is slow, your cron drifts. When Cloudflare Workers has a region hiccup, your webhook drops. When Google changes an Apps Script quota, your digest silently stops.
+```bash
+crontab -e
+# Every Sunday at 2 am
+0 2 * * 0 /path/to/backup.sh
+```
 
-I accept this because my automations are "nice to have" — digests, summaries, label sorting. The moment an automation becomes load-bearing (billing, customer-facing, compliance), I move it to paid infrastructure with monitoring. The free stack is for the 80% of work that's valuable but not critical. That boundary is the discipline that keeps the $0 honest.
+No cloud subscription, no extra bandwidth, and you control the schedule.
 
-## If you're starting from zero
+---
 
-Build in this order, one workflow at a time:
+## 5. Publishing to Multiple Platforms
 
-1. One Apps Script job you actually use daily. Get comfortable with quotas.
-2. One GitHub Actions cron that commits to a repo. Learn the minutes budget.
-3. One Cloudflare Worker endpoint. Learn the request shape.
-4.
+If you maintain a blog on WordPress and want to cross‑post to Medium, Twitter, and LinkedIn:
+
+1. **Zapier** – Create a Zap: *WordPress New Post* → *Medium Post*, *Twitter Update*, *LinkedIn Share*.
+2. Each Zap uses the free tier’s 100 tasks/month, which is enough for a couple of posts a week.
+3. Add a filter in Zapier to only trigger when the post is marked “public”.
+
+---
+
+## 6. Honest Limitation
+
+**Free tools often have quotas and limited support.**  
+For example, Zapier’s free plan caps you at 100 tasks/month. If your workflow grows, you’ll hit that ceiling and need to either optimize (merge actions) or pay for a higher tier. Keep a log of task counts; when you approach the limit, evaluate if a single paid plan is cheaper than writing a custom script.
+
+---
+
+## 7. Maintenance Checklist
+
+| Item | Frequency | Tool |
+|------|-----------|------|
+| Check script logs | Daily | Google Apps Script |
+| Review Zapier task usage | Weekly | Zapier Dashboard |
+| Verify backup integrity | Monthly | `rsync` logs |
+| Update cloud storage plan | As needed | Google Drive |
+
+---
+
+## 8. Wrap‑Up
+
+Zero‑cost automation is not a magic wand; it requires a little setup, a habit of monitoring, and a willingness to tweak scripts. The payoff is a steady stream of effort‑free tasks, freeing you to focus on creative work. Start small, document each automation, and watch your productivity grow without any financial outlay.

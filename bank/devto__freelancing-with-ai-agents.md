@@ -2,125 +2,78 @@
 
 # How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
 
-Last year I billed 1,200 hours. Roughly 480 of those hours never touched my keyboard.
+Last year I made $67,000 freelancing as a backend developer. About $27,000 of that came from work where AI agents handled the first draft—sometimes the second and third drafts too. Here's the system that actually works, the tools I pay for, and where it still falls short.
 
-I'm not talking about Grammarly or Copilot autocomplete. I mean actual agents—autonomous loops that plan, execute, and iterate on deliverables while I sleep or focus on the high-leverage work clients actually pay premium rates for.
+## The Setup That Costs Me $89/Month
 
-Here's the system, the tools, the numbers, and the one thing that still bites me.
+I run three agents in parallel, each with a specific role:
 
----
+**Agent 1: Spec Writer (Claude Opus via API)**
+- Input: Raw client messages, Loom transcripts, messy Notion pages
+- Output: Structured technical specs with acceptance criteria, edge cases, and test scenarios
+- Cost: ~$35/month in API calls
 
-## What "AI Agent" Actually Means in My Workflow
+**Agent 2: Code Generator (GPT-4o + Cursor)**
+- Input: Specs from Agent 1, existing codebase context (I feed it the relevant 5-8 files via Cursor's @mention)
+- Output: Working PRs with passing tests
+- Cost: $20/month Cursor Pro + ~$25/month API
 
-An agent isn't a chat session. It's a prompt chain with memory, tool access, and a stop condition.
+**Agent 3: Reviewer (Claude Sonnet 3.5)**
+- Input: The PR diff, the original spec, our team's style guide (a 200-line markdown file)
+- Output: Line-by-line review comments—security issues, performance concerns, style violations
+- Cost: ~$9/month API
 
-My standard agent loop:
-1. **Planner** breaks a brief into discrete tasks with acceptance criteria
-2. **Executor** runs each task—code, copy, research, data cleanup—using tools (browser, terminal, API)
-3. **Critic** evaluates output against the criteria, flags gaps, sends back to Executor
-4. **Compiler** assembles final deliverable, formats per client spec, drops in shared folder
+Total: $89/month. I recover that on the first billable hour.
 
-I run this locally with a Python wrapper around LangGraph. Total setup: ~200 lines of orchestration code. The models are a mix—Claude 3.5 Sonnet for planning/critic, GPT-4o for execution, Haiku for formatting. Cost averages $0.12 per completed deliverable.
+## The Workflow That Keeps Clients Happy
 
----
+**Monday morning, 9:15 AM.** New project lands: "We need a webhook handler for Stripe subscriptions with idempotency, retry logic, and a dashboard to view failed events."
 
-## The Three Agent Types That Pay Rent
+Old me: 3 hours reading Stripe docs, 2 hours scaffolding, 4 hours implementing, 2 hours testing, 1 hour writing deployment notes. ~12 hours.
 
-### 1. Technical Spec → Scaffolded Repo
-**Input:** A 2-page Notion spec or Loom transcript  
-**Output:** Initialized repo with folder structure, config files, CI pipeline, typed interfaces, failing tests for each acceptance criterion, README with setup commands  
-**Time saved:** 3–4 hours per project  
-**My intervention:** Review the generated interfaces, adjust naming conventions, approve before pushing
+New me:
 
-### 2. Content Repurposing Pipeline
-**Input:** One long-form piece (case study, white paper, workshop transcript)  
-**Output:** 8–12 derivative assets—LinkedIn carousel, Twitter thread, 3 newsletter sections, 2 email sequences, SEO brief, client-facing one-pager  
-**Time saved:** 6–8 hours per piece  
-**My intervention:** Final voice pass on the first two assets; the rest ship automatically
+1. **Dump context into Agent 1** (2 minutes). I paste the client's Slack messages, the Notion page with half-written requirements, and a Loom transcript. Agent 1 spits back a 180-line spec document with 12 acceptance criteria, 4 edge cases I hadn't considered (webhook signature verification timing attacks, duplicate event handling during Stripe retries, dashboard pagination for 10k+ failed events), and a test plan.
 
-### 3. Research & Competitive Intelligence
-**Input:** Client name + 3 competitors + 5 question areas  
-**Output:** 15-page brief with sourced quotes, pricing tables, feature gaps, positioning map, recommended angles  
-**Time saved:** 5–7 hours per engagement  
-**My intervention:** Verify 2–3 critical claims manually; the rest I trust
+2. **Review the spec** (15 minutes). I catch two wrong assumptions: the client uses Stripe Connect, not standard Stripe, and they need the dashboard in their existing React admin panel, not a standalone app. I update the spec and re-run Agent 1. Fixed.
 
----
+3. **Feed spec + codebase to Agent 2** (3 minutes). I @mention the existing webhook router, the Stripe client wrapper, the auth middleware, and the admin panel's component library. Agent 2 generates a PR with 4 files: the handler, the idempotency key store (Redis), the retry queue (BullMQ), and the dashboard components.
 
-## The Stack (Specific Versions, Real Costs)
+4. **Run Agent 3 review** (automatic, 45 seconds). It catches a SQL injection risk in the dashboard's filter parameter, a missing index on the idempotency key column, and that I'm using `any` types in three places. I fix all three in 10 minutes.
 
-| Component | Tool | Monthly Cost |
-|-----------|------|--------------|
-| Orchestration | LangGraph 0.1.12 (self-hosted) | $0 |
-| Planning/Critic | Claude 3.5 Sonnet (API) | ~$45 |
-| Execution | GPT-4o (API) | ~$60 |
-| Formatting | Claude 3 Haiku (API) | ~$8 |
-| Browser | Playwright + Bright Data residential proxies | $35 |
-| Vector search | Qdrant Cloud (1GB) | $12 |
-| Monitoring | LangSmith (free tier) | $0 |
-| **Total** | | **~$160/month** |
+5. **Manual integration testing** (45 minutes). This is the part I still do. Spin up Stripe CLI, trigger real webhook events, verify the dashboard shows them, test the retry button, confirm idempotency works when I spam the same event 50 times.
 
-At my average billable rate, that $160 buys back ~20 hours. The math is obscene.
+**Total: ~2.5 hours.** Client gets the PR by 11:30 AM with a note: "Ready for your review—tests pass, deployed to staging at [link]."
 
----
+## What I Actually Pay For (And What I Don't)
 
-## The Guardrails That Prevent Disasters
+| Tool | Monthly Cost | What It Replaces |
+|------|-------------|------------------|
+| Cursor Pro | $20 | 6-8 hours of boilerplate/scaffolding |
+| Claude API (Opus + Sonnet) | ~$44 | 15-20 hours of spec writing + code review |
+| GPT-4o API | ~$25 | 10-12 hours of first-draft implementation |
+| **Total** | **$89** | **~35 hours/month** |
 
-I learned these the expensive way.
+At my $125/hour rate, that's $4,375 of billable time recovered for $89. The math is obscene.
 
-**1. Every agent run requires a signed approval artifact.**  
-Before an agent touches a client repo or sends a deliverable, it generates a `RUN_PLAN.md` with: task breakdown, estimated tool calls, risk flags, rollback steps. I approve with a git commit. No approval = no run.
+But I don't pay for:
+- **Copilot** ($10/month) — Cursor's inline edit (Cmd+K) is better for my workflow
+- **Devin/Cursor Agent/other "autonomous" tools** — They get stuck on environment setup, dependency conflicts, and the weird legacy code patterns every client codebase has
+- **Local models** — Tried Llama 3.1 70B on a 4090. Great for chat, fails at multi-file refactors across 200+ file codebases
 
-**2. Critics use a different model than Executors.**  
-Same model hallucinates the same way. Cross-model criticism catches 87% of fabrication in my logs (measured over 200 runs).
+## The One Trade-Off I Won't Sugarcoat
 
-**3. Hard token budgets per task.**  
-Planner: 8k tokens. Executor: 32k per sub-task. Critic: 16k. Compiler: 4k. Prevents runaway loops that once cost me $40 in a single night.
+**I've lost the ability to estimate accurately.**
 
-**4. Client data never leaves my machine.**  
-Agents run in a Docker container with no network except allowed APIs. Proxies handle external research. No client code or strategy hits Anthropic/OpenAI logs.
+When I wrote every line myself, I knew: "This webhook handler is 8 hours." Now? The agents might nail it in 90 minutes, or they might hallucinate a Redis connection pool that doesn't exist in the client's infrastructure, sending me down a 3-hour debugging rabbit hole. The variance is massive.
 
----
+Last month I quoted a project at 20 hours based on "agents will handle the CRUD." The agents generated beautiful CRUD. But the client's PostgreSQL had a 12-year-old trigger system that cascaded deletes in ways the agents couldn't see from the schema alone. I spent 14 hours untangling that. Project took 34 hours. I ate the 14-hour overage.
 
-## The Honest Limitation
+**My rule now:** I quote based on *my* manual time, not agent time. If agents save me hours, that's margin—not a lower quote. Clients don't pay for my tools; they pay for outcomes. But I have to be honest with myself: the estimation muscle has atrophied.
 
-**Agents cannot negotiate scope.**
+## What Still Requires Me
 
-When a client says "can you also add dark mode?" in a Slack thread, my agent sees a new requirement. It doesn't know the contract says "3 revisions max" or that the client hasn't paid the last invoice or that the PM is on vacation.
-
-I tried building a "scope guardian" agent that cross-references contracts and payment status. It generated false positives—flagging legitimate in-scope work because the contract language was ambiguous. The cost of a missed upsell (agent says no, client walks) outweighs the cost of occasional scope creep.
-
-So I still read Slack. I still send the "that's out of scope, here's a change order" emails. That 15% of communication stays human.
-
----
-
-## How to Start Without Boiling the Ocean
-
-**Week 1:** Pick one repetitive deliverable. Build a single-agent pipeline (no critic loop yet). Measure time saved vs. manual.
-
-**Week 2:** Add the critic. Compare output quality on 5 historical projects. Track false positive/negative rates.
-
-**Week 3:** Add the planner. Feed it vague briefs. See how often the task breakdown matches what you'd write.
-
-**Week 4:** Integrate with your delivery mechanism (GitHub, Notion, Google Drive, email). Automate the handoff.
-
-Total build time for my current system: 6 weekends spread over 3 months. Not a side project—infrastructure investment.
-
----
-
-## What Clients Notice (And What They Don't)
-
-**They notice:** Faster first drafts (24h instead of 72h), consistent formatting, fewer "I'll get back to you on that" delays.
-
-**They don't notice:** The agent wrote the first pass of the API spec. The agent generated the competitor pricing table. The agent drafted the onboarding email sequence.
-
-**One client asked:** "How do you turn these around so fast?"  
-I said: "Better tooling."  
-They said: "Whatever it is, keep doing it."
-
----
-
-## The Metric I Watch
-
-**Agent hours / Total billed hours**
-
-Target: 40–50%. Above 50% and quality review becomes the bottleneck
+- **Architecture decisions** — "Should this be a separate service or a module?" Agents argue both sides convincingly. I decide.
+- **Client communication** — Explaining *why* we chose BullMQ over pg-boss, translating technical risk into business language, saying "no" to scope creep
+- **Debugging production incidents** — At 2 AM when the webhook handler deadlocks, no agent has the full context of the last 6 deploys
+- **Legacy code archaeology** — The
