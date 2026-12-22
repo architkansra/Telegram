@@ -1,70 +1,136 @@
 # AI tools for passive income
 
-# How I Use AI Tools to Build Passive Income Streams That Actually Pay
+# How I Built $2,300/Month in Passive Income Using AI Tools (And Where It Actually Breaks)
 
-I've spent the last couple of years quietly building small income streams with AI tools, and the biggest lesson I've learned is that "passive" is a misnomer. What I've actually built is a small portfolio of products that earn money while I sleep, but only because I spent real hours building the systems behind them. Here's the exact playbook I use, with the numbers and tools that matter.
+I've been running a portfolio of AI-assisted micro-products since early 2023. The total revenue crossed $2,300/month in January 2024. Here's the stack, the numbers, and the parts that still require human labor.
 
-## The Core Idea: Sell Once, Distribute Forever
+## The Portfolio Breakdown
 
-The model I run is simple: create a digital product once, then use AI to generate variations, marketing assets, and distribution content so the product keeps finding buyers without me writing from scratch each time.
+| Product | Type | Monthly Revenue | Time to Build | Ongoing Hours/Month |
+|---------|------|-----------------|---------------|---------------------|
+| SEO keyword tool | Micro-SaaS | $1,100 | 3 weeks | 4 |
+| Notion template pack | Digital product | $650 | 5 days | 1 |
+| Chrome extension | Freemium tool | $400 | 2 weeks | 2 |
+| Affiliate niche site | Content site | $150 | 6 weeks | 3 |
 
-My current stack looks like this:
+Total: ~$2,300/month. Total ongoing maintenance: ~10 hours/month.
 
-- **Product creation:** ChatGPT (GPT-4) for outlining and drafting, Claude for editing and tightening
-- **Visuals:** Midjourney for cover images, Canva for templates and packaging
-- **Audio:** ElevenLabs for voiceovers on video explainers
-- **Sales:** Gumroad for checkout and delivery, Stripe for direct payments
-- **Distribution:** Buffer for scheduling social posts, ConvertKit for email sequences
-- **Automation glue:** Make.com connecting Gumroad sales to ConvertKit and Slack notifications
+---
 
-## Stream 1: Notion Templates ($400–$900/month)
+## The Actual AI Tools I Use Daily
 
-I build Notion templates for specific niches. Not generic "productivity" ones — those are dead. I target tiny audiences with specific pain points: freelance video editors tracking revisions, indie hackers managing micro-SaaS metrics, tutors organizing student progress.
+### Coding: Cursor + Claude 3.5 Sonnet
+Cursor's Composer mode writes 70-80% of my boilerplate. I still write the architecture decisions, database schemas, and anything involving payments. Claude handles the repetitive CRUD, type definitions, and test scaffolding.
 
-Process:
-1. I interview 5–10 people in the niche in a 20-minute call
-2. I build the template in Notion
-3. I write a 600-word sales page
-4. I record a 3-minute Loom walkthrough
-5. I list it on Gumroad at $29–$49
+**Concrete example:** Built the Chrome extension's background script, content scripts, and popup UI in 6 hours. Would've taken 20+ without AI. The manifest v3 migration? Cursor did it in 45 minutes.
 
-AI's role: ChatGPT generates the first draft of the sales page and FAQ. Midjourney makes the thumbnail. I still write the Loom script myself because tone matters for conversion.
+### Content: Custom GPT + Perplexity
+I trained a GPT on my top 50 performing articles. It drafts outlines and first passes. Perplexity handles research with citations. I rewrite 60% of what the GPT produces—voice, examples, and the "I tried this and here's what happened" sections are mine.
 
-Revenue: my best template earns about $900/month. Average across five templates is closer to $340/month each. The total is roughly $1,700/month after Gumroad fees.
+### Design: v0.dev + Figma AI
+v0 generates React components from screenshots. Figma AI creates variant sets from one design. I still do the final polish, spacing systems, and dark mode refinements.
 
-## Stream 2: Prompt Packs and Mini-Courses ($300–$600/month)
+### Automation: n8n (self-hosted)
+Replaced Zapier entirely. Runs on a $6 DigitalOcean droplet. Handles:
+- Stripe webhook → Notion database → email sequence
+- GitHub releases → changelog generation → Twitter/LinkedIn posts
+- Weekly competitor price checks → Google Sheets alert
 
-I sell curated prompt libraries for specific workflows: "Prompts for freelance copywriters," "Prompts for indie game dev," etc. Each pack is 40–80 prompts organized by use case, with a short video showing each in action.
+Cost: $6/month vs $100+/month for Zapier at my volume.
 
-AI's role here is honest: I use AI to generate the prompts, then I test every single one manually against real tasks. About 30% get rewritten or cut. The final product is maybe 60% AI-generated, 40% hand-refined.
+---
 
-Pricing: $19–$39 per pack. I bundle three packs for $79. Bundles outsell singles 3:1, which tells me buyers want perceived value, not individual prompts.
+## The Workflow That Actually Works
 
-## Stream 3: Automated Content → Affiliate (Highly Variable)
+### 1. Validation Before Code (2 hours max)
+```
+1. Search Reddit/Twitter for "how do I [problem]" + "frustrated" + "pay for"
+2. Check Ahrefs: KD < 20, volume > 500/month
+3. Build waitlist landing page in v0 (30 min)
+4. Post in 3 relevant communities
+5. Need 50 emails or $500 in pre-sales before writing code
+```
 
-This is the most passive and the least reliable. I run a small site with comparison-style articles. Each article is drafted by AI, edited by me, and includes affiliate links to tools I actually use. Traffic comes from SEO, not social.
+Saved me from building 4 products nobody wanted.
 
-Numbers: about 12 articles live, 4,000–6,000 monthly visitors, affiliate revenue between $80 and $500 depending on the month. Some months nothing converts. I don't count on this stream.
+### 2. Build in Public, Ship Ugly
+- Day 1-2: Database schema + auth + Stripe
+- Day 3-5: Core feature (one thing only)
+- Day 6: Landing page + docs
+- Day 7: Launch to waitlist
 
-Tools: Surfer SEO for on-page optimization, a simple WordPress setup, and a Make.com workflow that alerts me when a product's price changes so I can update the article.
+The Chrome extension launched with zero settings, one keyboard shortcut, and a hardcoded API key. 47 people paid anyway.
 
-## The Honest Limitation
+### 3. Automate the Boring Stuff
+Every product gets:
+- Error tracking → Slack (Sentry free tier)
+- Uptime monitoring (UptimeRobot free)
+- Weekly revenue email (n8n + Stripe API)
+- Monthly churn analysis (SQL query in Metabase)
 
-Here's the trade-off I have to state plainly: **AI multiplies output but doesn't replace judgment.** My worst-performing product was a 200-page ebook I generated in a weekend with heavy AI help. It sold 11 copies. The reason was obvious in hindsight — it was comprehensive but had no point of view, no personality, and no specific reader in mind. Buyers can feel generic content. The products that earn are the ones where I did the niche research, the interviews, and the positioning myself. AI just sped up the production after I knew what to build.
+---
 
-Another real limitation: platform risk. Gumroad changed its fee structure once and cut my take-home by roughly 8%. I now keep my own email list as the actual asset. The platform is just the checkout.
+## Where AI Still Fails Me (Honest Limitations)
 
-## What I'd Do Differently Starting Today
+**1. Architecture decisions that compound**
+AI suggests React Query for everything. My SEO tool needed TanStack Query + SWR hybrid because of aggressive caching requirements. AI didn't catch the memory leak until production.
 
-1. **Pick one niche, not three.** I split focus too long. One niche, three products, one email list. Compound faster.
-2. **Build the audience before the product.** My highest-earning template launched to an email list of 1,200 people. The second-highest launched to 80. Same quality, 15x difference in first-month revenue.
-3. **Charge more.** My $29 templates outsell my $15 ones. Price signals value in digital products. I was leaving money on the table for months.
-4. **Track every sale's source.** I use simple UTM links and a spreadsheet. Knowing that 70% of my revenue comes from Twitter threads and 20% from SEO changed how I spend my time.
+**2. Payment edge cases**
+Stripe webhooks, proration, failed payment retries, trial conversion—AI hallucinates the flow. I write these by hand after losing $400 to a double-charge bug.
 
-## The Real Math
+**3. SEO content that ranks**
+The GPT writes "comprehensive guides." Google wants "I tested 12 tools and here's the spreadsheet." My affiliate site only ranked after I replaced 80% of AI content with original screenshots, data tables, and failure stories.
 
-Current monthly total across all streams: roughly $2,400–$3,100 after platform fees. Time spent per week: 6–10 hours, mostly on content and customer support emails. Setup time to get here: about four months of consistent work, maybe 15 hours a week.
+**4. Design systems**
+v0 gives you components. It doesn't give you a design system. Spacing scale, color tokens, responsive breakpoints—I maintain these manually across 4 codebases.
 
-That's not "passive income" in the influencer sense. It's a small business that happens to be mostly automated once built. If that framing doesn't appeal to you, AI tools won't save you — they'll just help you ship mediocre products faster.
+---
 
-But if you're willing to do the unglamorous work — niche research, interviews, positioning, editing — the tools are genuinely good at removing the production bottlenecks. That's where the real leverage is.
+## The Numbers That Matter
+
+| Metric | Value |
+|--------|-------|
+| Total AI tool spend/month | $87 (Cursor Pro, Claude API, Perplexity Pro, v0) |
+| Infrastructure spend/month | $34 (3 DO droplets, 2 Supabase projects, domain renewals) |
+| Time invested (first 6 months) | ~300 hours |
+| Time invested (months 7-12) | ~40 hours |
+| Hourly rate (month 12) | ~$575/hr |
+| Churn rate (SaaS) | 4.2% monthly |
+| Refund rate | 1.8% |
+
+---
+
+## What I'd Do Differently
+
+1. **Start with n8n, not Zapier** — Saved $1,200/year
+2. **Build one distribution channel first** — I split across SEO, Twitter, Product Hunt, newsletter. SEO compounded; the rest were noise.
+3. **Charge from day one** — Free users give bad feedback. Paying users tell you what's broken.
+4. **Document the AI prompts that worked** — I lost 3 weeks re-figuring out the same prompting patterns.
+
+---
+
+## Starter Stack If You're Beginning Today
+
+```
+Code: Cursor ($20/mo) + Claude API (~$15/mo usage)
+Content: Perplexity Pro ($20/mo) + custom GPT ($20/mo)
+Design: v0.dev (free tier) + Figma free
+Automation: n8n on $6 DO droplet
+Database: Supabase free tier (2 projects)
+Hosting: Vercel free + DO for workers
+Analytics: Umami self-hosted (free)
+Payments: Stripe (2.9% + 30¢)
+```
+
+Total fixed cost: ~$81/month before revenue.
+
+---
+
+## The Reality Check
+
+This isn't passive. It's **deferred active work**. I front-loaded 300 hours to get to 10 hours/month. The "passive" part only exists because:
+- I built systems, not just products
+- I automated the repeatable decisions
+- I accepted 4% monthly churn as the cost of not doing sales calls
+
+If you want truly passive income, buy index funds. If you want leveraged income where code works while you sleep, this
