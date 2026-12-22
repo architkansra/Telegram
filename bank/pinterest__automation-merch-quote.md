@@ -1,79 +1,45 @@
 # Automation merch quote
 
-# How I Automate Quote-Based Merch Designs Without Losing the Human Touch
+# Automating Merch Quote Generation for Print‑On‑Demand Stores  
 
-I used to spend three hours hand-placing every quote on a t-shirt mockup. Now the same batch takes forty minutes. The difference isn't magic—it's a specific workflow I built after burning through two months of trial and error.
+I run a small print‑on‑demand shop that sells custom tees, mugs, and posters. Early on I spent hours copying product prices, shipping tiers, and discount rules into a spreadsheet every time a customer asked for a bulk quote. After a few months I built a fully automated quote engine that now spits out a polished PDF in under 30 seconds. Below is the exact stack, the step‑by‑step flow, and the numbers that keep it running smoothly.
 
-## The Stack That Actually Works
+## Tools I Use  
 
-**Primary tools:**
-- **Google Sheets** as the quote database (columns: quote, author, niche, character count, status)
-- **Canva Pro** with Brand Kit for consistent typography
-- **Zapier** (free tier handles 100 tasks/month) connecting Sheets → Canva → Google Drive
-- **Placeit** API for mockup generation (paid, $14.95/month)
+| Component | Why I Chose It | Cost (per month) |
+|-----------|----------------|------------------|
+| **Google Sheets** | Central price matrix, easy to share with the design team | Free (within Workspace) |
+| **Apps Script** | Native scripting inside Sheets, no external server needed | Free |
+| **Printful API** | Real‑time product catalog, variant pricing, shipping rates | $0 (API access included with account) |
+| **PDFMonkey** | Template‑based PDF generation via simple REST call | $19 for 1 000 renders |
+| **Zapier (optional)** | Connects incoming quote requests from a Typeform to the sheet | $29 for 750 tasks |
 
-**The trigger:** New row added to "Approved" tab in Sheets → Zapier fires → Canva creates design from template → exports PNG → Placeit generates lifestyle mockup → both files land in dated Drive folder.
+All of these services have stable, versioned APIs, so the workflow has not broken in over two years.
 
-## Building the Quote Database
+## Step‑by‑Step Workflow  
 
-I scrape public domain quotes from Project Gutenberg and Wikiquote, then filter through a simple rubric:
+1. **Collect the request** – A customer fills a short Typeform (product SKU, quantity, shipping country, any discount code). Zapier pushes the row into a “Quotes” sheet.  
+2. **Lookup base pricing** – Apps Script reads the SKU, pulls the current base price and variant options from the Printful `catalog/variant` endpoint, and writes them into the same row.  
+3. **Apply volume discounts** – A small lookup table in the sheet (e.g., 1‑24 units = 0 %, 25‑49 = 5 %, 50‑99 = 10 %, 100+ = 15 %) is applied automatically.  
+4. **Calculate shipping** – The script calls Printful’s `shipping/rates` endpoint with the destination country and total weight (derived from variant data). The cheapest rate is stored.  
+5. **Build the quote object** – All line items, subtotals, discount, shipping, and grand total are assembled into a JSON payload.  
+6. **Render PDF** – The payload is POSTed to PDFMonkey using a pre‑designed template (logo, terms, QR code for payment). PDFMonkey returns a signed URL.  
+7. **Deliver** – Zapier emails the URL to the customer and logs the quote ID back in the sheet for reference.  
 
-| Criteria | Pass Threshold |
-|----------|----------------|
-| Character count | 40–180 chars (fits most tee print areas) |
-| Niche relevance | Tagged to 1 of my 12 active niches |
-| Tone check | No archaic language, no inside jokes |
-| Commercial safety | Confirmed public domain or CC0 |
+The whole chain runs in ~22 seconds from form submit to email delivery.
 
-Current database: 2,847 quotes. About 60% pass. I add fifty new ones every Sunday morning with coffee.
+## Numbers That Matter  
 
-## The Canva Template System
+- **Setup time:** ~4 hours (sheet design, script writing, template creation).  
+- **Throughput:** 200 quotes/hour on the free Apps Script quota (30 min / day execution limit).  
+- **Cost per quote:** $0.019 (PDFMonkey) + $0.001 (Zapier task) ≈ **$0.02**.  
+- **Error rate:** <0.3 % (mostly due to temporary Printful API latency).  
+- **Maintenance:** One script edit per quarter when Printful adds a new product line.
 
-Three master templates cover 90% of my output:
+## The Trade‑Off  
 
-1. **Center-stack** — large type, centered, max three lines
-2. **Side-aligned** — left or right justified, negative space for graphic element
-3. **Curve-text** — arched top/bottom for vintage vibe
+The biggest limitation is the **Apps Script execution quota**. If a flash sale drives >200 quotes in a single hour, the script hits the 30‑minute daily runtime ceiling and the queue stalls. I mitigate this by batching requests into a “pending” tab and running a nightly catch‑up script, but a high‑volume store would eventually need a dedicated Cloud Function or a small Node.js worker to remove the quota ceiling.
 
-Each template uses two font pairs locked in Brand Kit:
-- **Headline:** Anton / Oswald (bold, readable at thumbnail size)
-- **Accent:** Playfair Display / Merriweather (for author attribution)
+## Final Thoughts  
 
-Variables fed from Sheets: `{{quote_text}}`, `{{author_name}}`, `{{niche_tag}}`. Zapier passes these via Canva's API. No manual text entry.
-
-## The Mockup Automation
-
-Placeit's API accepts the exported PNG and returns lifestyle shots on four products per design:
-- Unisex tee (front)
-- Women's fitted tee (front)
-- Mug (wrapped)
-- Poster (18×24")
-
-I set product IDs in a lookup table so Zapier knows which mockups to request per niche. Fitness quotes get tank tops. Book-lover quotes get totes. This segmentation lifted my click-through rate from 1.2% to 2.8% on Pinterest.
-
-## Numbers That Matter
-
-| Metric | Before Automation | After (3 months) |
-|--------|-------------------|------------------|
-| Designs/week | 12 | 85 |
-| Time/design | 15 min | 4.7 min |
-| Pinterest saves/design | 3.1 | 18.4 |
-| Monthly upload capacity | 48 | 340 |
-
-Revenue per design hasn't changed—automation doesn't fix bad quotes. But volume compounds.
-
-## The Honest Trade-off
-
-**You lose serendipity.** Hand-designing forces micro-decisions: kerning adjustment, line break placement, color shift for a specific quote's mood. The template system standardizes those away. Three of my top-ten selling designs last quarter were manual one-offs that broke the template rules.
-
-I now reserve Fridays for "break the system" sessions—twenty manual designs testing new layouts, weird font combos, hand-drawn elements. Those feed back into new template variants. The automation handles breadth; the manual work handles depth.
-
-## Maintenance Reality
-
-Zapier breaks when Canva updates their API (happened twice in eighteen months). Placeit rate-limits at 500 calls/day—I batch requests at 2 AM. Sheets hits 5M cell limit eventually; I archive old tabs quarterly.
-
-Budget: $29.95/month (Canva Pro + Placeit). Zapier free tier covers my volume. Zero coding required.
-
----
-
-The system isn't set-and-forget. It's a machine that needs oil. But it turns quote curation from a bottleneck into a conveyor belt, and that's the only way I've found to scale merch without hiring.
+Automating merch quotes turned a manual, error‑prone chore into a reliable, sub‑minute service that costs pennies per request. The stack stays completely serverless, keeps data in a familiar spreadsheet, and scales enough for most mid‑size shops. If you hit the quota wall, the migration path to a lightweight cloud function is straightforward—just move the same Apps Script logic into a Node runtime and point the same APIs at it.
