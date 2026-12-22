@@ -1,41 +1,79 @@
 # Automation merch quote
 
-# How I Built a Quote-to-Merch Pipeline That Runs While I Sleep
+# How I Automate Quote-Based Merch Designs Without Losing the Human Touch
 
-The first time I sold a shirt with a quote I didn't write, I made $3.47 profit. The margin was thin because I'd paid a designer $15 for a single typography layout. That was the moment I decided to automate the entire quote-to-merch workflow.
+I used to spend three hours hand-placing every quote on a t-shirt mockup. Now the same batch takes forty minutes. The difference isn't magic—it's a specific workflow I built after burning through two months of trial and error.
 
-## The System Architecture
+## The Stack That Actually Works
 
-I run three connected automations:
+**Primary tools:**
+- **Google Sheets** as the quote database (columns: quote, author, niche, character count, status)
+- **Canva Pro** with Brand Kit for consistent typography
+- **Zapier** (free tier handles 100 tasks/month) connecting Sheets → Canva → Google Drive
+- **Placeit** API for mockup generation (paid, $14.95/month)
 
-**1. Quote Harvesting** — A Python script pulls from three public domain sources (Project Gutenberg, Wikiquote, and a curated CSV of 12,000+ verified public domain quotes). It filters by character count (under 160 chars for readable merch), removes duplicates via fuzzy matching, and tags each with theme keywords using spaCy's NER model.
+**The trigger:** New row added to "Approved" tab in Sheets → Zapier fires → Canva creates design from template → exports PNG → Placeit generates lifestyle mockup → both files land in dated Drive folder.
 
-**2. Design Generation** — A Node.js worker pulls approved quotes from Airtable, then hits the Printful API with pre-tested layout templates. I maintain 47 templates across 5 product types (tees, mugs, posters, totes, phone cases). Each template defines font pairings, text wrapping rules, and safe zones. The worker generates 200-300 variants per batch run.
+## Building the Quote Database
 
-**3. Listing Deployment** — Another worker pushes successful mockups to Etsy and Shopify via their APIs. It writes SEO titles using a template: `[Quote] - [Author] | [Theme] Quote [Product Type] | Gift for [Occasion]`. Tags pull from a master keyword list I refined over 18 months of search data.
+I scrape public domain quotes from Project Gutenberg and Wikiquote, then filter through a simple rubric:
 
-## Concrete Numbers
+| Criteria | Pass Threshold |
+|----------|----------------|
+| Character count | 40–180 chars (fits most tee print areas) |
+| Niche relevance | Tagged to 1 of my 12 active niches |
+| Tone check | No archaic language, no inside jokes |
+| Commercial safety | Confirmed public domain or CC0 |
 
-- **Setup cost**: $0 (all APIs free tier, self-hosted on Railway $5/month)
-- **Time to first automated sale**: 11 days after deployment
-- **Current catalog**: 2,847 live listings across 2 shops
-- **Monthly revenue**: $340-520 (highly seasonal, Q4 doubles)
-- **Maintenance**: 2-3 hours/month reviewing rejected designs, updating keyword list
+Current database: 2,847 quotes. About 60% pass. I add fifty new ones every Sunday morning with coffee.
 
-## The Tool Stack
+## The Canva Template System
 
-| Layer | Tool | Why |
-|-------|------|-----|
-| Orchestration | n8n (self-hosted) | Visual debugging, retry logic, webhook triggers |
-| Quote DB | Airtable (free tier) | Human review interface, formula fields for filtering |
-| Design API | Printful | Reliable mockups, no inventory risk |
-| Marketplaces | Etsy API, Shopify Admin API | Where the buyers are |
-| Monitoring | Healthchecks.io + Slack | Silent failures are the enemy |
+Three master templates cover 90% of my output:
 
-## One Honest Limitation
+1. **Center-stack** — large type, centered, max three lines
+2. **Side-aligned** — left or right justified, negative space for graphic element
+3. **Curve-text** — arched top/bottom for vintage vibe
 
-**Quality control doesn't scale automatically.** The system generates technically valid designs, but 12-18% come out visually awkward—text too close to edges, awkward line breaks, font weight clashes with the quote's tone. I still manually approve every batch before deployment. Tried training a CLIP-based aesthetic scorer; false positive rate stayed above 22%. Human eyes catch what metrics miss.
+Each template uses two font pairs locked in Brand Kit:
+- **Headline:** Anton / Oswald (bold, readable at thumbnail size)
+- **Accent:** Playfair Display / Merriweather (for author attribution)
 
-## What I'd Do Differently
+Variables fed from Sheets: `{{quote_text}}`, `{{author_name}}`, `{{niche_tag}}`. Zapier passes these via Canva's API. No manual text entry.
 
-Start with one product type (tees) and one marketplace (Etsy). I built for five products and two shops simultaneously. The complexity tax delayed first revenue by three weeks. Narrow scope, prove the loop, then expand.
+## The Mockup Automation
+
+Placeit's API accepts the exported PNG and returns lifestyle shots on four products per design:
+- Unisex tee (front)
+- Women's fitted tee (front)
+- Mug (wrapped)
+- Poster (18×24")
+
+I set product IDs in a lookup table so Zapier knows which mockups to request per niche. Fitness quotes get tank tops. Book-lover quotes get totes. This segmentation lifted my click-through rate from 1.2% to 2.8% on Pinterest.
+
+## Numbers That Matter
+
+| Metric | Before Automation | After (3 months) |
+|--------|-------------------|------------------|
+| Designs/week | 12 | 85 |
+| Time/design | 15 min | 4.7 min |
+| Pinterest saves/design | 3.1 | 18.4 |
+| Monthly upload capacity | 48 | 340 |
+
+Revenue per design hasn't changed—automation doesn't fix bad quotes. But volume compounds.
+
+## The Honest Trade-off
+
+**You lose serendipity.** Hand-designing forces micro-decisions: kerning adjustment, line break placement, color shift for a specific quote's mood. The template system standardizes those away. Three of my top-ten selling designs last quarter were manual one-offs that broke the template rules.
+
+I now reserve Fridays for "break the system" sessions—twenty manual designs testing new layouts, weird font combos, hand-drawn elements. Those feed back into new template variants. The automation handles breadth; the manual work handles depth.
+
+## Maintenance Reality
+
+Zapier breaks when Canva updates their API (happened twice in eighteen months). Placeit rate-limits at 500 calls/day—I batch requests at 2 AM. Sheets hits 5M cell limit eventually; I archive old tabs quarterly.
+
+Budget: $29.95/month (Canva Pro + Placeit). Zapier free tier covers my volume. Zero coding required.
+
+---
+
+The system isn't set-and-forget. It's a machine that needs oil. But it turns quote curation from a bottleneck into a conveyor belt, and that's the only way I've found to scale merch without hiring.
