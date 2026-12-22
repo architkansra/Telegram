@@ -1,80 +1,67 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Actually Pay the Bills
+# How I Built Three Automation Side Hustles That Pay My Mortgage
 
-I've been writing automation scripts for clients since 2019. Most of what I see sold as "passive income automation" is either snake oil or requires way more maintenance than advertised. Here's what actually works for me.
+I didn't set out to build a portfolio of automated income streams. I just got tired of doing the same repetitive tasks for clients who kept asking for the same things.
 
-## The Three That Stuck
+## The First One: PDF Invoice Extraction for Accounting Firms
 
-### 1. Etsy Shop Automation for Digital Products
+A local CPA firm paid me $2,800 to build a script that pulls line items from 200+ PDF invoices a month and drops them into their QuickBooks import template. The stack: Python, `pdfplumber` for extraction, `pandas` for cleaning, and a simple GUI built with `tkinter` so their paralegal could run it without touching a terminal.
 
-A friend sells printable planners on Etsy. She was spending 15 hours a week manually uploading listings, updating tags, and responding to "where's my download" messages.
+**What it actually does:** Drag a folder of PDFs onto the executable. It spits out a CSV formatted exactly how their import tool expects. Edge cases: handwritten notes on scanned pages (flags for manual review), multi-page invoices (concatenates), vendor name variations (fuzzy matches against a master list I maintain in a Google Sheet).
 
-I built her a system using the Etsy API (via `etsy-python` wrapper) that:
-- Pulls new designs from a shared Google Drive folder via webhook
-- Generates SEO-optimized titles and tags using a keyword database I maintain in Airtable
-- Creates listings with all 13 photo slots filled from standardized templates
-- Auto-delivers digital files and sends a branded thank-you email with cross-sell links
+**Revenue:** $350/month retainer for maintenance and the occasional vendor list update. Took me three weekends to build the first version. The retainer covers my time when QuickBooks changes their import format — happens about twice a year.
 
-**Result:** She went from 15 hours/week to 2 hours/week managing the shop. Revenue increased 40% because listings go live within minutes of design completion instead of days.
+## The Second: Etsy Listing Generator for Print-on-Demand Sellers
 
-**The catch:** Etsy's API rate limits are brutal. I hit 429 errors constantly until I implemented exponential backoff with jitter and a local SQLite cache. The wrapper doesn't handle this natively. You'll write your own retry logic.
+A friend sells motivational quote posters. She was spending 15 hours a week manually creating listings: resizing images, writing SEO titles, picking tags, setting prices across 12 product variants per design.
 
-### 2. Lead Enrichment Pipeline for B2B Agencies
+I built her a Node.js CLI tool that takes a folder of designs and a JSON config file, then uses the Printful API to create draft products, the Etsy API to push listings, and `sharp` to generate all required image sizes (5 ratios, 3 DPIs each).
 
-Three marketing agencies pay me $800/month each for this. They upload CSVs of raw leads (company name, maybe a domain). My pipeline returns: verified email, LinkedIn profile, tech stack, funding history, and a personalized icebreaker.
+**Config example:**
+```json
+{
+  "designs": "./input",
+  "titleTemplate": "{designName} | Motivational Wall Art | {style} Decor",
+  "tags": ["motivation", "wall art", "home decor", "office decor", "gift"],
+  "pricing": { "baseMarkup": 2.4, "saleDiscount": 0.15 },
+  "variants": ["canvas", "framed", "poster", "metal", "acrylic"]
+}
+```
 
-Stack:
-- **Apollo.io API** for contact data ($49/month for 1,000 credits)
-- **BuiltWith API** for tech stack ($295/month, but I split across clients)
-- **Crunchbase API** for funding data (free tier covers us)
-- **OpenAI GPT-4o-mini** for icebreaker generation (~$0.002 per lead)
-- **n8n** self-hosted on a $6 DigitalOcean droplet for orchestration
+**Revenue:** She pays me 8% of gross sales from automated listings. Averages $420/month. The tool runs on a $5 DigitalOcean droplet via cron every Tuesday at 3 AM.
 
-The n8n workflow: webhook receives CSV → splits into items → parallel API calls with error handling → merges results → writes to Google Sheets → sends Slack notification.
+**The catch:** Etsy's API rate limits are brutal. I spend ~2 hours a month adjusting backoff logic when they tighten limits. That's the maintenance tax nobody mentions in "passive income" posts.
 
-**Numbers:** Processes ~2,000 leads/month per agency. 73% email verification rate. Agencies report 34% higher reply rates on enriched sequences.
+## The Third: Lead Enrichment for a B2B Cold Email Agency
 
-**The catch:** Data freshness decays fast. Apollo emails bounce at ~12% after 60 days. I built a re-verification cron that runs monthly, but it burns credits. Clients forget this and blame me when bounce rates climb.
+An agency owner I met at a coworking space needed to enrich 5,000 leads/month with company size, tech stack, and verified emails. They were paying Apollo $0.10/lead and hitting rate limits.
 
-### 3. Amazon FBA Reimbursement Auditor
+I wrote a Go service that chains together: Hunter.io for email verification, BuiltWith for tech stack, and a custom scraper for LinkedIn company pages (with proper delays and rotating proxies). Results get cached in Redis for 30 days to avoid re-enriching.
 
-Amazon owes sellers money constantly: lost inventory, damaged goods, fee overcharges, customer returns never received. Most sellers don't audit. I automated it.
+**Stack:** Go, Redis, PostgreSQL, Colly for scraping, Docker Compose on a Hetzner VPS ($12/month).
 
-The system:
-- Pulls 18 report types via SP-API (Inventory, Returns, Reimbursements, FBA Fees, etc.)
-- Cross-references: units shipped vs. units received at FC, customer refunds vs. items returned to inventory, expected fees vs. charged fees
-- Flags discrepancies with evidence packets (report IDs, dates, ASINs, amounts)
-- Generates pre-filled CASE templates for Seller Support
+**Revenue:** $1,200/month flat fee. They send me a CSV via SFTP, I return an enriched CSV 4 hours later. SLA: 99% email verification rate or they don't pay that month. Hasn't happened yet.
 
-**Result:** My average client recovers $3,200–$8,700 in the first run. I charge 25% of recovered amount, capped at $2,000 per audit. Runs quarterly.
-
-**The catch:** SP-API approval takes 4–8 weeks and requires a verified developer account with AWS infrastructure. The documentation is terrible. I spent three weeks just getting the LWA token exchange working reliably. Most people quit here.
-
-## The Meta-Lesson: Sell the Outcome, Not the Tool
-
-Clients don't want "a Python script." They want "15 hours back per week" or "$5,000 found money." I position every deliverable as:
-
-> "You currently spend X hours on Y. I'll build a system that reduces it to Z hours and saves/earns you $A. You pay $B. Here's the ROI."
-
-Three concrete things that made this work:
-
-1. **Monthly retainer, not project fees.** The Etsy automation is $300/month. The lead enrichment is $800/month. The FBA auditor is percentage-based. Recurring revenue means I maintain and improve instead of disappearing after delivery.
-
-2. **Human-in-the-loop checkpoints.** Every system has a manual approval step before external actions (posting listings, sending emails, opening cases). This prevents catastrophic errors and lets clients trust the automation.
-
-3. **Documentation I actually use.** Each system has a Notion page with: architecture diagram, credential locations (1Password vault paths), common failure modes with fixes, and runbook for me or a subcontractor. When something breaks at 2 AM, I don't rely on memory.
+**The trade-off I don't talk about enough:** This one requires the most ongoing attention. LinkedIn changes their DOM structure quarterly. Hunter.io rotates API keys. I budget 6 hours/month for maintenance and still get 2 AM texts when the scraper breaks. The money is good but it's not "set and forget."
 
 ## What I'd Do Differently
 
-I undercharged for the first year. The Etsy automation should have been $600/month given the revenue impact. The lead enrichment should have been $1,500/month. I priced based on "what feels fair for my time" instead of "what's the value to them."
+If I started over, I'd build all three as proper SaaS products with Stripe billing, user dashboards, and self-serve onboarding. The custom-service model caps my earnings at my available hours. The agency client alone could be a $5K/month product if I productized it.
 
-Also: I should have built a standard client onboarding pack from day one. API credentials, shared folder structure, Slack channel, Notion workspace template. Every new client took 3–4 hours of chaotic setup. Now it's 45 minutes.
+But productizing means support tickets, feature requests, churn, marketing — a different job entirely. Right now I spend 15 hours/month maintaining three systems that pay $2,000/month combined. That math works for me.
 
-## The Honest Trade-off
+## The Tools That Actually Matter
 
-**Maintenance is real work.** APIs change. Rate limits tighten. Selectors break. Edge cases multiply. I spend ~10 hours/week maintaining these three systems. That's not "passive." It's a part-time job with leverage.
+- **pdfplumber** > PyPDF2 for invoice extraction (handles tables)
+- **sharp** > ImageMagick for Node image processing (faster, fewer memory leaks)
+- **Colly** > Puppeteer for scraping (10x faster, no browser overhead)
+- **Redis** for caching external API calls (saves money, avoids rate limits)
+- **Docker Compose** for deployment (reproducible, easy to move between VPS providers)
+- **cron** + **systemd** for scheduling (simpler than Airflow for this scale)
 
-But the leverage is real. Those 10 hours generate ~$6,500/month. My hourly effective rate is ~$160, and the systems keep running while I sleep, travel, or build the next one.
+## One Honest Limitation
 
-If you want "set it and forget it," buy an index fund. If you want to build assets that compound, start with one painful manual process you understand deeply, automate the repetitive 80%, and keep a human on the 20% that requires judgment.
+Every automation side hustle I have exists because a human trusts me to fix it when it breaks. The "passive" part is a lie — it's just concentrated maintenance in unpredictable bursts. If you want truly passive income, buy index funds. If you want to build systems that pay well for your specific skill set, automate other people's repetitive work and charge for the reliability.
+
+The mortgage gets paid either way.
