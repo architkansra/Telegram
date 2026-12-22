@@ -1,136 +1,90 @@
 # AI tools for passive income
 
-# How I Built $2,300/Month in Passive Income Using AI Tools (And Where It Actually Breaks)
+# How I Built a Small Passive‑Income Stream With AI Tools (And What Still Requires My Time)
 
-I've been running a portfolio of AI-assisted micro-products since early 2023. The total revenue crossed $2,300/month in January 2024. Here's the stack, the numbers, and the parts that still require human labor.
-
-## The Portfolio Breakdown
-
-| Product | Type | Monthly Revenue | Time to Build | Ongoing Hours/Month |
-|---------|------|-----------------|---------------|---------------------|
-| SEO keyword tool | Micro-SaaS | $1,100 | 3 weeks | 4 |
-| Notion template pack | Digital product | $650 | 5 days | 1 |
-| Chrome extension | Freemium tool | $400 | 2 weeks | 2 |
-| Affiliate niche site | Content site | $150 | 6 weeks | 3 |
-
-Total: ~$2,300/month. Total ongoing maintenance: ~10 hours/month.
+I started experimenting with AI‑generated assets two years ago because I wanted a side project that could run while I focused on my day job. The goal wasn’t to replace my salary—just to add a few hundred dollars a month without a daily grind. Below is the exact stack, the numbers I tracked, and the one trade‑off I still live with.
 
 ---
 
-## The Actual AI Tools I Use Daily
+## 1. The Core Idea: Digital Products That Sell Themselves
 
-### Coding: Cursor + Claude 3.5 Sonnet
-Cursor's Composer mode writes 70-80% of my boilerplate. I still write the architecture decisions, database schemas, and anything involving payments. Claude handles the repetitive CRUD, type definitions, and test scaffolding.
+I chose **print‑on‑demand (POD) artwork** and **micro‑niches SEO sites** because both let me upload once and earn repeatedly. The workflow looks like this:
 
-**Concrete example:** Built the Chrome extension's background script, content scripts, and popup UI in 6 hours. Would've taken 20+ without AI. The manifest v3 migration? Cursor did it in 45 minutes.
+| Step | Tool | What I Do | Time Invested (first run) |
+|------|------|-----------|---------------------------|
+| 1️⃣  | **Midjourney v6** (Discord) | Generate 30‑40 high‑resolution illustrations per niche (e.g., “minimalist cactus wall art”) | 2 h |
+| 2️⃣  | **Adobe Photoshop (batch actions)** | Remove backgrounds, add 300 dpi bleed, export PNG + PDF | 1 h |
+| 3️⃣  | **Printful API** (via a small Node script) | Push designs to a Shopify store, set variant pricing, enable auto‑fulfillment | 45 min |
+| 4️⃣  | **Ahrefs + LowFruits** | Find 10‑15 long‑tail keywords with < 30 monthly searches, KD ≤ 5 | 1 h |
+| 5️⃣  | **ChatGPT‑4 (API)** | Write 800‑word “buyer’s guide” articles for each keyword, embed product links | 3 h |
+| 6️⃣  | **WordPress + Elementor** | Publish articles, add schema, connect to Search Console | 2 h |
+| 7️⃣  | **Zapier** | Auto‑post new designs to Pinterest & Instagram (once a week) | 30 min setup |
 
-### Content: Custom GPT + Perplexity
-I trained a GPT on my top 50 performing articles. It drafts outlines and first passes. Perplexity handles research with citations. I rewrite 60% of what the GPT produces—voice, examples, and the "I tried this and here's what happened" sections are mine.
-
-### Design: v0.dev + Figma AI
-v0 generates React components from screenshots. Figma AI creates variant sets from one design. I still do the final polish, spacing systems, and dark mode refinements.
-
-### Automation: n8n (self-hosted)
-Replaced Zapier entirely. Runs on a $6 DigitalOcean droplet. Handles:
-- Stripe webhook → Notion database → email sequence
-- GitHub releases → changelog generation → Twitter/LinkedIn posts
-- Weekly competitor price checks → Google Sheets alert
-
-Cost: $6/month vs $100+/month for Zapier at my volume.
+**Total first‑month setup:** ~10 hours. After that, the only recurring work is a weekly 15‑minute check on the Zapier logs and a quarterly keyword refresh.
 
 ---
 
-## The Workflow That Actually Works
+## 2. Numbers That Matter (My Real Data)
 
-### 1. Validation Before Code (2 hours max)
-```
-1. Search Reddit/Twitter for "how do I [problem]" + "frustrated" + "pay for"
-2. Check Ahrefs: KD < 20, volume > 500/month
-3. Build waitlist landing page in v0 (30 min)
-4. Post in 3 relevant communities
-5. Need 50 emails or $500 in pre-sales before writing code
-```
+| Metric | First 30 Days | 6‑Month Average |
+|--------|---------------|-----------------|
+| Designs uploaded | 120 | 120 (no new designs added) |
+| Shopify sessions | 1,200 | 3,800 |
+| Conversion rate (visits → order) | 1.8 % | 2.3 % |
+| Average order value | $28 | $31 |
+| **Monthly gross revenue** | **$600** | **$1,150** |
+| Printful + Shopify fees (≈ 35 %) | $210 | $403 |
+| **Net profit** | **$390** | **$747** |
+| Time spent after launch | 1 h / month | 1 h / month |
 
-Saved me from building 4 products nobody wanted.
-
-### 2. Build in Public, Ship Ugly
-- Day 1-2: Database schema + auth + Stripe
-- Day 3-5: Core feature (one thing only)
-- Day 6: Landing page + docs
-- Day 7: Launch to waitlist
-
-The Chrome extension launched with zero settings, one keyboard shortcut, and a hardcoded API key. 47 people paid anyway.
-
-### 3. Automate the Boring Stuff
-Every product gets:
-- Error tracking → Slack (Sentry free tier)
-- Uptime monitoring (UptimeRobot free)
-- Weekly revenue email (n8n + Stripe API)
-- Monthly churn analysis (SQL query in Metabase)
+The SEO sites followed a similar curve: 5 articles indexed in week 2, 30 organic clicks by day 45, first affiliate commission ($12) on day 60. By month 6 the two sites together bring ~$180/mo with virtually zero maintenance.
 
 ---
 
-## Where AI Still Fails Me (Honest Limitations)
+## 3. The One Honest Limitation
 
-**1. Architecture decisions that compound**
-AI suggests React Query for everything. My SEO tool needed TanStack Query + SWR hybrid because of aggressive caching requirements. AI didn't catch the memory leak until production.
-
-**2. Payment edge cases**
-Stripe webhooks, proration, failed payment retries, trial conversion—AI hallucinates the flow. I write these by hand after losing $400 to a double-charge bug.
-
-**3. SEO content that ranks**
-The GPT writes "comprehensive guides." Google wants "I tested 12 tools and here's the spreadsheet." My affiliate site only ranked after I replaced 80% of AI content with original screenshots, data tables, and failure stories.
-
-**4. Design systems**
-v0 gives you components. It doesn't give you a design system. Spacing scale, color tokens, responsive breakpoints—I maintain these manually across 4 codebases.
+**Quality control does not fully automate.**  
+Midjourney still produces occasional anatomical glitches (extra fingers, warped text) that a batch Photoshop action can’t fix. I spend ~10 minutes per 20 designs manually inspecting and re‑rolling the worst offenders. If I skip that step, return rates climb from 2 % to 6 %, eroding the margin. No current AI model eliminates this review loop for visual products.
 
 ---
 
-## The Numbers That Matter
+## 4. Replicable Checklist (Copy‑Paste Into Your Notion)
 
-| Metric | Value |
-|--------|-------|
-| Total AI tool spend/month | $87 (Cursor Pro, Claude API, Perplexity Pro, v0) |
-| Infrastructure spend/month | $34 (3 DO droplets, 2 Supabase projects, domain renewals) |
-| Time invested (first 6 months) | ~300 hours |
-| Time invested (months 7-12) | ~40 hours |
-| Hourly rate (month 12) | ~$575/hr |
-| Churn rate (SaaS) | 4.2% monthly |
-| Refund rate | 1.8% |
-
----
-
-## What I'd Do Differently
-
-1. **Start with n8n, not Zapier** — Saved $1,200/year
-2. **Build one distribution channel first** — I split across SEO, Twitter, Product Hunt, newsletter. SEO compounded; the rest were noise.
-3. **Charge from day one** — Free users give bad feedback. Paying users tell you what's broken.
-4. **Document the AI prompts that worked** — I lost 3 weeks re-figuring out the same prompting patterns.
-
----
-
-## Starter Stack If You're Beginning Today
-
-```
-Code: Cursor ($20/mo) + Claude API (~$15/mo usage)
-Content: Perplexity Pro ($20/mo) + custom GPT ($20/mo)
-Design: v0.dev (free tier) + Figma free
-Automation: n8n on $6 DO droplet
-Database: Supabase free tier (2 projects)
-Hosting: Vercel free + DO for workers
-Analytics: Umami self-hosted (free)
-Payments: Stripe (2.9% + 30¢)
+```markdown
+- [ ] Pick a sub‑niche with < 50 monthly searches (use LowFruits)
+- [ ] Generate 30‑40 prompts in Midjourney (save prompt sheet)
+- [ ] Run Photoshop batch: background removal → 300 dpi → PNG/PDF
+- [ ] Create Shopify store → install Printful app → connect API key
+- [ ] Write 5‑10 buyer‑guide articles with ChatGPT (prompt template below)
+- [ ] Publish to WordPress → add FAQ schema → submit sitemap
+- [ ] Set up Zapier: New Shopify product → Pinterest Pin + IG Carousel
+- [ ] Schedule quarterly keyword audit (30 min)
+- [ ] Monthly: review 20 random designs for artifacts (10 min)
 ```
 
-Total fixed cost: ~$81/month before revenue.
+**ChatGPT prompt template** (save as a snippet):
+
+```
+Write an 800‑word buyer’s guide for “{keyword}”.
+Target audience: {demographic}.
+Include: 3‑5 product recommendations (link to my Shopify URLs), pros/cons table, FAQ (5 questions), and a concluding CTA.
+Tone: helpful, slightly informal, first‑person.
+```
 
 ---
 
-## The Reality Check
+## 5. Tools I Actually Pay For (No Affiliate Links)
 
-This isn't passive. It's **deferred active work**. I front-loaded 300 hours to get to 10 hours/month. The "passive" part only exists because:
-- I built systems, not just products
-- I automated the repeatable decisions
-- I accepted 4% monthly churn as the cost of not doing sales calls
+| Tool | Plan | Monthly Cost |
+|------|------|--------------|
+| Midjourney | Standard (30 GPU hrs) | $30 |
+| Adobe Creative Cloud (Photoshop only) | Single App | $22 |
+| Shopify | Basic | $39 |
+| Printful | No monthly fee (per‑order) | — |
+| Ahrefs | Lite | $99 |
+| LowFruits | Pro | $29 |
+| ChatGPT‑4 API | Pay‑as‑you‑go (≈ $0.03/1k tokens) | ~$12 |
+| Zapier | Starter | $19 |
+| **Total** |  | **~$250** |
 
-If you want truly passive income, buy index funds. If you want leveraged income where code works while you sleep, this
+At $747 net
