@@ -131,6 +131,11 @@ class PipelineRegressionTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             def download(cmd, **kwargs):
                 commands["download"] = cmd
+                cookie_path = cmd[cmd.index("--cookies-from-file") + 1]
+                commands["cookie_path"] = cookie_path
+                with open(cookie_path, encoding="utf-8") as handle:
+                    commands["cookie_data"] = handle.read()
+                commands["cookie_mode"] = os.stat(cookie_path).st_mode & 0o777
                 output = cmd[cmd.index("-o") + 1]
                 with open(output, "wb") as handle:
                     handle.write(b"download")
@@ -144,6 +149,7 @@ class PipelineRegressionTest(unittest.TestCase):
 
             with (
                 patch.object(clip_pipeline, "CLIPS_DIR", tmp),
+                patch.object(clip_pipeline.config, "YOUTUBE_COOKIES", "cookie-data"),
                 patch.object(clip_pipeline, "_run_yt_dlp", side_effect=download),
                 patch.object(clip_pipeline, "_compliance_drawtext", return_value=[]),
                 patch.object(clip_pipeline, "_ffmpeg_bin", return_value="ffmpeg"),
@@ -155,6 +161,9 @@ class PipelineRegressionTest(unittest.TestCase):
                     {"video_id": "v1", "title": "Title", "url": "https://example.com/v"},
                 )
             self.assertIsNotNone(result)
+            self.assertEqual(commands["cookie_data"], "cookie-data")
+            self.assertEqual(commands["cookie_mode"], 0o600)
+            self.assertFalse(os.path.exists(commands["cookie_path"]))
             download_cmd = commands["download"]
             self.assertEqual(
                 download_cmd[download_cmd.index("--download-sections") + 1],
@@ -235,6 +244,33 @@ class PipelineRegressionTest(unittest.TestCase):
             ready = clip_pipeline.ready_clips()
         self.assertEqual([target["video"]["video_id"] for target in targets], ["bad"])
         self.assertEqual([clip["video_id"] for clip in ready], ["good"])
+
+    def test_youtube_cookie_cooldown_skips_youtube_until_credentials(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            campaign = {"brand": "Test Brand"}
+            videos = [
+                {"campaign": "Test Brand", "video_id": "yt", "title": "YT", "url": "https://www.youtube.com/watch?v=yt"},
+                {"campaign": "Test Brand", "video_id": "tt", "title": "TT", "url": "https://www.tiktok.com/@x/video/1"},
+            ]
+            with (
+                patch.object(clip_pipeline, "STATE_DIR", tmp),
+                patch.object(clip_pipeline, "MANIFEST_PATH", os.path.join(tmp, "manifest.jsonl")),
+                patch.object(clip_pipeline.config, "YOUTUBE_COOKIES", ""),
+            ):
+                clip_pipeline._record_failure(
+                    "old",
+                    "cookies required",
+                    source=clip_pipeline._youtube_source("https://www.youtube.com/watch?v=old"),
+                )
+                with (
+                    patch("campaign_radar.eligible_joined_campaigns", return_value=[campaign]),
+                    patch("source_capture.ready_videos", return_value=videos),
+                ):
+                    targets = clip_pipeline.targets()
+                    self.assertEqual([target["video"]["video_id"] for target in targets], ["tt"])
+                    with patch.object(clip_pipeline.config, "YOUTUBE_COOKIES", "configured"):
+                        targets = clip_pipeline.targets()
+                    self.assertEqual([target["video"]["video_id"] for target in targets], ["yt", "tt"])
 
     def test_recent_instagram_failure_skips_until_cooldown(self):
         source = "https://www.instagram.com/test.user"
