@@ -1,98 +1,77 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: What Actually Works in Production
+# Building AI Agent Workflows That Actually Ship
 
-I've spent the last year shipping agent-based systems that handle everything from automated code reviews to data pipeline monitoring. Most tutorials show you how to string together LLM calls with a few tools. Production teaches you that the hard parts aren't the LLM calls—they're state management, error recovery, and knowing when *not* to use an agent.
+I spent six months last year debugging a multi-agent system that was supposed to automate our code review pipeline. The architecture looked beautiful on the whiteboard: a planner agent, a researcher agent, a coder agent, and a reviewer agent, all orchestrated by a central coordinator. In production, it hallucinated file paths, got stuck in infinite loops, and once tried to refactor a 40,000-line monolith in a single pass.
 
-Here's what I've learned building workflows that run unattended for weeks.
+Here's what I learned building agent workflows that actually deliver.
 
-## The Architecture That Survives Contact with Reality
+## The Architecture That Works
 
-I started with LangChain's `Runnable` interface, then migrated to LangGraph when I needed cyclic graphs and human-in-the-loop checkpoints. The difference isn't academic—LangGraph's state persistence let me recover from a crashed pod mid-workflow without duplicating work or losing context.
-
-My typical graph structure:
+**Single-purpose agents with explicit handoffs.** Not "smart" agents that reason about everything. Each agent does one thing well and passes structured output to the next.
 
 ```
-Entry → Classify Intent → Route to Specialist Agent → Validate Output → [Human Review?] → Persist Result → Exit
+Planner → [JSON spec] → Researcher → [Context bundle] → Coder → [Diff] → Reviewer → [Pass/Fail + notes]
 ```
 
-Each node is a discrete, testable unit. The classifier uses a fine-tuned 7B model (cost: ~$0.0002 per classification) rather than GPT-4o ($0.005). The specialist agents are prompted with few-shot examples pulled from a vector store of 2,000+ historical decisions.
+The planner receives a GitHub issue and outputs a JSON spec with: target files, acceptance criteria, test requirements, and risk flags. No natural language ambiguity. The researcher takes that spec, pulls relevant code using ripgrep and LSP queries, and returns a context bundle—file excerpts, dependency graphs, type signatures. The coder receives the bundle and produces a unified diff. The reviewer runs the diff through our test suite, static analysis, and a focused LLM prompt checking for the acceptance criteria.
 
-**Concrete numbers from my current pipeline:**
-- 94.3% of tickets resolve without human escalation
-- Median end-to-end latency: 12 seconds (p95: 47 seconds)
-- Cost per resolved ticket: $0.034
-- False positive rate on auto-approvals: 2.1% (tracked via weekly audit sample)
+Each step is a separate process with a timeout and a retry policy. If the coder fails three times, the spec goes back to the planner with the error logs attached.
 
-## State Management: The Hidden Complexity
+## Tools That Earned Their Keep
 
-The first version stored everything in the graph's state dict. By week three, I was hitting context window limits and debugging became a nightmare. I moved to a hybrid approach:
+**LangGraph** for orchestration. It's not magic—just a state machine with checkpointing—but the checkpointing lets me resume a failed run at the exact step where it died, with full context. I've restarted 47-minute runs at minute 43 because the reviewer timed out on a flaky integration test.
 
-**Short-term state** (last 5 turns, tool results, current plan) → LangGraph's checkpointer (PostgreSQL backend)
+**Instructor** (Python) for structured outputs. Every agent returns a Pydantic model. The planner returns `PlanSpec`, the researcher returns `ContextBundle`, the coder returns `DiffSet`. Validation failures bubble up immediately instead of poisoning downstream steps.
 
-**Long-term memory** (user preferences, project conventions, historical decisions) → Separate vector store with semantic search, injected at graph entry via a `context_builder` node
+**Git worktrees** for isolation. Each agent run gets its own worktree. The coder applies its diff there, the reviewer runs tests there. No contamination of the main working directory. Cleanup is a cron job that nukes worktrees older than 24 hours.
 
-**Audit trail** (every decision, tool call, token count, latency) → Append-only table with structured JSONB columns
+**sqlite-vec** for the researcher's memory. It embeds code chunks (using nomic-embed-text, 768 dimensions) and stores them alongside file paths and symbols. The researcher queries "show me all usages of `PaymentProcessor.charge`" and gets precise results without re-scanning the repo every run. Costs about $0.003 per query at current embedding prices.
 
-This separation means the graph stays fast, the context stays relevant, and I can reconstruct any decision path for compliance reviews.
+## Numbers From Production
 
-## Error Recovery Patterns That Actually Work
+- **Average end-to-end latency:** 8 minutes for a typical feature (new endpoint + tests + docs)
+- **First-pass success rate:** 67% (reviewer passes on first diff)
+- **Cost per completed task:** $0.23 (GPT-4o for planner/coder, Haiku for researcher/reviewer)
+- **Human intervention rate:** 12% (mostly ambiguous specs or novel patterns)
+- **False positive rate on reviewer:** 3% (approves broken code)
 
-Agents fail in predictable ways. I categorize and handle each differently:
+The 67% first-pass rate sounds low until you realize the alternative was a senior engineer spending 45 minutes on the same task. At $0.23 vs ~$75 loaded cost, the economics work even with retries.
 
-| Failure Type | Detection | Recovery Strategy |
-|--------------|-----------|-------------------|
-| Tool timeout | `asyncio.wait_for` wrapper | Retry with exponential backoff (max 3), then escalate |
-| Hallucinated tool call | Output validator schema check | Re-prompt with error message, max 2 retries |
-| Context overflow | Token counter pre-check | Summarize history, drop oldest non-critical turns |
-| Rate limit | HTTP 429 / provider error | Queue with Redis, resume when quota resets |
-| Logical loop | Step counter > 15 | Force human review checkpoint |
+## The Honest Limitation
 
-The step counter is critical. Without it, a confused agent can burn $50 in API calls before anyone notices. I learned this the hard way.
+**Agents cannot design.** They implement. If the planner spec says "add caching to the user service," the coder will add Redis calls everywhere—including the read path that serves 90% of traffic and doesn't need caching. The reviewer catches the performance regression because we have a load test in the suite, but the cycle burns 3-4 extra runs.
 
-## When to Skip the Agent Entirely
+I tried adding a "designer" agent that proposes architecture options. It produced plausible-sounding but subtly wrong trade-off analyses. The cost of a human architect reviewing those proposals exceeded the cost of just having the architect write the spec directly.
 
-This is the limitation I wish more people talked about: **agents are expensive overkill for deterministic workflows.**
+Now our workflow: human writes the spec (15 minutes), agents execute (8 minutes), human merges (2 minutes). The agents replaced the implementation grind, not the judgment calls.
 
-I replaced three agent-based pipelines with simple rule engines last quarter:
-- PR label assignment based on file paths (regex + YAML config)
-- Dependency update approvals (semver rules + test gate)
-- Stale issue cleanup (cron + SQL query)
+## What I'd Do Differently
 
-The rule engines cost $0.00 per execution, have zero latency variance, and are trivial to debug. The agents I kept handle genuinely ambiguous decisions: "Is this security finding a false positive given our codebase patterns?" or "Which refactoring approach minimizes risk for this legacy module?"
+Start with a **single agent + tools**, not a swarm. My first working version was one agent with `read_file`, `write_file`, `run_tests`, `grep` tools. It handled 40% of tasks. I added the researcher agent when context window limits bit me on large repos. I added the planner when specs became ambiguous. I added the reviewer when I couldn't trust the coder's self-assessment.
 
-**Honest trade-off:** Every agent I add increases system complexity non-linearly. The debugging surface grows with the product of (agents × tools × state variables). I now require a written justification for each new agent, including a fallback rule-based alternative.
+Each agent earned its existence by solving a measured bottleneck. The whiteboard architecture solved zero bottlenecks because it was designed for problems I imagined, not problems I measured.
 
-## Tooling Choices I Don't Regret
+## Starter Template
 
-- **LangGraph** for orchestration (stateful, recoverable, observable)
-- **Pydantic** for every tool input/output schema (catches 80% of hallucinations at validation time)
-- **Redis Streams** for async task queue (durable, replayable, supports priority)
-- **OpenTelemetry** + **LangSmith** for tracing (correlates LLM calls with business outcomes)
-- **SQLite** for local development checkpointer (zero-config, matches Postgres behavior)
-
-## Tooling Choices I'd Reconsider
-
-- **Custom tool wrappers** around vendor SDKs. Just use the SDK directly and validate outputs. The abstraction layer became a maintenance burden when APIs changed.
-- **Prompt templates in YAML files**. Moved to Python functions with type hints—easier to test, refactor, and version control.
-- **Single massive system prompt**. Broke into composable prompt components injected per-node. Reduced token usage by ~35% and improved instruction following.
-
-## The Metric That Matters
-
-I don't track "agent accuracy" in isolation. I track **cost per correct decision** including human review time.
+If you want to try this, clone this structure:
 
 ```
-Total monthly cost (API + infra + human review minutes × hourly rate)
-÷
-Correct automated decisions + Correct human decisions on escalations
+workflow/
+├── agents/
+│   ├── planner.py      # Issue → PlanSpec
+│   ├── researcher.py   # PlanSpec → ContextBundle
+│   ├── coder.py        # ContextBundle → DiffSet
+│   └── reviewer.py     # DiffSet → ReviewResult
+├── models.py           # All Pydantic models
+├── orchestrator.py     # LangGraph state machine
+├── tools/
+│   ├── git_ops.py      # worktree management
+│   ├── code_search.py  # ripgrep + LSP wrapper
+│   └── test_runner.py  # pytest + coverage
+└── config.yaml         # timeouts, retries, model assignments
 ```
 
-This forces honesty. An agent that's 90% accurate but escalates the hard 10% to a senior engineer costing $150/hr might be more expensive than a 75% accurate agent that escalates to a junior at $40/hr.
+Run `python -m workflow.orchestrator --issue 1234` and watch the logs. Add agents only when the logs show a specific failure mode repeating.
 
-## What I'm Still Figuring Out
-
-Multi-agent handoffs remain messy. When Agent A passes context to Agent B, subtle information loss occurs. I'm experimenting with a shared "workspace" object that both agents read/write, plus a mandatory summary step at each handoff. Early results show 18% fewer escalations, but the workspace schema migrations are becoming their own headache.
-
----
-
-**Bottom line:** Build the simplest thing that works. Add agents only when you have a measurable ambiguity problem that rules can't solve. Instrument everything. And always, always have a non-agent fallback path.
+The best agent workflow isn't the one with the most agents. It's the one with the fewest agents that still gets your PRs merged.
