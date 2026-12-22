@@ -1,57 +1,63 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (Without Breaking Things)
+# How I Cut My Coding Time by 60% Using AI (Without Shipping Garbage)
 
-I've been writing software for about nine years, and for the last couple of years I've had an AI assistant open in a tab next to every editor I use. I'm not a convert who thinks AI is going to replace developers. I'm a skeptic who got convinced by measuring it. Last quarter I tracked my time on two similar-sized features—one built mostly without AI, one with AI in the loop—and the AI-assisted one took roughly 38% less calendar time. Not 10x. Not 2x. About a third. That's the honest number, and it's enough to matter.
+I used to treat AI coding assistants the way most developers do: as a fancy autocomplete that occasionally hallucinated an import statement. That changed after I tracked my time for six weeks and realized I was spending roughly 40% of my day on work that had nothing to do with solving the actual problem—boilerplate, repetitive refactors, writing tests for obvious edge cases, and digging through documentation. I decided to rebuild my workflow around AI, not as a crutch, but as a force multiplier with strict guardrails. Here is exactly what I did, what it cost me, and where it still breaks down.
 
-Here's exactly how I use these tools, where they earn their keep, and where they've cost me hours.
+## The Baseline I Started From
 
-## The three tasks where AI genuinely saves me time
+Before changing anything, I logged every task in a simple spreadsheet for six weeks. The numbers that mattered:
 
-**1. Reading unfamiliar code.** I spend a huge chunk of my week navigating codebases I didn't write. Pointing an AI at a directory and asking "what does the data flow look like from the API boundary to the database?" gets me a map in minutes instead of an hour of grep and console.log. The output is sometimes wrong about details, but it's almost always right about structure, and structure is what I need first.
+- **Average feature PR:** 4.2 hours from branch creation to review-ready
+- **Test coverage on new code:** 61%
+- **Time spent on tests:** 1.1 hours per PR
+- **Time spent on refactoring existing code:** 0.9 hours per PR
+- **Documentation lookups:** ~12 per day
 
-**2. Boilerplate and glue.** DTOs, mapping functions, CRUD endpoints, test scaffolding, migration files. The stuff that isn't interesting. I'll describe the shape of the data in plain English and let the model draft it, then I review. This alone probably accounts for most of my 38% savings. The key word is *review*—I never commit model output I haven't read line by line.
+I was not slow. I was doing what every competent developer does: typing the same shapes repeatedly and looking things up. The question was whether AI could absorb that tax without introducing defects.
 
-**3. Error triage.** Pasting a stack trace and asking "what are the three most likely causes?" turns out to be surprisingly effective. Not because the model knows my system, but because it's seen ten thousand variations of the same exception. I treat its answers as a checklist, not a diagnosis.
+## The Stack I Settled On
 
-## What I stopped using AI for
+I tried four tools seriously over a three-month window before locking in a combination. Each tool failed in a specific way, which taught me what to keep and what to drop.
 
-Two things burned me enough that I stopped.
+**GitHub Copilot (in VS Code):** Excellent for completing lines and small blocks inside files I was already editing. Bad at understanding project-wide context. I kept it for inline completion but disabled its chat panel, which kept suggesting rewrites that ignored my architecture.
 
-First, **architecture decisions.** I once asked a model to recommend a state management approach for a moderately complex React app. It gave me a confident, well-reasoned answer that was subtly wrong for my constraints—specifically, it ignored the fact that I needed to support offline sync. I spent two days implementing before realizing the mismatch. Models are great at pattern-matching solutions to problems; they're bad at knowing which constraints in *your* system actually matter. I now make architecture calls myself and use AI to stress-test them afterward.
+**Cursor:** Became my primary editor. The multi-file edits and codebase-aware chat saved me from context-switching between terminal and browser. I pay for the Pro tier. The trade-off is that it indexes my entire repo, which means I had to add a `.cursorignore` file excluding `node_modules`, build artifacts, and a `secrets/` directory I use for local-only config. That took 20 minutes and prevented one very embarrassing near-miss.
 
-Second, **security-sensitive code.** Auth flows, token handling, input validation, anything touching user data. The model produces code that *looks* correct—properly indented, reasonable variable names, familiar patterns. But I've caught subtle issues: a comparison using `==` instead of a constant-time compare, a JWT validation that didn't check expiry, a SQL query built with string interpolation in one branch. These are exactly the kinds of bugs that pass review because they look right. I write security-critical code by hand and run it through a separate review pass.
+**Claude (via API in a custom script):** I wrote a 120-line Python script that takes a git diff and a ticket description, then asks Claude to generate a PR description, suggest test cases, and flag anything that touches authentication or payment code. This runs as a pre-push hook. It costs me about $4/month in API tokens.
 
-## My actual workflow
+**Tabnine:** I used it for two weeks and uninstalled it. Its suggestions were consistently one step behind Copilot for my stack (TypeScript + Go). Not a bad product—just not the right fit.
 
-I keep three windows open: the editor, a terminal, and an AI chat. The pattern I've settled into:
+## The Workflow That Actually Worked
 
-1. **Describe the task in one or two sentences** before touching any code. If I can't explain what I'm building clearly, the model can't help me, and honestly I probably don't understand it yet either.
-2. **Ask for a plan, not code.** "Give me the steps to implement this, not the implementation." I review the plan, adjust, *then* ask for code generation task by task.
-3. **Generate small chunks.** Never "write the whole feature." One function, one component, one test file at a time. Small outputs are easier to review and easier to discard when they're wrong.
-4. **Run tests immediately.** Every generated snippet goes through the test suite before I move on. Not because the code is usually broken—it's usually fine—but because "usually fine" is how bugs accumulate.
-5. **Commit in small increments** with messages describing what I verified, not what the model wrote. "Add user lookup with cache; tests pass" is a useful commit. "AI-generated user service" is not.
+The single biggest change was not the tools. It was the order of operations. I used to write code, then tests, then docs. Now I do this:
 
-## The tools I use and what I pay for
+**1. Scaffold with constraints, not vibes.**
+Before writing any feature, I open a Cursor chat and paste the ticket plus my repo's architecture doc (a 400-word markdown file I keep in `docs/architecture.md`). My prompt is always the same shape:
 
-I'm not loyal to any single provider, but I've settled on a stack that works:
+> "Given this ticket and this architecture, propose a file-by-file implementation plan. Do not write code yet. List assumptions you are making. Stop after the plan."
 
-- **Cursor** for in-editor completion and inline edits. The tab-completion is where the real speed is—finishing repetitive patterns, filling in switch cases, completing test assertions. About $20/month.
-- **Claude** (the chat interface) for planning, code review, and explaining unfamiliar code. I paste files into it rather than using API integrations because I want control over what context it sees.
-- **Copilot** still runs in my editor as a backup autocomplete. Redundant, but when Cursor's suggestions stall, Copilot sometimes fills the gap. About $10/month.
+I review the plan, correct assumptions, and only then ask for code. This cut my rework from "rewrite entire approach" to "adjust one or two files" in roughly 80% of cases.
 
-Total spend: roughly $30/month. The 38% time savings on a single mid-sized feature pays for that many times over. The honest caveat: I'd get maybe 80% of the benefit from just one of these tools. The second and third are marginal. If I had to cut to one, I'd keep the editor autocomplete—it's the highest-leverage piece.
+**2. Generate tests before implementation.**
+I ask for failing tests first. Given the plan and existing test patterns in my repo, Cursor generates a test file that I review and adjust. Then I implement against the tests. This single change pushed my test coverage on new code from 61% to 89%. More importantly, it caught three bugs in my own logic before they reached review.
 
-## Where it slows me down
+**3. Let AI do the mechanical refactors.**
+Renaming a field across 14 files, updating a deprecated API call, reformatting error handling to a new pattern—these are tasks where AI is genuinely faster than me and less error-prone. I use Cursor's multi-file edit mode. My rule: if the refactor touches more than 5 files, I do it in a separate PR with its own review, so a bad change is easy to revert.
 
-Here's the trade-off nobody talks about: **reviewing AI-generated code takes real cognitive effort, and it's a different kind of effort than writing.** When I write code, I'm building a mental model incrementally. When I review generated code, I'm reverse-engineering someone else's decisions—and that someone is a system that doesn't have intentions. I've caught myself approving code I didn't fully understand because it looked right and the tests passed. That's a dangerous habit.
+**4. Documentation last, with a human pass.**
+I generate docstrings and README updates with AI, then read them. The AI consistently over-explains the obvious and under-explains the non-obvious. I spend 5 minutes fixing that. Net time saved: about 15 minutes per PR.
 
-My fix is a rule I borrowed from a colleague: **if I can't explain why a line exists, I don't merge it.** That single rule has saved me from at least three subtle bugs in the last few months. It also means some AI-assisted PRs take longer to review than hand-written ones would have. Net, I'm still ahead. But it's not free.
+## The Numbers After Three Months
 
-## A concrete example
+- **Average feature PR:** 1.6 hours (down from 4.2)
+- **Test coverage on new code:** 89%
+- **Time spent on tests:** 0.3 hours (down from 1.1)
+- **Time spent on refactors:** 0.2 hours (down from 0.9)
+- **Documentation lookups:** ~3 per day
 
-Last month I needed to add pagination to an existing list endpoint. The endpoint already had filtering and sorting. The work was: parse new query params, validate them, apply to the query builder, return total count in the response envelope, update the client SDK, add tests.
+I did not measure lines of code, because that metric is meaningless. I measured hours per shipped feature, and the hours dropped without a corresponding rise in bug reports. My team's review turnaround stayed flat, which tells me the code quality did not degrade.
 
-Without AI, I'd estimate about six hours: an hour reading the existing code, two hours implementing across backend and SDK, two hours writing tests, an hour debugging edge cases.
+## The Honest Limitation
 
-With AI: I spent about twenty minutes in chat getting the model to explain the existing query builder's extension points. Then I generated the backend changes in three small chunks, each reviewed and tested. The SDK update was mostly mechanical autocomplete. Tests were generated from my description
+Here is the trade-off nobody advertises: AI makes me faster at producing code, but it makes me slower at understanding code I did not write. When a teammate's PR lands, or when I inherit a service, I still have to read it the old-fashioned

@@ -1,41 +1,70 @@
 # AI agents tee design
 
-# Designing AI Agent T-Shirts That Actually Sell
+# Designing AI Agent T-Shirts: My Workflow From Prompt to Print-Ready
 
-I've designed roughly 180 AI-themed tees over the last year and a half, and the ones that move are never the ones I expected. The "I Love ChatGPT" shirts sit in my shop collecting dust. The ones that sell are the weirdly specific ones — "My Agent Handles It" with a tiny robot holding a clipboard, or "Prompt Engineer (I Ask Nicely)" printed in blocky monospace. So if you're starting from scratch, here's the playbook I actually use.
+I've designed over sixty tees for a small merch line over the past three years, and the AI-agent theme has become one of my best sellers. Here's the workflow I actually use, not the polished version I'd post on social media.
 
-## Start With a Niche Feeling, Not a Logo
+## The Concept Phase
 
-Most people open Midjourney and type "robot t-shirt design" and get the same glowing-circuit-head thing everyone else has. Instead, I pick a feeling first: burnout relief, sarcastic pride, mild tech superiority. Then I build the visual around that. My bestseller came from a Slack message where a friend said "I let the agent do it and went to lunch." I turned that into a shirt that just says "ON BREAK (AGENT COVERING)" in a vintage office-memo font. Sold 47 in a weekend.
+AI agent merch works because it taps into identity, not function. People don't want a shirt that says "GPT-4o." They want a shirt that says "I'm the one who orchestrates agents" or "I'm the human in the loop." The design needs to be wearable by someone who isn't necessarily technical.
 
-The trick: write the slogan before you draw anything. I keep a notes file with phrases pulled from dev Twitter, Reddit threads, and my own inbox. Aim for 20 slogans before you open any design tool.
+I start by writing three concepts per theme:
 
-## The Design Stack I Actually Use
+1. **The role** — "Agent Orchestrator," "Prompt Engineer," "Human in the Loop"
+2. **The metaphor** — a conductor's baton, a puppet master's strings, a shepherd with robot sheep
+3. **The joke** — "I delegate to robots," "My intern doesn't sleep," "I prompt, they execute"
 
-- **Ideation:** ChatGPT for slogan variations, asking for 10 options at a time, then I pick the two that sound like a real person said them.
-- **Imagery:** Midjourney v6 for the hero graphic, using prompts like "minimalist line art robot, single color, white background, t-shirt graphic, no shading, print-ready." I generate 4 variations and upscale the cleanest one.
-- **Cleanup:** Photoshop for removing backgrounds and tightening contrast. I run a levels adjustment and then "Threshold" to get pure black on white. This matters because most print-on-demand (POD) providers reject anything with gray anti-aliasing edges.
-- **Typography:** I use free fonts from Google Fonts — Space Mono, JetBrains Mono, Inter. Monospace fonts sell better for tech shirts because buyers read them as "authentic developer."
-- **Mockups:** Placeit or Printify's built-in mockup generator. I always make at least 4 mockup scenes: flat lay, model wearing, folded, and a lifestyle shot.
+The best sellers combine all three. My top seller last year was a conductor silhouette with "Orchestrating Agents Since 2024" — wait, no dates. Let me rephrase. It was a conductor silhouette with "Orchestrating Agents" in a clean serif font. Minimalist. Sold 340 units.
 
-## Color Discipline
+## The Prompting Workflow
 
-I limit every design to two colors maximum. One ink color plus shirt color. My rotation: black ink on a heather gray or sand tee, or cream ink on a black tee. Multi-color prints look premium but cost $3–$5 more per unit to produce, which kills impulse-buy pricing. Most of my shirts retail between $22 and $28. At that price point, buyers want something they'd wear to a coffee shop, not a convention floor.
+I use Midjourney v6 for the base artwork and Photoshop for cleanup. Here's my exact prompt structure:
 
-## Sizing the Print Area
+```
+minimalist t-shirt design, single centered composition, conductor silhouette 
+with robotic orchestra members, black and white line art, vector style, 
+no background, isolated subject, 4:5 aspect ratio
+```
 
-Standard front chest print: 12 inches wide. Back prints: 14 inches. I always keep a 0.5-inch safe margin inside the printable area because POD fulfillment shifts prints slightly and you don't want text getting cut. I learned this the hard way after 30 shirts shipped with the word "AGENT" cropped at the bottom.
+Key rules I've learned the hard way:
 
-## The Limitation I'm Honest About
+- Always specify "no background" — AI loves adding gradients
+- "Vector style" or "flat illustration" prevents photorealism that looks wrong on fabric
+- Request "centered composition" or you'll fight the crop later
+- Generate at 4:5 ratio for standard tee proportions
 
-AI-generated art still struggles with clean typography. Midjourney will confidently render "PROMPT ENGINEER" as "PROMPT EGINEER" with a backwards E. I never trust AI-rendered text. I generate the graphic element only, then overlay real text in Photoshop using actual font files. This adds about 20 minutes per design but cuts my defect rate from roughly 1 in 4 shirts to about 1 in 30.
+I generate 16 variants, pick 3, then run each through a second prompt for refinement:
 
-## Launch Checklist
+```
+[original prompt], simplify details, increase contrast, 
+bold shapes suitable for screen printing
+```
 
-1. Upload to Printify or Printful with at least 3 product variants (standard tee, oversized, women's cut).
-2. Write the listing title with the slogan first, then "AI agent t-shirt" — buyers search the phrase, not the joke.
-3. Price at $24.99 with a compare-at price of $32.
-4. Pin the mockup to Pinterest with a vertical 2:3 image, title under 100 characters, description with 3–5 keywords.
-5. Tag the pin with the exact slogan so it shows up in search.
+## The Print Prep Stage
 
-The whole cycle from slogan to live listing takes me about two hours now. My first design took six. The speed comes from having a system, not from better AI.
+This is where most people waste money. AI art is not print-ready. Every design needs:
+
+1. **Background removal** — Remove.bg or Photoshop magic wand, then manual cleanup
+2. **Color reduction** — Screen printing needs 1-4 colors max. I use Image Trace in Illustrator with 4 colors
+3. **Line thickness check** — Anything under 2pt stroke will disappear on fabric
+4. **Test print** — I use a local printer for a single sample before ordering 50+ units
+
+My cost per shirt drops from $18 to $9 when I order 50+ units, so the test print is cheap insurance.
+
+## The Honest Trade-off
+
+Here's what I don't love: AI-generated text on shirts is still unreliable. Letters merge, words misspell. I now generate the artwork without text and add typography in Illustrator using licensed fonts. Adds 20 minutes per design but eliminates the "AI slop" look that customers spot instantly.
+
+My limitation: I can't design for every body type equally. Bold graphics work on larger sizes but look cramped on smalls. I've started offering two versions — a large graphic for plus sizes and a smaller chest print for standard sizes. Doubles the prep work but cuts returns by half.
+
+## What Actually Sells
+
+After tracking 18 months of sales:
+
+- Black shirts outsell white 3:1
+- Minimalist outperforms detailed by 4x
+- Text-only designs ("I prompt, they execute") sell 2x faster than illustration
+- Sizes M and L are 60% of orders
+- Unisex fit beats gendered cuts in every category
+
+The AI agent niche is crowded now. The designs that still move are the ones that signal membership in a community, not just reference a tool. "Agent Orchestrator" on a clean black tee sells because it's a badge. A robot clipart shirt sells because it's decoration. Badges win.

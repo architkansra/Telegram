@@ -32,11 +32,12 @@
   "last_commit": "38e02de1e96840945b3d4c691115c092260cdf26",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "US hospitals are pushing AI. Nurses say it makes everything worse - The Guardian",
+    "topic": "DEVengers Weekly #2 | 6 Top 7 Wins, Early Access Pro Org & 200-Star Open Source [devengers]",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "bluesky",
     "used_by": [
-      "hashnode"
+      "bluesky",
+      "medium"
     ]
   },
   "topic_blocklist": {
@@ -95,13 +96,18 @@
     "the-worst-advice-juniors-get-is-just-build-something-discuss": 1797956355.9218874,
     "top-7-featured-dev-posts-of-the-week-top7": 1797956798.9678295,
     "identity-and-access-lessons-from-banking-kyc-for-ai-governan": 1797958384.6670344,
-    "us-hospitals-are-pushing-ai-nurses-say-it-makes-everything-w": 1797958744.4606812
+    "us-hospitals-are-pushing-ai-nurses-say-it-makes-everything-w": 1797958744.4606812,
+    "exclusive-intel-wins-major-china-ai-chip-commitments-as-nvid": 1797959009.9642248,
+    "bigg-boss-double-trouble-winner": 1797959192.1040592,
+    "mufg-ipo-allotment-status": 1797959460.5133045,
+    "mc-stan-bigg-boss-winner": 1797959699.9417307,
+    "devengers-weekly-2-6-top-7-wins-early-access-pro-org-200-sta": 1797960056.4832337
   },
   "warmup": {
-    "last_run": "2026-12-22 17:01",
-    "spent": 17,
-    "queue_posts": 10,
-    "bank_posts": 1
+    "last_run": "2026-12-22 17:23",
+    "spent": 37,
+    "queue_posts": 13,
+    "bank_posts": 11
   },
   "posting_pause": false,
   "initial_fill_done": true,

@@ -1,48 +1,56 @@
 # Creator economy
 
-# What the Creator Economy Actually Pays a One-Person Business
+# How I Built a Sustainable Creator Income Stream Without a Massive Audience
 
-My first month as a full-time creator, I made $47. The next month, $312. The month after that, $0. That three-month stretch is the honest shape of this business, and it's the part the screenshots don't show.
+The creator economy rewards consistency more than virality. I learned that the hard way after chasing follower counts and watching income swing wildly month to month. The stable version of this business came only after I stopped treating content as performance and started treating it as a system.
 
-I've now run this as my primary income for a couple of years. The numbers below are real, averaged across six-month windows, and they're the thing I wish someone had handed me before I quit my job.
+## The Model That Actually Worked
 
-## The Three Streams That Actually Pay
+My income now rests on three pillars, in this order of importance:
 
-I have six revenue lines on paper. Three of them matter.
+1. An email list I own
+2. One or two core digital products
+3. A small set of affiliate partnerships
 
-**Digital products.** Templates, checklists, and one flagship guide. Price range $9 to $49. These bring in roughly $400 to $900 per month. The work happens once; the income is lumpy. A single product update or a mention in someone else's newsletter can spike a month to $1,400.
+Social platforms feed the top of the funnel, but they do not hold the business. An email list does. I aim for 1,000 engaged subscribers before expecting meaningful revenue, and I treat that number as a floor, not a ceiling.
 
-**Sponsorships and newsletter ads.** $200 to $600 per month. I sell slots in a weekly newsletter and occasional sponsored posts. Rates are $75 to $250 per slot depending on placement. I turn down most pitches; the ones I accept are tools I actually use, because one bad sponsor costs more in trust than it earns in cash.
+## The Weekly Operating System
 
-**Consulting and calls.** $800 to $1,500 per month. This is the unglamorous half of the job. Hourly calls at $150, plus a small number of project-based retainers. It's the most reliable money and the least scalable, and it's the reason I can afford to let the other two grow slowly.
+I run a fixed weekly schedule that I can sustain even during low-energy weeks:
 
-Add it up and a normal month lands between $1,400 and $3,000. A bad month is under $1,000. A good month, usually after a product launch, touches $4,500. I do not have a six-figure year yet, and I'm not going to pretend otherwise.
+- **Monday:** Write one long-form piece (1,200–1,800 words)
+- **Tuesday:** Repurpose that piece into 3–5 short posts
+- **Wednesday:** Send one email newsletter with one clear takeaway
+- **Thursday:** Engage with replies and communities for 45 minutes
+- **Friday:** Review metrics and plan the next week
 
-## What It Costs to Run
+Total time: roughly 8–10 hours. That constraint forced me to stop doing everything and start doing a few things well.
 
-Tooling is the part people underestimate because it looks cheap until it doesn't.
+## The Product Stack
 
-- Newsletter platform: $29/month
-- Payment processor fees: roughly 5% of product revenue
-- Scheduling and invoicing: $12/month
-- Design and editing tools: $18/month
-- Domain and hosting: $14/month
+I sell two products, nothing more:
 
-Total fixed cost lands around $73 per month plus a slice of revenue. The mental rule I use: if a tool doesn't either save me an hour a week or directly generate revenue, it goes. I've cancelled more subscriptions than I've kept.
+- A $29 starter template pack (Notion-based, delivered through Gumroad)
+- A $149 self-paced course on building a niche content library
 
-## The Operating Rhythm
+The $29 product exists to convert free readers into buyers. The course exists to capture the people who want the full system. I do not run coaching calls or custom work, because those trade time for money and break the model I am trying to build.
 
-The thing that took me longest to learn is that consistency beats intensity. My week looks like this:
+## The Numbers Behind It
 
-- Monday: draft and schedule the weekly newsletter. This is the highest-leverage two hours of my week.
-- Tuesday and Wednesday: one long-form piece, either a product update or a deep article.
-- Thursday: three short posts for the channels where my audience actually lives.
-- Friday: admin. Invoices, replies, metrics review, planning the next week.
+A realistic early-stage split for me looks like this:
 
-I batch everything. I do not open social apps on writing days. The reason is mechanical: every context switch costs me about twenty minutes of focus, and I can't afford that on a one-person budget.
+- 60% from the course
+- 25% from the template pack
+- 15% from affiliate commissions (tools I actually use daily)
 
-## The Product Rule I Actually Follow
+I target a 40% profit margin after platform fees, software subscriptions, and payment processing. If a product cannot clear that margin, I do not build it.
 
-Every product I ship has to pass one test: would I have paid for it six months ago, before I knew how to do the thing it teaches? If the answer is no, it's not a product, it's content with a price tag.
+## The Email Strategy
 
-My best-selling item is a $19 template that took me an afternoon to build. It outs
+Every newsletter follows the same structure: one story, one lesson, one ask. The ask rotates between reading a post, replying with a question, or buying a product. I never stack multiple asks in one email. Open rates stay healthier when the reader knows exactly what to do next.
+
+I use ConvertKit for automation and tagging. New subscribers enter a 5-day welcome sequence that ends with a soft pitch for the $29 product. After that, they sit on the regular weekly list. Simple, predictable, boring in the best way.
+
+## The Honest Limitation
+
+The trade-off is this: the model is slow. It took me many months of weekly publishing before the list and product revenue crossed a level that felt like a real business. There is no viral shortcut inside this system, and some months still dip when I skip the weekly routine. If you need income quickly, this is the wrong path. If you can tolerate a slow build in exchange for something you fully own, it holds up.

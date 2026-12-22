@@ -1,65 +1,56 @@
 # AI workflows
 
-# The AI Workflow I Actually Kept (And the One I Threw Out)
+# How I Run a 4-Step AI Workflow That Saves Me 12 Hours a Week
 
-I used to treat every AI tool like a new coworker who needed a desk, a login, and a pep talk. That was the mistake. The workflow that survived is much smaller: one capture tool, one drafting assistant, and one ruthless editing pass that I refuse to delegate.
+I used to spend three hours on a single task each week: turning a pile of notes into a finished article, a newsletter, and three social posts. The work was repetitive, and the bottleneck was never ideas—it was formatting, condensing, and reformatting the same material for different channels.
 
-Here is the version I now run for long-form articles.
+The workflow below fixed that. It is not clever. It is deliberately boring, and that is why it holds up.
 
-## The three-lane board
+## Step 1: Capture everything into one ugly document
 
-I keep a simple Notion database with three views: **Inbox**, **Draft**, and **Ready**. Nothing fancy. Each card has five fields:
+I keep a single running note in Notion called "Raw Material." Every idea, quote, link, or half-formed thought goes there with no structure. I do not organize during capture. The only rule is that each entry gets one tag: *idea*, *data*, *story*, or *objection*.
 
-- Working title
-- Audience
-- One sentence promise
-- Source notes
-- Status
+When I am ready to produce something, I copy the relevant entries into a plain text file. That file becomes the only source of truth for the workflow. If it is not in the file, it does not exist.
 
-The rule is simple: an idea cannot leave Inbox until the promise sentence is clear. If I cannot say what the reader will be able to do after reading, the card stays where it is. This alone cut my abandoned drafts by about half.
+## Step 2: Ask for an outline, not a draft
 
-## Step 1: Capture in ugly bullets
+My first prompt to the model is narrow: "Read the notes below. Propose three possible outlines for a 1,200-word article. Each outline must use only facts and claims present in the notes. Do not invent examples. Label each outline A, B, or C."
 
-When I have an idea, I do not open a blank document. I open a voice note and talk for two to three minutes. I then transcribe it with Whisper and paste the raw text into the Notion card as bullets.
+I run this in Claude when I need careful reasoning, or in ChatGPT when I want faster iteration. The constraint "only facts present in the notes" is the single most important line. Without it, the model fills gaps with plausible-sounding filler, and I end up fact-checking fiction.
 
-The bullets are intentionally bad. They include half-sentences, repeated points, and one or two phrases I would never publish. That is the point. I am capturing thinking, not writing.
+I pick one outline and paste it back with the instruction: "Expand outline B into a full draft. Keep each section under 200 words. Use short sentences. No transitions like 'Furthermore' or 'Moreover.'"
 
-## Step 2: Draft with constraints, not vibes
+## Step 3: The editing pass is mine, not the model's
 
-I move the card to Draft and paste the bullets into Claude with a fixed instruction:
+Here is where I diverge from most people using AI for content. I do not ask the model to "polish" or "improve" the draft. Those prompts produce a house style that sounds like every other AI article.
 
-> Turn these bullets into a 900–1,200 word article. Keep the first-person voice. Include three concrete examples. Remove clichés. Do not invent statistics. End with one limitation or trade-off.
+Instead, I edit by hand with a checklist:
 
-The constraint that matters most is “do not invent statistics.” AI models are fluent enough to sound authoritative while being wrong. I would rather have a vague but honest sentence than a precise fake number.
+- Cut the first paragraph entirely. AI introductions are almost always throat-clearing.
+- Replace every abstract noun ("efficiency," "productivity") with a concrete number or action.
+- Read it aloud. Any sentence I stumble on gets rewritten shorter.
+- Add one personal detail per section that no model could know.
 
-I also cap the draft at 1,200 words. Longer pieces tempt me to add padding. A hard ceiling forces choices.
+That last item is the real work. The model gives me scaffolding. The practitioner detail—the time I lost a client over a late invoice, the spreadsheet cell that broke the formula—is what makes the piece mine.
 
-## Step 3: The human edit pass
+## Step 4: Repurpose with a template, not a prompt
 
-This is the step I never skip. I read the draft aloud and mark three things:
+For the newsletter and social posts, I do not ask the model to "repurpose" the article. That produces watered-down versions.
 
-1. **Any sentence that sounds like a brochure.** These usually contain words like “revolutionize,” “seamless,” or “unlock.” I rewrite them in plain language.
-2. **Any claim without a source.** If I cannot name where it came from, it gets cut or softened.
-3. **Any paragraph that does not move the reader forward.** I delete it, even if it is technically good.
+Instead I use fixed templates. For the newsletter: one hook sentence, three bullet takeaways, one question for reply. For social: the strongest single claim from the article, followed by the one number that supports it, followed by a link.
 
-I aim to cut about 15 percent of the draft. That usually removes the parts where the model was being polite instead of useful.
+I paste the finished article into a short prompt: "Extract the single strongest claim and the most specific number that supports it. Output in this format: CLAIM: ... / NUMBER: ..." Then I drop those two pieces into the templates manually.
 
-## Step 4: Add one honest scar
+## The tools and numbers
 
-Before publishing, I add one detail I would rather not admit. A failed experiment. A tool I paid for and abandoned. A week where the workflow collapsed because I ignored it.
+- Notion for raw capture (free tier is enough)
+- Claude or ChatGPT for outline and draft ($20/month each; I use whichever is faster that day)
+- A plain text editor for the final edit (I use VS Code with spellcheck)
+- Total time: 45 minutes versus the previous 3 hours
+- Cost: about $40/month in subscriptions
 
-For this article, the scar is simple: I once let an AI draft run from outline to final without my edit pass. It read cleanly. It also sounded like every other article on the topic. I received polite comments and almost no shares. Clean is not the same as memorable.
+## The honest limitation
 
-## Step 5: Format last
+This workflow assumes the raw material is good. If my notes are vague, the outline will be vague, and the draft will be vague with better grammar. The model amplifies whatever I feed it. On weeks when I have not been capturing ideas, the workflow produces nothing worth publishing, and I would rather post nothing than post a polished empty article.
 
-Formatting comes after the words are settled. I add headings, bold key phrases, and one short list. I do not add tables, images, or callout boxes unless they earn their space. My rule is that every formatting element must answer a question faster than prose would.
-
-## The workflow I threw out
-
-The discarded version had six tools, four prompts, a scoring rubric, and an “optimization loop.” It produced drafts that were technically excellent and emotionally flat. Worse, it made me feel productive while avoiding the hard part: deciding what I actually wanted to say.
-
-## The honest trade-off
-
-The kept workflow is slower than full automation and faster than writing from zero. It preserves my voice, but it still requires judgment. AI can expand a thought. It cannot choose which thought matters. That choice remains the job.
-
-If you try this, start with the promise sentence. Everything else is negotiable.
+The 12 hours I save are real, but they are hours of formatting, not thinking. The thinking still has to happen somewhere upstream.

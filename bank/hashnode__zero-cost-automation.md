@@ -1,110 +1,44 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run My Workflows for Free
+# Zero-Cost Automation: Building a Full Workflow Pipeline for $0 per Month
 
-I automate a surprising amount of my work without paying for any automation tool. The trick isn't finding secret free apps—it's combining the free tiers of tools that already exist, staying inside their limits, and accepting the constraints they impose.
+I spent three weekends wiring together free tools and ended up with an automation pipeline that saves roughly six hours a week. The monthly bill is $0. The catch is that the savings came from my own time, not a credit card.
 
-Here's the stack I actually use, the workflows I run on it, and the one trade-off that bites me regularly.
+This article breaks down the exact stack, the limits I hit, and the one trade-off that almost made me pay.
 
-## The Stack
+## The Stack and Its Real Limits
 
-- **Make.com** (free tier: 1,000 operations/month). This is my primary orchestrator. I use it for multi-step workflows that need branching or data transformation.
-- **IFTTT** (free tier: 2 applets). I reserve this for dead-simple one-trigger-one-action jobs.
-- **GitHub Actions** (free for public repos; 2,000 minutes/month for private). I use this for anything code-adjacent: scheduled scrapes, report generation, deployments.
-- **Google Apps Script** (free with any Google account). Underrated. I use it for Gmail, Sheets, and Drive automations that would otherwise need a paid Zapier plan.
-- **n8n self-hosted** (free, open source). I run this on a $5/month VPS—but since the VPS also hosts other things, I count the automation portion as effectively free. If you want truly zero cost, skip this one.
+Every tool below has a free tier I actually use. Numbers matter, so here they are.
 
-That's the full list. No Zapier, no paid Make plan, no dedicated automation server.
+- **Google Forms + Google Sheets** — unlimited responses and rows. The trigger and the database.
+- **Make (formerly Integromat)** — 1,000 operations per month on the free plan. One "operation" is one module execution, so a 5-step scenario consumes 5 operations per run.
+- **n8n (self-hosted)** — unlimited executions. I run it on the Oracle Cloud Always Free tier: 2 AMD-based VMs with 1/8 OCPU and 1 GB RAM each. That is enough for light to medium workloads.
+- **Notion API** — free workspace, 3 requests per second per integration. Fine for task creation.
+- **Gmail** — sending through the Gmail API counts against my daily sending quota (500 emails per day for personal accounts).
+- **Discord webhooks** — no limit worth caring about for small teams.
+- **UptimeRobot** — 50 monitors on the free plan, checking every 5 minutes. I use one monitor to ping the n8n health endpoint.
 
-## Workflow 1: Content Pipeline (Make.com + Google Sheets)
+## The Pipeline I Actually Run
 
-I publish on a schedule. The pipeline:
+The scenario: a new form submission becomes a tracked task and a notification, with zero manual copying.
 
-1. A Google Sheet holds titles, status, and publish dates.
-2. Every morning, a Make.com scenario checks rows where status = "ready" and date = today's date.
-3. For each match, it creates a draft in my CMS via API, updates the Sheet row to "drafted," and sends me a Slack message with the draft link.
+1. **Trigger** — A Google Form submission lands in a linked Sheet.
+2. **Parse** — n8n reads the new row via the Google Sheets trigger (polling every minute on the free tier of the Sheets API).
+3. **Branch** — An IF node checks whether the "priority" field equals "high". High priority goes to Discord; normal priority goes to a daily digest email.
+4. **Create task** — n8n calls the Notion API to create a page in a database with properties: Title, Source, Priority, Date received.
+5. **Notify** — Either a Discord webhook message or an appended line to a Gmail draft digest.
+6. **Log** — A final node writes a timestamp and status back to a second Sheet tab for audit.
 
-Cost: roughly 3 operations per post. At 5 posts/week, that's ~60 operations/month. Well inside the 1,000 limit.
+A typical run is 6 to 7 node executions. At 50 submissions a month, that is 300 to 350 executions — well inside Make's free 1,000 if I used Make, and irrelevant for self-hosted n8n.
 
-Setup took about 45 minutes. The hardest part was mapping the API field names correctly—Make's visual mapper is good, but it won't guess whether your CMS calls the field `slug` or `url_slug`.
+## Step-by-Step Build
 
-## Workflow 2: Inbox Triage (Apps Script)
+**1. Start with the data shape, not the tool.** I sketched the columns first: Name, Email, Request type, Priority, Timestamp. Then I built the Form to match. Changing the schema after automations exist is painful.
 
-I get a lot of email. I wrote a 40-line Apps Script that runs every 15 minutes and:
+**2. Lock down credentials.** n8n stores credentials encrypted. I created one Google service account with Sheets and Drive read access, one Notion integration token scoped to a single database, and one Discord webhook. No personal passwords live in the workflow.
 
-- Labels emails from specific domains (clients, tools, newsletters)
-- Forwards emails with "invoice" in the subject to a dedicated folder in Drive
-- Archives anything older than 7 days in my "notifications" label
+**3. Build one happy path.** I made the scenario work for a single normal-priority submission before adding branches. The IF node for priority came second.
 
-The script uses `GmailApp.search()` with a query string and processes in batches of 50 to avoid timeout limits. Apps Script's 6-minute execution cap means I can't process more than ~200 emails per run, but that's never been a real problem.
+**4. Add the failure path.** I added an Error Trigger node that sends me a Discord message if any node fails, including the execution ID. Without this, silent failures cost hours of debugging.
 
-Total time to write: about 2 hours, most of it fighting the Apps Script debugger.
-
-## Workflow 3: Weekly Report (GitHub Actions)
-
-Every Sunday, a cron job in a private repo runs a Python script that:
-
-1. Pulls analytics from 3 sources via their free APIs
-2. Aggregates the numbers
-3. Generates a markdown report
-4. Commits it to a private repo and emails me the summary
-
-Runtime: ~3 minutes. At one run/week, that's ~12 minutes/month against the 2,000-minute private-repo allowance.
-
-The YAML looks like this:
-
-```yaml
-on:
-  schedule:
-    - cron: '0 8 * * 0'
-jobs:
-  report:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: pip install -r requirements.txt
-      - run: python generate_report.py
-      - name: Commit
-        run: |
-          git config user.name "report-bot"
-          git config user.email "bot@example.com"
-          git add report.md
-          git commit -m "weekly report" || echo "no changes"
-          git push
-```
-
-## Workflow 4: Social Cross-Posting (IFTTT)
-
-Two applets. That's it:
-
-1. New RSS item → tweet with title + link
-2. New RSS item → LinkedIn post with title + link
-
-IFTTT's free tier allows exactly 2 applets, so this uses my entire allowance. I chose these two because cross-posting is high-value, low-complexity, and I can't easily replicate it in Make without burning operations.
-
-## The Honest Trade-off
-
-Here's the part I don't love: **free tiers are brittle, and you will hit limits at the worst time.**
-
-Make.com's 1,000 operations/month sounds generous until a workflow loops unexpectedly—say, an API returns 500 items instead of 5 because of a pagination bug. I've burned through a month's allowance in 40 minutes. When that happens, the scenario stops, and I don't notice until something downstream breaks.
-
-The fix isn't paying for a higher tier. It's defensive design:
-
-- Add `limit` parameters to every API call. Always.
-- Use Make's built-in "break" module to cap iterations.
-- Set up a simple alert: if operations used exceeds 80% of monthly allowance, email me.
-
-Even with these guards, I budget about 2 hours/month debugging automation failures. That's the real cost of zero-cost automation—not money, but attention.
-
-## What I'd Do Differently Starting Over
-
-If I were starting from scratch, I'd pick **one** orchestrator and go deep. Running four tools means four dashboards, four debugging surfaces, and four sets of rate limits to track. Make.com alone could handle workflows 1, 2, and 4 if I consolidated. I keep the others because migrating is tedious and they work, but a new builder should resist tool sprawl.
-
-The second thing: I'd write the failure modes down before building. Every automation I've built has at least one "what happens when X fails" scenario I didn't consider. A 10-minute pre-mortem saves hours of reactive debugging.
-
-## The Bottom Line
-
-Zero-cost automation is
+**5. Add monitoring.** UptimeRobot pings `https://my-n8n-instance/healthz` every 5 minutes. If n8n is down, I get an email. The Oracle VM occasionally reboots
