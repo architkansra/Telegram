@@ -1,67 +1,95 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Pay My Mortgage
+# How I Built Three Automation Side Hustles That Actually Pay Rent
 
-I didn't set out to build a portfolio of automated income streams. I just got tired of doing the same repetitive tasks for clients who kept asking for the same things.
+I've been building automation tools for clients since 2019. The first two years were a mess of undercharging, scope creep, and learning which problems people actually pay to solve. This is what works now.
 
-## The First One: PDF Invoice Extraction for Accounting Firms
+## The Three Models
 
-A local CPA firm paid me $2,800 to build a script that pulls line items from 200+ PDF invoices a month and drops them into their QuickBooks import template. The stack: Python, `pdfplumber` for extraction, `pandas` for cleaning, and a simple GUI built with `tkinter` so their paralegal could run it without touching a terminal.
+### 1. Niche Data Pipeline Services
 
-**What it actually does:** Drag a folder of PDFs onto the executable. It spits out a CSV formatted exactly how their import tool expects. Edge cases: handwritten notes on scanned pages (flags for manual review), multi-page invoices (concatenates), vendor name variations (fuzzy matches against a master list I maintain in a Google Sheet).
+**What it is:** Extract, transform, and load data from messy sources into clean formats for businesses that don't have engineering bandwidth.
 
-**Revenue:** $350/month retainer for maintenance and the occasional vendor list update. Took me three weekends to build the first version. The retainer covers my time when QuickBooks changes their import format — happens about twice a year.
+**Real example:** A regional HVAC distributor needed daily inventory feeds from 12 manufacturer portals into their ERP. Each portal had different auth, rate limits, and data schemas. I built a Python pipeline with Airflow that handles retries, schema normalization, and alerts on failures.
 
-## The Second: Etsy Listing Generator for Print-on-Demand Sellers
+**Stack:** Python, Airflow (self-hosted on a $20 DigitalOcean droplet), PostgreSQL, Slack webhooks for alerts.
 
-A friend sells motivational quote posters. She was spending 15 hours a week manually creating listings: resizing images, writing SEO titles, picking tags, setting prices across 12 product variants per design.
+**Pricing:** $2,500–$4,000 setup + $300–$600/month maintenance. The monthly covers monitoring, schema changes when manufacturers break their APIs, and quarterly health reviews.
 
-I built her a Node.js CLI tool that takes a folder of designs and a JSON config file, then uses the Printful API to create draft products, the Etsy API to push listings, and `sharp` to generate all required image sizes (5 ratios, 3 DPIs each).
+**Time to first dollar:** 6 weeks from cold outreach to signed contract.
 
-**Config example:**
-```json
-{
-  "designs": "./input",
-  "titleTemplate": "{designName} | Motivational Wall Art | {style} Decor",
-  "tags": ["motivation", "wall art", "home decor", "office decor", "gift"],
-  "pricing": { "baseMarkup": 2.4, "saleDiscount": 0.15 },
-  "variants": ["canvas", "framed", "poster", "metal", "acrylic"]
-}
+**Where I find clients:** Industry-specific Slack communities, not Upwork. HVAC distributors hang out in different places than dental practices.
+
+### 2. Browser Automation for Repetitive Workflows
+
+**What it is:** Playwright/Puppeteer scripts that replace manual clicking in web apps that lack APIs.
+
+**Real example:** A property management company needed to pull tenant ledger screenshots from AppFolio, Yardi, and Buildium every month for 47 properties. No APIs exposed the data they needed. I built a headless browser suite that logs in, navigates, captures PDFs, renames files by property/unit/date, and drops them in a shared Drive folder.
+
+**Stack:** Playwright (TypeScript), GitHub Actions for scheduling, Google Drive API for delivery.
+
+**Pricing:** $1,800–$3,200 per workflow. Most clients have 2–4 workflows. I charge per workflow, not per hour.
+
+**Maintenance reality:** Browser automation breaks when UI changes. I include 3 hours of fixes per quarter in the price. Beyond that, it's $150/hr. I've had one client where a vendor redesign broke things monthly—that one I moved to a retainer.
+
+### 3. Internal Tool Micro-SaaS
+
+**What it is:** Build a tool for one client, then generalize and sell seats to their competitors.
+
+**Real example:** Built a Shopify app for a client that auto-generates SKU barcodes, prints them via Zebra printers, and syncs inventory counts back. They paid $8,000 for the custom build. I kept the IP, spent 40 hours generalizing it, and now sell it at $97/month to 23 other merchants.
+
+**Stack:** Remix (React), Shopify App Bridge, PostgreSQL on Railway, Stripe Billing.
+
+**Numbers:** $2,231 MRR after 14 months. Churn is 3.2% monthly—mostly merchants closing shop, not switching tools.
+
+**The catch:** You need a client willing to let you own the IP. I put this in the MSA upfront: "Contractor retains rights to generalize and resell non-client-specific logic." Two clients refused. I walked from one, negotiated a higher fee on the other.
+
+## The Outreach That Works
+
+Cold email template I've refined over 200 sends:
+
+```
+Subject: {Company} — manual {process} taking X hrs/week?
+
+Hi {Name},
+
+Saw you're hiring for {role} — guessing the {process} workload is growing.
+
+I build automation that handles {specific painful step} for companies like {similar client}. Last one saved ~15 hrs/week and eliminated the copy-paste errors that were causing {specific downstream problem}.
+
+Happy to share a 2-min Loom of how it works for {their industry}. No sales pitch — just the demo.
+
+Worth a look?
 ```
 
-**Revenue:** She pays me 8% of gross sales from automated listings. Averages $420/month. The tool runs on a $5 DigitalOcean droplet via cron every Tuesday at 3 AM.
+**Response rate:** 18% reply, 6% book calls, 2% close. Volume matters. I send 15–20/week.
 
-**The catch:** Etsy's API rate limits are brutal. I spend ~2 hours a month adjusting backoff logic when they tighten limits. That's the maintenance tax nobody mentions in "passive income" posts.
+## Pricing Lessons Learned the Hard Way
 
-## The Third: Lead Enrichment for a B2B Cold Email Agency
-
-An agency owner I met at a coworking space needed to enrich 5,000 leads/month with company size, tech stack, and verified emails. They were paying Apollo $0.10/lead and hitting rate limits.
-
-I wrote a Go service that chains together: Hunter.io for email verification, BuiltWith for tech stack, and a custom scraper for LinkedIn company pages (with proper delays and rotating proxies). Results get cached in Redis for 30 days to avoid re-enriching.
-
-**Stack:** Go, Redis, PostgreSQL, Colly for scraping, Docker Compose on a Hetzner VPS ($12/month).
-
-**Revenue:** $1,200/month flat fee. They send me a CSV via SFTP, I return an enriched CSV 4 hours later. SLA: 99% email verification rate or they don't pay that month. Hasn't happened yet.
-
-**The trade-off I don't talk about enough:** This one requires the most ongoing attention. LinkedIn changes their DOM structure quarterly. Hunter.io rotates API keys. I budget 6 hours/month for maintenance and still get 2 AM texts when the scraper breaks. The money is good but it's not "set and forget."
-
-## What I'd Do Differently
-
-If I started over, I'd build all three as proper SaaS products with Stripe billing, user dashboards, and self-serve onboarding. The custom-service model caps my earnings at my available hours. The agency client alone could be a $5K/month product if I productized it.
-
-But productizing means support tickets, feature requests, churn, marketing — a different job entirely. Right now I spend 15 hours/month maintaining three systems that pay $2,000/month combined. That math works for me.
-
-## The Tools That Actually Matter
-
-- **pdfplumber** > PyPDF2 for invoice extraction (handles tables)
-- **sharp** > ImageMagick for Node image processing (faster, fewer memory leaks)
-- **Colly** > Puppeteer for scraping (10x faster, no browser overhead)
-- **Redis** for caching external API calls (saves money, avoids rate limits)
-- **Docker Compose** for deployment (reproducible, easy to move between VPS providers)
-- **cron** + **systemd** for scheduling (simpler than Airflow for this scale)
+| Mistake | Cost | Fix |
+|---------|------|-----|
+| Hourly billing | Capped income, misaligned incentives | Fixed-fee per workflow + monthly maintenance |
+| No maintenance clause | Free support forever | 3 hrs/quarter included, then $150/hr |
+| Undercharging first client | $1,200 for 80 hrs work | Minimum $2,500 setup fee, non-negotiable |
+| No IP clause | Can't resell | Standard MSA clause, walk if they refuse |
 
 ## One Honest Limitation
 
-Every automation side hustle I have exists because a human trusts me to fix it when it breaks. The "passive" part is a lie — it's just concentrated maintenance in unpredictable bursts. If you want truly passive income, buy index funds. If you want to build systems that pay well for your specific skill set, automate other people's repetitive work and charge for the reliability.
+**Browser automation is fragile.** A vendor changes a CSS class, adds a captcha, or moves a button — and your script fails at 2 AM. I've built monitoring (screenshots on failure, Slack alerts), but you're still on call. The micro-SaaS model avoids this because you control the whole stack. The data pipeline model avoids it because APIs are stable. Browser automation pays well *because* it's painful to maintain. Factor that into your pricing and your life.
 
-The mortgage gets paid either way.
+## Tools I Actually Use Daily
+
+- **Playwright** — browser automation, TypeScript first-class support
+- **Airflow** — orchestration, self-hosted on cheap VM
+- **Railway** — PostgreSQL + deployments, simpler than AWS for this scale
+- **n8n** — visual workflows for clients who want to tweak things themselves
+- **Loom** — async demos close deals faster than live calls
+- **Linear** — issue tracking, clean enough that clients can see progress
+
+## What I'd Tell My 2019 Self
+
+Charge more. Specialize faster. Write the MSA before the first call. Build one thing really well for one industry, then sell it repeatedly. The generalist automation freelancer caps at ~$8k/month. The specialist who owns IP in a vertical builds assets.
+
+---
+
+*Currently running all three models. The micro-SaaS is the only one that scales without my hours. The other two pay the mortgage while it grows.*
