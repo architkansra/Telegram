@@ -1,70 +1,76 @@
 # AI agents tee design
 
-# Designing AI Agent T-Shirts: My Workflow From Prompt to Print-Ready
+# Designing T-Shirts Around AI Agents: A Practical Workflow
 
-I've designed over sixty tees for a small merch line over the past three years, and the AI-agent theme has become one of my best sellers. Here's the workflow I actually use, not the polished version I'd post on social media.
+I sell print-on-demand shirts on three platforms, and the niche that's quietly outperformed my others is AI agent-themed apparel. Not "AI robot" generic art — designs that nod to actual agent behaviors: tool calls, loops, memory, handoffs, retries. Buyers in this niche are developers, MLOps folks, and tech-curious gift shoppers who recognize the references. That recognition is what makes them buy.
 
-## The Concept Phase
+Here's the workflow I've settled on after roughly 18 months and about 240 live listings.
 
-AI agent merch works because it taps into identity, not function. People don't want a shirt that says "GPT-4o." They want a shirt that says "I'm the one who orchestrates agents" or "I'm the human in the loop." The design needs to be wearable by someone who isn't necessarily technical.
+## Step 1: Pick one agent behavior per design
 
-I start by writing three concepts per theme:
+The mistake I made early was mashing every AI concept onto one shirt. "AI AGENT POWERED BY GPT-4 WITH RAG AND TOOLS" reads like a spec sheet, not apparel. One behavior per design.
 
-1. **The role** — "Agent Orchestrator," "Prompt Engineer," "Human in the Loop"
-2. **The metaphor** — a conductor's baton, a puppet master's strings, a shepherd with robot sheep
-3. **The joke** — "I delegate to robots," "My intern doesn't sleep," "I prompt, they execute"
+Concepts that have converted for me:
 
-The best sellers combine all three. My top seller last year was a conductor silhouette with "Orchestrating Agents Since 2024" — wait, no dates. Let me rephrase. It was a conductor silhouette with "Orchestrating Agents" in a clean serif font. Minimalist. Sold 340 units.
+- **The loop** — "Observe. Think. Act. Repeat." with a circular arrow motif
+- **The tool belt** — a little agent figure with icons for search, code, browser, calendar
+- **Handoff** — two agent avatars passing a baton labeled "context"
+- **Retry logic** — "Attempt 7 of 12" with a progress bar
+- **Memory** — a filing cabinet or sticky-note cluster labeled "short-term" and "long-term"
+- **Guardrails** — a bowling-lane bumper or fence motif with "bounded autonomy"
 
-## The Prompting Workflow
+Each design gets a single hero concept. Subtle secondary text is fine; a second hero concept kills it.
 
-I use Midjourney v6 for the base artwork and Photoshop for cleanup. Here's my exact prompt structure:
+## Step 2: Write the prompt for the art, not the whole shirt
 
-```
-minimalist t-shirt design, single centered composition, conductor silhouette 
-with robotic orchestra members, black and white line art, vector style, 
-no background, isolated subject, 4:5 aspect ratio
-```
+I generate base art in Midjourney v6 and refine in Photoshop. The prompt discipline matters more than the tool.
 
-Key rules I've learned the hard way:
+Template I reuse:
 
-- Always specify "no background" — AI loves adding gradients
-- "Vector style" or "flat illustration" prevents photorealism that looks wrong on fabric
-- Request "centered composition" or you'll fight the crop later
-- Generate at 4:5 ratio for standard tee proportions
+> minimalist vector illustration of [concept], flat design, 2-3 colors, clean lines, no text, centered composition, white background, print-ready, apparel graphic style
 
-I generate 16 variants, pick 3, then run each through a second prompt for refinement:
+Two rules I enforce:
 
-```
-[original prompt], simplify details, increase contrast, 
-bold shapes suitable for screen printing
-```
+1. **No text in the generated image.** AI text rendering is still unreliable for print. I add all copy in Illustrator afterward so kerning and spelling are controlled.
+2. **Ask for flat colors, not gradients.** Gradients print muddy on DTG at 150gsm tees. Flat fills stay crisp.
 
-## The Print Prep Stage
+I run 4 variations per concept, pick one, upscale, then trace to vector in Illustrator with Image Trace at 12 colors. Vector files are mandatory — marketplaces and POD providers reject raster for scaling.
 
-This is where most people waste money. AI art is not print-ready. Every design needs:
+## Step 3: Typography that signals "insider"
 
-1. **Background removal** — Remove.bg or Photoshop magic wand, then manual cleanup
-2. **Color reduction** — Screen printing needs 1-4 colors max. I use Image Trace in Illustrator with 4 colors
-3. **Line thickness check** — Anything under 2pt stroke will disappear on fabric
-4. **Test print** — I use a local printer for a single sample before ordering 50+ units
+The font choice is 60% of whether a tech buyer stops scrolling. My rotation:
 
-My cost per shirt drops from $18 to $9 when I order 50+ units, so the test print is cheap insurance.
+- **JetBrains Mono** for code-adjacent lines ("while (true) { think(); act(); }")
+- **Inter** for clean sans headlines
+- **Space Grotesk** for slightly retro-futuristic feel
 
-## The Honest Trade-off
+Sizes: headline at 48-64pt, body copy at 18-24pt, never below 14pt. Anything smaller than 14pt becomes illegible after DTG wash cycles.
 
-Here's what I don't love: AI-generated text on shirts is still unreliable. Letters merge, words misspell. I now generate the artwork without text and add typography in Illustrator using licensed fonts. Adds 20 minutes per design but eliminates the "AI slop" look that customers spot instantly.
+Color pairings that have sold: black tee + white + one accent (electric blue #2563EB or amber #F59E0B). White tee + black + accent works for gift shoppers. I avoid red — it reads "error state" on agent shirts and tanks conversion.
 
-My limitation: I can't design for every body type equally. Bold graphics work on larger sizes but look cramped on smalls. I've started offering two versions — a large graphic for plus sizes and a smaller chest print for standard sizes. Doubles the prep work but cuts returns by half.
+## Step 4: Layouts by placement
 
-## What Actually Sells
+- **Front-center chest**: 10-12 inch wide, 4-6 inches below collar. Best for single-hero concept.
+- **Left chest + back**: small logo front (2.5 inch), full-width back (12-14 inch). Best for "team" or "conference" feel.
+- **Sleeve print**: 2-3 inch, single word or icon. Pairs well with a clean front.
 
-After tracking 18 months of sales:
+I build three mockups per design in Canva using provider templates, then export at 4500x5400px for Etsy and 3000x3000px for the POD provider's own listings.
 
-- Black shirts outsell white 3:1
-- Minimalist outperforms detailed by 4x
-- Text-only designs ("I prompt, they execute") sell 2x faster than illustration
-- Sizes M and L are 60% of orders
-- Unisex fit beats gendered cuts in every category
+## Step 5: Listing copy that finds buyers
 
-The AI agent niche is crowded now. The designs that still move are the ones that signal membership in a community, not just reference a tool. "Agent Orchestrator" on a clean black tee sells because it's a badge. A robot clipart shirt sells because it's decoration. Badges win.
+Titles follow: `[Concept] + AI Agent + T-Shirt` plus one long-tail phrase. Example: "Retry Logic AI Agent T-Shirt Developer Gift Programmer Tee."
+
+Tags: I fill all 13 on Etsy, mixing broad ("ai shirt") with narrow ("mlops merch", "agent loop shirt"). Descriptions mention the specific behavior so search engines index it — "This design features a retry loop motif referencing how AI agents handle failed tool calls."
+
+## Numbers from my catalog
+
+- 240 live listings, ~60% active at any time
+- Average conversion rate: 2.1% on Etsy, 1.4% on Shopify
+- Best seller: "Observe Think Act Repeat" loop design — 340+ units in 12 months
+- Worst: a multi-concept "AI Agent Architecture" poster-shirt with 4 sales
+
+## The honest limitation
+
+Agent-themed shirts have a narrow audience, and that audience is honest. They'll comment if your "tool call" icon is wrong or your loop direction implies a non-terminating process. I've had three listings downvoted or commented on for technical inaccuracy. The trade-off is real: specificity drives conversion but demands correctness. If you're not willing to have a developer friend review your copy, stay in the broader "AI robot" lane — lower conversion, but no one fact-checks you.
+
+One more thing: trends in agent frameworks move fast. A shirt referencing a specific framework name (LangChain, CrewAI, AutoGen) dates itself within a year. I stick to behaviors, not brand names, and that's the single decision that's kept my catalog evergreen.

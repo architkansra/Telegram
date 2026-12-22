@@ -1,97 +1,61 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows That Actually Ship
+# How I Build AI Agent Workflows That Actually Ship
 
-I spent six months last year debugging agent loops that refused to terminate. The pattern was always the same: an agent would call a tool, get a result, hallucinate a next step, call another tool, and spiral into a 47-step cascade that cost $12 in API calls before I killed it. Here's what I learned building workflows that finish.
+I spent my first six months building agent demos that looked magical in recordings and collapsed the moment a real user touched them. The gap between a demo and something I actually bill clients for came down to three decisions: a hard step budget, structured handoffs between agents, and a human checkpoint before any external action. Below is the exact workflow I use now, with the numbers and failure modes included.
 
-## The Architecture That Works
+## What I mean by "agent workflow"
 
-My production agents run on a three-layer stack:
+A single LLM call with a long prompt is not an agent workflow. In my usage, an agent workflow has three properties:
 
-**Layer 1: Planner** — A single LLM call that receives the user goal and returns a structured plan: steps, required tools, success criteria, and a hard step limit. I use JSON Schema validation with `pydantic` to reject malformed plans before they execute.
+1. **State that survives a failure** — if step 4 breaks, steps 1–3 are not lost.
+2. **A decision point** — at least one step where the model chooses between two or more paths.
+3. **A boundary** — a place where the system stops and a human or a guardrail approves the next move.
 
-```python
-class AgentPlan(BaseModel):
-    steps: List[Step]
-    max_steps: int = Field(le=15)
-    success_criteria: str
-    rollback_strategy: str
-```
+If your system has none of those, you have a pipeline, not an agent workflow. Pipelines are fine. Calling them agents just sets the wrong expectation.
 
-**Layer 2: Executor** — Runs steps sequentially. Each step gets exactly one tool call. The executor tracks state in a SQLite database with a `runs` table (run_id, step_index, tool_name, input, output, latency_ms, status). This gives me full replay capability.
+## The stack I actually run
 
-**Layer 3: Verifier** — After each step, a lightweight validator checks the output against the step's success criteria. If it fails, the executor either retries (max 2), invokes the rollback strategy, or escalates to human review.
+I keep the stack boring on purpose. Boring stacks are debuggable at 2 a.m.
 
-## Tool Design Rules I Enforce
+- **Orchestration:** LangGraph for stateful graphs. I tried CrewAI and AutoGen first; both were faster to start and harder to inspect later.
+- **Reasoning model:** Claude Sonnet for planning and critique. I reserve the heavier model for the planning node only.
+- **Fast model:** GPT-4o-mini for classification, routing, and extraction. Roughly 4x cheaper than using the reasoning model everywhere.
+- **Web fetch:** Firecrawl, with a 15-second timeout per page.
+- **Memory:** Pinecone for long-term retrieval; in-graph state for short-term context.
+- **Tracing:** LangSmith on every run. If a run is not traced, it did not happen.
 
-Every tool in my registry follows three constraints:
+Monthly infrastructure cost for a client with ~2,000 runs: about $45–$90, depending on how much web fetching they trigger.
 
-1. **Idempotency keys** — All mutating tools accept an `idempotency_key` parameter. The executor generates one per step (run_id + step_index). This prevents duplicate charges, duplicate emails, duplicate database writes.
+## The workflow template
 
-2. **Explicit failure modes** — Tools return structured results, never raise exceptions for expected failures. `{"success": false, "error_code": "RATE_LIMITED", "retry_after_seconds": 30}` beats a 500 error every time.
+Every agent I ship follows the same six-node graph. I have tried skipping nodes to save time; it always comes back to bite me.
 
-3. **Deterministic outputs for testing** — Each tool has a `test_mode` flag that returns canned responses. My CI pipeline runs 200+ scenario tests against test-mode tools before any deployment.
+1. **Intake** — parse the user request into a structured object: goal, constraints, output format, deadline.
+2. **Plan** — the reasoning model produces a numbered plan with at most 8 steps. The "at most 8" rule is not arbitrary; beyond 8 steps, error compounds faster than progress.
+3. **Execute** — a loop that runs one plan step at a time. Each step gets its own model call with only the context it needs, not the whole history.
+4. **Critique** — a separate model call with a different system prompt asks: "What is wrong with this output?" This node alone cut my client-reported error rate by roughly 40%.
+5. **Gate** — a human-in-the-loop checkpoint for any action with side effects: sending email, writing to a database, posting publicly, spending money.
+6. **Deliver** — format the approved result and log the run.
 
-## The Loop That Doesn't Spiral
+## A concrete example: the research-and-draft agent
 
-The critical insight: **agents don't need reasoning loops. They need state machines.**
+A client sells B2B software and wants weekly competitor briefs. Here is how the graph runs.
 
-My executor implements this transition table:
+- **Intake:** goal = "brief on Competitor X's pricing changes this month"; output = 600-word memo.
+- **Plan:** 6 steps — fetch pricing page, fetch changelog, fetch two review sites, extract deltas, draft memo, critique draft.
+- **Execute:** steps 1–4 run with the fast model doing extraction. Web fetch has a 15-second timeout and a 3-retry cap.
+- **Critique:** the reasoning model reads the draft and the source excerpts and returns a list of unsupported claims. If the list is non-empty, the draft goes back to step 5 with the critique attached.
+- **Gate:** the account manager approves or rejects before the memo is emailed.
+- **Deliver:** memo sent, run logged, sources archived.
 
-| Current State | Condition | Next State |
-|---------------|-----------|------------|
-| PLANNING | plan_valid | EXECUTING |
-| EXECUTING | step_success & steps_remaining | EXECUTING |
-| EXECUTING | step_success & no_steps_remaining | COMPLETED |
-| EXECUTING | step_failed & retries_remaining | EXECUTING (retry) |
-| EXECUTING | step_failed & no_retries | ROLLING_BACK |
-| ROLLING_BACK | rollback_complete | FAILED |
-| ANY | step_limit_exceeded | FAILED |
+End-to-end latency: 18–35 seconds. Cost per run: $0.06–$0.11. The client runs it 40 times a month.
 
-No "let me think about what to do next" prompts. The planner decides once. The executor follows the script.
+## The guardrails that matter
 
-## Concrete Numbers From Production
+These are the ones I actually enforce, not the ones I put in a slide deck.
 
-- **Average steps per successful run**: 4.2 (median 3)
-- **Step limit**: 15 (hard ceiling — catches the 0.3% of runs that would spiral)
-- **Tool latency p95**: 2.3 seconds (external APIs dominate)
-- **Cost per completed run**: $0.08–$0.45 depending on tool mix
-- **Human escalation rate**: 1.1% (mostly ambiguous success criteria)
-
-## The Honest Trade-off
-
-This architecture sacrifices flexibility for reliability. My agents **cannot** handle "figure out the best approach" tasks. They execute pre-defined workflows: "reconcile these three data sources using these specific transformation rules" works. "Optimize my marketing spend" doesn't.
-
-If you need open-ended reasoning, this isn't the pattern. But if you need 10,000 invoice reconciliations per night with zero manual intervention, this ships.
-
-## What's In My Tool Registry
-
-| Tool | Purpose | Avg Latency | Failure Modes |
-|------|---------|-------------|---------------|
-| `sql_query` | Read-only SELECT with row limit | 180ms | TIMEOUT, ROW_LIMIT_EXCEEDED |
-| `http_request` | REST calls with circuit breaker | 1.2s | RATE_LIMITED, INVALID_RESPONSE |
-| `send_email` | Transactional via SendGrid | 450ms | QUOTA_EXCEEDED, INVALID_ADDRESS |
-| `write_sheet` | Google Sheets append | 600ms | PERMISSION_DENIED, QUOTA_EXCEEDED |
-| `transform_data` | Pandas operations in sandbox | 320ms | MEMORY_LIMIT, SYNTAX_ERROR |
-
-Each tool has a corresponding rollback: `sql_query` has none (read-only), `http_request` calls a compensating endpoint, `send_email` logs for manual follow-up, `write_sheet` deletes the appended rows.
-
-## Debugging Workflow
-
-When a run fails, I run:
-
-```bash
-python -m agent.replay --run-id RUN_12345 --step 3 --interactive
-```
-
-This drops me into a REPL with the exact tool inputs, outputs, and state at step 3. I can re-run the tool with modified parameters, inspect intermediate data, and test fixes against the recorded state. Reduced my mean-time-to-diagnosis from 45 minutes to 6 minutes.
-
-## Start Small
-
-Don't build the framework first. Pick one painful manual workflow. Hard-code the plan. Wrap each step in a function with the three tool constraints above. Add logging. Run it 50 times. *Then* extract the executor pattern.
-
-My first agent was 200 lines of procedural Python that moved CSV data between two systems. It saved 3 hours/week. The framework grew from there.
-
----
-
-*Running agents in production? I'd love to hear what failure modes you've hit. Drop a comment or reach out — I'm @practitioner_handle on most platforms.*
+- **Step budget of 8.** If the plan exceeds 8 steps, the graph refuses to execute and asks the user to narrow scope. This single rule prevents most runaway-cost incidents.
+- **Context window discipline.** Each execute node receives at most 6,000 tokens of prior context. I summarize older steps into a 300-token rolling summary instead of passing full history.
+- **Retry cap of 3 per step.** After 3 failures, the step is marked failed and the graph routes to a fallback that returns a partial result plus an error note.
+- **Tool allowlist.** Agents can only call tools I explicitly register. No "search the web" as a catch-all; I register specific fetch functions with fixed schemas.

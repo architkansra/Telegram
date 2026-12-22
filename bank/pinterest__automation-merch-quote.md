@@ -1,108 +1,70 @@
 # Automation merch quote
 
-# How I Automated Merchandise Quote Requests (And Cut Response Time From Days to Hours)
+# Automating Merchandise Quotes: How I Stopped Manually Pricing Every Order
 
-When a client asked me to source 500 custom hoodies for a conference, I did what most people do: opened seven supplier tabs, filled out seven contact forms, and waited. Two suppliers responded in two days. Three never responded at all. One sent a quote that was 40% higher than a competitor I almost didn't reach.
+Six months ago, I was spending roughly four hours a week quoting custom merchandise orders by hand. A customer would send me a spec sheet — 200 hoodies, embroidered, three colors, split sizes — and I'd open three supplier portals, punch in the details, convert units, add decoration costs, mark up, and send back a PDF. Multiply that by twelve to fifteen requests a week and it ate a third of my workday.
 
-That experience pushed me to build a small automation for merchandise quote requests. It's not flashy. It's a Zapier flow plus a Google Sheet plus a templated email. But it changed how I handle quote requests, and I've used it for over 200 projects since.
+I'm a print-on-demand and promotional products seller. Quoting is the gatekeeper to every sale, and I was the bottleneck.
 
-## The Problem With Manual Quote Collection
+## What I Automated and Why
 
-Manual quote collection has three failure modes that waste money:
+The core problem wasn't generating a number. It was that every quote depended on variables scattered across different sources: blank costs from supplier catalogs, decoration fees from my decorator, shipping estimates from carriers, and my own margin rules. None of those sources talked to each other.
 
-**Supplier fatigue.** Filling out the same form fields (quantity, material, print method, ship-to address) seven times is tedious. By supplier four, I'd start abbreviating or skipping fields. Incomplete requests get deprioritized by suppliers.
+I built a quoting automation using three tools: Google Sheets as the database, Zapier as the glue, and a simple web form (Typeform) as the customer-facing intake. Total cost: $39/month for Zapier's Starter plan plus $25 for Typeform. The Sheets and form logic were free.
 
-**Inconsistent comparison.** One supplier quotes per-unit. Another quotes total. A third includes shipping in the line item, fourth adds it separately. Without a standardized response format, comparing quotes takes as long as collecting them.
+## The Intake Form
 
-**Lost responses.** A quote lands in an inbox buried under 80 other emails. By the time you find it, the price lock has expired.
+The Typeform collects structured data instead of freeform emails. Fields:
 
-## The System I Built
-
-The core idea: send one structured request to multiple suppliers simultaneously, force responses into a single comparable format, and never let a quote expire silently.
-
-### Step 1: The Request Intake Form
-
-I built a Google Form with these fields:
-
-- Product type (dropdown: hoodie, tee, mug, tote, cap, other)
-- Quantity
-- Color(s) requested
-- Decoration method (screen print, embroidery, DTG, sublimation)
-- Print locations (front, back, sleeve, etc.)
+- Product category (dropdown: apparel, drinkware, accessories, bags)
+- Quantity (number)
+- Decoration method (dropdown: screen print, embroidery, DTF, sublimation)
+- Number of colors or stitch count (conditional field)
+- Print locations (multi-select: front, back, sleeve, etc.)
 - Ship-to ZIP code
-- Deadline date
-- Budget range (optional)
-- Artwork file link
+- Turnaround urgency (standard or rush)
 
-This form lives on a bookmarked URL. When a new project comes in, I fill it once. The form writes to a Google Sheet row.
+Structured input is the foundation. Freeform emails create parsing nightmares. By forcing choices, the data arrives clean and consistent.
 
-### Step 2: The Automated Email Blast
+## The Pricing Engine in Google Sheets
 
-A Zapier trigger watches for new rows in that sheet. When a new row appears, Zapier sends an email to my supplier list (currently 9 suppliers) with the request details formatted identically.
+I maintain one master pricing sheet with tabs for each supplier and decoration type. The tab structure:
 
-The email template looks like this:
+- **Blanks tab**: SKU, supplier, base cost at quantity tiers (1-24, 25-49, 50-99, 100+), weight, lead time
+- **Decoration tab**: Method, setup fee, per-unit cost by color/stitch count
+- **Shipping tab**: Carrier, weight-based zones, flat rates
+- **Rules tab**: My markup percentages by category (apparel 45%, drinkware 40%, accessories 50%), rush multiplier (1.35x)
 
-```
-Subject: Quote Request — {product_type}, {quantity} units, {decoration_method}
+When a form submission arrives via Zapier, a new row populates with the raw answers. A formula layer on a "Quote Output" tab calculates:
 
-Hi {supplier_name},
+1. Blank cost from the Blanks tab using INDEX/MATCH on SKU and quantity tier
+2. Decoration cost from the Decoration tab
+3. Shipping estimate from the Shipping tab using weight and ZIP zone
+4. Subtotal, markup application, and final quoted price
 
-I'm requesting a quote with the following specs:
+The Zapier action then generates a PDF quote from a Google Doc template, fills in customer name, line items, price, and delivery estimate, and emails it automatically. The customer gets a quote in under two minutes instead of two days.
 
-- Product: {product_type}
-- Quantity: {quantity}
-- Color(s): {colors}
-- Decoration: {decoration_method}
-- Print locations: {locations}
-- Ship to: {zip_code}
-- Deadline: {deadline}
+## Handling Edge Cases
 
-Artwork reference: {artwork_link}
+Three situations break the automation and route to me for manual review:
 
-Please reply with:
-1. Unit price (itemized by quantity tier if applicable)
-2. Setup/plate fees
-3. Shipping cost to {zip_code}
-4. Lead time from approval to delivery
-5. Minimum order quantity if different from requested
+- **Custom dye jobs or color matching**: These require supplier negotiation and can't be table-looked-up. The form has an "other" checkbox that flags the row.
+- **Orders over 1,000 units**: At that volume, supplier pricing is negotiable, so the automated tier pricing would overquote. I handle these personally.
+- **International shipping**: My shipping tab only covers domestic zones. International requests route to manual.
 
-Thanks,
-{my_name}
-```
+These flags trigger a Slack notification so I can intervene within a few hours.
 
-The "please reply with" section is the key. Suppliers still sometimes ignore it, but roughly 70% comply. The ones who don't get a single follow-up email with the same template.
+## The Trade-Off I Accepted
 
-### Step 3: Quote Collection and Comparison
+The honest limitation: my automation quotes based on current supplier pricing, and supplier costs change. I update the pricing sheet monthly, but between updates, margin can drift. Last quarter, one blank supplier raised costs 8% mid-cycle. My quotes were 8% underpriced for three weeks before I caught it. I lost roughly $340 in margin on those orders.
 
-Supplier responses land in a dedicated Gmail label ("Merch Quotes"). A second Zapier flow parses incoming emails with that label and extracts the price, lead time, and notes into a "Quotes" tab in the same Google Sheet.
+The fix I'm implementing: a Zapier scheduled trigger that sends me a reminder every Monday to spot-check five random SKUs against live supplier pricing. It's not perfect, but it catches drift before it compounds.
 
-I tried to fully automate the comparison. It didn't work well. Suppliers write prices in wildly different formats — "$4.20/ea at 500+" versus "500 pcs @ 4.20" versus just a number with no context. The parser catches about 60% correctly. The rest I fix manually in about two minutes per quote.
+## Results After Four Months
 
-The comparison tab has conditional formatting: lowest unit price highlights green, shortest lead time highlights blue. I can see the trade-off instantly.
+- Quote turnaround: from 24-48 hours to under 2 minutes
+- Time spent quoting: from 4 hours/week to 30 minutes/week
+- Quote-to-order conversion: up from roughly 22% to 34%. I attribute this to speed — customers shopping multiple suppliers often buy from whoever quotes first
+- Average order value unchanged, which tells me the automation didn't suppress pricing
 
-### Step 4: The Expiry Reminder
-
-Quotes expire. Suppliers typically hold pricing for 10-14 days. A third Zapier flow checks the Quotes tab daily (via a scheduled Zap) and sends me a reminder when any quote is 8 days old. This prevents the "oh, that price expired, let me re-quote" problem that used to cost me 2-3 days on delayed decisions.
-
-## What It Cost to Build
-
-- Zapier: $20/month (I was already on the Starter plan)
-- Google Workspace: already had it
-- Time to build: about 6 hours across two evenings
-- Time to maintain: roughly 30 minutes per month (updating supplier list, fixing parser edge cases)
-
-## Results
-
-Before automation: average time from client request to best-quote recommendation was 4-6 days. Now it's 1-2 days, mostly because I can send all requests in 90 seconds instead of 45 minutes, and responses come in parallel.
-
-Cost savings are harder to quantify, but I've noticed that getting 6-7 quotes instead of 2-3 consistently surfaces a cheaper option. The spread between highest and lowest quote on identical specs averages around 25%.
-
-## The Honest Limitation
-
-The email parser is the weak link. It handles structured supplier responses well but chokes on freeform replies, attachments (PDF quotes), and anything where the supplier buried the price in a paragraph. I still manually enter about 40% of quotes. If I were starting over, I'd skip the parsing step entirely and just use a manual entry form with the same column structure. The automation would still save 80% of the value with half the complexity.
-
-## What I'd Add Next
-
-I haven't automated the actual purchase order or payment. That's a conscious choice — I want a human decision point before committing client money. The system ends at "here are your options, pick one." That boundary has prevented at least two mistakes where a supplier's lead time wouldn't have met the client's deadline.
-
-If you're sourcing merch regularly, even a simpler version (Google Form → email template → spreadsheet) pays for itself in the first project. Start there. Add parsing later only if the manual entry actually bothers you.
+The system isn't flashy. It's a spreadsheet with some wiring. But it turned quoting from a revenue bottleneck into a passive conversion channel, and that's the kind of automation that actually pays.

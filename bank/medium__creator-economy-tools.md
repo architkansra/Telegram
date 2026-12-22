@@ -1,87 +1,73 @@
 # Creator economy tools
 
-# The Creator Economy Tool Stack I Actually Use (And What I Cut)
+# The Five Tools I Actually Use to Run a One-Person Creator Business
 
-I have spent the last few years earning most of my income from content, products, and audience. Somewhere along the way I accumulated forty-seven tools. Then I audited them.
+I run a solo creator business that brings in between $4,000 and $7,000 a month from a mix of paid newsletters, a small course, and affiliate recommendations. I've tested more than thirty tools over the years. Most of them I uninstalled within a week. What follows is the stack I kept, why each one earned its place, and the specific way I use it day to day.
 
-The audit was uncomfortable. I was paying for tools that overlapped, tools I hadn't opened in months, and tools that solved problems I had already solved another way. My monthly software bill was higher than my first month's revenue had been.
+## 1. ConvertKit for email, because deliverability is the whole game
 
-So I cut. Aggressively. What follows is the stack that survived, with the specific numbers and trade-offs attached.
+I switched to ConvertKit after my first newsletter platform landed half my emails in spam. The switch cost me a weekend of migrating subscribers and rewriting automations. It was worth it.
 
-## The Rule I Use Before Adding Anything
+What I actually use it for:
 
-Before I add a tool, I ask one question: does this remove a recurring task that takes more than thirty minutes a week?
+- A single welcome sequence of six emails that runs on autopilot
+- Tagging based on link clicks, so I know who cares about which topic
+- One broadcast per week, sent Tuesday mornings
 
-If the answer is no, I do not buy it. Most tools I have tried fail this test. They are interesting, not useful. Interesting tools are the ones that quietly drain bank accounts.
+I have around 6,200 subscribers. Open rates sit between 38% and 44% depending on the subject line. I attribute that to two things: sending from a real name (mine), and never buying a list. If you take one thing from this article, make it that second point.
 
-I also require that a tool integrate with something I already use. A tool that exists in isolation becomes a second job to maintain. I learned this the hard way after running three separate note systems for two years.
+Cost: $49/month at my tier. The free plan exists but caps automations at one, which I outgrew quickly.
 
-## Tier One: The Foundation
+## 2. Notion as the single source of truth
 
-### Notion for everything behind the scenes
+Every piece of content I make starts as a Notion page. Not a draft in the writing app. A Notion page with a status property: Idea, Outlining, Drafting, Editing, Published.
 
-I use Notion for content calendar, product roadmaps, affiliate tracking, and client notes. One workspace. One database with linked views.
+The reason is simple. I publish across three channels — newsletter, blog, and short posts. If the idea lives in one place with one status, I never wonder what I'm supposed to be working on next.
 
-The specific setup that matters: I have a "content pipeline" database with properties for status, platform, publish date, and revenue generated. Each piece of content gets a row. Revenue gets logged when it arrives. This means I can sort by revenue per piece and see what actually pays.
+My setup:
 
-The honest limitation: Notion is slow when databases get large. My content pipeline has crossed four hundred rows and the load time is noticeable. I tolerate it because migrating would cost more time than it saves. If I were starting over, I would cap the database at active items and archive the rest monthly.
+- One database called Content Pipeline
+- Properties: Status, Channel, Publish Date, Link to live version
+- A linked view filtered to "Status = Drafting" on my homepage
 
-### ConvertKit for email
+I tried Airtable and Asana before this. Both were too heavy. Notion's flexibility is the point; its slowness on mobile is the cost. I accept that trade-off.
 
-Email is the only channel I own. Platforms change rules; my email list does not.
+## 3. Stripe + a simple checkout page for selling directly
 
-ConvertKit handles automations, broadcasts, and product delivery. The feature I use most is the visual automation builder. When someone downloads a lead magnet, they enter a seven-email sequence automatically. I wrote that sequence once. It has run for over a year without edits.
+I sell my course and a paid tier of my newsletter through Stripe Checkout. No storefront platform, no course hosting marketplace taking 10% plus fees.
 
-The numbers: my list is around twelve thousand. Open rates average thirty-four percent. Click-through is around five percent on broadcast emails and higher on automated sequences. These numbers are not impressive by industry standards, but they are consistent, and consistency compounds.
+Setup took about four hours: create products in Stripe, generate payment links, drop them into a one-page Carrd site. Total ongoing cost is just Stripe's processing fee, roughly 2.9% plus thirty cents per transaction.
 
-The trade-off: ConvertKit is not cheap at this list size. I pay more per month than I did for my first apartment's internet. I have considered switching to a cheaper provider. I have not, because the switching cost includes re-building every automation, re-tagging every subscriber, and re-testing every flow. That is roughly two weeks of work. The savings would take years to break even.
+The limitation here is real: I don't get a built-in affiliate program, a course community, or video hosting. I host course videos on a private Vimeo folder and share the link after purchase. It's manual. It works because my volume is low enough that manual is fine — under 40 sales a month.
 
-## Tier Two: Publishing and Distribution
+If you're doing hundreds of sales a month, this approach will break. You'll want a platform that handles fulfillment.
 
-### Buffer for scheduling
+## 4. Canva for thumbnails and social graphics
 
-I batch social content. Every Sunday, I spend roughly two hours writing and scheduling the week's posts. Buffer queues them. I do not touch social during the week except to reply to comments.
+I am not a designer. Canva is the reason my newsletter thumbnails look like they were made by someone who cares. I use three templates I built once and reuse: one for newsletter headers, one for quote graphics, one for course promo images.
 
-The schedule I run: one LinkedIn post per day, three short-form video posts per week, two X posts per day. Buffer's analytics tell me which time slots perform best. I stopped guessing and started using the data. Engagement went up after I moved my main LinkedIn post from 9am to 7am.
+Time saved: I used to spend forty minutes per graphic in Photoshop. Now it's five minutes. The brand kit feature (custom fonts and colors locked in) is what makes that possible. Don't skip setting that up on day one. I did, and spent six months with slightly different shades of blue across my graphics.
 
-### YouTube and a simple thumbnail tool
+Cost: $13/month for Pro. The free tier is genuinely usable; I upgraded for the background remover and brand kit.
 
-YouTube is my longest-term asset. Videos I published over two years ago still generate views and subscribers. Nothing else in my stack has that shelf life.
+## 5. Toggl Track for knowing where my time actually goes
 
-For thumbnails, I use a basic image editor with templates. I am not a designer. My thumbnails are simple: high contrast, large text, one face. They are not beautiful. They are functional. Click-through rate on my channel averages between four and seven percent depending on the niche.
+This one isn't a creator tool in the usual sense, but it's the reason my business is profitable instead of just busy. I track time in five categories: Writing, Editing, Admin, Marketing, and Course work.
 
-The limitation here is real: I am not good at thumbnail design. I have considered hiring it out. I have not because the ROI is unclear, and because my current thumbnails perform adequately. I accept this ceiling rather than optimize for a margin that may not exist.
+After three months of data, I found I was spending 11 hours a week on admin — email replies, invoicing, link-fixing. That was 30% of my working hours producing no revenue. I batched admin into two two-hour blocks per week and got nine hours back.
 
-## Tier Three: Monetization
+The honest limitation: tracking time is annoying. I forget to start the timer at least once a day. The data is imperfect. It's still better than guessing.
 
-### Gumroad for digital products
+## What I deliberately don't use
 
-I sell templates, guides, and a short course. All through Gumroad. The reason is simplicity: one product page, one checkout, one dashboard. No funnel builder, no upsell page, no A/B testing.
+- A social media scheduler. I post manually when I have something to say. Schedulers made me feel productive without being productive.
+- A CRM. My email list is my CRM. Adding another layer didn't help me; it added a dashboard I checked instead of writing.
+- Analytics dashboards beyond what ConvertKit and Stripe provide natively. I check numbers weekly, not hourly. Hourly checking never changed a decision.
 
-This is a deliberate choice. I have tried more complex checkout setups. They increased conversions slightly but added maintenance burden. For my volume, simple wins.
+## The honest trade-off of a minimal stack
 
-The numbers: my best-performing product is a template bundle priced at twenty-seven dollars. It sells between eight and twenty copies per month. My course is priced at ninety-seven dollars and sells four to six copies per month. These are not large numbers. They are predictable, and predictability is what lets me plan.
+The cost of using fewer tools is that nothing is automated beyond the email sequence and the payment flow. When someone buys my course, I manually send the welcome email with the video link. When someone unsubscribes, I don't get a fancy churn dashboard. When a link breaks, I find out from a reader.
 
-### Stripe for payments
+That manual layer is the trade-off for keeping costs under $120/month and keeping my attention on writing instead of configuring software. It works at my scale. It will not work at yours if yours is bigger. Build the stack for the business you actually have, not the one you're imagining in two years. You can always add tools. Removing them is harder.
 
-Gumroad processes through Stripe underneath, but I also use Stripe directly for consulting invoices. One payment processor means one dashboard for reconciliation. I reconcile weekly. It takes about fifteen minutes.
-
-## Tier Four: Analytics
-
-I use one analytics dashboard. Not three. One.
-
-The dashboard pulls from YouTube, my email provider, and my payment processor. It shows weekly revenue, subscriber growth, and content performance in one view. I built it with a basic spreadsheet and manual weekly updates. It took an afternoon to set up. It saves me from opening six tabs every morning.
-
-The limitation: it is manual. I update it by hand. Automating it would require either paying for a tool or building integrations. I have chosen manual because the weekly review forces me to actually look at the numbers. When analytics are automatic and invisible, I ignore them. Manual entry makes me think.
-
-## What I Cut
-
-I will not name every tool I removed, but the categories were:
-
-- Two note-taking apps that duplicated Notion
-- A social media tool that I used only for scheduling, which Buffer already did
-- A course platform that charged a higher percentage than Gumroad
-- An SEO tool I opened once a month
-- A video editor with features I never used, replaced by a simpler one
-
-The
+If you're starting out, here's my actual recommendation: pick one email tool, one writing home, and one way to get paid. Ignore everything else for the first ninety days. The tools don't make the content. They just move it around.

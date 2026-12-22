@@ -1,88 +1,55 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
+# Freelancing With AI Agents: What Actually Changed in My Workflow
 
-Last year I billed 1,200 hours. Roughly 480 of those hours never touched my keyboard.
+I've been freelancing for six years, mostly in the unglamorous middle of the market: data extraction, cleanup, small automations, and the occasional internal tool. Nothing that makes a good conference talk. The kind of work where a client says, "I need these 800 product pages in a spreadsheet by Friday," and you figure out the rest.
 
-I'm not talking about Grammarly suggestions or ChatGPT prompts. I mean actual agents—autonomous loops that plan, execute, and iterate on deliverables while I sleep, eat, or work on the high-value stuff clients actually pay premium rates for.
+AI agents changed how I deliver that work. Not by replacing the thinking, but by moving the boring 70% off my plate and forcing me to be better at the 30% that matters.
 
-Here's the system, the tools, the numbers, and the one place it still breaks.
+Here is the concrete version.
 
-## The Architecture That Actually Works
+## The job, before and after
 
-**Core principle:** Agents handle *defined, repeatable, verifiable* work. I handle *judgment, strategy, relationship, and ambiguity*.
+A typical engagement: scrape a competitor's catalog (500–1,500 pages), normalize prices, categories, and availability, deliver a clean CSV plus a short README. Rate: roughly $400 fixed.
 
-My stack:
-- **LangGraph** for orchestration (stateful, cyclic, human-in-the-loop checkpoints)
-- **Claude 3.5 Sonnet** as the primary reasoning model
-- **GPT-4o-mini** for classification, extraction, and formatting tasks (1/10th the cost)
-- **Browserbase** for web research agents
-- **Supabase** for agent state, logs, and human review queues
-- **Linear** for task routing—agents create tickets, I triage
+Before agents, that was 4 to 6 hours of me writing selectors, debugging pagination, and babysitting a script. Effective rate: about $70–$100/hour, and most of it was tedium.
 
-Total monthly infrastructure cost: ~$180. Average monthly revenue from agent-completed work: $8,400.
+With an agent in the loop, the same job takes 45 to 90 minutes. I'm not typing faster. I'm reviewing instead of typing. Effective rate climbed to roughly $250–$500/hour on those gigs, and I can take three instead of one per day without burning out.
 
-## Three Agents That Earn Their Keep
+The agent does not know the client's site. It does not know what "clean" means for this brief. It generates a draft I then have to judge. That judgment is the actual job now.
 
-### 1. The Competitive Intelligence Agent
-**Trigger:** New client onboarding form submitted → Linear ticket created with "research" label.
+## The workflow I actually use
 
-**Flow:**
-1. Agent extracts company name, domain, 3-5 competitors from ticket
-2. Browserbase sessions scrape: pricing pages, feature matrices, review sites (G2, Capterra), recent blog posts, job postings (reveals tech stack)
-3. Claude synthesizes into a 4-page brief: positioning gaps, messaging opportunities, tech stack vulnerabilities, pricing leverage points
-4. Output lands in Notion, tagged for my review before client kickoff
+I'll describe it on a scraping-and-cleanup job, since that's the most common thing I sell.
 
-**Time saved:** 3-4 hours per client. **Quality:** Catches 80% of what I'd find manually. Misses nuanced positioning shifts that require reading between earnings call lines.
+**1. Read the brief twice and write acceptance criteria before touching a tool.**
 
-### 2. The Technical Specification Agent
-**Trigger:** Discovery call transcript uploaded → "spec-draft" label added.
+I write down: target domains, fields required, row count estimate, handling for missing fields, output format, and what "done" looks like. This takes ten minutes and saves an hour. Agents amplify ambiguity. If the spec is vague, the agent produces a plausible-looking mess faster than I could have.
 
-**Flow:**
-1. Whisper transcript → structured requirements extraction (GPT-4o-mini, few-shot prompted with my last 20 specs)
-2. Agent cross-references against my component library (stored in Supabase): existing auth modules, payment integrations, admin patterns
-3. Generates: database schema (dbdiagram.io format), API contract (OpenAPI 3.1), component hierarchy, task breakdown with effort estimates (Fibonacci points)
-4. Human checkpoint: I review, adjust estimates, add architectural decisions
-5. Agent pushes approved tasks to Linear with dependencies mapped
+**2. Let the agent draft the scraper in a sandbox.**
 
-**Time saved:** 6-8 hours per project. **Quality:** First-draft specs score 8.5/10 on my rubric. The 1.5 points are always *implicit* requirements—stuff the client didn't say but will expect.
+I use a terminal-based coding agent (Claude Code is the one I reach for most; Cursor and Aider do the same job for others). I give it the brief, a sample URL, and constraints: respect robots.txt, cap at 2 requests/second, checkpoint progress to disk every 50 pages, and write nothing outside the project folder.
 
-### 3. The QA Regression Agent
-**Trigger:** PR merged to `staging` branch → GitHub Action fires.
+The first draft is never the final. It is a starting point that gets me to "something runs" in five minutes instead of forty.
 
-**Flow:**
-1. Agent spins up Playwright tests against staging (generated from spec agent's API contract + my maintained test library)
-2. Runs visual regression (Chromatic), API contract validation, critical user flows (auth, checkout, data export)
-3. Failures → Linear ticket with screenshots, network logs, reproduction steps
-4. Passes → auto-comment on PR with test report link
+**3. Inspect, don't trust.**
 
-**Time saved:** 2-3 hours per release. **Quality:** Catches 95% of regressions. False positive rate: ~12% (mostly timing flakiness in third-party iframe loads).
+I open the generated code and check four things every time: selectors (did it guess a class that changes per page?), pagination logic (does it stop correctly?), rate limiting (is it actually throttled?), and error handling (does a single bad page kill the run?). I've caught agents writing `time.sleep(0.1)` and calling it "polite." That becomes 0.5 minimum on my machine.
 
-## The Human Checkpoints I Never Automate
+**4. Run on 20 pages first.**
 
-- **Pricing conversations.** Agents can't read the room.
-- **Scope negotiation.** The "can we also..." moments require relationship capital.
-- **Architectural trade-offs.** "PostgreSQL vs Mongo" isn't a technical decision—it's a hiring, compliance, and 3-year-maintenance decision.
-- **Code review on security-sensitive paths.** Auth, payments, PII handling. I read every line.
+Small batch, then eyeball the output. This is where I find the weirdness: a price field that sometimes contains "from $X", a category that is nested three levels deep, a product with no image. I feed those back to the agent as concrete examples and ask for targeted fixes, not a rewrite.
 
-## The Honest Limitation
+**5. Full run with checkpointing.**
 
-**Agents amplify chaos.**
+The agent's job here is mostly wiring: resume from the last good page, log failures, retry with backoff. I watch the first few hundred rows scroll by and then go make coffee. If it crashes, I have state on disk and a log to read.
 
-If my spec template is vague, the spec agent produces vague specs—faster. If my test library has gaps, the QA agent passes broken code—confidently. If the competitive intelligence prompt doesn't know *why* we're researching, it returns a Wikipedia summary instead of a strategy brief.
+**6. Validate like a paranoid person.**
 
-I spent 60 hours last quarter just refining prompts, fixing eval sets, and expanding the component library. That's unbillable maintenance. The system only pays off because I reuse it across 15+ active clients.
+This is the part I never delegate. Row count vs. estimate. Null rates per column. Duplicate IDs. Price sanity (any $0.00 or $999,999?). A quick statistical summary. I've caught three bad deliveries this way that the agent's own "tests" passed, because the agent tested its code, not the data.
 
-**Break-even calculation:** If you freelance solo with 3-4 clients, the setup time exceeds the savings. At 8+ concurrent clients with repeatable deliverables, it compounds.
+**7. Deliver with a README and the script.**
 
-## What I'd Tell My Past Self
+Clients don't just want the CSV. They want to know they can reproduce it next quarter. I include the script, the parameters, and a one-paragraph note on what to watch for (site redesigns, new categories, rate limits). This is what justifies the fixed price and gets me repeat work.
 
-Start with *one* agent. The QA regression agent. It has the clearest pass/fail criteria, lowest risk, and immediate time return. Build the eval harness first—define what "good" looks like in JSON, not vibes.
-
-Then the spec agent. Then research.
-
-Never the client-facing comms agent. That's the trap. The moment an agent emails your client, you've outsourced the relationship.
-
----
-
-*Currently running 7 agents in production. Two retired (commit message generator—useless; invoice drafter—too much context switching). Three in staging. The stack evolves monthly. The principle doesn't: automate the repeatable so you can charge for the irreplaceable.*
+## Pricing: faster

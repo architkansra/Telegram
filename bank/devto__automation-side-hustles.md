@@ -1,90 +1,48 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Pay My Mortgage
+# I Run Three Automation Side Hustles. Here's What Actually Pays.
 
-I didn't set out to build a portfolio of automation income streams. I started with a single Python script that saved me four hours a week at my day job, and the rest compounded from there. Three years later, these three hustles cover my mortgage payment with about six hours of maintenance per month.
+I started automating other people's boring work as a favor. A friend asked me to move data between two spreadsheets every morning. I wrote a script. He paid me $200 a month to keep it running. That one favor became three separate income streams, and none of them required building a SaaS or finding customers every week.
 
-Here's exactly what they are, how they work, and what I'd do differently.
+This is the field guide I wish I had before I started.
 
-## Hustle 1: Etsy Shop Automation for Digital Planners
+## Stream 1: The "Internal Tool" Retainer
 
-**Monthly revenue:** $1,200–$1,800  
-**Time invested:** 2 hours/month maintenance  
-**Stack:** Python, Pillow, Etsy API, GitHub Actions
+Small businesses run on duct tape. A real estate agent copies leads from a web form into a CRM by hand. A gym owner exports class attendance into a billing system every Monday. These tasks take 20 minutes and nobody wants to do them.
 
-A friend who sells digital planners on Etsy was manually creating 50+ variations of each planner—different color schemes, dated/undated, Monday-start vs Sunday-start, letter/A4/A5 sizes. She spent 15 hours per product launch just on file generation.
+I find these by asking one question in local Facebook groups and Slack communities: "What's a task you do every week that you wish a robot could handle?" The replies are gold.
 
-I wrote a Python script that takes a single master template (a layered PSD exported as PNGs) and generates every variant automatically. The script:
-- Reads a JSON config defining all size/color/format combinations
-- Uses Pillow to apply color overlays, swap dated pages, resize canvases
-- Outputs organized folders ready for Etsy's bulk upload CSV
-- Runs on GitHub Actions every Sunday night
+My stack for this is intentionally boring: Python with Playwright or Selenium for browser automation, `requests` for APIs, and cron or GitHub Actions for scheduling. I charge a setup fee of $300–$800 depending on complexity, plus $75–$150 per month for hosting and maintenance. Most clients have been with me for over a year. The monthly fee is small, but five clients at $100 each is $500 a month for code that runs itself.
 
-She pays me $300/month for the pipeline plus $15 per new product template. I have four sellers on this now. The code is 400 lines total.
+The trick is scoping. I only automate tasks that are deterministic — if step 4 depends on a human judgment call, I either skip it or build an approval step. Automating judgment leads to unhappy clients and lost retainers.
 
-**The trade-off:** Every time Etsy changes their API or CSV format (happens roughly twice a year), I spend a Saturday debugging. I've learned to build defensive parsing and alert on failures, but it's never fully hands-off.
+## Stream 2: Marketplace Automation Scripts
 
-## Hustle 2: Lead Gen Scraper for Local Service Businesses
+There's a steady market for niche automation on platforms like Upwork and Fiverr. Not "build me an AI app" — that's a trap. I mean things like "download all invoices from my accounting portal as PDFs," "sync my Notion database with Google Sheets," or "monitor a competitor's price list and email me changes."
 
-**Monthly revenue:** $2,100 (3 clients at $700/month)  
-**Time invested:** 3 hours/month  
-**Stack:** Node.js, Puppeteer, Google Sheets API, Twilio
+I productized this. I wrote a template repo with a config file, logging, retry logic, and a simple README. For each gig, I copy the template, swap in the selectors or API calls, and deliver. A typical gig takes 3–6 hours and sells for $150–$400. I also offer a "maintenance" upsell at $25/month, which most clients take because they don't want to touch code.
 
-Three local businesses—roofing, HVAC, and landscaping—pay me to scrape their competitors' Google Maps reviews for phone numbers, then auto-send a templated SMS offer. Sounds sketchy. It's not. They're requesting quotes from public review data where customers explicitly left contact info asking for callbacks.
+The honest part: this work is lumpy. Some weeks I get four orders, some weeks zero. It's not a salary. I treat it as a bonus layer on top of the retainers, not as a plan.
 
-The pipeline:
-1. Puppeteer scrolls Maps reviews for target keywords ("need roof repair," "AC quote")
-2. Regex extracts phone numbers from review text
-3. Deduplicates against a PostgreSQL table of previously contacted numbers
-4. Sends via Twilio with STOP compliance
-5. Logs responses in Google Sheets for the business owner
+## Stream 3: The Paid Integration Listing
 
-Each client gets 200–400 leads/month. Conversion to booked jobs runs 8–12%. They'd pay double if I could scale it, but Maps rate-limits hard.
+This one is slower but compounds. I build a single automation — a connector between two popular tools — and list it as a product. Think "Shopify to Airtable sync" or "Stripe payment alerts to a Discord channel." I host it on a simple server, charge $9/month per user, and let it run.
 
-**The trade-off:** Twilio's 10DLC registration took six weeks and requires annual re-verification. One client got their number flagged for spam when they changed their message template without telling me. Now I control the template and they request changes through a form.
+It took me four months to get ten paying users on my first listing. Growth was flat for weeks, then a Reddit mention doubled it. I'm not going to pretend this is fast money. But unlike client work, it doesn't demand my time once it's built, and the revenue is the most "passive" of the three.
 
-## Hustle 3: Amazon FBA Reimbursement Auditor
+## The Stack I'd Recommend Starting With
 
-**Monthly revenue:** $900 (15% of recovered fees, averaged)  
-**Time invested:** 1 hour/month  
-**Stack:** Python, SP-API, PostgreSQL, AWS Lambda
+- **Zapier / Make** for no-code clients who want to own their automation. Good for simple flows, bad for anything with branching logic or auth quirks.
+- **Python + Playwright** for scraping and browser automation. The learning curve is real but the ceiling is high.
+- **GitHub Actions or a $5 VPS** for hosting. Don't over-engineer. A cron job on a cheap box has never failed me.
+- **Sentry or simple email alerts** for when a script breaks. Silent failures kill trust.
 
-FBA sellers lose money on damaged inventory, lost inbound shipments, and fee miscalculations. Amazon owes them money but won't auto-refund—you have to file cases with evidence. Most sellers don't have time.
+## The One Limitation Nobody Mentions
 
-My auditor:
-- Pulls 90 days of inventory events via SP-API
-- Cross-references inbound shipment quantities vs. received quantities
-- Flags fee discrepancies (dimension/weight errors, referral fee miscalculations)
-- Generates pre-filled case templates with evidence JSON
-- Seller clicks "submit" in Seller Central
+Automation side hustles rot. APIs change, websites redesign, auth tokens expire. A script I wrote for a client took six hours to fix after the target site added a new login flow. I quoted a flat fee and ate the cost. Now I build a buffer into every retainer quote and I tell clients upfront: "This will break at some point, and when it does, I fix it — that's what the monthly fee covers."
 
-I charge 15% of recovered amount, invoiced quarterly. Average seller recovers $2,000–$6,000/quarter. I have 12 active sellers.
+If you're not willing to maintain what you build, this isn't for you. The money is in the maintenance, not the first script.
 
-**The trade-off:** SP-API throttling is brutal. I run Lambda functions with exponential backoff and still hit limits during peak seasons. I've considered moving to a dedicated EC2 instance with request queuing, but the $40/month isn't worth it for current volume.
+## Where to Start This Week
 
-## What I'd Do Differently
-
-**Charge more, sooner.** I underpriced the Etsy pipeline at $150/month for the first year. When I raised it to $300, zero clients left. The lead gen started at $400/month; should have been $700.
-
-**Build admin dashboards earlier.** For the first 18 months, every client request meant I ran a script manually or queried the database. A simple React admin panel (two weekends of work) eliminated 90% of support messages.
-
-**Document the failure modes.** Each hustle has a `RUNBOOK.md` now: common errors, how to retry, who to contact at each platform. Six months ago I didn't have these. When the Etsy API deprecated an endpoint, I spent four hours figuring out what broke. Now it's a 15-minute fix.
-
-## The Numbers Summary
-
-| Hustle | Monthly Revenue | Monthly Hours | Stack Complexity |
-|--------|----------------|---------------|------------------|
-| Etsy Automation | $1,200–1,800 | 2 | Low |
-| Lead Gen Scraper | $2,100 | 3 | Medium |
-| FBA Auditor | $900 | 1 | High |
-| **Total** | **$4,200–4,800** | **6** | — |
-
-My mortgage is $3,100. The buffer covers taxes, tooling costs (Twilio, AWS, domains), and the occasional weekend fire drill.
-
-## If You're Starting Now
-
-Pick one platform you already understand. Don't learn Puppeteer *and* SP-API *and* the Etsy API simultaneously. I knew Python and AWS from my day job. The Etsy hustle started because I already had a seller friend with a painful manual process.
-
-Automate something you've personally done manually at least five times. You'll know the edge cases, the data quirks, and—most importantly—whether anyone actually pays for the solution.
-
-The best automation side hustle isn't the cleverest code. It's the one where the customer feels the pain acutely enough to hand you money before you've finished the README.
+Pick one repetitive task you do yourself. Automate it fully. Then ask one person in your network if they'd pay to have the same thing done for them. You'll learn more from that single conversation than from any course on "passive income." The demand is obvious once you start looking — most people are still copying and pasting.

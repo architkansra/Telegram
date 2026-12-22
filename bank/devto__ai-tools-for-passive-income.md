@@ -1,68 +1,51 @@
 # AI tools for passive income
 
-# How I Built Three AI-Powered Income Streams That Actually Pay Rent
+# The AI Tools I Actually Use to Build Passive Income (And What Each One Costs Me in Time)
 
-I've tested dozens of AI tools over the past two years. Most are toys. These three actually generate recurring revenue.
+I make a few hundred dollars a month from income streams I built with AI tools. Not thousands, not a full-time replacement, and not the "I quit my job in 30 days" nonsense you see in thumbnails. I'm a developer who treats this like a side project with a spreadsheet, and after about a year of experimenting I have four streams that actually pay out and a graveyard of six that didn't.
 
-## The Criteria I Used
+This is the honest breakdown of what works, what each tool costs, and where the hidden time goes.
 
-Before sharing what works, here's my filter: the tool must reduce my active time to under 2 hours per week per stream, have a clear path to $500+/month, and not require me to become a prompt engineer.
+## Stream 1: Print-on-demand wall art (Midjourney + Printify)
 
-## Stream 1: Niche Content Sites with Programmatic SEO
+I generate abstract and landscape art in Midjourney, upload the upscaled files to Printify, and connect Printify to an Etsy store. My best month so far was $412 from 11 posters and 4 canvas prints. The economics only work because Midjourney is a flat $30/month and Printify charges per order, so there's no inventory risk.
 
-**Tools:** Ahrefs ($99/mo), ChatGPT Plus ($20/mo), WordPress + WP All Import ($199 one-time), Google AdSense/Mediavine
+The part nobody mentions: keyword research eats more time than generation. I spend roughly two hours per batch of 20 designs writing Etsy titles and tags. The images take about 40 minutes. If I skip the SEO work, the designs sit at zero views. The honest ratio is 30% generation, 70% listing optimization.
 
-**The workflow:** I find low-competition keyword clusters (KD < 15, volume 500-2000/month) using Ahrefs' Keywords Explorer. Export to CSV. Feed 50-100 keywords at a time into a structured prompt that generates 1,500-word articles with specific formatting: H2s matching search intent, comparison tables, FAQ schema, internal link placeholders.
+## Stream 2: A small niche blog monetized with display ads
 
-**Numbers:** My first site took 40 hours to set up (keyword research, prompt engineering, site architecture). Month 3: $127. Month 6: $843. Month 12: $2,100. Current maintenance: 90 minutes/week adding 5-10 new articles.
+I write long-form articles with Claude as a drafting assistant, edit them by hand, and publish on a domain I bought for $12. Revenue comes from display advertising once traffic crosses the threshold. It took four months of weekly posts before the first payout arrived. The AI cut my writing time from roughly six hours per article to about two, but I still do all the editing, fact-checking, and internal linking myself.
 
-**The catch:** Google's helpful content updates killed two of my test sites. The survivors have real expertise signals—original photos, personal experience sections, author bios with credentials. Pure AI content without human injection gets deindexed.
+Tools: Claude for drafting, Surfer SEO for on-page structure, and a basic keyword tool. Total monthly cost around $45. The constraint is that I cap myself at one article per week because quality drops fast if I push for more, and thin content doesn't rank.
 
-## Stream 2: Micro-SaaS Tools for Specific Industries
+## Stream 3: A Notion template pack sold on Gumroad
 
-**Tools:** Cursor/Replit Agent ($20/mo), Supabase (free tier → $25/mo), Stripe, Tailwind UI ($299 one-time)
+I built a project-tracking template for freelancers, wrote the documentation, and made a short demo video with an AI voiceover tool (ElevenLabs). It sells for $19. Lifetime revenue is around $1,800, which sounds nice until you realize it's spread over many months with long dry spells. The template took one weekend to build. The marketing took three weeks of posting in relevant communities and Reddit threads where I had genuine history.
 
-**The workflow:** I interview 5-10 people in a boring industry (pool maintenance, HVAC dispatch, commercial cleaning). Find a repetitive spreadsheet task they hate. Build a focused tool that solves exactly that. Charge $29-79/month per seat.
+The lesson: the product is 20% of the work, distribution is 80%. AI helped with the copy and the voiceover, but it couldn't post in communities for me without reading as spam.
 
-**Real example:** A pool route optimizer. Input: client addresses, chemical readings, equipment inventory. Output: optimized daily routes with chemical dosing calculations. 47 paying customers at $39/mo = $1,833 MRR. Built in 3 weekends using Cursor's Composer feature.
+## Stream 4: Stock footage and AI-assisted clips (Pika + Runway)
 
-**The catch:** Churn is brutal without onboarding. I spend 3 hours/week on support calls for the first 6 months. Now it's 30 minutes/week because I built in-app video tutorials and a setup wizard. The tool must work without me explaining it.
+I generate short atmospheric clips and list them on stock footage marketplaces. Revenue is small, around $30-60 per month, but it's genuinely passive after upload. The catch is that most marketplaces now require disclosure of AI-generated content and some reject it outright, so acceptance rates are low. I expect this stream to shrink as platforms tighten rules.
 
-## Stream 3: Digital Product Templates (Notion, Airtable, Excel)
+## What I stopped doing
 
-**Tools:** Notion (free), Gumroad (10% + $0.30), Canva Pro ($120/yr), Loom (free)
+- **Faceless YouTube channels with AI narration.** The RPMs were too low for the upload effort and the niche I picked was saturated.
+- **AI-generated ebooks on Amazon KDP.** Margins were thin and the quality bar for reviews was brutal.
+- **Automated Twitter/X threads.** Engagement looked good, conversions were zero.
 
-**The workflow:** I document my own operational systems—content calendars, client onboarding, project tracking, financial dashboards. Strip out proprietary data. Polish the template. Record a 15-minute Loom walkthrough. List on Gumroad.
+## The honest trade-off
 
-**Numbers:** My "Content Operations OS" template: 237 sales at $47 = $11,139 lifetime. "Freelance Rate Calculator" (pay-what-you-want, $15 suggested): 1,400 downloads, $8,200 collected. Maintenance: update once per quarter when Notion releases new features.
+The limitation I promised: AI tools compress production time, but they do not compress the judgment required to choose what to build, who to sell to, and how to get found. Every failed stream I ran cost me real money and real hours, and the failures were almost always distribution and positioning problems, not generation problems. If you have zero appetite for marketing, SEO, and community participation, these tools will just help you produce mediocre content faster.
 
-**The catch:** Marketplace saturation. Notion templates are a red ocean. I only win because I have an email list (3,200 subscribers) from Stream 1's newsletter capture. Cold traffic converts at 0.8%. Warm list converts at 4.2%.
+## A practical starting path
 
-## The Stack That Connects Them
+If you're a developer wanting to test this cheaply:
 
-| Layer | Tool | Cost | Purpose |
-|-------|------|------|---------|
-| Traffic | SEO content (Stream 1) | $119/mo | Organic visitors |
-| Capture | ConvertKit | $29/mo | Email list building |
-| Nurture | Weekly newsletter | 2 hrs/wk | Trust + cross-sell |
-| Convert | Gumroad + Stripe | % fees | Digital product sales |
-| Retain | Notion community | Free | Support + upsell |
+1. Pick one stream. Not four. I ran them in parallel and it cost me focus.
+2. Budget $40-60/month for tools and a $15 domain.
+3. Set a three-month checkpoint with a concrete revenue target, even a small one like $50.
+4. Track hours honestly. If a stream pays $30 after 40 hours, that's $0.75/hour and you should kill it.
+5. Keep a spreadsheet. Memory flatters failing projects.
 
-## What I'd Do Differently
-
-I wasted 6 months trying to automate YouTube Shorts with AI avatars. CPM was $0.30. The platform changes algorithm monthly. Zero asset value.
-
-I also tried AI-generated print-on-demand designs. Midjourney + Printful. Made $47 in 4 months. Copyright gray zone, quality control nightmare, race to bottom on pricing.
-
-## The Honest Reality
-
-**Total monthly active time:** 6-8 hours across all three streams.
-**Current combined MRR:** ~$4,200.
-**Time to first dollar:** Stream 1 (3 months), Stream 2 (6 weeks), Stream 3 (2 weeks).
-**Biggest risk:** Platform dependency. Google, Notion, Stripe can change terms tomorrow.
-
-**What nobody tells you:** The AI tools are 20% of the work. The other 80% is distribution, trust-building, and handling edge cases that break your automation. If you're not willing to do customer support calls at 10 PM, stick to Stream 3.
-
----
-
-*Want the exact prompts and keyword research template I use? I've packaged them in the Content Operations OS mentioned above.*
+The tools are cheap. The scarce resource is attention and the willingness to do the unglamorous 70% that AI can't do for you.

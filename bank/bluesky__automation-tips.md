@@ -1,36 +1,42 @@
 # Automation tips
 
-# Automation Tips That Actually Stuck (After I Stopped Chasing Shiny Tools)
+# Automation Tips From Someone Who Actually Uses Them
 
-I spent two years automating things that didn't need automating. Here's what survived.
+People ask how I get through repetitive admin work without burning out. The answer isn't a secret tool. It's a handful of small automations that each save 10–20 minutes a day, compounding into real hours every week.
 
-## The 3 Automations I Use Daily
+Here's what's actually running in my workflow.
 
-**1. Email triage with filters, not AI.** I route by sender domain and keyword. Newsletters go to a "read later" folder. Client invoices hit a label. This takes 30 minutes to set up once and saves me an hour a week. No ML required.
+## 1. Text expansion for anything I type more than three times
 
-**2. Clipboard history.** I use a tool that keeps the last 100 copied items. Sounds trivial. It cut my "where did I copy that from" moments to zero. I recovered a client's project link last Tuesday from three weeks ago.
+I use Espanso (free, open source) on desktop and Text Replacement on iOS. Short triggers expand into full blocks:
 
-**3. Text expansion.** I have 40 snippets. My email signature, my Calendly link, a standard reply for late invoices ("Hi, following up on invoice #___, due ___"). Typing "inv" expands to the full template. Saves about 15 minutes a day.
+- `;sig` → my email signature with links
+- `;inv` → a standard invoice follow-up message
+- `;addr` → my mailing address
+- `;zoom` → my recurring meeting link
 
-## The Rule That Made Automation Stick
+Rule of thumb: if I type the same sentence twice in a week, it becomes a snippet. Setup took about an hour. I've never measured the savings precisely, but I'd estimate 15 minutes a day on email alone.
 
-Automate things you do more than 3 times a week. Not things you *might* do. Not things that look cool in a tutorial. The automation tax is real — every script is a thing you now maintain. If you only do the task weekly, the maintenance cost exceeds the savings.
+## 2. Zapier for the "middle" tasks
 
-## Tools I Actually Recommend
+The most valuable automation I have connects my contact form to a Google Sheet, which then triggers a Slack message to me and a welcome email to the submitter. Total build time: 30 minutes. It replaced about 4 hours a week of copy-paste work.
 
-- **Make.com** for connecting apps (Zapier is fine, Make is cheaper at scale)
-- **Keyboard Maestro** (Mac) or **AutoHotkey** (Windows) for local automation
-- **TextExpander** or **Espanso** for snippets
-- **Hazel** for file organization (Mac)
+I keep the rule strict: only automate tasks that are **identical every time** and have a clear trigger and outcome. "Summarize this thread and draft a reply" is not automatable yet. "When a form is submitted, log it and notify me" is.
 
-## The Honest Trade-Off
+## 3. Calendar blocking with buffer time
 
-Automation breaks. APIs change. Services shut down. I once lost a whole workflow when an app I relied on pivoted to enterprise pricing. I now keep a manual fallback documented for every critical automation. If the tool dies, I can do the task by hand in under 10 minutes. That's the ceiling — if the manual version takes longer than 10 minutes, the automation is probably worth fixing. If it takes less, I let it go.
+I block 90-minute focus windows and add a 15-minute buffer after every meeting. The buffer is the automation — it's a calendar rule I set once. Without it, meetings bleed into each other and I spend the afternoon catching up.
 
-## One Thing I Stopped Automating
+## 4. A single "inbox zero" filter
 
-Social media scheduling. I post when I have something to say. Scheduled posts felt hollow and I stopped engaging with my own content. Some things are better done by hand.
+One email rule: anything with "unsubscribe" in the body skips the inbox and lands in a folder I check twice a week. Not perfect — important newsletters sometimes get caught — but it cut my inbox volume by roughly 60%.
 
----
+## 5. Weekly review checklist (templated)
 
-*What's the one automation you'd rebuild first if your whole setup vanished?*
+Every Friday I run through the same Notion checklist: reconcile expenses, clear downloads folder, review next week's calendar, archive completed projects. The template auto-duplicates. Takes 25 minutes. Prevents the "I forgot to do X" spiral.
+
+## The honest trade-off
+
+Automation has a maintenance cost. When a tool updates its API, a Zap breaks. When I change my email provider, every snippet needs updating. I spend roughly 2 hours a month fixing broken automations. That's still a net win — but it's not zero effort, and anyone selling you "set it and forget it" is overselling.
+
+Start with one thing. Text expansion is the easiest win. Add one more automation only after the first feels invisible.

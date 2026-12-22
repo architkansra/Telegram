@@ -1,85 +1,43 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building a Personal Task Pipeline Without Spending a Dollar
+# Zero-Cost Automation: The Stack I Run for $0 a Month
 
-I've spent the last three years automating repetitive work using only free tiers, open-source tools, and a willingness to glue things together with cron jobs and webhooks. My monthly tool bill for automation: $0. Here's exactly how I built it, what breaks, and where I still do things manually.
+When I started automating my own work, I had no budget for it. So I built everything out of free tiers, open-source tools, and a handful of scripts. The surprising part: most of it still runs without a monthly bill. This is the exact stack, the limits I hit, and the one trade-off I would not repeat.
 
-## The Stack That Costs Nothing
+## What "zero-cost" actually means
 
-**Core orchestration:** n8n self-hosted on a $5/month VPS (I cover the VPS with credits from GitHub Sponsors, but you can run it on a Raspberry Pi or old laptop). The n8n community edition has no node limits, no execution caps, and no paywalled integrations.
+It does not mean zero effort. Every free tier has a ceiling, and every ceiling becomes a cron job you have to babysit. Zero-cost automation is really a trade: you pay with attention instead of money. If you are willing to spend an afternoon on setup and an hour a month on maintenance, you can automate a surprising amount of real work.
 
-**API layer:** Cloudflare Workers free tier — 100,000 requests/day, 10ms CPU time per request. I use this for webhook receivers, rate-limited API proxies, and transforming payloads before they hit n8n.
+## The stack
 
-**Data storage:** 
-- SQLite for structured logs (one file, zero config, survives reboots)
-- Google Sheets as a "database" for human-readable dashboards — 10M cells free, API access via service account
-- Notion API (free personal plan) for project tracking with 1,000 block limit per workspace
+| Layer | Tool | Hard limit I work within |
+|---|---|---|
+| Triggers / scheduling | GitHub Actions | 2,000 minutes/month on private repos; unlimited on public |
+| Glue logic | Google Apps Script | 6 minutes per execution |
+| Workflow UI | n8n (self-hosted) | Depends on the host; I run it on an Oracle Cloud Always Free VM (2 ARM cores, 12 GB RAM, 200 GB storage) |
+| No-code glue | Make (free tier) | 1,000 operations/month |
+| Database | Google Sheets | ~5,000,000 cells per file; fine for small ledgers |
+| Notifications | Telegram Bot API | Free, no practical cap for personal use |
+| Cron pings | cron-job.org | Free; I use it as a backup trigger |
 
-**Monitoring:** Uptime Kuma on the same VPS. 20-second checks, Telegram/email alerts, status page included. Zero cost beyond the VPS.
+Nothing in this list requires a credit card. That was my rule when I started, and I have kept it.
 
-## A Real Pipeline: Newsletter Content Aggregation
+## Automation 1: Form submission to a tracked lead
 
-Every morning at 6:30 AM, this runs without me touching anything:
+This is the one I would build first if I started over. It replaces a manual copy-paste loop that used to eat 20 minutes a day.
 
-1. **RSS ingestion** — n8n's RSS Read node pulls 12 feeds (tech blogs, security advisories, competitor newsletters). Execution time: ~3 seconds.
+1. A Tally or Google Form collects a name, email, and one-line request.
+2. A Google Apps Script `onFormSubmit` trigger fires. It writes a row to a "Leads" sheet with a timestamp, source, and a status column defaulting to `new`.
+3. The same script calls the Telegram Bot API with a short message: who, what, and a link to the row.
+4. A second Apps Script runs every morning via a time-based trigger. It scans for rows where `status = new` and older than 24 hours, and sends a single digest message instead of one ping per lead.
 
-2. **Filtering** — Function node strips anything older than 48 hours, removes items matching regex patterns like `sponsor|advertisement|promo`, keeps only items where title + description exceeds 200 characters. Drops ~60% of items.
+The 6-minute execution cap is the binding constraint here. If your form gets hundreds of submissions in a burst, split the work: write fast in the trigger, do the slow stuff (enrichment, API calls) in the daily batch. I learned that the hard way after one trigger silently failed at 400 submissions.
 
-3. **Enrichment** — HTTP Request node hits Cloudflare Worker that:
-   - Fetches full article via Mercury Parser API (self-hosted on same VPS)
-   - Extracts author, publish date, reading time, top image
-   - Returns cleaned JSON
-   - Worker caches responses for 24 hours to respect rate limits
+## Automation 2: Weekly content repurposing
 
-4. **Scoring** — Another function node assigns weights: security content (3x), hands-on tutorials (2x), opinion pieces (0.5x). Top 5 items advance.
+I publish in one place and want excerpts elsewhere. The pipeline:
 
-5. **Draft creation** — Google Sheets API appends rows to "Newsletter Queue" tab with columns: Title, URL, Score, Summary (first 300 chars), Image URL, Status="pending".
-
-6. **Notification** — Telegram bot sends me a formatted message with inline keyboard: "Approve," "Reject," "Edit summary." Callback updates the sheet status.
-
-7. **Publish trigger** — When I hit "Approve" on 3+ items, a separate workflow generates the HTML email via MJML template, sends via SendGrid free tier (100 emails/day), logs to Notion.
-
-**Total monthly executions:** ~2,800. **n8n execution time:** ~45 minutes. **Cloudflare Worker requests:** ~3,600. All within free tiers.
-
-## The Glue That Holds It Together
-
-**Service accounts over OAuth.** Every Google/Notion/GitHub integration uses a service account with minimal scopes. Rotate keys quarterly via calendar reminder. No "sign in with Google" dance when tokens expire.
-
-**Idempotency keys everywhere.** Every webhook payload includes `sha256(source_url + publish_date)`. n8n workflow checks SQLite before processing — prevents duplicate runs when RSS feeds glitch or I manually re-trigger.
-
-**Structured logging to SQLite.** Each workflow execution writes one row: `workflow_id, execution_id, status, started_at, finished_at, items_processed, error_message`. A weekly cron exports failed runs to a "Debug" sheet. I review it Sunday mornings — takes 10 minutes.
-
-**Version control for workflows.** n8n exports workflows as JSON. I commit them to a private Git repo. When I broke the scoring logic last month, `git diff` showed the exact function node change in 30 seconds.
-
-## Where It Fails (The Honest Part)
-
-**No visual debugging for async flows.** When the Cloudflare Worker times out on a 15MB article, n8n shows "Execution failed" with a generic timeout error. I have to check Worker logs in Cloudflare dashboard, correlate timestamps, guess which URL caused it. Added a "last_failed_url" column to the logs table — helps, but it's still manual correlation.
-
-**Google Sheets API quota bites at scale.** 500 requests/100 seconds per project. My enrichment step hits this when I add a new feed with 200 historical articles. Workaround: exponential backoff in the n8n function node (max 5 retries, 2s base delay). Adds 3 minutes to large backfills. Acceptable for me, but not for real-time needs.
-
-**No secrets rotation automation.** I manually update API keys in n8n's credential store and Cloudflare Worker environment variables. Tried writing a sync script once — spent 4 hours on edge cases (different key formats, permission scopes, rollback on failure). Not worth it for 4 services rotated quarterly.
-
-**Self-hosted = my pager duty.** VPS disk filled up once because Uptime Kuma retained 6 months of 20-second checks. SQLite WAL file grew to 8GB. Now a monthly cron runs `sqlite3 monitoring.db "VACUUM;"` and `docker system prune -f`. If I forget, monitoring goes dark.
-
-## What I Still Do Manually
-
-- **Curating the final newsletter.** The pipeline gives me 5 scored candidates. I read each one, rewrite summaries in my voice, reorder for narrative flow. Takes 20 minutes. Tried auto-summarization with local LLMs — outputs were generic, lost the "why this matters" angle.
-
-- **Handling new source onboarding.** Adding a feed means: test RSS structure, adjust date parsing regex, tune scoring weights, verify image extraction. 15 minutes per source. Not worth automating the automation.
-
-- **Responding to reader replies.** SendGrid webhook → n8n → Telegram works, but replying requires context switching. I just check the dedicated Gmail label twice a week.
-
-## The Numbers After 18 Months
-
-| Metric | Value |
-|--------|-------|
-| Workflows in production | 14 |
-| Average daily executions | 92 |
-| Monthly VPS cost (covered by credits) | $0 |
-| Time spent on maintenance/month | ~3 hours |
-| Manual tasks eliminated | ~40 hours/month |
-| Failed executions requiring intervention | 2-3/month |
-
-## Start Small, Stay Free
-
-Pick one repetitive task that annoys you. Build it in n8n on your laptop first — `docker
+1. GitHub Actions runs a scheduled workflow every Sunday. It fetches my latest published post as Markdown from my CMS export.
+2. A Python step splits it into a 280-character excerpt, a short summary, and a "thread" of 3-5 bullets.
+3. Each piece is pushed to a "Queue" sheet in Google Sheets, one row per item, with a `scheduled_for` date column.
+4. A daily Apps Script reads rows where `scheduled

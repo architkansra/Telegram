@@ -2,63 +2,55 @@
 
 # Designing Pinterest Pins That Actually Motivate People to Earn
 
-I spent three months A/B testing pin designs for a side-hustle niche account before I figured out what actually converts. Here's what I learned, with the specific numbers and tools I use.
+I spent about eighteen months running a Pinterest account built around side-income ideas before I figured out that my pins were pretty but not motivating. They got saves. They got clicks. They did not get people to *start*. That distinction is the whole game.
 
-## The Hook Is the Top 20%
+Motivation design on Pinterest is not about inspiration posters. It is about reducing the perceived distance between "I want that" and "I can do that." Here is the system I use now.
 
-Most viewers decide to stop scrolling in under two seconds. I started measuring this with Pinterest's native analytics—specifically, the "outbound clicks" metric versus impressions. My early pins averaged a 0.3% click-through rate. After restructuring, I hit 1.8%.
+## The three-layer pin structure
 
-The change wasn't the image quality. It was the text hierarchy.
+Every pin I make now has three layers, stacked vertically.
 
-I now put the earning claim in the top 20% of the pin, in bold sans-serif at 48px minimum, on a contrasting color block. Not a headline. A number. "I made $3,200 in 30 days" outperforms "How to make money online" by roughly 4x in my data.
+**Layer one: the outcome image.** Not a logo. Not a stock photo of a laptop. A specific, believable artifact. For a freelancing pin, I show a screenshot-style mockup of an invoice total — something like $840. For a print-on-demand pin, a mockup of a mug with a real design on it sitting on a real desk. The number or object must be modest enough to feel attainable. A pin showing "$10,000/month" reads as fantasy and gets saved by people who will never act. A pin showing "$340 in a weekend" reads as a door someone can walk through.
 
-## Color Psychology That Isn't Just Guesswork
+**Layer two: the micro-commitment.** One small action stated plainly. "Make your first $50 this Saturday." "Send three cold emails tonight." Not "start your business." The brain resists open-ended verbs. It accepts verbs with a number attached.
 
-I tested four palettes across 40 pins each:
+**Layer three: the identity hook.** A short line that reframes who the viewer is. "For people who are bad at sales." "For people who hate networking." This is the layer most designers skip, and it is the one that makes someone stop scrolling. People save pins that describe their problem; they click pins that describe *them*.
 
-- Green background, white text: 0.9% CTR
-- Navy background, gold accent: 1.4% CTR
-- Black background, emerald green accent: 1.8% CTR
-- White background, black text: 0.4% CTR
+## Color and type choices that do work
 
-The black-and-emerald combination won for my audience. I suspect it reads as "serious money" without looking like a scam. Gold alone read as gimmicky. White read as generic blog content.
+I tested roughly forty pin variants over six months. The findings that held up:
 
-I use Canva Pro's color picker with hex #0A0A0A for background and #00C853 for accents. That exact green.
+- Warm backgrounds outperform dark backgrounds for action-oriented pins. Cream, soft terracotta, muted gold. Dark backgrounds convert better for aesthetic niches but worse for earning niches. I think dark reads as "watch" and warm reads as "do."
+- One accent color, used twice. Once on the number, once on the call-to-action. More than two accent hits and the eye does not know where to land.
+- Sans-serif for the number. Serif for the identity hook. The contrast does the hierarchy work so you do not need oversized type.
+- Minimum body text at 32px on a 1000x1500 canvas. Anything smaller and mobile readers skip it, and over seventy percent of my impressions come from phones.
 
-## Typography Rules I Actually Follow
+## The pin description is half the design
 
-Three fonts maximum. I use Montserrat ExtraBold for the earning claim, Open Sans Regular for supporting text, and nothing else. Font sizes: 48px for the big number, 24px for context, 16px for the URL.
+Pinterest descriptions are searchable text, but they also function as the second page of the pin. I treat them as a mini landing page: three lines.
 
-Line height at 1.2 for the big number. Anything taller looks weak. Anything tighter looks cramped on mobile.
+Line one repeats the micro-commitment with a different verb. "Earn your first $50 selling digital downloads — here is the exact listing template."
 
-I keep text within the center 80% of the canvas. Pinterest crops pins on mobile, and text near the edges gets cut.
+Line two names the tool or platform. Be specific. "Made in Canva, sold on Etsy." Vague descriptions feel like clickbait.
 
-## The Image Element Most People Skip
+Line three is the honest caveat, which I will explain below.
 
-I add a small headshot or hands-in-action shot in the bottom third. Not a stock photo of someone looking at a laptop. A real photo of hands typing, cash being counted, or a screen showing earnings. Real photos increased my saves by 22% compared to text-only pins.
+## The honest limitation
 
-I shoot these on my phone. iPhone, natural light, no filter. Canva's background remover strips the background, and I place the subject on the dark pin.
+Here is the trade-off I cannot design around: motivation pins work best when the outcome is small and near-term, but small near-term outcomes cap how much a reader will eventually earn, and they attract an audience that expects small wins. If you design only for $50 weekends, you build a following of $50-weekend earners. That is a fine business, but it is a different business than building a six-figure audience. I have not solved this cleanly. My current compromise is two pin lines — one low-barrier, one higher-barrier — pointing to the same product, so the reader self-selects by ambition. It leaks some conversions but keeps the positioning honest.
 
-## Dimensions and Export Settings
+## Tools and sizing
 
-9:16 ratio, 1000x1500px. PNG format, not JPEG—JPEG compression blurs text. File size stays under 3MB or Pinterest compresses it further.
+- Canvas: 1000 x 1500 pixels, standard ratio.
+- Canva Pro for templates, but I export as PNG, not the default JPEG — JPEG compression muddies the small text.
+- Title text: 58-64px. Body: 32-36px. Never below 28.
+- File size under 5MB or Pinterest compresses it further.
 
-I name files with descriptive names like "side-hustle-earnings-pin-design.png" before uploading. Pinterest indexes file names for search.
+## A checklist before publishing
 
-## The Honest Limitation
+1. Cover the outcome image and read the remaining text. Does it still make sense? If yes, the image was decoration, not design.
+2. Read the pin aloud in under four seconds. If it takes longer, cut words.
+3. Ask: would someone who has never earned online believe this is for them? If no, rewrite the identity hook.
+4. Check the first three words of the title. They are what shows in search. Make them carry the whole promise.
 
-This approach works best for audiences already interested in making money. If your niche is parenting, fitness, or recipes, the dark aesthetic and explicit earning claims feel wrong. I tried it on a wellness account and it tanked. The design only works when the promise matches the audience's intent.
-
-Also, these pins attract bargain-hunters. My email list grew fast, but conversion to paid products stayed at 2%. The pin design gets attention; the offer still has to do the selling.
-
-## My Workflow
-
-1. Sketch the claim on paper in 30 seconds
-2. Build in Canva Pro using a saved template
-3. Export as PNG
-4. Upload with a description that repeats the number and adds one sentence of context
-5. Pin to the most relevant board first, then cross-pin to a secondary board after 48 hours
-
-Total time per pin: 12 minutes. I batch 10 at once on Sunday evenings.
-
-The single biggest lever was moving the number to the top 20%. Everything else was refinement.
+That is the whole system. It is not elegant. It is repeatable, which matters more.
