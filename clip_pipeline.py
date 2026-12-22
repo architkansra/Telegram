@@ -149,7 +149,7 @@ def _youtube_cookie_args() -> tuple[list[str], str]:
         except OSError:
             pass
         raise
-    return ["--cookies-from-file", handle.name], handle.name
+    return ["--cookies", handle.name], handle.name
 
 
 def _ffmpeg_bin() -> str:

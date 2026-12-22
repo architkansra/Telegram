@@ -131,7 +131,7 @@ class PipelineRegressionTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             def download(cmd, **kwargs):
                 commands["download"] = cmd
-                cookie_path = cmd[cmd.index("--cookies-from-file") + 1]
+                cookie_path = cmd[cmd.index("--cookies") + 1]
                 commands["cookie_path"] = cookie_path
                 with open(cookie_path, encoding="utf-8") as handle:
                     commands["cookie_data"] = handle.read()
