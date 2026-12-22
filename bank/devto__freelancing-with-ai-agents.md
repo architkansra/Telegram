@@ -2,95 +2,124 @@
 
 # How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
 
-Six months ago I was turning down projects because I couldn't keep up. Now I take on more work than ever, and my clients don't know—or care—that AI agents handle the first draft of nearly every deliverable.
+Six months ago I was turning down work. Not because I didn't want the money — because I physically couldn't deliver it on time. Three retainer clients, two one-off projects, and a backlog of proposals meant 60-hour weeks and weekends lost to context switching.
 
-Here's the system I built, the tools that actually work, and the one trade-off I still haven't solved.
+Then I built a system of AI agents that now handles roughly 40% of my billable hours. Not "AI-assisted." Actual agents that execute multi-step workflows while I focus on the parts clients actually pay premium rates for.
 
-## The Setup: Three Agents, One Workflow
-
-I don't use a single "AI assistant." I run three specialized agents that each own a distinct phase of my projects. They're built on Claude (Opus for planning, Sonnet for execution) with custom system prompts I refined over weeks of trial and error.
-
-### Agent 1: The Scope Translator
-**Input:** Raw client briefs, messy Slack threads, vague "I need a dashboard" emails  
-**Output:** Structured requirement docs with acceptance criteria, edge cases flagged, timeline estimates
-
-My prompt tells it: "You are a senior technical PM. Convert this client request into a spec a developer could implement without follow-up questions. Flag assumptions. Estimate effort in half-day units."
-
-It saves me 2–3 hours per project on clarification back-and-forth. Clients get a clean spec within an hour of our kickoff call instead of three days later.
-
-### Agent 2: The First-Draft Generator
-**Input:** The spec from Agent 1, my component library, API contracts  
-**Output:** Working code, copy, or designs at ~70% completion
-
-This agent knows my stack: Next.js, Tailwind, Postgres, my specific naming conventions, my error-handling patterns. I fed it 50+ examples of my previous work during setup. It doesn't hallucinate my preferences—it replicates them.
-
-I review, fix the 30% it gets wrong (usually business logic edge cases), and ship.
-
-### Agent 3: The QA Adversary
-**Input:** My revised draft, the original spec  
-**Output:** A prioritized bug list with reproduction steps
-
-Prompt: "You are a malicious QA engineer. Break this. Find every way a user could misuse it, every edge case the spec missed, every performance trap. Output as GitHub issues."
-
-It catches things I miss because I'm too close to the code. Last month it found a race condition in a payment flow that would have cost a client ~$2K in chargebacks.
-
-## The Numbers
-
-| Metric | Before Agents | After Agents |
-|--------|---------------|--------------|
-| Avg. project kickoff → first deliverable | 8 days | 3 days |
-| Hours/week on repetitive coding | 18 | 6 |
-| Projects I can run in parallel | 2 | 4 |
-| Client revision rounds | 3–4 | 1–2 |
-| My hourly effective rate | $140 | $280 |
-
-The rate calculation: I bill the same project fees. I just finish in half the calendar time.
-
-## What I Actually Pay For
-
-- **Claude API (Opus + Sonnet):** ~$180/month at my volume
-- **Cursor Pro:** $20/month (for the agent integration in my IDE)
-- **Custom prompt engineering time:** ~40 hours upfront, 2 hours/month maintenance
-- **Context window management:** I built a simple RAG layer with Pinecone ($15/month) so agents reference my actual codebase, not generic patterns
-
-Total: ~$215/month. One extra project per quarter covers it.
-
-## The Honest Trade-Off
-
-**I've lost the ability to estimate effort for work I haven't done before.**
-
-When a client asks "how long to build X?" and X involves a pattern my agents haven't seen, I can't give a reliable answer. My internal calibration is broken because the agents compress the known work so aggressively that the unknown work looks disproportionately large by comparison.
-
-I now pad estimates by 40% for novel work and tell clients explicitly: "This part is new territory for my toolchain. Here's my best guess with a wide confidence interval."
-
-Some clients appreciate the honesty. One walked away. That's the cost.
-
-## What Didn't Work
-
-- **General-purpose coding agents** (GitHub Copilot, vanilla ChatGPT): Too much hand-holding. They don't know my conventions.
-- **No-code agent builders** (Zapier, Make): Fine for linear workflows, useless for the conditional logic my projects need.
-- **Letting agents talk to clients directly:** Tried it once. The agent hallucinated a feature commitment. Never again.
-
-## How to Start Without Drowning
-
-1. **Pick one repeatable deliverable** you hate doing (API specs, component scaffolding, test plans)
-2. **Collect 20+ examples** of your best work for that deliverable
-3. **Write a system prompt** that encodes your standards, not generic "best practices"
-4. **Run it on a low-stakes internal project** first. Measure time saved vs. review time added
-5. **Only expand to client work** when review time < 30% of generation time
-
-## The Client Conversation
-
-I don't hide the agents. I frame them as "my accelerated delivery system." When clients ask how I move so fast:
-
-> "I've built a private toolchain that handles the mechanical parts of [specific deliverable type]. I still make every architectural decision and review every line. The tool just eliminates the blank-page problem."
-
-Zero clients have pushed back. Two have asked if they can license it. (No.)
+Here's the architecture, the tools, and the honest trade-offs.
 
 ---
 
-**Bottom line:** AI agents don't replace freelance judgment. They compress the execution gap between judgment and delivery. If you have strong opinions about how work should be done, agents let you enforce those opinions at scale. If you're still figuring out your standards, agents will just scale your confusion.
+## The Agent Stack I Actually Run
 
-Start with one agent. One deliverable. Measure ruthlessly.---
+**Primary orchestration:** n8n (self-hosted on a $12/month Hetzner VPS)  
+**LLM routing:** OpenRouter with fallback chains — Claude 3.5 Sonnet for reasoning, GPT-4o for structured output, Llama 3.1 70B for high-volume/low-stakes tasks  
+**Vector storage:** Qdrant for project context, client preferences, and reusable assets  
+**Execution environment:** Python scripts in Docker containers for anything requiring file I/O, API calls, or data transformation  
+**Monitoring:** Langfuse for tracing, cost tracking, and debugging failed runs
 
-*Published as an emergency backup article. All tooling, pricing, and workflow details reflect a real freelance practice at time of writing.*
+Total infrastructure cost: ~$47/month including API calls at current volume.
+
+---
+
+## Agent 1: Proposal Drafting (Saves 3-4 hours/week)
+
+**Trigger:** New lead email → webhook → n8n workflow
+
+**Workflow:**
+1. Extract client name, project scope, budget signals, and tech stack from email thread
+2. Query Qdrant for 3-5 most similar past proposals (tagged by industry, tech stack, project size)
+3. Pull client's website, LinkedIn, and any public repo data via Firecrawl
+4. Generate tailored proposal using a structured prompt that enforces: problem statement, approach, timeline with buffers, pricing tiers, and specific risks
+5. Output to Google Doc with merge tags for my review
+
+**Numbers:** 12 minutes from lead email to review-ready draft. I spend ~8 minutes editing. Previously: 90-120 minutes per proposal.
+
+**Limitation:** The agent hallucinates technical details ~15% of the time when the client's stack is niche. I catch these in review, but it means I can't fully automate the send step.
+
+---
+
+## Agent 2: Code Review Prep (Saves 5-6 hours/week)
+
+**Trigger:** GitHub PR opened → webhook → n8n workflow
+
+**Workflow:**
+1. Fetch diff, linked issue, and relevant repo context (architecture docs, coding standards, recent similar PRs)
+2. Run static analysis via custom rules (TypeScript strictness, React patterns, security linting)
+3. Generate structured review: critical issues, suggestions, nitpicks, and "approve with comments" summary
+4. Post as draft PR review; ping me on Slack with one-click "publish" or "regenerate" buttons
+
+**Numbers:** 45 seconds per PR. I review the agent's output in 2-3 minutes vs 15-20 minutes manual. Catches ~80% of the issues I'd flag myself.
+
+**Trade-off:** False positives on architectural decisions. The agent flags "prefer composition over inheritance" on a legitimate strategy pattern. I've tuned the prompt three times — still happens ~10% of reviews.
+
+---
+
+## Agent 3: Status Reports & Client Comms (Saves 2-3 hours/week)
+
+**Trigger:** Weekly cron (Mondays 9 AM) + ad-hoc via Slack slash command
+
+**Workflow:**
+1. Pull GitHub activity, Jira/Linear tickets, time entries (Toggl), and calendar events for each active client
+2. Cross-reference with project goals and blockers from previous reports
+3. Generate: executive summary, progress vs. plan, risks, decisions needed, next week's focus
+4. Format per client preference (Notion page, email, Slack message, PDF)
+5. Queue for my 5-minute review before send
+
+**Numbers:** 3 minutes per client report. Previously 20-30 minutes each.
+
+**Honest limitation:** The agent can't detect "vibe" risks — client frustration in Slack, scope creep in casual conversation, stakeholder politics. I still need 1:1 calls for that.
+
+---
+
+## Agent 4: Asset Generation & Repurposing (Saves 4-5 hours/week)
+
+**Trigger:** Completed deliverable → manual tag "repurpose" in Linear
+
+**Workflow:**
+1. Ingest deliverable (code, design, document, architecture diagram)
+2. Generate: README, API docs, onboarding guide, test plan, migration checklist, blog post draft, tweet thread, LinkedIn post
+3. Each asset type has its own prompt template with client-specific voice examples
+4. Output to shared Notion database with status tags
+
+**Numbers:** 90 seconds for full asset suite. I publish ~60% after light editing.
+
+**Trade-off:** Generic feel on thought-leadership content. The blog posts read "competent but not distinctive." I rewrite the intro and conclusion myself — the middle sections are fine.
+
+---
+
+## The Orchestration Layer: How They Talk to Each Other
+
+Agents share context through Qdrant collections:
+- `client_context` — preferences, communication style, key contacts, tech stack, budget cycles
+- `project_memory` — decisions, blockers, tribal knowledge, "why we did it this way"
+- `reusable_assets` — code snippets, diagrams, templates, approved copy
+
+When Agent 1 drafts a proposal, it writes the client profile to `client_context`. Agent 3 reads it for tone. Agent 4 uses it for voice consistency.
+
+This is the difference between "using AI tools" and "running agents." Tools are stateless. Agents accumulate institutional memory.
+
+---
+
+## What I Still Do Myself (And Why)
+
+| Task | Why Not Automated |
+|------|-------------------|
+| Architecture decisions | Requires business context the agent doesn't have |
+| Pricing strategy | Too much nuance: relationship value, opportunity cost, market signals |
+| Difficult conversations | Scope creep pushback, timeline slips, quality issues |
+| Hiring/subcontracting | Trust assessment, cultural fit, portfolio evaluation |
+| New tech evaluation | Hands-on prototyping beats research synthesis |
+
+The pattern: high judgment, high trust, high ambiguity → me. Repeatable, structured, context-rich → agents.
+
+---
+
+## Cost Breakdown (Monthly, at ~150 Agent Runs)
+
+| Component | Cost |
+|-----------|------|
+| Hetzner VPS (n8n + Qdrant + Langfuse) | $12 |
+| OpenRouter API (mixed models) | $28 |
+| Firecrawl API | $7 |
+|
