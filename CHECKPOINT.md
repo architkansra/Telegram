@@ -3995,13 +3995,13 @@ User frustration: "koi remedy nikalo - system me quota nahi fill hota, kaam bhi 
 
 User ne 8 secrets set kiye ("done"). Live verify me pakda: bot runs 08:07+ UTC se har minute FAIL — `ValueError: invalid literal for int(): ''` at config.py:17.
 
-**ROOT CAUSE**: bot.yml `SHOP_STARS: ${{ secrets.SHOP_STARS }}` — SHOP_STARS secret missing/empty hone pe GitHub empty string inject karta hai; `os.getenv("SHOP_STARS", "350")` ka default tabhi lagta hai jab var UNSET ho (empty set = "" hi milta hai) → `int("")` crash. User ne secrets manage karte waqt SHOP_STARS hata diya tha ya wo kabhi tha hi nahi.
+**ROOT CAUSE**: bot.yml `SHOP_STARS: {% raw %}${{ secrets.SHOP_STARS }}{% endraw %}` — SHOP_STARS secret missing/empty hone pe GitHub empty string inject karta hai; `os.getenv("SHOP_STARS", "350")` ka default tabhi lagta hai jab var UNSET ho (empty set = "" hi milta hai) → `int("")` crash. User ne secrets manage karte waqt SHOP_STARS hata diya tha ya wo kabhi tha hi nahi.
 
 **GOOD NEWS (same log me)**: saare 8 naye secrets INJECT ho rahe hain (MOONDREAM/FREEAI/ELECTRONHUB/ROUTER9/GONKA/SYNAP/ANYAPI sab `***` masked) — user ne sahi set kiye ✅
 
 **FIX (dono taraf)**:
 1. config.py: `int(os.getenv("SHOP_STARS") or 350)` — empty string pe bhi default. Local test: SHOP_STARS="" → 350 ✅
-2. bot.yml dono blocks: `SHOP_STARS: ${{ secrets.SHOP_STARS || '350' }}` — workflow level pe bhi fallback
+2. bot.yml dono blocks: `SHOP_STARS: {% raw %}${{ secrets.SHOP_STARS || '350' }}{% endraw %}` — workflow level pe bhi fallback
 
 **Verify**: py_compile OK, empty-env import test OK. Pending: agla bot run green + naye brains (gonka/synap/anyapi/dream/moondream/freeai/electronhub/router9) real cycle me fire.
 
@@ -4338,7 +4338,7 @@ Tests: py_compile OK. Honest labels: cheatsheet/DM live but unverified on real u
 ## R226 (2026-12-15) — FUNNEL KA BACHA 40% BOT-SIDE WIRED (user: "u do what is needed")
 
 **R224 gap-list ke bot-side items**:
-1. **SHOP_LINK config** (config.py): `SHOP_LINK = os.getenv("SHOP_LINK", "")` — dukaan link ka single source. bot.yml dono env spots me `SHOP_LINK: ${{ secrets.SHOP_LINK }}` added.
+1. **SHOP_LINK config** (config.py): `SHOP_LINK = os.getenv("SHOP_LINK", "")` — dukaan link ka single source. bot.yml dono env spots me `SHOP_LINK: {% raw %}${{ secrets.SHOP_LINK }}{% endraw %}` added.
 2. **Chapter DM me pitch** (main.py `_maybe_lead_magnet`): SHOP_LINK set hone pe chapter ke saath ₹99 link bhi jata hai.
 3. **48h follow-up pitch lane** (main.py `_lead_followup`, run_once me wired): free chapter lene wale jise 48h+ ho, pitch nahi gayi, kharida nahi → ek hi baar ₹99 pitch DM. Guards: 14d window ke baad drop, har run max 5 (flood-safe), fail pe bhi mark (retry flood nahi), `lead_pitch` event. Video #2 ka email-funnel pattern DM version.
 4. **Conversion/testimonial loop** (main.py `_maybe_conversion`): DM me bought/kharid/paid/khareed → thank + screenshot-feedback request + `conversion_claim` event + `lead_bought` map (followup usko skip karta hai). Video #5 ka proof-first lesson.

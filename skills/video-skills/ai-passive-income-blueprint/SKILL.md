@@ -1,6 +1,6 @@
 ---
 name: ai-passive-income-blueprint
-description: 6-step hands-free digital-product system from a verified YouTube screencast (RTKGXiN9V9c, $4,200/mo claim). Use when building or advising on an AI-automated digital product funnel: niche research, product build, storefront, email funnel, 3-agent ops, launch. Transcript-evidence mode (no frames).
+description: "6-step hands-free digital-product system from a verified YouTube screencast (RTKGXiN9V9c, $4,200/mo claim). Use when building or advising on an AI-automated digital product funnel: niche research, product build, storefront, email funnel, 3-agent ops, launch. Transcript-evidence mode (no frames)."
 genre: screencast
 source:
   original: https://youtube.com/watch?v=RTKGXiN9V9c

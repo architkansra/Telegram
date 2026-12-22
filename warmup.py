@@ -19,7 +19,7 @@ def _autocommit(reason: str) -> None:
         import errorbox
         import state_guard
 
-        branch = getattr(config, "GITHUB_BRANCH", "main")
+        branch = getattr(config, "GITHUB_BRANCH", "vibe/telegram-earning-bot-3c4ce3")
         result = state_guard.sync(branch, ("state/", "bank/"), f"warmup autocommit: {reason}")
         if result:
             errorbox.record_error(
