@@ -1,95 +1,97 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Actually Pay Rent
+# How I Built Three Automation Side Hustles That Actually Pay the Bills
 
-I've been building automation tools for clients since 2019. The first two years were a mess of undercharging, scope creep, and learning which problems people actually pay to solve. This is what works now.
-
-## The Three Models
-
-### 1. Niche Data Pipeline Services
-
-**What it is:** Extract, transform, and load data from messy sources into clean formats for businesses that don't have engineering bandwidth.
-
-**Real example:** A regional HVAC distributor needed daily inventory feeds from 12 manufacturer portals into their ERP. Each portal had different auth, rate limits, and data schemas. I built a Python pipeline with Airflow that handles retries, schema normalization, and alerts on failures.
-
-**Stack:** Python, Airflow (self-hosted on a $20 DigitalOcean droplet), PostgreSQL, Slack webhooks for alerts.
-
-**Pricing:** $2,500–$4,000 setup + $300–$600/month maintenance. The monthly covers monitoring, schema changes when manufacturers break their APIs, and quarterly health reviews.
-
-**Time to first dollar:** 6 weeks from cold outreach to signed contract.
-
-**Where I find clients:** Industry-specific Slack communities, not Upwork. HVAC distributors hang out in different places than dental practices.
-
-### 2. Browser Automation for Repetitive Workflows
-
-**What it is:** Playwright/Puppeteer scripts that replace manual clicking in web apps that lack APIs.
-
-**Real example:** A property management company needed to pull tenant ledger screenshots from AppFolio, Yardi, and Buildium every month for 47 properties. No APIs exposed the data they needed. I built a headless browser suite that logs in, navigates, captures PDFs, renames files by property/unit/date, and drops them in a shared Drive folder.
-
-**Stack:** Playwright (TypeScript), GitHub Actions for scheduling, Google Drive API for delivery.
-
-**Pricing:** $1,800–$3,200 per workflow. Most clients have 2–4 workflows. I charge per workflow, not per hour.
-
-**Maintenance reality:** Browser automation breaks when UI changes. I include 3 hours of fixes per quarter in the price. Beyond that, it's $150/hr. I've had one client where a vendor redesign broke things monthly—that one I moved to a retainer.
-
-### 3. Internal Tool Micro-SaaS
-
-**What it is:** Build a tool for one client, then generalize and sell seats to their competitors.
-
-**Real example:** Built a Shopify app for a client that auto-generates SKU barcodes, prints them via Zebra printers, and syncs inventory counts back. They paid $8,000 for the custom build. I kept the IP, spent 40 hours generalizing it, and now sell it at $97/month to 23 other merchants.
-
-**Stack:** Remix (React), Shopify App Bridge, PostgreSQL on Railway, Stripe Billing.
-
-**Numbers:** $2,231 MRR after 14 months. Churn is 3.2% monthly—mostly merchants closing shop, not switching tools.
-
-**The catch:** You need a client willing to let you own the IP. I put this in the MSA upfront: "Contractor retains rights to generalize and resell non-client-specific logic." Two clients refused. I walked from one, negotiated a higher fee on the other.
-
-## The Outreach That Works
-
-Cold email template I've refined over 200 sends:
-
-```
-Subject: {Company} — manual {process} taking X hrs/week?
-
-Hi {Name},
-
-Saw you're hiring for {role} — guessing the {process} workload is growing.
-
-I build automation that handles {specific painful step} for companies like {similar client}. Last one saved ~15 hrs/week and eliminated the copy-paste errors that were causing {specific downstream problem}.
-
-Happy to share a 2-min Loom of how it works for {their industry}. No sales pitch — just the demo.
-
-Worth a look?
-```
-
-**Response rate:** 18% reply, 6% book calls, 2% close. Volume matters. I send 15–20/week.
-
-## Pricing Lessons Learned the Hard Way
-
-| Mistake | Cost | Fix |
-|---------|------|-----|
-| Hourly billing | Capped income, misaligned incentives | Fixed-fee per workflow + monthly maintenance |
-| No maintenance clause | Free support forever | 3 hrs/quarter included, then $150/hr |
-| Undercharging first client | $1,200 for 80 hrs work | Minimum $2,500 setup fee, non-negotiable |
-| No IP clause | Can't resell | Standard MSA clause, walk if they refuse |
-
-## One Honest Limitation
-
-**Browser automation is fragile.** A vendor changes a CSS class, adds a captcha, or moves a button — and your script fails at 2 AM. I've built monitoring (screenshots on failure, Slack alerts), but you're still on call. The micro-SaaS model avoids this because you control the whole stack. The data pipeline model avoids it because APIs are stable. Browser automation pays well *because* it's painful to maintain. Factor that into your pricing and your life.
-
-## Tools I Actually Use Daily
-
-- **Playwright** — browser automation, TypeScript first-class support
-- **Airflow** — orchestration, self-hosted on cheap VM
-- **Railway** — PostgreSQL + deployments, simpler than AWS for this scale
-- **n8n** — visual workflows for clients who want to tweak things themselves
-- **Loom** — async demos close deals faster than live calls
-- **Linear** — issue tracking, clean enough that clients can see progress
-
-## What I'd Tell My 2019 Self
-
-Charge more. Specialize faster. Write the MSA before the first call. Build one thing really well for one industry, then sell it repeatedly. The generalist automation freelancer caps at ~$8k/month. The specialist who owns IP in a vertical builds assets.
+I've been building automation tools for clients and my own projects for six years. Most "passive income" advice is garbage. Here's what actually worked for me, the numbers behind each, and where I still lose time.
 
 ---
 
-*Currently running all three models. The micro-SaaS is the only one that scales without my hours. The other two pay the mortgage while it grows.*
+## The Three Hustles
+
+### 1. Shopify App Micro-SaaS ($2,800/mo)
+
+**What it does:** Syncs inventory between Shopify and a client's legacy ERP via scheduled jobs and webhooks. Two-person team, I handle the backend.
+
+**Stack:** Node.js, PostgreSQL, Redis for job queues, hosted on Railway ($45/mo). Shopify CLI for local development.
+
+**Revenue path:**
+- Month 1-3: Built for one client at $3,500 project fee
+- Month 4: Packaged as private app, charged same client $299/mo maintenance
+- Month 6: Listed on Shopify App Store (unlisted), got 3 more installs at $199/mo
+- Month 12: 14 installs, $2,800/mo recurring
+
+**The real work:** Webhook reliability. Shopify retries failed webhooks for 48 hours with exponential backoff. My first version lost orders during a 6-hour Railway outage. Added idempotency keys and a dead-letter queue in PostgreSQL. Now 99.97% delivery rate over 18 months.
+
+**Time commitment:** 4-6 hours/month maintenance. One major Shopify API version upgrade per year (8-12 hours).
+
+---
+
+### 2. Lead Gen Automation for Local Services ($1,200/mo)
+
+**What it does:** Scrapes Google Maps for new plumbing/HVAC/electrical businesses in 12 metro areas, enriches with Hunter.io and Clearbit, pushes qualified leads to Airtable for a sales agency client.
+
+**Stack:** Python (Playwright for scraping), n8n for workflow orchestration, Airtable as CRM, SendGrid for email sequences.
+
+**Revenue path:**
+- Built internal tool for my own freelance outreach
+- Agency owner saw it, paid $1,500 to replicate for their team
+- Switched to $400/mo retainer + $25/qualified lead
+- Now averages 32 qualified leads/month = $1,200/mo
+
+**The real work:** Google Maps changes their DOM structure every 3-4 months. Playwright selectors break. I spend ~3 hours/month fixing selectors. Also: Hunter.io rate limits at 500 requests/month on their starter plan. I rotate across 3 API keys ($49/mo each) to stay under radar.
+
+**Hard limitation:** This is gray-hat. Google's ToS prohibits automated scraping. I've had 2 IPs banned in 2 years. Mitigation: residential proxy rotation ($80/mo via Bright Data), random delays 8-45 seconds between requests, user-agent rotation. Still a risk.
+
+---
+
+### 3. Notion Template Marketplace ($650/mo)
+
+**What it does:** I build opinionated Notion templates for specific workflows (content calendars, client onboarding, sprint planning) and sell via Gumroad.
+
+**Stack:** Notion (obviously), Gumroad for payments/delivery, ConvertKit for email follow-up, Figma for cover images.
+
+**Revenue path:**
+- Month 1: 3 templates, $47 total revenue
+- Month 3: 8 templates, $340 (started SEO blog posts targeting "notion template for [niche]")
+- Month 6: 14 templates, $650 (one "agency OS" template at $49 does 60% of revenue)
+
+**The real work:** Template maintenance. Notion rolls out breaking changes (database layouts, formula syntax) ~2x/year. Each update cycle takes 10-15 hours across all templates. Also: Gumroad takes 10% + $0.30/transaction. On a $29 template, I net $25.80.
+
+**Honest trade-off:** This looks passive but requires audience building. The templates only sell because I write 2 technical articles/month that rank for long-tail Notion searches. Stop writing, sales drop 40% within 60 days.
+
+---
+
+## The Infrastructure That Makes This Possible
+
+**Shared tooling I built once:**
+- `deploy.sh` — Railway/Render/Fly.io deployment with health checks and rollback
+- `monitor.py` — Uptime checks + Slack alerts for all 3 hustles (costs $0, runs on a $5 DigitalOcean droplet)
+- `invoice-automation.n8n` — Pulls Stripe/Gumroad data, generates PDFs, emails to my accountant quarterly
+
+**Monthly fixed costs:** $287 (hosting, APIs, proxies, email, domains)
+**Monthly variable:** ~$0 (no contractors, no ads)
+**Net:** ~$4,363/mo before tax
+
+---
+
+## What Nobody Tells You
+
+**Client concentration risk:** 68% of revenue comes from 2 clients (the Shopify app anchor client + the lead gen agency). If either churns, I lose $2,700/mo overnight. I'm actively diversifying but it's slow.
+
+**Platform dependency:** All three hustles live on someone else's platform (Shopify, Google, Notion). Policy changes can kill revenue instantly. The Shopify app is safest — they have an official marketplace and partner program. The scraper is most vulnerable.
+
+**Maintenance debt compounds:** Year 1 was 15 hours/month total maintenance. Year 3 is 28 hours/month. Each new feature adds surface area for breakage. I now budget 20% of revenue for "technical debt sprints" — one weekend per quarter doing nothing but upgrades and refactors.
+
+**The tax complexity:** Three revenue streams, two countries (I moved mid-year once), mixed B2B/B2C sales. My accountant charges $2,200/year. Worth every penny.
+
+---
+
+## If You're Starting Today
+
+**Don't build a SaaS.** Build a tool for one specific client, charge project fee + monthly retainer, then productize. My Shopify app started as a $3,500 custom job.
+
+**Pick boring industries.** Plumbing, HVAC, electrical, dental, chiropractic. They have money, they're not tech-savvy, and they don't churn.
+
+**Automate the boring parts first.** Invoicing, monitoring, deployment, backups. If you're manually running scripts, you don't have a business — you have a job.
+
+**Track hours ruthlessly.** I use Toggl. The lead gen hustle looked like $1,
