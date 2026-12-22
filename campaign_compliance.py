@@ -3,7 +3,8 @@ import re
 import subprocess
 
 
-MIN_CLIP_SECONDS = 5.0
+MIN_CLIP_SECONDS = 30.0
+TARGET_CLIP_SECONDS = 60.0
 
 
 def _text(camp: dict) -> str:
@@ -98,7 +99,7 @@ def validate_clip(camp: dict, clip_path: str, caption_path: str) -> tuple[list[s
                 "-select_streams",
                 "v:0",
                 "-show_entries",
-                "stream=width,height,duration:format=duration",
+                "stream=width,height,duration,sample_aspect_ratio:format=duration",
                 "-of",
                 "json",
                 clip_path,
@@ -115,6 +116,11 @@ def validate_clip(camp: dict, clip_path: str, caption_path: str) -> tuple[list[s
                 height = streams[0].get("height")
                 if (width, height) != (1080, 1920):
                     errors.append(f"Clip size {width}x{height}, 1080x1920 chahiye")
+                sar = streams[0].get("sample_aspect_ratio")
+                if sar and sar not in ("1:1", "0:1", "N/A"):
+                    errors.append(f"Clip SAR {sar}, 1:1 chahiye")
+                elif not sar or sar in ("0:1", "N/A"):
+                    warnings.append("Clip SAR verify nahi ho payi")
             duration_value = (payload.get("format") or {}).get("duration")
             if not duration_value and streams:
                 duration_value = streams[0].get("duration")
@@ -124,6 +130,8 @@ def validate_clip(camp: dict, clip_path: str, caption_path: str) -> tuple[list[s
                 duration = None
             if duration is not None and duration < MIN_CLIP_SECONDS:
                 errors.append(f"Clip duration {duration:.1f}s, kam se kam {MIN_CLIP_SECONDS:g}s chahiye")
+            elif duration is not None and duration < TARGET_CLIP_SECONDS:
+                warnings.append(f"Clip duration {duration:.1f}s, {TARGET_CLIP_SECONDS:g}s target se kam")
         else:
             warnings.append("ffprobe dimensions/duration verify nahi ho payi")
     except Exception:
