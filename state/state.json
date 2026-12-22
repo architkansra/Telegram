@@ -5,7 +5,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1797926290.625267,
-    "article": 1797913235.549807,
+    "article": 1797935194.483673,
     "devto": 1797931162.0331721,
     "bluesky": 1797931162.0331721,
     "hashnode": 1797919146.650411,
@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "668443c5fd51cfd575a9d5b1ba79442d5d5cce0b",
+  "last_commit": "c140237043a1458e728c7fa6f1ce2c1daf702cf3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "MIT engineers use AI to reduce wear and tear in green hydrogen production - MIT News",
@@ -144,7 +144,9 @@
     ],
     "article": [
       "4a015e681e65b1eb",
-      "d9e3caed3bccb6cf"
+      "d9e3caed3bccb6cf",
+      "9bd253cf546faae3",
+      "54d2210717ce2d1d"
     ]
   },
   "posted_slugs": {
@@ -276,12 +278,12 @@
     "counts": {
       "telegraph": 1,
       "stars_paid_media": 1,
-      "article": 1,
+      "article": 2,
       "social": 2
     },
     "posted": {
       "telegraph": 1,
-      "article": 1
+      "article": 2
     },
     "failed": {},
     "draft": {},
@@ -290,9 +292,9 @@
     },
     "last_result_ts": {
       "telegraph": "2026-12-22T00:00:21Z",
-      "article": "2026-12-22T04:22:36Z"
+      "article": "2026-12-22T10:28:03Z"
     }
   },
-  "heartbeat": 1797929075.2393987,
+  "heartbeat": 1797935157.9949503,
   "pending_reminders": {}
 }
