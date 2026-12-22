@@ -4,8 +4,8 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1797733484.4035747,
-    "article": 1797706008.5830054,
+    "social": 1797913235.549807,
+    "article": 1797913235.549807,
     "devto": 1797901410.3859608,
     "bluesky": 1797901410.3859608,
     "hashnode": 1797901410.3859608,
@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "50ac4dcfa6ae4c9d6f72c2cbc2e316b9257c15e0",
+  "last_commit": "69dc28c93a09bab6ffb8b9f7a77819cc70676472",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "I'm going on parental leave [devjournal]",
@@ -145,6 +145,10 @@
     "affiliate_deals": [
       "69e4d3a79c581f00",
       "537403ed0237d1b9"
+    ],
+    "article": [
+      "4a015e681e65b1eb",
+      "d9e3caed3bccb6cf"
     ]
   },
   "posted_slugs": {
@@ -275,10 +279,13 @@
     "date": "2026-12-22",
     "counts": {
       "telegraph": 1,
-      "stars_paid_media": 1
+      "stars_paid_media": 1,
+      "article": 1,
+      "social": 1
     },
     "posted": {
-      "telegraph": 1
+      "telegraph": 1,
+      "article": 1
     },
     "failed": {},
     "draft": {},
@@ -286,9 +293,10 @@
       "telegraph": "https://telegra.ph/Chinese-Researcher-Stirs-Encryption-Fears-With-Claim-of-AI-Breakthrough---WSJ-12-22"
     },
     "last_result_ts": {
-      "telegraph": "2026-12-22T00:00:21Z"
+      "telegraph": "2026-12-22T00:00:21Z",
+      "article": "2026-12-22T04:22:36Z"
     }
   },
-  "heartbeat": 1797899022.3747945,
+  "heartbeat": 1797913169.0527925,
   "pending_reminders": {}
 }
