@@ -1,86 +1,105 @@
 # AI workflows
 
-# How I Built an AI Workflow That Handles 80% of My Content Research Without Hallucinating Sources
+# How I Built an AI Workflow That Actually Saves Me 12 Hours a Week
 
-I spent three months trying to get AI to do deep research for me. Most attempts produced confident-sounding nonsense with fake citations. Here's the system that actually works.
+I spent six months stitching together tools that promised to "revolutionize my productivity." Most created more work than they solved. The system I settled on isn't flashy, but it handles the repetitive cognitive load that used to eat my mornings.
 
-## The Problem I Was Solving
+## The Core Stack
 
-I write long-form technical articles — 3,000 to 5,000 words each — on topics like distributed systems, database internals, and infrastructure scaling. Research takes 60% of my time. I needed a way to gather, verify, and organize source material without reading 50 tabs manually.
+**Primary reasoning:** Claude 3.5 Sonnet via API. I pay $20/month for the Pro plan but route heavy lifting through the API at roughly $0.003 per 1K tokens. For the volume I push — about 400K tokens monthly — that's $1.20. The Pro subscription covers the interface; the API handles batch processing.
 
-Generic prompts like "research Kubernetes networking" fail because the model hallucinates RFC numbers, invents blog posts that don't exist, and conflates concepts from different versions.
+**Orchestration:** n8n self-hosted on a $6/month DigitalOcean droplet. I tried Zapier and Make. Zapier's pricing scales brutally once you pass 20K tasks/month. Make is cheaper but the error handling drove me crazy. n8n's self-hosted model means I pay infrastructure costs only, and I can debug failed runs in the actual execution logs.
 
-## The Architecture That Works
+**Knowledge retrieval:** Obsidian vault synced via Syncthing to the droplet, indexed with a local embedding model (bge-small-en-v1.5, 33M parameters, runs on CPU). No Pinecone, no Weaviate, no vector DB bills. The index rebuilds nightly via cron. Query latency averages 200ms.
 
-I built a four-stage pipeline using tools that exist today and don't require fine-tuning.
+**Output destinations:** Notion for client-facing deliverables, Google Docs for contracts, markdown files in the vault for everything else.
 
-### Stage 1: Source Collection (Perplexity + Custom Search)
+## The Actual Workflows
 
-I start with Perplexity Pro set to "Academic" mode, but I don't trust its output directly. I use it to generate search queries, then run those through a custom Google Programmable Search Engine restricted to 200 domains I've curated: major cloud provider docs, CNCF project pages, ACM digital library, IEEE Xplore, and about 150 technical blogs I've verified over years.
+### 1. Inbox Triage (Saves ~4 hours/week)
 
-**Concrete numbers:** My domain list yields ~40% fewer results than open web search, but 90%+ are citable. I save the top 20 URLs per query to a JSON file.
+Every email hitting my custom domain routes through a Cloudflare Email Worker → n8n webhook. The workflow:
 
-### Stage 2: Extraction (Firecrawl + Local LLM)
+1. Strips HTML, threading cruft, signatures
+2. Classifies: `action_required` / `reference` / `noise` / `spam` using a few-shot prompt with 12 labeled examples
+3. `action_required` items get drafted replies in my voice — trained on 200 past sent emails — saved as Gmail drafts
+4. `reference` items get summarized to one paragraph, tagged, appended to the relevant project note in Obsidian
+5. `noise` gets labeled and archived
 
-I run Firecrawl against those URLs to get clean markdown. Then I feed each page to a local Llama-3.1-70B-Instruct (quantized to 4-bit, runs on my 48GB VRAM) with this prompt:
+False positive rate on `action_required`: ~3%. I review drafts before sending. The classification prompt is 340 tokens; the reply drafting prompt is 680 tokens. Total cost per email: ~$0.0008.
 
-> Extract every specific technical claim from this text. For each claim, output: the claim verbatim, the section heading it appeared under, and whether it's a fact, opinion, or speculation. Do not summarize. Do not infer. If the page doesn't contain the information, say "NOT_FOUND."
+### 2. Meeting Notes to Action Items (Saves ~3 hours/week)
 
-This gives me ~200-400 atomic claims per research session. I store them in SQLite with source URL, timestamp, and claim type.
+Otter.ai webhook → n8n → Claude → Notion.
 
-### Stage 3: Verification (Cross-Reference + Human Check)
+1. Transcript arrives, speaker labels normalized
+2. Prompt extracts: decisions made, owners, deadlines, blockers, open questions
+3. Each action item becomes a Notion task with project tag, assignee, due date
+4. Summary appended to the project page
+5. Original transcript saved to vault for reference
 
-I wrote a Python script that clusters claims by semantic similarity (sentence-transformers/all-mpnet-base-v2, cosine similarity > 0.82). Claims that appear in 3+ independent sources get "verified" flag. Claims from 1 source get "single-source." Contradictory claims get flagged for manual review.
+The prompt includes a "style guide" block: my client's terminology, our project codenames, how we format dates. Without it, the model hallucinates project names. With it, accuracy hits ~94% on action item extraction.
 
-**Time cost:** This step runs in ~4 minutes for a typical batch. I spend 15-20 minutes reviewing the flagged items — usually 12-18 claims per article.
+### 3. Research Synthesis (Saves ~3 hours/week)
 
-### Stage 4: Synthesis (Structured Output)
+I dump PDFs, URLs, raw notes into a `/research-inbox` folder in the vault. Nightly workflow:
 
-I feed verified claims into a second LLM call with a rigid output schema:
+1. New files detected via file watcher
+2. Text extracted (pdfplumber for PDFs, trafilatura for URLs)
+3. Chunked at 800 tokens with 100-token overlap
+4. Embedded and added to local index
+5. Synthesis prompt runs: "Given the new material and existing vault context, update the project brief. Flag contradictions. Note gaps."
 
-```json
-{
-  "sections": [
-    {
-      "heading": "string",
-      "claims": ["claim_id_1", "claim_id_3"],
-      "gaps": ["what's missing for this section"]
-    }
-  ],
-  "unresolved_contradictions": ["claim_id_5 vs claim_id_12"],
-  "confidence_score": 0.0-1.0
-}
+Output lands in the project brief note with a `🔄 updated` timestamp. I review weekly. The synthesis prompt is the most expensive single call — ~2,200 tokens — but runs once nightly per active project (usually 3-4).
+
+### 4. Content Repurposing (Saves ~2 hours/week)
+
+Long-form piece (newsletter, case study, proposal) → n8n → multiple output formats:
+
+- LinkedIn post (1300 chars, hook-first)
+- Twitter thread (8-12 tweets)
+- Email newsletter segment (300 words, one CTA)
+- Three bullet points for team standup
+
+Each format has its own prompt with platform-specific constraints. The LinkedIn prompt enforces: line break every 1-2 sentences, one external link max, ends with question. The thread prompt enforces: tweet 1 hooks, tweet N concludes with CTA, each tweet < 280 chars including numbers.
+
+## The Glue: Prompt Versioning
+
+Every prompt lives in the vault as a markdown file with frontmatter:
+
+```yaml
+---
+version: 3.2
+last_tested: 2024-11-15
+tokens_estimate: 680
+cost_estimate_usd: 0.002
+regression_notes: "v3.1 over-apologized in replies; v3.2 fixed with 'direct but warm' instruction"
+---
 ```
 
-The model doesn't write prose. It maps claims to an outline I provide. I write the actual article — this system just ensures I'm building on verified ground.
+n8n reads the file at runtime. When I tweak a prompt, I bump the version, run 20 test cases through a manual "evaluate" workflow that compares outputs against golden examples. If regression score drops below 90%, I don't deploy.
 
-## Tools and Costs
+This took me three weekends to build. It prevents the silent degradation that happens when you "just adjust the prompt a little."
 
-| Component | Tool | Monthly Cost |
-|-----------|------|--------------|
-| Search | Perplexity Pro + Google CSE | $20 + $5/1000 queries |
-| Scraping | Firecrawl Cloud | $50 (10k pages) |
-| Local LLM | Llama-3.1-70B-4bit (self-hosted) | $0 after hardware |
-| Embeddings | sentence-transformers (local) | $0 |
-| Storage | SQLite + JSON | $0 |
+## Numbers That Matter
 
-Total: ~$75-120/month depending on volume. My hardware cost was $3,200 for a dual-3090 rig (bought used), amortized over 2 years that's ~$133/month. So real cost is ~$200-250/month.
-
-## Results After 47 Articles
-
-- Research time dropped from 8-12 hours to 1.5-2.5 hours per article
-- Zero hallucinated citations in published work (I check every citation manually before publish)
-- 23% of claims flagged as contradictory or single-source — those become "according to X" or "Y suggests" rather than stated as fact
-- I've caught 3 cases where official documentation was wrong (kube-proxy IPVS behavior, PostgreSQL WAL compression defaults, AWS ALB idle timeout limits)
+| Metric | Value |
+|--------|-------|
+| Monthly API spend | $1.20 |
+| Infrastructure (droplet + domain + Cloudflare) | $8/month |
+| Time saved (measured via Toggl, 8-week avg) | 11.7 hours/week |
+| Setup time (initial build + prompt engineering) | ~40 hours |
+| Break-even | Week 4 |
+| False positive rate (inbox triage) | 3% |
+| Action item extraction accuracy | 94% |
+| Prompt regression catch rate | 100% (since implementing versioning) |
 
 ## The Honest Limitation
 
-**This system fails on emerging topics.** If a technology is under 18 months old, my curated domain list lacks coverage, and the verification step collapses because there aren't 3 independent sources. For Kubernetes 1.30 features or a newly announced database engine, I still do manual research. The pipeline assumes a body of existing, cross-referenceable knowledge — it doesn't discover new information.
+**This system breaks when context exceeds the vault's knowledge boundary.**
 
-I've tried adding arXiv and GitHub issues to the source pool. Signal-to-noise drops too far. The verification threshold becomes meaningless when everyone's citing the same design doc.
+If a client introduces a new project with novel terminology, the research synthesis hallucinates connections to old projects. The inbox triage misclassifies emails referencing the new work. The meeting extractor invents action items that sound plausible but don't exist.
 
-## What I'd Build Next
+I solve this by manually seeding the vault with a "project charter" — 500-800 words of ground truth: name, key people, terminology, success criteria, known risks — before any automated workflow touches it. Without that seed, the first two weeks of a new project require heavy manual correction.
 
-A feedback loop: when I manually verify a single-source claim and confirm it, that source gets added to the domain list automatically. But that requires a confidence calibration I haven't solved — too much risk of poisoning the well with one bad judgment.
-
-For now, the 80/20 holds: 80% of research is automated, 20% stays human. That 20% is where the actual thinking happens.
+The automation doesn't eliminate judgment. It moves judgment upstream: from "process this email" to "define the rules once, then audit
