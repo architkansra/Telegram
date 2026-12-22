@@ -1,45 +1,36 @@
 # Automation merch quote
 
-# Automating Merch Quote Generation for Print‑On‑Demand Stores  
+# How I Automate Quote Merch Designs Without Losing the Human Touch
 
-I run a small print‑on‑demand shop that sells custom tees, mugs, and posters. Early on I spent hours copying product prices, shipping tiers, and discount rules into a spreadsheet every time a customer asked for a bulk quote. After a few months I built a fully automated quote engine that now spits out a polished PDF in under 30 seconds. Below is the exact stack, the step‑by‑step flow, and the numbers that keep it running smoothly.
+I used to spend three hours hand-picking fonts and kerning letters for a single "Good Vibes Only" tee. Now my pipeline spits out 50 print-ready PNGs while I make coffee. Here's the exact system.
 
-## Tools I Use  
+## The Stack That Actually Works
 
-| Component | Why I Chose It | Cost (per month) |
-|-----------|----------------|------------------|
-| **Google Sheets** | Central price matrix, easy to share with the design team | Free (within Workspace) |
-| **Apps Script** | Native scripting inside Sheets, no external server needed | Free |
-| **Printful API** | Real‑time product catalog, variant pricing, shipping rates | $0 (API access included with account) |
-| **PDFMonkey** | Template‑based PDF generation via simple REST call | $19 for 1 000 renders |
-| **Zapier (optional)** | Connects incoming quote requests from a Typeform to the sheet | $29 for 750 tasks |
+**Data layer:** Google Sheets with three tabs — `quotes` (column A: text, B: niche, C: character count), `fonts` (font name, weight, license URL, max chars before break), `palettes` (hex codes, contrast ratio, niche tag).
 
-All of these services have stable, versioned APIs, so the workflow has not broken in over two years.
+**Generation layer:** Python script using Pillow and DrawText. Reads the sheet, loops through every quote-font-palette combo that passes the character-count filter, outputs 300 DPI transparent PNGs named `sku_niche_font_palette.png`.
 
-## Step‑by‑Step Workflow  
+**QA layer:** A second script that opens every PNG, runs OCR (Tesseract) to verify the text rendered correctly, flags anything under 98% confidence. Catches cut-off descenders, missing glyphs, palette clashes.
 
-1. **Collect the request** – A customer fills a short Typeform (product SKU, quantity, shipping country, any discount code). Zapier pushes the row into a “Quotes” sheet.  
-2. **Lookup base pricing** – Apps Script reads the SKU, pulls the current base price and variant options from the Printful `catalog/variant` endpoint, and writes them into the same row.  
-3. **Apply volume discounts** – A small lookup table in the sheet (e.g., 1‑24 units = 0 %, 25‑49 = 5 %, 50‑99 = 10 %, 100+ = 15 %) is applied automatically.  
-4. **Calculate shipping** – The script calls Printful’s `shipping/rates` endpoint with the destination country and total weight (derived from variant data). The cheapest rate is stored.  
-5. **Build the quote object** – All line items, subtotals, discount, shipping, and grand total are assembled into a JSON payload.  
-6. **Render PDF** – The payload is POSTed to PDFMonkey using a pre‑designed template (logo, terms, QR code for payment). PDFMonkey returns a signed URL.  
-7. **Deliver** – Zapier emails the URL to the customer and logs the quote ID back in the sheet for reference.  
+**Upload layer:** Merch Informer's bulk CSV template. My script writes the final CSV with SKU, title, bullet points, and the PNG filenames. One drag-and-drop into Merch by Amazon, Redbubble, and TeePublic via their respective bulk tools.
 
-The whole chain runs in ~22 seconds from form submit to email delivery.
+## Numbers From Last Month
 
-## Numbers That Matter  
+- 1,240 unique quote-font-palette combos generated
+- 1,187 passed OCR QA (53 failed — mostly script fonts at small sizes)
+- 1,112 uploaded across three platforms
+- 347 live within 24 hours (rest pending trademark review)
+- 12 sales in week one, $87.40 royalty
+- Total hands-on time: 47 minutes (mostly fixing the 53 OCR failures)
 
-- **Setup time:** ~4 hours (sheet design, script writing, template creation).  
-- **Throughput:** 200 quotes/hour on the free Apps Script quota (30 min / day execution limit).  
-- **Cost per quote:** $0.019 (PDFMonkey) + $0.001 (Zapier task) ≈ **$0.02**.  
-- **Error rate:** <0.3 % (mostly due to temporary Printful API latency).  
-- **Maintenance:** One script edit per quarter when Printful adds a new product line.
+## The One Trade-Off I Accept
 
-## The Trade‑Off  
+**Generic feel.** Automated layouts follow rules — centered, max width 85%, line-height 1.2. A human designer would nudge "Stay Wild" left because the W feels heavy, or tighten "Moon Child" because the ascenders breathe better. My system can't *feel* that. It produces competent, not inspired.
 
-The biggest limitation is the **Apps Script execution quota**. If a flash sale drives >200 quotes in a single hour, the script hits the 30‑minute daily runtime ceiling and the queue stalls. I mitigate this by batching requests into a “pending” tab and running a nightly catch‑up script, but a high‑volume store would eventually need a dedicated Cloud Function or a small Node.js worker to remove the quota ceiling.
+I mitigate this by keeping a "hero" folder: 20 hand-crafted designs per niche that get premium placement and ad spend. The automated 1,100+ fill the long tail. The heroes pay for ads; the tail pays for groceries.
 
-## Final Thoughts  
+## If You Copy This
 
-Automating merch quotes turned a manual, error‑prone chore into a reliable, sub‑minute service that costs pennies per request. The stack stays completely serverless, keeps data in a familiar spreadsheet, and scales enough for most mid‑size shops. If you hit the quota wall, the migration path to a lightweight cloud function is straightforward—just move the same Apps Script logic into a Node runtime and point the same APIs at it.
+Start with 50 quotes, 3 fonts, 2 palettes. Run the OCR gate. Fix the failures manually once — that teaches you which font-size-niche combos break. Then scale. Don't skip the OCR step. The 53 failures I caught would've been 53 rejected listings and wasted review slots.
+
+The script is 180 lines. Happy to share the skeleton if you DM me — but you'll still need to populate your own quote library. That's the part no tool automates well.
