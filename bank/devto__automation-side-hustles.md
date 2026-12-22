@@ -1,31 +1,42 @@
 # Automation side hustles
 
-# Automating Side Hustles: A Practical Guide
+# How I Run Automation Side Hustles Without Quitting My Day Job
 
-I discovered automation while trying to streamline my freelance bookkeeping. By building a simple workflow that pulls new client information from a Google Form, adds it to a Airtable base, and triggers a Slack notification, I cut the manual entry time from two hours to fifteen minutes per client. The entire setup took roughly four hours using Zapier’s visual interface, and the recurring cost is under one dollar per month for the free tier of the service.
+I built my first automation side hustle because I was tired of copying data from one spreadsheet to another by hand. A local retail client paid me $300 to stop doing it manually, and I realized the value was not in the code itself but in removing a repetitive task from someone's weekly routine.
 
-**Step‑by‑step workflow**
+Since then, I have run three different automation side hustles at the same time. None of them require full-time hours, and none of them depend on being an expert software engineer. The core pattern is always the same: find a manual workflow that a business already pays someone to perform, build a system that does it faster, and charge for the result.
 
-1. **Create a Google Form** for new client intake.  
-2. **Add a Zapier trigger** that fires when a new form response is submitted.  
-3. **Connect the trigger to an Airtable action** that creates a record with the client’s details.  
-4. **Configure a Slack action** that posts a brief summary to a dedicated channel.  
-5. **Set a filter** so only responses with a “Ready” status move forward, preventing unnecessary processing.  
+## The services I actually sell
 
-The numbers I track are concrete:  
-- **Processing time per client:** 15 minutes (down from 120 minutes).  
-- **Fee per client:** $200 flat.  
-- **Clients handled per completed workflow:** 3.  
-- **Revenue per completed workflow:** roughly $600.  
+I stick to three categories because they have clear boundaries and easy-to-prove value.
 
-**Tools I rely on**
+**Price monitoring reports.** I write scripts that check public product pages for price changes on a set schedule. When a competitor drops a price, the system sends an email alert with a screenshot and a link. I charge a one-time setup fee of $250 to $500 per store, plus $40 to $80 per month for monitoring and delivery. Most clients want five to twenty products tracked.
 
-- **Zapier** for visual automation (free tier covers up to 100 tasks per month).  
-- **Airtable** as a lightweight database; I use the “Add Record” action to store client data.  
-- **Slack** for instant alerts; the integration is built‑in to Zapier.  
+**Lead list enrichment.** A client gives me a list of website URLs. My automation visits each page, pulls contact information and social profiles, cleans the data, and exports it to a spreadsheet or CRM. I charge $0.50 to $1.50 per record, with a minimum order of 500 records. A typical job takes me two to four hours of setup and earns $400 to $800.
 
-**One honest limitation**
+**Invoice and receipt reconciliation.** I connect a client's payment processor to their accounting spreadsheet. When a new payment arrives, the system logs the amount, matches it to an invoice number, and flags anything that does not reconcile. I charge $200 setup and $60 per month per integration.
 
-The main trade‑off is the initial configuration time. While the workflow runs automatically after setup, I must periodically verify that API keys remain valid and that Airtable’s field types haven’t changed, which can require a few minutes of manual review each month. This upkeep is a modest cost compared to the time saved, but it does mean the side hustle isn’t fully “set‑and‑forget.”  
+## My stack
 
-By focusing on repetitive tasks that can be standardized, I turned a manual process into a reliable income stream that scales with minimal ongoing effort. The same principles — identify a repeatable task, choose a low‑code automation platform, and measure the concrete output — apply to many other side‑hustle niches, from invoice generation to social‑media scheduling.
+I use tools that are stable and well-documented so I do not spend my weekends rewriting everything.
+
+- **Python** for scraping and data transformation. I use Playwright for sites that require JavaScript and BeautifulSoup for static HTML.
+- **Make** (formerly Integromat) for scheduling and connecting apps without writing glue code for every single step.
+- **Airtable** or **Google Sheets** as the database and client-facing dashboard.
+- **Stripe** for invoicing and recurring payments.
+- **Gmail API** or **SendGrid** for sending alerts and reports.
+- **GitHub Actions** for running simple Python scripts on a timer without managing a server.
+
+I do not build custom dashboards unless the client pays extra. A spreadsheet with filters is usually enough.
+
+## A typical project, step by step
+
+Here is how I handle a price-monitoring engagement from first contact to delivery.
+
+**Step 1: Scope the manual task.** I ask the client to show me exactly what they do now. If they spend two hours every Monday copying prices into a sheet, that is my baseline. I note the websites involved, how many pages, and whether the data is behind a login.
+
+**Step 2: Write a scraper for one page.** Before I build anything else, I extract data from a single product page and save it to CSV. If the site blocks simple requests, I switch to Playwright. I test the script at least three times to make sure it is not breaking on minor layout differences.
+
+**Step 3: Set up the schedule.** I put the script on GitHub Actions or a small server so it runs automatically. I configure Make to watch the output, format an email, and send it to the client. I also write the results to Airtable so the client can see history.
+
+**Step 4: Deliver the output, not the

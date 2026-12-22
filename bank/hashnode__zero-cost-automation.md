@@ -1,47 +1,60 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run Workflows Without Paying for Software
+# Zero-Cost Automation: My Free-Tool Stack for Repetitive Work
 
-I built my first zero-cost automation because I was tired of copying form entries into a spreadsheet by hand. Every week I would open the form responses, highlight new rows, and paste them into a tracking sheet. It took twenty minutes. I wrote a script that does it in thirty seconds, and it has not cost me a cent since.
+I stopped paying for automation tools after I realized most of my workflows ran once a day and took less than thirty seconds to execute. Paying twenty dollars a month for a scheduled task felt wasteful, so I rebuilt everything on free tiers and self-hosted open-source tools. Here is how I do it, what I use, and where it falls short.
 
-The core rule is simple: only use tools with a permanent free tier, or self-hostable open-source software that runs on hardware I already own. I do not use trial accounts that expire, and I do not enter credit card numbers "just to get started."
+## The tools I actually run
 
-## The stack I actually use
+I rely on three pieces of infrastructure that cost nothing:
 
-I keep the stack small. More tools means more breakage, and breakage costs time, which is not zero-cost.
+- **GitHub Actions**: 2,000 free minutes per month for public repositories, which is more than enough for scheduled scripts and lightweight CI-style jobs.
+- **n8n self-hosted**: I run this on a small VPS I already pay for for other projects. The community edition is free, and it handles visual workflow building without a monthly subscription.
+- **Google Apps Script**: Free for personal Google accounts. It handles spreadsheet manipulation, Gmail triggers, and Calendar events without any server management on my end.
 
-**GitHub Actions**
-I use GitHub Actions for anything that needs to run on a schedule. A repository with a `.github/workflows` folder can run a script daily, hourly, or on a cron pattern. The free tier covers personal usage, and I keep the workflows under a few minutes each so they never bump into limits. I use it to check for price changes on vendor pages, to archive old logs, and to send myself a summary message every morning.
+For notifications, I use a Telegram bot. The Bot API is free, and I can send messages to myself or a private channel without hitting a paywall.
 
-**Google Apps Script**
-For anything inside Google Workspace—Sheets, Gmail, Drive—Apps Script is built in and free. I wrote a function that watches a specific folder, moves new PDFs into a dated subfolder, and sends a Slack-style notification to a webhook. It runs on Google's servers, so there is nothing to install and no uptime to monitor.
+## A concrete example: price monitoring
 
-**n8n**
-When I need visual logic—if this, then that, but only if the value is over 100—I use n8n. It is fair-code and self-hostable. I run it in a Docker container on a Raspberry Pi that is already on my network for other things. The interface lets me connect HTTP requests, SQL, and email nodes without writing glue code for every step. The only cost is the electricity the Pi was already using.
+One of my automations checks a product page once every six hours and messages me on Telegram if the price drops. Here is the exact flow:
 
-**Telegram Bot API**
-For alerts, I use a Telegram bot. It is free to create a bot, and the API has no subscription. My automations send messages to a private channel when a job finishes or when an error occurs. It replaces paid monitoring dashboards.
+1. I created a Telegram bot through BotFather and saved the API token.
+2. I wrote a Python script that requests the target page, parses the price with BeautifulSoup, compares it to the last known price stored in a JSON file, and sends a Telegram message if there is a decrease.
+3. I pushed the script to a private GitHub repository.
+4. I added the Telegram token and chat ID as encrypted repository secrets.
+5. I created `.github/workflows/price-check.yml` with a cron schedule:
 
-**Cloudflare Workers**
-For lightweight HTTP endpoints that receive webhooks, I use Cloudflare Workers. The free tier handles far more requests than my personal automations generate. I use it to turn a form submission into a trigger that starts a GitHub Actions workflow.
+```yaml
+name: Price Check
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
 
-## A concrete workflow: form to sheet to alert
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+      - name: Run monitor
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python monitor.py
+```
 
-Here is one automation I run end to end for zero dollars.
+The workflow runs on GitHub’s infrastructure. I do not manage a server for this specific task, and I do not pay for execution time because it stays well under the monthly free allowance.
 
-1. A visitor fills out a form hosted on a static site.
-2. The form sends a POST request to a Cloudflare Worker.
-3. The Worker forwards the payload to a GitHub repository dispatch event.
-4. GitHub Actions receives the event, runs a Python script, and appends the data to a Google Sheet via the Sheets API.
-5. The same Actions job sends a Telegram message to my phone: "New lead: [name], [email]."
+## Another example: spreadsheet cleanup
 
-Total steps: five. Total cost: zero. Time from submission to my phone: under ten seconds. Time I used to spend manually entering the same data: about fifteen minutes per submission.
+I have a Google Sheet where I log expenses. Every Monday at 8:00 AM, an Apps Script archives rows older than ninety days into a separate sheet and sends me a summary email. Because it runs inside Google’s ecosystem, there is no server to provision, no secrets to rotate, and no cron syntax to debug. I wrote the function once, set a trigger in the Apps Script editor, and it has run unattended for months.
 
-## Numbers I track
+## Where free automation breaks down
 
-I measure automation by two numbers: minutes saved per week, and failures per month.
-
-- Minutes saved: roughly ninety minutes per week across my active workflows.
-- Failures: one to two per month, usually because an external API changed a field name or a website updated its HTML structure.
-
-I keep a plain text file in the repository that logs each run. If a workflow breaks, I check the log, see which
+The honest trade-off is reliability. When a paid service fails, there is usually support or an SLA. When my self-hosted n8n instance crashes at 2:00 AM, I am the on-call engineer. I have to monitor uptime, handle Docker updates, and restore from backups myself. Free tiers also impose hard limits: GitHub Actions stops after my minutes run out, Telegram bots have message rate limits, and Google Apps Script enforces daily quotas on email sends. I cannot automate everything for zero cost; I
