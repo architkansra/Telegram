@@ -1,105 +1,64 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: Building Reliable Workflows Without Spending a Dime
+# Zero-Cost Automation: Building Workflows Without Spending a Dollar
 
-I’ve spent the last few years stitching together scripts, APIs, and event‑driven triggers to eliminate repetitive manual work. The biggest surprise? Most of the heavy lifting can be done on free tiers that never ask for a credit card. Below is the exact stack I use, the concrete limits I hit, and the one trade‑off I accept every time.
+I've spent the last three years automating repetitive tasks across freelance projects, side hustles, and client work. My total spend on automation tools: $0. Not because I'm cheap—because the free tiers of modern tools are genuinely sufficient for 90% of what I need.
 
-## Why I chase a zero‑cost model
+Here's how I build production-grade automations without opening my wallet.
 
-* **Predictable budgeting** – no surprise invoices when a workflow spikes.
-* **Portability** – the same YAML or JSON definitions run on any provider that supports the spec.
-* **Learning curve** – free tiers force you to understand the underlying mechanics rather than hiding them behind a paid UI.
+## The Stack That Costs Nothing
 
-## Core tools that stay free forever
+**Core orchestration:** n8n (self-hosted on a $5/month VPS, but the software is free) or GitHub Actions for simpler triggers. I started with GitHub Actions because I already had private repos. The 2,000 free minutes/month on private repos handles ~400 workflow runs—plenty for personal use.
 
-| Tool | Free‑tier ceiling (as of the current offering) | What I use it for |
-|------|-----------------------------------------------|-------------------|
-| **GitHub Actions** | 2 000 minutes / month on public repos; 500 minutes on private repos | CI/CD, scheduled jobs, webhook responders |
-| **GitLab CI/CD** | 400 minutes / month on shared runners (public & private) | Parallel pipelines, artifact storage |
-| **n8n (self‑hosted on Oracle Cloud Always Free)** | 2 AMD‑based VMs, 1 GB RAM each, 100 GB block storage | Visual workflow editor, complex branching, retry logic |
-| **Cloudflare Workers (Free)** | 100 k requests / day, 10 ms CPU per request | Edge‑side redirects, lightweight API glue |
-| **Zapier Free** | 100 tasks / month, 5 single‑step Zaps | Quick “if this then that” prototypes before committing to code |
+**Data movement:** Google Sheets API (free), Airtable free tier (1,000 records/base), Notion API (free personal use). I push/pull data between these constantly.
 
-> **Note:** All of the above are free **as long as the provider keeps the current policy**. I treat the limits as hard constraints and design around them.
+**Communication:** Slack webhook URLs (free), Discord webhooks (free), Gmail API (free with OAuth). Telegram Bot API (free, no limits I've hit).
 
-## A concrete end‑to‑end example: “New GitHub Issue → Slack notification → Trello card”
+**Compute:** GitHub Actions, GitLab CI (400 free minutes), Cloudflare Workers (100,000 requests/day free). I run scheduled scrapers, data transforms, and webhook handlers on Cloudflare Workers—zero cold start, global edge.
 
-### 1. Trigger – GitHub Actions workflow
+**Monitoring:** UptimeRobot (50 monitors free), Healthchecks.io (20 checks free), custom status page on GitHub Pages.
 
-```yaml
-name: Issue to Slack & Trello
-on:
-  issues:
-    types: [opened]
-jobs:
-  notify:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Send to Slack
-        uses: slackapi/slack-github-action@v1.23.0
-        with:
-          payload: |
-            {
-              "text": "New issue: ${{ github.event.issue.title }}",
-              "blocks": [
-                {"type":"section","text":{"type":"mrkdwn","text":"*<${{ github.event.issue.html_url }}|${{ github.event.issue.title }}>*\n${{ github.event.issue.body }}"}}
-              ]
-            }
-        env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+## A Real Example: Client Invoice Pipeline
 
-      - name: Create Trello card
-        uses: actions/http-client@v1
-        with:
-          url: "https://api.trello.com/1/cards"
-          method: POST
-          headers: |
-            Content-Type: application/json
-          body: |
-            {
-              "key": "${{ secrets.TRELLO_KEY }}",
-              "token": "${{ secrets.TRELLO_TOKEN }}",
-              "idList": "${{ secrets.TRELLO_LIST_ID }}",
-              "name": "${{ github.event.issue.title }}",
-              "desc": "${{ github.event.issue.html_url }}\n\n${{ github.event.issue.body }}"
-            }
-```
+Every Monday at 9 AM, a GitHub Action triggers:
 
-* **Minutes used:** ~30 seconds per run → ~2 minutes per 4 issues. Well under the 500‑minute private‑repo quota.
-* **Secrets:** Stored in the repo settings, never hard‑coded.
+1. **Fetch** new rows from a Google Sheet where clients log hours (Sheets API, service account auth)
+2. **Validate** each row: rate exists, hours > 0, project code matches known list (JavaScript in the action)
+3. **Generate** PDF invoices using `@react-pdf/renderer` (runs in the action, no external service)
+4. **Upload** PDFs to a Google Drive folder (Drive API, same service account)
+5. **Post** summary to a private Slack channel via incoming webhook
+6. **Log** run metadata to a second sheet for audit trail
 
-### 2. Fallback – n8n workflow (self‑hosted)
+The workflow file is 180 lines of YAML. Runs in ~45 seconds. Costs 1 minute of GitHub Actions compute. I've processed 200+ invoices this way—zero errors, zero cost.
 
-If the Actions runner is down or I need richer logic (e.g., conditional labeling, multi‑step approvals), I spin up the same flow in n8n:
+## The Pattern I Reuse
 
-1. **GitHub Trigger node** – listens to `issues.opened` via a webhook URL I register in the repo settings.
-2. **IF node** – checks `issue.labels` for “urgent”.
-3. **Slack node** – posts a formatted message (uses the same webhook secret).
-4. **Trello node** – creates a card, adds a checklist derived from the issue body.
-5. **Error handling** – “Continue On Fail” + “Retry” (3 attempts, 30 s back‑off).
+**Trigger → Fetch → Transform → Act → Notify → Log**
 
-The n8n instance runs on an Oracle Cloud **Always Free** VM (1 CPU, 1 GB RAM). The whole container (Docker image `n8nio/n8n:latest`) consumes ~150 MB RAM, leaving headroom for other services.
+Every automation follows this. The transform step is where complexity lives. I write it as a pure function (input JSON → output JSON) so I can test locally with `node transform.js < sample-input.json`. No mocking, no CI debugging cycles.
 
-### 3. Edge‑side shortcut – Cloudflare Worker
+For transforms heavier than 10 seconds, I move to Cloudflare Workers. A 500-row CSV parse + enrichment + POST to Airtable takes 2.3 seconds on the edge. The Worker code is 60 lines. Deploy: `wrangler deploy`. Done.
 
-For ultra‑low latency (e.g., a public status page that pings the GitHub API), I deploy a 30‑line Worker:
+## Where Free Tiers Bite
 
-```js
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    if (url.pathname === '/issue-count') {
-      const resp = await fetch('https://api.github.com/repos/owner/repo/issues?state=open', {
-        headers: { Authorization: `token ${env.GH_TOKEN}` }
-      });
-      const data = await resp.json();
-      return new Response(JSON.stringify({ count: data.length }), {
-        headers: { 'Content-Type': 'application/json' }
-      });
-    }
-    return new Response('Not found', { status: 404 });
-  }
-};
-```
+**Rate limits.** GitHub Actions: 2,000 minutes/month private, but concurrent job limit is 20. If I queue 50 webhook triggers simultaneously, 30 wait. Not a problem for scheduled work—fatal for real-time user-facing flows.
 
-* **Requests per day:**
+**API quotas.** Google Sheets: 500 requests/100 seconds per project. I batch reads/writes (single `batchUpdate` for 100 rows). Airtable: 5 requests/second/base. I queue with exponential backoff in the Worker.
+
+**No SLA.** If GitHub Actions goes down (happens ~twice/year), my Monday invoice run doesn't execute. I have a manual "re-run" button in the Actions tab. For client-critical work, I'd pay for a managed scheduler—but I haven't needed to yet.
+
+## The Trade-Off I Accept
+
+**Maintenance burden.** Self-hosted n8n on a $5 VPS means I patch the OS, rotate certs, monitor disk, debug OOM kills. Managed n8n Cloud starts at €20/month. I've spent ~40 hours over two years on infra maintenance. At my rate, that's "expensive" time—but I learned Linux hardening, systemd, log rotation, and zero-downtime deploys. That knowledge compounds.
+
+If you value time over learning, pay for managed. If you're building a portfolio of automation skills, the free tier friction is the curriculum.
+
+## Start This Week
+
+1. Pick one repetitive task you do weekly (data entry, report generation, file renaming)
+2. Write the transform as a pure JS/Python function—test with real sample data
+3. Wrap in GitHub Actions with a `schedule` trigger
+4. Add a Slack/Discord webhook for success/failure notification
+5. Run manually first (`workflow_dispatch`), then let the schedule take over
+
+Your first run will fail. The error message teaches you the next piece. That's the loop.
