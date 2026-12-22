@@ -1,120 +1,65 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Pay My Mortgage
+# Building Automation Side Hustles That Actually Pay the Bills
 
-I didn't set out to build a portfolio of automated income streams. I just got tired of doing the same repetitive tasks for clients who kept asking for the same things over and over.
+I've been building automation tools for clients since 2019. My first paid gig was a Python script that scraped competitor pricing for a local HVAC company — $800 for two weekends of work. Since then I've done everything from Shopify order syncing to LinkedIn lead generation bots. Here's what actually works.
 
-Three years in, these three systems generate roughly $3,400/month combined. They're not passive in the "money while you sleep" fantasy sense — they require maintenance, monitoring, and occasional rebuilds. But they run without me touching them daily.
+## The Three Tiers of Automation Work
 
-Here's exactly how each one works, what it costs to run, and where they break.
+**Tier 1: Custom Scripts ($200–$1,500 per project)**
+One-off solutions for specific business problems. A real estate agent needed MLS listings pushed to their CRM automatically. Built with Python + Selenium + their CRM's REST API. Took 18 hours including testing. They've referred three other agents.
 
----
+**Tier 2: Recurring Maintenance ($150–$500/month)**
+The same scripts need updates when APIs change or sites redesign. I charge a monthly retainer that includes monitoring, fixes, and small feature requests. Five clients on retainer covers my rent.
 
-## Hustle 1: E-commerce Product Description Generator
+**Tier 3: Micro-SaaS ($0–$10K+/month)**
+Turn a script into a product. My biggest success: a tool that converts Notion databases to Webflow CMS collections. $29/month, 47 paying users, ~$1,300 MRR after 14 months. Still requires 3–4 hours/week for support and Stripe/tax compliance.
 
-**Monthly revenue:** ~$1,800  
-**Time to build:** 6 weeks  
-**Ongoing maintenance:** 2-3 hours/month
+## Where to Find Clients (Without Upwork)
 
-### The problem
-Shopify store owners with 500+ SKUs need unique, SEO-optimized product descriptions. They were paying agencies $15-25 per description or using generic templates that hurt their rankings.
+**Cold email with a working prototype.** I identify businesses using BuiltWith or Wappalyzer, build a 30-minute proof-of-concept, then email: "I noticed you're manually copying data from [source] to [destination]. I built this — want a demo?" Response rate: ~12%. Close rate: ~40% of responses.
 
-### The solution
-A Python pipeline that:
-1. Pulls product data via Shopify Admin API (title, variant specs, images, tags)
-2. Feeds structured prompts to GPT-4 with few-shot examples per category
-3. Runs output through a custom quality filter (checks for hallucinated specs, keyword stuffing, brand voice consistency)
-4. Pushes approved descriptions back via API
+**Local meetups and coworking spaces.** Not tech meetups — industry ones. Property managers, insurance brokers, logistics coordinators. They have budget and zero technical awareness of what's possible.
 
-### The stack
-- **Core:** Python 3.11, FastAPI, Celery + Redis queue
-- **LLM:** OpenAI GPT-4 (switched from 3.5-turbo after quality issues)
-- **Hosting:** Railway ($45/month for worker + API)
-- **Monitoring:** Sentry + custom Slack alerts for failure rates >2%
+**Referral flywheel.** Every contract includes: "If you know someone with similar problems, I'll give you 10% of the first project." Two of my five retainer clients came this way.
 
-### Pricing model
-- $0.12 per description generated (my cost: ~$0.03)
-- Minimum 100 descriptions/month retainer
-- 5 clients at 300-800 descriptions/month each
+## Tools That Save Weeks
 
-### The honest limitation
-**Image-heavy products (furniture, apparel) still need human review.** The model hallucinates materials, dimensions, and care instructions from product photos about 12% of the time. I built a confidence scorer that flags low-confidence outputs for manual review, but it adds latency. For pure spec-driven categories (electronics, supplements, hardware), it's 99% hands-off.
+| Task | Tool | Why |
+|------|------|-----|
+| Browser automation | Playwright | More reliable than Selenium, handles SPAs |
+| API integration | n8n (self-hosted) | Visual workflows, easy to hand off to non-technical clients |
+| Scheduling/monitoring | Cronicle | Free, web UI, handles retries/logging |
+| Payments | Stripe Billing + Paddle | Handles EU VAT, subscriptions, one-offs |
+| Error tracking | Sentry (free tier) | Catches failures before clients email you |
 
----
+## The Honest Trade-off
 
-## Hustle 2: Lead Enrichment for B2B Agencies
+**You become on-call for other people's broken processes.** When a client's supplier changes their CSV format at 2 AM, your phone buzzes. I mitigate this with:
+- Contractual SLA: "Fixes within 4 business hours, weekdays only"
+- Automated alerts to *me* before they notice (Sentry + Cronicle webhooks)
+- Documentation that lets them restart failed runs themselves
 
-**Monthly revenue:** ~$1,100  
-**Time to build:** 4 weeks  
-**Ongoing maintenance:** 1-2 hours/month
+But ultimately, if their business stops, you hear about it first. That's the job.
 
-### The problem
-Outbound agencies buy lead lists (Apollo, ZoomInfo, LinkedIn Sales Navigator exports) but get 40-60% bounce rates and missing decision-maker data. They were manually researching each lead — 15-20 minutes per contact.
-
-### The solution
-A multi-source enrichment waterfall that runs on a schedule:
+## Pricing Formula I Use
 
 ```
-Input CSV → Validate emails (ZeroBounce) → 
-Enrich company (Clearbit) → 
-Find decision makers (Apollo + LinkedIn scraping via Proxycurl) → 
-Verify roles/titles (GPT-4 classification) → 
-Output enriched CSV + Notion database sync
+Base rate: $75/hr (adjust for your location/experience)
+Project minimum: 4 hours = $300
+Retainer: 20% discount for 10+ hrs/month commitment
+Micro-SaaS: Don't quit contracting until MRR > 2x your expenses for 3 consecutive months
 ```
 
-### The stack
-- **Orchestration:** n8n self-hosted on Hetzner VPS ($12/month)
-- **APIs:** ZeroBounce ($0.003/email), Clearbit ($199/month for 250k), Proxycurl ($299/month)
-- **LLM:** GPT-3.5-turbo for role classification (cheap, accurate enough)
-- **Delivery:** Auto-sync to client Notion/Airtable via webhook
+## One Thing I'd Tell My Past Self
 
-### Pricing model
-- $0.08 per enriched lead (my blended cost: ~$0.035)
-- Monthly subscriptions: 3 agencies at 2,000-5,000 leads/month
-- One-time bulk jobs at $0.12/lead
-
-### The honest limitation
-**LinkedIn scraping is a cat-and-mouse game.** Proxycurl handles most anti-bot measures, but 2-3 times per year they change something that breaks enrichment for 24-48 hours. I've lost one client over this. Now I maintain a fallback to Apollo-only enrichment (lower coverage, higher reliability) and communicate the trade-off upfront.
+Stop building "platforms." Build the ugliest thing that solves the specific problem *today*. The Notion→Webflow tool started as a 200-line management command. I wrapped a CLI around it, then a web UI, then billing. Each layer only when a paying customer asked for it.
 
 ---
 
-## Hustle 3: Content Repurposing Pipeline for Podcasters
+**Currently maintaining:** 5 retainer clients, 1 micro-SaaS, 2–3 custom projects/month.  
+**Stack:** Python, Playwright, n8n, PostgreSQL, Fly.io, Stripe.  
+**Time investment:** ~25 hours/week including admin.  
+**Income range:** $4,000–$9,000/month depending on project flow.
 
-**Monthly revenue:** ~$500  
-**Time to build:** 3 weeks  
-**Ongoing maintenance:** 30 min/month
-
-### The problem
-Podcasters with 10k+ downloads/episode know they should repurpose content but don't have time. They were paying editors $200-400/episode for clips, show notes, blog posts, and social threads.
-
-### The solution
-A Whisper + GPT-4 pipeline triggered by RSS feed:
-
-1. New episode detected → download audio (yt-dlp)
-2. Transcribe with Whisper large-v3 (local GPU)
-3. Segment by speaker/topic using pyannote.audio diarization
-4. Generate: show notes, 5 tweet thread, 3 LinkedIn posts, 1 blog post, 3 Shorts/Reels scripts
-5. Deliver to client Google Drive folder + Notion content calendar
-
-### The stack
-- **Transcription:** Whisper large-v3 on RunPod A100 ($0.34/hr, ~$8/month)
-- **Diarization:** pyannote.audio (free, runs on same GPU)
-- **LLM:** GPT-4 for all generation (structured outputs via JSON schema)
-- **Trigger:** Cron job checking RSS every 2 hours
-- **Delivery:** Google Drive API + Notion API
-
-### Pricing model
-- $49/episode (my cost: ~$3.20)
-- 4 recurring clients at 2-4 episodes/month
-- No retainer — pure per-episode billing
-
-### The honest limitation
-**Accented speakers and crosstalk break diarization.** Whisper handles accents well, but pyannote splits speakers incorrectly 15-20% of the time when hosts talk over each other. The downstream GPT prompts get confused by misattributed quotes. I added a "speaker confidence" threshold that falls back to "Host/Guest" generic labels when diarization confidence <0.7, but it makes the output feel less polished. Clients notice.
-
----
-
-## What I'd Do Differently
-
-**Start with distribution, not automation.** My first version of the product description generator sat unused for two months because I built the engine before finding clients. The lead enrichment and content pipeline both had paying customers before I wrote a line of production code.
-
-**Charge for outcomes, not API calls.** Early on I priced per-API-call. Clients don't care about token counts. They care about "descriptions that rank" or "leads
+The work isn't passive. But it's mine, it compounds, and I've never had a client ask for a resume.
