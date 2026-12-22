@@ -1,26 +1,3 @@
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 16)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T05:04:10Z"}
-{"type": "error", "work": "devto", "detail": "dev.to fail: HTTPStatusError: Client error '401 Unauthorized' for url 'https://dev.to/api/articles'\nFor more information check: https://developer.mozi", "heal": "agle run me auto-retry", "ts": "2026-12-22T05:13:19Z"}
-{"type": "error", "work": "devto", "detail": "dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-22-051336-beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia.md", "heal": "", "ts": "2026-12-22T05:13:38Z"}
-{"type": "error", "work": "state_sync", "detail": "poster sync failed: devto tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T05:13:38Z"}
-{"type": "error", "work": "state_sync", "detail": "poster sync failed: bluesky tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T05:13:38Z"}
-{"type": "error", "work": "state_sync", "detail": "poster sync failed: mastodon tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T05:13:39Z"}
-{"type": "error", "work": "state_sync", "detail": "poster sync failed: nostr tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T05:13:39Z"}
-{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-22T05:47:27Z"}
-{"type": "error", "work": "state_sync", "detail": "poster sync failed: telegraph tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T05:47:32Z"}
-{"type": "error", "work": "state_sync", "detail": "poster sync failed: telegram_channel tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T05:59:07Z"}
-{"type": "error", "work": "state_sync", "detail": "poster sync failed: affiliate_deals tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T05:59:07Z"}
-{"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_HuWCsVxeaB", "heal": "agle run me auto-retry", "ts": "2026-12-22T05:59:07Z"}
-{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-22-055926-beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia.md", "heal": "", "ts": "2026-12-22T05:59:27Z"}
-{"type": "error", "work": "state_sync", "detail": "poster sync failed: hashnode tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T05:59:27Z"}
-{"type": "error", "work": "state_sync", "detail": "poster sync failed: pinterest tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T05:59:28Z"}
-{"type": "error", "work": "state_sync", "detail": "poster sync failed: medium tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T05:59:28Z"}
-{"type": "error", "work": "state_sync", "detail": "poster sync failed: stars_paid_media tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T06:33:16Z"}
-{"type": "error", "work": "brain", "detail": "nim: HTTP 404", "heal": "", "ts": "2026-12-22T07:02:41Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-22T07:06:34Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-22T07:07:42Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-22T07:07:42Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 4)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T07:10:36Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 5)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T07:11:32Z"}
 {"type": "error", "work": "source_capture", "detail": "instagram https://www.instagram.com/tjr/?hl=en: HTTP 429", "heal": "agle run me dobara try hoga", "ts": "2026-12-22T07:12:46Z"}
 {"type": "error", "work": "source_capture", "detail": "instagram https://www.instagram.com/createownruneverything: not sent: instagram answered rate at 2026-12-22T07:12:46.051Z (HTTP 429), so not", "heal": "agle run me dobara try hoga", "ts": "2026-12-22T07:12:50Z"}
 {"type": "error", "work": "source_capture", "detail": "instagram https://www.instagram.com/lacy.himself: not sent: instagram answered rate at 2026-12-22T07:12:46.051Z (HTTP 429), so not", "heal": "agle run me dobara try hoga", "ts": "2026-12-22T07:13:00Z"}
@@ -398,3 +375,26 @@
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: mc stan bigg boss season) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T18:33:38Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: wordpress bank+1 (spent 30)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:33:50Z"}
 {"type": "error", "work": "social", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-22T18:34:30Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: I rebuilt a client onboarding email sequence with Gemini at ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T18:35:36Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 1)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:35:50Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 2)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:36:05Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 3)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:36:19Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 4)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:36:31Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 5)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:36:45Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 6)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:37:00Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 7)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:37:14Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: How to sell a $29 Notion template that updates itself with Z) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T18:41:33Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 8)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:41:45Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 9)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:41:57Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 10)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:42:08Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 11)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:42:22Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 12)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:42:34Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 14)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:42:57Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 15)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:43:06Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 16)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:43:21Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 17)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:44:50Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 18)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:46:17Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 19)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:47:06Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 20)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:48:08Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 21)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:49:32Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: AI’s Year of Uncertain Funding - WSJ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T18:50:57Z"}

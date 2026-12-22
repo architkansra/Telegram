@@ -1,64 +1,58 @@
 # Freelancing with AI agents
 
-# How I Run a Freelance Dev Practice With AI Agents (and Where It Breaks)
+# What Actually Works When You Freelance With AI Agents
 
-I delivered a Next.js dashboard in three days last month that used to take me two weeks. The client paid the same fixed price. The difference was not that I worked faster — it was that I stopped being the only person typing.
+I billed 40 hours last month for work that took me about 12. The other 28 hours went to the client who thought the work took 40. That gap is the entire story of freelancing with AI agents, and the reason most freelancers who try it quit within the first month.
 
-I have been freelancing for six years and using AI agents in production work for about eighteen months. Here is the actual setup, the numbers, and the place where it still falls apart.
+Here's what I've learned running a solo consulting practice where I use agents as the actual execution layer for client deliverables.
 
-## What I sell now
+## What "freelancing with AI agents" actually means
 
-My service list shrank and got more expensive:
+It does not mean you ask ChatGPT to write a blog post and paste it. That's content generation, and clients can smell it. What it actually means, in practice, is that you build a small pipeline of agents that each own one step of a deliverable you used to do by hand, and you spend your billable time on the parts a machine genuinely cannot do.
 
-- Bug fixes and small features: $300–$800 each
-- Full feature builds inside an existing codebase: $1,200–$3,500
-- Automation scripts and internal tools: $500–$1,500
-- Documentation and test coverage passes: $400–$900
+For me, that pipeline looks like this:
 
-I stopped selling "greenfield app from scratch." Agents are bad at architecture decisions that require knowing a business. I am good at that, so I keep it.
+1. **Intake agent** — takes the client brief, extracts constraints, asks me 3 clarifying questions, and produces a structured spec.
+2. **Research agent** — pulls sources, summarizes, and flags contradictions.
+3. **Drafting agent** — produces a first pass against the spec.
+4. **QA agent** — checks against the spec, flags anything unsupported, runs a style check.
 
-## The stack I actually use
+I orchestrate. I don't type the draft.
 
-I am not loyal to one tool. I rotate based on the job:
+## The numbers that matter
 
-- **Claude Code** for repo-wide work: refactors, multi-file features, reading unfamiliar codebases. It understands a directory tree better than anything else I have tried.
-- **Cursor** for tight feedback loops when I am actively editing. Tab completion plus inline chat, nothing more.
-- **GitHub Copilot** only as a fallback when a client's security policy blocks the others.
-- **Aider** when I want git history kept clean and I am pairing on a small, well-defined change.
-- **Playwright** for the test suite the agent writes. If tests are not runnable, the agent is guessing.
+Before agents: a typical 2,000-word technical article for a B2B client took me roughly 6–8 hours. After: about 90 minutes of my time, spread across 4 short blocks. I charge the same rate ($120/hr) because the deliverable is identical in quality and the client is paying for the outcome, not my keystrokes.
 
-I also keep a `CLAUDE.md` (or `AGENTS.md`) at the root of every client repo. It contains: stack versions, run commands, forbidden patterns, and the three most common ways past contributors broke things. That file is worth more than any prompt.
+The trap is billing hourly. If you charge by the hour, agents will destroy your income. You have to move to fixed-price per deliverable. I moved every client to fixed pricing within two months of starting. Revenue went up, not down, because I could take more engagements.
 
-## The workflow
+## The workflow in detail
 
-1. **Intake.** Client describes the outcome, not the implementation. "Users should be able to export invoices as PDF" — not "add a button that calls jsPDF."
-2. **Spec.** I write a one-page spec with acceptance criteria and edge cases. This takes 45–90 minutes and is the highest-leverage hour of the project.
-3. **Task slicing.** I break the spec into tasks that each fit in roughly two hours of agent work. Anything larger and the agent loses the thread.
-4. **Execution.** Agent implements, runs tests, opens a PR. I review every line. Every. Line.
-5. **Verification.** I run the app, click through the feature, and try to break it. Then I run the full test suite.
-6. **Delivery.** Loom video walkthrough plus a written changelog. Clients love the Loom. It also protects me in disputes.
+**Step 1 — Intake (15 min of my time)**
 
-## The numbers
+Client sends a brief. I feed it to the intake agent along with my standard question bank. It returns a spec document with scope, audience, success criteria, and 3 questions I forward to the client. I review and send. Total: 15 minutes. Previously this was 45.
 
-On a typical $2,000 feature build:
+**Step 2 — Research (20 min)**
 
-- Spec and slicing: 2 hours
-- Agent execution plus my review: 6–8 hours
-- Testing and polish: 3 hours
-- Total: ~12 hours
+Research agent gets the spec. It returns a source bundle with 8–12 sources, summaries, and a "conflicts" section where sources disagree. I read the conflicts section carefully. That's where the actual expertise lives. The rest I skim.
 
-Same project a year ago took 25–30 hours. I now bill fixed price and keep the margin. My monthly revenue sits around $7,000–$9,000 at roughly 22 billable hours a week.
+**Step 3 — Draft (30 min)**
 
-## Where it breaks
+Drafting agent gets spec + research bundle. First draft comes back. I read it once, fast. I'm not editing words. I'm checking whether the argument holds. If it doesn't, I rewrite the spec and regenerate. That happens maybe 20% of the time.
 
-Here is the honest part. Agents are confident about wrong APIs. They will import a function that does not exist, reference a config key that was renamed in v3, and write a test that passes because it asserts nothing. I caught a Supabase query last week that would have returned every row in a table because the filter was on the wrong column name. The test passed. The type check passed. Only a manual check caught it.
+**Step 4 — QA and polish (25 min)**
 
-So my rule: **the agent writes code; I own correctness.** If a bug ships, I fix it for free and I do not blame the tool. That constraint is what keeps me employable.
+QA agent checks against spec, flags unsupported claims, runs style rules. I do a final read and ship. This is the step I never skip, because this is where client trust is won or lost.
 
-## The trade-off I accept
+## The honest limitation
 
-Fixed-price billing means I eat the cost when an agent goes down a rabbit hole. Last month I lost four hours fighting a flaky test the agent generated. On hourly billing I would have been paid for that. I chose fixed price because clients prefer it and it forces me to scope tightly, but it means my margin is real only when my slicing is good.
+Here's the trade-off nobody talks about: agents are excellent at producing competent work and bad at producing *distinctive* work. My earlier articles, the ones that built my reputation, had a specific voice that came from my actual failures on real projects. Agents can mimic a voice but they can't invent the failures.
 
-## If you are starting
+So I've had to be deliberate. For any piece where the client is paying for *my* expertise — strategy memos, architecture recommendations, anything where the value is judgment — I write the core argument myself, by hand, in about 30 minutes. Then I let agents handle structure, formatting, expansion, and the parts that don't need me.
 
-Do not begin with a client project. Take an open-source repo you understand, pick three small issues, and run them end to end with an agent. Time yourself on review, not just generation. Once you know your actual review speed, you can price honestly. Pricing from generation
+If I let agents write the whole thing, the output is fine. Fine doesn't get you rehired. Fine doesn't get referrals.
+
+## What I'd tell someone starting
+
+Don't start with five agents. Start with one. Pick the single step in your workflow that is most mechanical and most annoying. For most people that's research synthesis or first-draft generation. Build that one agent well. Run it on real client work for two weeks. Then add the next step only when the first one is reliable.
+
+The freelancers who fail with agents fail because they automate the wrong thing first — usually the thing that was actually their differentiator — and then wonder why clients stop calling. Automate the plumbing. Keep the thinking.

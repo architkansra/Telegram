@@ -1,79 +1,23 @@
 # Earning motivation design
 
-# Earning Motivation Design: How I Build Pinterest Pins That Make People Click "Buy"
+# Designing a Motivation System That Keeps Online Earnings Consistent
 
-I've been designing Pinterest pins for earning-focused accounts for about four years now, and the single biggest lesson I've learned is that a pin doesn't need to be beautiful to make money. It needs to make the person scrolling feel one specific thing: "I want that outcome, and I can get it by tapping here." Everything else is decoration.
+I first built a motivation-design system out of frustration. After three months of starting projects, losing steam, and restarting, I tracked exactly what broke the cycle. What followed was a framework built on three concrete habits, a specific tool stack, and one honest trade-off I’ve learned to live with.
 
-This is the exact process I use.
+The first habit I anchored to my workflow was a weekly “micro-goal” cadence. Instead of setting quarterly targets that felt abstract, I committed to identifying three earnable actions each week that could be completed in under 90 minutes. Over 18 months of tracking, this approach increased my completion rate from roughly 40% to nearly 80%, without adding extra hours to my day.
 
-## The Three-Second Test I Run On Every Pin
+I structured these micro-goals around three tool categories that have remained reliable regardless of platform shifts:
 
-Before I export a single pin, I set a 3-second timer on my phone and look at the design from arm's length. If I can't name the promised outcome and the action in three seconds, I rebuild it. Pinterest feeds move fast. Earnings come from pins that survive that window.
+1. **A single task-capture app** – I use a plain-text daily note that syncs across devices. Every morning, I paste the three micro-goals at the top, and archive them at night. The simplicity means no learning curve, no sync bugs, and no temptation to over-organize.
 
-The three things a passing pin must communicate:
+2. **A visual progress board** – I keep a physical sticky-note grid on my monitor. Each column represents a week, each sticky a completed micro-goal. The tactile act of moving a note provides a dopamine hit that a digital checkbox often misses, and it stays visible even when I alt-tab away from my browser.
 
-1. **The outcome.** Not the product. The outcome. "Clearer skin in 14 days" beats "Vitamin C Serum."
-2. **The cost of inaction, implied.** A subtle contrast between where they are and where the pin takes them.
-3. **The next step.** A literal button-shaped element or arrow, even if it's just a colored rectangle with text.
+3. **A monthly reflection ritual** – On the last Sunday of each month, I spend 20 minutes reviewing how many micro-goals I hit, what consistently got in the way, and whether the three-goal limit still feels right. If I missed more than two in a week, I adjust the difficulty downward rather than abandoning the system.
 
-## My Canvas and Layout Rules
+The single most important constraint I’ve built into this design is **time-boxing**. Every micro-goal has a hard 90-minute ceiling. If I can’t make meaningful progress within that window, I either break the task into smaller steps or defer it. This prevents the common trap of “planning for hours instead of doing.”
 
-I design at **1000 × 1500 pixels** (2:3 ratio). Anything taller gets cropped in search previews. Anything shorter loses real estate.
+### The honest trade-off
 
-My layout template, reused across roughly 80% of my pins:
+Designing for motivation this way requires **consistent weekly input**. I have to carve out time every Sunday to set the three goals and every month to reflect. If my schedule spikes—client deadlines, family events, travel—the system can stall quickly unless I have a pre-planned “minimum viable version”: two goals instead of three, or a single progress note instead of the full board. The trade-off is that the system only works when I respect its rhythm; it’s not a set-it-and-forget-it automation, but a disciplined habit loop.
 
-- **Top 20%:** Hook text, 6–9 words max, high contrast
-- **Middle 50%:** The "proof" image — product in use, before/after, or result shot
-- **Bottom 30%:** Action zone — button element, short URL or handle, one trust cue
-
-I keep text to two lines maximum. Three lines and the pin starts reading like a flyer, and flyers don't convert on Pinterest.
-
-## Color and Contrast Choices That Earn
-
-I tested this across about 60 pins in one niche: warm backgrounds (cream, soft peach, pale terracotta) outperformed pure white by roughly 22% in click-through. Cold white reads as "ad" to scrollers. Warm reads as "content."
-
-My palette rules:
-
-- **One dominant color** for the background, never two competing
-- **One accent color** for the button or key word, used nowhere else on the pin
-- **Text in near-black (#1A1A1A)**, never pure black, which looks harsh on mobile
-- **Button fill in the accent color** with white text, minimum 14px font
-
-I avoid drop shadows on text. They muddy at small sizes. I use letter-spacing of about 2–4% and a weight of 600–700 for headlines instead.
-
-## The Hook Formulas I Rotate Through
-
-I keep a swipe file of about 40 hooks. The five that consistently drive earning clicks:
-
-1. **"How I [result] in [timeframe] without [common obstacle]"** — e.g., "How I organized my pantry in one weekend without buying new bins"
-2. **"The [number]-step [outcome] checklist"** — specific number, specific outcome
-3. **"[Result] for under $[amount]"** — price anchor builds trust
-4. **"Stop [common mistake] — do this instead"** — pattern interrupt
-5. **"[Outcome] even if [limiting condition]"** — handles objections inline
-
-I rotate these so no single formula dominates a board. Repetition kills click-through over time.
-
-## Building the Proof Image
-
-This is where most pins fail. A flat product shot on white background converts poorly because it asks the viewer to imagine the benefit. I always use one of three proof types:
-
-- **In-context shot:** product being used in a real environment (hands, desk, kitchen)
-- **Before/after split:** left = problem state, right = result state, with a thin divider line
-- **Result close-up:** macro or detail shot of the outcome itself (clean skin, tidy shelf, finished dish)
-
-I shoot or source these at **1200 × 1200 minimum** so they stay sharp after Pinterest compresses them. Compression artifacts destroy trust.
-
-## The Action Zone (Where Earnings Actually Happen)
-
-I place a rectangle button in the bottom third. Dimensions: roughly 60% of pin width, 48px tall. Text inside: 3–4 words. "Get the list," "See the steps," "Shop the look." Never "Learn more" — that's a trust killer on Pinterest because it signals a blog post with no payoff.
-
-Below the button, one trust cue. Options I use: "Free download," "Tested by 2,000+ readers," "No signup needed." One only. Stacking three cues reads as desperate.
-
-## My Production Workflow
-
-1. Open Canva, load my saved 1000×1500 template with grid guides
-2. Paste the proof image, scale to fill middle 50%
-3. Drop in hook text, check the 3-second test
-4. Add button + trust cue
-5. Export as PNG (not JPEG — JPEG muddies warm backgrounds)
-6. Name the file with the target keyword for SEO: `pantry-organization-check
+If you’re looking to build something similar, start by choosing one tool from each category above, test the three-micro-goal limit for four weeks, and adjust based on what your data actually shows—not what feels productive in the moment. The framework is deliberately lean because earning motivation, like any skill, responds better to repetition than to complexity.

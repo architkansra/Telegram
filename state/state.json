@@ -32,11 +32,11 @@
   "last_commit": "a34b79f6fd3fe07e4ecf2654f17133819f1a273d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "mc stan bigg boss season",
+    "topic": "AI\u2019s Year of Uncertain Funding - WSJ",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "telegraph",
     "used_by": [
-      "wordpress"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -113,13 +113,16 @@
     "ai-changed-work-in-2026-just-not-how-most-predicted-the-guar": 1797963946.3862052,
     "fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-": 1797964106.934553,
     "passive-income-systems": 1797964314.200651,
-    "mc-stan-bigg-boss-season": 1797964418.7182047
+    "mc-stan-bigg-boss-season": 1797964418.7182047,
+    "i-rebuilt-a-client-onboarding-email-sequence-with-gemini-at-": 1797964536.7508926,
+    "how-to-sell-a-29-notion-template-that-updates-itself-with-za": 1797964893.7681744,
+    "ai-s-year-of-uncertain-funding-wsj": 1797965457.9162903
   },
   "warmup": {
-    "last_run": "2026-12-22 18:33",
-    "spent": 30,
+    "last_run": "2026-12-22 18:55",
+    "spent": 25,
     "queue_posts": 13,
-    "bank_posts": 5
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
