@@ -1,94 +1,119 @@
 # Passive income systems
 
-# The Passive Income System That Actually Paid My Mortgage (And the Part Nobody Talks About)
+# The Passive Income Systems That Actually Paid My Mortgage (And the Ones That Didn't)
 
-I built my first automated income stream in 2019. It was a $27/month membership site for freelance copywriters. Three years later, it covered my mortgage payment. But the path there looked nothing like the guru videos.
+I built my first "passive" income stream in 2019. It was a $29 PDF guide on Notion templates for freelancers. Made $47 the first month. I thought I'd cracked the code.
 
-## The System That Worked
+Three years and twelve failed projects later, I have four systems that genuinely run without me. Two cover my mortgage. One pays for groceries. The fourth funds my travel budget.
 
-**Product:** A Notion template library + monthly live Q&A calls for conversion copywriters  
-**Price:** $27/month  
-**Tech stack:** Gumroad (payments) + Circle (community) + ConvertKit (email) + Notion (delivery)  
-**Time to first dollar:** 11 days  
-**Time to $1,000/month:** 14 months  
-**Time to $3,200/month (mortgage coverage):** 34 months  
+Here's what actually works, what the gurus get wrong, and the specific numbers behind each.
 
-The revenue curve was brutally flat for the first year. Month 1: $81. Month 6: $340. Month 12: $620. Then compounding kicked in.
+---
 
-## The Actual Work (Not the Fantasy)
+## System 1: Digital Product Ladder (The Mortgage Payer)
 
-"Passive" is a marketing word. The real breakdown:
+**What it is:** A tiered product suite — free lead magnet → $27 entry product → $197 flagship course → $997 cohort program.
 
-**Year 1 (20 hours/week):**
-- Writing 3 sales pages that converted at 3.2%, 1.8%, and 4.1%
-- Recording 47 template walkthrough videos (15-22 minutes each)
-- Building the onboarding sequence: 12 emails, 8,400 words total
-- Manual onboarding calls with first 200 members (15 minutes each)
+**The numbers:** 
+- 2,400 email subscribers (grown at ~150/month organically)
+- 3.2% conversion from free to $27
+- 18% conversion from $27 to $197
+- 4% conversion from $197 to $997
+- Monthly revenue: $4,200–$6,800 depending on cohort timing
 
-**Year 2 (8 hours/week):**
-- One monthly 90-minute Q&A call
-- Updating 3-4 templates per quarter based on member feedback
-- Writing 2 broadcast emails/week (30 minutes each)
-- Handling cancellations personally (learned why people left)
+**The stack:**
+- ConvertKit for email (sequences, tags, automations)
+- Gumroad for $27 product (instant delivery, zero maintenance)
+- Circle for $197 course community + $997 cohort
+- Zapier connecting Stripe → ConvertKit → Circle (handles access automatically)
 
-**Year 3+ (3 hours/week):**
-- Monthly Q&A only
-- Quarterly template audit
-- Email sequences run on autopilot
-- New member onboarding fully automated
+**The work that isn't passive:**
+- Writing one email per week (45 minutes)
+- Running the $997 cohort live twice yearly (6 weeks × 10 hours/week)
+- Updating course material quarterly (8 hours)
+- Answering complex questions in Circle (30 minutes/day)
 
-## The Numbers That Matter
+**The honest trade-off:** The $997 cohort *requires* me. I've tried recording it and selling as evergreen — conversion drops 60%. People pay for access to me, not just the curriculum. I accept this because the cohort generates 55% of this system's revenue in 12 weeks of work.
 
-| Metric | Year 1 | Year 2 | Year 3 |
-|--------|--------|--------|--------|
-| Monthly revenue | $620 | $1,840 | $3,200 |
-| Churn rate | 12.3% | 6.8% | 4.1% |
-| LTV | $50 | $270 | $780 |
-| CAC (organic only) | $0 | $0 | $0 |
-| Hours/week | 20 | 8 | 3 |
+---
 
-Zero paid ads. All organic from a newsletter I started in 2017 (4,200 subscribers at launch) and SEO articles targeting "conversion copywriting templates" (12 articles, 3 ranking page 1).
+## System 2: Affiliate Content Library (The Grocery Money)
 
-## The Honest Trade-Off
+**What it is:** 47 comparison articles and "best X for Y" guides ranking for high-intent keywords. Each recommends 3–5 tools with affiliate links.
 
-**You trade time for system risk.**
+**The numbers:**
+- 180,000 monthly organic sessions (per Ahrefs)
+- 2.1% click-through to affiliate links
+- 8.4% conversion on clicks
+- Average commission: $47
+- Monthly revenue: $1,100–$1,900
 
-When the system works, it prints money while you sleep. When it breaks—Stripe changes terms, Circle raises prices 40%, a competitor launches a $97 lifetime deal—you own the entire downside. No employer absorbs the shock.
+**The stack:**
+- WordPress + GeneratePress + Rank Math SEO
+- Ahrefs for keyword research ($129/month)
+- Surfer SEO for content optimization ($89/month)
+- ThirstyAffiliates for link management
+- Custom Google Sheet tracking: URL, target keyword, position, clicks, revenue, last updated
 
-In month 31, Circle doubled their pricing. I had 72 hours to migrate 1,100 members to a self-hosted solution or eat $2,400/month in new costs. Spent a weekend learning Discourse, imported everything, lost 47 members in the move. Revenue dipped 6% for two months.
+**The work that isn't passive:**
+- Updating 8–12 articles monthly (pricing changes, new features, screenshots)
+- Adding 2–3 new articles quarterly
+- Negotiating custom rates with vendors (2–3 calls/month)
+- Recovering from algorithm updates (happens ~2×/year, takes 3–4 weeks to stabilize)
 
-That's the job. The "passive" part is the reward for surviving the active crises.
+**The honest trade-off:** I don't own the traffic. A core update in March 2023 cut revenue 40% for six weeks. I mitigate this by building email capture into every article (12% opt-in rate), but the asset value is fragile. If Google de-indexes me tomorrow, this income vanishes.
 
-## What I'd Do Differently
+---
 
-1. **Start with email capture, not product.** Build the list first. My first 200 members came from a 2,000-person list. Conversion was 10%. Cold traffic converted at 0.8%.
+## System 3: Micro-SaaS Portfolio (The Travel Fund)
 
-2. **Charge more, sooner.** $27 was too low. At $47, I'd have hit mortgage coverage in month 22 with half the members. Tested $47 in month 18—conversion dropped 15% but revenue per visitor jumped 62%.
+**What it is:** Three tiny B2B tools solving specific workflow problems. Two acquired, one built.
 
-3. **Document every process from day one.** I didn't write SOPs until month 18. Cost me 40 hours to reconstruct what I did intuitively. Now any VA can run the monthly operations in 90 minutes.
+**The numbers:**
+- Tool A (acquired $12K): $380 MRR, 94% retention, zero support tickets last quarter
+- Tool B (acquired $8K): $220 MRR, 87% retention, 2–3 tickets/week
+- Tool C (built): $650 MRR, 91% retention, 5–8 tickets/week
+- Total: $1,250 MRR
 
-4. **Build the exit before you need it.** In year 3, I created a "run book" with every login, renewal date, and decision tree. A buyer could take over in a weekend. That optionality is worth more than the monthly cash flow.
+**The stack:**
+- All on Bubble.io (no-code, $34/month each)
+- Stripe for billing
+- Postmark for transactional email
+- Sentry for error tracking
+- Notion for feature requests + changelog
+- Crisp.chat for support (free tier)
 
-## The Template If You're Starting
+**The work that isn't passive:**
+- Tool C needs weekly deployment (I'm still adding features)
+- Tool B needs migration off legacy database (postponed 3×)
+- Annual renewal negotiations with Bubble (pricing changes yearly)
+- Tax compliance across 3 countries where users pay VAT
 
-**Week 1-2:** Pick one specific problem you've solved for paying clients. Document the exact solution in Notion.
+**The honest trade-off:** Acquisition looked easier than building. It wasn't. Tool A had undocumented spaghetti code — took 40 hours to understand before first fix. Tool B's seller disappeared after transfer; I reverse-engineered the auth system. Buying "passive" SaaS often means buying someone else's technical debt.
 
-**Week 3-4:** Build a 5-email sequence teaching the problem/solution. Send to your list (or post daily on one platform). Ask for replies.
+---
 
-**Week 5-6:** Create the minimum viable product from the replies. Price at 1/10th the client result value. Sell to repliers first.
+## System 4: Print-on-Demand Niche Store (The Experiment That Stuck)
 
-**Month 2-3:** Deliver manually. Collect testimonials. Refine based on questions. Build the first automation only after you've done it manually 20 times.
+**What it is:** 200 designs across 12 hyper-specific niches (vintage mushroom foraging, mechanical keyboard enthusiasts, urban bat rehabilitation — real niches, real buyers).
 
-**Month 4+:** One new content piece/week. One email/week. One system improvement/month. Ignore everything else until $1,000/month.
+**The numbers:**
+- 3,400 orders lifetime
+- $14.20 average order value
+- $4.80 average profit per order
+- Monthly profit: $300–$900 (highly seasonal, peaks Q4)
+- 60% of sales from organic Etsy search, 25% Pinterest, 15% direct
 
-## The Reality Check
+**The stack:**
+- Printful for fulfillment (integrates with Etsy + Shopify)
+- Etsy for marketplace traffic ($0.20/listing + 6.5% fee)
+- Shopify for brand store ($29/month) — 15% of revenue
+- Canva Pro for design ($120/year)
+- eRank for Etsy SEO ($10/month)
+- Placeit for mockups ($15/month)
 
-This isn't for everyone. You need:
-- A skill people already pay for
-- 12-18 months of runway (financial or emotional)
-- Willingness to do unglamorous work solo
-- Tolerance for months of "is this working?"
-
-The mortgage payment arriving from Stripe on the 1st of every month feels different than a paycheck. It's not better—it's yours. Every dollar traces to a decision you made. Every crisis traces to a gap you missed.
-
-That ownership is the actual product. The money is just the scoreboard.
+**The work that isn't passive:**
+- Uploading 15–20 new designs monthly (trends shift fast)
+- Refreshing thumbnails quarterly (CTR drops 30%+ on stale mockups)
+- Handling customer service for sizing/shipping issues (Printful errors happen ~2% of orders)
+- Running Q
