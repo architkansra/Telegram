@@ -192,7 +192,7 @@ class PipelineRegressionTest(unittest.TestCase):
                 [],
                 0,
                 stdout=json.dumps({
-                    "streams": [{"width": 1080, "height": 1920, "duration": "1.02"}],
+                    "streams": [{"width": 1080, "height": 1920, "duration": "1.02", "sample_aspect_ratio": "1:1"}],
                     "format": {"duration": "1.02"},
                 }),
                 stderr="",
@@ -210,7 +210,7 @@ class PipelineRegressionTest(unittest.TestCase):
                 [],
                 0,
                 stdout=json.dumps({
-                    "streams": [{"width": 1080, "height": 1920, "duration": "60.02"}],
+                    "streams": [{"width": 1080, "height": 1920, "duration": "60.02", "sample_aspect_ratio": "1:1"}],
                     "format": {"duration": "60.02"},
                 }),
                 stderr="",
@@ -218,6 +218,52 @@ class PipelineRegressionTest(unittest.TestCase):
             with patch("campaign_compliance.subprocess.run", return_value=probe):
                 errors, _ = campaign_compliance.validate_clip({}, "clip.mp4", caption_path)
         self.assertEqual(errors, [])
+
+    def test_clip_qa_rejects_non_square_sar(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            caption_path = os.path.join(tmp, "caption.txt")
+            with open(caption_path, "w", encoding="utf-8") as handle:
+                handle.write("#ad\nhello")
+            probe = subprocess.CompletedProcess(
+                [],
+                0,
+                stdout=json.dumps({
+                    "streams": [{
+                        "width": 1080,
+                        "height": 1920,
+                        "duration": "60.02",
+                        "sample_aspect_ratio": "4095:4096",
+                    }],
+                    "format": {"duration": "60.02"},
+                }),
+                stderr="",
+            )
+            with patch("campaign_compliance.subprocess.run", return_value=probe):
+                errors, _ = campaign_compliance.validate_clip({}, "clip.mp4", caption_path)
+        self.assertTrue(any("SAR" in error for error in errors))
+
+    def test_clip_qa_rejects_short_clip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            caption_path = os.path.join(tmp, "caption.txt")
+            with open(caption_path, "w", encoding="utf-8") as handle:
+                handle.write("#ad\nhello")
+            probe = subprocess.CompletedProcess(
+                [],
+                0,
+                stdout=json.dumps({
+                    "streams": [{
+                        "width": 1080,
+                        "height": 1920,
+                        "duration": "19.02",
+                        "sample_aspect_ratio": "1:1",
+                    }],
+                    "format": {"duration": "19.02"},
+                }),
+                stderr="",
+            )
+            with patch("campaign_compliance.subprocess.run", return_value=probe):
+                errors, _ = campaign_compliance.validate_clip({}, "clip.mp4", caption_path)
+        self.assertTrue(any("duration" in error for error in errors))
 
     def test_invalid_ready_clip_is_skipped_and_retried_without_reposting(self):
         manifest = [
