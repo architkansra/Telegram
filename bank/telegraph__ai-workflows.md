@@ -1,74 +1,82 @@
 # AI workflows
 
-# How I Cut My Content Production Time by 73% With a Three-Stage AI Workflow
+# How I Built an AI Workflow That Actually Saves Me 12 Hours a Week
 
-I used to spend six hours writing a 2,000-word article. Now it takes ninety minutes. The difference isn't better prompts—it's a workflow that treats AI like a junior employee instead of a magic box.
+I spent six months stitching together tools that promised to "revolutionize my productivity." Most added friction. The workflow I use now is boring: three tools, one notation system, and a weekly review that takes 20 minutes.
 
-## The Problem With How Most People Use AI
+## The Stack
 
-Ask ChatGPT to "write an article about X" and you get generic fluff. Ask it to "write an outline, then draft section by section, then edit for tone" and you get something usable. The model is the same. The process is different.
+**Obsidian** for capture and linking. **Raycast** for instant access. **Claude** (via API, not chat) for the heavy lifting. That's it. No Notion databases, no Zapier zaps, no custom GPTs.
 
-I learned this the hard way after three months of publishing AI-assisted content that felt... off. Readers didn't complain, but engagement dropped 18%. The words were right. The voice wasn't mine.
+The breakthrough wasn't adding tools. It was removing the decision points between having a thought and having that thought processed.
 
-## My Three-Stage Workflow
+## Capture: Zero Friction
 
-### Stage 1: Architecture (15 minutes)
+Raycast hotkey → "Quick Note" → type → Enter. The note lands in my Obsidian inbox with a timestamp and a `#inbox` tag. No categories, no projects, no "where does this go?" paralysis.
 
-I don't open a chat window. I open a Notion page with a template:
+I average 47 capture events per week. Meeting fragments, article ideas, code snippets, half-formed arguments with myself. All raw. All searchable.
+
+## Process: The Friday Batch
+
+Every Friday at 4 PM, I open the inbox. Each note gets one of four fates:
+
+1. **Delete** — 60% of captures. The thought served its purpose by being externalized.
+2. **File** — 25%. Reference material goes to `References/` with a descriptive filename and two to three `[[wikilinks]]` to related notes.
+3. **Task** — 10%. Actionable items get rewritten as `- [ ]` checkboxes in `Tasks.md` with a `due::` date and `context::` tag (`@computer`, `@phone`, `@errands`).
+4. **Develop** — 5%. Ideas worth expanding get a `[[develop: title]]` link and move to `Projects/`.
+
+The whole sort takes 18 minutes. I timed it.
+
+## Develop: Where AI Earns Its Keep
+
+For the 5% that need development, I run a local script that pipes the note content to Claude via API with a system prompt I refined over 40 iterations:
 
 ```
-Topic: [one sentence]
-Target reader: [specific person, not "beginners"]
-Key insight: [the one thing they'll remember]
-Structure: [5-7 section headers]
-Data needed: [specific stats, quotes, examples I must provide]
-Voice notes: [2-3 sentences on tone, sentence length, vocabulary level]
+You are my thinking partner. Expand this seed into a structured outline with:
+- Core thesis (one sentence)
+- Three supporting arguments with evidence gaps marked [NEED SOURCE]
+- Two counterarguments I should address
+- Next concrete step (not "research more" — a specific query or action)
+Output in markdown. No fluff.
 ```
 
-I spend ten minutes filling this out. Five minutes reviewing. This replaces the "staring at blank screen" phase entirely.
+Cost: ~$0.03 per note. Output quality: consistently useful. The `[NEED SOURCE]` markers are the key — they force me to distinguish between what I know and what I'm assuming.
 
-**Tool stack:** Notion for templates, Perplexity for research citations (I verify every number), a private GPT-4 instance with a system prompt locked to my voice guidelines.
+I review the output, delete the hallucinations (usually 1-2 per response), and the note graduates to a project file with a real structure.
 
-### Stage 2: Assembly (45 minutes)
+## The Weekly Review That Isn't Theater
 
-One section at a time. I feed the architecture plus my raw materials—transcripts, data, personal anecdotes—into the model with this prompt structure:
+Sunday evening, 20 minutes:
 
-> Write Section 3 only. Use the provided research. Include the specific anecdote about [detail]. Keep sentences under 20 words. No hedging language. Output markdown only.
+1. Scan `Tasks.md` — move completed to `Done.md`, reschedule or delete stale items
+2. Open each active project — add one `[[next action]]` link if missing
+3. Check `References/` for orphan notes (no incoming links) — either link or delete
+4. Run a Dataview query showing notes modified this week with zero links — usually 3-4 items needing integration
 
-I paste the output into my draft. Read once. Fix hallucinations (usually 2-3 per section). Move to next section.
+The Dataview query:
 
-**Critical rule:** I never ask for a full draft. Section-by-section forces the model to maintain context and lets me course-correct before errors compound.
-
-### Stage 3: Voice Pass (30 minutes)
-
-This is where the 73% time savings actually lives or dies.
-
-I read the full draft aloud. Every sentence that doesn't sound like me gets rewritten manually. Not re-prompted—rewritten. The model can't hear my rhythm. Only I can.
-
-My editing checklist:
-- Kill "delve," "tapestry," "landscape," "unleash," "elevate"
-- Convert passive to active
-- Shorten three consecutive long sentences
-- Add one personal detail per 500 words
-- Verify every number against source
+```dataview
+LIST FROM ""
+WHERE file.mtime >= date(today) - dur(7 days)
+AND length(file.inlinks) = 0
+AND !contains(file.tags, "inbox")
+```
 
 ## The Numbers
 
-| Metric | Before | After |
-|--------|--------|-------|
-| Time per 2K words | 6 hours | 1.5 hours |
-| Edit cycles | 4-5 | 1-2 |
-| Reader time-on-page | 3:12 | 4:45 |
-| Newsletter reply rate | 2.1% | 3.8% |
+- **Capture to actionable**: 3.2 days average (down from 11 days with my old GTD system)
+- **Projects actually shipped**: 73% completion rate (was 34%)
+- **Time spent managing the system**: 38 minutes/week
+- **API costs**: $4.20/month
 
-The reply rate increase matters most. People respond when they hear a person.
+## The Honest Limitation
 
-## Where This Breaks
+This workflow fails when I'm traveling or sick. The Friday batch requires a contiguous 30-minute block and a laptop. On my phone, Raycast capture works but the review and development steps don't — Obsidian mobile is fine for reading, painful for Dataview queries and multi-pane editing.
 
-**Technical tutorials.** When I need working code snippets with exact version numbers, the workflow adds time. I spend more cycles verifying imports and deprecated methods than writing from scratch. For pure code-heavy pieces, I still write manually and use AI only for explanations.
+I've tried mobile-friendly alternatives. They all add enough friction that I stop using them. So I accept the gap: two weeks a year, the system degrades to a simple capture bucket. I rebuild context when I'm back at my desk.
 
-## The Template I Actually Use
+The alternative — a system that works everywhere but works poorly everywhere — cost me more in mental overhead than the occasional rebuild.
 
-If you want to try this, copy my Notion template. Duplicate it. Fill it once per piece. The structure does the heavy lifting.
+---
 
-The workflow isn't magic. It's just treating AI like a competent intern who needs clear briefs, chunked work, and a final review by the person whose name goes on the byline.
+**If you try this**: Start with just the capture hotkey and the Friday sort. Run that for three weeks before adding the API step. The notation system (tags, links, Dataview) only pays off once you have 200+ notes. Before that, it's premature optimization.
