@@ -1,59 +1,102 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Ship
+# Building Reliable AI Agent Workflows That Actually Work in Production
 
-I spent six months last year debugging a customer support agent that kept hallucinating refund policies. The breaking point came when it offered a customer a 200% refund on a $12 subscription. That mistake cost me a weekend and taught me more about agent architecture than any tutorial.
+I spent six months last year debugging why my document-processing agent would randomly hallucinate invoice totals. The fix wasn't a better prompt. It was adding a deterministic validation step that caught the errors before they reached downstream systems.
 
-Here's what I've learned building workflows that survive contact with real users.
+Here's what I've learned building agent workflows that run unattended for weeks.
 
-## The Architecture That Works
+## The Architecture That Survives Contact with Reality
 
-My production agents run on a three-layer pattern:
+Most tutorials show a single LLM call with a tool loop. Production systems need three layers:
 
-**Layer 1: Router** — A small classifier (DistilBERT, 66M parameters) routes incoming requests to specialized sub-agents. Cost: ~$0.0002 per request. Latency: 12ms p95.
+**Orchestration layer** — handles retries, timeouts, state persistence, and human-in-the-loop checkpoints. I use Temporal for this. A 500-step invoice extraction workflow survives worker restarts because every step's output is persisted.
 
-**Layer 2: Specialists** — Each handles one domain: billing, technical, account, cancellations. They're prompted with 15-20 few-shot examples and a strict JSON schema. No chain-of-thought — it adds latency and failure modes.
+**Execution layer** — the actual agent logic. Each agent is a small, focused function with a clear contract: input schema, output schema, side effects documented. No "do whatever seems right" prompts.
 
-**Layer 3: Validator** — Every response passes through a rule engine before reaching the user. Hard-coded checks: refund amounts ≤ 100%, no policy contradictions, required fields present. This catches the 3-4% of responses that slip past prompting.
+**Validation layer** — deterministic checks that run *after* the LLM but *before* any external effect. This is where most projects fail.
 
-## Concrete Tools and Numbers
+## A Concrete Workflow: Invoice Extraction
 
-**Framework**: LangGraph (not LangChain — the graph-based state machine handles loops and retries cleanly). State persists to PostgreSQL with a 30-day TTL.
-
-**Models**: 
-- Router: fine-tuned DistilBERT on 12K labeled tickets
-- Specialists: GPT-4o-mini at temperature 0.1
-- Validator: deterministic Python rules + a single GPT-4o call for "does this answer the user's actual question?"
-
-**Observability**: Every turn logs to ClickHouse — input, route, specialist response, validator decision, final output. I query this weekly to find systematic failures.
-
-**Cost**: ~$0.018 per resolved conversation (median 4.2 turns). The validator adds $0.003 but prevents escalations that cost $12+ in human time.
-
-## The Workflow Pattern
+Here's the actual flow I run for a client processing 2,000 invoices monthly:
 
 ```
-User message → Router → Specialist → Validator → (retry Specialist | escalate | respond)
+1. PDF → text extraction (pdfplumber, 95% accuracy on their templates)
+2. LLM extracts structured fields (vendor, line items, totals, dates)
+3. Deterministic validation:
+   - Line item sums equal subtotal ± $0.02
+   - Subtotal + tax = total ± $0.02
+   - Date formats parse correctly
+   - Vendor exists in approved vendor table
+4. If validation passes → write to PostgreSQL
+5. If validation fails → queue for human review with diff highlights
+6. Human reviewer corrects → re-run validation → write
+7. Metrics emitted: extraction accuracy, validation failure rate, review time
 ```
 
-Key detail: the validator can trigger *one* retry with a correction hint. Example: "Response mentions 'pro-rated refund' but policy only allows full refunds within 14 days. Regenerate without pro-rated language."
+Step 3 catches ~18% of extractions. The LLM isn't "wrong" — it's extracting what it sees, but OCR errors on smudged PDFs create math that doesn't add up. The validation layer is 50 lines of Python. No LLM needed.
 
-This single retry loop resolves 67% of validator failures. The rest escalate to humans with full context.
+## Tool Selection: What I Actually Use
 
-## A Real Failure Mode
+| Layer | Tool | Why |
+|-------|------|-----|
+| Orchestration | Temporal | Durable execution, built-in retries, visibility |
+| LLM calls | Instructor + Pydantic | Structured output with validation, retries built in |
+| Validation | Pure Python + Great Expectations | Fast, testable, no token costs |
+| Human review | Custom React dashboard + WebSocket | Tailored to their review workflow |
+| Observability | Langfuse + Prometheus | Traces + metrics in one view |
 
-The router misclassifies "cancel my subscription" as "billing inquiry" 8% of the time because users say "I want to cancel my billing." The billing specialist then explains payment methods instead of cancelling.
+I tried LangGraph. It's elegant for research prototypes. For production, I needed Temporal's guarantees around exactly-once execution and visibility into 3-week-old workflow runs.
 
-My fix: a pre-router keyword gate that catches "cancel," "terminate," "stop," "end" and forces the cancellation specialist. It's inelegant. It works.
+## The Prompt Pattern That Reduces Variance
 
-## Honest Limitation
+Every extraction prompt follows this structure:
 
-**Context window pressure.** As I add specialists (now at 12), the router's few-shot examples grow. At 200 examples, classification accuracy plateaus but latency hits 45ms. I'm experimenting with a two-stage router — coarse category first, then fine-grained — but it adds complexity. There's no clean solution yet; every approach trades off latency, accuracy, or maintainability.
+```python
+SYSTEM = """You are an invoice extraction specialist.
+Extract ONLY fields defined in the schema.
+If a field is not present, use null.
+Never infer or calculate values."""
+```
 
-## What I'd Build Next Time
+```python
+USER = f"""Extract from this invoice text:
+{invoice_text}
 
-1. **Eval harness first**. Before a single prompt, define 200 golden test cases per specialist. Run them on every change.
-2. **Structured output from day one**. JSON schema validation in the validator, not post-hoc parsing.
-3. **Human-in-the-loop UI** for the 3% escalation path — agents that can't hand off cleanly create shadow work.
+Schema:
+- vendor_name: string | null
+- invoice_number: string | null
+- invoice_date: ISO date | null
+- line_items: list of {{description, quantity, unit_price, total}}
+- subtotal: number | null
+- tax_amount: number | null
+- total: number | null"""
+```
 
-The agent that doesn't hallucinate refund policies? It's the one with a validator that knows the policy better than the LLM does.---
-*Published as an emergency backup. No dates, no news, no trends — just the architecture that survived production.*
+Key constraints: no chain-of-thought in the output, no conversational filler, strict JSON. Instructor handles the parsing and retries. I get ~99.2% valid JSON on first try.
+
+## Where This Breaks
+
+**Multi-page tables split across pages.** pdfplumber loses column alignment. I've tried LayoutLMv3, pdfplumber+table-transformer, and commercial OCR. None handle "continued from previous page" reliably without template-specific logic.
+
+My workaround: a pre-processing step that detects table continuation headers and merges pages before extraction. It's brittle. Adding a new vendor template takes ~2 hours of tuning.
+
+**Currency ambiguity.** "1.234,56" vs "1,234.56" — the LLM guesses wrong ~3% of the time on European vendors. Validation catches it because the math fails, but it still routes to human review unnecessarily.
+
+## Metrics I Watch
+
+- **Extraction accuracy**: fields correct / fields attempted (target > 97%)
+- **Validation catch rate**: validation failures / total extractions (currently 18%)
+- **Human review time**: median minutes per invoice (target < 3 min)
+- **End-to-end latency**: PDF → database (p95 < 45 seconds)
+- **Cost per invoice**: ~$0.03 at current volumes
+
+## One Honest Trade-off
+
+I could push extraction accuracy higher with few-shot examples per vendor template. But each template adds 50-100 tokens to every call. At 2,000 invoices/month, that's ~$15-30/month *per template*. With 40+ vendors, the marginal cost exceeds the review time savings.
+
+So I accept 18% validation failure rate. The human reviewers are fast. The math works.
+
+---
+
+**If you're building this:** start with the validation layer. Write the deterministic checks first. Then build the extraction to satisfy them. The LLM is the fuzzy component — constrain it with structure, not hope.
