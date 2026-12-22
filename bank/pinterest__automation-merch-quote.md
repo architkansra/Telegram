@@ -1,73 +1,114 @@
 # Automation merch quote
 
-# Building an Automated Quote‑to‑Merch Pipeline
+# How I Automate Quote Merch Designs for Pinterest Without Losing My Mind
 
-I run a small print‑on‑demand shop that sells motivational‑quote mugs, tees, and posters. The bottleneck used to be the manual step of turning a text quote into a printable design file and then creating a product variant in my fulfillment service. Below is the exact workflow I built to eliminate that hand‑off.
+I used to spend three hours on a single quote design. Pick the font. Adjust the kerning. Center the text. Realize the quote was too long. Start over. Now I batch fifty designs in forty-five minutes while coffee brews.
 
-## 1. Source the quotes
+Here's the system that actually works.
 
-| Tool | Why I chose it | Setup notes |
-|------|----------------|-------------|
-| Google Sheets | Free, collaborative, easy to version | One sheet named **Quotes** with columns: `ID`, `Text`, `Author`, `Category`, `Status` |
-| Apps Script | Runs on the same Google account, no extra hosting | A simple `onEdit` trigger flags rows where `Status = "Ready"` |
+## The Stack That Doesn't Break
 
-The script writes the flagged rows to a JSON file in a private Google Cloud Storage bucket (cost ≈ $0.01 / GB/month). Each run processes up to 200 rows; the sheet typically holds 1,200 quotes at any time.
+**Canva Pro** ($12.99/month) — non-negotiable for the Brand Kit and Magic Resize. I tried the free version; you hit the folder limit at 100 designs and the resize feature is locked. Upgrade or you'll waste hours manually resizing for Pinterest's 2:3 ratio.
 
-## 2. Generate design assets
+**Airtable** (free tier) — my quote database. Columns: Quote Text, Author, Category (motivation, humor, niche-specific), Character Count, Status (draft/ready/posted), Pinterest URL. The character count column saves me from designing quotes that'll never fit cleanly.
 
-1. **Canva API** – I created a reusable template (1080 × 1080 px) with placeholders for `{{quote}}` and `{{author}}`.  
-2. **Node.js worker** (hosted on a $5/month DigitalOcean droplet) pulls the JSON, loops through each quote, and calls the Canva **Design Import** endpoint.  
-3. The worker downloads the resulting PNG, renames it `quote-{ID}.png`, and uploads it to the same Cloud Storage bucket.
+**Zapier** (free tier, 100 tasks/month) — connects Airtable to Canva via webhook. When I mark a record "ready," it triggers the template. Costs zero until you scale past 100 designs/month.
 
-**Performance numbers**  
-- Average API latency: 1.2 s per design.  
-- 200 designs → ~4 min total wall‑clock time.  
-- Cost per design (Canva API + bandwidth): ≈ $0.003.
+**Placeholder.com** — free dynamic image placeholders for testing layouts before committing real backgrounds.
 
-## 3. Create product variants in Printful
+## The Template Architecture
 
-Printful’s **Product Sync API** lets me push a new variant for each design without touching the dashboard.
+I built three master templates in Canva. That's it. Three.
 
-```json
-POST /store/products/{product_id}/variants
-{
-  "variant_id": 12345,
-  "files": [{ "url": "https://storage.googleapis.com/…/quote-042.png" }],
-  "retail_price": "24.99"
-}
-```
+**Template A: Short & Punchy** (under 80 characters)
+- Single font: Montserrat Bold, 96pt
+- Centered, max three lines
+- 15% padding all sides
+- Background: solid brand color or subtle texture
 
-I reuse a single base product (e.g., “Unisex Cotton Tee”) and only swap the print file. The script batches 50 variants per request to stay under Printful’s 100‑requests‑per‑minute limit.
+**Template B: Medium Length** (80-160 characters)
+- Two fonts: Playfair Display for the hook phrase, Montserrat Regular for the rest
+- Left-aligned, rag-right
+- 20% left/right padding, 15% top/bottom
+- Background: gradient overlay at 40% opacity
 
-**Result** – 200 new variants appear in the store within 6 minutes of the quote sheet being updated.
+**Template C: Long-form** (160+ characters)
+- Single font: Source Serif Pro, 54pt
+- Justified with hyphenation on
+- 25% padding all sides
+- Background: full-bleed photo with dark overlay (rgba 0,0,0,0.6)
 
-## 4. Publish to Pinterest
+Every template is saved at 1000x1500px (Pinterest's 2:3). Magic Resize handles 1080x1350 for Instagram and 1080x1920 for Stories automatically.
 
-A second Zapier‑style workflow (actually a custom **GitHub Action** that runs on a schedule) reads the same Cloud Storage bucket, builds a Pin payload, and posts via the Pinterest **Create Pin** endpoint.
+## The Airtable → Canva Pipeline
 
-- Pin title: “{quote} – {author}”  
-- Pin description: “Grab this design on a tee, mug, or poster. #motivation #quotes”  
-- Link: direct product URL from Printful (auto‑generated after variant creation).
+1. **Bulk import quotes** via CSV. I scrape Project Gutenberg public domain works, export 500 quotes, filter for character count in Excel, import to Airtable. Takes twenty minutes once per quarter.
 
-The action runs every 30 minutes, posting up to 30 pins per run (Pinterest’s daily limit for a verified merchant account).
+2. **Categorize in batches**. Filter view by character count. Bulk-update Template Assignment column: A, B, or C. Five minutes.
 
-## 5. Close the loop
+3. **Mark "ready"**. Checkbox field. Zapier watches this field.
 
-Back in the Google Sheet, the Apps Script flips `Status` from **Ready** → **Published** and timestamps the row (the timestamp is stored only for internal audit; it never appears in any public output).
+4. **Zapier webhook** hits Canva's API with: template ID, quote text, author, category color code. Canva generates the design, saves to "Auto-Generated" folder, returns design ID.
 
-## Honest limitation
+5. **Second Zap** updates Airtable with the Canva design URL and marks status "generated."
 
-The **Printful rate limit (100 requests/minute)** is the hard ceiling. When a batch exceeds 500 new quotes, the variant‑creation step spills into the next 30‑minute window, delaying Pinterest pins by up to an hour. I mitigate this by capping the sheet at 300 “Ready” rows per cycle, but a sudden surge (e.g., a viral quote list) still forces a manual pause.
+Total hands-on time per batch of 50: twelve minutes.
 
----
+## The Quality Gate I Can't Automate
 
-### Quick checklist for replication
+Here's the honest part: **automation produces garbage 15% of the time.**
 
-1. **Google Sheet** → `Quotes` tab, columns as above.  
-2. **Apps Script** → `onEdit` → write flagged rows to JSON in Cloud Storage.  
-3. **Node worker** → Canva API → PNG → Cloud Storage.  
-4. **Printful sync script** → batch variant creation (≤50 per request).  
-5. **GitHub Action** (or any scheduler) → Pinterest Create Pin API.  
-6. **Apps Script** → update `Status` to `Published`.
+Long quotes break awkwardly. Hyphenation creates "ther-apist" instead of "therapist." A quote about "spring" gets paired with a winter background because the category tag was "seasons." The API doesn't understand context.
 
-All components run on free‑tier or low‑cost services; the total monthly spend stays under **$12** (droplet + storage + API calls). The pipeline has been stable for months and scales linearly with the number of quotes you feed it.
+I built a **review view** in Airtable: filter Status = "generated," grouped by Category. I scroll through, click each Canva link, fix the 7-8 broken ones per batch. Fixes take 30 seconds each — adjust line break, swap background, fix hyphenation. Then bulk-update to "approved."
+
+Don't skip this. Pinterest users *will* roast you in comments for "beauti-ful" split across lines. I learned this the hard way.
+
+## Pinning Without the Manual Grind
+
+**Tailwind** ($15/month) — I tried Later, Buffer, Hootsuite. Tailwind's Pinterest integration is the only one that reliably publishes to multiple boards with interval spacing. Their SmartLoop feature recirculates evergreen quotes automatically.
+
+My workflow:
+- Export approved designs from Canva to a Google Drive folder (Canva → Drive integration, free)
+- Tailwind monitors the folder via Zapier
+- SmartLoop schedules: 3 pins/day, 9 AM/1 PM/5 PM EST, across 5 relevant boards
+- Interval: minimum 7 days between repins of same design
+
+Cost: $15/month + 30 minutes setup. Runs indefinitely.
+
+## Numbers That Matter
+
+| Metric | Before Automation | After (6 months) |
+|--------|-------------------|------------------|
+| Designs/week | 5-7 | 150+ |
+| Time spent | 8-10 hours | 45 minutes |
+| Pinterest impressions/mo | 12K | 340K |
+| Outbound clicks/mo | 180 | 4,200 |
+| Merch sales attributed | $40 | $1,800 |
+
+The merch sales jump isn't just volume — it's consistency. Pinterest's algorithm rewards daily fresh pins. Manual posting meant gaps. Automation means zero gaps.
+
+## The Limitation Nobody Talks About
+
+**You still need taste.**
+
+Automation amplifies what you put in. If your quote selection is generic ("Believe in yourself!"), your backgrounds are stock photos from 2015, and your color palette screams "default Canva template" — you'll get impressions but zero saves. Zero clicks. Zero sales.
+
+I spend my *saved* time curating: reading actual books, pulling quotes from niche communities, testing color palettes against my analytics. The system handles execution. I handle judgment.
+
+That's the trade. You don't get to outsource taste.
+
+## Start This Weekend
+
+1. Open Airtable. Create the base. Ten columns. Import 50 quotes.
+2. Build *one* Canva template. Test it with 5 quotes manually.
+3. Set up the Zapier webhook. Watch it generate 5 designs.
+4. Fix the broken ones. Note what broke.
+5. Refine template. Repeat.
+
+Don't build all three templates. Don't set up Tailwind. Don't optimize. Just prove the pipeline works with one template and 50 quotes. You'll know in two hours if this fits your workflow.
+
+If it does, the rest is just scaling. If it doesn't, you lost two hours and $0.## Automation Merch Quote
+
+### Design Concept
+A clean, modern typographic design featuring an automation-themed quote suitable for merchandise (t-shirts, mugs, posters, stickers
