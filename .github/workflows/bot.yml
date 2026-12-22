@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  actions: write  # R239-REMEDY: self-chain dispatch
   pages: write
   models: read    # R283: GitHub Models free inference brain (GITHUB_TOKEN se)
 
@@ -226,15 +225,3 @@ jobs:
           git config user.name "earning-bot"
           git config user.email "action@github.com"
           python3 state_guard.py --branch "${{ github.ref_name }}" --message "bot state update" state/ drafts/clips/
-      - name: Self-chain (scheduler redundancy - cron-job.org mare to bhi chalta rahe)
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          ACTIVE=$(gh api "repos/${{ github.repository }}/actions/workflows/bot.yml/runs?per_page=10" --jq '[.workflow_runs[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending")] | length')
-          echo "active bot runs: $ACTIVE"
-          if [ "${ACTIVE:-99}" -le 1 ]; then
-            gh workflow run bot.yml --repo ${{ github.repository }} --ref "${{ github.ref_name }}" && echo "next run chained"
-          else
-            echo "run already active/queued - chain skip"
-          fi

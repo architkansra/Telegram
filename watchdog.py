@@ -4,11 +4,16 @@ import subprocess
 import sys
 import time
 
-BRANCH = sys.argv[1] if len(sys.argv) > 1 else "main"
+BRANCH = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("GITHUB_BRANCH", "vibe/telegram-earning-bot-3c4ce3")
 STALE_SECONDS = 7200
 STATE_PATH = "state/state.json"
 WATCHDOG_DIR = os.path.join("state", "watchdog")
 MAX_SECTIONS = 40
+
+
+def _api_path(suffix: str = "") -> str:
+    repo = os.environ.get("GITHUB_REPOSITORY") or os.environ.get("GITHUB_REPO") or "architkansra/Telegram"
+    return f"repos/{repo}{suffix}"
 
 
 def load_state() -> dict:
@@ -28,15 +33,8 @@ def heartbeat_age(state: dict) -> float | None:
 
 def last_action_run() -> str:
     try:
-        proc = subprocess.run(
-            ["gh", "api", "repos/{owner}/{repo}/actions/workflows/bot.yml/runs?per_page=1"],
-            capture_output=True,
-            text=True,
-            timeout=30,
-        )
-        if proc.returncode != 0:
-            return "?"
-        run = json.loads(proc.stdout).get("workflow_runs", [{}])[0]
+        data = _gh_api(_api_path("/actions/workflows/bot.yml/runs?per_page=1"))
+        run = data.get("workflow_runs", [{}])[0]
         status = run.get("status", "?")
         conclusion = run.get("conclusion") or ""
         created = run.get("created_at", "?")
@@ -121,7 +119,7 @@ def _gh_api(path: str):
 
 def queued_count() -> int:
     try:
-        data = _gh_api("repos/{owner}/{repo}/actions/runs?per_page=20")
+        data = _gh_api(_api_path("/actions/runs?per_page=20"))
         return sum(1 for r in data.get("workflow_runs", []) if r.get("status") == "queued")
     except Exception:
         return 0
@@ -129,7 +127,7 @@ def queued_count() -> int:
 
 def runs_24h_line() -> str:
     try:
-        data = _gh_api("repos/{owner}/{repo}/actions/workflows/bot.yml/runs?per_page=30")
+        data = _gh_api(_api_path("/actions/workflows/bot.yml/runs?per_page=30"))
         cutoff = time.time() - 24 * 3600
         ok = fail = cancel = queued = 0
         for run in data.get("workflow_runs", []):
@@ -172,7 +170,7 @@ def pages_line() -> str:
         owner_repo = os.environ.get("GITHUB_REPOSITORY", "")
         if not owner_repo:
             try:
-                owner_repo = _gh_api("repos/{owner}/{repo}")["full_name"]
+                owner_repo = _gh_api(_api_path())["full_name"]
             except Exception:
                 return "?"
         owner, name = owner_repo.split("/", 1)
@@ -187,7 +185,7 @@ def pages_line() -> str:
 
 def last_commit_line() -> str:
     try:
-        data = _gh_api("repos/{owner}/{repo}")
+        data = _gh_api(_api_path())
         pushed = data.get("pushed_at", "")
         from datetime import datetime
 
@@ -383,64 +381,40 @@ def commit_files() -> None:
         ["git", "config", "user.name", "sa-agents-bot"],
         capture_output=True,
     )
-    subprocess.run(
-        ["git", "add", WATCHDOG_DIR, "state/bombs", "state/errors.jsonl"],
-        capture_output=True,
-    )
-    staged = subprocess.run(
-        ["git", "diff", "--cached", "--quiet"], capture_output=True
-    )
-    if staged.returncode == 0:
-        return
-    commit = subprocess.run(
-        ["git", "commit", "-m", "watchdog: 15-min report + bomb tracker update"],
-        capture_output=True,
-        text=True,
-    )
-    if commit.returncode != 0:
-        record_error(f"watchdog commit fail: {(commit.stderr or commit.stdout or '')[:120]}")
-        return
-    rebase = subprocess.run(
-        ["git", "pull", "--rebase", "origin", BRANCH],
-        capture_output=True,
-        text=True,
-        timeout=120,
-    )
-    if rebase.returncode != 0:
-        record_error(f"watchdog rebase fail: {(rebase.stderr or '')[:120]} - report file commit nahi hua")
-        return
-    push = subprocess.run(
-        ["git", "push", "origin", BRANCH],
-        capture_output=True,
-        text=True,
-        timeout=120,
-    )
-    if push.returncode != 0:
-        record_error(f"watchdog push fail: {(push.stderr or '')[:120]} - 15-min report repo me nahi pahunchi")
+    try:
+        import state_guard
+
+        result = state_guard.sync(
+            BRANCH,
+            (WATCHDOG_DIR, "state/bombs", "state/errors.jsonl"),
+            "watchdog: 15-min report + bomb tracker update",
+        )
+        if result:
+            record_error("watchdog state sync failed", heal="agli watchdog run me retry")
+    except Exception as exc:
+        record_error(f"watchdog state sync exception: {type(exc).__name__}: {str(exc)[:120]}")
 
 
-def bot_run_active() -> bool:
+def bot_run_active() -> bool | None:
     """R238 fix: koi bot run zinda hai to resurrect MAT karo.
     Root cause (timestamp forensics): naya dispatch purane running bot run ko
     cancel karta hai (GitHub dispatch behavior) - heartbeat kabhi complete
     nahi hota, aur 26-min guillotine loop banta hai. Guard: active run ho to
     dispatch skip - run ko complete hone do."""
     try:
-        proc = subprocess.run(
-            ["gh", "api", "repos/{owner}/{repo}/actions/workflows/bot.yml/runs?per_page=1"],
-            capture_output=True, text=True, timeout=30,
-            env={**os.environ, "GH_TOKEN": os.environ.get("GITHUB_TOKEN", "") or os.environ.get("GH_TOKEN", "")},
-        )
-        if proc.returncode != 0:
-            return False
-        runs = json.loads(proc.stdout).get("workflow_runs", [])
+        data = _gh_api(_api_path("/actions/workflows/bot.yml/runs?per_page=1"))
+        runs = data.get("workflow_runs", [])
         return any(r.get("status") in {"in_progress", "queued", "waiting", "pending"} for r in runs)
     except Exception:
-        return False
+        return None
 
 
 def resurrect() -> bool:
-    if bot_run_active():
+    active = bot_run_active()
+    if active is None:
+        print("WATCHDOG: bot status unknown - resurrect skip")
+        return False
+    if active:
         print("WATCHDOG: bot run already active - dispatch skip (run ko complete hone do)")
         return True
     env = {**os.environ, "GH_TOKEN": os.environ.get("GITHUB_TOKEN", "") or os.environ.get("GH_TOKEN", "")}
