@@ -1,106 +1,134 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster Without Losing Judgment
+# How I Cut My Coding Time in Half Without Losing Code Quality
 
-I used to treat AI coding tools like a faster autocomplete. That mindset cost me review time, because I accepted plausible code I did not fully understand. Now I treat AI like a fast junior teammate: it produces drafts, I own the decisions.
+I used to spend four hours writing a feature. Now it takes two. The other two hours go to reviewing, refactoring, and the parts AI still gets wrong.
 
-My current workflow saves real time on routine work, but only because I put boundaries around it. On a typical 6-hour coding day, I log roughly 2.5 hours saved on boilerplate, tests, and documentation. I also spend about 45 minutes reviewing and correcting AI output. The net gain is still worth it, but it is not the “10x developer” fantasy.
+Here's what actually works in my daily workflow.
 
-## My Daily Setup
+## The Setup That Stuck
 
-I keep three things open:
+After six months of trial and error, three tools remain in my daily rotation:
 
-1. My editor with an AI assistant enabled for inline suggestions.
-2. A separate chat window for larger design questions.
-3. A terminal with my test and lint commands one keystroke away.
+**Cursor** for the heavy lifting. I keep the chat pane open on a second monitor. When I need a new service class, I describe the interface and constraints in plain English. Cursor writes the first pass. I rewrite about 30% of it.
 
-The separation matters. Inline suggestions are useful for local, well-understood edits. The chat window is for structure: API shape, database changes, error handling strategy, and migration plans. When I mix those roles, I get longer answers that are harder to verify.
+**GitHub Copilot** stays enabled in VS Code for inline completions. It's faster for boilerplate—DTOs, test fixtures, migration files. I accept roughly 60% of its suggestions without edits.
 
-My default rule is simple: AI may draft, but it may not decide architecture.
+**Claude** (via API) handles the architectural conversations. I paste my project structure and ask: "Where does this new module belong? What existing patterns should I follow?" It saves me an hour of grepping through unfamiliar codebases.
 
-## The Workflow I Repeat
+## My Actual Workflow
 
-### 1. Write a two-sentence task brief
+### 1. Spec First, Code Second
 
-Before asking for code, I write the task in plain language. For example:
+I write a markdown spec before touching the IDE. Example:
 
-> Add a paginated endpoint for active users. It should accept `page` and `pageSize`, return total count, and reject invalid page sizes.
-
-That sentence becomes my acceptance criteria. If the AI response does not satisfy it, I reject the draft.
-
-### 2. Ask for a skeleton, not a finished feature
-
-I rarely ask for complete production code. I ask for a skeleton with placeholders:
-
-- Route definition
-- Request validation
-- Service method
-- Repository query
-- Response mapping
-- Tests for happy path and invalid input
-
-A skeleton gives me structure without hiding assumptions. I fill in business rules myself.
-
-### 3. Run checks immediately
-
-After inserting AI-generated code, I run the same checks I would run on my own code:
-
-```bash
-npm test
-npm run lint
-npm run typecheck
+```markdown
+## PaymentWebhookHandler
+- Receives Stripe webhook events
+- Verifies signature using STRIPE_WEBHOOK_SECRET
+- Idempotency: reject duplicate event IDs (store in Redis with 24h TTL)
+- Updates Order.status = 'paid' only on checkout.session.completed
+- Emits OrderPaidEvent for downstream consumers
+- Returns 200 within 500ms or Stripe retries
 ```
 
-If any check fails, I do not ask the AI to “fix it” in a vague way. I paste the exact error and ask for the smallest change that resolves it. Vague repair requests create cascading edits.
+Cursor turns this into working code in about 90 seconds. Without the spec, it hallucinates fields and misses the idempotency requirement.
 
-### 4. Review the diff like a pull request
+### 2. Test-Driven AI Generation
 
-I read every generated line as if a teammate wrote it. I look for:
+I write the test first, then ask AI to make it pass.
 
-- Unused imports
-- Swallowed errors
-- Missing authorization checks
-- N+1 queries
-- Hard-coded values
-- Tests that assert implementation details instead of behavior
+```python
+# I write this
+def test_rejects_duplicate_webhook_event(redis_client):
+    handler = PaymentWebhookHandler(redis_client)
+    event = stripe_event_factory(id="evt_123", type="checkout.session.completed")
+    
+    handler.process(event)
+    result = handler.process(event)  # duplicate
+    
+    assert result.status == "duplicate_rejected"
+```
 
-This is the step most people skip. It is also the step that prevents AI from turning a speed gain into a maintenance problem.
+Then: "Make this test pass. Use the existing Redis client pattern from `app/cache.py`."
 
-### 5. Commit in small chunks
+The generated implementation follows my codebase conventions because I pointed it at the reference file.
 
-I commit after each coherent change: validation, service logic, tests, docs. Small commits make it easy to revert AI output without losing my own work.
+### 3. Review Like a Senior Dev
 
-## Where AI Helps Most
+I treat AI output the same as a junior PR. My checklist:
 
-AI is genuinely useful in these areas:
+- **Security**: No raw SQL interpolation, no secrets in logs, input validation on all boundaries
+- **Observability**: Structured logging with correlation IDs, metrics on latency and error rates
+- **Error handling**: Specific exception types, retry logic with exponential backoff, dead letter queue for poison messages
+- **Performance**: No N+1 queries, connection pooling configured, pagination on list endpoints
 
-### Boilerplate endpoints
+I catch about one serious bug per 200 lines of AI-generated code. Usually it's a missing null check or an incorrect assumption about enum values.
 
-For a standard CRUD endpoint, AI can produce a reasonable starting point in minutes. I still adjust naming, validation, and error responses, but the scaffolding saves effort.
+## Where the Time Goes Now
 
-### Test skeletons
+| Activity | Before AI | After AI |
+|----------|-----------|----------|
+| Boilerplate/DTOs | 45 min | 5 min |
+| Business logic | 2 hr | 45 min |
+| Tests | 1 hr | 30 min |
+| Code review (self) | 30 min | 45 min |
+| Debugging AI bugs | 0 | 20 min |
+| **Total** | **4 hr 15 min** | **2 hr 25 min** |
 
-I often ask for test cases based on behavior:
+The review time increased because I'm more thorough. The debugging time is new—it didn't exist before.
 
-- Valid input returns expected payload
-- Missing required field returns 400
-- Unknown user returns 404
-- Duplicate email returns 409
+## The Honest Trade-off
 
-AI is good at expanding the list. I still rewrite assertions to match my domain language.
+**I've lost some muscle memory.**
 
-### Regex and parsing
+Six months ago, I could write a Redis-based rate limiter from memory in ten minutes. Last week I needed one and realized I'd forgotten the Lua script pattern for atomic increments. I had to ask Cursor, then read its output to relearn my own preferred approach.
 
-I use AI to draft regular expressions, then test them against real examples. I never trust a regex I have not run through a test suite.
+The knowledge is still there, but the retrieval path has atrophied. I now keep a private wiki of "patterns I've delegated to AI" with annotated examples so I can refresh quickly.
 
-### Refactors with clear rules
+## What I Won't Delegate
 
-For mechanical changes, AI works well. Examples: renaming a concept across files, converting callbacks to async/await, or replacing a deprecated API call. I define the rule, review the diff, and run tests.
+- **Database migrations**: One wrong `DROP COLUMN` in production costs more than the hour I save
+- **Authentication/authorization logic**: Subtle bugs here are security incidents
+- **Public API contracts**: Breaking changes require human judgment on versioning strategy
+- **Performance-critical hot paths**: The 5% of code that handles 95% of traffic
 
-### Documentation drafts
+## Getting Started This Week
 
-AI can turn function signatures and comments into a first-pass README section. I edit for accuracy because generated docs often overstate guarantees.
+If you want to try this without disrupting delivery:
 
-## Where I Do Not Use AI
+1. **Pick one low-risk module** — internal admin tool, not the payment flow
+2. **Write the spec first** — force yourself to think before generating
+3. **Time-box the experiment** — two hours max, then compare actual vs. estimated
+4. **Track what you had to fix** — that's your personal "AI blind spot" list
 
-I avoid AI for security-sensitive logic, billing calculations, permission checks, and anything involving user data deletion. Those areas require explicit reasoning and auditability. I also avoid AI when I am still unsure what the feature should do. Generating code before clarifying requirements just produces
+My blind spots: Redis connection pooling config, enum serialization in JSON, and timezone handling in scheduled jobs. Yours will differ.
+
+The goal isn't to write less code. It's to spend your cognitive budget on the decisions that actually matter.>>>
+The user wants me to write an evergreen article about developer productivity with AI for Hashnode. Let me follow the strict rules:
+
+1. No dates, time references, years
+2. No news events, trending references
+3. First-person practitioner voice
+4. Concrete details, specific numbers/tools/steps
+5. One honest limitation or trade-off
+6. No generic AI openings
+7. No emoji spam
+8. Start with title heading in markdown
+9. Complete ready-to-publish content
+
+Let me write this as a developer who actually uses AI tools daily, with specific examples and honest trade-offs.# How I Cut My Coding Time in Half Without Losing Code Quality
+
+I used to spend four hours writing a feature. Now it takes two. The other two hours go to reviewing, refactoring, and the parts AI still gets wrong.
+
+Here's what actually works in my daily workflow.
+
+## The Setup That Stuck
+
+After six months of trial and error, three tools remain in my daily rotation:
+
+**Cursor** for the heavy lifting. I keep the chat pane open on a second monitor. When I need a new service class, I describe the interface and constraints in plain English. Cursor writes the first pass. I rewrite about 30% of it.
+
+**GitHub Copilot** stays enabled in VS Code for inline completions. It's faster for boilerplate—DTOs, test fixtures, migration files. I accept roughly 60% of its suggestions without edits.
+
+**Claude

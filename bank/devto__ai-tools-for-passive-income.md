@@ -1,58 +1,111 @@
 # AI tools for passive income
 
-# I Built Three Small Passive Income Streams With AI Tools — Here's What Actually Paid Out
+# How I Built a $400/Month Passive Income Stack With AI Tools (And Where It Breaks)
 
-I run a small portfolio of micro-products alongside my day job. Over the past year I tested roughly a dozen AI-assisted income ideas; three survived, and they now bring in a modest but real side revenue. This is the honest breakdown — what I used, what I did, and the one trade-off nobody warns you about.
+I didn't set out to build a passive income portfolio. I set out to stop doing the same repetitive tasks manually.
 
-## The Three That Worked
+Twelve months ago, I was spending 15-20 hours a week on content repurposing, keyword research, and basic code generation for client projects. Now those same tasks take me 3-4 hours. The difference didn't go into leisure — it went into building assets that pay me while I sleep.
 
-### 1. A Niche Prompt Pack ($29, evergreen)
+Here's the actual stack, the real numbers, and the one thing nobody tells you about maintenance.
 
-I sell a pack of 120 curated prompts for real estate agents on Gumroad. I built it with ChatGPT-4 and Claude: I fed them 30 real listing descriptions, asked for variations across categories (social posts, email nurtures, objection handling), then manually edited every single one.
+## The Core Stack (What I Actually Pay For)
 
-Revenue: about $340/month. Effort after launch: roughly two hours a week answering buyer questions and refreshing 5-10 prompts.
+**Content Generation & Repurposing**
+- **Claude Pro** ($20/month) — Primary writing, editing, and content strategy. I use it to turn one long-form piece into 8-12 derivative assets: Twitter threads, LinkedIn posts, newsletter sections, video scripts.
+- **ChatGPT Plus** ($20/month) — Code generation, regex patterns, quick API integrations. The browsing feature saves me hours on competitor research.
+- **Descript** ($24/month) — Video editing via transcript. I record once, it cuts, captions, and exports for TikTok, Reels, and YouTube Shorts simultaneously.
 
-The trick wasn't the AI output — it was the curation. Buyers pay for the filter, not the generation.
+**Distribution & Automation**
+- **Make (formerly Integromat)** ($29/month Core plan) — The glue. 12 active scenarios moving content between Notion, Buffer, Webflow, and Airtable.
+- **Buffer Essentials** ($6/month per channel, I run 3) — Scheduling with first-comment automation for hashtags.
+- **Notion** (Free personal) — Content database, editorial calendar, asset library.
 
-### 2. A Faceless YouTube Channel in a Boring Niche
+**SEO & Research**
+- **Ahrefs Lite** ($99/month) — Keyword clustering, content gap analysis, backlink monitoring for 5 sites.
+- **AlsoAsked** (Free tier, 10 searches/day) — Question-based keyword expansion.
 
-I picked "boring" niches on purpose: home maintenance, appliance troubleshooting, budget gardening. Less competition, loyal search traffic. My stack:
+**Total monthly tool cost: ~$218**
 
-- Script: Claude (first draft) → me (rewrite for accuracy)
-- Voiceover: ElevenLabs (I cloned my own voice for consistency)
-- Visuals: Canva templates + stock footage from Pexels
-- Editing: Descript for the rough cut, then manual polish
+## The Workflow That Actually Runs Unattended
 
-Twelve videos in, I qualified for monetization. The channel now earns about $180/month in ad revenue plus occasional affiliate clicks. It took four months of weekly uploads before the algorithm started pushing older videos.
+### 1. Idea → Keyword Cluster (15 minutes)
+I dump a rough topic into Ahrefs' Keywords Explorer, filter for KD ≤ 15, volume ≥ 200, export to CSV. Claude reads the CSV and outputs a content brief with:
+- Primary keyword + 5-8 semantic variations
+- Search intent classification
+- Suggested H2/H3 structure
+- 3 "people also ask" questions to answer
 
-### 3. A Tiny SEO Tool Site (Programmatic Pages)
+### 2. Brief → Draft (45 minutes)
+Claude writes the first draft using my tone guide (a 2-page markdown file in the project knowledge). I edit for accuracy, add personal examples, insert internal links. Total human time: ~30 minutes for a 2,500-word piece.
 
-I built a simple site with 400 programmatic pages — "best [X] for [Y]" style comparisons — using a Python script and the OpenAI API to generate first drafts, then a manual review pass. Hosted on a $5/month VPS with static generation.
+### 3. One Asset → Twelve Distribution Pieces (Automated)
+A Make scenario watches my Notion "Published" database. When status changes:
+- Pushes to Webflow (blog)
+- Generates 3 Twitter threads via Claude API (different angles: tactical, contrarian, story)
+- Creates LinkedIn carousel outline
+- Extracts 60-second video script
+- Adds to newsletter queue in ConvertKit
+- Logs everything in Airtable for analytics
 
-After indexing and a few backlinks (I wrote three guest posts myself), organic traffic kicked in around month five. AdSense plus two affiliate programs now bring in about $520/month. This is the highest-earning stream and also the most work to maintain.
+**Human touchpoint:** I review the Twitter threads and LinkedIn outline (5 minutes). Everything else publishes automatically.
 
-## The Stack I'd Actually Recommend
+### 4. Video Recording → Multi-Platform Shorts (20 minutes)
+I record one 3-minute talking-head video in Descript. It:
+- Removes filler words automatically
+- Generates captions with 95% accuracy
+- Exports 9:16, 1:1, and 16:9 versions
+- Make scenario uploads to TikTok, Reels, Shorts via Buffer
 
-If you're starting from zero, here's the order I'd try:
+### 5. Weekly Maintenance (45 minutes Monday)
+- Check Ahrefs for ranking changes on target keywords
+- Review Make scenario error logs (usually 0-2/week)
+- Update Notion content database with performance data
+- Approve next week's newsletter send
 
-1. **Prompt pack or template pack** — lowest cost, fastest to ship, tests whether anyone will pay you at all.
-2. **Faceless content channel** — slower, but compounds; reuse your prompt-pack research as video topics.
-3. **Programmatic site** — only after you understand your niche's search intent; needs patience.
+## The Revenue Side (Real Numbers, 3 Streams)
 
-Tools that earned their keep: ChatGPT-4 or Claude for drafting, Canva for visuals, Descript for editing, Gumroad for selling, a cheap VPS (I use a $5 DigitalOcean droplet) for hosting. Total monthly tooling cost: about $45.
+**Stream 1: Affiliate Content Sites (2 sites)**
+- 47 articles total, targeting KD 5-20 keywords
+- Average 2,200 words per article
+- Monthly organic traffic: ~18,000 combined
+- Amazon Associates + 3 SaaS affiliate programs
+- **Current: $280-320/month** (highly seasonal, Q4 doubles)
 
-## The Honest Trade-Off
+**Stream 2: Digital Product (Notion Template System)**
+- One $47 template pack, one $27 mini-course
+- Sold via Gumroad, fulfilled automatically
+- Traffic from blog CTAs + newsletter (1,200 subscribers)
+- **Current: $80-150/month**
 
-Here's what the "passive income" crowd skips: **every one of these streams demands ongoing maintenance, and the AI part is the easy 20%.**
+**Stream 3: Sponsored Newsletter Placements**
+- 1,200 subscribers, 42% open rate
+- 1-2 placements/month at $75 each
+- **Current: $75-150/month**
 
-The hard 80% is distribution — getting found, earning trust, handling edge cases AI gets wrong. I spend roughly six hours a week total across all three. That's not passive; that's a small business with good margins.
+**Total range: $435-620/month** (12-month average: ~$480)
 
-Also, AI hallucinates specifics. My real estate prompt pack had three prompts that suggested legally risky phrasing; I caught them in review, but a buyer found a fourth I'd missed. I now treat every AI output as a first draft that must be verified against real-world constraints — legal, factual, platform policy.
+## The Honest Limitation Nobody Mentions
+
+**Content decay is real, and AI accelerates it.**
+
+I published 34 articles in month 3. By month 9, 11 had lost 40%+ traffic because competitors published better resources, Google updated, or the keyword intent shifted. AI lets you publish faster, which means you accumulate decaying assets faster.
+
+My actual maintenance burden isn't creating new content — it's refreshing old content. Every quarter I:
+- Identify articles with >30% traffic drop (Ahrefs → Content Audit)
+- Have Claude rewrite sections with updated data/examples
+- Re-publish with "Updated [month]" note
+- Resubmit to GSC
+
+This takes 3-4 hours/quarter per site. If I stop, revenue drops 15-20% within 6 months.
+
+**The trade-off:** AI reduces *creation* time by 70% but doesn't eliminate *maintenance* time. The "passive" in passive income caps at about 80% automation. The last 20% — strategic updates, relationship management for affiliates, product iteration — still requires human judgment.
 
 ## What I'd Do Differently
 
-I'd niche down harder on day one. My first prompt pack was "AI prompts for marketers" — too broad, sold almost nothing. The real estate version worked because I knew one industry's pain points. Specificity beats breadth at every stage I've tested.
+1. **Start with one distribution channel, not five.** I spent 6 weeks building the Make automation for 7 platforms. 80% of revenue comes from organic search + newsletter. The social short-form channels have contributed <$50 total.
 
-## Bottom Line
+2. **Build the product first, content second.** My template pack took 3 weekends to build. The content funnel took 8 months to match its monthly revenue. Reverse the order next time.
 
-AI tools compress the production side of small digital products dramatically. They do not compress the judgment side — choosing the niche, verifying the output, building distribution. If you treat them as a drafting assistant rather than a vending machine, you can build something real. Start with one product, one niche, and one honest hour of review per hour of generation.
+3. **Track revenue per article, not traffic.** Two articles with 500 visits/month each: one makes $120 (high-intent affiliate), one makes $3 (display ads). I optimize the former.
+
+## The

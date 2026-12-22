@@ -1,61 +1,113 @@
 # Automation side hustles
 
-# I Make $400–$1,200/Month Selling Small Automations I Built in a Weekend
+# How I Built Three Automation Side Hustles That Pay My Mortgage
 
-I'm a freelance developer with a full-time job. About two years ago I realized my actual marketable skill wasn't "building apps" — it was "gluing APIs together so humans stop doing copy-paste work." That realization turned into a side income stream that's stayed steady across dry months in my consulting business.
+I didn't set out to build a portfolio of automated income streams. I just got tired of doing the same repetitive tasks for clients who kept asking for the same things.
 
-Here's the model, the tools, and the parts nobody warns you about.
+Six years ago, I was a freelance developer charging $75/hour for custom WordPress builds. The work was fine. The problem was that every new project meant starting from zero—same client onboarding, same plugin configurations, same deployment checklists. I was trading time for money with no leverage.
 
-## What "automation side hustle" actually means
+Today, three automated systems generate roughly $4,200/month combined. They require about six hours of maintenance per month. Here's exactly how each one works, what it cost to build, and the trade-offs nobody talks about.
 
-Forget the fantasy of passive income bots. The real version is this: a small business owner has a task they or an employee do manually every week. You write code or configure a workflow that does it instead. You charge for the build and, ideally, a monthly retainer for hosting and maintenance.
+---
 
-Examples from my own book of work:
+## Hustle #1: Automated SEO Content Brief Generator
 
-- A property manager who manually copied new lease inquiries from a web form into a Google Sheet, then emailed a welcome packet. I replaced it with a Make.com scenario plus a small Python script that pulls tenant data, fills a PDF template, and emails it. Build: $350. Retainer: $40/month.
-- A solo recruiter who downloaded CSVs from three job boards every Monday and deduplicated them in Excel. I wrote a script that aggregates via API, dedups by email domain, and posts to a Notion database. Build: $600. Retainer: $60/month.
-- A Shopify store owner who manually refunded partial orders and restocked inventory. I built a private app that listens for refund webhooks and updates inventory. Build: $800. Retainer: $75/month.
+**Monthly revenue:** ~$1,800  
+**Build time:** 3 weeks  
+**Tech stack:** Python, OpenAI API, Airtable, Make (formerly Integromat)  
+**Ongoing cost:** $180/month (API calls + Make operations + Airtable Pro)
 
-None of these are SaaS. They're single-tenant, single-purpose, and that's why they sell.
+### The Problem I Solved
 
-## The stack I actually use
+Content agencies waste 40-60% of their writers' time on research and outline creation. I knew this because I ran a small content agency myself for two years. Writers would spend three hours researching a keyword before writing a single word.
 
-I don't standardize on one tool. I pick based on who will own it after I'm gone.
+### The Solution
 
-- **Make.com (formerly Integromat)** — for clients who want to see and tweak their own workflows. Visual, cheap ($9–$29/month plans), and the debugger is genuinely good. Most of my builds start here.
-- **n8n (self-hosted)** — when a client has data they won't send to third parties. I run it on a $5/month VPS. One-time setup, you own the instance.
-- **Python + cron on a cheap VPS** — for anything needing real logic: PDF generation, fuzzy matching, scraping behind auth. Stack: httpx, pandas, reportlab, python-dotenv. Hosted on a $6 Hetzner or DigitalOcean droplet.
-- **Playwright** — for the ugly cases where a vendor has no API. Browser automation is brittle but sometimes it's the only door.
-- **Zapier** — I almost never recommend it for new builds because task-based pricing punishes high-volume workflows, but clients sometimes already have accounts. I'll use it to avoid forcing a migration.
+A system that takes a target keyword and produces a complete content brief in 90 seconds:
 
-## Pricing that doesn't eat your weekends
+1. **Keyword intake** — Client submits keyword via Airtable form
+2. **SERP analysis** — Python script scrapes top 10 results, extracts headings, word counts, common questions
+3. **Intent classification** — GPT-4 categorizes search intent (informational, commercial, transactional)
+4. **Outline generation** — GPT-4 creates detailed outline with H2s, H3s, target word counts per section, internal link suggestions, and "people also ask" questions
+5. **Delivery** — Brief lands in client's Airtable base and Google Doc automatically
 
-Early on I underpriced. A $150 build that took 12 hours taught me that. My current framework:
+### The Numbers
 
-- **Discovery call: free, 20 minutes, with a hard rule.** If I can't estimate the build in 20 minutes, I charge $75 for a paid scoping session. Vague clients are the ones who drain you.
-- **Build price = estimated hours × $60–$90**, with a floor of $300. Anything below $300 isn't worth the context-switching and support.
-- **Retainer = hosting cost + 1 hour of support/month**, usually $40–$90. I require a retainer for anything I host. No retainer, no hosting — they get the code and a README.
-- **Change requests are billed separately**, quoted in writing before I touch anything.
+- **50 briefs/month** at $36 each = $1,800
+- **Cost per brief:** $3.60 (API + compute)
+- **Margin:** 90%
+- **Clients:** 3 agencies on monthly retainer, 12 one-off buyers
 
-The retainer is the part that makes this a real income stream rather than a series of one-off gigs. Ten retainers at $50 average is $500/month for maybe 3 hours of actual work.
+### The Honest Trade-off
 
-## Where clients come from
+**Quality variance.** About 1 in 15 briefs needs human correction—usually when the SERP has mixed intent (e.g., "best CRM" returns both comparison articles and vendor landing pages). I built a "flag for review" trigger when GPT's confidence score drops below 0.82, but it still slips through. I spend 2-3 hours/month fixing briefs manually.
 
-Cold outreach doesn't work well for this. What works:
+---
 
-1. **Local business groups** — Facebook groups for real estate agents, accountants, small agency owners. I answer automation questions for free for two weeks, then DM the people whose problems match what I can actually solve.
-2. **Upwork, narrowly** — I don't bid on "build me an app." I search for keywords like "Zapier," "Make.com," "scrape," "CSV," "automate report." Those postings are from people who already know what they want and have budget.
-3. **Referrals from one good client** — my best month came from a single accountant who introduced me to three other accountants. Same industry, same pain points, copy-paste pitch.
+## Hustle #2: E-commerce Product Description Pipeline
 
-## The honest limitation
+**Monthly revenue:** ~$1,400  
+**Build time:** 5 weeks  
+**Tech stack:** Node.js, Shopify Admin API, Google Vision API, PostgreSQL, Railway  
+**Ongoing cost:** $95/month (hosting + API + database)
 
-Automation work is unglamorous maintenance disguised as building. APIs change versions. A vendor quietly adds a CAPTCHA and your Playwright script dies at 2am. A client's Google Workspace admin revokes a token and their entire workflow stops. You will be the person woken up by a "why did my emails stop" message.
+### The Problem I Solved
 
-The trade-off I accepted: I keep builds small and stateless, I write runbooks for every scenario (literally a Markdown file in the repo: "if X fails, do Y"), and I cap retainers at a number of clients I can actually support in a single evening. My ceiling is about 15 active retainers. Beyond that, quality drops and I start dreading the inbox.
+Shopify store owners with 500+ SKUs have terrible product descriptions. Manufacturer copy is duplicate content. Writing unique descriptions at $15-25 each doesn't scale.
 
-The other thing: this is not a path to quitting your day job unless you productize. Single-tenant custom work doesn't scale past your hours. If you want out, you eventually either build a template product (I haven't) or hire. I'm honest that I haven't cracked that step, and I'm fine with it — $500–$1,200/month of mostly-passive income on top of a salary is a good trade for me.
+### The Solution
 
-## If you're starting from zero this week
+Bulk product description generation that actually understands the product:
 
-1. Pick one tool. Make.com if you're visual, Python if you code. Don't learn three at once.
-2. Automate something in your own life first — I started by auto-sorting
+1. **Import** — Store owner connects Shopify store via OAuth
+2. **Image analysis** — Google Vision API extracts visual attributes (color, material, style, use case) from product photos
+3. **Attribute merging** — Combines vision data with existing Shopify fields (title, vendor, type, tags, variants)
+4. **Generation** — Fine-tuned GPT-3.5-turbo writes 150-200 word descriptions optimized for conversion, not just SEO
+5. **Review queue** — Descriptions stage in admin dashboard for one-click approve/edit/reject
+6. **Push** — Approved descriptions write back to Shopify via Admin API
+
+### The Numbers
+
+- **7 active stores** averaging 200 descriptions/month each
+- **Pricing:** $0.70/description via monthly subscription ($199/mo for up to 300 descriptions)
+- **Cost per description:** $0.08 (API + compute)
+- **Margin:** 89%
+
+### The Honest Trade-off
+
+**Platform risk.** This entire business depends on Shopify's API terms. They've deprecated endpoints before (2022 REST Admin API sunset gave 18 months notice—I had 6 weeks to migrate). I maintain a parallel WooCommerce implementation that's 80% complete, just in case. That's dead code until it isn't.
+
+---
+
+## Hustle #3: Lead Enrichment & Outreach Sequencer
+
+**Monthly revenue:** ~$1,000  
+**Build time:** 4 weeks  
+**Tech stack:** TypeScript, Apify, Hunter.io API, Supabase, Resend, n8n  
+**Ongoing cost:** $120/month (Apify + Hunter + Resend + Supabase Pro)
+
+### The Problem I Solved
+
+B2B sales teams spend 60% of their time finding contact info and writing first-touch emails. The other 40% is follow-up—which they forget to send.
+
+### The Solution
+
+End-to-end cold outreach automation with a human-in-the-loop checkpoint:
+
+1. **ICP input** — Client defines ideal customer profile (industry, company size, role, geography)
+2. **Company discovery** — Apify actors scrape LinkedIn Sales Navigator / Apollo / Crunchbase for matching companies
+3. **Contact finding** — Hunter.io finds verified emails for target roles at those companies
+4. **Enrichment** — Pulls company news, funding rounds, tech stack (BuiltWith), recent hires
+5. **Email generation** — GPT-4 writes personalized first-touch + 3 follow-ups using enrichment data
+6. **Review queue** — Client approves/rejects/edits in n8n dashboard
+7. **Sending** — Resend handles delivery with proper warming, unsubscribe, bounce handling
+8. **Reply detection** — Webhook pauses sequence on reply; notifies client in Slack
+
+### The Numbers
+
+- **4 clients** on $250/month retainer (includes 500 leads + 2,000 emails)
+- **Cost per client/month:** ~$30 (API + email volume)
+- **Margin:** 88%
+- **Client results:** 12-18% reply rate, 2-4 booked calls/month per client
+
+### The Hon

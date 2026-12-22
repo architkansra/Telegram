@@ -1,65 +1,99 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run Workflows Without Paying a Subscription
+# Zero-Cost Automation: Building Production Workflows Without Paying for Tools
 
-I stopped paying for automation tools. Not because I object to subscriptions, but because most of what I need to automate costs nothing if you are willing to spend time instead of money. Over the last few years I have moved every repeatable task off paid platforms and onto free tiers, open-source software, and scripts I host myself. The result is a stack that costs exactly zero dollars per month, though it costs me a few hours of maintenance here and there.
+I've spent the last three years automating everything from invoice processing to social media scheduling without spending a dollar on automation platforms. No Zapier subscriptions. No Make (formerly Integromat) bills. No n8n cloud hosting fees. The stack runs on infrastructure I already pay for—servers, databases, and GitHub Actions minutes—and it handles roughly 12,000 task executions per month across my projects.
 
-## What zero-cost actually means
+Here's the actual architecture, the tools that earned their keep, and the one trade-off that still costs me time.
 
-Zero-cost automation does not mean zero-effort automation. It means you pay with setup time, debugging time, and your own server resources instead of a monthly credit-card charge. When something breaks, there is no support ticket to open. You are the developer, the DevOps engineer, and the customer-service department.
+## The Core Principle: Compute You Already Own
 
-The trade-off I accept is reliability versus price. A paid service usually handles uptime, rate limits, and API changes for you. A free tier or self-hosted tool makes those problems yours. I am okay with that for personal workflows and low-volume business tasks. I am not okay with it for mission-critical client infrastructure, which is where I draw the line.
+Every developer pays for compute somewhere. A $5 DigitalOcean droplet. A Railway hobby project. GitHub Actions' 2,000 free monthly minutes. Vercel's generous free tier. Cloudflare Workers' 100,000 daily requests. The trick is recognizing these as automation runtime, not just hosting.
 
-## The tools I use
+My primary automation engine is a single $6/month Hetzner CX22 (2 vCPU, 4 GB RAM, 40 GB SSD) running Docker. It hosts:
+- **n8n** (self-hosted, community edition) for visual workflows
+- **PostgreSQL** for state, queues, and logging
+- **Redis** for rate limiting and ephemeral locks
+- **Caddy** for TLS termination and reverse proxy
 
-These are the specific tools in my stack. All have permanent free tiers or are completely open-source.
+Total monthly cost: $6. The same droplet serves my personal site, a few client staging environments, and a Prometheus/Grafana stack. Automation is a passenger, not the driver.
 
-- **GitHub Actions**: 2,000 free minutes per month for private repositories, unlimited for public repositories. I use it to run scripts on a schedule without maintaining a server.
-- **Google Apps Script**: Completely free with a Google account. It runs JavaScript in Google’s cloud and can read/write Sheets, send email, and interact with Gmail.
-- **n8n (self-hosted)**: Source-available workflow automation. I run it on a $5 VPS using Docker. The community version is free; the cloud version is not.
-- **Python**: Standard library plus `requests` and `beautifulsoup4` for scraping and API work.
-- **Cron**: Built into Linux. I use it on the same VPS that runs n8n for jobs that do not need a visual workflow builder.
-- **Discord webhooks and Telegram bots**: Free notification endpoints. I send alerts to myself instead of paying for SMS or push services.
+## Workflow Categories That Actually Run Free
 
-## A concrete automation I run every day
+### 1. Event-Driven Webhook Handlers (GitHub Actions)
 
-I monitor a product page for price changes and post a message to a private Discord channel when the price drops. Here is the exact flow.
+GitHub Actions isn't just for CI/CD. The `workflow_dispatch` and `repository_dispatch` triggers let you invoke workflows from anywhere—cron, external webhooks, API calls.
 
-### Step 1: Write the checker script
+**Concrete example:** A client's Stripe webhook hits a GitHub Actions workflow via `repository_dispatch`. The workflow:
+1. Validates the signature using a secret stored in GitHub Environments
+2. Looks up the customer in Supabase (free tier)
+3. Generates a license key using a small Go binary compiled in the workflow
+4. Emails the key via Resend's free tier (3,000 emails/month)
+5. Logs the event to a Google Sheet via service account
 
-I keep a file called `check_price.py` in a private GitHub repository.
+Runtime: ~45 seconds. Cost: $0. Monthly volume: ~200 executions. Well under the 2,000-minute limit.
 
-```python
-import os
-import requests
-from bs4 import BeautifulSoup
+**The pattern:** Keep workflows stateless. Pass all context via the dispatch payload. Use `actions/cache` for dependency layers (Go modules, npm packages) to shave 15-20 seconds per run.
 
-URL = os.environ["TARGET_URL"]
-SELECTOR = os.environ["PRICE_SELECTOR"]
-WEBHOOK = os.environ["DISCORD_WEBHOOK"]
+### 2. Scheduled Batch Jobs (Systemd Timers + Docker)
 
-headers = {"User-Agent": "Mozilla/5.0 (compatible; PriceBot/1.0)"}
-response = requests.get(URL, headers=headers, timeout=15)
-response.raise_for_status()
+Cron is free. Systemd timers are free. Docker makes them portable.
 
-soup = BeautifulSoup(response.text, "html.parser")
-price_element = soup.select_one(SELECTOR)
+On that Hetzner box, I run a nightly job that:
+- Pulls analytics from Plausible's API (self-hosted on the same box)
+- Aggregates into daily rollups in PostgreSQL
+- Generates a static HTML report via a Jinja2 template
+- Commits the report to a private GitHub repo (GitHub Pages serves it)
 
-if not price_element:
-    raise SystemExit("Could not find price element on the page.")
+The Docker image is 47 MB (Alpine + Python + psycopg2 + requests). The systemd timer unit:
 
-current_price = price_element.get_text(strip=True)
-state_file = "last_price.txt"
+```ini
+[Unit]
+Description=Daily Analytics Rollup
+After=network-online.target docker.service
+Requires=docker.service
 
-try:
-    with open(state_file, "r") as f:
-        last_price = f.read().strip()
-except FileNotFoundError:
-    last_price = None
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=15m
 
-if current_price != last_price:
-    payload = {
-        "content": f"Price changed: {last_price} → {current_price}\n{URL}"
-    }
-    requests.post(WEBHOOK, json=payload, timeout=10)
-    with open(state_file,
+[Install]
+WantedBy=timers.target
+```
+
+No external scheduler. No $29/month cron service. The `RandomizedDelaySec` prevents thundering herd if I ever scale to multiple boxes.
+
+### 3. Long-Running Workers (n8n Self-Hosted)
+
+n8n's community edition has no execution limits. No "2,000 executions/month" ceiling. No "5 active workflows" cap. The only constraint is your hardware.
+
+I run three persistent workflows:
+- **RSS → Mastodon/Bluesky/LinkedIn:** Polls 12 feeds every 30 minutes, deduplicates via Redis SETNX, formats per-platform, posts via OAuth tokens stored in n8n credentials. ~180 posts/month.
+- **Invoice → Notion → PDF → Email:** Watches a shared Google Drive folder (service account), extracts line items with pdfplumber, creates Notion database entries, generates a branded PDF with WeasyPrint, emails via SMTP. ~40 invoices/month.
+- **GitHub Release → Changelog → Discord:** Triggers on `release` webhook, fetches merged PRs since last tag, categorizes by label, posts formatted embed. Zero manual changelog maintenance.
+
+n8n's SQLite default is fine for low volume. I switched to PostgreSQL after hitting "database is locked" errors around 500 executions/day. The migration took 20 minutes: export workflows, change `DB_TYPE=postgresdb`, import.
+
+## The Glue: Lightweight Custom Code
+
+Visual builders hit walls. Complex transforms, retry logic with exponential backoff, idempotency keys—these belong in code. I keep a small library of single-purpose CLIs in a private GitHub repo, each compiled to a static binary via GoReleaser (free for public, self-hosted for private via GitHub Actions).
+
+**Examples:**
+- `stripe-idempotent-charge` — wraps Stripe's idempotency keys, exits 0/1 for workflow consumption
+- `notion-batch-upsert` — batches 100 records per request, handles rate limits automatically
+- `pdf-extract-lineitems` — the pdfplumber wrapper mentioned above
+
+Each binary is ~3 MB. They live in `/usr/local/bin` on the Hetzner box and are callable from n8n's Execute Command node or GitHub Actions steps.
+
+**Version pinning:** Every workflow references a specific binary version (`pdf-extract-lineitems@v1.3.0`). Upgrades are deliberate, not implicit.
+
+## Secrets Management Without Vault
+
+HashiCorp Vault is overkill for a solo operation. My hierarchy:
+
+1. **GitHub Environments** — for CI/CD secrets (API keys, tokens). Scoped per repository. Audit log included.
+2. **n8n Credentials** — encrypted at rest via `N8N_ENCRYPTION_KEY` (set once on deploy). Supports OAuth2 refresh automatically.
+3. **`.env` file on the VPS** — for infrastructure secrets (DB passwords, Redis auth). Deployed via Ansible vault (free, agentless). One file, 30 lines, backed up to a private Gist.
+
+Rotation schedule:
