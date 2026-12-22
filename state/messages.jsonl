@@ -1,21 +1,3 @@
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-22T16:16:23Z"}
-{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: ElevenLabs vs Murf pricing per 10,000 spoken words for cours) - post BLOCK", "ts": "2026-12-22T16:16:23Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ElevenLabs vs Murf pricing per 10,000 spoken words", "ts": "2026-12-22T16:16:23Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-22T16:16:23Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-22T16:16:23Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T16:16:23Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T16:16:23Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T16:16:23Z"}
-{"type": "radar_source", "id": "news", "work": "news", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T16:16:23Z"}
-{"type": "topic_refetch", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-22T16:16:23Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-22T16:16:36Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-22T16:16:36Z"}
-{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: trending tool: rattle — None) - post BLOCK", "ts": "2026-12-22T16:16:36Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): trending tool: rattle — None", "ts": "2026-12-22T16:16:36Z"}
-{"type": "gate_bridge_stop", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-22T16:16:36Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-22T16:17:06Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-22T16:17:06Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T16:17:06Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T16:17:06Z"}
 {"type": "radar_source", "id": "news", "work": "news", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T16:17:06Z"}
 {"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: The worst advice juniors get is \"just build someth - 6h window, sab content works isko use karenge", "ts": "2026-12-22T16:17:18Z"}
@@ -398,3 +380,21 @@
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-22T18:03:34Z"}
 {"type": "survival_bake", "id": "mastodon", "work": "mastodon", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning online", "ts": "2026-12-22T18:03:34Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 40/40, queue total 13, bank total 12", "ts": "2026-12-22T18:03:36Z"}
+{"type": "ready_queue_pop", "id": "devto", "work": "devto", "detail": "pre-gated content instant publish (zero brains wait): Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-22T18:15:01Z"}
+{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: Beyond the bottleneck: Rapid AI prototyping with Model Specializer - Google Research", "ts": "2026-12-22T18:15:01Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 1/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-22-181501-beyond-t", "ts": "2026-12-22T18:15:03Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-22-181508-beyond-t", "ts": "2026-12-22T18:15:10Z"}
+{"type": "approval_needed", "id": "devto", "work": "devto", "detail": "poster: ⚠️ Post FAIL (agle run me retry): dev.to article: Beyond the bottleneck: Rapid A", "ts": "2026-12-22T18:15:24Z"}
+{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-22T18:15:24Z"}
+{"type": "bank_publish", "id": "bluesky", "work": "bluesky", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Earning online", "ts": "2026-12-22T18:15:26Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-22T18:15:59Z"}
+{"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning online", "ts": "2026-12-22T18:15:59Z"}
+{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: Earning online", "ts": "2026-12-22T18:16:01Z"}
+{"type": "approval_needed", "id": "bluesky", "work": "bluesky", "detail": "poster: ✅ Posted: Bluesky post: Earning online", "ts": "2026-12-22T18:16:04Z"}
+{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-22T18:16:04Z"}
+{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-22T18:16:06Z"}
+{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-22T18:16:07Z"}
+{"type": "ready_queue_pop", "id": "telegraph", "work": "telegraph", "detail": "pre-gated content instant publish (zero brains wait): China vows measures against US laws to restrict AI", "ts": "2026-12-22T18:16:10Z"}
+{"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: China vows measures against US laws to restrict AI chip exports - BBC", "ts": "2026-12-22T18:16:10Z"}
+{"type": "approval_needed", "id": "telegraph", "work": "telegraph", "detail": "poster: ✅ Posted: Telegraph article: China vows measures against US laws to restrict AI ", "ts": "2026-12-22T18:16:12Z"}
+{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 5/6", "ts": "2026-12-22T18:16:12Z"}
