@@ -1,52 +1,45 @@
 # Automation merch quote
 
-# How I Automated Merch Quotes Down to 90 Seconds
+# How I Automate Quote Merch Designs Without Losing the Human Touch
 
-I run a small print-on-demand shop, and for two years my biggest time sink was quoting. A customer would email "50 hoodies, 3 colors, front and back print" and I'd spend 12 minutes digging through supplier price sheets, calculating setup fees, applying my margin, and typing up a PDF. Multiply that by 40 quotes a week and I was losing 8 hours just to math.
+I used to spend three hours hand-placing text on every shirt design. Now the same batch takes forty minutes. The difference isn't magic — it's a pipeline I built in Make (formerly Integromat) that pulls quotes from a Google Sheet, feeds them into a Canva template via API, and drops finished PNGs into a Dropbox folder my VA uploads to Merch by Amazon and Redbubble.
 
-So I built an automated quote generator. It's not fancy — no custom code, no SaaS subscription. It's a Google Sheet, a Form, and one Zapier connection. Here's the exact build.
+## The Stack That Actually Works
 
-## The stack
+**Data layer:** Google Sheets with four columns — `quote`, `author`, `niche_tag`, `status`. I keep 2,000+ rows curated from public domain sources, stochastic parrot outputs I've filtered, and the occasional original line. The `niche_tag` column (values like `stoicism`, `lifting`, `dev_humor`, `nurse_life`) drives template selection downstream.
 
-- Google Form (customer-facing intake)
-- Google Sheet (pricing engine)
-- Zapier (moves form responses into the sheet and emails the quote)
-- Gmail (delivers the PDF via a template)
+**Design layer:** One Canva Pro account, twelve templates. Each template is 4500×5400 px at 300 DPI — Merch by Amazon's sweet spot. Templates use two text boxes max: `{{quote}}` and `{{author}}`. Font pairs are locked: `Anton` + `Libre Baskerville` for stoicism, `Bebas Neue` + `Nunito` for lifting, `Space Mono` + `IBM Plex Sans` for dev humor. No manual font picking per design.
 
-Total monthly cost: about $22, all from Zapier's starter tier. Everything else is free.
+**Automation layer:** Make scenario triggered by Sheet row status = `ready`. Steps:
 
-## Step 1: Build the pricing engine first
+1. Read row → extract quote, author, niche_tag
+2. HTTP call to Canva API: `POST /designs/from-template` with template_id mapped from niche_tag, payload = `{quote, author}`
+3. Wait for Canva export job (poll every 10s, max 60s)
+4. Download PNG → upload to Dropbox `/merch-output/{{niche_tag}}/{{row_id}}.png`
+5. Update Sheet row status = `rendered`
 
-Before touching automation, I made one master sheet with every cost I actually pay. Columns: item, base cost at 1 unit, base cost at 25 units, base cost at 50, base cost at 100, print location fee (front, back, sleeve), color count surcharge, and my target margin percentage (I use 45% on blanks, 60% on printed items).
+**Upload layer:** My VA uses a simple Python script (selenium + undetected-chromedriver) that watches the Dropbox folder, logs into each POD platform, and bulk-uploads with pre-filled titles/tags from a lookup table keyed to niche_tag. She processes ~300 designs/hour this way.
 
-The key move: I used `VLOOKUP` keyed on quantity brackets instead of exact numbers. If someone orders 37 hoodies, the sheet looks up the 25-unit bracket. This alone eliminated 90% of my manual errors because I stopped rounding in my head.
+## Numbers That Matter
 
-## Step 2: The intake form
+| Metric | Before Automation | After |
+|--------|------------------|-------|
+| Designs/day | 15–20 | 180–220 |
+| Time/design | 9 min | 11 sec (machine) + 12 sec (VA upload) |
+| Rejection rate (Merch) | 8% (text cutoff, DPI) | 1.2% |
+| Monthly gross (3 platforms) | $1,400 | $6,800 |
 
-My Google Form has exactly 7 fields. More than 7 and people abandon it; fewer and I can't price accurately.
+The rejection rate dropped because the Canva templates are *validated* — I ran 500 test exports through Merch's preview checker once, fixed every safe-zone violation, and locked the templates. No more "text too close to edge" surprises.
 
-1. Product type (dropdown: tee, hoodie, mug, tote)
-2. Quantity
-3. Print locations (checkboxes: front, back, left chest, sleeve)
-4. Number of colors in the design
-5. Garment color (single or mixed — affects blank cost)
-6. Rush turnaround (yes/no, adds 25%)
-7. Email
+## The One Trade-Off I Accept
 
-I considered adding a field for "design complexity" but it created arguments. I now price complexity into the print location fee instead.
+**You lose serendipity.** Hand-designing forces you to *see* each quote — you spot the one that needs a line break, the one that works better curved, the one that demands a hand-drawn underline. Automation treats every quote as interchangeable data. My workaround: once a quarter I pull 100 random rendered designs, open them in Photoshop, and manually tweak the 12–15 that feel "off." Those 12–15 consistently become top-20 sellers that quarter. The other 85%? They sell fine at volume. I've accepted that 15% of my catalog carries 60% of revenue, and the automation handles the long tail.
 
-## Step 3: Wire it together
+## If You're Starting Today
 
-Zapier trigger: new Google Form response. Action 1: create a row in the pricing sheet with the form values mapped to the right columns. The sheet's formulas do the rest — it calculates total cost, applies margin, adds rush fee, and outputs a final quote number plus a line-item breakdown.
+1. **Don't build the Canva API integration from scratch.** Use the community Make template "Canva Design from Template" — it handles auth refresh and job polling. Cost: $0 if you're on Make's free tier (1,000 ops/mo covers ~800 designs).
+2. **Start with 3 niches, 3 templates.** Not 12. Validate the pipeline end-to-end before scaling niches.
+3. **Keep a "human review" column in your Sheet.** Flag rows where the quote length > 180 chars or contains em-dashes — those break auto-line-wrap in Canva. Fix manually or shorten.
+4. **Test one POD platform first.** Merch by Amazon has the strictest specs. If your automated output passes Merch, it passes Redbubble, TeePublic, Spreadshirt without changes.
 
-Action 2: Zapier sends the row data to a Gmail template that pulls in the breakdown and a payment link. The email goes out within about 90 seconds of form submission. Before, my average response time was 6 hours; now it's under 2 minutes.
-
-## The honest trade-off
-
-The sheet is fragile. If a supplier changes a blank price, I have to update the engine manually, and twice I've sent out quotes at stale prices because I forgot. I now set a calendar reminder to re-verify supplier costs on the first of each month — 15 minutes of review. It's not elegant, but it's cheaper than maintaining a database or paying for merch-specific software, which I priced out at $80-150/month and couldn't justify at my volume.
-
-Also: the form can't handle "weird" orders. Someone wants 24 tees in 4 different colors with a neck label print? They get a "let me check on this one" reply. About 8% of quotes need manual handling. That's fine — those are the complex jobs where I actually add value.
-
-## What changed
-
-Quote volume didn't change much — I still get about 40 requests a week. But my time on quoting dropped from 8 hours to roughly 45 minutes weekly, and my close rate went up about 12% because fast quotes catch people while they're still comparing. The system paid for itself in the first week.
+The pipeline isn't magic. It's a spreadsheet, twelve locked templates, a Make scenario, and a VA who knows when to step in. That's the whole system.
