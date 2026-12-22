@@ -1,102 +1,177 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: What Actually Works in Production
+# Building Reliable AI Agent Workflows: A Practitioner’s Playbook  
 
-I've spent the last two years putting agent-based systems into production across three different companies. Most tutorials show you a clean diagram: user asks → agent thinks → tool calls → answer returns. Reality looks different. Here's what I've learned building workflows that don't fall over when users do unexpected things.
+When I first tried to stitch together a language model, a vector store, and a few custom tools, the result was a fragile script that broke every time the prompt changed. Over the past few years I’ve refined a repeatable pattern that lets me ship agents that stay stable across model upgrades, data refreshes, and shifting business requirements. Below is the exact workflow I use, the tools I rely on, and the one trade‑off I still accept.
 
-## The Architecture That Survives Contact
+---
 
-My current default stack: **LangGraph** for orchestration, **PostgreSQL** for state persistence, **Redis** for the message queue, and **OpenTelemetry** for observability. I've tried LangChain's older agent executor, AutoGen, and custom loops. LangGraph's checkpointing and human-in-the-loop primitives are the only ones that have handled production edge cases without constant patching.
+## 1. Define the Agent’s Contract First  
 
-A minimal viable agent workflow needs four components:
+Before any code, I write a **contract** – a markdown file that lists:
 
-```
-┌─────────────┐     ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-│  Ingestion  │────▶│  Planner    │────▶│  Executor   │────▶│  Verifier   │
-│  (normalize)│     │  (decompose)│     │  (tools)    │     │  (critique) │
-└─────────────┘     └─────────────┘     └─────────────┘     └─────────────┘
-```
+| Item | Description |
+|------|-------------|
+| **Goal** | One‑sentence business outcome (e.g., “Generate a compliant GDPR‑ready privacy notice for a new SaaS feature”). |
+| **Inputs** | Structured schema (JSON‑Schema) for the data the agent receives. |
+| **Outputs** | Expected format, validation rules, and success criteria. |
+| **Failure Modes** | What the agent should do when a tool errors, a policy violation is detected, or the model hallucinates. |
+| **Version** | Semantic version (e.g., `v1.2.0`) so downstream consumers can pin a stable contract. |
 
-Each component is a separate node with its own retry policy, timeout, and fallback. The planner node, for instance, gets 3 retries with exponential backoff (2s, 4s, 8s) before escalating to a human reviewer queue. The executor has a hard 30-second timeout per tool call—anything longer gets killed and retried once with a simplified prompt.
+Having this contract in the repo forces every later change to be reviewed against a concrete spec, not a vague “make it better”.
 
-## State Management: The Part Everyone Gets Wrong
+---
 
-Don't stuff everything into the LLM context window. I learned this after a workflow that worked fine in testing started hallucinating when real users sent 50-message conversations. Now I persist structured state to Postgres at every node transition:
+## 2. Choose a Minimal, Testable Core  
+
+I keep the **core loop** under 150 lines of Python. The skeleton looks like:
 
 ```python
-# Simplified checkpoint schema
-class WorkflowState(TypedDict):
+# core/agent.py
+from typing import Dict, Any
+from pydantic import BaseModel, ValidationError
+from tools.registry import ToolRegistry
+from llm.client import LLMClient
+
+class AgentInput(BaseModel):
     user_id: str
-    session_id: str
-    original_request: str
-    plan: List[PlanStep]
-    completed_steps: List[CompletedStep]
-    current_step_index: int
-    tool_results: Dict[str, Any]
-    error_count: int
-    human_review_required: bool
+    request: str
+    context: Dict[str, Any] = {}
+
+class AgentOutput(BaseModel):
+    answer: str
+    citations: list[str] = []
+    status: str = "success"
+
+def run_agent(payload: Dict[str, Any]) -> AgentOutput:
+    # 1️⃣ Validate contract
+    try:
+        inp = AgentInput(**payload)
+    except ValidationError as e:
+        return AgentOutput(answer="", status="invalid_input", citations=[str(e)])
+
+    # 2️⃣ Build prompt from contract + retrieved context
+    prompt = build_prompt(inp)
+
+    # 3️⃣ Call LLM with tool‑use enabled
+    llm = LLMClient(model="gpt-4o-mini", temperature=0.2)
+    response = llm.chat_with_tools(prompt, ToolRegistry.all())
+
+    # 4️⃣ Post‑process & validate output
+    try:
+        out = AgentOutput(**response.parsed)
+    except ValidationError as e:
+        return AgentOutput(answer="", status="invalid_output", citations=[str(e)])
+
+    return out
 ```
 
-The planner writes a plan (max 8 steps, each with a tool name, expected input schema, and success criteria). The executor reads one step at a time, executes, writes the result, increments the index. If the verifier rejects a step output, we decrement the index and re-plan from that point—not from scratch. This alone cut our rework loops by 60%.
+*Why this size?*  
+- **Fast unit tests** (≈ 30 ms per run).  
+- **Easy to swap** the LLM client or tool registry without touching business logic.  
+- **Auditable** – every line can be reviewed in a PR.
 
-## Tool Design: Constraints Over Freedom
+---
 
-Early on I gave agents access to 40+ tools "just in case." Error rates hovered around 35%. Now I cap at 8 tools per workflow, each with strict JSON Schema validation on input and output. A tool that returns unstructured text gets wrapped in a parser that either extracts structured data or throws a retryable error.
+## 3. Tool Registry: One Source of Truth  
 
-Example tool definition that actually works:
+All external capabilities (search, DB write, API call, code execution) live in `tools/registry.py`. Each tool implements a **single** `Tool` protocol:
 
 ```python
-class SearchKnowledgeBase(BaseModel):
-    query: str = Field(min_length=3, max_length=200)
-    filters: Optional[Dict[str, List[str]]] = Field(default=None)
-    max_results: int = Field(default=5, ge=1, le=20)
+# tools/base.py
+from typing import Protocol, Any
 
-    def execute(self) -> SearchResults:
-        # Vector search + keyword hybrid, returns structured chunks
-        ...
+class Tool(Protocol):
+    name: str
+    description: str
+    parameters: dict   # JSON‑Schema
+    def invoke(self, args: dict) -> Any: ...
 ```
 
-The planner sees the schema, not the implementation. This means I can swap the underlying search from Pinecone to Weaviate to PostgreSQL pgvector without touching the agent logic. I've done this twice now—takes about 4 hours including tests.
+Concrete example – a **vector‑search** tool:
 
-## The Verification Loop That Catches Hallucinations
+```python
+# tools/vector_search.py
+from tools.base import Tool
+from qdrant_client import QdrantClient
+from sentence_transformers import SentenceTransformer
 
-Every executor output passes through a verifier node before state advances. The verifier is a separate LLM call with a focused prompt:
+class VectorSearchTool:
+    name = "vector_search"
+    description = "Retrieve top‑k passages from the knowledge base."
+    parameters = {
+        "type": "object",
+        "properties": {
+            "query": {"type": "string"},
+            "top_k": {"type": "integer", "default": 5}
+        },
+        "required": ["query"]
+    }
 
-> "You are a quality checker. Given the original request, the plan step, and the tool output, determine if the step succeeded. Check: 1) Does the output match the expected schema? 2) Does it answer the step's success criteria? 3) Are there obvious hallucinations (made-up IDs, impossible dates, contradictory claims)? Return PASS/FAIL with specific reason."
+    def __init__(self, collection: str = "docs"):
+        self.client = QdrantClient(host="localhost", port=6333)
+        self.encoder = SentenceTransformer("all-MiniLM-L6-v2")
+        self.collection = collection
 
-This catches about 12% of executor outputs that would otherwise propagate garbage downstream. The verifier itself has a 95% agreement rate with human reviewers on a sample of 500 cases. The 5% disagreement is almost always borderline cases where the verifier is stricter—acceptable trade-off.
+    def invoke(self, args: dict) -> list[dict]:
+        vec = self.encoder.encode(args["query"]).tolist()
+        hits = self.client.search(
+            collection_name=self.collection,
+            query_vector=vec,
+            limit=args.get("top_k", 5)
+        )
+        return [{"text": h.payload["text"], "score": h.score} for h in hits]
+```
 
-## Human-in-the-Loop Without Blocking
+**Registration** (once at import time):
 
-Three triggers escalate to human review:
-1. **Error count > 2** on the same step (prevents infinite retry loops)
-2. **Verifier FAIL** on a step marked `critical: true` in the plan
-3. **User explicitly requests** via a "talk to human" button in the UI
+```python
+# tools/registry.py
+from tools.vector_search import VectorSearchTool
+from tools.http_request import HttpRequestTool
+# … other tools
 
-The human reviewer sees the full state: original request, plan, all completed steps with tool inputs/outputs, and the current stuck step. They can either provide corrected output (which gets written to state and the workflow continues) or rewrite the remaining plan. Average resolution time: 3 minutes. We handle ~200 escalations/day with 2 part-time reviewers.
+class ToolRegistry:
+    _tools = {
+        VectorSearchTool().name: VectorSearchTool(),
+        HttpRequestTool().name: HttpRequestTool(),
+    }
 
-## Observability That Lets You Sleep
+    @classmethod
+    def all(cls) -> list[Tool]:
+        return list(cls._tools.values())
 
-Every workflow run emits structured logs to OpenTelemetry with these attributes:
-- `workflow.id`, `workflow.version`, `workflow.name`
-- `node.name`, `node.duration_ms`, `node.status` (success/retry/fail/escalated)
-- `llm.model`, `llm.tokens_in`, `llm.tokens_out`, `llm.latency_ms`
-- `tool.name`, `tool.duration_ms`, `tool.status`
+    @classmethod
+    def get(cls, name: str) -> Tool:
+        return cls._tools[name]
+```
 
-I have a Grafana dashboard showing p50/p95/p99 latency per node, error rate by tool, escalation rate by workflow type, and token cost per successful completion. Alert fires if any workflow's success rate drops below 85% over a 100-run window. This has caught two regressions before users noticed: once when a model provider silently changed token limits, once when a database index went missing after a migration.
+*Benefit*: Adding a new capability is a single file + one line in `registry.py`. No monkey‑patching, no hidden globals.
 
-## Concrete Numbers From Production
+---
 
-| Metric | Value |
-|--------|-------|
-| Workflow success rate (no human) | 87% |
-| Human escalation rate | 8% |
-| Avg workflow duration | 4.2 seconds |
-| Avg tokens per workflow | 3,800 |
-| Cost per successful workflow | $0.034 |
-| Verifier false positive rate | ~3% |
-| Planner re-plan rate | 14% |
+## 4. Prompt Engineering as Code  
 
-These numbers are across ~50,000 workflow runs/month on a mix of GPT-4o and Claude 3.5 Sonnet. The cost figure includes all LLM calls, tool executions, and infrastructure.
+I treat prompts like any other source file – versioned, linted, and unit‑tested. A typical prompt template lives in `prompts/agent_v1.txt`:
 
-## The Honest
+```
+You are a compliance assistant. Using ONLY the retrieved passages, answer the user's question.
+Cite each fact with the passage ID in square brackets.
+If the answer cannot be derived from the passages, reply "I don't know" and set status="insufficient_context".
+```
+
+The `build_prompt` function injects the contract, retrieved context, and the user request:
+
+```python
+# core/prompt.py
+from pathlib import Path
+
+TEMPLATE = Path("prompts/agent_v1.txt").read_text()
+
+def build_prompt(inp: AgentInput) -> str:
+    # Retrieve context via the vector tool (synchronously for determinism)
+    from tools.registry import ToolRegistry
+    ctx_tool = ToolRegistry.get("vector_search")
+    passages = ctx_tool.invoke({"query": inp.request, "top_k": 5})
+
+    context_block = "\n".join(
