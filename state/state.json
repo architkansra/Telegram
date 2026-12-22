@@ -32,11 +32,11 @@
   "last_commit": "9277bdaf7897bf8c3326b5c0a86dcfece2017117",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "bangladesh women&apos;s national cricket team vs new zealand women&apos;s national cricket team match scorecard",
+    "topic": "How I automated client onboarding with a $29 Zapier template and sold 400 copies",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -153,7 +153,8 @@
     "building-a-no-code-ai-chatbot-that-sells-online-courses-and-": 1797975531.6593323,
     "leveraging-generative-ai-to-create-high-converting-email-seq": 1797975534.1638308,
     "bosch-launches-official-heat-pump-apis-for-local-and-remote-": 1797976554.7215276,
-    "bangladesh-women-apos-s-national-cricket-team-vs-new-zealand": 1797976669.6675375
+    "bangladesh-women-apos-s-national-cricket-team-vs-new-zealand": 1797976669.6675375,
+    "how-i-automated-client-onboarding-with-a-29-zapier-template-": 1797976921.6662064
   },
   "warmup": {
     "last_run": "2026-12-22 21:27",

@@ -1,96 +1,68 @@
 # Online earning basics
 
-# How I Built My First $500/Month Online Income Stream (And the Mistakes That Cost Me Three Months)
+# The Unromantic Truth About Earning Your First £500 Online
 
-I started with zero audience, zero technical skills, and a full-time warehouse job. Twelve months later, I had a system bringing in $500-700 monthly with about 8 hours of maintenance per week. Here's exactly what worked, what didn't, and the numbers behind each step.
+I spent eleven months chasing online income before I made a single penny that wasn't immediately swallowed by subscriptions I didn't need. That is not a disclaimer. That is the honest starting point, because most guides on this topic begin with the success and bury the failure.
 
-## The Foundation: Pick One Model and Go Deep
+Here is what actually worked, what didn't, and what I would do differently if I were starting again tomorrow.
 
-I wasted my first three months dabbling—affiliate marketing one week, print-on-demand the next, dropshipping after that. Each pivot reset my learning curve to zero.
+## The First Mistake: Buying Tools Before Having a System
 
-**What finally stuck:** Digital products. Specifically, Notion templates for freelance writers.
+My first three months were a graveyard of abandoned SaaS dashboards. I signed up for a keyword research tool at £49 a month, a course platform at £79 a month, and an email marketing service at £29 a month. None of them produced income because I had no audience and no offer. The combined cost was £157 monthly. Over four months, that was £628 spent to earn nothing.
 
-Why this model:
-- Zero marginal cost per sale
-- No inventory, shipping, or customer service escalations
-- I could build the product once during weekends
-- Marketplaces (Gumroad, Etsy, Notion's own template gallery) handled payment processing and delivery
+The lesson: tools are multipliers, not foundations. A multiplier of zero is still zero.
 
-**The trade-off:** You trade upfront time for ongoing passive income. My first template took 40 hours to build and earned $12 its first month. Month six: $340 from that same template plus two others.
+What I should have done first was identify one specific skill I already possessed that someone would pay for. For me, that was writing clear, structured documentation for small software teams. For you, it might be spreadsheet modelling, basic graphic design, customer support writing, or video editing. The skill matters less than the specificity.
 
-## Month 1-2: Research That Actually Moves the Needle
+## The Actual Sequence That Produced Income
 
-Skip "market research" courses. Do this instead:
+Once I stopped buying tools, I followed this order:
 
-1. **Go to Reddit.** Search r/freelancewriting, r/Upwork, r/Notion. Sort by "top past year." Read 50 threads. Copy-paste every pain point into a spreadsheet. I found 47 distinct complaints—"client onboarding chaos," "invoicing nightmares," "proposal templates that don't convert."
+**Step 1: Define the offer in one sentence.** Not "I help businesses grow." Instead: "I write API documentation for two-person developer teams that have outgrown their README files." Specificity filters out bad-fit clients and attracts good ones.
 
-2. **Validate with 5 conversations.** I DM'd 20 freelance writers on Twitter. Five replied. I asked: "What's the one Notion template you'd pay $15-30 for tomorrow?" Three said "client project tracker with invoice automation." Two said "proposal builder with win-rate analytics."
+**Step 2: Build a proof asset.** I rewrote the documentation for an open-source tool I used personally, published it on GitHub, and referenced it in outreach. This took about twelve hours. It cost nothing.
 
-3. **Build the MVP in 2 weekends.** Not perfection. Functional. My first template had: project dashboard, client CRM, invoice generator (formula-based), proposal template with toggle sections. Ugly but worked.
+**Step 3: Manual outreach, ten messages per day.** I used LinkedIn search and filtered for companies with 2-10 employees in software. I sent personalised messages — not templates — referencing something specific about their product. My conversion rate was roughly one conversation per fifteen messages, and one paid project per four conversations. At ten messages per day, that produced approximately one paid project every six weeks.
 
-**Tool stack (total cost: $0):**
-- Notion (free personal plan)
-- Gumroad (free tier, 10% + $0.30 per sale)
-- Loom (free) for demo video
-- Canva (free) for thumbnail
+**Step 4: Deliver and ask for a referral.** My first paid project was £350. The client referred me to another team, which became £420. By the third month, I had two ongoing retainers at £200 each per month.
 
-## Month 3: The Launch That Flopped (And the Fix)
+That is roughly £650 per month, which is not life-changing but is real, and it arrived because the sequence was disciplined, not because I found a secret.
 
-I listed on Gumroad. Tweeted once. Got 3 sales. $36 revenue for 40 hours of work.
+## The Numbers Nobody Puts in the Headline
 
-**What changed:**
-- Posted the template in 3 relevant Notion communities (r/NotionTemplates, Notion subreddit's monthly showcase, a Discord with 2,000 members)
-- Wrote a 1,200-word case study: "How I Track 12 Freelance Clients Without Losing My Mind" — published on Medium (free account), LinkedIn, and my Gumroad product description
-- Added a "free mini-version" (just the project dashboard) as a lead magnet. 200 downloads in week one. 14 converted to paid within 30 days.
+Here is the honest accounting:
 
-**Conversion math:** 200 free downloads → 45 email signups (via Gumroad's follow-up) → 14 paid sales = 31% email-to-paid conversion. That's the number I optimize now.
+- Months 1-4: £0 income, £628 in unnecessary tool spend
+- Month 5: £350 (one project)
+- Month 6: £420 (one project from referral)
+- Month 7: £400 (two retainers) plus £350 (new project) = £750
+- Month 8: £400 (retainers) plus £500 (new project) = £900
 
-## Month 4-6: Systematize the Boring Stuff
+The trajectory is real but slow. There were weeks where I sent messages and heard nothing. There were days I questioned whether the silence meant I was bad at this or just early. I cannot tell you which it was. I can tell you that persistence through silence was the only variable I controlled.
 
-Revenue grew from $180 to $520/month. Time dropped from 15 hrs/week to 6 hrs/week. Here's the system:
+## The Tools I Actually Use Now
 
-**Weekly (30 minutes Monday):**
-- Check Gumroad dashboard: sales, refund rate, traffic sources
-- Reply to support emails (usually 2-3/week: "how do I duplicate this?" "formula broke")
-- Schedule 1 tweet + 1 LinkedIn post using Buffer (free tier)
+After I had income, I added tools back in — but only those that saved time on tasks I was already doing manually:
 
-**Monthly (2 hours, first Saturday):**
-- Update templates for Notion API changes (happens quarterly)
-- Refresh screenshots in product listings
-- Review search terms in Gumroad analytics → add missing keywords to description
-- Transfer earnings to high-yield savings (4.5% APY) — this compounds
+- **Notion** for client onboarding checklists (free tier)
+- **Stripe** for invoicing (£0 fixed fee, percentage per transaction)
+- **Calendly** for scheduling (free tier)
+- **Loom** for quick async video explanations to clients (£0 on the basic plan)
 
-**Quarterly (4 hours):**
-- Build one new template based on support requests
-- A/B test pricing ($22 vs $27 vs $32 — $27 won consistently)
-- Prune low-performing traffic sources
+Total monthly tool cost: approximately £0-£15 depending on transaction volume. Compare that to the £157 I was paying when I had nothing to multiply.
 
-## The Honest Limitation
+## The One Honest Limitation
 
-**Platform dependency.** Gumroad takes 10% + $0.30. Notion could change their template policy. Etsy takes 6.5% + $0.20 listing fees. Algorithm changes on Twitter/LinkedIn can cut traffic 50% overnight.
+This approach does not scale gracefully. Manual outreach at ten messages per day is a ceiling, not a ladder. You can raise your rates, but you cannot raise your hours indefinitely. I hit a wall around £2,000 per month where additional income required either hiring someone or rebuilding my offer into something productised, which I have not yet done.
 
-**My mitigation:** Every free download captures an email. I own the list (ConvertKit free tier, up to 1,000 subscribers). If every platform disappears tomorrow, I still have 847 people who raised their hand for "freelance writer Notion templates." I can sell directly via Stripe + Notion's public share link.
+If your goal is £500 to £1,500 per month from a skill you already have, this path works. If your goal is £10,000 per month within a year, you need a different model — likely audience-building, productised services, or team leverage — and I am not the person to advise you on that, because I have not done it.
 
-## Numbers at Month 12
+## Where to Start This Week
 
-| Metric | Value |
-|--------|-------|
-| Monthly revenue | $580 (3-month avg) |
-| Active templates | 4 |
-| Email subscribers | 1,240 |
-| Weekly maintenance | 6-8 hours |
-| Refund rate | 2.1% |
-| Primary traffic | 62% organic search, 28% email, 10% social |
-| Cost basis | $0 (all free tools) |
+1. Write down three skills you can perform without instruction.
+2. For each, write a one-sentence offer as specific as the API documentation example above.
+3. Pick the one that feels most concrete and least embarrassing to say aloud.
+4. Build one proof asset — a sample, a case study, a rewritten example — in under fifteen hours.
+5. Send ten personalised outreach messages. Then ten more the next day.
 
-## If You're Starting Today
-
-1. **Pick one skill you already use at work.** Project management? Build a client onboarding template. Excel wizard? Build a financial tracker for creators. Don't learn a new tool *and* a new business model simultaneously.
-
-2. **Set a 40-hour build cap.** If version 1 takes longer, you're over-engineering. Ship ugly.
-
-3. **Get 10 people to use it free.** Their feedback > your assumptions. My invoice automation formula broke for anyone outside the US—fixed in v1.1 because a Canadian user told me.
-
-4. **Ignore "passive income" marketing.** This is front-loaded active work. Month 1-3: 15-20 hrs/week. Month 6+: 5-8 hrs/week. It becomes *less* active, never zero.
-
-5. **Track one metric weekly.** Not revenue—too noisy early on. Track "conversations with potential customers." Mine went 0 → 3 → 12 → 28 → 4
+Do not buy any software. Do not enrol in any course. Do not redesign your LinkedIn banner. Start with the offer and the outreach. Everything else is decoration until someone pays you.
