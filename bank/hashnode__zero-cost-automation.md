@@ -1,152 +1,44 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Running Production Workflows Without a Monthly Bill
+# Zero-Cost Automation: My $0 Stack for Online Earnings
 
-I've been running automated workflows for side projects and client work for years without paying for CI/CD, scheduling, or hosting. The trick isn't finding one magical free platform—it's stitching together several free tiers that each do one thing well. Here's the actual stack I use, the specific limits I hit, and the one trade-off I accept.
+I built my first automated earner with a free Google Sheet, a 50-line Apps Script, and a Telegram bot. It cost nothing to launch, and it still runs while I sleep. Here is the exact setup I use, the numbers behind it, and the one trade-off you need to accept.
 
-## The Stack That Costs $0/Month
+## The tools I actually use
 
-| Layer | Tool | Free Tier Limit | What I Use It For |
-|-------|------|-----------------|-------------------|
-| Compute | Oracle Cloud Always Free | 4 ARM cores, 24 GB RAM, 200 GB block storage | Always-on VM for cron, n8n, Uptime Kuma |
-| CI/CD | GitHub Actions | 2,000 minutes/month (private repos) | Build, test, deploy on push |
-| Hosting | Cloudflare Pages | Unlimited sites, 500 builds/month | Static sites, edge functions |
-| Database | Supabase | 500 MB Postgres, 1 GB file storage | App data, auth, realtime |
-| Monitoring | Uptime Kuma (self-hosted) | Unlimited checks on your VM | HTTP/TCP/keyword checks, status page |
-| Workflow | n8n (self-hosted) | Unlimited on your VM | Webhook handlers, ETL, notifications |
-| DNS/Edge | Cloudflare | Unlimited zones, workers (100k/day) | DNS, WAF, cache, Workers |
+Every piece of this stack has a permanent free tier. I do not pay for hosting, databases, or automation minutes.
 
-All of these have stayed free for years. Oracle's "Always Free" tier is the only one that requires a credit card at signup (for verification), but it never bills.
+- **Google Sheets**: Acts as my lightweight database. It holds up to 10 million cells per spreadsheet, which is more than enough for tracking leads, prices, or content queues.
+- **Google Apps Script**: The engine that reads the sheet, runs logic, and sends webhooks. The free allowance is 100 triggers per day per script, which I have never come close to exceeding.
+- **GitHub Actions**: Handles scheduled jobs that need more than a simple spreadsheet can do. The free tier gives 2,000 minutes per month for public repositories; my workflows use roughly 15 minutes a month.
+- **Telegram Bot API**: Sends alerts when a job finishes or breaks. Free, no credit card required, and I can manage it from my phone.
+- **Cloudflare Pages**: Hosts simple landing pages or redirect scripts at no cost, with automatic SSL included.
 
-## A Real Pipeline: Content → Build → Deploy → Monitor
+## A concrete workflow: monitor, match, notify
 
-Here's a concrete workflow I run for a documentation site. Every piece is version-controlled and reproducible.
+I run a price-monitor loop that feeds affiliate links. Here is the step-by-step:
 
-### 1. Repository Structure
+1. I list target URLs and threshold prices in a Google Sheet. Currently I track 12 items.
+2. An Apps Script runs every six hours. It fetches each page, parses the price, and compares it to my threshold.
+3. If a price drops below the threshold, the script writes the row to a "alerts" tab and sends a Telegram message with the product link and my affiliate ID.
+4. A second GitHub Action runs once daily, pulls the alerts tab, and formats a markdown post for a static site hosted on Cloudflare Pages.
+5. The site updates automatically. Visitors click the affiliate link, and if they buy, I earn a commission.
 
-```
-docs-site/
-├── .github/workflows/deploy.yml
-├── package.json
-├── src/
-│   ├── content/          # Markdown files
-│   ├── components/       # Astro components
-│   └── pages/            # Routes
-├── scripts/
-│   └── validate-links.mjs
-└── n8n-workflows/
-    └── webhook-handler.json
-```
+In a typical month, this loop sends about 40 notifications and generates a handful of sales. The revenue is modest, but the cost is exactly zero.
 
-### 2. GitHub Actions: Build + Deploy (`.github/workflows/deploy.yml`)
+## Scaling without spending money
 
-```yaml
-name: Deploy to Cloudflare Pages
+When I wanted to add email alerts instead of just Telegram, I connected a free SMTP relay that allows 12,000 emails per month. I use a custom domain through a free DNS provider, and I point a subdomain to my Cloudflare Pages site. No part of this chain requires a credit card.
 
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+The key rule I follow is: if a tool asks for payment before I have proven the workflow earns more than the cost, I replace it with a free alternative or build the logic inside Apps Script.
 
-permissions:
-  contents: read
-  deployments: write
+## The honest limitation
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-      
-      - name: Install dependencies
-        run: npm ci
-      
-      - name: Validate internal links
-        run: node scripts/validate-links.mjs
-      
-      - name: Build
-        run: npm run build
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-      
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/pages-action@v1
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: docs-site
-          directory: dist
-          branch: main
-```
+Free tiers come with hard ceilings. If my Apps Script hits the daily trigger limit or my GitHub Actions minutes run out, the automation stops silently. There is no support ticket to file, and no one restarts it for me. I have to check the logs, fix the breakage, and redeploy manually. Zero-cost automation is reliable until it is not, and then the maintenance is entirely on me.
 
-**Minutes used per deploy**: ~2-3 minutes. At 2,000 minutes/month, that's ~800 deploys—plenty for a documentation site.
+## How to start this weekend
 
-### 3. The Link Validator (`scripts/validate-links.mjs`)
-
-This catches broken internal links before they deploy. It's 40 lines, no dependencies:
-
-```javascript
-import { readFileSync } from 'fs';
-import { globSync } from 'glob';
-import { resolve } from 'path';
-
-const files = globSync('dist/**/*.html');
-const allIds = new Set();
-const errors = [];
-
-// Collect all IDs
-for (const file of files) {
-  const html = readFileSync(file, 'utf-8');
-  const matches = html.matchAll(/id="([^"]+)"/g);
-  for (const match of matches) {
-    allIds.add(match[1]);
-  }
-}
-
-// Check anchor links
-for (const file of files) {
-  const html = readFileSync(file, 'utf-8');
-  const matches = html.matchAll(/href="#([^"]+)"/g);
-  for (const match of matches) {
-    if (!allIds.has(match[1])) {
-      errors.push(`${file} -> #${match[1]} (missing)`);
-    }
-  }
-}
-
-if (errors.length) {
-  console.error('Broken internal links:\n', errors.join('\n'));
-  process.exit(1);
-}
-console.log('All internal links valid');
-```
-
-### 4. Oracle Cloud VM Setup (One-Time, ~20 Minutes)
-
-```bash
-# 1. Create instance: VM.Standard.A1.Flex, 4 OCPU, 24 GB RAM, Ubuntu 22.04
-# 2. SSH in, then:
-
-# Docker + Compose
-curl -fsSL https://get.docker.com | sh
-sudo usermod -aG docker $USER
-newgrp docker
-
-# Directory for persistent data
-mkdir -p ~/services/{n8n,uptime-kuma,postgres}
-
-# docker-compose.yml
-cat > ~/services/docker-compose.yml << 'EOF'
-version: '3.8'
-
-services:
-  n8n:
-    image: n8nio/n8n:latest
-    restart
+1. Open a new Google Sheet and label columns: Item, URL, Threshold Price, Current Price, Status.
+2. Open Extensions > Apps Script and write a function that uses `UrlFetchApp` to read one URL and write the result back to the sheet.
+3. Set a time-driven trigger in Apps Script to run that function every six hours.
+4. Create a Telegram bot with BotFather, copy the API token, and add `Url
