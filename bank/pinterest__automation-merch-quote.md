@@ -1,94 +1,48 @@
 # Automation merch quote
 
-# How I Automate Quote Graphics for Merch Without Losing My Mind
+# Automating Merch Quotes: How I Cut Quote Time From 45 Minutes to 4
 
-I used to spend three hours hand-placing text on mug mockups. Then I built a system that cranks out 50 ready-to-upload designs in 45 minutes. Here's the actual workflow.
+For a long time, I dreaded Mondays. That was quote day. A buyer emails asking for 500 custom hoodies with embroidery, I'd dig through price sheets, call the supplier for current blanks pricing, calculate decoration per location, add margin, format it in a PDF, and send. Forty-five minutes per quote, sometimes more if the supplier didn't answer. I was doing 12-15 quotes a week. That's nearly a full workday gone.
 
-## The Stack That Actually Works
+I now do those same quotes in about four minutes each. Here's the system I built, what it actually costs, and where it still breaks.
 
-**Design layer:** Figma (free tier) with auto-layout frames  
-**Data layer:** Google Sheets → CSV export  
-**Automation layer:** Photopea's scripting API (free, browser-based)  
-**Mockup layer:** Placeit API ($14.95/month) or free PSD templates from Yellow Images  
+## The Stack
 
-Total monthly cost: $15 if you need high-res mockups, $0 if you're fine with 1200px Placeit previews.
+Three tools, roughly $70/month total:
 
-## Step 1: Structure Your Quote Library
+- **Google Sheets** as the pricing database (free). One tab per supplier, columns for blank cost, decoration type, per-unit price breaks at 24/48/72/144/288/500/1000, freight estimates by zone, and margin target.
+- **Make.com** (formerly Integromat) at $16/month for 10,000 operations. This is the glue. It watches a Gmail label called "quote-request", parses the email, runs the calculation, generates the PDF, and drafts the reply.
+- **PandaDoc** at $49/month for the quote template with e-signature. I could have used a free PDF generator, but PandaDoc gives me open-tracking and lets buyers approve directly, which cut my close rate from "maybe 30%" to something I can actually see.
 
-Column A: Quote text (max 180 characters for legibility on thumbnails)  
-Column B: Author/attribution  
-Column C: Niche tag (stoicism, gym, coding, mom-life, etc.)  
-Column D: Font pairing code (see below)  
-Column E: Color scheme code  
-Column F: Product type (tee, mug, poster, tote)
+Total: about $780/year. I recovered that in the first two weeks.
 
-I keep 2,000+ rows in this sheet. Each niche gets its own tab. The font/color codes map to preset variables in Figma — more on that in a second.
+## The Workflow
 
-## Step 2: Figma Template With Real Variables
+**Step 1: Standardize the intake.** This was the hardest part. Buyers send vague emails: "500 hoodies, navy, with our logo, need them by Friday." Useless for automation. I created a one-page quote request form on my site (Jotform, free tier) with dropdowns: garment type, quantity, decoration method (screen print, embroidery, heat transfer, DTG), number of print locations, number of thread colors, delivery ZIP. Now 80% of requests come through structured data. The other 20% I still handle by hand, and I'm fine with that.
 
-Create one master frame per product ratio:
-- 4500×5400px for tees (Printful spec)
-- 3600×3600px for mugs
-- 2700×3600px for posters
+**Step 2: The Make.com scenario.** When a form submits, Make pulls the data, looks up the supplier tab in Google Sheets using the garment type and quantity, calculates:
+- Blank cost × quantity
+- Decoration cost based on method and locations
+- Freight (I use a flat table by ZIP zone, 1-8, not real-time carrier quotes — more on this below)
+- My margin (I use 42% markup on total cost, which lands around 30% margin)
+- Round to the nearest dollar, add a "good for 14 days" note
 
-Inside each frame: auto-layout text boxes bound to Figma variables. I define 12 font pairings as variable collections — `font-pair-01` = "Anton + DM Sans", `font-pair-02` = "Bebas Neue + Inter", etc. Same for color schemes: `scheme-mono`, `scheme-earth`, `scheme-neon`, `scheme-pastel`.
+**Step 3: PDF generation.** Make sends the variables to PandaDoc via API. PandaDoc populates the quote template — line items, terms, logo, signature block. Returns a PDF link. Make emails it to the buyer from my address with a pre-written but personalized body.
 
-When the CSV hits the script, it swaps variables by code. No manual font picking per design.
+**Step 4: Follow-up automation.** If PandaDoc shows the quote unopened after 48 hours, Make sends a nudge. If opened but not signed after 72 hours, it sends a different nudge offering a price break at next quantity tier. This single addition recovered about 8 deals last quarter that I would have forgotten about.
 
-## Step 3: The Photopea Script (Copy-Paste Ready)
+## The Honest Limitation
 
-```javascript
-// Photopea batch script - paste into File > Scripts > Run Script
-var csv = app.open("quotes.csv"); // your exported sheet
-var template = app.open("master.psd"); // your layered PSD export from Figma
+Freight. My flat zone table is wrong often enough to matter. I charge a fixed estimate per zone, and actual carrier rates swing 15-25% depending on weight and dimensions. On large orders I sometimes eat $200-400 in shipping variance. I've considered integrating EasyPost for real-time rates, but that adds API complexity and the quotes would change if I re-ran them, which confuses buyers. My compromise: I pad freight by 12% and reconcile at invoicing. Most buyers don't notice; a few push back and I eat the difference to keep them. If you're doing small, light items this matters less. For heavy fleece and bulk hoodies, it matters a lot.
 
-for (var i = 1; i < csv.layers.length; i++) { // skip header row
-  var row = csv.layers[i].textItem.contents.split(",");
-  var quote = row[0].replace(/"/g, "");
-  var author = row[1];
-  var fontCode = row[3];
-  var colorCode = row[4];
-  var product = row[5];
+## Time Math
 
-  var doc = template.duplicate();
-  doc.activeLayer = doc.layers.getByName("QUOTE_TEXT");
-  doc.activeLayer.textItem.contents = quote;
-  doc.activeLayer.textItem.font = fontMap[fontCode];
-  doc.activeLayer.textItem.color = colorMap[colorCode];
+Before: ~45 min × 13 quotes = 9.75 hours/week.
+After: ~4 min × 13 quotes = 52 minutes/week, plus about 30 min/week maintaining price sheets when suppliers update.
+Net saved: roughly 9 hours/week. At my effective rate, that's the difference between a sustainable business and burnout.
 
-  doc.activeLayer = doc.layers.getByName("AUTHOR_TEXT");
-  doc.activeLayer.textItem.contents = "— " + author;
+## What I'd Do Differently
 
-  var outfile = new File("~/output/" + product + "_" + i + ".png");
-  var opts = new PNGSaveOptions();
-  doc.saveAs(outfile, opts, true);
-  doc.close(SaveOptions.DONOTSAVECHANGES);
-}
-```
+Start with the intake form before building anything else. I built the automation first, then realized half my emails had no usable data. The form is the bottleneck, not the calculation. Also, lock your margin targets in writing before automating — I changed mine three times in month one, which meant re-running scenarios and re-issuing quotes. Pick a number, ship it, adjust next quarter.
 
-`fontMap` and `colorMap` are objects you define at the top matching your Figma codes. Takes about 20 minutes to configure the first time. After that: export CSV, run script, walk away.
-
-## Step 4: Mockup Automation
-
-If you have Placeit API access, their endpoint accepts image URLs and returns mockup URLs. I use a simple Node script that:
-1. Uploads each PNG to S3 (or Imgur anonymous)
-2. Calls Placeit with product ID + image URL
-3. Downloads the 2000×2000 mockup
-4. Renames file: `sku_niche_quote-first-three-words.png`
-
-Without API: drag the PNG folder into a Photoshop droplet that applies your saved mockup PSD actions. Batch → 500 files in 12 minutes on an M1 Mac.
-
-## The Numbers That Matter
-
-- **Setup time:** 6 hours first run (template building, variable mapping, script debugging)
-- **Per-batch time:** 45 minutes for 50 designs (CSV prep → script → mockup → rename → upload)
-- **Rejection rate:** ~3% (usually text overflow on mug wrap)
-- **Upload-ready files per hour:** ~65 including metadata entry
-
-## One Honest Trade-Off
-
-The system produces *competent* designs, not *remarkable* ones. Kerning on curved mug wraps stays imperfect. Long quotes on tees sometimes need manual line-break tweaks. I still hand-finish the top 10% of sellers each month — the ones that actually move units. Automation gets me to "good enough to test" at scale. Craft gets me to "good enough to scale."
-
----
-
-**File naming convention I use:** `MERCH_STOIC_047_marcus-aurelius-control.png` — platform_niche_sku_slug. Keeps Pinterest boards and Shopify imports searchable without a database.
+If you're quoting custom merch and spending more time generating numbers than selling, this setup pays for itself fast. Start with the form. Everything else follows.
