@@ -1,58 +1,55 @@
 # Agent pipelines
 
-# Agent Pipelines: How I Chain LLMs So One Failure Doesn't Kill the Whole Job
+# Agent Pipelines I Actually Trust in Production
 
-I've been running agent pipelines for about eighteen months now, and the single biggest lesson I learned the hard way is this: a pipeline is not a chatbot with extra steps. It's a production line where every station can break, and if you don't design for breakage, you'll spend your evenings re-running jobs by hand.
+I built my first agent pipeline because I was tired of one giant prompt that did everything and failed silently. Six agents, one shared context store, and a queue in front. It took me three weekends to get it stable, and most of that work was not the AI part. It was the plumbing. Here is what I kept.
 
-Here's what actually works for me.
+## What I Mean by a Pipeline
 
-## What I Mean by "Pipeline"
+An agent pipeline is a sequence of small, specialized agents where the output of one becomes the input of the next, with a deterministic orchestrator in between. Not a single agent "thinking harder." Each agent has one job, a strict output schema, and a retry policy. The orchestrator decides routing, retries, and when to stop. Models can be swapped per stage.
 
-When I say agent pipeline, I mean a sequence where the output of one LLM call becomes the input to the next, often with a tool call or a code step in between. My most reliable one looks like this:
+I run mine with LangGraph for state and routing, Pydantic for schemas, Redis for the task queue, and Postgres for run logs. I have used CrewAI and AutoGen on smaller projects; LangGraph won once I needed branching and human-in-the-loop steps.
 
-1. **Fetch** — pull raw input (a product page, a SERP result, a CSV row)
-2. **Extract** — an LLM call with a strict JSON schema outputs structured fields
-3. **Transform** — a Python step cleans, validates, and routes the data
-4. **Generate** — a second LLM call writes the final artifact (description, listing, email)
-5. **Check** — a third LLM call (different model) scores the artifact against a rubric
-6. **Gate** — if score < 4/5, loop back to Generate with the critique; if it fails 3 times, route to a human queue
+## The Shape That Survived
 
-That's six stages. The version I shipped first had three stages and no gate. It produced garbage roughly one in four runs and I couldn't tell which run was the garbage one. The gate alone cut my bad-output rate from ~25% to under 4%.
+My current production pipeline has five stages:
 
-## The Tools I Actually Use
+1. **Intake agent** — classifies the request into one of nine categories and extracts entities. Small model, fast. Outputs JSON only.
+2. **Planner agent** — given the category and entities, produces a numbered plan with a tool budget (max calls, max tokens).
+3. **Executor agent** — runs the plan, calling tools. Runs in a loop capped at 8 iterations.
+4. **Critic agent** — checks the executor output against the original request and a rubric. Returns pass or a list of specific defects.
+5. **Formatter agent** — turns the approved result into the final artifact (markdown, JSON, email draft).
 
-- **LangGraph** for orchestration. I tried CrewAI and AutoGen first. CrewAI was fine for demos; AutoGen's group chat model made debugging a nightmare because I couldn't tell which agent said what when. LangGraph's explicit edges and state object meant I could replay a failing run by feeding it the saved state.
-- **Pydantic** for every boundary. Every stage's output is a typed model. If stage 2 returns a string where stage 3 expects a float, the pipeline fails loudly at stage 2 instead of producing a plausible-looking wrong number three steps later.
-- **SQLite** for state persistence. Not Postgres, not Redis. A single file I can copy, inspect with a GUI, and delete when I'm testing. For my volume (a few thousand runs per week), SQLite is faster than the network round-trip to managed Postgres.
-- **Instructor** for structured output. I stopped writing regex parsers on LLM output the day I discovered Instructor. Constrained decoding plus Pydantic validation means I get either a valid object or a clear error, never a half-parsed mess.
+Between each stage, the orchestrator validates the schema. If validation fails twice, the run goes to a dead-letter queue and a human reviews it. That single rule removed most of my "mystery failures."
 
-## The Three Rules That Made It Reliable
+## Numbers That Matter to Me
 
-**Rule 1: Never let an LLM decide to call a tool without a schema.** Free-form tool use is how you get an agent that calls `delete_record` because it "thought it would help." Every tool has a typed argument model and a max-retries of 2 on validation failure. After that, it raises and the run halts.
+- Median end-to-end run: 14 seconds
+- P95: 47 seconds
+- Tool calls per run, median: 3, cap: 8
+- Cost per run: roughly $0.04 with a mix of a cheap model for intake/formatting and a stronger one for planning/execution
+- Failure rate after schema validation and retries: under 2%, down from about 19% with the single-prompt version
 
-**Rule 2: Separate the planner from the executor.** One agent figures out what to do; a different code path does it. When I let the same agent both plan and execute, it would occasionally "plan" by just doing the thing, skipping steps, and then report success. Splitting them fixed this. The planner outputs a JSON plan; the executor runs it deterministically.
+The cost drop surprised me. Splitting the work let me use a small model for two stages, and the critic caught enough errors that I stopped over-engineering the executor prompt.
 
-**Rule 3: Idempotency keys on every external write.** Every API call that mutates state gets a key derived from `hash(run_id, stage, input_hash)`. If a stage retries, it doesn't double-create a listing or double-send an email. This single change eliminated the duplicate-listing problem I was having with a marketplace API.
+## The Details That Actually Mattered
 
-## A Concrete Example: Product Listing Pipeline
+**Idempotency keys.** Every run gets a key derived from the request hash plus a version string. If the same request arrives twice, the second one returns the cached result instead of re-running. This alone cut duplicate work by about 30% on my workload.
 
-The pipeline that earns the most for me is a product-listing generator. Input: a raw product title and a supplier URL. Output: a marketplace-ready listing with title, bullets, and description.
+**Bounded context.** Each stage gets only what it needs. The executor never sees the full conversation history, just the plan and the tool outputs. Smaller context windows meant fewer hallucinations and cheaper calls.
 
-- Stage 1 fetches the supplier page with `httpx` and extracts the text with `trafilatura`. ~0.3s.
-- Stage 2 (GPT-4o-mini, $0.0004/run) extracts brand, model, key specs into a Pydantic model. Validation fails ~6% of the time; retry with the error message appended usually fixes it.
-- Stage 3 is pure Python: normalize units, drop banned words from a blocklist, check the spec count is between 3 and 12.
-- Stage 4 (Claude Sonnet, $0.011/run) writes the listing in the marketplace's required format.
-- Stage 5 (GPT-4o-mini again, $0.0006/run) scores it: keyword coverage, spec accuracy vs. stage 2 output, tone match. If < 4/5, feed the critique back to stage 4 with a max of 3 retries.
-- Stage 6 writes to the marketplace API with the idempotency key.
+**Explicit tool budgets.** The planner sets `max_tool_calls: 5` and the executor enforces it. Before this, an agent would happily loop 20 times calling the same search tool. Budgets are a safety feature, not just a cost feature.
 
-Total cost per run: about $0.012. Total runtime: 8-14 seconds. At my volume, that's roughly $40/month in LLM costs for a pipeline that produces listings I'd otherwise pay $3-5 each for.
+**Deterministic routing.** The orchestrator, not an LLM, decides which agent runs next. LLMs are bad at state machines. I learned this the expensive way.
+
+**Structured outputs everywhere.** Every agent returns JSON conforming to a Pydantic model. If it does not parse, retry once with the error appended, then fail. No free-text handoffs.
 
 ## The Honest Limitation
 
-Here's the trade-off I don't talk about enough: **pipelines are rigid, and rigidity is expensive to change.** When my marketplace changed its listing format requirements last quarter, I had to update the Pydantic models, the stage 4 prompt, the stage 5 rubric, and re-test the whole flow. That took a weekend. A human writer would have just... adapted the next day. My pipeline is cheap per unit but the fixed cost of modification is real, and it's invisible until something changes.
+Here is the trade-off I cannot engineer away: pipelines compound latency. Five sequential stages means five sequential LLM calls minimum, and the executor loop adds more. For anything needing a response under about 5 seconds, this architecture is the wrong choice. I have a separate fast path — a single agent with two tools — for those cases, and I accept the higher error rate there.
 
-The mitigation I use: keep every prompt and schema in version-controlled files, not in code. When the format changes, I diff the old and new prompt, update only what's needed, and run a golden-set of 50 historical inputs through the pipeline to check for regressions before shipping. That golden set lives in a folder of JSON files. It's unglamorous and it's the reason I trust the pipeline at all.
+Also, debugging is harder than with a single prompt. A bad final output could be the planner's plan, the executor's tool use, the critic's missed defect, or the formatter mangling a good result. I now log every stage's input and output with the run ID, and I built a small replay tool that re-runs one stage against saved inputs. Without that, I would have abandoned the whole approach.
 
-## One Thing I'd Do Differently
+## If You Are Starting
 
-Start with the golden set before writing any pipeline code. I built the pipeline first, then realized I had no way to prove it worked. Building the test set first would have saved me three weeks of guessing.
+Start with two agents, not five: one that does the work, one that checks it. Add stages only when you can name the failure mode the new stage prevents. Measure cost and failure rate from day one, and keep a dead-letter queue. The pipeline is only worth it if the numbers improve. Mine did, but it took longer than I expected, and most of the value came from boring parts: schemas, retries, and logs.

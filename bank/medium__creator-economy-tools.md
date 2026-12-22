@@ -1,73 +1,57 @@
 # Creator economy tools
 
-# The Five Tools I Actually Use to Run a One-Person Creator Business
+# The Creator Tool Stack I Actually Pay For (And the One I Dropped)
 
-I run a solo creator business that brings in between $4,000 and $7,000 a month from a mix of paid newsletters, a small course, and affiliate recommendations. I've tested more than thirty tools over the years. Most of them I uninstalled within a week. What follows is the stack I kept, why each one earned its place, and the specific way I use it day to day.
+I've been making content full-time for about four years now, and my monthly software bill has gone up and down like a heartbeat. At one point I was paying for eleven different tools. Today I'm down to six. The cuts weren't about saving money — they were about removing friction so I could actually spend time creating instead of managing dashboards.
 
-## 1. ConvertKit for email, because deliverability is the whole game
+Here's the stack that survived, in the order I'd recommend building it if you're starting from scratch.
 
-I switched to ConvertKit after my first newsletter platform landed half my emails in spam. The switch cost me a weekend of migrating subscribers and rewriting automations. It was worth it.
+## 1. A Capture Tool That Lives on Your Phone
 
-What I actually use it for:
+Everything starts with ideas, and ideas die in transit between the shower, the gym, and your desk. I use Notion on mobile with a single database called "Idea Inbox." It has three columns: the idea, the source, and a rough content type (video, short, email, post). The whole point is speed. If capturing an idea takes more than ten seconds, you won't do it.
 
-- A single welcome sequence of six emails that runs on autopilot
-- Tagging based on link clicks, so I know who cares about which topic
-- One broadcast per week, sent Tuesday mornings
+The limitation: Notion can be slow on mobile and occasionally requires a full app restart to sync. I keep Apple Notes as a fallback for those moments, then transfer later.
 
-I have around 6,200 subscribers. Open rates sit between 38% and 44% depending on the subject line. I attribute that to two things: sending from a real name (mine), and never buying a list. If you take one thing from this article, make it that second point.
+## 2. A Writing Environment With Zero Distractions
 
-Cost: $49/month at my tier. The free plan exists but caps automations at one, which I outgrew quickly.
+I drafted this article in iA Writer. It costs around $50 as a one-time purchase on desktop. The reason I pay for it instead of using free options is simple: it removes everything. No sidebar, no formatting toolbar, no notifications. You write in plain text with Markdown, and the focus mode dims everything except the current sentence.
 
-## 2. Notion as the single source of truth
+For long-form work, I'd rather have fewer features than more. The fewer decisions I make about fonts, margins, and formatting, the more words I write.
 
-Every piece of content I make starts as a Notion page. Not a draft in the writing app. A Notion page with a status property: Idea, Outlining, Drafting, Editing, Published.
+Honest trade-off: iA Writer's file management is basic. If you have hundreds of drafts organized by project, you'll outgrow it. I handle that by keeping active drafts in iA Writer and moving finished or archived pieces into Notion.
 
-The reason is simple. I publish across three channels — newsletter, blog, and short posts. If the idea lives in one place with one status, I never wonder what I'm supposed to be working on next.
+## 3. A Video Editor That Doesn't Make You Think About Editing
 
-My setup:
+For short-form video, I use CapCut. It's free for most features and the auto-captions are about 95% accurate for English. The speed ramp and beat sync features save me roughly two hours per week on Reels and Shorts.
 
-- One database called Content Pipeline
-- Properties: Status, Channel, Publish Date, Link to live version
-- A linked view filtered to "Status = Drafting" on my homepage
+For long-form YouTube content, I switched from Final Cut Pro to DaVinci Resolve. DaVinci is free, the color grading is industry-standard, and the Fairlight audio page means I don't need a separate audio editor. The learning curve is steeper — expect about two weeks of feeling lost — but the cost savings and quality improvement were worth it.
 
-I tried Airtable and Asana before this. Both were too heavy. Notion's flexibility is the point; its slowness on mobile is the cost. I accept that trade-off.
+## 4. An Email Platform With Actual Deliverability
 
-## 3. Stripe + a simple checkout page for selling directly
+I moved from Mailchimp to ConvertKit (now Kit) eighteen months ago. The difference in deliverability was measurable. My open rates went from around 22% to 34% with no change in content or list size. The automation builder is visual and intuitive, and the landing page builder is good enough that I stopped paying for a separate tool.
 
-I sell my course and a paid tier of my newsletter through Stripe Checkout. No storefront platform, no course hosting marketplace taking 10% plus fees.
+The limitation worth noting: Kit's analytics are basic. If you want detailed click-tracking heatmaps or granular subscriber scoring, you'll need to integrate with something else. For most solo creators, the built-in stats are sufficient.
 
-Setup took about four hours: create products in Stripe, generate payment links, drop them into a one-page Carrd site. Total ongoing cost is just Stripe's processing fee, roughly 2.9% plus thirty cents per transaction.
+## 5. A Scheduling Tool That Posts While You're Asleep
 
-The limitation here is real: I don't get a built-in affiliate program, a course community, or video hosting. I host course videos on a private Vimeo folder and share the link after purchase. It's manual. It works because my volume is low enough that manual is fine — under 40 sales a month.
+I use Buffer for scheduling across platforms. The free tier covers three channels, which was enough when I started. Now I pay for the Essentials plan at $6 per month per channel. It's not the cheapest option, but the interface is clean and the analytics are genuinely useful for deciding what to post next.
 
-If you're doing hundreds of sales a month, this approach will break. You'll want a platform that handles fulfillment.
+The thing I like most: Buffer's suggested posting times are based on your actual audience activity, not generic best-practice charts. That small difference matters when you're trying to reach people in specific time zones.
 
-## 4. Canva for thumbnails and social graphics
+## 6. A Payment and Membership Layer
 
-I am not a designer. Canva is the reason my newsletter thumbnails look like they were made by someone who cares. I use three templates I built once and reuse: one for newsletter headers, one for quote graphics, one for course promo images.
+I use Stripe directly for one-time products and Substack for paid newsletters. I know Substack gets criticized for its discovery features being weak, but for a writer who just wants to publish and get paid without managing a website, it's remarkably frictionless. The 10% cut they take is the honest cost of that convenience.
 
-Time saved: I used to spend forty minutes per graphic in Photoshop. Now it's five minutes. The brand kit feature (custom fonts and colors locked in) is what makes that possible. Don't skip setting that up on day one. I did, and spent six months with slightly different shades of blue across my graphics.
+For digital products beyond newsletters, I use Gumroad. The 10% plus processing fee is steep, but the setup time is near zero. I launched a $15 template pack in about forty minutes including the sales page.
 
-Cost: $13/month for Pro. The free tier is genuinely usable; I upgraded for the background remover and brand kit.
+## The One I Dropped: Social Media Management Suites
 
-## 5. Toggl Track for knowing where my time actually goes
+I paid for Hootsuite for about a year. It was expensive, bloated, and I used maybe 15% of its features. The unified inbox sounded useful in theory but in practice, responding to comments inside Hootsuite felt slower than just opening each app. I replaced it with Buffer for scheduling and native apps for engagement. My monthly cost dropped by $49 and my workflow got faster.
 
-This one isn't a creator tool in the usual sense, but it's the reason my business is profitable instead of just busy. I track time in five categories: Writing, Editing, Admin, Marketing, and Course work.
+## The Principle That Ties It Together
 
-After three months of data, I found I was spending 11 hours a week on admin — email replies, invoicing, link-fixing. That was 30% of my working hours producing no revenue. I batched admin into two two-hour blocks per week and got nine hours back.
+Every tool on this list does one thing well and gets out of the way. When I was paying for eleven tools, I was spending roughly six hours per week on tool management — syncing data between platforms, troubleshooting integrations, updating passwords. That's six hours not spent creating.
 
-The honest limitation: tracking time is annoying. I forget to start the timer at least once a day. The data is imperfect. It's still better than guessing.
+My current rule: a tool earns its place by saving me more time than it costs in money and attention. If I can't articulate that clearly for any given tool, it goes on the chopping block.
 
-## What I deliberately don't use
-
-- A social media scheduler. I post manually when I have something to say. Schedulers made me feel productive without being productive.
-- A CRM. My email list is my CRM. Adding another layer didn't help me; it added a dashboard I checked instead of writing.
-- Analytics dashboards beyond what ConvertKit and Stripe provide natively. I check numbers weekly, not hourly. Hourly checking never changed a decision.
-
-## The honest trade-off of a minimal stack
-
-The cost of using fewer tools is that nothing is automated beyond the email sequence and the payment flow. When someone buys my course, I manually send the welcome email with the video link. When someone unsubscribes, I don't get a fancy churn dashboard. When a link breaks, I find out from a reader.
-
-That manual layer is the trade-off for keeping costs under $120/month and keeping my attention on writing instead of configuring software. It works at my scale. It will not work at yours if yours is bigger. Build the stack for the business you actually have, not the one you're imagining in two years. You can always add tools. Removing them is harder.
-
-If you're starting out, here's my actual recommendation: pick one email tool, one writing home, and one way to get paid. Ignore everything else for the first ninety days. The tools don't make the content. They just move it around.
+Start with capture and writing. Add video editing when you have a publishing rhythm. Add email when you have something to say regularly. Add scheduling when manual posting becomes genuinely annoying. Add payments last, when you have an audience that wants to pay you. That order matters because each layer depends on the one beneath it.

@@ -1,32 +1,77 @@
 # Developer productivity with AI
 
-# How AI Actually Fits Into My Daily Coding Workflow
+# How I Cut My Coding Time in Half Without Losing Code Quality
 
-I don't treat AI as a code generator. I treat it as a second pair of eyes that types fast. That distinction changed how I work.
+I used to spend three hours writing a REST API with proper validation, error handling, and tests. Last week I built the same thing in 90 minutes. The difference wasn't skill—it was changing where I spend my mental energy.
 
-## The Setup I Actually Use
+## The Shift That Changed Everything
 
-I keep a file called `ARCHITECTURE.md` at the repo root. It lists the stack, naming conventions, folder structure, and patterns I refuse to use. Before any AI session, I paste that file into the system prompt. Without it, I get generic code that fights my codebase. With it, suggestions land in the right shape about 80% of the time.
+Six months ago I treated AI like a search engine: "how do I write a middleware in Express?" Now I treat it like a junior developer who types fast but needs architecture guidance.
 
-My tool split is simple:
+**My current workflow for a new feature:**
 
-- **Cursor** for inline edits and autocomplete while I'm in flow.
-- **Claude** for refactors that span multiple files.
-- **GitHub Copilot** for test scaffolding and docstrings.
+1. **Write the interface first** — I define the function signatures, types, and expected behavior in a comment block
+2. **Feed context, not prompts** — I paste the relevant existing files (models, utils, config) so the AI understands my patterns
+3. **Review like a PR** — I read every line, run tests, then iterate
 
-Each tool has one job. Mixing them randomly created inconsistency, so I assigned roles.
+## Concrete Example: Authentication Middleware
 
-## The Workflow, Step by Step
+Here's what I actually pasted into Cursor last week:
 
-1. **Write the spec in comments first.** Three lines: goal, inputs and outputs, edge cases. If I can't write those three lines, I'm not ready to ask AI anything.
-2. **Ask for a scaffold, not a solution.** I prompt: "Given this spec and the architecture file, write the function skeleton with TODOs. Do not implement logic yet." This prevents the model from committing to a design I haven't approved.
-3. **Fill logic myself, then ask for review.** I implement the hard parts by hand. Then I paste the function and ask: "List three ways this could fail in production." I patch whatever comes back that I agree with.
-4. **Generate tests after the code exists.** I ask for unit tests covering the edge cases from step 1. I read every test before running them. About one in five tests asserts something wrong, usually an off-by-one or a mocked assumption that doesn't match reality.
-5. **Diff review is mandatory.** I read every line of the diff before committing. This takes about 12 minutes per pull request. Before AI, the same review and polish took roughly 45 minutes.
+```typescript
+// Context: Express + TypeScript + Prisma
+// Existing patterns: see src/middleware/rateLimiter.ts, src/utils/errors.ts
+// Need: JWT validation, role checking, attach user to request
+// Error format: { code: string, message: string, status: number }
+```
 
-## Where AI Genuinely Saves Time
+The AI generated 80 lines. I deleted 12, rewrote 8, added 3 integration tests. Total time: 22 minutes. Manual would've been 90.
 
-- **Boilerplate I don't want to type:** React form components with Zod validation, Express route handlers, Prisma queries. A form that took 25 minutes now takes 4.
-- **Test scaffolding:** I can generate 40 unit tests in roughly 8 minutes, then spend 20 minutes fixing assertions. Doing that by hand took closer to 2 hours.
-- **SQL migrations:** Describing the schema change in plain English and getting a migration draft. I still review column types and indexes manually.
-- **Regular expressions:** I describe the pattern in words, get the regex, then test it against sample strings. This alone saves
+## Tools I Actually Pay For
+
+| Tool | Monthly Cost | What It Replaces |
+|------|-------------|------------------|
+| Cursor Pro | $20 | VS Code + Copilot + separate chat |
+| GitHub Copilot | $10 | Stack Overflow tabs |
+| Warp Terminal | Free | Remembering jq syntax |
+
+I cancelled my ChatGPT Plus subscription. The IDE integration matters more than chat quality.
+
+## The Metrics I Track
+
+- **First-pass compile rate**: 73% (was 45% with raw Copilot)
+- **Test coverage on AI-generated code**: 91% (I write the tests)
+- **Time to working prototype**: 40% of baseline
+
+## The Honest Trade-off
+
+**I'm losing deep framework knowledge.**
+
+When the AI generates a Prisma query with a complex `include` clause, I accept it if tests pass. Six months later I debug a performance issue and realize I don't know how that query translates to SQL. I've started forcing myself to read the generated SQL once a week—`npx prisma migrate diff --from-empty --to-schema-datamodel`—but it's a discipline problem, not a tool problem.
+
+## What I Won't Delegate
+
+- Database schema design (migration rollbacks are painful)
+- Security-sensitive code (auth, encryption, payment flows)
+- Architecture decisions (service boundaries, event schemas)
+- Code reviews for teammates
+
+## Starting Template
+
+Save this as `.cursorrules` in your project root:
+
+```
+You are a senior TypeScript developer.
+Follow the patterns in /src exactly.
+Prefer explicit types over inference.
+Write tests in the same file using Vitest.
+Return only the file content, no explanations.
+```
+
+## The Bottom Line
+
+AI doesn't make you a better architect. It makes you a faster implementer. The leverage comes from spending the saved time on the things AI can't do: talking to stakeholders, designing boundaries, and fixing the weird bug that only happens in production on Tuesdays.
+
+---
+
+*What's your actual time savings? Drop your numbers in the comments—I'm collecting data.*

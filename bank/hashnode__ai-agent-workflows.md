@@ -1,58 +1,101 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Ship
+# Building AI Agent Workflows That Actually Work in Production
 
-I spent three months building an agent that turned out to be a glorified if-statement chain. It looked impressive in demos and fell apart the moment a user gave it a task that didn't match my happy path. This is what I learned rebuilding it properly.
+I've spent the last eighteen months moving AI agents from notebook experiments into systems that handle real traffic. The gap between "it works on my machine" and "it handles 500 requests a day without hallucinating a refund policy" is wider than most tutorials suggest.
 
-## What an AI Agent Workflow Actually Is
+## The Architecture That Held Up
 
-An agent workflow is a sequence of steps where an LLM decides what to do next, executes a tool, observes the result, and loops until the task is complete. The key word is *decides*. If every step is predetermined, you have a script, not an agent. The LLM is the router, and your tools are the nodes it routes through.
+My production setup runs on three layers:
 
-The simplest useful pattern I've found is the ReAct loop: Reason, Act, Observe. The model thinks out loud about what it needs, calls a tool, reads the output, and decides whether to continue or respond. Everything more sophisticated is a variation of this.
+**Orchestration layer**: LangGraph (not LangChain's older AgentExecutor). The state machine approach means I can pause, inspect, and resume workflows mid-execution. Critical when a payment API times out at step four of seven.
 
-## The Four Components I Actually Use
+**Execution layer**: A pool of eight workers pulling from a Redis queue. Each worker runs a single agent instance with its own memory context. I learned the hard way that sharing a single agent instance across requests leaks context between users—cost me a week debugging why User A saw User B's order history.
 
-**1. A planner with a constrained output format.** I don't let the model ramble. I force it to emit JSON with three fields: `thought`, `action`, and `action_input`. If it doesn't match the schema, I retry with the error appended to the prompt. This eliminates roughly 80% of parse failures.
+**Observability layer**: LangSmith for tracing, plus custom metrics pushed to Datadog. Every agent decision logs: tool called, input tokens, output tokens, latency, success/failure. Without this, you're flying blind when the agent starts looping.
 
-**2. A tool registry.** Each tool has a name, a description, and a JSON schema for its inputs. I keep descriptions under 40 tokens. Long descriptions confuse the model about *when* to use the tool versus just answering directly. I learned this the hard way after an agent kept calling a database lookup tool for questions it could have answered from its own context.
+## Concrete Patterns That Survived Contact with Reality
 
-**3. A state object.** A simple dictionary that persists across turns: `{"task": ..., "steps_taken": [], "current_output": ..., "errors": []}`. The model sees a serialized version of this on every turn. When state gets long, I summarize the oldest entries rather than truncating — truncation loses information the model may need.
+### 1. Explicit State Schemas
 
-**4. A hard stop condition.** Maximum 12 steps per task. If the agent hasn't finished by step 12, I return a partial result with a clear "incomplete" flag. Without this, I had an agent once loop 47 times calling the same search tool with slightly varied queries, burning through my API budget in 20 minutes.
-
-## The Architecture That Worked
-
-Here's the pattern I settled on after several iterations:
-
+```python
+class OrderState(TypedDict):
+    user_id: str
+    order_id: Optional[str]
+    items: List[LineItem]
+    shipping_address: Optional[Address]
+    payment_intent_id: Optional[str]
+    current_step: Literal["collect_items", "validate_address", "process_payment", "confirm"]
+    retry_count: int
+    error: Optional[str]
 ```
-User input → Planner → [Tool call → Observer → Planner]* → Final answer
+
+Every workflow step receives and returns this exact schema. No loose dictionaries. The type checker catches missing fields before deployment.
+
+### 2. Tool Contracts with Retry Logic
+
+Each external call wraps in a standardized tool:
+
+```python
+@tool(args_schema=PaymentInput)
+def charge_customer(input: PaymentInput) -> PaymentResult:
+    for attempt in range(3):
+        try:
+            return stripe.charge(input.amount_cents, input.payment_method_id)
+        except StripeError as e:
+            if attempt == 2:
+                raise ToolError(f"Payment failed after 3 attempts: {e}")
+            sleep(2 ** attempt)  # exponential backoff
 ```
 
-The planner is a single LLM call. It receives the user task, the tool schemas, and the current state. It outputs either a tool call or a final answer. The observer is just a function that runs the tool and formats the output. No LLM in the observer — that was my first mistake. I had tried to add a "reflection" LLM between every tool call and it added latency and cost with zero accuracy improvement on my benchmarks.
+The agent never sees raw exceptions—only structured `ToolError` objects it can reason about.
 
-I use a single model for the planner. I tested routing easy steps to a smaller model and hard steps to a larger one, but the classification step itself was unreliable — it misclassified about 15% of the time, sending complex reasoning to the cheap model. Not worth it.
+### 3. Human-in-the-Loop Gates
 
-## Tool Design Lessons
+High-stakes steps (refunds over $100, account deletions, shipping address changes) pause the workflow and create a review task in Linear. The agent summarizes context: "User requests refund for order #8472. Reason: 'item damaged.' Order value: $147. Policy allows refund within 30 days. Awaiting approval." A human clicks approve/deny, the workflow resumes.
 
-Tools should be atomic and idempotent. "Search the web" is too broad. "Search documentation for X using keyword Y" with a specific endpoint is better. I have one tool that failed in production because it combined "fetch data" and "format data" — when formatting failed, the fetch had already mutated state and I couldn't retry cleanly.
+This added 4 hours of development but prevented three catastrophic errors in the first month.
 
-Return structured data from tools, not prose. If your tool returns "The user has 3 orders, the most recent is #4521 placed on Tuesday," the model has to parse that sentence. Return `{"order_count": 3, "latest_order_id": 4521}` and the model uses it directly. This single change reduced my error rate by about 30%.
+### 4. Memory Scoping
 
-## The Honest Limitation
+Each user gets a dedicated conversation buffer (last 20 turns) plus a persistent profile (preferences, order history, open tickets). The agent *cannot* access other users' buffers. Implemented via a simple wrapper:
 
-Here's the trade-off nobody talks about: **agent workflows are terrible at tasks that require consistent judgment across many steps.** My agent can reliably research a topic and compile a summary in 4-6 steps. But ask it to review 50 customer support tickets and categorize each one according to a 12-category taxonomy, and accuracy drops to around 60% by ticket 30 because context gets polluted with earlier categorizations. The model starts anchoring on its own previous labels.
+```python
+def get_user_memory(user_id: str) -> ConversationBufferMemory:
+    key = f"memory:{user_id}"
+    data = redis.get(key)
+    return ConversationBufferMemory(messages=data) if data else ConversationBufferMemory()
+```
 
-For high-volume repetitive classification, I now use a simple batch LLM call with a fixed prompt per item, no agent loop. It's less elegant but 94% accurate versus 60%. The agent architecture earns its keep on open-ended, multi-step tasks where the path isn't known in advance — research, debugging, multi-tool orchestration. For anything with a predictable structure, skip the agent.
+### 5. Deterministic Fallbacks
 
-## My Current Setup
+When the agent fails to parse a tool result or exceeds token limits, it doesn't retry the same approach. It falls back to a deterministic rule-based handler. Example: if the LLM can't extract a tracking number from a messy carrier response, a regex pattern extracts it 94% of the time. The agent only handles the happy path.
 
-- **Model:** GPT-4o for planning, with temperature 0.1. I tried 0.0 but it occasionally produced malformed JSON; 0.1 added enough variation to fix that without hurting determinism.
-- **Orchestration:** LangGraph. I evaluated CrewAI and AutoGen but LangGraph's explicit state machine gave me the debugging visibility I needed. When an agent fails, I need to see exactly which step produced which output.
-- **Observability:** Every tool call, planner output, and state transition gets logged to a JSON file. I review failures weekly. About 60% of failures are tool description issues, 30% are state management bugs, and 10% are genuinely hard reasoning failures.
-- **Cost:** Average task costs $0.04-$0.12 depending on tool calls. The hard stop at 12 steps is as much a budget control as a correctness one.
+## Numbers from Production
 
-## Getting Started
+- **Average workflow latency**: 3.2 seconds (p50), 8.7 seconds (p95)
+- **Token cost per completed workflow**: $0.018 average, $0.047 p95
+- **Human escalation rate**: 2.3% of workflows
+- **Agent loop detection triggers**: 0.8% of runs (max 5 iterations before forced exit)
+- **Uptime**: 99.91% over six months (excluding scheduled maintenance)
 
-If you're building your first agent, start with two tools and a 5-step limit. Don't add memory, don't add multi-agent coordination, don't add reflection loops. Get the ReAct loop working reliably on a single well-defined task. Once you can trace a failure to a specific step in under two minutes, you're ready to add complexity.
+## The Honest Trade-off
 
-The hardest part isn't the LLM calls. It's writing tool descriptions precise enough that the model uses them correctly the first time. I spend more time iterating on descriptions than on any other part of the system.
+**Debugging agent reasoning is exponentially harder than debugging code.**
+
+When a deterministic function fails, you read the stack trace. When an agent decides to call `update_shipping_address` instead of `validate_address` because the user said "change my address" in a frustrated tone, you're reading a 40-step trace trying to understand *why*. The LLM's reasoning is opaque. I've added `reasoning` fields to every tool call log, but it's post-hoc rationalization, not ground truth.
+
+We mitigate this by:
+- Constraining the agent's tool set to 12 functions max per workflow
+- Writing integration tests that simulate 200 common user paths
+- Keeping a "golden set" of 50 traced successful runs for regression comparison
+
+But fundamentally, you trade debuggability for flexibility. If your workflow never changes, write it as code. Agents earn their keep only when the decision tree is too large or too fluid to hardcode.
+
+## What I'd Build Differently
+
+If starting over, I'd invest earlier in **eval-driven development**. Not "vibe checks"—a test suite that runs 500 synthetic conversations against the agent nightly, scoring each turn against expected tool calls and final outcomes. We built this at month eight. It caught a regression where a model update made the agent skip address validation 12% of the time. Would have caught it at month one.
+
+---
+
+The workflows above handle ~15,000 user requests monthly across support, billing, and order management. They're not magic. They're careful engineering around a probabilistic core. The probabilistic part is the smallest, most contained piece of the system—and that's the only way I sleep at night.

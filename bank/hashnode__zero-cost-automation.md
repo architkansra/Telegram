@@ -1,41 +1,199 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Reclaimed 12 Hours a Week Without Spending a Dollar
+# Zero-Cost Automation: Building a Production-Grade Stack Without Spending a Dollar
 
-I run a small consulting practice and a newsletter, and for about two years I told myself I didn't have time to automate anything. The irony was that I was spending roughly twelve hours a week on tasks that were identical every single week: copying new subscriber emails into a CRM, renaming downloaded invoices, posting the same three links to three platforms, and chasing overdue invoices with the same polite template. When I finally audited it, the work was boring enough to be trivial and frequent enough to be expensive.
+I've spent the last three years automating everything from invoice processing to social media scheduling without paying for a single SaaS subscription. My monthly tool bill is exactly $0. Here's the stack that actually works in production.
 
-I assumed automation meant paying for Zapier, Make, or a custom developer. It didn't. Everything I built cost exactly zero dollars, and the stack has held for over a year without breaking. Here is what I actually did, in the order I did it, including the one piece that still annoys me.
+## The Core Philosophy
 
-## Step one: the audit that made the whole thing possible
+Zero-cost automation isn't about finding free tiers—it's about owning your infrastructure. Every "free tier" eventually gets priced out, rate-limited, or deprecated. When you control the runtime, the only limits are hardware and time.
 
-Before touching any tool, I wrote down every recurring task for one week on a single sticky note. Not a fancy spreadsheet. A sticky note. If a task took under two minutes and happened less than twice a week, I left it alone. If it took longer or repeated more often, it went on the list. That filter eliminated about forty percent of my "automation ideas," which were really just procrastination dressed up as productivity.
+My rule: if I can't self-host it on a $5 VPS or run it locally via cron, it doesn't exist.
 
-The survivors were: subscriber sync, invoice filing, social posting, and invoice follow-ups. Four processes. That's it. Naming the exact four saved me from the classic mistake of building a giant Rube Goldberg machine.
+## The Stack (All Open Source, All Self-Hosted)
 
-## Step two: Google Apps Script for the boring document work
+### Orchestration: n8n (Self-Hosted)
 
-For subscriber sync and invoice renaming, I used Google Apps Script. It is free, runs inside your Google account, and needs no hosting. I wrote a script that runs every morning at 6 a.m.: it reads new rows in a Google Sheet where my form dumps submissions, checks whether each email already exists in my CRM sheet, and appends the missing ones. A second script watches a Drive folder for new PDFs, reads the filename, and moves each file into a year-month subfolder with a standardized name like `2024-09-acme-invoice-0142.pdf`.
+Not the cloud version. The community edition running on a $5 DigitalOcean droplet (or Hetzner, Linode, whatever).
 
-Total code: about ninety lines, written over a weekend with help from the Apps Script documentation and a lot of trial and error. The learning curve is real if you have never touched JavaScript, but the functions you need are basic: `SpreadsheetApp`, `DriveApp`, `MailApp`. Nothing exotic.
+```yaml
+# docker-compose.yml
+version: '3.8'
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=${N8N_PASSWORD}
+      - N8N_HOST=${DOMAIN}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=https
+      - NODE_ENV=production
+      - WEBHOOK_URL=https://${DOMAIN}/
+      - GENERIC_TIMEZONE=America/New_York
+    volumes:
+      - n8n_data:/home/node/.n8n
+    networks:
+      - internal
 
-## Step three: n8n self-hosted on a free tier
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=n8n
+      - POSTGRES_USER=n8n
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - internal
 
-For anything involving an external service, I run n8n on a free cloud instance. The free tier gives me enough executions for my volume, which is roughly two hundred workflow runs a week. My social posting workflow takes a new post from a Google Sheet, formats three slightly different captions, and pushes them to LinkedIn, X, and a newsletter draft via their APIs. My invoice follow-up workflow reads a "due date" column, and on day three, seven, and fourteen past due, sends an email from a template with the invoice attached.
+volumes:
+  n8n_data:
+  postgres_data:
 
-Self-hosting is the trick here. The cloud version's paid tiers get expensive fast. Running it myself on a small free VPS keeps the cost at zero, though it means I am responsible for updates and backups.
+networks:
+  internal:
+```
 
-## Step four: GitHub Actions for the things that must run on a schedule
+**Why PostgreSQL instead of SQLite:** After losing two weeks of workflow history to a corrupted SQLite file during a droplet resize, I learned the hard way. PostgreSQL adds ~200MB RAM but survives reboots, resizes, and migrations.
 
-For two jobs that need to run even when my laptop is closed, I use GitHub Actions with a cron trigger. One job pings a health-check URL for a client site every fifteen minutes and emails me if it fails. The other pulls a CSV from a vendor portal once a week and commits it to a private repo. Both run on free public-repo minutes, which for a solo operator is more than enough.
+**Resource usage on $5 droplet (1GB RAM):**
+- n8n: ~350MB
+- PostgreSQL: ~180MB
+- Nginx + Certbot: ~50MB
+- Headroom: ~420MB
 
-## Step five: a single source of truth in a Sheet
+That's enough for 50+ active workflows running every 5 minutes.
 
-Every workflow reads from or writes to one Google Sheet. That sheet is my dashboard. If something breaks, I open it and can see the last run time, the last row processed, and the last error. Without that single source of truth, debugging four separate automations would be a nightmare. With it, I can usually find a problem in under five minutes.
+### Scheduling: Systemd Timers (Not Cron)
 
-## The honest limitation
+Cron emails you on failure. Systemd timers give you structured logs, dependencies, and `systemctl list-timers --all` visibility.
 
-Here is the trade-off nobody mentions: free automation is cheap in dollars and expensive in attention. When a free tier changes its limits, when a service updates its API, or when a script silently stops because of a permissions expiry, I am the support team. I have spent entire Saturday mornings fixing a workflow that broke because a vendor renamed a JSON field. Paid tools buy you someone else's on-call rotation. Free tools buy you ownership, and ownership means maintenance. If you are not willing to spend a few hours a month babysitting your automations, budget for a paid tool instead. For me, the twelve hours I got back each week still outweigh the occasional Saturday morning, but that math depends on how much you value your weekends.
+```ini
+# /etc/systemd/system/invoice-processor.service
+[Unit]
+Description=Process incoming invoices
+After=network-online.target
+Wants=network-online.target
 
-## What I would do differently
+[Service]
+Type=oneshot
+User=automation
+WorkingDirectory=/opt/automation/invoices
+ExecStart=/usr/bin/python3 process_invoices.py
+EnvironmentFile=/opt/automation/invoices/.env
+StandardOutput=journal
+StandardError=journal
 
-I would start with one workflow, not four. My first n8n workflow took me three weeks to get right because I was building it while also learning the tool. If I had shipped the subscriber sync alone, validated it for a month, then added the next piece, I would have saved myself a lot of rework. Automation compounds, but only if the foundation is solid. Start small, prove it, then expand. That is the whole playbook, and it costs nothing but time.
+# /etc/systemd/system/invoice-processor.timer
+[Unit]
+Description=Run invoice processor every 15 minutes
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
+RandomizedDelaySec=5m
+
+[Install]
+WantedBy=timers.target
+```
+
+Enable: `systemctl enable --now invoice-processor.timer`
+
+**The trade-off:** systemd timers don't have a pretty UI. You'll `journalctl -u invoice-processor -f` to debug. If you need a dashboard, that's what n8n's execution log is for.
+
+### Webhooks & Ingress: Nginx + Cloudflare Tunnel
+
+No open ports on the VPS. Cloudflare Tunnel (cloudflared) creates an outbound-only connection to Cloudflare's edge. Free, DDoS-protected, handles SSL.
+
+```yaml
+# /etc/cloudflared/config.yml
+tunnel: automation-tunnel
+credentials-file: /etc/cloudflared/credentials.json
+
+ingress:
+  - hostname: n8n.yourdomain.com
+    service: http://localhost:5678
+    originRequest:
+      noTLSVerify: true
+  - hostname: api.yourdomain.com
+    service: http://localhost:8080
+  - service: http_status:404
+```
+
+Run as a systemd service. Zero open ports on the droplet. `ufw default deny incoming` stays enabled.
+
+### Data Layer: SQLite (for simple) / PostgreSQL (for shared)
+
+Most of my automations are single-worker, single-purpose. SQLite is perfect—zero config, portable, backs up with `cp`.
+
+```python
+# Lightweight pattern I use everywhere
+import sqlite3
+from contextlib import contextmanager
+
+DB_PATH = "/opt/automation/data/automation.db"
+
+@contextmanager
+def db():
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    try:
+        yield conn
+    finally:
+        conn.close()
+
+def init_db():
+    with db() as conn:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS processed_files (
+                id INTEGER PRIMARY KEY,
+                file_hash TEXT UNIQUE NOT NULL,
+                processed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                metadata JSON
+            )
+        """)
+        conn.commit()
+```
+
+**When I upgrade to PostgreSQL:** multiple workers, complex queries, or n8n needing a shared backend. The migration is a one-time `pgloader` run.
+
+### Secrets: SOPS + age
+
+Never commit `.env` files. Encrypt them with SOPS and age keys.
+
+```bash
+# Generate age key once
+age-keygen -o ~/.config/sops/age/keys.txt
+
+# Encrypt
+sops --encrypt --age age1... --input-type dotenv .env > .env.enc
+
+# Decrypt at runtime (in systemd service)
+ExecStartPre=/usr/bin/sops --decrypt --output /opt/automation/invoices/.env /opt/automation/invoices/.env.enc
+```
+
+The decrypted `.env` exists only in memory during the service run. The encrypted `.env.enc` lives in git.
+
+### Monitoring: Uptime Kuma (Self-Hosted)
+
+Another container on the same droplet. Monitors n8n health endpoint, API endpoints, certificate expiry.
+
+```yaml
+# Added to docker-compose.yml
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    restart: unless-stopped
+    volumes:
+      - uptime_kuma_data:/app/data
+    networks:
+      - internal
+    # Exposed via Cloudflare Tunnel ingress rule
+```
+
+Push notifications via ntfy

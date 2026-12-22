@@ -1,71 +1,82 @@
 # Freelancing with AI agents
 
-# I Built a Freelance Workflow Around AI Agents — Here's What Actually Earned Money
+# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
 
-Most freelancers treat AI like a fancy autocomplete. I spent three months doing the opposite: I built agent loops that did the boring middle of client work while I stayed on the parts that actually require judgment. My revenue didn't double overnight, but my hourly rate effectively went up because the same projects took fewer hours.
+I started experimenting with AI agents six months ago because I was drowning in repetitive tasks. Not the fun coding parts—the boilerplate, the documentation, the endless back-and-forth emails clarifying requirements. The work that pays the bills but doesn't build the portfolio.
 
-Here's the honest breakdown of what worked, what I charge, and where it falls apart.
+Now two agents handle roughly 40% of my billable hours. Here's the setup, the numbers, and where it still falls short.
 
-## What I Mean by "AI Agent" (Not a Chatbot)
+## The Stack That Actually Works
 
-A chatbot waits for you to ask a question. An agent takes a goal, breaks it into steps, executes them, checks its own work, and loops until it finishes or gets stuck.
+**Primary agent: Cursor with custom rules** — I feed it my component library, TypeScript configs, and a 200-line `.cursorrules` file that encodes my team's conventions. It writes ~60% of new feature code, ~80% of tests, and 100% of migration scripts.
 
-In practice, for me that means a pipeline of chained prompts with tool use — web search, file reading, code execution — plus a critic step that rejects bad output. I run these on Claude and GPT-4 class models through API calls, orchestrated with LangChain on some projects and plain Python functions on others. The model itself matters less than the loop you wrap around it.
+**Secondary agent: A GPT-4o wrapper I built for client communication** — It drafts status updates, translates technical decisions into business language, and generates those "here's what we accomplished this week" emails that clients actually read. Saves me 3-4 hours weekly.
 
-## The Three Services I Actually Sell
+**The glue: A simple n8n workflow** — Triggers on GitHub PRs, runs the test suite, posts results to Linear, and pings me only when something fails. Zero manual status checking.
 
-I narrowed down to three offerings after testing a dozen. Each one has a clear input, a clear output, and a price that doesn't require me to lie about how long it takes.
+## Concrete Results
 
-**1. Data extraction and structuring — $150–$400 per job**
+| Task Category | Before Agents | After Agents | Time Saved |
+|---------------|---------------|--------------|------------|
+| Boilerplate components | 2-3 hrs | 20-30 min | ~2 hrs |
+| Unit test coverage | 4-5 hrs | 45 min | ~3.5 hrs |
+| Client status emails | 3-4 hrs | 30 min | ~3 hrs |
+| Migration scripts | 1-2 hrs | 10 min | ~1.5 hrs |
+| **Weekly total** | **~15 hrs** | **~3.5 hrs** | **~11.5 hrs** |
 
-Clients give me messy PDFs, scraped HTML, or a folder of invoices. I build an agent that extracts fields, normalizes them, and outputs a clean CSV or JSON schema. A typical job: 200 invoices with inconsistent vendor names and date formats. The agent handles field extraction; I write the validation rules and spot-check 10% of rows.
+My rate didn't change. I just deliver the same output in fewer billed hours, which means I can take on more interesting projects—or actually take weekends off.
 
-Time spent: about 2 hours including setup. Without agents this was a 6-hour slog.
+## The Prompt Patterns That Matter
 
-**2. First-draft technical writing — $0.15–$0.30 per word**
+Most people treat agents like chatbots. I treat them like junior devs who need extremely specific instructions.
 
-Not "AI writing." I charge for drafts that have already passed through an agent pipeline: outline generation, research pass with citations, section drafting, then a separate critic agent that flags unsupported claims. I rewrite the intro and conclusion myself, fix the voice, and verify every factual statement.
+**For code generation, I use this structure:**
 
-The critic agent is the part clients actually pay for. Anyone can prompt a draft. The loop that catches hallucinations is the product.
+```
+Context: [relevant files, 50-100 lines max]
+Task: [one specific outcome]
+Constraints: [naming conventions, error handling patterns, test requirements]
+Anti-patterns: [what NOT to do—e.g., "don't create new utility files, use existing ones in src/lib"]
+Verification: [how I'll check it works—usually "run npm test && npm run lint"]
+```
 
-**3. Codebase documentation — $500–$1,500 per repo**
+**For client comms, the wrapper uses a system prompt that includes:**
 
-I point an agent at a repository, it builds a dependency map, identifies undocumented public functions, and drafts docstrings plus a README section. I review for accuracy — agents reliably get function signatures right and reliably get intent wrong — then deliver.
-
-## The Workflow That Made It Repeatable
-
-Every project follows the same five steps. Skipping step 3 is where I wasted the most money early on.
-
-1. **Define the output schema before touching any model.** If you can't write down what "done" looks like as a JSON schema or a template, the agent will wander.
-2. **Build the happy path with a single prompt.** Get one clean example working end to end.
-3. **Add a critic loop.** A second prompt, often a different model, that checks the output against the schema and the source. Reject and retry up to three times.
-4. **Cap the retries and fail loudly.** After three failures, stop and surface the problem to me. Don't silently ship garbage.
-5. **Log everything.** Every prompt, every intermediate output, every retry. When a client asks "why does this row say X," you need the trail.
-
-## Pricing: How I Stopped Undercharging
-
-My first month I charged hourly and lost money on the setup time. Now I price by deliverable, and I build in a "setup fee" of $50–$100 on every project that covers the schema work and prompt tuning. Clients accept this because the total is still lower than the manual alternative, and I don't eat the cost of the first iteration.
-
-I also stopped offering "AI consulting" as a vague service. Nobody buys that. They buy "clean CSV of your invoices" or "documented repo." Sell the outcome.
+- My actual voice samples (3-4 past emails)
+- The client's business context (industry, team size, technical literacy)
+- Forbidden phrases ("synergy," "leverage," "circle back")
+- Required structure: win → metric → next step → blocker (if any)
 
 ## The Honest Limitation
 
-Here's the part I don't put in the proposal: agents are unreliable on tasks that require understanding *intent* rather than *pattern*. They will confidently extract a field from the wrong part of a document because the format looks similar. They will write a docstring that describes what a function does but not why it exists. They will pass a critic check that is checking the wrong thing.
+Agents hallucinate architecture decisions.
 
-The failure mode isn't "the AI is dumb." The failure mode is "the AI is plausible." Plausible output gets shipped. Plausible output is what costs you a client.
+Last month, the Cursor agent introduced a custom state management pattern in a React project because "it follows modern patterns." It worked, passed tests, looked clean. Two weeks later, the client's lead dev flagged it during code review: "Why not use Zustand like the rest of the codebase?"
 
-My mitigation: I never let an agent output reach a client without a human review pass on a sample, and I'm explicit in my contracts about what's reviewed and what isn't. I also keep a "known failure" log per client type — invoices from certain vendors, codebases in certain languages — so I know where to look first.
+I had to refactor three components. Cost me 2.5 hours—eating most of that week's savings.
 
-## Tools I Actually Use
+**The fix:** I added a hard constraint to `.cursorrules`: "Never introduce new patterns. Only use patterns already present in the codebase. If unsure, ask."
 
-- **Claude and GPT-4 via API** — model choice depends on the task; I run both in parallel on extraction jobs and take the one that passes validation
-- **LangChain** — for multi-step pipelines where I need tool use
-- **Pydantic** — for schema validation on agent output; if it doesn't validate, it doesn't ship
-- **Python + pandas** — for the cleanup layer after extraction
-- **Notion** — for the client-facing deliverable and my internal logs
+Agents don't know your codebase's history. They only see current state. That context gap is where subtle technical debt enters.
 
-## If You're Starting This Week
+## What I Won't Delegate
 
-Don't build a generic "AI agent service." Pick one vertical — invoices, or one type of documentation, or one content format. Build the pipeline once, run it five times for paying clients, and let the repetition tell you where it breaks. The money is in the boring, repeatable, slightly ugly work that clients hate doing. Agents are good at that. They're bad at the interesting parts, and that's actually fine — the interesting parts are where you charge the most per hour.
+- **API design decisions** — The agent suggests REST endpoints; I decide the contract
+- **Database schema changes** — Too much downstream risk
+- **Pricing conversations** — Clients pay for my judgment, not my typing speed
+- **Code reviews for junior devs** — Mentoring requires human nuance
 
-If you're a developer thinking about this: your advantage isn't that you can prompt better. It's that you can write validation code. That's the moat. Anyone can write a prompt. Almost nobody writes the Pydantic schema that keeps the prompt honest.
+## Starting Point If You're Curious
+
+1. Pick **one** repetitive task you do weekly (test writing, migration scripts, changelog generation)
+2. Build a focused agent for *only* that task—generic agents fail
+3. Measure time for two weeks before and after
+4. If you save <30%, kill it. The maintenance overhead isn't worth it.
+
+My n8n workflow took 4 hours to build. It saves 30 minutes weekly. Break-even at 8 weeks. Worth it.
+
+The Cursor setup took 20 hours across two weeks (writing rules, iterating on prompts, fixing hallucinations). Break-even at 3 weeks. Very worth it.
+
+The client comms wrapper took 6 hours. Break-even at week 2. But it requires weekly prompt tuning as clients change.
+
+**Bottom line:** Agents multiply output on well-defined, bounded tasks. They amplify chaos on ambiguous work. Draw the line clearly, and you get leverage. Blur it, and you get technical debt you'll pay for later.

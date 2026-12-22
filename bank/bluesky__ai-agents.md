@@ -1,15 +1,15 @@
 # AI agents
 
-# The AI Agent That Actually Earned Its Keep
+# Building AI agents that actually finish the job
 
-I spent three weeks building an AI agent that could triage customer support tickets. Not a chatbot. An agent that reads the ticket, pulls the customer's order history from Shopify, checks shipping status via the carrier API, drafts a response, and either sends it (for routine stuff) or escalates with a summary (for anything weird).
+I've spent the last year running agents in production for data extraction, support triage, and code review. The ones that survive share three traits: narrow scope, a small tool budget, and a hard stop condition.
 
-Here's what actually mattered:
+**Scope.** One task, defined input and output. Not "handle our support." Instead "classify incoming tickets into 8 categories and draft a reply for the top 3." Narrow scope makes failure modes enumerable instead of infinite.
 
-**The boring part was the hardest.** Getting the agent to *not* respond was 80% of the work. I had it auto-reply to everything for two days and it confidently told a customer their package was "in transit" when it had actually been returned to sender. So I built a confidence threshold: if any of three signals are ambiguous (order status unclear, customer sentiment negative, or issue involves refund over $50), it routes to a human. That single rule cut error rate from 12% to under 1%.
+**Tool budget.** I cap agents at 3–5 tools. Web search, one database query, one write action. When I jumped from 4 to 9 tools in a test, classification accuracy dropped 18% — the model spent cycles choosing instead of executing.
 
-**Tool design > prompt design.** I spent a week on the system prompt and got mediocre results. Then I spent two days rewriting the tool descriptions — being specific about what each API returns, what null values mean, when to retry — and accuracy jumped more than any prompt tweak ever did.
+**Stop condition.** Max steps (I use 8), max tokens (4000), or a confidence threshold. Without this, agents loop forever on ambiguous tasks. I burned $140 in API calls on one runaway agent before adding limits.
 
-**The honest limitation:** It still fumbles edge cases where the customer describes a problem in slang or misspelled product names. I added a fuzzy product matcher, but it's maybe 85% reliable. For now, those go to humans.
+**The trade-off:** narrow agents are boring and need orchestration glue. But they're debuggable. A monolithic "do everything" agent that fails is a black box you can't reason about.
 
-If you're building an agent, start with the escalation logic. The agent's job isn't to answer everything — it's to answer the right things and know when it shouldn't.
+One honest limitation: agents still hallucinate tool arguments. I validate every output before acting. It adds latency, but it's saved me from embarrassing writes more than once.
