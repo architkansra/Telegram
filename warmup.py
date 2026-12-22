@@ -39,6 +39,13 @@ def _autocommit(reason: str) -> None:
 
 
 
+def _remaining_timeout(deadline: float) -> float:
+    remaining = deadline - time.time()
+    if remaining <= 0:
+        return 0.0
+    return min(CALL_TIMEOUT_S, remaining)
+
+
 def _bank_count(work_name: str) -> int:
     import content_bank
     import state_store
@@ -72,8 +79,11 @@ async def run_warmup(budget: int = BUDGET) -> dict:
             while queue_len < works.READY_QUEUE_MAX and summary["spent"] < effective_budget:
                 if deadline and time.time() > deadline:
                     break
+                timeout = _remaining_timeout(deadline)
+                if timeout <= 0:
+                    break
                 try:
-                    extra = await asyncio.wait_for(agent._produce(bake=True), timeout=CALL_TIMEOUT_S)
+                    extra = await asyncio.wait_for(agent._produce(bake=True), timeout=timeout)
                 except asyncio.TimeoutError:
                     summary["works_skipped"].append(f"{work.name}:produce-timeout")
                     break
@@ -91,8 +101,11 @@ async def run_warmup(budget: int = BUDGET) -> dict:
                     break
                 if deadline and time.time() > deadline:
                     break
+                timeout = _remaining_timeout(deadline)
+                if timeout <= 0:
+                    break
                 try:
-                    ok = await asyncio.wait_for(agent._bake_evergreen(), timeout=CALL_TIMEOUT_S)
+                    ok = await asyncio.wait_for(agent._bake_evergreen(), timeout=timeout)
                 except asyncio.TimeoutError:
                     summary["works_skipped"].append(f"{work.name}:bake-timeout")
                     break
