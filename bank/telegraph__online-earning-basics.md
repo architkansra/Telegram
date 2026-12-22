@@ -1,78 +1,98 @@
 # Online earning basics
 
-# Building a Reliable Online Income Stream from Scratch
+# What I Wish I'd Known Before Trying to Make Money Online
 
-I started my first side hustle in 2015 with a $0 budget and a laptop that had seen better days. After a lot of trial, error, and a few burned‑out evenings, I settled on a repeatable process that now brings in roughly $1,200–$1,500 a month with about 12–15 hours of focused work each week. Below is the exact framework I use, the tools that keep the friction low, and the one trade‑off I still wrestle with.
+I spent $2,300 on courses before I made my first dollar. That's the number that still stings.
 
----
+## The Landscape Is Smaller Than You Think
 
-## 1. Pick a Niche You Can Prove Demand For
+There are really only four ways to earn online that don't require specialized credentials or massive upfront capital:
 
-1. **List 5–7 topics you already know** (e.g., spreadsheet automation, pet nutrition, beginner guitar).  
-2. **Validate each with a quick keyword check** – I use the free “Keyword Surfer” Chrome extension. Look for 1,000–5,000 monthly searches and a competition score under 30.  
-3. **Choose the one with the highest “search‑to‑competition” ratio** and a clear monetization path (service, digital product, or affiliate).
+1. **Sell a service** — writing, design, coding, video editing, admin support
+2. **Sell a product** — physical (Etsy, Amazon FBA) or digital (templates, courses, presets)
+3. **Sell attention** — ad revenue, sponsorships, affiliate commissions
+4. **Sell access** — memberships, communities, coaching, newsletters
 
-*Result:* My first winning niche was “Google Sheets templates for small‑business bookkeeping.” It had 2,300 searches/month and a competition score of 18.
+Everything else is a variation or a scam. The "passive income" courses? They're selling you #4.
 
----
+## Start With Services — Here's Why
 
-## 2. Build a Minimum Viable Portfolio
+I resisted this. Wanted to build a product. Wanted "scale." But services teach you what people actually pay for.
 
-| Asset | Time to Create | Cost | Where It Lives |
-|-------|----------------|------|----------------|
-| 3 polished sample sheets | 4 hrs | $0 (Google Sheets) | GitHub Gist + personal site |
-| 1‑page case study (PDF) | 2 hrs | $0 (Canva free) | LinkedIn “Featured” section |
-| 30‑second Loom demo | 1 hr | $0 (Loom free) | Upwork profile & Fiverr gig video |
+My first real income: $500/month editing podcasts for three clients. Found them by cold-emailing 40 hosts whose shows had inconsistent audio. Used Audacity (free) and a $30 USB mic. Took me three weeks to land the first one.
 
-Total: **≈7 hours**, **$0**. The portfolio proves you can deliver before a client pays a dime.
+**The math:** 40 emails → 8 replies → 3 calls → 1 yes → 2 referrals.
 
----
+Services cashflow immediately. Products take 6-18 months before they pay rent. I know three people who quit their jobs on service income while their "passive" courses still made $0.
 
-## 3. Set Up a Low‑Friction Payment & Delivery Stack
+## The Tools That Actually Matter
 
-| Function | Tool | Why I Chose It | Monthly Cost |
-|----------|------|----------------|--------------|
-| Invoicing & recurring billing | **Stripe** (via Stripe Checkout) | Handles cards, ACH, and international payouts; no monthly fee | 2.9 % + $0.30 per transaction |
-| Digital product delivery | **Gumroad** | Instant download, license keys, affiliate built‑in | 10 % + $0.25 per sale (free tier) |
-| Course hosting (if you go that route) | **Teachable** (Basic) | Drip content, quizzes, certificates | $39/mo (billed annually) |
-| Client communication | **Slack Connect** (free) or **Email** | Threaded history, file sharing, no extra cost | $0 |
+Ignore the 47-tool stacks you see on YouTube. Here's what I use daily:
 
-I keep everything on a single domain (e.g., `yourname.com`) using **Cloudflare Pages** for free static hosting and **Netlify Functions** for any tiny serverless logic (like a webhook that tags a Gumroad buyer in my CRM). Total recurring spend: **≈$45/mo**.
+| Purpose | Tool | Cost |
+|---------|------|------|
+| Client work | Google Workspace | $6/mo |
+| Invoicing | Wave (free) or FreshBooks | $0-17/mo |
+| Project tracking | Notion (free tier) | $0 |
+| Portfolio | Carrd | $19/yr |
+| Scheduling | Calendly (free tier) | $0 |
+| Tax tracking | Spreadsheet I built | $0 |
 
----
+Total: ~$25/month. The courses selling $297/month tool stacks are usually affiliates.
 
-## 4. Acquire First Paying Customers
+## Finding Your First Paying Customer
 
-1. **Cold outreach** – 20 personalized LinkedIn messages per week to decision‑makers in the niche. Template:  
-   > “Hi [Name], I saw you’re hiring for [specific task]. I built a ready‑to‑use Google Sheet that cuts that workflow from 45 min to 7 min. Mind if I send a 2‑min Loom?”
-2. **Marketplace listings** – One Fiverr “Pro” gig ($150 base) and one Upwork “Fixed‑Price” project ($300). Both point to the same Stripe checkout link.
-3. **Content funnel** – Publish a 1,500‑word “Ultimate Guide” on Medium (canonical to your site) and embed a lead magnet (free template) that captures email via **ConvertKit** (free up to 1,000 subs).
+Don't build a website. Don't print cards. Don't optimize LinkedIn.
 
-**Conversion benchmark:** 1 in 8 cold messages → discovery call → 1 in 3 calls → paid project. With 20 messages/week that yields ~2–3 new clients/month.
+**Do this instead:**
 
----
+1. Pick one service you can deliver *this week* with current skills
+2. List 50 potential buyers — real names, real emails
+3. Write 50 individual emails. Not a template. Reference their specific work
+4. Send 10/day. Track replies in a spreadsheet
+5. Get on calls. Ask what they hate about their current process
+6. Quote a fixed price for a defined outcome. Not hourly.
 
-## 5. Systemize Delivery & Upsell
+My conversion rate: 2.5% (1 client per 40 emails). Industry average is 1-3%. If you're below 1%, your offer or targeting is wrong.
 
-- **Standard Operating Procedure (SOP) doc** (Google Doc, shared view‑only) covering: file naming, revision rounds (max 2), delivery format (PDF + editable Sheet), and support window (7 days).  
-- **Automation:** Zapier (free tier) watches Stripe “checkout.session.completed” → creates a Notion task → sends client a Calendly link for kickoff.  
-- **Upsell path:** After the first project, pitch a “Monthly Maintenance Pack” ($120/mo) that includes template updates, quarterly audits, and priority email support. Roughly 30 % of first‑time buyers convert.
+## The Pricing Trap
 
----
+I charged $25/hour for three months. Then $50. Then $100. Each jump lost zero clients.
 
-## 6. Track the Numbers That Matter
+**What actually works:**
+- Quote per project, not per hour
+- Price at 2x what feels uncomfortable
+- Include one revision round. Charge for scope changes
+- Require 50% upfront, 50% on delivery
 
-| Metric | Target | How I Measure |
-|--------|--------|---------------|
-| Monthly recurring revenue (MRR) | $1,200+ | Stripe dashboard → “Recurring” filter |
-| Client acquisition cost (CAC) | <$150 | (Outreach hours × $30/hr + ad spend) ÷ new clients |
-| Average project value | $350 | Stripe “Invoice” export → pivot table |
-| Churn (maintenance pack) | <10 %/yr | ConvertKit “active subscribers” vs. “cancellations” |
+First project at $500 felt like stealing. Third at $1,500 felt fair. Tenth at $3,000 felt like I was still undercharging.
 
-I review this sheet every Sunday (15 min). If CAC spikes, I tighten the outreach script; if churn climbs, I add a quarterly check‑in call.
+## The Honest Limitation
 
----
+**Services don't scale linearly.**
 
-## 7. The Honest Trade‑Off
+At $5,000/month you're booked solid. At $10,000 you're hiring contractors and managing quality. At $20,000 you're running an agency — a different job entirely.
 
-**Income is lumpy.** Even with a maintenance pack, 40 % of my revenue still comes from one‑off projects that arrive in bursts (often after a conference or a viral tweet). That means cash flow can swing ±30 % month‑to‑month. I mitigate it by keeping a 3
+I hit $8,000/month and realized I'd built a ceiling, not a foundation. That's when I started the digital product (a $47 Notion template for podcast producers). Took 40 hours to build. Made $12,000 in year one. Now makes $300/month with zero maintenance.
+
+But I couldn't have built the right product without the service clients telling me exactly what they needed.
+
+## What I'd Do Differently
+
+- Start the email outreach *before* I felt ready
+- Charge double from day one
+- Build an email list from the first client (I waited 14 months)
+- Document every process as a potential product
+- Ignore everyone selling "systems" who doesn't show their own revenue
+
+## The First Week Plan
+
+**Day 1:** Pick your service. Write your offer in one sentence: "I help [specific person] achieve [specific outcome] by [specific method]."
+
+**Day 2:** Build your list of 50. Use Hunter.io, LinkedIn, company websites, Twitter bios.
+
+**Days 3-7:** Send 10 emails daily. Reply to every response within 2 hours. Book calls. Close one.
+
+That's it. No funnel. No ads. No content calendar. Just you, a skill, and 50 people who might pay for it.
+
+The internet makes this feel complicated. It's not. People have problems. You solve one. They pay you. Everything else is noise.
