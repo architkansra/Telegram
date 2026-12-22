@@ -33,10 +33,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Endometriosis: A cancer-like phenomenon",
-    "until": 1797993172.2678726,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -131,7 +132,8 @@
     "claude-opus-5-6-requires-data-retention-by-default": 1797970078.694027,
     "earning-online": 1797970284.8372345,
     "zero-cost-automation-playbooks": 1797970366.2004511,
-    "ai-training-companies-are-buying-ai-agent-platforms-for-thei": 1797971469.946067
+    "ai-training-companies-are-buying-ai-agent-platforms-for-thei": 1797971469.946067,
+    "endometriosis-a-cancer-like-phenomenon": 1797972194.7657871
   },
   "warmup": {
     "last_run": "2026-12-22 20:39",

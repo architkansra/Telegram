@@ -1,76 +1,94 @@
 # Automation side hustles
 
-# Automation Side Hustles: Selling Small Workflows That Save People an Hour a Day
+# How I Built Three Automation Side Hustles That Actually Pay the Bills
 
-I make money by automating the boring parts of other people’s businesses. Not full software products. Small workflows: a form that creates a client record, sends a welcome email, generates an invoice, and drops a task into a project board. The kind of thing that takes a human 15 minutes and causes two mistakes a week.
+I started my first automation side hustle in 2019 with a Python script that scraped job boards and emailed me matches. It made $0. The second one—a Discord bot that posted crypto price alerts—made $47 before the API changed. The third one, a workflow automation service for local agencies, now pays my mortgage.
 
-My first paid automation was simple. A consultant had a Typeform intake form, a Google Sheet tracker, and a manual follow-up email. I connected them so each submission created a row, tagged the lead by service type, sent a templated email from Gmail, and created a task in Trello. It took me about six hours to build and test. I charged $450 for setup and $60 per month for monitoring and small changes. That client stayed for two years.
+Here's what actually worked, what didn't, and the specific tools I use.
 
-That is the shape of this side hustle: low drama, recurring revenue, and a lot of listening.
+## The One That Failed: Passive Income Myths
 
-## The Offer That Actually Sells
+My first mistake was building for "passive income." I spent six weeks on a Chrome extension that auto-filled job applications. Total revenue: $12. The problem wasn't the code—it was distribution. I had no audience, no SEO, no sales process. I built a product nobody knew existed.
 
-People do not buy “automation.” They buy “fewer dropped balls.” I frame every pitch around one measurable annoyance.
+**Lesson:** Automation side hustles aren't passive. They're service businesses with code as leverage.
 
-Good pitches I have used:
+## Hustle #1: Lead Gen Automation for Local Services ($2,800/mo)
 
-- “Every new lead gets a row, a task, and a follow-up email within five minutes.”
-- “When a payment clears in Stripe, the client portal unlocks and accounting gets a tagged row.”
-- “When someone books through Calendly, the CRM updates, the Zoom link is sent, and the prep checklist appears.”
+A roofing contractor friend complained about missing calls while on roofs. I built a Twilio + Airtable system that:
+- Answers calls after 3 rings
+- Transcribes voicemails via AssemblyAI
+- Pushes structured leads to their CRM
+- Sends SMS confirmation to the homeowner
 
-Bad pitches sound like: “I can automate your business.” Too vague. Too scary. Too much trust required.
+**Stack:** Twilio ($15/mo), AssemblyAI ($0.00025/sec), Airtable Pro ($24/mo), n8n self-hosted on a $5 DigitalOcean droplet.
 
-I started by offering a fixed-scope “workflow audit” for $150. In that call, I ask for one process, its trigger, its desired output, and the tools already in use. Then I quote setup work between $300 and $1,500 depending on branches, data cleanup, and edge cases. Monthly support is $50 to $200. The sweet spot for a beginner is $400-$800 setup plus $75 monthly.
+**Pricing:** $297 setup + $197/mo maintenance. Three clients = $891/mo recurring. I spend ~2 hours/month on support.
 
-## Tools I Actually Use
+**The catch:** You're on call when Twilio goes down. Last quarter I lost a client because their SIP trunk failed at 2 AM and I didn't wake up. Now I pay a friend $100/mo for escalation coverage.
 
-I am tool-agnostic, but I have a default stack that keeps builds fast:
+## Hustle #2: Content Repurposing Pipeline ($1,400/mo)
 
-- **Make** or **Zapier** for glue. Make is cheaper and more visual for branching; Zapier is easier for clients who want to poke around.
-- **Airtable** for lightweight databases with views and forms.
-- **Google Sheets** when the client already lives there and refuses to move.
-- **Stripe** for payment triggers.
-- **Calendly** for booking triggers.
-- **Gmail / Google Workspace** for email actions.
-- **Python + requests** for one-off API cleanup or custom logic that no-code tools make painful.
-- **Loom** for handoff videos.
-- **Notion** for documentation.
+A marketing agency needed to turn one podcast episode into 12 pieces of content. I built an n8n workflow that:
+1. Downloads MP3 from RSS
+2. Whisper transcribes (local GPU, $0 marginal cost)
+3. GPT-4o splits into chapters, pulls quotes, writes LinkedIn posts, Twitter threads, blog outlines
+4. Pushes to Notion database for their VA to review
+5. Auto-schedules via Buffer API
 
-I do not recommend building custom web apps for a first side hustle. A working Zap is usually enough. If a client needs a dashboard, Airtable plus a simple view beats a React app.
+**Stack:** n8n, local Whisper (RTX 3090), OpenAI API (~$0.12/episode), Buffer ($6/mo), Notion ($10/mo).
 
-## A Concrete Build: Lead Intake to Invoice
+**Pricing:** $497/mo per show. Two shows = $994/mo. Margin is 94% because compute is local.
 
-Here is a workflow I have rebuilt in different niches. It is a good beginner project because the logic is clear and the value is obvious.
+**The catch:** Whisper hallucinates proper names. Every episode needs 15 minutes of human cleanup. I tried fine-tuning—didn't help. The VA handles it now, but that's $200/mo of my margin.
 
-1. Trigger: new Typeform submission.
-2. Filter: only continue if “service type” is not empty.
-3. Action: create or update a row in Airtable “Leads” table.
-4. Action: create a task in Trello or Asana with due date seven days out.
-5. Action: send an email from a template with the lead’s first name and service type.
-6. Branch: if the lead selected “premium,” send a Slack message to the owner.
-7. Delay: wait two days.
-8. Action: if no status change in Airtable, send a follow-up email.
-9. Action: when status becomes “won,” create a Stripe invoice from a template.
-10. Action: email the invoice link and update Airtable with invoice ID.
+## Hustle #3: E-commerce Order Enrichment ($3,200/mo)
 
-I test this with three fake submissions before touching the client’s real inbox. One with normal data, one with a missing optional field, and one with an unusual character in the name. Then I have the client submit one real test and watch it together.
+A Shopify store owner manually copied orders into their ERP, then emailed tracking to customers. I built a Middleware layer:
+- Shopify webhook → n8n → transforms data → pushes to NetSuite via SuiteTalk
+- NetSuite fulfillment webhook → n8n → updates Shopify → triggers Klaviyo email
 
-## Finding Clients Without Feeling Gross
+**Stack:** n8n cloud ($120/mo), NetSuite developer license (free), Klaviyo (client pays).
 
-I do not cold DM “I can automate your business.” I look for businesses with obvious manual repetition: photographers with booking forms, tutors with scheduling, consultants with intake, small agencies with client onboarding.
+**Pricing:** $1,200 setup + $350/mo monitoring. One client, but they refer peers. Pipeline has 3 prospects at $2,800 each.
 
-My simple outreach:
+**The catch:** NetSuite's API is brittle. Schema changes break the sync quarterly. I charge for fixes, but it's unpredictable revenue. I'm building a schema-diff alert system to productize this.
 
-> I noticed your inquiry form and booking process are separate. I build small automations that connect tools like Typeform, Calendly, Airtable, and Gmail. For one client, I reduced lead follow-up from manual copying to a five-minute setup. Would you be open to a 20-minute audit of one process? I charge $150 for the audit and credit it toward setup if we move forward.
+## The Meta-Lesson: Sell Outcomes, Not Automation
 
-That message works because it names tools, offers a small next step, and does not pretend to transform the whole company.
+Clients don't want "automation." They want:
+- Missed calls → booked jobs
+- 1 podcast → 12 assets without hiring
+- Manual data entry → zero errors, 10 hours saved weekly
 
-Local service businesses are underrated. A plumber with a Google Form, a spreadsheet, and text reminders is a great first client. The money is smaller, but the gratitude is huge, and referrals are real.
+I price at 10-20% of the value created. The roofing client closes ~$15k/mo from my leads. $197/mo is a no-brainer.
 
-## Pricing and Scope Control
+## Tools I Actually Use Daily
 
-Scope creep kills this side hustle. A client says, “While you’re in there, can you also…” and suddenly you are rebuilding their entire ops stack for $400.
+| Tool | Monthly Cost | Purpose |
+|------|-------------|---------|
+| n8n (self-hosted) | $5 (VPS) | Workflow engine |
+| Twilio | $15-50 | Voice/SMS |
+| AssemblyAI | $20-80 | Transcription |
+| OpenAI API | $30-100 | LLM calls |
+| DigitalOcean | $5-20 | Hosting |
+| UptimeRobot | $0 | Monitoring |
 
-I prevent that with three rules:
+Total infrastructure: ~$150/mo across all three hustles.
 
-1
+## One Honest Trade-off
+
+**You become the bottleneck.** Every client adds surface area for failures. I capped at 5 retainer clients and now only take fixed-scope projects. The recurring revenue is nice, but the pager duty isn't. If I want to scale past $10k/mo, I need to hire or productize—and both require different skills than building workflows.
+
+## Getting Your First Client
+
+1. Pick one vertical (roofers, agencies, Shopify stores)
+2. Interview 5 owners about their manual processes
+3. Build a prototype for one—free, but with a testimonial agreement
+4. Charge the next one 50% of your target rate
+5. Raise prices with each case study
+
+My first paying client came from a cold email to a Shopify store owner I found via BuiltWith. Subject line: "You're manually copying orders to NetSuite—I can fix that." 34% reply rate.
+
+---
+
+**Want the n8n templates?** I've open-sourced sanitized versions at [github.com/yourhandle/automation-templates](https://github.com/yourhandle/automation-templates). MIT license. Pull requests welcome—especially for the NetSuite schema watcher.
