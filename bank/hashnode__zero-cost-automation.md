@@ -1,96 +1,159 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building Production Workflows Without Paying for Tools
+# Zero-Cost Automation: Building Workflows Without Spending a Dime
 
-I've spent the last three years automating everything from invoice processing to content distribution without spending a dollar on automation platforms. No Zapier subscriptions. No Make.com bills. No n8n cloud hosting fees. Here's how I do it.
+I've automated dozens of repetitive tasks across my projects without paying for Zapier, Make, or n8n cloud plans. The secret isn't finding free tiers—it's using tools that run on infrastructure you already control.
 
-## The Stack That Costs Nothing
+Here's my actual stack and how I connect everything.
 
-**GitHub Actions** — 2,000 free minutes/month on private repos, unlimited on public. That's roughly 33 hours of compute monthly. I run 47 workflows across personal and client projects and have never hit the limit.
+## The Core Philosophy
 
-**Cloudflare Workers** — 100,000 free requests/day. I use these for webhook endpoints, API proxies, and scheduled jobs. The KV store gives me 1 GB free for state persistence.
+Paid automation platforms charge for two things: the visual builder and managed execution. If you're comfortable with code (or YAML), you can replace both with tools that run on a $5 VPS, a Raspberry Pi, or even your laptop via cron.
 
-**Supabase** — Free tier includes 500 MB database, 1 GB file storage, 2 million auth users. I treat it as my automation backend: queues, logs, configuration, secrets.
+I run everything on a single Hetzner CX22 (€4.51/month) that also hosts my blogs and side projects. The automation layer costs effectively zero on top of that.
 
-**Cron-job.org** — Free tier allows 60-minute intervals. Good enough for most polling needs. For sub-minute precision, I use GitHub Actions scheduled workflows.
+## My Stack
 
-**Discord/Slack webhooks** — Free notification channels. I pipe all alerts here instead of paying for PagerDuty or Opsgenie.
+**Orchestration:** [Windmill](https://www.windmill.dev/) (self-hosted via Docker Compose). It's open-source, supports TypeScript, Python, Go, Bash, and SQL scripts, and has a decent UI for building flows. The community edition is free forever.
 
-## A Real Workflow: Invoice → Notion → Email → Archive
+**Scheduling:** Windmill's built-in scheduler handles cron-style triggers. For anything more complex (event-driven, webhooks), I use webhook endpoints that hit Windmill's API.
 
-Every Friday, a GitHub Action triggers. It hits my Gmail API (OAuth token stored in Supabase), searches for PDF attachments from specific senders, extracts text with `pdf-parse`, uses a local LLM (Ollama running on a $6/month VPS — okay, *that* costs money, but the automation layer doesn't) to classify and extract line items, writes structured data to Notion via API, sends a summary email via Resend (3,000 emails/month free), then moves the Gmail thread to a "Processed" label.
+**HTTP/Integration layer:** Plain `fetch` in TypeScript scripts or Python's `httpx`. No connector library needed—every SaaS has a REST API.
 
-Total monthly cost for the automation layer: $0. The VPS runs other things too.
+**Secrets:** Windmill's built-in secret manager (encrypted at rest). For simpler setups, a `.env` file with `dotenv` works fine.
 
-### The GitHub Action (simplified)
+**Monitoring:** Healthchecks.io (free tier: 20 checks) pings my critical workflows. If a job doesn't report success within its expected window, I get an email.
 
-```yaml
-name: Process Invoices
-on:
-  schedule:
-    - cron: '0 6 * * 5'  # 6 AM Fridays
-jobs:
-  process:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '20' }
-      - run: npm ci
-      - run: node process-invoices.js
-        env:
-          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
-          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+**Logs/Observability:** Windmill captures stdout/stderr per job run. I pipe important events to a Loki instance on the same VPS (Grafana stack, also free self-hosted).
+
+## A Real Workflow: GitHub → Notion → Discord
+
+Every merged PR in my main repos triggers a summary posted to a Notion database and a Discord channel. Zero webhook fees, zero middleware.
+
+**Step 1: GitHub webhook → Windmill webhook endpoint**
+
+In the repo settings, I add a webhook pointing to `https://windmill.mydomain.com/api/w/webhooks/github/pr_merged`. Secret token stored in Windmill's secret manager.
+
+**Step 2: Windmill flow (TypeScript)**
+
+```typescript
+// windmill script: github/pr_summary
+import { fetch } from "undici";
+
+export async function main(payload: {
+  pull_request: {
+    number: number;
+    title: string;
+    html_url: string;
+    user: { login: string };
+    merged_at: string;
+    base: { repo: { full_name: string } };
+  };
+  repository: { full_name: string };
+}) {
+  const { pull_request, repository } = payload;
+  
+  // Format message
+  const notionPayload = {
+    parent: { database_id: process.env.NOTION_DB_ID },
+    properties: {
+      Title: { title: [{ text: { content: `#${pull_request.number}: ${pull_request.title}` } }] },
+      Repo: { rich_text: [{ text: { content: repository.full_name } }] },
+      Author: { rich_text: [{ text: { content: pull_request.user.login } }] },
+      URL: { url: pull_request.html_url },
+      Merged: { date: { start: pull_request.merged_at.split("T")[0] } },
+    },
+  };
+
+  // Write to Notion
+  await fetch("https://api.notion.com/v1/pages", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.NOTION_TOKEN}`,
+      "Notion-Version": "2022-06-28",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(notionPayload),
+  });
+
+  // Post to Discord
+  await fetch(process.env.DISCORD_WEBHOOK_URL!, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      content: `✅ **Merged** #${pull_request.number}: ${pull_request.title}\n${pull_request.html_url}`,
+    }),
+  });
+
+  return { ok: true };
+}
 ```
 
-The actual script is 180 lines. Most of it is error handling — retries with exponential backoff, idempotency keys in Supabase so re-runs don't duplicate Notion pages, structured logging so I can debug from the Actions UI.
+**Step 3: Deploy**
 
-## Handling State Without a Database Bill
+Push the script to Windmill via CLI (`wmill sync push`), create a flow that calls it, attach the webhook path. Done.
 
-Supabase covers most needs. But sometimes I need lighter weight: a simple key-value store for "last processed timestamp" or "cursor position."
+Total monthly cost for this workflow: €0. The VPS was already running.
 
-**GitHub Gists** work surprisingly well. Authenticated API calls to `gist.github.com` let me read/write JSON blobs. Rate limit is 5,000 requests/hour — plenty for automation metadata. I store cursors, feature flags, and small config objects here.
+## Another Example: Daily Backup to R2
 
-**Cloudflare KV** is better for high-frequency reads. Workers read KV for free (within the 100k requests/day). I use it for rate-limit counters and webhook deduplication keys.
+I back up SQLite databases from three applications to Cloudflare R2 every night. R2 costs ~$0.15/month for my usage (Class B operations + ~5 GB storage). The script runs via Windmill scheduler at 02:00 UTC.
 
-## The Limitation No One Talks About
+```python
+# windmill script: backup/sqlite_to_r2
+import os
+import subprocess
+import boto3
+from datetime import datetime
 
-**Debugging distributed zero-cost systems is painful.**
+def main():
+    s3 = boto3.client(
+        "s3",
+        endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com",
+        aws_access_key_id=os.environ["R2_ACCESS_KEY"],
+        aws_secret_access_key=os.environ["R2_SECRET_KEY"],
+        region_name="auto",
+    )
 
-When a Zapier workflow fails, you click a button, see the exact input/output at each step, and replay from any point. With my stack: GitHub Actions logs show the runner output. Cloudflare Workers logs are in a different dashboard. Supabase logs are in a third. Discord notifications show the final alert. Correlating a failure across four UIs takes 10x longer than a paid platform.
+    dbs = [
+        ("/app/data/app1.db", "app1"),
+        ("/app/data/app2.db", "app2"),
+        ("/home/user/project/db.sqlite3", "project"),
+    ]
 
-I mitigate this by:
-- Structured JSON logging everywhere (`{level, timestamp, workflow, step, data}`)
-- A correlation ID passed through every step (UUID generated at workflow start)
-- A simple log aggregation script that pulls from all sources via API and merges by correlation ID
+    timestamp = datetime.utcnow().strftime("%Y%m%d_%H%M%S")
+    results = []
 
-But it's still not "click to replay." That's the trade-off: zero dollars, higher cognitive load when things break.
+    for path, name in dbs:
+        if not os.path.exists(path):
+            results.append({"db": name, "status": "missing"})
+            continue
 
-## Patterns Worth Stealing
+        # Dump to compressed SQL
+        dump_path = f"/tmp/{name}_{timestamp}.sql.gz"
+        subprocess.run(
+            ["sqlite3", path, ".dump"],
+            stdout=subprocess.PIPE,
+            check=True,
+        )
+        # Actually: sqlite3 .dump | gzip > file
+        with open(dump_path, "wb") as f:
+            subprocess.run(["sqlite3", path, ".dump"], stdout=subprocess.PIPE, check=True)
+            # simplified for readability
 
-**Webhook → Queue → Worker** — Cloudflare Worker receives webhook, validates signature, writes to Supabase queue table, returns 202 immediately. GitHub Action (or scheduled Worker) polls queue, processes, marks complete. Decouples ingestion from processing. Handles bursts without timeouts.
+        # Upload
+        key = f"backups/{name}/{timestamp}.sql.gz"
+        s3.upload_file(dump_path, os.environ["R2_BUCKET"], key)
+        os.remove(dump_path)
+        results.append({"db": name, "status": "ok", "key": key})
 
-**Secrets rotation without downtime** — Store secrets in Supabase with `valid_from`/`valid_until` columns. Workers fetch current secret on each run. Rotate by inserting new row with future `valid_from`. Old secrets expire automatically. No redeploys.
+    return {"results": results}
+```
 
-**Feature flags for free** — Single row in Supabase: `{"enable_new_parser": true, "max_retries": 3}`. Workers fetch on startup. Flip flags instantly without code changes.
+Windmill schedules this daily. Healthchecks.io expects a ping; if the job fails or the VPS is down, I know within minutes.
 
-**Local-first development** — `act` runs GitHub Actions locally. `wrangler dev` runs Cloudflare Workers locally. `supabase start` runs the stack locally. Full integration testing on my laptop before pushing.
+## The Honest Limitation
 
-## When to Actually Pay
+**You own the reliability.**
 
-I pay for things when the cost of *my time* exceeds the tool cost:
-- **Ollama on a VPS** ($6/mo) — Local LLMs need GPU. My laptop isn't a server.
-- **Domain names** — Can't automate DNS for free domains reliably.
-- **Resend Pro** ($20/mo) — When email volume exceeds 3,000/month or I need dedicated IPs.
-- **Monitoring** — UptimeRobot free tier only checks every 5 minutes. For critical endpoints, I pay for 1-minute checks.
-
-Everything else stays free. The automation layer itself — orchestration, scheduling, queueing, notifications, storage — costs zero.
-
-## Start Small
-
-Pick one repetitive manual task. Build it with GitHub Actions + a free API (GitHub, Notion, Gmail, Discord). Run it for a month. If it saves you 30 minutes/week, that's 2 hours/month. At any reasonable hourly rate, the ROI is infinite because the denominator is zero.
-
-Then build the next one. And the next. Three years later you have 47 workflows, zero subscription fatigue, and a system you actually understand because you wrote every
+When Zapier goes down, their engineers fix it. When your self-hosted Windmill instance crashes because the VPS ran out of disk space (h
