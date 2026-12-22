@@ -1,60 +1,61 @@
 # Developer productivity with AI
 
-# How I Use AI to Cut My Coding Time in Half
+# How I Actually Use AI to Ship Code Faster (And Where It Slows Me Down)
 
-I’ve been writing production code for more than a decade, and the single biggest shift in my day‑to‑day velocity came from integrating an AI assistant directly into my editor. Below is the exact setup I use, the measurable gains I’ve tracked, and the one trade‑off I still negotiate every sprint.
+I have shipped code professionally for over a decade, and AI tooling changed my daily rhythm more than any framework or language switch ever did. But not in the way the hype suggests. The gains are real, narrow, and uneven. Here is the exact breakdown of what I use, what I stopped using, and the one trade-off I keep coming back to.
 
-## My toolset
+## My Daily Stack
 
-| Tool | Role | Why I keep it |
-|------|------|---------------|
-| **GitHub Copilot** (VS Code extension) | Inline code completion, whole‑function generation | Works inside the same UI I already live in; no context‑switching. |
-| **ChatGPT‑4 (API)** | Longer‑form tasks: test scaffolding, refactor plans, documentation drafts | Handles multi‑file reasoning that a line‑level completer can’t. |
-| **Sourcegraph Cody** | Repository‑wide search + “explain this file” prompts | Gives me a quick mental model of unfamiliar codebases. |
-| **Pre‑commit hook + `ruff` / `eslint`** | Automatic linting of AI‑generated snippets | Catches the most common hallucination patterns before they hit CI. |
+I run three tools, each for a distinct job:
 
-All of these run locally or on a private VPC; no code leaves my network unless I explicitly send a prompt to the ChatGPT API.
+- **Inline completion** (Copilot-style, in my editor): boilerplate, test scaffolding, repetitive transformations like "add logging to every method in this class."
+- **Chat assistant** (Claude or similar, in a side panel): explaining unfamiliar code, drafting a function signature, generating a regex or SQL query I would otherwise Google.
+- **Agent/terminal tool** (Claude Code or Cursor's agent mode): multi-file refactors, dependency upgrades, and "find every place that handles X and make them consistent."
 
-## Daily workflow (step‑by‑step)
+I do not use one tool for everything. Switching contexts between inline autocomplete and a chat panel is friction, but the alternative — forcing one tool into every task — costs more in wrong answers than it saves in setup.
 
-1. **Open a feature branch** – `git checkout -b feat/<short‑description>`.
-2. **Write a one‑sentence spec** in a `SPEC.md` file at the repo root. Example:  
-   `Add a paginated, filterable endpoint for the Order model.`  
-   This becomes the prompt seed for everything that follows.
-3. **Ask Copilot for the route handler** – type `// GET /orders` and press `Tab`. Copilot usually produces a 30‑line Express handler with pagination, validation, and a call to a service layer.
-4. **Generate the service layer** – highlight the handler, press `Ctrl+Shift+P → Copilot: Generate Tests`, then edit the prompt to “Create a service function `listOrders(filters, pagination)` that returns a typed array.” Copilot returns a pure‑function implementation plus a Jest test file.
-5. **Run the test suite** – `npm test`. If any test fails, I feed the failure message back to ChatGPT‑4 with the prompt:  
-   `The test `listOrders returns correct page size` fails with TypeError: cannot read property 'map' of undefined. Fix the service.`  
-   The model returns a corrected snippet; I apply it, re‑run, and move on.
-6. **Document the endpoint** – ask ChatGPT‑4: “Write an OpenAPI 3.1 snippet for the endpoint described in SPEC.md.” Paste the output into `docs/openapi.yaml`.
-7. **Pre‑commit** – the hook runs `ruff`/`eslint` and a quick `npm run typecheck`. Any AI‑generated code that doesn’t pass is flagged instantly.
-8. **Push & open PR** – the PR description is auto‑filled from `SPEC.md` plus a one‑line summary from Copilot (`// PR: Add paginated Order endpoint`).
+## Where the Time Actually Comes From
 
-## Measured gains (numbers I trust)
+The biggest wins are boring and specific:
 
-| Metric | Before AI | After AI | Δ |
-|--------|-----------|----------|---|
-| Boilerplate lines written per feature | ~120 | ~45 | **‑62 %** |
-| Time from spec to passing tests | 3.2 h | 1.4 h | **‑56 %** |
-| Code‑review comments per PR (style/structure) | 8 | 2 | **‑75 %** |
-| Bugs shipped to production (per 10 k LOC) | 4.1 | 2.3 | **‑44 %** |
+1. **Writing tests I would have skipped.** I used to ship features with maybe 40% test coverage because writing the other 60% felt like tax. Now I paste the implementation into chat, ask for edge cases, and get a draft test file in seconds. I still rewrite most assertions, but the scaffolding removes the activation energy. My coverage on new features sits around 85% now.
+2. **Reading unfamiliar code.** When I inherit a service, I point the chat tool at a directory and ask "what does this do on a POST to /orders?" It traces the path, names the functions, and flags the side effects. I verify each claim, but it beats grep-and-read by a wide margin.
+3. **Mechanical refactors.** Renaming a concept across a codebase, splitting a 400-line file, migrating from one HTTP client to another. The agent handles the tedious edits; I review the diff.
+4. **Drafting docs and commit messages.** Small but cumulative. Maybe 20 minutes a day.
 
-These figures come from a six‑month rolling window on my own repositories (≈30 k LOC total). They’re not industry benchmarks; they’re my personal baseline.
+Net effect on a typical feature: roughly 30% faster from branch to PR, measured over the last several months of work. That is not 10x. It is 30%, and it compounds.
 
-## The honest limitation
+## Where It Slows Me Down
 
-**Context window drift.**  
-When a feature spans more than three files, the AI starts losing track of naming conventions and type definitions I introduced earlier in the same session. The symptom is usually a subtle type mismatch that passes lint but fails at runtime. My mitigation is a **“context reset”**: after every third file I close the editor tab, reopen the repo root, and feed a short “re‑sync” prompt (`Summarize the current domain models and naming rules`). It adds ~5 minutes but prevents the class of bugs that would otherwise surface in staging.
+This part matters more.
 
-## Quick‑start checklist for a new repo
+**Design decisions.** AI is confident and wrong about architecture. It will happily propose a microservices split, a new queue, a caching layer — all plausible, all unexamined. I have learned to never ask it "how should I design this?" Only "given this design, write the code."
 
-1. Install the Copilot VS Code extension and authenticate.  
-2. Add a `SPEC.md` template (one‑liner + acceptance criteria).  
-3. Configure a pre‑commit hook (`husky` + `lint-staged`).  
-4. Create a tiny wrapper script `ai‑prompt.sh` that reads `SPEC.md` and calls the ChatGPT API with a fixed system prompt (“You are a senior TypeScript engineer…”).  
-5. Run a pilot on a low‑risk feature (e.g., a new DTO) and measure the four metrics above.  
-6. Iterate the prompt templates until the “context reset” frequency drops below once per feature.
+**Debugging.** For a bug I do not understand, AI generates plausible fixes that mask the symptom. I have wasted hours applying three "fixes" in a row before realizing the real cause was a race condition the model never considered. My rule now: if I cannot state the root cause in one sentence, I do not accept an AI-generated fix. I use it only after I have a hypothesis.
 
-## Closing thought
+**Anything requiring taste or judgment.** Naming, API shape, error messages for users, performance trade-offs. These are where I earn my salary, and AI outputs here are generic. I write these by hand.
 
-AI hasn’t replaced the architectural decisions I make; it has removed the mechanical typing that used to consume half my day. The numbers above are reproducible for me because the workflow is deterministic—spec → prompt → lint → test → PR. If you adopt the same loop
+## The Limitation I Keep Hitting
+
+Here is the honest trade-off: **speed of generation vs. speed of verification.**
+
+The bottleneck in my workflow is no longer writing code. It is reviewing code. When AI produces 200 lines in 10 seconds, I still have to read, understand, and trust those 200 lines. On complex logic, that review takes almost as long as writing it would have. On simple logic, it is a clear win. The ratio determines whether the tool helps or hurts on a given task, and I have gotten better at predicting it.
+
+A second, quieter cost: my understanding of the codebase erodes. When I write code, I learn the system. When I review AI-written code, I learn less. Over months, I have noticed I am slower to answer "why does X behave this way?" questions about code I accepted from AI. I counter this by writing at least one piece of non-trivial logic by hand per day, even when AI could do it. It is a small tax on speed that I think pays back in maintainability.
+
+## A Workflow That Works for Me
+
+1. **Read the ticket, design on paper.** No AI yet. Five minutes of thinking saves an hour of rework.
+2. **Scaffold with AI.** Types, interfaces, test stubs, boilerplate.
+3. **Write the core logic by hand.** The part that encodes the business rule.
+4. **Let AI fill the edges.** Validation, error handling, logging, docs.
+5. **Review the diff line by line.** Treat AI output like a junior PR. Run it, test it, do not trust it.
+6. **Commit with a hand-written message.** Forces me to articulate what changed.
+
+## What I Would Tell a Skeptic
+
+If you have tried AI coding tools and found them annoying, you probably used them for the wrong tasks — architecture, debugging, or anything you could not verify quickly. The unlock is not "AI writes my code." It is "AI writes the code I was going to write anyway, badly, and I fix it." That reframe made the difference for me.
+
+If you have never tried them, start with one narrow use case: test generation or regex. Do not install an agent. Build trust in a small sandbox where a wrong answer costs nothing, then expand.
+
+The tools will keep improving. But the skill that compounds is not prompt engineering. It is judgment about when to delegate and when to think. That part is still entirely human, and I do not expect that to change soon.
