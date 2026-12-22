@@ -1,118 +1,79 @@
 # Content automation
 
-# How I Automated 80% of My Content Production Without Losing Quality
+# How I Automate 80% of My Content Production Without Losing Quality
 
-I used to spend 15 hours a week writing blog posts, newsletters, and social captions. Now I spend three. The other twelve go to strategy, outreach, and the work that actually moves revenue.
+I used to spend 15 hours a week writing blog posts. Now I spend three. The other twelve go to strategy, outreach, and the work that actually moves revenue.
 
-Here's the exact system I built.
+Here's the system I built, piece by piece.
 
 ## The Stack That Runs It
 
-**Core writing:** Claude 3 Opus for long-form, GPT-4o for short-form and repurposing  
-**Workflow orchestration:** Make (formerly Integromat) — 47 scenarios running  
-**Content calendar:** Notion database with 14 custom properties  
-**Publishing:** WordPress REST API + Buffer API + ConvertKit API  
-**Quality gate:** Custom Python script that checks readability, keyword density, and brand voice compliance  
-**Image generation:** Midjourney v6 for hero images, DALL-E 3 for inline graphics  
-**Cost:** $312/month total across all tools
+**Research & Ideation:** Ahrefs Content Explorer + AnswerThePublic (free tier). I pull 50 keywords monthly, filter for KD under 30 and volume over 500, then cluster them into topic groups. Takes 45 minutes.
 
-## The 5-Stage Pipeline
+**Outlining:** I feed the keyword clusters into a custom GPT prompt that outputs detailed outlines with H2s, H3s, target word counts per section, and internal link suggestions. The prompt is 200 words long and took me six iterations to dial in. Cost: $0.03 per outline.
 
-### Stage 1: Topic Mining (Automated)
-A Make scenario runs every Monday at 6 AM. It pulls:
-- Top 50 keywords from Ahrefs API for my target clusters
-- Trending questions from AnswerThePublic API
-- Competitor content gaps via Semrush API
-- My own Google Search Console data (queries with impressions > 100, CTR < 2%)
+**Drafting:** Same GPT, different prompt. Writes 2,000-word drafts in 90 seconds. I use temperature 0.3, max tokens 3,000. The drafts come back at about 70% publish-ready.
 
-Output: A Notion database with 200+ scored topics. Scoring formula: `(Search Volume × 0.4) + (Keyword Difficulty⁻¹ × 0.3) + (Business Relevance × 0.3)`. Top 15 move to Stage 2 automatically.
+**Editing:** This is where the time goes. I spend 25 minutes per post rewriting intros, adding screenshots from my actual dashboard, swapping generic examples for specific ones from my sites, and inserting the internal links the outline suggested. Grammarly Pro catches the rest.
 
-### Stage 2: Brief Generation (Semi-Automated)
-For each approved topic, a Claude prompt generates:
-- Target keyword + 5 semantic variations
-- Search intent classification (informational/commercial/transactional)
-- Outline with H2s, H3s, and target word counts per section
-- Internal link opportunities from my existing content map
-- Competitor content analysis (top 3 ranking pages, their gaps)
-- Brand voice parameters (tone, vocabulary blacklist, required examples)
+**Publishing:** Zapier pushes from Google Docs → WordPress draft → adds categories, tags, featured image from Unsplash API, schedules. Zero manual clicks.
 
-I review these in batch — 15 briefs in 25 minutes. Reject rate: ~20%. The rest auto-advance.
+## The Numbers
 
-### Stage 3: Draft Production (Fully Automated)
-This is where most people fail. They ask AI to "write a blog post." I don't.
+| Metric | Before Automation | After |
+|--------|-------------------|-------|
+| Posts/month | 4 | 16 |
+| Hours/post | 3.75 | 0.75 |
+| Avg. position (3 mo) | 12.4 | 8.1 |
+| Organic traffic/mo | 3,200 | 11,800 |
 
-My Make scenario chains 7 distinct Claude calls per article:
+The traffic jump wasn't just volume. It was consistency. Publishing every Tuesday and Thursday for eight months straight built topical authority that sporadic posting never did.
 
-1. **Hook generator** — writes 5 opening options, picks best by readability score
-2. **Section writer** — one call per H2, fed the outline + brand voice + competitor gaps
-3. **Transition builder** — stitches sections with contextual bridges
-4. **Data inserter** — pulls stats from my curated Google Sheet of 340 verified data points
-5. **Example generator** — creates 2-3 concrete scenarios per major point
-6. **CTA matcher** — selects relevant lead magnet from my library of 12
-7. **Meta optimizer** — writes title, meta description, social variants
+## The Prompt That Made The Difference
 
-Total API calls per article: ~23. Cost: $0.87. Time: 4 minutes.
+Most people ask AI to "write a blog post about X." That produces garbage.
 
-### Stage 4: Quality Gate (Automated + Human)
-The Python script runs 12 checks:
-- Flesch-Kincaid grade level 7-9
-- Keyword in first 100 words, H1, 3+ H2s, conclusion
-- Semantic keyword coverage > 80%
-- No blacklisted words (57 terms including "delve," "tapestry," "in today's world")
-- Internal links: 3-5 per 1500 words
-- External links: 2+ to authoritative sources
-- Image alt text present and descriptive
-- Word count within 10% of target
-- No duplicate sentences (n-gram check)
-- Brand voice compliance score > 85/100
-- Readable by Hemingway standards
-- Passes Copyscape
+My drafting prompt specifies:
+- Target audience (solopreneurs doing $5-50k/mo)
+- Tone (practitioner, not professor)
+- Forbidden phrases ("in today's world," "game-changer," "unlock")
+- Required elements: one personal anecdote, one specific number, one tool name, one honest drawback
+- Structure: problem → solution → proof → caveat → next step
 
-Failures route back to Stage 3 with specific correction prompts. Pass rate: 73% first try.
+I store this in a Notion database. Version 14 is current. Version 1 was unusable.
 
-### Stage 5: Multi-Channel Distribution (Fully Automated)
-On publish, the Make scenario:
-- Pushes to WordPress with schema markup
-- Creates 3 Twitter threads (different angles)
-- Generates LinkedIn carousel via PDF.co API
-- Schedules 2 newsletter segments in ConvertKit
-- Submits to IndexNow API
-- Updates Notion status to "Published" with live URL
-- Logs performance baseline in Google Sheets
+## Where It Breaks
 
-## The Numbers After 6 Months
+**Product reviews.** I tried automating "best X for Y" posts. The AI hallucinates specs, invents features, and can't compare real-world usage. I still write those myself. Two hours each. Worth it—they convert at 4.2% vs 0.8% for informational posts.
 
-| Metric | Before | After | Change |
-|--------|--------|-------|--------|
-| Articles/month | 8 | 34 | +325% |
-| Avg. time/article | 11.2 hrs | 1.4 hrs | -87% |
-| Organic traffic | 12.4K/mo | 47.8K/mo | +285% |
-| Newsletter signups | 234/mo | 1,187/mo | +407% |
-| Cost/article | $440 | $38 | -91% |
-| Avg. position (target KWs) | 14.2 | 6.8 | -52% |
+**Opinion pieces.** Anything requiring a genuine take: "Why I stopped using Notion," "The case against course creators." Automation flattens voice into something that reads like a LinkedIn thought-leader post. My readers notice.
 
-## The Honest Limitation
+## The Maintenance Tax
 
-**This system cannot originate genuine insight.**
+Every six weeks I spend a Saturday:
+- Re-testing 20 random prompts against current SERPs
+- Updating the outline prompt for new SERP features (AI overviews, video carousels)
+- Checking Zapier logs for failed runs
+- Refreshing the internal link database
 
-It synthesizes, structures, and scales. But the 340 data points in my Google Sheet? I collected them manually from primary sources over three years. The competitor gaps? I identified the strategic angles. The brand voice parameters? I wrote the 50-page style guide by analyzing my best-performing content.
+Four hours. If I skip it, quality drifts. Last time I skipped two cycles, three posts published with broken image alt tags and a dead internal link. Google Search Console caught it before readers did.
 
-Automation amplifies expertise. It doesn't replace it.
+## What I'd Tell My Past Self
 
-When I tried feeding it "write an original framework for X," the output was plausible-sounding garbage. The frameworks that actually rank and convert — the "Content Automation Maturity Model," the "Keyword Intent Mapping Matrix" — came from me staring at a whiteboard for two hours.
+Don't start with the tools. Start with one post. Document every step you take to produce it. Then ask: which of these steps could a machine do 80% as well in 5% of the time?
 
-Use automation for the 80% that's execution. Keep the 20% that's thinking.
+Automate that step. Test the output. If it passes, move to the next step.
 
-## What I'd Build Differently
+The system didn't appear overnight. It grew from one annoying task (formatting WordPress drafts) to the whole pipeline. The Zapier connection alone saved me 40 minutes a week. That was the gateway drug.
 
-If starting over, I'd invest earlier in a proper vector database (Pinecone or Weaviate) instead of Google Sheets for my knowledge base. The sheet works at my scale but query latency becomes noticeable past 500 entries. Also: I'd build a custom fine-tuned model for my brand voice rather than prompt-engineering every call. The 15% failure rate at Stage 4 would drop to ~5%.
+## The Trade-Off
 
-## Your First Week
+You lose serendipity. When I wrote every word myself, I'd stumble into new angles mid-sentence. A phrase would trigger a connection to something I read three weeks ago. The post would become something I hadn't planned.
 
-Don't build the whole pipeline. Pick one bottleneck.
+Automation follows the outline. It doesn't wander.
 
-If you're drowning in drafts: automate Stage 4 (quality gate). A 200-line Python script saves 3 hours/week.
+I get that back by keeping one post a month fully manual. No AI. No outline. Just me and a blank doc. Those posts rarely rank as well, but they get the most replies. Readers know the difference.
 
-If you're stuck on topics: automate Stage 1. The Ahrefs + Search Console combo finds 50+ viable topics in 10 minutes.
+---
 
-If you're slow at distribution: automate Stage 5. Buffer
+*Want the actual prompts and Zapier template? I shared them in the [free resource library](/resources) — no email gate, just a direct download.*
