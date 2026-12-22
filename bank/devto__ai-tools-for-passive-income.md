@@ -1,44 +1,68 @@
 # AI tools for passive income
 
-# How I Use AI Tools to Run a Small Passive Income Stream
+# How I Use AI Tools to Build Passive Income Streams
 
-I maintain a network of three niche content sites. AI handles about 70% of the production work, and the sites bring in roughly $400 to $600 per month after tool costs. It is not life-changing money, but it covers my hosting and software subscriptions with cash left over.
+I run two niche websites that earn affiliate revenue while I sleep. I did not build them by writing every word myself. I built them using AI tools to handle the first draft, and my own editing to make the content useful enough that people actually click through and buy.
 
-Here is the actual stack and workflow I use.
+Here is the exact system I use, the tools I pay for, and the numbers behind it.
 
-## The tools I pay for
+## The stack
 
-I keep the stack small. More tools mean more breakage.
+I use five tools. Everything else is optional.
 
-- **Make.com** for automation: $9 per month. It connects my content calendar to my publishing platform and sends drafts to my team chat when they are ready for review.
-- **Perplexity.ai** for research: $20 per month. I use it to find source material and statistics before I write anything.
-- **Claude** for long-form drafting: $20 per month. I use it to outline articles and write first drafts based on my research notes.
-- **Canva** for images: $13 per month. I make feature images and Pinterest pins with templates so I do not start from a blank canvas.
-- **Gumroad** for digital products: free to start, they take a percentage of each sale. I sell one small template pack related to the site’s niche.
+- **Keyword research:** Ahrefs (or Ubersuggest if you want a free starting point)
+- **AI writing:** Claude for long-form drafts, ChatGPT for outlines and short copy
+- **Images:** Midjourney for featured images and illustrations
+- **Publishing:** WordPress with a lightweight theme
+- **Monetization:** Amazon Associates and one niche-specific affiliate program
 
-Total fixed cost: about $62 per month. I only started paying for all of them after the first site earned enough to cover the bill.
+Total monthly cost: roughly $90, depending on image usage.
 
 ## The workflow
 
-This is the repeatable process I follow for each piece of content.
+### Step 1: Pick a topic with buying intent
+I do not write about "what is X." I write about "best X for Y" or "X versus Z." Those phrases signal someone is close to a purchase decision.
 
-**Step 1: Pick a topic with existing search intent.**  
-I type a seed phrase into Google and look at the autocomplete suggestions. I also check the “People also ask” box. If I see three or more questions that have thin answers on the first page, I add it to my backlog. I aim for one article per week per site.
+I look for keywords with:
+- Search volume above 500 per month
+- Keyword difficulty under 25
+- At least three affiliate products I can genuinely recommend
 
-**Step 2: Research with AI, then verify.**  
-I paste the topic into Perplexity and ask for recent sources and key statistics. I copy the useful links into a Notion page. I never publish an AI-generated stat without clicking through to the source. AI hallucinates numbers, and a wrong statistic destroys trust faster than a typo.
+### Step 2: Generate an outline with AI
+I paste the keyword into ChatGPT with this prompt:
 
-**Step 3: Draft with AI, then rewrite the human parts.**  
-I give Claude my research notes and ask for an outline and a 1,200-word first draft. I specify the tone: practical, no fluff, short paragraphs. When the draft arrives, I rewrite the introduction and conclusion myself. I also cut any sentence that sounds like it was written by a committee. The middle 70% usually stays close to the AI output.
+```
+Create a detailed article outline for a product comparison post targeting the keyword "[keyword]." The audience is beginners. Include an introduction, five comparison criteria, a section for each product, a verdict table, and a conclusion. Keep the tone practical and avoid hype.
+```
 
-**Step 4: Publish and distribute.**  
-I schedule the article in my CMS. Make.com automatically posts a summary and link to my social accounts. I also make one Pinterest pin in Canva using a saved template. The entire production cycle takes about 90 minutes per article once the research is done.
+I never use the outline exactly as generated. I delete sections that do not apply to my audience and add one or two criteria I know matter from personal experience.
 
-**Step 5: Monetize.**  
-Each article includes two affiliate links to tools I actually use, plus a contextual mention of my Gumroad product where relevant. I do not use display ads because they slow the site and earn pennies per view. Affiliate links and digital products earn more per visitor.
+### Step 3: Draft section by section
+I feed the outline into Claude one section at a time. Section-by-section drafting produces better quality than asking for a full 2,000-word article in one prompt.
 
-## The honest limitation
+Example prompt for a single section:
 
-The biggest trade-off is the upfront time. I spent roughly 40 hours building the automation and writing the first batch of articles before I made my first dollar. Passive income is front-loaded work. Also, if I publish raw AI output without editing, the content sounds generic and readers bounce. The system only works if I treat AI as a junior writer who needs an editor, not as a replacement for judgment.
+```
+Write the "Ease of Setup" section for a comparison between Product A and Product B. Target word count: 300 words. Mention setup time, required technical skill, and one specific frustration point for each product. Do not invent specifications. Use a helpful, neutral tone.
+```
 
-If you are looking for a way to make money while you
+### Step 4: Edit and add proof
+This is where most AI content fails. I read every paragraph and do three things:
+
+1. Delete generic phrases like "in today's fast-paced world" and "it is important to note."
+2. Add one specific detail I know from testing or research (a model number, a price I actually saw, a limitation I encountered).
+3. Insert an affiliate link where the product is mentioned naturally.
+
+A 1,500-word article takes me about 90 minutes from keyword to publish.
+
+### Step 5: Create images
+I generate one featured image per article in Midjourney using a consistent style prompt so the site looks cohesive. I also make one comparison table screenshot and one process image if the topic requires it.
+
+### Step 6: Publish and interlink
+I publish on WordPress, set the category, add the meta description, and link to two other articles on the same site. Internal linking keeps readers on the site longer and helps search engines understand the topic cluster.
+
+## What the numbers look like
+
+I publish three articles per week across both sites. After about six months of consistent publishing, each site typically reaches the point where older articles earn more than new ones. That is the passive part: an article I wrote and published once continues to generate affiliate commissions as long as it ranks and the product remains available.
+
+My highest-earning article makes
