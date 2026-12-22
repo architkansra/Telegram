@@ -164,6 +164,17 @@ def _slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", (text or "campaign").lower()).strip("-")[:40] or "campaign"
 
 
+def _clip_entry_errors(entry: dict) -> list[str]:
+    out = entry.get("out") or ""
+    caption = entry.get("caption") or ""
+    if not out or not os.path.exists(out):
+        return ["clip file missing"]
+    if not caption or not os.path.exists(caption):
+        return ["caption file missing"]
+    errors, _ = campaign_compliance.validate_clip(entry, out, caption)
+    return errors
+
+
 def targets() -> list[dict]:
     """(campaign, ready-video) jodi — clip abhi tak nahi bani."""
     try:
@@ -175,8 +186,12 @@ def targets() -> list[dict]:
     except Exception:
         return []
     manifest_entries = _load_manifest()
-    manifest = {(m.get("campaign"), m.get("video_id")) for m in manifest_entries}
-    manifest_video_ids = {m.get("video_id") for m in manifest_entries if m.get("status") in ("ready_to_post", "posted")}
+    valid_entries = [
+        m for m in manifest_entries
+        if m.get("status") != "ready_to_post" or not _clip_entry_errors(m)
+    ]
+    manifest = {(m.get("campaign"), m.get("video_id")) for m in valid_entries}
+    manifest_video_ids = {m.get("video_id") for m in valid_entries if m.get("status") in ("ready_to_post", "posted")}
     failed = _recent_failures()
     joined_brands = {j.get("brand", "").lower(): j for j in joined}
     out = []
@@ -225,7 +240,9 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
     out_path = os.path.join(out_dir, f"{vid}.mp4")
     caption_path = os.path.join(out_dir, f"{vid}.txt")
     if os.path.exists(out_path) and os.path.exists(caption_path):
-        return {"out": out_path, "caption": caption_path, "cached": True}
+        cached_errors, _ = campaign_compliance.validate_clip(campaign, out_path, caption_path)
+        if not cached_errors:
+            return {"out": out_path, "caption": caption_path, "cached": True}
     title = video.get("title") or vid
     import re as _re
 
@@ -357,7 +374,7 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
 def ready_clips(limit: int = 10) -> list[dict]:
     out = []
     for m in reversed(_load_manifest()):
-        if m.get("status") == "ready_to_post":
+        if m.get("status") == "ready_to_post" and not _clip_entry_errors(m):
             out.append(m)
             if len(out) >= limit:
                 break

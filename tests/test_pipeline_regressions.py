@@ -206,6 +206,32 @@ class PipelineRegressionTest(unittest.TestCase):
                 errors, _ = campaign_compliance.validate_clip({}, "clip.mp4", caption_path)
         self.assertEqual(errors, [])
 
+    def test_invalid_ready_clip_is_skipped_and_retried_without_reposting(self):
+        manifest = [
+            {"campaign": "Brand", "video_id": "bad", "status": "ready_to_post"},
+            {"campaign": "Brand", "video_id": "good", "status": "ready_to_post"},
+            {"campaign": "Brand", "video_id": "posted", "status": "posted"},
+        ]
+        videos = [
+            {"campaign": "Brand", "video_id": video_id, "title": video_id, "url": "https://example.com/v"}
+            for video_id in ("bad", "good", "posted")
+        ]
+        with (
+            patch.object(clip_pipeline, "_load_manifest", return_value=manifest),
+            patch.object(
+                clip_pipeline,
+                "_clip_entry_errors",
+                side_effect=lambda entry: ["duration"] if entry["video_id"] == "bad" else [],
+            ),
+            patch.object(clip_pipeline, "_recent_failures", return_value=set()),
+            patch("campaign_radar.eligible_joined_campaigns", return_value=[{"brand": "Brand"}]),
+            patch("source_capture.ready_videos", return_value=videos),
+        ):
+            targets = clip_pipeline.targets()
+            ready = clip_pipeline.ready_clips()
+        self.assertEqual([target["video"]["video_id"] for target in targets], ["bad"])
+        self.assertEqual([clip["video_id"] for clip in ready], ["good"])
+
     def test_recent_instagram_failure_skips_until_cooldown(self):
         source = "https://www.instagram.com/test.user"
         with tempfile.TemporaryDirectory() as tmp:
