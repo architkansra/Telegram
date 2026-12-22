@@ -1,60 +1,72 @@
 # Freelancing with AI agents
 
-# How I Run a One-Person Freelance Shop With AI Agents
+# I Built a Freelance Workflow Around AI Agents — Here's What Actually Survived Six Months
 
-I sell outcomes, not hours. Clients pay for a working feature, a cleaned dataset, or a documented API, and they do not care how many keystrokes it took. AI agents are the reason I can quote a two-week project and deliver it in five days without hiring anyone. This is the setup I actually use, what it costs, and where it still breaks.
+I've been freelancing on Upwork and direct contracts since 2019. Last year I stopped treating AI as a fancy autocomplete and started treating agents as junior contractors I could delegate real sub-tasks to. Six months in, my billable hours went up while my working hours stayed flat. Not because I worked harder — because I stopped doing work an agent could do better and faster than me at 2 AM.
 
-## What I mean by "agent"
+This is what survived. Not the hype.
 
-Not autocomplete. An agent is a program that can read files, run commands, search the web, and loop until a task is done. In my shop I keep three:
+## The Stack I Actually Use
 
-- A terminal coding agent that can edit a repo and run the test suite.
-- An IDE agent for inline refactors while I review.
-- A research agent that fetches docs and summarizes them into a notes file.
+I keep it boring on purpose. Boring tools break less.
 
-I treat them like junior contractors. They do the first draft. I own the judgment.
+- **LangGraph** for orchestration. State machines are easier to debug than chains of prompts.
+- **Claude** (via API) for anything needing judgment — code review, client-facing drafts, summarizing long threads.
+- **GPT-4o** for structured extraction — pulling requirements out of messy client emails, turning meeting notes into task lists.
+- **Playwright** for browser automation when an agent needs to scrape a competitor's pricing page or check a staging deploy.
+- **SQLite** for state. Not Postgres. I'm one person. SQLite survives everything.
 
-## My stack
+I run agents locally in Docker containers on a $40/month VPS. Total infra cost: about $60/month including API spend. That number matters because it's the threshold I measure everything against.
 
-- Repo template with linting, tests, and a Makefile. Agents fail less when the rules are encoded.
-- A `AGENTS.md` file at the repo root with project conventions, forbidden patterns, and the exact test command.
-- One long system prompt per client project saved as a file, so context survives across sessions.
-- A separate scratchpad repo where agents dump research before anything touches client code.
+## The Three Agents That Earn Their Keep
 
-Nothing exotic. The leverage comes from discipline, not from a clever tool.
+### 1. The Scope Reader
 
-## Workflow for a typical project
+Clients send 800-word emails where the actual deliverable is buried in paragraph four. I built an agent that reads inbound messages, extracts explicit requirements, flags ambiguity, and outputs a structured brief I review in two minutes instead of twenty.
 
-1. Scope call. I write a one-page spec with acceptance criteria as checkboxes.
-2. Agent scaffolds the project from my template and writes a failing test for each criterion.
-3. I review the tests. This is where I catch misunderstandings before any code exists.
-4. Agent implements against the tests, running them after each change.
-5. I review the diff in chunks, not as one giant PR. I reject anything I cannot explain in one sentence.
-6. Agent writes the README and a short runbook. I rewrite the client-facing parts.
-7. I run the full suite plus a manual smoke test, then ship.
+The prompt is not magic. It's a JSON schema with fields: `deliverable`, `deadline_mentioned`, `ambiguous_points`, `suggested_questions`. I force the model to populate every field or say "unknown." Empty fields are the feature, not the bug — they tell me what to ask before I quote a price.
 
-Steps 2 through 6 used to be the whole job. Now they are mostly review.
+This agent alone probably saves me six hours a week. More importantly, it reduced scope creep on three projects because I caught ambiguous requirements before signing.
 
-## Where the time actually goes
+### 2. The Code Reviewer
 
-Roughly, on a medium-sized web feature:
+Before I push a PR to a client repo, an agent reviews it against the client's style guide and a checklist I maintain: error handling, logging, no hardcoded secrets, tests for edge cases. It posts comments like a real reviewer.
 
-- Research and spec: 4 hours. Unchanged. Agents do not reduce thinking.
-- Scaffolding and tests: 1 hour instead of 6.
-- Implementation: 3 hours instead of 12.
-- Review and fixes: 4 hours. This went up.
-- Docs and handoff: 1 hour instead of 3.
+Honest result: it catches about 70% of what a good human reviewer would catch. It misses architectural problems and anything requiring business context. But it catches the embarrassing stuff — the missing null check, the debug console.log, the typo in a variable name. Those are the comments that make you look careless.
 
-Net: about 13 hours instead of 25. I quote the same price I always did and keep the margin.
+I run this on every commit. Cost per review: roughly $0.03.
 
-## The honest limitation
+### 3. The Status Reporter
 
-Agents are confident about wrong dependencies. They will happily import a package that does not exist, pin a version with a known CVE, or write a migration that drops a column. My rule: every new dependency gets a manual check, and every database change gets a rollback script written by me, not by the agent. The review step is not optional polish. It is the job. If you skip it, you are not freelancing with agents, you are gambling with someone else's production data.
+Every Friday, an agent pulls my git commits, completed tasks from my tracker, and time logs, then drafts a client update email. I read it, edit maybe two sentences, and send.
 
-## Pricing and client communication
+Clients love it. I used to forget these entirely, which is why two of my early contracts didn't renew. Now it's automatic and consistent.
 
-I price by outcome and never mention the agent. Clients buy a result. When a project finishes early, I use the spare time on documentation and a Loom walkthrough, which is what actually earns referrals. I do tell clients that I use automated tooling for boilerplate, because transparency protects the relationship if a bug surfaces later.
+## The Workflow Itself
 
-## Getting started
+Here's the shape of a project now:
 
-Do not start on a paid client project. Pick a small open-source task or a personal script. Write an `AGENTS.md` with three rules. Run the agent on a branch, review every line, and note what it got wrong. After three small projects you will know which tasks to delegate and which to keep. The skill is not prompting. The skill is knowing what to reject.
+1. Client emails. Scope Reader extracts brief. I review, ask clarifying questions, quote.
+2. I code. Code Reviewer checks every commit. I fix what it flags, ignore what's wrong.
+3. Status Reporter drafts weekly updates. I edit and send.
+4. Final delivery. A separate "delivery checker" agent compares the final code against the original brief's requirements list. If something's missing, it tells me before the client does.
+
+That last step is the one I'm proudest of. It's embarrassing how many times I've shipped a feature and forgotten a sub-requirement from week one. The checker catches maybe one in five projects. That's enough to justify its existence.
+
+## The Honest Trade-off
+
+Here's the thing nobody in the "AI will 10x your freelance income" crowd tells you: **agents make you faster at producing, but they don't make clients pay more.**
+
+My hourly rate hasn't changed. What changed is I can take on more projects simultaneously without quality dropping. That's a real gain — my monthly revenue is up about 35% — but it came from capacity, not pricing power. Clients still negotiate hard. The market doesn't care that I used an agent.
+
+The second honest limitation: agents fail silently in ways that cost you trust. Three months ago, the Scope Reader hallucinated a deadline that wasn't in the client's email. I quoted a tighter timeline based on its output, missed it, and had to apologize. Now every agent output that affects a client commitment gets a human read. No exceptions. The time I save on the other end pays for that review.
+
+## What I'd Tell Someone Starting
+
+Don't build agents for things you do once. Build them for things you do weekly and resent. The resentment is the signal — it means the task is repetitive, bounded, and verifiable, which is exactly what agents handle well.
+
+Start with one. The Status Reporter is the easiest win because failure is cheap — a bad draft just gets edited. Don't start with code generation. It's the most tempting and the most dangerous, because bad code ships to production and ruins your reputation.
+
+And measure everything in dollars. My agent stack costs $60/month. If it doesn't save me at least $600/month in time or win me one extra contract, it's a hobby, not a business. Track it like a business.
+
+That's it. No magic. Just boring infrastructure that compounds.
