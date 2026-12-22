@@ -1,11 +1,3 @@
-{"type": "error", "work": "state_sync", "detail": "poster sync failed: wordpress tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T01:02:12Z"}
-{"type": "error", "work": "state_sync", "detail": "poster sync failed: buttondown tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T01:02:13Z"}
-{"type": "error", "work": "state_sync", "detail": "poster sync failed: star_subscriptions tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T01:02:13Z"}
-{"type": "error", "work": "state_sync", "detail": "poster sync failed: teepublic tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T01:02:13Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (wwy3mJPsvIk): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-22T01:02:22Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (sTvsM0ej4Eg): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-22T01:02:31Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (qsMKnpj2eWI): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-22T01:02:40Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (qSr-5SUGQWg): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-22T01:02:48Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (eRp5bKpha7c): hem\nERROR: [youtube] eRp5bKpha7c: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-22T01:02:49Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (HhMpUOThXBM): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-22T01:02:49Z"}
 {"type": "error", "work": "state_sync", "detail": "poster sync failed: itchio tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T01:03:30Z"}
@@ -398,3 +390,11 @@
 {"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: Automation gear picks) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T16:16:07Z"}
 {"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: ElevenLabs vs Murf pricing per 10,000 spoken words for cours) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T16:16:23Z"}
 {"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: trending tool: rattle — None) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T16:16:36Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: The worst advice juniors get is \"just build something\" [disc) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T16:19:15Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Top 7 Featured DEV Posts of the Week [top7]) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T16:26:38Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 5)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T16:28:32Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 6)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T16:30:09Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 7)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T16:32:00Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 8)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T16:33:36Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 12)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T16:35:56Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 13)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T16:36:35Z"}

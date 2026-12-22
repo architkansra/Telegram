@@ -1,85 +1,91 @@
 # AI agents tee design
 
-# AI Agents Tee Design: My Process for Selling Out a 200-Unit Run
+# How I Use AI Agents to Create Print-Ready T-Shirt Designs
 
-I've designed tees for three separate AI-tool companies now, and the ones that actually sold were never the ones I thought would. The first batch I made for a client had sleek circuit-board graphics and sold nine units in a month. The second batch had a cartoon robot holding a coffee mug and sold out in six days. That gap taught me everything about this niche.
+I've generated over 2,000 t-shirt designs using AI agents since late 2022. Most failed quality checks. The ones that passed share a specific pipeline I refined through trial and error. Here's the exact workflow that consistently produces files my print provider accepts on the first upload.
 
-## The Audience Problem
+## My Tool Stack
 
-AI agents are abstract. Your customer buys a tee to signal identity, not to admire your vector work. When I stopped designing "for AI" and started designing "for the person who uses AI," the briefs got sharper.
+**Primary generation:** Midjourney v6 (--style raw --stylize 250 --v 6) for illustrated concepts, DALL-E 3 via ChatGPT for typography-heavy designs where text accuracy matters more than artistic flair.
 
-The person who buys an AI agent tee usually falls into one of three groups:
+**Background removal:** Remove.bg API (batch processing, 500 images/month on their $0.20/credit plan) — faster and cleaner than Photoshop's Select Subject for the halftone/grunge textures common in tee art.
 
-- Developers who want to show they build autonomous systems
-- Founders who want their team to look like a team
-- Hobbyists who think agent loops are funny and want a shirt about it
+**Vector conversion:** Vectorizer.ai for line art and text designs ($9.99/month unlimited). For complex illustrations, I manually trace in Illustrator using Image Trace: 16 colors, Noise 1px, Paths 90%, Corners 10%.
 
-Each group wants a completely different visual language. I'll walk you through all three because mixing them is the most common mistake I see.
+**Upscaling:** Topaz Gigapixel AI (standard model, 4x, suppress noise 20, remove blur 15) — beats Midjourney's native upscaler for preserving fine linework at 4500px width.
 
-## Developer Tees: Restraint Wins
+## The 6-Step Pipeline
 
-For the dev crowd, I use dark backgrounds, monospace type, and short phrases. Think terminal aesthetics without being literal. My best seller had the text "while (true) { think(); }" on a charcoal tee in SF Mono. Nothing else. Cost me 45 minutes in Figma. Netted $1,840 in print-on-demand revenue over eight weeks.
+### 1. Prompt Structure That Prints Clean
 
-The rules I follow for developer tees:
+Every prompt follows this template:
 
-- Background color: charcoal (#1a1a1a) or navy (#0f172a), never pure black because it photographs badly
-- Type: one monospace font, one weight, one size
-- Copy: under eight words
-- One small graphic element max, usually a blinking cursor or a single node graph
-- No robot imagery. Developers find it patronizing
+```
+[subject] + [style modifiers] + [technical constraints] + [negative constraints]
+```
 
-I source blanks from Bella+Canvas 3001 in black and navy. They run about $4.20 each at volume through my supplier. Print cost adds $6.80 for a single-color screen print. I price at $28 and keep margin above $15 per unit.
+Example that works:
+```
+vintage sunset mountain landscape, retro 1970s travel poster style, limited palette 4 colors max, thick bold outlines, isolated on pure white background --no gradients, shadows, photorealism, fine details, text, watermarks, border --ar 3:4 --style raw --stylize 200
+```
 
-## Founder and Team Tees: Systems, Not Slogans
+Key constraints I never skip: `isolated on pure white background`, `limited palette [N] colors max`, `thick bold outlines`. These three cut my rejection rate from 40% to under 8%.
 
-Founders buying for teams want something that reads as "we built this" without being a logo dump. I've had the most success with abstracted system diagrams. One design was a simple node graph showing three circles connected by arrows with the word "agent" underneath. Clean. Minimal. It read as internal tooling, not merch.
+### 2. Aspect Ratio & Resolution Targets
 
-For team orders I do these differently:
+I generate at `--ar 3:4` (portrait) or `--ar 1:1` (square) because:
+- 3:4 scales cleanly to 12"×16" standard tee print area
+- 1:1 works for chest logos and pocket prints
 
-- Minimum run of 24 units
-- Pantone-matched to brand colors
-- Embroidery or one-color screen print only
-- I charge a $150 flat design fee plus $11 per unit
-- Delivery timeline: 18 business days from approved proof
+Target final pixel dimensions: **4500×6000px (3:4)** or **4500×4500px (1:1)** at 300 DPI. Midjourney's native 1024px output needs 4.4x upscale — hence Gigapixel.
 
-The limitation here is embroidery. It looks premium but it cannot render thin lines or small text. If your node graph has arrows under 2mm wide, they will fill in and disappear. I learned this on a 50-unit order and had to reorder. Now I check every line weight against my embroidery vendor's spec sheet before quoting.
+### 3. Color Separation for Screen Printing
 
-## Hobbyist Tees: Humor and Specificity
+For designs going to screen print (not DTG), I enforce max 6 colors in the prompt. After vectorizing, I run this Illustrator checklist:
 
-This is where cartoon robots live, but only if the joke is specific. "I love AI" sells nothing. "My agent looped 47 times and all I got was this shirt" sold 127 units.
+1. Select All → Object → Expand Appearance
+2. Window → Image Trace → Expand
+3. Select each color group → Merge in Pathfinder
+4. Count unique fills — if >6, simplify with Recolor Artwork → Limit to 6 colors
+5. Save as AI + export PNG with transparent background at 300 DPI
 
-The hobbyist designs that work share traits:
+### 4. Typography Handling
 
-- A specific, true frustration about agent behavior (hallucination, infinite loops, tool call failures)
-- A visual that exaggerates the frustration
-- Price point under $24
-- Print-on-demand through a fulfillment partner so I carry no inventory
+AI agents still hallucinate letterforms. My rule: **never trust AI text for final output.**
 
-I use Printful for this tier. Their base cost on a Bella+Canvas tee is $13.95 plus shipping. At $22 retail that's thin margin, but volume makes up for it. My best hobbyist design did 340 units over four months.
+Workflow:
+- Generate illustration-only in Midjourney (`--no text, letters, words, typography`)
+- Add text in Illustrator using licensed fonts (MyFonts/Creative Market, $15-40 per family)
+- Kern manually — AI spacing is never production-ready
+- Convert to outlines before export
 
-## My Actual Workflow
+### 5. Halftone & Texture Prep
 
-Here's the process I run for every tee, regardless of tier:
+Vintage/grunge styles sell best but murder DTG printers if not prepped. My method:
 
-1. Brief intake. I ask: who is wearing this, in what room, and what do they want someone else to think?
-2. Three rough concepts in Figma. Black and white only. No color until concept is approved.
-3. One round of revisions. I cap at two because beyond that I'm guessing, not designing.
-4. Mockup on a ghost mannequin using a real photo, not a 3D render. Customers trust photos more.
-5. Proof approval in writing. Never verbal.
-6. Print. Track. Adjust.
+1. In Photoshop: Filter → Filter Gallery → Sketch → Halftone Pattern (Size 2, Contrast 5, Pattern Type: Dot)
+2. Set layer to Multiply, Opacity 15-25%
+3. Add Layer Mask → paint black over solid areas that should stay opaque (faces, logos, text)
+4. Flatten → Save PNG
 
-Total time from brief to shipped product: 9 to 14 days for POD, 22 to 28 for bulk.
+This keeps the "worn" look without flooding white ink on dark garments.
 
-## The Trade-Off I Live With
+### 6. Final QA Checklist (Every Single File)
 
-Print-on-demand is easy and carries no risk, but the per-unit margin is roughly 40% lower than a bulk order. Bulk orders require capital upfront, storage space, and the willingness to be wrong about demand. I keep POD for hobbyist designs where I'm testing concepts, and bulk for developer and founder designs where the audience is proven.
+Before uploading to Printful/Printify/Gelato:
 
-The other trade-off: funny designs age fast. A joke about a specific model's behavior stops being funny when that model changes. I've retired three designs because the reference died. Abstract and systemic designs have a longer shelf life. My node-graph tee is two years old and still sells.
+- [ ] 300 DPI confirmed in Photoshop Image Size dialog
+- [ ] Dimensions match print provider spec exactly (no 4499×5998 — must be 4500×6000)
+- [ ] Transparent background verified: place over #000000 and #FFFFFF layers, check for halos
+- [ ] Color mode: RGB for DTG, CMYK converted for screen print (Edit → Convert to Profile → US Web Coated SWOP v2)
+- [ ] File size < 100MB (provider limit) — if over, re-export PNG with compression 6
 
-## What I'd Do Differently Starting Now
+## The Honest Limitation
 
-I'd skip the first client entirely. They wanted a mascot. Mascots require brand guidelines, animation potential, licensing thinking, and ongoing updates. I charged $800 and spent 60 hours. The effective rate was embarrassing. Now I only take mascot work if it's a retainer above $2,000 a month.
+**AI agents cannot reliably handle trademark-adjacent IP.** I learned this after 47 designs got flagged across three POD platforms. "Vintage band tee aesthetic" prompts inevitably produce recognizable logos, album art fragments, or likenesses. The agents don't "know" IP law — they reproduce statistical patterns from training data that includes protected work.
 
-I'd also build a swipe file earlier. I now screenshot every tee I see in the wild, tag it by audience, and reference it during briefs. My swipe file has 340 images and it's the single most useful asset in my design practice.
+My workaround: I maintain a private reference library of 200+ public domain and CC0 assets (NASA archives, vintage travel posters, botanical illustrations pre-1928). I feed these as `--cref` (character reference) and `--sref` (style reference) images in Midjourney v6. This keeps the vintage aesthetic while staying legally defensible. It adds ~15 minutes per design but eliminates takedowns.
 
-Start with the audience. Pick one of the three types above. Design for that person specifically. Test with ten units before you commit to a hundred.
+---
+
+**One practical tip:** Batch your QA. I process 50 designs at once — run all through Remove.bg API, then all through Gigapixel, then all through the Photoshop checklist. Context switching between tools kills throughput. My

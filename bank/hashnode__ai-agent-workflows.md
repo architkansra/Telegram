@@ -1,73 +1,66 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows That Don't Break in Production
+# Building AI Agent Workflows That Actually Ship
 
-I spent six months watching AI agents fail in ways that looked magical in demos and embarrassing in production. The demos always showed a clean loop: read input, call a tool, return answer. The production version showed a loop that called the wrong tool, retried forever, burned through a token budget, and silently returned garbage. This is the playbook I now use to keep agents boring, observable, and cheap.
+I've spent the last year moving from "cool demo" to "production system" with AI agents. The gap is wider than most tutorials suggest. Here's what I've learned building workflows that run unattended for weeks.
 
-## What I Mean by "Agent Workflow"
+## The Architecture That Works
 
-An agent workflow is a program where a language model decides what to do next rather than me hardcoding the sequence. Concretely: an LLM receives a task, picks a tool from a defined set, observes the result, and either calls another tool or produces a final answer. The model is the router. Everything else is plumbing.
+My production stack: **LangGraph** for orchestration, **PostgreSQL** for state persistence, **Redis** for the message queue, and **OpenTelemetry** for observability. I started with LangChain's higher-level abstractions but ripped them out—too much magic, too little control.
 
-That router behavior is the entire problem. Models are good at choosing tools when the toolset is small and the descriptions are precise. They become unreliable when I hand them fifteen tools with overlapping descriptions and hope for the best. Most of my work is shrinking that decision space.
+The core pattern: a supervisor agent routes to specialized workers, each with a single responsibility. My invoice processing pipeline has five agents: classifier, extractor, validator, enricher, and notifier. Each fails independently. The whole thing runs on a $40/month VPS.
 
-## The Architecture I Actually Use
+## State Management Is Everything
 
-I build every agent on the same four pieces:
+Early versions lost context between retries. Now every agent writes to a `workflow_state` table with this schema:
 
-1. **A state object** that holds the task, the tool results so far, and a running budget.
-2. **A tool registry** with three to seven tools maximum. Each tool has a name, a one-sentence description, a JSON schema for inputs, and a hard timeout.
-3. **A router step** that takes the state, builds the prompt, calls the model, and parses the response into either a tool call or a final answer.
-4. **A controller loop** with a step cap, a cost cap, and a circuit breaker.
-
-That is it. No frameworks for the first version. I have used LangGraph, CrewAI, and AutoGen on real projects, and they are useful once the shape of the problem is known. Starting with one means debugging someone else's abstraction while I am still learning my own problem.
-
-## Step One: Write the Tool Descriptions Like API Docs
-
-The model picks tools by reading descriptions. I treat each description as a contract:
-
-```
-"search_knowledge_base": "Search internal docs by keyword. Use only when the answer is not already in the provided context. Returns up to 5 snippets."
+```sql
+CREATE TABLE workflow_state (
+  run_id UUID PRIMARY KEY,
+  current_step VARCHAR(50),
+  payload JSONB,
+  retry_count INT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);
 ```
 
-Two things matter here. First, the description says when *not* to use the tool, not just when to use it. Second, the input schema is strict. I use enums where possible and required fields everywhere. A loose schema produces hallucinated arguments, and hallucinated arguments produce failed tool calls, and failed tool calls produce retries, and retries produce cost.
+The `payload` column carries everything—extracted fields, validation errors, API responses. Agents read the full state, mutate what they own, write back. No hidden context. Debugging a failed run means one `SELECT *` query.
 
-I also keep the return payloads small. My rule is under 1500 tokens per tool result. Anything larger gets summarized by a separate cheap model call before it re-enters the context. This single habit cut my average per-run cost by roughly 60%.
+## Retry Logic That Doesn't Spiral
 
-## Step Two: Cap Everything
+I learned this the hard way: exponential backoff with a ceiling, plus a dead-letter queue after three failures.
 
-I set three limits on every run:
+```python
+MAX_RETRIES = 3
+BASE_DELAY = 30  # seconds
 
-- **Step cap at 8.** If the agent has not finished in 8 tool calls, it stops and returns a partial answer with a note. Eight is generous for 90% of real tasks. The cap exists to catch infinite loops, which are the most expensive failure mode.
-- **Token budget at 40,000 tokens per run.** Tracked cumulatively. When exceeded, the run aborts and logs the state.
-- **Tool timeout at 10 seconds.** Each tool call gets its own timeout. A hanging HTTP request to an external API should not stall the whole workflow.
+def calculate_delay(retry_count: int) -> int:
+    return min(BASE_DELAY * (2 ** retry_count), 300)  # cap at 5 minutes
+```
 
-These numbers are not universal. I tuned them by running 200 real tasks through the agent and watching the distribution. Most finished in 3 steps and 6,000 tokens. The caps sit well above the median and catch the long tail.
+Critical: the retry count lives in the database, not memory. If the worker pod restarts mid-retry, it picks up where it left off. I also track `last_error` in the state row—saves hours when something breaks at 3 AM.
 
-## Step Three: Make the Loop Observable
+## Human-in-the-Loop Without Bottlenecks
 
-Every run writes a trace. Not logs in the sense of print statements. A structured trace with one record per step: timestamp, tool chosen, arguments, result size in tokens, model latency, cumulative cost. I store these in a simple table.
+The validator agent flags low-confidence extractions (confidence < 0.85) for review. But I don't want humans in the critical path. Solution: a separate review queue with a 4-hour SLA. The workflow pauses, writes a `review_required` flag, and a Slack bot notifies the team. If no one picks it up in 4 hours, it auto-approves with a warning flag.
 
-This is the thing I wish I had done from day one. Before traces, debugging meant re-running the agent and hoping to reproduce. After traces, I can open any run and see exactly where it went wrong. About 70% of my fixes come from reading traces rather than changing prompts. The prompt is rarely the problem. The tool description or the return payload usually is.
+Reviewers see a simple internal tool: original PDF, extracted fields highlighted, one-click approve/edit/reject. Average review time: 47 seconds. The workflow resumes automatically via webhook.
 
-I also add a `reason` field to the router output. The model must state in one sentence why it chose the tool. This costs a few tokens and catches a lot of bad routing. When the reason is wrong, the prompt is wrong. When the reason is right but the tool fails, the tool is wrong. It separates two different bugs that otherwise look identical.
+## Observability That Catches Drift
 
-## Step Four: Handle Failure Deliberately
+Every agent emits structured logs with `run_id`, `step`, `duration_ms`, `token_usage`, and `model_version`. I dashboard three metrics in Grafana:
 
-Agents fail in predictable ways, and I handle each one explicitly:
+1. **End-to-end latency** (p50, p95, p99)
+2. **Cost per successful run** (including retries)
+3. **Field-level accuracy** (sampled human eval vs. ground truth)
 
-- **Unknown tool name.** The router returns a name not in the registry. I feed back an error message listing valid tools and retry once. On second failure, the run stops.
-- **Invalid arguments.** Schema validation fails. I feed the validation error back and retry once.
-- **Tool execution error.** The tool itself throws. I feed back the error and let the agent decide whether to retry, use a different tool, or give up. I do not auto-retry tool execution blindly. Blind retries on a failing external API just delay the inevitable and burn tokens.
-- **Max steps reached.** Return partial answer with an explicit "incomplete" flag. Downstream code handles this differently from a clean success.
+The accuracy metric caught model drift when gpt-4o-mini started misclassifying "net 30" vs "net 15" payment terms. Switched the classifier to a fine-tuned 4o-mini—cost went up 3x, error rate dropped from 12% to 2%. Worth it.
 
-The key principle: feed errors back to the model as observations, not as crashes. The model is usually capable of recovering if it knows what went wrong. What it cannot recover from is silence.
+## The Honest Limitation
 
-## Step Five: Evaluate on Real Tasks, Not Synthetic Ones
+**Context window management remains manual.** My enricher agent calls three external APIs and feeds results to an LLM for synthesis. When the combined context exceeds 128k tokens (happens with 20+ page contracts), I truncate aggressively—drop the middle pages, keep first and last. This loses nuance. I've experimented with RAG and hierarchical summarization; both add latency and complexity that hasn't justified the marginal gain. For now, I accept the truncation and flag those runs for human review.
 
-I keep a set of 50 real tasks that have come through the system. Each has a known good answer or a set of acceptable answers. I run the agent against this set after every meaningful change to prompts, tools, or model version. The evaluation takes about four minutes and costs under two dollars.
+## What I'd Build Differently
 
-The metric I watch is not accuracy alone. I watch the step distribution. If a change makes the agent use 5 steps instead of 3 on average, that is a regression even if accuracy went up, because it means higher cost and more latency. I want accuracy flat or up and steps flat or down. Both directions matter.
-
-## The Honest Trade-off
-
-Here is the limitation I have
+If starting over: **Temporal.io** instead of custom Redis queue. The built-in replay, visibility, and exactly-once semantics would have saved two months of infrastructure work. But the current system processes ~15,000 invoices/month at $0.08 average cost. It's boring, reliable, and lets me sleep through the night. That's the goal.

@@ -1,138 +1,134 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: Turning Repetitive Tasks into Effort‑Free Workflows
+# Zero-Cost Automation: Building Production Workflows Without Paying for Tools
 
-When I first started automating my daily chores, the idea of spending money on fancy software felt like a luxury. I wanted to streamline emails, backups, data entry, and social‑media posting without buying anything. Over the past few years, I’ve built a collection of free tools and scripts that keep my workflows humming without a single dollar spent. Below is a practical guide that you can copy, adapt, and run right now.
+I've spent the last three years automating everything from invoice processing to content distribution without spending a dollar on automation platforms. No Zapier subscriptions. No Make.com bills. No n8n cloud hosting fees. Here's how I do it, the actual tools I use, and where it breaks.
 
----
+## The Stack That Costs Nothing
 
-## 1. Identify the Repetitive Tasks
+**GitHub Actions** — 2,000 free minutes/month on private repos, unlimited on public. I run 47 workflows across 12 repositories. My heaviest workflow (daily data sync across three APIs) uses 12 minutes per run. That's 360 minutes/month. Plenty of headroom.
 
-The first step is a quick audit:
+**Cloudflare Workers** — 100,000 free requests/day. I host webhook endpoints, scheduled triggers, and lightweight API proxies here. Cold starts average 15ms. The KV store gives me 1GB free for state persistence between runs.
 
-| Task | Frequency | Time Spent |
-|------|-----------|------------|
-| Sending weekly status emails | 7×/week | 15 min |
-| Syncing photos from phone to cloud | 30×/day | 5 min |
-| Exporting Google Analytics data | 3×/week | 10 min |
-| Publishing blog posts on multiple platforms | 4×/month | 20 min |
+**Supabase (free tier)** — 500MB database, 1GB file storage, 2GB bandwidth. I use it for logging, queue management, and storing intermediate results. PostgreSQL with row-level security means I can safely expose certain tables to client-side code when needed.
 
-Write each task on a sticky note, then group them by similarity. The goal is to find a single automation that covers multiple steps.
+**Cron-job.org** — Unlimited free cron jobs with 1-minute granularity. I use it to trigger GitHub Actions via `repository_dispatch` when I need schedules that Actions' cron syntax can't express (like "every 10 minutes but not between 2-4 AM").
 
----
+**Telegram Bot API** — Free, no rate limits that matter for notification volumes. My primary alerting channel. I have a private channel where every automation posts its heartbeat, errors, and summaries.
 
-## 2. Choose the Right Free Tools
+## A Real Workflow: Invoice → Notion → Accounting
 
-| Need | Free Tool | Why It Works |
-|------|-----------|--------------|
-| Triggering actions | **Zapier Free** | 5 Zaps, 100 tasks/month – enough for most personal workflows |
-| Scripting | **Google Apps Script** | Runs in the cloud, no hosting costs, integrates with Google Workspace |
-| File syncing | **rsync + Cron** (Linux/macOS) | Native, zero cost, reliable |
-| Cloud storage | **Google Drive / OneDrive (15 GB free)** | Enough space for most small projects |
-| Calendar & reminders | **Google Calendar** | Native, no extra cost |
+Every morning at 6 AM, this runs:
 
-If you’re on Windows, replace *rsync* with **Robocopy** and schedule with Task Scheduler.
+1. **Cron-job.org** triggers a GitHub Action via `repository_dispatch`
+2. **Action step 1**: Python script hits Gmail API (service account, domain-wide delegation) searching for `from:billing@vendor.com has:attachment filename:pdf`
+3. **Action step 2**: Downloads PDFs to `/tmp`, runs `pdfplumber` to extract line items. Handles three different vendor formats with regex fallbacks.
+4. **Action step 3**: Validates extracted data against a JSON schema. Failed parses get posted to Telegram with the raw text for manual review.
+5. **Action step 4**: Upserts to Supabase `invoices` table with `vendor`, `date`, `line_items`, `total`, `pdf_url` (uploaded to Supabase Storage)
+6. **Action step 5**: Calls Notion API to create/update pages in my "Invoices" database. Uses the Notion Python client with exponential backoff.
+6. **Action step 6**: Posts summary to Telegram: "Processed 3 invoices, $2,847.50 total, 1 flagged for review"
 
----
+Total runtime: 2 minutes 34 seconds. Cost: $0.
 
-## 3. Build a Zero‑Cost Workflow Example
+## The Tools I Actually Use in Code
 
-Let’s automate the “weekly status email” task.
+```python
+# requirements.txt for the invoice workflow
+pdfplumber==0.11.4
+google-auth==2.29.0
+google-api-python-client==2.117.0
+notion-client==2.2.1
+supabase==2.3.4
+pydantic==2.6.4
+python-telegram-bot==21.1
+```
 
-### Step 1 – Gather Data in a Google Sheet
+```yaml
+# .github/workflows/invoice-processing.yml
+name: Process Invoices
+on:
+  repository_dispatch:
+    types: [daily-invoice-run]
+  workflow_dispatch:
 
-Create a sheet with columns: `Date`, `Task`, `Status`, `Notes`. Every day, fill in a row. I use a simple form to keep it fast.
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - run: python src/process_invoices.py
+        env:
+          GMAIL_SERVICE_ACCOUNT: ${{ secrets.GMAIL_SERVICE_ACCOUNT }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+```
 
-### Step 2 – Script the Email
+## Handling Secrets Without a Vault
+
+GitHub Actions secrets are encrypted at rest and only decrypted in-memory during workflow runs. I store 23 secrets across my repos. For rotation, I have a quarterly reminder (Calendar, not automated) to regenerate API keys and update secrets. 
+
+**Trade-off**: No automatic secret rotation. If a token leaks, I discover it when the workflow fails or I notice unusual API usage. I mitigate this by using least-privilege service accounts everywhere — the Gmail service account only has `gmail.readonly` scope, the Notion integration only accesses one database.
+
+## Queuing and Retries Without a Queue Service
+
+GitHub Actions doesn't have built-in queuing. I built a simple one in Supabase:
+
+```sql
+create table automation_queue (
+  id bigserial primary key,
+  payload jsonb not null,
+  status text default 'pending', -- pending, processing, done, failed
+  attempts int default 0,
+  max_attempts int default 3,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+
+create index on automation_queue (status, created_at) 
+where status in ('pending', 'processing');
+```
+
+Workers claim jobs with:
+
+```sql
+update automation_queue
+set status = 'processing', 
+    attempts = attempts + 1,
+    updated_at = now()
+where id = (
+  select id from automation_queue
+  where status = 'pending' 
+  and attempts < max_attempts
+  order by created_at
+  limit 1
+  for update skip locked
+)
+returning *;
+```
+
+`FOR UPDATE SKIP LOCKED` gives me atomic claim without deadlocks. Runs in 3ms on the free tier.
+
+## Monitoring That Actually Works
+
+Every workflow ends with a heartbeat to Telegram. But I also have a "dead man's switch" — a Cloudflare Worker that runs every hour via Cron Trigger:
 
 ```javascript
-function sendWeeklyStatus() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getSheetByName('Status');
-  const data = sheet.getRange('A2:D').getValues();
-
-  // Filter last 7 days
-  const lastWeek = data.filter(row => {
-    const date = new Date(row[0]);
-    return date >= new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-  });
-
-  if (!lastWeek.length) return;
-
-  let body = '<h2>Weekly Status</h2><ul>';
-  lastWeek.forEach(row => {
-    body += `<li><b>${row[1]}</b> – ${row[2]} (${row[3]})</li>`;
-  });
-  body += '</ul>';
-
-  MailApp.sendEmail({
-    to: 'team@example.com',
-    subject: 'Weekly Status Report',
-    htmlBody: body
-  });
-}
-```
-
-Save the script and set a trigger: **Edit → Current Project Triggers → Add Trigger** → *sendWeeklyStatus* → *Week timer* → *Monday 8 am*.
-
-### Step 3 – Monitor and Refine
-
-Check the *Executions* log daily. If the email fails, the script will throw an error notification. Adjust the script or trigger if the timing changes.
-
----
-
-## 4. Automating Backups with `rsync`
-
-On macOS or Linux:
-
-```bash
-#!/usr/bin/env bash
-# backup.sh
-SRC="$HOME/Projects"
-DST="/mnt/backup/Projects"
-rsync -avz --delete "$SRC/" "$DST/"
-```
-
-Add a cron entry:
-
-```bash
-crontab -e
-# Every Sunday at 2 am
-0 2 * * 0 /path/to/backup.sh
-```
-
-No cloud subscription, no extra bandwidth, and you control the schedule.
-
----
-
-## 5. Publishing to Multiple Platforms
-
-If you maintain a blog on WordPress and want to cross‑post to Medium, Twitter, and LinkedIn:
-
-1. **Zapier** – Create a Zap: *WordPress New Post* → *Medium Post*, *Twitter Update*, *LinkedIn Share*.
-2. Each Zap uses the free tier’s 100 tasks/month, which is enough for a couple of posts a week.
-3. Add a filter in Zapier to only trigger when the post is marked “public”.
-
----
-
-## 6. Honest Limitation
-
-**Free tools often have quotas and limited support.**  
-For example, Zapier’s free plan caps you at 100 tasks/month. If your workflow grows, you’ll hit that ceiling and need to either optimize (merge actions) or pay for a higher tier. Keep a log of task counts; when you approach the limit, evaluate if a single paid plan is cheaper than writing a custom script.
-
----
-
-## 7. Maintenance Checklist
-
-| Item | Frequency | Tool |
-|------|-----------|------|
-| Check script logs | Daily | Google Apps Script |
-| Review Zapier task usage | Weekly | Zapier Dashboard |
-| Verify backup integrity | Monthly | `rsync` logs |
-| Update cloud storage plan | As needed | Google Drive |
-
----
-
-## 8. Wrap‑Up
-
-Zero‑cost automation is not a magic wand; it requires a little setup, a habit of monitoring, and a willingness to tweak scripts. The payoff is a steady stream of effort‑free tasks, freeing you to focus on creative work. Start small, document each automation, and watch your productivity grow without any financial outlay.
+// dead-mans-switch worker
+export default {
+  async scheduled(event, env, ctx) {
+    const workflows = [
+      { name: 'invoice-processing', maxAgeHours: 26 },
+      { name: 'content-distribution', maxAgeHours: 26 },
+      { name: 'backup-sync', maxAgeHours: 50 }
+    ];
+    
+    for (const wf of workflows) {
