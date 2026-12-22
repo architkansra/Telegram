@@ -213,7 +213,24 @@ def _clip_entry_errors(entry: dict) -> list[str]:
         return ["clip file missing"]
     if not caption or not os.path.exists(caption):
         return ["caption file missing"]
-    errors, _ = campaign_compliance.validate_clip(entry, out, caption)
+    campaign = dict(entry)
+    if not campaign.get("sources"):
+        try:
+            import campaign_radar
+
+            current = next(
+                (
+                    camp for camp in campaign_radar.eligible_joined_campaigns()
+                    if camp.get("brand") == entry.get("campaign")
+                ),
+                {},
+            )
+            for key in ("sources", "join_url", "rules", "description"):
+                if not campaign.get(key) and current.get(key):
+                    campaign[key] = current[key]
+        except Exception:
+            pass
+    errors, _ = campaign_compliance.validate_clip(campaign, out, caption)
     return errors
 
 
@@ -455,31 +472,43 @@ def mark_posted(campaign: str, video_id: str) -> None:
             pass
 
 
-def run_once(max_clips: int = 1, preferred_brand: str = "") -> dict:
+def run_once(max_clips: int = 1, preferred_brand: str = "", max_attempts: int = 3) -> dict:
     tg = targets()
     if preferred_brand:
         preferred = [t for t in tg if t["campaign"].get("brand", "").lower() == preferred_brand.lower()]
         tg = preferred if preferred else []
     made = 0
+    attempts = 0
     details = []
+    manifest_keys = {
+        (m.get("campaign"), m.get("video_id"))
+        for m in _load_manifest()
+        if m.get("status") == "posted"
+        or (m.get("status") == "ready_to_post" and not _clip_entry_errors(m))
+    }
     for t in tg:
-        if made >= max_clips:
+        if made >= max_clips or attempts >= max_attempts:
             break
+        attempts += 1
         start = time.monotonic()
         result = make_clip(t["campaign"], t["video"])
         if not result:
+            continue
+        key = (t["campaign"].get("brand", ""), t["video"].get("video_id", ""))
+        if result.get("cached") and key in manifest_keys:
             continue
         made += 1
         import re as _re2
 
         rule_tags = _re2.findall(r"#\w{2,30}", f"{t['campaign'].get('rules', '')} {t['campaign'].get('description', '')}")
-        _append_manifest({
+        entry = {
             "campaign": t["campaign"].get("brand", ""),
             "brand_title": t["campaign"].get("title", ""),
             "video_id": t["video"].get("video_id", ""),
             "title": t["video"].get("title", ""),
             "url": t["video"].get("url", ""),
             "join_url": t["campaign"].get("join_url", ""),
+            "sources": t["campaign"].get("sources", []),
             "rules": t["campaign"].get("rules", ""),
             "description": t["campaign"].get("description", ""),
             "rate": t["campaign"].get("rate", ""),
@@ -492,7 +521,10 @@ def run_once(max_clips: int = 1, preferred_brand: str = "") -> dict:
             "status": "ready_to_post",
             "took_s": round(time.monotonic() - start, 1),
             "ts": datetime.now(timezone.utc).isoformat(),
-        })
+        }
+        if not result.get("cached") or key not in manifest_keys:
+            _append_manifest(entry)
+            manifest_keys.add(key)
         details.append(f"{t['campaign'].get('brand', '')}: {t['video'].get('title', '')[:40]}")
         errorbox.record_event("clip_ready", "clip_pipeline", f"{t['video'].get('title', '')[:60]} ready ({result['out']})")
         try:
@@ -506,6 +538,7 @@ def run_once(max_clips: int = 1, preferred_brand: str = "") -> dict:
         "last_run": datetime.now(timezone.utc).isoformat(),
         "targets": len(tg),
         "made": made,
+        "attempts": attempts,
         "details": details,
     }
     if not preferred_brand:

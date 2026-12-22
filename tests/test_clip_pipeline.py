@@ -52,6 +52,99 @@ class ClipPipelineTest(unittest.TestCase):
                 targets = clip_pipeline.targets()
             self.assertEqual([target["video"]["video_id"] for target in targets], ["good1"])
 
+    def test_clip_entry_errors_backfills_campaign_sources(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "clip.mp4")
+            caption = os.path.join(tmp, "caption.txt")
+            with open(out, "wb") as handle:
+                handle.write(b"clip")
+            with open(caption, "w", encoding="utf-8") as handle:
+                handle.write("#ad\nhttps://rules.example\n")
+            entry = {
+                "campaign": "Test Brand",
+                "video_id": "v1",
+                "out": out,
+                "caption": caption,
+                "rules": "Rules https://rules.example",
+                "join_url": "https://join.example",
+            }
+            current = {
+                "brand": "Test Brand",
+                "sources": ["https://rules.example"],
+                "join_url": "https://join.example",
+                "rules": "Rules https://rules.example",
+                "description": "",
+            }
+            with patch("campaign_radar.eligible_joined_campaigns", return_value=[current]):
+                self.assertEqual(clip_pipeline._clip_entry_errors(entry), [])
+
+    def test_run_once_skips_cached_manifest_entry_and_saves_sources(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest_path = os.path.join(tmp, "manifest.jsonl")
+            with open(manifest_path, "w", encoding="utf-8") as handle:
+                handle.write(json.dumps({
+                    "campaign": "Test Brand",
+                    "video_id": "v1",
+                    "status": "ready_to_post",
+                }) + "\n")
+            campaign = {
+                "brand": "Test Brand",
+                "title": "Campaign",
+                "rules": "",
+                "description": "",
+                "join_url": "",
+                "sources": ["https://source.example"],
+                "rate": "1",
+                "score": 5,
+                "platforms": [],
+            }
+            videos = [
+                {"video_id": "v1", "title": "Old", "url": "https://example.com/v1"},
+                {"video_id": "v2", "title": "New", "url": "https://example.com/v2"},
+            ]
+
+            def fake_make_clip(camp, video):
+                if video["video_id"] == "v1":
+                    return {"out": "old.mp4", "caption": "old.txt", "cached": True}
+                return {"out": "new.mp4", "caption": "new.txt", "cached": False}
+
+            with (
+                patch.object(clip_pipeline, "STATE_DIR", tmp),
+                patch.object(clip_pipeline, "MANIFEST_PATH", manifest_path),
+                patch.object(clip_pipeline, "_clip_entry_errors", return_value=[]),
+                patch.object(clip_pipeline, "targets", return_value=[
+                    {"campaign": campaign, "video": video} for video in videos
+                ]),
+                patch.object(clip_pipeline, "make_clip", side_effect=fake_make_clip),
+                patch.object(clip_pipeline.errorbox, "record_event"),
+                patch("router.send_lane"),
+            ):
+                result = clip_pipeline.run_once(max_clips=1)
+            with open(manifest_path, encoding="utf-8") as handle:
+                rows = [json.loads(line) for line in handle if line.strip()]
+            self.assertEqual(result["made"], 1)
+            self.assertEqual(result["attempts"], 2)
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(rows[-1]["video_id"], "v2")
+            self.assertEqual(rows[-1]["sources"], ["https://source.example"])
+
+    def test_run_once_bounds_failed_attempts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            campaign = {"brand": "Test Brand"}
+            targets = [
+                {"campaign": campaign, "video": {"video_id": f"v{index}", "title": str(index)}}
+                for index in range(5)
+            ]
+            with (
+                patch.object(clip_pipeline, "STATE_DIR", tmp),
+                patch.object(clip_pipeline, "MANIFEST_PATH", os.path.join(tmp, "manifest.jsonl")),
+                patch.object(clip_pipeline, "targets", return_value=targets),
+                patch.object(clip_pipeline, "make_clip", return_value=None) as make_clip,
+            ):
+                result = clip_pipeline.run_once(max_clips=1, max_attempts=2)
+            self.assertEqual(result["attempts"], 2)
+            self.assertEqual(make_clip.call_count, 2)
+
 
 if __name__ == "__main__":
     unittest.main()
