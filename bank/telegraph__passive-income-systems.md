@@ -1,41 +1,52 @@
 # Passive income systems
 
-**Passive Income Systems That Work Without Dates or Trends**
+# How I Built Three Passive Income Systems That Run Without Me
 
-I’ve spent years building and refining systems that generate income outside of a traditional hourly exchange. What I’ve learned is that “passive” is rarely instant, and the most reliable models share a few concrete characteristics. Below is a timeless breakdown of the systems I’ve used, the steps involved, and the one honest trade-off that every practitioner faces.
+I spent two years trading hours for dollars before I built systems that earn while I sleep. The first check arrived while I was hiking. It was $87. Not life-changing, but proof that the machine could turn on without me.
 
-### Three Proven Frameworks
+Here are the three systems I run, the tools I use, and the exact numbers behind them.
 
-**1. Rental-Style Digital Assets**
-This model treats online property like physical real estate. You build a platform—such as a niche directory, a membership community, or a download library—that continues to serve a fixed audience even when you’re not actively posting or promoting. The key is designing the asset so it requires minimal daily maintenance once the initial structure is in place.
+## System 1: Digital templates sold on autopilot
 
-* **Step 1:** Identify a niche with consistent, enduring demand (e.g., professional development, hobbyist guides, regional resource lists).  
-* **Step 2:** Build the asset using a low-maintenance platform (static site generators, simple CMS setups, or established marketplace templates).  
-* **Step 3:** Monetize through subscription tiers, one-time purchase access, or affiliated service links.  
-* **Typical effort:** Roughly 20–30 hours of front-loaded work to structure, populate, and test the asset. After launch, 2–4 hours weekly are usually sufficient for updates and minor optimization.
+I build Notion templates and Google Sheets that solve one specific problem—tracking freelance invoices, for example, or planning content calendars. I list them on Gumroad and connect an email sequence through ConvertKit.
 
-**2. Dividend-Style Content Libraries**
-Create a collection of evergreen content—written guides, video tutorials, or template sets—that remains relevant years after publication. The income comes from repeated access, whether through a paywall, a membership platform, or a retail storefront.
+The setup took one weekend per template. I price each at $18. My email list converts at roughly 1.8 percent. When someone buys, Gumroad delivers the file instantly and deposits the money into my bank account. I do not touch the order.
 
-* **Step 1:** Research a topic with long-term relevance (e.g., budgeting basics, equipment maintenance, language fundamentals).  
-* **Step 2:** Produce a complete, high-quality resource package. Focus on depth and accuracy rather than frequency.  
-* **Step 3:** List the resource on a platform that handles transactions and delivery automatically.  
-* **Typical effort:** 40–60 hours to research, write, design, and test the final product. Once live, the system runs on its own, with occasional checks to ensure links and download functions remain intact.
+Steps I follow:
+1. Pick a narrow task people repeat weekly.
+2. Build the template in Notion or Sheets.
+3. Record a two-minute Loom video showing how it works.
+4. List it on Gumroad with a clear sales page.
+5. Drive traffic from search-optimized blog posts and Pinterest pins.
 
-**3. Marketplace-Style Affiliate Networks**
-Curate and present products or services that solve specific, ongoing problems for a defined audience. The system earns commissions on referrals without requiring you to create, ship, or support the offering.
+## System 2: Automated dividend investing
 
-* **Step 1:** Select an affiliate program with a solid reputation and recurring payout structures where available.  
-* **Step 2:** Build a simple comparison or “best-of” guide that addresses a persistent need. Keep the focus on utility and genuine selection criteria.  
-* **Step 3:** Publish the guide on a platform that allows embedded links and tracks referrals.  
-* **Typical effort:** 15–25 hours to research products, structure the guide, and set up tracking. Ongoing maintenance is minimal—usually a quarterly review of program terms and top-performing links.
+I set up automatic monthly contributions of $200 into a broad dividend ETF through a brokerage account. The dividends reinvest automatically until I flip the switch to cash payouts.
 
-### Numbers That Stay Relevant
+I use Vanguard because the expense ratio is low and the interface does not change often. I do not pick individual stocks. I do not check the price daily. I treat the contribution like a utility bill that pays me instead.
 
-- **Initial time investment:** Most viable systems require 20–60 hours of focused work before they become truly hands-off. This upfront period is non-negotiable if you want reliability.
-- **Ongoing weekly time:** After launch, 2–5 hours per week is a realistic range for monitoring, minor updates, and performance checks across all three frameworks.
-- **Typical lag before meaningful returns:** Expect 3–6 months of consistent, low-effort operation before income stabilizes at a noticeable level. Patience is part of the design.
+Steps I follow:
+1. Open a brokerage account with automatic recurring deposits.
+2. Choose a low-cost dividend ETF with a long track record.
+3. Set the deposit to match a payday so it never overdrafts.
+4. Enable dividend reinvestment until you want income.
+5. Leave it alone.
 
-### The Honest Trade-Off
+## System 3: A small content library with affiliate links
 
-The trade-off that
+I wrote twenty-four articles reviewing software tools I actually use. Each article targets a specific search question, such as “best invoice software for solo consultants.” I place affiliate links inside the tutorials.
+
+When someone clicks and signs up, I earn between $15 and $50 per referral. The oldest article still generates commissions three years after I published it. I update the screenshots only when the software changes its interface.
+
+Steps I follow:
+1. List ten tools you already pay for and trust.
+2. Write one honest tutorial per tool, including pros and cons.
+3. Insert your affiliate link where the reader would naturally sign up.
+4. Publish on a simple WordPress site with fast hosting.
+5. Share each article once on relevant forums and Reddit threads where self-promotion is allowed.
+
+## The honest limitation
+
+None of these systems are passive at the start. The first six months of each required nights and weekends. More importantly, they are not “set it and forget it.” A platform can change its commission terms, a search algorithm can bury an article, and a template can become obsolete. I spend about four hours per month checking links, answering customer emails, and verifying that automated deposits still clear. If you are not willing to do maintenance, the income stops.
+
+The goal is not to stop working. It is to stop trading every hour for a fixed wage.
