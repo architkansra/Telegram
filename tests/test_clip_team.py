@@ -15,6 +15,11 @@ class ClipTeamTest(unittest.TestCase):
             "bilibili-video-download",
             "youtube-downloader",
             "download-video",
+            "ultimate-browsing",
+            "tiktok",
+            "how-to-download-twitch-videos",
+            "youtube-downloader-skillsafe",
+            "youtube-downloader-code-ai",
         }
         self.assertTrue(expected.issubset(set(clip_team.COUNCIL_SKILLS)))
 

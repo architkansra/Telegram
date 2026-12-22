@@ -4,7 +4,8 @@ Har LLM subsystem (content, gate, council, humanizer, radar) apna
 skill document yahan se uthata hai. Priority:
   1. state/skills/<name>.md   — SkillOpt training se evolve hua version (bot commit karta hai)
   2. skills/<name>/SKILL.md   — repo seed
-  3. fallback                 — code ka built-in prompt
+  3. skills/video-skills/<name>/SKILL.md — clipping video seed
+  4. fallback                 — code ka built-in prompt
 Evolution half: scripts/evolve_skills.py (bounded edits + validation gate).
 """
 
@@ -18,6 +19,7 @@ _mtimes: dict = {}
 
 STATE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state")
 SKILLS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "skills")
+VIDEO_SKILLS_SUBDIR = "video-skills"
 
 SEEDS = {
     "content": (
@@ -72,7 +74,7 @@ def load(name: str, fallback: str = "") -> str:
     else:
         text = _read(os.path.join(SKILLS_DIR, name, "SKILL.md"))
         if not text:
-            text = _read(os.path.join(SKILLS_DIR, "video-skills", name, "SKILL.md"))
+            text = _read(os.path.join(SKILLS_DIR, VIDEO_SKILLS_SUBDIR, name, "SKILL.md"))
     if not text:
         text = SEEDS.get(name, "")
     if not text and name == "humanizer":
