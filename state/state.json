@@ -4,7 +4,7 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1797913235.549807,
+    "social": 1797926290.625267,
     "article": 1797913235.549807,
     "devto": 1797916374.8240519,
     "bluesky": 1797916374.8240519,
@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "847d592de21188cf61c1d494af95ea3bcc9821e8",
+  "last_commit": "36a0febe5bd2732f64907c5428b1f97d5eebbeea",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "I'm going on parental leave [devjournal]",
@@ -281,7 +281,7 @@
       "telegraph": 1,
       "stars_paid_media": 1,
       "article": 1,
-      "social": 1
+      "social": 2
     },
     "posted": {
       "telegraph": 1,
@@ -297,6 +297,6 @@
       "article": "2026-12-22T04:22:36Z"
     }
   },
-  "heartbeat": 1797923550.686745,
+  "heartbeat": 1797926254.1923764,
   "pending_reminders": {}
 }
