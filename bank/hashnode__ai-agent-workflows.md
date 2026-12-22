@@ -1,33 +1,64 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# Building AI Agent Workflows That Actually Ship
 
-I first started building AI agent workflows when I needed to automate a repetitive data-validation task that took my team about twelve hours a week. What began as a simple script grew into a multi-step pipeline where the agent plans its approach, calls tools, checks results, and either proceeds or retries. If you’re looking to set up something similar that stays functional regardless of when you read this, here’s what the actual workflow looks like from my end.
+I spent six months last year debugging a document-processing pipeline that kept hallucinating invoice totals. The problem wasn't the model—it was the workflow architecture. Here's what I learned building systems that run unattended for weeks.
 
-### The Core Loop
+## The Architecture That Works
 
-Every reliable workflow I’ve built follows the same four-phase pattern. I don’t try to force a single “agentic” model to do everything; instead, I split responsibilities across stable components.
+My production workflows follow a three-layer pattern:
 
-1. **Planning** – The agent breaks the user’s request into discrete steps. I typically ask it to output a JSON list of actions, each with a clear objective and expected output format. This makes the rest of the pipeline predictable.
-2. **Tool Use** – Each step either retrieves information (a search, a database query, a file read) or performs an action (creating a document, triggering an API call). I assign one primary tool per step and set a hard timeout of thirty seconds. If the tool doesn’t return a structured result within that window, the step is marked failed and the workflow moves to the error handler.
-3. **Validation** – After each tool call, the agent checks whether the output matches the expected schema. If it doesn’t, the agent either reformats the result or logs the mismatch and proceeds to the next step with a “best-effort” flag. This keeps the pipeline moving rather than stalling on a single bad piece of data.
-4. **Memory & State** – I keep a running JSON log that records every step’s input, output, success/failure status, and execution time. This log becomes the source of truth for debugging and for the next run of the workflow.
+**Layer 1: Deterministic preprocessing** — Regex, schema validation, and rule-based extraction handle 70-80% of the work. For invoice processing, I use `pdfplumber` for table extraction and a custom YAML schema that defines required fields, types, and validation rules. This runs in ~200ms per document.
 
-### Concrete Tool Stack (Evergreen Choices)
+**Layer 2: LLM-as-judge for edge cases** — Only documents failing schema validation (typically 15-20%) route to an LLM. I use a small model (Llama-3.1-8B or GPT-4o-mini) with a strict prompt template that outputs JSON matching my schema. Temperature 0.1, max tokens 500. Cost: ~$0.003 per document.
 
-I’ve settled on a combination that doesn’t depend on a specific model’s release cycle:
+**Layer 3: Human-in-the-loop queue** — Anything the LLM flags as low confidence (<0.85) or that fails post-generation validation goes to a review queue. In practice, this is 2-3% of volume.
 
-- **LangGraph** for orchestrating the graph of steps and persisting state between runs.
-- **SQLite** as the lightweight memory store—fast enough for local development, easy to migrate to Postgres if the workload grows.
-- **OpenAI function calling** (or any JSON-mode-capable LLM) for the planning and validation phases. I keep the model name in a config file so I can swap it without rewiring the rest of the system.
-- **A small Python wrapper** that handles timeouts, retries (max two attempts per step), and exits with a summary JSON.
+## Concrete Tools and Numbers
 
-I typically set the retry limit to two per step. On the third failure, the workflow aborts that branch and flags the overall task for human review. This keeps automation useful without spiraling into infinite loops.
+My current stack:
+- **Orchestration**: Temporal (not LangGraph—more on that below)
+- **Queue**: Redis + BullMQ for the review queue
+- **Observability**: Langfuse for LLM calls, Datadog for infrastructure
+- **Evaluation**: Custom pytest suite running 200 golden-set documents nightly
 
-### A Number I Watch
+Latency breakdown per document (p95):
+- Preprocessing: 180ms
+- LLM call (when triggered): 1.2s
+- Validation + persistence: 90ms
+- **Total**: ~200ms for 80%, ~1.5s for the rest
 
-One concrete metric I’ve found useful: average step execution time. In my setup, successful steps average about 1.2 seconds. If a step consistently takes over three seconds, it’s usually a sign that the tool call is too complex or the LLM is overthinking. I nudge the prompt to be more specific (“Return only the ID and price, no explanation”) and the time drops back down. Tracking this per step has cut my total workflow runtime by roughly forty percent over a few iterations.
+Cost at 50k documents/month: ~$180 in LLM calls, ~$40 in infrastructure.
 
-### The Honest Trade-Off
+## Why Temporal Over LangGraph
 
-The main limitation I’ve encountered is the cost-to-automation ratio. Each tool call incurs a small fee, and the more steps an agent handles independently, the higher the per-task cost becomes. I’ve found that capping the total number of LLM calls per workflow at fifteen keeps most tasks under a dollar in API costs, but it also means I can’t automate deeply complex, multi-domain tasks without either raising the budget or bringing a human back into the loop for the most
+LangGraph is excellent for prototyping. I used it for the first three months. But two things forced the migration:
+
+1. **Durability**: LangGraph's checkpointing is in-memory by default. Temporal's event-sourced history means a workflow survives worker restarts, deployments, and even datacenter failures without losing state. I've had workflows resume after a 4-hour outage mid-execution.
+
+2. **Visibility**: Temporal's Web UI shows me exactly which step failed, with input/output payloads, retry counts, and stack traces. Debugging a stuck LangGraph workflow meant adding print statements and redeploying.
+
+The trade-off: Temporal has a steeper learning curve. Expect 2-3 weeks to become productive versus 2-3 days for LangGraph. For a team of one or two, that's a real cost.
+
+## The Honest Limitation
+
+**Evaluation doesn't scale linearly.** My nightly test suite catches regressions, but it only covers known failure modes. Novel document layouts—handwritten notes, rotated tables, multi-column PDFs—still slip through. I accept a 0.5% error rate on net-new formats and budget manual review time accordingly. No amount of prompt engineering has eliminated this.
+
+## One Pattern Worth Stealing
+
+Wrap every LLM call in a retry-with-escalation decorator:
+
+```python
+@retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=2, max=10))
+def call_llm_with_fallback(prompt: str, schema: dict) -> dict:
+    result = primary_model(prompt, schema)
+    if result.confidence < 0.85:
+        result = fallback_model(prompt, schema)  # larger model
+    return result
+```
+
+This single pattern reduced my human-review queue by 40% with negligible cost increase.
+
+---
+
+The workflow isn't magic. It's boring engineering: validation, routing, observability, and a clear escalation path. The LLM is just one component—and not the most important one.

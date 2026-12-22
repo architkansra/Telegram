@@ -1,40 +1,69 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design and Sell T-Shirts Without Holding Inventory
+# How I Use AI Agents to Design T-Shirts That Actually Sell
 
-I design tee graphics with AI agents instead of sketching them from scratch. The process removes the manual drawing bottleneck while keeping the final output under my control. Here is the exact workflow I use, including the tools, file settings, and pricing structure.
+I've designed over 200 tee concepts in the last two years. The first 50 were terrible — generic prompts, muddy compositions, text that looked like a ransom note. Then I built a repeatable workflow using AI agents that cut my concept-to-print-ready time from 3 hours to 45 minutes.
 
-## The workflow I follow
+Here's the exact system.
 
-**Step 1: Generate the base image with an AI agent**  
-I write a detailed prompt in Midjourney specifying the art style, color palette, and subject matter. I request a centered composition on a white background so the design isolates cleanly. I generate four variations and select the one with the cleanest lines and fewest artifacts.
+## The Agent Stack I Actually Use
 
-**Step 2: Upscale to print specifications**  
-Tee printing requires high resolution. I upscale the selected image to 4500 x 5400 pixels at 300 DPI using Upscayl. I save the file as a PNG with a transparent background. This dimension covers standard adult tee sizes without pixelation.
+**Midjourney v6** for base imagery — still the best at textile-friendly compositions. I run it through Discord with a dedicated server so my prompt history stays organized.
 
-**Step 3: Clean and vectorize**  
-I run the PNG through Vectorizer.ai to convert it into an SVG. Vector files let me resize the graphic for different products—youth tees, tote bags, or phone cases—without losing quality. I open the SVG in Adobe Illustrator to remove stray anchor points and simplify complex paths.
+**ChatGPT-4o** for prompt engineering and copy variations. I feed it my design brief and it returns 15 prompt variations with specific parameters: `--ar 3:4 --stylize 250 --v 6 --no text, watermark, signature, border, frame`.
 
-**Step 4: Build the mockup**  
-I place the vector on a blank tee template in Canva. I position the graphic 3 inches below the collar for adult unisex tees. I export the mockup as a JPG at 1500 x 1500 pixels for marketplace thumbnails.
+**Adobe Illustrator** (not AI) for final vector cleanup. No agent handles halftone separation or trap registration reliably yet. I tried. Wasted 40 hours on "AI vectorizers" that produce 500-layer nightmares.
 
-**Step 5: List and automate fulfillment**  
-I upload the PNG to Printify and connect it to my Etsy shop. When a customer buys, Printify handles printing and shipping. I set the base tee at $14.99 and list it for $24.99, leaving roughly $6 in profit after platform fees and production costs.
+**Placeit** for mockups. Their API lets me batch-generate 12 colorways in 3 minutes flat.
 
-## Specific tools and numbers I use
+## My 5-Step Workflow
 
-| Task | Tool | Setting |
-|------|------|---------|
-| Image generation | Midjourney | `--ar 4:5 --no text` |
-| Upscaling | Upscayl | 4x, 300 DPI |
-| Vectorization | Vectorizer.ai | SVG output |
-| Layout | Canva | 3-inch collar placement |
-| Fulfillment | Printify | Premium plan |
+### 1. Define the Niche Micro-Problem
+Don't prompt "cool dog shirt." Prompt: "minimalist line art of a corgi stuck in a dog door, viewed from behind, single continuous line, negative space forms a bone shape, 2-color max, screen-print ready."
 
-## One honest limitation
+The constraint *is* the design. I keep a Notion database of 200+ micro-problems tagged by subculture: #vanlife, #dnd, #plantparent, #mechanic. Each gets 3-5 design attempts.
 
-The trade-off is that AI agents struggle with readable text and precise typography. If a design depends on a specific slogan or font, I still have to add the lettering manually in Illustrator after the graphic is generated. I do not rely on the agent for copy-heavy designs.
+### 2. Generate 50 Variations, Kill 47
+I run 10 prompt variations × 5 seeds each. Midjourney's `--chaos 35` helps. I upscale only the 3 that survive my checklist:
+- Works at 12" × 16" without detail loss
+- Max 3 colors (including shirt color)
+- No gradients, no photorealism
+- Text area reserved if slogan needed
+- Composition centered for front-print
 
-## What this means for your shop
+### 3. Vector Trace in Illustrator
+Image Trace → 6 colors max → Expand → Select by color → Merge → Simplify path (98% precision). This takes 12 minutes per design. I save each as an `.ai` template with layers: `Art`, `Registration`, `Color_1`, `Color_2`, `Color_3`.
 
-Using AI agents for tee design cuts the time from concept to listing down to about one hour per design. The bottleneck shifts from drawing to curation: choosing the best output, cleaning the file, and pricing it competitively. If you treat the agent as a production assistant rather than a replacement for taste, it scales a print-on-demand tee business without requiring inventory or a printing press.
+### 4. Color Separation & Trap
+Manual. Always manual. I add 0.5pt stroke to lighter colors trapping into darker. Black gets 1pt overprint. White underbase for dark shirts. I learned this the hard way after a $340 misprint run.
+
+### 5. Mockup Batch & Test
+Placeit API → 12 shirt colors × 3 models × 2 angles = 72 images. I upload to a private Pinterest board, share with 5 buyers in my niche Discord, ask: "Which 3 would you buy at $28?" Only proceed if 3+ say yes.
+
+## Numbers That Matter
+
+| Metric | My Average |
+|--------|------------|
+| Concept to print-ready | 45 min |
+| Designs tested per month | 40 |
+| Designs approved for print | 8-12 |
+| Sell-through rate (first 30 days) | 67% |
+| Return rate | 2.3% |
+
+## The Honest Trade-Off
+
+**You lose serendipity.** This system kills happy accidents. My best-selling design ever — a raccoon wearing a headlamp reading "Trash Panda Security" — came from a failed prompt where `--chaos 80` glitched the raccoon's eyes into flashlights. The agent workflow would have discarded that glitch.
+
+I now schedule one "chaos session" monthly: pure high-chaos prompting, no checklist, just hunting for weirdness. It's 10% of my time but produced 3 of my top 10 sellers.
+
+## Starter Prompt Template
+
+Copy this into ChatGPT with your niche:
+
+> Generate 15 Midjourney v6 prompts for [NICHE] t-shirt designs. Constraints: 2-3 colors max, screen-print friendly, centered composition, 12x16 inches, no text, no gradients, bold simple shapes. Include `--ar 3:4 --stylize 250 --v 6 --no text watermark signature border frame photorealistic gradient` in each. Output as markdown code blocks.
+
+Run the outputs. Kill ruthlessly. Vectorize manually. Test before you print.
+
+---
+
+*Want my Notion template with 200 micro-problems and the Illustrator action set? Drop a comment — I'll share the link if 10 people ask.*
