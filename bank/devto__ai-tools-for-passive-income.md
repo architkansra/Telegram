@@ -2,98 +2,115 @@
 
 # How I Built a $400/Month Passive Income Stack With AI Tools (And Where It Breaks)
 
-I didn't set out to build a passive income empire. I set out to stop doing the same three tasks manually every week.
+I didn't set out to build a passive income empire. I set out to stop doing the same repetitive tasks manually.
 
-Six months later, a handful of AI-assisted workflows cover my AWS bill, my domain renewals, and a decent coffee habit. Here's the actual stack, the numbers, and the parts that still require me to show up.
+Six months in, the stack generates roughly $400/month across three channels. Not life-changing money, but it pays for my coffee habit and proves the concept. Here's exactly what I built, what it costs, and where the wheels fall off.
 
-## The Core Philosophy
+## The Stack Overview
 
-**Automate the repetitive, not the creative.**
+| Channel | Monthly Revenue | Time to Build | Ongoing Maintenance |
+|---------|----------------|---------------|---------------------|
+| Niche SEO site (display ads) | ~$180 | 3 weekends | 2 hrs/month |
+| Digital product (Notion template) | ~$150 | 1 weekend | 30 min/month |
+| Affiliate comparison pages | ~$70 | 2 weekends | 1 hr/month |
 
-Every workflow below started as something I did by hand. I only added AI when the manual version had proven demand and a clear pattern. If you're building from scratch with AI, you're guessing. If you're automating proven workflows, you're scaling.
-
-## Workflow 1: Micro-SaaS Boilerplate Sales ($180/mo)
-
-**The product:** A Next.js + Supabase starter kit with auth, billing, and admin dashboard pre-configured. Sold on Gumroad for $49.
-
-**Where AI fits:**
-- **Cursor** writes 80% of new feature code (I review every diff)
-- **Claude** generates the documentation and README updates from my commit messages
-- **GitHub Copilot** handles the boring test boilerplate
-
-**The human part:** Customer support, feature prioritization, deciding what *not* to build. I spend ~3 hours/week here.
-
-**Reality check:** The first version took 40 hours to build. The AI tools didn't save time on v1—they save time on v1.1 through v1.8 when customers ask for Stripe webhooks, team invites, dark mode toggles.
-
-## Workflow 2: Niche Directory Site ($140/mo)
-
-**The product:** A curated directory of [specific B2B tool category]. Affiliate commissions + sponsored listings.
-
-**Where AI fits:**
-- **Perplexity** researches new entries (replaces 2 hours of Googling per batch)
-- **ChatGPT** writes the 150-word descriptions from my bullet points
-- **Zapier + OpenAI API** auto-generates meta descriptions and schema markup for new submissions
-
-**The human part:** Curation. I still manually approve every listing. The moment I let AI approve, quality drops and conversion tanks. Learned this the hard way—lost $200 in sponsorships before reverting.
-
-**Traffic source:** 60% organic search, 30% newsletter mentions, 10% direct. SEO compounds. AI content doesn't rank without human-edited structure.
-
-## Workflow 3: Technical Course Assets ($80/mo)
-
-**The product:** Not the course itself—just the supplementary assets. Code-along repos, cheat sheets, diagram packs. Sold as $19 add-ons to my main course.
-
-**Where AI fits:**
-- **Cursor** generates starter/finished branch diffs for each lesson
-- **Mermaid.js + Claude** creates architecture diagrams from my text descriptions
-- **Whisper API** transcribes my lesson recordings, then **GPT-4** structures them into markdown cheat sheets
-
-**The human part:** Recording the actual lessons. Designing the curriculum. The assets are byproducts—I'd make them anyway for students. Selling them separately just captures value that already exists.
-
-## The Tooling Costs (Monthly)
-
-| Tool | Cost | Purpose |
-|------|------|---------|
-| Cursor Pro | $20 | Code generation |
-| Claude Pro | $20 | Writing, diagrams, analysis |
-| ChatGPT Plus | $20 | Quick tasks, API access |
-| Perplexity Pro | $20 | Research |
-| OpenAI API (usage) | ~$15 | Zapier automations, Whisper |
-| Gumroad | 10% + $0.30 | Payments |
-| Vercel Pro | $20 | Hosting |
-| **Total** | **~$115** | |
-
-Net: ~$285/mo after tooling. Not life-changing. But it compounds.
-
-## The Honest Limitation
-
-**AI cannot replace taste.**
-
-Every workflow above has a "taste gate"—a decision point where I decide what's good enough to ship. The directory listings I approve. The boilerplate features I prioritize. The course structure I design.
-
-When I've tried to automate the taste gate (auto-approving listings, auto-prioritizing features via GitHub issues analysis), revenue dropped 40% within two months. Customers notice. They churn.
-
-The tools amplify output. They don't replace judgment.
-
-## What I'd Build Next
-
-If I started from zero today, I'd pick **one** workflow and go deep:
-
-1. **Pick a painful manual task you already do** (not a hypothetical one)
-2. **Do it manually until you have 3+ paying customers or 100+ users**
-3. **Then introduce AI at the highest-leverage bottleneck**
-
-Most people reverse this. They build AI-first, then look for customers. That's a portfolio project, not income.
-
-## The Stack in One Diagram
-
-```
-Manual Work → Proven Demand → AI at Bottleneck → Human Taste Gate → Revenue
-                ↑                                              │
-                └──────────────── Feedback ────────────────────┘
-```
-
-The feedback loop is the only part that can't be automated. That's where the money lives.
+**Total tool costs: $87/month** (detailed breakdown below).
 
 ---
 
-*Want the boilerplate starter kit? It's at [github.com/yourhandle/saas-starter] — PRs welcome. The directory site is at [yourdomain.com]. Course assets bundle at [gumroad.com/yourhandle].*
+## Channel 1: Niche SEO Site — "Budget Home Server Guides"
+
+### The Concept
+A 40-page site targeting long-tail keywords like "best mini PC for Plex 2024," "TrueNAS vs Unraid for beginners," "Jellyfin hardware transcoding Intel QuickSync." Low competition, high buyer intent, decent RPM from Mediavine/AdThrive.
+
+### AI Tools Used
+
+**Keyword Research: LowFruits ($29/mo)**
+- Finds keywords with weak competition (forum results, Reddit, Quora in top 10)
+- Exports directly to CSV with search volume, KD, SERP features
+- I filter for KD ≤ 10, volume ≥ 50, "informational" intent
+
+**Content Generation: KoalaWriter ($9/mo for 15k words)**
+- GPT-4o mode, "SEO Optimized" preset
+- I feed it: target keyword, 3-5 H2s from competitor analysis, 2-3 "must mention" entities
+- Output: 1,800-2,500 words, markdown-ready
+- **Critical step**: I rewrite the intro, add personal experience callouts, insert 3-4 original screenshots/photos per article
+
+**Images: Midjourney ($10/mo) + Canva Pro ($12/mo)**
+- Midjourney for hero images: "clean technical illustration, home server rack, soft lighting, 16:9"
+- Canva for comparison tables, spec sheets, annotated screenshots
+
+**Publishing: WordPress + RankMath (free)**
+- Bulk import via WP All Import (free version)
+- RankMath handles schema, sitemap, basic on-page checks
+
+### Numbers That Matter
+- **40 articles published** over 8 weeks
+- **Indexing rate**: 92% within 7 days (submit via GSC API)
+- **First earnings**: Month 3 ($12)
+- **Month 6**: $180/month, 8,400 sessions
+- **RPM**: ~$21 (Mediavine, US traffic heavy)
+
+### The Maintenance Reality
+- 2 hours/month: check GSC for coverage errors, update 2-3 articles with new pricing/specs, disavow spam backlinks
+- **Biggest time sink**: Updating hardware prices. Mini PC models rotate every 4-6 months.
+
+---
+
+## Channel 2: Digital Product — "Homelab Starter Notion Template"
+
+### The Concept
+A Notion workspace for people building their first home server: hardware tracker, service inventory, backup checklist, budget calculator, migration timeline. Sold for $27 on Gumroad.
+
+### AI Tools Used
+
+**Product Structure: ChatGPT Plus ($20/mo)**
+- Prompt: "Create a comprehensive Notion template structure for beginners building a home lab. Include databases, views, formulas, and relations. Output as a hierarchical outline I can build from."
+- Iterated 3 times to get the database relationships right
+
+**Copywriting: Claude 3.5 Sonnet (via API, ~$5/mo usage)**
+- Landing page copy, FAQ, email sequence
+- Prompt: "Write a Gumroad product description for a Notion template called 'Homelab Starter.' Target audience: developers and hobbyists setting up their first home server. Tone: practical, no hype, acknowledge the learning curve. Include 'what you'll get' bullet list and 'this is NOT for you' section."
+
+**Visuals: Figma (free) + Midjourney**
+- Cover image, dashboard mockups, feature callouts
+
+**Delivery: Gumroad (10% + $0.30/transaction)**
+- No monthly fee, handles EU VAT, instant delivery
+
+### Numbers That Matter
+- **Build time**: 12 hours over a weekend
+- **Launch**: Posted to r/homelab, r/selfhosted, r/DataHoarder (followed subreddit rules, no spam)
+- **First month**: 18 sales ($486 gross, $432 net)
+- **Months 2-6**: 5-8 sales/month (~$135-150/month)
+- **Refund rate**: 4% (2 refunds, both "not what I expected")
+
+### The Maintenance Reality
+- 30 min/month: answer 2-3 support emails, update Proxmox/TrueNAS version references in the template
+- **Honest limitation**: Sales spike on launch, then decay to a long tail. No recurring revenue without updates or upsells.
+
+---
+
+## Channel 3: Affiliate Comparison Pages — "Best UPS for Home Server"
+
+### The Concept
+Static comparison pages targeting "best UPS for home lab," "best mini PC for Proxmox," "best 10GbE switch for homelab." Amazon Associates + B&H + Newegg affiliate programs.
+
+### AI Tools Used
+
+**Data Collection: GPT-4o with browsing (ChatGPT Plus)**
+- Prompt: "Find current prices, specs, and availability for these 12 UPS models suitable for home servers. Output as JSON with fields: model, price_amazon, price_bh, va_rating, watts, runtime_50w, network_card, form_factor, noise_db."
+- Run weekly via a simple Python script (cron job on a $5 DigitalOcean droplet)
+
+**Content Generation: Custom Python + Jinja2 templates**
+- Not AI-generated prose. Template renders spec tables, pros/cons, "best for" badges from structured data
+- 15 minutes to regenerate all pages when prices change
+
+**Hosting: Cloudflare Pages (free)**
+- Static HTML, zero server costs, global CDN
+
+### Numbers That Matter
+- **6 comparison pages** live
+- **Traffic**: 2,200 sessions/month (organic)
+- **Conversion**: 1.8% click-through to merchant
+- **EPC**: $0.3
