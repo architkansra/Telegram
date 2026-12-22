@@ -16,7 +16,7 @@
     "telegram_channel": 0,
     "affiliate_deals": 0,
     "telegraph": 1797896378.2576814,
-    "stars_paid_media": 0,
+    "stars_paid_media": 1797899117.0848534,
     "wordpress": 1797632563.9139946,
     "buttondown": 1797632563.9139946,
     "star_subscriptions": 1797632563.9139946,
@@ -29,24 +29,17 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "ecf734f1eb22c03f08606806ac6ba2ccfae1e8da",
+  "last_commit": "50ac4dcfa6ae4c9d6f72c2cbc2e316b9257c15e0",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "China vows measures against US laws to restrict AI chip exports - BBC",
-    "until": 1797900615.7782931,
-    "started_by": "devto",
+    "topic": "GPT\u2011Ada helps physicists make progress on decades-old problems",
+    "until": 1797922176.8815212,
+    "started_by": "buttondown",
     "used_by": [
-      "devto",
-      "telegram_channel",
-      "telegraph",
-      "stars_paid_media"
+      "buttondown"
     ]
   },
   "topic_blocklist": {
-    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797779243.557987,
-    "semiconductor-and-ai-revolution-press-information-bureau": 1797802519.579689,
-    "tetris-and-pong-could-slow-down-ai-cyberattacks-researchers-": 1797812447.5938706,
-    "how-accurate-were-our-2026-ai-predictions-forbes": 1797813167.2200336,
     "openai-halts-experimental-ai-after-agents-pursue-their-own-g": 1797815807.077866,
     "nano-banana-3-review-the-no-slop-prompt-test-explainx-ai": 1797816127.6531644,
     "openai-halts-ai-experiment-after-agents-begin-pursuing-own-g": 1797817836.4554486,
@@ -57,7 +50,17 @@
     "explained-openai-s-ai-agents-got-married-and-created-a-daugh": 1797825752.8484943,
     "15-000-messages-600-000-parameter-model-openai-halts-ai-expe": 1797826182.020974,
     "using-ai-for-your-finances-tread-with-care-livemint": 1797829193.8254237,
-    "openai-shuts-down-ai-model-after-it-created-virtual-world-fo": 1797852536.6222203
+    "openai-shuts-down-ai-model-after-it-created-virtual-world-fo": 1797852536.6222203,
+    "what-s-new-in-ai-infrastructure-and-orchestration-in-decembe": 1797899150.7350893,
+    "openai-offers-select-firms-access-to-powerful-internal-ai-mo": 1797899199.92409,
+    "how-ai-is-changing-ai-research-anthropic": 1797899251.5957577,
+    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797899589.8603148,
+    "scoop-openai-anthropic-float-multimillion-dollar-deals-for-u": 1797899670.4550776,
+    "openai-public-benefit-impact-report-2026-openai": 1797899986.5843651,
+    "china-vows-measures-against-us-laws-to-restrict-ai-chip-expo": 1797900053.2898278,
+    "don-t-cancel-your-subscriptions-open-source-your-traces": 1797900218.7659025,
+    "google-antigravity-on-android-and-ios": 1797900465.1195,
+    "upload-your-agent-logs-to-accelerate-open-source-llm-researc": 1797900576.878429
   },
   "warmup": {
     "last_run": "2026-12-22 00:23",
@@ -254,7 +257,8 @@
   "today": {
     "date": "2026-12-22",
     "counts": {
-      "telegraph": 1
+      "telegraph": 1,
+      "stars_paid_media": 1
     },
     "posted": {
       "telegraph": 1
@@ -268,6 +272,6 @@
       "telegraph": "2026-12-22T00:00:21Z"
     }
   },
-  "heartbeat": 1797896260.4403985,
+  "heartbeat": 1797899022.3747945,
   "pending_reminders": {}
 }
