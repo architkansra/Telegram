@@ -2,12 +2,23 @@
 
 # Automation Tips That Actually Save Time
 
-I automate the boring parts first, before anything clever. Three moves that consistently pay off:
+I used to copy‑paste form responses into Notion by hand — 15 minutes per entry, 20 entries a week. After a weekend of trial and error I built a three‑step Zapier workflow:
 
-1. **Trigger-based email sorting.** Filters keyed to sender plus a subject keyword route most noise before it hits my inbox. Setup takes about twenty minutes; the payoff shows up within the first week.
+1. **Trigger** – New response in Google Forms.  
+2. **Filter** – Only run when the “Status” field equals “Approved”.  
+3. **Action** – Create a page in a Notion database, mapping each form field to a property.
 
-2. **No-code chains.** A new form submission appends a row to a sheet and pings a channel. I start with one chain, not ten, and only add another when the first one runs clean for a couple of weeks.
+The first run took 2 hours to configure, plus another hour debugging a date‑format mismatch. Since then the flow processes ~30 entries a month with zero manual clicks.  
 
-3. **Protected focus blocks.** A recurring ninety-minute block with meetings auto-declined inside it. The tool matters less than making it non-negotiable.
+**Key numbers**  
+- Setup time: ~3 hours total.  
+- Ongoing maintenance: <5 minutes per month (checking error logs).  
+- Time saved: ~5 hours per month vs. manual entry.
 
-Honest trade-off: automations rot silently. A broken filter or a changed API field can quietly eat hours before anyone notices. I audit mine on a fixed schedule and keep a simple log of what each one does, so failures are obvious instead of mysterious. Automation buys time only if you spend a little of that time maintaining it.
+**Tool stack**  
+- Zapier (free tier covers 100 tasks/month).  
+- Google Forms → Notion integration.  
+- Optional: Make (formerly Integromat) for more complex branching, or n8n if you prefer self‑hosted.
+
+**One honest trade‑off**  
+The initial learning curve is steep if you’ve never mapped JSON payloads; expect to spend a couple of evenings reading webhook docs before the first reliable run. Once it’s stable, the ROI is immediate.
