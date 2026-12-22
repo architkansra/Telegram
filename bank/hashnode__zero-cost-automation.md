@@ -1,64 +1,67 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building Workflows Without Spending a Dollar
+# Building Reliable Automation Without Spending a Dollar on Tools
 
-I've spent the last three years automating repetitive tasks across freelance projects, side hustles, and client work. My total spend on automation tools: $0. Not because I'm cheap—because the free tiers of modern tools are genuinely sufficient for 90% of what I need.
+I've spent the last five years automating repetitive work across a dozen different projects. The first two years I wasted money on Zapier plans, Make (formerly Integromat) subscriptions, and various SaaS tools that promised to "connect everything." Then I hit a month where my automation costs exceeded $400 and realized I was paying for convenience I could build myself.
 
-Here's how I build production-grade automations without opening my wallet.
+Here's what I use now, what it actually costs, and where it breaks.
 
-## The Stack That Costs Nothing
+## The Stack That Costs Zero
 
-**Core orchestration:** n8n (self-hosted on a $5/month VPS, but the software is free) or GitHub Actions for simpler triggers. I started with GitHub Actions because I already had private repos. The 2,000 free minutes/month on private repos handles ~400 workflow runs—plenty for personal use.
+**GitHub Actions** — 2,000 free minutes/month on private repos, unlimited on public. I run scheduled workflows, webhook receivers, and multi-step pipelines here. A typical workflow that polls an API, transforms data, and posts to Notion takes about 45 seconds. That's roughly 2,600 runs per month before I hit the limit.
 
-**Data movement:** Google Sheets API (free), Airtable free tier (1,000 records/base), Notion API (free personal use). I push/pull data between these constantly.
+**Cloudflare Workers** — 100,000 free requests/day. I use these for HTTP endpoints that need to respond in under 50ms — webhook validators, rate limiters, simple transforms. The KV store (1 GB free) handles caching and state between runs.
 
-**Communication:** Slack webhook URLs (free), Discord webhooks (free), Gmail API (free with OAuth). Telegram Bot API (free, no limits I've hit).
+**Google Apps Script** — Completely free with a Google account. 6-minute execution limit, 30-second trigger interval. Perfect for anything touching Sheets, Docs, Gmail, or Drive. I have a script that processes 3,000 rows of form responses nightly, enriches them via Hunter.io's free tier (25 requests/month), and updates a master sheet. Runs in 3 minutes 40 seconds.
 
-**Compute:** GitHub Actions, GitLab CI (400 free minutes), Cloudflare Workers (100,000 requests/day free). I run scheduled scrapers, data transforms, and webhook handlers on Cloudflare Workers—zero cold start, global edge.
+**SQLite on a $5 VPS** — Okay, this one costs $5/month (Hetzner CX11). But it replaces $50+/month in managed database fees. I run cron jobs via systemd timers, store logs, and serve a simple admin dashboard with Datasette. The same VPS hosts my n8n instance (self-hosted, 1 GB RAM handles ~50 concurrent workflows).
 
-**Monitoring:** UptimeRobot (50 monitors free), Healthchecks.io (20 checks free), custom status page on GitHub Pages.
+**n8n self-hosted** — The only visual workflow builder I've found that's genuinely free when self-hosted. 400+ nodes, supports custom code nodes (JavaScript/Python), and the community nodes repository covers most obscure APIs. I migrated 12 Zapier zaps to n8n in a weekend. The learning curve is real — expect to spend 20 hours before you're productive — but you own the execution environment completely.
 
-## A Real Example: Client Invoice Pipeline
+## A Concrete Example: Content Pipeline
 
-Every Monday at 9 AM, a GitHub Action triggers:
+Every article I publish goes through this flow:
 
-1. **Fetch** new rows from a Google Sheet where clients log hours (Sheets API, service account auth)
-2. **Validate** each row: rate exists, hours > 0, project code matches known list (JavaScript in the action)
-3. **Generate** PDF invoices using `@react-pdf/renderer` (runs in the action, no external service)
-4. **Upload** PDFs to a Google Drive folder (Drive API, same service account)
-5. **Post** summary to a private Slack channel via incoming webhook
-6. **Log** run metadata to a second sheet for audit trail
+1. **GitHub Action** (scheduled daily 6 AM UTC) checks a Notion database for items with status "Ready to Publish"
+2. **Cloudflare Worker** receives the webhook, fetches the page content via Notion API, converts blocks to Markdown using a custom parser I wrote (handles callouts, toggles, synced blocks — the official SDK misses half of them)
+3. **GitHub Action** creates a PR with the Markdown file, frontmatter populated from Notion properties (tags, series, canonical URL, publish date)
+4. **Another Action** on merge deploys to Cloudflare Pages, pings IndexNow, updates the Notion status to "Published" with the live URL
 
-The workflow file is 180 lines of YAML. Runs in ~45 seconds. Costs 1 minute of GitHub Actions compute. I've processed 200+ invoices this way—zero errors, zero cost.
+Total monthly cost: $0. GitHub Actions uses ~400 minutes. Cloudflare Workers uses ~3,000 requests. Notion API stays well under their rate limits.
 
-## The Pattern I Reuse
+## The Honest Trade-off
 
-**Trigger → Fetch → Transform → Act → Notify → Log**
+**You become the DevOps team.**
 
-Every automation follows this. The transform step is where complexity lives. I write it as a pure function (input JSON → output JSON) so I can test locally with `node transform.js < sample-input.json`. No mocking, no CI debugging cycles.
+When Zapier goes down, you tweet at support. When your GitHub Action fails because the `actions/checkout@v4` image changed and broke your Node version, you debug it at 11 PM. I've lost two Saturday mornings to:
+- A Notion API deprecation that broke my Markdown parser (they gave 30 days notice; I missed the email)
+- Cloudflare Workers KV namespace ID rotation after a dashboard redesign
+- n8n updating from 0.234 to 1.0 and renaming half the node parameters
 
-For transforms heavier than 10 seconds, I move to Cloudflare Workers. A 500-row CSV parse + enrichment + POST to Airtable takes 2.3 seconds on the edge. The Worker code is 60 lines. Deploy: `wrangler deploy`. Done.
+The fix is usually 15 minutes of work. But it's *your* 15 minutes, on *your* schedule.
 
-## Where Free Tiers Bite
+I mitigate this with:
+- **Dead man's switches**: A separate GitHub Action runs every 6 hours and alerts me (via n8n → Telegram) if the main workflow hasn't succeeded in 24 hours
+- **Staging environments**: Every automation has a `staging` branch that points to test accounts. I merge to `main` only after a manual verification run
+- **Runbook documentation**: A `RUNBOOK.md` in each repo with the three most likely failure modes and exact fix commands. Future me is grateful every time
 
-**Rate limits.** GitHub Actions: 2,000 minutes/month private, but concurrent job limit is 20. If I queue 50 webhook triggers simultaneously, 30 wait. Not a problem for scheduled work—fatal for real-time user-facing flows.
+## What I Still Pay For
 
-**API quotas.** Google Sheets: 500 requests/100 seconds per project. I batch reads/writes (single `batchUpdate` for 100 rows). Airtable: 5 requests/second/base. I queue with exponential backoff in the Worker.
+Two things worth the money:
 
-**No SLA.** If GitHub Actions goes down (happens ~twice/year), my Monday invoice run doesn't execute. I have a manual "re-run" button in the Actions tab. For client-critical work, I'd pay for a managed scheduler—but I haven't needed to yet.
+1. **Transactional email** (Postmark, $10/month for 10,000 emails). Self-hosting Postfix is a deliverability nightmare I've lived through twice. Not worth the $10 savings.
+2. **Monitoring** (Better Uptime, free tier covers 10 monitors with 3-minute checks). I could build this with GitHub Actions + Telegram, but the dashboard and incident timeline save me context-switching during outages.
 
-## The Trade-Off I Accept
+## Starting Point If You're Curious
 
-**Maintenance burden.** Self-hosted n8n on a $5 VPS means I patch the OS, rotate certs, monitor disk, debug OOM kills. Managed n8n Cloud starts at €20/month. I've spent ~40 hours over two years on infra maintenance. At my rate, that's "expensive" time—but I learned Linux hardening, systemd, log rotation, and zero-downtime deploys. That knowledge compounds.
+Pick one repetitive task you do weekly. Something with:
+- A clear trigger (time, webhook, file drop)
+- Deterministic steps (no human judgment required)
+- An existing API (Notion, Airtable, GitHub, Google Sheets, Slack)
 
-If you value time over learning, pay for managed. If you're building a portfolio of automation skills, the free tier friction is the curriculum.
+Build it in n8n self-hosted on a $5 VPS. Use the free tier of whatever SaaS you're connecting to. Run it in parallel with your manual process for two weeks. Compare outputs.
 
-## Start This Week
+If it works, you've saved 2 hours/week forever. If it breaks, you learned the failure modes without losing production data.
 
-1. Pick one repetitive task you do weekly (data entry, report generation, file renaming)
-2. Write the transform as a pure JS/Python function—test with real sample data
-3. Wrap in GitHub Actions with a `schedule` trigger
-4. Add a Slack/Discord webhook for success/failure notification
-5. Run manually first (`workflow_dispatch`), then let the schedule take over
-
-Your first run will fail. The error message teaches you the next piece. That's the loop.
+The first one takes 20 hours. The fifth takes 3. The compounding starts around automation #3 when you realize you can chain them together.---### About the Author
+I build internal tools and automation systems for small teams. Previously wasted thousands on no-code platforms before learning to self-host. Currently running ~40 automated workflows across 6 projects at a combined infrastructure cost of $5/month.
