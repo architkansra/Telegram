@@ -3,6 +3,9 @@ import re
 import subprocess
 
 
+MIN_CLIP_SECONDS = 5.0
+
+
 def _text(camp: dict) -> str:
     return "\n".join(str(camp.get(key) or "") for key in ("rules", "description"))
 
@@ -95,7 +98,7 @@ def validate_clip(camp: dict, clip_path: str, caption_path: str) -> tuple[list[s
                 "-select_streams",
                 "v:0",
                 "-show_entries",
-                "stream=width,height",
+                "stream=width,height,duration:format=duration",
                 "-of",
                 "json",
                 clip_path,
@@ -105,14 +108,24 @@ def validate_clip(camp: dict, clip_path: str, caption_path: str) -> tuple[list[s
             timeout=30,
         )
         if probe.returncode == 0:
-            streams = json.loads(probe.stdout).get("streams") or []
+            payload = json.loads(probe.stdout)
+            streams = payload.get("streams") or []
             if streams:
                 width = streams[0].get("width")
                 height = streams[0].get("height")
                 if (width, height) != (1080, 1920):
                     errors.append(f"Clip size {width}x{height}, 1080x1920 chahiye")
+            duration_value = (payload.get("format") or {}).get("duration")
+            if not duration_value and streams:
+                duration_value = streams[0].get("duration")
+            try:
+                duration = float(duration_value)
+            except (TypeError, ValueError):
+                duration = None
+            if duration is not None and duration < MIN_CLIP_SECONDS:
+                errors.append(f"Clip duration {duration:.1f}s, kam se kam {MIN_CLIP_SECONDS:g}s chahiye")
         else:
-            warnings.append("ffprobe dimensions verify nahi ho payi")
+            warnings.append("ffprobe dimensions/duration verify nahi ho payi")
     except Exception:
         warnings.append("ffprobe unavailable; dimensions manually verify karo")
     return errors, warnings
