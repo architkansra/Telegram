@@ -1,89 +1,99 @@
 # AI tools for passive income
 
-# How I Built Three AI-Powered Income Streams That Actually Pay Rent
+# How I Built a $400/Month Passive Income Stack With AI Tools (And Where It Breaks)
 
-I've been experimenting with AI tools for side income since 2022. Most attempts failed. Three stuck. Here's the unvarnished breakdown of what works, what the numbers look like, and where the real friction lives.
+I didn't set out to build a passive income empire. I set out to stop doing the same three tasks manually every week.
 
-## The Three Streams
+Six months later, a handful of AI-assisted workflows cover my AWS bill, my domain renewals, and a decent coffee habit. Here's the actual stack, the numbers, and the parts that still require me to show up.
 
-### 1. Micro-SaaS Templates (Monthly: $800–$1,200)
+## The Core Philosophy
 
-I build Notion templates and Airtable bases for specific niches—freelance designers managing client intake, indie hackers tracking metrics, agencies onboarding creators. Each template sells for $29–$79.
+**Automate the repetitive, not the creative.**
 
-**Tools I actually use:**
-- **Cursor** for the landing page code (React + Tailwind, deployed on Vercel)
-- **Claude** for copywriting the sales page and email sequences
-- **Midjourney** for hero images and social proof graphics
-- **Gumroad** for delivery and affiliate management
+Every workflow below started as something I did by hand. I only added AI when the manual version had proven demand and a clear pattern. If you're building from scratch with AI, you're guessing. If you're automating proven workflows, you're scaling.
 
-**The workflow:** I spend a Saturday identifying a painful workflow in a subreddit or Discord. Sunday I build the template in Notion/Airtable. Monday I have Claude write the landing page while I configure Gumroad. Tuesday I post in three relevant communities with a "built this for myself, thought others might want it" frame.
+## Workflow 1: Micro-SaaS Boilerplate Sales ($180/mo)
 
-**Reality check:** The first template took 40 hours and made $0 for three months. The fourth took 12 hours and hit $400 in week one. The difference wasn't the tooling—it was picking a problem people already pay to solve elsewhere.
+**The product:** A Next.js + Supabase starter kit with auth, billing, and admin dashboard pre-configured. Sold on Gumroad for $49.
 
-### 2. Affiliate Content Sites (Monthly: $300–$600)
+**Where AI fits:**
+- **Cursor** writes 80% of new feature code (I review every diff)
+- **Claude** generates the documentation and README updates from my commit messages
+- **GitHub Copilot** handles the boring test boilerplate
 
-Two niche sites reviewing software for specific professions: one for therapists choosing EHR systems, one for wedding photographers picking gallery platforms.
+**The human part:** Customer support, feature prioritization, deciding what *not* to build. I spend ~3 hours/week here.
 
-**Tools:**
-- **KoalaWriter** (GPT-4 mode) for the initial draft of comparison articles
-- **Surfer SEO** for on-page optimization
-- **Ahrefs** for keyword research (the $99/mo plan)
-- **ConvertKit** for the email capture sequences
+**Reality check:** The first version took 40 hours to build. The AI tools didn't save time on v1—they save time on v1.1 through v1.8 when customers ask for Stripe webhooks, team invites, dark mode toggles.
 
-**Process:** I target "best [software] for [niche]" keywords with KD under 15. Koala produces a 2,500-word draft in 3 minutes. I spend 45 minutes fact-checking pricing, adding screenshots I capture myself, and inserting affiliate links. Publish. Submit to Search Console.
+## Workflow 2: Niche Directory Site ($140/mo)
 
-**The catch:** Google's helpful content updates killed 60% of my traffic in March. The sites that survived had real screenshots, real pricing tables I update quarterly, and author bios with actual credentials. Pure AI content without human verification doesn't rank anymore.
+**The product:** A curated directory of [specific B2B tool category]. Affiliate commissions + sponsored listings.
 
-### 3. Digital Asset Packs (Monthly: $200–$400)
+**Where AI fits:**
+- **Perplexity** researches new entries (replaces 2 hours of Googling per batch)
+- **ChatGPT** writes the 150-word descriptions from my bullet points
+- **Zapier + OpenAI API** auto-generates meta descriptions and schema markup for new submissions
 
-Figma component libraries, Notion icon sets, Lightroom presets for specific aesthetics. Sold on Creative Market, Etsy, and my own Gumroad.
+**The human part:** Curation. I still manually approve every listing. The moment I let AI approve, quality drops and conversion tanks. Learned this the hard way—lost $200 in sponsorships before reverting.
 
-**Tools:**
-- **Midjourney v6** for base generation (--style raw --stylize 250)
-- **Figma** for component assembly and variant creation
-- **Adobe Express** for batch export and format conversion
-- **Canva Pro** for the Etsy listing images
+**Traffic source:** 60% organic search, 30% newsletter mentions, 10% direct. SEO compounds. AI content doesn't rank without human-edited structure.
 
-**Workflow:** I prompt Midjourney for "minimalist line icons, 24px grid, consistent stroke weight, white background" — generate 200, curate to 50 usable ones, trace in Figma, build component variants (filled, outlined, two-tone), export as .fig, .sketch, .svg, .png. List on three platforms with different pricing tiers.
+## Workflow 3: Technical Course Assets ($80/mo)
 
-**Honest limitation:** Midjourney still struggles with consistent stroke weights across a set. I spend 3–4 hours per pack manually correcting in Figma. The "AI does it all" promise is marketing. The money is in the cleanup.
+**The product:** Not the course itself—just the supplementary assets. Code-along repos, cheat sheets, diagram packs. Sold as $19 add-ons to my main course.
 
-## The Stack That Actually Sticks
+**Where AI fits:**
+- **Cursor** generates starter/finished branch diffs for each lesson
+- **Mermaid.js + Claude** creates architecture diagrams from my text descriptions
+- **Whisper API** transcribes my lesson recordings, then **GPT-4** structures them into markdown cheat sheets
 
-| Task | Tool | Monthly Cost |
-|------|------|--------------|
-| Code generation | Cursor Pro | $20 |
-| Long-form writing | Claude Pro | $20 |
-| Image generation | Midjourney Standard | $30 |
-| SEO optimization | Surfer SEO Basic | $89 |
-| Keyword research | Ahrefs Lite | $99 |
-| Email | ConvertKit Creator | $29 |
-| Delivery | Gumroad | Free + 10% |
+**The human part:** Recording the actual lessons. Designing the curriculum. The assets are byproducts—I'd make them anyway for students. Selling them separately just captures value that already exists.
 
-**Total: ~$287/month** before revenue. The first stream alone covers this 3x over.
+## The Tooling Costs (Monthly)
 
-## What Nobody Tells You
+| Tool | Cost | Purpose |
+|------|------|---------|
+| Cursor Pro | $20 | Code generation |
+| Claude Pro | $20 | Writing, diagrams, analysis |
+| ChatGPT Plus | $20 | Quick tasks, API access |
+| Perplexity Pro | $20 | Research |
+| OpenAI API (usage) | ~$15 | Zapier automations, Whisper |
+| Gumroad | 10% + $0.30 | Payments |
+| Vercel Pro | $20 | Hosting |
+| **Total** | **~$115** | |
 
-**The maintenance tax is real.** 
-- Template buyers email with "how do I..." questions. I spend 2–3 hours/week on support.
-- Affiliate programs change commission rates or shut down. I check links monthly.
-- Digital assets get DMCA'd if Midjourney inadvertently copies a designer's style. I've had two takedowns.
+Net: ~$285/mo after tooling. Not life-changing. But it compounds.
 
-**The platform risk is asymmetric.**
-Gumroad could change fees. Google could deindex. Etsy could ban AI-generated listings (they're discussing it). I'm slowly moving email capture to my own domain and building a direct Stripe checkout, but it's slow going.
+## The Honest Limitation
 
-**The skill that compounds isn't prompting—it's distribution.**
-My best month came from a single Reddit post that hit r/SideProject front page. The product was mediocre. The distribution was accidental. Now I deliberately build for communities I'm already part of, not keywords I find in Ahrefs.
+**AI cannot replace taste.**
 
-## If You're Starting Today
+Every workflow above has a "taste gate"—a decision point where I decide what's good enough to ship. The directory listings I approve. The boilerplate features I prioritize. The course structure I design.
 
-1. **Pick one stream.** Not three. The context switching kills momentum.
-2. **Build for a community you already participate in.** You know the language, the pain points, the distribution channels.
-3. **Set a 30-day sprint.** Ship something ugly that solves one specific problem. Charge $19. See if anyone buys.
-4. **Reinforce what works.** My template business grew because I doubled down on the niche that bought, not the one I liked building for.
+When I've tried to automate the taste gate (auto-approving listings, auto-prioritizing features via GitHub issues analysis), revenue dropped 40% within two months. Customers notice. They churn.
 
-The AI tools lower the floor. They don't raise the ceiling. The ceiling is still distribution, trust, and solving real problems for real people who have budgets.
+The tools amplify output. They don't replace judgment.
+
+## What I'd Build Next
+
+If I started from zero today, I'd pick **one** workflow and go deep:
+
+1. **Pick a painful manual task you already do** (not a hypothetical one)
+2. **Do it manually until you have 3+ paying customers or 100+ users**
+3. **Then introduce AI at the highest-leverage bottleneck**
+
+Most people reverse this. They build AI-first, then look for customers. That's a portfolio project, not income.
+
+## The Stack in One Diagram
+
+```
+Manual Work → Proven Demand → AI at Bottleneck → Human Taste Gate → Revenue
+                ↑                                              │
+                └──────────────── Feedback ────────────────────┘
+```
+
+The feedback loop is the only part that can't be automated. That's where the money lives.
 
 ---
 
-*Want the Notion template I use to track all three streams? It's free on my Gumroad. No email capture, just a download link.*
+*Want the boilerplate starter kit? It's at [github.com/yourhandle/saas-starter] — PRs welcome. The directory site is at [yourdomain.com]. Course assets bundle at [gumroad.com/yourhandle].*
