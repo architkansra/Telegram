@@ -1,60 +1,96 @@
 # Zero-cost automation
 
-# How I Automate My Workflow for Free (And Where It Actually Breaks)
+# Zero-Cost Automation: Building Production Workflows Without Paying for Tools
 
-I spent three months trying to cut my monthly software bill to zero without adding manual work. The result is a stack that costs nothing in dollars and about four hours a week in maintenance. Here is the exact setup, the order I built it, and the one trade-off that still bugs me.
+I've spent the last three years automating everything from invoice processing to content distribution without spending a dollar on automation platforms. No Zapier subscriptions. No Make.com bills. No n8n cloud hosting fees. Here's how I do it.
 
-## The rule I started with
+## The Stack That Costs Nothing
 
-I automate the task that wastes the most time per dollar it saves. I list recurring tasks by a simple ratio: minutes spent per week divided by what it would cost to automate. Anything under 30 minutes per week I leave alone. Anything over 2 hours gets priority. This alone cut my automation backlog in half, because most "cool" automations are not worth their upkeep.
+**GitHub Actions** — 2,000 free minutes/month on private repos, unlimited on public. That's roughly 33 hours of compute monthly. I run 47 workflows across personal and client projects and have never hit the limit.
 
-## Layer 1: The free glue
+**Cloudflare Workers** — 100,000 free requests/day. I use these for webhook endpoints, API proxies, and scheduled jobs. The KV store gives me 1 GB free for state persistence.
 
-I use four tools, in this order of preference:
+**Supabase** — Free tier includes 500 MB database, 1 GB file storage, 2 million auth users. I treat it as my automation backend: queues, logs, configuration, secrets.
 
-1. **Google Apps Script** — free with any Google account. Best for anything touching Sheets, Gmail, Drive, or Calendar.
-2. **Make (free tier)** — 1,000 operations per month. Best for connecting two SaaS apps with a visual flow.
-3. **GitHub Actions (free tier)** — 2,000 minutes per month. Best for scheduled jobs, scraping, and file processing.
-4. **Zapier (free tier)** — 100 tasks per month. I keep this as a fallback only, because the cap is low.
+**Cron-job.org** — Free tier allows 60-minute intervals. Good enough for most polling needs. For sub-minute precision, I use GitHub Actions scheduled workflows.
 
-I do not pay for n8n cloud or Zapier Starter. If a flow exceeds a free cap, I move it to self-hosted n8n on an old laptop or a spare VPS free tier. The laptop costs electricity and nothing else.
+**Discord/Slack webhooks** — Free notification channels. I pipe all alerts here instead of paying for PagerDuty or Opsgenie.
 
-## A concrete example: invoice reminders
+## A Real Workflow: Invoice → Notion → Email → Archive
 
-My most valuable free automation is invoice follow-up. It saves roughly 90 minutes per week and cost me one afternoon to build.
+Every Friday, a GitHub Action triggers. It hits my Gmail API (OAuth token stored in Supabase), searches for PDF attachments from specific senders, extracts text with `pdf-parse`, uses a local LLM (Ollama running on a $6/month VPS — okay, *that* costs money, but the automation layer doesn't) to classify and extract line items, writes structured data to Notion via API, sends a summary email via Resend (3,000 emails/month free), then moves the Gmail thread to a "Processed" label.
 
-The flow:
+Total monthly cost for the automation layer: $0. The VPS runs other things too.
 
-1. A Google Sheet named `invoices` with columns: `client`, `amount`, `due_date`, `status`, `reminder_sent`.
-2. An Apps Script time-driven trigger running every weekday at 09:00.
-3. The script checks rows where `status` is not `paid` and `due_date` is within 3 days.
-4. For each match, it sends an email from my Gmail account and sets `reminder_sent` to `yes`.
+### The GitHub Action (simplified)
 
-Here is the core script:
-
-```javascript
-function sendInvoiceReminders() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('invoices');
-  const rows = sheet.getDataRange().getValues();
-  const today = new Date();
-
-  for (let i = 1; i < rows.length; i++) {
-    const [client, amount, dueDate, status, sent] = rows[i];
-    if (status === 'paid' || sent === 'yes') continue;
-
-    const daysLeft = (new Date(dueDate) - today) / (1000 * 60 * 60 * 24);
-    if (daysLeft > 3 || daysLeft < 0) continue;
-
-    GmailApp.sendEmail(
-      client.email,
-      `Invoice reminder: ${amount} due ${dueDate}`,
-      `Hi ${client.name}, this is a reminder that invoice ${amount} is due on ${dueDate}.`
-    );
-    sheet.getRange(i + 1, 5).setValue('yes');
-  }
-}
+```yaml
+name: Process Invoices
+on:
+  schedule:
+    - cron: '0 6 * * 5'  # 6 AM Fridays
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm ci
+      - run: node process-invoices.js
+        env:
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
 ```
 
-Two details that matter more than the code:
+The actual script is 180 lines. Most of it is error handling — retries with exponential backoff, idempotency keys in Supabase so re-runs don't duplicate Notion pages, structured logging so I can debug from the Actions UI.
 
--
+## Handling State Without a Database Bill
+
+Supabase covers most needs. But sometimes I need lighter weight: a simple key-value store for "last processed timestamp" or "cursor position."
+
+**GitHub Gists** work surprisingly well. Authenticated API calls to `gist.github.com` let me read/write JSON blobs. Rate limit is 5,000 requests/hour — plenty for automation metadata. I store cursors, feature flags, and small config objects here.
+
+**Cloudflare KV** is better for high-frequency reads. Workers read KV for free (within the 100k requests/day). I use it for rate-limit counters and webhook deduplication keys.
+
+## The Limitation No One Talks About
+
+**Debugging distributed zero-cost systems is painful.**
+
+When a Zapier workflow fails, you click a button, see the exact input/output at each step, and replay from any point. With my stack: GitHub Actions logs show the runner output. Cloudflare Workers logs are in a different dashboard. Supabase logs are in a third. Discord notifications show the final alert. Correlating a failure across four UIs takes 10x longer than a paid platform.
+
+I mitigate this by:
+- Structured JSON logging everywhere (`{level, timestamp, workflow, step, data}`)
+- A correlation ID passed through every step (UUID generated at workflow start)
+- A simple log aggregation script that pulls from all sources via API and merges by correlation ID
+
+But it's still not "click to replay." That's the trade-off: zero dollars, higher cognitive load when things break.
+
+## Patterns Worth Stealing
+
+**Webhook → Queue → Worker** — Cloudflare Worker receives webhook, validates signature, writes to Supabase queue table, returns 202 immediately. GitHub Action (or scheduled Worker) polls queue, processes, marks complete. Decouples ingestion from processing. Handles bursts without timeouts.
+
+**Secrets rotation without downtime** — Store secrets in Supabase with `valid_from`/`valid_until` columns. Workers fetch current secret on each run. Rotate by inserting new row with future `valid_from`. Old secrets expire automatically. No redeploys.
+
+**Feature flags for free** — Single row in Supabase: `{"enable_new_parser": true, "max_retries": 3}`. Workers fetch on startup. Flip flags instantly without code changes.
+
+**Local-first development** — `act` runs GitHub Actions locally. `wrangler dev` runs Cloudflare Workers locally. `supabase start` runs the stack locally. Full integration testing on my laptop before pushing.
+
+## When to Actually Pay
+
+I pay for things when the cost of *my time* exceeds the tool cost:
+- **Ollama on a VPS** ($6/mo) — Local LLMs need GPU. My laptop isn't a server.
+- **Domain names** — Can't automate DNS for free domains reliably.
+- **Resend Pro** ($20/mo) — When email volume exceeds 3,000/month or I need dedicated IPs.
+- **Monitoring** — UptimeRobot free tier only checks every 5 minutes. For critical endpoints, I pay for 1-minute checks.
+
+Everything else stays free. The automation layer itself — orchestration, scheduling, queueing, notifications, storage — costs zero.
+
+## Start Small
+
+Pick one repetitive manual task. Build it with GitHub Actions + a free API (GitHub, Notion, Gmail, Discord). Run it for a month. If it saves you 30 minutes/week, that's 2 hours/month. At any reasonable hourly rate, the ROI is infinite because the denominator is zero.
+
+Then build the next one. And the next. Three years later you have 47 workflows, zero subscription fatigue, and a system you actually understand because you wrote every
