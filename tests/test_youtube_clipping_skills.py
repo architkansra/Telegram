@@ -9,6 +9,7 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 import clip_pipeline
+import clip_team
 import skill_discovery
 import skill_loader
 import source_capture
@@ -57,6 +58,11 @@ class YoutubeClippingSkillsTest(unittest.TestCase):
             "youtube-downloader": "https://skills.sh/fernandezbaptiste/claude-code-skills/youtube-downloader",
             "download-video": "https://skills.sh/feiskyer/video-skills/download-video",
             "blocker-playbook": "https://skills.sh",
+            "ultimate-browsing": "https://skills.sh/code-yeongyu/lazycodex/ultimate-browsing",
+            "tiktok": "https://skills.sh/lusor-ai/lusor/tiktok",
+            "how-to-download-twitch-videos": "https://skills.sh/serpdownloaders/skills/how-to-download-twitch-videos",
+            "youtube-downloader-skillsafe": "https://skills.sh/api.skillsafe.ai/youtube-downloader",
+            "youtube-downloader-code-ai": "https://skills.sh/nguyendinhquocx/code-ai/youtube-downloader",
         }
         with tempfile.TemporaryDirectory() as tmp:
             with patch.object(skill_loader, "STATE_DIR", tmp), patch.object(skill_loader, "SKILLS_DIR", skills_dir):
@@ -68,6 +74,15 @@ class YoutubeClippingSkillsTest(unittest.TestCase):
                     "https://skills.sh/nguyendinhquocx/code-ai/youtube-downloader",
                     skill_loader.load("youtube-downloader"),
                 )
+
+    def test_council_skills_fit_default_prompt_budget(self):
+        skills_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "skills"))
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(skill_loader, "STATE_DIR", tmp), patch.object(skill_loader, "SKILLS_DIR", skills_dir):
+                skill_loader._cache.clear()
+                self.addCleanup(skill_loader._cache.clear)
+                loaded = skill_loader.load_many(clip_team.COUNCIL_SKILLS)
+        self.assertEqual([name for name, _ in loaded], list(clip_team.COUNCIL_SKILLS))
 
     def test_load_many_preserves_order_and_prompt_budget(self):
         documents = {"first": "aa", "second": "bb", "third": "cc"}

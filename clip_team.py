@@ -21,6 +21,11 @@ COUNCIL_SKILLS = (
     "youtube-downloader",
     "download-video",
     "blocker-playbook",
+    "ultimate-browsing",
+    "tiktok",
+    "how-to-download-twitch-videos",
+    "youtube-downloader-skillsafe",
+    "youtube-downloader-code-ai",
 )
 
 
