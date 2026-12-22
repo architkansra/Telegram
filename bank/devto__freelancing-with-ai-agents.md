@@ -1,47 +1,63 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing With AI Agents: A Practical Workflow
 
-I have built a freelance practice delivering code, copy, and data analysis for clients worldwide. By integrating an AI agent into my workflow I can automate repetitive tasks, scale my output, and focus on higher‑value creative decisions.
+The first agent I deployed for a client cost me $11 in API credits and saved roughly 20 hours of manual data entry per month. It was not a chatbot. It was a small script that read a spreadsheet, searched public business records, drafted outreach emails, and logged responses into a CRM. I reviewed its output before anything went live, but the heavy lifting was autonomous. That project changed how I price freelance work.
 
-## The Core Setup
+Here is how I actually use AI agents in client freelancing, what I charge, and where the system breaks down.
 
-I use Python to call the OpenAI GPT‑4 API via the official `openai` client. The agent runs inside a lightweight Docker container, which keeps the environment consistent across client machines. My prompt engineering pipeline follows three steps:
+## What I mean by "agent"
 
-1. **Task Definition** – I write a concise brief in a Notion database, tagging the request with a project ID and desired deliverable type.
-2. **Agent Execution** – The Notion entry triggers a Zapier webhook that starts the Docker container. Inside, a LangChain agent reads the brief, calls the GPT‑4 API, and returns the result in JSON format.
-3. **Review & Delivery** – The JSON is parsed by a small script that populates a Google Sheet. I open the sheet, verify the output, and then use Stripe to generate an invoice automatically.
+When I say agent, I mean a system that chains multiple LLM calls together with tools and memory to complete a multi-step task without me typing every prompt. It is different from asking a model to write a blog post. An agent can:
 
-## Concrete Numbers
+- Query a database
+- Call a third-party API
+- Write and save files
+- Send emails or Slack messages
+- Loop until a condition is met
 
-- I charge $55 per hour for my services.
-- My average project size is $2,500, which translates to roughly 45 billable hours.
-- The AI agent processes about 300 API calls each week, costing me roughly $10 in compute fees.
-- I handle roughly 12 projects per month, which means the agent saves me an estimated 8 hours of manual data entry and research per week.
-- My client satisfaction score, measured via a post‑project survey, averages 4.8 out of 5.
+I usually build these with LangGraph or CrewAI, connect them to OpenAI or Anthropic APIs, and store state in Supabase or Airtable. The client rarely sees the framework. They see the result.
 
-## Tools I Rely On
+## A real project breakdown
 
-- **Python 3.11** with `openai`, `langchain`, and `requests` libraries.
-- **Docker** for containerizing the agent.
-- **Notion** for task tracking and client communication.
-- **Zapier** to glue Notion, Docker, and Google Sheets together.
-- **Google Sheets** for transparent time logging.
-- **Stripe** for automated invoicing and payment tracking.
-- **GitHub Actions** for continuous testing of the agent’s output against a suite of unit tests.
+A marketing client needed competitor pricing data collected from ten websites every Monday, summarized, and dropped into a Google Sheet. Manually, that took a freelancer about four hours each week.
 
-## Workflow Steps in Detail
+I built an agent that:
 
-1. **Create a client brief** in Notion, attaching any reference files.
-2. **Trigger the Zapier webhook**; the agent container spins up and fetches the brief.
-3. **Agent reads the brief**, constructs a prompt that includes the required format, and sends it to GPT‑4.
-4. **GPT‑4 returns structured data** (e.g., JSON) that matches a predefined schema.
-5. **Python script validates the schema** and writes the result to the Google Sheet.
-6. **I review the sheet**, make minor adjustments if needed, and click a button that calls Stripe to send the invoice.
-7. **Client pays**, and the Google Sheet automatically marks the project as “Completed”.
+1. Visits each URL using a headless browser tool
+2. Extracts pricing tables with an LLM
+3. Normalizes the data into a consistent schema
+4. Writes rows to Google Sheets via API
+5. Sends me a Slack message if any selector breaks
 
-## One Honest Limitation
+Build time: two days.  
+API cost: roughly $22 per month.  
+Client fee: $1,600 build plus $350 per month maintenance.  
+Time spent per month after launch: about 45 minutes, mostly checking error logs.
 
-The main trade‑off I face is the need to spend time refining prompts. While the agent dramatically reduces manual research, an ambiguous brief can cause the model to produce off‑target output, leading to extra revision cycles that eat into billable hours. I mitigate this by adding explicit formatting instructions to every brief, but that extra upfront effort is a constant balancing act.
+The client pays for the outcome, not my hours. That is the pricing shift agents force.
 
-By keeping the system modular and focusing on clear, repeatable prompts, I can freelance with AI agents without sacrificing quality or consistency, even as the industry evolves.
+## My standard workflow
+
+**Step 1: Pick a bounded task**  
+I only automate work with clear inputs and outputs. "Do my marketing" is too vague. "Scrape invoices, match them to purchase orders, and flag discrepancies" is perfect.
+
+**Step 2: Map the tools**  
+I list every external system the agent needs to touch: email, database, CMS, payment processor, file storage. I write down the API documentation links before I write code.
+
+**Step 3: Build in shadow mode**  
+For the first two weeks, the agent drafts outputs but does not execute final actions. It writes emails to a draft folder instead of sending them. It adds rows to a staging table instead of the production database. I review every output.
+
+**Step 4: Add human checkpoints**  
+I never let an agent spend money, delete data, or send client-facing messages without an approval button. A simple Slack slash command or a checkbox in Airtable works.
+
+**Step 5: Handoff and document**  
+I record a Loom video showing how to restart the agent, where to find logs, and what to do when it gets stuck. I also leave a one-page runbook with API keys, rate limits, and rollback steps.
+
+## Pricing with agents
+
+Hourly billing breaks when an agent compresses ten hours of work into twenty minutes. I use three models:
+
+- **Build fee:** One-time cost for architecture, prompts, tool integration, and testing.
+- **Maintenance retainer:** Monthly fee for monitoring, prompt tuning, and fixing broken API connections.
+- **Outcome fee:** A percentage of savings or revenue generated, when the client

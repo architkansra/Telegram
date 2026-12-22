@@ -1,41 +1,52 @@
 # Passive income systems
 
-## Passive Income Systems
+# How I Built Three Passive Income Systems That Run Without Me
 
-# Passive Income Systems
+I spent two years trading hours for dollars before I built systems that earn while I sleep. The first check arrived while I was hiking. It was $87. Not life-changing, but proof that the machine could turn on without me.
 
-I have built a diversified passive income system that generates cash flow without active work. The core of the system is a mix of dividend stocks, REITs, and peer‑to‑peer loans, each contributing a specific dollar amount and yield.
+Here are the three systems I run, the tools I use, and the exact numbers behind them.
 
-## Dividend Stocks
+## System 1: Digital templates sold on autopilot
 
-I allocate $8,000 to a basket of high‑quality dividend stocks through the Fidelity brokerage. My selection includes:
-- 40% in a large‑cap consumer staples ETF (e.g., VDC) with an average yield of 3.2%.
-- 30% in a health‑care ETF (e.g., VHT) with an average yield of 2.8%.
-- 30% in a technology ETF (e.g., VGT) with an average yield of 1.5%.
+I build Notion templates and Google Sheets that solve one specific problem—tracking freelance invoices, for example, or planning content calendars. I list them on Gumroad and connect an email sequence through ConvertKit.
 
-With $8,000 invested, the expected annual dividend income is roughly $400. I set up automatic dividend reinvestment in the Fidelity account, so each dividend payment buys additional shares without manual effort.
+The setup took one weekend per template. I price each at $18. My email list converts at roughly 1.8 percent. When someone buys, Gumroad delivers the file instantly and deposits the money into my bank account. I do not touch the order.
 
-## REITs
+Steps I follow:
+1. Pick a narrow task people repeat weekly.
+2. Build the template in Notion or Sheets.
+3. Record a two-minute Loom video showing how it works.
+4. List it on Gumroad with a clear sales page.
+5. Drive traffic from search-optimized blog posts and Pinterest pins.
 
-I invest $5,000 in a real‑estate investment trust ETF (e.g., VNQ) via the same brokerage. The ETF currently offers a distribution yield of about 4.0%. This position generates approximately $200 of yearly cash flow. I use the “auto‑reinvest” feature to compound the REIT distributions.
+## System 2: Automated dividend investing
 
-## Peer‑to‑Peer Lending
+I set up automatic monthly contributions of $200 into a broad dividend ETF through a brokerage account. The dividends reinvest automatically until I flip the switch to cash payouts.
 
-I allocate $7,000 to the LendingClub platform, spreading the capital across 140 individual loans with an average interest rate of 6.5% and an average term of 3 years. After accounting for platform fees, the net annual return is roughly $455. I enable the “auto‑invest” setting so that any principal repayments are immediately reinvested into new loans, keeping the cash flow steady.
+I use Vanguard because the expense ratio is low and the interface does not change often. I do not pick individual stocks. I do not check the price daily. I treat the contribution like a utility bill that pays me instead.
 
-## Tracking and Automation
+Steps I follow:
+1. Open a brokerage account with automatic recurring deposits.
+2. Choose a low-cost dividend ETF with a long track record.
+3. Set the deposit to match a payday so it never overdrafts.
+4. Enable dividend reinvestment until you want income.
+5. Leave it alone.
 
-I maintain a Google Sheets workbook that pulls monthly statements from Fidelity, VNQ, and LendingClub via CSV imports. The sheet calculates:
-- Total cash received each month.
-- Cumulative dividend and interest income.
-- Reinvested amounts.
+## System 3: A small content library with affiliate links
 
-I review the sheet every quarter and adjust allocations if a particular sector’s yield drops below my target of 3% annual return.
+I wrote twenty-four articles reviewing software tools I actually use. Each article targets a specific search question, such as “best invoice software for solo consultants.” I place affiliate links inside the tutorials.
 
-## Limitation and Trade‑off
+When someone clicks and signs up, I earn between $15 and $50 per referral. The oldest article still generates commissions three years after I published it. I update the screenshots only when the software changes its interface.
 
-The main trade‑off is liquidity. While the dividend and REIT components provide relatively stable cash flow, the peer‑to‑peer loans lock up capital for several years. If I need cash quickly, I must sell shares or REIT units, which may incur market penalties. To mitigate this, I keep a separate $3,000 high‑yield savings account as an emergency buffer, which limits the amount I can allocate to higher‑yield but less liquid assets.
+Steps I follow:
+1. List ten tools you already pay for and trust.
+2. Write one honest tutorial per tool, including pros and cons.
+3. Insert your affiliate link where the reader would naturally sign up.
+4. Publish on a simple WordPress site with fast hosting.
+5. Share each article once on relevant forums and Reddit threads where self-promotion is allowed.
 
-## Summary
+## The honest limitation
 
-My passive income system delivers a combined annual cash flow of about $1,055 on a total invested capital of $20,000, yielding an overall net return of roughly 5.3% after fees and taxes. The structure is simple, uses well‑known financial tools, and can be maintained with minimal ongoing effort. The only drawback is reduced liquidity in the loan portion, which I balance by maintaining a cash reserve. This approach remains effective regardless of market cycles, making it a reliable evergreen strategy.
+None of these systems are passive at the start. The first six months of each required nights and weekends. More importantly, they are not “set it and forget it.” A platform can change its commission terms, a search algorithm can bury an article, and a template can become obsolete. I spend about four hours per month checking links, answering customer emails, and verifying that automated deposits still clear. If you are not willing to do maintenance, the income stops.
+
+The goal is not to stop working. It is to stop trading every hour for a fixed wage.

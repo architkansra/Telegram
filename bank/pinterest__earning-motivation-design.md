@@ -1,48 +1,46 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Earn When Motivation Fades
+# Earning Motivation Design: A Visual System for Automated Online Income
 
-I stopped waiting for motivation to design Pinterest pins. In my automated online-earning system, motivation is the variable I design around, not the fuel I rely on.
+I built an automated earning system, then watched it sit idle for three weeks because I lost the will to open the dashboard. The automation worked. The problem was me. I fixed it by treating motivation as a design problem instead of a willpower problem.
 
-Here is the exact framework I use.
+Here is the system I use, the tools I rely on, and the one trade-off I accept.
 
-## The core idea
+## The three-board structure
 
-A Pinterest pin is a visual headline. It does not need to explain everything. It needs to stop a scroll, communicate one earning outcome, and deliver a click to a landing page that sells while you sleep. I design pins for the moments when I do not feel like working, because those are the moments the system still has to perform.
+I keep three separate boards. One is private and holds proof. One is public and holds inspiration. One is a scratchpad for tests.
 
-## My pin design workflow
+- **Proof board:** Screenshots of actual payouts, email confirmations, and dashboard totals. I add one item for every $100 earned.
+- **Inspiration board:** Layouts, color palettes, and copy from systems outside my niche. I limit this to twelve items so it does not become a distraction.
+- **Scratch board:** Mockups of pin designs I have not launched yet. Anything older than thirty days gets deleted.
 
-I work in batches. When energy is high, I design twenty pins at once. When motivation is low, I only schedule and monitor.
+This separation keeps proof visible without letting aspiration crowd out evidence.
 
-**Canvas and layout**
-- Size: 1000 x 1500 pixels (2:3 ratio). This is the standard vertical pin dimension.
-- Tool: Canva or Figma. I use a saved brand kit with two fonts and three colors so I never waste time choosing.
-- Background: solid color or subtle gradient. No cluttered photos behind text.
+## Pin design rules
 
-**Typography**
-- Headline: maximum four words, 72 pt, bold, all caps.
-- Subtext: 36 pt, regular weight, placed below the headline.
-- Contrast: white text on dark blue (#1E3A8A) or black text on cream (#FEF3C7). I test only these two pairings.
+I design pins in Canva using the free version. Every template follows the same constraints so I never stare at a blank canvas.
 
-**Visual hook**
-- One flat-lay image: laptop, notebook, pen. No people. In my split tests, pins with faces underperformed faceless workspace shots by about 22 percent on click-through rate.
-- One benefit number: "$47 per day," "3 steps," or "passive income." Numbers outperform abstract words.
+- Two fonts maximum per pin.
+- Three colors maximum: one background, one accent, one text color.
+- One number per pin. Not "make money," but "$47 per day" or "12 sales."
+- One clear next step. Not "learn more," but "open the dashboard."
 
-**Call-to-action**
-- A rounded rectangle button graphic in orange (#F59E0B) with the text "Get the System" or "See How."
-- Placed in the bottom third of the pin.
+I save four master templates. When I need a new pin, I duplicate a template, swap the number and background image, and export. Production time is under eight minutes per pin.
 
-**Testing protocol**
-- I save ten variations per campaign.
-- I let each set run for at least fourteen days before I judge performance.
-- I track outbound clicks and saves, not impressions.
+## The review loop
 
-## Where motivation fits in
+I run a weekly review with a single rule: if a pin does not link to a live earning source, it gets archived. Dead links destroy motivation faster than slow earnings.
 
-I design the pins when I feel capable. I schedule them through a queue so they publish whether I feel motivated or not. The design system handles the work; my mood does not get a vote.
+During the review, I move proof pins from the scratch board to the proof board. I also update one master template with a new color or font if the current set feels stale. That visual refresh takes fifteen minutes and usually restores my desire to check the numbers.
+
+## Where motivation actually lives
+
+The boards are not the point. The point is making the earning system visible enough that ignoring it requires effort. I keep the proof board open in a browser tab while I work. When I finish a task, I pin the result before I close the tab.
+
+If I go seven days without adding a pin, I know the automation is running but I am not engaging with it. That gap is the signal to simplify the system, not to push harder.
 
 ## The honest limitation
 
-Templated designs fatigue. After roughly six to eight weeks of using the same layout and color pair, click-through rates tend to drop by about 30 to 40 percent. The trade-off is speed versus freshness: batching saves time, but I must refresh the visual style on a regular cycle or the pins blend into the feed.
+Designing the motivation system can become its own form of procrastination. I have spent hours arranging boards and picking fonts when I should have been fixing a broken link in the funnel. I limit design work to thirty minutes per week, and if I exceed that, I stop and return to the earning task.
 
-If you are building an automated earning system, build the asset once, schedule it indefinitely, and protect the design from your own motivation swings.
+The visual system supports the income. It does not replace it.
