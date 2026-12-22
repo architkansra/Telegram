@@ -1,93 +1,72 @@
 # Passive income systems
 
-# The Passive Income Systems That Actually Paid My Rent (And the Ones That Didn't)
+# How I Built a $3,200/Month Portfolio of Micro-Niche Affiliate Sites (And Why It Almost Failed)
 
-I spent three years building what gurus call "passive income streams." Most failed. Two succeeded well enough to cover my mortgage. Here's the breakdown of what worked, what didn't, and the specific numbers behind each.
+I didn't set out to build a portfolio. I built one site, forgot about it for six months, then checked the dashboard to find $412 in commissions from a program I'd joined on a whim. That accident taught me more than any course.
 
-## The Mental Model Shift
+## The System That Actually Works
 
-Stop thinking "passive." Think "front-loaded." Every system that now pays me while I sleep required 200–400 hours of unpaid work upfront. The income isn't passive — the *ongoing maintenance* is.
+**Step 1: Keyword mining with a $29 tool**  
+I use Keysearch (not Ahrefs, not Semrush). Filter for: search volume 500–2,000, difficulty under 25, CPC above $1.50. Export 50 keywords. Delete anything with "best," "review," or "vs" in the query — those are oversaturated. Keep "how to fix [specific problem]" and "[brand] [model] error code [number]."
 
-I track everything in a Notion dashboard: hours invested, monthly revenue, maintenance hours per month. That data forced me to kill three projects that looked profitable but weren't when I accounted for my time.
+**Step 2: Domain acquisition**  
+Expired domains only. SpamZilla ($37/mo) filters for: DA 15+, clean anchor profile, no Chinese/pharma anchors, at least 20 referring domains. I pay $50–$180 per domain. Never hand-register. The aged trust saves 8–12 months of sandbox.
 
-## System 1: Digital Product Ladder (Current: $2,300–$3,100/month)
+**Step 3: Content structure**  
+Each site gets 30 articles max. Structure:  
+- 15 "error code" posts (1,200 words, screenshot-heavy)  
+- 10 "how to fix" tutorials (2,000 words, video embeds I record on Loom)  
+- 5 comparison tables (no prose, just specs + affiliate links)
 
-**What it is:** A $27 Notion template → $97 course → $297 cohort program. All teaching the same skill (technical writing for developers) at different depth levels.
+I write the first 10 myself. The rest go to a writer I found on ProBlogger's job board — $0.04/word, native English, knows basic HTML. I give her a template: H2s pre-written, internal link targets listed, affiliate link placeholders marked.
 
-**Build time:** 340 hours over 4 months (nights and weekends)
-- Template: 40 hours
-- Course recording/editing: 120 hours
-- Cohort curriculum + marketing assets: 180 hours
+**Step 4: Technical SEO that compounds**  
+Cloudflare free tier for DNS + caching. GeneratePress + GenerateBlocks (lifetime license $249). No page builders. Schema injected via Rank Math Pro ($59/yr) — FAQ schema on every post, HowTo on tutorials, Product on comparisons. Core Web Vitals hit green without plugins because the stack is lightweight.
 
-**Tools:** Notion (delivery), Gumroad (payments), ConvertKit (email), Circle (cohort community)
+**Step 5: Link building that doesn't look like link building**  
+I don't guest post. I create "resource" pages on each site: "Official [Brand] Support Links," "[Model] Parts Diagrams," "Error Code Database." Then I email 20–30 relevant sites (repair forums, parts distributors, manufacturer wiki maintainers) with a one-sentence pitch: "You're missing error code E42 on your resource page — I've documented the fix here." 30% response rate. 15% placement rate. Links are contextual, unoptimized anchor, zero footprint.
 
-**Maintenance:** 3–5 hours/month (support emails, quarterly updates, one cohort launch per quarter)
+## The Numbers After 14 Months
 
-**The funnel:** 12,000 email subscribers → 3% buy template → 15% of those upgrade to course → 8% of course buyers join cohort. Numbers hold steady because the skill (technical writing) doesn't change fast.
+| Metric | Value |
+|--------|-------|
+| Sites live | 7 |
+| Total articles | 187 |
+| Monthly organic sessions | 48,300 |
+| Affiliate revenue (last 30 days) | $3,217 |
+| Amazon Associates | $1,140 |
+| Specialized programs (3) | $2,077 |
+| Content cost (writer + tools) | $420/mo |
+| Domain renewals | $84/yr |
+| Hosting (Cloudways, 3GB RAM) | $36/mo |
 
-**Honest trade-off:** The cohort caps at 20 students for quality. That caps revenue at ~$6K/quarter unless I hire TAs — which adds management overhead I didn't want.
+The specialized programs — appliance parts, HVAC supplies, industrial fasteners — pay 8–12% vs Amazon's 1–4%. That's the lever. One HVAC commission at $247 equals 60 Amazon sales.
 
-## System 2: Micro-SaaS (Current: $1,800–$2,400/month)
+## The Trade-Off No One Mentions
 
-**What it is:** A Chrome extension that auto-formats Jira tickets from highlighted text. $12/month per seat. 180 paying users.
+**Content decay is brutal in micro-niches.**  
+Manufacturers discontinue models. Error codes change with firmware updates. Parts diagrams get pulled. Every quarter, 12–15% of my articles need partial rewrites or link swaps. I spend two Sundays per month auditing Search Console for "page not found" spikes on affiliate links, then updating or redirecting.
 
-**Build time:** 280 hours over 3 months (I'm a dev, so faster than average)
-- Core extension: 140 hours
-- Landing page + billing + onboarding: 90 hours
-- Chrome Web Store optimization + launch: 50 hours
+If I stop maintaining for 90 days, revenue drops 40%. This isn't "set and forget." It's "build once, maintain forever." The passive part is the traffic — the active part is keeping the inventory accurate.
 
-**Stack:** React + TypeScript, Firebase (auth/db), Stripe, Plasmo framework for extension tooling
+## What I'd Do Differently
 
-**Maintenance:** 6–8 hours/month (bug fixes, feature requests, Stripe dunning emails, Chrome Store policy changes)
+Start with two specialized affiliate programs instead of Amazon. Amazon taught me the mechanics, but the low commissions meant I needed 3x the traffic to hit the same income. The learning curve on direct programs is steeper (custom tracking, net-60 payments, minimum thresholds), but the ceiling is higher.
 
-**Growth:** 100% organic. Devs share it in team Slacks. Churn is 3.2% monthly — low because it's embedded in workflow.
+Also: build an email capture from day one. I added ConvertKit forms at month 11. The list is only 2,400 subscribers, but a single broadcast to "Dishwasher Error Code E24" subscribers generated $380 in parts commissions in 48 hours. That asset compounds independently of Google.
 
-**Honest trade-off:** Platform risk. One Chrome API change or policy update could kill it overnight. I keep 6 months of expenses in reserve and have a "port to Firefox/Edge" branch ready.
+## The Checklist I Use Before Buying a Domain
 
-## System 3: Affiliate Content Site (Killed after 14 months)
+- [ ] DA 15+ / DR 20+  
+- [ ] 20+ referring domains, 5+ unique IPs  
+- [ ] Zero spam anchors (check Ahrefs "Anchors" report)  
+- [ ] Wayback Machine shows clean history (no PBN patterns, no adult, no pharma)  
+- [ ] Indexed pages > 0 (site:domain.com returns results)  
+- [ ] No manual penalty history (Search Console if accessible, else assume risk)  
+- [ ] Niche relevance: at least 3 referring domains from same vertical  
 
-**What it was:** 47 articles reviewing "best X for Y" in the dev tools niche. Amazon Associates + SaaS affiliate programs.
-
-**Investment:** 220 hours writing + $3,200 for 12 outsourced articles + $180/year hosting
-
-**Peak revenue:** $420/month (month 11)
-
-**Why I killed it:** Google's helpful content update dropped traffic 68% in one week. Recovery would've required rewriting everything to a standard I couldn't sustain. The "passive" label was a lie — SEO requires constant content refresh and link building.
-
-**Lesson:** If you don't control the distribution channel, you don't own the asset. Email lists and Chrome Store rankings are yours. Google traffic is rented.
-
-## System 4: Print-on-Demand (Never broke $100/month)
-
-**What it was:** Developer humor designs on Teepublic/Redbubble. 140 designs uploaded over 6 months.
-
-**Reality:** $47/month average. Margins too thin ($2–4 per shirt). Algorithm-dependent. Design theft rampant. I deleted the account.
-
-## The Maintenance Reality
-
-| System | Monthly Revenue | Maintenance Hrs | $/Maintenance Hr |
-|--------|----------------|-----------------|------------------|
-| Digital Products | $2,700 avg | 4 | $675 |
-| Micro-SaaS | $2,100 avg | 7 | $300 |
-| Affiliate Site | $0 (killed) | N/A | N/A |
-
-The digital product ladder wins on hourly leverage because the content doesn't rot. Code rots. SEO rots. Knowledge products in stable domains don't.
-
-## What I'd Build Next (If Starting Over)
-
-1. **One high-ticket cohort** ($1,500–$3,000) in a skill I already teach well. Fewer students, higher commitment, better outcomes, easier marketing.
-2. **A tiny B2B tool** solving one painful workflow for a specific team type (not "developers" — "React teams migrating to Next.js 14" or "QA engineers testing GraphQL"). Charge $49–$99/seat. Target 50 teams.
-3. **Zero affiliate sites. Zero print-on-demand. Zero dropshipping.**
-
-## The System That Runs the Systems
-
-Every Sunday, 30 minutes:
-- Check Stripe dashboard (revenue, churn, failed payments)
-- Scan support inbox for patterns (not individual tickets — patterns)
-- Review one metric per system (template conversion rate, extension daily active users)
-- Note one improvement for the month
-
-That's it. No daily checking. No Slack notifications. The systems run; I just steer quarterly.
+Fail one? Walk away. I've passed on 40 domains to buy 7. The ones I skipped and later checked — 60% got deindexed within a year.
 
 ---
 
-**The limitation nobody mentions:** You need a skill worth teaching or a problem worth solving *before* you build the system. The system amplifies leverage. It doesn't create value from nothing. I got lucky — technical writing and dev tooling were skills I'd already been paid for. If you're starting from zero, spend your first 500 hours acquiring the underlying skill, not building the funnel.
+The system isn't magic. It's keyword precision, aged assets, specialized merchants, and a maintenance schedule I treat like a part-time job. The "passive" label applies to the traffic source — not the business.
