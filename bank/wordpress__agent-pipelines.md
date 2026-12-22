@@ -1,122 +1,76 @@
 # Agent pipelines
 
-# Building Reliable Agent Pipelines: A Practical Walk‑through
+# Building Agent Pipelines That Actually Ship
 
-When I first tried to chain multiple language‑model agents together, the biggest surprise wasn’t the code—it was the hidden friction that shows up once the pieces start talking to each other. Below is the exact workflow I use today, the tools that have survived the trial‑and‑error phase, and the one trade‑off I still negotiate on every project.
+I spent six months last year debugging a pipeline that worked perfectly in my notebook but fell apart the moment real users touched it. The problem wasn't the agents — it was the plumbing between them.
 
----
+## What an Agent Pipeline Actually Is
 
-## 1. Define the contract before you write a single line
+An agent pipeline chains multiple LLM calls together where each step's output becomes the next step's input. Simple in theory. In practice, you're managing context windows, error propagation, latency budgets, and the particular ways each model fails.
 
-| Agent | Input schema | Output schema | Failure mode |
-|-------|--------------|---------------|--------------|
-| **Planner** | `{goal: string, context: object}` | `{steps: Step[]}` | Returns empty `steps` → abort |
-| **Executor** | `{step: Step, state: object}` | `{result: any, state: object}` | Throws → retry up to 3× |
-| **Critic** | `{result: any, goal: string}` | `{score: 0‑1, feedback: string}` | Score < 0.6 → re‑plan |
+My current production pipeline runs four stages: classify → extract → validate → format. Each stage uses a different model because I learned the hard way that one model cannot do all four well.
 
-Writing these contracts in a shared `types.ts` file (or a Pydantic model if you prefer Python) forces every agent to speak the same language and makes debugging a matter of checking JSON rather than reading logs.
+## The Stack I Settled On
 
----
+**Classification**: `gpt-4o-mini` at temperature 0.1. Costs roughly $0.00015 per request. Handles 94% of routing decisions correctly on my test set of 2,300 samples.
 
-## 2. Choose a lightweight orchestration layer
+**Extraction**: `claude-3.5-sonnet` with a 200k context window. I feed it full documents — contracts, invoices, emails — and pull structured JSON. Runs about $0.003 per document at current pricing.
 
-I’ve tried three frameworks and settled on **LangGraph** (the graph‑based extension of LangChain) for two reasons:
+**Validation**: A deterministic Python layer, not an LLM. Regex, schema checks, business rules. This caught 23% of extraction errors in my last audit. LLMs hallucinate; code doesn't.
 
-1. **Explicit state graph** – each node is an agent, edges are deterministic transitions.  
-2. **Built‑in checkpointing** – a single `checkpoint_id` lets me resume a run after a crash without re‑executing the whole pipeline.
+**Formatting**: `gpt-4o-mini` again. Takes validated JSON and produces the final output format — HTML, Markdown, or a Notion API payload.
 
-A minimal graph looks like this:
+Total latency: 2.3 seconds median, 4.1 seconds p95. Cost per document: ~$0.004.
 
-```python
-from langgraph import Graph, Node
+## The Architecture That Held Up
 
-graph = Graph()
-
-graph.add_node("planner", PlannerAgent())
-graph.add_node("executor", ExecutorAgent())
-graph.add_node("critic", CriticAgent())
-
-graph.add_edge("planner", "executor")
-graph.add_edge("executor", "critic")
-graph.add_conditional_edge(
-    "critic",
-    lambda out: "planner" if out["score"] < 0.6 else "end"
-)
-
-run = graph.run({"goal": "summarize the quarterly report", "context": {...}})
+```
+Input → Classifier → Router → Extractor → Validator → Formatter → Output
+              ↓
+         Error Queue (dead letter)
 ```
 
-The graph runs in **≈ 2.3 seconds** for a three‑agent loop on a single‑GPU `gpt‑4o` endpoint (≈ 150 ms per agent call). That number is a baseline; adding a vector‑search step pushes it to ~4 seconds.
+Every stage writes its input, output, and metadata to Postgres. I can replay any document through any stage independently. This saved me when the extractor started misreading tables in scanned PDFs — I patched the prompt, reprocessed 847 documents, and shipped the fix without touching the classifier or formatter.
 
----
+**Key decision**: Each stage is a separate Celery task with its own retry policy. Classifier retries 3x with exponential backoff. Extractor retries 1x (it's expensive). Validator never retries — it's deterministic. Formatter retries 2x.
 
-## 3. Harden the hand‑off with idempotent tool calls
+## Prompt Engineering That Scales
 
-Every external call (search API, DB write, file read) gets wrapped in an **idempotency key** derived from the pipeline run ID + step index. Example:
+I version prompts like code. Each prompt lives in a YAML file with metadata:
 
-```python
-def safe_search(query: str, run_id: str, step: int) -> List[Document]:
-    key = f"{run_id}:{step}:search"
-    cached = redis.get(key)
-    if cached:
-        return json.loads(cached)
-
-    results = serpapi.search(query)
-    redis.setex(key, 86400, json.dumps(results))  # 24 h TTL
-    return results
+```yaml
+version: "2.3"
+model: "claude-3.5-sonnet"
+temperature: 0.0
+max_tokens: 4000
+test_cases: 47
+last_eval_score: 0.91
 ```
 
-This eliminates duplicate charges and makes the pipeline *re‑runnable* without side‑effects.
+The extractor prompt is 340 lines. It includes 12 few-shot examples covering the edge cases that broke production: handwritten annotations, multi-column tables, currency symbols in three formats, and the weird way one vendor puts totals at the top of invoices.
+
+I evaluate prompts with a held-out test set every time I change them. If the score drops below 0.88, the PR blocks. This caught a regression where adding "be thorough" to the prompt made the model invent line items that didn't exist.
+
+## Observability That Paid For Itself
+
+Every pipeline run emits structured logs: stage, model, latency_ms, tokens_in, tokens_out, cost_usd, success_bool, error_type. I pipe this to ClickHouse.
+
+Three queries I run weekly:
+
+1. **Cost per stage** — caught the extractor using 2.3x expected tokens after a prompt change
+2. **Error rate by error_type** — revealed the validator rejecting valid dates in European format (dd/mm/yyyy vs mm/dd/yyyy)
+3. **Latency percentile by document_size** — showed the formatter timing out on documents over 50k tokens
+
+## The Honest Trade-off
+
+**This architecture requires maintaining four different model integrations.** When Anthropic deprecates an API version or OpenAI changes pricing, I touch multiple files. A single-model pipeline would be simpler to operate — but it would cost 3x more and score 0.15 lower on extraction accuracy. I chose the operational burden over the quality hit.
+
+## What I'd Do Differently
+
+I'd build the validator as a compiled WebAssembly module instead of Python. The cold-start penalty on serverless adds 180ms per document. Not catastrophic, but annoying at scale.
+
+I'd also invest earlier in a proper eval framework. I built mine from pytest fixtures and it works, but adding new test cases still takes 20 minutes of manual JSON wrangling. A dedicated tool like LangSmith or Braintrust would have paid for itself in week two.
 
 ---
 
-## 4. Observe, don’t just log
-
-I pipe every node’s input/output to **OpenTelemetry** spans (service name = `agent-pipeline`). The span attributes include:
-
-- `agent.name`
-- `run.id`
-- `step.index`
-- `latency_ms`
-- `token_usage`
-
-A single Grafana dashboard shows the **95th‑percentile latency per agent** and the **retry count**. When the Executor’s retry count spikes above 2, the alert fires and I know the upstream Planner is emitting malformed steps.
-
----
-
-## 5. Version the prompt templates like code
-
-All system prompts live in a `prompts/` directory, each file named `planner_v1.txt`, `executor_v2.txt`, etc. The pipeline loader reads the highest‑numbered version that matches a `prompt_version` field in the run config. This gives me a **git‑style rollback** without touching the orchestration code.
-
----
-
-## 6. The honest limitation: latency vs. quality
-
-Running three agents sequentially on a single‑GPU endpoint costs **≈ $0.018 per run** (150 ms × 3 × $0.04/1k tokens). If I add a fourth “refiner” agent to push the Critic score from 0.71 to 0.84, latency jumps to **≈ 5.8 seconds** and cost doubles.  
-
-**Trade‑off:** I accept a 0.71 average score for most internal tools because the 3‑second latency keeps the human‑in‑the‑loop experience snappy. Only for customer‑facing reports do I enable the refiner and pay the extra time and money.
-
----
-
-## 7. Checklist before you ship a new pipeline
-
-- [ ] Contracts (input/output) are typed and unit‑tested.  
-- [ ] Graph has a single entry node and a single terminal node.  
-- [ ] Every external call is idempotent with a TTL‑based cache.  
-- [ ] OpenTelemetry spans cover **all** nodes, including retries.  
-- [ ] Prompt versions are pinned in the run config.  
-- [ ] Cost model (tokens × price) is documented for the expected volume.  
-- [ ] Failure‑mode matrix (what happens if Planner returns empty steps?) is reviewed.
-
----
-
-### TL;DR
-
-1. **Write strict JSON contracts** for every agent.  
-2. **Orchestrate with LangGraph** (or any explicit state‑graph library).  
-3. **Make every side‑effect idempotent** using run‑scoped keys.  
-4. **Instrument with OpenTelemetry** and alert on retry spikes.  
-5. **Version prompts like source code**.  
-6. **Accept the latency‑quality trade‑off**—know the exact cost per extra agent.
-
-Follow those steps and you’ll have a pipeline that survives a crashed container, a flaky API, and the inevitable “just one more agent” request without turning into a debugging nightmare.
+The pipeline processes ~12,000 documents monthly. Uptime over the last 90 days: 99.7%. The 0.3% downtime was entirely me deploying a bad prompt version on a Friday afternoon. Don't do that.
