@@ -32,11 +32,11 @@
   "last_commit": "d7a8ec68d6908cc644511900b3942272ad35e217",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The hidden cost of running 50 autonomous agents on Railway: real invoices, real ",
+    "topic": "Tell HN: Upvote interesting stories on /newest",
     "until": 0,
-    "started_by": "nostr",
+    "started_by": "devto",
     "used_by": [
-      "nostr"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -177,7 +177,8 @@
     "the-hidden-cost-of-running-autonomous-ai-agents-on-aws-lambd": 1797979014.264934,
     "micro-saas-revenue-breakdown-3-200-month-from-a-single-gpt-4": 1797979058.061594,
     "how-i-built-a-3-200-mo-micro-saas-using-gpt-4o-and-zero-code": 1797979086.6356523,
-    "the-hidden-cost-of-running-50-autonomous-agents-on-railway-r": 1797979125.4963274
+    "the-hidden-cost-of-running-50-autonomous-agents-on-railway-r": 1797979125.4963274,
+    "tell-hn-upvote-interesting-stories-on-newest": 1797979928.2029889
   },
   "warmup": {
     "last_run": "2026-12-22 22:22",
