@@ -1,111 +1,156 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building Reliable Workflows Without Spending a Dime  
+# How I Built a Complete Automation Stack Without Spending a Dollar
 
-I started automating repetitive tasks because I wanted to reclaim the hours I spent copying data between spreadsheets, triggering deployments manually, and chasing down log files. The budget was zero, so every tool had to be free‑forever or have a generous free tier that never expires. Below is the exact stack I assembled, the steps I follow for each new workflow, and the one trade‑off I accept every time.
+I used to think automation required Zapier subscriptions, Make.com plans, or custom infrastructure. Then I hit a project where the budget was literally zero. Not "low budget"—zero. That constraint forced me to discover tools and patterns that have since replaced paid solutions in my daily workflow.
 
-## 1. Choose a runtime that costs nothing  
+Here's the exact stack I built, what it costs to run, and where it breaks.
 
-| Platform | Free‑forever limits | Why I pick it |
-|----------|--------------------|---------------|
-| **GitHub Actions** | 2,000 minutes/month on public repos; 500 minutes on private repos | Integrated with the code I already push, no extra accounts |
-| **GitLab CI/CD** | 400 CI minutes/month per group (shared runners) | Works well when the repo lives on GitLab |
-| **n8n (self‑hosted on a $0 VPS)** | Unlimited executions, limited only by the VPS resources | Visual node editor, 300+ built‑in integrations |
-| **Huginn (Docker on the same VPS)** | Unlimited agents, limited by RAM/CPU | Great for event‑driven “if‑this‑then‑that” style agents |
+## The Core Philosophy
 
-I keep a single $0 VPS (e.g., Oracle Cloud Free Tier, 1 CPU, 1 GB RAM) running Docker. Both n8n and Huginn share the same instance, so the only recurring cost is the time I spend maintaining the container updates.
+**Automation is just moving data between APIs on a schedule.** Everything else is UI, monitoring, and convenience. If you're willing to write a little code and maintain your own runners, the "platform" layer becomes optional.
 
-## 2. Define the workflow contract  
+My criteria for every component:
+- Runs on free tiers indefinitely (not trials)
+- No credit card required to start
+- Self-hostable if the free tier disappears
+- Standard protocols (HTTP, cron, SQL) so migration is trivial
 
-Before writing any YAML or dragging nodes, I write a one‑paragraph contract:
+## The Stack
 
-> **Trigger** – what starts the run (push, schedule, webhook, new file in an S3‑compatible bucket).  
-> **Inputs** – exact JSON shape or environment variables the steps expect.  
-> **Outputs** – what the workflow must leave behind (artifact, PR comment, Slack message, DB row).  
-> **Failure policy** – retry count, notification channel, and whether the run should block merges.
+### 1. Execution: GitHub Actions
 
-Writing this contract first prevents “scope creep” that later forces me to add paid features.
+**Why not cron on a VPS?** Because I don't want to manage a server. GitHub Actions gives me 2,000 free minutes/month on private repos (unlimited on public), matrix builds, secrets management, and a YAML syntax I already know.
 
-## 3. Build the pipeline in GitHub Actions (example)  
+**What I run there:**
+- Daily data pulls from 12 APIs
+- Weekly report generation and email delivery
+- On-demand workflows triggered by `workflow_dispatch` or repository dispatch events
+
+**A real workflow file** (`.github/workflows/daily-sync.yml`):
 
 ```yaml
-name: Nightly Data Sync
+name: Daily Data Sync
 on:
   schedule:
-    - cron: '0 2 * * *'   # runs at 02:00 UTC every day
-  workflow_dispatch:      # manual trigger for testing
+    - cron: '15 6 * * *'  # 6:15 AM UTC
+  workflow_dispatch:
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Install deps
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt   # only stdlib + requests, pandas
-
-      - name: Pull source CSV
-        env:
-          SOURCE_URL: ${{ secrets.SOURCE_URL }}
-          API_KEY: ${{ secrets.API_KEY }}
-        run: |
-          python scripts/fetch.py --url "$SOURCE_URL" --key "$API_KEY" --out data/raw.csv
-
-      - name: Transform
-        run: |
-          python scripts/transform.py --in data/raw.csv --out data/clean.parquet
-
-      - name: Push to PostgreSQL
-        env:
-          PG_DSN: ${{ secrets.PG_DSN }}
-        run: |
-          python scripts/load.py --file data/clean.parquet --dsn "$PG_DSN"
-
-      - name: Notify on failure
-        if: failure()
-        uses: slackapi/slack-github-action@v1.23.0
-        with:
-          channel-id: ${{ secrets.SLACK_CHANNEL }}
-          slack-message: "Nightly sync failed – see run ${{ github.run_id }}"
+      - run: pip install -r requirements.txt
+      - env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          AIRTABLE_KEY: ${{ secrets.AIRTABLE_KEY }}
+          SENDGRID_KEY: ${{ secrets.SENDGRID_KEY }}
+        run: python sync.py
 ```
 
-**Numbers that matter**
+**The catch:** 2,000 minutes sounds like a lot. My 12-API sync takes ~3 minutes. That's 90 minutes/month. But if a workflow hangs (network timeout, rate limit), it burns minutes until the 15-minute timeout. I've lost ~400 minutes in a month to two stuck runs. Now every job has a hard timeout and I monitor the Actions dashboard weekly.
 
-* **Runtime** – 12 minutes average (well under the 15‑minute timeout).  
-* **Minutes consumed** – ~360 minutes/month, leaving >1,600 minutes for other jobs.  
-* **Secrets** – 4 repository‑level secrets, rotated quarterly.  
+### 2. Database: Supabase (PostgreSQL)
 
-The same logic can be ported to GitLab CI by swapping `uses:` steps for `script:` blocks; the minute budget is comparable.
+**Free tier:** 500 MB database, 1 GB file storage, 2 GB bandwidth/month, 50 MB row size limit.
 
-## 4. Visual workflows with n8n (for non‑code teammates)  
+I store:
+- Raw API responses (JSONB columns) for replay/debugging
+- Normalized tables for reporting
+- A `runs` table logging every execution: status, duration, rows affected, error message
 
-1. **Create a new workflow** → “Webhook” node (POST endpoint).  
-2. **Add “HTTP Request” node** → GET the external API (auth via header).  
-3. **Insert “Function” node** → tiny JavaScript snippet that reshapes the payload (≈15 lines).  
-4. **Connect “Postgres” node** → upsert into `analytics.events`.  
-5. **Terminate with “Slack” node** → post a one‑line summary to `#data‑ops`.  
+**Schema example:**
 
-All nodes run on the same VPS. The free tier of n8n allows **unlimited executions**; the only ceiling is the VPS CPU. In practice I see <5 % CPU usage even with 30 concurrent workflows.
+```sql
+create table runs (
+  id bigserial primary key,
+  workflow text not null,
+  started_at timestamptz default now(),
+  finished_at timestamptz,
+  status text check (status in ('running','success','failed')),
+  rows_affected int,
+  error text
+);
 
-## 5. Event‑driven agents with Huginn  
+create table notion_pages (
+  id text primary key,
+  title text,
+  properties jsonb,
+  last_synced timestamptz,
+  raw_response jsonb
+);
+```
 
-* **Agent type** – “Website Agent” watches a public RSS feed every 30 minutes.  
-* **Trigger** – “Post Agent” forwards new items to a private Telegram bot (via HTTP Request Agent).  
-* **Deduplication** – “DeDuplication Agent” keeps a 7‑day hash set in memory, so the same item never fires twice.  
+**Why not SQLite on the runner?** Because I need persistence across runs and I want to query from elsewhere (Metabase, direct SQL). Supabase also gives me a REST API and realtime subscriptions if I ever need them.
 
-Huginn’s SQLite backend lives on the VPS; the database file stays under 20 MB after a year of operation.
+**The catch:** 500 MB fills fast if you log full API responses. I added a pg_cron job (runs via Supabase's built-in pg_cron extension) that deletes `raw_response` older than 30 days and truncates `runs` to 10,000 rows.
 
-## 6. Observability without a paid SaaS  
+### 3. Scheduling & Orchestration: GitHub Actions + Repository Dispatch
 
-| Tool | What it gives | Setup time |
-|------|---------------|------------|
-| **GitHub Actions logs** | Step‑
+For complex dependencies (job B only after job A succeeds), I don't use a workflow engine. I use **repository dispatch events** between repos.
+
+**Repo A** (data collection) finishes successfully → triggers **Repo B** (report generation):
+
+```yaml
+# End of Repo A's workflow
+- name: Trigger downstream
+  if: success()
+  uses: peter-evans/repository-dispatch@v3
+  with:
+    token: ${{ secrets.PAT }}
+    repository: myorg/report-generator
+    event-type: data-ready
+    client-payload: '{"run_id": "${{ github.run_id }}", "date": "${{ github.event.schedule }}" }'
+```
+
+**Repo B** listens:
+
+```yaml
+on:
+  repository_dispatch:
+    types: [data-ready]
+```
+
+This gives me visible dependency chains in the Actions UI without a separate orchestrator.
+
+**The catch:** No built-in retry logic for the dispatch itself. If Repo B is down or the PAT expires, the chain breaks silently. I added a "dead letter" check: a daily workflow in Repo A that queries Supabase for runs marked `success` in the last 24h but missing a corresponding Repo B run.
+
+### 4. Notifications: SendGrid (100 emails/day free) + ntfy.sh
+
+**SendGrid** for reports to stakeholders. **ntfy.sh** for instant push alerts to my phone when something fails.
+
+```python
+# In my Python error handler
+import requests
+
+def alert_failure(run_id, error):
+    # Push to phone via ntfy
+    requests.post(
+        "https://ntfy.sh/my-unique-topic-name",
+        data=f"❌ Sync failed (run {run_id}): {error}".encode(),
+        headers={"Priority": "urgent", "Tags": "warning"}
+    )
+    # Email via SendGrid
+    sg = sendgrid.SendGridAPIClient(os.environ['SENDGRID_KEY'])
+    sg.send(sendgrid.Mail(
+        from_email='alerts@mydomain.com',
+        to_emails='me@mydomain.com',
+        subject=f'Automation failure: run {run_id}',
+        plain_text_content=error
+    ))
+```
+
+**ntfy.sh** is free, no account needed, works on any device. I subscribe to the topic in the ntfy app (F-Droid/Play Store) and get push notifications instantly.
+
+**The catch:** ntfy.sh public instance has no delivery guarantees. For critical alerts, I also write to a `alerts` table in Supabase and have a separate daily summary email.
+
+### 5. Secrets: GitHub Environments + Supabase Vault
+
+**GitHub Environments** let me gate secrets by branch/tag. Production workflows run on `main` and require approval (I'm the only approver, but it adds a deliberate step).
+
+**Supabase Vault** (built into Postgres) stores API keys that my SQL functions need—like the Notion token for
