@@ -1,9 +1,3 @@
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T13:24:11Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-21T13:24:11Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T13:25:16Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-21T13:25:16Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T13:26:07Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-21T13:26:07Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-21T13:27:37Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-21T13:27:37Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 6/30, queue total 1, bank total 0", "ts": "2026-12-21T13:27:39Z"}
@@ -398,3 +392,9 @@
 {"type": "campaign_start", "id": "buttondown", "work": "buttondown", "detail": "topic: GPT‑Ada helps physicists make progress on decades- - 6h window, sab content works isko use karenge", "ts": "2026-12-22T00:49:36Z"}
 {"type": "runs", "id": "tick budget se kata (420s): buttondown — agli cycle me wahi se continue", "work": "tick budget se kata (420s): buttondown — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-22T00:50:17Z"}
 {"type": "runs", "id": "cycle budget khatam (1500s) — 12 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 12 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-22T00:50:17Z"}
+{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 1/6", "ts": "2026-12-22T01:02:12Z"}
+{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 2/6", "ts": "2026-12-22T01:02:12Z"}
+{"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 3/6", "ts": "2026-12-22T01:02:12Z"}
+{"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 4/6", "ts": "2026-12-22T01:02:12Z"}
+{"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 5/6", "ts": "2026-12-22T01:02:13Z"}
+{"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 6/6", "ts": "2026-12-22T01:02:13Z"}
