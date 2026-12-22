@@ -164,7 +164,11 @@ class PipelineRegressionTest(unittest.TestCase):
             cut_cmd = commands["cut"]
             self.assertEqual(cut_cmd[cut_cmd.index("-crf") + 1], "18")
             self.assertEqual(cut_cmd[cut_cmd.index("-preset") + 1], "fast")
-            self.assertIn("flags=lanczos", cut_cmd[cut_cmd.index("-vf") + 1])
+            video_filter = cut_cmd[cut_cmd.index("-vf") + 1]
+            self.assertIn("flags=lanczos", video_filter)
+            self.assertNotIn("crop=", video_filter)
+            self.assertIn("pad=1080:1920", video_filter)
+            self.assertIn("setsar=1", video_filter)
         self.assertEqual(
             clip_pipeline._download_section({"clip_start": "00:01:00", "clip_end": "00:02:00"}),
             "00:01:00-00:02:00",
