@@ -95,6 +95,15 @@ def _record_failure(video_id: str, reason: str) -> None:
         pass
 
 
+def _run_yt_dlp(dl_cmd: list[str]):
+    result = subprocess.run(dl_cmd, capture_output=True, text=True, timeout=300)
+    if result.returncode == 0 or "Requested format is not available" not in (result.stderr or ""):
+        return result
+    fallback_cmd = list(dl_cmd)
+    fallback_cmd[fallback_cmd.index("-f") + 1] = "best"
+    return subprocess.run(fallback_cmd, capture_output=True, text=True, timeout=300)
+
+
 def _ffmpeg_bin() -> str:
     found = shutil.which("ffmpeg")
     if found:
@@ -255,7 +264,7 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
         video["url"],
     ]
     try:
-        result = subprocess.run(dl_cmd, capture_output=True, text=True, timeout=300)
+        result = _run_yt_dlp(dl_cmd)
     except (OSError, subprocess.SubprocessError) as exc:
         _record_failure(vid, f"{type(exc).__name__}: {str(exc)[:120]}")
         errorbox.record_error(

@@ -211,7 +211,7 @@ async def exec_hashnode(proposal: Proposal) -> str:
     if keys:
         await _archive(proposal)
         return _key_missing("Hashnode", keys)
-    endpoint = "https://gql.hashnode.com"
+    endpoint = "https://gql.hashnode.com/"
     headers = {"Authorization": config.HASHNODE_API_KEY, "Content-Type": "application/json"}
     tags = _devto_tags(proposal.payload.get("topic", ""))
     try:
@@ -244,11 +244,13 @@ async def exec_hashnode(proposal: Proposal) -> str:
             post_res = await client.post(
                 endpoint, headers=headers, json={"query": mutation, "variables": {"input": tagged}}
             )
+            post_res.raise_for_status()
             post_data = _safe_json(post_res, "Hashnode createPost")
             if post_data.get("errors"):
                 post_res = await client.post(
                     endpoint, headers=headers, json={"query": mutation, "variables": {"input": base_input}}
                 )
+                post_res.raise_for_status()
                 post_data = _safe_json(post_res, "Hashnode createPost retry")
                 if post_data.get("errors"):
                     raise RuntimeError(f"Hashnode createPost failed: {post_data['errors']}")

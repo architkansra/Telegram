@@ -1,0 +1,166 @@
+import asyncio
+import json
+import os
+import subprocess
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from unittest.mock import AsyncMock, patch
+
+import clip_pipeline
+import executors
+import llm
+import source_capture
+from approvals import Proposal
+
+
+class FakeResponse:
+    def __init__(self, payload=None, status_code=200, text=""):
+        self.payload = payload
+        self.status_code = status_code
+        self.text = text
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise RuntimeError(f"HTTP {self.status_code}")
+
+    def json(self):
+        if isinstance(self.payload, Exception):
+            raise self.payload
+        return self.payload
+
+
+class FakeAsyncClient:
+    def __init__(self, responses=None, *args, **kwargs):
+        self.responses = list(responses or [])
+        self.urls = []
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *args):
+        return False
+
+    async def post(self, url, **kwargs):
+        self.urls.append(url)
+        return self.responses.pop(0)
+
+
+class PipelineRegressionTest(unittest.TestCase):
+    def test_github_models_uses_current_generic_adapter(self):
+        messages = [{"role": "user", "content": "hello"}]
+        with (
+            patch.object(llm.config, "GITHUB_TOKEN", "test-token"),
+            patch.object(llm, "_cooldown_ok", return_value=True),
+            patch.object(llm, "_generic_brain", new=AsyncMock(return_value="ok")) as generic,
+            patch("httpx.AsyncClient", side_effect=AssertionError("legacy HTTP path")),
+        ):
+            result = asyncio.run(llm._github_models(messages, 0.8, 123))
+        self.assertEqual(result, "ok")
+        generic.assert_awaited_once_with(
+            "github_models",
+            "https://models.github.ai/inference/chat/completions",
+            "test-token",
+            "openai/gpt-4.1-mini",
+            messages,
+            0.8,
+            123,
+        )
+
+    def test_generic_brain_marks_malformed_json_for_cooldown(self):
+        response = FakeResponse({"choices": [{"message": {"content": "ok"}}]})
+        client = FakeAsyncClient([response])
+        error = json.JSONDecodeError("bad json", "", 0)
+        with (
+            patch("httpx.AsyncClient", return_value=client),
+            patch.object(llm, "_content", side_effect=error),
+            patch.object(llm, "_mark_brain_fail") as mark_fail,
+            patch("errorbox.record_brain_fail"),
+        ):
+            result = asyncio.run(llm._generic_brain("test", "https://example.com", "key", "model", [], 0.8, 10))
+        self.assertEqual(result, "")
+        mark_fail.assert_called_once_with("test")
+
+    def test_hashnode_uses_canonical_graphql_endpoint(self):
+        client = FakeAsyncClient([
+            FakeResponse({"data": {"publication": {"id": "pub"}}}),
+            FakeResponse({"data": {"createPost": {"post": {"url": "https://hashnode.dev/post"}}}}),
+        ])
+        proposal = Proposal(
+            id="1",
+            job="hashnode",
+            title="Title",
+            body="Body",
+            payload={"topic": "AI", "content": "Content"},
+        )
+        with (
+            patch.object(executors.config, "HASHNODE_API_KEY", "token"),
+            patch.object(executors.config, "HASHNODE_HOST", "example.hashnode.dev"),
+            patch("httpx.AsyncClient", return_value=client),
+            patch.object(executors, "_archive", new=AsyncMock(return_value="drafts/hashnode/test.md")),
+        ):
+            result = asyncio.run(executors.exec_hashnode(proposal))
+        self.assertIn("https://hashnode.dev/post", result)
+        self.assertEqual(client.urls, ["https://gql.hashnode.com/", "https://gql.hashnode.com/"])
+
+    def test_yt_dlp_retries_format_unavailable_with_best(self):
+        commands = []
+
+        def run(cmd, **kwargs):
+            commands.append(cmd)
+            if len(commands) == 1:
+                return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="Requested format is not available")
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+        with patch("clip_pipeline.subprocess.run", side_effect=run):
+            result = clip_pipeline._run_yt_dlp(["yt-dlp", "-f", "best[height<=720]", "https://example.com/v"])
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(len(commands), 2)
+        self.assertEqual(commands[1][commands[1].index("-f") + 1], "best")
+
+    def test_yt_dlp_does_not_retry_cookie_errors(self):
+        response = subprocess.CompletedProcess([], 1, stdout="", stderr="cookies required")
+        with patch("clip_pipeline.subprocess.run", return_value=response) as run:
+            result = clip_pipeline._run_yt_dlp(["yt-dlp", "-f", "best", "https://example.com/v"])
+        self.assertEqual(result.returncode, 1)
+        run.assert_called_once()
+
+    def test_recent_instagram_failure_skips_until_cooldown(self):
+        source = "https://www.instagram.com/test.user"
+        with tempfile.TemporaryDirectory() as tmp:
+            videos_path = os.path.join(tmp, "videos.jsonl")
+            entry = {
+                "ts": datetime.now(timezone.utc).isoformat(),
+                "campaign": "Test Brand",
+                "source": source,
+                "kind": "instagram",
+                "status": "unresolved",
+            }
+            with open(videos_path, "w", encoding="utf-8") as handle:
+                handle.write(json.dumps(entry) + "\n")
+            client = FakeAsyncClient()
+            with (
+                patch.object(source_capture, "STATE_DIR", tmp),
+                patch.object(source_capture, "VIDEOS_PATH", videos_path),
+                patch.object(source_capture, "STATE_PATH", os.path.join(tmp, "state.json")),
+                patch.object(source_capture, "RULES_DIR", os.path.join(tmp, "rules")),
+                patch.object(source_capture, "_campaign_sources", return_value=[("Test Brand", source)]),
+                patch.object(source_capture, "_campaign_twitch_handles", return_value=[]),
+                patch.object(source_capture, "_youtube_search_candidates", return_value=[]),
+                patch.object(source_capture, "_anything_instagram", new=AsyncMock(return_value=([], "HTTP 429"))) as capture,
+                patch.object(source_capture, "_record"),
+                patch("httpx.AsyncClient", return_value=client),
+            ):
+                first = asyncio.run(source_capture.run_once())
+                capture.assert_not_awaited()
+                entry["ts"] = (datetime.now(timezone.utc) - timedelta(hours=7)).isoformat()
+                with open(videos_path, "w", encoding="utf-8") as handle:
+                    handle.write(json.dumps(entry) + "\n")
+                capture.reset_mock()
+                asyncio.run(source_capture.run_once())
+                capture.assert_awaited_once_with(source)
+            self.assertEqual(first["new_videos"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
