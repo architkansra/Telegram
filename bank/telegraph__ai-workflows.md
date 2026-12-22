@@ -1,58 +1,53 @@
 # AI workflows
 
-# The AI Workflow Stack I Run on Three Projects at Once
+# The AI Workflow I Rely On to Turn One Idea Into Ten Assets
 
-I build software for three clients on any given week, and for a long time that meant context-switching between codebases, documentation, Slack threads, and meeting notes was eating about a third of my billable hours. I started wiring AI into specific bottlenecks rather than spraying chatbot prompts everywhere, and the result is a workflow stack that saves me roughly eleven hours per week. Here is exactly how it is structured, what each piece costs, and where it still falls apart.
+I used to treat AI like a fancy search box. I’d type a prompt, get a answer, then manually copy it into three different tools. That worked, but it was slow and the quality drifted because every step started from scratch. The shift came when I stopped asking AI for finished pieces and started chaining small, boring tasks into one repeatable workflow. Now one raw idea becomes a transcript, a summary, three social posts, a newsletter blurb, and a thumbnail prompt without me touching the keyboard between steps.
 
-## The Four Buckets
+Here is the exact workflow I run, the tools I use, and the one place it still breaks.
 
-I divide my AI usage into four buckets: code, writing, meetings, and research. Each bucket has one primary tool and one fallback. I do not use a general-purpose chatbot as the default for any of them; the specialized tools are faster and more predictable.
+## The Stack
 
-**Code.** Primary tool is Cursor with Claude 3.5 Sonnet as the backing model. Fallback is a plain terminal with `aider` running GPT-4o. Cursor handles about eighty percent of my code tasks: inline edits, generating test scaffolding, and explaining unfamiliar modules in a codebase I have been away from for two weeks. I keep a `.cursorrules` file at the root of every project with three lines: the stack (e.g., "Next.js 14, Prisma, tRPC"), the test command ("pnpm test"), and the instruction "never edit files under `/generated`." That last rule alone saved me from a catastrophic overwrite on a client project where Prisma generates types into a folder that looks like source code.
+- **Transcription:** Whisper (local) for audio, or a hosted equivalent when I’m on mobile
+- **Orchestration:** n8n self-hosted on a cheap VPS; Zapier when I need a trigger that n8n doesn’t support natively
+- **Models:** GPT-4 for structure and reasoning, Claude for long-form drafting and tone correction
+- **Storage:** Notion database as the single source of truth; Google Sheets for anything numeric
+- **Delivery:** Buffer for scheduling, Mailchimp for the newsletter send
 
-The fallback, `aider`, is what I reach for when Cursor's context window gets confused by a large monorepo. `aider` works file-by-file, which sounds slower but actually produces cleaner diffs on multi-file refactors. I ran a side-by-side test on a 4,200-line migration from class components to hooks: Cursor finished in 47 minutes with 11 lint errors I had to fix manually; `aider` took 1 hour 12 minutes with 2 lint errors. I still prefer Cursor for speed but switch to `aider` when the diff touches more than eight files.
+Total monthly cost lands around $40–$60 depending on transcription volume. The VPS is $6, the rest is API usage.
 
-**Writing.** Primary tool is Claude (web interface) for long-form drafts: proposals, technical documentation, client-facing summaries. Fallback is ChatGPT for shorter pieces like Slack messages or commit messages, where the faster model response matters more than depth. My writing workflow has one hard rule: I never publish AI-generated text without rewriting the intro and conclusion myself. The middle sections can survive light editing, but AI intros are uniformly flat and AI conclusions are uniformly padded. I spend about five minutes rewriting those two sections and the piece reads like mine.
+## The Workflow, Step by Step
 
-**Meetings.** Primary tool is Granola for transcription and structured notes. Fallback is a manual template I fill in during the call. Granola is the single highest-ROI tool in my stack. It joins the call, transcribes in real time, and produces a summary with action items. I tried Otter and Fireflies before settling on Granola; Otter's summaries were too verbose and Fireflies occasionally hallucinated attendee names. Granola is not perfect but the error rate is low enough that I spend roughly two minutes reviewing notes after a thirty-minute call instead of fifteen minutes writing them from scratch.
+**1. Capture.** I record a 5–10 minute voice memo on my phone. The file lands in a watched folder via Syncthing. No cloud upload delay, no manual export.
 
-**Research.** Primary tool is Perplexity for factual lookups with citations. Fallback is a browser with DuckDuckGo and manual reading. Perplexity is useful for questions like "what are the current rate limits for the Stripe API" because it returns a sourced answer in seconds. I do not use it for opinion, architecture decisions, or anything where I need to understand trade-offs; those go to a human or to a long conversation with Claude where I can probe.
+**2. Transcribe.** A Whisper node runs locally and drops a raw transcript into Notion with a status of “raw.” This takes roughly 2 minutes for a 10-minute file on my hardware.
 
-## The Glue: A Task Router
+**3. Clean.** A Claude prompt removes filler, fixes proper nouns, and adds speaker labels if needed. Output is a clean transcript with a word count. I keep this step separate from drafting because mixing cleanup and creation produces muddy copy.
 
-None of these tools talk to each other natively, so I built a small router in Python, about 120 lines, that sits between my task list and the tools. It reads a YAML file where I define tasks with a type tag:
+**4. Extract structure.** GPT-4 reads the clean transcript and returns a JSON object: title ideas (5), key claims (3), quotable lines (5), and a one-sentence thesis. I enforce JSON because freeform summaries drift.
 
-```yaml
-- title: "Refactor auth middleware"
-  type: code
-  project: client-a
-  priority: high
-- title: "Draft Q3 roadmap summary"
-  type: writing
-  project: client-b
-```
+**5. Draft assets in parallel.** Four separate prompts, each fed only the JSON from step 4, not the full transcript:
+- A 150-word newsletter blurb
+- Three short social posts, each under 280 characters
+- A long-form outline with H2s
+- A thumbnail prompt with subject, emotion, and text overlay
 
-The router maps `type` to the primary tool, opens the right project directory, and pre-loads the context file. It is not sophisticated. It does not schedule or prioritize. What it does is remove the thirty seconds of friction between "I want to work on this" and "the tool is open with the right context loaded." Multiplied across fifteen task switches per day, that is seven and a half minutes saved, which is small but compounds.
+**6. Human gate.** Everything lands in a Notion view called “Review.” I spend 10–15 minutes editing. This is non-negotiable. The workflow saves drafting time; it does not remove my judgment.
 
-## The Numbers
+**7. Publish.** Approved items move to a “Ready” status and push to Buffer or Mailchimp via webhook. The original voice memo moves to an archive folder.
 
-Over four weeks of tracked time, the stack saved me approximately eleven hours per week. Breakdown:
+## Numbers From a Typical Run
 
-- Code: 5 hours saved (mostly test scaffolding and unfamiliar-code explanation)
-- Writing: 2 hours saved (drafts that need heavy editing but not from scratch)
-- Meetings: 2.5 hours saved (transcription and note formatting)
-- Research: 1.5 hours saved (factual lookups)
+- Raw idea to review queue: 8–12 minutes
+- My editing time: 10–15 minutes
+- Total assets produced: 10 (transcript, summary, 3 social posts, newsletter blurb, long-form outline, thumbnail prompt, 2 quote cards)
+- Cost per full run: roughly $0.15–$0.30 in API calls
+- Before this workflow, the same output took me 2–3 hours of scattered work
 
-Cost is about $85 per month: Cursor Pro ($20), Claude Pro ($20), Granola ($18), Perplexity Pro ($20), plus `aider` with pay-per-token OpenAI usage averaging $5.
+The biggest gain wasn’t speed. It was consistency. Because every asset derives from the same JSON structure, the messaging stays aligned across channels.
 
 ## The Honest Limitation
 
-The stack breaks down on tasks that require understanding a system's behavior over time. When a bug only manifests under specific load or involves interaction between a frontend cache and a backend queue, none of these tools can observe the system. They can read the code, they can suggest fixes, but they cannot reproduce the failure. I spent three hours last month chasing a race condition that Claude confidently diagnosed as a missing `await` in a Promise chain; the actual bug was a stale closure in a React `useEffect` dependency array. The AI was plausible, confident, and wrong. For behavioral debugging, I still reach for `console.log`, a profiler, and patience.
+This workflow is terrible for anything requiring original research, legal precision, or deep emotional nuance. The models compress toward the average, so if my voice memo contains an unusual argument or a personal story with specific details, the parallel drafting step tends to flatten it. I catch this in review, but it means I still write the most personal pieces by hand. I also would not run client-facing or medical-adjacent copy through it unsupervised. The human gate is a feature, not a formality.
 
-The other limitation is cost creep. Each tool is individually reasonable, but the stack now costs more than my email and hosting combined. I audit the bill every two months and have cut tools twice: I dropped a separate AI code review service after realizing Cursor plus careful PR review caught the same issues, and I dropped an AI slide generator after deciding that slides are not a bottleneck worth automating.
-
-## What I Would Do Differently Starting Over
-
-I would start with one tool per bucket instead of experimenting with three. The switching cost between tools is real, and I wasted about two weeks early on comparing outputs when I should have been building. I would also write the `.cursorrules` file on day one for every project; retrofitting it onto existing projects is tedious and the benefits are immediate.
-
-The stack
+If you build one of these, start with the capture step and add one transformation at a time. The temptation is to automate everything on day one. I did that and spent a week debugging prompts instead of publishing. Build the pipe, then widen it.
