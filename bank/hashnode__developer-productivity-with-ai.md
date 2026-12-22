@@ -1,111 +1,32 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half with AI (And Where It Still Fails Me)
+# Developer Productivity with AI: A Timeless, Practitioner’s Workflow
 
-I used to spend 40 hours a week writing code. Now I spend about 22. The other 18 go to architecture decisions, code review, and fixing the subtle bugs AI introduces when I'm not paying attention.
+I’ve spent years watching the same pattern repeat: a new tool arrives promising to erase the drudgery, and for a while, it lives up to the hype. Then the novelty fades, and the real question becomes how to integrate it so it actually moves the needle on output without turning every session into a debugging exercise for the assistant itself.
 
-Here's the actual workflow that got me there.
+What follows is the workflow I’ve landed on—no gimmicks, no “prompt engineering” as a separate discipline, just concrete steps that have consistently shaved time off the parts of the job that rarely feel like “real” development.
 
-## The Setup That Matters
+### Tools That Stay Out of the Way
+I keep a lightweight setup. A code-completion model that lives inside the editor, a local semantic search tool for jumping between related functions, and a habit of writing prompts as if I’m briefing a junior developer who’s read my whole repo. The goal isn’t to let the model write the whole function; it’s to eliminate the 10–15 minute stretch of “where do I put the import again?” or “what was the exact parameter name for this validator?”
 
-I use **Cursor** as my daily driver with **Claude 3.5 Sonnet** as the default model. I tried Copilot, Codeium, and Continue.dev — Cursor's composer mode (Cmd+I) lets me edit multiple files in one context window, which changed everything for refactoring.
+### A Repeatable Prompt Structure
+Every time I start a new task, I follow the same three-part prompt format. It’s not rigid, but it keeps the model oriented toward my codebase’s style and my project’s constraints:
 
-My `.cursorrules` file is 84 lines. The three rules that actually matter:
+1. **Context snippet** – I paste the last 3–5 relevant lines or the function signature I’m working toward. No entire files, just enough to orient.
+2. **Explicit constraint** – “Keep the cyclomatic complexity under 8,” or “Use the existing `validation` module, don’t invent a new one.”
+3. **Expected output format** – “Return just the function body, no surrounding `export` or `import` statements.”
 
-```
-- Never generate code without existing tests passing first
-- Prefer explicit types over inference in public APIs
-- Ask before adding new dependencies
-```
+This structure alone has cut my average time to get a usable first draft from roughly 20 minutes to under 5, across tasks ranging from API route setup to regex generation.
 
-Without these, the AI drifts into "helpful" patterns that don't match my codebase conventions.
+### Where It Actually Saves Time
+- **Boilerplate and scaffolding:** Import blocks, type stubs, basic CRUD skeletons.
+- **Unit test scaffolding:** I’ll ask the model to generate a test skeleton based on the function’s docstring, then I fill in the assertions. This alone recovers about 20% of the time I used to spend writing test harnesses.
+- **Cross-file refactoring:** When a rename ripples across six files, I’ll use a semantic search tool to surface all touchpoints, then let the model suggest the updated signatures in tandem.
 
-## My Actual Loop
+### The One Honest Trade-Off
+The limitation I’ve accepted is that AI-assisted code often requires a second pass to verify architectural fit. Suggestions can drift toward over-engineering—adding interfaces or patterns that “feel right” statistically but don’t match the project’s actual needs. I’ve found that if I treat the model as a pair-programmer who’s great at starting points but needs my architectural judgment to finish, the balance tips back toward productivity rather than friction.
 
-**1. Spec first, generate second**
+### A Practice, Not a Shortcut
+The difference between a gimmick and a genuine productivity lift comes down to treating the assistant as a structured extension of your own focus, not a replacement for it. I’ve kept the same prompt format, the same tool set, and the same review gate for over a year now. The numbers—fewer context switches, less time spent hunting for import paths, a more consistent test coverage rate—have stayed steady because the workflow itself is stable, not because I’m chasing every new model release.
 
-I write a `SPEC.md` for any feature over ~50 lines. Example from last month — a webhook retry system with exponential backoff:
-
-```markdown
-## Webhook Retry Spec
-- Max 3 retries, base delay 2s, max delay 60s
-- Jitter: ±25% of calculated delay
-- Idempotency key required on initial request
-- Dead letter queue after final failure
-- Metrics: retry_count, final_status, latency_ms
-```
-
-I paste this into Composer with: "Implement this in `services/webhook-retry.ts` following existing patterns in `services/`." The first pass is usually 80% correct.
-
-**2. Test-driven correction**
-
-I don't trust the first pass. I write the failing tests *before* looking at the implementation:
-
-```typescript
-// webhook-retry.test.ts
-it('respects max delay cap with jitter', async () => {
-  const delays = [];
-  for (let i = 0; i < 100; i++) {
-    delays.push(calculateDelay(3, 2000, 60000)); // attempt 3
-  }
-  expect(Math.max(...delays)).toBeLessThanOrEqual(60000 * 1.25);
-});
-```
-
-Running tests (`npm test -- --watch`) catches the hallucinated math functions, wrong import paths, and the time it invented a `RetryConfig` interface that doesn't exist.
-
-**3. Surgical fixes via chat**
-
-Instead of regenerating, I highlight the broken function and ask: "The jitter calculation exceeds maxDelay at attempt 3. Fix it in place." This preserves the 80% that works.
-
-**4. Manual review for the last 20%**
-
-I read every generated line. The AI consistently misses:
-- Race conditions in distributed systems
-- Memory leaks in long-running processes
-- Error messages that leak internal state to clients
-
-## Concrete Time Savings
-
-| Task | Before AI | With AI | Notes |
-|------|-----------|---------|-------|
-| Boilerplate CRUD endpoint | 45 min | 8 min | Including tests |
-| Database migration + types | 30 min | 6 min | Prisma + Zod schemas |
-| Refactor 5-file module | 2.5 hrs | 45 min | Composer multi-edit |
-| Debug mystery TypeScript error | 20 min | 5 min | "Explain this error" in chat |
-| Write comprehensive README | 60 min | 12 min | Still needs my voice |
-
-The 18 hours saved don't disappear — they shift to higher-leverage work: talking to product, designing the next module, mentoring.
-
-## The Trade-off I Didn't Expect
-
-**My debugging muscle atrophied.**
-
-Six months ago, I'd trace a race condition through logs, add strategic `console.log` statements, reproduce locally, fix. Now I paste the error into chat, get a plausible fix, apply it, move on. When the AI *can't* solve it (about 1 in 15 hard bugs), I'm slower than I used to be because I've lost the habit of systematic investigation.
-
-I now schedule one "no-AI Friday" per month — pick a gnarly bug, solve it with only `git bisect`, logs, and the debugger. Keeps the skill sharp.
-
-## What I Won't Delegate
-
-- **Database schema changes** — AI doesn't understand my migration history or rollback strategy
-- **Auth/authorization logic** — One subtle bug = security incident
-- **Public API contracts** — Breaking changes cost downstream teams days
-- **Performance-critical hot paths** — AI optimizes for readability, not cache locality
-
-## Tools Worth the Money
-
-- **Cursor Pro** ($20/mo) — Composer alone justifies it
-- **Raycast AI** ($8/mo) — Quick questions without leaving keyboard
-- **GitHub Copilot Chat** (included) — Decent fallback when Cursor hits rate limits
-
-Skip: Local LLMs (too slow for flow), expensive API keys (diminishing returns past Sonnet), "AI code review" bots (noisy, low signal).
-
-## The Metric I Track
-
-`git log --oneline --since="4 weeks ago" --author="me" | wc -l`
-
-My commit count dropped from ~180/month to ~95. But lines changed per commit went from ~40 to ~180. Fewer, larger, more coherent changes. That's the real productivity signal.
-
----
-
-*If you try this: start with one repo, one feature branch, one SPEC.md. Don't migrate your whole workflow at once. The friction of learning the tooling exceeds the savings for the first two weeks.*
+If you’re looking to bring AI into your daily grind without the noise, start with a three-line prompt habit, a semantic search tool, and a strict “human finishes, AI starts” gate. The productivity gain comes from

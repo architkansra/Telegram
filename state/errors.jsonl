@@ -1,12 +1,3 @@
-{"type": "error", "work": "deal_radar", "detail": "itchio_sales: non-200 (429) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-20T09:44:01Z"}
-{"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-20T09:44:01Z"}
-{"type": "error", "work": "source_capture", "detail": "instagram https://www.instagram.com/tjr/?hl=en: redirected to /accounts/login/", "heal": "agle run me dobara try hoga", "ts": "2026-12-20T09:44:52Z"}
-{"type": "error", "work": "source_capture", "detail": "instagram https://www.instagram.com/createownruneverything: redirected to /accounts/login/", "heal": "agle run me dobara try hoga", "ts": "2026-12-20T09:44:57Z"}
-{"type": "error", "work": "source_capture", "detail": "instagram https://www.instagram.com/lacy.himself: redirected to /accounts/login/", "heal": "agle run me dobara try hoga", "ts": "2026-12-20T09:45:06Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (d31eGhNqSSM): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T09:45:07Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (qV53tJLXheM): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T09:45:08Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (7FKaUqfvBxo): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T09:45:09Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (7720809121536085262): -dlp/yt-dlp#impersonation  for information on installing the required dependencies\n\n\nERROR: ffmpeg exited with code 222\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T09:45:10Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (7720833807221329166): -dlp/yt-dlp#impersonation  for information on installing the required dependencies\n\n\nERROR: ffmpeg exited with code 222\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T09:45:12Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (7720840170131524878): -dlp/yt-dlp#impersonation  for information on installing the required dependencies\n\n\nERROR: ffmpeg exited with code 222\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T09:45:14Z"}
 {"type": "error", "work": "posting_schedule", "detail": "slot 15:00 post fail: Clipping Culture — clip ready nahi tha, prep me banega", "heal": "agle slot pe dobara try hoga", "ts": "2026-12-20T09:45:17Z"}
@@ -398,3 +389,12 @@
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 13)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T10:06:08Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 14)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T10:06:53Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: US Congress passes AI chip export restrictions in wake of Nv) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T10:13:01Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: MIT engineers use AI to reduce wear and tear in green hydrog) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T10:17:27Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 4)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T10:21:30Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 5)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T10:22:36Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 7)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T10:22:43Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-22T10:22:45Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-22T10:23:15Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 8)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T10:23:36Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 9)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T10:24:55Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 10)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T10:25:43Z"}
