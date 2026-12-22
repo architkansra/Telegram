@@ -1,71 +1,69 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows That Actually Ship
+# How I Structure AI Agent Workflows So They Don't Go Off the Rails
 
-I spent six months last year debugging a document-processing pipeline that kept hallucinating invoice totals. The fix wasn't a better prompt—it was restructuring how the agents talked to each other. Here's what I learned building workflows that survive contact with production data.
+The first agent I shipped ran for eleven minutes, burned through a $40 API bill, and produced a one-paragraph summary that was wrong. It kept calling the same search tool with slightly different queries, never deciding it had enough information. That run taught me the lesson that shapes every workflow I build now: an agent is not a chatbot with tools bolted on. It is a state machine where some transitions happen to be LLM calls.
 
-## The Architecture That Worked
+Here is the structure I use for any agent that has to run unattended.
 
-Three agents. One orchestrator. No circular dependencies.
+## The four layers I always separate
 
-```
-Orchestrator → Classifier → Extractor → Validator → Storage
-```
+I split every workflow into four distinct layers and I refuse to let them bleed together.
 
-Each agent has a single responsibility and a strict contract. The classifier returns `{"document_type": "invoice", "confidence": 0.94}`. The extractor receives that payload and returns structured fields. The validator runs deterministic checks—regex on invoice numbers, date parsing, arithmetic on line items. If validation fails, the orchestrator routes to a human review queue with the exact failure reason.
+1. **Planner.** Takes the goal and the current state, returns the next action as structured JSON. Never executes anything.
+2. **Executor.** Takes one action, calls the tool, returns raw output. Never interprets it.
+3. **Verifier.** Looks at the raw output and the original goal, decides whether we are done or need another step.
+4. **Guardrails.** Hard limits that cannot be overridden by any model output.
 
-No agent calls another agent directly. The orchestrator handles all routing, retries, and dead-letter logic.
+The reason for the separation is debugging. When a run goes wrong, I want to read a log that says "Planner chose X, Executor returned Y, Verifier said Z." If the planner and executor share a prompt, I can never tell which one hallucinated.
 
-## Concrete Tool Choices
+## State moves as JSON, not prose
 
-**Orchestration:** Temporal. Not LangGraph, not AutoGen. Temporal gives me durable execution, built-in retries with exponential backoff, and visibility into every workflow execution. I can replay a failed run from step three without re-running the expensive OCR step.
+Between steps I pass a typed object, not a paragraph. A typical state for a research agent looks like this:
 
-**Agent framework:** Instructor + Pydantic for structured outputs. Every agent returns a validated model. If the LLM drifts, the validation error surfaces immediately rather than corrupting downstream state.
-
-**Model routing:** 
-- Classifier: `gpt-4o-mini` (cost: ~$0.0003 per document)
-- Extractor: `gpt-4o` (cost: ~$0.008 per document)  
-- Validator: Zero LLM calls. Pure Python.
-
-**Observability:** Langfuse for tracing, but I export spans to Datadog for alerting. Cost per 10k documents: ~$45 in LLM calls, ~$12 in Temporal Cloud.
-
-## The Retry Strategy That Prevented Cascade Failures
-
-First attempt: exponential backoff starting at 2 seconds, max 3 retries.
-
-Problem: Transient API errors on the extractor would retry, succeed, but the classifier had already timed out waiting. The orchestrator marked the whole workflow failed.
-
-Fix: Separate retry policies per agent. Classifier gets 1 retry (it's cheap). Extractor gets 5 retries with 30-second max backoff. Validator gets 0 retries—it's deterministic.
-
-```python
-# Temporal activity options per agent
-classifier_options = ActivityOptions(
-    retry_policy=RetryPolicy(maximum_attempts=2, initial_interval=2)
-)
-extractor_options = ActivityOptions(
-    retry_policy=RetryPolicy(maximum_attempts=6, initial_interval=5, maximum_interval=30)
-)
-validator_options = ActivityOptions(
-    retry_policy=RetryPolicy(maximum_attempts=1)
-)
+```json
+{
+  "goal": "Summarize the pricing model of Competitor X",
+  "facts": [
+    {"claim": "Charges per seat", "source_url": "...", "confidence": "high"}
+  ],
+  "tried_queries": ["competitor x pricing", "competitor x plans"],
+  "tool_calls_used": 3,
+  "token_budget_remaining": 4200
+}
 ```
 
-## Handling the Long Tail
+The planner receives this object and must emit an action matching a Pydantic schema. If it emits free text, the run fails loudly instead of drifting. I use Pydantic with `model_validate` on every model output. That single habit eliminated most of my "agent went rogue" incidents.
 
-Ten percent of documents break the extractor. Handwritten totals, scanned receipts with coffee stains, multi-page invoices where the total lives on page three.
+## The guardrails I actually enforce
 
-I added a `requires_human_review` boolean to the extractor output. When true, the orchestrator writes the raw OCR text, the partial extraction, and the confidence scores to a Postgres queue. A simple internal tool lets reviewers correct fields and click "Approve"—which re-enters the workflow at the validator step.
+These are hard-coded checks the model cannot talk its way past.
 
-This handles the long tail without complicating the happy path.
+- **Tool call cap:** 6 calls per run. After that, the verifier is forced to produce a best-effort answer from what it has.
+- **Token budget:** 8,000 tokens total, tracked across planner, executor summaries, and verification. The run aborts with a partial result if exceeded.
+- **Timeout:** 90 seconds wall-clock per run.
+- **Loop detection:** if the same tool is called with arguments that hash to an identical value twice, the run stops. This catches the exact failure mode from my first agent.
+- **Cost ceiling:** $0.25 per run. I log spend per step and kill the run if projected cost crosses it.
 
-## One Honest Trade-off
+## The verifier is a separate model call with a different prompt
 
-**Latency.** A document takes 8–12 seconds end-to-end. The orchestrator overhead is ~200ms. The extractor call is 6–9 seconds. For batch processing this is fine. For a user waiting on an upload screen, it feels slow.
+My biggest early mistake was letting the planner decide when it was done. The planner always thinks it is done too early. Now the verifier runs a completely different prompt that only asks one question: "Given the goal and these facts, what is still missing?" If the answer is "nothing," the run ends. If it names a gap, that gap becomes the planner's next objective.
 
-I've experimented with streaming the extractor output field-by-field to show progressive results, but the validator needs the complete structure to run arithmetic checks. The architecture prioritizes correctness over perceived speed. If you need sub-second responses, this pattern won't work—you'd need a fundamentally different approach with speculative execution or cached predictions.
+This adds one extra LLM call per step, roughly 300 tokens. It is the single highest-ROI change I made. Before adding it, about one in four runs shipped incomplete answers. After, fewer than one in twenty.
 
-## What I'd Do Differently
+## A concrete example: a competitor-pricing agent
 
-I'd invest earlier in a proper evaluation harness. We ran 2,000 documents through manual review before automating the validator thresholds. A synthetic test suite with known-good extractions would have caught the "invoice date vs due date" confusion two weeks sooner.
+Goal: produce a pricing summary for a named competitor.
 
-Start with 50 hand-labeled examples. Build the eval before you build the second agent.
+1. Planner reads state, emits `search_web` with query "competitor X pricing plans".
+2. Executor calls the search API, returns top 5 results as raw snippets.
+3. Verifier checks coverage. Usually it wants the actual pricing page, so it asks for `fetch_page` on the pricing URL.
+4. Executor fetches and returns cleaned text.
+5. Verifier confirms price points are present. Run ends.
+6. A final formatter (not an agent, just a prompt) turns facts into the output shape the caller expects.
+
+Typical run: 4 tool calls, ~6,500 tokens, 18 seconds, about $0.11 with a mid-tier model.
+
+## Model choice and cost
+
+I run the planner and verifier on a capable model (GPT-4o class) because bad planning ruins everything downstream. I run the executor's summarization step on a cheaper model (GPT-4o-mini class) because it is just compressing retrieved text. That split
