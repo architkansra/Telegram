@@ -1,113 +1,57 @@
 # Automation merch quote
 
-# How I Automated Merch Quotes and Cut Turnaround Time in Half
+# How I Automate Quote Merch Designs Without Losing the Human Touch
 
-The biggest time sink in my merch operation wasn't printing or fulfillment. It was the back-and-forth of quoting. A customer would message me asking for "50 hoodies with a 2-color front print," and I'd spend fifteen minutes pulling up supplier pricing, calculating margins, factoring in shipping tiers, typing up a clean response, and sending it back. Multiply that by twelve inquiries a day and I was losing three hours to arithmetic and email.
+I used to hand-letter every quote design for my print-on-demand shop. Three hundred designs later, my wrist hurt and my upload queue stalled at forty-seven. That's when I built a system that cuts design time from forty-five minutes to eight per piece—without making them look like template spam.
 
-I fixed it by building a quote calculator that pulls pricing automatically. Here's the exact setup.
+## The Workflow That Actually Works
 
-## The Problem With Manual Quotes
+**Step 1: Quote Curation (Not Generation)**
 
-Manual quoting has three failure points:
+I keep a Notion database with three columns: *Quote*, *Source*, *Niche Tag*. I add five to ten quotes weekly from books I'm actually reading, podcasts I listen to, conversations. No AI quote generators. The database sits at 2,340 entries now. Each gets tagged: *stoicism*, *parenting*, *creative-business*, *fitness-mindset*, etc.
 
-1. **Inconsistent margins.** I'd quote 40% on one order and 35% on another because I was doing mental math under pressure.
-2. **Slow response time.** Customers shopping for merch often message three vendors. The first quote back usually wins.
-3. **Typo risk.** Transposing a digit on a $400 order is expensive.
+**Step 2: Template Architecture in Figma**
 
-## The Tool Stack I Landed On
+I built twelve master frames—four aspect ratios (1:1, 2:3, 4:5, 9:16) across three style families: *clean typo*, *textured overlay*, *hand-drawn accent*. Each frame uses auto-layout with these constraints:
 
-After testing five approaches, I settled on this combination:
+- Text box max-width: 85% frame width
+- Line height: 1.35 for quotes under 120 characters, 1.25 for longer
+- Minimum font size: 42pt (ensures legibility on phone screens)
+- Padding: 12% vertical, 10% horizontal
 
-- **Google Sheets** as the pricing database (one tab per supplier)
-- **Make.com** for the automation logic
-- **Stripe Payment Links** for the actual charge
-- **Gmail** for delivery
+**Step 3: The Automation Layer (Make + Figma API)**
 
-Total monthly cost: $12 for Make.com's starter plan. Everything else is free.
+A Make scenario watches my Notion database for new rows tagged *ready-to-design*. It pulls the quote, character count, and niche tag, then:
 
-## Building the Quote Calculator
+1. Selects the appropriate style family via a lookup table (stoicism → clean typo, parenting → hand-drawn accent)
+2. Calculates optimal font size based on character count using a simple formula: `max(42, min(96, 1400 / char_count))`
+3. Calls Figma's REST API to duplicate the master frame, inject text, apply sizing
+4. Exports PNG at 300 DPI to a Google Drive folder named by niche and date
 
-### Step 1: Structure the pricing sheet
+**Step 4: Mockup & Metadata Batch**
 
-I created a Google Sheet with these columns:
+Another Make scenario picks up the exported PNGs, runs them through Placeit's API for three mockup styles per niche (t-shirt, mug, poster), then writes a CSV with: *file-name, title, description, tags, price-tier*. I review the CSV in bulk—fifteen minutes for fifty designs—then upload via Merch Informer's bulk tool.
 
-| Column | Purpose |
-|---|---|
-| SKU | Internal identifier |
-| Product | Hoodie, Tee, Tote, etc. |
-| Supplier | Gildan, Bella+Canvas, etc. |
-| Base cost (1-24) | Unit price at low volume |
-| Base cost (25-74) | Tier pricing |
-| Base cost (75-149) | Tier pricing |
-| Base cost (150+) | Tier pricing |
-| Print location | Front, back, sleeve |
-| Print colors | 1, 2, 3, 4+ |
-| Print cost | Per unit |
-| Shipping zone | Domestic, EU, etc. |
+## Numbers That Matter
 
-I add a row for every product variation. Yes, this takes a weekend to set up the first time. It's worth it.
-
-### Step 2: Build the Make scenario
-
-The scenario triggers when a form submission comes in. I use a simple Google Form embedded on my site with fields:
-
-- Name
-- Email
-- Product type (dropdown)
-- Quantity
-- Print locations (checkboxes)
-- Number of colors (dropdown)
-- Shipping country
-
-Make receives this, searches the pricing sheet for matching rows, calculates the total, applies my margin multiplier (1.42), and generates a quote.
-
-### Step 3: The calculation logic
-
-Here's the formula I use inside Make:
-
-```
-Total = (Base Cost × Quantity) + (Print Cost × Quantity) + Shipping
-Quote = Total × 1.42
-```
-
-I hardcode the 1.42 multiplier. It gives me a 29.6% margin after payment processing fees. Your number will differ based on your overhead.
-
-### Step 4: Auto-generate the quote document
-
-Make creates a Google Doc from a template using the calculated numbers, converts it to PDF, and attaches it to an email sent via Gmail. The email goes out within 90 seconds of form submission.
-
-The template includes:
-- Itemized breakdown
-- Total with and without shipping
-- Payment link (Stripe)
-- 14-day validity note
-- My contact info
-
-### Step 5: Payment link automation
-
-For orders under $500, I send a Stripe Payment Link automatically. For orders over $500, the email routes to me for manual review before sending the link. This was the one guardrail I kept manual because large orders often need custom terms.
-
-## Results After 60 Days
-
-- Quote turnaround: from ~15 minutes to under 2 minutes
-- Margin consistency: within 0.3% across all quotes
-- Inquiry-to-order conversion: up roughly 22%
-- My daily admin time: down from 3 hours to 40 minutes
-
-The conversion bump surprised me. I expected speed to help, but the bigger factor was that quotes looked professional and consistent every time. Customers trust a clean PDF more than a typed email.
+- **Setup time:** Sixteen hours over two weekends
+- **Cost:** $29/month (Make core plan) + $14.95/month (Placeit) + $0 (Figma free tier covers my usage)
+- **Output:** 120–180 finished, mockup-ready designs per month
+- **Revenue impact:** Quote designs now represent 34% of my catalog but 52% of monthly revenue
+- **Error rate:** ~3% (usually font overflow on unusually long quotes—I catch these in CSV review)
 
 ## The Honest Trade-Off
 
-The limitation: this system is rigid. If a customer asks for something outside the form's dropdowns — "can you do foil printing on the sleeves?" — the automation can't handle it. Those inquiries still come to me manually, and they always will. I estimate about 15% of orders need human judgment.
+The system produces *competent* designs consistently, but it cannot produce *distinctive* ones. My best-selling quote design of all time—a hand-lettered "Rest is not a reward" with coffee stain texture—was made manually at 11 PM after a bad week. The automation never would have chosen that texture, that lettering imperfection, that specific kerning. I still hand-make twenty to thirty designs per quarter for the quotes that matter most. The automation handles the long tail; the human handles the heart.
 
-Also, the pricing sheet is only as good as my maintenance of it. When a supplier raises prices, I have to update the sheet before the next quote goes out wrong. I set a monthly calendar reminder to audit it, and I've been burned once by forgetting. That one quote cost me $80 in margin.
+## What You Need to Replicate This
 
-## If You Want to Copy This
+| Tool | Purpose | Learning Curve |
+|------|---------|----------------|
+| Notion | Quote database + tagging | Low |
+| Figma | Master templates + auto-layout | Medium |
+| Make (formerly Integromat) | Orchestration + API calls | Medium-High |
+| Placeit API | Mockup generation | Low (if you know REST) |
+| Merch Informer / similar | Bulk upload + keyword research | Low |
 
-Start small. Build the form and the pricing sheet first. Test the calculation by hand on ten sample orders before connecting Make. The most common mistake I see is people automating bad math — if your manual process is inconsistent, automating it just makes the inconsistency faster.
-
-Get the human version working first. Then automate the boring parts.
-
----
-
-*Pin this for later reference. Updated periodically as the workflow evolves.*
+Start with ten quotes, one style family, one aspect ratio. Get the Figma → Make → Drive pipeline solid before adding mockups. The complexity compounds fast.
