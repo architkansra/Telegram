@@ -1,81 +1,138 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle 60% of My Freelance Development Work
+# Freelancing With AI Agents Without Selling the Hype
 
-I didn't set out to build an AI workforce. I just got tired of writing the same boilerplate code for the third time in a week.
+I use AI agents as part of a freelance workflow, not as a substitute for judgment. They’re most useful when a project has repeatable steps: reviewing a set of documents, turning a brief into a checklist, or preparing a first draft for human editing.
 
-Six months ago, I was billing 30 hours a week on Upwork building React dashboards, Node APIs, and the occasional Python script. The work paid well—$125/hour—but the repetition was killing me. Every project started with the same folder structure, the same ESLint config, the same authentication scaffolding, the same Docker Compose file.
+The distinction matters. Clients pay for a reliable result, not for the number of agents in a workflow. If an agent saves time but introduces errors I can’t catch, it hasn’t improved my service.
 
-So I built an agent to do it.
+## Start with a narrow service
 
-## The Stack That Actually Works
+“AI automation” is too broad to be a useful offer. I’d rather describe a specific outcome, such as:
 
-I use three tools in combination. Nothing exotic.
+- Turning interview transcripts into edited, searchable notes
+- Extracting key fields from invoices into a spreadsheet
+- Drafting support responses from an approved knowledge base
+- Converting long product descriptions into a consistent catalog format
 
-**Claude Code** (the CLI, not the chat interface) handles repository-level tasks. I give it a spec document and it scaffolds the entire project: routes, middleware, tests, Docker files, GitHub Actions workflow. It reads the existing codebase first, so it matches my conventions—naming, error handling, project structure.
+A narrow offer makes it easier to estimate the work, explain the process, and decide where human review is necessary.
 
-**Aider** runs in my terminal for surgical edits. "Add pagination to the users endpoint with cursor-based pagination, 20 per page, include total count in response header." It makes the change, runs the tests, commits. I review the diff. Merge or revert.
+For example, a transcript-cleanup service could take an audio transcript and deliver:
 
-**Cursor** (the IDE) for the thinking work. Architecture decisions, debugging weird TypeScript errors, refactoring a service that's grown too large. I stay in the driver's seat here.
+1. Corrected speaker labels
+2. A concise summary
+3. A list of decisions and action items
+4. A searchable document with timestamps
 
-The key insight: each tool has a specific job. I don't ask Claude Code to fix a bug. I don't ask Aider to design a system. I match the tool to the task.
+That is clearer than promising to “build an AI agent.”
 
-## My Actual Workflow
+## Treat the agent like a junior assistant
 
-**Monday morning:** Client sends requirements for a new microservice. I spend 45 minutes writing a detailed spec—API contracts, data models, error codes, deployment targets. This is the only part I can't delegate.
+An agent can follow instructions, use tools, and handle multiple steps. That does not make it a dependable employee. I give it a bounded task, limited access, and a way to report uncertainty.
 
-**Monday afternoon:** Feed the spec to Claude Code. It generates ~2,000 lines across 30 files in about 8 minutes. I run the test suite (it writes tests too). Usually 2-3 tests fail because of edge cases I didn't specify. I fix those manually in Aider.
+A basic workflow might look like this:
 
-**Tuesday:** Integration work. The new service needs to talk to the existing auth service and message queue. Aider handles the client library updates, the shared type definitions, the contract tests. Another 2 hours.
+1. **Receive the source material.** Check file type, size, and whether the client has permission to share it.
+2. **Prepare the input.** Remove unnecessary personal information and split long documents into manageable sections.
+3. **Run the agent.** Ask it to produce a structured result, such as JSON with named fields.
+4. **Validate the output.** Check required fields, totals, citations, and any claims that affect the client’s decisions.
+5. **Review the content.** Read the result against the source material rather than assuming fluent writing means accurate writing.
+6. **Deliver with a clear note.** Explain what was checked and identify anything that still needs client confirmation.
 
-**Wednesday-Thursday:** Business logic. The parts that require domain knowledge. I write these. The agents handle the plumbing around them—database migrations, input validation, logging, metrics endpoints.
+For an invoice-extraction task, I might request `vendor`, `invoice_number`, `invoice_date`, `currency`, and `total`. I would then validate that the total is present, dates follow the agreed format, and the extracted amount matches the source. A neatly formatted wrong number is still wrong.
 
-**Friday:** Code review, documentation, deployment verification. The agents wrote the README and the OpenAPI spec. I verify them against reality.
+## Build a small, inspectable stack
 
-**Total billable time:** ~12 hours for what used to take 30.
+A solo freelancer does not need a complicated multi-agent platform to get started. A practical setup can be as simple as:
 
-## The Numbers
+- A model API or reputable chat interface for text generation
+- A small Python script for file handling and validation
+- A spreadsheet or database for tracking jobs
+- Version-controlled prompts and code
+- A private folder with restricted access for client files
 
-| Metric | Before Agents | After Agents |
-|--------|---------------|--------------|
-| Project setup (scaffolding, config, CI) | 6-8 hours | 45 minutes |
-| CRUD endpoint with tests | 2.5 hours | 20 minutes |
-| Docker + deploy config | 3 hours | 15 minutes |
-| Documentation (README, API docs) | 2 hours | 10 minutes |
-| **Typical microservice project** | **28-35 hours** | **10-14 hours** |
+I prefer ordinary code for predictable rules. If a filename must follow a pattern, I use a script. If a paragraph needs to be summarized, a language model may help. Keeping those jobs separate makes failures easier to find.
 
-I still bill the same project rate. The client gets the same deliverable—often better tested and documented. My effective hourly rate doubled.
+For instance, a script can reject an output that lacks a required field before it reaches my review queue:
 
-## Where It Breaks
+```python
+required_fields = {
+    "vendor",
+    "invoice_number",
+    "invoice_date",
+    "currency",
+    "total",
+}
 
-Here's the honest part: **agents cannot make product decisions.**
+missing = required_fields - set(result)
 
-Last month, a client asked for "a notification system." The spec was vague. I fed it to Claude Code anyway. It built a beautiful event-driven system with Redis pub/sub, webhook retries, exponential backoff, dead letter queues, preference management, template engine—3,000 lines of production-ready code.
+if missing:
+    raise ValueError(f"Missing required fields: {sorted(missing)}")
+```
 
-The client hated it. They wanted email digests sent once daily at 8 AM. That's it.
+That check does not prove the extracted data is correct. It only catches an incomplete response. I still compare important values with the original document.
 
-I wasted 4 hours generating the wrong thing because I didn't clarify the requirement first. The agent executed perfectly on a bad spec.
+## Price the result, not the token count
 
-Now I have a rule: **no agent touches code until I've written a spec that answers "how would I test this?"** If I can't write the acceptance criteria, I don't understand the feature well enough to delegate it.
+Clients usually care about the deliverable, turnaround, and risk—not how many model calls I made. I scope work around the number and complexity of inputs, the format of the output, and the level of review.
 
-## The Trade-off Nobody Talks About
+A simple project estimate can account for:
 
-You lose the "easy" hours—the ones where you put on music, zone out, and crank through boilerplate. Those hours were mental recovery time between hard problems.
+- Setup and testing
+- Processing each item
+- Human quality checks
+- Revisions
+- Secure handling and deletion of client data
 
-Now my day is 100% hard problems: architecture, client communication, spec writing, reviewing generated code for subtle bugs. It's more mentally exhausting. I need more actual breaks—walks, not context switching.
+I also define what is outside the scope. For example, invoice extraction does not automatically include accounting advice, correcting the client’s records, or manually repairing every unreadable scan.
 
-I also review every line the agents produce. Not because I don't trust them, but because **I'm the one putting my name on the PR.** When a bug hits production at 2 AM, the client emails me, not Claude.
+A fixed-price pilot can be useful when the workflow is new. I might test it on 10 representative documents, record how many required manual corrections, and use that information to estimate a larger batch. I would not promise a high accuracy rate based on a small or unusually clean sample.
 
-## Getting Started Without the Hype
+## Protect client information
 
-Don't buy a course. Don't install 15 tools.
+Before using an external model or agent, I check what data the client is comfortable sharing and what the tool’s settings and terms allow. I avoid sending sensitive details unless they are necessary and the client has approved the handling process.
 
-1. **Pick one repetitive task** you do on every project. For me: project scaffolding with auth, logging, health checks, Docker, CI.
-2. **Write a detailed spec** for that task. Include file structure, naming conventions, library versions, test requirements.
-3. **Run it through Claude Code** (or your preferred agent). Compare output to your manual result.
-4. **Iterate the spec** until the output matches what you'd write. This takes 3-5 tries.
-5. **Save that spec as a template.** Use it on the next project.
+Useful safeguards include:
 
-That's it. One task automated. Then the next.
+- Collecting only the data needed for the task
+- Redacting names or identifiers when possible
+- Restricting access to client folders
+- Avoiding secrets in prompts, logs, and code repositories
+- Agreeing on a deletion or retention policy
+- Confirming whether a third-party service may store or use submitted data
 
-The agents aren't magic. They're power tools. You still need to know how to build the house—you're just not swinging the hammer by hand anymore.
+I put relevant limits in writing. If a client cannot approve the data path, I either redesign the workflow to use less sensitive information or decline that part of the job.
+
+## Make evaluation part of the offer
+
+Before automating a workflow, I gather examples of acceptable and unacceptable outputs. I turn those into a small test set and use it whenever I change the prompt, model, or code.
+
+For a support-response assistant, my test set might include:
+
+- A straightforward question with a documented answer
+- A question with missing information
+- A request the business does not support
+- A message containing a false assumption
+- A request involving a refund or other sensitive decision
+
+The agent should not invent policy just to complete a response. In uncertain cases, I prefer an explicit handoff such as “needs staff review” over a confident guess.
+
+I also track failure types, not just a single accuracy score. Missing fields, incorrect numbers, unsupported claims, and formatting mistakes have different costs and need different fixes.
+
+## Be clear about what is automated
+
+I tell clients which steps use automation and which steps receive human review. I do not describe a workflow as fully automated if I am checking every result. I also avoid implying that human review catches every possible error.
+
+A useful delivery note might say:
+
+> I extracted the requested fields and checked each total against the source document. Two dates were unclear in the scans, so I marked them for confirmation rather than guessing.
+
+That kind of transparency builds more trust than calling a workflow autonomous.
+
+## One trade-off worth accepting
+
+Human review reduces the amount of work an agent can process without interruption. It also adds cost. For low-risk tasks, a client may prefer lighter review and a lower price. For financial, legal, medical, or reputation-sensitive material, that trade-off may not be acceptable.
+
+I do not try to hide this limitation. I explain the options, document the agreed review level, and recommend a smaller pilot when the risk is unclear.
+
+The strongest freelance work with AI agents is usually not the most elaborate. It is a carefully scoped service with sensible safeguards, measurable checks, and a deliverable the client can use.

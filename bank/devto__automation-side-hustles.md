@@ -1,65 +1,20 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Pay My Mortgage
+# Automation Side Hustles That Pay Consistently
 
-I didn't set out to build automation businesses. I set out to stop doing the same copy-paste tasks every Tuesday night.
+I first got interested in automation because I was tired of trading hours for dollars on gigs that required me to be "online" at specific times. I wanted something I could set in motion and have run in the background while I focused on other projects, family, or even rest. What I found is that a few well-chosen automation setups can generate steady side income without turning into a second full-time job.
 
-Three years in, three different automation streams cover my mortgage payment. Here's exactly what they are, what they earn, and what nobody tells you about the maintenance burden.
+### One Path I’ve Used: Repetitive Task Automation for Freelancers
+Early on, I noticed that many small business owners and freelancers were spending several hours each week on data entry, scheduling, or basic report generation. I built a simple workflow using a combination of Zapier and Google Sheets to handle one of those tasks end-to-end. The setup took me about four hours the first time—mapping out the steps, testing the triggers, and ironing out the edge cases. Once it was live, it ran automatically and saved me (and eventually a few clients) roughly eight to ten hours a month.
 
-## The First One: Etsy Listing Generator for Print-on-Demand Sellers
+**How I structured it:**
+1. **Identify the bottleneck.** I looked for tasks that were rule-based, occurred on a regular cadence, and didn’t require creative judgment. Sending follow-up emails after a project milestone, consolidating weekly sales data into a summary sheet, or organizing incoming inquiry forms into a CRM fell into this category.
+2. **Choose the right tools.** I stuck with platforms that have free or low-cost tiers and wide integration coverage. Zapier works well for connecting web forms, email, and spreadsheets. Make (formerly Integromat) offers more complex branching logic if a workflow needed conditional steps. For simpler one-off scripts, a basic Python script using `pandas` or `openpyxl` can handle data manipulation without needing a paid subscription.
+3. **Set the trigger and action.** I’d start with a trigger—new form submission, new row in a sheet, a specific email label—and map it to an action: create a spreadsheet row, send a personalized email, add a contact to a list. The key was keeping the logic linear the first time around; I’d add branches or error-handling only after the core flow was reliable.
+4. **Test, document, and hand off.** I always ran the workflow at least ten times with different inputs to make sure it didn’t break on edge cases. I kept a brief note on what each step did, which made it easy to troubleshoot later or hand the setup over to a client who wanted to take over maintenance.
 
-**What it does:** Takes a CSV of design titles, tags, and mockup URLs, then uses the Printful API to create draft listings in a connected Etsy shop with SEO-optimized titles, 13 tags each, and description templates.
+### A Second Angle: Low-Volume, High-Value Automation Services
+Some clients aren’t looking for bulk processing; they want a specific, recurring task done reliably each month. I’ve built a few of these “set-and-forget” services around automated reporting and social media scheduling. For example, I set up a monthly Google Data Studio dashboard that pulls fresh data from a client’s analytics account and emails a PDF summary on the first of every month. The initial configuration took about six hours, spread over a couple of evenings. The client pays a flat monthly fee for the dashboard to exist and update itself. Because the task is low-maintenance once built, I can manage a handful of these alongside other work without the hours creeping up.
 
-**Stack:** Python + Flask, hosted on Railway ($5/month), PostgreSQL for job queues, Printful + Etsy OAuth APIs.
-
-**Revenue:** $1,200–$1,800/month from 47 active subscribers at $29/month. Churn runs 8% monthly.
-
-**The build:** Took six weekends. The hard part wasn't the API calls—it was handling Etsy's rate limits (30 requests/second, but burst-limited) and Printful's occasional 500 errors that require exponential backoff with jitter.
-
-**One concrete detail:** I store every API response in a `raw_responses` table. When Etsy changes their error format (they do, quarterly), I can replay failed jobs without asking users to re-upload CSVs.
-
-**The trade-off:** Subscribers expect instant listing creation. Etsy's API sometimes takes 45 seconds per listing during peak hours. I built a progress webhook that polls every 3 seconds and updates a React frontend. Users see a spinner. I see $400/month in Railway compute costs during Q4.
-
-## The Second One: Cold Email Infrastructure Setup
-
-**What it does:** Spins up Google Workspace accounts, warms them with automated email sequences, configures SPF/DKIM/DMARC, and hands off a ready-to-send domain to agency clients.
-
-**Stack:** Terraform for Google Cloud, Python scripts for warmup sequences (using a dedicated SendGrid subaccount), hosted on a $40/month Hetzner VPS.
-
-**Revenue:** $3,000–$5,000/month project-based. 12–15 clients per quarter at $350 setup + $97/month maintenance.
-
-**The build:** Eight weekends. The Terraform modules are reusable. The warmup logic is the moat: 14-day ramp from 5 emails/day to 50, with reply-rate monitoring that pauses sending if engagement drops below 12%.
-
-**One concrete detail:** I use a dedicated IP pool ($89/month from SendGrid) rather than shared IPs. Clients' domains never share reputation. When one client's list burns an IP, the others stay clean.
-
-**The trade-off:** Google Workspace now requires phone verification for every new account. I can't fully automate account creation anymore. I spend 20 minutes per client on manual verification. At 15 clients/quarter, that's 5 hours of unbillable time I can't eliminate.
-
-## The Third One: Amazon FBA Reimbursement Auditor
-
-**What it does:** Pulls FBA inventory reports via SP-API, cross-references with inbound shipment records, identifies lost/damaged units Amazon hasn't reimbursed, and generates pre-filled case templates.
-
-**Stack:** Node.js + TypeScript, AWS Lambda + EventBridge (scheduled daily), DynamoDB for state, S3 for report storage. Runs ~$12/month.
-
-**Revenue:** $800–$2,200/month from 18 sellers at 15% of recovered funds, capped at $297/month per seller.
-
-**The build:** Ten weekends. SP-API authentication is a nightmare—LWA tokens expire hourly, refresh tokens expire yearly, and the sandbox environment behaves differently than production.
-
-**One concrete detail:** I store every reimbursement case ID with its status. When Amazon closes a case "resolved" but the money doesn't hit the disbursement report within 14 days, my system auto-reopens it with a reference to the original case. Recovers ~23% more than manual filing.
-
-**The trade-off:** Amazon changes their report schemas without notice. Twice in the last 18 months, the `INVENTORY_EVENTS` report dropped a column my parser expected. Lambda crashed silently. I added CloudWatch alarms on error rates, but I still wake up to "your auditor missed $400" emails quarterly.
-
-## The Meta-Layer: How I Manage All Three
-
-**Shared infrastructure:** One GitHub organization, three repos, one CI/CD pipeline (GitHub Actions → Railway/Hetzner/AWS). Shared Python package for logging, error tracking (Sentry, $26/month), and health checks.
-
-**Time investment now:** 4–6 hours/week maintenance. Mostly monitoring, occasional API migration, customer support.
-
-**The honest limitation:** None of these are "passive." The Etsy tool breaks when Etsy changes their UI (not API—their frontend changes break my scraper fallback). The email tool breaks when Google changes Workspace onboarding. The Amazon tool breaks when Amazon changes report schemas.
-
-I budget 15% of revenue for "inevitable breakage." Last year that was $4,200 in emergency dev time (me, at 2 AM) and $1,800 in infrastructure overages during API outages.
-
-## What I'd Tell Someone Starting Today
-
-Pick one platform where you already understand the pain points. Build for three specific people you know. Charge from day one. Expect the first version to earn $0 for 60 days.
-
-And keep your day job until one automation covers your rent for three consecutive months. I didn't. It worked out, but the stress made the code worse.
+### What I’ve Learned About the Trade-Off
+The biggest honest limitation I’ve encountered is that the upfront time investment doesn’t always scale linearly with the ongoing income. A workflow that saves ten hours a month might take fifteen hours to build the first time. If the client’s processes change frequently or the underlying tool updates its API, maintenance can eat into the profit margin. I’ve learned to set clear boundaries: define exactly what’s included in the “set it and forget it” package, and charge a small monthly retainer for any changes beyond the original scope. This keeps the side
