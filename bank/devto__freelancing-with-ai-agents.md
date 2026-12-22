@@ -1,86 +1,71 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
+# I Built a Freelance Workflow Around AI Agents — Here's What Actually Earned Money
 
-Six months ago I was turning down work. Not because I didn't need the money—because I couldn't physically type fast enough to deliver it. My inbox had 47 unread messages from three ongoing clients, and every "quick question" from them meant another hour I didn't have.
+Most freelancers treat AI like a fancy autocomplete. I spent three months doing the opposite: I built agent loops that did the boring middle of client work while I stayed on the parts that actually require judgment. My revenue didn't double overnight, but my hourly rate effectively went up because the same projects took fewer hours.
 
-Then I built my first agent. Not a chatbot. An agent.
+Here's the honest breakdown of what worked, what I charge, and where it falls apart.
 
-## The Difference That Matters
+## What I Mean by "AI Agent" (Not a Chatbot)
 
-A chatbot answers questions. An agent executes workflows.
+A chatbot waits for you to ask a question. An agent takes a goal, breaks it into steps, executes them, checks its own work, and loops until it finishes or gets stuck.
 
-My first agent handles the Monday morning status report for Client A. Every Sunday at 6 PM, it pulls the GitHub commits from the past week, cross-references them against the Jira board, formats everything into their required template, and emails it to the project manager. I review it in three minutes. Before: 90 minutes of copy-pasting and formatting.
+In practice, for me that means a pipeline of chained prompts with tool use — web search, file reading, code execution — plus a critic step that rejects bad output. I run these on Claude and GPT-4 class models through API calls, orchestrated with LangChain on some projects and plain Python functions on others. The model itself matters less than the loop you wrap around it.
 
-That agent saved me 78 hours in its first quarter.
+## The Three Services I Actually Sell
 
-## My Current Agent Stack
+I narrowed down to three offerings after testing a dozen. Each one has a clear input, a clear output, and a price that doesn't require me to lie about how long it takes.
 
-I run five agents in production. Here's what each one does:
+**1. Data extraction and structuring — $150–$400 per job**
 
-**Agent 1: Status Reporter** (described above)
-- Tools: GitHub API, Jira REST API, Gmail SMTP
-- Trigger: Cron (Sundays 18:00)
-- Human review: 3 minutes
+Clients give me messy PDFs, scraped HTML, or a folder of invoices. I build an agent that extracts fields, normalizes them, and outputs a clean CSV or JSON schema. A typical job: 200 invoices with inconsistent vendor names and date formats. The agent handles field extraction; I write the validation rules and spot-check 10% of rows.
 
-**Agent 2: Invoice Generator**
-- Pulls time entries from Toggl, matches to client rates in a Google Sheet, generates PDFs via PDFMonkey, emails them with payment links
-- Runs: 1st and 15th of each month
-- Human review: 2 minutes per invoice
-- Caught a $2,400 underbilling error in month two
+Time spent: about 2 hours including setup. Without agents this was a 6-hour slog.
 
-**Agent 3: Scope Change Detector**
-- Watches Slack channels for phrases like "quick addition," "while you're at it," "small tweak"
-- Creates a Jira ticket with the conversation context, estimates hours based on similar past tickets, pings me for approval
-- Prevented 11 scope creeps in 90 days
-- False positive rate: ~15% (I delete the ticket, takes 10 seconds)
+**2. First-draft technical writing — $0.15–$0.30 per word**
 
-**Agent 4: Code Review Prep**
-- Before I open a PR, this agent runs the linter, checks test coverage delta, summarizes changed files, and drafts the PR description using the team's template
-- Runs: On git push to feature branches
-- Saves: ~20 minutes per PR
-- Limitation: It hallucinates business context about 8% of the time. I rewrite those sections.
+Not "AI writing." I charge for drafts that have already passed through an agent pipeline: outline generation, research pass with citations, section drafting, then a separate critic agent that flags unsupported claims. I rewrite the intro and conclusion myself, fix the voice, and verify every factual statement.
 
-**Agent 5: Client Health Monitor**
-- Scores each client weekly on: response time to my emails, invoice payment latency, scope change frequency, meeting cancellation rate
-- Alerts me when any score drops below threshold
-- Gave me two weeks' notice before Client B ghosted—let me pipeline replacement work
+The critic agent is the part clients actually pay for. Anyone can prompt a draft. The loop that catches hallucinations is the product.
 
-## The Stack I Actually Use
+**3. Codebase documentation — $500–$1,500 per repo**
 
-No enterprise platforms. No $500/month subscriptions.
+I point an agent at a repository, it builds a dependency map, identifies undocumented public functions, and drafts docstrings plus a README section. I review for accuracy — agents reliably get function signatures right and reliably get intent wrong — then deliver.
 
-- **Runtime**: Python 3.11 on a $6/month DigitalOcean droplet
-- **Orchestration**: Prefect (free tier handles 20k flow runs/month)
-- **LLM**: GPT-4o-mini via API (~$12/month for all five agents combined)
-- **Storage**: PostgreSQL on the same droplet
-- **Monitoring**: Uptime Kuma + custom Slack webhooks
-- **Secrets**: 1Password CLI injected at runtime
+## The Workflow That Made It Repeatable
 
-Total infrastructure cost: $18/month.
+Every project follows the same five steps. Skipping step 3 is where I wasted the most money early on.
 
-## Building Your First Agent: The Path I'd Take Again
+1. **Define the output schema before touching any model.** If you can't write down what "done" looks like as a JSON schema or a template, the agent will wander.
+2. **Build the happy path with a single prompt.** Get one clean example working end to end.
+3. **Add a critic loop.** A second prompt, often a different model, that checks the output against the schema and the source. Reject and retry up to three times.
+4. **Cap the retries and fail loudly.** After three failures, stop and surface the problem to me. Don't silently ship garbage.
+5. **Log everything.** Every prompt, every intermediate output, every retry. When a client asks "why does this row say X," you need the trail.
 
-**Week 1**: Pick one repetitive task you do weekly that follows a pattern. Not "writing proposals"—too much judgment. "Formatting proposals from my template using client data from Airtable." That's a task.
+## Pricing: How I Stopped Undercharging
 
-**Week 2**: Write the deterministic parts first. API calls, data transformation, file generation. Test with real data. No LLM yet.
+My first month I charged hourly and lost money on the setup time. Now I price by deliverable, and I build in a "setup fee" of $50–$100 on every project that covers the schema work and prompt tuning. Clients accept this because the total is still lower than the manual alternative, and I don't eat the cost of the first iteration.
 
-**Week 3**: Add the LLM step only where judgment is needed. My invoice agent uses GPT-4o-mini *only* to write the one-sentence summary line. Everything else is code.
+I also stopped offering "AI consulting" as a vague service. Nobody buys that. They buy "clean CSV of your invoices" or "documented repo." Sell the outcome.
 
-**Week 4**: Add monitoring. If the agent fails silently, it's worse than not having it. I require: success/fail webhook to Slack, log retention for 90 days, and a "last run" dashboard I check monthly.
+## The Honest Limitation
 
-## The Trade-Off No One Mentions
+Here's the part I don't put in the proposal: agents are unreliable on tasks that require understanding *intent* rather than *pattern*. They will confidently extract a field from the wrong part of a document because the format looks similar. They will write a docstring that describes what a function does but not why it exists. They will pass a critic check that is checking the wrong thing.
 
-Agents create a new class of technical debt.
+The failure mode isn't "the AI is dumb." The failure mode is "the AI is plausible." Plausible output gets shipped. Plausible output is what costs you a client.
 
-When Client C changes their status report format, I don't just edit a template—I debug a Python script, update the Jira field mapping, redeploy, and verify. That's 45 minutes instead of 5. Multiply by five agents and three clients, and suddenly I'm maintaining software instead of doing billable work.
+My mitigation: I never let an agent output reach a client without a human review pass on a sample, and I'm explicit in my contracts about what's reviewed and what isn't. I also keep a "known failure" log per client type — invoices from certain vendors, codebases in certain languages — so I know where to look first.
 
-I budget 4 hours/month for agent maintenance. Last month it took 7. This month it'll be 2. It averages out, but the variance is real.
+## Tools I Actually Use
 
-## What I'd Tell My Past Self
+- **Claude and GPT-4 via API** — model choice depends on the task; I run both in parallel on extraction jobs and take the one that passes validation
+- **LangChain** — for multi-step pipelines where I need tool use
+- **Pydantic** — for schema validation on agent output; if it doesn't validate, it doesn't ship
+- **Python + pandas** — for the cleanup layer after extraction
+- **Notion** — for the client-facing deliverable and my internal logs
 
-Start with the task that makes you angry every week. The one where you think "a trained monkey could do this." That's your first agent.
+## If You're Starting This Week
 
-Don't build a framework. Build one agent. Hardcode the hell out of it. Get it running in production. Then build the second. Patterns will emerge. *Then* extract common code.
+Don't build a generic "AI agent service." Pick one vertical — invoices, or one type of documentation, or one content format. Build the pipeline once, run it five times for paying clients, and let the repetition tell you where it breaks. The money is in the boring, repeatable, slightly ugly work that clients hate doing. Agents are good at that. They're bad at the interesting parts, and that's actually fine — the interesting parts are where you charge the most per hour.
 
-And accept that you're now a part-time DevOps engineer. The hourly rate on agent maintenance is zero. But the leverage on the other 60% of your time? That's where the money lives.
+If you're a developer thinking about this: your advantage isn't that you can prompt better. It's that you can write validation code. That's the moat. Anyone can write a prompt. Almost nobody writes the Pydantic schema that keeps the prompt honest.

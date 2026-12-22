@@ -1,38 +1,60 @@
 # AI agents tee design
 
-# Building T-Shirt Designs with AI Agents: A Repeatable Workflow
+# AI Agents Tee Design: How I Ship Agent-Themed Shirts That Actually Sell
 
-I’ve been creating t-shirt designs for print-on-demand using AI agents as part of my regular workflow for several years. The goal has always been to go from prompt to print-ready file without constant hand-holding, while keeping the output distinctive enough to stand out in a crowded marketplace. Below is the process I use, the tools that have stuck around, the numbers I’ve tracked, and the one trade-off I’ve learned to live with.
+I started selling AI-agent-themed tees six months into running my print-on-demand shop, mostly because I was tired of generic "AI" shirts with a robot clipart slapped on them. My first batch of twelve designs flopped hard — zero sales in three weeks. The ones that finally moved all had one thing in common: they referenced specific agent behaviors (tool use, memory, reflection) rather than vague AI hype. Here's the exact process I use now.
 
-### The Four-Step Workflow I Rely On
+## What Makes an Agent Tee Different From a Generic AI Shirt
 
-1. **Prompt Architecture** – I start with a structured prompt framework rather than a free-form description. Each prompt includes three parts: subject, style/reference, and output spec. Example: `"Minimalist line-art of a mountain fox, vintage screen-print aesthetic, centered composition, 3000x3000px, transparent background"` This structure keeps the agent’s output consistent across batches.
+A generic AI shirt says "AI" and shows a brain or robot. An agent tee nods at something agents actually do: calling tools, looping, planning, handing off to subagents, retrying after failure. Buyers in this niche are developers, founders, and ML engineers who recognize the references. If your design only reads as "robot," you're competing with a thousand cheap listings.
 
-2. **Agent Iteration** – I run the prompt through an image-generation agent (I’ve settled on a text-to-image agent that supports iterative refinements) three to five times. I don’t expect perfection on the first pass; I’m looking for two strong concepts and one unexpected twist per batch. In my experience, about 60% of the first-pass results are usable after minor tweaks.
+The sweet spot I've found is a short, punchy phrase plus a small visual motif. Think "I don't need a co-pilot, I need a crew" with a tiny tool-call diagram. Or "loop until done" with a minimal cycle arrow. Keep text under eight words — anything longer wraps ugly on a tee.
 
-3. **Vector Cleanup** – The raw output almost always needs vector conversion. I import the highest-scoring image into a vector-tracing tool, adjust node density, and simplify colors to match typical screen-print or DTG limits. This step usually takes me 15–25 minutes per design, depending on complexity.
+## My Design Stack
 
-4. **Mockup and Spec Sheet** – I drop the final SVG or PNG into a mockup generator, export the files at the required resolutions, and write a brief description that focuses on the design’s theme rather than trends or current events. This file set goes straight into my store’s upload queue.
+I don't use one tool. The pipeline that works for me:
 
-### Numbers I’ve Tracked Over Time
+- **Midjourney v6** for base artwork when I want illustration (flat vector-ish, no photorealism). I prompt with "flat icon, single color, vector style, white background, no gradients, minimal detail" to keep it print-friendly.
+- **Figma** for typography and layout. I set canvas to 4500×5400px at 300dpi, which is the Printify standard for full-front prints.
+- **Inkscape** for the final vectorization step — I run raster outputs through trace-bitmap so the print shop gets clean edges at any size.
+- **Printify** for fulfillment, connected to my Shopify store.
 
-- **Concepts per hour:** Roughly 8–12 viable design directions, from raw output to print-ready.
-- **Vector cleanup time:** 15–25 minutes per design, with simpler line art on the low end and detailed illustrations on the high end.
-- **Usable output rate:** About 70% of the designs I iterate through end up being stored or sold, while the rest are archived as learning prompts.
+Total time per design: roughly 45 minutes once the concept is settled. The concept phase is where I waste hours, so I now batch it.
 
-### The Tools in My Toolbox
+## Concept Generation (The Part That Actually Matters)
 
-I keep the toolset minimal enough that I’m not dependent on a single platform’s roadmap. My core agents are:
-- A text-to-image agent that supports parameter tweaks (aspect ratio, style weight, seed control).
-- A vector-tracing utility that outputs clean SVG without requiring a subscription for basic exports.
-- A mockup renderer that handles transparent backgrounds and multiple product angles.
+I keep a running note of agent moments I've lived through while building my own tools. Real phrases I've turned into shirts:
 
-I’ve stuck with these because they produce consistent results regardless of when I access them, and I can run them from a standard workstation without cloud-dependent quirks.
+- "agent loop: think, act, observe, repeat" — sold 47 units in the first month
+- "tool calls are just API requests with confidence issues" — niche but steady
+- "my agent has more retries than my ex" — riskier tone, sells to the startup crowd
+- "subagent spawned, chaos ensured" — popular with multi-agent builders
 
-### The Honest Limitation
+I test each phrase as a tweet first. If it gets saves or shares from people with "engineer" or "founder" in their bio, I make the shirt. If it dies, I kill the idea. That single filter saved me from printing at least thirty duds.
 
-The trade-off I’ve accepted is that AI-generated line art tends to flatten detail in complex scenes. Intricate textures, realistic lighting, or highly stylized typography often require manual touch-ups that eat into the time savings the agent provides. I’ve learned to self-impose a “complexity cap”: if a design needs more than two rounds of vector editing to look print-ready, I either simplify the prompt or switch to a hand-drawn approach for that particular concept. This keeps my hourly output stable and prevents the workflow from becoming a time sink.
+## Typography Rules I Follow
 
-### Why This Stays Evergreen
+- Sans-serif only. Inter, Söhne, or JetBrains Mono for code-adjacent designs.
+- Minimum 14pt equivalent at print size. Anything smaller blurs on cotton.
+- High contrast: black on white, white on black, or one accent color max. Multi-color prints cost more to produce and look muddy on DTG.
+- Avoid thin weights — they disappear after one wash.
 
-I’ve designed this process without reference to any specific AI model version, current design trends, or calendar dates. The prompt structure, iteration count, vector time estimates, and the complexity cap
+## Color and Placement
+
+I stick to three garment colors: black, white, and heather gray. That's 80% of my sales. Placement is almost always front-center, 3-4 inches below the collar, sized to 12 inches wide. Back prints add cost and I've seen no lift in conversion, so I skip them.
+
+## The Honest Trade-Off
+
+Here's the limitation nobody mentions: agent humor has a short half-life. "Tool use" jokes land today but feel dated fast as the ecosystem shifts — what's novel now becomes baseline in a year. I've had designs that sold well for four months then flatlined. My fix is to design around *principles* (loops, retries, handoffs) rather than *brand names* or *model versions*. "Loop until done" ages fine. "GPT-4 function calling" does not. I still get this wrong sometimes and end up with dead inventory concepts.
+
+## Publishing Checklist
+
+Before a design goes live:
+
+1. Mockup on three garment colors using Printify's preview.
+2. Title includes the niche phrase verbatim plus "AI agent shirt" for search.
+3. Tags: agent, llm, developer, machine learning, tech tee, software engineer.
+4. Price at $24-28 — below $22 reads cheap, above $30 kills conversion for this audience.
+5. One lifestyle mockup, one flat mockup. No more.
+
+That's the whole system. The creative part is mining your own agent-building experience for moments that are specific enough to feel insider but universal enough to wear. Everything else is just execution.

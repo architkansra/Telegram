@@ -1,23 +1,49 @@
 # Earning motivation design
 
-# Designing a Motivation System That Keeps Online Earnings Consistent
+# Earning Motivation Design: Pins That Make People Want to Act
 
-I first built a motivation-design system out of frustration. After three months of starting projects, losing steam, and restarting, I tracked exactly what broke the cycle. What followed was a framework built on three concrete habits, a specific tool stack, and one honest trade-off I’ve learned to live with.
+I design Pinterest pins that have to do two jobs at once: stop a thumb mid-scroll and plant a seed that earning is possible for the person looking at it. Motivation pins are not the same as inspirational quotes. They work when they feel like a small, believable next step rather than a fantasy. After hundreds of iterations, here is the system I actually use.
 
-The first habit I anchored to my workflow was a weekly “micro-goal” cadence. Instead of setting quarterly targets that felt abstract, I committed to identifying three earnable actions each week that could be completed in under 90 minutes. Over 18 months of tracking, this approach increased my completion rate from roughly 40% to nearly 80%, without adding extra hours to my day.
+## Start With a Number, Not a Slogan
 
-I structured these micro-goals around three tool categories that have remained reliable regardless of platform shifts:
+The strongest earning-motivation pins lead with a specific, modest number. "$300 in a weekend" outperforms "Make money from home" every time in my tests, because a concrete figure gives the brain something to anchor on. I keep the number realistic and slightly below what I believe is achievable, because an inflated claim kills trust on click-through. My rule of thumb: the headline number should be something a beginner could plausibly hit in their first month.
 
-1. **A single task-capture app** – I use a plain-text daily note that syncs across devices. Every morning, I paste the three micro-goals at the top, and archive them at night. The simplicity means no learning curve, no sync bugs, and no temptation to over-organize.
+## Color and Contrast Rules That Read on Mobile
 
-2. **A visual progress board** – I keep a physical sticky-note grid on my monitor. Each column represents a week, each sticky a completed micro-goal. The tactile act of moving a note provides a dopamine hit that a digital checkbox often misses, and it stays visible even when I alt-tab away from my browser.
+Most Pinterest traffic is mobile, so I design at 1000 x 1500 pixels and zoom out to phone size before finalizing. My palette for motivation pins:
 
-3. **A monthly reflection ritual** – On the last Sunday of each month, I spend 20 minutes reviewing how many micro-goals I hit, what consistently got in the way, and whether the three-goal limit still feels right. If I missed more than two in a week, I adjust the difficulty downward rather than abandoning the system.
+- Background: deep charcoal or navy, never pure black, because pure black reads as an ad.
+- Accent: one warm color, usually amber or coral, used only on the number and the call to action.
+- Text: off-white, not pure white, to reduce harshness.
 
-The single most important constraint I’ve built into this design is **time-boxing**. Every micro-goal has a hard 90-minute ceiling. If I can’t make meaningful progress within that window, I either break the task into smaller steps or defer it. This prevents the common trap of “planning for hours instead of doing.”
+I keep the contrast ratio high enough that the headline is legible at thumbnail size. If I squint and cannot read the number, the pin fails and goes back to revision.
 
-### The honest trade-off
+## Typography That Carries the Emotion
 
-Designing for motivation this way requires **consistent weekly input**. I have to carve out time every Sunday to set the three goals and every month to reflect. If my schedule spikes—client deadlines, family events, travel—the system can stall quickly unless I have a pre-planned “minimum viable version”: two goals instead of three, or a single progress note instead of the full board. The trade-off is that the system only works when I respect its rhythm; it’s not a set-it-and-forget-it automation, but a disciplined habit loop.
+I use two fonts maximum. A heavy sans-serif for the number and headline, and a lighter weight for the supporting line. The number gets roughly 2.5x the point size of the body text. I never use script fonts for earning claims; they undermine credibility even when they look pretty. Line length stays under 32 characters so nothing wraps awkwardly on narrow screens.
 
-If you’re looking to build something similar, start by choosing one tool from each category above, test the three-micro-goal limit for four weeks, and adjust based on what your data actually shows—not what feels productive in the moment. The framework is deliberately lean because earning motivation, like any skill, responds better to repetition than to complexity.
+## The Three-Line Copy Formula
+
+Every pin I ship follows this structure:
+
+1. The number or outcome in six words or fewer.
+2. The "how" in one short phrase, naming a real method or tool.
+3. A micro-action, such as "Save this for later" or "Try step one tonight."
+
+I write the copy before I open the design tool. If I cannot fit the idea into those three lines, the concept is too vague and I scrap it.
+
+## Imagery: Screenshots Beat Stock Photos
+
+For earning motivation, I reach for screenshots over lifestyle stock imagery. A blurred dashboard showing earnings, a notification screenshot, or a simple checklist graphic converts better than a photo of someone smiling at a laptop. The image must look like evidence, not advertising. I redact identifying details and keep the screenshot slightly imperfect so it reads as real.
+
+## Placement of the Call to Action
+
+I put the call to action in the bottom 20 percent of the pin, never overlapping the main image. On mobile, the bottom strip is where the eye lands last, which is where commitment happens. I use a solid button-shaped rectangle in the accent color with black or dark text inside. The CTA text is always an action verb plus a small payoff: "Get the free checklist" rather than "Learn more."
+
+## A Simple Testing Routine
+
+I batch five variations per concept and change only one variable at a time: headline number, background color, or CTA wording. I let each variation run for at least two weeks before judging, because Pinterest distribution has a long tail and early numbers lie. I track saves and outbound clicks, not just impressions. Saves tell me the pin earned a place in someone's future plan; clicks tell me the motivation converted into action.
+
+## An Honest Limitation
+
+The trade-off in this approach is speed. Screenshot-based pins require fresh source material, so I cannot mass-produce them the way quote pins can. When my pipeline of real screenshots dries up, quality drops and I have to pause the series until I generate new evidence. Motivation built on proof is slower to scale than motivation built on aspiration, but the audience I attract is far more likely to actually earn.

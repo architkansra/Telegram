@@ -2,142 +2,57 @@
 
 # Building AI Agent Workflows That Actually Ship
 
-I've spent the last two years moving from "let's see what this prompt does" to running agent pipelines that process thousands of tasks weekly. The gap between a clever demo and a production workflow is wider than most tutorials suggest. Here's what I've learned the hard way.
+I spent three months building an agent that turned out to be a glorified if-statement chain. It looked impressive in demos and fell apart the moment a user gave it a task that didn't match my happy path. This is what I learned rebuilding it properly.
 
-## The Architecture That Stuck
+## What an AI Agent Workflow Actually Is
 
-After three major rewrites, my team settled on a pattern that looks boring but works: **orchestrator → specialized agents → shared memory → validation gate**.
+An agent workflow is a sequence of steps where an LLM decides what to do next, executes a tool, observes the result, and loops until the task is complete. The key word is *decides*. If every step is predetermined, you have a script, not an agent. The LLM is the router, and your tools are the nodes it routes through.
+
+The simplest useful pattern I've found is the ReAct loop: Reason, Act, Observe. The model thinks out loud about what it needs, calls a tool, reads the output, and decides whether to continue or respond. Everything more sophisticated is a variation of this.
+
+## The Four Components I Actually Use
+
+**1. A planner with a constrained output format.** I don't let the model ramble. I force it to emit JSON with three fields: `thought`, `action`, and `action_input`. If it doesn't match the schema, I retry with the error appended to the prompt. This eliminates roughly 80% of parse failures.
+
+**2. A tool registry.** Each tool has a name, a description, and a JSON schema for its inputs. I keep descriptions under 40 tokens. Long descriptions confuse the model about *when* to use the tool versus just answering directly. I learned this the hard way after an agent kept calling a database lookup tool for questions it could have answered from its own context.
+
+**3. A state object.** A simple dictionary that persists across turns: `{"task": ..., "steps_taken": [], "current_output": ..., "errors": []}`. The model sees a serialized version of this on every turn. When state gets long, I summarize the oldest entries rather than truncating — truncation loses information the model may need.
+
+**4. A hard stop condition.** Maximum 12 steps per task. If the agent hasn't finished by step 12, I return a partial result with a clear "incomplete" flag. Without this, I had an agent once loop 47 times calling the same search tool with slightly varied queries, burning through my API budget in 20 minutes.
+
+## The Architecture That Worked
+
+Here's the pattern I settled on after several iterations:
 
 ```
-User Request → Orchestrator (plans + routes) → Specialist Agents (execute) → 
-Shared Context Store → Validator (accept/reject/retry) → Response
+User input → Planner → [Tool call → Observer → Planner]* → Final answer
 ```
 
-The orchestrator doesn't execute. It only plans and routes. This separation matters because when execution logic leaks into planning, you get circular reasoning loops that burn tokens and time.
+The planner is a single LLM call. It receives the user task, the tool schemas, and the current state. It outputs either a tool call or a final answer. The observer is just a function that runs the tool and formats the output. No LLM in the observer — that was my first mistake. I had tried to add a "reflection" LLM between every tool call and it added latency and cost with zero accuracy improvement on my benchmarks.
 
-### Concrete Stack Choices
+I use a single model for the planner. I tested routing easy steps to a smaller model and hard steps to a larger one, but the classification step itself was unreliable — it misclassified about 15% of the time, sending complex reasoning to the cheap model. Not worth it.
 
-- **Orchestration**: LangGraph (state machines beat free-form chains for debuggability)
-- **Specialist agents**: Single-purpose prompts with strict JSON schemas, called via function calling
-- **Context store**: Redis with TTL — 4 hours for active sessions, 30 days for audit logs
-- **Validation**: Pydantic models + custom business logic validators
-- **Observability**: LangSmith traces + custom metrics dashboard (latency, token cost, retry rate, success rate)
+## Tool Design Lessons
 
-We evaluated AutoGen, CrewAI, and custom graphs. LangGraph won because state transitions are explicit — you can see exactly where a workflow stalled without guessing.
+Tools should be atomic and idempotent. "Search the web" is too broad. "Search documentation for X using keyword Y" with a specific endpoint is better. I have one tool that failed in production because it combined "fetch data" and "format data" — when formatting failed, the fetch had already mutated state and I couldn't retry cleanly.
 
-## Specialist Agent Design
-
-Each agent does one thing. Not "research and summarize." Research. Or summarize. The prompt template is always:
-
-```python
-SYSTEM = """You are a {role}. 
-Input: {input_schema}
-Output: {output_schema} (strict JSON)
-Constraints: {hard_constraints}
-Failure mode: Return {{"error": "reason", "retryable": bool}}"""
-```
-
-Example — the **Extractor** agent:
-- Input: raw HTML + CSS selectors
-- Output: `{"fields": {"title": str, "price": float, "in_stock": bool}, "confidence": float}`
-- Constraint: confidence < 0.7 → mark retryable
-- Cost: ~$0.003 per call (GPT-4o-mini)
-
-We version these prompts like code. `extractor_v3` handles dynamic pricing widgets that `v2` missed. Rollback is one config change.
-
-## The Shared Context Problem
-
-Early versions passed full conversation history between agents. Token costs exploded. Now we use a **context manifest**:
-
-```json
-{
-  "session_id": "abc-123",
-  "artifacts": {
-    "raw_html": "s3://bucket/abc-123/raw.html",
-    "extracted": "s3://bucket/abc-123/extracted.json",
-    "enriched": "s3://bucket/abc-123/enriched.json"
-  },
-  "metadata": {
-    "extractor_version": "v3",
-    "extractor_confidence": 0.91,
-    "enricher_latency_ms": 340
-  }
-}
-```
-
-Agents read only what they need from S3. The manifest stays in Redis (< 2KB). This cut inter-agent token transfer by 94%.
-
-## Validation Gates
-
-Every workflow ends at a validator. Not an LLM judge — deterministic code.
-
-```python
-def validate_product_extraction(result: ExtractionResult) -> ValidationResult:
-    errors = []
-    if result.price <= 0:
-        errors.append("price must be positive")
-    if result.confidence < 0.75:
-        errors.append("confidence below threshold")
-    if not result.in_stock and result.price > 1000:
-        errors.append("high-value item marked out of stock — manual review")
-    
-    return ValidationResult(
-        passed=len(errors) == 0,
-        errors=errors,
-        requires_human=len(errors) > 0 and result.price > 1000
-    )
-```
-
-LLM-as-judge is too inconsistent for production. We use it only for **escalation triage** — routing failed validations to the right human queue.
-
-## Retry Logic That Doesn't Loop Forever
-
-```python
-MAX_RETRIES = 3
-BACKOFF_BASE = 2  # seconds
-
-def execute_with_retry(agent, input_data, context):
-    for attempt in range(MAX_RETRIES):
-        result = agent.run(input_data, context)
-        if result.success:
-            return result
-        if not result.retryable:
-            return result  # fail fast
-        
-        # Exponential backoff with jitter
-        sleep = BACKOFF_BASE ** attempt + random.uniform(0, 1)
-        time.sleep(sleep)
-        
-        # Escalate context for next attempt
-        context.add_retry_context(attempt, result.error)
-    
-    return FailureResult("max retries exceeded", context)
-```
-
-Key insight: **pass retry context to the agent**. The extractor gets told "attempt 2: previous error was 'selector mismatch on price element'." It adjusts selectors. Success rate on retry 2 jumps from 12% to 67%.
-
-## Metrics We Actually Watch
-
-| Metric | Target | Alert Threshold |
-|--------|--------|-----------------|
-| End-to-end latency (p95) | < 8s | > 15s |
-| Token cost per task | < $0.08 | > $0.15 |
-| First-attempt success | > 85% | < 75% |
-| Human escalation rate | < 3% | > 5% |
-| Validator false positive | < 1% | > 2% |
-
-We don't track "agent accuracy" in isolation. It's meaningless without cost and latency context.
+Return structured data from tools, not prose. If your tool returns "The user has 3 orders, the most recent is #4521 placed on Tuesday," the model has to parse that sentence. Return `{"order_count": 3, "latest_order_id": 4521}` and the model uses it directly. This single change reduced my error rate by about 30%.
 
 ## The Honest Limitation
 
-**Long-horizon planning still fails.** 
+Here's the trade-off nobody talks about: **agent workflows are terrible at tasks that require consistent judgment across many steps.** My agent can reliably research a topic and compile a summary in 4-6 steps. But ask it to review 50 customer support tickets and categorize each one according to a 12-category taxonomy, and accuracy drops to around 60% by ticket 30 because context gets polluted with earlier categorizations. The model starts anchoring on its own previous labels.
 
-If a task requires more than 7-8 sequential agent steps with conditional branching, the orchestrator's plan quality degrades sharply. We've tried chain-of-thought prompting, tree-of-thought, and fine-tuned planners. None reliably handle "if step 3 returns X, do Y, else do Z, then merge results" beyond shallow depth.
+For high-volume repetitive classification, I now use a simple batch LLM call with a fixed prompt per item, no agent loop. It's less elegant but 94% accurate versus 60%. The agent architecture earns its keep on open-ended, multi-step tasks where the path isn't known in advance — research, debugging, multi-tool orchestration. For anything with a predictable structure, skip the agent.
 
-Our workaround: **decompose into sub-workflows with human checkpoints**. The orchestrator plans at the milestone level (research → extract → enrich → validate), not the micro-step level. Humans approve milestone transitions for complex flows. It's not fully autonomous, but it ships.
+## My Current Setup
 
-## What's Next for Us
+- **Model:** GPT-4o for planning, with temperature 0.1. I tried 0.0 but it occasionally produced malformed JSON; 0.1 added enough variation to fix that without hurting determinism.
+- **Orchestration:** LangGraph. I evaluated CrewAI and AutoGen but LangGraph's explicit state machine gave me the debugging visibility I needed. When an agent fails, I need to see exactly which step produced which output.
+- **Observability:** Every tool call, planner output, and state transition gets logged to a JSON file. I review failures weekly. About 60% of failures are tool description issues, 30% are state management bugs, and 10% are genuinely hard reasoning failures.
+- **Cost:** Average task costs $0.04-$0.12 depending on tool calls. The hard stop at 12 steps is as much a budget control as a correctness one.
 
-- **Structured output enforcement**: Moving from JSON schema prompts to guided decoding (llama.cpp / outlines) to eliminate parse failures entirely
-- **Cost-aware routing**: Simple tasks → Haiku / 4o-mini; complex reasoning → Sonnet / 4o; only the hardest → Opus
-- **Regression test suite
+## Getting Started
+
+If you're building your first agent, start with two tools and a 5-step limit. Don't add memory, don't add multi-agent coordination, don't add reflection loops. Get the ReAct loop working reliably on a single well-defined task. Once you can trace a failure to a specific step in under two minutes, you're ready to add complexity.
+
+The hardest part isn't the LLM calls. It's writing tool descriptions precise enough that the model uses them correctly the first time. I spend more time iterating on descriptions than on any other part of the system.

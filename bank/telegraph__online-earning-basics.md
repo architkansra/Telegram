@@ -1,23 +1,79 @@
 # Online earning basics
 
-# The Foundations of Sustainable Online Earning
+# Online Earning Basics: What I'd Do With £100 and a Spare Evening
 
-I’ve been building income streams from a laptop for years, and the truth is that “basics” often get overcomplicated. What follows is what actually works when you strip away the hype and focus on repeatable systems.
+I started online earning with a £40 second-hand webcam, a free OBS Studio download, and one client who needed short product videos. That first payment was £35, and it changed how I thought about work: the internet was not a lottery, just a slower shop window.
 
-### Start with a skill you can monetize directly
-The most reliable entry point is offering a service or product that solves a specific problem. I chose freelance writing because it required only a laptop and an internet connection, but the principle applies whether you’re designing logos, coding, translating, or tutoring. What matters is that there’s a market willing to pay for the outcome you deliver.
+The simplest way to understand online earning is to separate it into three lanes:
 
-### Choose platforms that match your goal—not just the loudest ones
-Early on, I tested three different marketplaces. One connected me with long-term clients but had a steep approval process. Another offered quick gigs at lower rates. The third required building a portfolio before any work appeared. I settled on the middle path: a platform that balanced accessibility with client quality, and I built my profile around three concrete examples of work I’d already done. The key was not chasing the platform with the most traffic, but the one where my target clients actually looked.
+1. **Freelance services** — you sell time and skill: writing, editing, design, admin, coding, video editing, bookkeeping.
+2. **Digital products** — you make something once and sell it repeatedly: templates, presets, guides, spreadsheets, stock assets.
+3. **Audience-based income** — you publish useful content, then earn through ads, sponsorships, memberships, or affiliate links.
 
-### Set up a simple tracking system from day one
-I kept a basic spreadsheet with four columns: client, project type, hours worked, and payment received. That was it. No fancy analytics, no automated funnels. Just a monthly total and a note on what felt sustainable. After a few months, the data showed a clear pattern: two types of projects accounted for 80% of my income. I doubled down on those and phased out the rest. If you’re just starting, a notebook or a free Google Sheet will serve the same purpose.
+Most beginners fail because they try all three in the same month. I would pick one lane for 30 days and ignore the rest.
 
-### Diversify slowly, not all at once
-I’ve seen newcomers try to run a shop, teach a course, and take freelance gigs simultaneously within their first three months. That usually ends in burnout and zero momentum. Instead, I built one reliable stream, stabilized it, then added a second. The second stream was a passive product I created once and could sell repeatedly. It didn’t replace the active work immediately, but it grew over time without requiring proportional hours.
+If I were starting again with £100, I would choose freelance services first. It is the fastest route to real money because you are selling a clear result to one person, not trying to build a crowd.
 
-### One honest limitation: income scales with visibility, not just effort
-Here’s the trade-off: the more visible you are—through a portfolio, reviews, or searchability—the higher your rates can climb. But visibility takes consistent, often unpaid, output upfront. I’ve had months where I worked the same hours as a previous high-earning month but earned less simply because my profile hadn’t been updated or my outreach had stalled. Acknowledging that marketing and self‑promotion are part of the job—even for technically skilled work—has been the biggest shift in my results.
+Here is the exact sequence I would follow.
 
-### The core habit that keeps it sustainable
-Every week, I dedicate a fixed block of time solely to improving one aspect of the business: a new sample piece, a tweaked profile, or reaching out to two potential clients. It’s not glamorous, and it doesn’t show up in a headline, but it’s the difference between a project that fades and one that compounds. The work is quiet, the numbers are modest at first, and the path is straightforward if you’re willing to treat it as a practice rather than a get‑rich‑quick scheme.
+## 1. Choose a narrow offer
+
+Do not advertise yourself as “virtual assistant” or “content creator.” Those labels are too broad. Choose a specific outcome with a clear deliverable.
+
+Examples:
+
+- “I will turn one 20-minute Zoom recording into a cleaned transcript and 10 short clips.”
+- “I will design a 5-page Notion client onboarding template.”
+- “I will rewrite your product descriptions for Shopify, up to 10 items.”
+- “I will edit a 3-minute YouTube video with captions and background music.”
+
+A narrow offer makes pricing easier and reduces the awkward back-and-forth that kills early momentum.
+
+## 2. Build a tiny portfolio
+
+You do not need a full website. I would create a one-page portfolio in Notion or Carrd, then include three samples:
+
+- one paid sample if you can get it,
+- one self-made sample,
+- one breakdown showing before and after.
+
+For video, use OBS Studio and CapCut. For design, use Canva. For writing, use Google Docs. For delivery and organisation, use Notion. Keep everything simple enough that a stranger can understand it in 30 seconds.
+
+## 3. Set a beginner price, not a desperate price
+
+New freelancers often charge so little that they attract difficult clients. I would start around £15 to £25 per hour, or a fixed £40 to £90 per small project. That is low enough to compete and high enough to protect your time.
+
+If you charge £20 per hour and complete two £60 projects in a week, that is £120. Platform fees on places like Upwork or Fiverr can take roughly 10% to 20%, so I always calculate net income before celebrating.
+
+## 4. Send 20 targeted messages
+
+This is the unglamorous part. I would send 20 personalised messages in one sitting. Not copy-paste spam. Each message should mention one specific thing about the client’s work and suggest one small improvement.
+
+A simple structure:
+
+> “Hi [name], I noticed your [product/video/page] has [specific detail]. I help with [specific service]. I could make [specific result] for £[price]. If useful, I can send two sample ideas. Either way, no pressure.”
+
+Track every message in a spreadsheet: name, platform, date sent, reply, outcome. After 20 messages, you will know whether your offer is weak or your targeting is wrong.
+
+## 5. Collect payment safely
+
+Use platform escrow where possible. For direct clients, use Stripe or PayPal invoices. I would avoid starting work before payment is secured, even for small jobs. A 50% deposit on fixed-price work is reasonable for direct clients; platform escrow handles this automatically.
+
+## 6. Deliver slightly more than promised
+
+Not wildly more. Just enough to make the next purchase easy. If the brief asks for 10 clips, deliver 12. If it asks for a template, include a short Loom video showing how to use it. Small extras create repeat work, and repeat work is where online earning becomes stable.
+
+## 7. Reinvest the first £100 carefully
+
+Once the first £100 lands, I would not buy an expensive course. I would spend roughly:
+
+- £25 on a better microphone or lighting,
+- £20 on a domain name for a simple portfolio,
+- £20 on Canva Pro or another tool that speeds up delivery,
+- £35 kept in reserve for tax or platform fees.
+
+Skill improves faster than equipment, but cheap equipment that causes client complaints is a false economy.
+
+## The limitation I would not skip
+
+Online earning is not passive at the beginning. Even digital products need traffic, trust, and a reason to buy. The trade-off is simple: you

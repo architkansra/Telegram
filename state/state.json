@@ -32,11 +32,11 @@
   "last_commit": "3714ff768efb134a1256ded350fb9cf33a651834",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Mistral Discovery: Frontier AI in the hands of scientists",
+    "topic": "Automation tips",
     "until": 0,
-    "started_by": "stars_paid_media",
+    "started_by": "bluesky",
     "used_by": [
-      "stars_paid_media"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -119,13 +119,18 @@
     "ai-s-year-of-uncertain-funding-wsj": 1797965457.9162903,
     "new-iaea-training-applying-ai-to-strengthen-nuclear-security": 1797966705.5747328,
     "is-ai-moving-beyond-the-transformer-ieee-spectrum": 1797967050.7727022,
-    "mistral-discovery-frontier-ai-in-the-hands-of-scientists": 1797967343.3250163
+    "mistral-discovery-frontier-ai-in-the-hands-of-scientists": 1797967343.3250163,
+    "barnet-vs-leicester-city": 1797967391.364575,
+    "i-automated-client-onboarding-with-zapier-and-calendly-for-2": 1797967504.1189456,
+    "online-earning-basics": 1797967705.4610226,
+    "content-automation": 1797967783.1675868,
+    "automation-tips": 1797967843.0967283
   },
   "warmup": {
-    "last_run": "2026-12-22 19:20",
-    "spent": 12,
-    "queue_posts": 5,
-    "bank_posts": 0
+    "last_run": "2026-12-22 19:31",
+    "spent": 40,
+    "queue_posts": 13,
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,

@@ -1,42 +1,43 @@
 # Automation tips
 
-# Automation Tips From Someone Who Actually Uses Them
+# Automation tips that actually stuck in my workflow
 
-People ask how I get through repetitive admin work without burning out. The answer isn't a secret tool. It's a handful of small automations that each save 10–20 minutes a day, compounding into real hours every week.
+I've wasted more hours setting up automations than they've saved me. Most "productivity" automations are solutions looking for a problem. Here are the few that survived after the novelty wore off.
 
-Here's what's actually running in my workflow.
+## 1. Text expansion for the boring stuff
 
-## 1. Text expansion for anything I type more than three times
+I use Espanso (free, open source). Three snippets I type daily:
 
-I use Espanso (free, open source) on desktop and Text Replacement on iOS. Short triggers expand into full blocks:
-
-- `;sig` → my email signature with links
-- `;inv` → a standard invoice follow-up message
+- `;sig` → full email signature
 - `;addr` → my mailing address
-- `;zoom` → my recurring meeting link
+- `;zoom` → my standing Zoom link
 
-Rule of thumb: if I type the same sentence twice in a week, it becomes a snippet. Setup took about an hour. I've never measured the savings precisely, but I'd estimate 15 minutes a day on email alone.
+That's it. I tried expanding to 40+ snippets once. Couldn't remember any of them. Three is the sweet spot. The trigger character matters too — semicolon before the shortcut prevents accidental expansions mid-word.
 
-## 2. Zapier for the "middle" tasks
+## 2. A "downloads graveyard" cron job
 
-The most valuable automation I have connects my contact form to a Google Sheet, which then triggers a Slack message to me and a welcome email to the submitter. Total build time: 30 minutes. It replaced about 4 hours a week of copy-paste work.
+Every night at 2 AM, a script moves files older than 14 days from `~/Downloads` into `~/Downloads/_archive/YYYY-MM`. I set this up 18 months ago and haven't touched it since. My Downloads folder used to be a 200-file mess. Now it stays under 30 files.
 
-I keep the rule strict: only automate tasks that are **identical every time** and have a clear trigger and outcome. "Summarize this thread and draft a reply" is not automatable yet. "When a form is submitted, log it and notify me" is.
+The script is 12 lines of bash. `find` with `-mtime +14`, then `mv`. Total setup time: 20 minutes. Worth more than any paid organizer app I've tried.
 
-## 3. Calendar blocking with buffer time
+## 3. Email rules, ruthlessly
 
-I block 90-minute focus windows and add a 15-minute buffer after every meeting. The buffer is the automation — it's a calendar rule I set once. Without it, meetings bleed into each other and I spend the afternoon catching up.
+Not "smart" filters — dumb, explicit rules. Receipts → folder. Newsletters → folder. Anything with "unsubscribe" in the body but from a human → inbox (important exception). I have 11 rules total. Each one took 30 seconds to create and saves me the daily scan of "is this worth opening?"
 
-## 4. A single "inbox zero" filter
+## 4. Calendar blocks as automation
 
-One email rule: anything with "unsubscribe" in the body skips the inbox and lands in a folder I check twice a week. Not perfect — important newsletters sometimes get caught — but it cut my inbox volume by roughly 60%.
+This sounds dumb but: I put "deep work" as a recurring 90-minute block on Tuesday and Thursday mornings, with notifications off. It's the only thing on my calendar that isn't a meeting with another human. Treating focus time like an appointment with a colleague is what finally made it stick.
 
-## 5. Weekly review checklist (templated)
+## 5. The Make/Zapier trap
 
-Every Friday I run through the same Notion checklist: reconcile expenses, clear downloads folder, review next week's calendar, archive completed projects. The template auto-duplicates. Takes 25 minutes. Prevents the "I forgot to do X" spiral.
+I built a beautiful Zapier chain once: new Stripe payment → create Notion page → Slack message → update spreadsheet. It broke silently for 6 weeks because of a field name change. I only noticed when a client asked why I hadn't followed up.
+
+Lesson: if an automation has more than 3 steps, I now add a "heartbeat" — a daily ping to myself confirming it ran. Or I just don't build it. Two-step automations (trigger → action) are boring but they don't lie to you.
 
 ## The honest trade-off
 
-Automation has a maintenance cost. When a tool updates its API, a Zap breaks. When I change my email provider, every snippet needs updating. I spend roughly 2 hours a month fixing broken automations. That's still a net win — but it's not zero effort, and anyone selling you "set it and forget it" is overselling.
+Every automation I keep requires maintenance I'd rather skip. The cron job needs the archive folder to exist. The Espanso snippets need backing up. The email rules need pruning when a service changes its sender address.
 
-Start with one thing. Text expansion is the easiest win. Add one more automation only after the first feels invisible.
+My rule now: I only automate something if I've done it manually at least 10 times and it's genuinely annoying. Not "I could automate this" — "I'm tired of doing this." That filter has saved me from building dozens of automations that would've become technical debt.
+
+What's the one automation you actually use every day?

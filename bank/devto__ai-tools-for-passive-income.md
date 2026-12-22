@@ -1,111 +1,97 @@
 # AI tools for passive income
 
-# How I Built a $400/Month Passive Income Stack With AI Tools (And Where It Breaks)
+# How I Built a $400/Month Passive Income Stream Using AI Tools (Without Writing Code)
 
-I didn't set out to build a passive income portfolio. I set out to stop doing the same repetitive tasks manually.
+Six months after I got laid off from a mid-level marketing role, I had two things: a laptop and an obsession with figuring out whether AI could actually make money while I slept. Not "make money" in the guru sense. In the boring, unglamorous sense of a few hundred dollars landing in my account each month with minimal ongoing work.
 
-Twelve months ago, I was spending 15-20 hours a week on content repurposing, keyword research, and basic code generation for client projects. Now those same tasks take me 3-4 hours. The difference didn't go into leisure — it went into building assets that pay me while I sleep.
+Here's what actually worked, what didn't, and the one tool that did 80% of the heavy lifting.
 
-Here's the actual stack, the real numbers, and the one thing nobody tells you about maintenance.
+## The Strategy I Settled On
 
-## The Core Stack (What I Actually Pay For)
+I tried four approaches before finding one that stuck:
 
-**Content Generation & Repurposing**
-- **Claude Pro** ($20/month) — Primary writing, editing, and content strategy. I use it to turn one long-form piece into 8-12 derivative assets: Twitter threads, LinkedIn posts, newsletter sections, video scripts.
-- **ChatGPT Plus** ($20/month) — Code generation, regex patterns, quick API integrations. The browsing feature saves me hours on competitor research.
-- **Descript** ($24/month) — Video editing via transcript. I record once, it cuts, captions, and exports for TikTok, Reels, and YouTube Shorts simultaneously.
+1. AI-generated blog content monetized with ads — too slow, too competitive
+2. AI-assisted freelance copywriting — not passive at all
+3. Print-on-demand with AI-generated designs — decent margins, terrible customer acquisition
+4. **Digital products sold on marketplaces** — this is the one that worked
 
-**Distribution & Automation**
-- **Make (formerly Integromat)** ($29/month Core plan) — The glue. 12 active scenarios moving content between Notion, Buffer, Webflow, and Airtable.
-- **Buffer Essentials** ($6/month per channel, I run 3) — Scheduling with first-comment automation for hashtags.
-- **Notion** (Free personal) — Content database, editorial calendar, asset library.
+The concept is simple: create a useful digital product once, list it on a marketplace with built-in traffic, and let the platform handle discovery and payments. The AI's job is to compress the creation phase from weeks to days.
 
-**SEO & Research**
-- **Ahrefs Lite** ($99/month) — Keyword clustering, content gap analysis, backlink monitoring for 5 sites.
-- **AlsoAsked** (Free tier, 10 searches/day) — Question-based keyword expansion.
+## The Product I Built
 
-**Total monthly tool cost: ~$218**
+I chose Notion templates. Specifically, a project management template for freelancers. I picked this niche because:
 
-## The Workflow That Actually Runs Unattended
+- I'd used Notion daily for three years and understood the pain points
+- The search volume on Etsy and Gumroad for "freelancer project management template" was solid but not dominated by big players
+- Templates have near-zero marginal cost — I sell the same file thousands of times
 
-### 1. Idea → Keyword Cluster (15 minutes)
-I dump a rough topic into Ahrefs' Keywords Explorer, filter for KD ≤ 15, volume ≥ 200, export to CSV. Claude reads the CSV and outputs a content brief with:
-- Primary keyword + 5-8 semantic variations
-- Search intent classification
-- Suggested H2/H3 structure
-- 3 "people also ask" questions to answer
+The template includes: a client tracker, invoice log, project timeline with dependencies, and a weekly review dashboard. Not revolutionary. Just organized.
 
-### 2. Brief → Draft (45 minutes)
-Claude writes the first draft using my tone guide (a 2-page markdown file in the project knowledge). I edit for accuracy, add personal examples, insert internal links. Total human time: ~30 minutes for a 2,500-word piece.
+## The AI Tools and Exact Workflow
 
-### 3. One Asset → Twelve Distribution Pieces (Automated)
-A Make scenario watches my Notion "Published" database. When status changes:
-- Pushes to Webflow (blog)
-- Generates 3 Twitter threads via Claude API (different angles: tactical, contrarian, story)
-- Creates LinkedIn carousel outline
-- Extracts 60-second video script
-- Adds to newsletter queue in ConvertKit
-- Logs everything in Airtable for analytics
+### Step 1: Research with Perplexity
 
-**Human touchpoint:** I review the Twitter threads and LinkedIn outline (5 minutes). Everything else publishes automatically.
+I used Perplexity to analyze the top 20 best-selling freelancer templates on Etsy. I asked it to extract common features, pricing patterns, and gaps in negative reviews. Key finding: most templates lacked a proper invoicing workflow. That became my differentiator.
 
-### 4. Video Recording → Multi-Platform Shorts (20 minutes)
-I record one 3-minute talking-head video in Descript. It:
-- Removes filler words automatically
-- Generates captions with 95% accuracy
-- Exports 9:16, 1:1, and 16:9 versions
-- Make scenario uploads to TikTok, Reels, Shorts via Buffer
+Cost: $20/month for Perplexity Pro.
 
-### 5. Weekly Maintenance (45 minutes Monday)
-- Check Ahrefs for ranking changes on target keywords
-- Review Make scenario error logs (usually 0-2/week)
-- Update Notion content database with performance data
-- Approve next week's newsletter send
+### Step 2: Content and Copy with Claude
 
-## The Revenue Side (Real Numbers, 3 Streams)
+I wrote the template documentation, listing copy, and email sequences using Claude. I gave it my own rough notes and asked it to structure them clearly. The listing description on Etsy went through about six iterations — I kept tweaking based on what keywords were actually showing up in search.
 
-**Stream 1: Affiliate Content Sites (2 sites)**
-- 47 articles total, targeting KD 5-20 keywords
-- Average 2,200 words per article
-- Monthly organic traffic: ~18,000 combined
-- Amazon Associates + 3 SaaS affiliate programs
-- **Current: $280-320/month** (highly seasonal, Q4 doubles)
+Cost: $20/month for Claude Pro.
 
-**Stream 2: Digital Product (Notion Template System)**
-- One $47 template pack, one $27 mini-course
-- Sold via Gumroad, fulfilled automatically
-- Traffic from blog CTAs + newsletter (1,200 subscribers)
-- **Current: $80-150/month**
+### Step 3: Design with Canva AI
 
-**Stream 3: Sponsored Newsletter Placements**
-- 1,200 subscribers, 42% open rate
-- 1-2 placements/month at $75 each
-- **Current: $75-150/month**
+I'm not a designer. Canva's AI features (text-to-design and background removal) let me create clean mockup images showing the template in use. These mockups are what actually drive clicks on Etsy.
 
-**Total range: $435-620/month** (12-month average: ~$480)
+Cost: $13/month for Canva Pro.
 
-## The Honest Limitation Nobody Mentions
+### Step 4: Template Creation in Notion
 
-**Content decay is real, and AI accelerates it.**
+This part was manual. AI can't build a good Notion template for you. I spent about 12 hours building and testing the template, breaking it, rebuilding it. I used Notion's built-in AI to write placeholder content and generate sample data.
 
-I published 34 articles in month 3. By month 9, 11 had lost 40%+ traffic because competitors published better resources, Google updated, or the keyword intent shifted. AI lets you publish faster, which means you accumulate decaying assets faster.
+### Step 5: Distribution
 
-My actual maintenance burden isn't creating new content — it's refreshing old content. Every quarter I:
-- Identify articles with >30% traffic drop (Ahrefs → Content Audit)
-- Have Claude rewrite sections with updated data/examples
-- Re-publish with "Updated [month]" note
-- Resubmit to GSC
+I listed on three platforms simultaneously:
 
-This takes 3-4 hours/quarter per site. If I stop, revenue drops 15-20% within 6 months.
+- **Etsy** — highest traffic, but 6.5% transaction fee + listing fees
+- **Gumroad** — lower traffic, 10% flat fee, better for email capture
+- **Notion Marketplace** — free listing, but takes 20% of sales
 
-**The trade-off:** AI reduces *creation* time by 70% but doesn't eliminate *maintenance* time. The "passive" in passive income caps at about 80% automation. The last 20% — strategic updates, relationship management for affiliates, product iteration — still requires human judgment.
+Total setup time: roughly 40 hours over two weeks. Total tool cost: $53/month.
+
+## The Numbers After Six Months
+
+I'm not going to pretend this was an overnight success. Here's the honest trajectory:
+
+- **Month 1:** $47 (mostly friends and family)
+- **Month 2:** $128
+- **Month 3:** $215
+- **Month 4:** $340
+- **Month 5:** $398
+- **Month 6:** $412
+
+Current monthly average sits around $400. Revenue is split roughly 60% Etsy, 30% Gumroad, 10% Notion Marketplace.
+
+The Etsy listing now ranks on page one for "freelancer notion template" and "project management notion template for freelancers." That organic placement is what makes it passive — I spend maybe two hours per month on customer support emails and occasional template updates.
 
 ## What I'd Do Differently
 
-1. **Start with one distribution channel, not five.** I spent 6 weeks building the Make automation for 7 platforms. 80% of revenue comes from organic search + newsletter. The social short-form channels have contributed <$50 total.
+**Start with email capture from day one.** On Gumroad, I gave buyers the option to join my email list. About 35% opt in. That list now has 280 subscribers, and when I released a second template (a client onboarding kit), I emailed them and made $340 in a single day with zero ad spend. That's the real passive income engine — a warm list, not marketplace algorithms.
 
-2. **Build the product first, content second.** My template pack took 3 weekends to build. The content funnel took 8 months to match its monthly revenue. Reverse the order next time.
+If I'd started building that list in month one instead of month four, I'd be significantly further along.
 
-3. **Track revenue per article, not traffic.** Two articles with 500 visits/month each: one makes $120 (high-intent affiliate), one makes $3 (display ads). I optimize the former.
+## The Honest Limitation
 
-## The
+Here's what nobody selling AI courses will tell you: **the product itself is not where AI shines.** I spent 12 hours manually building the Notion template. Claude wrote my listing copy, Perplexity did my research, and Canva made my images — but the actual product, the thing people pay for, required human judgment and domain expertise.
+
+AI is an acceleration layer. It handles the 40% of work that is research, writing, and asset creation. The remaining 60% — understanding the customer's problem, designing the solution, testing it, iterating based on real feedback — that's still human work. And it's the part that actually matters.
+
+If you're looking for a button that generates passive income, AI isn't it. If you're looking for a way to go from idea to sellable product in two weeks instead of two months, it genuinely delivers.
+
+## My Current Stack (Monthly Cost: $53)
+
+| Tool | Purpose | Cost |
+|------|---------|------|
+| Perplexity Pro | Market research | $20 |

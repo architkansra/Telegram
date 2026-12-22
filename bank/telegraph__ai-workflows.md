@@ -1,37 +1,35 @@
 # AI workflows
 
-# AI Workflows That Work Across Any Timeframe
+# The Three-Step AI Workflow I Actually Use Every Week
 
-I built my first AI-assisted workflow in the early days of accessible large models, and what started as a simple experiment has become a reliable part of how I handle repetitive writing, research, and data-organization tasks. The goal wasn’t to chase every new release, but to create a structure that stays functional regardless of which model is sitting at the top of the leaderboard.
+I run a small content operation — newsletters, long-form posts, and the occasional research brief — and for a long time I treated AI tools the way most people do: one prompt, one output, then a frantic editing session. It worked, but it was slow and the results had that faintly generic ring that readers can smell a mile off.
 
-### The core structure I use
+What changed things was splitting the work into three distinct stages, each with a different tool and a different job. The workflow is simple enough to explain in a sentence: research with Perplexity, draft with Claude, polish with a plain text editor and my own two eyes. But the details matter, so here they are.
 
-Every workflow I set up follows the same three-phase pattern. It’s not fancy, but it’s held up for years without needing a full rebuild.
+## Stage one: research with Perplexity
 
-**1. Input definition** – I start by deciding exactly what the system needs to produce. If I’m generating article outlines, I list the required sections, the target word count per section, and any constraints (tone, banned phrases, reference requirements). This step takes me about five minutes, and it’s the difference between a workflow that spits out unusable text and one that gives me a solid starting point.
+I start every piece in Perplexity, not because it writes well — it doesn't, not for final copy — but because it finds things fast and shows its work. For a typical research brief I'll run four or five queries: the topic itself, the strongest opposing argument, a statistic I vaguely remember from months ago, and one query phrased as a question a sceptical reader would ask.
 
-**2. Prompt engineering as code** – I don’t write prompts in freeform chat every time. Instead, I treat the prompt like a small script: system instructions, user context, and output format are separated. I use a consistent structure that looks like this:
-- `System: You are a [role]. Follow these formatting rules: ...`
-- `User: [specific task, e.g., “Generate a comparison table of X vs Y based on these three criteria.”]`
-- `Output: JSON with keys [list]`
+The output I care about isn't the prose. It's the citation list. I open each source in a new tab and read the relevant paragraph myself. This takes about twenty minutes and it's the single highest-leverage step in the whole workflow, because it stops me from repeating claims that turned out to be shaky on closer inspection. I've caught at least a dozen half-remembered statistics this way that would have embarrassed me.
 
-I keep these prompts in plain-text files under version control. That way, I can update the model name or API endpoint without rewriting the logic.
+## Stage two: drafting with Claude
 
-**3. Post-processing and handoff** – Raw LLM output almost always needs a light edit. I run the output through a simple filter—either a Python script that checks for required sections, or a manual pass where I verify facts against my own notes. The last step is exporting to the format I actually use: a markdown file for publishing, a CSV for data, or a plain-text email.
+Once I have notes — actual notes, written in my own words, not a paste of Perplexity's summary — I move to Claude for the draft. The prompt I use is boring on purpose:
 
-### Tools that have stayed useful
+> Write a first draft of an article based on these notes. Tone: practical, first-person, slightly dry. Length around 900 words. Do not invent statistics. If a point needs a source I haven't given you, flag it with [SOURCE NEEDED]. Use subheadings every 200-250 words.
 
-I’ve found that the specific model matters far less than the surrounding infrastructure. Over the years, I’ve settled on a small, stable toolkit:
+Two things make this work. First, the notes are mine, written by hand, so the voice survives. Second, the instruction to flag missing sources instead of fabricating them is the whole ballgame — without it, you'll get confident-sounding claims that trace back to nothing.
 
-- **A capable large language model** (I rotate between available options, but the workflow doesn’t depend on any single one’s quirks).
-- **A scripting environment** – Python is my default, primarily for the post-processing step. A simple `requests` call or a local `subprocess` invocation is all I need.
-- **A file-organization system** – I keep all prompts, input data, and output in a single directory, organized by task type. No fancy database required; a flat structure with clear naming conventions has been sufficient.
-- **An automation trigger** – This could be a cron job, a simple button in a local UI, or a keyboard shortcut. The point is that running the workflow takes one action, not a sequence of decisions.
+I read the draft once, top to bottom, without editing. I'm checking for structure, not sentences. Does the argument move? Is there a point where I'd stop reading? I mark those spots with a bracketed note and move on.
 
-### One honest limitation
+## Stage three: the human pass
 
-The workflow I described saves me significant time on repetitive tasks, but it’s not a replacement for deep, original thinking. The LLM is excellent at restructuring, summarizing, and formatting information that already exists in some form. When I need to synthesize genuinely new insights or analyze a situation with no prior data, I still do the heavy lifting myself. The trade-off is that I get speed and consistency on the predictable side of my work, but I accept that the creative, zero-to-one moments still require my direct attention.
+This is where the real work happens, and it's the step most people skip. I copy the draft into a plain text editor — no formatting, no highlighting, no AI suggestions blinking at me — and rewrite it line by line. I keep maybe sixty percent of the sentences. The rest I rephrase in my own rhythm, or cut entirely.
 
-### Getting started if you want to try it
+For a 900-word piece this takes about forty-five minutes. That's the cost. The benefit is that the final text sounds like a person wrote it, because a person did, even if the scaffolding came from a machine.
 
-If you’d like to set up something similar without investing a lot of time upfront, here’s a concrete first step: choose one recurring writing task you do (a weekly report, a client update, a content outline) and write a prompt that includes exactly what you want
+## The honest trade-off
+
+The limitation: this workflow is slower than pure AI generation by a factor of roughly three, and it's slower than pure human writing by about twenty percent. What you buy with that time is reliability. I haven't published a factual error in eight months, and my open rates have climbed steadily since I started treating the AI as a research assistant and first-drafter rather than an author.
+
+If you need volume above all else, this isn't your workflow. But if you need pieces that hold up when a reader actually checks your sources, three stages with one human checkpoint beats one prompt every time.
