@@ -5,7 +5,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1797964465.7109568,
-    "article": 1797952413.6927547,
+    "article": 1797967279.4950995,
     "devto": 1797963301.607375,
     "bluesky": 1797963301.607375,
     "hashnode": 1797955447.3222108,
@@ -16,7 +16,7 @@
     "telegram_channel": 1797955447.3222108,
     "affiliate_deals": 1797955447.3222108,
     "telegraph": 1797963301.607375,
-    "stars_paid_media": 1797942902.5014977,
+    "stars_paid_media": 1797967279.4950995,
     "wordpress": 1797901332.1381104,
     "buttondown": 1797901332.1381104,
     "star_subscriptions": 1797901332.1381104,
@@ -29,14 +29,14 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "a34b79f6fd3fe07e4ecf2654f17133819f1a273d",
+  "last_commit": "3714ff768efb134a1256ded350fb9cf33a651834",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Is AI Moving Beyond the Transformer? - IEEE Spectrum",
+    "topic": "Mistral Discovery: Frontier AI in the hands of scientists",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "stars_paid_media",
     "used_by": [
-      "hashnode"
+      "stars_paid_media"
     ]
   },
   "topic_blocklist": {
@@ -118,7 +118,8 @@
     "how-to-sell-a-29-notion-template-that-updates-itself-with-za": 1797964893.7681744,
     "ai-s-year-of-uncertain-funding-wsj": 1797965457.9162903,
     "new-iaea-training-applying-ai-to-strengthen-nuclear-security": 1797966705.5747328,
-    "is-ai-moving-beyond-the-transformer-ieee-spectrum": 1797967050.7727022
+    "is-ai-moving-beyond-the-transformer-ieee-spectrum": 1797967050.7727022,
+    "mistral-discovery-frontier-ai-in-the-hands-of-scientists": 1797967343.3250163
   },
   "warmup": {
     "last_run": "2026-12-22 19:20",
@@ -209,7 +210,9 @@
       "9bd253cf546faae3",
       "54d2210717ce2d1d",
       "99e5addeee491e73",
-      "ac884f48204774c6"
+      "ac884f48204774c6",
+      "6e2baef1fe24d054",
+      "62751b23c07b9c3c"
     ],
     "social": [
       "6c521ef2ac985d63"
@@ -339,8 +342,8 @@
     "date": "2026-12-22",
     "counts": {
       "telegraph": 1,
-      "stars_paid_media": 1,
-      "article": 3,
+      "stars_paid_media": 2,
+      "article": 4,
       "social": 5,
       "hashnode": 1,
       "pinterest": 1,
@@ -350,7 +353,7 @@
     },
     "posted": {
       "telegraph": 1,
-      "article": 3,
+      "article": 4,
       "social": 1
     },
     "failed": {
@@ -363,11 +366,11 @@
     },
     "last_result_ts": {
       "telegraph": "2026-12-22T00:00:21Z",
-      "article": "2026-12-22T15:15:39Z",
+      "article": "2026-12-22T19:22:27Z",
       "social": "2026-12-22T15:15:13Z",
       "hashnode": "2026-12-22T16:09:58Z"
     }
   },
-  "heartbeat": 1797964435.2223654,
+  "heartbeat": 1797967240.4143074,
   "pending_reminders": {}
 }
