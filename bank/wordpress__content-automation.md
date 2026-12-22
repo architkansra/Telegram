@@ -1,69 +1,27 @@
 # Content automation
 
-# How I Built a Content Automation System That Actually Publishes
+# Content Automation: What I Actually Automate and What I Still Do by Hand
 
-I used to spend an evening drafting three posts, formatting images, and scheduling social updates. Now I spend about two hours a week checking a queue.
+I run a content operation that publishes several posts a week across a couple of sites, and over time I've learned that "content automation" is a phrase that means very different things to different people. Some folks picture a machine that spits out finished articles. What I actually do is automate the boring, repetitive edges around writing — research collection, formatting, scheduling, distribution — while keeping the thinking and the voice stubbornly manual.
 
-My system has four parts: idea capture, draft generation, review, and publishing. It is not fully autonomous. I keep a human gate before anything goes live.
+Here's the honest breakdown of my stack, with numbers.
 
-## Idea capture
+## What I automate
 
-I use a simple Notion database with these fields:
+**1. Topic and keyword intake.** I have a simple script that pulls search-volume and difficulty data for a seed list of keywords and dumps the results into a spreadsheet. It runs on a schedule and costs me nothing but API credits — roughly a few dollars a month. The output is a prioritized list, not a strategy. I still pick what to write.
 
-- Topic
-- Angle
-- Audience
-- Source link
-- Priority
-- Status
+**2. First-pass research collection.** For each chosen topic, I run a scraper that gathers the top-ranking pages, pulls their headings and key facts, and saves them as plain-text notes. This saves me about 45 minutes per article. The catch: the notes are raw and often wrong or outdated, so I treat them as a starting point, never a source of truth.
 
-I add ten ideas in about fifteen minutes. Most come from reader questions, search queries I see in analytics, and gaps I notice in my own archive. The ideas that get drafted first are the ones with a clear reader problem and a specific example I can use.
+**3. Outline generation.** I feed the notes plus my own angle into a model and ask for three outline options. I pick one and rewrite it. This step alone used to take me 30 minutes; now it's closer to 5.
 
-## Draft generation
+**4. Formatting and publishing workflow.** My draft gets pushed to WordPress via an API call: title, slug, categories, tags, featured image alt text, and scheduled publish time all set automatically based on front matter. That's another 15 minutes saved per post, and it eliminates the typo-prone manual steps I used to rush through at the end.
 
-A scheduled automation checks the database for rows marked "ready to draft" and sends them to the OpenAI API with a prompt template I maintain. The template includes:
+**5. Distribution.** After publish, a webhook fires that posts a short excerpt and link to my social channels and queues a newsletter draft. I review the newsletter before sending. Total hands-on time: about 2 minutes.
 
-- Target reader
-- Desired word count
-- Required section structure
-- Tone notes
-- A request for one concrete example, one number, and one caveat
+## What I refuse to automate
 
-Each draft lands in a Google Doc with a title, outline, body, meta description, and suggested tags. The API cost is roughly a few cents per draft, which is cheaper than the time I used to spend staring at a blank page.
+The actual writing. I've tested fully generated articles and the results were flat — grammatically fine, structurally competent, and completely forgettable. Readers can feel the absence of a specific person with a specific opinion. I also won't automate fact-checking, internal linking strategy, or the final headline. Those are where the real value lives, and where a wrong call costs trust.
 
-## Review
+## My honest limitation
 
-This is where the system earns its keep. I read every draft and do four things:
-
-1. Fix the opening so it sounds like me, not a template.
-2. Check every fact, number, and claim against the source.
-3. Add one personal detail or field note that the model could not know.
-4. Cut anything that sounds padded.
-
-Review takes twelve to twenty minutes per post. When the draft is solid, I change the status to "approved."
-
-## Publishing
-
-Another automation takes approved documents and creates a WordPress draft through the REST API. It sets categories, tags, and a featured image pulled from an image API based on a keyword. It also fills the SEO meta fields.
-
-I still click publish manually. That final check catches layout issues, image mismatches, and awkward formatting. It also prevents a bad draft from going live while I am away from my desk.
-
-## Social and newsletter snippets
-
-Once a post is published, the system generates three short variants for social posts and one snippet for the newsletter. Those go into a scheduling tool. I review them before they are queued because automated social copy often overstates the point.
-
-## Results
-
-The system moved me from about four hours per post to roughly forty-five minutes. I now publish three times per week with the same effort I used to spend on one.
-
-The error rate is low but real: one incorrect statistic slipped through in about forty posts. That is why the review step is non-negotiable.
-
-## The trade-off
-
-The biggest risk is not bad writing. It is polished fluff. If the idea database is thin, the automation produces competent, empty posts very efficiently. Speed amplifies whatever quality exists upstream.
-
-I also still write alt text and fix image mismatches by hand. Automated images are convenient, but they do not always match the example in the text.
-
-## What I would keep manual
-
-If I were rebuilding this from scratch, I would automate capture, drafting, formatting, and scheduling. I would keep three things manual: idea selection, fact checking, and the final publish click. That is the boundary where automation saves time without costing trust.
+Automation made me faster, but it also made me lazier in one way: I stopped reading source material deeply because the scraper "already summarized it." I caught myself publishing a stat I hadn't verified because it sounded plausible in the notes. The fix was simple and unglamorous — I now read at least two primary sources per article before writing, no exceptions. Automation earns its keep on the edges; the center of the work stays human, and that's the trade-off I'm comfortable with.
