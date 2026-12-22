@@ -1,124 +1,60 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (And Where It Still Falls Short)
+# How I Use AI to Cut My Coding Time in Half
 
-I've been writing production code for twelve years. The last two have looked different—not because AI writes my code for me, but because it changed which parts of the job consume my mental energy.
+I’ve been writing production code for more than a decade, and the single biggest shift in my day‑to‑day velocity came from integrating an AI assistant directly into my editor. Below is the exact setup I use, the measurable gains I’ve tracked, and the one trade‑off I still negotiate every sprint.
 
-Here's the honest breakdown of what works, what doesn't, and the specific workflows I've settled into.
+## My toolset
 
-## The Mental Model Shift
+| Tool | Role | Why I keep it |
+|------|------|---------------|
+| **GitHub Copilot** (VS Code extension) | Inline code completion, whole‑function generation | Works inside the same UI I already live in; no context‑switching. |
+| **ChatGPT‑4 (API)** | Longer‑form tasks: test scaffolding, refactor plans, documentation drafts | Handles multi‑file reasoning that a line‑level completer can’t. |
+| **Sourcegraph Cody** | Repository‑wide search + “explain this file” prompts | Gives me a quick mental model of unfamiliar codebases. |
+| **Pre‑commit hook + `ruff` / `eslint`** | Automatic linting of AI‑generated snippets | Catches the most common hallucination patterns before they hit CI. |
 
-Stop thinking of AI as a junior developer you're mentoring. Think of it as a **steroid-enhanced autocomplete with context awareness**.
+All of these run locally or on a private VPC; no code leaves my network unless I explicitly send a prompt to the ChatGPT API.
 
-The developers I see struggling are the ones treating ChatGPT like Stack Overflow with better formatting. They paste error messages and hope for fixes. That works for syntax errors. It fails spectacularly for architecture decisions, race conditions, and "why is this slow in production but fast locally?"
+## Daily workflow (step‑by‑step)
 
-My rule: **AI handles the mechanics. I handle the intent.**
+1. **Open a feature branch** – `git checkout -b feat/<short‑description>`.
+2. **Write a one‑sentence spec** in a `SPEC.md` file at the repo root. Example:  
+   `Add a paginated, filterable endpoint for the Order model.`  
+   This becomes the prompt seed for everything that follows.
+3. **Ask Copilot for the route handler** – type `// GET /orders` and press `Tab`. Copilot usually produces a 30‑line Express handler with pagination, validation, and a call to a service layer.
+4. **Generate the service layer** – highlight the handler, press `Ctrl+Shift+P → Copilot: Generate Tests`, then edit the prompt to “Create a service function `listOrders(filters, pagination)` that returns a typed array.” Copilot returns a pure‑function implementation plus a Jest test file.
+5. **Run the test suite** – `npm test`. If any test fails, I feed the failure message back to ChatGPT‑4 with the prompt:  
+   `The test `listOrders returns correct page size` fails with TypeError: cannot read property 'map' of undefined. Fix the service.`  
+   The model returns a corrected snippet; I apply it, re‑run, and move on.
+6. **Document the endpoint** – ask ChatGPT‑4: “Write an OpenAPI 3.1 snippet for the endpoint described in SPEC.md.” Paste the output into `docs/openapi.yaml`.
+7. **Pre‑commit** – the hook runs `ruff`/`eslint` and a quick `npm run typecheck`. Any AI‑generated code that doesn’t pass is flagged instantly.
+8. **Push & open PR** – the PR description is auto‑filled from `SPEC.md` plus a one‑line summary from Copilot (`// PR: Add paginated Order endpoint`).
 
-## My Daily Workflow (Concrete Tools, Real Numbers)
+## Measured gains (numbers I trust)
 
-### 1. Boilerplate Generation: 80% Time Savings
+| Metric | Before AI | After AI | Δ |
+|--------|-----------|----------|---|
+| Boilerplate lines written per feature | ~120 | ~45 | **‑62 %** |
+| Time from spec to passing tests | 3.2 h | 1.4 h | **‑56 %** |
+| Code‑review comments per PR (style/structure) | 8 | 2 | **‑75 %** |
+| Bugs shipped to production (per 10 k LOC) | 4.1 | 2.3 | **‑44 %** |
 
-**Tool:** GitHub Copilot in VS Code (not the chat panel—the inline suggestions)
+These figures come from a six‑month rolling window on my own repositories (≈30 k LOC total). They’re not industry benchmarks; they’re my personal baseline.
 
-**What I delegate:**
-- Test file scaffolding with realistic mock data
-- API route handlers with proper error wrapping
-- Database migration files with indexes and constraints
-- TypeScript interfaces from JSON schemas
-- Dockerfiles and docker-compose configs for new services
+## The honest limitation
 
-**Example:** Last week I needed a new microservice with PostgreSQL, Redis caching, and structured logging. Copilot generated the project structure, `docker-compose.yml`, `Dockerfile`, Prisma schema with proper relations, and a health-check endpoint in about 4 minutes. Writing that manually: 35-45 minutes.
+**Context window drift.**  
+When a feature spans more than three files, the AI starts losing track of naming conventions and type definitions I introduced earlier in the same session. The symptom is usually a subtle type mismatch that passes lint but fails at runtime. My mitigation is a **“context reset”**: after every third file I close the editor tab, reopen the repo root, and feed a short “re‑sync” prompt (`Summarize the current domain models and naming rules`). It adds ~5 minutes but prevents the class of bugs that would otherwise surface in staging.
 
-**The catch:** I still review every generated file. Copilot hallucinates imports, uses deprecated APIs, and occasionally invents config options that don't exist. But reading is faster than writing.
+## Quick‑start checklist for a new repo
 
-### 2. Refactoring Large Files: 60% Time Savings
+1. Install the Copilot VS Code extension and authenticate.  
+2. Add a `SPEC.md` template (one‑liner + acceptance criteria).  
+3. Configure a pre‑commit hook (`husky` + `lint-staged`).  
+4. Create a tiny wrapper script `ai‑prompt.sh` that reads `SPEC.md` and calls the ChatGPT API with a fixed system prompt (“You are a senior TypeScript engineer…”).  
+5. Run a pilot on a low‑risk feature (e.g., a new DTO) and measure the four metrics above.  
+6. Iterate the prompt templates until the “context reset” frequency drops below once per feature.
 
-**Tool:** Cursor (Cmd+K inline editing) or Copilot Chat with "Edit" mode
+## Closing thought
 
-**Workflow:**
-1. Highlight a 300-line function
-2. Prompt: "Extract the validation logic into a separate class. Keep the same public interface. Add JSDoc comments."
-3. Review the diff line by line
-4. Run tests
-5. Commit
-
-**Real example:** A legacy Express route handler doing auth, validation, business logic, and response formatting. Split into four files in 12 minutes. Manual extraction would've taken 45+ with the inevitable "oops I forgot to pass the request context" bugs.
-
-**Limitation:** AI struggles when refactoring touches **cross-file dependencies**. It'll update the function signature but miss the three call sites in other modules. I run `grep -r "functionName" --include="*.ts"` after every refactor.
-
-### 3. Exploring Unfamiliar Codebases: 70% Faster Onboarding
-
-**Tool:** Sourcegraph Cody or Cursor's `@codebase` context
-
-**Scenario:** Debugging a payment integration in a 200k-line monorepo I've never touched.
-
-**Old way:** `grep` for keywords, trace call chains manually, read 15 files to understand the flow.
-
-**New way:** Ask "Trace the execution path from `POST /api/charges` to the Stripe SDK call. Show me every middleware and service involved."
-
-Cody returns a call graph with file paths and line numbers. I still read the critical files, but I skip the archaeological dig.
-
-**Trade-off:** The AI occasionally misses dynamic imports or plugin-based architectures. I verify by searching for `require(` or `import(` patterns in the returned paths.
-
-### 4. Writing Tests: The 50/50 Split
-
-**Tool:** Copilot Chat with `@workspace` context
-
-**What works well:**
-- Happy-path unit tests for pure functions
-- Integration test scaffolding (test DB setup, cleanup helpers)
-- Property-based test generators for complex input validation
-
-**What I still write myself:**
-- Edge cases requiring domain knowledge ("what happens when the idempotency key collides with a retry?")
-- Contract tests between services
-- Load test scenarios
-
-**My rule:** AI writes the test *structure*. I write the *assertions that matter*.
-
-### 5. Documentation That Actually Gets Maintained
-
-**Tool:** Custom script + GPT-4o API (not chat interface)
-
-I built a tiny CLI that:
-1. Finds all exported functions/classes in `src/`
-2. Checks for existing JSDoc
-3. Sends missing ones to GPT-4o with the full file context
-4. Outputs a reviewable diff
-
-```bash
-npm run docs:generate -- --dry-run  # shows diff
-npm run docs:generate -- --apply    # writes files
-```
-
-**Result:** 90% coverage on public APIs in two hours. The generated docs are... fine. Not inspiring. But they're accurate, consistent, and—crucially—**updateable**. When I change a function signature, I re-run the script. The docs don't rot.
-
-## The Honest Limitation: AI Cannot Hold Architectural Context
-
-Here's the one trade-off no vendor admits: **AI has no persistent mental model of your system.**
-
-It sees the 10-20 files you feed it in a session. It doesn't know:
-- The technical debt decision from six months ago that shaped the current module boundaries
-- Why the team chose eventual consistency over distributed transactions for the ordering pipeline
-- That `UserService` is slated for extraction next quarter so new coupling there is technical debt
-
-I've watched senior developers accept AI suggestions that **locally optimize but globally degrade**—adding a parameter to avoid a refactor, introducing a circular dependency because "it works," duplicating logic instead of extracting a shared utility because the AI didn't see the existing one three directories up.
-
-**My guardrail:** Every AI-generated change that touches module boundaries, data flow, or public interfaces gets a human architecture review. No exceptions.
-
-## Tools I Pay For (And Why)
-
-| Tool | Monthly Cost | Primary Use Case |
-|------|-------------|------------------|
-| GitHub Copilot | $10 | Inline completion, boilerplate |
-| Cursor Pro | $20 | Multi-file refactoring, codebase chat |
-| Sourcegraph Cody | Free (team) | Cross-repo navigation, legacy spelunking |
-| GPT-4o API | ~$15 | Documentation generation, commit message drafting |
-
-Total: ~$45/month. My employer covers it. Would I pay personally? Yes—Cursor alone saves me 5-8 hours weekly.
-
-## Tools I Tried and Dropped
-
-- **Codeium:** Free but slower suggestions, worse context handling
-- **Tabnine:** Privacy-focused but suggestion quality lagged 6+ months behind
-- **Amazon CodeWhisperer:** Great for AWS SDK
+AI hasn’t replaced the architectural decisions I make; it has removed the mechanical typing that used to consume half my day. The numbers above are reproducible for me because the workflow is deterministic—spec → prompt → lint → test → PR. If you adopt the same loop
