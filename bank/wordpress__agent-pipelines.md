@@ -1,63 +1,109 @@
 # Agent pipelines
 
-# How I Build Agent Pipelines That Don't Fall Apart After Three Steps
+# How I Built an Agent Pipeline That Runs My Content Business While I Sleep
 
-I've shipped enough multi-step agent systems to stop trusting the happy path. The first version of any pipeline always looks elegant in a notebook: prompt in, tools called, answer out. Then it hits real inputs and unravels. Here's the architecture I actually run in production, and the one trade-off I accepted to make it stable.
+I spent six weeks building a multi-agent pipeline that researches topics, drafts posts, checks them, and publishes to WordPress. It now handles roughly 70% of my publishing volume. The other 30% still needs me, and that's by design.
 
-## The Six-Stage Shape
+Here's the architecture, the mistakes, and the numbers.
 
-Every pipeline I build follows the same six stages, in this order:
+## What "Agent Pipeline" Actually Means
 
-1. **Intake** — normalize the request into a typed schema before any model sees it
-2. **Plan** — a single LLM call produces a structured plan (JSON, not prose)
-3. **Dispatch** — deterministic code walks the plan and calls tools
-4. **Validate** — each tool result is checked against a schema before it re-enters context
-5. **Synthesize** — final answer assembled from validated results only
-6. **Audit** — log the plan, every tool call, token counts, and the final output
+A single LLM call is a tool. An agent pipeline is a chain of specialized agents, each with a narrow job, passing structured state from one to the next. The key word is *structured*. If agent B reads free-form text from agent A, errors compound fast.
 
-The reason this survives contact with reality is that stages 2 and 4 are separated by code I control. The model proposes; my code disposes. That single boundary eliminated roughly 70% of the silent failures I used to see.
+My pipeline has five agents:
 
-## Intake: Kill Ambiguity Early
+1. **Scout** — finds topics from keyword lists and existing post gaps
+2. **Researcher** — pulls facts, stats, and source URLs
+3. **Writer** — drafts the post in my voice using a style guide
+4. **Editor** — checks claims, tone, and formatting rules
+5. **Publisher** — formats markdown, uploads media, creates the WordPress draft
 
-I never let raw user text reach the planner. Intake parses it into a small Pydantic model with maybe five fields: `goal`, `constraints`, `entities`, `output_format`, `max_steps`. If parsing fails, the pipeline returns a clarification prompt instead of guessing. This costs one extra round-trip but prevents the planner from hallucinating intent.
+Each one writes to a shared JSON state object. No agent sees another's chain-of-thought. It only sees the fields it needs.
 
-## Planning: Force Structured Output
+## The Stack
 
-The planner gets the typed intake and returns a list of steps like this:
+- Python 3.11 with `asyncio`
+- LangGraph for orchestration (state graph, not chains)
+- OpenAI `gpt-4o` for Writer and Editor, `gpt-4o-mini` for Scout and Researcher
+- PostgreSQL for state persistence and audit logs
+- Redis for job queues and rate-limit tracking
+- WordPress REST API with application passwords
+- n8n as the trigger layer (cron + webhook)
+
+Total infrastructure cost: about $40–$60 per month at my volume. The biggest line item is the Writer model.
+
+## State Shape
+
+Everything flows through one object:
 
 ```json
-[
-  {"step": 1, "action": "search_docs", "args": {"query": "..."}, "depends_on": []},
-  {"step": 2, "action": "summarize", "args": {"target": "$step1.result"}, "depends_on": [1]}
-]
+{
+  "job_id": "uuid",
+  "topic": "string",
+  "keywords": ["string"],
+  "research": {
+    "facts": [{"claim": "...", "source_url": "...", "confidence": 0.0}],
+    "gaps": ["string"]
+  },
+  "draft": {"title": "...", "body": "...", "meta": {...}},
+  "editor_notes": [{"severity": "low|med|high", "note": "..."}],
+  "status": "queued|researching|writing|editing|publishing|done|failed"
+}
 ```
 
-I use a schema-validated response (function calling or JSON mode) and reject anything that doesn't conform. Prose plans are useless because downstream code can't reliably parse them. I cap plans at eight steps; beyond that, the failure rate climbs steeply.
+The Editor can set `status` back to `writing` with a revision note. That loop runs at most three times before the job escalates to me. This single guardrail prevented more bad publishes than anything else.
 
-## Dispatch: Deterministic, Not Agentic
+## Step-by-Step Build
 
-Here's where I diverge from the "let the model decide everything" crowd. Dispatch is plain Python. It reads the plan, resolves dependencies between steps, runs independent steps in parallel where safe, and passes results forward. No model in the loop. Tools are registered in a dict mapping action names to callables, and every callable has a timeout (I default to 15 seconds).
+### 1. Start with the contract, not the prompt
 
-Parallelism matters more than people think. A plan with three independent lookups that run sequentially costs 3x the latency for no benefit.
+I wrote the JSON schema first. Then I wrote prompts that *must* output valid JSON matching it. I validate with Pydantic on every boundary. If validation fails, the agent retries once with the error injected, then fails the job. No silent corruption.
 
-## Validation: The Stage Most People Skip
+### 2. Give each agent one tool
 
-Every tool result gets validated before it's added to the context that feeds synthesis. I check three things:
+- Scout: search API + a list of my top 50 performing posts
+- Researcher: search API + URL fetcher with a 3-second timeout
+- Writer: none (pure generation from state)
+- Editor: none (pure evaluation)
+- Publisher: WordPress REST API + media upload
 
-- Did it return without an exception?
-- Does it match the expected schema?
-- Is it non-empty (or explicitly allowed to be empty)?
+The moment I gave the Writer a search tool, quality dropped. It started "researching" mid-draft and drifted off-topic. Narrow scope wins.
 
-Failures here don't kill the pipeline. They produce a structured error object that the synthesizer receives with a flag like `{"status": "failed", "reason": "timeout"}`. The synthesizer can then either skip that branch or report partial results. This is far better than letting a malformed blob poison the final answer.
+### 3. Add observability before features
 
-## Synthesis and Audit
+Every agent logs: input tokens, output tokens, latency, model used, and the full prompt hash. I store these in Postgres. When a post reads wrong, I can replay the exact inputs. Without this, debugging a bad draft takes hours.
 
-Synthesis only sees validated results. I pass them as a JSON block in the system prompt with clear instructions to cite which step each claim came from. Audit logs everything to a structured store (I use a simple Postgres table) including token counts per stage, which makes cost regressions trivial to spot.
+### 4. Gate publishing behind a human checkpoint
 
-## The Trade-off I Accepted
+The Publisher only creates a *draft* in WordPress, never a published post. I review drafts in batches. The 30% I rewrite by hand is mostly the ones where the Editor escalated or where the topic needs personal experience I can't synthesize.
 
-I gave up adaptive replanning. When a step fails, my pipeline does not ask the model to rewrite the plan on the fly. It either uses fallback logic I've written or returns partial results with an explanation. This means the system is less clever than a fully agentic loop, and it occasionally gives up on problems a human could have salvaged. But the failure modes are bounded and debuggable, which matters more to me than the marginal wins. Fully autonomous replanning is where pipelines become undebuggable, and undebuggable systems don't survive contact with users.
+### 5. Rate-limit the queue, not just the API
 
-## What I'd Tell Anyone Starting Out
+I cap the pipeline at 12 jobs per day. Not because of API limits — because reviewing 12 drafts is my daily ceiling. If the Scout finds 40 topics, they queue. Quality of oversight matters more than throughput.
 
-Start with five stages, not six. Drop audit until you have something worth measuring. Add parallelism before you add cleverness. And never, ever let the model parse its own tool output — that's the single highest-leverage mistake I see repeated.
+## Mistakes I Made
+
+**Skipping the Editor's revision loop.** First version: Writer → Publisher. Output was fast and bad. Roughly one in four drafts had a fabricated statistic. The Researcher had the facts, but nothing forced the Writer to use them.
+
+**Letting agents chat.** I tried a "discussion" mode where Writer and Editor exchanged messages. Token usage tripled, quality didn't improve. Structured state beats conversation every time.
+
+**No idempotency on publish.** Early on, a retry created duplicate drafts. Fix: `job_id` becomes the WordPress slug prefix. Re-running a job updates the existing draft instead of creating a new one.
+
+## The Honest Trade-off
+
+The pipeline is great at *format*. It's mediocre at *insight*. It will produce a clean, well-structured, factually sound post about almost anything in my niche. It will not produce a post where I say "I tried this for three months and here's what broke." That's the 30% I still write myself.
+
+If your content strategy depends on personal experience and voice, an agent pipeline should be your junior writer, not your replacement. Automate the research scaffolding and the formatting. Keep the judgment.
+
+## Numbers After 90 Days
+
+- Jobs run: ~840
+- Jobs completed without escalation: ~588 (70%)
+- Average cost per published draft: $0.38
+- Average time from queue to WordPress draft: 4 minutes
+- Duplicates or bad publishes: 0 (after the idempotency fix)
+- Hours saved per week: roughly 14
+
+## Getting Started
+
+If you want to build this, start smaller than you think. One agent, one narrow task, one validated output. Add the next agent only when the previous one is boring and reliable. Boring is the goal.
