@@ -32,11 +32,11 @@
   "last_commit": "55edcdda04c910cc573292b61316cc65ade2c4d8",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "A cron job that scrapes Hacker News 'who is hiring' threads every Monday, feeds ",
+    "topic": "Build a subdomain\u2011based AI affiliate link rotator that pulls offers from multipl",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -260,7 +260,8 @@
     "a-calendly-to-gumroad-pipeline-that-delivers-ai-coaching-ses": 1798048027.0457194,
     "a-zapier-to-telegram-bot-that-turns-stripe-disputes-into-ref": 1798048194.77548,
     "a-notion-database-trigger-that-converts-client-feedback-into": 1798048336.7479532,
-    "a-cron-job-that-scrapes-hacker-news-who-is-hiring-threads-ev": 1798049457.0619643
+    "a-cron-job-that-scrapes-hacker-news-who-is-hiring-threads-ev": 1798049457.0619643,
+    "build-a-subdomain-based-ai-affiliate-link-rotator-that-pulls": 1798049916.7401578
   },
   "warmup": {
     "last_run": "2026-12-23 17:53",
