@@ -11,10 +11,13 @@ Har naya video state/source_capture/videos.jsonl me "ready" status ke saath
 jata hai — clipping ke waqt wahi se uthaya jayega.
 """
 
+import asyncio
 import html
 import json
 import os
 import re
+import subprocess
+import tempfile
 from datetime import datetime, timedelta, timezone
 
 import httpx
@@ -456,6 +459,73 @@ async def _youtube_rss(url: str, client: httpx.AsyncClient) -> list[dict]:
     return await _latest_youtube(client, channel_id)
 
 
+def _yt_dlp_instagram(url: str) -> tuple[list[dict], str]:
+    match = re.search(r"instagram\.com/([^/?]+)", url)
+    if not match:
+        return [], "invalid instagram url"
+    handle = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", prefix="ig-cookies-", delete=False)
+    try:
+        with handle:
+            handle.write(config.INSTAGRAM_COOKIES)
+        os.chmod(handle.name, 0o600)
+    except Exception:
+        try:
+            os.remove(handle.name)
+        except OSError:
+            pass
+        raise
+    try:
+        result = subprocess.run(
+            [
+                "yt-dlp",
+                "--cookies",
+                handle.name,
+                "--flat-playlist",
+                "--playlist-end",
+                str(VIDEOS_PER_SOURCE),
+                "--print",
+                "%(id)s|%(title)s|%(url)s",
+                url,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+    finally:
+        try:
+            os.remove(handle.name)
+        except OSError:
+            pass
+    if result.returncode != 0:
+        return [], (result.stderr or result.stdout or "")[-120:]
+    out = []
+    for line in result.stdout.splitlines():
+        parts = line.split("|")
+        if len(parts) < 3 or not parts[0].strip():
+            continue
+        video_id = parts[0].strip()
+        post_url = parts[2].strip()
+        if "instagram.com" not in post_url:
+            post_url = f"https://www.instagram.com/p/{video_id}/"
+        out.append({
+            "video_id": video_id,
+            "title": parts[1].strip() or video_id,
+            "published": "",
+            "url": post_url,
+            "kind": "instagram",
+        })
+    return out[:VIDEOS_PER_SOURCE], ""
+
+
+async def _instagram_cookie_fallback(url: str, reason: str) -> tuple[list[dict], str]:
+    if not getattr(config, "INSTAGRAM_COOKIES", ""):
+        return [], reason
+    try:
+        return await asyncio.to_thread(_yt_dlp_instagram, url)
+    except Exception as exc:
+        return [], f"{type(exc).__name__}: {str(exc)[:80]}"
+
+
 async def _anything_instagram(url: str) -> tuple[list[dict], str]:
     try:
         import anything_api
@@ -470,7 +540,8 @@ async def _anything_instagram(url: str) -> tuple[list[dict], str]:
             fields="node.code,node.media_type,node.caption.text,node.accessibility_caption",
         )
         if not result.get("ok"):
-            return [], str(result.get("reason") or "api-anything fail")[:80]
+            reason = str(result.get("reason") or "api-anything fail")[:80]
+            return await _instagram_cookie_fallback(url, reason)
         rows = result.get("data") if isinstance(result.get("data"), list) else []
         out = []
         for row in rows:
@@ -490,7 +561,7 @@ async def _anything_instagram(url: str) -> tuple[list[dict], str]:
             })
         return out[:VIDEOS_PER_SOURCE], ""
     except Exception as exc:
-        return [], f"{type(exc).__name__}: {str(exc)[:80]}"
+        return await _instagram_cookie_fallback(url, f"{type(exc).__name__}: {str(exc)[:80]}")
 
 
 async def run_once() -> dict:

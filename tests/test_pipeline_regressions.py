@@ -355,5 +355,45 @@ class PipelineRegressionTest(unittest.TestCase):
             self.assertEqual(first["new_videos"], 0)
 
 
+    def test_source_cookies_platform_selection(self):
+        with (
+            patch.object(clip_pipeline.config, "YOUTUBE_COOKIES", "yt-data"),
+            patch.object(clip_pipeline.config, "INSTAGRAM_COOKIES", "ig-data"),
+        ):
+            self.assertEqual(clip_pipeline._source_cookies("https://www.youtube.com/watch?v=x"), "yt-data")
+            self.assertEqual(clip_pipeline._source_cookies("https://youtu.be/x"), "yt-data")
+            self.assertEqual(clip_pipeline._source_cookies("https://www.instagram.com/p/abc/"), "ig-data")
+            self.assertEqual(clip_pipeline._source_cookies("https://www.twitch.tv/videos/1"), "yt-data")
+
+    def test_instagram_cookie_fallback_parses_yt_dlp(self):
+        fake = subprocess.CompletedProcess(
+            args=[], returncode=0,
+            stdout="abc|First post|https://www.instagram.com/p/abc/\ndef|Second post|\n",
+            stderr="",
+        )
+        with (
+            patch("anything_api.call", new=AsyncMock(return_value={"ok": False, "reason": "HTTP 429"})),
+            patch.object(source_capture.config, "INSTAGRAM_COOKIES", "ig-data"),
+            patch.object(source_capture.subprocess, "run", return_value=fake) as run,
+        ):
+            videos, err = asyncio.run(source_capture._anything_instagram("https://www.instagram.com/test.user"))
+        self.assertEqual(err, "")
+        self.assertEqual([v["video_id"] for v in videos], ["abc", "def"])
+        self.assertEqual(videos[1]["url"], "https://www.instagram.com/p/def/")
+        self.assertTrue(all(v["kind"] == "instagram" for v in videos))
+        self.assertIn("--cookies", run.call_args[0][0])
+
+    def test_instagram_cookie_fallback_without_cookies_returns_reason(self):
+        with (
+            patch("anything_api.call", new=AsyncMock(return_value={"ok": False, "reason": "HTTP 429"})),
+            patch.object(source_capture.config, "INSTAGRAM_COOKIES", ""),
+            patch.object(source_capture.subprocess, "run") as run,
+        ):
+            videos, err = asyncio.run(source_capture._anything_instagram("https://www.instagram.com/test.user"))
+        self.assertEqual(videos, [])
+        self.assertEqual(err, "HTTP 429")
+        run.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
