@@ -265,10 +265,10 @@
     "is-kit-reached-300-stars-100-stars-in-just-one-month-typescr": 1798054879.331121
   },
   "warmup": {
-    "last_run": "2026-12-23 19:54",
-    "spent": 40,
-    "queue_posts": 7,
-    "bank_posts": 8
+    "last_run": "2026-12-23 20:13",
+    "spent": 13,
+    "queue_posts": 2,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
