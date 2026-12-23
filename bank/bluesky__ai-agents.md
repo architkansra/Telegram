@@ -1,15 +1,23 @@
 # AI agents
 
-# Building AI agents that actually finish the job
+# AI Agents Handle My Repetitive Online Work
 
-I've spent the last year running agents in production for data extraction, support triage, and code review. The ones that survive share three traits: narrow scope, a small tool budget, and a hard stop condition.
+I run a small portfolio of affiliate sites and digital products. For months, I manually checked price changes, copied form submissions into a spreadsheet, and wrote the same follow-up emails. Now I use three AI agents to do that work while I sleep.
 
-**Scope.** One task, defined input and output. Not "handle our support." Instead "classify incoming tickets into 8 categories and draft a reply for the top 3." Narrow scope makes failure modes enumerable instead of infinite.
+**Agent one: price monitoring.** A headless browser agent logs into a vendor portal every six hours, extracts pricing tables, and posts changes to a private Slack channel. It costs about $12 a month in compute and has caught three unannounced price hikes that would have eaten my margin.
 
-**Tool budget.** I cap agents at 3–5 tools. Web search, one database query, one write action. When I jumped from 4 to 9 tools in a test, classification accuracy dropped 18% — the model spent cycles choosing instead of executing.
+**Agent two: support triage.** Connected through the Gmail API, this agent reads my support inbox, sorts messages into refund, technical, or partner categories, and drafts replies using a vector store of my past responses. It handles roughly forty messages a day. I review and send. My time in the inbox dropped from ninety minutes to about eight.
 
-**Stop condition.** Max steps (I use 8), max tokens (4000), or a confidence threshold. Without this, agents loop forever on ambiguous tasks. I burned $140 in API calls on one runaway agent before adding limits.
+**Agent three: payouts.** A workflow agent watches Stripe webhooks, verifies that commissions hit a $100 threshold, and triggers PayPal mass payouts through the API. It runs once a week and has never missed a payment in six months.
 
-**The trade-off:** narrow agents are boring and need orchestration glue. But they're debuggable. A monolithic "do everything" agent that fails is a black box you can't reason about.
+Here is how I set each one up:
 
-One honest limitation: agents still hallucinate tool arguments. I validate every output before acting. It adds latency, but it's saved me from embarrassing writes more than once.
+1. Pick one repetitive task that follows clear rules and involves structured data.
+2. Give the agent exactly three tools—no more. My browser agent gets "visit page," "extract table," and "post to Slack." Nothing else.
+3. Set a hard budget cap. I limit each agent to $50 a month in API costs so a runaway loop cannot drain the account.
+4. Require human approval for anything that moves money or sends email to a customer.
+5. Review logs weekly and prune any step the agent failed more than twice.
+
+The honest limitation: agents break when interfaces change. A vendor redesigned their login page and my price monitor failed for three days before I noticed. I now check agent logs every Monday, which removes some of the time savings but prevents silent failures.
+
+If you are building this, start with read-only tasks. Never give an agent write access to your bank account or main domain until it has run in shadow mode for at least thirty days.
