@@ -1,95 +1,87 @@
 # AI tools for passive income
 
-# How I Built Three AI-Powered Income Streams That Actually Pay Rent
+# How I Built $2,300/Month in Passive Income Using AI Tools (And Where It Breaks)
 
-I've been experimenting with AI tools for side income since GPT-3's API opened up. Most attempts failed. Three stuck. Here's the unglamorous breakdown of what works, what the numbers look like, and where the time actually goes.
+I've been experimenting with AI-assisted content and product creation for about eighteen months. The first six months produced basically nothing. The next twelve generated a portfolio that now pays my rent. Here's the actual stack, the real numbers, and the part nobody talks about.
 
-## The Three Streams
+## The Portfolio Breakdown
 
-### 1. Niche Micro-SaaS: SEO Title Generator for Real Estate Agents
+| Income Stream | Monthly Revenue | Time to First $ | Maintenance Hours/Week |
+|---------------|-----------------|-----------------|------------------------|
+| Digital templates (Notion, Obsidian) | $1,100 | 4 months | 2 |
+| Micro-SaaS (Chrome extension) | $650 | 7 months | 5 |
+| Affiliate niche site | $400 | 9 months | 3 |
+| Print-on-demand designs | $150 | 3 months | 1 |
 
-**Tool stack:** GPT-4 API, Next.js, Vercel, Stripe, Supabase  
-**Monthly revenue:** $340–$520 (last 8 months)  
-**Time to launch:** 3 weekends  
-**Ongoing maintenance:** 2 hours/month
+Total: ~$2,300/month. Not life-changing, but it compounds.
 
-Real estate agents write 20–30 listing descriptions weekly. They hate the headline part. I built a tool that takes property address + features and spits back 15 SEO-optimized titles. Charges $19/month. 28 paying users currently.
+## The Tool Stack That Actually Works
 
-The code is boring: a single API route that constructs a prompt with few-shot examples, calls GPT-4, parses the JSON response, returns to frontend. The hard part wasn't the AI—it was finding 28 real estate agents willing to pay. I cold-emailed 400 agents from public MLS rosters. 31 replied. 28 converted.
+### Content Generation: Claude + Custom Prompts
 
-**Cost breakdown/month:**
-- GPT-4 API: ~$12 (2,400 generations at ~$0.005 each)
-- Vercel Pro: $20
-- Supabase: $0 (free tier)
-- Stripe fees: ~$18
-- **Net: ~$290–$470**
+I don't use ChatGPT for the core writing. Claude's 200k context window means I can feed it my entire style guide, 50+ examples of my best performing articles, and the specific framework I want it to follow. One prompt template runs 2,000 words. Cost: ~$0.15 per article via API.
 
-### 2. Digital Product Pack: Notion Templates for Technical Writers
+My prompt structure:
+```
+Role: Senior technical writer for [niche]
+Style guide: [pasted 3-page doc]
+Framework: Problem → Constraint → Solution → Implementation → Gotchas
+Output: 2,000 words, H2/H3 structure, code blocks where relevant
+Tone: Practitioner who made mistakes
+```
 
-**Tool stack:** Notion, Gumroad, Midjourney (cover art), ChatGPT (copy)  
-**Lifetime revenue:** $4,200 (14 months)  
-**Time to create:** 2 weeks (evenings)  
-**Ongoing maintenance:** 30 minutes/quarter
+### Code Generation: Cursor + Specific Patterns
 
-I spent 6 years as a technical writer. I know the pain points: API doc templates, release note frameworks, style guide starters, onboarding checklists. Packaged 12 templates into a $27 bundle. 156 sales total.
+For the Chrome extension, I didn't ask AI to "build a productivity extension." I built the architecture myself — manifest V3, background script, content script, popup — then used Cursor for specific functions: "Write a debounced storage sync that handles quota exceeded errors" or "Generate the TypeScript types for this Chrome API response shape."
 
-Midjourney generated the cover art ($30 for 200 generations, used 12). ChatGPT wrote the Gumroad description and email sequence—I fed it my outline and iterated 4 times. The templates themselves are pure Notion; no code.
+This distinction matters. AI writes functions well. It architects poorly.
 
-**Traffic sources (last 90 days):**
-- Organic search (long-tail: "technical writer notion template api documentation"): 62%
-- Gumroad marketplace: 23%
-- Referrals from a technical writing Discord I'm in: 15%
+### Design: Midjourney + Figma Variables
 
-### 3. Affiliate Content Site: AI Tool Comparisons for Developers
+Print-on-demand designs: I generate base concepts in Midjourney (--v 6.0 --style raw --stylize 250), then trace and vectorize in Figma. Figma variables let me create 50 colorway variants in twenty minutes. The bottleneck isn't generation — it's trademark checking. I run every phrase through USPTO's TESS database before listing.
 
-**Tool stack:** Astro, Tailwind, Contentlayer, Vercel, Amazon Associates + SaaS affiliate programs  
-**Monthly revenue:** $180–$310 (last 6 months)  
-**Time to launch:** 4 weekends  
-**Ongoing maintenance:** 4 hours/month (content updates)
+### Automation: n8n Self-Hosted
 
-Comparison pages: "Best AI Code Review Tools 2024," "GitHub Copilot vs Cursor vs Codeium," "Local LLM Setup Guide for Mac/Windows/Linux." Each page targets 3–5 commercial keywords. Monetized via affiliate links (Cursor: $10/ref, Codeium: $5/ref, various SaaS: 20–30% recurring).
+Zapier gets expensive at scale. n8n on a $6/month VPS handles:
+- New article → auto-format → push to WordPress + Medium + Dev.to
+- Gumroad sale → add to Notion CRM → trigger email sequence
+- Stripe webhook → update Airtable dashboard → Slack notification
 
-**Content process:**
-1. Ahrefs keyword research → find "vs" and "best" queries with KD < 15, volume > 200
-2. Write outline in Notion
-3. Use GPT-4 to draft each section (prompt includes: "write like a senior dev who's used all three tools daily for 6 months. include specific pain points. no marketing fluff.")
-4. I edit heavily—usually rewrite 60–70%
-5. Add screenshots I take myself (crucial for credibility)
-6. Publish via Contentlayer → Vercel auto-deploy
+Total infrastructure cost: $31/month (VPS + domain + SendGrid + API costs).
 
-**Traffic:** 4,200–6,800 sessions/month, 82% organic. Conversion rate on affiliate clicks: 3.4%.
+## The Workflow That Compounds
+
+**Week 1-2: Research & Validation**
+- Ahrefs keyword difficulty under 15, volume 500+
+- Check Reddit/Quora for actual questions people ask
+- Build minimum viable product in 48 hours max
+
+**Week 3-4: Production Sprint**
+- Batch generate 20 articles / 15 designs / 1 extension feature
+- Human edit pass (non-negotiable)
+- Publish / list / deploy
+
+**Week 5+: Iterate Based on Data**
+- Top 20% of content gets updated quarterly
+- Bottom 50% gets deleted or redirected
+- Double down on traffic sources that convert
 
 ## The Honest Limitation
 
-**None of this is passive.**
+**AI cannot judge taste.** It can mimic my style guide, but it doesn't know which topics will resonate six months from now. My highest-earning template ($400/month single product) came from a Reddit comment I saw about "ADHD-friendly project management." AI would have suggested "productivity template" — generic, competitive, low conversion.
 
-The micro-SaaS needs Stripe dispute handling, occasional API version updates, feature requests from users who pay $19/month but expect enterprise support. The digital product needs quarterly updates when Notion changes their API or UI patterns. The affiliate site needs fresh screenshots every time a tool redesigns their dashboard—which happens quarterly for Cursor, monthly for Codeium.
+The human part — spotting the specific pain point, naming it correctly, positioning against alternatives — that's still mine. AI executes the build. I do the strategy.
 
-I spend 6–8 hours/month maintaining all three. If I stop, revenue decays 15–20% per quarter. The "passive" part is that the *marginal cost* of each additional customer is near zero. The *fixed cost* is my ongoing attention.
+## What I'd Tell My Past Self
 
-## What I'd Do Differently
+1. **Start with one channel.** I tried five simultaneously. The template store only worked after I killed the YouTube channel and the newsletter.
 
-1. **Start with distribution, not product.** The micro-SaaS only worked because I had a cold-email system. The templates only sold because I already participated in the technical writing community. The affiliate site only ranks because I know technical SEO. Build the audience *first* or partner with someone who has it.
+2. **Charge from day one.** Free products attract free users who give bad feedback. My first template sold at $12. It now sells at $37 with higher conversion.
 
-2. **Charge more, earlier.** The $19/month SaaS should be $49. Real estate agents spend $200–$500/month on leads. I left money on the table for 6 months testing $19.
+3. **Document everything.** The n8n workflows, the prompt templates, the keyword research process — these become assets you can sell or license later.
 
-3. **Automate the boring maintenance.** I still manually check Stripe disputes. Should've built a simple admin dashboard from day one. Same for affiliate link checking—I have a half-written script that scans for 404s. Finish it.
+4. **Expect 6-9 months of near-zero.** The compounding curve is real. Month 8 was my inflection point.
 
-## Tools I Actually Pay For
+---
 
-| Tool | Monthly Cost | Purpose |
-|------|-------------|---------|
-| GPT-4 API | $12–$25 | Micro-SaaS generations |
-| Ahrefs Lite | $99 | Keyword research (affiliate site) |
-| Vercel Pro | $20 | Hosting (2 projects) |
-| Gumroad | 10% + $0.30 | Digital product delivery |
-| Midjourney | $10 | Cover art (occasional) |
-| **Total** | **~$141–$154** | |
-
-Revenue covers costs 4x over. But that's after 14 months of compounding. First 6 months net was negative $200.
-
-## If You're Starting Today
-
-Pick **one** stream. Not three. The micro-SaaS has highest ceiling but highest technical barrier. The digital product has lowest barrier but lowest ceiling. The affiliate site sits in middle—requires writing consistency and SEO patience.
-
-Whichever you choose: build in public. Post progress
+The tools change. The principle doesn't: find a specific problem, build a specific solution, automate the repeatable parts, keep the judgment calls human.
