@@ -1,98 +1,60 @@
 # Automation merch quote
 
-# How I Automated Merch Quotes and Cut Response Time to Under 4 Minutes
+# How I Automated Merch Quotes So I Stop Losing Orders to Slow Replies
 
-I run a small custom merchandise shop. For the first two years, every quote was manual: a customer emails asking for 50 embroidered polos with a 3-color logo, I open a spreadsheet, look up thread costs, calculate stitch counts, factor in digitizing fees, add margin, type it back. Average turnaround: 26 minutes per quote. I was losing deals to competitors who replied faster.
+I used to quote custom merch orders by hand. A customer would ask for 50 hoodies with a front print and back print, and I'd sit there calculating unit cost, decoration fees, shipping, and a margin. By the time I replied, they'd already gone to a competitor who answered in ten minutes.
 
-I now generate quotes automatically. Here's the exact setup.
+That frustration is what pushed me to build a quote automation. Here's exactly what I did, what it cost, and where it still breaks.
 
-## The Stack
+## The Setup
 
-- **Typeform** for the intake form (customer-facing, $25/month plan)
-- **Make.com** (formerly Integromat) for the automation glue ($16/month for 10,000 operations)
-- **Google Sheets** as the pricing engine (free)
-- **Gmail** for delivery (free)
+My stack is boring on purpose:
 
-Total monthly cost: $41. Previous time spent on quoting: roughly 14 hours per week. Now it's under 1 hour.
+- **Google Sheets** as the pricing database (unit costs by garment, size tier, print location, quantity breaks)
+- **Zapier** connecting the form to the sheet
+- **Typeform** as the intake form customers actually fill out
+- **PandaDoc** to send the final quote as a branded PDF
 
-## The Intake Form
+Total monthly cost: about $47. Typeform $25, Zapier $19.99, PandaDoc free tier. Sheets is free.
 
-The Typeform collects exactly six fields. No more, no less. I learned this the hard way — early versions had 14 questions and completion rates were terrible.
+## The Pricing Sheet Logic
 
-1. Product type (dropdown: t-shirt, polo, hoodie, hat, tote)
-2. Decoration method (dropdown: screen print, embroidery, DTF transfer, sublimation)
-3. Quantity (number field, min 12)
-4. Number of colors in design (1–6)
-5. Print locations (single, front+back, sleeve, full wrap)
-6. Email address
+I built one tab called `Pricing_Matrix` with these columns:
 
-That's it. I don't ask for artwork upfront. I don't ask for Pantone codes. I don't ask for shipping zip. Those come later, after they've seen a price.
+| Garment | Base Unit Cost | Print Front | Print Back | Size XL+ Surcharge | Qty Tier |
 
-## The Pricing Engine in Google Sheets
+Quantity tiers are: 1–24, 25–49, 50–99, 100+. Each tier has its own unit price baked in from my supplier's actual rate card. I update the supplier column quarterly by hand — that part I kept manual on purpose.
 
-This is where the real work lives. I built a lookup table with 147 rows covering every product-method-quantity combination I offer.
+A second tab, `Quote_Calculator`, uses `SUMPRODUCT` and `VLOOKUP` to take inputs (garment, quantity, print locations, sizes) and output a final number with my margin applied. Margin is a single cell I can change globally. I set it at 2.4x cost, which after testing landed me at roughly 38% gross margin on average orders.
 
-Columns:
-- Product
-- Method
-- Qty tier (12–24, 25–49, 50–99, 100–249, 250+)
-- Base unit cost
-- Per-color surcharge
-- Setup/fee line (digitizing for embroidery = $45 flat, screen setup = $25 per color)
-- Margin multiplier (1.65 for standard, 1.45 for orders over 250 units)
+## The Automation Flow
 
-The quote formula in a hidden sheet tab:
+1. Customer fills out the Typeform. Questions are dropdowns only — no free text for garment type or quantity. This is critical. Free text breaks everything downstream.
+2. Zapier catches the submission and creates a new row in `Quote_Calculator` with the inputs mapped to the right cells.
+3. A Google Sheets formula calculates the total instantly.
+4. Zapier reads the calculated total and passes it to PandaDoc along with customer name, email, garment, and quantity.
+5. PandaDoc generates the quote PDF using a template I designed once, and emails it automatically.
 
-```
-=ROUND((BaseCost * MarginMultiplier * Qty) + (PerColorSurcharge * ColorCount * Qty) + SetupFee, 2)
-```
-
-I also added a "rush" toggle column that applies a 1.35 multiplier if the customer selects expedited turnaround.
-
-## The Make.com Scenario
-
-Five modules, runs in about 3 seconds:
-
-1. **Typeform Watch Responses** — triggers when a form is submitted
-2. **Google Sheets Search Rows** — matches product + method + qty tier to the correct pricing row
-3. **Google Sheets Get Cell** — pulls the calculated total from the formula cell
-4. **Gmail Send Email** — sends a formatted quote to the customer and a copy to me
-5. **Google Sheets Add Row** — logs the quote into a tracker with timestamp, product, quantity, quoted price, and status
-
-The email template includes:
-- Line-item breakdown (unit cost, decoration, setup fee, total)
-- Estimated production time (standard: 10–14 business days; rush: 5–7)
-- Link to upload artwork
-- A 72-hour price hold notice
-
-## What Actually Happened
-
-Week one after launch, I sent 34 quotes. Average response time from form submission to inbox: 3 minutes 40 seconds. Three customers replied within an hour — all three converted. Previously, my average conversion from quote to order was about 22%. In the first month post-automation it was 38%.
-
-The bigger win wasn't speed. It was consistency. Before, I'd sometimes forget the digitizing fee on embroidery orders. Sometimes I'd use last month's thread pricing. The sheet doesn't forget.
+From form submission to quote in inbox: about 90 seconds.
 
 ## The Honest Limitation
 
-This system quotes based on quantity tiers and color counts. It does not handle complex artwork — things like halftone separations, puff ink, or specialty threads. About 15% of requests fall outside the standard matrix and still need manual review. When that happens, Make.com routes the submission to a separate sheet tab flagged "manual review" and sends me a Slack notification (via a sixth module I added later). I quote those by hand, usually within a few hours.
+Here's the trade-off I still live with. The system cannot handle "what if" questions well. A customer who emails "can we do 30 hoodies but 10 in black and 20 in navy, with different print sizes on each?" breaks the form logic entirely. I still answer those manually, and they take me about 15 minutes each. I accept that because complex orders like that are maybe 8% of my volume and they're usually higher value, so the manual touch is worth it.
 
-The other problem: customers sometimes select "embroidery" when they actually want a 12-color logo. The form has no artwork upload, so I can't validate complexity upfront. I've considered adding a conditional question in Typeform that asks "is your design more than 6 colors?" for embroidery, but haven't implemented it yet.
+I also learned the hard way that I need to cap order size in the form at 500 units. Above that, my supplier pricing changes and the sheet gives wrong numbers. I added a form rule: anything over 500 triggers a "we'll get back to you within one business day" message instead of an auto-quote.
 
-## Numbers After 90 Days
+## Results
 
-- Quotes generated: 287
-- Auto-quoted (no manual intervention): 241
-- Manual review: 46
-- Average quote value: $847
-- Conversion rate (auto-quoted): 38%
-- Conversion rate (manually quoted): 29%
-- Hours saved per week: roughly 12
+Before automation: average quote turnaround was 4–6 hours, and I was losing about 30% of inbound inquiries to slow response.
 
-The conversion rate difference between auto and manual surprised me. I think faster response time is the main driver, but I also suspect the clean line-item format builds more trust than my old paragraph-style emails.
+After: 90 seconds, and my close rate on quoted orders went from roughly 22% to 41%. I'm not claiming automation caused all of that — I also tightened my pricing around the same time — but the speed change alone made a visible difference in replies like "wow, fast quote."
 
-## If You're Building This
+## What I'd Do Differently
 
-Start with the spreadsheet, not the automation. Get your pricing matrix airtight before connecting anything. I spent three weeks testing the sheet with real past orders before going live. Every discrepancy I found was a formula error, not a Typeform or Make.com problem.
+I'd start with a simpler tool. I built the Zapier flow first and only later realized I could have done most of this with **Make** (formerly Integromat) for about half the cost. If I were starting over today, I'd price out Make before defaulting to Zapier. The learning curve is steeper but the savings matter at volume.
 
-Also: set up a test mode. Make.com lets you run scenarios manually before activating them. I ran 20 test submissions through the full pipeline before turning on live intake. Caught a bug where the qty tier lookup was returning the wrong row for quantities between 50 and 99 — an off-by-one error in my MATCH formula.
+Also: I'd add a "request revision" button in the quote email from day one. Customers always want to tweak quantity, and having them re-fill the entire form creates friction. PandaDoc's revision workflow handles this, but I only enabled it after three months of customers replying "can I change this to 60?"
 
-One more thing I'd change: I'd add a "how did you hear about us" field to the form. I didn't, and now I can't attribute revenue to any specific channel. Small oversight, annoying to fix retroactively.
+## Bottom Line
+
+If you're quoting merch by hand and losing orders to speed, a sheet-plus-form-plus-doc automation gets you 90% of the way there for under $50 a month. The remaining 10% — complex multi-variant orders — you'll still do by hand. That's a fine trade. Just don't pretend the automation handles everything, because it doesn't, and customers will notice when it gives them a wrong number.
