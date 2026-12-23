@@ -32,17 +32,14 @@
   "last_commit": "9eb58529e7de39f8c95b2c07e0cefdf52b7f3384",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI Is Killing Jobs, Just Not in the Way We Expected - WSJ",
+    "topic": "\u0d15\u0d4d\u0d30\u0d3f\u0d38\u0d4d\u0d31\u0d4d\u0d31\u0d4d\u0d2f\u0d3e\u0d28\u0d4b \u0d31\u0d4a\u0d23\u0d3e\u0d33\u0d4d\u0d21\u0d4b",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "micro-saas-revenue-stacking-with-gpt-4o-apis-for-niche-b2b-t": 1797978873.6346488,
-    "how-i-built-a-3-200-mo-micro-saas-using-gpt-4o-mini-and-zero": 1797978917.639594,
-    "reverse-engineering-high-ticket-ai-service-funnels-for-solo-": 1797978959.5366027,
     "the-hidden-cost-of-running-autonomous-ai-agents-on-aws-lambd": 1797979014.264934,
     "micro-saas-revenue-breakdown-3-200-month-from-a-single-gpt-4": 1797979058.061594,
     "how-i-built-a-3-200-mo-micro-saas-using-gpt-4o-and-zero-code": 1797979086.6356523,

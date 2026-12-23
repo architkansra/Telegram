@@ -1,53 +1,47 @@
 # Developer productivity with AI
 
-# Boosting Developer Productivity with AI
+# How I Actually Use AI to Ship Code Faster (Without Breaking Things)
 
-I spend most of my time writing code in a modern IDE, and I have integrated an AI pair programmer into my workflow. The tool I use is GitHub Copilot, accessed through the VS Code extension. After installing the extension, I enable it in the settings and select the model I prefer. I then create a new file, type a short comment describing the desired functionality, and press Tab to let the AI suggest the full implementation.
+I've been writing code professionally for about nine years, and for the last two I've wired AI into almost every part of my workflow. Some of it genuinely saved me hours per week. Some of it quietly wasted time dressed up as productivity. Here's the honest breakdown of what stuck, what didn't, and the single trade-off I still haven't resolved.
 
-For example, I write:
+## The parts that actually saved time
 
-```python
-# Calculate the nth Fibonacci number using memoization
-```
+**1. Boilerplate and scaffolding — the obvious win**
 
-Pressing Tab instantly yields a complete function that I can accept, modify, or reject. In my recent projects, this step has cut the time I spend on boilerplate code by roughly 20%, allowing me to focus on more complex logic.
+Generating CRUD endpoints, DTOs, migration files, and test stubs. I stopped writing these by hand roughly eighteen months ago. A typical slice:
 
-### Concrete Steps I Follow
+- Define the entity and a one-line description of the endpoint.
+- Prompt for the controller, service, repository, and DTO.
+- Review diff, fix naming conventions, commit.
 
-1. **Installation and Configuration**  
-   - I add the Copilot extension to VS Code.  
-   - I set the “Suggest on Tab” option to true, so suggestions appear automatically.  
-   - I define a personal prompt template in the `settings.json` file, for instance: `"// {description}\nfunction {name} {parameters} {return_type}"`.  
+A task that used to take 45 minutes now takes about 8. The catch: I still read every line. Not because the model is wrong often — it's wrong maybe 1 in 10 times — but because that 1 in 10 is always the case that matters (wrong status code mapping, missing null check, swallowed exception).
 
-2. **Generating Boilerplate**  
-   - I describe a routine in a comment, such as “Read a CSV file and return a list of dictionaries”.  
-   - Copilot outputs the import statements, file‑opening code, and a loop that parses each row.  
-   - I accept the suggestion, then adjust variable names to match my project’s conventions.  
+**2. Reading unfamiliar code**
 
-3. **Writing Tests**  
-   - For a new function, I ask Copilot to generate a pytest file by typing “# Unit tests for {function_name}”.  
-   - It produces several test cases covering typical and edge inputs.  
-   - I run the tests with `pytest -q` to verify behavior.  
+This is the underrated one. Pointing a model at a 600-line module I didn't write and asking "what are the three main responsibilities and where does state mutate" gets me oriented in 30 seconds instead of 20 minutes. I use this constantly when onboarding to a new service.
 
-4. **Refactoring and Code Review**  
-   - When I need to improve readability, I highlight a block and ask Copilot to “suggest a refactor that follows PEP 8”.  
-   - The tool proposes cleaner variable names and extracts repeated logic into helper functions.  
-   - I manually verify that the refactor preserves the original semantics.  
+**3. Writing the boring tests**
 
-5. **Documentation**  
-   - I add a docstring comment above a function and let Copilot fill in the description, parameters, and return value.  
-   - This reduces the manual effort required to keep documentation in sync with the code.  
+Table-driven tests, edge cases for parsers, regex coverage. I give it the function and ask for "tests that would fail if someone changed this behavior subtly." The output isn't great, but it's a strong starting point and I edit from there. Net gain: maybe 2x on test authoring speed.
 
-### Tools and Numbers I Rely On
+## What wasted time
 
-- **IDE**: Visual Studio Code (latest stable release).  
-- **Extension**: GitHub Copilot (official plugin).  
-- **Language**: Python 3.11, JavaScript (Node 18), Go 1.22 – Copilot works across these stacks.  
-- **Productivity Gains**: Across three medium‑sized services, my team reports an average reduction of 18 % in time spent on repetitive coding tasks.  
-- **Error Rate**: In a controlled experiment with 500 generated functions, 42 % required manual correction to pass the test suite, indicating a notable trade‑off.  
+**Architecture decisions.** I tried it for "should I use a queue here or synchronous calls?" The answers were always reasonable-sounding and always generic. It doesn't know my latency budget, my team's ops capacity, or how often this path fires. I wasted a week leaning on it for a decision I should have just made with a whiteboard.
 
-### Honest Limitation
+**Debugging production issues.** Paste the stack trace, get a confident wrong answer 60% of the time. The model has no access to my deploy history, config flags, or which commit actually shipped. I now treat AI debug suggestions as one hypothesis among several, not as a diagnosis.
 
-The AI may produce code that compiles and passes initial tests, yet it can embed subtle bugs or security oversights that are not obvious at first glance. Because the suggestions are generated from patterns in large codebases, they sometimes reflect outdated practices or assumptions that no longer apply to my project’s constraints. I therefore treat every AI‑generated snippet as a draft that must be reviewed, tested, and possibly rewritten before it lands in production.  
+**Refactoring large files.** Anything over ~300 lines, the model loses coherence. It'll rename half the variables and silently drop a branch. I keep refactors manual for anything substantial.
 
-### Balancing Speed and Safety
+## My actual setup
+
+Nothing exotic. I use inline completion in my editor for small completions, and a chat interface for larger tasks. I keep a personal prompt file — a markdown doc with patterns I've found that work, like "explain this function as if I'm reviewing a PR from a junior dev" or "list the assumptions this code makes that aren't validated." The file is about 80 lines. It took two months to stabilize.
+
+One habit that mattered more than any tool: I write the interface or test signature first, by hand, then let the model fill in the body. That keeps me in the driver's seat on design and keeps the model in the implementation lane where it's actually good.
+
+## The trade-off I haven't resolved
+
+Speed vs. memory. I'm noticeably faster at producing code I didn't deeply think through. Six months later, when that code breaks, I'm slower to fix it because I never built the mental model. I've started forcing myself to write a short note — three sentences in the commit message or a comment — explaining *why* the implementation is shaped the way it is, every time AI wrote the bulk of it. It helps. It doesn't fully fix it.
+
+## If you're starting out
+
+Pick one workflow — probably boilerplate generation — and get good at reviewing the output. Don't try to automate everything at once. The failure mode isn't that AI writes bad code; it's that you stop reading carefully enough to notice. The skill that matters most isn't prompting. It's review discipline.
