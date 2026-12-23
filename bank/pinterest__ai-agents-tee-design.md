@@ -1,67 +1,42 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Actually Sell
+# How I Use an AI Agent to Design T-Shirts That Actually Sell
 
-I run a small print-on-demand shop, and for the first two years I designed every shirt by hand in Illustrator. Then I started experimenting with AI agents to handle the repetitive parts of the workflow — prompt generation, variation testing, and listing copy. The agents did not replace my eye; they removed the boring 80% so I could spend time on the 20% that sells.
+I run a small print-on-demand shop, and for the first two years I designed every shirt by hand in Illustrator. Some weeks I'd spend six hours on a single graphic and sell zero units. Then I started delegating the heavy lifting to an AI agent workflow, and my output went from roughly eight designs a month to about forty. Revenue didn't quadruple, but it roughly doubled, mostly because I could test more ideas faster.
 
-Here is the exact system I use now, with real numbers and the one trade-off I had to accept.
+Here's the exact setup I use.
 
-## The Setup
+## The Agent Stack
 
-My stack is deliberately boring and cheap:
+I use a single agent loop with three tools wired together:
 
-- **Midjourney v6** for base artwork ($30/month)
-- **ChatGPT (GPT-4)** acting as a briefing agent that writes 20 prompt variations from one concept
-- **Photoshop with the Generative Fill** step for cleanup and upscaling
-- **Printify** connected to my Shopify store
-- **A Google Sheet** that tracks every design's click-through rate and profit per sale
+- **Text generation** for concept and copy — slogans, taglines, niche phrases.
+- **Image generation** for the art — I use Midjourney for illustrated styles and DALL-E 3 for clean vector-friendly graphics.
+- **A cleanup script** I wrote in Python using `rembg` and Pillow that strips backgrounds, crops to a 4500×5400 px canvas at 300 DPI, and exports PNG.
 
-Total monthly tool cost: about $65. I spend roughly 4 hours per week in this system.
+The agent's job is to chain these: given a niche, it generates ten concepts, picks the three most distinct, renders each, and runs them through cleanup. I review and upload the survivors.
 
-## The Workflow
+## My Step-by-Step Workflow
 
-**1. Concept input (5 minutes)**
+1. **Brief the agent.** I give it a niche plus constraints: "retro camping aesthetic, 4-color palette, no text larger than 3 inches wide." Vague briefs produce generic results.
+2. **Generate concepts.** The agent returns ten text descriptions. I usually discard seven immediately — they're either cliché or unprintable.
+3. **Render.** Each surviving concept becomes an image prompt. I render four variations per concept.
+4. **Cleanup.** The Python script removes backgrounds and pads to print-ready dimensions. This step alone saves me about twenty minutes per design.
+5. **Mockup and list.** I drop the PNG into a mockup template in Canva, write a title and tags, and upload.
 
-I feed the agent a raw idea, usually from a niche I already know sells. Example: "Funny shirts for dog trainers who hate retractable leashes." That's it. No mood board. The agent gets context about my audience (dog owners, 30-55, sarcastic humor) and my price point ($24.99 tee).
+## Numbers That Matter
 
-**2. Prompt generation (2 minutes)**
+- **Cost per design:** about $0.40 in API/image credits.
+- **Time per design:** roughly twelve minutes end to end, down from forty-five.
+- **Hit rate:** about one in six designs sells at least one unit. That hasn't changed from my hand-drawn days, but I can now test six times as many ideas.
+- **Margin:** I price shirts at $22.99 with a $8.50 base cost. The extra volume more than covers the API spend.
 
-The agent outputs 20 distinct Midjourney prompts, each with a different composition: typographic, illustration-led, minimal, vintage, etc. I delete 12 immediately. The remaining 8 go into Midjourney with `--ar 1:1 --v 6.0 --style raw`.
+## The Honest Limitation
 
-**3. Generation and curation (45 minutes)**
+The agent is bad at typography. It will happily render beautiful art with misspelled or awkwardly spaced text, and it doesn't understand safe zones for print — anything within half an inch of the garment edge risks getting cut off during pressing. I now generate all text separately in Illustrator and composite it onto the cleaned art. That's the one step I haven't been able to automate without quality loss, and it's where about a third of my time still goes.
 
-I generate 4 variations per prompt, so 32 images total. I pick the 6 strongest. This is the only step that genuinely requires taste. The agent cannot tell you which design will sell; it can only give you a wider net to cast.
+## What I'd Tell Someone Starting Out
 
-**4. Upscale and cleanup (30 minutes per design)**
+Start with one niche, not ten. The agent will tempt you to flood every category at once, and you'll end up with a store full of designs nobody searches for. Pick a niche with proven demand — I use EverBee to check Etsy search volume before committing — and let the agent help you dominate that slice first.
 
-I upscale winners with Midjourney's `--upbeta` and move to Photoshop. I remove backgrounds, fix text (AI text is still garbage, so I retype every word in a licensed font), and convert to 300 DPI at 15 inches wide. Printify's mockup generator handles the rest.
-
-**5. Listing copy (10 minutes)**
-
-The same agent writes my title, description, and 13 tags per design. I edit about 30% of what it produces — it overuses words like "unique" and "perfect" and I strip those out.
-
-## The Numbers
-
-After 90 days running this system:
-
-- Designs published: 114
-- Designs with at least one sale: 31 (27% hit rate)
-- Top seller: 89 units in 6 weeks
-- Average profit per sold tee: $9.40
-- Total profit: $2,180 net after tool costs
-
-For comparison, my hand-designed pace was 12 designs per month with a 19% hit rate. The agent system let me test nearly 4x more concepts without hiring help.
-
-## The One Trade-off I Had to Accept
-
-The designs look slightly "samey." Because the agent optimizes toward proven patterns (bold text, high-contrast colors, centered composition), my catalog started to look uniform. My brand voice flattened. I solved this by reserving one day per month for entirely hand-drawn concepts — no AI involved — and those hand-made shirts actually carry my highest margins because they feel distinct on the listing page.
-
-## What I Would Not Do
-
-- Do not let the agent pick your niche. It will suggest whatever was trending in its training data, which is already saturated.
-- Do not skip the Photoshop cleanup. Raw AI output on a shirt looks cheap and generates returns.
-- Do not publish without ordering one physical sample. Colors shift between screen and fabric more than you expect.
-
-## Closing Thought
-
-AI agents are a throughput tool, not a taste tool. They will never tell you why a design resonates. But if you already have taste and just need to test more ideas faster, this system roughly tripled my revenue without tripled my hours. Start with one niche, run 20 designs through the pipeline above, and read your click-through data before scaling.
+Also, always order a sample. AI-generated art sometimes has artifacts that only show up on fabric. I've caught at least four designs where the cleanup script left faint halos that looked fine on screen and terrible on cotton.
