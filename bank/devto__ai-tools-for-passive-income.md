@@ -1,107 +1,104 @@
 # AI tools for passive income
 
-# How I Built Three AI-Powered Income Streams That Actually Pay Rent
+# How I Built Three Passive Income Streams Using AI Tools (And Where It Actually Falls Short)
 
-I've been experimenting with AI tools for side income since GPT-3's API opened up. Most "passive income with AI" content is fantasy. Here's what actually worked for me, the numbers behind it, and where it still requires real work.
+I've been experimenting with AI-assisted content and product creation for about eighteen months. Three of those experiments now pay for my rent. The fourth one lost me $2,400. Here's the breakdown.
 
-## The Three Streams
+## The Three That Work
 
-### 1. Niche Micro-SaaS: SEO Title Generator for Real Estate Agents
+### 1. Niche Technical Guides (Amazon KDP)
 
-**What it does:** Agents paste a property address → get 50 optimized listing titles based on local search data.
+**What I did:** Used Claude to outline and draft twelve short guides (8,000-12,000 words each) on specific engineering topics—things like "Kubernetes Debugging Patterns for Java Developers" and "PostgreSQL Index Tuning Checklists."
 
-**Stack:** Next.js + Vercel + Supabase + OpenAI API (gpt-4o-mini) + SerpAPI for local keyword volume.
+**The workflow:**
+- I fed Claude my own debugging notes and incident postmortems from six years of infra work
+- Prompted for chapter structures, then wrote each section iteratively: "Expand this section with a concrete example using a real error message"
+- Spent 2-3 hours per guide editing, adding diagrams I drew in Excalidraw, formatting for KDP
+- Designed covers in Canva using a consistent template ($0, just time)
 
-**Revenue:** $340/month MRR after 4 months. 47 paying users at $8/month.
+**Numbers:** 
+- 12 guides published over 6 months
+- Average monthly royalty: $380 (last 90 days)
+- Best performer: "Redis Memory Optimization Patterns" at $127/month
+- Worst: "Docker Multi-Stage Build Patterns" at $18/month
 
-**Build time:** 3 weekends + 2 weeks of evenings.
+**Why it works:** Developers search for specific error messages. These guides rank for long-tail queries like "redis maxmemory-policy volatile-lru vs allkeys-lru." The content is evergreen because the underlying tech changes slowly.
 
-**The hard part:** Not the AI. The distribution. I cold-emailed 200 agents from public MLS listings. 12 replied. 3 became beta users. 1 posted in a Facebook group that drove the rest.
+### 2. Micro-SaaS Boilerplates (Gumroad + GitHub)
 
-**Costs/month:** $23 (Vercel Pro $20 + Supabase $3 + API costs ~$0.40 per 1000 generations)
+**What I did:** Packaged three starter kits I'd built for client work—authentication flows, billing integration, admin dashboards—and sold them as "production-ready foundations."
 
-### 2. Digital Product Pack: Notion Templates for Technical Writers
+**The workflow:**
+- Stripped client-specific code from three Rails/React projects
+- Used Cursor to generate comprehensive READMEs, setup scripts, and decision logs (ADRs)
+- Recorded 15-minute walkthrough videos for each (Loom, free tier)
+- Listed on Gumroad at $49, $79, $129 tiers
 
-**What it is:** 12 Notion templates (API docs tracker, release notes generator, changelog automator, style guide enforcer) + a 40-page playbook I wrote.
+**Numbers:**
+- 247 total sales over 14 months
+- Revenue: $14,823 gross, ~$13,200 after fees
+- Monthly average: $943 (but highly variable—$0 some months, $2,800 during Black Friday)
+- Support burden: ~2 hours/week answering "how do I customize X" emails
 
-**AI's role:** Claude 3.5 Sonnet drafted the playbook from my outline in 3 hours vs. my estimated 20. GPT-4o-mini generates the template placeholder content users replace.
+**Why it works:** Developers pay to skip the first two weeks of boilerplate. The "decision log" documentation is the real product—it explains *why* I chose Devise over Auth0, Postgres over Mongo, etc.
 
-**Revenue:** $2,100 total over 6 months. $35 one-time purchase. Gumroad takes 10% + $0.50.
+### 3. Automated Newsletter Sponsorships (Beehiiv + Custom Script)
 
-**Build time:** 2 weeks part-time. Most time went into making templates actually usable, not pretty.
+**What I did:** Built a weekly newsletter curating "infrastructure engineering links worth reading." 4,200 subscribers. Sell two sponsor slots per issue.
 
-**The hard part:** Support. I get 2-3 emails/week asking "how do I customize this for my team?" I record Loom videos now. Still takes 45 minutes/week.
+**The workflow:**
+- Python script pulls from 40+ RSS feeds (engineering blogs, CNCF updates, cloud provider changelogs)
+- Claude filters and summarizes: "Score each link 1-10 for relevance to a senior backend engineer. Keep top 8."
+- I review the draft (10 minutes), add one personal take, schedule
+- Sponsor outreach: cold email template + Calendly link, 30 minutes/week
 
-### 3. Affiliate Content Site: AI Code Review Tools Comparison
+**Numbers:**
+- 4,200 subscribers, 42% open rate
+- $175/sponsor slot × 2 slots × 4 issues = $1,400/month
+- Time investment: 2.5 hours/week total
+- Churn: 1.8% monthly (healthy for this niche)
 
-**What it is:** 18 articles comparing CodeRabbit, Graphite, Baz, and 7 others. Each article: 2,500 words, screenshots, pricing table, "best for" verdict.
+**Why it works:** Curation is high-leverage. The script does 80% of the work; my judgment does the 20% that sponsors pay for.
 
-**AI's role:** I feed each tool's docs + pricing page + 5 Reddit threads into a prompt that outputs a structured draft. I rewrite 60-70%. The AI saves research time, not writing time.
+---
 
-**Revenue:** $180/month average from affiliate commissions (20-30% recurring on most tools).
+## The One That Lost Money: AI-Generated Course Platform
 
-**Traffic:** 3,200 sessions/month. 85% organic. 12 articles rank page 1 for "[tool] vs [tool]" keywords.
+**What I tried:** Used GPT-4 to generate a 40-lesson "Full-Stack TypeScript" course, Synthesia for avatar videos, Kajabi for hosting. Spent $2,400 on tools + 60 hours editing.
 
-**Build time:** 6 weeks of Sunday afternoons.
+**Result:** 47 sales at $97 = $4,559 revenue. Minus platform fees, ad spend ($1,200 testing Meta/TikTok), tools: **net loss ~$2,400.**
 
-**Costs:** $12/year domain + $5/month hosting (Cloudflare Pages) + $0 for AI (I use API keys I already pay for).
+**Why it failed:** 
+- The content was technically accurate but *generic*. No opinionated takes, no "here's where I got burned" stories
+- Completion rate: 12%. People buy courses for the instructor's perspective, not just information
+- Refund requests cited "feels like documentation I can read for free"
 
-## The Prompt Pattern That Saves Me Hours
+**The lesson:** AI can generate curriculum structure and code examples. It cannot replicate the credibility that comes from "I debugged this production outage at 3 AM and here's what I learned."
 
-For any research-heavy content, I use this structure:
+---
 
-```
-You are a senior [role] analyzing [topic] for [audience].
-Sources: [paste URLs or upload PDFs]
-Output: JSON with these keys: {key_insights: [], contradictions: [], gaps: [], recommended_structure: []}
-Tone: Skeptical practitioner. Flag marketing fluff.
-```
+## The Tools I Actually Pay For
 
-Example output for a code review tool:
-```json
-{
-  "key_insights": ["Graphite's stacking workflow only matters for teams >5", "CodeRabbit's free tier covers 90% of solo dev needs"],
-  "contradictions": ["Baz claims 'zero config' but requires .github/workflows changes"],
-  "gaps": ["No tool handles monorepo path filtering well"],
-  "recommended_structure": ["Solo dev verdict", "Team verdict", "Monorepo workaround"]
-}
-```
+| Tool | Monthly Cost | Use Case |
+|------|-------------|----------|
+| Claude Pro | $20 | Drafting, code review, ADR generation |
+| Cursor | $20 | Boilerplate generation, test writing |
+| Beehiiv Scale | $49 | Newsletter platform (includes automation API) |
+| Gumroad | 10% + $0.30 | Digital product delivery |
+| Loom Pro | $15 | Walkthrough videos for boilerplates |
+| Excalidraw | $0 | Diagrams for guides |
+| Canva Pro | $12 | KDP covers, social assets |
 
-I run this once per tool, then write the article from the structured output. Cuts research from 3 hours to 45 minutes.
+**Total:** ~$126/month in subscriptions. The boilerplates and newsletter cover this 20x over.
 
-## Where AI Still Fails Me
-
-**Code generation for the micro-SaaS:** I tried having Cursor build the Stripe webhook handler. It produced code that worked in test mode but failed idempotency in production. Cost me a weekend debugging. Now I write payment code myself.
-
-**Customer language:** The Notion template buyers use phrases like "our Confluence migration" and "SOC2 audit prep." My AI drafts never catch that vocabulary. I mine support emails and sales calls for real language, then feed it back into prompts.
-
-**Judgment calls:** "Is this comparison fair?" "Should I mention the competitor's funding round?" "Does this screenshot show enough context?" AI gives balanced non-answers. I still make every editorial decision.
-
-## The Numbers Summary
-
-| Stream | Monthly Revenue | Build Time | Ongoing Hours/Week | Main Cost |
-|--------|----------------|------------|-------------------|-----------|
-| Micro-SaaS | $340 | 3 weekends + 2 wks | 2 | $23 |
-| Digital Product | $350* | 2 weeks | 0.75 | $0 |
-| Affiliate Site | $180 | 6 weeks | 1.5 | $5 |
-
-*Average over 6 months. Declining without new products.
-
-**Total: ~$870/month for ~4.25 hours/week maintenance.**
+---
 
 ## What I'd Tell My Past Self
 
-1. **Pick one distribution channel and go deep.** I wasted 6 weeks trying Twitter, LinkedIn, Reddit, SEO, and cold email simultaneously. The micro-SaaS only grew when I committed to the Facebook group + cold email combo.
+**Start with what you already know.** The guides worked because I had six years of incident notes. The boilerplates worked because I'd built them for clients. The newsletter works because I read these blogs anyway.
 
-2. **Charge from day one.** The first version of the title generator was free "for feedback." Zero feedback. Switched to $8/month → 3 paying users in week one. People value what they pay for.
+**Don't create from scratch with AI.** Use AI to package, format, and scale what you've already done manually. The course failed because I tried to generate expertise I didn't have.
 
-3. **Automate the boring, not the hard.** AI writes my meta descriptions, alt text, schema markup, and FAQ sections. I write the parts that require judgment. That split is the only sustainable one.
+**Expect 6-8 months before meaningful revenue.** The first KDP guide made $12 in month one. Month six it made $89. Compound effect is real but slow.
 
-4. **Expect 60% of "passive" work to be support and iteration.** The affiliate site needs fresh screenshots when tools redesign. The micro-SaaS needs a new prompt when OpenAI changes model behavior. The templates break when Notion updates.
-
-## Tools I Actually Pay For
-
-- **OpenAI API** (gpt-4o-mini for volume, o1 for complex reasoning) — ~$15/month
-- **Anthropic Console** (Claude 3.5 Sonnet) — ~$20/month
-- **SerpAPI** — $50/month (only for the micro-SaaS keyword data)
-- **Cursor
+**The honest trade-off:** You're trading *time* for *asset ownership*. These aren't truly "passive"—I still spend 8-10 hours/week maintaining, updating, supporting. But I own
