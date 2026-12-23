@@ -1,53 +1,66 @@
 # Automation side hustles
 
-# I Built a $3,200/Month Side Hustle Selling Zapier Workflows (And the Part Nobody Warns You About)
+# I Built Three Automation Side Hustles. Here's What Actually Paid.
 
-Three years ago I was a backend developer billing $45 an hour and watching my friends talk about "passive income" while I was fixing production bugs at 11 PM. The side hustle I actually stuck with wasn't passive at all — it was building automation workflows for small businesses, and it's the only one that ever paid more than my day rate per hour worked.
+I've run three automation side hustles built on the same core idea: take a repetitive, low-value task that a small business does by hand, replace it with a workflow, and charge for both the build and the upkeep. Combined they land around $900 a month. Not life-changing money, but predictable, and the work is mostly done before the client ever pays.
 
-Here's the model, the numbers, and the catch.
+Here's what each one looks like and what I'd do differently.
 
-## What I Actually Sell
+## Offer 1: Lead routing for local service businesses
 
-I sell saved time. A client comes to me with a sentence like: "Every time someone fills out our contact form, I copy their info into the CRM, send a welcome email, and create a task in Asana. It takes 20 minutes and I do it 15 times a day."
+A plumber or HVAC shop gets leads from their website, Google, and maybe a Facebook page, and someone manually copies them into a CRM or spreadsheet. I replaced that.
 
-I build a workflow that does all of that in under 2 seconds. Then I charge for it.
+**The flow:**
+- Scrape and normalize leads from the client's web form, Google Business messages, and a shared inbox
+- Enrich with email and company data
+- Deduplicate against the existing CRM
+- Push a clean record into HubSpot or Pipedrive and ping the owner on Slack
 
-The tooling doesn't matter as much as people think. I use Make.com (formerly Integromat) for anything with branching logic, Zapier for clients who want to own and tweak the workflow themselves, and n8n for clients with data privacy concerns who need self-hosting. About 70% of my builds are Make.
+**Stack:** n8n (self-hosted), Apify for scraping, Hunter for email enrichment, Postgres for dedup state.
 
-## The Pricing That Actually Works
+**Pricing:** $300 setup + $75/month.
 
-I stopped quoting hourly. The moment you quote hourly, the client starts mentally comparing you to a virtual assistant at $8/hour, and you lose.
+**Effort:** About six hours to build the first one, roughly thirty minutes a month to babysit after that.
 
-Instead I price by outcome:
+The first client came from a cold email with a two-minute Loom showing their actual lead form dumping data into a spreadsheet. That demo did more selling than any copy I've written.
 
-- **Simple trigger-action (1-2 steps):** $150–$300 flat. Takes me 30-45 minutes. Example: new Shopify order → Slack message to fulfillment channel.
-- **Multi-step with filters:** $500–$1,200. Takes 3-6 hours. Example: form submission → enriched lead in HubSpot → Slack alert with lead score → task in ClickUp.
-- **Full system (3+ interconnected workflows):** $2,000–$5,000+. Example: an onboarding system across Stripe, Notion, Gmail, and a custom webhook to their booking tool.
+## Offer 2: Receipt and expense sync for freelancers
 
-The sweet spot for volume is the middle tier. I take 4-6 of those a month and it lands right around $3,200.
+Freelancers hate categorizing expenses. I built a pipeline that reads receipts and creates categorized rows in their accounting tool.
 
-## How I Find Clients (Without Cold DMs)
+**The flow:**
+- Client forwards receipt emails to a dedicated inbox, or drops photos into a shared folder
+- OCR extracts vendor, amount, date, and line items
+- A rules layer maps categories (software, meals, travel, equipment)
+- Rows are created in QuickBooks or Wave, with the original image attached
 
-Cold outreach worked for about two months before I got tired of it. What actually stuck was a referral loop: I did the first three builds for free for a local marketing agency in exchange for them mentioning me to clients. One of those clients ran an e-commerce store, hired me for a $900 workflow, and then referred me to two other store owners in their mastermind group.
+**Stack:** Python for the OCR glue (Tesseract locally, Google Vision when accuracy mattered), n8n for orchestration, Airtable as a review queue before final sync.
 
-After that, I stopped chasing. I now post one case study a month on LinkedIn — just a screen recording of a workflow running with sensitive data blurred, plus a one-paragraph explanation of what it replaced. That's it. It brings in 2-3 inbound inquiries a month, and I close about half.
+**Pricing:** $200 setup + $40/month.
 
-## The Tech Stack I Recommend Starting With
+**Effort:** The OCR was 80% of the work. Handwritten receipts and faded thermal paper are still genuinely hard. I now tell clients up front that anything under a confidence threshold lands in a manual review queue instead of being auto-categorized.
 
-If you're starting from zero, don't learn five tools. Learn one. I'd pick Make.com because the visual builder teaches you the concepts (routers, filters, aggregators) that transfer to n8n and Zapier later. Budget one weekend to build 3-4 dummy workflows: a Gmail-to-Sheets logger, a Slack alert bot, a form-to-CRM sync, and a scheduled daily digest. You'll be 80% of the way there.
+## Offer 3: Content repurposing for solo creators
 
-For finding real workflows to practice, go to r/n8n and r/MakeAutomations and look at what people are stuck on. Build those. Post the solutions. That's both your practice and your portfolio.
+A creator writes one long post a week. I turn it into a week of social drafts.
 
-## The Honest Part
+**The flow:**
+- RSS feed triggers on new post
+- Extract key points, generate five to seven short posts and three quote graphics
+- Drop everything into a Buffer queue as drafts, never auto-published
+- Creator approves or edits in ten minutes
 
-Here's what nobody tells you: the build is the easy part. The hard part is that workflows break. APIs change. A client renames a column in their spreadsheet and your mapping silently fails for three weeks. A Zapier connection expires and suddenly their lead capture stops working and they email you at 9 PM on a Saturday.
+**Stack:** n8n, an LLM API for drafting, Buffer's API for scheduling, a simple prompt template stored in a repo so I can version it.
 
-I handle this two ways. First, every build includes a 30-day free fix window, after which clients either pay $75/hour for fixes or sign a $150/month maintenance retainer. About a third of my clients take the retainer, which is where the real recurring money is. Second, I build failure alerts into every workflow — a Slack message to me if any step errors, so I find out before the client does.
+**Pricing:** $150/month, no setup fee, because the build is maybe two hours once the template exists.
 
-The trade-off is that you're never fully off the clock. I've had a client's workflow break during a vacation because their CRM pushed an update. If you want truly passive income, this isn't it. If you want high-leverage income where your skills compound, it's one of the best things I've done.
+**Effort:** Low to build, moderate to maintain. The drafts need taste, and taste drifts. I re-tune the prompt every few weeks based on what the client actually approves.
 
-## One Thing I'd Do Differently
+## How I actually got clients
 
-I'd niche down earlier. I spent eight months building workflows for everyone — real estate agents, coaches, e-commerce stores, a dentist. The dentist workflow was identical to the e-commerce one with different field names. If I'd picked "e-commerce fulfillment automations" from day one, my case studies would've clustered, my referrals would've been warmer, and I'd have templates I could resell. I'm doing that now, but I lost a year of compounding.
+Cold outreach with proof, not promises. The sequence that worked:
 
-If you're starting: pick one industry, build five workflows for it, and become the person who does that one thing. The automation skills are the same. The marketing gets 10x easier.
+1. Find a business with an obvious manual bottleneck (public reviews mentioning "we're behind on leads," a clunky contact form, a job posting for a part-time admin).
+2. Build a tiny working demo against their real data or a close proxy.
+3. Record a two-minute Loom walking through it.
+4. Send fifty emails.
