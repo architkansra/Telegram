@@ -1,50 +1,61 @@
 # Online earning basics
 
-# The Boring Truth About Earning Your First £500 Online
+# The Basics of Earning Money Online: What I Wish I'd Known Before My First Dollar
 
-I have been earning money on the internet for about nine years now, and the single most useful thing I can tell you is this: the first £500 is the hardest, and it has almost nothing to do with talent.
+I made my first dollar online in 2019 selling a $7 Notion template to a stranger in Germany. It took me eleven months to get there, and most of that time was wasted on the wrong things. This piece is the version of that story I wish someone had handed me on day one.
 
-Most people who fail at online earning fail in the same way. They buy a £300 course, pick a method that requires an audience they do not have, and quit at week three. I did this twice. The third time, I treated it like a part-time job with no boss, and that is when it started working.
+## The Four Real Categories
 
-Here is what actually works, in order, for a complete beginner with no existing audience and no budget beyond a laptop and an internet connection.
+Every legitimate online income method I have ever seen falls into one of four buckets. Memorise them and you will stop chasing shiny objects.
 
-## Step one: pick a method that pays within fourteen days
+1. **Selling your time** — freelancing, consulting, virtual assistance. Money in, time out. Fastest to start, lowest ceiling per hour.
+2. **Selling a thing once** — digital products, templates, courses, ebooks. Build once, sell many. Slow to build, compounds later.
+3. **Selling attention** — blogging, YouTube, a newsletter. You are paid for eyeballs via ads, affiliates, or sponsors.
+4. **Arbitrage** — buying low and selling high, dropshipping, flipping domains or accounts. Requires capital and appetite for risk.
 
-Not eventually. Within fourteen days. The reason is psychological. You need proof of concept before motivation drains. The methods I have seen produce a first payout inside two weeks are: freelance writing on Upwork, transcription on Rev, virtual assistant work through Belay or Time Etc, and selling used items you already own on eBay or Vinted. I personally started with transcription because the barrier to entry was a typing test and a PayPal account.
+Most beginners fail because they mix categories without realising it. They try to build an audience (category 3) while also running an Etsy shop (category 2) and doing Fiverr gigs (category 1). Pick one for your first ninety days. I picked category 1 and I still think that is the right call.
 
-Rev paid me $0.30 to $1.10 per audio minute depending on accuracy. In my first week I transcribed four hours of audio and earned $47. That is not impressive money. It is impressive evidence. I had done work, someone had paid me, and the system was real.
+## Category 1: Freelancing (Start Here)
 
-## Step two: reinvest the first payout into a skill, not a tool
+The honest truth: freelancing is the only online income method where you can realistically earn your first $100 within two weeks if you already have a marketable skill.
 
-Do not buy software. Do not buy a domain. Take the first £50 or £100 you earn and spend it on a specific skill that raises your rate. For me, that meant a £19 grammar course on Domestika and a £12 book on copywriting. Within two months I had moved from transcription to blog editing at £15 per hour, then to writing articles at £40 each.
+Platforms I have actually used and trust:
+- **Upwork** — best for writing, design, dev, marketing. Fees: 10% flat on new contracts now (used to be tiered). Apply to 5-10 jobs per day for the first fortnight.
+- **Fiverr** — better for packaged, repeatable gigs ("I will edit your podcast for $30"). Takes 20% commission. Slow burn for the first 30 days, then search ranking kicks in.
+- **Contra** — zero commission, smaller pool, good for designers and developers.
+- **Toptal** — only if you are genuinely senior. Screening takes 3-4 weeks.
 
-The sequence matters. Earn first, learn second, scale third. Reversing this is how people end up with a $2,000 Shopify store and zero sales.
+Specific numbers from my own ledger: my first Upwork job paid $40 for 500 words. I did four more at similar rates, then raised to $0.12 per word by month three, $0.20 by month six. The jump came from one change: I stopped applying to "entry level" jobs and applied only to jobs posted by clients with payment-verified status and a spend history over $1,000.
 
-## Step three: build a system, not a streak
+The trap: competing on price. If your profile says "cheap and fast," you will attract cheap and fast clients forever. State a rate, hold it, lose the lowballers.
 
-By month three I was earning £300 to £400 a month working about eight hours a week. The breakthrough came when I stopped treating it as a series of lucky breaks and started treating it as a pipeline. I kept a simple spreadsheet with four columns: lead source, proposal sent, reply date, outcome. When a channel stopped producing, I knew within two weeks instead of two months.
+## Category 2: Digital Products
 
-The tools I still use today, nine years later, are unglamorous. A plain Google Sheet. Calendly for booking calls. Loom for recording short video pitches, which converted roughly three times better than text emails in my testing. Stripe for invoicing once I moved off platform fees. That is the entire stack.
+This is where the real leverage lives, but it is the slowest to pay. I sell Notion templates and short guides. Numbers from last year: 340 sales across two products, average price $12, gross about $4,080, platform fees (Gumroad) around 8%, so net roughly $3,750. Not life-changing. But it arrives while I sleep, which category 1 never does.
 
-## The numbers that actually matter
+Tools I use:
+- **Gumroad** for checkout and delivery. 10% + $0.50 per sale on the free plan, lower on paid. Dead simple.
+- **Notion** or **Canva** for the product itself.
+- **Lemon Squeezy** as an alternative with better EU VAT handling if you sell to Europe.
 
-Track these four figures weekly. Not daily. Daily tracking will make you quit.
+The honest part: my first three digital products sold zero copies. The fourth sold because I had built a small audience on Twitter (category 3) who trusted me. Products without distribution are files on a hard drive.
 
-- **Revenue this week**: total money that landed in your account
-- **Hours worked**: include admin, pitching, and failed attempts
-- **Effective hourly rate**: revenue divided by hours
-- **Pipeline value**: money you could realistically earn in the next thirty days from current leads
+## Category 3: Content and Attention
 
-My first month, my effective hourly rate was £3.40. That is below minimum wage. I stayed with it because the rate was climbing and I could see the pipeline growing. By month six it was £18. By month twelve it was £35. The trajectory mattered more than the starting point.
+I run a small newsletter and a YouTube channel. Combined, they earn about $600/month through affiliates (Notion, tools I actually use) and one sponsor. It took eighteen months to reach that. The math is brutal: roughly 1,000 hours of work for $600/month recurring.
 
-## The honest limitation
+If you want this category, the rule I learned the hard way: pick one platform, one format, one topic, and publish on a schedule you can keep for a year. I chose a weekly newsletter because I hate being on camera. A friend chose YouTube shorts and burned out in four months. Neither choice was wrong; one was sustainable for the person making it.
 
-Online earning is not passive. Anyone who tells you otherwise is selling something. Every pound I have earned online has come from work that was either directly mine or managed by systems I built, which is still work in a different form. The lifestyle benefit is real, flexibility and location independence are real, but the hours do not disappear. They shift.
+Affiliate programmes worth joining once you have traffic: Amazon Associates (low rates, high trust), Impact.com (mid-tier, good brands), and direct partner programmes (best rates, hardest to get).
 
-Also, platform dependence is a genuine risk. I lost 40 percent of my income in one month when a client moved off Upwork and stopped responding. Diversify early. Never let one client or one platform exceed 60 percent of your revenue.
+## Category 4: Arbitrage
 
-## If I were starting today
+I have dabbled. I bought a domain for $12 and sold it for $400 after six months. I also lost $200 on a dropshipping experiment I will not repeat. Arbitrage rewards people who understand a specific market deeply and punishes generalists. I am a generalist, so I stay out. If you are not, the tools are Flippa, Empire Flippers, and Shopify for stores.
 
-I would not change much. I would pick transcription or virtual assistant work, earn the first £100, spend it on a writing or design skill, track four numbers in a spreadsheet, and give it ninety days before judging. Ninety days is the number. Most people quit at thirty. The ones who make it treat the first three months as paid tuition.
+## A Concrete 30-Day Starter Plan
 
-The internet does not owe you anything. It will pay you, fairly, for work that solves a problem someone else has. That is the whole secret, and it fits in one sentence.
+Week 1: Choose one category. If you have a skill people pay for (writing, design, code, video editing, bookkeeping), choose category 1. If you do not, choose category 2 and spend the week learning one tool deeply.
+
+Week 2: Build the minimum viable presence. For freelancing: a one-page portfolio with three samples (make them up if you have to — label them "sample work"). For products: one finished product, one sales page, one checkout link.
+
+Week 3: Outreach. Send 50 personalised messages. Not spam — specific, referencing the recipient's actual work
