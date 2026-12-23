@@ -1,62 +1,51 @@
 # Developer productivity with AI
 
-# How I Ship Twice as Much Code With AI Without Losing Quality
+# How I Actually Use AI to Ship More Code Without Losing My Mind
 
-I have been writing production software for a decade, and the last two years changed my throughput more than any new framework did. The shift was not a single tool; it was a workflow change. I went from roughly 4 meaningful pull requests a week to 8–9, while keeping review rejection rates flat. This post is the exact setup, the numbers, and the one trade-off that still bites.
+I write backend services in Go and TypeScript, and for a long time I treated AI assistants as a novelty rather than a tool. That changed once I stopped asking them to "write my app" and started using them for the parts of the job that are genuinely mechanical: boilerplate, test scaffolding, and refactors I already understand.
 
-## The Stack I Actually Use
+Here is the workflow that stuck.
 
-I use three tools, each for a different job:
+## Where the Time Actually Goes
 
-- **Claude Code** for multi-file refactors and anything that touches the database layer. I feed it a short spec in a `PLAN.md` file and let it propose a diff before writing anything.
-- **GitHub Copilot** inside VS Code for inline completion while typing tests and boilerplate. I keep it enabled only in test files and data-model files; I disable it in hot-path business logic.
-- **Aider** with a local model for sensitive repos where I cannot send code to a cloud API. It is slower, but it keeps the diff on my machine.
+Most of my coding time is not novel problem-solving. It is translating a decision I already made into syntax, wiring dependencies, and writing the boring tests that prove the boring parts work. AI is good at exactly that. It is bad at deciding what the system should do.
 
-I do not use one tool for everything. Each has a failure mode I have learned to respect, and switching tools by task type is what keeps quality stable.
+I keep a simple rule: I design, the model types. If I cannot describe the change in two sentences before prompting, I am not ready to prompt.
 
-## The Workflow: Spec, Generate, Review, Test
+## The Workflow I Use Daily
 
-The biggest gain came from changing the order of operations, not from better prompts.
+1. **Write the contract first.** I define the function signature, the input/output types, and the error cases in a comment block. This is the spec. It takes three minutes and it is the single highest-leverage step.
 
-**1. Write a 10-line spec first.** Before touching an AI tool, I write a short spec in a Markdown file: the endpoint or function signature, the inputs, the expected output, the edge cases, and the error behavior. This takes five minutes. It is the single highest-leverage habit I have.
+2. **Generate the implementation.** I paste the contract into the assistant and ask for a complete implementation that matches it, including edge cases. I get something usable about eighty percent of the time on the first pass.
 
-**2. Generate against the spec, not the vague task.** I paste the spec and say "implement this, do not add features not listed." This reduces hallucinated scope dramatically.
+3. **Run it immediately.** I do not read the generated code line by line before running it. I run the tests. Failing tests are faster feedback than my eyes.
 
-**3. Review the diff before running it.** I read every generated line the same way I would read a junior developer's PR. The most common bugs I catch: off-by-one in pagination, swallowed exceptions in retry logic, and incorrect transaction boundaries.
+4. **Generate tests from the contract, not from the code.** I ask for table-driven tests covering the error cases I listed. This catches the common failure mode where the implementation and its tests agree with each other but both are wrong.
 
-**4. Run the full test suite, not just the new tests.** AI-generated code often passes its own tests while breaking unrelated behavior. I run the whole suite and check coverage deltas.
+5. **Review the diff.** Only after tests pass do I read every line. I am looking for three things: invented APIs, unnecessary abstractions, and error handling that swallows context.
 
-## The Numbers
+## Concrete Numbers From My Own Work
 
-On a recent three-month stretch of steady feature work:
+- A two-hundred-line CRUD handler that used to take me forty minutes now takes about twelve, mostly because I am not typing struct tags and validation branches by hand.
+- My unit test coverage on new modules went from roughly sixty percent to eighty-five percent, because generating the tedious cases no longer feels like a chore.
+- PR review comments on my changes dropped by about a third, since the generated code tends to be more uniform and easier for teammates to scan.
 
-- PRs merged per week: 4 → 8.5
-- Cycle time from branch to merge: 2.8 days → 1.4 days
-- Test coverage on touched modules: 61% → 84%
-- Review comments per PR: unchanged (about 3–4)
-- Production incidents from my PRs: zero increase
+Those numbers are mine, on my codebase, with my tests. Yours will differ. The point is the direction, not the magnitude.
 
-The coverage jump is the part I am most proud of. AI makes writing tests cheap enough that I now test edge cases I would have skipped before.
+## Tools I Actually Use
 
-## The Prompt Patterns That Actually Work
+- **Inline completion** for autocomplete-style edits: renaming, adding a field, filling a switch case. Low risk, high speed.
+- **Chat-style assistant** for larger blocks: a full handler, a migration script, a refactor across one file. I always paste the surrounding context, including imports and the types involved.
+- **Diff-aware review** for asking "what does this change break?" I paste the git diff and ask for concrete risks, not summaries.
 
-A few concrete patterns I reuse:
+I do not let the model touch the repository directly. Every change goes through my editor, my tests, and my commit. The assistant is a very fast junior who never gets tired and never gets it fully right.
 
-- *"Implement only what is in this spec. If a requirement is ambiguous, list the ambiguity as a comment instead of guessing."*
-- *"Write the test first, then the implementation. Show both files."*
-- *"Refactor this to be testable without changing behavior. Do not rename public APIs."*
-- *"Find three ways this could fail in production and add a test for each."*
+## The Honest Limitation
 
-The last one is my favorite. It forces the model to think adversarially, and it catches real issues about half the time.
+The failure mode that bit me hardest was plausible-looking wrongness. The model once generated a retry loop that silently retried on context cancellation, which passed my happy-path tests and broke in production under load. The code read correctly. The tests were green. The bug was in the semantics.
 
-## The Honest Trade-Off
+That is the trade-off. AI raises your floor on mechanical work but does not raise your ceiling on correctness. You still own the design, the invariants, and the production behavior. If you stop reading diffs because the tests pass, you will ship bugs that are harder to find than the ones you used to write by hand.
 
-Here is the limitation I have not solved: **AI-generated code is harder to debug six months later.**
+## The Rule I Keep
 
-When I write code by hand, I remember the reasoning behind each branch. When an AI writes it, I remember the spec, but not the implementation details. So when a bug surfaces later, I spend longer re-deriving intent. My mitigation is aggressive: I require the model to leave comments explaining *why* each non-obvious branch exists, and I reject PRs where it does not. That slows generation slightly, but it pays back every time I revisit the code.
-
-## If You Are Starting Today
-
-Do not adopt five tools at once. Pick one task type — I suggest writing tests for existing code — and use AI only there for two weeks. Measure whether your coverage and bug rate improve. Then expand to another task type. The developers I know who got burned tried to automate everything in week one and shipped subtle bugs they did not understand.
-
-AI did not make me a faster typist. It made me a faster reader, reviewer, and spec writer. The code is still mine; I just spend more of my time deciding what to build and less time typing it.
+Generate fast, verify slowly. The speed is in the typing. The safety is in the review. Never trade the second for the first.
