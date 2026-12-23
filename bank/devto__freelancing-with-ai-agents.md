@@ -1,56 +1,45 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: How I Cut Delivery Time in Half Without Losing Clients
+# Freelancing with AI Agents: The Workflow That Cut My Delivery Time in Half
 
-I have been freelancing full-time for six years, mostly building small SaaS features and internal tools for clients who found me through referrals. About a year ago I started letting AI agents do the boring parts of my job. Not the thinking parts. The boring parts. My average delivery time for a typical feature dropped from roughly ten days to about four, my revision rate stayed flat, and I did not lower my prices. This post is the honest version of how that actually works, including the part where it backfired on me.
+Earlier in my freelance career I was the bottleneck on every project. A client would ask for a small CRUD API, I'd estimate five days, and by day three I'd be deep in boilerplate, auth wiring, and migration scripts. I still write the hard parts by hand, but an AI agent does the scaffolding, and I ship the same scope in two days without raising my rates.
 
-## What I Actually Delegate
+Here's the workflow I actually use, with the numbers that matter.
 
-I use three agents in my workflow, and I am specific about what each one touches.
+## 1. Scope the job like an agent can't
 
-The first is a code-generation agent running inside my editor. I feed it a written spec and a small amount of example code from the client's existing repository. It produces the scaffolding: routes, models, serializers, basic CRUD. I never let it invent architecture. It fills in the skeleton I sketched in a ten-minute planning session.
+Agents are good at filling in patterns, terrible at deciding boundaries. Before I touch any tool, I write a one-page spec in plain English: endpoints, request/response shapes, auth model, error format, and the three or four edge cases that would embarrass me if I missed them. That document becomes the contract I hold the agent to.
 
-The second is a test-writing agent. After I write a function, I paste the function and ask for edge-case tests. It is genuinely better than me at thinking of null inputs, unicode edge cases, and off-by-one boundary values. I review every test and delete the ones that test implementation details rather than behavior.
+If I can't describe the feature in a page, the scope is too fuzzy for an agent and usually too fuzzy for a fixed-price quote. I split it.
 
-The third is a documentation agent. I give it the final diff and ask for a changelog entry plus an internal README update. This is the one I trust the least and the one that saves me the most time, because clients love readable changelogs and I hate writing them.
+## 2. Let the agent scaffold, not decide
 
-## The Workflow That Survived Contact With Reality
+I keep two tools in rotation: Cursor for interactive work and Claude Code for longer, multi-file tasks. Aider is my fallback when I want a plain terminal loop I can script. The rule is simple: the agent writes the boring 80 percent, I write the 20 percent that carries risk.
 
-My process for a typical feature now looks like this.
+A typical flow for a new service:
 
-1. Ninety-minute call with the client. I take notes by hand. No recording, no transcription agent. I want to own the requirements.
-2. I write a one-page spec in a shared doc. Acceptance criteria, out of scope, data model. This is the single most important artifact. If the spec is vague, the agent output is garbage.
-3. I sketch the folder structure and key interfaces by hand. Twenty minutes.
-4. I hand the spec plus the skeleton to the code agent. It generates the boilerplate. I review every file in a separate pass, not inline, so I do not rubber-stamp its output.
-5. I write the core business logic myself. Agents are bad at domain rules that exist only in a client's head.
-6. Test agent writes the test suite. I prune it.
-7. Documentation agent writes the changelog. I rewrite anything that sounds like marketing.
-8. I run the full suite, deploy to a staging URL, and record a two-minute Loom walkthrough. That video is what I bill against.
+- I paste the spec into the agent and ask for the project skeleton: router, models, migrations, Dockerfile, and a Makefile.
+- I ask for one endpoint at a time, with the request/response types explicit in the prompt.
+- I never let the agent touch secrets, env loading, or deployment config. Those are five-line files and the blast radius of a mistake is too high.
 
-The agent steps take about two hours total. The human steps take about fourteen. Before agents, the same feature took roughly twenty-two hours spread over ten days.
+On a recent $1,400 fixed-price API, the scaffold took about ninety minutes of agent time. Doing it by hand used to take a full day.
 
-## What Changed About Pricing
+## 3. Tests are the contract
 
-This is the part people get wrong. When you get faster, the temptation is to either drop your rate or bill fewer hours. I did neither. I switched to fixed-price quoting on features where the scope is well-defined, and I kept my hourly rate for anything exploratory or ambiguous.
+This is the step most people skip, and it's where agents earn their keep or burn your reputation. I generate tests with the agent, then rewrite the assertions myself.
 
-The agent does not make me more valuable per hour. It makes me more valuable per feature, because I ship more of them per month. I raised my fixed prices slightly because my turnaround is faster and my testing coverage is better. Two clients asked why. I showed them the test report and the Loom. Nobody pushed back.
+My checklist before I call anything done:
 
-One warning: if you bill hourly and start using agents heavily, you are effectively taking a pay cut for the same output. Track your own hours honestly for a month before deciding whether to switch billing models. I did, and the numbers were uncomfortable.
+- Every endpoint has a happy-path test and at least two failure cases.
+- I add one integration test that hits a real database, not mocks, because agents love to mock things into passing.
+- I run the suite three times in a row. Flaky tests from agent-generated async code are common, and I'd rather find them than my client.
 
-## Where It Broke
+The test suite is what lets me trust the code I didn't write. Without it, I'm just shipping a stranger's work with my name on it.
 
-I lost a week on a project where I let the code agent design a data migration. It produced something that looked correct, ran locally, and failed silently in production because it misunderstood the ordering of a foreign key constraint. I had reviewed the diff. I had run the tests. The tests passed because the agent had also written tests that happened to mirror its own wrong assumptions.
+## 4. Review like a maintainer, not an author
 
-That is the failure mode. Agents are consistent in their errors. When they are wrong, they are wrong in a way that looks plausible, and they will write tests that confirm the plausibility.
+When I review my own hand-written code, I skim. When I review agent output, I read every line, and I run `git diff` with no filters. Agents produce plausible code: correct imports, reasonable names, and a subtle bug buried in the middle of a happy path.
 
-Since then I have one rule: any agent-generated code that touches production data, authentication, or billing gets a manual rewrite of the critical path by me, with a second human review if the client's budget allows. Agents are great at the middle of the pyramid. They are dangerous at the edges.
+I look specifically for:
 
-## The Honest Trade-Off
-
-The limitation is not accuracy. It is attention. When an agent produces eight files in four minutes, my review instinct gets lazy. I have caught myself approving diffs I did not fully read. The fix is boring: I cap agent output at roughly two hundred lines per review pass, and I review in a separate sitting from when I generated it. If I cannot explain every line to the client, it does not ship.
-
-The second cost is that my skills atrophied in specific ways. I am slower at writing boilerplate by hand than I was two years ago. I am fine with that for now, but it means I cannot walk into a client codebase with no agent access and perform at my old speed. I keep a weekly practice of writing a small feature by hand, with no agent, just to stay sharp. It is humbling and worth doing.
-
-## If You Want to Start
-
-Pick one repetitive task. Not
+- N+1 queries in any
