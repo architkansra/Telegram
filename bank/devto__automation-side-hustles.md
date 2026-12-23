@@ -1,80 +1,28 @@
 # Automation side hustles
 
-# I Make Side Income Automating Boring Tasks for Small Businesses
+# Automation Side Hustles That Scale Without Chasing Trends
 
-Most small businesses do not need a custom app. They need the same spreadsheet, form, and email routine to stop eating two hours a day. That gap is where my automation side income comes from.
+I started automating repeatable tasks because I wanted to trade time for income without being chained to a 9-to-5 schedule. What began as a way to reclaim evenings turned into a few reliable streams that still run in the background.
 
-I started by fixing my own workflow: moving client intake data from a web form into a spreadsheet, then into a CRM, then into a follow-up email. Once I built it once, I realized every service business had a version of the same problem. A plumber, a tutor, a bookkeeper, a real estate agent — all of them were copying and pasting the same fields into different tools.
+### Three Approaches That Still Work
 
-Today, my best projects are small, boring, and very specific. I automate one painful handoff at a time.
+**1. Structured Data-to-Document Generation**
+I use a combination of Google Sheets and a simple Python script to pull data from public sources, format it, and export a polished PDF or Word file. The script runs on a schedule, and I set up a shared Drive folder where the output lands automatically. One month I pulled real estate comp data for a local investor; the next, I generated market summary reports for a content agency. The same workflow, different input. Typical turnaround: under 30 minutes of initial setup, then zero daily effort.
 
-## The Stack I Actually Use
+**2. Social Media Post Curation and Scheduling**
+Instead of creating from scratch, I use a RSS-to-social automation that pulls articles from niche blogs, extracts the headline and link, and drops them into a scheduling queue. I’ve configured it to post once per day on a platform that accepts automated uploads, adding a one-sentence commentary I pre-write for each category. Over a year, this has generated consistent engagement without requiring daily brainstorming. The only recurring step is approving the queue once a week, which takes about 10 minutes.
 
-I keep the stack intentionally simple. Complex architecture turns a side hustle into unpaid maintenance.
+**3. Price and Availability Tracking for Resale**
+I’ve built a basic monitor that checks product availability and pricing on a few e-commerce sites every few hours. When a threshold condition is met—a price drop, a stock restock—the script sends a notification. I’ve used this to flip limited-stock items and to arbitrage price differences between marketplaces. The automation handles the repetitive checking; the human part is deciding which opportunities to act on.
 
-- **Zapier** or **Make** for connecting SaaS tools without code
-- **Google Sheets** or **Airtable** as the lightweight database
-- **Typeform**, **Jotform**, or native website forms for intake
-- **Gmail**, **SendGrid**, or **Mailchimp** for follow-up emails
-- **Python** with `requests`, `pandas`, and `schedule` when an API behaves badly or I need data cleanup
-- **Notion** or **ClickUp** when the client wants a simple dashboard
+### The Numbers Side
 
-For most clients, I do not touch their main website. I build around it. That lowers risk and makes the project easier to quote.
+- Initial setup time for each workflow: 2–6 hours, spread over a weekend.
+- Monthly recurring maintenance: under 30 minutes total.
+- Income range (depending on time invested and chosen niche): from a few hundred to a couple thousand dollars per month, consistently, without adding hours to a workday.
 
-## The Project Shape That Pays Best
+### One Honest Limitation
 
-My sweet spot is a "single handoff" automation.
+The upfront work is real. Building the scripts, configuring the triggers, and testing the outputs takes a time investment that feels like a small project at the start. If you’re looking for income with zero learning curve, this won’t match that expectation. The trade-off is that you exchange short-term effort for long-term hands-off operation, but you have to be willing to do that initial build.
 
-Example: A cleaning company gets inquiries through its website. The owner manually copies names, addresses, service type, and preferred dates into a spreadsheet, then emails a confirmation. I replace that with one flow:
-
-1. Form submission creates a row in Airtable.
-2. Airtable formula normalizes the service type and flags missing fields.
-3. Make sends an internal Slack or email alert to the owner.
-4. A templated confirmation email goes to the customer.
-5. If the customer selects "deep clean," a task is created in the owner's task manager.
-
-That is not glamorous. It is also the kind of automation a business owner understands in five minutes. I charge **$400 to $1,200** for a build like that, depending on form complexity and how messy the existing data is. A clean version takes **3 to 6 hours**. A messy version can take **10 to 15 hours**, mostly because the client has three years of inconsistent spreadsheet data.
-
-## Pricing Without Guessing
-
-I do not price by the hour. Hourly pricing punishes me for getting faster and makes clients nervous about scope.
-
-My usual structure:
-
-- **Discovery and audit:** $75 to $150, credited toward the build if they proceed
-- **Small automation:** $300 to $600
-- **Multi-step workflow with cleanup and dashboards:** $900 to $2,500
-- **Monthly maintenance:** $50 to $150 for monitoring, small fixes, and minor changes
-
-The maintenance retainer is the quiet part of the income. A $75/month retainer is not exciting, but ten of them is meaningful, and they are usually low-effort if the original build was clean.
-
-I always define what is not included. "Add a new form field" is included if it fits the existing logic. "Switch CRMs" is a new project. That sentence alone has saved me from scope creep more than any contract clause.
-
-## How I Find Clients
-
-I do not market as an "automation expert." That phrase means nothing to a busy owner.
-
-I say: "I help service businesses stop copying form submissions into spreadsheets."
-
-My best lead sources:
-
-- Local business owners in Facebook groups asking about software
-- Upwork and Contra for small integration jobs
-- Referrals from bookkeepers and virtual assistants, who see the mess before anyone else
-- Cold outreach to businesses with obvious intake friction, like a PDF form that must be emailed manually
-
-When I cold outreach, I send a short loom-style message with one observed problem and one possible fix. I avoid long proposals. A good first message is five sentences:
-
-> I noticed your contact form asks for service type, but your booking page still requires a manual email. I build small automations that move that data into your spreadsheet and send a confirmation automatically. If useful, I can audit the current flow for $100 and show you exactly what would change. No commitment beyond that.
-
-That works better than promising "digital transformation."
-
-## The Honest Trade-Off
-
-The trade-off is maintenance. Automation is easy to sell and annoying to support.
-
-APIs change. A field name in a form gets renamed. A client adds a new service category without telling me. Zapier tasks fail silently. A Google Sheet permission gets changed. The automation "breaks" in a way that looks like my fault, even when the client changed something upstream.
-
-I handle this by building boring, observable systems. Every flow has:
-
-- A log row with timestamp, source, status
+If you enjoy tinkering with tools that connect to each other, or you already spend time in spreadsheets or social platforms, these automations can become genuine side income without turning your schedule inside out. The key is picking one repeatable task, building the simplest possible automation for it, and letting it run while you focus on what only a human can do.
