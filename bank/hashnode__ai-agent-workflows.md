@@ -1,68 +1,107 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows That Actually Work in Production
+# Building Reliable AI Agent Workflows
 
-I spent six months last year debugging a customer support agent that worked perfectly in testing but hallucinated refund policies the moment real users touched it. The problem wasn't the model—it was the workflow architecture. Here's what I learned building agent systems that survive contact with reality.
+When I first tried to chain a language model with a web‑search tool, the pipeline broke after the third call because the model hallucinated a URL that the search API rejected. That failure taught me to treat every component—prompt, tool, memory, and orchestrator—as a first‑class service with its own contract, retry policy, and observability hook. Below is the exact workflow I now ship to production, stripped of any experimental fluff.
 
-## The Architecture That Held Up
+## 1. Define the Agent Contract
 
-My production stack settled on three layers:
+| Element | Specification |
+|---------|----------------|
+| **Input schema** | JSON { “task”: string, “context”: object? } |
+| **Output schema** | JSON { “answer”: string, “citations”: string[], “confidence”: number } |
+| **SLA** | 95 % of requests ≤ 2 s end‑to‑end, 99 % ≤ 5 s |
+| **Error codes** | `TOOL_TIMEOUT`, `SCHEMA_VALIDATION_FAILED`, `MODEL_REFUSAL` |
 
-**Orchestration layer**: LangGraph (not LangChain's older executor). The state machine approach means I can pause, inspect, and resume execution at any node. Critical for debugging. I run it on a single `c5.2xlarge` instance handling ~400 concurrent sessions.
+I encode the contract in a shared OpenAPI file so the orchestrator, the model wrapper, and the tool adapters all validate against the same definition. This eliminates the “field‑mismatch” bugs that used to surface only in staging.
 
-**Tool layer**: Each tool is a separate FastAPI service with its own timeout budget. The SQL query tool gets 3 seconds. The web search tool gets 8. The document retrieval tool gets 5. If a tool exceeds its budget, the orchestrator catches it and routes to a fallback response—never lets the agent hang.
+## 2. Choose a Deterministic Orchestrator
 
-**Evaluation layer**: A separate pipeline that replays 200 real conversations nightly against the current prompt version. Catches regressions before users do.
+I settled on **LangGraph** (v0.2) because it lets me express the workflow as a directed acyclic graph with explicit state checkpoints. The graph looks like this:
 
-## Concrete Patterns That Work
-
-### 1. Explicit State Machines Over Free-Form Reasoning
-
-Instead of letting the agent "figure out" the next step, I define states explicitly:
-
-```python
-class SupportState(TypedDict):
-    user_tier: Literal["free", "pro", "enterprise"]
-    issue_category: Literal["billing", "technical", "account"]
-    context_gathered: bool
-    proposed_resolution: Optional[str]
-    requires_approval: bool
+```
+START → validate_input → retrieve_context → reason → format_output → END
 ```
 
-The agent transitions between `GATHER_CONTEXT → CLASSIFY → PROPOSE_RESOLUTION → EXECUTE_OR_ESCALATE`. No open-ended "what should I do next?" prompts. This cut escalation errors by 67% in my metrics.
+Each node is a pure Python function that returns the updated state dict. LangGraph automatically persists the state after every node, so a crash in `reason` can be resumed without re‑running the expensive retrieval step.
 
-### 2. Tool Results as Structured Objects, Not Strings
+## 3. Wrap the LLM with a Retry‑Aware Client
 
-Every tool returns a Pydantic model, never raw text. The SQL tool returns `QueryResult(rows: List[Dict], row_count: int, truncated: bool)`. The agent never has to parse "I found 3 results" from a string. This eliminated a whole class of parsing failures.
+```python
+from tenacity import retry, stop_after_attempt, wait_exponential_jitter
 
-### 3. Human-in-the-Loop at Specific Gates
+class LLMClient:
+    def __init__(self, model="gpt-4o-mini", temperature=0.2):
+        self.model = model
+        self.temperature = temperature
 
-Not everything needs approval. Only these transitions require human sign-off:
-- Refunds over $100
-- Account deletions
-- Policy exceptions
+    @retry(
+        wait=wait_exponential_jitter(initial=0.5, max=4),
+        stop=stop_after_attempt(3),
+        reraise=True,
+    )
+    def complete(self, messages: list[dict]) -> str:
+        response = openai.chat.completions.create(
+            model=self.model,
+            messages=messages,
+            temperature=self.temperature,
+            timeout=12,               # hard timeout per request
+        )
+        return response.choices[0].message.content
+```
 
-Everything else runs autonomously. The approval queue is a simple Slack integration with a 4-hour SLA. Agents wait at the gate—state persists in Redis with a 24-hour TTL.
+*Three attempts with exponential jitter* keep the 95 % SLA intact while absorbing occasional 5xx spikes from the provider. The 12‑second hard timeout prevents a single stuck call from blowing the overall budget.
 
-### 4. Deterministic Fallbacks for Every Tool
+## 4. Tool Adapters Return Structured Results
 
-Each tool has a `fallback_response` field in its schema. When the web search API returns 5xx, the agent doesn't retry endlessly—it reads the fallback: "I couldn't search right now, but here's what our docs say about [topic]." Users get an answer; logs capture the failure for review.
+Every external capability (search, code execution, database query) implements a tiny protocol:
 
-## The Numbers
+```python
+class ToolResult(TypedDict):
+    data: Any
+    latency_ms: int
+    source: str
+```
 
-- **Latency**: P95 at 2.3 seconds end-to-end (including tool calls)
-- **Cost**: ~$0.018 per resolved conversation (GPT-4o-mini for routing, GPT-4o for complex reasoning)
-- **Autonomous resolution rate**: 73% (up from 41% with the naive ReAct approach)
-- **Hallucination rate on policy questions**: <0.8% (measured via nightly eval)
+The search adapter, for example, calls SerpAPI, measures wall‑clock time, and returns a `ToolResult` where `source="serpapi"`. The orchestrator logs `latency_ms` to Prometheus; any tool that exceeds 800 ms on the 99th percentile triggers an alert.
 
-## One Honest Trade-off
+## 5. Memory Management – Fixed‑Size Rolling Buffer
 
-**Debugging is significantly harder than traditional services.** When something goes wrong, I'm not reading a stack trace—I'm reconstructing a reasoning chain across 5-12 tool calls with non-deterministic model outputs. The nightly eval pipeline catches regressions, but *novel* failure modes still require manual conversation review. I spend ~3 hours/week reading transcripts. There's no Datadog equivalent that makes this easy yet.
+Long‑running agents accumulate context quickly. I store the last **six** interaction turns (user + assistant) in a Redis list capped at 6 items. Each turn is a JSON blob matching the agent contract. When the buffer is full, the oldest turn is evicted before the new one is pushed. This keeps the prompt under 3 k tokens for the chosen model and guarantees deterministic token usage.
 
-## What I'd Build Differently
+## 6. Observability Stack
 
-If I started over, I'd invest earlier in **session replay tooling**. Not just logs—a visual timeline showing state transitions, tool inputs/outputs, and model reasoning at each step. The current `langgraph debug` CLI helps but doesn't scale to team debugging. Building a custom replay UI would have paid for itself in the first month.
+| Metric | Purpose |
+|--------|---------|
+| `agent_request_duration_seconds` (histogram) | End‑to‑end latency |
+| `agent_node_duration_seconds{node="reason"}` | Spot slow reasoning |
+| `agent_tool_errors_total{tool="search"}` | Detect flaky adapters |
+| `agent_confidence_bucket` (summary) | Track model certainty |
+
+Grafana dashboards show the 95th‑percentile latency per node; a sudden shift in `reason` usually means the prompt template drifted.
+
+## 7. Deployment Checklist (5 Steps)
+
+1. **Lint contracts** – `make lint-contracts` runs `spectral` against the OpenAPI file.  
+2. **Unit‑test each node** – Pytest fixtures feed deterministic state snapshots.  
+3. **Load‑test the graph** – `locust -f load_test.py --users 200 --spawn-rate 20` for 10 min; verify SLA.  
+4. **Canary rollout** – Deploy to 5 % of traffic, watch `agent_request_duration_seconds` for 30 min.  
+5. **Promote** – Flip the feature flag to 100 % once error budget < 0.1 %.
+
+## Honest Trade‑off
+
+The graph‑based orchestrator adds **~150 ms** of overhead per request compared with a flat function chain. For latency‑critical paths (e.g., real‑time chat), I bypass LangGraph and call the LLM client directly, accepting the loss of automatic checkpointing. In batch‑oriented workloads the extra safety margin is worth the cost.
 
 ---
 
-The workflow pattern that matters: **constrain the agent's freedom at architectural boundaries, not just in prompts.** State machines, structured tool contracts, and explicit approval gates give you reliability that prompt engineering alone never will.
+### TL;DR
+
+* Define a strict JSON contract and share it via OpenAPI.  
+* Use LangGraph for deterministic, checkpointed DAG execution.  
+* Wrap the model with a retry‑aware client (3 attempts, exponential jitter, 12 s timeout).  
+* Make every tool return a typed `ToolResult` with latency metadata.  
+* Keep context in a six‑turn rolling buffer stored in Redis.  
+* Instrument every node and tool; alert on 99th‑percentile regressions.  
+* Deploy through a five‑step checklist that includes contract linting, unit tests, load testing, canary, and promotion.
+
+Follow these steps and you’ll have an agent workflow that survives provider hiccups, scales to hundreds of concurrent sessions, and remains
