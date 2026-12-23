@@ -1,63 +1,51 @@
 # AI agents tee design
 
-# Designing AI Agent T-Shirts That Actually Sell
+# How I Use AI Agents to Design T-Shirts That Actually Sell
 
-I've spent the last eighteen months running a small print-on-demand shop focused on tech-niche apparel, and AI agent-themed tees have become my most reliable category. Not because the topic is trendy, but because the audience is specific: engineers, founders, and product managers who want to signal what they build without wearing another generic "Hello World" shirt.
+I run a small print-on-demand shop, and for the first two years I designed every shirt by hand in Illustrator. Some weeks I'd ship two designs. Other weeks, none. The bottleneck was never the printing — it was the idea-to-file pipeline. AI agents changed that for me, but not in the "press a button, get a bestseller" way the tutorials promise. Here's the workflow I actually use, what it costs, and where it still bites me.
 
-Here's what I've learned about making these designs land.
+## What I Mean by "AI Agents" Here
 
-## Pick One Agent Archetype, Not the Whole Stack
+I'm not talking about one chatbot prompt. An agent, in my setup, is a chain of small automated steps that hands work from one tool to the next. I built mine in Make.com wired to OpenAI's API, with a few n8n branches for image work. Total monthly cost: about $38 in API calls and credits. The chain does four things: research, ideation, generation, and prep.
 
-The biggest mistake I made early on was cramming too much into one design. My first attempt featured a robot with a brain, a flowchart, a chat bubble, and the text "AUTONOMOUS WORKFLOW AGENT" across the chest. It looked like a conference slide. Sold twelve units in three months.
+## Step 1: Research Agent — Finding Angles, Not Trends
 
-The fix was narrowing to a single archetype and giving it a personality. The five that consistently perform for me:
+My research agent runs nightly. It scrapes Etsy search results for a niche keyword (I rotate "dog mom," "nurse humor," "plant lover," etc. weekly), pulls the top 20 listings, and summarizes common phrases, color palettes, and what's *missing* — angles competitors aren't covering. I feed it a prompt that ends with: "List five underserved angles under 8 words each."
 
-- **The Researcher** — magnifying glass, document stack, quiet confidence
-- **The Coder** — terminal cursor, coffee cup, slight lean forward
-- **The Orchestrator** — baton, multiple thin connection lines, calm posture
-- **The Analyst** — dashboard fragments, bar charts, one raised eyebrow
-- **The Assistant** — speech bubble, checkmark, open hand
+This matters because agents are terrible at originality but great at gap-finding. Last month it flagged that every "plant lover" shirt said "plant mom" — almost none said "plant dad." I made six "plant dad" designs. Three sold within a week.
 
-Each design gets one visual metaphor and one short label. "Agent: Research" under a clean icon outsells paragraph-length taglines by roughly four to one in my store.
+## Step 2: Ideation Agent — Briefs, Not Full Designs
 
-## Tooling That Keeps Margins Healthy
+The research output feeds a second agent that writes design briefs: subject, style (line art, retro, minimalist), 3 color palettes as hex codes, and a short prompt I can paste into an image generator. I never let this agent write final copy. It hallucinates fonts I don't own and suggests copyrighted characters constantly. I treat its output like a junior designer's first sketch — useful scaffolding, never final.
 
-I generate base concepts in Midjourney with a fixed prompt prefix: `minimalist vector illustration, single subject, flat color, 3-color palette, white background, apparel-ready`. That prefix took me about six weeks to dial in. Without it, I was getting painterly renders that looked muddy on cotton.
+## Step 3: Generation — Ideogram for Text, Midjourney for Imagery
 
-From there, I vectorize in Vectorizer.ai and clean up in Affinity Designer. The whole pipeline from prompt to print-ready file is about forty minutes per design now. My early attempts took three hours because I was doing manual tracing.
+This is where I split tools, and it's the single biggest quality lever I've found:
 
-For print partners, I split by volume. Low-volume experiments go through Printful. Once a design crosses thirty sales in a month, I move it to a local screen printer for bulk and the margin jumps from about 34 percent to 58 percent.
+- **Ideogram** for anything with text. It's the only generator I've tested that reliably renders short phrases legibly on shirts. I set aspect ratio 1:1, style "typography," and run 4 variants.
+- **Midjourney** for image-heavy designs. I use `--no text` in every prompt because Midjourney's typography is still unusable for print.
 
-## Typography Rules I Wish I'd Known Sooner
+Cost: roughly $0.08 per Ideogram generation, $0.04 per Midjourney fast-mode run. A batch of 12 designs costs me about $1.40 total.
 
-Sans-serif only. Always. I tested a serif "agent" label once thinking it would feel premium. It read as a law firm letterhead on a tee.
+## Step 4: Prep Agent — Upscale, Mockup, List
 
-Letter spacing matters more than font choice. I set tracking between 80 and 120 on all-caps labels. Tighter and it looks cramped on jersey fabric. Wider and the word falls apart at small sizes.
+My last agent takes approved images and: upscales to 4500×5400px (Printful's minimum for a 15" print), generates 4 mockups on blank tees using a Canva API template, drafts an Etsy title and 13 tags, and drops everything in a Google Drive folder named by niche. I spend about 4 minutes per design reviewing before publishing. Review time is the one step I refuse to automate — agents miss trademarked phrases and misspelled words roughly 1 in 8 times.
 
-Place text below the icon, not beside it. Centered stacks photograph better on product pages, and they survive the print crop margins that most POD providers enforce.
+## The Honest Limitation
 
-## Color Strategy That Reduces Returns
+Here's the trade-off nobody mentions: agents compress your *throughput* but not your *taste*. My shop went from 2 designs a week to 15, and revenue followed. But the designs that actually sell long-term — the ones customers photograph and post — are still the ones where I sat with the image for ten minutes and adjusted the kerning, shifted the design up 2 inches, or killed a color that looked muddy on a dark tee. Agents get you to "good enough" fast. "Good enough" sells once. "Considered" sells for years. I now budget one hour per week where I do nothing but manually refine agent outputs, and that hour out-earns the other five.
 
-I limit every design to three colors maximum, and one of them is always the shirt color itself. This does two things: it keeps printing costs predictable, and it prevents the washed-out look that happens when a five-color design hits a heather grey blank.
+## Numbers From My Last 90 Days
 
-My best-performing combination is off-white ink on charcoal shirts. Second best is a single accent color, usually a muted teal or brick red, on natural cotton. Black-on-black designs photograph terribly and I stopped making them after a 14 percent return rate.
+- Designs generated: 180
+- Designs published: 62 (about one-third pass my quality bar)
+- Designs that sold at least once: 31
+- Top seller: a "plant dad" typographic design, 47 units
+- Total ad spend: $0
+- Agent + tool cost: ~$114
 
-## Sizing and Placement Specs
+## If You're Starting Today
 
-- Front chest print: 10 to 12 inches wide, centered 3 inches below the collar seam
-- Back print, when I do one: 13 inches wide, 4 inches below the collar
-- Sleeve print, rarely: 3 inches wide, placed so it's visible when arms are at the sides
+Don't build the full pipeline first. Start with one agent — the research one — and run it manually for two weeks. You'll learn what your niche's gaps actually are before you spend money generating images for the wrong angles. Then add generation. Then add prep. The order matters because each step's output quality depends on understanding the previous one.
 
-I keep the design inside a 12 by 14 inch bounding box regardless of print area. POD providers vary their printable zones, and I've lost too many designs to edge cropping.
-
-## The Honest Trade-Off
-
-Here's what I won't sugarcoat: the AI agent niche rewards specificity but punishes timeliness. A design that references a particular framework or tool version feels dated within a season. I stopped naming specific technologies on tees entirely and now design around roles and behaviors instead. "The Orchestrator" ages. "The LangChain Agent" does not.
-
-The other trade-off is audience size. These shirts don't go viral. My best seller moves about ninety units a month. But the conversion rate on traffic is high because the buyer already knows exactly what the shirt means, and that buyer rarely returns it.
-
-## What I'd Do Differently Starting Over
-
-I'd build a style guide before the first design. I now have a twelve-page reference document covering palette, typography, archetype poses, and file naming. It took me fourteen months of inconsistency to realize I needed one. If you're starting, write the guide first, even if it's just two pages. It will save you from rebranding your entire catalog later.
-
-The designs that work in this niche aren't clever. They're clear. A person glancing for two seconds should know what the shirt is about. Everything else is decoration.
+One last thing: never publish an agent-generated design without reading every word on it out loud. I skipped this once. The shirt said "World's Okayest Dog Father." It sold 11 units before a customer photo made me realize the "F" looked like an "E." I refunded every order. The agent
