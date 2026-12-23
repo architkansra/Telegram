@@ -4,7 +4,7 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798044928.9563766,
+    "social": 1798060938.53793,
     "article": 1798053098.2110555,
     "devto": 1798053098.2110555,
     "bluesky": 1798053098.2110555,
@@ -14,7 +14,7 @@
     "pinterest": 1798058258.1101005,
     "medium": 1798058258.1101005,
     "telegram_channel": 1798058258.1101005,
-    "affiliate_deals": 1798043602.8956885,
+    "affiliate_deals": 1798060938.53793,
     "telegraph": 1798049112.7126453,
     "stars_paid_media": 1798042179.84646,
     "wordpress": 1797997035.1626184,
@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "708f1a905620afe4856908da19ca0668c7f0c725",
+  "last_commit": "9eb58529e7de39f8c95b2c07e0cefdf52b7f3384",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "\u0d15\u0d4d\u0d30\u0d3f\u0d38\u0d4d\u0d31\u0d4d\u0d31\u0d4d\u0d2f\u0d3e\u0d28\u0d4b \u0d31\u0d4a\u0d23\u0d3e\u0d33\u0d4d\u0d21\u0d4b",
@@ -40,8 +40,6 @@
     ]
   },
   "topic_blocklist": {
-    "how-i-built-a-3k-month-micro-saas-using-only-ai-agents-for-c": 1797974325.193484,
-    "how-i-built-a-3k-month-ai-agent-that-automates-upwork-propos": 1797974628.5459402,
     "how-i-built-a-3-2k-mo-micro-saas-using-n8n-workflows-that-au": 1797974921.457825,
     "building-a-3k-mo-micro-saas-with-cursor-in-four-weekends-a-r": 1797974966.0746517,
     "how-i-turned-a-27-micro-saas-into-1-200-mrr-using-gpt-4o-min": 1797975021.6364782,
@@ -260,7 +258,8 @@
     "everybody-could-become-a-pi-google-research-chief-on-how-ai-": 1798058927.754642,
     "beating-optimized-cuda-with-ordinary-rust": 1798059007.8765106,
     "the-dev-gift-exchange-is-now-open-community": 1798059602.469641,
-    "show-hn-tracking-hn-sentiment-on-ai-labs-and-their-models": 1798060167.4449854
+    "show-hn-tracking-hn-sentiment-on-ai-labs-and-their-models": 1798060167.4449854,
+    "i-built-an-agentic-video-editor-without-reading-the-code-ope": 1798061046.4836547
   },
   "warmup": {
     "last_run": "2026-12-23 21:18",
@@ -483,7 +482,7 @@
       "article": 5,
       "star_subscriptions": 1,
       "teepublic": 1,
-      "social": 4,
+      "social": 5,
       "devto": 3,
       "bluesky": 3,
       "pinterest": 2,
@@ -492,7 +491,8 @@
       "stars_paid_media": 2,
       "mastodon": 1,
       "nostr": 1,
-      "hashnode": 1
+      "hashnode": 1,
+      "affiliate_deals": 1
     },
     "posted": {
       "article": 5
@@ -510,6 +510,6 @@
       "hashnode": "2026-12-23T15:18:42Z"
     }
   },
-  "heartbeat": 1798052863.026567,
+  "heartbeat": 1798060738.6370053,
   "pending_reminders": {}
 }
