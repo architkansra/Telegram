@@ -1,132 +1,100 @@
 # AI tools for passive income
 
-# Building Passive Income Streams with AI Tools: What Actually Worked After 18 Months
+# How I Built Three Passive Income Streams Using AI Tools (And Where It All Broke)
 
-I started experimenting with AI-assisted content creation in late 2022. Most attempts failed. Three survived and now generate $340-520 monthly with roughly 4 hours of maintenance work per month. Here's the breakdown.
+I didn't set out to build passive income. I set out to stop doing the same repetitive tasks every week.
 
-## The Three That Survived
-
-### 1. Niche Micro-SaaS Tools (Highest ROI)
-
-Built three single-purpose tools using GPT-4 for code generation and Cursor for iteration. Each solves one specific problem for a narrow audience.
-
-**Tool 1: CSV Schema Validator for Shopify Merchants**
-- **Problem**: Store owners import product CSVs that break due to formatting issues
-- **Stack**: Next.js, Vercel, Stripe, Supabase
-- **AI usage**: GPT-4 wrote 85% of the initial codebase; Cursor handled refactoring
-- **Revenue**: $180-220/month from 47 paying customers at $15/month
-- **Maintenance**: 30 minutes/month (dependency updates, occasional bug fixes)
-
-**Tool 2: Regex Generator for Data Analysts**
-- **Problem**: Non-technical analysts need regex but can't write it
-- **Stack**: Same as above
-- **Revenue**: $95-140/month from 32 customers at $12/month
-- **Maintenance**: 20 minutes/month
-
-**Tool 3: JSON-to-TypeScript Interface Converter**
-- **Problem**: Frontend devs paste API responses and need typed interfaces instantly
-- **Revenue**: $65-90/month from 28 customers at $10/month
-- **Maintenance**: 15 minutes/month
-
-**Total dev time invested**: ~120 hours across all three over 6 months
-**Current monthly revenue**: $340-450
-**Hourly rate (ongoing)**: ~$850-1,125/hour for maintenance work
-
-### 2. Technical Template Packs (Medium ROI)
-
-Created Notion templates and GitHub starter kits for specific engineering workflows.
-
-**Products**:
-- "Production-Ready Next.js Starter" — $29 (includes auth, logging, error boundaries, CI/CD)
-- "PostgreSQL Schema Design Patterns" — $19 (50+ commented schemas for common domains)
-- "API Design Checklist & Templates" — $14 (OpenAPI specs, versioning strategy, deprecation guides)
-
-**Sales channel**: Gumroad + personal newsletter (2,400 subscribers)
-**Monthly revenue**: $180-280
-**Creation time**: ~40 hours total
-**Maintenance**: Updating dependencies quarterly (~2 hours)
-
-**Key insight**: Developers pay for *opinionated* defaults, not blank slates. Each template includes decisions with explanations — "why we use Zod over Joi" with benchmarks.
-
-### 3. Automated Content Site (Lowest ROI, Highest Learning)
-
-Built a programmatic SEO site targeting long-tail "how to [specific technical task]" queries.
-
-**Stack**: Astro + Contentlayer + custom generation scripts
-**AI workflow**:
-1. Keyword research via Ahrefs API (targeting KD < 15, volume 50-500)
-2. GPT-4 generates article outlines with code examples
-3. Custom validation script runs code snippets against test cases
-4. Human review for 20% of articles (quality control)
-5. Auto-deploy to Cloudflare Pages
-
-**Results after 14 months**:
-- 340 published articles
-- 12,400 monthly organic sessions
-- $45-85/month from display ads (Mediavine) + affiliate links
-- **Cost**: $180/month (API credits, hosting, Ahrefs)
-
-**Honest assessment**: Not worth it purely financially. The hourly rate is terrible. But it taught me programmatic content pipelines, which I now sell as a $297 course (one-time effort, $2,100 total revenue so far).
+Six months in, three systems run without me touching them most days. Here's exactly what I built, what tools I use, and the one thing nobody tells you about maintenance.
 
 ---
 
-## Tools That Actually Mattered
+## The Three Streams
 
-| Tool | Role | Monthly Cost | Worth It? |
-|------|------|--------------|-----------|
-| GPT-4 (API) | Code generation, content outlines | $45-80 | Yes |
-| Cursor | Refactoring, debugging, test generation | $20 | Yes |
-| Ahrefs API | Keyword research, competitor analysis | $99 | Only for content site |
-| Vercel Pro | Hosting, edge functions, analytics | $20 | Yes |
-| Supabase Pro | Database, auth, edge functions | $25 | Yes |
-| Stripe | Payments, subscriptions, tax handling | 2.9% + 30¢ | Non-negotiable |
-| Gumroad | Digital product delivery | 10% + fee | Acceptable for low volume |
-| Plausible | Privacy-friendly analytics | $9 | Yes |
+### 1. Niche Template Marketplace ($340/month)
 
-**Tools I tried and dropped**: Jasper, Copy.ai, Writesonic (too generic), Notion AI (slow, limited context), various no-code platforms (hit scaling walls fast).
+**What it is:** Notion templates for freelance developers—project trackers, client onboarding boards, invoice systems, sprint planners.
 
----
+**AI tools in the pipeline:**
+- **Claude** writes the initial template structure and documentation (I feed it my own templates as examples)
+- **Midjourney** generates the cover images (prompt: "clean minimal Notion template cover, soft gray background, subtle geometric accents, professional")
+- **ChatGPT** writes the Gumroad product descriptions and FAQ sections
+- **Zapier** connects Gumroad → Notion → ConvertKit for delivery and onboarding sequence
 
-## The Workflow That Scales
+**Time to build:** 3 weekends for the first 12 templates. Now I add 1-2 per month in about 90 minutes each.
 
-**For micro-SaaS**:
-```
-1. Identify problem from Reddit/HN/Dev.to threads (save 50+ examples)
-2. Build MVP in weekend using Cursor + GPT-4
-3. Launch to 3 relevant communities + cold email 20 potential users
-4. Get 3 paying customers → validate
-5. Add billing, auth, error tracking
-6. Document API with OpenAPI spec (GPT-4 generates from code)
-7. Set up automated dependency updates (Dependabot + GitHub Actions)
-8. Monthly: review error logs, update deps, reply to support emails
-```
+**Revenue breakdown:** 12 templates at $12-29 each. 80% of sales come from 3 templates (project tracker, client portal, invoice generator). The other 9 barely cover their creation time.
 
-**For templates**:
-```
-1. Solve problem for yourself first (real project)
-2. Extract reusable pieces, add extensive comments
-3. Create demo video (Loom, 5 min max)
-4. Write landing page with *specific* outcomes: "Save 6 hours setting up auth"
-5. Launch to newsletter + 2 communities
-6. Collect feedback → v2 with improvements
-7. Quarterly: update deps, refresh screenshots
-```
+### 2. Technical SEO Content Site ($1,200/month)
 
----
+**What it is:** A site answering specific developer questions—"how to optimize Next.js images," "PostgreSQL connection pooling explained," "React Query cache invalidation patterns." Monetized via Mediavine and two affiliate partnerships (Vercel, Railway).
 
-## The Hard Limitation Nobody Talks About
+**AI tools in the pipeline:**
+- **Ahrefs** for keyword research (not AI, but essential)
+- **Claude** writes first drafts from detailed outlines I create (I give it: target keyword, search intent, 5-7 section headers, code examples I want included)
+- **GitHub Copilot** generates the code snippets (I review every line)
+- **Custom Python script** handles internal linking, schema markup, and sitemap updates
+- **SurferSEO** for on-page optimization scoring
 
-**AI-generated code creates technical debt you don't understand.**
+**Time to build:** 4 months to 50 articles. First $100 at month 3. Hit Mediavine threshold (50k sessions) at month 7.
 
-Three times I've had production incidents where:
-- GPT-4 used a deprecated API pattern that worked in training data but fails now
-- Cursor's refactoring introduced a race condition in auth middleware
-- An AI-generated SQL migration ran fine locally but deadlocked on production data volumes
+**Critical detail:** I don't publish AI output directly. Every article gets 45-60 minutes of editing—adding personal experience, fixing hallucinated API methods, inserting real screenshots from my own projects.
 
-Each incident cost 2-6 hours of debugging *because I didn't write the original code*. I now enforce a rule: **I must be able to explain every line in my codebase without looking at it.** If I can't, I rewrite it myself.
+### 3. Micro-SaaS: API Status Page Generator ($890/month)
 
-This adds ~30% to initial development time but eliminates surprise debugging sessions. The passive income becomes truly passive only when you own the architecture.
+**What it is:** Developers connect their endpoints, get a public status page with uptime history, incident timeline, and subscriber notifications. $19/month per status page.
+
+**AI tools in the pipeline:**
+- **Cursor** (VS Code fork) for 60% of the codebase—especially the React dashboard, Stripe webhook handlers, and the cron job that pings endpoints
+- **Claude** writes the landing page copy, onboarding emails, and help docs
+- **ChatGPT** generates test cases for the uptime calculation logic (edge cases: leap seconds, DST transitions, 301 redirects)
+- **GitHub Actions** + **Railway** for CI/CD (zero manual deploys)
+
+**Time to build:** 6 weeks nights and weekends. First paying customer at week 3. 47 customers at $19/month = $893 MRR.
+
+**The catch:** Churn is 4.2% monthly. I need ~2 new customers/month just to stay flat.
 
 ---
 
-## Numbers Summary
+## The Actual Stack (What I Pay For)
+
+| Tool | Monthly Cost | Purpose |
+|------|-------------|---------|
+| Claude Pro | $20 | Writing, code review, architecture decisions |
+| Cursor Pro | $20 | Primary IDE |
+| Midjourney | $30 | Template covers, blog featured images |
+| Ahrefs | $99 | Keyword research, rank tracking |
+| SurferSEO | $89 | Content optimization |
+| Zapier | $29 | Template marketplace automation |
+| Railway | $15 | SaaS hosting |
+| ConvertKit | $29 | Email for template buyers |
+| **Total** | **$331** | |
+
+Revenue: ~$2,430/month. Net after tools: ~$2,100.
+
+---
+
+## The Limitation Nobody Mentions
+
+**AI rots.**
+
+Not the models—the outputs. Three specific ways:
+
+1. **Code debt accumulates faster.** Cursor writes working code but doesn't architect. Six months in, my SaaS has three different error-handling patterns, two state management approaches, and a cron job that's 200 lines because I kept asking "add this edge case" instead of refactoring. I now spend 40% of dev time cleaning up AI-generated spaghetti.
+
+2. **Content drifts from reality.** The SEO site has articles referencing Next.js 13 patterns that changed in 14. Claude doesn't know unless I tell it. I caught a hallucinated `next/image` prop last week that would've broken reader builds. Manual review isn't optional.
+
+3. **Template buyers notice sameness.** Two customers emailed asking why my Notion templates "feel like ChatGPT wrote them." They meant the documentation tone. I now rewrite every doc page in my voice—adds 20 minutes per template but reviews improved from 4.2 to 4.8 stars.
+
+**The trade-off:** AI lets me build 3x faster. But maintenance takes 2x longer than if I'd written it cleanly myself. Net gain: ~1.5x. Not 10x. Not "passive."
+
+---
+
+## What I'd Do Differently
+
+1. **Start with a style guide.** Before generating anything, create a 2-page doc: voice, formatting rules, code conventions, "never do this" list. Feed it to every prompt.
+
+2. **Build the refactor trigger.** In Cursor, I added a custom command: "Review this file for consistency with codebase patterns." Runs before every PR. Catches 60% of the drift.
+
+3. **Schedule the rot check.** First Monday of every month: spot-check 5 articles, 3 template docs, 2 SaaS endpoints. Fix anything stale. Takes 90 minutes. Prevents the "oh no everything is broken" quarterly crisis.
+
+4. **Don't automate the customer touchpoints.** Onboarding emails, support replies, changelog—I write these. The day I automated a "welcome" sequence, a customer replied with a bug report that sat unread for 3
