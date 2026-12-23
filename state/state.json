@@ -32,11 +32,11 @@
   "last_commit": "12538fc17290c2af9478c6a9b2ec34df291f5e0d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Mistral launching new Max-Tier: $1.8k in Vibe usage",
+    "topic": "I gave OpenClaw a broken checkout and took away its shell [openclawchallenge]",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -241,7 +241,8 @@
     "i-run-four-agents-from-four-files-here-is-every-line-of-the-": 1798031731.3625615,
     "content-automation-dec-2026-edition": 1798032270.0280817,
     "europe-bets-on-factory-know-how-in-ai-robot-race-against-us-": 1798033130.6497257,
-    "mistral-launching-new-max-tier-1-8k-in-vibe-usage": 1798033242.1514196
+    "mistral-launching-new-max-tier-1-8k-in-vibe-usage": 1798033242.1514196,
+    "i-gave-openclaw-a-broken-checkout-and-took-away-its-shell-op": 1798033472.8550029
   },
   "warmup": {
     "last_run": "2026-12-23 13:27",
