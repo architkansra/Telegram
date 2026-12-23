@@ -1,45 +1,55 @@
 # Zero-cost automation
 
-# How I Run a Side Business on $0 a Month in Automation Tools
+# Zero-Cost Automation: The Workflows I Run for $0 a Month
 
-I run a small content-and-leads business on the side, and for a long stretch of it I refused to pay for automation. Not because I'm cheap, but because I wanted to know exactly which steps in my workflow actually earned their keep before I gave any of them a subscription. What I learned is that "zero-cost automation" is real, but it has a shape to it. It works brilliantly in some places and falls apart in others. This is what the setup actually looks like after a year of trial and error.
+I operate on a simple rule: any task that repeats more than twice a week and takes longer than ten minutes either gets automated or gets cut. My budget for tooling is zero dollars, so every workflow I rely on is built from free tiers, open-source tools, or a script I wrote once and never touched again. Here is the exact stack, the numbers that matter, and the one place where the whole approach stops being worth it.
 
-## What "Zero Cost" Really Means
+## The Constraint I Design Around
 
-First, a clarification that saves people a lot of frustration. Zero-cost automation does not mean zero cost. It means zero dollars spent on software. The real currencies being spent are time, attention, and tolerance for jank. A free tool that takes three hours a week to babysit is not free. Keep that in mind when reading any list of "free alternatives."
+I do not start by asking which tools are free. I start by listing the manual steps in a workflow and counting how many times a human has to touch the data. If the answer is more than two touches, the workflow is a candidate. If the data lives in more than two apps, it is a strong candidate. The goal is not elegance; the goal is removing my own hands from the process.
 
-The second clarification: most "free" tiers are free because they are marketing funnels. You are the lead. That's fine as long as you treat the relationship as transactional and have an exit plan.
+## The Stack That Costs Nothing
 
-## The Stack I Actually Use
+These are the tools I actually use, with their free limits written down so I do not accidentally exceed them:
 
-Here is the concrete set of tools that has carried the whole operation. None of these require a credit card to start.
+- **GitHub Actions**: 2,000 minutes per month on private repositories, unlimited on public ones. I use this to run scheduled Python scripts.
+- **Google Apps Script**: free with a Google account, with daily quotas of 20,000 URL fetch calls and 6 hours of total script runtime. I use this for anything that touches Gmail, Sheets, or Drive.
+- **Make**: 1,000 operations per month on the free tier. I use this when I need a visual scenario between two SaaS apps and do not want to write the API glue.
+- **Zapier**: 100 tasks per month free. I keep this only for single-step zaps between apps Make does not support.
+- **n8n (self-hosted)**: free if you run it on a machine you already own or on a free-tier cloud instance. I use this when I need logic that Make cannot express without paying.
+- **Telegram Bot API**: free, unlimited messages to chats I own. I use this as my notification channel instead of Slack or email.
+- **Airtable free tier**: 1,000 records per base, 1 GB of attachments. I use it as a lightweight database for pipelines that outgrow Google Sheets.
 
-**n8n, self-hosted.** This is the backbone. It is an open-source workflow tool you run on your own machine or a free server. I run it on a spare laptop in my office behind a Cloudflare tunnel. The community edition is genuinely free with no operation limits. The trade-off is that you are the sysadmin: updates, backups, and the occasional 3 a.m. "why did this stop firing" moment are yours.
+If a workflow cannot fit inside these limits, I do not bend the workflow to fit. I either split it across two tools or I accept that it belongs in the paid category.
 
-**GitHub Actions.** For anything scheduled and stateless. Free minutes on private repos, unlimited on public ones. I use it for nightly scraping of public data, weekly report generation, and a cron that emails me a digest. The trick is keeping jobs under the minute cap and never storing secrets in the workflow file.
+## Example One: Content Republishing
 
-**Make.com free tier.** 1,000 operations per month. I use this only for the handful of integrations where n8n would require writing custom code I don't want to maintain. It is the "glue I don't want to think about" layer.
+I write a post once and want it available in three places. Doing this by hand takes about 25 minutes per post, mostly copy-pasting and reformatting.
 
-**Google Sheets as a database.** Controversial, but for a side business with a few thousand rows it is genuinely fine. It is a database that comes with a UI, version history, and an API. I treat each tab as a table and use `QUERY()` formulas as my views.
+The automated version:
 
-**Telegram bots.** Free, instant, and the API is trivial. Every alert in my system lands in a private Telegram channel. I have yet to find a notification system that beats it for speed per dollar.
+1. I publish the canonical version as a Markdown file in a GitHub repository.
+2. A GitHub Actions workflow triggers on push to the main branch.
+3. The workflow runs a Python script that reads the Markdown file, converts it to the target format for each platform using a template, and pushes it via each platform's API.
+4. The script sends me a Telegram message listing which platforms succeeded and which returned an error.
 
-**Cloudflare Workers free tier.** 100,000 requests per day. I use one worker as a webhook receiver that validates signatures and forwards payloads to n8n. That keeps my home server off the public internet.
+Total manual time after setup: about 30 seconds to review the diff and push. The workflow consumes roughly 4 minutes of GitHub Actions time per run, which keeps me well under the monthly limit.
 
-## A Real Workflow, Step by Step
+## Example Two: Lead Capture to Spreadsheet
 
-Here is one flow that runs every day and has never cost me a cent. It takes a form submission and turns it into a qualified lead entry.
+A form submission arrives by email. I want the sender's name, email, and message in a Google Sheet, plus a Telegram alert if the message contains the word "urgent."
 
-1. A prospect fills out a form on my site. The form POSTs to a Cloudflare Worker.
-2. The Worker checks a honeypot field and a simple rate limit, then forwards the payload to n8n via a signed webhook.
-3. n8n normalizes the fields, looks up the company domain in a cached sheet of enrichment data, and scores the lead with a small rule set: has budget signal, has timeline, has company size above a threshold.
-4. If the score crosses the line, n8n creates a row in the "Hot Leads" tab of my Google Sheet, sends me a Telegram message with a one-line summary, and drafts a reply email in my Gmail drafts folder for me to review and send.
-5. If the score is below the line, it goes to a "Nurture" tab and gets added to a weekly digest email.
+The automated version:
 
-The whole thing is maybe 40 nodes in n8n. It runs hundreds of times a month. The only manual step is pressing send on the drafted email, which is deliberate. I want a human in the loop on outreach because a bad automated email costs more than the time saved.
+1. A Gmail filter labels matching emails with `lead`.
+2. A Google Apps Script trigger runs every 15 minutes and searches for unread emails with that label.
+3. The script parses the sender and body, appends a row to the target Sheet, marks the email as read, and sends a Telegram message only if the body contains "urgent."
+4. If parsing fails, the script logs the raw email to a separate tab called `failed` instead of silently dropping it.
 
-## Where Free Breaks Down
+This uses zero external tools. The only cost is 15 minutes of my time per quarter to check the `failed` tab.
 
-Here is the honest part. Free automation has three failure modes, and I have hit all of them.
+## The Honest Limitation
 
-**Caps that bite at the worst time.** Make.com's 1,000 operations sounds generous until a loop in a workflow burns through 400 of them in an afternoon because you forgot to add a filter. I now check operation usage weekly. It takes two minutes and has saved me from hitting
+Zero-cost automation is not free. It costs time, and it costs fragility. Free tiers change their limits without warning. A script that worked last month can break because an API added a required field. When something breaks at 2 a.m., there is no support ticket to file. I am the support team.
+
+The other cost is maintenance debt. Every free workflow I build is a small program I now own. I have about a dozen of them, and roughly one breaks every few months. That is two to four hours of unplanned debugging work per month. If I valued that time at even a modest hourly rate
