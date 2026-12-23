@@ -1,52 +1,59 @@
 # Developer productivity with AI
 
-# How I Cut My PR Cycle Time From Three Days to Four Hours With AI (Without Losing Control)
+# I Cut My Coding Time in Half With AI — Then Added It Back Debugging
 
-I used to think of myself as a fast developer. Then I looked at the numbers. My pull requests sat open for an average of three days before merge. Not because the code was complex, but because I was slow at the unglamorous parts: writing tests, updating docs, chasing down edge cases I missed in review.
+I was a Copilot skeptic for the first six months it existed. I tried it, watched it suggest garbage completions, turned it off, and went back to typing. Then a colleague showed me how he used it for test scaffolding, and I realized I'd been using it wrong the entire time.
 
-I now merge most PRs the same day. Here's what actually changed.
+This is what actually works after a year of daily use across three codebases.
 
-## The bottleneck was never typing code
+## Where AI Earns Its Keep
 
-When I audited my week, I found I spent maybe 30% of my time writing new logic. The rest went to: writing tests for that logic, debugging why a test failed, reading error logs, summarizing what a PR does for reviewers, and rewriting code after review comments.
+**Boilerplate and scaffolding.** This is the single biggest win. When I'm setting up a new API route in Express with validation, error handling, and logging, I used to spend 15-20 minutes writing the same structural code I've written fifty times. Now I write the first three lines of the function signature, and Copilot fills in the pattern. I spend maybe 3 minutes reviewing and tweaking. That's a real 80% reduction on mechanical code.
 
-AI tools helped with the 70%, not the 30%. That distinction matters. If you're measuring productivity by lines of code written, you'll optimize the wrong thing.
+**Test writing.** This is where I got the biggest surprise. I write a function, then tell Claude or Copilot Chat to generate unit tests with edge cases. It catches things I wouldn't have thought of — null inputs, empty arrays, unicode strings. I still review every test, but the coverage goes from 60% to 90% in ten minutes instead of an hour. The tests aren't perfect. Maybe 30% need meaningful edits. But the skeleton is there.
 
-## My actual setup
+**Regex and SQL.** I've spent 20 minutes on a regex that converts camelCase to snake_case. AI nails it in seconds. Same with complex joins — I describe what I want in plain English, get a query, and usually only need to fix a column name. I save roughly 45 minutes per week on these two tasks alone.
 
-I use three tools, each for a specific job.
+**Documentation.** Writing JSDoc comments for 30 functions used to take a full afternoon. AI generates acceptable first drafts that I edit. Down to about 20 minutes.
 
-**GitHub Copilot in VS Code** handles boilerplate and test scaffolding. The key is that I stopped accepting full suggestions. I accept partial completions — usually one or two lines at a time — and I keep my hands on the keyboard. Full-block acceptance is where hallucinated imports and subtle bugs creep in. Partial acceptance forces me to read every line.
+## Where It Costs Me Time
 
-**Claude for PR descriptions and review prep.** I paste the diff and ask for a summary structured as: what changed, why, risk areas, and how to test. I then edit the output. This cut my PR description time from 15 minutes to 2, and reviewers say the descriptions are clearer than my old ones. The risk areas section is the part I never used to write at all.
+Here's the honest part. AI makes me write more code faster, but not all of that code is good code.
 
-**Cursor for refactoring.** When a function grows past 60 lines, I select it and ask for a refactor with constraints: keep the same signature, split into helpers, no behavioral changes. I then run the existing tests. If they pass, I trust it. If not, I revert and do it manually.
+**Over-trusting suggestions.** Early on, I accepted a Copilot completion for a date parsing function without reading it carefully. It looked right. It passed my tests. It shipped. Three weeks later, users in certain timezones reported off-by-one errors. The AI had used `getDate()` when it should have used `getUTCDate()`. A one-line fix that cost me a day of debugging because I didn't catch it at review time.
 
-## The test-first shift
+This is the trap. AI is confident. It writes clean-looking code. And clean-looking code is harder to scrutinize than obviously broken code.
 
-The biggest productivity gain came from changing *when* I use AI. I used to write code first, then ask AI to write tests. That produced tests that confirmed my assumptions.
+**Context window amnesia.** When I'm working in a large codebase, AI tools don't know about my internal utilities, my naming conventions, or the fact that we already have a `formatCurrency` helper. They'll suggest importing a library instead of using what exists. I spend time refactoring AI-generated code to match codebase patterns. This partially negates the speed gain.
 
-Now I write a test case in plain English as a comment, ask AI to implement the test, then implement the code myself. The AI test often catches edge cases I hadn't considered. I've caught at least a dozen off-by-one errors this way on a single project.
+**The "looks right but isn't" problem.** Particularly with algorithms. AI can write a binary search that passes basic tests but fails on edge cases. I now have a rule: any AI-generated algorithmic code gets manually traced through at least three edge cases before I commit.
 
-My test coverage went from 62% to 89% over four months. More importantly, production bugs dropped by roughly 40%.
+## My Actual Workflow
 
-## The honest limitation
+I don't use AI the way most tutorials suggest. Here's what works:
 
-Here's the trade-off nobody mentions: AI makes me faster at shipping code I don't fully understand. Twice in the past year I merged PRs where I accepted AI-suggested error handling I couldn't explain during a post-incident review. Both times the code worked, but I couldn't defend the design decisions when asked.
+1. **I write the function signature and a comment describing intent.** Not a detailed spec — just enough for the AI to understand what I'm doing. Then I tab-complete.
+2. **I review every single suggestion.** I read it like I'm reviewing a junior developer's PR. Not because AI is bad, but because I'm the one who deploys it.
+3. **I use AI for tests, not for logic.** The most reliable use case. I write the implementation myself, then generate tests. This catches my bugs without introducing new ones.
+4. **I use it as a rubber duck.** When I'm stuck on an architecture decision, I describe both options to Claude and ask for trade-offs. Half the time it confirms what I already suspected. The other half, it surfaces a consideration I missed.
+5. **I never use it for security-critical code.** Authentication, authorization, encryption — I write these by hand. AI suggestions in these areas are too risky.
 
-My fix was a rule: any AI-generated code I can't explain line-by-line to a colleague doesn't get merged. This slows me down on complex sections, but it's the right trade. Productivity that can't be defended isn't productivity — it's debt with a delay.
+## Configuration That Actually Matters
 
-## What I'd skip
+If you're using Copilot or Cursor, three settings made the difference for me:
 
-- **Chat-based code generation for entire features.** The output looks impressive but requires so much review that I save no time. I use chat only for isolated functions under 30 lines.
-- **AI code review bots on every PR.** They produce noise. I tried one for a month; it flagged 40 style issues and missed the one actual logic bug.
-- **"Vibe coding" without tests.** Speed without tests is just faster failure.
+- **Turn off inline suggestions in test files.** They're distracting when you're writing test assertions by hand. Use chat for test generation instead.
+- **Set your editor to show suggestions after 300ms, not immediately.** Immediate suggestions interrupt your thought process. A slight delay lets you finish your thought before the AI chimes in.
+- **Add your project's README and architecture docs as context.** In Cursor, this means adding files to the `@docs` list. The AI's suggestions improve dramatically when it knows your conventions.
 
-## Measuring it
+## The Real Productivity Math
 
-I track three numbers weekly: PR cycle time, test coverage, and escaped defects. I don't track lines of code or commits — those reward volume over correctness.
+Before AI, I spent roughly 6 hours per day writing code and 2 hours on overhead — setup, boilerplate, docs, tests. Now I spend about 3.5 hours writing code and 2.5 hours on overhead. Wait — that's not right. Let me rephrase.
 
-Six months ago: 72-hour cycle time, 62% coverage, 3 escaped defects per month.
-Now: 4-hour cycle time, 89% coverage, under 1 escaped defect per month.
+Code writing went from 6 hours to 3.5. But I added 1.5 hours back in reviewing AI output, debugging subtle issues, and refactoring suggestions to match codebase patterns. Net gain: about 1 hour per day. That's significant over a year — roughly 250 hours — but it's not the "10x productivity" that gets advertised.
 
-The tools didn't make me a better developer. They gave me back the hours I was losing to mechanical work, so I could spend them on the parts that actually need a human.
+The bigger win is cognitive. I spend less time on mechanical work and more on architecture decisions, debugging complex issues, and talking to users. That's the real productivity improvement, and it doesn't show up in lines-of-code metrics.
+
+## One Limitation I Can't Solve
+
+AI is worse at context than it is at syntax. It can write a perfectly structured function that completely misunderstands the business logic. It doesn't know that "active users" in your system means "users who logged in within 30 days AND have a valid subscription." It will write code that checks one
