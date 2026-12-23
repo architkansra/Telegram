@@ -1,66 +1,50 @@
 # Automation side hustles
 
-# I Built Three Automation Side Hustles. Here's What Actually Paid.
+# How I Built an Automation Side Hustle Selling to Local Businesses
 
-I've run three automation side hustles built on the same core idea: take a repetitive, low-value task that a small business does by hand, replace it with a workflow, and charge for both the build and the upkeep. Combined they land around $900 a month. Not life-changing money, but predictable, and the work is mostly done before the client ever pays.
+I started selling automations to small businesses after I got tired of manually copying website form submissions into a spreadsheet. The first one I sold was a lead-capture pipeline for a local HVAC company. They were losing inquiries because no one followed up on weekend submissions. I charged $800 to build it and $150 per month to keep it running. That single client paid for my entire automation stack for the year.
 
-Here's what each one looks like and what I'd do differently.
+Here is how I did it, the exact tools I use, and where the model breaks down.
 
-## Offer 1: Lead routing for local service businesses
+## The Offer That Actually Sells
 
-A plumber or HVAC shop gets leads from their website, Google, and maybe a Facebook page, and someone manually copies them into a CRM or spreadsheet. I replaced that.
+Local business owners do not care about "workflow orchestration." They care about leads not falling through the cracks. I sell one specific outcome: when a potential customer submits a form on their website, the business owner gets a text message within one minute, and the lead is entered into a dashboard where it cannot be ignored.
 
-**The flow:**
-- Scrape and normalize leads from the client's web form, Google Business messages, and a shared inbox
-- Enrich with email and company data
-- Deduplicate against the existing CRM
-- Push a clean record into HubSpot or Pipedrive and ping the owner on Slack
+The stack I use for this:
 
-**Stack:** n8n (self-hosted), Apify for scraping, Hunter for email enrichment, Postgres for dedup state.
+- **Make** (formerly Integromat) for the workflow logic
+- **Airtable** as the lead database
+- **Gmail** or **Outlook** for outreach
+- **Hunter.io** or **Apollo.io** for finding contact information
+- **Typeform** or **Gravity Forms** for the intake form
+- **Twilio** for SMS notifications
 
-**Pricing:** $300 setup + $75/month.
+Total monthly tool cost for me: about $90. I pass none of that directly to the client; it is baked into my pricing.
 
-**Effort:** About six hours to build the first one, roughly thirty minutes a month to babysit after that.
+## A Concrete Build Example
 
-The first client came from a cold email with a two-minute Loom showing their actual lead form dumping data into a spreadsheet. That demo did more selling than any copy I've written.
+I will walk through the exact automation I built for a dental office. It took me six hours the first time. Now I can deploy a version of it in about two hours.
 
-## Offer 2: Receipt and expense sync for freelancers
+**Step 1: Capture the lead**
+The client’s website uses a contact form. When someone hits submit, the form sends a webhook to Make. I map the name, email, phone number, and message into Make variables.
 
-Freelancers hate categorizing expenses. I built a pipeline that reads receipts and creates categorized rows in their accounting tool.
+**Step 2: Enrich the data**
+If the lead provided an email but no phone number, I run it through Hunter.io to find a direct line. If they provided neither, I use Apollo.io to look up the business domain and pull the best available contact. I write the enriched data back into the Make scenario.
 
-**The flow:**
-- Client forwards receipt emails to a dedicated inbox, or drops photos into a shared folder
-- OCR extracts vendor, amount, date, and line items
-- A rules layer maps categories (software, meals, travel, equipment)
-- Rows are created in QuickBooks or Wave, with the original image attached
+**Step 3: Store the lead**
+I create a record in an Airtable base with fields for status (New, Contacted, Qualified, Lost), source, date of submission, and assigned owner. Airtable gives the client a visual kanban board they can open on their phone.
 
-**Stack:** Python for the OCR glue (Tesseract locally, Google Vision when accuracy mattered), n8n for orchestration, Airtable as a review queue before final sync.
+**Step 4: Notify the owner**
+Make sends an SMS through Twilio to the business owner: “New lead: Jane Smith, jane@email.com, needs a cleaning next week. Open Airtable to respond.” I also post a message to a Slack channel if the team uses one.
 
-**Pricing:** $200 setup + $40/month.
+**Step 5: Follow up automatically**
+If the lead status in Airtable is still “New” after 24 hours, Make triggers a Gmail draft to the owner reminding them to follow up. After 72 hours with no status change, it sends a second reminder. This is the part clients pay for, because most small businesses lose leads to slow response times, not to a lack of leads.
 
-**Effort:** The OCR was 80% of the work. Handwritten receipts and faded thermal paper are still genuinely hard. I now tell clients up front that anything under a confidence threshold lands in a manual review queue instead of being auto-categorized.
+## Pricing and Numbers
 
-## Offer 3: Content repurposing for solo creators
+I charge two ways:
 
-A creator writes one long post a week. I turn it into a week of social drafts.
+- **Setup fee:** $600 to $1,200, depending on complexity. A simple form-to-Airtable pipeline is on the low end. Adding SMS enrichment and multi-step follow-ups pushes it higher.
+- **Maintenance:** $100 to $250 per month. This covers monitoring the Make scenarios, fixing broken API connections, and adjusting the follow-up logic as the client’s process changes.
 
-**The flow:**
-- RSS feed triggers on new post
-- Extract key points, generate five to seven short posts and three quote graphics
-- Drop everything into a Buffer queue as drafts, never auto-published
-- Creator approves or edits in ten minutes
-
-**Stack:** n8n, an LLM API for drafting, Buffer's API for scheduling, a simple prompt template stored in a repo so I can version it.
-
-**Pricing:** $150/month, no setup fee, because the build is maybe two hours once the template exists.
-
-**Effort:** Low to build, moderate to maintain. The drafts need taste, and taste drifts. I re-tune the prompt every few weeks based on what the client actually approves.
-
-## How I actually got clients
-
-Cold outreach with proof, not promises. The sequence that worked:
-
-1. Find a business with an obvious manual bottleneck (public reviews mentioning "we're behind on leads," a clunky contact form, a job posting for a part-time admin).
-2. Build a tiny working demo against their real data or a close proxy.
-3. Record a two-minute Loom walking through it.
-4. Send fifty emails.
+I currently manage four active automations. That brings in roughly $1,400 in recurring maintenance plus occasional setup projects. It
