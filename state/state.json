@@ -263,10 +263,10 @@
     "ai-agents": 1798051728.138305
   },
   "warmup": {
-    "last_run": "2026-12-23 18:19",
-    "spent": 9,
-    "queue_posts": 2,
-    "bank_posts": 0
+    "last_run": "2026-12-23 18:48",
+    "spent": 40,
+    "queue_posts": 7,
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,
