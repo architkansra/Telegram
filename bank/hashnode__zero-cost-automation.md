@@ -1,73 +1,46 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: A Pipeline I Run for $0/Month
+# Zero-Cost Automation: The Stack I Actually Use to Remove Repetitive Work
 
-I run an automated digest pipeline that collects items from five sources, deduplicates them, scores them by a simple heuristic, and emails me a ranked list every morning. It costs exactly zero dollars per month. The whole thing is about 180 lines of Python and a single GitHub Actions workflow file. Here's how it's built, and where the free tiers actually bite.
+I run a small service business on the side, and for a long time I assumed automation required either a paid tool subscription or writing a backend I couldn't maintain. Neither turned out to be true. The entire workflow that handles my inbound leads costs exactly zero dollars per month, and it has been running unchanged for a long stretch. This post is the honest version of how that works, including the part that nobody warns you about.
 
-## What it does
+## What "zero-cost" actually means
 
-Every day, the pipeline pulls from five RSS feeds and two public APIs, normalizes each item to a common shape (title, url, source, published_at, score), deduplicates by normalized URL, ranks by recency plus a keyword-weight score, and emails me the top twenty. Total runtime: about 90 seconds. Total data: a few hundred kilobytes.
+It does not mean free labor. It means free *infrastructure*. Someone still designs the flow, tests the edge cases, and fixes it when a vendor changes an API. If you are billing your own time at anything above minimum wage, a badly chosen automation can cost more than it saves. The right mental model is: you are trading a small block of upfront thinking for a recurring chunk of saved attention.
 
-The reason I built it on free tiers is simple — I wanted to prove it could be done before paying for anything. It's been running long enough that I've stopped thinking about upgrading.
+My rule of thumb is simple. I only automate a task if it meets two conditions:
 
-## The stack
+1. It repeats at least weekly.
+2. It takes more than five minutes per occurrence, or it requires me to remember to do it.
 
-- **GitHub Actions** for scheduling and execution. Free tier gives 2,000 minutes per month on Linux runners. My job uses roughly 45 minutes per month. I have headroom I will never touch.
-- **Python 3.11** with only stdlib plus `requests` and `feedparser`. Keeping dependencies minimal means fewer supply-chain surprises and faster cold starts.
-- **Google Sheets** as the dedup store and archive. The Sheets API is free within quota (read/write counts, not rows). I append one row per surviving item and keep a 30-day rolling window by deleting old rows in a batch.
-- **Gmail SMTP** for delivery. I use an app password on a dedicated account. Free, and it sidesteps the deliverability headaches of third-party email APIs.
-- **A small JSON file in the repo** for configuration: feed URLs, keyword weights, score thresholds. Editing config is a commit, which means every change is versioned and reviewable.
+If a task takes thirty seconds once a month, automation is theater. I leave it alone.
 
-## The workflow file
+## The free stack
 
-```yaml
-name: daily-digest
-on:
-  schedule:
-    - cron: "0 6 * * *"
-  workflow_dispatch:
+These are the tools I actually rely on. Nothing here requires a credit card to start.
 
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - run: pip install -r requirements.txt
-      - run: python digest.py
-        env:
-          SHEETS_CREDS: ${{ secrets.SHEETS_CREDS }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-```
+- **Make (formerly Integromat)** — 1,000 operations per month on the free tier. This is the backbone. It connects apps with visual logic, branching, and error handling.
+- **Google Apps Script** — free with any Google account. I use it for anything touching Gmail, Sheets, or Calendar that Make handles clumsily.
+- **Telegram Bot API** — completely free. My notification layer. I have never paid for a push notification and never intend to.
+- **Airtable free tier** — 1,000 records per base, 5 GB of attachments. Good enough for a lead tracker for a long time.
+- **Google Sheets** — the fallback database. Ugly, reliable, and every other tool speaks it natively.
+- **cron-job.org** — free scheduled HTTP requests. I use it to trigger flows that need to run at a specific time.
+- **GitHub Actions** — 2,000 free minutes per month on private repos. I use it for anything that needs actual code execution on a schedule.
 
-Two things worth noting. First, I keep `workflow_dispatch` enabled so I can trigger a run manually when I want to test a change without waiting for the next cron tick. Second, secrets live in GitHub's encrypted secrets store — never in the repo, never in logs. I print nothing that contains a credential, and I scrub tracebacks before they reach stdout.
+I deliberately avoid Zapier's free tier for anything serious. One hundred tasks per month disappears in about three days for a busy inbox. Make's 1,000 operations is the floor that makes real work possible without paying.
 
-## The Python side
+## The concrete example: lead triage
 
-The structure is boring on purpose:
+Here is the flow that runs my inbound pipeline. A prospect fills out a contact form on my site. From that single event, five things happen with no human input.
 
-1. **fetch.py** — loops over feeds and APIs, returns a list of raw dicts. Each fetcher has a 10-second timeout and a try/except that logs and continues. One dead source never kills the run.
-2. **normalize.py** — maps each source's quirks into the common shape. This is where most of the code lives, because every feed is slightly different.
-3. **dedup.py** — reads existing URLs from Sheets, filters new items, writes survivors back. Batched in chunks of 50 to stay inside quota.
-4. **score.py** — recency decay plus keyword weights. Nothing clever. A logistic-ish decay over hours since publish, plus a small bump for title keywords I care about.
-5. **deliver.py** — renders a plain-text email and sends via SMTP.
+**Step 1: Capture.** The form posts to a webhook. Make receives the payload — name, email, company, budget range, and a free-text description of the project.
 
-Total: 180 lines, five files, no classes. Functions only. Easier to read at 6am when something breaks.
+**Step 2: Log.** Make creates a record in Airtable with all fields plus a timestamp and a status of "new." If Airtable is unreachable, the fallback writes the same row to a Google Sheet via a second module. I learned to add the fallback the hard way.
 
-## The numbers that matter
+**Step 3: Score.** A simple router checks the budget field. Under $500 gets tagged "small." Between $500 and $2,000 gets "standard." Above $2,000 gets "priority." This is not machine learning. It is an if-statement, and it is right often enough to be useful.
 
-- **Runtime:** ~90 seconds per run, ~45 minutes per month.
-- **Items processed per run:** 200–400 raw, 30–60 after dedup.
-- **Email size:** under 8KB.
-- **Sheets rows stored:** rolling 30 days, roughly 1,500 rows.
-- **Cost:** $0. No credit card on file anywhere in the chain.
+**Step 4: Respond.** The prospect receives a templated email within ninety seconds. The template pulls their name and references the project type they selected. It sets expectations: I will reply within one business day with either a quote or a polite decline.
 
-## Where the free tiers actually bite
+**Step 5: Notify.** I get a Telegram message with the name, budget tier, and a one-line summary. Priority leads also trigger a second message thirty minutes later if I have not acknowledged them.
 
-This is the part most "zero-cost" articles skip.
-
-**GitHub Actions minutes are not infinite.** 2,000 sounds like a lot until you add a second job or start debugging with `workflow_dispatch` runs. I burned through 600 minutes in one weekend chasing a Sheets API bug. Now I test locally with `act` and only push when I'm confident.
-
-**Sheets API quotas are per-minute, not per-day.** You get 60 read and 60 write requests per user per minute by default. Batch everything. A naive loop that writes one row at a time will throttle and fail mid-run. I learned this the hard way on a
+Before this existed, I was manually reading each inquiry, copying details into a spreadsheet, drafting a reply, and setting a reminder. That was roughly six minutes per inquiry at about twelve inquiries per week. The automation removed roughly seventy-two minutes of weekly work and, more importantly, removed the failure mode where I simply forgot to reply for three days
