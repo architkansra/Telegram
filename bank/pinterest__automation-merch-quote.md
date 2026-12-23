@@ -1,48 +1,36 @@
 # Automation merch quote
 
-# Automating Quote Merch Designs for Pinterest Pins
+# Automating Merch Quotes: How I Built a Quote Pipeline That Saves Me 6 Hours a Week
 
-I build quote-based merch because a single design can be listed once and keep selling without being redrawn. Pinterest is the main traffic source for my shop, so every product I make starts as a pin-ready image rather than an afterthought.
+I run a small merch side business selling designs on POD platforms, and the part that drained me most wasn't design—it was chasing quotes. Every new SKU meant emails to three or four suppliers, waiting, comparing, and re-asking the same questions. I automated the quote-gathering step, and it cut roughly six hours a week down to about forty minutes of review.
 
-Here is the exact system I use, with the tools, numbers, and steps I follow.
+## The Problem in Concrete Terms
 
-## 1. Choose quotes that work at small sizes
+For a single hoodie variant—say, a heavyweight fleece pullover in four sizes and two colors—I'd send quote requests to four suppliers. Each reply came back in different formats: one in PDF, one in spreadsheet, one buried in an email thread. Comparing landed cost per unit meant manual math every time. Across a catalog refresh of around fifteen SKUs, that was a full day of admin.
 
-Pinterest users scroll fast, and most pins are viewed on phones. I keep quotes under ten words. I either write short original lines or use public domain text so I do not have to worry about licensing later. Long quotes get shrunk down until they are unreadable on a mobile screen, so brevity is a design requirement, not just a style choice.
+## What I Built
 
-## 2. Batch the designs in one session
+I use a simple stack: Google Forms as the intake, Zapier as the router, and Airtable as the comparison database. Suppliers don't need to change anything on their end.
 
-I open Canva Pro and create a master template at 1000 x 1500 pixels, which is the standard 2:3 Pinterest ratio. I set up a brand kit with three fonts and two color palettes so I do not waste time picking colors for every new design.
+**Step 1: Standardized intake form.** I built one Google Form that I send to every supplier. Fields: product type, material, color, sizes, quantity tiers (50 / 100 / 250 / 500), decoration method (DTG, screen print, embroidery), shipping destination ZIP, and turnaround needed. Every supplier gets the same form. No more back-and-forth clarifying questions.
 
-My batch process looks like this:
+**Step 2: Zapier parses replies into Airtable.** When a supplier emails a quote back, a Zapier trigger watches a dedicated Gmail label ("Merch Quotes"). It pulls the attached PDF or spreadsheet, extracts line items using a parser, and drops them into an Airtable base with columns for supplier, SKU, unit cost, setup fee, shipping, and turnaround days. I had to tweak the parser twice because two suppliers format quantities as "50+" instead of "50."
 
-- Design one master layout with a quote, font pairing, and background.
-- Duplicate the template 20 times.
-- Swap the quote text on each duplicate.
-- Export all 20 as PNG files.
+**Step 3: Airtable formula calculates landed cost.** A single formula column does: `(unit_cost * quantity) + setup_fee + shipping) / quantity`. I sort by that column descending. The cheapest supplier per quantity tier surfaces automatically.
 
-This gets me 30 finished designs in roughly 90 minutes. I repeat the batch once a week and keep a folder of exported files ready to upload.
+**Step 4: Auto-email to myself.** A second Zap sends me a digest every time three or more quotes for the same SKU land in Airtable. That's my trigger to review and place the order.
 
-## 3. Turn flat designs into product mockups
+## The Numbers
 
-A plain quote graphic does not sell merch on its own. I need shoppers to see the quote on an actual product. I use Canva’s smart mockups or Placeit to place the design on tote bags, posters, and t-shirts.
+Before: ~6 hours/week across quote requests, follow-ups, and comparison spreadsheets.
+After: ~40 minutes/week reviewing the digest and placing orders.
+Setup time: one weekend, maybe ten hours total including testing.
+Monthly tool cost: Zapier ($19.99) + Airtable ($20) = about $40/month. That pays for itself if I place even two orders a month.
 
-For every quote design, I produce five mockup images:
+## One Honest Trade-off
 
-- One tote bag flat lay
-- One poster on a wall
-- One t-shirt front view
-- One mug close-up
-- One lifestyle flat lay with the product and a notebook or coffee cup
+This works well for standard blanks from established suppliers. It breaks down with custom dye-sub, all-over print, or anything where the supplier needs to see the actual artwork before quoting. For those, I still do manual email. I tried automating that path with a file-upload field and it just created a backlog of unparseable replies. So the rule I follow: automate the repeatable 80%, keep the weird 20% manual.
 
-These mockups become the images I upload to my print-on-demand account and the images I use inside Pinterest pins.
+## If You're Starting From Scratch
 
-## 4. List the products through print-on-demand
-
-I connect my designs to a print-on-demand provider such as Printful or Printify. I upload the mockup, select the product variants I want to offer, and set the retail price. My markup is usually 30 to 50 percent above the base cost, which lands most products in an $8 to $14 profit range per sale.
-
-I write product titles that match how people search on Pinterest, such as “Minimalist Quote Tote Bag” or “Short Inspirational Wall Art Print.” The product description repeats the main quote so search engines have text to index.
-
-## 5. Build the Pinterest pin
-
-I do not pin the flat quote graphic by itself. I pin the product mockup because it shows the item in context and gives shoppers a reason to click
+Start with just the Google Form and Airtable—skip Zapier for the first two weeks. Have suppliers fill the form directly if they'll cooperate, or paste their email replies into a shared sheet yourself. You'll learn which fields actually matter before paying for automation. For me, "decoration method" turned out to be the field that eliminated 90% of clarifying emails, so that's the one I'd make required first.
