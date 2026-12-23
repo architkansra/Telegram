@@ -1,91 +1,51 @@
 # AI agents tee design
 
-# AI Agents for T-Shirt Design: My 6-Step Workflow That Ships Real Merch
+# How I Use AI Agents to Design T-Shirts That Actually Sell
 
-I spent three months and roughly $140 figuring out how to use AI agents to design t-shirts that actually sell. Not mockups. Not "concept art." Physical shirts people pay for. Here's the workflow I landed on, including the parts that wasted my money.
+I run a small print-on-demand store on the side. For about two years I was doing everything by hand — browsing trends, sketching concepts, cleaning up files in Illustrator, uploading to Printify. It worked, but it capped out at maybe six designs a month. The bottleneck was never the printing. It was the design throughput.
 
-## Why Agents, Not Single Prompts
+About eight months ago I started wiring AI agents into the front half of that pipeline. I now ship roughly thirty designs a month with less active hours than I used to spend on six. Here is the exact stack and workflow, including the part that still bites me.
 
-A single prompt gives you one image. An agent can hold a brief, check its own output, request revisions, and assemble a print-ready file. That difference matters because t-shirt design has constraints a one-off generation ignores: print area limits, color count limits, transparent backgrounds, and typography legibility at small sizes.
+## The stack
 
-My agent setup runs on three roles:
+Three tools do the heavy lifting. I use Midjourney for initial image generation because its aesthetic range fits apparel better than most alternatives. I use a custom agent built in LangChain that takes a niche brief, expands it into twenty to thirty prompt variations, runs them in parallel, and scores outputs against a checklist. Then I use Vectorizer.AI to convert the winners into clean vector files before sending anything to Printify.
 
-- **Brief agent** — takes a niche keyword and expands it into a mood board, color palette, and 3-5 motif ideas
-- **Render agent** — generates candidates in a consistent style using the brief
-- **QA agent** — checks output against a checklist and rejects failures before I ever see them
+The agent is the piece that changed everything. Without it I was the bottleneck on prompt ideation. I would sit there thinking of angle after angle. Now I hand it a brief like "retro arcade games, 80s color palette, 12 to 35 demographic" and it returns a structured set of prompts organized by sub-theme — joystick illustrations, pixel character portraits, high-score typography, cabinet silhouettes.
 
-## The 6-Step Workflow
+## The workflow step by step
 
-### 1. Pick a niche with a ceiling, not a ceiling with a niche
+1. I pick a niche the night before. Not too broad. "Coffee lovers" is too wide. "Sleep-deprived nurses who drink cold brew at 3am" is workable.
 
-I start with Amazon Merch, Etsy, and Redbubble search autocomplete. I look for phrases with 3-8 word tails that suggest a real community: "left handed bass player shirt," "nurse appreciation gift for retiring coworker," "cat dad shirt funny." Then I check whether the top 10 results are all generic. If yes, there's room.
+2. I write a one-paragraph brief for the agent. Tone, subject matter, color restrictions, what to avoid. The avoid list matters more than you would think. I always exclude gradients that print muddy, text under 14pt equivalent, and anything that reads as a trademark.
 
-### 2. Write the brief like I'm hiring a designer
+3. The agent generates thirty prompts and runs them. I usually get two to four usable images per batch. That sounds low but thirty prompts takes four minutes of my time, not four hours.
 
-The brief agent prompt I use:
+4. I download the winners into a folder and run them through Vectorizer.AI. This step is non-negotiable. Print-on-demand platforms need vector or high-res raster with transparent backgrounds, and raw Midjourney outputs are neither.
 
-```
-Niche: [phrase]
-Audience: [who buys it]
-Mood: [3 adjectives]
-Palette: [4 hex codes max, or "any 3 colors"]
-Constraints: transparent PNG, max 2 colors for screen print, readable at 3 inches wide, no copyrighted characters
-Deliver: 3 distinct concepts, each with a one-sentence rationale
-```
+5. I do a manual cleanup pass in Illustrator. Ten to fifteen minutes per design. Mostly fixing line weights, removing artifacts, and making sure the design reads at 200 percent zoom because that is roughly how it will print on a shirt.
 
-The "max 2 colors" line is the most important. Agents will happily generate 47-color gradients unless you stop them.
+6. Upload to Printify, write the listing title and description, set pricing, publish.
 
-### 3. Generate with a locked style token
+## Numbers that matter
 
-I use a consistent style phrase prepended to every render: "flat vector illustration, clean linework, 2-color palette, transparent background, no gradients, no photorealism." Locking this took me from "random AI art" to "looks like a real tee brand" across about 40 generations of trial.
+My average design session now takes about ninety minutes start to finish for a batch of eight to twelve designs. That is roughly twelve minutes per design. Before the agent, I was averaging forty-five minutes per design and most of that was prompt ideation and iteration.
 
-### 4. QA agent filters before human eyes
+My best month was forty-one designs published. My worst was eleven. The difference was almost always niche selection, not agent performance. A bad niche kills the batch regardless of how good the images are.
 
-My QA checklist runs automatically:
+Printify handles fulfillment and I never touch inventory. Margins run between thirty and forty-two percent depending on the garment. T-shirts at $24 retail with $11 base cost and shipping absorbed into the price. Hoodies run higher margins but lower volume.
 
-- Is the background fully transparent? (check alpha channel)
-- Are there more than 2 colors? (reject)
-- Is any text readable at thumbnail size? (test at 100px wide)
-- Does it contain recognizable brand marks or characters? (reject)
-- Is there a focal point in the upper chest area? (reject if centered low)
+## The honest limitation
 
-This cut my manual review time from ~20 minutes per design to about 3 minutes.
+Here is the part I do not see people talk about. The agent is good at volume and bad at taste. It will happily generate thirty technically competent designs that nobody wants to wear. The scoring rubric I built catches technical failures — low contrast, off-center composition, text legibility — but it cannot tell me whether a design is actually funny or emotionally resonant.
 
-### 5. Upscale and separate
+I lost money on a batch of twelve designs in my second month using this system. Every image was clean, vectorized, and well-composed. None sold. The niche was off and the concepts were generic. The agent did not protect me from that. It just helped me fail faster.
 
-Accepted designs go through a 4x upscaler, then into a vectorizer. I use Vectorizer.ai for clean paths and then manually fix any node mess. Screen printers need vector or 300 DPI raster at final size. I deliver both.
+So the real skill is still upstream. Picking the niche. Writing the brief. Knowing your customer well enough to say "this will land" or "this will not." The agent amplifies whatever judgment you bring to it. Good judgment scales. Bad judgment scales too.
 
-### 6. Mockup and list
+## What I would tell someone starting
 
-I mock up on 3 shirt colors (white, black, heather) using a consistent template. Listing goes live with the same title formula: "[Niche phrase] | [Style descriptor] | [Recipient gift angle]." Three angles per design, not three separate designs.
+Spend your first month on niche research and customer definition before touching any generation tool. Build the agent second. The tool is not the moat. The understanding of who wears the shirt is.
 
-## Numbers From My First 90 Days
+Start with ten designs in one niche, not fifty across five. Watch which ones sell and why. Then let the agent replicate the winning pattern.
 
-- 47 concepts generated
-- 11 passed QA
-- 6 listed (5 were too similar to existing listings)
-- 14 shirts sold across all platforms
-- Revenue: $312
-- Cost: $140 (agent API, upscaler credits, vectorizer, mockup tool)
-- Net: $172
-
-Not life-changing. But the 6 listed designs keep selling without new work, which is the point.
-
-## The Honest Limitation
-
-The agent cannot feel whether a design is funny. It can check "is this a joke format" but not "will a nurse laugh at this at 2am on a Tuesday." Three of my best-sellers came from me rewriting the agent's captions by hand. The agent gets you 80% of the way to a publishable design; the last 20% — the emotional punchline, the timing, the cultural read — is still human work. I budget 15 minutes per design for that layer and it's the highest-leverage 15 minutes in the whole workflow.
-
-## Tools I Actually Use
-
-- Brief and QA agents: Claude API with structured output
-- Render: Midjourney v6 (style lock) or Recraft (vector-native, cleaner for print)
-- Upscale: Topaz Gigapixel
-- Vectorize: Vectorizer.ai
-- Mockups: Placeit
-- Listing: Merch by Amazon + Etsy + Redbubble simultaneously
-
-## One Thing I'd Do Differently
-
-I'd start with Recraft for renders instead of Midjourney. Midjourney's outputs are gorgeous but need heavy cleanup for print. Recraft's vector-native output saves about 20 minutes of cleanup per design, which over 47 concepts is real money. Switching cost me nothing to learn and gained me a full evening back.
-
-If you build this workflow, run it for 30 designs before judging results. The first 10 are calibration. The next 10 are finding your niche. Designs 21-30 are where the agent's consistency starts paying off.
+The pipeline is real and it works. But it works because the human in the loop still has taste.
