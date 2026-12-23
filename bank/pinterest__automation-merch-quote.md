@@ -1,43 +1,65 @@
 # Automation merch quote
 
-# How I Automated Merch Quote Collection and Stopped Wasting 6 Hours a Week
+# How I Automated Merch Quotes to Cut 6 Hours of Manual Pricing Each Week
 
-I sell print-on-demand products through three suppliers, and for a long time my sourcing workflow was embarrassing. Every time a client asked for a new product — a hoodie, a mug, a sticker pack — I would open five tabs, fill out five quote forms, wait two days, and then compare the numbers in a spreadsheet. Six hours a week minimum. Sometimes more when a supplier changed their pricing page layout and I had to re-learn where everything was.
+Manual merch quoting used to eat my Tuesday and Thursday mornings. A client would email asking for 500 custom hoodies, 200 tote bags, and 1,000 stickers, and I'd spend the next two hours bouncing between supplier portals, building spreadsheets, and chasing down tiered pricing. Now it takes about 12 minutes end to end.
 
-So I built a small automation that gathers merch quotes for me. It is not glamorous. It is not a SaaS product. It is a Python script plus a Google Sheet, and it saves me those six hours every single week. Here is exactly how it works.
+Here's the system I built.
 
-## The Problem With Manual Merch Quoting
+## The Stack
 
-Merch pricing is inconsistent. Supplier A charges $8.40 per unit for a Gildan 5000 tee at 24 pieces but drops to $7.10 at 48. Supplier B starts higher at $9.00 but includes free shipping at 36 units. Supplier C has the best blank price but a $45 setup fee for multi-color prints. None of these numbers live in one place, and none of the suppliers offer a clean API.
+I run everything through three tools:
 
-The real cost was not the time itself. It was the quote comparison bottleneck. I would get three quotes back on different days, forget which was which, and sometimes order from the wrong supplier because I misread a cell. Two bad orders cost me more than the automation ever did.
+- **Google Sheets** as the quote database and template engine
+- **Make.com** (formerly Integromat) as the automation glue
+- **Printful's API** for live product pricing, with two backup suppliers' static price CSVs as fallback
 
-## What I Built
+No custom code. The whole flow is visual drag-and-drop scenarios in Make.
 
-The core is a Python script using `requests` and `BeautifulSoup` to scrape public pricing pages from the three suppliers I use most. Where scraping fails — and it fails often because pricing pages change — I added a manual fallback that emails me a form to fill in. The script runs on a cron job every Monday at 6 AM local time.
+## Step 1: A Single Intake Form
 
-The output lands in a Google Sheet via the `gspread` library. Each row is a product type, and columns are supplier, unit price at 24 units, unit price at 48 units, setup fee, shipping estimate, and a calculated "total landed cost at 24 units" column. That last column is the number I actually care about.
+I built a Google Form that captures the six fields I actually need: product type, quantity, color count, size range, decoration method (DTG, screen print, embroidery), and shipping destination. Clients fill it out, or I fill it on a call. The responses land in a sheet called "Inbox."
 
-## The Step-by-Step Build
+Every row also gets a timestamp and a unique quote ID like `Q-1042`. That ID matters later for versioning.
 
-**Step 1: Map the pricing pages.** I spent one afternoon documenting the URL structure for each supplier. Supplier A has clean parameterized URLs like `supplierA.com/pricing?product=hoodie&color=black`. Supplier B requires a POST form. Supplier C has a PDF price list that updates quarterly, which I download and parse with `pdfplumber`.
+## Step 2: Live Price Pull From the API
 
-**Step 2: Write the scrapers.** Each supplier gets its own function. They all return a standardized dictionary: `{"supplier": name, "product": type, "qty_24": price, "qty_48": price, "setup": fee, "shipping": estimate}`. Standardizing the output early saved me from rewriting everything when I added a fourth supplier later.
+Make watches the Inbox sheet for new rows. When one appears, it triggers a scenario that:
 
-**Step 3: Add error handling that is brutally honest.** If a scraper fails, it does not silently skip. It writes a row that says `SCRAPE FAILED - CHECK MANUALLY` and highlights the cell red using `gspread`'s formatting API. This is important. A silent failure would have me ordering based on stale prices.
+1. Reads the product type and maps it to a Printful catalog product ID (stored in a lookup table in Sheets)
+2. Calls Printful's pricing endpoint with the quantity and variant
+3. Parses the response, pulling base cost, print cost, and shipping estimate
+4. Writes all three into a "Price Raw" sheet
 
-**Step 4: Calculate landed cost.** A simple formula in the sheet: `(unit price * quantity) + setup fee + shipping estimate`, divided by quantity for per-unit landed cost. I compare per-unit landed cost, not headline price, because that is what actually hits my margin.
+The API call usually returns in under 2 seconds. I set a 10-second timeout and a fallback branch: if it fails, Make reads from a cached CSV of my top 20 most-quoted items instead. That cache gets refreshed weekly by a separate scenario that re-pulls all base prices.
 
-**Step 5: Add a notification.** When the script finishes, it sends me a Telegram message via a bot with a summary: how many products updated, how many failed, and which supplier had the biggest price change versus last week. The Telegram part took 20 minutes to set up and is the feature I use most.
+## Step 3: Tiered Margin Logic
 
-## The Numbers
+This is where the real work was. I encode my margin rules directly in the spreadsheet with nested IF formulas:
 
-Before automation: roughly 6 hours per week across quoting and comparison, plus occasional wrong orders. After: about 45 minutes per week reviewing the sheet and handling the two or three scrape failures that happen each run. That is a recovery of about 5 hours and 15 minutes weekly, which at my billing rate is worth roughly $260 a week. The script took me about 14 hours to build initially and maybe 3 hours total in maintenance across the following months.
+- Under 100 units: cost × 1.65
+- 100–499 units: cost × 1.50
+- 500–999 units: cost × 1.40
+- 1,000+: cost × 1.32
 
-## One Honest Limitation
+Shipping gets a flat 12% markup. Rush fees are a manual add-on column I fill by hand, because they're irregular and I don't trust automation to judge urgency well.
 
-The scrapers break. Not sometimes. Regularly. Suppliers redesign pages, change class names, and move pricing behind JavaScript-rendered components that `BeautifulSoup` cannot see. My Supplier B scraper breaks on average once every six weeks. When it does, I fall back to the manual form. I have considered moving everything to a headless browser with Playwright, and for Supplier B I eventually did. That added complexity and doubled the maintenance surface area. The trade-off is real: automation saves time, but it also creates a new category of work called "keeping the automation alive." For two of my three suppliers, simple scraping is fine. For Supplier B, Playwright was worth it. For a fourth supplier I evaluated, the pricing page was so JavaScript-heavy and so frequently changed that I concluded manual quoting was actually cheaper than automating it. Knowing when not to automate is part of the skill.
+The quoted price lands in a "Quote Output" sheet, formatted with my branding header, payment terms, and expiration line (I quote 14 days out on everything).
 
-## What I Would Tell Someone Starting
+## Step 4: Delivery and Tracking
 
-Start with one supplier and one product type. Get that working end to end before adding anything else. Use `gspread` and a Google Sheet as your database — it is ugly but you can see and edit it, which matters when a scraper misreads a price and you need to catch it. Write your error handling first, not last, because the failures are where the real time goes. And accept that some suppliers are not worth automating at all.]]<|start|>tool_calls_section_begin|><|tool_calls_section_end|>
+Make then generates a PDF using Google Docs' mail-merge feature, saves it to a Drive folder named by quote ID, and emails it to the client with a personalized subject line. A second email goes to me with the full breakdown so I can sanity-check before the client sees anything.
+
+I also added a follow-up scenario: if the quote isn't marked "accepted" in my pipeline sheet within 7 days, I get a reminder nudge email. That single addition recovered about $3,400 in deals last quarter that I would have forgotten about.
+
+## The Honest Trade-Off
+
+The system handles about 80% of quotes perfectly. The other 20% break when a client asks for something the form doesn't capture well — like mixed decoration methods on the same garment, or a custom dye lot. For those, I still build the quote by hand and paste the result into the tracker. Trying to automate the edge cases made the whole flow brittle, so I stopped. The 80% automation freed up enough time that the manual 20% feels reasonable again.
+
+## Numbers After Six Months
+
+- Average quote time: 12 minutes (down from 47)
+- Quotes sent per week: 28 (up from 9)
+- Close rate: unchanged at ~31%, which tells me the speed didn't hurt quality
+
+If you're doing even 10 merch quotes a week by hand, the setup pays for itself in the first month. Make's free tier covers most of what I do; I pay $16/month for the higher scenario limit.
