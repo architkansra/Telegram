@@ -5,9 +5,9 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798044928.9563766,
-    "article": 1798037905.2616146,
-    "devto": 1798037905.2616146,
-    "bluesky": 1798037905.2616146,
+    "article": 1798053098.2110555,
+    "devto": 1798053098.2110555,
+    "bluesky": 1798053098.2110555,
     "hashnode": 1798037905.2616146,
     "mastodon": 1798049112.7126453,
     "nostr": 1798037905.2616146,
@@ -29,24 +29,17 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "8fd997b336fc79b650da6253bb011d3727964eab",
+  "last_commit": "708f1a905620afe4856908da19ca0668c7f0c725",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI\u2019s Future May Be Smaller Than You Think - Forbes",
+    "topic": "Nostr post about 'Work' that auto-generates a daily micro-task list from trendin",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "nostr",
     "used_by": [
-      "hashnode"
+      "nostr"
     ]
   },
   "topic_blocklist": {
-    "new-iaea-training-applying-ai-to-strengthen-nuclear-security": 1797966705.5747328,
-    "is-ai-moving-beyond-the-transformer-ieee-spectrum": 1797967050.7727022,
-    "mistral-discovery-frontier-ai-in-the-hands-of-scientists": 1797967343.3250163,
-    "barnet-vs-leicester-city": 1797967391.364575,
-    "i-automated-client-onboarding-with-zapier-and-calendly-for-2": 1797967504.1189456,
-    "online-earning-basics": 1797967705.4610226,
-    "content-automation": 1797967783.1675868,
     "automation-tips": 1797967843.0967283,
     "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia": 1797969246.9907181,
     "linux-on-apple-silicon-m1-m6": 1797969403.0067234,
@@ -193,7 +186,7 @@
     "mistral-launching-new-max-tier-1-8k-in-vibe-usage": 1798033242.1514196,
     "i-gave-openclaw-a-broken-checkout-and-took-away-its-shell-op": 1798033472.8550029,
     "selling-gemini-agent-handoff-templates-to-indian-freelancers": 1798033895.7903872,
-    "ai-tools-for-passive-income-dec-2026-edition": 1798038141.329025,
+    "ai-tools-for-passive-income-dec-2026-edition": 1798053217.7850714,
     "utm-5-brings-snapshots-and-disposable-vms-to-apple-virtualiz": 1798034337.1242375,
     "ai-agents-dec-2026-edition": 1798034426.4201388,
     "revisiting-micropython-building-a-journal-worth-trusting-mic": 1798034600.7095478,
@@ -261,7 +254,19 @@
     "n8n-workflow-that-turns-substack-welcome-email-replies-into-": 1798051611.2085664,
     "ai-agents": 1798051728.138305,
     "a-make-com-scenario-that-watches-shopify-abandoned-carts-ove": 1798052380.0918882,
-    "ai-s-future-may-be-smaller-than-you-think-forbes": 1798052858.3073401
+    "ai-s-future-may-be-smaller-than-you-think-forbes": 1798052858.3073401,
+    "avengers-doomsday-india-box-office": 1798053106.8684423,
+    "harry-potter-tv-series": 1798053108.6938415,
+    "an-n8n-workflow-that-pulls-stripe-dispute-emails-for-digital": 1798053335.8119774,
+    "show-hn-inferrax-rust-and-metal-4-1-llm-engine-running-95b-m": 1798053453.64139,
+    "microsoft-s-1-4b-buildings": 1798053562.0754411,
+    "29-99-mo-ai-generated-linkedin-hook-tool-for-freelancers": 1798053637.352631,
+    "air-force-shoots-down-probable-drone-suspected-of-violating-": 1798053670.1263022,
+    "a-telegram-bot-that-auto-generates-affiliate-review-posts-us": 1798053770.3499799,
+    "a-notion-database-automation-that-routes-high-ticket-affilia": 1798053854.16381,
+    "a-notion-to-kindle-pipeline-that-turns-weekly-ai-newsletter-": 1798053964.2354562,
+    "a-make-scenario-that-researches-new-airtable-clients-and-wri": 1798054072.7061636,
+    "nostr-post-about-work-that-auto-generates-a-daily-micro-task": 1798054184.6626093
   },
   "warmup": {
     "last_run": "2026-12-23 19:07",
@@ -372,7 +377,9 @@
       "f613b2949346ebce",
       "852fb499d46037bc",
       "129b6a5b63f27aee",
-      "3b1222385572ea1f"
+      "3b1222385572ea1f",
+      "5580765a459b9cb9",
+      "a8e1897fdc22ecca"
     ],
     "social": [
       "6c521ef2ac985d63"
@@ -479,12 +486,12 @@
   "today": {
     "date": "2026-12-23",
     "counts": {
-      "article": 4,
+      "article": 5,
       "star_subscriptions": 1,
       "teepublic": 1,
       "social": 4,
-      "devto": 2,
-      "bluesky": 2,
+      "devto": 3,
+      "bluesky": 3,
       "pinterest": 2,
       "medium": 2,
       "telegram_channel": 2,
@@ -494,7 +501,7 @@
       "hashnode": 1
     },
     "posted": {
-      "article": 4
+      "article": 5
     },
     "failed": {
       "hashnode": 1
@@ -504,11 +511,11 @@
     },
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-23T15:18:48Z",
+      "article": "2026-12-23T19:11:44Z",
       "teepublic": "2026-12-23T01:46:16Z",
       "hashnode": "2026-12-23T15:18:42Z"
     }
   },
-  "heartbeat": 1798049993.0405157,
+  "heartbeat": 1798052863.026567,
   "pending_reminders": {}
 }
