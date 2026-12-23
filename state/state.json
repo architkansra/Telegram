@@ -247,10 +247,10 @@
     "i-built-an-agentic-video-editor-without-reading-the-code-ope": 1798061046.4836547
   },
   "warmup": {
-    "last_run": "2026-12-23 21:18",
-    "spent": 8,
-    "queue_posts": 2,
-    "bank_posts": 0
+    "last_run": "2026-12-23 21:48",
+    "spent": 14,
+    "queue_posts": 7,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
