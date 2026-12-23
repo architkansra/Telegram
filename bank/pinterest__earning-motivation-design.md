@@ -1,51 +1,44 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Actually Motivate Earning
+# Earning Motivation Design: How I Build Pins That Make People Act
 
-I treat every pin as a tiny sales page. The goal is not a pretty image. The goal is a scroll-stopper that makes someone picture their own result and click through to earn.
+I design pins for one job: get a stranger to stop scrolling and take the next small step. Not to admire the design, not to save it for later, but to click, read, or buy. Over hundreds of tests, the patterns that move people are surprisingly consistent, and they have nothing to do with being pretty.
 
-## What "Motivation Design" Means On Pinterest
+## The 3-Second Test
 
-A motivational earning pin does three things in under two seconds: it shows the outcome, names the method, and reduces doubt. I design for the thumb, not the eye. If the text cannot be read at 300 pixels wide, the pin fails.
+A pin lives or dies in about three seconds. I judge every draft by asking: if someone sees only the top third on a phone, do they know what they will get and why they should care? If the answer is no, I scrap it. I use a 1080 by 1920 canvas in Canva, keep the headline inside the top 25 percent, and make sure the subject is readable at thumbnail size. Big text, high contrast, one idea.
 
-## My Working Spec
+## The Three-Layer Layout
 
-- Canvas: 1000 x 1500 px, 2:3 ratio. Anything else gets cropped awkwardly in feeds.
-- Headline: 6 to 10 words, benefit-first. Example: "Turn One Template Into Weekly Income."
-- Subline: 12 to 18 words naming the mechanism. Example: "Use this exact Canva workflow to package and sell digital downloads."
-- Proof element: one number, one screenshot crop, or one testimonial line. Never three.
-- Color system: one dark background, one accent, one neutral. I cap palettes at three colors.
-- Typography: one display font for the headline, one sans-serif for body. Two fonts maximum.
+I build every pin in three layers:
 
-## Step-By-Step Build
+1. **Hook layer** — a short, specific promise. "Save $200 a month" beats "Smart money tips." Numbers outperform adjectives.
+2. **Proof layer** — one visual cue that the claim is real. A screenshot snippet, a mini chart, or a before-and-after. I blur or crop sensitive details, but I never fake data.
+3. **Action layer** — a single, low-friction instruction. "Read the guide" or "Grab the checklist." One CTA, never two.
 
-1. **Start with the outcome image.** I open Canva or Figma and place a mockup of the result first: a dashboard, a product, a printed planner, a payout screen. The outcome carries the motivation.
-2. **Write the headline before designing.** I draft 5 versions in a notes doc, then pick the one with the strongest verb. "Earn," "Build," and "Sell" outperform "Learn" or "Discover" in my tests.
-3. **Add the mechanism line.** I state exactly what the person does. Vague promises die. "3-step Canva workflow" beats "easy system."
-4. **Insert one proof element.** A cropped metric, a short quote, or a before/after. I keep it small and bottom-right so it does not compete with the headline.
-5. **Set the CTA.** I use a single action phrase: "Grab the template," "See the workflow," or "Start here." One CTA. Two CTAs split attention.
-6. **Check the 300 px test.** I zoom out until the canvas is thumbnail-sized. If the headline is unreadable, I increase font size or cut words.
-7. **Export and name files clearly.** Format: topic-method-number.png. Clean names help later when I review analytics.
+When I add a second CTA, click-through drops. When I remove the proof layer, saves go up but clicks go down. I trade saves for clicks because clicks pay.
 
-## Metrics I Watch
+## Color and Contrast Rules
 
-- Impressions tell me reach.
-- Saves tell me the pin is useful or aspirational.
-- Outbound clicks tell me the promise matched the landing page.
-- A save rate above 3 percent signals a strong motivational design. Below 1 percent, I rewrite the headline or swap the outcome image.
+I limit myself to two colors plus black or white. The background is muted; the hook text is high contrast. Red and orange draw the eye but read as urgency, so I reserve them for scarcity or deadlines. For evergreen content, I use deep blue or forest green as the accent — it signals trust without shouting. I test contrast with the grayscale toggle in Canva; if the headline disappears, the palette fails.
 
-## The Honest Trade-Off
+## Typography That Travels
 
-High-motivation pins demand real proof. Faking results destroys trust and tanks click-through over time. The limitation is that gathering honest proof takes effort: screenshots, small wins, real numbers. I would rather publish 20 honest pins than 200 inflated ones. Early volume may feel slow, but the compounding effect of trust is the only thing that holds.
+I use one display font and one body font. The headline is never smaller than 48 pt at 1080 width; the subtext is 24 pt or larger. I avoid thin weights and script fonts entirely — they break on low-resolution screens. Kerning gets tightened by 2 to 4 percent on headlines, which makes them feel intentional instead of default.
 
-## Final Checklist Before Publishing
+## The Honest Limitation
 
-- Headline readable at thumbnail size.
-- One clear outcome image.
-- One mechanism line.
-- One proof element.
-- One CTA.
-- Three colors or fewer.
-- File named by topic and method.
+Here is the trade-off I accept: a pin optimized for clicks is rarely the one people pin to their boards for inspiration. High-conversion designs can feel blunt next to aesthetic pins. I solve this by running two variants — one "utility" pin and one "beauty" pin — and I let the account analytics tell me which earns. The utility pin usually wins on revenue; the beauty pin wins on reach. Neither is wrong, but only one pays the bills, and I design with that priority first.
 
-Design for the click, but earn the trust. That balance is the whole game.
+## A Repeatable Checklist
+
+Before I publish, I run this list:
+
+- Headline readable at 200 px wide
+- One CTA, placed in the lower third
+- Proof element present and honest
+- Contrast passes grayscale test
+- No more than two fonts
+- Alt text describes the outcome, not the design
+
+I keep a swipe file of my top twenty performers and compare new drafts against them side by side. The gap between a good pin and a great one is usually one word or one color swap, and that is where the earning happens.
