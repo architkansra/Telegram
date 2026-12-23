@@ -1,50 +1,81 @@
 # Agent pipelines
 
-# How I Built an Agent Pipeline That Runs My Content Workflow
+# Building Agent Pipelines That Actually Ship Work
 
-I spent three months running a content operation by hand before I admitted the obvious: most of the work was mechanical, and I was the bottleneck. Research, drafting, formatting, scheduling — each step was small, but the handoffs between them ate hours. An agent pipeline fixed that. Not perfectly, but enough that I now spend my time on judgment instead of shuffling text between tabs.
+I spent three weeks last spring wiring together a five-agent content pipeline for a niche affiliate site, and the first version failed in a way that was embarrassing: the research agent would hallucinate a source, the writer agent would confidently cite it, and the editor agent would pass it along because none of them ever checked the other's work. The pipeline looked elegant on a whiteboard. In production it was a rumor machine.
+
+This post is what I learned rebuilding it into something that reliably produces publishable drafts.
 
 ## What an agent pipeline actually is
 
-Strip the hype away and an agent pipeline is just a chain of small, specialized steps where each step's output becomes the next step's input. The "agent" part means a step can make a decision — call a tool, retry, branch — instead of blindly passing data forward. That distinction matters. A plain script moves data. An agent decides what to do with it.
+An agent pipeline is a sequence of autonomous steps where each step is handled by an LLM-based agent with a specific role, and the output of one step becomes the input of the next. That sounds like a chain, but the useful kind has three properties that a simple chain doesn't:
 
-The pipeline I run has five stages: intake, research, draft, review, and publish. Each stage is a separate agent with a narrow job and its own prompt. Narrow is the keyword. The moment I gave one agent two jobs, quality dropped and I couldn't tell which job it was failing.
+1. **Each agent has a narrow job.** A research agent finds sources. A writer agent drafts. An editor agent checks claims. A formatter agent produces final markdown. When one agent tries to do two jobs, quality drops.
+2. **There's a state object passed between steps.** Not just the text, but metadata: sources, confidence scores, revision counts, which model ran which step.
+3. **There's a feedback loop.** The editor can send work back to the writer with specific objections. Without this, the pipeline is one-shot and the failure rate is brutal.
 
-## The shape of mine
+## The architecture I settled on
 
-Here is the actual flow, with the tools I use named specifically:
+```
+input topic
+  -> researcher (finds 3-5 sources, returns URLs + quotes)
+  -> writer (drafts article using only researcher's sources)
+  -> fact-checker (verifies each claim against sources, flags unsupported)
+  -> editor (structural pass, tone, SEO)
+  -> formatter (final markdown, frontmatter)
+```
 
-1. **Intake agent** — reads a topic brief from a Google Sheet row, checks it against a blocklist of topics I've already covered, and writes a structured task card (title, angle, target length, internal links to include). I use a simple Python script plus an LLM call; no framework needed here.
-2. **Research agent** — takes the task card, runs three to five web searches, fetches the top results, and writes a short evidence file: claims with source URLs and a note on confidence. I cap it at five sources. More than that and the draft agent gets confused.
-3. **Draft agent** — writes the post from the evidence file and task card. It must include at least two of the provided internal links and hit a word range I set in the task card.
-4. **Review agent** — checks the draft against a checklist: no unsupported claims, links present, length in range, tone matches my style guide. It returns a pass or a list of specific fixes.
-5. **Publish agent** — takes the approved draft, formats it as markdown, and pushes it to WordPress via the REST API as a draft post. Never auto-publishes. A human clicks publish.
+Five agents. Each runs on a different model where it matters. Researcher and fact-checker run on a model with strong instruction-following. Writer runs on a model with better prose. Editor runs on whichever is cheapest but still coherent.
 
-Between stages I store state in a single JSON file per task. That file is the source of truth. If a stage crashes, I re-run from that stage instead of starting over. That one decision saved me more debugging time than anything else.
+## The state object
 
-## Step-by-step build
+This is the unglamorous part that matters most. I pass a JSON object through every step:
 
-I built it in this order, and I'd do it again:
+```json
+{
+  "topic": "best drip irrigation timers",
+  "sources": [
+    {"url": "...", "quote": "...", "relevance": 0.9}
+  ],
+  "draft": "...",
+  "claims": [
+    {"text": "...", "source_index": 2, "verified": true}
+  ],
+  "revisions": 1,
+  "cost_usd": 0.42
+}
+```
 
-- **Week one: stages as separate scripts.** No orchestration, no shared memory. I ran them manually and copy-pasted outputs. This proved the concept and showed me where the prompts were weak before I automated the glue.
-- **Week two: shared state.** I defined the JSON schema first — task_id, stage, inputs, outputs, status, errors — then rewrote each script to read and write that file. The schema took one afternoon and prevented a month of refactoring.
-- **Week three: retries and branching.** The review agent failing doesn't mean the draft is trash. I added a loop: review fails → send the fix list back to the draft agent → re-review, max three iterations. After three failures, the task goes to a "needs human" queue.
-- **Week four: scheduling and monitoring.** A cron job picks up tasks in "intake ready" state and runs the pipeline. I added a Slack webhook that pings me only on failure or on the "needs human" state. Silence means it's working.
+The `claims` array is the killer feature. The fact-checker decomposes the draft into atomic claims and checks each one. If a claim has no supporting source, it gets flagged and the draft goes back to the writer with a list of specific sentences to fix. Vague feedback like "improve accuracy" produces nothing. Specific feedback like "the claim 'saves 40% water' has no source" produces a fix.
 
-## Where it broke
+## Guardrails that actually work
 
-Twice, badly.
+A few things that took trial and error:
 
-First, the research agent started hallucinating source URLs — plausible-looking links that pointed nowhere. I caught it because the review agent's checklist included "verify every URL resolves." I added a cheap HTTP check in the research stage itself, before the draft ever saw the evidence. The fix cost ten lines of code.
+- **Hard cap on revisions: 3.** After three revision cycles, ship whatever exists or kill the piece. Without this, two agents can ping-pong forever on a sentence. I've seen pipelines burn 40 dollars on a single article arguing about a comma.
+- **Cost ceiling per piece: 1.50 USD.** Tracked in the state object. If it hits the ceiling, the pipeline stops and queues the piece for human review. This single guardrail has saved me more money than any optimization.
+- **Source whitelist.** The researcher is only allowed to cite domains I've pre-approved. This is crude but it kills the hallucinated-source problem entirely. Yes, it limits coverage. That's the trade-off.
+- **Idempotent steps.** Every agent call is cached by input hash for 24 hours. If a step fails and I rerun, I don't pay twice. This matters more than you'd think when debugging.
 
-Second, the draft agent drifted in voice. Over a month, posts started sounding generic because the prompt's style examples were too few. I fixed it by adding five real posts of mine to the prompt as few-shot examples and by having the review agent score "sounds like the author" as a pass/fail criterion. That's subjective, but a pass/fail judgment from an LLM is good enough to catch drift.
+## Where the pipeline breaks
 
-## When not to use one
+The honest limitation: **agent pipelines are bad at judgment calls that require taste.** The editor agent can catch passive voice and overlong sentences. It cannot tell whether a piece is boring. It cannot tell whether an analogy is wrong in a subtle way. Every piece that ships from this pipeline gets a 90-second human read before publishing, and roughly one in four gets rewritten substantially by me. The pipeline turns 3 hours of writing into 20 minutes of editing. That's the real win, not full automation.
 
-A pipeline is the wrong tool when the work needs a single sustained judgment — like deciding the angle for a flagship essay, or negotiating with a client. I tried automating the intake angle selection once and the results were bland. The intake agent now proposes three angles and I pick. That's a deliberate human checkpoint, and it's the only place I haven't tried to remove myself.
+The second failure mode is error propagation. If the researcher returns a subtly wrong quote, the writer builds around it, the fact-checker checks against the wrong quote and passes it, and the error ships. The whitelist and quote-extraction step reduce this but don't eliminate it. Cross-checking sources against each other would help, but that doubles cost and I've chosen to keep a human in the loop instead.
 
-## What I'd tell you to do first
+## Numbers from real usage
 
-Pick one workflow you do at least twice a week. Map the stages on paper. Build each as a standalone script before you connect anything. Add state files before you add scheduling. And put one human checkpoint where bad output would hurt most — for me that's the final publish click.
+Over the last few months of running this pipeline on a small content site:
 
-The pipeline doesn't make me faster at thinking. It makes me faster at everything else, which is most of the job.
+- Average cost per published piece: 0.61 USD
+- Human editing time per piece: 15-25 minutes
+- Rejection rate (piece killed entirely): about 12%
+- Pieces needing more than 3 revision cycles before a human killed them: 0, because the cap works
+
+The pieces that get killed are almost always ones where the topic was genuinely thin, not ones where the pipeline broke. That tells me the pipeline is doing its job: it's surfacing bad ideas early rather than hiding them behind good prose.
+
+## If you're starting from scratch
+
+Don't build five agents. Start with two: a writer and an editor that can send work back. Get that loop working and stable. Then add a researcher that feeds the writer. Then add a fact-checker. Add the formatter last, since markdown formatting is the easiest thing to do by hand. Every agent you add multiplies the failure surface, so each one needs to earn its place by fixing a specific, measured problem.
+
+And write your state schema before you write any agent code. The schema is the contract. If you start with prompts, you'll end up rewriting everything.
