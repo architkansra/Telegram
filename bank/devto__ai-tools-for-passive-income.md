@@ -1,55 +1,13 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income  
+# Leveraging AI for Sustainable Passive Income
 
-I have built several streams of passive income by wiring AI services into repeatable workflows. Below are the tools I use, the concrete steps I follow, and the numbers that show how they pay off.
+I have built several streams of passive income by integrating AI tools into my workflow. The first system I set up uses the OpenAI API to generate short-form blog posts. I feed a prompt such as “Write a 500‑word guide on beginner yoga routines” and receive a draft that I edit for brand voice. The API call costs roughly $0.02 per 1,000 tokens, and I spend about $30 per billing cycle on usage.
 
-## 1. Automated e‑book creation with OpenAI’s GPT‑4 API  
+The second stream runs on a self‑hosted Stable Diffusion model on a mid‑range GPU I purchased for $500. I create a set of 10‑image collections using the prompt “minimalist home office wall art” and then upload the images to a print‑on‑demand platform. Each print sells for $25, and after platform fees I retain about $12 per sale. With a modest traffic flow I average 15 sales per week, which translates to roughly $900 in net profit per cycle.
 
-**Tools:** Python, OpenAI API (gpt‑4), Scrapy, Gumroad  
+For monetization, I participate in affiliate programs that pay a 30 % commission on referred sales. I embed contextual links within the AI‑generated articles, and I track performance through the affiliate dashboards. In the last cycle, the affiliate links generated $800 in commission revenue.
 
-**Steps:**  
-1. I write a Scrapy spider that pulls the top 50 product reviews from Amazon for a niche (e.g., “portable coffee makers”).  
-2. Each review is sent to the OpenAI API with a prompt that asks for a 2,000‑word summary and a 5‑chapter outline.  
-3. The API returns the text, which I format with a Jinja2 template and export as a PDF.  
-4. I upload the PDF to Gumroad, set a price of $9.99, and enable automatic delivery.  
+A workflow I rely on is a Zapier automation that posts each new article to a Medium publication and simultaneously pushes the headline to a Twitter account. The Zap includes a step that checks the character count to ensure the tweet stays under the platform limit, then schedules the post for a specific time window. This automation eliminates manual posting and keeps the content pipeline flowing without daily intervention.
 
-**Numbers:** The spider runs once a week, producing one new e‑book. In the past 12 months the e‑books have generated an average of $500 per month with less than 2 hours of maintenance.
-
-## 2. Print‑on‑demand merchandise using Stable Diffusion via Replicate  
-
-**Tools:** Replicate API, Python, Etsy, Docker  
-
-**Steps:**  
-1. I create a Docker container that calls the Stable Diffusion model on Replicate to generate 10 unique designs per day based on keyword prompts (e.g., “minimalist mountain logo”).  
-2. The images are automatically uploaded to Etsy listings using the Etsy API, with titles and tags pre‑filled.  
-3. I set a profit margin of 30 % and let Etsy handle fulfillment.  
-
-**Numbers:** Each design sells an average of 3 units per month, contributing roughly $180 in net profit. The Docker container runs continuously, requiring only a monthly $15 hosting fee.
-
-## 3. Affiliate content automation with Copy.ai  
-
-**Tools:** Copy.ai, Bitly, WordPress, Google Analytics  
-
-**Steps:**  
-1. I feed a list of target keywords into Copy.ai, requesting a 500‑word review with a built‑in affiliate link placeholder.  
-2. The generated article is posted to a WordPress site using the WP REST API.  
-3. I shorten the affiliate link with Bitly and embed it in the article.  
-4. Google Analytics tracks clicks; I adjust keywords monthly based on performance.  
-
-**Numbers:** The site receives about 2,000 monthly visitors, converting at a 2 % click‑through rate. With an average affiliate commission of $15 per sale, I earn roughly $600 per month.
-
-## 4. Simple SaaS automation using Make.com  
-
-**Tools:** Make.com, Google Cloud Functions, Stripe  
-
-**Steps:**  
-1. I built a Google Cloud Function that receives a webhook from Stripe when a subscription renews.  
-2. Make.com watches the function endpoint, logs the renewal, and sends a thank‑you email via Gmail.  
-3. The workflow runs on a schedule that checks for missed renewals every 24 hours.  
-
-**Numbers:** The service currently handles 150 active subscriptions, each contributing $5 per month after Stripe fees. My monthly revenue from this SaaS is about $750, with less than 1 hour of weekly monitoring.
-
-## 5. Data‑driven ad revenue with Python and TensorFlow  
-
-**Tools:**
+One honest limitation I have encountered is that the AI‑generated drafts sometimes contain factual inaccuracies or outdated terminology. Because the models are trained on large but static datasets, they can produce content that requires manual verification before publication. This trade‑off means I must allocate time for a review step, which slightly reduces the automation benefit but preserves credibility with my audience.
