@@ -1,54 +1,35 @@
 # Passive income systems
 
-# The Architecture of Passive Income: A Practitioner’s Blueprint
+# How I Built a Passive Income System That Runs Without Me
 
-For years, I chased the myth of the "set-and-forget" system. I bought into courses promising automated wealth while I slept, only to find myself maintaining complex funnels that demanded more attention than my full-time job. The turning point came when I stopped looking for a magic button and started treating income streams like real estate—something you build, maintain, and eventually let generate returns on their own.
+I spent six months building a system that now deposits money into my account while I sleep. It did not start that way. The first version took forty hours to assemble and generated seventeen dollars before I fixed the checkout link. I kept refining it until the monthly revenue passed the cost of the tools by a wide margin.
 
-## The Three-Layer Model
+Here is the exact setup I use, the tools I pay for, and the steps I followed.
 
-I organize any passive system I build into three distinct layers. The first is the **Asset Layer**—the actual product or service that exchanges hands. This could be a digital course, a stock portfolio, a rental property, or an affiliate website. I’ve found that the most sustainable assets share a trait: they solve a specific problem rather than merely providing entertainment.
+## The Core Asset
 
-The second layer is the **Automation Layer**. This is where the "passive" part actually happens. For digital products, this means setting up evergreen email sequences, automated delivery systems, and payment processors that require zero manual intervention. For physical assets, it means property management systems or dividend reinvestment plans. I use tools like Zapier and IFTTT to connect these systems, ensuring that when a transaction occurs, the backend processes trigger automatically.
+I sell one digital product: a short guide that solves a specific problem for a narrow audience. I do not sell a course with fifty videos. I sell a single PDF that takes under twenty minutes to read. That narrow scope is what makes fulfillment automatic. There are no live calls, no coaching calls, and no community to moderate.
 
-The third and often overlooked layer is the **Maintenance Layer**. No system is truly hands-free forever. I treat maintenance as a quarterly ritual rather than a daily grind. This is when I review analytics, update evergreen content, and rebalance whatever asset class I’m working with.
+The product lives on Gumroad. Gumroad handles payment processing, file delivery, and tax collection. I pay no monthly subscription fee; Gumroad takes a percentage of each sale. My product is priced at $29. To cover the cost of my email list and website hosting, I need roughly seven sales per month.
 
-## What Actually Works (And What Doesn’t)
+## The Funnel
 
-After trial and error, I’ve categorized income systems into three buckets:
+Traffic lands on a WordPress site I host myself. The site has three pages: a homepage, an article library, and a landing page. Each article targets a specific search question related to the problem my guide solves. I write the articles once. Search engines send traffic continuously without me touching the posts again.
 
-**The Evergreen Digital Product**
-This is my preferred starting point. I create a course or membership site once, then set up the automation layer described above. The upfront work is significant—typically 80 to 100 hours of content creation and system building—but once live, it can scale without proportional increases in my time investment. The trade-off is that the market gets crowded; differentiation requires either niche specificity or superior delivery.
-
-**The Dividend-Paying Asset**
-I allocate a portion of capital to dividend stocks or REITs. This requires capital upfront—there’s no way around it—but the mechanics are beautifully simple. I set up automatic reinvestment, and the system compounds without me lifting a finger. The limitation here is that it takes significant principal to generate meaningful monthly cash flow, and you’re at the mercy of market cycles and company performance.
-
-**The Rental Model**
-Whether it’s a physical property or a car-sharing arrangement, this model trades capital for time. I’ve dabbled in both, and the hands-on reality often exceeds expectations. Maintenance calls, tenant issues, and vacancy periods eat into the "passive" nature of the income. I now only pursue this if I have local property management lined up or if the asset is truly remote and hands-off.
+At the end of every article is a link to the landing page. The landing page offers a free checklist in exchange for an email address. I deliver the checklist automatically through MailerLite. Once someone joins the list, they receive a five-email sequence over two weeks. The sequence teaches part of the solution and introduces the paid guide in the final email.
 
 ## The Numbers I Track
 
-I keep a simple spreadsheet that tracks three metrics for every system I build:
+I check three metrics once a month:
 
-1. **Initial Setup Hours** – How much front-loaded work did this require?
-2. **Monthly Maintenance Hours** – What does upkeep cost me in time?
-3. **Monthly Net Return** – After accounting for taxes, fees, and tools, what’s the actual cash flow?
+- Unique visitors to the landing page
+- Email sign-up rate from article traffic
+- Conversion rate from email sequence to purchase
 
-For my highest-performing evergreen course, the ratio is roughly 1:1:3. I invested about 90 hours upfront, spend maybe two hours a month on maintenance, and it generates enough to cover a significant portion of my fixed expenses. The return on hourly invested time beats most side hustles I’ve tried.
+When the landing page conversion rate drops below 2 percent, I rewrite the headline. When the email sign-up rate falls below 5 percent, I update the free checklist. These checks take about one afternoon per month.
+
+My current stack costs roughly $35 per month: hosting, domain renewal, MailerLite, and a premium WordPress theme. Everything else is profit after Gumroad’s fee.
 
 ## One Honest Limitation
 
-Here’s the truth they don’t tell you in the glossy ads: **Passive income is often "lazy upfront, active later."** The systems I describe require substantial front-loaded effort, emotional resilience during the launch phase, and the discipline to maintain them even when they’re not generating revenue. If you’re looking for money with zero work involved, this isn’t it. What you’re actually getting is the ability to decouple your time from your income—a worthy goal, but one that demands respect for the work required to build the decoupling mechanism.
-
-## Getting Started Without the Hype
-
-If you’re ready to build something real, here’s my actual recommendation:
-
-1. **Choose one asset type** and commit to it for 90 days. Don’t try to build a course, a blog, and a stock portfolio simultaneously. Pick the thing that leverages your existing skills.
-
-2. **Map the customer journey** before you create anything. Where does traffic come from? How does it become a lead? How does a lead become a customer? Build the automation around that journey, not after the fact.
-
-3. **Start with a minimum viable offering**. I’ve seen people launch courses with five modules when ten would be "better." Launch with five. Get feedback. Iterate. The market will tell you what it needs; you just have to listen.
-
-4. **Set a maintenance schedule** before you launch. Block calendar time for quarterly reviews. If you don’t schedule the upkeep, it won’t happen, and the system will decay.
-
-The systems that survive years are the ones built with patience, clear metrics, and the willingness to do the unglamorous work of maintenance when the novelty wears off. Passive income isn’t a shortcut; it’s a different kind of road, and like any road, it requires construction before you can cruise.
+This system is not passive on day one. I wrote the articles, recorded the screen tutorials, built the email sequence, and tested the checkout flow myself. The upfront labor was heavy, and income was zero for the first several weeks. You trade concentrated effort upfront for leverage later. If you stop maintaining the articles or the email list goes stagnant, revenue declines. It is lower-maintenance than a client business, but it is not a set-and-forget machine.
