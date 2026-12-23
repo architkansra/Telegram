@@ -1,74 +1,164 @@
 # AI tools for passive income
 
-# How I Use AI Tools to Build Passive Income Streams
+# How I Built a $400/Month Passive Income Stack Using AI Tools (And Where It Breaks)
 
-I started experimenting with AI-assisted content creation three years ago, and the system I’ve refined now runs with about two hours of my direct involvement each week. The revenue isn’t life‑changing — it hovers around $350 – $420 per month — but it’s consistent enough to cover a few bills and, more importantly, it proves the workflow can scale without proportional time investment.
+I didn't set out to build a passive income empire. I set out to stop doing the same copy-paste tasks every week.
 
-## The Core Toolset
+Six months in, the system generates roughly $400/month across three channels. It's not life-changing money. It covers my cloud bills, a few subscriptions, and the occasional hardware upgrade. Here's exactly how it works, what tools I use, and where the whole thing falls apart.
 
-| Tool | Primary Role | Monthly Cost |
-|------|--------------|--------------|
-| ChatGPT (Plus) | Outline generation, copy polishing, FAQ drafting | $20 |
-| Midjourney (Standard) | Custom illustrations for digital products | $30 |
-| Canva Pro | Template assembly, brand kit management | $12.99 |
-| Zapier (Starter) | Automated publishing to Gumroad, Etsy, and a private newsletter | $19.99 |
-| Notion (Personal Pro) | Project tracker, content calendar, version control | $5 |
+## The Core Philosophy: Automate the Boring, Keep the Judgment
 
-Total recurring spend: **≈ $88 / month**. The margin stays positive because the digital assets sell repeatedly without additional production cost.
+Every "passive income" pitch sells the dream of zero work. Reality: you front-load the work, then maintain. My rule: if I do a task more than three times, it gets automated or deleted.
 
-## Step‑by‑Step Workflow
+The stack has three layers:
+1. **Content generation** — articles, descriptions, metadata
+2. **Distribution** — publishing, scheduling, cross-posting
+3. **Monetization** — affiliate links, digital products, ad placement
 
-1. **Niche Validation (once per quarter)**  
-   - I pull 50‑100 long‑tail keywords from Ahrefs’ “Questions” report for a target topic (e.g., “notion templates for freelance designers”).  
-   - Filter for search volume ≥ 200 and keyword difficulty ≤ 30.  
-   - Pick the top 5 ideas that also have existing Gumroad or Etsy listings with ≥ 30 reviews — proof of demand.
+Each layer uses different tools. They talk to each other via n8n (self-hosted) and a few Python scripts.
 
-2. **Outline & Copy Production (ChatGPT)**  
-   - Prompt: “Create a 12‑page PDF guide outline for ‘[keyword]’, include 3 actionable checklists, a resource table, and a 150‑word sales blurb.”  
-   - I iterate twice: first for structure, second for tone (conversational, first‑person).  
-   - Output goes straight into a Notion page tagged “Draft”.
+---
 
-3. **Visual Asset Creation (Midjourney → Canva)**  
-   - For each guide I generate 4‑6 cover concepts in Midjourney using a consistent style prompt (e.g., “flat design, pastel palette, minimal icons, 16:9”).  
-   - Best result is upscaled, then imported into a Canva template that already contains my brand colors, logo placement, and page‑number master.  
-   - Canva’s “Bulk Create” feature populates the interior pages from a CSV exported from Notion (headings, bullet points, checklist items).
+## Layer 1: Content Generation
 
-4. **Product Assembly & Listing (Gumroad / Etsy)**  
-   - Export PDF from Canva (300 dpi, CMYK).  
-   - Upload to Gumroad with a tiered price: $9 (PDF only), $19 (PDF + Notion template), $29 (PDF + Notion + 30‑min video walkthrough).  
-   - Etsy listing mirrors the $19 tier; I use Zapier to push the same product data to both platforms simultaneously.
+### What I Actually Automate
 
-5. **Automated Distribution (Zapier + ConvertKit)**  
-   - New Gumroad sale → Zapier adds buyer to a “Customers” segment in ConvertKit.  
-   - Immediate welcome email delivers the download link and a 3‑day drip sequence:  
-     - Day 1: “How to get the most from this guide”  
-     - Day 3: “Advanced tip: linking the Notion template to your CRM”  
-     - Day 7: Soft cross‑sell for the next guide in the series.  
-   - Monthly newsletter (manual, 30 min) highlights the top‑selling guide and includes a 10 % off code for the next release.
+- **Product roundups**: "Best X for Y" articles (15-20 per month)
+- **Comparison tables**: Specs, pricing, pros/cons pulled from structured data
+- **Meta descriptions, alt text, schema markup**: The SEO grunt work
+- **Social variants**: Same core content, rewritten for LinkedIn, Twitter, dev.to
 
-6. **Performance Review (monthly, 15 min)**  
-   - Notion dashboard pulls Gumroad CSV via API (Zapier “Get File” action).  
-   - Key metrics: units sold, revenue per tier, refund rate, email open/click rates.  
-   - If a guide’s refund rate exceeds 5 % or monthly revenue drops > 20 % for two consecutive months, I retire it and replace with a fresh keyword from step 1.
+### What I Don't Automate
 
-## Concrete Numbers (Last 12 Months)
+- **Opinion pieces**: The "why I switched from X to Y" posts
+- **Tutorials with decision points**: Anything requiring "it depends" judgment
+- **Code walkthroughs**: AI still hallucinates API signatures
 
-| Metric | Value |
-|--------|-------|
-| Guides published | 14 |
-| Average price per sale (weighted) | $16.40 |
-| Total units sold | 312 |
-| Gross revenue | $5,117 |
-| Tool subscriptions (12 mo) | $1,056 |
-| Net profit | **$4,061** |
-| Time spent (active work) | ~104 hours (≈ 2 h / week) |
-| Effective hourly rate | **$39 / hour** |
+### Tool Stack & Costs
 
-## The Honest Trade‑off
+| Tool | Monthly Cost | Purpose |
+|------|-------------|---------|
+| **Claude API (Opus)** | ~$80 | Long-form drafting, reasoning-heavy tasks |
+| **GPT-4o API** | ~$45 | High-volume short tasks (meta, alt text, variants) |
+| **Perplexity API** | ~$20 | Fact-checking, current pricing, spec verification |
+| **Custom Python + pandas** | $0 | Data normalization, CSV → markdown tables |
+| **n8n (self-hosted on Hetzner CX22)** | €4.50 | Orchestration, webhooks, scheduling |
 
-**Quality control does not fully automate.**  
-Even with a polished prompt library, about 12 % of ChatGPT outputs need a human rewrite to remove hallucinated statistics or awkward phrasing. Midjourney occasionally produces artifacts (extra fingers, misaligned text) that require a quick Photoshop fix before the Canva import. If I skip that review step, refund rates climb and the brand suffers. The system saves time, but it still demands a skilled eye — something a pure “set‑and‑forget” promise would hide.
+**Total**: ~$150/month in API + infrastructure.
 
-## Closing Thought
+### The Prompt Pattern That Works
 
-The pipeline above isn’t a magic money printer; it’s a repeatable content factory that leverages AI for the heavy lifting while keeping the creative direction firmly in human hands. As long as the niche research stays disciplined and the quality gate remains
+I don't use "write me an article about X." I use structured prompts with examples:
+
+```markdown
+## Task
+Write a 1,200-word roundup: "Best [CATEGORY] for [USE CASE]"
+
+## Input Data
+[CSV with 12 products: name, price, key specs, target user, affiliate URL]
+
+## Structure
+1. Hook (50 words): Specific problem this solves
+2. Quick pick table (markdown): Top 3 with one-line rationale
+3. Deep dives (8 products × 120 words): 
+   - Who it's for
+   - Standout feature
+   - Honest drawback
+   - Price tier
+4. Decision framework: "Choose X if..." / "Avoid X if..."
+5. FAQ (3 questions from actual search data)
+
+## Voice Constraints
+- First person where I have experience
+- "I tested" only for products I've actually used
+- No "game-changer," "revolutionary," "seamless"
+- Specific numbers over adjectives
+
+## Negative Examples
+[3 paragraphs showing what NOT to do]
+```
+
+This produces ~80% publish-ready drafts. The other 20% needs fact correction or tone adjustment.
+
+---
+
+## Layer 2: Distribution
+
+### The Pipeline
+
+```
+n8n workflow triggers daily at 6 AM
+    ↓
+Pulls approved drafts from Airtable (status = "Ready")
+    ↓
+Runs through formatter: adds canonical URLs, schema, internal links
+    ↓
+Publishes to:
+  - Ghost (primary blog) via Admin API
+  - dev.to via API (canonical pointing to Ghost)
+  - Medium via RSS import (manual approval step)
+    ↓
+Generates social variants → Buffer queue
+    ↓
+Updates Airtable: status = "Published", logs URLs
+```
+
+### The dev.to Specifics
+
+dev.to's API is straightforward but has quirks:
+- **Series**: Must create series first, then add articles. No bulk.
+- **Tags**: Max 4, must exist in their taxonomy. I maintain a mapping table.
+- **Canonical URL**: Required for SEO. Set via `canonical_url` field.
+- **Cover image**: Hosted on Cloudinary, URL passed in frontmatter.
+
+```python
+# Simplified publish function
+def publish_to_devto(article, cover_url, series_id=None):
+    payload = {
+        "article": {
+            "title": article.title,
+            "body_markdown": article.markdown,
+            "published": True,
+            "tags": article.tags[:4],
+            "canonical_url": article.canonical_url,
+            "cover_image": cover_url,
+            "series_id": series_id
+        }
+    }
+    response = requests.post(
+        "https://dev.to/api/articles",
+        headers={"api-key": DEVTO_KEY},
+        json=payload
+    )
+    return response.json()
+```
+
+**Time saved**: ~45 minutes per article vs. manual publishing.
+
+---
+
+## Layer 3: Monetization
+
+### Three Channels, Real Numbers
+
+| Channel | Monthly Revenue | Setup Time | Ongoing Maintenance |
+|---------|----------------|------------|---------------------|
+| **Affiliate (hosting, tools, courses)** | $220 | 2 weeks | 2 hrs/month link auditing |
+| **Digital product (Notion template + video course)** | $130 | 6 weeks | 1 hr/month support emails |
+| **AdSense / Carbon Ads** | $50 | 1 day | Near zero |
+
+**Affiliate breakdown**: 60% hosting (recurring commissions), 25% dev tools (one-time), 15% courses.
+
+**Digital product**: A $47 "Technical SEO Audit Template" — Notion database + 90-min Loom walkthrough. Sold 34 copies in month 1, now 8-12/month organically.
+
+### Affiliate Link Management
+
+I learned the hard way: **never hardcode affiliate links in content**.
+
+Instead:
+1. Shortlinks via my own domain (`go.mysite.com/hosting-xyz`)
+2. Redirect rules in Cloudflare Workers (free tier handles 100k req/day)
+3. Airtable base: `Product | Network | Raw URL | Short Code | Commission Rate | Last Verified`
+4. Monthly script clicks each link, flags 404s or changed terms
+
+This saved me when a hosting provider
