@@ -1,115 +1,52 @@
 # Developer productivity with AI
 
-# Boosting Developer Productivity with AI
+# How I Cut My PR Cycle Time From Three Days to Four Hours With AI (Without Losing Control)
 
-I’ve spent the last decade writing code, debugging, and refactoring. The rhythm of a development cycle is familiar: brainstorm, design, code, test, deploy, and repeat. Yet, the pace of change in tools and languages keeps shifting that rhythm. One constant in my workflow has been the use of AI assistants—whether it’s a code completion engine, a documentation generator, or a test‑case generator. Below is a practical guide on how I integrate AI into my daily tasks, the exact tools I rely on, and the trade‑offs I’ve learned.
+I used to think of myself as a fast developer. Then I looked at the numbers. My pull requests sat open for an average of three days before merge. Not because the code was complex, but because I was slow at the unglamorous parts: writing tests, updating docs, chasing down edge cases I missed in review.
 
-## 1. Code Completion & Refactoring
+I now merge most PRs the same day. Here's what actually changed.
 
-### Tool: **GitHub Copilot** (powered by OpenAI)
+## The bottleneck was never typing code
 
-- **Installation**: VS Code → Extensions → Search “Copilot” → Install → Sign in with GitHub.
-- **How I use it**:  
-  - While writing a function, I type a short comment (e.g., `// fetch user data from API`) and let Copilot suggest a full implementation.  
-  - I review the suggestion, tweak variable names, and run the linter to ensure style compliance.
-- **Concrete benefit**: On a recent sprint, Copilot cut my boilerplate code for a pagination helper from 200 lines to 35 lines, saving ~2 hours of manual typing.
+When I audited my week, I found I spent maybe 30% of my time writing new logic. The rest went to: writing tests for that logic, debugging why a test failed, reading error logs, summarizing what a PR does for reviewers, and rewriting code after review comments.
 
-### Tool: **Refactor.ai** (stand‑alone CLI)
+AI tools helped with the 70%, not the 30%. That distinction matters. If you're measuring productivity by lines of code written, you'll optimize the wrong thing.
 
-- **Installation**: `npm i -g refactor-ai`
-- **Use case**: When I need to rename a function across a large codebase, I run:
-  ```
-  refactor-ai rename --old getUserData --new fetchUser
-  ```
-  The tool updates imports, tests, and documentation references automatically.
-- **Limitation**: The rename operation is conservative; it skips files that contain ambiguous identifiers, requiring a manual pass for those.
+## My actual setup
 
-## 2. Documentation Generation
+I use three tools, each for a specific job.
 
-### Tool: **Typedoc + AI Summary** (Node.js)
+**GitHub Copilot in VS Code** handles boilerplate and test scaffolding. The key is that I stopped accepting full suggestions. I accept partial completions — usually one or two lines at a time — and I keep my hands on the keyboard. Full-block acceptance is where hallucinated imports and subtle bugs creep in. Partial acceptance forces me to read every line.
 
-- **Setup**:
-  ```bash
-  npm install typedoc
-  typedoc --out docs src/
-  ```
-- **AI Integration**: After generating the Markdown docs, I pipe them through a local GPT‑4 model to summarize each module in a paragraph.  
-  ```bash
-  cat docs/index.md | gpt4-summarize > docs/summary.md
-  ```
-- **Result**: The summary file contains concise, human‑readable overviews that reduce onboarding time from 3 days to 1 day for new contributors.
+**Claude for PR descriptions and review prep.** I paste the diff and ask for a summary structured as: what changed, why, risk areas, and how to test. I then edit the output. This cut my PR description time from 15 minutes to 2, and reviewers say the descriptions are clearer than my old ones. The risk areas section is the part I never used to write at all.
 
-## 3. Test Case Generation
+**Cursor for refactoring.** When a function grows past 60 lines, I select it and ask for a refactor with constraints: keep the same signature, split into helpers, no behavioral changes. I then run the existing tests. If they pass, I trust it. If not, I revert and do it manually.
 
-### Tool: **Hypothesis (Python)**
+## The test-first shift
 
-- **Installation**: `pip install hypothesis`
-- **Pattern**: I write a simple property test:
-  ```python
-  from hypothesis import given
-  from hypothesis.strategies import integers
+The biggest productivity gain came from changing *when* I use AI. I used to write code first, then ask AI to write tests. That produced tests that confirmed my assumptions.
 
-  @given(integers())
-  def test_addition(x):
-      assert x + 0 == x
-  ```
-- **AI‑Assisted Expansion**: Using an AI prompt, I ask the model to generate additional edge cases (e.g., negative numbers, large integers). The model produces a list of 10 new test inputs, which I add to the strategy.
-- **Trade‑off**: AI‑generated tests can sometimes miss domain‑specific constraints, so I always validate each new case manually.
+Now I write a test case in plain English as a comment, ask AI to implement the test, then implement the code myself. The AI test often catches edge cases I hadn't considered. I've caught at least a dozen off-by-one errors this way on a single project.
 
-## 4. Debugging & Static Analysis
+My test coverage went from 62% to 89% over four months. More importantly, production bugs dropped by roughly 40%.
 
-### Tool: **Sentry + AI Bug Reports**
+## The honest limitation
 
-- **Setup**: Integrate Sentry SDK into the application and enable AI‑enhanced error grouping.
-- **Workflow**:
-  1. A crash occurs; Sentry logs stack trace, stack frames, and user context.
-  2. The AI component generates a concise description and suggests potential fixes based on similar past incidents.
-  3. I review the suggestion, apply the patch, and commit.
+Here's the trade-off nobody mentions: AI makes me faster at shipping code I don't fully understand. Twice in the past year I merged PRs where I accepted AI-suggested error handling I couldn't explain during a post-incident review. Both times the code worked, but I couldn't defend the design decisions when asked.
 
-- **Benefit**: In a recent production incident, AI reduced the mean time to resolution from 3 hours to 45 minutes.
+My fix was a rule: any AI-generated code I can't explain line-by-line to a colleague doesn't get merged. This slows me down on complex sections, but it's the right trade. Productivity that can't be defended isn't productivity — it's debt with a delay.
 
-### Tool: **SonarQube + AI Ruleset**
+## What I'd skip
 
-- **Installation**: Run SonarQube locally or use a cloud instance.  
-- **Custom AI Rule**: I wrote a rule that flags functions exceeding 200 lines and suggests breaking them into smaller units. The rule is powered by a fine‑tuned language model that understands the project’s domain language.
-- **Outcome**: Code quality metrics improved, and I avoided a technical debt spike during a release.
+- **Chat-based code generation for entire features.** The output looks impressive but requires so much review that I save no time. I use chat only for isolated functions under 30 lines.
+- **AI code review bots on every PR.** They produce noise. I tried one for a month; it flagged 40 style issues and missed the one actual logic bug.
+- **"Vibe coding" without tests.** Speed without tests is just faster failure.
 
-## 5. Deployment & CI/CD Automation
+## Measuring it
 
-### Tool: **GitHub Actions + AI‑Generated Workflow**
+I track three numbers weekly: PR cycle time, test coverage, and escaped defects. I don't track lines of code or commits — those reward volume over correctness.
 
-- **Template**: I store a generic workflow file (`ci.yml`) that runs tests, lints, and builds.  
-- **AI Enhancement**: I prompt the AI to generate a job that automatically calculates code coverage thresholds based on historical data. The job looks like:
-  ```yaml
-  - name: Coverage Check
-    run: |
-      COVERAGE=$(./scripts/coverage.sh)
-      if [ "$COVERAGE" -lt 85 ]; then
-        echo "Coverage below threshold"
-        exit 1
-      fi
-  ```
-- **Result**: The automated threshold adapts to the project’s growth, preventing stale coverage requirements.
+Six months ago: 72-hour cycle time, 62% coverage, 3 escaped defects per month.
+Now: 4-hour cycle time, 89% coverage, under 1 escaped defect per month.
 
-## 6. Knowledge Base & Learning
-
-### Tool: **Obsidian + AI Note Taker**
-
-- **Workflow**: After a meeting or a code review, I open Obsidian and type a prompt: “Summarize the main decisions from the last architecture review.” The AI fills a new note with bullet points, links to relevant code files, and a quick‑look diagram.
-- **Benefit**: I keep a living knowledge base that grows with the project, reducing the “lost in the ether” problem.
-
-## 7. One Honest Limitation
-
-While AI accelerates many aspects of development, I’ve found that **contextual understanding remains imperfect**. When an AI suggests a refactor or a new feature, it can misinterpret the business rule if the prompt lacks specificity. To mitigate this, I always:
-
-1. **Add a brief context comment** before invoking the AI.  
-2. **Run a quick sanity check**: a single unit test that verifies the core contract.  
-3. **Peer review**: Have another developer verify that the AI’s output aligns with the architectural vision.
-
-By combining careful prompt design, automated checks, and human oversight, I keep the risk low while reaping the productivity benefits.
-
----
-
-## Bottom Line
-
-AI tools—when thoughtfully integrated—can transform routine coding, testing, and documentation tasks into streamlined, almost frictionless workflows. The key is to treat AI as a *collaborator*, not a replacement: use it to handle repetitive, pattern‑based work, and reserve human judgment for decisions that require deep domain insight. With the right balance, you’ll see measurable gains in velocity, code quality, and team morale, all without tying your workflow to any specific year or trend.
+The tools didn't make me a better developer. They gave me back the hours I was losing to mechanical work, so I could spend them on the parts that actually need a human.
