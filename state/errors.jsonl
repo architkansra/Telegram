@@ -1,13 +1,3 @@
-{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: AI agents organize “wedding,” write poetry in the latest ins) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T14:13:14Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 28)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:13:44Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 29)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:14:00Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 30)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:14:12Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 31)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:14:29Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 32)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:14:50Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 33)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:15:01Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 34)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:15:14Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 35)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:15:30Z"}
-{"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: Sleepless Nights, Job Cut Fears: Inside Oracle's $263 Billio) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T14:16:03Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: medium bank+1 (spent 36)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:16:44Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: China and EU criticise US move to restrict AI chip exports -) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T14:39:32Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 1)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:40:10Z"}
@@ -398,3 +388,13 @@
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: How I built a $3k/month AI content repurposing pipeline usin) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T23:36:16Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: How a former Barclays analyst built a £12k/month automated c) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T23:43:08Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Sanjay Dutt's 'Never Give In' trademark win shows how creato) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T23:47:31Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-23T00:06:18Z"}
+{"type": "error", "work": "brain", "detail": "github_models: JSONDecodeError", "heal": "", "ts": "2026-12-23T00:06:26Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: How I automated $3.2K/mo selling Notion templates built with) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T00:06:58Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-23T00:07:11Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-23T00:09:21Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-23T00:10:05Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-23T00:10:30Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-23T00:10:30Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-23T00:10:30Z"}
+{"type": "error", "work": "hashnode_article", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-23T00:10:31Z"}

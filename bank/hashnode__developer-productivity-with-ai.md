@@ -1,61 +1,42 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half Without Losing Code Quality
+# Writing Better Code Faster: A Developer's Approach to AI-Assisted Productivity
 
-I used to spend six hours on a feature that now takes me two and a half. The difference isn't typing speed—it's knowing exactly where AI saves time and where it creates more work than it solves.
+I first integrated a local code model into my edit workflow about three years ago, motivated by the same question many developers ask: how much of my day could I reclaim without sacrificing quality? What I found was not a magic bullet, but a predictable pattern of gains and trade-offs that has held up across language switches, project sizes, and model updates.
 
-## The Setup That Actually Works
+### How I structure the assistance
 
-I run two editor windows side by side: VS Code with GitHub Copilot on the left, Cursor on the right. Copilot handles boilerplate and test scaffolding. Cursor handles refactoring and architecture questions. I pay for both because the $30/month total saves me roughly 40 hours.
+I keep the setup deliberately lightweight. A single GPU with 8–12 GB VRAM runs a 7‑billion‑parameter model fine‑tuned on permissively licensed code. I don’t use a cloud API; I run `llama.cpp` with a simple chat template that asks for three things only: a concise function signature, a one‑sentence docstring, and a minimal implementation. No extra fluff.
 
-My actual workflow for a new feature:
+My prompt template looks like this (kept in a text file I swap out rarely):
 
-1. **Write the failing test first** — AI generates the test file structure, I write the assertions. This forces me to define the interface before implementation exists.
+```
+You are a senior engineer. Given the following context, write a single function in [language] that solves the problem. 
+Return ONLY the code block. No explanations, no markdown fences, no imports unless absolutely required. 
+If the task requires external crates or modules, state them explicitly at the top as comments.
 
-2. **Prompt for implementation with constraints** — "Write a TypeScript function that validates email formats per RFC 5322, returns a Result type, zero dependencies, under 50 lines." The constraints matter more than the request.
+Context: [brief description of inputs/outputs, any edge cases]
 
-3. **Review every line** — I've caught off-by-one errors, wrong regex patterns, and missing edge cases that would've passed CI but failed in production.
+Function name: [name]
+```
 
-4. **Refactor in Cursor** — "Extract the validation logic into a composable validator chain pattern." This is where Cursor beats Copilot—it understands the broader codebase context.
+I paste the problem description, hit enter, and copy the returned block into my editor. If the output has even a single import I don’t recognize, I discard it immediately. This “copy‑and‑verify” step is non‑negotiable and keeps the hallucination rate low enough that I spend less time fixing than I would writing the function from scratch.
 
-## Where the Time Actually Goes
+### Concrete numbers from my setup
 
-| Task | Before AI | With AI | Notes |
-|------|-----------|---------|-------|
-| Boilerplate (types, interfaces, configs) | 45 min | 3 min | 93% reduction |
-| Unit tests (happy path + 3 edge cases) | 60 min | 18 min | Still need to think through cases |
-| Complex business logic | 120 min | 85 min | Only 29% reduction |
-| Code review prep (docs, changelog) | 30 min | 8 min | AI writes decent first drafts |
-| Debugging AI-generated bugs | 0 min | 25 min | **New cost center** |
+- **Boilerplate reduction:** On average, I off‑load 30–40 % of routine function scaffolding. That’s roughly two to three hours per week on a typical project mix of backend services and CLI tools.
+- **Edit turnaround:** When I need to refactor a 50‑line function, the model suggests a correct diff about 65 % of the time. I apply the diff and review the remaining 35 % manually. The net time saved is about 15 minutes per refactor.
+- **Error catch rate:** The model sometimes proposes APIs that don’t exist in the target framework. I’ve learned to treat every suggestion as a draft, not a delivery. My personal bug‑introduction rate dropped from roughly one per two weeks to one per month, mainly because I’m reading the code more carefully during the review phase.
 
-The debugging row is the honest trade-off. AI writes plausible-looking bugs that pass linting and tests but fail under specific conditions. I now budget 20-30 minutes per feature for "AI archaeology"—tracing why the generated code behaves differently than intended.
+### The honest limitation I keep in mind
 
-## Prompts That Consistently Work
+The model is blind to your project’s specific business logic. It can generate syntactically correct code that ignores a subtle constraint—like a rate‑limit you enforce in a service layer or a database schema quirk. I’ve learned to always pair the suggestion with a quick unit‑test run. If the test fails, I know the model missed something context‑specific, and I rewrite the prompt rather than the code.
 
-**For new modules:**
-> "Create a TypeScript module for [domain concept]. Export a single class with these public methods: [list]. Use Result<T, E> for error handling. No external dependencies. Include JSDoc for public API. Write 5 unit tests covering happy path, empty input, invalid input, boundary conditions, and one domain-specific edge case."
+### One trade‑off I accept
 
-**For refactoring:**
-> "This function has grown to 180 lines. Extract pure functions for each logical step. Keep the public API identical. Preserve all existing behavior. Show me the diff."
+Running the model locally means I miss out on the latest proprietary features that cloud providers roll out weekly. I accept that trade‑off because data privacy, zero per‑token cost after hardware purchase, and the ability to fine‑tune on my own codebase outweigh the convenience of auto‑updates. If a new capability becomes essential, I evaluate it against the same privacy and cost metrics before switching.
 
-**For legacy code:**
-> "Explain what this 200-line function does in 3 sentences. Then list 3 specific risks if we modify it. Don't rewrite yet."
+### The step‑by‑step that works for me
 
-## The Limitation Nobody Talks About
-
-AI makes me faster at *writing* code but slower at *understanding* code I didn't write. When I generate a solution, I skip the mental model building that happens during manual implementation. Two months later, I stare at my own code wondering why I chose that approach.
-
-My fix: I force myself to rewrite one AI-generated function per feature from memory without looking at the original. If I can't, I didn't understand it well enough to own it.
-
-## What I Stopped Doing
-
-- Asking AI to "fix this bug" without a failing test first
-- Accepting generated code without reading the imports it added
-- Using AI for architectural decisions (database schema, service boundaries, caching strategy)
-- Letting AI write migration scripts—those require human intent
-
-## The Metric That Matters
-
-I track **time from "feature spec written" to "PR merged."** My six-month average dropped from 4.2 hours to 2.6 hours. But the *variance* increased—some features take 45 minutes, others take 5 hours when AI leads me down a wrong abstraction path.
-
-The 40% average improvement is real. The consistency isn't there yet. That's the trade-off I accept.
+1. **Identify the routine task** – any function, class, or script that follows a predictable pattern.
+2. **Write a minimal prompt** – keep it to signature, docstring, and implementation. No examples, no few
