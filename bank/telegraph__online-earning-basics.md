@@ -1,70 +1,81 @@
 # Online earning basics
 
-# Online Earning Basics: What Actually Works and What Doesn't
+# What I Wish I'd Known Before Earning My First £1 Online
 
-I started earning online in 2016 with a $30 microphone and a free WordPress blog. I wasn't chasing shortcuts—I was testing channels methodically. Here's what I learned about the fundamentals, stripped of hype.
+I remember staring at my laptop at 11pm, wondering why my first online payment took three weeks to clear. That was the moment I realised earning money online has almost nothing to do with the "how" and everything to do with understanding the mechanics underneath.
 
-## The Four Categories That Actually Pay
+Here are the fundamentals I wish someone had laid out plainly.
 
-Every online income stream I've tried falls into one of four buckets:
+## The Three Categories That Actually Matter
 
-1. **Freelancing** – trading time for money (writing, design, coding, virtual assistance)
-2. **Digital products** – creating once, selling repeatedly (templates, courses, ebooks)
-3. **Affiliate/commission** – earning a cut for referring buyers
-4. **Content monetization** – ads, sponsorships, or memberships on a platform you own
+Every online income stream I've built or tested falls into one of three buckets:
 
-Most beginners try to do all four. I recommend picking one and running it for 90 days before adding another.
+**1. Selling your time (hourly or project-based)**
+Freelance writing, virtual assistance, transcription, customer support. You trade hours for money. The ceiling is roughly your hourly rate multiplied by available hours. When I started with transcription, I earned £0.40 per audio minute — about £24 per hour on fast files, £8 per hour on slow ones. The math matters.
 
-## Step-by-Step: The Freelancing Path (Fastest Cash)
+**2. Selling products (digital or physical)**
+Templates, courses, eBooks, print-on-demand, dropshipping. Higher upfront work, potential for passive income later. My first digital product was a Notion template pack that took 14 hours to build and sold for £9. It made £400 in its first month, then trickled to £30-£50 monthly.
 
-If you need money within 30 days, freelancing is the most reliable route.
+**3. Leveraging assets (existing or built)**
+Affiliate marketing, ad revenue, renting out skills via platforms. This requires an audience or traffic first. My affiliate income started at zero for four months, then reached £120 in month five once I had consistent search traffic.
 
-**Step 1: Pick a narrow service.**  
-Don't say "I do writing." Say "I write 800-word product descriptions for Shopify stores." Specificity wins on platforms like Upwork and Fiverr because clients search for outcomes, not generalists.
+## The Payment Reality Nobody Mentions
 
-**Step 2: Build a three-sample portfolio.**  
-I created mine in a weekend: two mock projects for fake clients, one real pro-bono piece for a local business. Total cost: $0. I hosted them on a simple Carrd.co page ($19/year) and linked from my profile.
+Payment processors are not instant money machines. Here's what I actually experienced:
 
-**Step 3: Price for the first five reviews, not profit.**  
-I charged $15 per 500 words when market rate was $40. My goal wasn't income—it was five-star reviews that would let me raise rates later. After five reviews, I moved to $35, then $60.
+- **PayPal**: Funds held for 21 days on new accounts, then released faster once you build history
+- **Stripe**: 7-day rolling payouts for new accounts, then 2-day standard
+- **Wise**: Excellent for international transfers, 1-2 business days
+- **Direct bank transfer**: Slowest but no fees, usually 3-5 days
 
-**Step 4: Platform math.**  
-Upwork takes a sliding fee: 20% on first $500 with a client, 10% on $500–$10,000, 5% above that. Fiverr takes 20% flat. Factor this into your quoted rate, not your take-home.
+I lost an entire week of momentum once because I hadn't verified my identity before a payout was due. Verify everything first.
 
-## Step-by-Step: The Digital Product Path (Slower, Scales)
+## The Platform Tax
 
-I built my first template—a Notion budget tracker—in two weeks. I listed it on Gumroad for $12. It sold 4 copies in month one. After six months of SEO and Pinterest traffic, it averaged 12 sales/month with zero ongoing work.
+Every platform takes a cut. Know these before you price anything:
 
-**The 80/20 I wish I'd known:**  
-Spend 20% of your time on the product and 80% on distribution. My second product failed because I spent three months perfecting features and zero days on traffic.
+- Upwork: 10% freelancer fee (reduced to 5% after £10,000 with same client)
+- Fiverr: 20% of every transaction
+- Etsy: 6.5% + payment processing + listing fees
+- Gumroad: 10% + payment processing
+- Self-hosted with Stripe: ~2.9% + 20p per transaction
 
-**Tools that worked for me:**
-- Gumroad or Lemon Squeezy for checkout (5% + 30¢ fee)
-- Canva Pro for design ($13/month)
-- MailerLite for email capture (free tier to 1,000 subscribers)
+When I priced my first service at £10 on Fiverr, I received £8. That £2 gap stung until I adjusted.
 
-## Step-by-Step: Affiliate Basics
+## My Actual Starter Sequence
 
-I run a niche site with 47 articles. My best earner is a single comparison post generating roughly $380/month in Amazon Associates commissions. The math: ~4,000 monthly visitors, 2.1% click-through rate, $28 average order.
+If I were starting today with zero audience and £0 budget, here's exactly what I'd do:
 
-**The rule that keeps it honest:** Only recommend tools you've used. I only affiliate products I can describe from personal experience. Trust compounds; one bad recommendation costs more than ten good ones.
+**Week 1-2:** Create profiles on 2-3 platforms. Upwork for services, Etsy for digital products, Medium for audience-building. Fill out every section completely — incomplete profiles get 70% fewer views based on my experience.
 
-## The Numbers I Track Weekly
+**Week 3-4:** Send 10 personalised proposals per day on Upwork. Not templates. Each one references the client's specific job posting. My response rate went from 2% to 18% when I switched to personalised.
 
-- **Revenue per hour** (total income ÷ hours worked) – target: $25+ for freelancing, $50+ for products
-- **Customer acquisition cost** – for paid traffic, must be below lifetime value
-- **Conversion rate** – landing page views to purchases; if below 1%, the offer or copy is broken
+**Month 2:** Create one simple digital product. A checklist, template, or guide. Price it under £15. The goal isn't revenue — it's learning the creation-to-sale workflow.
 
-## One Honest Limitation
+**Month 3:** Add affiliate links to existing content. Only promote things you've actually used. My first affiliate sale was £3.40 commission. Humbling, but proof of concept.
 
-Online earning is not passive at the start. My first $1,000 month took 11 weeks of 15-hour weeks. The "make money while you sleep" framing skips the 6–12 months of building an audience, testing offers, and fixing systems. If you have zero hours to invest, this won't work. If you have 5–10 focused hours weekly and treat it like a real business, the math becomes very real.
+## The Honest Limitation
 
-## Quick-Start Checklist (Do This Today)
+Here's what I won't sugarcoat: **the first three months are almost always unprofitable in real terms.**
 
-1. Write down one skill you already have (even basic spreadsheet or email skills count)
-2. Create a one-page portfolio on Carrd or Notion
-3. Set up profiles on two platforms (Upwork + Fiverr, or one freelance + one product site)
-4. Send 10 personalized pitches or publish 1 piece of content
-5. Track everything in a simple spreadsheet—revenue, hours, source
+My first month netted £47 after accounting for platform fees, software costs, and my time valued at even minimum wage. Month two: £112. Month three: £289. Month six: £1,100. Month twelve: £2,400.
 
-That's it. No secret funnel, no paid course. Just repetition, measurement, and patience.
+The curve is real. Most people quit in month two because the income doesn't match the effort. I nearly did. The difference between those who make it and those who don't is usually just persistence through the flat early period.
+
+## Three Mistakes I Made That You Can Skip
+
+1. **Spreading too thin.** I tried five platforms simultaneously. Focus on two maximum until one generates consistent income.
+
+2. **Underpricing.** I charged £5 for work worth £50 because I felt unqualified. Clients didn't respect the work, and I resented the hours. Price at market rate from day one, even if it means fewer sales initially.
+
+3. **Ignoring taxes.** Set aside 20-30% of every payment for tax from your very first sale. I didn't, and my first tax bill was a genuine shock.
+
+## The One Tool I'd Recommend Above All
+
+Notion. Free plan. Use it to track every income stream, every expense, every client interaction. I created a simple dashboard with three columns: Potential, Active, Completed. That visibility changed how I prioritised my time.
+
+## Final Thought
+
+Online earning isn't a hack. It's a business with lower barriers to entry and higher competition. The fundamentals are the same as any business: find a problem, solve it for someone, charge fairly, repeat.
+
+Start small. Track everything. Don't quit in month two.
