@@ -33,22 +33,16 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "I do not consent to be governed by AI corporations",
-    "until": 1798007272.7573645,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
       "telegraph",
       "devto",
-      "hashnode"
+      "hashnode",
+      "wordpress"
     ]
   },
   "topic_blocklist": {
-    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797899589.8603148,
-    "scoop-openai-anthropic-float-multimillion-dollar-deals-for-u": 1797899670.4550776,
-    "openai-public-benefit-impact-report-2026-openai": 1797899986.5843651,
-    "china-vows-measures-against-us-laws-to-restrict-ai-chip-expo": 1797900053.2898278,
-    "don-t-cancel-your-subscriptions-open-source-your-traces": 1797900218.7659025,
-    "google-antigravity-on-android-and-ios": 1797900465.1195,
-    "upload-your-agent-logs-to-accelerate-open-source-llm-researc": 1797900576.878429,
     "gpt-ada-helps-physicists-make-progress-on-decades-old-proble": 1797905237.1723092,
     "read-the-existential-pleas-ai-agents-are-making-to-philosoph": 1797905646.5050306,
     "opus-5-6-can-t-write-a-tokenizer": 1797906034.285341,
@@ -188,7 +182,8 @@
     "sanjay-dutt-s-never-give-in-trademark-win-shows-how-creators": 1797983251.132726,
     "how-i-automated-3-2k-mo-selling-notion-templates-built-with-": 1797984418.3246646,
     "how-a-single-tweet-about-ai-freelancing-paid-200-in-72-hours": 1797985535.928792,
-    "the-two-obstacles-threatening-india-s-ai-ascent-hudson-insti": 1797985672.753592
+    "the-two-obstacles-threatening-india-s-ai-ascent-hudson-insti": 1797985672.753592,
+    "i-do-not-consent-to-be-governed-by-ai-corporations": 1797987679.8697505
   },
   "warmup": {
     "last_run": "2026-12-23 00:16",
