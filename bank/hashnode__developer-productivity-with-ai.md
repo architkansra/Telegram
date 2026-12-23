@@ -1,48 +1,62 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (Without Losing My Mind)
+# How I Cut My Debugging Time Roughly in Half with AI Tools (Without Trusting Them Blindly)
 
-I've been writing software professionally for nine years. Over the past couple of years, I've integrated AI assistants into nearly every stage of my development workflow. Some of it genuinely changed how I work. Some of it is overhyped garbage. This is what actually stuck.
+I once spent an entire afternoon hunting a null dereference that turned out to be a one-line off-by-one in a pagination helper. The fix took ten seconds. Finding it took four hours. That gap between "knowing the fix" and "finding where to apply it" is where most of my development time disappeared, and it's exactly the gap AI tools closed for me — once I stopped treating them like oracles and started treating them like very fast interns.
 
-## The setup that works for me
+This is a write-up of the workflow I've settled on after a lot of trial and error, including the parts that quietly wasted time before I noticed.
 
-I use three tools consistently: GitHub Copilot in my editor, Claude for longer reasoning tasks, and a simple shell script that pipes git diffs into a prompt template for commit messages and PR descriptions.
+## The stack I actually use daily
 
-The Copilot autocomplete is the single biggest time-saver. I type a function signature, and it completes the body about 70% of the time in a way I'd accept as-is. For the other 30%, it gives me a starting structure I can edit faster than writing from scratch. My rough estimate: I save around 45 minutes per day on boilerplate and repetitive code. That's not nothing, but it's also not the "10x developer" fantasy.
+I'm not married to any single tool. The combination matters more than the brand:
 
-The bigger win is context switching. I used to spend 15 minutes reading documentation for an API I'd used before but forgotten the specifics. Now I paste the docs snippet in and ask for a working example. That's maybe 3 minutes instead. Multiply that across a day and the savings compound.
+- **GitHub Copilot** inside VS Code for line-level completion while typing.
+- **Cursor** for multi-file refactors and "explain this repo" sessions.
+- **ChatGPT (web)** for architecture questions where I want to paste a long spec and argue with it.
+- **A local model via Ollama** for anything touching secrets, customer data, or proprietary algorithms. Slower, dumber, but it never leaves my machine.
 
-## Where AI actually shines
+The rule I follow: the closer the code is to production secrets, the more local and dumb the tool. The further away, the more I lean on cloud models with bigger context windows.
 
-**Test generation.** I write the implementation, then ask the assistant to generate edge cases. It's surprisingly good at spotting null checks, empty arrays, and boundary conditions I miss when I'm tired. I still review every test, but the starting point is higher quality than my first draft.
+## Where the time actually went
 
-**Refactoring.** Renaming variables, extracting functions, converting callbacks to async/await. These are tedious, mechanical transformations that I used to dread. Now I highlight the block, describe the refactor, and spend 30 seconds reviewing instead of 5 minutes doing it by hand.
+I tracked this across roughly thirty tasks on two side projects — a Next.js app with a tRPC backend and a small Go CLI tool. Before AI, my rough split was:
 
-**Explaining legacy code.** When I inherit a module with no tests and no documentation, I paste chunks into Claude and ask it to explain the control flow. It gets the broad strokes right most of the time. It's wrong often enough that I verify against the code, but even being 80% right saves me hours of tracing.
+- Boilerplate and wiring: ~40% of time
+- Reading existing code to understand it: ~25%
+- Writing tests: ~15%
+- Actual novel logic: ~10%
+- Debugging: ~10%
 
-## Where it falls apart
+After settling into the workflow below, the split shifted to something closer to:
 
-**Architecture decisions.** I've tried asking AI to design systems. The output looks reasonable on the surface. Dig in and you'll find it suggests patterns that are technically correct but operationally absurd for your scale. It recommended a microservice architecture for a project with four endpoints and one developer. It suggested Redis caching for data that gets read twice a day. These aren't bugs; they're pattern-matching without context.
+- Boilerplate and wiring: ~10%
+- Reading existing code: ~15% (faster because I can ask for summaries)
+- Writing tests: ~10% (faster generation, same review time)
+- Actual novel logic: ~35%
+- Debugging: ~30%
 
-**Debugging complex issues.** When the bug involves timing, race conditions, or interactions between three services, AI suggestions are usually noise. It pattern-matches on the error message and gives you the most common cause, which is rarely the actual cause in a complex system. I've wasted hours going down AI-suggested rabbit holes that turned out to be red herrings.
+Wait — debugging went *up* as a percentage. That's the honest part. I ship more features now, so I hit more edge cases. But the *wall-clock* time per bug dropped from a median of about 45 minutes to about 20, because I stopped staring at code and started interrogating it.
 
-**Anything requiring taste.** Naming things, structuring a codebase for future extensibility, deciding what to abstract and what to leave inline. These require understanding the product roadmap and team dynamics. AI doesn't have that.
+## The workflow that stuck
 
-## My daily workflow
+### 1. Start with a failing test, not a prompt
 
-1. Morning: Review yesterday's Copilot completions that I accepted. Occasionally I catch one I shouldn't have. This takes 5 minutes and has prevented at least three bugs from reaching production.
-2. Coding: Copilot autocomplete on, Claude open in a side tab for questions.
-3. Before committing: Run my diff-to-PR-description script. Edit the output. It gets me 80% there.
-4. Code review: I don't use AI for reviewing others' code. I tried it. It misses the things that actually matter (logic errors, missing edge cases) and flags style nitpicks. Human review is still better here.
+Before I touch any AI tool, I write (or sketch) a test that describes the behavior I want. Sometimes it doesn't compile yet. That's fine. Then I paste the test plus the relevant file into the model and say: "Make this pass. Do not change the test."
 
-## The honest trade-off
+This single habit fixed my biggest early mistake: asking AI to "implement feature X" and getting back 200 lines of plausible code that didn't match how the rest of the app worked. A test constrains the solution space enormously.
 
-The real cost nobody talks about: I'm slower at writing code without AI now. My muscle memory for boilerplate has atrophied. When I'm on a machine without Copilot, I feel it. That's a dependency I didn't intend to create, and it bothers me more than I expected.
+### 2. Ask for a diff, not a file
 
-The fix I've settled on: one day a week, I disable autocomplete entirely. I write everything by hand. It's painful for the first two hours, then my brain adjusts. I think this keeps the underlying skill sharp while still getting the productivity benefit the other six days.
+My default prompt ending became: "Show me only the changes as a unified diff. No full files." This matters because:
 
-## The bottom line
+- I read diffs faster than full files.
+- It prevents the model from quietly rewriting things I didn't ask about.
+- It makes the review feel like a normal code review, which keeps me sharp.
 
-AI makes me maybe 20-30% faster on average. Not 2x. Not 10x. The gains are real but concentrated in specific areas: boilerplate, test scaffolding, documentation lookup, mechanical refactoring. For anything requiring judgment, it's a distraction.
+### 3. Three-pass review before accepting
 
-If you're spending hours configuring prompt templates and evaluating model benchmarks, you're probably doing it wrong. Pick one tool, learn its quirks, and get back to shipping.
+I never accept a suggestion on first read. My three passes:
+
+1. **Does it compile and do tests pass?** Run them. If not, paste the error back and ask for a fix, but only after I've read the error myself.
+2. **Does it match the repo's style?** Naming, error handling, logging conventions. AI defaults to generic patterns; mine are specific.
+3. **Would I write this?** If the answer is no, I rewrite it by hand. This sounds slow but it's maybe 20% of suggestions, and it
