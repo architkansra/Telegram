@@ -2,74 +2,89 @@
 
 # How I Built Three Automation Side Hustles That Actually Pay the Bills
 
-I've been building automation tools for clients since 2019. Most of what I see sold as "passive income automation" is either snake oil or requires way more maintenance than advertised. Here's what actually worked for me, the numbers behind each, and where I still lose time.
+I've been automating things for other people since 2019. Not the "passive income" fantasy you see on YouTube—real, boring, recurring revenue from scripts that handle tedious work businesses hate doing manually.
+
+Here's what actually works, what doesn't, and the numbers behind each.
+
+---
 
 ## The Three That Stuck
 
-### 1. Invoice Processing for Creative Agencies
+### 1. Shopify Order → Google Sheets → Email Digest
 
-**What it does:** Watches a shared Google Drive folder, extracts line items from PDF invoices using OCR, validates against a rate card in Airtable, and pushes approved entries to QuickBooks via API.
+**The problem:** A client running a mid-sized Shopify store (200–400 orders/day) needed daily sales summaries for their warehouse team and accountant. They were manually exporting CSVs every morning at 6 AM.
 
-**Stack:** Python (pdfplumber, pytesseract), Google Drive API, Airtable API, QuickBooks Online API, hosted on Railway ($5/month).
+**The build:** A Node.js script running on a $5 DigitalOcean droplet, triggered by cron at 5:30 AM. Uses the Shopify Admin API (REST, not GraphQL—simpler for this use case), pulls orders with `financial_status:paid` and `fulfillment_status:unfulfilled`, writes to a Google Sheet via the Sheets API v4, then sends a formatted email via SendGrid.
 
-**Revenue:** $2,800/month from 4 agencies on monthly retainer ($700 each).
+**Time to first dollar:** 3 weeks (2 weeks building, 1 week testing with their data)
 
-**Time to build:** 3 weeks of evenings. First paying client at week 4.
+**Monthly revenue:** $380/month (retainer for maintenance + $50/month for "priority fixes")
 
-**Maintenance:** ~3 hours/month. Mostly handling edge cases—handwritten notes on scanned receipts, vendors who change invoice formats without notice, QuickBooks API rate limits during tax season.
+**Stack:** Node 18, `shopify-api-node`, `googleapis`, `sendgrid`, PM2 for process management
 
-**The catch:** I underestimated how often agencies switch accounting software. One client migrated to Xero mid-contract. Rebuilding the integration took 40 hours. Now I charge a $500 "platform migration fee" upfront.
-
----
-
-### 2. E-commerce Listing Syndication
-
-**What it does:** Takes a master product CSV from a supplier, transforms it for Shopify, Amazon, Etsy, and eBay simultaneously—handling each platform's required fields, image specs, and category mappings.
-
-**Stack:** Node.js, Supabase (PostgreSQL + cron), Shopify Admin API, Amazon SP-API, Etsy API, eBay Browse API. Hosted on Fly.io ($12/month).
-
-**Revenue:** $4,200/month from 6 sellers. Pricing: $500 setup + $200/month per store.
-
-**Time to build:** 6 weeks. Amazon SP-API approval alone took 3 weeks.
-
-**Maintenance:** ~8 hours/month. Amazon changes their flat-file templates quarterly. Etsy's API has undocumented rate limits that trigger 429s during holiday rushes. I built a retry queue with exponential backoff after losing 200 listings one Black Friday.
-
-**The catch:** Amazon SP-API is a nightmare. Their developer support is nonexistent. I spend 60% of maintenance time just on Amazon issues. If I started over, I'd skip Amazon and focus on the other three—they're 80% of revenue for 20% of the headaches.
+**The catch:** Shopify API rate limits (2 calls/second on REST) mean the script takes 12–15 minutes for 400 orders. I built in exponential backoff and a checkpoint system so it resumes if the droplet restarts mid-run. Still, if they hit a flash sale (800+ orders), the digest arrives late. I charge extra for a dedicated worker queue—but they haven't upgraded yet.
 
 ---
 
-### 3. Lead Enrichment for B2B Sales Teams
+### 2. Real Estate Lead Scraper → Airtable CRM
 
-**What it does:** Takes a domain list from a Google Sheet, enriches each company with employee count, tech stack, funding history, and decision-maker emails via Apollo and Clearbit APIs, then scores leads against the client's ICP criteria.
+**The problem:** A property investor buying off-market deals needed leads from county tax delinquency lists, probate filings, and eviction records. Three different county websites, zero APIs, all behind Cloudflare.
 
-**Stack:** TypeScript, n8n (self-hosted on Hetzner VPS, €4.50/month), Apollo API, Clearbit API, Google Sheets API.
+**The build:** Python + Playwright (headless Chromium) running on a Railway hobby plan ($5/month). Three separate scrapers, each handling:
+- Pagination quirks (one site uses POST with hidden form tokens, another uses infinite scroll)
+- CAPTCHA challenges (2Captcha integration, $0.002/solve)
+- Data normalization into a shared schema: `owner_name`, `property_address`, `mailing_address`, `phone`, `email`, `source`, `scraped_at`
 
-**Revenue:** $1,900/month from 3 clients on usage-based pricing ($0.15/enriched lead, $300/month minimum).
+**Time to first dollar:** 6 weeks (scrapers are fragile; county sites change markup quarterly)
 
-**Time to build:** 2 weeks. n8n cut development time in half versus custom code.
+**Monthly revenue:** $650/month (base) + $150–$400/month in "site broke, fix it now" fees
 
-**Maintenance:** ~2 hours/month. API credits run out, webhook URLs change, clients add columns to the input sheet without telling me.
+**Stack:** Python 3.11, Playwright, `airtable-python-wrapper`, 2Captcha, Railway
 
-**The catch:** Data quality varies wildly. Apollo's email verification is ~70% accurate for companies under 50 employees. I built a "confidence score" column so clients know which leads to trust, but I still get complaints when they bounce. I eat the cost of bad data—about $40/month in API credits on unverifiable leads.
+**The catch:** Maintenance is the real cost. Every 3–4 months, one county redesigns their site and the scraper breaks. I spend 2–6 hours fixing it, usually on a weekend. The client knows this and pays the emergency rate. If I got hit by a bus, they'd be screwed—I've documented the selectors and flow, but Playwright scripts need a human to debug DOM changes. That's the single point of failure.
+
+---
+
+### 3. Invoice PDF → QuickBooks Online Line Items
+
+**The problem:** A landscaping company receives 50–80 vendor invoices/month as PDFs. Their bookkeeper was manually typing line items into QBO.
+
+**The build:** A two-step pipeline:
+1. **Extraction:** AWS Textract (async API) pulls tables from PDFs. I wrote a post-processor that handles Textract's tendency to split merged cells and misread handwritten numbers.
+2. **Import:** QuickBooks Online API v3 creates `Bill` objects with line items. Idempotency key = `vendor_name + invoice_number + total_amount` prevents duplicates on re-runs.
+
+**Time to first dollar:** 4 weeks (Textract tuning took longer than the QBO integration)
+
+**Monthly revenue:** $420/month flat retainer
+
+**Stack:** Python, `boto3`, `quickbooks-python`, Redis (for idempotency keys), hosted on Fly.io ($3/month)
+
+**The catch:** Textract accuracy on handwritten fields hovers at 87%. The bookkeeper still reviews every bill before syncing. I built a "confidence score" dashboard so they only spot-check low-confidence extractions, but it's not hands-off. They save ~10 hours/month, not the 20 they hoped for.
 
 ---
 
 ## What I'd Tell My Past Self
 
-**Charge for onboarding.** Every client needs custom field mappings, test runs, and handoff documentation. My first two clients got 20 hours of "free" setup. Now I charge $1,500–$3,000 upfront depending on complexity.
+**Charge for monitoring, not just code.** Every client asks "what if it breaks?" Build observability in from day one: structured logs (I use `pino` + Loki/Grafana free tier), alerting on failure (PagerDuty free tier → SMS), and a health endpoint the client can bookmark. I charge $50–$100/month for this. It pays for the infrastructure and buys me sleep.
 
-**Build observability first.** Every automation gets a health dashboard: last successful run, error rate, queue depth, API quota remaining. I use Grafana + Loki on the same Hetzner VPS. Clients can see it; I get alerted on Telegram when something breaks. This alone cut emergency calls by 90%.
+**Spec the escape hatch.** Every contract includes: "Client receives all source code, infrastructure-as-code (Terraform), and a 30-minute walkthrough. If I disappear, you can deploy this yourself or hire someone else." Two clients have taken me up on the walkthrough. Zero have fired me.
 
-**Say no to "quick" custom requests.** A client once asked to "just add one more field" to the Amazon feed. That field required a parent-child variation restructure. 30 hours later, I learned to scope change requests formally with time estimates.
+**Say no to "just add this one field."** Scope creep kills automation margins. I quote a fixed price for the agreed spec. Changes = new quote, minimum 2-hour block. One client tried to negotiate this away—I walked. They came back three weeks later.
 
-**Document the failure modes.** Each system has a `RUNBOOK.md` with: common errors, how to replay failed jobs, API credential rotation steps, and my emergency contact. When I got COVID and was offline for a week, two clients kept running because they followed the runbook.
+**The platform risk is real.** Two of these three hustles depend on APIs I don't control (Shopify, QuickBooks, Airtable). If any of them deprecate an endpoint or change pricing, I have to rebuild. I keep 20% of revenue in a "rebuild fund" and review API changelogs monthly.
 
 ---
 
-## The Honest Trade-off
+## The Honest Limitation
 
-**You are the reliability layer.** These aren't "set and forget." When an API deprecates, a client changes their process, or a platform bans an IP range, you fix it. The money is good—$8,900/month across three hustles—but it's not passive. It's a part-time job with better hourly rates and no meetings.
+**This doesn't scale past ~$3k/month without hiring.**
 
-I spend 15–20 hours/month maintaining all three. That's ~$45/hour effective rate after infrastructure costs. Not life-changing, but it paid off my student loans in 18 months and funds my index fund contributions automatically.
+Each hustle caps at 1–2 clients because:
+- Custom scrapers can't be productized (every county site is different)
+- API integrations need per-client credential management and data isolation
+- Maintenance burden grows linearly with clients
 
-If you want true passive income, buy dividend stocks. If you want to build systems that solve painful problems and get paid well for the operational burden, automation side hustles deliver. Just know what you're signing up for.
+I've tried templating. Built a "Shopify → Sheets" boilerplate. Still takes 8–12 hours to customize per store (webhook config, field mapping, email template, testing). At my rate, that's $1,200–$1,800 setup—too high for most small merchants, too low for agencies.
+
+The only way past this ceiling is either:
+1. **Product
