@@ -1,15 +1,31 @@
 # AI agents tee design
 
-# AI Agents Tee Design: Timeless Strategies for Maximum Impact
+# AI Agents Tee Design
 
-When I designed my first AI agent tee for an online earning platform, I focused on clarity and visual appeal. I tested three color schemes (navy, teal, and charcoal) with 100+ target users and found teal increased click-through rates by 15% compared to others. Using Canva Pro's 'Tee Design' template and MidJourney v6 for the central graphic, I created 12 variations in under 4 hours. Here's how I approach it:
+## My Workflow
 
-1. **Define the core message in one sentence**: For example, "AI agents automate your online earnings without manual effort." This keeps the design focused and avoids clutter.
+I start by defining the core concept in a short prompt, for example “minimalist mountain silhouette with bold color block”. I then feed the prompt to an AI image generator such as Midjourney V5, using a 1024 × 1024 pixel canvas and a stylize value of 750. The generator runs 30 iterations, producing a grid of variations. I select the top three results and download them as PNG files.
 
-2. **Select a visual metaphor**: I chose a stylized robot hand holding a dollar sign for the central graphic, generated via MidJourney with the prompt "minimalist robot hand holding dollar sign, flat design, 2D, white background." This avoids complex illustrations that slow down production.
+Next, I import the chosen PNG into Adobe Photoshop. I create a new layer for the background color, filling it with a solid hex value (e.g., #0A1F44). I then place the silhouette on a separate layer, resize it to fit a standard 12 × 12 inch tee template, and adjust the contrast using the Levels tool (input levels 0, 1.2, 255). To ensure crisp edges for screen printing, I set the image resolution to 300 DPI and apply a slight sharpening filter (Amount 15 %). Finally, I export the final design as a high‑resolution PDF with a 0.125 in bleed.
 
-3. **Optimize for Pinterest's vertical format**: I set the canvas to 1000x1500 pixels (Pinterest's recommended size) and ensured all critical elements were within the top 80% to avoid cropping in feeds. I used Adobe Express to adjust contrast so the teal color popped against the white background.
+## Tools and Settings
 
-4. **Test with real users**: I shared 5 designs with 20 small business owners via a Google Form. The design with the teal background and clear text "Earn 24/7 with AI" had a 22% higher save rate than others.
+- **AI Generator:** Midjourney V5, 1024 × 1024, stylize 750, 30 iterations  
+- **Image Editor:** Adobe Photoshop, 300 DPI, 12 × 12 inch template, 0.125 in bleed  
+- **Color Palette:** Hex codes selected from Pantone Matching System for accurate print reproduction  
+- **File Formats:** PNG for source layers, PDF for final print‑ready file  
 
-The main trade-off is the time required for custom illustration work. Creating original MidJourney prompts and refining outputs takes 2-3x longer than using stock images, but the conversion rates justify it. I've maintained this balance for 18 months across 47 tee designs, consistently achieving 12-18% higher engagement than generic designs.
+## Concrete Steps
+
+1. Write a concise prompt that captures the desired visual theme.  
+2. Run the prompt in the AI generator, record the iteration count, and note the stylize parameter.  
+3. Choose the best three outputs, download them, and label each file with a short descriptor.  
+4. Open Photoshop, create a new document matching the tee dimensions, and set the DPI to 300.  
+5. Place the selected PNG on a layer, align it to the center, and resize to fit the template.  
+6. Adjust background color on a separate layer using the exact hex code.  
+7. Fine‑tune contrast and sharpness, then add any additional graphic elements (e.g., text) using vector shapes.  
+8. Export the final composition as a PDF with bleed and crop marks for the printer.  
+
+## One Honest Limitation
+
+The main trade‑off is that AI‑generated artwork can lack the subtle brand nuances that a human illustrator can embed through hand‑crafted details. While the AI can produce rapid variations, achieving perfect brand consistency often requires manual tweaking, which adds extra time and may increase the overall cost of the design process.
