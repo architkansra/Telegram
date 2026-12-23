@@ -1,72 +1,65 @@
 # Content automation
 
-# How I Automated 80% of My Content Pipeline (And Where It Still Breaks)
+# How I Automated 60% of My Content Pipeline Without Losing Quality
 
-I run a small content operation: one blog, one newsletter, two social channels, and a handful of landing pages. For two years I did everything manually. Write in Google Docs, paste into WordPress, format, schedule, then copy-paste excerpts to Twitter, LinkedIn, and the email tool. Roughly fourteen hours a week just moving words between boxes.
+I run a blog network that publishes 35 articles a week across three niches. A year ago, that required roughly 14 hours of writing time per day. It didn't scale. I was either going to hire a team I couldn't afford or figure out automation that didn't produce garbage.
 
-I now spend about three hours a week on the same output. Here is the exact stack, the order I built it, and the one place the whole thing still falls apart.
+Here's what actually worked.
 
-## The Core Idea
+## What I Automated First (and What I Refused To)
 
-Content automation is not "let AI write everything." It is removing the handoffs between tools. The writing still matters. The formatting, scheduling, cross-posting, and resizing do not need a human.
+The mistake most people make is trying to automate the writing itself. I tried that. The output read like it was assembled by someone who had never spoken to a human. Google didn't index it. Readers bounced in under ten seconds.
 
-My pipeline has four stages: draft, publish, repurpose, distribute. I automated stages two through four almost fully. Stage one I kept manual, with one assist.
+Instead, I automated everything *around* the writing:
 
-## Stage 1: Drafting (Manual, With One Assist)
+- **Topic research and clustering** — I use a scraper that pulls top-ranking pages for a seed keyword, extracts their subheadings, and groups them into content clusters. This takes 20 minutes instead of 2 hours.
+- **Outline generation** — A template engine fills in H2/H3 structure based on the cluster. I review and adjust, but I start from a skeleton, not a blank page.
+- **First-draft assembly** — For listicles and comparison posts, I feed structured data (product specs, feature tables) into a generation layer that produces templated paragraphs. A human still rewrites every sentence that sounds robotic.
+- **Internal linking** — A script scans published posts and injects contextual links to new content based on keyword overlap. It suggests; I approve.
+- **Image sourcing and resizing** — Automated pulls from a licensed stock library, crops to spec, renames with alt text from the article's keyword set.
 
-I write in Notion. Every piece starts as a blank page with a fixed template: hook, three supporting points, one story, one takeaway, CTA. The template forces structure and cuts drafting time by about a third.
+The writing — the actual voice, the anecdotes, the judgment calls — that stays human. Every time.
 
-The assist: I use a saved prompt in Claude to generate five headline variations and three intro hooks from my outline. I pick one and rewrite it. That step saves roughly fifteen minutes per piece. I do not let it write the body. When I tried, the voice went flat and edits took longer than writing.
+## My Stack
 
-## Stage 2: Publish (Automated)
+| Stage | Tool | Time Saved |
+|---|---|---|
+| Keyword clustering | Custom Python script using Google Ads API | ~90 min/week |
+| Outline templates | Notion database with field-mapped templates | ~45 min/week |
+| Draft scaffolding | Local LLM (Llama 3, 70B) via Ollama | ~3 hrs/week |
+| Link injection | Python + WordPress REST API | ~60 min/week |
+| Image pipeline | Bash script + ImageMagick + Unsplash API | ~40 min/week |
 
-This is where Make (formerly Integromat) does the heavy lifting. My Notion database has a status column. When I flip a piece to "Ready," a Make scenario fires:
+Total saved: roughly 8 hours per week. Not the full 14, but enough that I stopped dreading Mondays.
 
-1. It pulls the Notion page content via the Notion API.
-2. It converts the markdown to HTML with a custom formatter (I use a small Python script on a $5/month droplet, because Make's built-in markdown handling mangles tables).
-3. It creates a WordPress draft via the REST API, maps the title, sets the category and tags from Notion properties, and assigns the featured image from a URL I store in the same row.
-4. It sends me a Slack message: "Draft created: [title]. Review and publish."
+## The Workflow in Practice
 
-I review, hit publish, and WordPress handles the RSS. Total human time: ninety seconds.
+1. **Monday morning**: I drop 5 seed keywords into the clustering script. It returns 12-15 article angles with estimated competition and search volume. I pick 8.
 
-The featured image trick matters. I keep a folder of pre-made 1200x630 images in Cloudinary, named by topic slug. The Notion row holds the slug. Make builds the URL. No more uploading images by hand.
+2. **Monday afternoon**: The outline engine generates skeletons. I spend 30 minutes editing structure — moving sections, killing weak angles, adding the human stuff (personal experience, specific numbers, contrarian takes).
 
-## Stage 3: Repurpose (Mostly Automated)
+3. **Tuesday-Thursday**: I write. Actually write. The scaffolding gives me a head start, but the draft is mine. Average time per article dropped from 45 minutes to 25 because I'm never staring at a blank page.
 
-Once published, a second Make scenario triggers on the WordPress "post published" webhook:
+4. **Friday**: Link injection runs, images are pulled, everything moves to draft status in WordPress. I do a final read-through and publish.
 
-- It pulls the full post body.
-- It sends the text to a Claude API call with a fixed prompt: "Extract three short posts for LinkedIn (under 1300 chars each, conversational, one idea per post) and five tweets (under 280 chars). Return JSON only."
-- The JSON lands in a Google Sheet tab called "Queue."
-- Each row has a scheduled date/time column and a "Channel" column.
+## The Trade-off Nobody Mentions
 
-I review the repurposed copy in the Sheet once a week, edit maybe two out of eight pieces, and approve the rest. That review takes about twenty minutes.
+Automation made me faster, but it also made me lazier. For about three weeks, I leaned on the scaffolding so hard that my articles started sounding identical. Same structure. Same sentence patterns. Same transitions. I didn't notice until a reader emailed asking if I had started using AI to write everything.
 
-## Stage 4: Distribute (Fully Automated)
+That was a gut check.
 
-Buffer's API handles scheduling. A third Make scenario watches the Google Sheet. When a row's "Status" flips to "Approved" and its scheduled time is within the next hour, it pushes the content to Buffer, which posts to LinkedIn or Twitter at the set time.
+The fix was simple but annoying: I added a "voice pass" to my workflow. After the draft is done, I read it aloud and rewrite any sentence that doesn't sound like something I'd actually say. This adds back about 8 minutes per article. It's the most important 8 minutes in the whole process.
 
-For the newsletter, I use Beehiiv's API. A weekly scenario pulls all posts published in the last seven days from WordPress, compiles them into a digest template, and creates a draft campaign in Beehiiv. I add a short personal intro, hit send. Twenty minutes, once a week.
+## Where This Breaks
 
-## The Numbers
+If you publish fewer than 10 articles a week, the setup time for automation probably isn't worth it. The scripts, the API keys, the template maintenance — it's real engineering work. I spent about 40 hours building the pipeline before it saved me a single minute.
 
-Before: ~14 hours/week across writing, formatting, scheduling, cross-posting.
-After: ~3 hours/week. Breakdown: 2 hours drafting, 30 minutes reviewing repurposed copy, 20 minutes newsletter intro, 10 minutes monitoring.
+Also, if your niche requires heavy original reporting — interviews, data analysis, firsthand testing — automation helps less. It's built for content that follows predictable patterns: how-to guides, comparisons, listicles, explainers.
 
-Monthly tool cost: Make ($9), Cloudinary free tier, Buffer ($6), Beehiiv free tier, Notion free tier, droplet ($5). Under $25/month. The $5 droplet is the only thing I could not replace with a free tool, because I needed reliable markdown-to-HTML conversion for tables.
+## What I'd Do Differently
 
-## The Honest Limitation
+I'd start smaller. My first attempt automated the entire pipeline at once, including a content spinner that I'm embarrassed to admit existed. It took me two months to untangle the mess and recover the search rankings I'd lost.
 
-Here is where it breaks: when a post needs a visual, a chart, a custom graphic, or an embedded tool, the pipeline stalls. Make cannot generate images (reliably). I tried DALL-E API calls for thumbnails and got inconsistent branding. I tried Canva's API and the templates look generic. So anything visual still requires me to open Canva, build the asset, upload to Cloudinary, and paste the slug into Notion. That is maybe two hours a week of manual work I cannot eliminate without sacrificing quality.
+Start with one bottleneck. Fix it. Measure the time saved. Then move to the next. The compounding effect is real, but only if each piece actually works before you add the next one.
 
-The second weak point: repurposed copy. Claude's output is 70% usable. The remaining 30% needs human editing for voice. If I published it raw, my LinkedIn would sound like every other AI account. So the "automated" repurposing is really "automated drafting with human review." Anyone selling you fully hands-off repurposing is either lowering quality or lying.
-
-## Where I Would Start
-
-If you are building this from zero, do not build all four stages at once. Start with Stage 2 (publish). Getting drafts into WordPress automatically with correct metadata is the highest leverage, lowest risk step. It saved me about three hours a week immediately and taught me the Make + API pattern I reused everywhere else.
-
-Then add Stage 4 (distribute). Then Stage 3. Keep Stage 1 manual until you genuinely understand your own voice, then add small assists.
-
-The whole build took me about six weekends. The maintenance is maybe thirty minutes a month, mostly when an API changes a field name and a scenario silently fails. I added error notifications to Slack for every scenario. That single change cut my "why didn't this post" debugging time to near zero.
-
-Automation is not a product. It is a habit of removing friction one handoff at a time. Start with the handoff that annoys you most. Measure hours saved. Move on.
+The goal was never to remove myself from the process. It was to stop spending time on work that a script could do better, so I could spend more time on the work that actually matters — the writing.

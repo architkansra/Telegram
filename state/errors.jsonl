@@ -1,4 +1,3 @@
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 9)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T16:02:21Z"}
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-22T16:03:23Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-22T16:03:23Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 10)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T16:03:25Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout;nemotron-3.5-bolt:ReadTimeout", "heal": "", "ts": "2026-12-23T07:46:30Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Abu Dhabi AI start-up seeks valuation of $3bn - Financial Ti) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T07:49:05Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: How I built a $400/month digital product using only Make.com) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T07:53:43Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: The Recode data-selling playbook for creators: pricing anony) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T07:56:05Z"}
