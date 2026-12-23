@@ -32,15 +32,14 @@
   "last_commit": "6d00cfd3f8a822da9bb72bdb4da6dd89bd3454a2",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "a-slack-bot-that-parse-hr-emails-and-automates-performance-review-summaries-with",
+    "topic": "Building a Recovery App with AI, Carefully [ai]",
     "until": 0,
-    "started_by": "nostr",
+    "started_by": "hashnode",
     "used_by": [
-      "nostr"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "sleepless-nights-job-cut-fears-inside-oracle-s-263-billion-a": 1797948963.4264143,
     "china-and-eu-criticise-us-move-to-restrict-ai-chip-exports-b": 1797950372.5905645,
     "human-error-ai-error-and-accountability-in-the-laboratory-ch": 1797952762.8260093,
     "from-principles-to-practice-building-ai-ethics-capacities-in": 1797953168.816399,
@@ -250,7 +249,9 @@
     "mastodon-auto-boosts-posts-from-accounts-monetizing-via-cryp": 1798034913.0353162,
     "a-shopify-flow-and-whisper-bot-that-turns-voicemails-into-re": 1798035028.9323804,
     "how-to-set-up-an-automated-ai-content-generation-funnel-that": 1798035093.929266,
-    "a-slack-bot-that-parse-hr-emails-and-automates-performance-r": 1798035240.501049
+    "a-slack-bot-that-parse-hr-emails-and-automates-performance-r": 1798035240.501049,
+    "ask-hn-will-ai-safety-and-guardrails-ultimately-lead-us-to-a": 1798035864.7576156,
+    "building-a-recovery-app-with-ai-carefully-ai": 1798035890.4946713
   },
   "warmup": {
     "last_run": "2026-12-23 13:48",

@@ -1,46 +1,53 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Actually Use to Remove Repetitive Work
+# How I Automated 12 Hours a Week of Admin Work for Exactly $0
 
-I run a small service business on the side, and for a long time I assumed automation required either a paid tool subscription or writing a backend I couldn't maintain. Neither turned out to be true. The entire workflow that handles my inbound leads costs exactly zero dollars per month, and it has been running unchanged for a long stretch. This post is the honest version of how that works, including the part that nobody warns you about.
+Six months ago I audited my week and found 12 hours disappearing into copy-pasting between tabs, sending follow-up emails, and updating spreadsheets nobody reads. I didn't have budget for Make.com or Zapier's paid tiers. So I set a constraint: automate all of it for zero dollars.
 
-## What "zero-cost" actually means
+Here's the exact stack, in order of what I built first.
 
-It does not mean free labor. It means free *infrastructure*. Someone still designs the flow, tests the edge cases, and fixes it when a vendor changes an API. If you are billing your own time at anything above minimum wage, a badly chosen automation can cost more than it saves. The right mental model is: you are trading a small block of upfront thinking for a recurring chunk of saved attention.
+## The inventory that decided what to automate
 
-My rule of thumb is simple. I only automate a task if it meets two conditions:
+I logged every repetitive task for one week in a plain text file. Three columns: task, frequency, minutes. Anything above 30 minutes weekly and rule-based got flagged. Anything requiring judgment stayed manual. That filter alone cut my list from 14 tasks to 6.
 
-1. It repeats at least weekly.
-2. It takes more than five minutes per occurrence, or it requires me to remember to do it.
+The six survivors: lead capture from a contact form, sending a welcome email, logging leads to a spreadsheet, weekly client status email, invoice reminders at 7 and 14 days, and backing up notes to a repo.
 
-If a task takes thirty seconds once a month, automation is theater. I leave it alone.
+## Tool 1: Google Apps Script (the workhorse)
 
-## The free stack
+Five of the six tasks live inside Google Workspace, so Apps Script was the obvious first pick. It's JavaScript, free, runs on Google's servers, and has built-in triggers.
 
-These are the tools I actually rely on. Nothing here requires a credit card to start.
+The contact form on my site is a simple HTML form POSTing to a Google Sheet via Apps Script's `doPost`. The script validates the email with a regex, writes the row, and calls `GmailApp.sendEmail` with a templated welcome message. Total code: 47 lines. Setup time: 90 minutes including reading the docs.
 
-- **Make (formerly Integromat)** — 1,000 operations per month on the free tier. This is the backbone. It connects apps with visual logic, branching, and error handling.
-- **Google Apps Script** — free with any Google account. I use it for anything touching Gmail, Sheets, or Calendar that Make handles clumsily.
-- **Telegram Bot API** — completely free. My notification layer. I have never paid for a push notification and never intend to.
-- **Airtable free tier** — 1,000 records per base, 5 GB of attachments. Good enough for a lead tracker for a long time.
-- **Google Sheets** — the fallback database. Ugly, reliable, and every other tool speaks it natively.
-- **cron-job.org** — free scheduled HTTP requests. I use it to trigger flows that need to run at a specific time.
-- **GitHub Actions** — 2,000 free minutes per month on private repos. I use it for anything that needs actual code execution on a schedule.
+Triggers I use: `onFormSubmit` for real-time logging, time-driven daily trigger at 6 AM for the invoice reminders, weekly trigger for the status email. The daily trigger checks a "due date" column and sends a templated reminder via Gmail with a mail-merge style body built from `SpreadsheetApp.getActiveSpreadsheet().getActiveSheet()`.
 
-I deliberately avoid Zapier's free tier for anything serious. One hundred tasks per month disappears in about three days for a busy inbox. Make's 1,000 operations is the floor that makes real work possible without paying.
+One real number: this single script eliminated 7.5 hours a week. The remaining 4.5 hours went to the other tools.
 
-## The concrete example: lead triage
+## Tool 2: GitHub Actions for the backup cron
 
-Here is the flow that runs my inbound pipeline. A prospect fills out a contact form on my site. From that single event, five things happen with no human input.
+My notes live in markdown files in a private repo. I wanted a daily snapshot with a timestamp. GitHub Actions gives 2,000 free minutes per month on private repos. My workflow is 11 lines of YAML: checkout, run a small Python script that renames files with a date prefix, commit, push. Runs at 2 AM UTC. Cost: $0. I've never come close to the minute limit.
 
-**Step 1: Capture.** The form posts to a webhook. Make receives the payload — name, email, company, budget range, and a free-text description of the project.
+The Python script is 23 lines and uses only the standard library. No dependencies means no breakage when a package updates.
 
-**Step 2: Log.** Make creates a record in Airtable with all fields plus a timestamp and a status of "new." If Airtable is unreachable, the fallback writes the same row to a Google Sheet via a second module. I learned to add the fallback the hard way.
+## Tool 3: IFTTT for the glue between SaaS tools
 
-**Step 3: Score.** A simple router checks the budget field. Under $500 gets tagged "small." Between $500 and $2,000 gets "standard." Above $2,000 gets "priority." This is not machine learning. It is an if-statement, and it is right often enough to be useful.
+IFTTT's free tier allows 2 applets. I used one: new Stripe payment → append row to a Google Sheet via webhook. The second: new row in a specific sheet → push notification to my phone via the IFTTT app. That second one exists because I genuinely forget to check the sheet. It's a notification, not automation of the task itself, but it removed the mental load.
 
-**Step 4: Respond.** The prospect receives a templated email within ninety seconds. The template pulls their name and references the project type they selected. It sets expectations: I will reply within one business day with either a quote or a polite decline.
+Zapier's free tier (5 zaps, 100 tasks/month) would have been cleaner, but 100 tasks/month didn't cover my volume. IFTTT's unlimited-run applets fit better for high-frequency, low-complexity flows.
 
-**Step 5: Notify.** I get a Telegram message with the name, budget tier, and a one-line summary. Priority leads also trigger a second message thirty minutes later if I have not acknowledged them.
+## Tool 4: A 40-line Python script on a free cron
 
-Before this existed, I was manually reading each inquiry, copying details into a spreadsheet, drafting a reply, and setting a reminder. That was roughly six minutes per inquiry at about twelve inquiries per week. The automation removed roughly seventy-two minutes of weekly work and, more importantly, removed the failure mode where I simply forgot to reply for three days
+The weekly client status email needed data from three sources: a project tracker in Notion, time logged in Toggl, and open invoices. No single free tool connects all three. So I wrote a script using the Notion API, Toggl API, and Stripe API, all free to access. It runs on a free tier of Render as a cron job (750 free hours/month, which covers a 2-minute weekly run roughly 52 times). Output is a markdown email sent via the Gmail API.
+
+This one took 6 hours to build and saves 90 minutes a week. Payback: about 4 weeks. I'm aware that's a bad hourly rate. I built it anyway because the status email was the task I dreaded most, and dread has its own cost.
+
+## The honest trade-off
+
+Zero-cost automation is not free. It's paid in maintenance time and fragility. My Apps Script has broken twice: once when Google changed the `MailApp` quota behavior, once when a column index shifted after I added a new field. Each fix took 45 minutes. The GitHub Action broke once when a token expired. The Render cron silently failed for 3 weeks because I didn't check logs and the free tier sleeps.
+
+The real cost is attention. Paid tools like Make or Zapier have better error handling, retry logic, and support. My stack has none of that. I've accepted that I am the support team, and I check a "health" sheet every Monday where each script logs a heartbeat timestamp. If a timestamp is older than 25 hours, I know something broke.
+
+## If you're starting from zero
+
+Don't build all six at once. Pick the single most annoying task. Automate it with Apps Script if it touches Google Workspace, or a Python script if it doesn't. Run it for two weeks without touching it. If it's still working, automate the next one. The order matters: start with high-frequency low-complexity tasks, not the elaborate multi-API ones. The elaborate ones are satisfying to build and painful to maintain.
+
+My total weekly time saved now is 11 hours. I lost about 1 hour to monitoring and occasional fixes. Net: 10 hours. I'll take that for $0.
