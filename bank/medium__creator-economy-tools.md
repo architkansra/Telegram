@@ -1,49 +1,59 @@
 # Creator economy tools
 
-# The Tool Stack That Actually Pays My Bills (And The Ones I Regret Buying)
+# The Stack I Actually Use to Run a One-Person Creator Business
 
-I've spent roughly $4,200 on creator tools over the last three years. About $3,800 of that was wasted on software I used twice.
+I've been running a solo creator business for four years now. At one point I had 17 subscriptions on my card. Today I have six. This is the stack that survived, what each tool actually does in my workflow, the prices I pay, and where I got burned.
 
-Here's what stayed.
+## Email: the one tool I'd fight to keep
 
-## The Core Four (Used Daily)
+Everything starts with the email list. I moved from Mailchimp to ConvertKit (now Kit) in 2021 and never went back. The reason wasn't features; it was that Mailchimp kept raising prices while I was paying for contacts who hadn't opened anything in a year.
 
-**ConvertKit — $59/month for 5,000 subscribers**
-Email is the only channel I own. I've tested Beehiiv, Substack, and MailerLite. ConvertKit's automation visual builder lets me see the entire subscriber journey in one screen. The tag-based system means I can segment "bought course" from "opened 3 emails but didn't buy" without building custom fields. Deliverability has held at 98%+ for me.
+Kit charges $39/month for up to 3,000 subscribers. The feature that earns its keep is the visual automation builder — I have a single sequence that tags readers by which lead magnet they downloaded, then branches into three different welcome paths. That took me an afternoon to build and runs without touching. The trade-off: Kit's landing page builder is mediocre. I still build opt-in pages in Framer and embed the form.
 
-Trade-off: The landing page builder is rigid. I still use Carrd for actual pages.
+If you're under 1,000 subscribers, the free tier is genuinely usable. Don't pay until you have to.
 
-**Notion — $8/month (Personal Pro)**
-My entire content pipeline lives here. One database for ideas (tagged by platform, format, status), one for production calendar, one for sponsorship tracking with formula fields that calculate net rate after agency fees. I've tried Airtable, ClickUp, Trello. Notion's flexibility means I build the system around my workflow instead of adapting to theirs.
+## Payments and products: Gumroad for digital, Stripe for everything else
 
-Limitation: Mobile app still lags on large databases. I do heavy planning on desktop.
+For PDFs, templates, and short courses, I use Gumroad. It's not the cheapest (10% + $0.50 per sale on the free plan, 6% on the premium plan at $10/month), but I stopped caring about the fee the day I realized I'd spent more time configuring a self-hosted checkout than I'd saved in fees over two years.
 
-**Descript — $24/month (Creator plan)**
-I record one 15-minute video weekly. Descript's text-based editing cut my post-production from 3 hours to 45 minutes. Overdub voice cloning handles pickup lines without re-recording. The "remove filler words" button catches 80% of ums and ahs — I still manually review because it occasionally cuts legitimate pauses.
+Gumroad handles VAT on EU sales automatically. That alone saved me from hiring a tax accountant.
 
-**Canva Pro — $12/month**
-Thumbnails, Instagram carousels, slide decks for webinars. Brand kit keeps hex codes and fonts consistent. The "resize" feature alone saves me 2 hours weekly. I've used Photoshop since 2012; Canva is faster for 90% of what I actually publish.
+For anything recurring or custom — a coaching retainer, a private newsletter, a community — I use Stripe directly with a simple payment link. No platform middleman. Stripe's billing portal lets customers upgrade, downgrade, and cancel without emailing me. I added that in an afternoon and it eliminated maybe three support emails a week.
 
-## The Specialists (Used Weekly)
+## Community: Circle, but only above a threshold
 
-**Riverside.fm — $24/month**
-Remote interview recording with local backup on each guest's machine. Learned this the hard way after a Zoom recording corrupted 40 minutes of a sponsor conversation. Riverside's progressive upload means even if internet dies, the high-res file exists locally.
+I run a paid community on Circle. $89/month for the Professional plan, plus a 4% transaction fee on payments I collect through it. The honest truth: Circle is worth it only above roughly 150 paid members. Below that, the fixed cost eats too much of the revenue and Discord plus a manual paywall would do the job.
 
-**Tally — Free tier covers everything I need**
-Forms that don't look like forms. I use it for sponsorship applications, coaching intake, newsletter feedback. Webhook to Notion creates database entries automatically. Typeform charges $50/month for logic jumps Tally includes free.
+Above 150 members, the async discussion threads, native course hosting, and the fact that members don't need a separate login make the $89 feel cheap. I tried Discord first. Members churned faster because there was no clear "home" — just a wall of channels. Circle gave the community a shape.
 
-**Loom — $12.50/month**
-Async video replies to client questions, sponsor check-ins, quick tutorials for editors. The "remove silence" and "filler word" features arrived late but work well. 4K export requires Business tier — I stay on Pro and upscale in Descript if needed.
+## Sponsorship: a spreadsheet and a Calendly link
 
-## The Graveyard (What I Cancelled)
+I don't use a sponsorship platform. I tried one for six months and it took 15% of deals I could have closed myself with one email. What I actually use:
 
-- **Buffer/Hootsuite/Later** — Native scheduling on each platform is now better. LinkedIn's scheduler handles first comment. Twitter's handles threads. Instagram's handles Reels. I was paying $50/month for a dashboard I opened once a week.
-- **Jasper/Copy.ai** — Tried three AI writing tools. Spent more time editing hallucinated facts than writing from scratch. My voice is too specific for current LLMs to replicate without heavy rewriting.
-- **Kajabi** — $149/month for course hosting. Moved to ThriveCart ($495 one-time) + ConvertKit sequences. Same functionality, no recurring fee. Migration took a weekend.
-- **Notion templates I bought** — $27-$97 each. Built my own system in two afternoons. The templates assumed workflows I don't have.
+- A Google Sheet with columns: sponsor name, contact, niche, last outreach, status, rate, deliverable, due date.
+- A Calendly link for 15-minute discovery calls, with a questionnaire attached that asks budget and timeline before the call happens.
+- Stripe invoices generated from the same template every time.
 
-## What I'd Tell My Past Self
+This took me about four hours to set up and has run unchanged for two years. The boring truth about sponsorship is that it's a sales job, not a tools job. No platform fixes a weak pitch.
 
-Start with ConvertKit + Notion + Canva. Total: $79/month. Run that stack for 90 days before adding anything. Every tool I regret buying was purchased because "successful creators use it" — not because I had a specific problem it solved.
+## Writing and repurposing: one tool, two uses
 
-The best tool is the one you actually open.*Word count: ~680*
+I write everything in Notion first. Drafts, outlines, the community calendar, the sponsorship tracker — all in one workspace. Then I copy the final text into whatever publishing platform needs it.
+
+For repurposing, I use Descript to turn long-form posts into short audio clips and short video. Descript is $24/month on the Creator plan. The feature I actually use is the filler-word removal and the ability to edit audio by editing the transcript. I'm not a video person, and Descript is the only video tool I haven't abandoned.
+
+## Analytics: the tool I almost deleted
+
+I use Fathom for site analytics. $14/month, cookie-free, no GDPR banner needed. The reason I almost deleted it: I was checking it daily and making editorial decisions based on single-day fluctuations, which is noise. I now check it once a week, on Monday mornings, and only look at 30-day trends. The tool didn't change. My behavior did. That's the honest trade-off with analytics — they're useful only if you have the discipline to ignore them most of the time.
+
+## What I cut, and why
+
+- Zapier: replaced with Make.com at $9/month for the same workflows. Make's interface is worse but the price difference is real at my volume.
+- Canva Pro: downgraded to free. I use Figma for anything custom and Canva's free tier covers the rest.
+- A separate scheduler: I schedule social posts natively on each platform now. The scheduling tool wasn't saving time; it was adding a step.
+
+## The real cost
+
+My entire stack costs about $240/month. At my current revenue, that's roughly 4% of gross. The number I watch isn't the total — it's the cost per subscriber. If a tool doesn't obviously reduce that number or increase lifetime value, it's gone within 30 days of me noticing.
+
+The limitation I'll own: this stack assumes you're a writer first. If your primary format is video or audio, Descript and Notion still hold, but you'd swap Kit for a tool with better multimedia support, and you'd probably need a heavier editing stack than I describe. I've optimized for text because that's what I'm good at. Your stack should follow your format, not the other way around.
