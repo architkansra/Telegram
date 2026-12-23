@@ -1,79 +1,79 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Ship
+# How I Run Multi-Step Tasks Through AI Agents Without Losing Control
 
-I've wired dozens of agents into production pipelines, and the gap between a demo that wows on screen and a system that survives a Tuesday morning is wider than most tutorials admit. This is the playbook I use to build agent workflows that keep running without me babysitting them.
+I spent about four months last year running a solo consulting practice where every deliverable passed through at least two AI agents before it reached a client. The setup saved me roughly twelve hours a week. It also broke twice in ways that could have embarrassed me, and I want to walk through what I actually learned.
 
 ## What I Mean by "Agent Workflow"
 
-A single LLM call is a tool. An agent workflow is a directed graph of decisions: plan, act, observe, decide, repeat. The difference matters because a workflow has state, branches, failure modes, and a cost curve that compounds with every extra step.
+A single prompt to ChatGPT is a tool call. An agent workflow is a chain: one model produces something, a second model critiques or transforms it, and a third (or the first again) acts on that critique. I use three agents in practice:
 
-I define a workflow as three layers:
+1. **The Drafter** — produces the first version of whatever I need (a proposal, a data summary, a research brief).
+2. **The Critic** — reads the Drafter's output against a checklist I wrote and returns structured feedback, not prose.
+3. **The Executor** — takes approved content and formats it, emails it, or files it.
 
-1. **Orchestrator** — decides what to do next based on state.
-2. **Tools** — deterministic functions the agent calls (search, DB query, API call, code execution).
-3. **Memory** — short-term scratchpad plus long-term storage across runs.
+The Critic is the piece most people skip, and it's the one that matters most.
 
-If I can't draw those three boxes on a napkin, the design isn't ready.
+## My Actual Stack
 
-## My Default Stack
+- **Claude** (via API, `claude-3-5-sonnet-20241022` at the time I stabilized this) for the Drafter, because it handles long context without drifting.
+- **GPT-4o** for the Critic, because I wanted a different model family grading the work. Same-family self-review misses blind spots.
+- **A small Python script** (~90 lines) that orchestrates calls, enforces JSON output from the Critic, and routes failures back to the Drafter with the feedback attached.
+- **Notion API** for storage, **SendGrid** for delivery.
 
-- **Orchestration:** LangGraph for branching logic, n8n for glue I don't want to code.
-- **Models:** A fast model for routing (cost per call matters at volume), a strong model only for synthesis steps.
-- **Tools:** Plain Python functions with typed signatures. No magic. If a tool can't be described in one sentence, split it.
-- **Observability:** LangSmith traces on every run. I read traces weekly; that's where the bugs live.
-- **Storage:** Postgres for state, Redis for ephemeral context.
+I tried LangChain early on. It added abstraction I didn't need and made debugging harder when a step failed silently. I cut it out and wrote the orchestration by hand. That was the right call for my scale.
 
-I avoid frameworks that hide the graph. When an agent loops forever at 3 AM, I want to read the code, not debug someone else's abstraction.
+## The Checklist That Makes the Critic Useful
 
-## A Concrete Workflow: Inbox Triage Agent
+The Critic gets this system prompt (paraphrased):
 
-Here's one that runs daily and saves me roughly four hours per week.
+> You are a reviewer. You will receive a document and a checklist. For each checklist item, output `pass`, `fail`, or `unclear` with a one-sentence reason. Output valid JSON only. Do not rewrite the document.
 
-**Input:** Unread emails in a labeled folder.
+My checklist for client proposals has nine items:
 
-**Steps:**
+1. Scope matches what the client asked for in the intake email.
+2. Deliverables are countable (not "analysis" but "three-page summary").
+3. Timeline has named milestones, not just a final date.
+4. Pricing appears once, in one currency.
+5. No invented statistics or citations.
+6. Next step is a single clear action for the client.
+7. Tone matches the client's formality level (I tag clients as formal/casual during intake).
+8. No placeholder text like [INSERT].
+9. Total length under 600 words unless client requested otherwise.
 
-1. Fetch up to 50 threads via IMAP.
-2. Classify each thread into one of six buckets (reply-needed, invoice, newsletter, spam, FYI, urgent).
-3. For "reply-needed" threads, draft a response using thread context plus my tone examples.
-4. Post drafts to Slack as buttons: Approve / Edit / Discard.
-5. On approve, send; on edit, open draft in composer; on discard, archive.
-6. Log every classification and outcome to Postgres for weekly review.
+Nine items is the number I landed on after trimming from fourteen. Above ten, the Critic starts skipping items or returning vague `unclear` verdicts.
 
-**Numbers:**
-- Average run: 2.3 minutes, ~$0.18 in model costs.
-- Classification accuracy after two weeks of prompt tuning: 94%.
-- Draft acceptance rate without edits: 61%.
+## The Loop That Actually Matters
 
-The 61% is the honest number. The other 39% need human editing, and that's fine — the workflow is a copilot, not an autopilot.
+Here's the flow that works for me:
 
-## The Rules I Follow
+```
+intake email → Drafter (proposal v1) → Critic (JSON feedback)
+→ if all pass: Executor sends
+→ if any fail: Drafter revises with feedback → Critic again
+→ max 3 loops, then it lands in my review queue
+```
 
-**Bound the loop.** Every agent gets a max iteration count. Mine default to 8. If it hits the cap, it escalates to me with the trace attached. Unbounded loops are the #1 cause of runaway bills.
+The three-loop cap is not arbitrary. In my logs, revisions that don't pass by loop three rarely pass by loop five; they usually expose a genuine ambiguity in the client's request that no agent can resolve. Those go to me.
 
-**Make tools boring.** A tool does one thing and returns structured JSON. No "smart" tools that also decide. Decision-making lives in the orchestrator.
+I log every loop count. My average is 1.7 loops per proposal. About 12% hit the cap and need human judgment.
 
-**Separate read from write.** An agent can read freely; writes require a checkpoint I approve (or a rule-based auto-approve for low-risk actions like archiving newsletters). This single split has prevented every catastrophic mistake I've nearly made.
+## The Two Failures
 
-**Version prompts like code.** Prompts live in git. Each change is a PR with the eval diff attached. I run a 40-case eval suite before merging. It takes six minutes and has saved me from three regressions.
+**Failure one: silent drift in the Drafter.** Early on, I noticed proposals getting slightly longer over time. The Drafter was "improving" by adding sections it thought were helpful. The Critic's length check caught it, but only because I had made length a checklist item. Lesson: if a property matters, make it an explicit check. "Looks good" is not a check.
 
-**Log decisions, not just outputs.** I want to know *why* the agent picked bucket 4. The trace includes the reasoning token. Without it, debugging is guessing.
+**Failure two: the Executor sent a draft I hadn't approved.** A bug in my routing logic sent a v1 proposal out when the Critic returned `unclear` on an item I had treated as `fail`. I had conflated the two verdicts. I now treat `unclear` as `fail` by default. That cost me a follow-up email to a client and about an hour of awkwardness. Small in the scheme of things, but avoidable.
 
-## The Honest Limitation
+## What I Don't Automate
 
-Here's the trade-off nobody puts on the landing page: agent workflows are only as reliable as their worst tool. I've had a perfectly tuned orchestrator fail because a third-party API returned a 200 with an empty body on a Sunday. The model then hallucinated a success path because the tool "succeeded."
+- **Anything with money in it beyond formatting.** Pricing decisions stay human. The agents can format a quote; they cannot set one.
+- **Anything going to a new client's first email.** First impressions get a human pass. Returning clients with established tone get the full loop.
+- **Legal or compliance language.** I paste it in verbatim from templates. No agent touches it.
 
-My mitigation is a contract layer: every tool returns `{ok, data, error}`, and the orchestrator treats anything not `ok` as a hard stop, never as success. Even with that, I still budget one morning a week for trace review. If you're not willing to spend that time, an agent workflow will drift silently until it breaks something expensive.
+## Honest Trade-off
 
-## When I Don't Use Agents
+The honest trade-off is latency versus reliability. My average proposal takes about 90 seconds end to end. A human-only version takes me 25 minutes. But when something breaks — a model outage, a malformed JSON response, a client email with an attachment the Drafter can't read — I lose more time debugging than I saved that week. I estimate the system is net-positive by about 8 hours a week, but only because I maintain it. If I stopped maintaining the scripts, it would rot within a month. This is not a "set it and forget it" system. It is a junior employee that needs supervision.
 
-- Deterministic tasks with one right answer (use a script).
-- High-stakes decisions with no rollback (human in the loop, always).
-- Anything where latency under 200ms matters (agents are slow by nature).
+## If You're Starting Out
 
-## Closing
-
-The agent workflows that earn their keep aren't the cleverest ones. They're the ones with tight tool contracts, bounded loops, human checkpoints on writes, and a standing calendar block for trace review. Build those habits first. The model choice matters far less than people think.
-
-If you build one this week, start with inbox triage. It's forgiving, the feedback loop is fast, and the ROI is visible in days. Just remember to cap the loop.
+Start with one agent and one checklist. Add the second agent only when you have concrete examples of the first one failing in a way a different model would have caught. Add the third only when you're sending the same output to the same destination more than twice a week. I built all three in a weekend and spent the next three weeks fixing edge cases. Build slower.
