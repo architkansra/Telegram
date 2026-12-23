@@ -1,39 +1,41 @@
 # Content automation
 
-# How I Automated My Content Pipeline (And What Broke First)
+# I Automated 80% of My Content Pipeline. Here's the Exact Stack.
 
-I spent about three years publishing manually before I admitted that most of my time went to moving text between tabs rather than thinking. The fix was not a single tool. It was a pipeline with four stages, each one small enough to debug on its own.
+I used to spend about six hours on every long-form post. Roughly ninety minutes went to research, two hours to drafting, forty-five minutes to formatting and uploading, and the rest to scheduling and promotion. Now I spend about ninety minutes total, and almost all of that is editing and judgment. The change wasn't a single tool. It was deciding which parts of "writing" were actually writing and which were just logistics wearing a costume.
 
-## The four stages
+Here's the pipeline I run now, with the specific tools and where I still refuse to let machines touch the work.
 
-**Capture.** Every idea lands in one place. I use a single Notion database with three fields: title, angle, source link. No tags, no priority scores. If I cannot write the angle in one sentence, the idea is not ready.
+## The parts that are logistics
 
-**Draft.** I pull the approved ideas into a Google Doc template with H2 placeholders already written. The template forces structure before prose. I write the body in one sitting, usually 45 to 60 minutes per piece.
+Research, outlining, first-draft scaffolding, formatting, tagging, scheduling, and repurposing are logistics. They follow rules. Rules can be automated. What cannot be automated is taste, positioning, and the one paragraph in every post where the reader finally trusts you. I'll come back to that.
 
-**Route.** A Make.com scenario watches the Notion database for a status change to "ready." When that happens, it creates a WordPress draft via the REST API, attaches the featured image from a shared Drive folder, and pings a Slack channel I check twice a day. Total runtime: about 8 seconds per post.
+## The stack
 
-**Distribute.** A second scenario takes the published post, extracts the excerpt and title, and schedules three social variants through Buffer. I write the variants myself in the same template, so the automation only handles timing and posting.
+1. **Idea capture.** A simple RSS-to-spreadsheet flow. I subscribe to about thirty feeds in Feedly, export unread items weekly via an RSS-to-Google-Sheets connector, and a small script filters out anything below a minimum word count or without a specific keyword set I've defined. What survives lands in a "candidate" sheet. Cost: about $9/month for the connector.
 
-## The numbers that matter
+2. **Outline generation.** For each candidate, I pass the title and a two-sentence summary into a prompt template that returns a structured outline: hook, three to five subheads, a "common mistake" section, and a closing. I review and edit every outline by hand. This takes about eight minutes. The machine writes the skeleton; I decide what the piece is actually about.
 
-- Manual version: roughly 2 hours per post from idea to publish.
-- Automated version: 65 minutes, most of it writing.
-- I publish about 12 posts a month. That is 15 hours saved, and the saved time went into editing and outreach, not more volume.
-- Failure rate before adding the Slack ping: I forgot to publish three drafts in one month. After the ping: zero.
+3. **First draft.** I feed the approved outline into a drafting prompt that asks for concrete steps, one honest limitation, and a specific number or tool name in every section. I set temperature low. The output is never publishable. It reads like a competent intern who has never met my audience. But it kills the blank page, and it usually gets me 60% of the way to a usable draft.
 
-## What actually broke
+4. **Human edit.** This is where the ninety minutes live. I rewrite the hook, cut generic sentences, add real numbers from my own experience, and insert the one paragraph that makes the post mine. I also delete anything that sounds like it was assembled from a template.
 
-The first version failed in two boring ways. The WordPress API call would silently drop the featured image when the file name had spaces, so I added a rename step in Make that strips spaces and lowercases the name. The second failure was duplicate posts: if I toggled the status twice, two drafts appeared. I fixed that by adding a "published_at" timestamp field and making the scenario skip any row that already has one.
+5. **Publishing.** A webhook sends the final markdown to WordPress via the REST API, fills in categories and tags based on a mapping I maintain, and saves as a draft. I do a final read in the WordPress preview, hit publish. About four minutes.
+
+6. **Repurposing.** The same draft gets chopped into a thread, a short email, and two quote images. This is a separate scenario that runs on a schedule. It takes me zero minutes; I just review the outputs.
+
+Total tooling cost runs about $40/month. Time per post dropped from roughly six hours to ninety minutes. Across twelve posts a month, that's about fifty hours returned.
 
 ## The honest limitation
 
-Automation rewards consistency, which means it amplifies whatever you feed it. If your drafts are thin, the pipeline publishes thin posts faster and more reliably than you ever could by hand. The time you save does not disappear; it has to be reinvested in research, editing, or distribution, or the output quality slides. I still read every post aloud before it goes live, and that step is not automated on purpose.
+Automation flattens voice. Every automated first draft I receive sounds like every other automated first draft on the internet. The more I lean on the machine for actual sentences, the more my posts start to feel interchangeable. The fix is discipline: I never publish a sentence I didn't personally choose or rewrite. The machine is a research assistant that types fast, not a writer. When I forget that distinction, the posts get worse and the analytics quietly confirm it.
 
-## A starter version in one weekend
+## When not to automate
 
-1. Pick one bottleneck, not the whole pipeline. For most people that is scheduling and cross-posting.
-2. Use native tools first. WordPress's built-in scheduling plus Buffer covers 80 percent of the need without a single integration.
-3. Add one automation only when you can describe its trigger, action, and failure mode in one sentence each.
-4. Keep a "manual override" field in whatever database you use. Automation that cannot be bypassed by a human becomes a liability the first time something is wrong.
+I don't automate anything where a wrong fact costs trust. Statistics, legal claims, medical-adjacent advice, and anything quoting another person. I also don't automate the hook. The hook is the post. Everything else is negotiable.
 
-The goal is not zero-touch publishing. It is removing the parts of the job that do not require judgment, so the parts that do get more of your attention.
+## What I'd do differently starting now
+
+I'd automate less at the beginning. Early on I tried to push the whole pipeline through in one flow, and I spent more time fixing bad drafts than writing fresh ones. The right order is: automate the boring parts first, prove they work, then touch drafting. And I'd keep a "do not automate" list pinned above my desk. Mine has four items on it. It's the most useful document in my whole setup.
+
+Automation didn't make me a better writer. It gave me back the hours I needed to actually become one.
