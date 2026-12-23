@@ -1,5 +1,3 @@
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Online earning basics) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T19:28:25Z"}
-{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Content automation) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T19:29:43Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: wordpress bank+1 (spent 31)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T19:29:53Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: wordpress bank+1 (spent 32)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T19:30:07Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: wordpress bank+1 (spent 33)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T19:30:20Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: a-n8n-workflow-that-turns-youtube-community-polls-into-a-mic) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T15:47:30Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-23T15:49:06Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: AI enters its voice era as OpenAI, Anthropic and Meta vie to) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T15:56:53Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-23T16:01:48Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-23T16:02:01Z"}
