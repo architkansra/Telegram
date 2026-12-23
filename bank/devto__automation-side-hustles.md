@@ -1,135 +1,51 @@
 # Automation side hustles
 
-# Turning Automation Into a Side Hustle: A Practical Guide
+# The Automation Side Hustle That Actually Pays: Building Workflows for Small Businesses
 
-I’ve spent the last decade experimenting with scripts, bots, and macros that save me hours of manual work. The biggest payoff came when I turned those time‑savers into a reliable side income. Below is a step‑by‑step playbook that anyone can follow, regardless of technical background, to build automation‑based side hustles that keep earning while you sleep.
+I make between $800 and $2,400 a month building automations for small businesses, and I do it in roughly six hours a week. The pitch to clients is simple: I connect the tools they already use so data stops falling through the cracks. The pitch to myself is simpler: I charge for outcomes, not hours, and most of the work is reusable.
 
----
+This is not a "passive income" post. There is no passive part. But the ratio of effort to money is genuinely good once you have a small library of templates, and the learning curve is flatter than people assume.
 
-## 1. Find a Repetitive Task Worth Automating
+## What the work actually looks like
 
-### Identify the Pain Point
-- **Daily data entry** for a local bookshop: 1 hour of copying numbers from spreadsheets to a POS.
-- **Social media posting** for small businesses: 30 minutes each day.
-- **Invoice generation** for freelance designers: 15 minutes per client.
+A typical engagement: a real estate agent uses a form on their website, a CRM (usually HubSpot free tier or Pipedrive), Google Calendar, and a Mailchimp list. Every time a lead fills out the form, someone manually copies data into the CRM, sends a welcome email, and books a showing. That is three manual steps per lead, and leads come in at odd hours.
 
-### Criteria
-| Criterion | Why it matters | Example |
-|-----------|----------------|---------|
-| **High volume** | More work = more value | 200+ entries per week |
-| **Clear rules** | Easier to code | “If the amount > $1,000, tag as ‘high-value’” |
-| **Low variance** | Less error handling | Fixed invoice template |
+My deliverable is a single workflow: form submission → CRM contact created → tagged welcome email sent → calendar invite created with the agent as organizer → Slack notification to the agent's phone. Built in Make.com, documented in a Loom video, handed off with a one-page SOP.
 
----
+I charge $450 to $900 for a workflow like that depending on the number of branches and edge cases. The build takes me two to four hours. The client saves an estimated eight to twelve hours a month of admin time. That is a clean trade for everyone.
 
-## 2. Choose the Right Tool
+## The stack I actually use
 
-| Tool | Strength | Ideal Use Case |
-|------|----------|----------------|
-| **Zapier** | Drag‑and‑drop, wide app support | Social media scheduling, email triggers |
-| **Microsoft Power Automate** | Deep Office integration | Excel‑to‑CRM data sync |
-| **Python + Pandas** | Full control, powerful data processing | Complex spreadsheet transformations |
-| **Google Apps Script** | Built‑in to Google Workspace | Automate Sheets, Docs, Gmail |
+I have tried most of the platforms. Here is what stayed.
 
-**Tip:** Start with a no‑code platform if you’re not comfortable coding. Once you’re comfortable, move to Python for more complex logic.
+**Make.com** is my default. The visual canvas maps cleanly to how I think about data flow, the HTTP module means I can connect anything with an API, and the error handling (routers with filters, retry, fallback paths) is good enough that I trust it for client work. Pricing: the free tier gives you 1,000 operations per month, which is enough to prototype. A $9/month Core plan covers most small clients, and I usually bill the client for their own subscription so it is their account, not mine.
 
----
+**n8n** is my pick when a client wants self-hosting or has compliance concerns. It is open source, runs on a $6/month VPS, and has no per-operation pricing. The trade-off is that you are responsible for uptime, backups, and updates. I only offer this to clients who have someone technical enough to restart a container at 2 a.m., or who are willing to pay me a small monthly retainer to manage it.
 
-## 3. Build Your First Automation
+**Zapier** I use reluctantly. It is the most expensive per operation and the least flexible for complex branching, but it has the widest integration library and most non-technical clients have heard of it. I will build in Zapier when the client specifically requests it or when an integration only exists there. I do not offer it as a default.
 
-### Example: Weekly Email Report from a Google Sheet
+**Browser automation** is the underused category. Tools like Playwright or Browserless let you automate tasks where no API exists: pulling a daily report from a portal, downloading invoices from a vendor site, scraping a directory. I charge a premium for these because they are brittle. A portal redesign breaks the script. I tell clients this upfront and price accordingly, usually $150 to $300 per month for maintenance on top of the build fee.
 
-1. **Create the Sheet**  
-   - Columns: `Date`, `Client`, `Hours`, `Rate`, `Total`.  
-   - Formula: `=C2*D2` to auto‑calculate `Total`.
+## How I find clients
 
-2. **Set Up Apps Script**  
-   ```javascript
-   function sendWeeklyReport() {
-     var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Hours');
-     var range = sheet.getRange('A1:E' + sheet.getLastRow());
-     var data = range.getValues();
+Three channels, in order of how much they produce.
 
-     var emailBody = 'Weekly Hours Report\n\n';
-     data.forEach(function(row) {
-       emailBody += row.join(', ') + '\n';
-     });
+**Local business networks.** I am not a natural networker, but I joined one industry association (real estate) and one general small-business group. I did not pitch. I showed up, asked what software people used, and mentioned once that I connected tools for a living. Two clients came from that in the first quarter, both through referrals from the first one. Real estate, legal, and accounting practices are good targets because they have repetitive intake and document workflows and they already pay for software.
 
-     MailApp.sendEmail({
-       to: 'client@example.com',
-       subject: 'Your Weekly Hours',
-       body: emailBody
-     });
-   }
-   ```
-3. **Trigger**  
-   - Open the script editor → **Triggers** → **Add Trigger** → select `sendWeeklyReport` → **Weekly** → **Friday**.
+**Upwork and Contra.** I run a profile with a narrow niche ("Make.com and Zapier integrations for small businesses"). I send maybe five proposals a week, each one referencing a specific detail from the job post. Conversion is low, maybe one in fifteen, but the work is steady enough to fill gaps. I turn down jobs that are really just "fix my broken Zap" for $40. They consume the same diagnostic time as a $400 build.
 
-4. **Test**  
-   - Run manually once, check the inbox, confirm formatting.
+**Content.** I write short posts on LinkedIn showing a before-and-after workflow diagram. No calls to action beyond "DM me if this sounds familiar." It produces maybe one inbound inquiry a month. Low volume, but inbound leads close at a much higher rate because they have already decided they want help.
 
-5. **Deploy**  
-   - Publish the script as a web app or leave it as a time‑driven trigger.
+## Pricing rules I learned the hard way
 
-**Result:** I now send a polished report every Friday with zero manual effort.
+**Charge per workflow, not per hour.** Hourly billing punishes you for getting faster. A build that took me four hours six months ago takes me ninety minutes now. If I bill hourly, my effective rate drops as I improve. I price the outcome.
 
----
+**Scope in writing, every time.** "Connect form to CRM" is not a scope. "On form submission, create or update contact in HubSpot with fields X, Y, Z; add to list 'New Leads'; send email template A; create calendar event with organizer as agent; notify via Slack channel #leads. Excludes: deduplication logic beyond email match, custom field mapping beyond the three listed." That is a scope. I had one project balloon from $600 to unpaid overtime because "connect form to CRM" apparently included migrating 4,000 historical records.
 
-## 4. Turn It Into a Service
+**Maintenance is separate.** I offer a $75 to $150 per month retainer for monitoring, fixing broken connections when APIs change, and small tweaks. About 60 percent of clients take it. The ones who do not call me when something breaks, and I charge a flat $120 "emergency reconnection" fee, which is high enough that the retainer looks cheap in retrospect. That is deliberate.
 
-### Package the Automation
+**Do not discount for "exposure."** One client offered to introduce me to their network in exchange for a discount. I gave 15 percent off. The introductions produced zero leads and the client was also the most demanding about revisions. I no longer discount for anything except a multi-workflow bundle, and even then only 10 percent.
 
-| Service | What you provide | Price |
-|---------|------------------|-------|
-| **Custom Zapier workflow** | Set up 3 zaps for a small business | $200 one‑time |
-| **Weekly email report** | Automated report for freelance designers | $50/month |
-| **Data cleaning script** | Clean and format CSVs | $75 per file |
+## The honest limitation
 
-### Create a Landing Page
-
-- Headline: “Get Your Repetitive Tasks Automated – Save Hours, Earn More.”
-- Bullet points: time saved, error reduction, instant access.
-- Call to action: “Book a 15‑minute discovery call.”
-
-### Use a Payment Processor
-
-- Stripe or PayPal for one‑time fees.
-- Stripe Billing for recurring services.
-
----
-
-## 5. Optimize and Scale
-
-1. **Document Each Workflow**  
-   - Keep a GitHub repo (or private Google Drive) with screenshots and code snippets.
-2. **Offer Maintenance**  
-   - Charge a small monthly fee to tweak workflows when clients’ tools change.
-3. **Cross‑Sell**  
-   - Bundle a Zapier workflow with a Zapier‑powered dashboard in Airtable.
-4. **Collect Testimonials**  
-   - Ask clients for a short review; publish on your profile.
-
----
-
-## 6. Honest Limitation
-
-**Automation requires upkeep.**  
-Apps change APIs, spreadsheets get renamed, and clients add new columns. I’ve learned to set aside 1–2 hours each month just for monitoring and updating scripts. Without that, the side hustle can become a maintenance nightmare rather than a passive income source.
-
----
-
-## 7. Quick Checklist Before You Launch
-
-- [ ] **Task identified** – Repetitive, high volume, low variance.
-- [ ] **Tool chosen** – No‑code or code, based on comfort.
-- [ ] **Prototype built** – Tested with sample data.
-- [ ] **Service package defined** – Price, scope, deliverables.
-- [ ] **Payment setup** – Stripe/PayPal ready.
-- [ ] **Marketing ready** – Landing page, social proof, CTA.
-- [ ] **Maintenance plan** – Time, budget, fallback options.
-
----
-
-### Final Thought
-
-Automation side hustles are less about building a massive empire and more about solving small, annoying problems for people who can’t afford to waste time. Keep the scope tight, price fairly, and your workflow transparent, and you’ll find that the effort you put in now pays dividends—often without you having to lift a finger.
+Here is the part most articles skip. Automation work has a shelf life problem. The workflows I build are not permanent assets for the client; they are dependencies on third-party APIs and platforms that change without warning. HubSpot rewrote their API in 2023 and several of my client workflows broke. Stripe changed a webhook payload format and a payment-confirmation flow silently stopped triggering. I spent a week in unpaid repair
