@@ -1,25 +1,45 @@
 # Passive income systems
 
-# Passive Income Systems I Actually Run (And the One Cost Nobody Mentions)
+# The Passive Income Systems That Actually Paid Me — and the One That Didn't
 
-I run three small passive income systems from one desk and one laptop: a $19 Notion template pack, a 2,000-subscriber affiliate newsletter, and a $7-per-month micro-tool for freelancers. None of them is “set and forget.” All three are better described as “set up once, then maintain on a small recurring budget.”
+I spent eighteen months building passive income streams before one of them earned more than my phone bill. The difference between the failures and the wins was never the product. It was whether I had built a system around it.
 
-The template system is the simplest. I picked a narrow job-to-be-done: a freelance client tracker with proposal, invoice, and follow-up fields. I built one Notion template, recorded a 22-minute Loom walkthrough, and listed it on Gumroad for $19 with a 20% affiliate commission. Then I created a free two-page checklist as the lead magnet and put a Gumroad link inside it.
+Most advice treats passive income like a vending machine: build once, collect forever. That is not how it works. What works is a small, boring pipeline that moves a stranger from "who are you?" to "take my money" with almost no intervention from me. Here are the three I run now, what each costs, and the one I shut down.
 
-My funnel is deliberately plain:
+## Stream One: A $14 Template on Gumroad
 
-1. Publish one useful blog post per week targeting a specific search phrase, such as “freelance client tracker template Notion.”
-2. Offer the free checklist in exchange for an email address.
-3. Send a five-email welcome sequence over ten days: one practical lesson, one case study, one objection, one offer, one follow-up.
-4. Make the paid template the only recommendation in email three.
-5. Add buyers to a separate “customer” tag so they do not keep seeing the sales pitch.
+I sell a Notion template that organizes freelance client work — invoices, timelines, follow-up reminders. It took me four evenings to build and two weeks to refine based on buyer feedback. Price: $14. Net margin after Gumroad's fee: roughly $12.40 per sale.
 
-At roughly 1,000 visitors per month and a 3% email-to-purchase rate, that is about 30 buyers, or $570 before fees. Refunds run near 4%, mostly from people who bought the wrong template and did not read the description. I handle that with a clearer first screenshot and a short “who this is not for” section.
+The system is simple. A pin on Pinterest links to a short landing page (Carrd, $19 a year). The landing page has one button. The button goes to Gumroad. That is the entire funnel. Pinterest drives about sixty percent of traffic; the rest comes from a single Reddit post I wrote explaining how I use the template, which still gets a few clicks a month.
 
-The newsletter is less automated but more stable. It goes out once per week to 2,000 subscribers. I rotate among three products I actually use: one email tool, one invoicing tool, and one bookkeeping spreadsheet. Each issue has one primary recommendation, one honest limitation, and one call to action. I use tracked links so I can see which product earns and which one only gets clicks. A typical month lands between $400 and $900 in affiliate revenue, depending on how many subscribers click and buy.
+Revenue: between $180 and $340 a month. Not life-changing. But it has paid for itself roughly forty times over, and I touch it about once a month when a buyer emails asking how to duplicate a page.
 
-The micro-tool is the only one with real support burden. It is a $7-per-month checklist generator for client onboarding. It has 180 paying users, a simple landing page, Stripe checkout, and a one-page dashboard. I spend about two hours per month fixing edge cases and answering support emails. The trade-off is clear: recurring revenue is nice, but even a tiny tool creates a standing obligation. If I disappear for a month, users notice.
+The honest part: the template is not passive. Every few months Notion changes something and I have to update screenshots or fix a broken formula. If I stopped maintaining it, revenue would decay to zero within a quarter. "Passive" really means "low-touch, not no-touch."
 
-The honest limitation is labor. Across all three systems, I still spend about six hours per week on maintenance, content, support, and bookkeeping. The systems reduce the need for daily selling, but they do not remove the need for stewardship. Payment processors also take their cut, refunds happen, and platforms change their rules.
+## Stream Two: A Small Email Course
 
-If I were starting again, I would build one system first, not three. I would choose the product with the lowest support burden, write the smallest useful version, charge a modest price, and only automate after I had proof that strangers would pay. A system that earns $500 a month with two hours of weekly upkeep is more valuable than a bigger system that quietly eats weekends.
+I wrote a five-day email course about pricing freelance work. Hosted on Kit (formerly ConvertKit), free tier, zero cost until I hit 1,000 subscribers. At the end of day five, subscribers get an offer for a $47 mini-guide. Conversion runs about three percent.
+
+The system here is the automation, not the writing. Someone opts in through a form on my site. Kit sends day one automatically. Days two through five follow on schedule. The pitch email goes out on day five. If they buy, Stripe handles payment and Kit tags them so they never receive the pitch again. I wrote the emails once. I have not rewritten them in over a year.
+
+This stream earns less than the template — usually $90 to $160 a month — but it is the most compounding. Every new subscriber is a potential buyer forever, and the list itself is the asset. If Gumroad disappeared tomorrow, I would still own that audience.
+
+The trade-off: Kit's free tier caps at 1,000 subscribers, and its automations are deliberately limited. To add conditional logic — "send this only if they clicked the pricing link" — I would need the paid plan at $29 a month. At current revenue, that would erase most of the profit. So I keep the automation dumb on purpose. Dumb and profitable beats clever and broke.
+
+## Stream Three: Affiliate Content
+
+I write long-form tutorials on a personal blog. Some posts include affiliate links to tools I actually use — hosting, email software, design tools. No banners, no pop-ups. Just a sentence in context: "I use X for this; here is my link."
+
+This is the slowest to build and the steadiest once it compounds. One post I wrote about setting up a simple email sequence now ranks on the second page of search results for its keyword and earns $40 to $90 a month in affiliate commissions. It took nine months to start earning anything. Then it ticked up and held.
+
+The system is just consistency. I publish two posts a month. I track which keywords I can realistically rank for using a free keyword tool. I do not chase high-volume terms. I chase specific, low-competition phrases like "how to send a welcome email in Kit" rather than "email marketing."
+
+## The One I Shut Down
+
+Digital products with paid traffic. I spent $600 testing Facebook ads to a $29 course. I sold eleven copies. The math was obvious within three weeks, but I kept tweaking for another two months because I did not want to admit the loss. The course itself was fine. The problem was that I had no organic audience and no trust, so I was paying cold strangers to trust me. Cold traffic plus a first-time product is a donation, not a business.
+
+## What I Would Tell Myself at the Start
+
+Pick one stream. Build the smallest version that could plausibly work. Charge money for it immediately — free products attract browsers, not buyers. Measure in months, not days. And budget maintenance time, because every system decays: links break, platforms change, audiences forget you.
+
+Passive income is real. It is just income that has been front-loaded with work and then automated. The automation is the product. The product is just the ticket.
