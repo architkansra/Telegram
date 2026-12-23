@@ -1,38 +1,92 @@
 # Automation merch quote
 
-# How I Automate Quote Merch Designs Without Losing My Mind
+# How I Automate Quote-Based Merch Designs Without Losing My Mind
 
-I used to spend three hours hand-placing text on mugs, shirts, and posters. Now the same batch takes forty minutes. Here's the exact system.
+I used to spend three hours hand-placing text on shirt templates. Now the same batch takes forty minutes. Here's the exact workflow.
 
 ## The Stack That Actually Works
 
-**Design layer:** Figma (free tier) with auto-layout frames set to 4500×5400 px for Printful, 3000×3000 px for Redbubble. I keep a master file with twelve artboards—one per product type.
+**Primary tools:**
+- **ChatGPT Plus** ($20/month) for quote generation and variation
+- **Canva Pro** ($12.99/month) for bulk design via CSV upload
+- **Printful** or **Printify** for fulfillment — I use Printful for US customers, Printify for EU
+- **Google Sheets** (free) as the bridge between text and design
 
-**Data layer:** Google Sheets. Column A holds the quote. Column B: author. Column C: niche tag (stoicism, gym, coding, parenting). Column D: product SKU. Column E: a checkbox labeled "ready."
+**Optional but helpful:**
+- **Midjourney** ($10/month) for background textures — only if you want illustrated quotes
+- **Zapier** free tier — connects Sheets to Canva if you skip manual CSV
 
-**Automation layer:** Make (formerly Integromat). The scenario watches Column E. When checked, it pulls the row, sends quote + author to a Figma plugin via HTTP request, exports PNGs to a Google Drive folder named by SKU, then pings Printful's API to create draft products.
+Total monthly cost: **$42.99** before any Midjourney. That's it.
 
-**Upload layer:** Printful for fulfillment, Redbubble and TeePublic for marketplace reach. I use a second Make scenario that watches the Drive folder and pushes to each platform's API with niche-specific tags pre-written in the sheet.
+## Step-by-Step: From Blank Sheet to 50 Listings
 
-## The Figma Plugin Trick
+### 1. Build Your Quote Database (15 minutes)
 
-I wrote a tiny private plugin (fifty lines of TypeScript) that receives JSON, swaps the text node content, toggles the author layer visibility if Column B is blank, and exports all twelve artboards. No manual opening of Figma required. The plugin lives in my team library; the Make scenario calls it via Figma's REST API with a personal access token.
+Open Google Sheets. Columns: `Quote`, `Author`, `Category`, `Font_Style`, `Background_Type`.
 
-## Numbers That Matter
+I keep 200+ quotes across six categories: stoic, gym, dev humor, mom life, dog dad, and "don't talk to me before coffee." Each category gets its own font pairing — **Montserrat + Playfair Display** for stoic, **Bebas Neue + Roboto** for gym, **Comic Neue + Nunito** for mom life. Don't guess. Pick two fonts per niche and lock them.
 
-- **Setup time:** six hours across two weekends
-- **Cost/month:** $0 (Make free tier handles 1,000 ops; Figma free; Printful no monthly fee)
-- **Throughput:** 200 unique quote products per hour once the sheet is populated
-- **Error rate:** ~2% (usually special characters breaking the Figma text node—fixed with a `replace()` in the scenario)
+### 2. Generate Variations in ChatGPT (10 minutes)
 
-## The Honest Trade-off
+Prompt I use:
 
-You lose per-product artistic judgment. Every design shares the same font hierarchy, spacing, and color logic. If a quote *needs* a line break in a specific spot, or a word deserves emphasis, the system won't know. I keep a "manual override" tab in the sheet for the 5% that matter—those I still open in Figma and tweak by hand.
+> Give me 30 short quotes (under 12 words each) for [category]. Tone: [specific tone]. No clichés. Each on its own line. Format: "Quote text" — Author
 
-## Maintenance Rhythm
+Example for dev humor: "Tone: dry, self-deprecating, speaks to debugging at 2 AM."
 
-Every Monday I spend fifteen minutes scanning the "ready" column for fails, re-running the scenario on red rows, and spot-checking three random live listings. That's it. The rest of the week the sheet fills itself via a separate Zapier that pulls from my Notion quote database.
+Paste output into the `Quote` column. Split author into `Author` column with `=SPLIT(B2, "—")`. Clean up manually — takes three minutes.
 
-## One Thing I'd Change
+### 3. Design One Master Template in Canva (20 minutes)
 
-I'd build the text-fitting logic inside the plugin instead of relying on Figma's auto-size. Long author names still occasionally push the quote off-canvas on the mug wrap. A `max-width` clamp with ellipsis would save those two weekly manual fixes.
+Create a 4500×5400 px canvas (Printful's standard for all-over print). Place:
+- Text box for quote (centered, max width 3800px)
+- Text box for author (smaller, below quote, italic)
+- Placeholder rectangle for background (locked layer)
+
+**Critical:** Name the text layers exactly `Quote_Text` and `Author_Text` in Canva's layer panel. The bulk create feature matches by layer name.
+
+Save as "Master_Quote_Template."
+
+### 4. Bulk Create via CSV (5 minutes)
+
+File → Bulk Create → Upload CSV → Connect data:
+- `Quote` column → `Quote_Text` layer
+- `Author` column → `Author_Text` layer
+
+Hit "Generate 50 designs." Canva spits out 50 pages in one file. Review for line breaks — about 10% need manual width adjustment. Fix those, download as PNG (transparent background if you're doing DTG).
+
+### 5. Upload to Printful/Printify (15 minutes)
+
+Use their bulk upload CSV. Columns needed: `SKU`, `Title`, `Description`, `Tags`, `Image_URL`.
+
+I host images on a private Cloudflare R2 bucket ($0.015/GB) — gives me direct URLs that never expire. If you skip this, you'll re-upload images every time you tweak a design.
+
+**Title formula:** `[Quote Category] Quote T-Shirt | "[First 5 words of quote]..."`
+
+**Tags:** 13 max. I use: category, quote, typography, minimalist, gift, [niche], unisex, cotton, premium, printed, USA, fast-shipping, bestseller
+
+## The Numbers That Matter
+
+| Metric | My Average |
+|--------|------------|
+| Designs per hour | 75 |
+| Listing time per design | 45 seconds |
+| Monthly new listings | 200-300 |
+| Conversion rate (quote tees) | 2.8% |
+| Return rate | 4.1% (mostly sizing) |
+
+## One Honest Limitation
+
+**This workflow produces competent, not remarkable, designs.**
+
+The quotes are solid. The typography is clean. But every design looks like it came from a template — because it did. My best-selling shirt this year ($3,400 in profit) was a hand-lettered "debugging is just removing bugs you added" design I spent two hours on in Procreate. The automated batch? Steady $200-400/month across 80 designs, but no breakout hits.
+
+If you want scale, automate. If you want a winner, design by hand. I do both — 80% automated volume, 20% manual bets.
+
+## Maintenance Reality
+
+- **Monthly:** Add 30-50 new quotes to the sheet (15 min)
+- **Quarterly:** Refresh font pairings for two categories (30 min)
+- **Yearly:** Audit Printful vs Printify pricing — they shift margins silently
+
+That's the system. No magic. Just a spreadsheet, a template, and the discipline to keep feeding it.
