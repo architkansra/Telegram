@@ -1,21 +1,49 @@
 # AI workflows
 
-# The AI Workflow That Actually Saved Me Ten Hours a Week
+# How I Run Five AI Workflows That Actually Save Me Time Each Week
 
-I spent six months running the same experiment before I trusted it enough to recommend it to anyone. The setup is simple, cheap, and almost certainly not what you expect when someone says "AI workflow."
+I used to treat AI like a search engine with extra steps. Type a question, get an answer, move on. It took me months to realize the real gain comes from chaining small tasks into repeatable workflows rather than asking one-off questions. Once I made that shift, I stopped spending my evenings on admin work I never enjoyed.
 
-The stack: Claude for drafting and reasoning, a local Ollama instance running Llama 3.1 8B for private classification tasks, n8n on a $6/month VPS for orchestration, and a Google Sheet as the single source of truth. Total monthly cost: about $24. That's $20 for Claude API credits and $4 for the VPS.
+Here are five workflows I run every week. Each one took roughly an afternoon to build and now runs in under ten minutes.
 
-Here's the workflow itself. Every inbound email lands in Gmail with a specific label. An n8n webhook catches it, extracts the body, and routes it to Llama for classification: is this a client request, a sales lead, an invoice, a support issue, or noise? The model returns one word. Based on that word, n8n either files it, creates a task in Todoist, drafts a reply in Gmail, or ignores it.
+## 1. Inbox triage to task list
 
-The draft replies are where Claude comes in. Claude writes the actual email text using a system prompt that contains three things: my tone guidelines (short, direct, no exclamation marks, sign off with first name only), a list of my current project commitments so it doesn't promise work I can't do, and a small library of past replies I liked so it mimics my voice. I review every draft before sending. Nothing goes out automatically. I tried full automation once and a client received a reply that promised a delivery date I had no intention of meeting. One embarrassment was enough.
+Every morning I export my inbox to a text file and feed it to a local model with a single instruction: classify each message as "reply needed," "delegate," "archive," or "waiting on others," and extract any deadline mentioned. The output lands in a markdown table. I paste it into my task manager and I'm done.
 
-The classification step saves the most time. I receive roughly 60 emails a day. Before this, I spent 45 minutes triaging. Now I spend 12. The math: 33 minutes × 5 days = 165 minutes a week, nearly three hours, recovered from email alone.
+The trick is the prompt. I give it three example classifications from my own email so it learns my taste. Without those examples, it flags half my newsletters as "reply needed."
 
-The second piece is content drafting. I write a 200-word brief with three points I want to make. Claude produces a 900-word draft. I spend 20 minutes editing it down to 700. Total time per article: 30 minutes instead of 90. Over a week with four articles, that's four hours back.
+Time spent per run: four minutes. Time saved: about thirty minutes of manual sorting.
 
-The third piece is meeting prep. Before any client call, n8n pulls the last five emails with that client, feeds them to Claude with a prompt asking for three risks and two opportunities to raise, and drops a one-page summary into Notion. This takes 90 seconds of my time. Previously I spent 15 minutes searching threads. Small, but it compounds across 12 meetings a week.
+## 2. Meeting notes into action items
 
-The honest limitation: this entire system depends on my willingness to review outputs. The moment I start trusting drafts blindly, quality degrades. I caught Claude inventing a client's budget figure in week three. Llama misclassified an urgent invoice as noise in week six. Both were caught because I still read everything. The workflow doesn't remove me from the loop. It compresses the loop. That distinction matters, because the moment you tell yourself "AI handles it," you've built a liability.
+I record meetings with a transcription tool and drop the transcript into a workflow that does two things. First, it pulls out decisions made. Second, it lists action items with owners and deadlines. I then review and correct before sending.
 
-If you want to start, don't build all three pieces. Pick email triage. Run it for two weeks. Measure the minutes. Then decide if the rest is worth building.
+The correction step matters. The model once assigned a budget approval to me that I had explicitly declined in the meeting. Now I treat the output as a draft, not a record.
+
+Time spent per run: ten minutes of review. Time saved: roughly an hour of note-writing and follow-up emails.
+
+## 3. First draft of recurring reports
+
+I have three weekly reports that follow the same structure. I keep a template and a folder of raw numbers. The workflow fills in the template, writes the narrative summary, and flags any number that deviates more than fifteen percent from the prior week.
+
+The flagging rule is the useful part. It forces me to look at what changed instead of skimming identical paragraphs. I still verify every figure by hand before sending.
+
+Time spent per run: fifteen minutes. Time saved: about ninety minutes.
+
+## 4. Research synthesis
+
+When I need to understand a new topic, I collect five to ten source documents, drop them into a context window, and ask for a structured summary with three sections: key claims, points of disagreement between sources, and gaps where no source gives evidence. The third section is where the value lives. It tells me what to investigate next instead of letting me think I'm finished.
+
+Time spent per run: twenty minutes of reading the summary plus follow-up questions. Time saved: hard to measure, but I'd guess two to three hours of unfocused reading.
+
+## 5. Code review pre-check
+
+Before I submit a pull request, I run the diff through a model with a checklist prompt: are there obvious bugs, missing error handling, or style violations against our guide? It catches the boring stuff I miss when I'm tired. It does not catch architecture problems, and I learned that the hard way after a refactor that passed every check but broke a downstream service.
+
+Time spent per run: five minutes. Time saved: fewer review cycles with teammates, maybe an hour per PR.
+
+## The honest limitation
+
+Every workflow above requires me to stay in the loop. The moment I treated any output as final, the quality dropped and, in one case, a wrong number reached a client. These tools are fast drafters. They are not decision-makers. The time I save comes from not writing first drafts, not from skipping review.
+
+If you build your own set, start with one workflow you run weekly, measure the time honestly for two weeks, and only add a second once the first one feels boring. That discipline kept me from building automations I'd abandon.
