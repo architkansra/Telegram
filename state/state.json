@@ -32,27 +32,14 @@
   "last_commit": "9eb58529e7de39f8c95b2c07e0cefdf52b7f3384",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The new AI hacking tools that are accelerating cyber attacks - Financial Times",
+    "topic": "AI Is Killing Jobs, Just Not in the Way We Expected - WSJ",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "how-i-built-a-3k-mo-dataset-annotation-pipeline-using-label-": 1797978269.3909338,
-    "why-my-first-ai-affiliate-site-got-deindexed-after-3-weeks-t": 1797978303.1776009,
-    "building-gemini-agent-micro-workflows-that-replace-upwork-gi": 1797978365.093521,
-    "how-i-built-a-3k-month-micro-saas-using-only-ai-generated-co": 1797978395.3651896,
-    "the-3-200-month-i-lost-chasing-fully-automated-content-sites": 1797978430.9360816,
-    "micro-saas-revenue-stacking-with-no-code-ai-wrappers": 1797978481.9602265,
-    "how-i-automated-37-client-onboarding-emails-with-a-single-n8": 1797978511.7278204,
-    "building-micro-saas-tools-with-no-code-ai-agents-that-solve-": 1797978560.88865,
-    "how-bluesky-s-granular-notification-controls-let-ai-content-": 1797978592.0670018,
-    "how-to-automate-a-niche-e-commerce-store-using-gpt-4-for-pro": 1797978730.5986562,
-    "how-i-built-a-300-mo-passive-income-stream-selling-ai-genera": 1797978764.0485086,
-    "how-i-built-a-3k-month-micro-saas-using-gpt-4o-to-write-and-": 1797978803.137121,
-    "building-a-3k-mo-micro-saas-with-a-single-ai-agent-that-writ": 1797978833.2395084,
     "micro-saas-revenue-stacking-with-gpt-4o-apis-for-niche-b2b-t": 1797978873.6346488,
     "how-i-built-a-3-200-mo-micro-saas-using-gpt-4o-mini-and-zero": 1797978917.639594,
     "reverse-engineering-high-ticket-ai-service-funnels-for-solo-": 1797978959.5366027,
@@ -240,7 +227,8 @@
     "show-hn-tracking-hn-sentiment-on-ai-labs-and-their-models": 1798060167.4449854,
     "i-built-an-agentic-video-editor-without-reading-the-code-ope": 1798061046.4836547,
     "inside-anthropic-ai-agents-run-the-show-and-humans-try-to-ca": 1798063903.2129602,
-    "the-new-ai-hacking-tools-that-are-accelerating-cyber-attacks": 1798064497.5710003
+    "the-new-ai-hacking-tools-that-are-accelerating-cyber-attacks": 1798064497.5710003,
+    "ai-is-killing-jobs-just-not-in-the-way-we-expected-wsj": 1798065256.4863508
   },
   "warmup": {
     "last_run": "2026-12-23 22:29",

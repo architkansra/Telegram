@@ -1,46 +1,49 @@
 # Automation side hustles
 
-# I Sell Small Automations to Local Businesses
+# How I Turn Repetitive Tasks Into a $2k/Month Side Hustle (Without Quitting My Day Job)
 
-The first automation I sold was a lead-capture bridge between a Typeform and a Google Sheet. It took six hours to build and debug, and the client paid $400. I still use that same pattern today for other clients, just with different tools.
+Six months into my first automation gig, a client paid me $400 to do something that took me 90 minutes. The work itself: a Python script that scraped their supplier's price sheet every morning, compared it against their Shopify catalog, and emailed a diff when anything changed. Before that, an employee had been doing it by hand — copy-pasting between two browser tabs, every weekday, for two years.
 
-Most of my side-hustle revenue comes from solving one specific problem: a business owner is manually copying data from one place to another, and they hate it. I find the repetition, map the data flow, and build a system that moves the information without human intervention.
+That gap between "what someone pays a human to do slowly" and "what a script does in seconds" is the entire business model. Here's how I actually run it.
 
-## What I actually build
+## What I sell
 
-I keep the scope small. A single automation usually does one of three things:
+Not "automation" as a concept. Specific fixes for specific bottlenecks:
 
-- **Lead intake.** A website form submission gets added to a spreadsheet, tagged in a CRM, and triggers a Slack notification to the owner—all within thirty seconds.
-- **Invoice follow-up.** When a payment is overdue in accounting software, the system sends a reminder email and logs the attempt in a tracking sheet.
-- **Inventory sync.** Product quantities update across two platforms (for example, a marketplace and a local point-of-sale system) so the owner doesn't oversell.
+- **Lead routing**: a webhook that takes form submissions, dedupes against a Google Sheet, scores by company size, and drops high-intent leads into a Slack channel with a one-click reply template.
+- **Invoice chasing**: a cron job that checks Stripe for overdue invoices, sends escalating follow-ups on day 3, 7, and 14, and logs everything to Notion.
+- **Report generation**: a script pulling from three APIs, merging into a branded PDF, emailed to a manager every Monday morning.
 
-I rarely build anything more complex than a five-step workflow. The simpler the automation, the easier it is to hand off and the less likely it is to break.
+I price these as one-off builds ($300–$1,500) plus an optional maintenance retainer ($75–$200/month). The retainer is where the real money stabilizes — most clients break something within 60 days of a site changing its HTML.
 
-## My stack
+## The stack I actually use
 
-I use a mix of no-code and light-code tools depending on the client's budget and technical comfort.
+I deliberately keep it boring:
 
-- **Make** for multi-step workflows with conditional logic. It costs less than Zapier at higher volumes and gives me more control over data formatting.
-- **Zapier** when the client needs something dead simple and is willing to pay a monthly premium for it.
-- **Airtable** as a lightweight database when the client wants to view and edit records in a spreadsheet-like interface.
-- **Google Apps Script** for free automations inside Google Workspace, especially when the client already lives in Gmail and Sheets.
-- **Python with BeautifulSoup** for occasional scraping jobs, though I try to avoid scraping because it breaks when a website changes its layout.
+- **Python** with `requests`, `beautifulsoup4`, `pandas`, and `reportlab` for PDFs
+- **Make.com** or **n8n** when a non-technical client needs to tweak logic later themselves
+- **Playwright** for anything that requires a real browser (login-gated dashboards, JS-rendered tables)
+- **Stripe** for billing, **Calendly** for scoping calls, **Loom** for async demos
 
-## Pricing and client acquisition
+I avoid Zapier for client work beyond simple triggers — the per-task pricing punishes high-volume workflows and clients notice the bill.
 
-I charge flat fees for builds and monthly retainers for maintenance.
+## How I find clients
 
-- **Build fee:** $300 to $1,200, depending on the number of apps involved and whether I need to write custom code.
-- **Maintenance:** $50 to $150 per month to monitor error logs, fix broken connections, and make small tweaks.
+Cold outreach on LinkedIn worked once. Never again. What actually works:
 
-Most of my clients come from local business Facebook groups and cold email. I search for posts where someone complains about manual data entry, then I reply with a short video showing a similar automation I built for a different industry. I do not post about "passive income" or "make money while you sleep." I talk about saving five hours a week on copying and pasting.
+1. **Niche communities.** I hang out in Slack/Discord groups for operations managers, e-commerce owners, and agency founders. I answer questions for free. After 3–4 helpful replies, someone DMs me.
+2. **"I noticed your..." emails.** I find companies with manual processes visible in their public job postings ("must be comfortable with Excel and frequent data entry") and email the ops lead offering to remove that line item. Response rate is low but the intent is razor-sharp.
+3. **Referrals from delivered work.** My best clients came from existing clients' vendors. After finishing a build, I ask: "Who else in your circle complains about data entry?"
 
-## A typical project, step by step
+## The honest trade-off
 
-Here is the exact process I follow for a standard lead-intake automation:
+The limitation nobody mentions: you're selling *maintenance liability* disguised as a build. A script that works on day one will break. APIs change. Sites add Cloudflare. Clients change their minds about what counts as a "duplicate." I now quote 20% of the build price as a monthly retainer and explicitly exclude "new features" from it. Clients who refuse the retainer get a handover doc and a polite goodbye. Chasing broken free work from 8 months ago is how side hustles die.
 
-1. **Record the manual task.** I ask the client to show me their current workflow over a screen share. I note every click, every copy-paste, and every place where they make a decision.
-2. **Map the data.** I draw a simple diagram: source app, trigger event, data fields, destination app, and any filters (for example, only send leads from a specific zip code).
-3. **Build in Make.** I connect the apps using their official modules, set up the trigger, and map each field. I use dummy data first so no real customer information gets exposed during testing.
-4. **Add error handling.** I configure Make to email me if a module fails, so I find out before the client does.
-5. **Document and hand off.** I record a five-minute Loom video showing how to turn the automation on and off, where to find the logs
+## Numbers
+
+Rough monthly shape at steady state:
+- 2–3 new builds: ~$1,400
+- 6 retainers at $125 average: ~$750
+- Total: ~$2,150, ~12–15 hours/week
+
+Not life-changing. But it's the highest hourly rate I've ever earned, and every script I write teaches me something I reuse on the next one. The compounding is the point.
