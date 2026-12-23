@@ -1,97 +1,74 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship More Code Without Losing My Mind
+# How I Cut My Feature Delivery Time in Half With AI — Without Shipping Broken Code
 
-I've been writing software for over a decade, and for the last couple of years I've leaned on AI assistants daily. Not as a novelty, but as a tool I treat like a very fast junior developer who never gets tired and occasionally hallucinates imports. Used well, it's the single biggest productivity multiplier I've found. Used badly, it's a confident liar that wastes your afternoon.
+I've been writing production code for about nine years, and for most of that time my workflow looked identical to everyone else's: read the ticket, sketch a design, write code, write tests, open a PR, get reviewed, fix comments, merge. A medium feature — say, a new API endpoint with validation, persistence, and tests — usually took me two to three days. Not because the typing was slow, but because of the context switching: remembering how our auth middleware worked, checking the schema conventions, digging through old PRs to see how we'd handled a similar edge case.
 
-This is the setup that actually stuck for me.
+About a year ago I started using AI tools seriously — not as a chat window I paste snippets into, but as part of the actual editing loop. My feature delivery time dropped to roughly one day for the same class of work, and my PRs got smaller and more focused. This article is the workflow that got me there, the tools I actually use, and the one trade-off that nearly burned me.
 
-## The Tools I Keep in My Workflow
+## The Setup I Actually Use
 
-I don't use one tool for everything. Different jobs, different models.
+I tried a lot of configurations before settling. Here's what stuck:
 
-- **Cursor** for in-editor flow. Tab completion plus chat with repo context. I keep it on the default model for completions and switch to a stronger model for multi-file refactors.
-- **Claude** for architecture discussions and code review. Long context window, good at "here's my diff, what did I miss."
-- **GitHub Copilot** still earns its place for boilerplate: test scaffolding, CRUD endpoints, config files.
-- **Aider** or **Continue** when I'm working in a terminal-heavy flow or want git-aware edits without leaving the shell.
+- **Editor:** Cursor, with Claude 3.5 Sonnet as the default model and GPT-4o as a fallback for quick completions.
+- **Terminal agent:** `aider` for cross-file refactors and git-aware edits. I keep it running in a tmux pane.
+- **CLI helper:** a small shell function that pipes a git diff into Claude and asks for a review comment.
+- **Rules file:** a `.cursorrules` (and an equivalent `aider` conventions file) that describes our stack, naming conventions, and "never do X" rules. This is the single highest-leverage file in the whole setup.
 
-I tried running everything through one tool and it always broke down somewhere. The honest answer is that no single assistant is best at all four tasks: completion, chat, review, and refactor.
+The rules file is short — about 40 lines. It says things like: "We use Zod for validation. Controllers never touch the DB directly. Every new endpoint needs a test in `tests/integration/`. Use `Result<T, E>` for errors, never throw." That's enough to keep the model aligned with the codebase instead of inventing its own style.
 
-## My Daily Loop
+## The Workflow, Step by Step
 
-Here's the actual routine, not the aspirational one.
+Here's what building a feature actually looks like now.
 
-**Morning, first 30 minutes: planning, no code.** I write the task in plain English into a doc. Then I paste it into Claude and ask: "What are the three riskiest assumptions in this plan?" I fix those before touching the keyboard. This alone saved me from two week-long detours last quarter.
+### 1. Write the contract first, by hand
 
-**Implementation: small prompts, tight scope.** Instead of "build the auth system," I ask for one function at a time with its tests. Prompt shape I use:
+I still write the TypeScript interface or the Zod schema myself. This is the part I refuse to delegate. If the data shape is wrong, everything downstream is wrong, and no model will catch that for you because it doesn't know your business rules. I spend 10–15 minutes here and it pays off for the rest of the feature.
+
+### 2. Hand the model a scoped prompt
+
+Instead of "build me an endpoint," I give it a constrained task with the contract attached:
 
 ```
-Context: [paste relevant file]
-Task: implement validateToken(token: string): { userId: string } | null
-Constraints: no external deps, throw on malformed JWT, return null on expired
-Tests: include 3 edge cases
+Implement the POST /users/invite endpoint.
+Contract: see src/schemas/invite.ts
+Rules: controller calls InviteService.invite(); service calls UserRepository and EmailService.
+Add integration test in tests/integration/invite.test.ts covering: valid invite, duplicate email, missing permission.
+Do not add new dependencies.
 ```
 
-Vague prompts get vague code. The constraints line is the most important part.
+With the rules file loaded, the model produces code that looks like ours. I review it in the diff view, accept or reject hunks, and it usually takes one or two rounds of "also handle the case where X" before it's done.
 
-**Review: AI reviews my diff, I review the AI.** Before opening a PR, I pipe `git diff` into a review prompt: "Find bugs, security issues, and naming inconsistencies. Be harsh." Then I read every suggestion critically. Maybe one in three is actually useful. That's fine. It's a second pair of eyes that costs nothing.
+### 3. Let the agent run the tests, not just write them
 
-**End of day: summarize.** I ask the assistant to write a 3-line summary of what I shipped and what's blocked. Goes in my standup doc. Done in 20 seconds.
+This is where tools like `aider` earn their keep. I'll ask it to run the test suite and fix failures autonomously. The loop — write code → run tests → read failure → patch → rerun — is exactly what I'd do manually, and the agent is faster at the mechanical part. On a typical feature this saves me 30–60 minutes of "oh, I forgot to await that promise" debugging.
 
-## The Numbers I Actually See
+### 4. Generate the boring half of the PR
 
-Rough, unscientific, personal:
+I have a small prompt template for the PR description: "Summarize this diff in 3 bullets, list the test coverage added, and flag anything that needs manual review." I then edit it, because the model overstates its own work. But it gives me a skeleton in 10 seconds instead of 5 minutes.
 
-- Boilerplate and tests: **~60% faster**. This is where AI shines unambiguously.
-- Business logic with domain rules: **~20% faster**, mostly from catching typos and missing cases.
-- Debugging gnarly race conditions: **sometimes slower**. The assistant confidently suggests the wrong fix and I lose 40 minutes chasing it.
-- Overall throughput on a typical feature: maybe **1.4x**, not the 10x marketing claims.
+### 5. Review my own diff with a second model
 
-The honest framing: AI removes friction, it doesn't replace judgment. The ceiling on my output is still my understanding of the system.
+Before I request human review, I pipe the diff through a different model than the one that wrote it. If Claude wrote the code, I ask GPT-4o to review it. The fresh model catches things the author-model is blind to — usually a missing null check or an inconsistent error code. I'd estimate this catches 2–3 real issues per week.
 
-## Prompts I Reuse
+## The Numbers
 
-A few that earned a permanent spot in my snippets:
+Roughly, on a medium feature (one new endpoint, one service method, 2–3 tests, one migration):
 
-**The rubber-duck prompt:**
-> "I'm going to explain a bug. Don't solve it. Ask me questions until I find it myself."
+| Task | Before | After |
+|---|---|---|
+| Design + contract | 30 min | 15 min |
+| Implementation | 3–4 h | 45 min |
+| Tests | 1.5 h | 30 min |
+| Self-review + PR | 30 min | 15 min |
+| **Total** | **~6 h** | **~1.75 h** |
 
-This works shockingly well. It forces me to articulate assumptions, and the AI's questions surface the thing I was skipping.
+That's not a 2x improvement; it's closer to 3x on the mechanical parts. The parts that didn't shrink — design discussions, code review with teammates, debugging a real production issue — are the parts that were never typing-bound in the first place.
 
-**The refactor prompt:**
-> "Refactor this to be testable. Don't change behavior. Show me the diff and list any behavior changes you made."
+## The Honest Trade-Off
 
-The "list behavior changes" line is the safety net. If the assistant can't prove equivalence, I don't merge.
+Here's the limitation I promised: **AI makes me faster at producing code I'm not yet confident in.** When I'm working in a part of the codebase I know well, I catch every mistake the model makes. When I'm in unfamiliar territory — a new library, a part of our system I've never touched — I ship code that looks right and isn't. I've caught myself accepting a PR that used a deprecated API because the model suggested it confidently and I didn't have the mental model to push back.
 
-**The "explain this codebase" prompt:**
-> "Given this file tree and README, explain the data flow for [feature] in 5 bullets. Flag anything ambiguous."
+My mitigation is boring but it works: **I require myself to explain any code I didn't write, out loud, before merging.** If I can't, I rewrite it by hand. This cost me two evenings early on. It has cost me zero production incidents since.
 
-Great for onboarding onto unfamiliar repos. I still verify against actual code, but it's a 10-minute head start instead of a 2-hour one.
-
-## Where It Bites Me
-
-One real limitation, and I want to be direct about it: **AI is terrible at knowing what it doesn't know.** It will import a function that doesn't exist, call an API with the wrong arity, or assert that a library supports a feature it doesn't. The code compiles in the chat window and fails in CI.
-
-My rule: never merge AI-generated code I haven't run. I keep a checklist:
-
-1. Does it compile?
-2. Do the tests pass, including ones I wrote myself?
-3. Did I read every line, not just the diff summary?
-4. Are there new dependencies I didn't ask for?
-
-If any answer is no, it doesn't ship. This is the tax. Pay it or pay worse later.
-
-A second smaller issue: context rot. In long sessions, the assistant starts contradicting its earlier answers. When a conversation gets past ~15 turns on a complex topic, I start a fresh chat and paste a one-paragraph summary of decisions so far. Quality jumps immediately.
-
-## What I Stopped Doing
-
-- Letting AI write commit messages without review. It loves the word "refactor."
-- Asking for full features in one shot. The output is 80% right and 100% hard to review.
-- Trusting generated SQL. Always run `EXPLAIN` and check the plan.
-- Pair-programming with AI on code I don't understand. It amplifies my confusion faster than it resolves it.
-
-## The Honest Takeaway
-
-AI didn't make me a 10x developer. It made me a 1.4x developer who is less tired at 5pm, and that compounds. The biggest win isn't writing code faster; it's spending less cognitive load on the boring parts so I have more left for the hard parts.
-
-If you're starting out: pick one tool, use it for one task (I'd suggest tests), get comfortable with its failure modes, then expand. Trying to AI
+The second, smaller trap: context windows. On large refactors the model loses track of files it saw ten messages ago and quietly reverts a change. I now scope agent tasks to "files
