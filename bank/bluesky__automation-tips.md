@@ -1,7 +1,13 @@
 # Automation tips
 
-# One automation that quietly saves me 6 hours a week
+# Automation Tips I Actually Trust
 
-I used to manually copy every invoice line item into a spreadsheet. Tedious and error-prone. Now a Make.com scenario watches my inbox for new receipts, extracts vendor, amount, and date through an AI parser, and appends a row to Google Sheets. Setup took 45 minutes and it's been running 14 months without a single manual edit.
+After rebuilding my setup more than once, here's what stuck:
 
-The honest trade-off: when a vendor changes their invoice layout, the parser misreads the amount. I spot-check the sheet every Friday for 5 minutes. Small price.
+1. Automate the boring, repeatable 80%. Leave judgment calls manual.
+2. Start with one trigger → one action. Zapier or n8n both work; n8n is free if self-hosted.
+3. Log every run to a sheet. When something breaks, you'll know which step failed.
+4. Add a human-in-the-loop gate for anything involving money or sending messages to clients.
+5. Review automations on a fixed cadence. Half of mine became unnecessary within a quarter.
+
+The honest trade-off: automation saves hours but costs attention. A broken workflow you don't notice is worse than doing the task by hand. I cap myself at ten active workflows and delete anything I haven't touched in sixty days.
