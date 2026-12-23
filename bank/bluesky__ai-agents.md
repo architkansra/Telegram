@@ -1,5 +1,5 @@
 # AI agents
 
-# AI agents: the 3-step loop I actually use
+# The AI Agent I Actually Trust for Inbox Triage
 
-I stopped treating AI agents like chatbots. My working loop: 1) plan with Claude, 2) execute with Playwright, 3) verify against a 5-point checklist. It cuts manual work 40%. Trade-off: ambiguous tasks still need a human checkpoint, or outputs drift.
+I built a small agent with n8n + OpenAI that reads new support emails, tags urgency 1-5, drafts a reply, and parks it in a folder. It saves me ~40 min/day. The catch: it over-confidently guesses intent on vague messages, so I review anything tagged 3+. Start with one narrow workflow before expanding.
