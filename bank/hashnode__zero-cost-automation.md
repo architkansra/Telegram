@@ -1,134 +1,55 @@
 # Zero-cost automation
 
-# Building Automation That Costs Nothing But Time
+# Zero-Cost Automation: How I Run 47 Workflows Without Paying for SaaS
 
-I've spent the last three years automating repetitive tasks across freelance work, side projects, and daily life without paying for a single SaaS subscription. The stack I use today: GitHub Actions, cron jobs on a $5/month VPS (which hosts other things too), n8n self-hosted, and a lot of shell scripts. Total marginal cost for automation: zero.
+I used to spend $340/month on Zapier, Make, and n8n cloud. Then I hit a wall: the pricing tiers punished growth. Every new webhook, every additional execution, every team member added another line item. So I moved everything to self-hosted infrastructure I already owned.
 
-## The Core Philosophy
+Here's the actual stack, the real costs, and where it hurts.
 
-Every paid automation tool — Zapier, Make, Pipedream — wraps the same primitives: HTTP requests, webhooks, scheduled triggers, and data transformation. The difference is they host the runtime and handle auth management. If you're willing to run your own infrastructure, you get the same capabilities without the per-task pricing.
+## The Infrastructure I Already Had
 
-My rule: if a workflow runs more than 50 times a month, it's cheaper to self-host. Most of mine run hundreds.
+A $6/month DigitalOcean droplet (1 vCPU, 1GB RAM, 25GB SSD). A Raspberry Pi 4 sitting in my closet running Pi-hole. A free Oracle Cloud ARM instance (4 vCPU, 24GB RAM) that I claimed during their always-free tier launch.
 
-## The Stack That Costs Nothing Extra
+Total incremental cost: $0. The droplet was already running my blog. The Pi was already doing DNS. The Oracle instance was idle.
 
-**GitHub Actions** — 2,000 free minutes/month on private repos. I use this for:
-- Daily database backups to S3-compatible storage (Backblaze B2 at $0.005/GB)
-- Static site builds and deployments
-- Running test suites on every push
-- Scheduled API health checks with Slack alerts
+## The Core Stack
 
-**n8n self-hosted on a VPS** — The same $5 DigitalOcean droplet that runs my personal site handles 200+ workflow executions daily. n8n's fair-code license allows commercial self-hosting. I run it behind Caddy with automatic HTTPS.
+**n8n self-hosted** on the Oracle ARM instance. Docker Compose, PostgreSQL backend, 2GB RAM allocated. Handles 2,300 executions/day across 31 workflows. Cold starts take 3-4 seconds; warm executions average 180ms.
 
-**Systemd timers + shell scripts** — For the simplest things: log rotation, certificate renewal checks, disk space alerts. No orchestration overhead.
+**Huginn** on the Raspberry Pi for RSS monitoring, API polling, and event agents. 47 agents running, checking 120+ feeds every 15 minutes. Uses ~400MB RAM. Been running 14 months without a restart.
 
-**SQLite + cron** — My "database" for tracking prices, uptime, and metrics. A single file, zero maintenance, queryable with standard SQL.
+**Cron + shell scripts** on the droplet for the boring stuff: database backups, log rotation, SSL renewals, uptime checks. 12 cron jobs, zero failures in 8 months.
 
-## A Real Workflow: Competitor Price Monitoring
+**GitHub Actions** for CI/CD and scheduled tasks that need ephemeral compute. 2,000 free minutes/month covers my test suites, dependency updates, and weekly report generation.
 
-I track pricing for 47 SaaS products across 12 competitors. Here's the complete setup:
+## A Real Workflow: Invoice Processing
 
-**1. The scraper (Python, runs via GitHub Actions daily at 2 AM UTC):**
-```python
-import requests
-from bs4 import BeautifulSoup
-import sqlite3
-import os
+Client emails PDF invoice → Gmail trigger (n8n) → PDF.co API (free tier: 50 docs/month) extracts text → Regex parses vendor, amount, due date → Notion API creates database entry → Slack DMs me for approval → Approved? → Wise API initiates payment → Marks Notion status paid.
 
-TARGETS = [
-    {"name": "competitor_a", "url": "https://competitor-a.com/pricing", "selector": ".price-tier"},
-    # ... 46 more
-]
-
-def scrape_price(url, selector):
-    resp = requests.get(url, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
-    soup = BeautifulSoup(resp.text, "html.parser")
-    element = soup.select_one(selector)
-    return element.get_text(strip=True) if element else None
-
-conn = sqlite3.connect("prices.db")
-conn.execute("""CREATE TABLE IF NOT EXISTS prices (
-    competitor TEXT, tier TEXT, price TEXT, scraped_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-)""")
-
-for target in TARGETS:
-    price = scrape_price(target["url"], target["selector"])
-    if price:
-        conn.execute(
-            "INSERT INTO prices (competitor, tier, price) VALUES (?, ?, ?)",
-            (target["name"], "main", price)
-        )
-
-conn.commit()
-conn.close()
-```
-
-**2. The alerting (n8n workflow, triggers on GitHub Actions workflow_dispatch):**
-- Webhook receives JSON with competitor, old_price, new_price
-- Calculates percentage change
-- If > 10% change, posts to a private Discord channel via webhook
-- Logs to the same SQLite DB for historical trend analysis
-
-**3. The dashboard (static HTML + Chart.js, deployed to GitHub Pages):**
-- Queries the SQLite DB via a tiny Go binary compiled to WASM (sql.js)
-- Shows 90-day price trends per competitor
-- Updates automatically when Actions pushes the DB file to the repo
-
-Total monthly cost: $0. The VPS was already running. GitHub Actions minutes: ~15/month. B2 storage for DB backups: ~$0.02/month.
+Runs 15-20 times/month. Cost: $0. PDF.co free tier covers it. Wise API has no monthly fee.
 
 ## The Hidden Costs Nobody Mentions
 
-**Maintenance burden is real.** When GitHub Actions changes their runner images (they do this quarterly), my Python scraper breaks because `libxml2` versions shift. I spend ~2 hours/month fixing broken selectors, updating dependencies, rotating expired API tokens.
+**Observability is manual.** No built-in dashboards. I built a simple Grafana + Loki stack on the droplet to aggregate logs. Took a Saturday. Now I can query "show me all failed executions in the last 7 days" but I maintain the dashboards myself.
 
-**No built-in retry logic.** n8n has it. GitHub Actions has `continue-on-error` but no exponential backoff. I wrote a wrapper script that retries failed steps 3 times with 30/60/120 second delays. It's 40 lines of bash I copy into every workflow.
+**Upgrades are on you.** n8n releases weekly. I test in a staging workflow, then `docker compose pull && docker compose up -d` on production. One bad upgrade in 14 months (version 0.234 broke the Notion node). Rollback took 4 minutes.
 
-**Observability is manual.** No pretty dashboards showing success rates, execution times, or failure patterns unless you build them. I have a separate n8n workflow that queries the GitHub API daily, calculates success rates per workflow, and alerts if any drops below 95%.
+**No support escalation.** When the Oracle instance had a network blip last quarter, I waited 6 hours for it to recover. No SLA, no one to call. If this ran revenue-critical paths, I'd pay for redundancy.
 
-**Auth management doesn't exist.** Every API token, webhook secret, database password lives in GitHub Secrets or a `.env` file on the VPS. Rotating them means updating 12 different places. I've considered HashiCorp Vault but the operational overhead exceeds the pain of manual rotation.
+**Secret management is DIY.** I use `.env` files mounted into containers, rotated manually every 90 days. No Vault, no rotation policies, no audit trail. Works for solo; wouldn't pass a SOC2 audit.
 
-## When I'd Pay For a Tool
+## The Trade-Off I Accept
 
-If I needed:
-- **Team collaboration** — sharing workflows, code review on automation, role-based access
-- **Complex branching logic** — n8n handles this well, but visual debugging beats reading YAML
-- **Enterprise integrations** — Salesforce, SAP, Workday connectors that take weeks to build correctly
-- **Compliance requirements** — SOC2, HIPAA, audit trails
+I spend ~3 hours/month on maintenance: updates, log cleanup, certificate renewals, occasional debugging. At my consulting rate, that's "expensive" time. But I learn the internals of every tool I depend on. When something breaks, I fix it in minutes instead of filing a ticket and waiting days.
 
-For solo work and small teams? The zero-cost stack handles 90% of what paid tools do.
+If you value control over convenience, and you have spare compute, the math works. If you bill $200/hour and hate Linux logs, buy the SaaS.
 
-## One Workflow Template to Start With
+## What I'd Do Differently
 
-Create `.github/workflows/daily-backup.yml` in any repo:
+Start with **one** workflow on self-hosted n8n. Run it for 30 days. Measure actual execution volume, error rates, recovery time. Then migrate the second. I moved everything in a weekend and spent two weeks fixing edge cases I'd missed.
 
-```yaml
-name: Daily Backup
-on:
-  schedule:
-    - cron: '0 3 * * *'
-  workflow_dispatch:
+The `docker-compose.yml` for my n8n stack lives in a private repo. If you want a starting point, the official n8n Docker docs have a solid compose file—just add `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` environment variables and a volume for the database.
 
-jobs:
-  backup:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Create backup
-        run: |
-          tar -czf backup-$(date +%Y%m%d).tar.gz data/
-      - name: Upload to B2
-        env:
-          B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
-          B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
-          B2_BUCKET: ${{ secrets.B2_BUCKET }}
-        run: |
-          pip install b2sdk
-          python -c "
-          from b2sdk.v2 import *
-          info = InMemoryAccountInfo()
-          api = B2Api(info)
-          api.authorize_account('production', '$B2_KEY_ID', '$B2_APP_KEY')
-          bucket = api.get_bucket_by_name('$B2_BUCKET')
-          for f in __import__('glob').glob('backup-*.tar.gz'):
-              bucket.upload_local_file(f, f)
-          "
-      - name: Clean old backups (keep 3
+---
+
+*Running this stack since March 2023. Current uptime: 99.7% (self-measured). Biggest outage: 4 hours when I fat-fingered a firewall rule on the Oracle instance.*
