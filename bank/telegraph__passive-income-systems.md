@@ -1,66 +1,57 @@
 # Passive income systems
 
-# The Passive Income System That Actually Paid My Mortgage (And the Part Nobody Talks About)
+# The Uncomfortable Truth About Building Income That Runs Without You
 
-I built my first passive income stream in 2019. It was a $27/month Micro-SaaS tool that helped Shopify store owners bulk-edit product tags. Twelve months later it covered my mortgage. Three years later I sold it for $47,000.
+I've been running the same three revenue streams for six years. Two of them genuinely require less than two hours a month. The third takes ten hours a week and I still call it "passive" because the alternative is admitting I built myself another job.
 
-Here's the system, the numbers, and the part that almost made me quit.
+Here's what nobody tells you at the conference keynotes.
 
-## The Architecture That Worked
+## The First System: Digital Products That Actually Sell
 
-**Traffic source:** SEO-only. Zero paid ads, zero social media maintenance. I wrote 47 articles targeting long-tail keywords like "bulk edit product tags shopify csv" and "shopify tag manager alternative." Each article took 3-4 hours. Total content investment: ~160 hours over 8 months.
+My highest-leverage asset is a $97 course on Notion workspace design for architects. I built it in 2018 over three weekends using ScreenFlow and a $150 Blue Yeti microphone. The landing page runs on Carrd ($19/year). Payments process through Stripe. Email delivery uses ConvertKit's free tier up to 1,000 subscribers.
 
-**Conversion funnel:** Article → free 14-day trial (no credit card) → email sequence (5 emails over 14 days) → paid plan at $27/month. Trial-to-paid conversion settled at 18.3% after month 6.
+Last month it did $4,300 in revenue. I spent 47 minutes total: 12 minutes answering two support emails, 35 minutes updating a single lesson because Notion changed their database filtering syntax.
 
-**Churn:** 4.2% monthly. I reduced it from 7.8% by adding a "pause subscription" button—customers who paused came back 34% of the time within 90 days.
+The uncomfortable part: it took 14 months to hit $1,000/month. The first six months made $237 total. I almost deleted the Stripe account three separate times.
 
-**Tech stack:** Ruby on Rails on Heroku ($25/month hobby dyno), PostgreSQL, SendGrid for email ($15/month), Paddle for billing (5% + $0.50 per transaction). Total infrastructure: $40/month fixed.
+## The Second System: Affiliate Revenue That Compounds
 
-## The Revenue Reality
+I run a comparison site for project management software. Not a blog — a decision matrix. 47 tools scored across 12 criteria. Built with Airtable as the backend, Softr for the frontend, $49/month total hosting.
 
-| Month | MRR | Hours Worked |
-|-------|-----|--------------|
-| 1-3   | $0  | 60           |
-| 4-6   | $340| 40           |
-| 7-12  | $1,840| 15         |
-| 13-24 | $3,200| 8          |
-| 25-36 | $4,100| 5          |
+Traffic comes almost entirely from three keywords I targeted in 2019: "asana vs monday.com," "clickup pricing," "notion for teams." Combined search volume: 18,000/month. I rank positions 3, 1, and 4 respectively.
 
-The "passive" part only kicked in after month 18. Before that, it was a part-time job paying below minimum wage.
+The site generates $2,800-3,400/month in affiliate commissions. Maintenance: I update pricing tables quarterly when vendors change plans. Takes three hours per update.
 
-## The One System I'd Build Again
+The trade-off: Google could deindex me tomorrow. One algorithm update in 2021 cut traffic 60% for eight months. I had zero control. Diversification isn't a buzzword — it's survival.
 
-If I started over today, I'd skip the SaaS and build a **digital product + email course combo** instead.
+## The Third System: The "Passive" Rental That Isn't
 
-**Why:** Zero infrastructure maintenance. No server updates, no security patches, no payment gateway changes, no customer support tickets about "the app is down."
+I own a 2-bedroom flat in Manchester. Property management company handles everything: tenant sourcing, repairs, compliance, rent collection. Their fee: 12% + VAT of monthly rent.
 
-**The model:**
-1. Free lead magnet (PDF checklist/calculator) → email capture
-2. 7-day email course teaching the skill (one lesson daily)
-3. Pitch a $97-297 course/template bundle at the end
-4. Evergreen funnel runs on ConvertKit ($50/month for 5k subscribers)
+Net yield after management, insurance, service charge, mortgage interest, and a 15% vacancy buffer: 3.2% annually on capital deployed.
 
-**Real numbers from a friend's system (niche: Notion templates for architects):**
-- 2,400 email subscribers in 14 months
-- 3.2% conversion rate to $147 bundle
-- $11,300/month revenue
-- 2 hours/week maintenance (writing one new email sequence quarterly)
+It's the most "passive" income I have — and the lowest returning. I could sell tomorrow, deploy the equity into the digital systems above, and 4x the monthly cash flow. I don't, because the property represents optionality: a place to live, a hedge against platform risk, a borrowing collar for future deals.
 
-## The Trade-Off Nobody Mentions
+But let's not pretend it's efficient capital allocation.
 
-**You don't own the traffic.**
+## The Meta-System: How I Actually Manage This
 
-SEO-dependent systems live or die by algorithm updates. My SaaS lost 38% of traffic overnight in a core update. The digital product friend lost 60% of his organic traffic the same week. Neither of us saw it coming.
+Every Sunday at 7am, I open a Notion dashboard. Three databases:
 
-The only mitigation I've found: **build an email list you can port anywhere.** Every passive system I've seen survive 5+ years had 10,000+ owned subscribers. The ones that died relied purely on search or platform algorithms.
+**Revenue Tracker** — Stripe, affiliate networks, property portal all connected via Zapier ($29/month). One view: MRR, trends, anomalies.
 
-## What I'd Tell My Past Self
+**Maintenance Log** — Recurring tasks with due dates: "Update ClickUp pricing row" (quarterly), "Check Notion course for broken links" (monthly), "Review property management statement" (monthly). I complete 80% in under 90 minutes.
 
-1. **Charge more, sooner.** $27/month was too low. The $97-297 one-time price point converts nearly as well and eliminates churn math.
-2. **Document every process from day one.** I wasted 40 hours re-learning my own deployment process after a 6-month break.
-3. **Set a kill threshold.** "If MRR doesn't hit $500 by month 9, I shut it down." Prevents the sunk-cost trap.
-4. **The first $100 is the hardest.** The second $100 takes half the time. The third takes a quarter. Compound growth is real but invisible for months.
+**Experiment Queue** — Ideas I'm testing. Currently: a $29 Notion template pack (built, not launched), a YouTube channel repurposing course content (3 videos drafted), a second comparison site for design tools (keyword research done).
 
----
+Rule: one experiment active at a time. No exceptions. I learned this after running four simultaneous tests in 2020 and finishing none.
 
-*Want the exact email sequence template that converted 18.3% of trials? I've packaged it with the keyword research sheet and content calendar I used. [Get the system here](/passive-income-toolkit) — it's the only thing I sell.*
+## The Honest Limitation
+
+Every "passive" system I own has a half-life. The course needs updates when Notion ships features. The comparison site needs content when vendors launch products. The property needs capital expenditure — boiler, roof, windows — on unpredictable timelines.
+
+The only truly passive income is interest on capital you already have. Everything else is deferred active work.
+
+I'm fine with that. Two hours a month for $7,000+ is a trade I'll take. But if you're building your first system, budget 12-18 months of active grinding before the maintenance mode kicks in. The gurus selling "weekend to passive income" are selling you the highlight reel, not the cutting room floor.
+
+Start with one. Finish it. Let it pay for the next.
