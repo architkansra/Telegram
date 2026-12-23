@@ -9,14 +9,14 @@
     "devto": 1798053098.2110555,
     "bluesky": 1798053098.2110555,
     "hashnode": 1798058258.1101005,
-    "mastodon": 1798049112.7126453,
+    "mastodon": 1798065886.5617924,
     "nostr": 1798058258.1101005,
     "pinterest": 1798058258.1101005,
     "medium": 1798058258.1101005,
     "telegram_channel": 1798058258.1101005,
     "affiliate_deals": 1798060938.53793,
     "telegraph": 1798049112.7126453,
-    "stars_paid_media": 1798042179.84646,
+    "stars_paid_media": 1798065886.5617924,
     "wordpress": 1797997035.1626184,
     "buttondown": 1797997035.1626184,
     "star_subscriptions": 1797989032.7957034,
@@ -29,14 +29,14 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "9eb58529e7de39f8c95b2c07e0cefdf52b7f3384",
+  "last_commit": "969ae4fbab3c2f01335a1623164da84e4ec35dbf",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "\u0d15\u0d4d\u0d30\u0d3f\u0d38\u0d4d\u0d31\u0d4d\u0d31\u0d4d\u0d2f\u0d3e\u0d28\u0d4b \u0d31\u0d4a\u0d23\u0d3e\u0d33\u0d4d\u0d21\u0d4b",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "mastodon",
     "used_by": [
-      "hashnode"
+      "mastodon"
     ]
   },
   "topic_blocklist": {
@@ -221,7 +221,8 @@
     "i-built-an-agentic-video-editor-without-reading-the-code-ope": 1798061046.4836547,
     "inside-anthropic-ai-agents-run-the-show-and-humans-try-to-ca": 1798063903.2129602,
     "the-new-ai-hacking-tools-that-are-accelerating-cyber-attacks": 1798064497.5710003,
-    "ai-is-killing-jobs-just-not-in-the-way-we-expected-wsj": 1798065256.4863508
+    "ai-is-killing-jobs-just-not-in-the-way-we-expected-wsj": 1798065256.4863508,
+    "a-former-student-tricked-me-for-a-new-york-times-story-about": 1798065901.251825
   },
   "warmup": {
     "last_run": "2026-12-23 22:42",
@@ -450,8 +451,8 @@
       "pinterest": 2,
       "medium": 2,
       "telegram_channel": 2,
-      "stars_paid_media": 2,
-      "mastodon": 1,
+      "stars_paid_media": 3,
+      "mastodon": 2,
       "nostr": 1,
       "hashnode": 1,
       "affiliate_deals": 1
@@ -472,6 +473,6 @@
       "hashnode": "2026-12-23T15:18:42Z"
     }
   },
-  "heartbeat": 1798060738.6370053,
+  "heartbeat": 1798065760.9082217,
   "pending_reminders": {}
 }
