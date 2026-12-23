@@ -1,38 +1,44 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing With AI Agents: What Actually Pays (and What Doesn't)
 
-I have been using AI agents to augment my freelance practice for several years, completing over 30 projects ranging from content generation to data analysis. In that time I have built a repeatable workflow that lets me deliver client‑ready results while keeping my workload manageable.
+I've shipped roughly three dozen agent projects for paying clients, and the pattern is clearer than the hype suggests. Clients do not buy "AI." They buy a process that used to eat four hours of a human's week and now eats four minutes. That single framing change is worth more than any model upgrade.
 
-## 1. Define the scope
-Start by breaking the client request into discrete tasks. For example, a blog post brief might be split into research, outline creation, drafting, and editing. I list each subtask with an expected output format (markdown, JSON, CSV) and a rough time estimate. This clarity prevents scope creep and makes it easier to price the work.
+## What clients actually pay for
 
-## 2. Choose an agent framework
-I rely on LangChain for orchestration because it supports modular chains and easy integration with multiple language models. For vector‑based retrieval I use Pinecone, and for simple automation I connect to Zapier. All of these tools have free tiers that let me prototype without upfront cost.
+Every profitable engagement I've run has fit one of four shapes:
 
-## 3. Build the agent
-My typical agent consists of three components:
+1. **Triage and routing.** A support inbox, a lead form, or an internal ticket queue gets classified and routed before a human touches it. Typical price: $2,000–$4,500 fixed, plus a $400–$900 monthly retainer.
+2. **Document extraction.** Invoices, contracts, medical intake forms, RFPs. Structured JSON out of messy PDFs, validated against a schema, with a confidence score that flags low-certainty rows for review. Typical price: $3,000–$8,000.
+3. **Research and drafting.** A first-pass brief, proposal, or report assembled from internal docs and the web, always with citations and a human edit pass before it ships. Typical price: $1,500–$3,500 per workflow.
+4. **Data reconciliation.** Matching records across two systems that don't agree on identifiers. Boring, unglamorous, and the highest retention of anything I sell.
 
-1. **Prompt template** – I write a concise system prompt that defines the role (e.g., “You are a professional copywriter”) and a user prompt that specifies the exact task, desired tone, and output format.  
-2. **Tool integration** – I attach the OpenAI API (GPT‑4) as the language model and add a web‑search tool when the task requires up‑to‑date information.  
-3. **Output parser** – I use a small Python script that validates the model’s response against the expected schema before returning it to the client.
+Notice what's missing: chatbots. I've built exactly two chatbot projects that turned into retainers. Open-ended conversation is hard to scope, hard to evaluate, and hard for a client to point to as saved money. Workflow-shaped work closes faster and renews longer.
 
-For a recent project I charged $1,500 for a 30‑hour deliverable, which translates to $50 per hour after accounting for API fees. The total API cost for that project was roughly $120, representing about 8 % of the gross invoice.
+## The stack I standardize on
 
-## 4. Test and iterate
-Before pitching, I run the agent on a sandbox query that mirrors the client’s request. I measure token usage, response time, and accuracy. In one case the agent produced a 15 % deviation in the data summary, so I added a verification step that cross‑checks key figures against a secondary source. This extra step added 2 hours of work but saved the client from a costly revision.
+I stopped being clever about tooling around project ten. A boring, repeatable stack beats a novel one every time, because the client will eventually need someone else to touch it.
 
-## 5. Pitch to the client
-I present a short proposal that outlines the task list, estimated hours, and total price. I include a bullet point that explains how the AI agent will handle the bulk of the repetitive work, which justifies the rate and demonstrates value. The client sees a clear breakdown and feels confident in the approach.
+- **Orchestration:** LangGraph for anything with branching or human-in-the-loop checkpoints. CrewAI only when a client's engineer specifically asks for it. AutoGen when the deliverable is a research agent with multiple roles.
+- **Glue and scheduling:** n8n for trigger-based workflows, cron for batch jobs. I avoid custom schedulers entirely.
+- **Storage:** Postgres with pgvector for retrieval. Nothing exotic. Every client already has Postgres or can rent it for $15 a month.
+- **Models:** A frontier model for the steps where judgment matters, a small cheap model for classification and extraction. I price assuming a 70/30 split between the two.
+- **Evaluation:** A harness of 40–60 golden examples per workflow, run on every prompt change. This is the single artifact clients thank me for most.
 
-## 6. Deliver and review
-After the agent completes its steps, I perform a final quality check. I use Notion to track each project’s progress, noting any manual adjustments required. For a typical blog post, the agent drafts 80 % of the content; I polish the tone and add personal anecdotes, which takes about 2 hours.
+## The process that keeps scope from exploding
 
-## Honest limitation
-The biggest trade‑off I face is API cost versus margin. If prompts are vague or the agent loops, token consumption spikes, eroding profit. To mitigate this, I set strict token limits in the prompt and monitor usage through the API dashboard. This discipline keeps expenses predictable but requires ongoing attention to prompt design.
+I run every engagement the same way:
 
-## Tools and numbers at a glance
-- **LangChain** – orchestrates chains and memory  
-- **OpenAI GPT‑4 API** – $0.03 per 1,000 tokens (average usage 4,000 tokens per task)  
-- **Pinecone** – $0.006 per stored vector (≈$5 per project)  
--
+1. **Discovery call (45 minutes).** I ask for the actual artifact they want produced, the last ten real examples, and the person who currently does the work. If they can't show me ten real examples, I decline.
+2. **Paid pilot ($500–$1,000, one week).** I build the narrowest version that handles five of the ten examples correctly. No UI, no auth, no polish. Just the pipeline and an eval score.
+3. **Go/no-go gate.** I show the eval results against their own examples. If accuracy is below the threshold we agreed on (usually 85–92% depending on the cost of an error), we stop. The pilot fee covers my time and they keep the code.
+4. **Production build (two to four weeks).** Auth, logging, retries, a review queue for low-confidence outputs, and documentation a mid-level developer can follow.
+5. **Retainer.** Monthly eval runs, prompt updates when their data drifts, and a Slack channel. This is where the margin lives.
+
+The pilot gate is the discipline. It converts "AI is magic" into "here is a number, do you want to proceed," and it has saved me from three projects that would have eaten a month each.
+
+## Pricing honesty
+
+I quote fixed prices, not hourly, because clients compare AI work to software quotes and hourly billing makes them nervous. My real cost driver is not build time; it's evaluation and maintenance. A workflow that takes me nine days to build takes me roughly the same number of hours per month to keep honest, because inputs drift: new vendors, new form layouts, new phrasing in emails.
+
+I tell clients
