@@ -1,104 +1,73 @@
 # AI agents tee design
 
-# Designing AI Agent T-Shirts That Actually Sell on Print-on-Demand
+# Designing AI Agent Tees That Actually Sell on Pinterest
 
-I've been running a small print-on-demand shop for three years, and the AI agent niche has become one of my most consistent revenue streams. The trick isn't just slapping a robot on a shirt — it's making designs that feel like inside jokes for people who actually work with autonomous agents. Here's my full workflow, from prompt to published listing.
+I've sold over 400 AI-themed shirts in the last two years, and the ones that moved were never the cleverest. They were the clearest. Pinterest buyers scroll fast, so my rule is simple: one idea, one visual hook, one line of text. If a stranger can't read the shirt in under two seconds while scrolling on a phone, I don't publish it.
 
-## The Design Tools I Actually Use
+## The Concept Stage
 
-I keep my stack simple and cheap:
+I start with a single agent archetype. Not "AI" in the abstract, but a specific character: a coffee-drinking robot, a sleepy neural network, a bug-fixing octopus, a prompt engineer cat. I keep a running list of roughly 30 archetypes in a plain notes file, and I pull one when a design slot opens. Narrowing to a character first prevents the vague "futuristic robot" look that floods the feed.
 
-- **Midjourney v6** for base imagery (paid plan, ~$10/month at the lowest tier)
-- **Photoshop or Photopea** for cleanup and typography
-- **Canva Pro** for mockups and listing graphics
-- **Printify** as my fulfillment backend, connected to Etsy
+From the archetype I write three candidate slogans, each under six words. Examples that have worked for me:
 
-I've tried DALL-E and Stable Diffusion for this niche, but Midjourney handles the "technical mascot" aesthetic — clean circuit lines, agent avatars with subtle expressions, isometric mini-robots — noticeably better. Your mileage may vary; I just stopped fighting it after six months of side-by-side testing.
+- "I Ship Prompts"
+- "Agent of Chaos, Shipped"
+- "My Bot Does the Boring Parts"
 
-## My 5-Step Design Workflow
+I read them out loud. If I stumble, I cut it.
 
-### Step 1: Pick a Concept Category
+## Generating the Art
 
-I rotate through five categories that perform well:
+I use Midjourney v6 for the base image and run four variations per concept. My prompt template is fixed:
 
-1. **Agent roles** — "Research Agent," "Code Review Agent," "Email Triage Agent"
-2. **Agent humor** — "Please don't make me do another summary" captions
-3. **Minimalist icons** — single-color line art robots, ~3 inch wide
-4. **Terminal aesthetics** — green-on-black monospace text designs
-5. **Team shirts** — "Our Agents Work Harder Than We Do"
+`[character], [pose], clean vector-style illustration, flat colors, 2-color print, white background, no text, centered, merch-ready`
 
-I keep a running Notion doc of 40-50 concepts. When one feels stale, I retire it and add three new ones.
+The "2-color print" and "no text" tokens matter. Multi-color renders look great on screen and terrible on cotton. I want artwork that survives screen printing and DTG both.
 
-### Step 2: Prompt Engineering for Tees
+After generation I upscale the best variant at 2x, then drop it into Canva at 15" x 18" (the standard adult tee print area) to check real-world scale. A design that looks huge on a 27-inch monitor often reads tiny on a chest.
 
-T-shirt prompts need different discipline than poster prompts. I always include these modifiers:
+## Typography
 
-- "flat vector illustration style"
-- "isolated on pure white background"
-- "centered composition"
-- "no text, no letters, no watermark"
-- "clean lines suitable for screen printing"
+I add text in Canva, never in Midjourney. AI lettering still hallucinates. I use one font per shirt, max two weights. My go-to pairings:
 
-My base prompt template:
+- Space Grotesk Bold for the slogan
+- Inter Regular for a tiny secondary line
 
-```
-[subject], flat vector illustration, [2-3 color palette], isolated on white background, centered, clean lines, print-ready graphic tee design, no text --ar 4:5 --v 6
-```
+Font size for the main slogan: 3.5" to 4" tall on a standard adult tee. Smaller than 3" disappears; larger than 4.5" rides into the armpits.
 
-I generate 4 variations per concept and pick the strongest. Generating more than that wastes credits without improving outcomes in my experience.
+## Color Strategy
 
-### Step 3: Cleanup and Prep (30-45 minutes per design)
+I limit each design to two ink colors plus the shirt color. Three-color designs cost more to produce and force higher retail prices. My best sellers have been:
 
-This is where amateurs cut corners and professionals earn their margin:
+- Black ink on a heather grey tee
+- Cream ink on a navy tee
+- Single accent color (one pop of mustard or teal) on black
 
-- **Remove background** — I use Remove.bg for speed, then manual cleanup in Photoshop for edges
-- **Vectorize** — Image Trace in Illustrator, or the free alternative Vectorizer.ai for simple flat art
-- **Check minimum line width** — anything under 1.5pt will fill in during printing; I redraw thin lines
-- **Color count** — I limit to 3-4 colors for screen print compatibility; DTG allows more but costs more
-- **Resize to 14-16 inches wide** at 300 DPI — this is the sweet spot for adult tees
+I avoid pure white shirts entirely. They show every flaw and photograph poorly under phone cameras.
 
-I always save a master PSD with layers intact and a flattened PNG for upload.
+## The Pinterest Pin Itself
 
-### Step 4: Mockup and Listing
+This is where most sellers lose. The shirt photo is not the pin. The pin is a 1000 x 1500 vertical image with the shirt as the hero plus a text overlay. My pin layout:
 
-Mockups sell shirts. I create 6-8 mockup images per design:
+- Top 20%: hook text ("Gift for the AI engineer in your life")
+- Middle 60%: shirt mockup on a model, cropped tight
+- Bottom 20%: small logo and price
 
-- Front-only on black, white, and heather gray tees
-- Lifestyle mockup (person wearing, slightly cropped)
-- Flat lay with subtle shadow
-- Close-up detail shot
+I shoot mockups on my phone against a clean wall, then run them through Remove.bg to swap backgrounds. I test three backgrounds per design: solid color, subtle gradient, and plain white. Solid color wins about 70% of the time in my analytics.
 
-Canva's mockup templates work fine; I also keep a folder of purchased mockup PSDs from Creative Market (~$15-30 each, one-time cost).
+## Listing Details That Convert
 
-For titles, I use a formula: **[Niche descriptor] + [Design type] + [Garment] + [Audience keyword]**. Example: "AI Agent Vector Graphic Tee for Developers."
+Title format: `[Archetype] [Slogan] AI T-Shirt | [Occasion] Gift`
+Description: 150 words minimum, front-loaded with the search phrase in the first line. I include fabric (100% cotton, pre-shrunk), fit (unisex, runs true to size), and care (cold wash, tumble dry low). Pinterest buyers ask these questions in comments; answering in the description saves me messages.
 
-Tags: I use all 13 Etsy tags, mixing broad ("AI shirt") and long-tail ("autonomous agent t-shirt for engineers"). I pull long-tail ideas from Etsy's search autocomplete — type "AI agent" and note every suggestion.
-
-### Step 5: Pricing and Launch
-
-My pricing ladder:
-
-- **Standard tee**: $24.99
-- **Premium (heavier fabric)**: $29.99
-- **Hoodie variant**: $42.99
-
-I launch new designs in batches of 5-7 on the same day. Etsy's algorithm seems to favor shops with consistent new listings, and batching gives me a small traffic bump for about a week. I've tested launching one at a time and batching consistently outperforms.
+Tags: I use all 13 tag slots, mixing broad ("ai gift") with specific ("machine learning engineer shirt"). I never stuff the same word twice.
 
 ## The Honest Trade-Off
 
-Here's what I don't love: **AI-generated art on apparel is a legal gray area that nobody has fully resolved.** Midjourney's terms grant you broad usage rights on paid plans, but copyright protection for AI-generated imagery remains unsettled in most jurisdictions. I've had two designs flagged by Etsy for "potential intellectual property concerns" — both were false positives triggered by the word "agent" in my titles, but they still cost me 4-7 days of listing downtime while I appealed.
+The limitation: AI-generated art needs manual cleanup. Midjourney gives me a great character and a broken left hand about 40% of the time. I spend 15 to 25 minutes per design in Photopea fixing hands, smoothing outlines, and removing artifacts before it's print-ready. Skipping this step is why so many AI-tee shops look amateurish. The cleanup is the moat. Anyone can prompt; not everyone will sit with the lasso tool at midnight fixing a robot's third finger.
 
-My mitigation: I never prompt with artist names, I keep all prompt history as documentation of originality, and I run every design through a reverse image search before publishing. It's not bulletproof. If you're risk-averse, this niche may not be for you, or you should budget for occasional takedowns.
+## What I'd Do Differently Starting Over
 
-## Quick Numbers From My Last Quarter
+I'd pick one niche instead of three. I split early effort across developer humor, data science, and general "AI enthusiast" shirts. The data science line outsold the other two combined, and the general line barely moved. Pick the audience you can speak to in their own jargon, and ignore the rest until that line is profitable.
 
-- 23 active designs in the AI agent niche
-- Average profit per shirt: $8-11 after Printify costs and Etsy fees
-- Best performer: a "Code Review Agent" tee that sold 94 units in 90 days
-- Worst performer: a too-clever abstract design that sold 2 units in 6 months before I retired it
-
-The boring, literal designs beat the clever ones almost every time. Engineers buy shirts that signal identity, not art.
-
-## Final Advice
-
-Start with 5 designs, not 50. Test the mockup styles, learn your audience's taste, then scale. Most people over-invest in generation and under-invest in presentation. The design is 30% of the work; the mockup and SEO are the other 7
+Ship one design this week. Get one sale. Then scale.
