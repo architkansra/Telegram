@@ -1,35 +1,31 @@
 # Passive income systems
 
-# I Built Three Passive Income Streams in Two Years — Here's What Actually Works
+# The Passive Income Systems That Actually Paid Out — And the One That Didn't
 
-The phrase "passive income" is doing a lot of heavy lifting in the creator economy. Most of what gets sold as passive is just deferred labor with a nicer name. I've spent the last two years building three systems that genuinely run without me touching them daily, and I want to be specific about the mechanics rather than the motivation.
+My first attempt at passive income was a spreadsheet I sold to four friends for a tenner each. It earned me forty pounds and then nothing, because I had built a product with no way to reach strangers. That failure taught me the lesson that runs through every system I use now: passive income is not passive at the start. It is a machine you build once and then maintain lightly, and the maintenance is where most people quietly give up.
 
-## The three streams I'm running
+I now run three small systems that together bring in a steady four-figure monthly amount. None of them is glamorous. None required capital I did not already have. Each one demanded the same sequence: validate by hand, then automate the boring parts.
 
-**1. A niche newsletter archive on a paid platform.** I write one long-form piece a month and the rest of the month the archive earns. Currently around 340 paid subscribers at a mid-tier price point. That's roughly $1,900 monthly after platform fees. The work was front-loaded: I spent four months writing the first thirty articles before I charged anyone. The passive part is real, but only because the backlog exists.
+## System one: a digital product with a single landing page
 
-**2. A small digital product — a template pack.** A set of Notion templates I built for my own workflow, packaged and listed on a marketplace. It sells between twelve and thirty copies a month at a low price. No marketing beyond the listing itself. Revenue is modest, around $400 monthly, but the maintenance cost is essentially zero.
+The template is a Notion workspace for freelancers tracking clients, invoices and follow-ups. It sells for £19. I validated it by DMing twenty people who had publicly complained about invoicing chaos; ten bought. Only then did I build the funnel.
 
-**3. Automated affiliate pages on a personal site.** Five comparison pages that rank for low-competition queries. These took about six weeks to research and write, and now generate roughly $600 monthly in affiliate commissions. I refresh them quarterly — about two hours per quarter.
+The mechanics are deliberately simple. Traffic comes from one evergreen blog post and one Pinterest board. Payments run through Gumroad, which handles VAT and delivery. Buyers are added to a ConvertKit sequence that sends two emails: a setup guide and a prompt to reply with one question, which I answer once a week. That last email is the entire customer support load.
 
-## What makes them actually passive
+The numbers: roughly eight hundred people on the list, a conversion rate near 2.1 per cent, and about £300 a month. The trade-off is concentration. If the blog post slips in search rankings, the income slips with it, and I have no second channel ready.
 
-The common thread isn't the income type. It's that each one has a defined *maintenance ceiling*. I cap attention at two hours per month per stream. If a system needs more than that, I either automate it or kill it. The newsletter gets one writing day. The templates get zero maintenance. The affiliate pages get one quarterly review.
+## System two: an index fund fed automatically
 
-The trap I see most people fall into is treating passive income as a side project rather than a product. A product has a clear customer, a clear price, and a clear delivery mechanism. A side project has none of those and dies when motivation drops.
+I direct £300 a month into a global equity tracker inside a stocks and shares ISA. Dividends are reinvested. The honest framing is that this is the most passive of the three and also the slowest. I do not pick stocks, time entries or read quarterly reports. I check the balance quarterly and rebalance once a year.
 
-## The honest limitation
+The limitation is psychological rather than mechanical. The money is locked away, returns fluctuate, and there is no dopamine hit of a sale notification. I treat it as a pension top-up rather than income I can spend, which keeps me from raiding it during a bad month.
 
-The honest trade-off: passive income is slow. My first stream took seven months before it earned anything. The second took four months. The third was six weeks but only because I'd already built an audience through the first two. If you need money in ninety days, these systems won't save you. They reward patience and punish urgency, which is the opposite of how most people approach them.
+## System three: a niche directory that earns from affiliates
 
-## The setup I'd recommend
+I built a curated list of tools for a narrow profession, roughly forty hours of work over evenings. Hosting costs twelve pounds a month. Revenue comes from two affiliate programmes and one sponsored slot that I sell directly. It earns around £150 a month with perhaps two hours of maintenance a month, mostly updating dead links.
 
-If I were starting today with no audience, I'd build in this order:
+The trap here is scope creep. Every month someone emails asking me to add their tool. Saying yes to all of them would turn a passive asset into a job, so I charge a small listing fee and batch updates into one monthly session.
 
-1. **One digital product** — something you already made for yourself. Package it. List it. Don't write a sales page longer than three hundred words.
-2. **A content archive** — pick one platform, write ten pieces, then decide whether to monetize. Ten is the minimum to know if you enjoy the work.
-3. **Automation layer** — only after the first two earn something. Automate delivery, not creation. Creation is the part that can't be faked.
+## The system I abandoned
 
-The tools I use are unremarkable: a writing app, a payment processor, a simple analytics dashboard. Nothing exotic. The exotic part is consistency, which is also the part no software can sell you.
-
-The real secret isn't a system. It's picking one channel and refusing to add a second until the first one pays.
+I also tried print-on-demand merchandise. It technically worked — a handful of sales — but the margin was thin, the customer service was mine, and every design needed refreshing to stay visible. I closed the shop. It was not
