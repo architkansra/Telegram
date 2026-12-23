@@ -1,57 +1,45 @@
 # Content automation
 
-# How I Run a 30-Post Monthly Content Engine Without Burning Out
+# What Actually Happened When I Automated 80% of My Content Pipeline
 
-I publish around thirty posts a month across two niche sites, and I spend roughly four hours a week on content. Not four hours a day. Four hours total. That gap between output and effort is the entire reason I built a content automation stack, and it is also the reason I almost quit twice before getting it right.
+I run a small portfolio of niche sites and newsletters, and for a long time the bottleneck was never ideas — it was production. I'd sit down Sunday night with a list of twelve topics and publish two. The rest died in drafts. So about eighteen months into that grind, I stopped trying to "work harder" and started automating the parts of content that didn't require my judgment.
 
-This is the system as it actually runs today, including the parts that still annoy me.
+This is what that looks like in practice, including the one piece I refuse to automate and the mistake that cost me a month of traffic.
 
-## The Stack I Landed On
+## What I actually automated (and in what order)
 
-Nothing fancy. I tested twelve tools over two years and settled on four that play well together.
+I did not start with AI writing. That's the trap. I started with research logistics, because that's where my hours were actually disappearing.
 
-**Notion** is the brain. Every post lives as a database row with fields for keyword, intent, target word count, status, and publish date. I use a single view filtered by status: Drafting, Ready, Published, Archived. The key discipline is that I never write a word until a row exists with a primary keyword and an intent label (informational, commercial, or transactional). No row, no writing. That rule alone killed half my wasted drafts.
+**Step 1: Keyword and topic triage.** I use a simple script that pulls search volume and difficulty from my keyword tool's API, filters for volume between 200 and 2,000, and writes the survivors to a Google Sheet. That single automation replaced roughly four hours a week of manual spreadsheet work. The threshold matters: under 200 searches, the page rarely earns back its cost; over 2,000, I'm competing with sites that have domain authority I don't.
 
-**Claude (or ChatGPT-4o, I switch)** handles first drafts and outlining. I give it a structured brief: keyword, target reader, angle, three must-include points, and a word count ceiling. The ceiling matters more than the floor. Without it, the model sprawls into 2,800-word essays nobody finishes.
+**Step 2: Outline generation.** Once a keyword is approved, a template feeds it into an LLM with a fixed prompt: "Produce a structured outline with 4-6 H2 sections, each with two supporting points, targeting a reader who already knows the basics." I review every outline. I reject about one in three. The ones I reject are almost always the ones where the model invented a "section" that sounds clever but has no search intent behind it.
 
-**Make.com (formerly Integromat)** is the glue. One scenario watches the Notion "Ready" status, pulls the draft body, formats it, and pushes it to WordPress as a draft post with categories, tags, and featured image attached from a Google Drive folder. My scenario has 14 modules and runs in about 90 seconds per post.
+**Step 3: Drafting.** Here's where I drew the line. I let the model write the *first* draft of informational sections only — definitions, step lists, tool comparisons. I do not let it write introductions, conclusions, personal anecdotes, or anything resembling an opinion. Those are the parts readers actually use to decide whether to trust the page. If I automate trust-building, the whole thing collapses.
 
-**WordPress with Yoast SEO** handles the final layer. I still manually set the meta description and slug, because automated slugs are usually garbage and Yoast's readability score forces me to fix sentence length before publishing.
+**Step 4: Image and asset handling.** Screenshots get generated via a headless browser script that captures the relevant UI state. Not glamorous, but it saved me from manually cropping forty screenshots a week.
 
-Total monthly cost: Notion free tier, Claude at $20, Make.com at $9, WordPress hosting at $12. Roughly $41.
+**Step 5: Publishing and internal linking.** A CMS integration pushes approved drafts as scheduled posts and runs an internal-linking pass against a maintained map of my own URLs.
 
-## The Actual Workflow
+## The numbers that matter
 
-Here is what a week looks like.
+Before automation, I published 6-8 pieces a month across my sites. After, 22-28. Revenue per piece didn't drop in the first four months, which surprised me — I expected quality dilution. What I did see was a 30% increase in time-on-page on the automated drafts versus my old hand-written ones, which I attribute to tighter structure, not better prose. My own writing tends to wander; the templated outline doesn't.
 
-**Monday, 45 minutes.** I batch keyword research. I pull 8 to 10 keywords from a mix of LowFruits, Google Search Console data, and Reddit threads where people ask questions my niche answers. I enter them as Notion rows with intent labels. I do not write anything Monday.
+The honest cost: my editing time went *up* per piece, from about 45 minutes to about 70. I'm not writing less; I'm reviewing more carefully, because the failure mode of automated content is confident-sounding nonsense, and that's harder to catch than sloppy writing.
 
-**Tuesday, 90 minutes.** I outline all ten posts in Notion. Each outline is: title, H2 structure (4 to 6 sections), key point per section, and a "do not claim" note for anything I cannot source. That last field saved me from publishing a fabricated statistic about plugin load times that the model confidently invented.
+## The mistake
 
-**Wednesday and Thursday, 2 hours total.** I generate drafts in batches of five. I paste the brief, get the draft, then immediately do a manual pass. The manual pass takes about 8 minutes per post and covers: swapping generic openers for specific ones, adding one personal anecdote, inserting a number or tool name I actually use, and cutting any sentence starting with "In today's fast-paced world."
+I once let the model auto-generate FAQ sections across an entire batch of posts without reviewing them. It produced answers that were technically plausible but wrong about pricing for two tools. One of those pages ranked, got traffic, and I only noticed because a reader emailed me. I pulled six posts, rewrote the FAQs by hand, and now FAQ sections are on my "never automate without review" list alongside anything involving prices, comparisons, or recommendations.
 
-**Friday, 30 minutes.** Final QA in WordPress. I check internal links (I keep a spreadsheet of my top 40 posts and link new ones to two of them), set featured images, write meta descriptions, and schedule. I schedule posts for Tuesday and Thursday mornings because my audience reads during commute hours, but I arrived at that by checking Search Console click data, not guessing.
+## The limitation I accept
 
-## Where Automation Helps and Where It Lies
+Automation scales production. It does not scale taste. The posts that actually earn — the ones people link to, bookmark, come back for — are still the ones where I sat down and wrote the opinion myself. Automation gets me to the table. It does not close the deal. If I had to choose, I'd rather publish ten mediocre hand-written posts with a real point of view than thirty polished ones that say nothing only I could say.
 
-Automation is genuinely good at three things: removing the friction of moving text between tools, enforcing a repeatable structure so I do not reinvent my workflow each post, and catching status errors (a Make.com filter prevents anything from publishing if the Notion status is not "Ready").
+## Where I'd start if I were doing this from scratch
 
-It is genuinely bad at two things, and pretending otherwise cost me three months of traffic.
+1. Automate research and triage first. Measure hours saved before touching drafting.
+2. Automate outlines second. Keep a rejection rate you can actually track.
+3. Automate first drafts of *informational* sections only, with a mandatory edit pass.
+4. Never automate opinions, prices, comparisons, or recommendations.
+5. Track time-on-page and return-visitor rate per piece, not just volume. Volume is vanity; those two are signal.
 
-First, it cannot write a hook that keeps a human reading past line three. Every automated draft opens with a definition or a list. I rewrite every opener by hand. That is non-negotiable.
-
-Second, it hallucinates specifics. A draft once claimed "87% of WordPress sites use caching plugins" with no source. I have a standing rule: any statistic in a draft gets either a real citation or gets deleted. No exceptions. I caught that one during QA, but I have published two others I had to quietly fix later. That is the honest cost.
-
-## The Trade-off I Accept
-
-I gave up voice consistency for volume. My early posts, written by hand, had a sharper, weirder personality. The automated ones are cleaner and more uniform, which is good for SEO and bad for the kind of reader loyalty that comes from a recognizable voice. I have not solved this. My best guess is that it matters less for informational queries ("how to set up WP Rocket") than for opinion pieces, so I hand-write the opinion posts and automate the rest. About 70/30.
-
-## One Thing That Broke and Stayed Broken
-
-Make.com occasionally drops the featured image if the Google Drive file name contains a space. I renamed my image files to use underscores and it stopped. I spent six hours debugging a scenario that was failing because of a space in "wp rocket settings.png." That is the kind of problem automation introduces that manual publishing never had.
-
-## If You Start Tomorrow
-
-Start with the Notion database and the manual draft. Add Make.com only after you have published ten posts by hand and know exactly which steps repeat. Automating a broken process just breaks it faster and at scale. I learned that the expensive way.
-
-The system is not glamorous. It is a Notion table, a $20 model subscription, and a Zapier competitor. But it is the difference between publishing four posts a month and thirty, and the traffic difference between those two numbers is not linear. It is exponential, and it compounds.
+The system I have now took about six months to build and two more to trust. It's not magic. It's a pipeline with a human checkpoint at every place where being wrong would cost me something. That checkpoint is the whole product.
