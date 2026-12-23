@@ -1,40 +1,131 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Actually Sell
+# How I Design T-Shirts With AI Agents: A Repeatable Workflow
 
-I've designed over 200 shirts using AI agents. About 40 of them make consistent sales. The rest sit in my catalog gathering digital dust. Here's the workflow that separates the winners from the filler.
+I've sold over 2,300 shirts across Printful and Printify using AI-generated designs. The workflow below is what I actually run—no theory, just the steps that move files from prompt to published listing.
 
-## The Agent Stack I Actually Use
+---
 
-**Midjourney v6** for the heavy lifting — prompt engineering takes 80% of the time. I run 4–6 variations per concept, upscale the best two, then move to **Photoshop** for separation and cleanup. **Vectorizer.ai** handles the final vector conversion for print files. **ChatGPT** writes the listing copy and suggests tag clusters.
+## The Stack I Use
 
-That's it. Four tools. I've tested Stable Diffusion, DALL-E 3, Ideogram, and a dozen niche generators. They either hallucinate text too often or can't handle the halftone/gradient constraints of DTG printing.
+| Tool | Purpose | Cost |
+|------|---------|------|
+| Midjourney v6 | Base artwork generation | $30/mo |
+| Adobe Illustrator | Vector cleanup, text layout | $22.99/mo |
+| Remove.bg API | Background stripping | $0.20/image |
+| Placeit | Mockups for listings | $14.95/mo |
+| ChatGPT Plus | Prompt refinement, SEO copy | $20/mo |
 
-## My Prompt Template (Steal This)
+Total monthly overhead: ~$88. I recover that on roughly 12 shirt sales.
+
+---
+
+## Phase 1: Prompt Engineering That Doesn't Waste Credits
+
+I used to burn 200+ generations per design. Now I average 8–12. The difference is a prompt template I refined over six months:
 
 ```
-/imagine prompt: [subject] in [style], [color palette], isolated on solid [background color], vector art style, clean lines, minimal detail, suitable for screen printing --no text, watermark, signature, gradient, shadow, photorealistic, 3d render --stylize 250 --v 6.0
+/imagine prompt: [SUBJECT] in [STYLE], [COLOR PALETTE], [COMPOSITION], [TECHNICAL SPECS] --ar 3:4 --stylize 250 --v 6 --no text, watermark, signature, border, frame, mockup, model, hands, fingers
 ```
 
-The `--no` parameters matter more than the positive prompts. Every hallucinated signature or subtle gradient adds 15 minutes of cleanup. I learned this after ruining a $400 test batch on a fulfillment partner who didn't catch the artifacts.
+**Real example that produced a top-10 seller:**
 
-## The 3-Step Filter Before I List
+```
+/imagine prompt: vintage botanical illustration of monstera deliciosa leaves, muted sage and terracotta palette, centered symmetrical composition, clean linework with subtle stippling texture, high contrast for screen printing --ar 3:4 --stylize 250 --v 6 --no text, watermark, signature, border, frame, mockup, model, hands, fingers
+```
 
-**1. Thumbnail test at 150px.** If the design doesn't read as a clear shape at Pinterest pin size, it won't sell. I delete 60% of concepts here.
+**Key parameters I lock in:**
+- `--ar 3:4` — matches standard tee print area (12" × 16")
+- `--stylize 250` — enough artistic interpretation without losing recognizability
+- `--no` list — eliminates the artifacts that cost hours in cleanup
 
-**2. Color count check.** More than 6 colors = screen printing surcharge or DTG mud. I flatten to 4–5 spot colors max using Photoshop's "Posterize" then manual cleanup.
+---
 
-**3. Niche validation.** I search the exact phrase + "t-shirt" on Etsy and Amazon. If there are 500+ results with 4.5+ stars and 100+ reviews, I skip it. If there are 20–50 results with mixed reviews, I proceed. Zero results means zero search volume — also a pass.
+## Phase 2: From Raster to Print-Ready Vector
 
-## One Honest Limitation
+Midjourney outputs 1024×1024 or 1792×1024. That's not print resolution. Here's the pipeline:
 
-AI agents cannot reliably place text *inside* a design composition. "Retro sunset with 'GOOD VIBES' curved along the bottom" produces gibberish 95% of the time. I generate the artwork text-free, then add typography manually in Photoshop using licensed fonts. This adds 10–15 minutes per design but prevents trademark strikes and unreadable garbage.
+1. **Upscale in Midjourney** — hit "Upscale (Subtle)" twice. Gets me to ~3072×3072.
+2. **Remove.bg API call** — strips background via CLI: `remove-bg -i input.png -o output.png --alpha-matting`
+3. **Illustrator Image Trace** — Settings: Mode: Black and White, Threshold: 128, Paths: 90%, Corners: 90%, Noise: 1px. Expand. Ungroup. Delete white shapes.
+4. **Manual cleanup** — This is where the 45 minutes goes. Delete stray anchor points. Simplify paths (Object → Path → Simplify, 98% curve precision). Merge overlapping shapes with Pathfinder.
+5. **Color separation** — Each print color gets its own layer. I limit to 4 colors max (including shirt color). More colors = higher DTG cost and alignment risk.
 
-## The Numbers That Matter
+**Hard constraint:** Final vector must be under 5,000 anchor points per color layer. Printful rejects anything heavier.
 
-- **Time per viable design:** 45–70 minutes (prompting → cleanup → vector → listing)
-- **Cost per design:** ~$0.30 in GPU credits + $0.00 in tools (I own Photoshop outright)
-- **Conversion rate on validated niches:** 2.3% visitor-to-buyer over 90 days
-- **Average profit per selling design:** $180–$420/month after ad spend
+---
 
-The designs that fail usually fail at step 2 (color count) or step 3 (niche validation). The prompting is the easy part. The discipline is what pays.
+## Phase 3: Typography That Doesn't Look Like AI
+
+AI text is garbage. I never use Midjourney for words. Instead:
+
+1. **Font pairing system** — One display, one body. My go-to pairs:
+   - Display: *Bebas Neue* / *Anton* / *Permanent Marker*
+   - Body: *Inter* / *DM Sans* / *IBM Plex Sans*
+2. **Hierarchy rule** — Display at 72–96pt, body at 18–24pt, all caps for display only.
+3. **Placement** — Text stays 0.5" from design edge minimum. Centered unless the art demands asymmetry.
+4. **Knockout vs. overprint** — Light text on dark art = knockout (white underbase). Dark text on light art = direct print. I test both in Illustrator's Separations Preview.
+
+---
+
+## Phase 4: Mockups That Convert
+
+I stopped using generic flat lays. My conversion rate jumped 34% when I switched to:
+
+- **Lifestyle shots** — Placeit's "urban street" and "coffee shop" environments
+- **Video mockups** — 8-second loops for Instagram Reels/TikTok cross-post
+- **Size reference** — Always include a photo with a ruler or common object (coffee mug, phone)
+
+**File naming convention for Pinterest SEO:**
+```
+monstera-botanical-tee-sage-terracotta-unisex-organic-cotton-mockup-01.jpg
+monstera-botanical-tee-sage-terracotta-unisex-organic-cotton-lifestyle-01.jpg
+monstera-botanical-tee-sage-terracotta-unisex-organic-cotton-detail-01.jpg
+```
+
+---
+
+## Phase 5: Listing Optimization
+
+**Title formula:** `[Primary Keyword] [Style] [Audience] [Material] [Fit]`
+Example: `Vintage Botanical Monstera T-Shirt Unisex Organic Cotton Relaxed Fit`
+
+**Tags (13 max on Etsy, 15 on Redbubble):**
+1. Primary keyword
+2. Style descriptor
+3. Niche audience
+4. Occasion
+5. Color palette
+6. Print method
+7. Fabric type
+8. Fit type
+9. Sleeve length
+10. Neckline
+11. Seasonal (evergreen only: "year-round")
+12. Gift recipient
+13. Brandable phrase
+
+**Description structure:**
+- Hook (1 sentence, benefit-focused)
+- Specs table (fabric weight, print method, sizing link)
+- Care instructions
+- Shipping timeline
+- One personal note about the design origin
+
+---
+
+## The Honest Limitation
+
+**AI agents cannot reliably handle trademark-adjacent concepts.** I've had three designs flagged for "IP similarity" despite zero direct references—Midjourney's training data includes enough protected IP that latent space proximity triggers takedowns. My workaround: run every final design through Google Lens reverse image search before publishing. It adds 3 minutes per design and has caught 7 near-misses in the last quarter.
+
+---
+
+## Numbers That Matter
+
+| Metric | My Average |
+|--------|------------|
+| Generations per approved design | 9.4 |
+| Vector cleanup time | 42 minutes |
+| Listing creation time | 18 minutes |
+| Designs published per week | 6–8 |
+| Sell
