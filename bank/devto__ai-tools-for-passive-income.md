@@ -1,47 +1,93 @@
 # AI tools for passive income
 
-# I Built Three AI-Powered Income Streams. Here's What Actually Paid.
+# How I Built a Small AI-Assisted Passive Income Stack (And What Still Breaks)
 
-The phrase "passive income" gets abused by people selling courses about passive income. I've been running experiments with AI tools for long enough to have opinions that cost me money to form. Here are three that produced real revenue, one that didn't, and the trade-off nobody mentions.
+I do not treat AI as a money printer. I treat it as a junior assistant that removes the boring parts of building and maintaining small digital products. The money comes from the system around it: clear offer, simple funnel, and boring upkeep.
 
-## 1. A Niche Newsletter Built with Claude + Resend
+## What "Passive" Actually Means Here
 
-I picked a narrow topic — automation for independent accountants — and wrote a weekly newsletter. The AI's job was not to write the newsletter. It was to do the boring middle work: summarizing IRS guidance updates, drafting first-pass explanations, and generating subject line variants for A/B testing.
+Passive income, in my experience, means revenue that keeps arriving while I am not actively working. It does not mean zero work. My stack needs about four hours per week for support, updates, and checking automated flows. If I stop entirely for a month, revenue drops because links break, emails fail, and products age.
 
-My weekly time commitment: about 90 minutes. Claude handled the research synthesis; I rewrote every paragraph in my own voice. The newsletter grew to roughly 1,800 subscribers. Monetization came from two sponsors at $400/month combined and a paid tier at $9/month with 47 paying subscribers.
+## The Stack
 
-Monthly revenue: ~$823. Monthly cost (tools + email provider): ~$60.
+### 1. A $9 Problem-Solving Template
 
-The part that matters: I did not let Claude publish anything I hadn't read. Every issue gets a human pass. The moment I skipped that step, I lost two subscribers in one week with complaints about a hallucinated citation.
+I sell one small digital product: a Notion template for tracking freelance deliverables. AI helps me draft the documentation, generate example data, and write FAQ answers. I still design the structure myself because users buy clarity, not volume.
 
-## 2. A Template Pack Sold on Gumroad
+Simple math that keeps me honest:
 
-Accountants hate building Zapier flows from scratch. I built 12 templates — invoice reminders, expense categorization, tax-deadline nudges — and sold them as a bundle for $39.
+- Price: $9
+- Conversion rate: 2%
+- Daily visitors: 100
+- Expected sales: 2 per day
+- Gross revenue: about $540 per month
 
-Production: about 20 hours, mostly in n8n and Zapier. AI helped with documentation: I fed it my half-finished notes and got back clean setup guides, which I then corrected. AI hallucinated a field name in three of the guides. Caught it because I actually tested each template twice.
+Hosting and payment fees usually take $30 to $60 from that. The rest is small, but it is predictable.
 
-Revenue over the following year: 312 sales, ~$12,168 gross, ~$10,800 after fees and refunds. No ongoing work except answering the occasional support email — maybe two hours a month.
+### 2. A Prompt Pack With Human Editing
 
-This is the closest thing to actual passive income I've found. It is also the smallest of the three.
+I package prompts for repetitive tasks: summarizing support tickets, turning meeting notes into action items, and drafting polite follow-up emails. AI generates the first draft. I test every prompt on real examples, remove vague instructions, and add failure notes.
 
-## 3. A Micro-SaaS: AI Invoice Parser
+A useful prompt pack includes:
 
-This one took the most work and taught me the most. I built a small web app that extracts line items from PDF invoices and exports to CSV/QuickBooks format. Stack: Next.js, Supabase, OpenAI's vision model for extraction, Stripe for billing.
+- The prompt
+- The expected input format
+- One good output example
+- One bad output example
+- A note on when not to use it
 
-Development: ~120 hours. Launch price: $15/month. Customer acquisition came from posting in accountant Facebook groups and one cold email campaign to 400 small firms. Conversion rate on the cold list: 1.75%. Final MRR settled around $1,400 with 94 paying users.
+That last part matters. Buyers trust a product more when it tells them its limits.
 
-Here's the honest part: this is not passive. The extraction model fails on about 8% of invoice layouts — usually handwritten ones or weird international formats. I spend 3-4 hours a week reviewing failed parses, improving prompts, and handling support tickets. It's a small business, not a passive stream. But the margin is excellent and it compounds.
+### 3. Three Supporting Articles
 
-## What Didn't Work: "AI-Generated" Digital Products
+I write three articles that point to the product. AI helps with outlines and first drafts, but I rewrite the introductions, verify claims, and add screenshots. The articles are not news. They are evergreen tutorials: setup steps, common mistakes, and comparison of two workflows.
 
-I tried selling AI-generated Notion templates and AI-written ebooks. The templates sold poorly because they were generic. The ebooks didn't sell at all because the niche was saturated and the content, while technically accurate, had no personality.
+### 4. A Lightweight Email Sequence
 
-The lesson: AI as a *labor multiplier* works. AI as a *replacement for having a perspective* doesn't. Buyers can smell the difference.
+I use a simple three-email sequence:
 
-## The Trade-Off Nobody Mentions
+1. Delivery and quick-start guide
+2. One practical tip using the product
+3. A soft mention of the prompt pack
 
-Every one of these required real upfront work — 20 to 120 hours — and every one required me to be the bottleneck on quality. AI made me faster. It did not make me unnecessary.
+I write the sequence once, then test it with a small list. If people click but do not buy, I change the offer page, not the whole product.
 
-If you want to start: pick the smallest thing. The template pack took 20 hours and still pays. The micro-SaaS took 120 hours and pays more but demands ongoing attention. Match the project to the time you actually have, not the time you wish you had.
+### 5. Basic Automation
 
-One more thing: test everything AI produces against reality before it reaches a customer. That single habit has saved me from shipping broken products three separate times. It's also the reason my refund rate sits under 2%.
+I use Make or Zapier for three things:
+
+- Deliver files after payment
+- Add buyers to the email list
+- Send me a weekly summary of sales and failed payments
+
+The weekly summary is the most important automation. It tells me whether the system is alive without opening five dashboards.
+
+## My Step-by-Step Build Order
+
+1. Pick one painful task I already understand.
+2. Write a one-page outline of the solution.
+3. Build the smallest version that solves it.
+4. Create a landing page with one clear promise.
+5. Add payment and automated delivery.
+6. Write one supporting article.
+7. Add email capture.
+8. Add the second and third supporting articles.
+9. Review support messages and update the product.
+10. Repeat with the next product only after the first one is stable.
+
+This order prevents the common trap: building five products, marketing none of them, and blaming the tools.
+
+## Tools I Actually Use
+
+- ChatGPT or Claude for drafting, restructuring, and debugging copy
+- Midjourney for simple cover images and social thumbnails
+- ElevenLabs for turning a written guide into an optional audio version
+- Gumroad or Stripe for payments and delivery
+- Make or Zapier for automation
+- Notion for product creation and documentation
+
+I do not use AI to invent facts, cite sources, or promise results I cannot verify. If a claim affects money, health, law, or safety, I check it manually.
+
+## The Honest Limitation
+
+The biggest weakness in this stack is maintenance drift. AI makes it easy to create content faster than I can verify it. A prompt that worked well on one model can become inconsistent after a model update. A tutorial can become wrong when a tool

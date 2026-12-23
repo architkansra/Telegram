@@ -32,15 +32,14 @@
   "last_commit": "708f1a905620afe4856908da19ca0668c7f0c725",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Nostr post about 'Work' that auto-generates a daily micro-task list from trendin",
+    "topic": "is-kit Reached 300 Stars \u2b50\ud83c\udf89 100+ Stars in Just One Month?! [typescript]",
     "until": 0,
-    "started_by": "nostr",
+    "started_by": "devto",
     "used_by": [
-      "nostr"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "automation-tips": 1797967843.0967283,
     "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia": 1797969246.9907181,
     "linux-on-apple-silicon-m1-m6": 1797969403.0067234,
     "dawood-ibrahim-karachi": 1797969788.542823,
@@ -266,7 +265,8 @@
     "a-notion-database-automation-that-routes-high-ticket-affilia": 1798053854.16381,
     "a-notion-to-kindle-pipeline-that-turns-weekly-ai-newsletter-": 1798053964.2354562,
     "a-make-scenario-that-researches-new-airtable-clients-and-wri": 1798054072.7061636,
-    "nostr-post-about-work-that-auto-generates-a-daily-micro-task": 1798054184.6626093
+    "nostr-post-about-work-that-auto-generates-a-daily-micro-task": 1798054184.6626093,
+    "is-kit-reached-300-stars-100-stars-in-just-one-month-typescr": 1798054879.331121
   },
   "warmup": {
     "last_run": "2026-12-23 19:07",
