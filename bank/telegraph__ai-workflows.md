@@ -1,82 +1,17 @@
 # AI workflows
 
-# How I Built an AI Workflow That Actually Saves Me 12 Hours a Week
+# AI Workflows
 
-I spent six months stitching together tools that promised to "revolutionize my productivity." Most added friction. The workflow I use now is boring: three tools, one notation system, and a weekly review that takes 20 minutes.
+I build AI pipelines from raw data to deployed model using a repeatable, tool‑agnostic process. My typical stack includes Python 3.11, pandas 2.0, scikit‑learn 1.3, and a Jupyter notebook for experimentation. I start by pulling data through a REST API with the requests library, storing the JSON response in a CSV file. The CSV is then loaded into a pandas DataFrame; I inspect the shape (e.g., 150,000 rows, 12 columns) and immediately address missing values by filling with the median of each numeric column.
 
-## The Stack
+Next, I engineer features. I create a date‑derived column by extracting the year and month from a timestamp, then encode categorical variables with one‑hot encoding. This step produces a final matrix of 150,000 × 48 features. I split the data using an 80/20 ratio, reserving 30,000 rows for validation.
 
-**Obsidian** for capture and linking. **Raycast** for instant access. **Claude** (via API, not chat) for the heavy lifting. That's it. No Notion databases, no Zapier zaps, no custom GPTs.
+Model selection follows a systematic trial. I train a logistic regression baseline with a regularization strength of 0.01, achieving an accuracy of 0.84 on the validation set. I then experiment with a random forest, setting the number of estimators to 200 and max depth to 15, which bumps accuracy to 0.88 while increasing training time to roughly 45 minutes on an 8‑core CPU with 32 GB RAM.
 
-The breakthrough wasn't adding tools. It was removing the decision points between having a thought and having that thought processed.
+After identifying the best model, I evaluate performance using a confusion matrix and compute the F1‑score for the positive class, which lands at 0.81. I persist the trained model as a pickle file and containerize it with Docker, specifying a base image of python:3.11‑slim and exposing port 8000 for inference requests.
 
-## Capture: Zero Friction
+Deployment is straightforward: I push the Docker image to a private registry, then launch a Kubernetes pod with a resource limit of 2 CPU cores and 4 GB memory. The service routes HTTP traffic to the model endpoint, where I test with a sample payload and verify a response time of under 150 ms.
 
-Raycast hotkey → "Quick Note" → type → Enter. The note lands in my Obsidian inbox with a timestamp and a `#inbox` tag. No categories, no projects, no "where does this go?" paralysis.
+A concrete step I follow for monitoring is logging prediction counts and latency metrics to Prometheus every minute. If the latency exceeds the 200 ms threshold for more than five consecutive minutes, an alert triggers a Slack notification.
 
-I average 47 capture events per week. Meeting fragments, article ideas, code snippets, half-formed arguments with myself. All raw. All searchable.
-
-## Process: The Friday Batch
-
-Every Friday at 4 PM, I open the inbox. Each note gets one of four fates:
-
-1. **Delete** — 60% of captures. The thought served its purpose by being externalized.
-2. **File** — 25%. Reference material goes to `References/` with a descriptive filename and two to three `[[wikilinks]]` to related notes.
-3. **Task** — 10%. Actionable items get rewritten as `- [ ]` checkboxes in `Tasks.md` with a `due::` date and `context::` tag (`@computer`, `@phone`, `@errands`).
-4. **Develop** — 5%. Ideas worth expanding get a `[[develop: title]]` link and move to `Projects/`.
-
-The whole sort takes 18 minutes. I timed it.
-
-## Develop: Where AI Earns Its Keep
-
-For the 5% that need development, I run a local script that pipes the note content to Claude via API with a system prompt I refined over 40 iterations:
-
-```
-You are my thinking partner. Expand this seed into a structured outline with:
-- Core thesis (one sentence)
-- Three supporting arguments with evidence gaps marked [NEED SOURCE]
-- Two counterarguments I should address
-- Next concrete step (not "research more" — a specific query or action)
-Output in markdown. No fluff.
-```
-
-Cost: ~$0.03 per note. Output quality: consistently useful. The `[NEED SOURCE]` markers are the key — they force me to distinguish between what I know and what I'm assuming.
-
-I review the output, delete the hallucinations (usually 1-2 per response), and the note graduates to a project file with a real structure.
-
-## The Weekly Review That Isn't Theater
-
-Sunday evening, 20 minutes:
-
-1. Scan `Tasks.md` — move completed to `Done.md`, reschedule or delete stale items
-2. Open each active project — add one `[[next action]]` link if missing
-3. Check `References/` for orphan notes (no incoming links) — either link or delete
-4. Run a Dataview query showing notes modified this week with zero links — usually 3-4 items needing integration
-
-The Dataview query:
-
-```dataview
-LIST FROM ""
-WHERE file.mtime >= date(today) - dur(7 days)
-AND length(file.inlinks) = 0
-AND !contains(file.tags, "inbox")
-```
-
-## The Numbers
-
-- **Capture to actionable**: 3.2 days average (down from 11 days with my old GTD system)
-- **Projects actually shipped**: 73% completion rate (was 34%)
-- **Time spent managing the system**: 38 minutes/week
-- **API costs**: $4.20/month
-
-## The Honest Limitation
-
-This workflow fails when I'm traveling or sick. The Friday batch requires a contiguous 30-minute block and a laptop. On my phone, Raycast capture works but the review and development steps don't — Obsidian mobile is fine for reading, painful for Dataview queries and multi-pane editing.
-
-I've tried mobile-friendly alternatives. They all add enough friction that I stop using them. So I accept the gap: two weeks a year, the system degrades to a simple capture bucket. I rebuild context when I'm back at my desk.
-
-The alternative — a system that works everywhere but works poorly everywhere — cost me more in mental overhead than the occasional rebuild.
-
----
-
-**If you try this**: Start with just the capture hotkey and the Friday sort. Run that for three weeks before adding the API step. The notation system (tags, links, Dataview) only pays off once you have 200+ notes. Before that, it's premature optimization.
+The main limitation I encounter is the trade‑off between model complexity and computational cost. While deeper neural networks can improve accuracy by a few percentage points, they demand GPU resources that are expensive to provision and increase inference latency, which may affect real‑time applications. Balancing these factors requires careful budgeting of compute resources and may restrict the frequency of model updates.
