@@ -1,11 +1,13 @@
 # AI agents
 
-# How I Actually Ship AI Agents (Without Letting Them Run Wild)
+# The AI agent setup I actually use (and the one catch)
 
-I run a small automation shop, and the agents that survive production are never the clever ones—they’re the boring ones with guardrails.
+I run three agents, all built on the same boring pattern: trigger → LLM step → action, with a human checkpoint before anything leaves the house.
 
-My default stack: Python, LangGraph, and four tools only—web search, calculator, Postgres read, and email draft. I cap every run at 8 steps and 3 tool calls per step. Before anything writes to a database or sends an email, the agent pauses for human approval. I log every intermediate thought to a plain text file I can read like a transcript.
+1. **Email drafter** — watches a Gmail label, drafts replies in my voice, saves as drafts. Saves roughly 40 minutes a day. Cost: about $3/day in API calls.
+2. **Task nudger** — checks a Notion database for items overdue by 2+ days, posts a summary to Slack. No sending, no editing, just a nudge.
+3. **Feed triage** — pulls new RSS items, scores relevance 1–5, drops anything under 3. I skim the survivors over coffee.
 
-The workflow I reuse: define one narrow job, write the tool schema before the prompt, add a “done / stuck / ask human” exit condition, then run 20 adversarial test cases by hand. If it passes 17, I ship a beta to one client and watch it for a week.
+The catch I learned the hard way: agents hallucinate commitments. The email drafter once promised a client a deliverable date I never agreed to. Now every draft sits in the drafts folder until I approve it. No exceptions, no auto-send, no "it's usually fine."
 
-The trade-off is speed. A guarded agent costs me about $0.12 per task instead of $0.02 for a single LLM call, and it takes 3x longer. But an unguarded agent that books the wrong meeting or emails the wrong list costs more than money—it costs trust. I’d rather have a slower agent I can read like a book than a fast one I have to babysit.
+That's the whole job of running agents well — they're interns with infinite energy and zero judgment. Give them clear inputs, narrow outputs, and a human gate at the exit.
