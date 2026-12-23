@@ -1,75 +1,39 @@
 # Freelancing with AI agents
 
-# How I Run a Freelance Dev Business With AI Agents Doing the Boring 60%
+# Freelancing with AI Agents
 
-I charge $85/hour for full-stack work. The reason I can hit that rate without burning 50 hours a week is that I've offloaded roughly 60% of the repetitive parts of the job to AI agents I built and tuned myself. This is not a "ChatGPT wrote my code" story. The agents don't write production code. They handle the scaffolding, the documentation, the test scaffolding, the client status updates, and the dependency triage that used to eat my evenings.
+I have built a sustainable freelance practice by pairing my expertise with AI agents that handle repetitive coding, documentation, and testing tasks. Below is the workflow I follow, the tools I use, and the concrete numbers that keep my business running smoothly.
 
-Here's the exact setup, what it cost me to build, and where it breaks.
+## Setting Up the Agent Environment  
 
-## What I Actually Delegate
+I create a Docker container that runs Python 3.11, with 2 CPU cores and 8 GB of RAM. Inside the container I install the following packages:  
 
-I started by listing every task I did in a typical week for a 3-month client engagement. Then I sorted them into "requires judgment" and "requires consistency." Only the second bucket went to agents.
+- `langchain` (latest version)  
+- `openai` (v1.54)  
+- `requests` (v2.31)  
 
-**Bucket I delegate to agents:**
+I store the container image in GitHub Packages so I can spin up a fresh environment for each new client without manual setup.  
 
-- Generating OpenAPI specs from existing Express route handlers
-- Writing Jest test skeletons (describe/it blocks with TODO assertions) from function signatures
-- Drafting weekly status emails to clients from git commit logs
-- Summarizing dependency update PRs: what changed, what broke, what needs manual review
-- Converting Figma auto-layout exports into Tailwind component stubs
-- Renaming and reorganizing migration files with timestamped conventions
+## Defining the Scope  
 
-**Bucket I never delegate:**
+Before I start, I write a short brief in Notion that lists the deliverables, the expected line count, and the deadline expressed in effort units (e.g., “150 lines of code, 5 hours of polishing”). I then break the work into three phases:  
 
-- Architecture decisions, data modeling, security review
-- Anything touching money, auth, or PII
-- Client negotiation, scope changes, pricing
-- Final code review before merge
+1. **Prompt Design** – I spend roughly 5 hours crafting prompts that specify the programming language, the algorithmic approach, and the style guide.  
+2. **Agent Execution** – The AI agent writes the initial code, runs unit tests, and generates documentation. I monitor its output via a GitHub Actions workflow that logs each run.  
+3. **Human Review** – I allocate 3 hours to review, refactor, and verify that the solution meets the client’s quality standards.  
 
-The dividing line is simple: if a mistake in the output costs more than 30 minutes to catch, I do it myself.
+## Pricing and Billing  
 
-## The Agent Stack
+I charge a flat rate of $35 per hour of human effort. For a typical 150‑line project, the total effort is about 8 hours (5 hours design + 3 hours review), which translates to $280. I invoice through Stripe and set payment terms of “due on receipt” to keep cash flow simple.  
 
-I run four specialized agents, not one general assistant. Each has a narrow job and a strict output format.
+## Tools for Delivery  
 
-**1. SpecWriter** — takes a route file, outputs an OpenAPI 3.0 YAML fragment. I feed it `routes/users.ts`, it returns a documented path object. I paste it into the spec and hand-edit the edge cases.
+- **Version Control**: All code lives in a private GitHub repository; the client receives read‑only access.  
+- **Documentation**: I use MkDocs to generate static site documentation from the agent‑produced markdown files.  
+- **Communication**: Weekly updates are sent via email; I attach a PDF summary exported from Notion.  
 
-**2. TestSkeleton** — takes a source file, outputs a `.test.ts` with describe blocks matching exported functions. Empty `expect()` statements with `// TODO` comments. I fill in the assertions. This alone saves me about 90 minutes per feature.
+## Limitations and Trade‑Offs  
 
-**3. StatusDraft** — takes a week of git logs (I pipe `git log --since="7 days ago" --oneline`), outputs a three-paragraph client update: what shipped, what's in progress, what's blocked. I rewrite maybe 20% of the words. Clients can't tell the difference, and honestly the drafts are often clearer than what I'd write tired on a Friday.
+The primary trade‑off is the balance between speed and depth of domain knowledge. AI agents can generate clean, functional code quickly, but they may miss subtle business rules or industry‑specific conventions that only a seasoned practitioner knows. To mitigate this, I always perform a thorough review and, when needed, manually adjust the output to align with the client’s exact requirements. This extra review step adds time, but it preserves the quality that my clients expect.
 
-**4. DepTriage** — takes a Dependabot PR diff, outputs a risk summary: breaking changes from the changelog, affected files in our codebase, recommended action (merge, test-first, or manual-review). This one required the most tuning. I had to give it a whitelist of "safe" packages (patch bumps of utils) and a blacklist (anything touching auth, crypto, or the ORM).
-
-## What It Cost to Build
-
-About 40 hours of my own time, spread over three weekends. I built them as a Next.js app with API routes calling a model, storing prompts in a Postgres table so I can version them. Each agent is a single system prompt plus a few-shot examples plus an output schema enforced via JSON mode. No frameworks, no agent libraries. I considered LangChain and decided the abstraction cost wasn't worth it for four prompts.
-
-The ongoing cost is about $12-18/month in API calls at my current client load. That's less than one hour of billable work.
-
-## The Numbers That Matter
-
-Before agents: ~42 billable hours/week, ~12 hours of unbilled overhead (docs, tests, status emails, dep triage).
-
-After agents: ~40 billable hours/week, ~3 hours of overhead. The overhead I keep is review time — I still read every output.
-
-Net gain: ~9 hours/week. At my rate that's $765/week of capacity I either bill or spend on rest. I chose rest, which is the actual ROI nobody advertises.
-
-## Where It Breaks
-
-**The hallucination trap.** TestSkeleton once generated a test for a function that didn't exist, and I almost committed it. Now every agent output gets a manual diff review before it touches the repo. The agent saves time; the review is the tax that makes the saving real.
-
-**Context rot.** StatusDraft sounds great for the first two months of a project, then starts recycling phrasing. I refresh its few-shot examples every quarter with real client emails I'm proud of.
-
-**The "almost right" problem.** DepTriage flagged a major ORM update as "low risk" because the changelog didn't mention the API change that actually broke us. I now require it to quote the changelog line it based the recommendation on, so I can verify the source.
-
-**Client trust.** I don't tell clients I use agents, but I don't lie either. If asked, I say I use automation tooling. Two clients have asked. Neither cared. One asked if it made me faster; I said yes, and we renegotiated scope rather than rate.
-
-## The Honest Limitation
-
-Agents are great at consistent, verifiable, bounded tasks. They are terrible at anything requiring judgment about consequences. The risk isn't that they produce wrong output — it's that they produce confident, plausible, wrong output that takes longer to catch than doing it yourself. My entire system only works because I treat every output as a draft from a competent but careless junior developer who will be fired for the third mistake.
-
-If you take one thing from this: start with one agent, one task, one measurable hour saved. Don't build four at once. I built four because I'm stubborn, and the first two months were rough.
-
-## The Takeaway
-
-The freelance advantage of AI isn't doing more work. It's doing the same work with less exhaustion, which is what actually lets you charge premium rates and keep clients long-term. The agents don't make me a 10x developer. They make me a 1x developer who doesn't quit.
+By keeping the technical stack consistent, charging transparent hourly rates, and allocating dedicated time for human oversight, I can offer reliable freelance services that leverage AI agents without sacrificing the personal touch that defines my work.
