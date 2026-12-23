@@ -1,49 +1,35 @@
 # Earning motivation design
 
-# Earning Motivation Design: Building Pins That Make People Act
+# How I Design Earning Motivation Pins That People Actually Save
 
-I spent four years designing Pinterest pins for digital products before I understood why some earned $300 a month and others earned nothing. The difference was not the product. It was motivation design.
+I spent six months posting motivation quotes over stock photos before I realized nobody was saving them. The pin looked fine in my feed, but saves hovered around four per post and outbound clicks were nearly zero. The problem wasn't the message. It was that the design asked people to feel inspired instead of asking them to do one specific thing.
 
-Here is the framework I use now.
+Here's the system I rebuilt around, step by step.
 
-## The Core Problem
+## The Single-Action Rule
 
-Most pins answer "what is this?" Nobody buys from "what." They buy from "what changes for me." A pin that says "Budget Planner PDF" loses. A pin that says "See every dollar for 30 days" earns. The second one designs a future state.
+Every pin now has exactly one action verb in the title text. Not "Manifest Your Dream Income." Not "You Got This." Instead: "Track 5 Small Wins This Week" or "Write Your First Sales Email Tonight." One verb, one object, one time boundary implied by the verb itself (track, write, send, list). I limit the title to seven words maximum because Pinterest crops aggressively on mobile and anything beyond seven words gets truncated in the feed preview.
 
-## My Design System
+## The 2:3 Canvas With A Locked Safe Zone
 
-**1. Start with the after-state, not the product.**
-I write one sentence: "After using this, the buyer feels ___." For a budget template, that is "in control." For a meal plan, "relieved." Every visual choice serves that feeling.
+I build in Canva at 1000 × 1500 pixels. I keep all text inside a centered safe zone of 800 × 1200. Titles go in the top third, never the bottom, because the Pinterest overlay buttons (save, share) sit at the bottom-right and eat anything placed there. I've lost a headline to a "Save" button enough times to learn.
 
-**2. Use the 3-second test.**
-I show the pin to someone for three seconds, then hide it. I ask: what would you do next? If they cannot name an action, the pin fails. I iterate until eight of ten people say "click" or "save."
+## The Earned-Progress Visual
 
-**3. Contrast ratio above 4.5:1.**
-I check this in the WebAIM contrast checker. Text on background must pass. Dark text on light cream, or white text on deep slate. No pastel-on-pastel. Motivation dies when text cannot be read.
+Motivation pins fail when they feel like wallpaper. I add one progress element: a checklist with two items already checked, or a progress bar filled to roughly forty percent. Not one hundred percent, because completion feels finished and finished doesn't prompt action. Forty percent says "you've started, keep going." I use Canva's built-in progress bar shape and set the fill color to a single accent, never a gradient.
 
-**4. One focal point, never two.**
-I place the product mockup at 60% canvas width, top third. Headline below it. Nothing else competes. I learned this after a pin with three callouts earned four clicks in a month.
+## Typography That Survives Compression
 
-**5. The specific number rule.**
-I put a concrete figure in the headline. "Save $400 in 30 days" beats "Save money." The number does the motivating. It makes the outcome measurable, which reduces perceived risk.
+Headline: 72pt minimum, bold, sans-serif. I use Montserrat or Inter. Subtext: 36pt, regular weight, max two lines. Anything smaller than 36pt turns to mush when Pinterest compresses the thumbnail. I test every pin by zooming out in Canva to twenty-five percent before exporting; if I can't read the headline at that zoom, it won't survive the feed.
 
-**6. Color as emotional trigger.**
-Warm coral signals energy and action. I use it for "start now" pins. Cool navy signals trust and depth. I use it for finance and planning pins. I limit each pin to three colors plus white.
+## Color: Two Plus One
 
-**7. The save-worthy footer.**
-I add a small line at the bottom: "Save for later." Pins that earn saves get pushed by the algorithm. Saves are the metric I optimize, not likes. A pin with 200 saves and 10 clicks outperforms a pin with 2000 likes and 2 clicks.
+Background in a muted neutral — I use #F5F1EB most often. Text in near-black, #1A1A1A, not pure black because pure black reads as harsh on mobile screens. One accent color for the progress element and the single call-to-action button shape. I rotate the accent across a saved palette of six colors so a board doesn't look like one repeated pin. That palette took me about an hour to build and it prevents the "same pin syndrome" where everything looks identical after twenty posts.
 
-## My Tool Stack
+## The Caption Formula
 
-- Canva Pro for layout, with custom 1000x1500px templates
-- WebAIM contrast checker for accessibility
-- Tailwind for scheduling at 3 pins per day
-- Pinterest Analytics for save rate per pin
+Title field: the action-verb phrase plus a benefit in under fifty characters. Description: one sentence expanding the action, then three bullet points of what's inside the linked content, then a closing question. I never put hashtags in the description anymore — they read as spam and Pinterest's search doesn't weight them the way it used to in my experience.
 
-## The Honest Limitation
+## Honest Limitation
 
-Motivation design only works if the product delivers. I once built a high-converting pin for a planner that had broken links inside. It earned 600 clicks in a week and zero repeat buyers. The pin did its job. The product did not. Motivation design gets attention. Retention comes from the actual thing behind the pin. I now test every product fully before designing its pin, even if that delays publishing by two weeks.
-
-## Weekly Review
-
-Every Friday I pull save rate per pin. Anything under 2% gets redesigned or retired. Anything over 8% becomes a template I reuse. This single habit doubled my earnings in one quarter.
+This system works for pins that link to a specific resource — a template, a worksheet, a short guide. It does not work well for abstract mindset content. When I tried to apply the single-action rule to posts about "building resilience" or "overcoming fear of failure," the titles felt forced and the saves dropped back to baseline. Motivation pins that perform need a concrete deliverable on the other end of the click. If you don't have that deliverable yet, the right move is to build the deliverable first and design the pin second. I learned that by wasting about forty pins on ideas with nothing behind them.
