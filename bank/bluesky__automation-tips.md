@@ -1,15 +1,15 @@
 # Automation tips
 
-# Automation tips that cut my busywork in half
+# 3 Automation Habits That Saved Me ~4 Hours a Week
 
-I run a one-person online business, and these four automations save me roughly six hours a week.
+I used to copy-paste invoice data by hand. Now I don't.
 
-1. Email triage with filters. In Gmail I use labels and filters to auto-archive receipts, route client emails to a "Needs reply" folder, and forward invoices to my bookkeeper. Setup took 45 minutes once.
+**1. Trigger on the boring stuff first.** I started with one flow: new Gmail attachment with "invoice" in the subject → a Google Sheet row. Took 20 minutes to build. Saves roughly 30 minutes a week on its own.
 
-2. Zapier for handoffs. When a new Stripe payment lands, Zapier creates a Notion task, sends a Slack message, and emails a welcome template. No code required.
+**2. Keep a "manual fallback" column.** Every automation I build has a column or tag marking items that failed to process. I review that queue once a day. That's where about 80% of real bugs show up.
 
-3. Text expansion. I use Espanso, which is free and open source, for snippets like addresses, Calendly links, and common replies. Typing ";intro" expands to my standard intro paragraph.
+**3. Batch the human parts.** Automations that need my approval get collected into one daily digest. Approving a dozen items in four minutes beats reacting to a dozen pings scattered across the day.
 
-4. Scheduled backups. A small Python script runs on a schedule to back up my Notion export and Google Drive to a local drive. It took an afternoon to write and saved me from one scare.
+**The trade-off:** early on I over-automated and broke a client report because I never tested empty fields. Now I always throw garbage data at a new flow before trusting it.
 
-Trade-off: automation breaks silently. I review logs weekly and keep a manual fallback for anything money-related. Don't automate what you can't verify.
+Tools I reach for: n8n self-hosted for anything complex, Zapier for quick one-offs, and the Notion API as my storage layer. Start with the single task that annoys you most every week. Automate just that. Expand only after it runs clean for a month.

@@ -1,9 +1,3 @@
-{"type": "reserve_brain_used", "id": "pollinations", "work": "pollinations", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T20:53:00Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T20:53:00Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: ക്രിസ്റ്റ്യാനോ റൊണാള്ഡോ) - post BLOCK", "ts": "2026-12-23T20:53:00Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: ക്രിസ്റ്റ്യാനോ റൊണാള്ഡോ", "ts": "2026-12-23T20:53:00Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ക്രിസ്റ്റ്യാനോ റൊണാള്ഡോ", "ts": "2026-12-23T20:53:00Z"}
-{"type": "reserve_brain_used", "id": "pollinations", "work": "pollinations", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T20:53:04Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-23T20:53:04Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T20:54:07Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-23T20:54:07Z"}
@@ -398,3 +392,9 @@
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Content automation", "ts": "2026-12-23T22:55:08Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T22:55:24Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2026-12-23T22:55:24Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T22:55:38Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T22:55:38Z"}
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: ക്രിസ്റ്റ്യാനോ റൊണാള്ഡോ) - post BLOCK", "ts": "2026-12-23T22:55:38Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ക്രിസ്റ്റ്യാനോ റൊണാള്ഡോ", "ts": "2026-12-23T22:55:38Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T22:55:44Z"}
+{"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation tips", "ts": "2026-12-23T22:55:44Z"}
