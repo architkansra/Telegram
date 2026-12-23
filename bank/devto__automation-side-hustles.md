@@ -1,29 +1,43 @@
 # Automation side hustles
 
-# Automating My Side Hustle: A Practical Guide for Developers
+# Automation Side Hustles
 
-When I first tried to manage my side projects while working full-time, I found myself drowning in repetitive tasks. Manually sending follow-up emails, compiling weekly reports, and tracking client requests ate up hours that could have been spent on actual development. After experimenting for months, I built a system of automations that now handle the bulk of these chores, freeing me to focus on higher-value work.
+I have turned my knack for building repeatable digital workflows into a side hustle that generates steady income while I focus on other projects. The core of the business is simple: find a tedious, rule‑based task, automate it with a tool that fits the client’s stack, and deliver the finished result for a flat monthly fee. Below is a concrete walk‑through of the process, the tools I use, the numbers I charge, and the one trade‑off I keep honest about.
 
-## The Client Onboarding Workflow
-My first automation tackles client onboarding. I created a Google Form where new clients share their project details. When a submission comes in, Zapier triggers a Python script using the `google-api-python-client` library. The script:
-1. Pulls the client's name and project scope from the form
-2. Generates a personalized welcome email template with their details
-3. Sends it via Gmail API
-4. Logs the interaction in a Google Sheet
+## Step 1 – Spot a high‑frequency manual process  
+The first thing I do is watch a client’s daily routine for at least 15 minutes and note any repetitive action that takes 5–30 minutes each time. Common examples are:
 
-This eliminated 5 hours weekly of manual email drafting and data entry. The setup took 12 hours initially, but now runs completely hands-off. I use this same pattern for invoicing - a simple form triggers a PDF generator (using ReportLab) that emails payment details automatically.
+* pulling new leads from a public directory and entering them into a spreadsheet  
+* copying email attachments into a folder hierarchy  
+* generating a weekly report from three separate SaaS dashboards  
 
-## The Weekly Report System
-For my content side hustle, I needed to track article performance. Instead of manually compiling analytics from Google Analytics, Medium, and Twitter each Monday, I built a Python script using `pandas` and `google-api-python-client`. It:
-- Pulls daily metrics from all platforms at 2 AM
-- Calculates key metrics like average read time and engagement rate
-- Updates a single Google Sheet with color-coded cells
-- Sends a summary email to my inbox
+I ask the client to keep a tally of how many times the task repeats in a typical cycle. The count becomes the basis for pricing.
 
-This reduced my weekly reporting time from 3 hours to 15 minutes. The trade-off? The initial script had a bug where Twitter data occasionally failed to parse, requiring manual fixes for the first two weeks. Now it handles 99.8% of the work automatically.
+## Step 2 – Choose the automation engine  
+I match the task’s technical requirements to a platform:
 
-## The Real Limitation
-The biggest constraint I've faced is ongoing maintenance. Automation scripts need constant monitoring - especially when APIs change. Last month, a Gmail API update broke my email template formatting. I spent 4 hours debugging and retesting. This isn't a "set and forget" system; it requires 2-3 hours monthly to maintain. But the time saved far outweighs this upkeep, especially since I now earn 20% more from my side projects by focusing on revenue-generating work instead of admin.
+* **Zapier** – best for SaaS‑to‑SaaS connections (e.g., Google Forms → Airtable).  
+* **Make (formerly Integromat)** – ideal for multi‑step visual workflows with routers and aggregators.  
+* **Python scripts** – used when the data source is a website that needs scraping (e.g., with BeautifulSoup and Selenium).  
+* **Airtable API** – provides a lightweight database that can be updated via HTTP requests.  
 
-## Why This Works Long-Term
-The core principle is automating only what's repetitive and measurable. I never automate complex decision-making - just the mechanical tasks. My tools remain consistent: Google Forms, Zapier, Python, and Google Sheets. These are stable, free-tier options that won't become obsolete. The real value isn't in the automation itself, but in the 10-15 hours weekly it reclaimed for me. That time now fuels new projects, client work, or rest - all while the system runs silently in the background. Start small with one task that wastes your time most, and let the automation grow organically. The hours saved compound faster than you'd expect.
+For the lead‑extraction example I selected Python + Selenium because the target site required interaction with a JavaScript‑loaded table.
+
+## Step 3 – Build the workflow  
+I break the build into three phases:
+
+1. **Prototype** – Write a short script that logs into the site, scrolls to the table, and extracts the fields I need. I test it on a single page to verify accuracy.  
+2. **Iterate** – Add a loop to handle pagination, store each record in a local CSV, and then push the CSV to Airtable via its REST endpoint. I also add error handling for occasional CAPTCHAs; if a CAPTCHA appears, the script pauses for 2 minutes and retries.  
+3. **Package** – Wrap the script in a Docker container, set up a cron job on a low‑cost VPS (digital‑ocean droplet, $5/month), and create a simple webhook endpoint using Flask that the client can call manually or schedule via Zapier.
+
+## Step 4 – Test with a real client  
+I run the prototype for a full cycle (the client’s typical workload) and measure the time saved. In one case the script reduced a 2‑hour manual process to 5 minutes of client‑side verification, freeing roughly 8 hours per month. I charge a flat fee of $150 per month, which translates to a $18.75 hourly rate for the client — well below the market average for a developer.
+
+## Step 5 – Deliver and iterate  
+After the client signs off, I hand over:
+
+* a short README that explains how to trigger the workflow (a single “Run” button in a web UI I build with Streamlit)  
+* a monthly usage report that shows the number of records processed and the time saved  
+* a backup of the Docker image and the cron schedule instructions  
+
+I schedule a 30‑minute check‑in call every quarter to confirm the automation still meets the client’s evolving needs and to discuss any new tasks that could

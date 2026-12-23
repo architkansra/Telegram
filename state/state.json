@@ -32,18 +32,14 @@
   "last_commit": "9eb58529e7de39f8c95b2c07e0cefdf52b7f3384",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0d15\u0d4d\u0d30\u0d3f\u0d38\u0d4d\u0d31\u0d4d\u0d31\u0d4d\u0d2f\u0d3e\u0d28\u0d4b \u0d31\u0d4a\u0d23\u0d3e\u0d33\u0d4d\u0d21\u0d4b",
+    "topic": "Inside Anthropic, AI agents run the show and humans try to catch up - TechCrunch",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "bosch-launches-official-heat-pump-apis-for-local-and-remote-": 1797976554.7215276,
-    "bangladesh-women-apos-s-national-cricket-team-vs-new-zealand": 1797976669.6675375,
-    "how-i-automated-client-onboarding-with-a-29-zapier-template-": 1797976921.6662064,
-    "agent-pipelines": 1797977038.0599556,
     "how-i-made-3k-month-selling-notion-templates-built-by-claude": 1797977607.4293268,
     "the-uncomfortable-truth-about-selling-ai-generated-notion-te": 1797977930.7368412,
     "how-i-built-a-3k-mo-dataset-annotation-pipeline-using-label-": 1797978269.3909338,
@@ -244,7 +240,8 @@
     "beating-optimized-cuda-with-ordinary-rust": 1798059007.8765106,
     "the-dev-gift-exchange-is-now-open-community": 1798059602.469641,
     "show-hn-tracking-hn-sentiment-on-ai-labs-and-their-models": 1798060167.4449854,
-    "i-built-an-agentic-video-editor-without-reading-the-code-ope": 1798061046.4836547
+    "i-built-an-agentic-video-editor-without-reading-the-code-ope": 1798061046.4836547,
+    "inside-anthropic-ai-agents-run-the-show-and-humans-try-to-ca": 1798063903.2129602
   },
   "warmup": {
     "last_run": "2026-12-23 21:48",
