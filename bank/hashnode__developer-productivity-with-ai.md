@@ -1,74 +1,71 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half Without Shipping Worse Code
+# How I Actually Use AI to Ship Code Faster (Without Losing My Mind)
 
-I've been writing production code for over a decade, and for the last two years AI has become a permanent part of my daily workflow. Not as a replacement for thinking — as a multiplier for the boring parts. Here's exactly how I use it, what I measure, and where it bites back.
+I used to think AI coding tools were either magic or garbage, depending on which demo I watched last. After about eighteen months of using them on real client work, my answer is more boring: they're a very good junior engineer who never sleeps, has no ego, and occasionally invents APIs that don't exist.
 
-## The 80/20 Split I Actually Use
+This post is the workflow that survived. Not the one I tried for a week and abandoned. The one I still use.
 
-Roughly 80% of my AI usage falls into three buckets: boilerplate generation, test scaffolding, and reading code I didn't write. The remaining 20% is ad-hoc exploration — "what's the cleanest way to express this regex?" or "explain why this query plan chose a nested loop."
+## The Problem I Was Trying to Solve
 
-I do not use AI to architect systems. I do not let it make decisions about data models, caching strategy, or API contracts. Those are mine. The moment I tried delegating architecture, I spent longer reviewing and reverting than I would have spent writing it myself.
+I'm a solo consultant. I ship full-stack features for clients who pay by the milestone, not by the hour. My bottleneck was never typing speed. It was context switching: jumping between a React component, a Prisma migration, a Stripe webhook handler, and a Slack thread asking "is this done yet?"
 
-## My Daily Setup
+AI didn't make me type faster. It made me stay in the problem longer without breaking flow.
 
-I keep two tools open at all times:
+## My Actual Workflow
 
-- **GitHub Copilot** inside my editor for inline completions
-- **A chat interface** (Claude or ChatGPT) in a side panel for longer conversations
+I use three tools, each with a strict job. Mixing their jobs is where people waste hours.
 
-Copilot handles the micro-work: completing a function signature I've already named, filling in a switch statement's missing cases, writing a repetitive mapping between two objects. The chat handles the macro-work: "here's a 200-line file, find the three places where I'm leaking resources."
+### 1. Copilot for the mechanical stuff
 
-I tried using only one tool for a month. It didn't work. Inline completion is terrible at multi-file reasoning, and chat is terrible at knowing which line I'm currently typing. They serve different loops.
+GitHub Copilot lives in my editor and handles the code I already know how to write but don't want to type. Boilerplate, test scaffolding, CRUD endpoints, repetitive JSX. The rule I follow: if I can describe the next ten lines in one sentence, Copilot writes them.
 
-## The Workflow That Actually Saves Time
+Concrete example: I was building an admin table with sortable columns, pagination, and row selection. I wrote the header component, then typed a comment `// sortable column header with asc/desc indicator` and accepted the suggestion. Copilot generated 40 lines. I changed three variable names and moved on. Total time saved: maybe twelve minutes. That's not glamorous, but twelve minutes times thirty features is a real afternoon.
 
-Here's a concrete example from last week — a task that used to take me three hours now takes ninety minutes.
+The trick is accepting partial suggestions. I never hit "accept all" on a full function. I accept one block, read it, then decide on the next. This sounds slow, but it keeps me from committing code I don't understand.
 
-I needed to add a CSV export endpoint to an existing reporting API. Old flow: read the codebase for an hour to understand the data flow, write the endpoint, write tests, fix the three edge cases I missed, review.
+### 2. A chat model for design, not code
 
-New flow:
+When I'm stuck on architecture, I stop coding and open a chat window. I paste the relevant files, state the constraint in plain English, and ask for three options with trade-offs.
 
-1. **Read first, ask second.** I spent 20 minutes reading the relevant modules myself. Then I pasted the key files into chat and asked: "What's the cleanest integration point for a new export endpoint, and what assumptions would I be making?" The AI's answer was mostly right but missed a caching layer I'd forgotten existed. I corrected it. Good — that correction is the part where my judgment matters.
-2. **Scaffold, don't generate.** I wrote the endpoint signature and the first 10 lines by hand. Then I let Copilot complete the rest. Because I'd established the pattern, the completions were accurate 8 out of 10 times.
-3. **Tests before trust.** I asked chat to generate edge-case tests: empty dataset, single row, Unicode in filenames, malformed date ranges. It produced 14 tests. Six were genuinely useful and uncovered two real bugs. The other eight were duplicates of existing coverage. I kept the six.
-4. **Review the diff like a stranger's PR.** I read every line Copilot wrote as if a junior dev submitted it. Found one place where it had invented a method name that didn't exist. Caught it before CI did.
+Last month I had a billing feature where a payment could be retried three times and I needed idempotency keys that survived server restarts. I described the data model and asked for approaches. The model suggested a Redis lock, a database unique constraint, and an in-memory map. I rejected the in-memory map immediately (obvious), asked it to compare the other two under failure scenarios, and picked the database constraint. The whole decision took twenty minutes. Without it, I would have spent an hour reading docs and then picked the first thing that compiled.
 
-Total: 90 minutes. The 3 hours I saved went to reviewing a teammate's architecture PR — the kind of work AI can't do.
+I do not paste chat output into my codebase. I treat it as a rubber duck that reads faster than I do.
 
-## Numbers I Track
+### 3. A dedicated agent for refactors and migrations
 
-I keep a simple log: task type, estimated time without AI, actual time with AI, and whether I introduced a bug that escaped to review.
+For large mechanical changes, I use an agent-style tool that can edit multiple files. Renaming a domain concept across forty files, upgrading a framework version, migrating from one ORM to another. These are tasks with a clear before and after, which is exactly where agents shine.
 
-Over roughly 200 logged tasks:
+My rule: the task must have a verification step I can run automatically. If I can't write a test or a build command that proves it worked, I don't delegate it. "Make the code cleaner" is not a task. "Rename `user` to `account` everywhere and keep tests green" is.
 
-- Boilerplate and CRUD endpoints: **~55% faster**, near-zero bug rate
-- Test writing: **~40% faster**, but I catch ~15% of generated tests being redundant or wrong
-- Debugging unfamiliar code: **~30% faster**, mostly because AI explains stack traces I'd otherwise Google
-- Refactoring: **~10% faster**, and this is where I'm most cautious
+## Where It Falls Apart
 
-The refactoring number is low because I only accept AI-suggested refactors when I can explain why the new version is better. "It looks cleaner" is not a reason.
+Here's the honest part. AI is terrible at three things in my experience.
 
-## The Honest Limitation
+First, anything with hidden state. If a bug depends on the order events fire, or a race condition in a queue, the model will confidently write a fix that doesn't reproduce the problem. I've wasted hours chasing AI-generated patches for bugs that were in the test setup, not the code.
 
-Here's the trade-off I've accepted: **AI makes me faster at producing code and slower at understanding it.**
+Second, unfamiliar libraries. Give Copilot a library it hasn't seen much of, and it will hallucinate methods. I once spent forty minutes debugging a "method does not exist" error before realizing the suggestion was for a different version of the package. Now I verify every unfamiliar API call against the docs before accepting.
 
-When I write a function by hand, I understand its failure modes. When I accept a completion, I understand the happy path. Three weeks ago I shipped a bug where Copilot had silently changed a `>=` to `>` in a pagination check. It passed my mental review because the code looked familiar. It failed in production for users on the last page.
+Third, security-sensitive code. I never let AI write auth logic, payment validation, or anything touching secrets. I'll use it to explain a standard, but the implementation is mine. The risk of a subtle bug in auth code is not worth the time saved.
 
-My fix: I now require myself to explain, in one sentence, why each accepted completion is correct. If I can't, I rewrite it by hand. This costs maybe 2 minutes per function. It has prevented two similar bugs since.
+## What I Stopped Doing
 
-## Rules I've Set for Myself
+I stopped using AI for code I don't understand. Early on I accepted suggestions for a WebSocket reconnection strategy because it looked right. Three weeks later I was debugging ghost connections at 2am. I rewrote it myself in an afternoon. The AI version was subtly wrong about backoff timing, and I had shipped it without reading it carefully.
 
-1. No AI on code I don't understand. If I can't read it, I can't review it, and if I can't review it, it doesn't ship.
-2. AI suggestions get treated as PRs from a stranger. Same bar, same scrutiny.
-3. Architecture decisions stay human. Always.
-4. Every accepted completion gets a one-sentence justification, even if only in my head.
-5. I block AI when I'm tired. My worst bugs have all come after 9pm with AI assistance.
+Now my rule is simple: if I can't explain the suggestion to a colleague, I don't merge it. This single habit probably saved me more time than all the tools combined.
 
-## What I'd Tell a Skeptical Colleague
+## A Simple Starting Plan
 
-The skeptics on my team said AI would make us lazy. They were half right. It *can* make you lazy — if you let it. The developers I see struggling with AI are the ones who treat it as an answer engine instead of a drafting tool.
+If you're starting from zero, don't install everything at once. Do this:
 
-The ones who benefit treat it like a very fast junior developer: eager, prolific, occasionally wrong, and in need of constant supervision. You wouldn't ship a junior's code unreviewed. Don't ship the AI's either.
+1. Turn on inline completion in your editor for one week. Use it only for boilerplate and tests. Track how many suggestions you actually keep. If it's under thirty percent, your codebase might be too unusual for good completions, or your prompts are too vague.
 
-The productivity gain isn't in the code you write. It's in the code you *don't* have to think about, which frees your attention for the parts that actually matter — design, edge cases, and the three bugs hiding in the logic your AI confidently generated.
+2. Pick one recurring task that annoys you. For me it was writing migration files. Automate just that. Don't generalize yet.
+
+3. After two weeks, add a chat window for architecture questions only. Keep code out of it. Notice whether your decisions get faster or just more complicated. If more complicated, you're asking it to do too much.
+
+4. Add agents only when you have a test suite you trust. Agents without tests are a liability.
+
+## The Real Metric
+
+People ask me how much faster I am now. I honestly don't know, and I think the question is wrong. I ship roughly the same number of features per
