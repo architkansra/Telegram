@@ -1,31 +1,107 @@
 # Content automation
 
-# The Content Automation Stack I Actually Use (And Where It Breaks)
+# How I Automated 60% of My Content Pipeline Without Losing My Voice
 
-I run a content operation that publishes roughly forty pieces a month across a blog, an email newsletter, and two social channels. Doing that by hand would eat about thirty hours a week. With automation, it eats about six. The gap isn't magic — it's a boring, carefully maintained pipeline of small, dumb steps that each do one thing well. Here's exactly what's in it and where it still bites me.
+When I started running a blog alongside my day job, I was spending roughly 15 hours a week on content. Writing, editing, formatting, scheduling, repurposing — it never ended. I was burning out fast and seriously considered quitting. Instead, I spent three weekends building an automation system that now handles about 60% of the mechanical work, leaving me free to focus on the parts that actually require a human brain.
 
-## The pipeline, in order
+Here's exactly what I built, what tools I used, and where it still falls short.
 
-**1. Ideation queue (Airtable).** I keep a single table with columns for topic, angle, target keyword, source links, and status. Every idea goes in here first, regardless of where it came from. Nothing gets written until it has a row. This sounds trivial but it's the step most people skip, and it's why their "automation" produces random content with no internal logic.
+## The Problem: Most Content Work Isn't Writing
 
-**2. Brief generation (Make + a prompt template).** When a row moves to "ready," a Make scenario fires. It pulls the row data, drops it into a fixed prompt template I wrote myself, and sends it to an LLM API. The output is a structured brief: H2 outline, three key points per section, suggested internal links, and a word-count target. Not a draft — a brief. I want the model to organize thinking, not write prose.
+Track your time for one week. You'll likely discover that actual writing is maybe 30-40% of your effort. The rest is:
 
-**3. Drafting (manual, with AI assistance).** Here's where I refuse to fully automate. I take the brief and write the actual piece myself, using the model only for specific sub-tasks: expanding a technical explanation I've outlined in two sentences, generating a comparison table from data I provide, or producing a first pass at a meta description. The voice has to be mine, and full automation makes everything sound like everyone else's content.
+- Research and outline gathering
+- Formatting in your CMS
+- Scheduling social posts
+- Repurposing into email, LinkedIn, or Threads
+- Updating old posts with new links
+- Image resizing and alt text
+- Internal linking checks
 
-**4. Editing pass (Grammarly + a custom checklist).** Automated grammar check, then a manual checklist: Are there concrete numbers? Is every claim supported? Did I remove hedging language? Does the opening avoid generic phrasing? The checklist takes about four minutes per piece.
+That's all mechanical. Mechanical work can be automated. Creative work should stay human.
 
-**5. Publishing and distribution (Make again).** Once published, a scenario pushes the URL to a Buffer queue for social, appends a row to my newsletter draft sheet, and pings a Slack channel. The newsletter still gets a human-written intro paragraph — automation handles the list of links, not the framing.
+## The Stack I Actually Use
 
-**6. Performance logging.** A weekly Make run pulls analytics for each published URL and writes traffic, time-on-page, and conversion data back into the Airtable row. Over time this becomes the dataset that tells me which topics actually earn.
+I tried Zapier, Make, and n8n. I settled on **n8n** for most workflows because it runs self-hosted on a $5/month VPS, which means no per-task pricing. For a solo creator, Make's pricing tiers become painful around 1,000 operations per month. n8n removed that ceiling.
 
-## The honest limitation
+Here's my core stack:
 
-The trade-off nobody advertises: **automation amplifies whatever you feed it.** Feed it good ideas and tight processes, and it scales competence. Feed it vague ideas and sloppy prompts, and it scales garbage faster than you could ever produce by hand. I learned this the hard way during my first month, when I automated drafting end to end and published eleven articles that were technically coherent and completely forgettable. I pulled six of them within a month.
+- **n8n** — workflow orchestration, self-hosted
+- **Notion** — content database and editorial calendar
+- **WordPress REST API** — direct publishing
+- **Buffer** — social scheduling
+- **Mailchimp** — email newsletter delivery
+- **OpenAI API** — first-draft generation and repurposing
+- **Canva API** — template-based image generation
 
-The second, subtler cost is maintenance. Every API change, every tool pricing update, every new platform requirement means the pipeline needs attention. Budget roughly two hours a month just keeping the machinery running — not writing, not publishing, just keeping the integration layer alive.
+Total monthly cost: roughly $47, including the VPS, OpenAI credits, and Buffer's mid-tier plan.
 
-## What I'd tell someone starting out
+## Workflow 1: From Idea to First Draft
 
-Start with step 1 and step 5 only. Get your idea capture and your distribution working. That alone saves about four hours a week with zero quality risk. Add drafting assistance only after you've published at least fifty pieces by hand and know your own voice cold. Automate last, not first.
+I keep a Notion database called "Ideas." Each entry has a title, a target keyword, a rough angle, and a priority tag. When I move an idea to "Approved," an n8n trigger fires.
 
-The system isn't a substitute for judgment. It's a way to spend your judgment on the parts that matter.
+The workflow does this:
+
+1. Pulls the idea from Notion
+2. Sends a structured prompt to the OpenAI API with my brand voice guidelines, target word count (usually 1,200-1,800 words), and a request for an outline first
+3. Returns the outline to Notion as a comment for my review
+4. After I approve the outline (a manual checkbox), it generates the full draft
+5. The draft lands in a Google Doc shared with me for editing
+
+The key detail: I never publish AI drafts directly. I edit every single one. The AI gives me a 70% complete skeleton. My job is to inject personal stories, verify facts, fix tone drift, and add the specifics that make content actually useful. This step alone cut my drafting time from 3 hours to about 45 minutes.
+
+## Workflow 2: Publishing and Internal Linking
+
+Once the edited draft is final, I move it to "Ready" in Notion. Another n8n workflow triggers:
+
+1. Creates the WordPress post via REST API
+2. Sets the category, tags, and featured image from a Canva template
+3. Runs an internal link scan using a simple Python script I wrote that checks my existing posts for keyword matches and suggests 3-5 internal links
+4. Adds those links to the post body
+5. Sets the post to "Draft" status in WordPress — never auto-publishes
+
+I deliberately keep the final publish as a manual click. Automated publishing has bitten me twice — once with a broken image and once with a hallucinated statistic I hadn't caught. The manual gate takes 10 seconds and has saved me from two embarrassing mistakes.
+
+## Workflow 3: Repurposing
+
+This is where automation shines. Once a post is live, a third workflow kicks in:
+
+1. Pulls the published post content
+2. Sends it to OpenAI with prompts for: a 250-word email newsletter version, three LinkedIn posts (each with a different angle), and a five-post Twitter/X thread
+3. Creates drafts in Mailchimp and Buffer for my review
+4. Schedules them across the next two weeks with staggered timing
+
+I review and tweak each piece, but the heavy lifting of reformatting is done. This used to take me half a day per article. Now it's about 20 minutes.
+
+## Workflow 4: Evergreen Maintenance
+
+Every month, n8n pulls all posts older than 90 days and runs a check:
+
+- Are there broken external links? (I use a free link checker API)
+- Have I published newer posts that should be cross-linked?
+- Is the meta description still under 160 characters?
+
+It generates a maintenance report in Notion with specific action items. I spend about 30 minutes per week clearing these.
+
+## The Numbers
+
+Before automation: ~15 hours/week on content operations.
+After automation: ~5.5 hours/week, broken down as:
+
+- Writing and editing: 3.5 hours
+- Social and email review: 1 hour
+- Maintenance: 1 hour
+
+That's a 63% reduction in time. Output increased from 2 posts per week to 4, with no drop in quality as measured by average time-on-page and email click rates.
+
+## The Honest Limitation
+
+Here's the trade-off nobody talks about: **automation amplifies your voice, it doesn't create one.** If your writing is generic, automated repurposing just produces more generic content faster. The AI drafts are competent but flat. They lack the specific anecdote, the contrarian opinion, the admitted mistake that makes someone trust you. Every automated piece still needs a human pass to be worth reading.
+
+Also, the system requires maintenance. When WordPress updates its REST API, or Buffer changes an endpoint, workflows break silently. I've learned to check n8n's execution log every Monday morning. Budget about an hour per week for upkeep, or the whole thing rots.
+
+## Where to Start If You're Building This
+
+Don't build all four workflows at once. Start with repurposing — it's the highest-ROI, lowest-risk automation. Take your last published post, run it through ChatGPT with a prompt for social variations, and manually post them. If that feels useful, automate it. Then add publishing. Then drafting. Then maintenance.
+
+The goal isn't to remove yourself from content. It's to remove yourself from the parts of content that a machine can do, so you can spend your limited hours on the parts only you can do.
