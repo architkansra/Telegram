@@ -1,56 +1,44 @@
 # Creator economy
 
-# The Creator Economy Is Just Direct Sales With Extra Steps
+# The Creator Economy: My Setup for Selling Digital Products Directly
 
-I make most of my online income by teaching one specific skill to a small email list. I do not rely on ad revenue, brand deals, or algorithmic reach. The creator economy, in practice, means building an audience on one platform and moving them to a channel you control before the platform changes its rules.
+I built my first creator funnel after watching ad revenue flatline despite growing traffic. The shift was simple: stop renting attention and start owning the relationship.
 
-Here is how I run it, with the exact tools and numbers I use.
+## What the creator economy means in practice
 
-## The Funnel I Use
+To me, the creator economy is not about going viral or becoming famous. It is about taking one narrow skill, packaging it into a digital product, and selling it directly to the people who need it. I write about spreadsheet automation for small e-commerce shops. That is the entire niche. The audience is small, but the intent is high.
 
-I publish one long-form article per week on my site. I also post short clips on two social platforms, but I treat those as discovery channels only. The goal is not to go viral. The goal is to get visitors to trade an email address for a free checklist.
+## The exact stack I use
 
-My stack costs under $60 per month:
+I keep the tool list short so maintenance does not eat the profit.
 
-- WordPress hosting: $4 per month
-- Email marketing: ConvertKit, free tier until 1,000 subscribers, then $29 per month
-- Digital product delivery: Gumroad (no monthly fee, they take 10 percent per sale)
-- Video recording: OBS Studio (free)
-- Video editing: CapCut (free version)
-- Graphic thumbnails: Canva (free version)
+- **WordPress** for the public site and blog posts.
+- **MailerLite** for the email list. I pay $10 per month once the list passes 1,000 subscribers. Below that, the free tier works.
+- **Gumroad** for product delivery and checkout. They take 10 percent of each sale, and I do not have to manage servers or file hosting.
+- **Stripe** connected to Gumroad for payouts.
+- **OBS Studio** (free) to record short screen tutorials.
+- **Canva** for cover images and PDF worksheets.
 
-When someone joins my list, they get a five-email welcome sequence. Email one delivers the freebie. Emails two through four teach a small concept and share a case study. Email five offers a $47 template pack. Roughly 4 percent of new subscribers buy within the first 30 days.
+I do not use a course platform with a monthly subscription until I am selling at least one product per week. Before that, Gumroad handles everything.
 
-## Numbers That Matter to Me
+## The step-by-step workflow
 
-I track three metrics:
+1. **Pick one problem.** I choose a task that takes my audience more than two hours to figure out alone, such as syncing inventory between two sales channels.
+2. **Write one guide.** I publish a 1,200-word post on WordPress that solves half the problem for free. At the bottom, I link to a paid template that solves it completely.
+3. **Capture the email.** The free guide requires an email address. I send a five-email welcome sequence over two weeks. Each email teaches one small tactic and links back to the paid product.
+4. **Sell a digital product.** I sell a Notion template and a spreadsheet bundle for $29. Gumroad delivers the file immediately after payment.
+5. **Repeat weekly.** I publish one new post every Monday. The older posts keep collecting email signups, so the list grows even when I am not promoting actively.
 
-1. **Subscriber value**: Each email subscriber is worth about $1.20 per month across all products.
-2. **Landing page conversion**: 32 percent of cold traffic opts in for the freebie.
-3. **Email open rate**: 38 percent average across the welcome sequence.
+## What the numbers actually look like
 
-If I send one broadcast to 2,000 subscribers and 5 percent buy a $47 product, that is $4,700 from a single email. I do not need millions of followers. I need a few hundred people who trust a specific recommendation.
+In a typical month, my site gets about 4,000 visitors. Roughly 3 percent join the email list, which is about 120 new subscribers. From the full list, about 1.5 percent buys the $29 product in a given month. If the list is 2,000 people, that is 30 sales, or $870 gross. Gumroad keeps $87, leaving $783. After the MailerLite fee, I keep roughly $773.
 
-## The Content Rule
+That is not life-changing money, but it is predictable. The same post written 18 months ago still brings in sales because it ranks for a specific search phrase.
 
-I only create content about problems I have already solved for paying clients. If I cannot point to a specific result I produced for someone else, I do not teach it. This keeps the material concrete and prevents the generic advice that floods most creator niches.
+## One honest limitation
 
-My publishing workflow takes four hours per week:
+The trade-off is audience ownership. Gumroad controls the checkout, and MailerLite controls the inbox. If either platform changes its terms or suspends an account, the income stops immediately. I export my email list every month and keep a backup of every digital file on my own hard drive, but I still cannot move my customers’ payment information without asking them to re-enter it. Platform dependency is the cost of not building a custom checkout from scratch.
 
-- Monday: Outline and draft the article (2 hours)
-- Wednesday: Record and edit one short video (1 hour)
-- Friday: Load the email, schedule social posts, check Gumroad analytics (1 hour)
+## How to start without quitting your job
 
-## One Honest Limitation
-
-The biggest trade-off is audience ownership versus reach. Social platforms will show your content to thousands of people for free, but they own the relationship. If your account is restricted or the algorithm changes, you lose access to those people overnight. Moving followers to an email list solves that, but email grows much slower than viral video views. You trade speed for control, and the early months feel slower than they look on someone else's highlight reel.
-
-## Getting Started
-
-1. Pick one skill people will pay to learn faster.
-2. Set up a simple WordPress site and a free email account.
-3. Create one free resource that solves a narrow problem.
-4. Write one article per week that links to that resource.
-5. After 100 subscribers, offer a paid product priced between $27 and $97.
-
-The creator economy works when you stop trying to entertain everyone and start helping a specific group solve a specific problem. Everything else is distribution.
+Do not build a course first. Build a checklist, a template, or a short video series and sell it for under $25. Use the money to pay for the tools, not to cover living expenses
