@@ -1,71 +1,70 @@
 # Automation merch quote
 
-# How I Automated Merch Quotes and Cut Response Time to Under 3 Minutes
+# Automation Merch Quote: My Simple System for Turning One Line Into a Pinterest Pin
 
-I run a small custom merch business — shirts, hoodies, mugs, the usual. For the first two years, every quote was a manual spreadsheet dance: client describes what they want, I look up blank costs, calculate print fees, add margin, format an email, send. Average time per quote was about 18 minutes. I was losing orders to competitors who replied faster.
+I use one short quote to anchor a lot of my merch-related Pinterest pins, but the quote only works if the design and wording stay brutally simple. My rule is 12 words or fewer, one clear idea, and one visual focal point. If the quote needs explaining, it is not ready.
 
-So I automated the quoting pipeline. Here's the exact setup, what it cost, and the one trade-off I still live with.
+## The Quote I Start With
 
-## The Stack
+> Automate the repeatable. Protect the creative.
 
-- **Airtable** as the single source of truth for blank costs, print method pricing, and margin rules
-- **Typeform** for client intake (item, quantity, colors, print locations, deadline)
-- **Zapier** to glue intake → Airtable lookup → quote generation
-- **PandaDoc** to send a branded, signable quote PDF
-- **Slack** notification to me for any quote over $500 so I can review before it goes out
+That line works because it names a tension almost every seller understands: repetitive tasks eat the time needed for design, product research, and customer communication. It is also broad enough to fit stickers, shirts, mugs, tote bags, and digital downloads without sounding tied to one niche.
 
-Total monthly cost: $68. Airtable Pro at $20, Typeform at $25, Zapier at $19.99, PandaDoc at $3, essentially free on their lowest tier.
+## My Pin Design Setup
 
-## The Airtable Schema
+I build the pin in Canva at 1000 x 1500 pixels. I keep the background a single solid color with a contrast ratio that passes basic readability checks. My working palette is usually:
 
-Three tables matter:
+- Background: charcoal or warm cream
+- Text: off-white or near-black
+- Accent: one muted color used only for a small underline, border, or word highlight
 
-1. **Blanks** — SKU, supplier, cost per unit at tier breaks (1–11, 12–24, 25–49, 50+), lead time
-2. **Print Methods** — screen print, DTG, embroidery, DTF; setup fee, per-unit cost, color-count multiplier, minimum quantity
-3. **Margin Rules** — a simple lookup: under $100 order = 2.5x markup, $100–$500 = 2.2x, over $500 = 2.0x
+For fonts, I pair one bold sans-serif for the main quote and one simple serif or rounded sans for a small supporting line. I avoid more than two font families because extra variety makes the quote feel like a flyer instead of a pin.
 
-The magic is a single formula column in Blanks that calculates total blank cost given quantity. Zapier passes quantity from Typeform, Airtable returns the tiered cost, then a second Zap step calculates print cost based on locations and colors, then applies margin.
+A typical layout looks like this:
 
-## The Zap Flow
+1. Top third: small category label, such as "Merch Seller Note"
+2. Middle: the quote in large type
+3. Bottom third: one short promise, such as "One workflow, fewer manual steps"
 
-1. New Typeform submission → create Airtable record in "Quotes" table
-2. Lookup Blanks and Print Methods by the item/method the client selected
-3. Run a Code step (Python) that calculates: blank cost + print cost + setup fees, then applies margin rule based on order total
-4. Generate a PandaDoc document from a template, populated with line items, total, and validity date (7 days)
-5. Send to client email automatically
-6. Post summary to my Slack channel
+I keep margins at roughly 80 pixels on all sides. That leaves room for Pinterest cropping and keeps text away from the edges.
 
-End to end: about 2 minutes 40 seconds from form submission to quote in inbox.
+## The Caption and Link Strategy
 
-## Intake Form Design
+The pin image carries the emotion; the caption carries the usefulness. I write captions in three parts:
 
-This mattered more than I expected. The form asks, in order:
+1. One sentence that restates the problem.
+2. One sentence that states the outcome.
+3. One clear next step.
 
-- What item? (dropdown of 12 product types — not 40, I consolidated)
-- Quantity? (number input, validated min 12)
-- Print method? (radio, with one-line descriptions)
-- Number of print locations? (1, 2, or full front/back)
-- Colors per location? (1–4)
-- Deadline? (dropdown: standard 10 business days, rush 5, super rush 3)
-- Artwork ready? (yes/no — affects whether I flag for art fee)
+Example:
 
-I cut questions about "preferred brand" and "budget" because they added friction and I can ask those after the quote lands. Conversion on the form went from about 31% to 58% after trimming.
+> Repetitive merch tasks can swallow the time needed for better products. A simple automation layer can handle the predictable work. Save this pin and use it as a checklist starter.
 
-## The One Honest Limitation
+I add 3 to 5 relevant keywords naturally, not stuffed. I prefer terms like "merch automation," "print on demand workflow," "seller productivity," and "creative time." I avoid trendy phrases because they age quickly and do not help evergreen search.
 
-The system handles 90% of standard orders cleanly. The 10% it breaks on are mixed-item orders — say 24 hoodies plus 48 tees plus 12 mugs, all with different print methods. My Airtable formula assumes one item type per quote. When someone submits a mixed cart, the Zap still fires and produces a quote, but it only prices the first item. I catch these manually because I added a Zapier filter: if the Typeform "item count" field is greater than 1, skip auto-send and route to a Slack "manual review" channel instead.
+For the destination link, I send people to a page with one primary action: read the full workflow, download the checklist, or view a product example. I do not stack multiple calls to action on the same page because attention drops fast after the first click.
 
-That's the trade-off. Building true multi-line quoting would require a more complex data model and probably a custom app. For my volume — roughly 60 quotes a month, of which maybe 6 are mixed — manual handling on those is cheaper than engineering the fix. I revisit it every quarter. So far, the threshold hasn't justified the build.
+## My 15-Minute Production Checklist
 
-## Results After Three Months
+1. Write the quote and cut it to 12 words or fewer.
+2. Choose one background color and one accent color.
+3. Set the quote in the middle third of a 1000 x 1500 canvas.
+4. Add a small category label at the top.
+5. Add one supporting line at the bottom.
+6. Export as PNG at standard quality.
+7. Write the caption using the three-part structure.
+8. Save the pin to a dedicated board with a clear, searchable name.
+9. Record the keyword used, image file name, and destination link in a simple tracker.
+10. Reuse the same layout with a new quote later.
 
-- Average quote turnaround: 18 minutes → 2 minutes 40 seconds
-- Quote-to-order conversion: 22% → 34%
-- Time spent quoting per week: ~6 hours → ~45 minutes
-- First-order clients who mentioned "fast response" in feedback: roughly 40%
+That last step matters. Layout consistency builds recognition. I would rather have 20 pins that look like they belong together than 20 pins that each try a new design idea.
 
-The conversion bump surprised me most. I expected speed to help; I didn't expect it to be the single biggest lever. Clients apparently interpret fast, clean quotes as competence.
+## A Small Automation Layer I Actually Use
 
-## If You're Starting From Scratch
+I keep automation light because too many moving parts create maintenance work. My basic setup is a spreadsheet with columns for quote, keyword, image file name, board, destination link, and status. A simple automation sends a reminder when a pin has been sitting in "draft" for more than 7 days. That single reminder prevents backlog creep without adding a complex tool stack.
 
-Don't automate first. Run 30 manual quotes, log every field you actually use, and note which questions clients hesitate on. That becomes your form. Then build the Airtable model around real data, not assumed data. The biggest mistake I see people make is automating a process they haven't done enough times to understand.
+I also keep a folder of approved quote lines. When I have spare creative energy, I write 10 to 15 lines at once. Later, I only need to design, not brainstorm under pressure.
+
+## Honest Limitation
+
+Quote pins are not a reliable traffic engine by themselves. They can earn saves and shares, but clicks depend heavily on the destination page and the promise attached to the image. If the quote is vague, the pin becomes
