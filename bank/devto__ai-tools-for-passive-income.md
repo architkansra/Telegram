@@ -1,120 +1,70 @@
 # AI tools for passive income
 
-# Building Passive Income with AI‑Powered Tools
+# I Built Three Small Passive-Income Streams With AI Tools — Here's the Actual Setup
 
-I’ve spent the past several years experimenting with a handful of AI tools that generate consistent revenue with minimal ongoing effort. The goal of this post is to give you a practical playbook—exact tools, concrete steps, and realistic expectations—so you can start earning passive income without getting lost in hype.
+I'm a developer who got tired of trading every hour for dollars. Over the last couple of years I experimented with AI tools to build income streams that mostly run without me. Three of them actually stuck. None made me rich, but together they cover my rent most months. Here's the exact stack, the numbers, and where each one leaks.
 
----
+## Stream 1: A Niche Template Pack on Gumroad
 
-## 1. Choose a Niche You Understand
+I built a pack of Notion + Zapier automation templates for freelance designers. The content itself took about a week using ChatGPT for copy and Claude for structure reviews. I used Midjourney to generate cover images and Canva to lay out the PDF.
 
-Passive income is easiest when you already know the market. Pick a niche that:
+- **Build time:** ~40 hours
+- **Price:** $29
+- **Ongoing time:** ~2 hours/month (answering support emails)
+- **Monthly revenue:** $300–$800 depending on whether I mention it somewhere
+- **Costs:** Gumroad fees (10% + processing), ~$20/month in tool subscriptions
 
-1. **Has repeat demand** – e.g., home fitness, personal finance, pet care, or indie game development.
-2. **Allows content or product creation** – blogs, e‑books, courses, digital assets, or SaaS.
-3. **Supports monetization** – ad networks, affiliate programs, subscriptions, or direct sales.
+The part that actually matters is distribution. Gumroad's discovery is weak. Most sales come from one Twitter thread and a pinned Reddit post in r/freelance that I refresh every few months. AI wrote the templates; it did not find the buyers.
 
-*Example:* I started with “budget‑friendly home workouts.” The audience is large, content is evergreen, and monetization options are abundant.
+## Stream 2: A Faceless YouTube Channel With AI Voiceover
 
----
+I run a channel about obscure software tips. Pipeline:
 
-## 2. Content Generation – ChatGPT / Claude / Gemini
+1. Topic research with Perplexity (I still verify every fact manually).
+2. Script draft with Claude, then I rewrite the intro and hook myself.
+3. Voiceover with ElevenLabs.
+4. Visuals from stock clips plus AI-generated B-roll.
+5. Editing in DaVinci Resolve, assembly time about 3 hours per video.
 
-### What I Use
-- **ChatGPT (OpenAI)** for long‑form copy, scripts, and FAQs.
-- **Claude (Anthropic)** for quick, casual blog intros or social‑media captions.
-- **Google Gemini** for SEO‑friendly keyword‑rich outlines.
+- **Cadence:** 2 videos/week
+- **Time per video:** 4–5 hours total
+- **Monthly revenue:** $400–$1,200 (AdSense) + occasional sponsorships
+- **Tools cost:** ~$60/month
 
-### Workflow
+The honest limitation: YouTube's algorithm rewards consistency, and I've burned out twice trying to keep the cadence. AI cuts production time by maybe 60%, but it does not remove the need for taste. Bad scripts with great voiceovers still flop.
 
-| Step | Tool | Prompt | Output |
-|------|------|--------|--------|
-| 1 | Gemini | “Generate a 2000‑word article outline on *budget‑friendly home workouts* for beginners.” | 10‑section outline, each with a headline. |
-| 2 | ChatGPT | “Write the introduction for section 1. Include a hook, problem statement, and a brief solution.” | 300‑word engaging intro. |
-| 3 | ChatGPT | “Create a 5‑minute workout routine script.” | Step‑by‑step routine with timing. |
-| 4 | Claude | “Draft 3 Instagram captions for the workout routine.” | Short, punchy captions. |
+## Stream 3: A Micro-SaaS With AI-Generated Boilerplate
 
-*Tip:* Store all prompts in a Google Sheet. Tag them with “Niche”, “Content Type”, and “Tool” so you can reuse or tweak them later.
+This is the one that felt most "real" to me. I built a small API that cleans and normalizes CSV files for data analysts. Boring problem, paying audience.
 
----
+- **Stack:** FastAPI, PostgreSQL, Stripe, deployed on a $12/month VPS
+- **Boilerplate:** GitHub Copilot + Cursor generated roughly 60% of the code
+- **Time to MVP:** 3 weekends
+- **Pricing:** $9/month, ~140 paying users
+- **Monthly revenue:** ~$1,100
+- **Churn:** 6–8%/month, which is the killer
 
-## 3. Automate Publishing with WordPress + Zapier
+I used AI heavily for the boring parts — CRUD endpoints, validation schemas, test scaffolding. I did *not* trust it for billing logic or anything touching money. That's a hard rule I'd keep.
 
-1. **Set up a self‑hosted WordPress site** (or use a managed host that supports WP‑CLI).
-2. **Create a “Draft” workflow**:
-   - **Zapier** monitors a Google Sheet row. When a new row appears, it triggers a *Create Post* action in WordPress.
-   - Fields: Title, Body, Tags, Categories, Featured Image URL.
-3. **Schedule** posts via WordPress’s built‑in scheduler. Zapier can also set the publish date/time.
+## What Didn't Work
 
-*Result:* A new article appears on the site with no manual intervention after the initial setup.
+- **AI-written blog spam for affiliate income.** I tried it. Google buried it. Not worth the domain cost.
+- **Print-on-demand with AI art.** Margins are thin and the market is flooded. Maybe $40/month at peak.
+- **"Fully automated" AI agents.** Every demo I tried needed babysitting. I spend more time fixing than it saves.
 
----
+## The Pattern I Noticed
 
-## 4. Monetization Strategies
+The tools that pay are the ones where AI removes production friction but a human still owns the judgment: topic selection, quality bar, pricing, customer support. The tools that disappoint are the ones where I tried to remove myself entirely.
 
-| Strategy | How to Implement | Typical ROI |
-|----------|------------------|-------------|
-| **AdSense / Media.net** | Insert ad units after every 300 words. | 2–4 USD CPM, depends on traffic. |
-| **Affiliate Links** | Use Amazon Associates or niche‑specific programs. Embed links in relevant sections. | 5–15 % commission on sales. |
-| **Digital Downloads** | Create PDFs or video tutorials. Offer them via Gumroad or Payhip. | $15–$30 per download. |
-| **SaaS Mini‑App** | Build a simple Chrome extension (e.g., “Workout Timer”). Host on Heroku; charge $5/month. | $50–$200/month after 200 users. |
-| **Membership / Substack** | Offer a newsletter with exclusive content. | $5–$10/month per subscriber. |
+## My Honest Limitation
 
-*Trade‑off:* Ads generate passive revenue but can clutter the experience. Affiliates require trust; users will skip links if they feel the content is too salesy.
+I still can't fully automate any of these. The template pack needs updates when tools change. The channel needs me to actually care about the topics. The SaaS needs bug fixes and churn conversations. If you're looking for "set it and forget it," AI is not that — it's more like a very fast junior employee who needs a clear spec and a review.
 
----
+## If You Want to Start This Week
 
-## 5. SEO & Traffic Boost – SurferSEO + Ahrefs
+1. Pick one boring problem you already understand deeply.
+2. Use AI to build a minimum version, not a full product.
+3. Sell it manually to 10 people before automating anything.
+4. Measure time spent honestly — "passive" usually means "low active," not "zero active."
 
-1. **Keyword Research** – Ahrefs: find long‑tail keywords with 200–500 searches/month, low difficulty (< 30).
-2. **Content Optimization** – SurferSEO’s “Content Editor” provides real‑time keyword density, heading structure, and backlink suggestions.
-3. **Internal Linking** – Use a simple WordPress plugin (e.g., **Yoast**) to auto‑link relevant posts.
-
-*Example:* For the “budget‑friendly home workouts” article, target “cheap home workout equipment” and “5‑minute full‑body routine”. SurferSEO recommends a 1.5% keyword density and 3 internal links.
-
----
-
-## 6. Automation of Email Outreach – Mailchimp + Zapier
-
-1. **Trigger:** New post published → Zapier sends a “New Article” email to your list.
-2. **Template:** Keep it short—headline, 2‑sentence hook, CTA to read the article.
-3. **Segmentation:** Tag subscribers who click on workout content for future targeted offers.
-
-*Result:* 1–2% click‑through rate on average; 0.5–1% conversion to paid products.
-
----
-
-## 7. Analytics & Iteration
-
-- **Google Analytics** for traffic, bounce rate, average time on page.
-- **Hotjar** for heatmaps to see where readers click.
-- **Revenue Dashboard** in Stripe or PayPal for affiliate and product sales.
-
-*Iteration loop:* Every 4–6 weeks, review top‑performing posts, tweak headlines, refresh content, or repurpose into a new format (e.g., podcast episode or YouTube video).
-
----
-
-## 8. Honest Limitation
-
-The biggest trade‑off is the **initial time investment**. Setting up the content pipeline, writing high‑quality AI‑generated material, and configuring automations can take 30–40 hours in the first month. Once the system is running, the incremental effort drops to a few hours per week for monitoring and minor updates.
-
----
-
-## 9. Quick Start Checklist
-
-| ✔️ | Item |
-|----|------|
-| 1 | Pick niche and confirm monetization options |
-| 2 | Create Google Sheet with prompts and content plan |
-| 3 | Set up WordPress site & install necessary plugins |
-| 4 | Build Zapier workflows for content import & email |
-| 5 | Write first 5 AI‑generated articles |
-| 6 | Optimize for SEO with SurferSEO |
-| 7 | Launch ads & affiliate links |
-| 8 | Monitor analytics, adjust strategy |
-
----
-
-### Final Thought
-
-AI tools give you the speed and scale to publish content rapidly, but the human touch—knowing your audience, crafting trustworthy offers, and iterating on data—remains essential. Build the system, test it, and let the passive streams grow. Happy earning!
+The boring truth: the AI part is the easy part. The hard part is still distribution and taste.
