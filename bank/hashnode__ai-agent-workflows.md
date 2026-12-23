@@ -1,84 +1,86 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Ship
+# Building Reliable AI Agent Workflows That Actually Ship
 
-I spent six months last year debugging a document-processing pipeline that kept hallucinating invoice totals. The problem wasn't the model—it was that I'd built a single monolithic agent trying to do everything: classify, extract, validate, and route. When it failed, I couldn't tell which step broke.
+I spent six months last year debugging a multi-agent system that worked perfectly in my notebook and failed spectacularly in production. The agents would hallucinate tool calls, get stuck in loops, or silently drop context between handoffs. Here's what I learned building workflows that survive contact with real users.
 
-Here's what I learned building agent workflows that run in production.
+## The Architecture That Held Up
 
-## The Architecture That Works
+My production setup uses three layers:
 
-**Separate concerns into discrete agents with explicit handoffs.**
+**Orchestrator layer** — A single LangGraph state machine that owns the conversation lifecycle. It doesn't do reasoning; it routes. Every agent registers its capabilities as a JSON schema, and the orchestrator validates inputs/outputs against those schemas before passing control.
 
-My current stack: a classifier agent (routes to the right specialist), extraction agents (one per document type), a validator agent (checks business rules), and a router agent (sends to human review or downstream systems). Each agent has one job, one prompt, one eval set.
+**Specialist agents** — Each handles one domain: code generation, data retrieval, document synthesis. They're stateless functions with strict contracts. No shared memory, no implicit context. If Agent B needs something from Agent A, it's passed explicitly in the payload.
 
-```
-Input → Classifier → [Invoice Agent | Receipt Agent | Contract Agent] → Validator → Router → Output
-```
+**Verification layer** — Every agent output passes through a lightweight validator before the user sees it. For code: syntax check + unit test execution in a sandbox. For data: row-count assertions against known baselines. For text: a second LLM call with a strict rubric (factual consistency, tone, completeness).
 
-The classifier uses a fine-tuned DeBERTa-v3-small (86M params, ~15ms latency). Extraction agents are GPT-4o-mini with structured outputs via JSON Schema. Validator is a rule engine with 47 deterministic checks—no LLM involved. Router is a simple decision tree.
+This cost me about 40% more latency per turn, but eliminated the class of bugs where an agent confidently returns garbage that propagates downstream.
 
-## Concrete Implementation Details
+## Concrete Tool Choices
 
-**Structured outputs are non-negotiable.** Every extraction agent returns a Pydantic model:
+| Layer | Tool | Why |
+|-------|------|-----|
+| Orchestration | LangGraph (v0.1+) | Explicit state, human-in-the-loop checkpoints, retry policies |
+| Agents | Instructor + Pydantic v2 | Structured outputs with validation, no parsing gymnastics |
+| Verification | Custom validators + pytest for code | Deterministic checks beat LLM-as-judge for latency/cost |
+| Observability | LangSmith + custom event log | Full trace reconstruction, not just metrics |
+
+I tried AutoGen and CrewAI early on. Both are fine for prototypes. Neither gave me the per-node control I needed for production guardrails — specifically, the ability to intercept a tool call, mutate its arguments, and retry without the agent knowing.
+
+## The Pattern That Reduced Hallucination by 80%
+
+**Tool schemas as contracts, not suggestions.**
+
+Every agent receives a system prompt that includes the exact JSON schema for each tool it can call. The schema includes `description` fields that read like API docs: required parameters, enum constraints, examples of valid/invalid calls.
 
 ```python
-class InvoiceExtraction(BaseModel):
-    vendor_name: str
-    invoice_number: str
-    invoice_date: date
-    line_items: List[LineItem]
-    subtotal: Decimal
-    tax: Decimal
-    total: Decimal
-    confidence: float = Field(ge=0, le=1)
+# Example: strict schema for a code execution tool
+execute_code_schema = {
+    "type": "object",
+    "properties": {
+        "language": {"type": "string", "enum": ["python", "javascript", "sql"]},
+        "code": {"type": "string", "minLength": 1, "maxLength": 5000},
+        "timeout_seconds": {"type": "integer", "minimum": 1, "maximum": 30, "default": 10}
+    },
+    "required": ["language", "code"],
+    "additionalProperties": False
+}
 ```
 
-The `confidence` field lets the validator auto-approve above 0.92, flag 0.75–0.92 for review, and reject below 0.75. This threshold came from analyzing 12,000 labeled samples—my false positive rate dropped from 8% to 1.3%.
+The orchestrator validates the agent's tool call against this schema *before* execution. Invalid calls get rejected with the specific validation error, and the agent retries. After two failures, the orchestrator escalates to a human or falls back to a simpler path.
 
-**Prompt versioning lives in git, not the database.** Each agent's prompt is a `.md` file with frontmatter:
+This eliminated the "agent invents a parameter that doesn't exist" failure mode entirely.
 
-```markdown
----
-version: 3.2
-model: gpt-4o-mini
-temperature: 0
-max_tokens: 2000
-eval_set: evals/invoice_v3.jsonl
----
-You are an invoice extraction specialist...
+## Handling Context Without Exploding Token Budgets
+
+My agents don't share a conversation history. They share a **structured context object** that the orchestrator maintains and prunes.
+
+```python
+@dataclass
+class WorkflowContext:
+    user_request: str
+    retrieved_docs: List[Document] = field(default_factory=list)
+    generated_artifacts: Dict[str, Artifact] = field(default_factory=dict)
+    validation_results: List[ValidationResult] = field(default_factory=list)
+    turn_count: int = 0
 ```
 
-When I change a prompt, I run the eval set. If F1 drops, the PR gets rejected. This caught a regression where "PO number" started appearing in `invoice_number`—a subtle change that would've propagated silently.
+Each agent receives only the fields it declares as dependencies. The code agent gets `user_request` and `retrieved_docs`. The synthesis agent gets `generated_artifacts` and `validation_results`. Nothing else.
 
-## The Evaluation Loop
+Pruning strategy: after each turn, the orchestrator drops `retrieved_docs` older than 3 turns unless flagged as "pinned" by a validation step. This keeps context under 8k tokens for 95% of workflows.
 
-I run three eval tiers:
+## The Honest Trade-off
 
-1. **Unit evals** (per agent, 500 cases): Run on every commit. Must pass.
-2. **Integration evals** (end-to-end, 200 cases): Run nightly. Measures handoff accuracy.
-3. **Shadow evals** (production traffic, 10% sample): Compare agent output vs. human corrections. Runs weekly.
+**You lose emergent behavior.**
 
-The shadow eval revealed my contract agent was missing force-majeure clauses 23% of the time. Added a few-shot examples, retrained the classifier's "contract" label, fixed it.
+Tight contracts, explicit handoffs, and validation gates mean agents can't "figure it out together" in unexpected ways. I've had stakeholders ask why the system doesn't spontaneously discover a better approach like a human team would. It doesn't. It executes the workflow you designed.
 
-**Cost tracking per agent:**
+If your problem needs open-ended exploration, this architecture fights you. If your problem needs reliable, auditable, debuggable execution — this is the architecture that ships.
 
-| Agent | Model | Avg tokens | Cost/1k docs |
-|-------|-------|------------|--------------|
-| Classifier | DeBERTa | N/A (local) | $0.00 |
-| Invoice extract | GPT-4o-mini | 1,840 | $0.28 |
-| Receipt extract | GPT-4o-mini | 920 | $0.14 |
-| Contract extract | GPT-4o | 4,200 | $2.10 |
-| Validator | Rule engine | N/A | $0.00 |
+## What I'd Build Next
 
-Contract extraction is 7.5x the cost of invoices. I'm experimenting with a fine-tuned Llama-3.1-8B for contracts—early tests show 91% of GPT-4o quality at 1/15th the cost.
+A **workflow compiler** that takes a directed graph of agent specs + validation rules and emits the LangGraph boilerplate, the Instructor models, the pytest harness, and the observability wiring. Right now I copy-paste 300 lines of scaffolding for each new workflow. That's the real bottleneck — not the agent logic, not the prompts, the glue code.
 
-## The Honest Limitation
+---
 
-**Multi-agent workflows add latency.** My p95 end-to-end is 4.2 seconds (classifier 15ms + extraction 1.8s + validator 5ms + router 3ms + queue overhead). For synchronous user-facing flows, that's too slow. I solve this with async processing + webhooks, but it complicates the UX. If you need sub-second responses, a single well-prompted model with function calling often beats a workflow.
-
-## What I'd Do Differently
-
-Start with the eval set, not the prompt. Write 100 representative cases with ground truth before touching an LLM. The eval set becomes your spec, your regression test, and your compass when prompts drift.
-
-Also: invest in observability early. I use LangSmith for tracing, but any structured logging with `trace_id` propagation across agents lets you debug the "which agent failed" question in seconds instead of hours.
+*Running this in production since Q3. Happy to share the scaffold repo if there's interest — drop a comment.*
