@@ -1,116 +1,80 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Pay My Rent
+# How I Built Three Automation Side Hustles That Pay My Mortgage
 
-I didn't set out to build a portfolio of automated income streams. I just got tired of doing the same repetitive tasks for clients and started asking: "What if this ran without me?"
+I didn't set out to build a portfolio of automation income streams. I started with a single Python script that saved me four hours of manual data entry every week at my day job. That script became the template for everything that followed.
 
-Three years later, three systems cover my rent. Here's exactly how each one works, what it costs to run, and where they break.
+## The First Hustle: E-commerce Product Data Enrichment
 
----
+A friend runs a mid-sized Shopify store selling kitchen gadgets. Their supplier sends a CSV with 2,000 SKUs every month — bare bones: title, SKU, cost. No descriptions, no SEO keywords, no images. My friend was paying a VA $18/hour to manually enrich each listing. At 15 minutes per product, that's 500 hours a month.
 
-## Hustle 1: E-commerce Product Description Generator
+I wrote a Python pipeline that:
+- Pulls the supplier CSV via SFTP (paramiko)
+- Queries Google Custom Search API for competitor product pages matching each SKU
+- Extracts descriptions, specs, and images using BeautifulSoup + regex patterns I tuned over three months
+- Generates SEO-optimized titles and meta descriptions using a fine-tuned GPT-3.5 model (cost: ~$12/month in API calls)
+- Pushes enriched data back to Shopify via their Admin API
 
-**Monthly revenue:** $1,200–$1,800  
-**Time to build:** 6 weeks  
-**Ongoing maintenance:** 2 hours/month
+The pipeline runs on a $5/month DigitalOcean droplet triggered by a cron job. First month processed 2,000 SKUs in 47 minutes. My friend now pays me $800/month — less than half the VA cost — and I spend maybe 30 minutes a month monitoring logs and handling edge cases.
 
-### The problem
-Shopify store owners with 500+ SKUs hate writing product descriptions. They'll pay $3–$5 per SKU for decent copy, but agencies charge $15–$25 and take weeks.
+**Tool stack:** Python 3.11, requests, beautifulsoup4, openai, shopify-api-python, cron, loguru for structured logging.
 
-### The stack
-- **Frontend:** Simple Next.js dashboard (Vercel free tier)
-- **Backend:** Python FastAPI on Railway ($5/month)
-- **LLM:** GPT-4o-mini via API (~$0.00015 per 1K tokens)
-- **Queue:** Redis + BullMQ for batch jobs
-- **Auth:** Clerk free tier (up to 10K MAU)
-- **Payments:** Stripe Connect for marketplace payouts
+## The Second Hustle: Real Estate Lead Scoring for a Local Brokerage
 
-### How it works
-1. Store owner installs the Shopify app (OAuth, 3 clicks)
-2. Selects products needing descriptions
-3. Chooses tone: "technical," "lifestyle," "minimalist," "conversion-focused"
-4. System pulls product data (title, vendor, tags, images via alt text)
-5. Batched prompts sent to GPT-4o-mini with few-shot examples per tone
-6. Results written back via Shopify Admin API
-7. Owner reviews/edits in dashboard, clicks "Publish All"
+A brokerage owner I met at a meetup was drowning in Zillow/Realtor.com leads. Their agents were calling every lead equally — 200+ per week — with a 3% conversion rate. They needed prioritization.
 
-### The numbers
-- Average job: 200 SKUs
-- API cost per job: ~$0.40
-- Charge: $3.50/SKU = $700/job
-- Net per job: ~$650 after Stripe fees, hosting, domain
-- 2–3 jobs/month = rent covered
+I built a scoring model using:
+- Public record data from the county assessor API (property value, ownership history, tax delinquency)
+- Lead behavior signals from their CRM webhook (email opens, link clicks, property views, time on site)
+- Demographic enrichment via Clearbit's free tier (company, role, estimated income bracket)
 
-### The limitation
-**Image-heavy products (furniture, art, clothing) still need human eyes.** The alt text rarely captures texture, fit, or room context. I added a "flag for review" toggle, but 15% of SKUs still get manual edits. Can't fully automate visual judgment.
+The model is a simple XGBoost classifier trained on 18 months of their historical conversion data (1,847 closed deals, 42,000 leads). Features: 23 total. AUC: 0.87 on holdout test set.
 
----
+Deployment: FastAPI endpoint on Railway ($5/month), called via CRM webhook on new lead creation. Returns a score 0-100 and top three reasoning factors. Agents now call only leads scoring 70+. Conversion jumped to 11% on that tier. Brokerage pays $1,200/month.
 
-## Hustle 2: Lead Enrichment for Cold Email Agencies
+**Honest limitation:** The model drifts. Every quarter I retrain on fresh data. Last quarter the AUC dropped to 0.82 because market conditions shifted — interest rates changed buyer behavior patterns. Retraining took four hours. If I stop maintaining it, the value evaporates in 6-8 months.
 
-**Monthly revenue:** $800–$1,400  
-**Time to build:** 4 weeks  
-**Ongoing maintenance:** 1 hour/month
+## The Third Hustle: Automated Newsletter Curation for Niche B2B Newsletters
 
-### The problem
-Agencies buy lead lists (Apollo, ZoomInfo, Lusha) but get 30–40% bounce rates and missing data points: company size, tech stack, funding stage, hiring signals.
+Three newsletter operators in the industrial maintenance space each pay $300/month. They need 5-7 relevant links per issue, twice weekly. They were manually scanning 40+ trade publications, RSS feeds, and Twitter lists.
 
-### The stack
-- **Worker:** Cloudflare Workers (free tier: 100K requests/day)
-- **Data sources:** 
-  - Clearbit API (company enrichment) — $99/month for 2,500 credits
-  - Hunter.io (email verification) — $49/month for 5,000 verifications
-  - BuiltWith API (tech stack) — $295/month for 10K lookups
-  - Crunchbase API (funding) — free tier 50/day, then $29/month
-- **Storage:** Cloudflare D1 (SQLite, free)
-- **Delivery:** Webhook to agency's Google Sheet or Airtable
+My system:
+- 87 RSS feeds + 12 Twitter lists (via Twitter API v2, $100/month for elevated access) + 3 Reddit subreddits
+- Article extraction with newspaper3k, filtered by keyword taxonomy (200+ terms I built with each client)
+- Deduplication via MinHash LSH (datasketch library) — catches near-duplicates across sources
+- Relevance scoring with sentence-transformers (all-MiniLM-L6-v2) against each client's "ideal article" embeddings
+- Top 15 candidates delivered to a private Notion database via API, tagged by client
+- Client picks final 5-7, adds commentary, publishes
 
-### How it works
-1. Agency POSTs CSV/JSON with domains or emails to `/enrich`
-2. Worker fans out to 4 APIs in parallel (Promise.allSettled)
-3. Merges results, deduplicates, scores confidence
-4. Returns enriched JSON + webhook callback
-5. Agency pays per successful enrichment ($0.15/record)
+Runs on a Hetzner CX22 (€4.51/month) with systemd timers. Total API costs: ~$140/month across all three clients. My net: $760/month for ~2 hours of monthly oversight.
 
-### The numbers
-- Average batch: 5,000 records
-- API costs per batch: ~$180 (Clearbit + Hunter + BuiltWith)
-- Revenue per batch: 5,000 × $0.15 = $750
-- Net: ~$550/batch
-- 2–3 batches/month from 4 recurring agency clients
+## The Meta Lesson: It's Not the Code, It's the Contract
 
-### The limitation
-**Data freshness decays fast.** Company size, tech stack, funding — all change quarterly. Agencies re-enrich lists every 90 days, which is recurring revenue, but I can't guarantee accuracy beyond the API's last update. BuiltWith especially lags 60–120 days on tech stack changes.
+All three hustles share one structure: **I own the infrastructure, they own the domain expertise.**
 
----
+- I don't know kitchen gadgets. My friend knows which specs buyers care about.
+- I don't know real estate. The brokerage knows which lead signals actually predict closes.
+- I don't know industrial maintenance. The newsletter editors know what their readers click.
 
-## Hustle 3: Content Repurposing Pipeline for Course Creators
+My job: build the pipe, keep it flowing, fix it when it clogs. Their job: define "clean water," pay for the pipe.
 
-**Monthly revenue:** $600–$1,000  
-**Time to build:** 3 weeks  
-**Ongoing maintenance:** 3 hours/month
+## What I'd Do Differently
 
-### The problem
-Course creators record 2–4 hour workshops. They want: 8–10 TikTok/Reels clips, a blog post, a newsletter, 5 tweet threads, LinkedIn carousel. Manual editing takes 6–8 hours per workshop.
+I undercharged the first client for six months because I impostor-syndrome'd the pricing. The script saved them $9,000/month in VA costs. I charged $800. Should have started at $2,500 and negotiated down.
 
-### The stack
-- **Video processing:** ffmpeg on Modal.com (GPU seconds, ~$0.0001/sec)
-- **Transcription:** Whisper large-v3 via Modal (free tier covers ~10 hrs/month)
-- **LLM:** Claude 3.5 Sonnet for chunking + formatting ($3/month API)
-- **Clip selection:** Custom heuristic (engagement markers: volume spikes, pace changes, keyword density)
-- **Captioning:** Auto-generated SRT + manual review UI (React + Tailwind)
-- **Scheduling:** Buffer API (free tier: 10 posts/month per channel)
+Also: I didn't document the first two systems well. When the Shopify API deprecated the endpoint I used, I spent a Sunday debugging instead of having a runbook. Now every system has a `/docs` folder with: architecture diagram (Mermaid), API credentials inventory, failure modes and runbooks, retraining/retuning procedures.
 
-### How it works
-1. Creator uploads MP4 to dashboard (presigned S3 URL, 5 GB limit)
-2. Whisper transcribes with word-level timestamps
-3. Claude segments transcript into "atomic ideas" (self-contained 30–90 sec concepts)
-4. Heuristic scores each segment: keyword density + silence gaps + speaker energy
-5. Top 10 segments auto-clipped with ffmpeg (vertical crop, captions burned in)
-6. Creator reviews in dashboard, toggles clips on/off, edits captions
-7. One click pushes to Buffer queue across 4 platforms
+## The Numbers Summary
 
-### The numbers
-- Average workshop: 2.5 hours → 12 atomic ideas → 8 usable clips
-- Modal compute per workshop: ~$0.80
-- Claude API: ~$0.1
+| Hustle | Monthly Revenue | Monthly Cost | My Time/Month | Client Since |
+|--------|----------------|--------------|---------------|--------------|
+| E-commerce enrichment | $800 | $17 | 30 min | 14 months |
+| Real estate scoring | $1,200 | $5 | 4 hours (quarterly retrain) | 9 months |
+| Newsletter curation | $900 | $140 | 2 hours | 6 months |
+| **Total** | **$2,900** | **$162** | **~7 hours** | |
+
+Net: ~$2,738/month for roughly one work day. Covers my mortgage with $300 left over.
+
+## The Catch
+
+This isn't passive. The brokerage model drifted. The Shopify API changed. Twitter's API pricing shifted twice. One client paused for three months during budget
