@@ -1,65 +1,37 @@
 # Creator economy
 
-# Building a Sustainable Income From the Creator Economy: What Actually Works
+# The Creator Economy Stack I Actually Run: Platforms, Revenue, and the One Thing I'd Cut
 
-I've been creating content across platforms for over six years, and my revenue has gone from zero to a consistent five-figure monthly income that doesn't depend on a single platform. That didn't happen because of a viral video or a lucky algorithm break. It happened because I treated the creator economy like a business instead of a lottery ticket.
+I run a one-person media business that earns from five separate streams. It is not glamorous. Most days I am doing taxes, replying to DMs, or fixing a broken embed. But the structure works, and I can point to specific numbers for each piece, so here it is.
 
-Here's the framework I actually use, including the parts that don't get talked about enough.
+## The five revenue streams and what each pays
 
-## The Four Revenue Pillars I Rely On
+**1. Newsletter sponsorships.** This is the biggest single line. I send to roughly 14,000 subscribers twice a week. A typical sponsor pays between $400 and $900 per send, depending on whether it is a top-placement or a mid-roll. I cap it at one sponsor per issue. More than that and open rates drop and people unsubscribe. I learned that the hard way.
 
-Most creators I know try to monetize with one stream, usually platform ad revenue, and then panic when the algorithm shifts. I split my income into four buckets, each serving a different purpose.
+**2. Paid community.** About 380 members at $12/month. That is roughly $4,500 a month before Stripe fees. The community lives in a Circle space. I post three times a week and do one live Q&A per month. The Q&A is what keeps churn low. When I skipped a month, churn spiked to 8%.
 
-**1. Platform-native revenue (15-25% of income)**
-AdSense, Creator Fund payouts, platform bonuses. This is the least controllable bucket. I treat it as bonus money, not rent money. In a typical month this lands between $800 and $1,400 depending on view velocity and CPM rates.
+**3. Affiliate links.** I only promote tools I actually use. The top three earners are my email provider, my video host, and a note-taking app. Combined they bring in about $1,200 to $1,800 a month. The trick is contextual placement inside tutorials, not a dedicated "tools page." A tools page converts almost nothing.
 
-**2. Direct audience support (20-30%)**
-Patreon, YouTube memberships, Buy Me a Coffee, Ko-fi. The key detail most people miss: I offer one specific tier at $5/month that includes nothing extra except access to a monthly Q&A. That single tier converts at roughly 3% of my engaged audience, which outperforms my higher-tier offerings by a wide margin. Simplicity wins.
+**4. Digital product.** A $39 template pack. It sells between 40 and 90 copies a month. I update it twice a year. The first version took me four weekends to build. It has since paid for itself many times over, but the launch only worked because I had an existing audience. Selling a template to a cold audience is a different problem.
 
-**3. Digital products (30-40%)**
-Templates, guides, preset packs, course modules. This is where the real margin lives. I sell a $27 Notion content planning template that costs me zero to deliver and has sold over 4,000 copies. The trick is pricing low enough that the purchase feels impulse-level but high enough that it signals quality. $27 hits that sweet spot for me.
+**5. Consulting.** This one I keep small on purpose. Two to three calls a month at $350 each. I cap it because it is the only stream that scales with my hours, and my hours are the bottleneck.
 
-**4. Sponsored integrations (10-20%)**
-Brand deals. I cap these at two per month maximum. More than that and audience trust erodes visibly in engagement metrics. I charge a flat rate based on average views over the last 90 days, not the best-performing video. This keeps pricing honest.
+## The platform stack
 
-## The Content Engine: My Weekly System
+- **Newsletter:** ConvertKit. I have tried others. This one has the best deliverability for my list size and the tagging logic is simple enough that I do not need a VA to manage it.
+- **Community:** Circle, embedded in my own domain.
+- **Video:** YouTube for discovery, Wistia for anything I host on my own site. YouTube is where strangers find me. Wistia is where I control the experience.
+- **Payments:** Stripe for everything, with Gumroad as a backup for the template because some buyers prefer it.
+- **Scheduling:** Calendly for consulting calls. Nothing fancy.
 
-I batch everything. Monday is for scripting and recording. Tuesday is for editing two long-form videos. Wednesday is for short-form content, three to five clips repurposed from the long-form footage. Thursday is for community engagement and email newsletter writing. Friday is for analytics review and planning the next week.
+## The workflow that keeps it running
 
-That rhythm produces roughly 12 pieces of content per week from about 12 hours of focused work. The repurposing is what makes this sustainable. One 15-minute video becomes a YouTube upload, three short clips, a newsletter section, and a quote graphic. Same effort, five distribution points.
+Monday and Thursday are writing days. I draft the newsletter, record one short video, and batch three community posts. Tuesday and Friday are admin days: sponsor invoicing, affiliate link checks, support tickets. Wednesday is the only day I take calls. If a sponsor wants a call outside Wednesday, I charge a $150 scheduling fee. Most do not mind, and the ones who do were going to be high-maintenance anyway.
 
-## The Email List Is the Actual Business
+I track everything in a Notion dashboard with one table per stream. Revenue, cost, and time spent. If a stream takes more than eight hours a week and pays less than $500, I cut it. That rule killed a podcast I ran for two years. The numbers were fine on paper. The time cost was not.
 
-Every platform is rented land. I learned this the hard way when one of my accounts lost 40% reach overnight after a feed algorithm change. My email list kept working exactly the same.
+## The honest limitation
 
-I grow it with a single lead magnet: a free 12-page PDF checklist. Nothing fancy. It converts at about 4% of landing page visitors, which compounds nicely. I send one email per week, always on the same day. Consistency in send time matters more than consistency in send frequency. My open rate hovers around 38%, which I attribute to never sending filler content.
+The whole system depends on me showing up. There is no team. There is no passive income in the way the gurus describe it. If I disappear for three weeks, revenue does not go to zero, but it drifts down fast, and the community churns. The template and affiliate streams hold up best without me. The newsletter and consulting fall apart. That is the trade-off I have accepted for now, and it is the thing I would change if I could only change one thing: building the system so it survives a month without me.
 
-## Tools I Actually Pay For
-
-- **Editing:** DaVinci Resolve (free version is genuinely enough for 90% of creators)
-- **Scheduling:** Buffer for social, ConvertKit for email automation
-- **Analytics:** A simple Google Sheet tracking weekly views, revenue, and conversion rates by platform
-- **Thumbnails:** Canva Pro for template reuse
-- **Total monthly tool cost:** under $60
-
-I've tried expensive all-in-one platforms and they consistently underperformed compared to this lean stack. The money is better spent on better audio equipment.
-
-## The Honest Trade-Off
-
-Here's what nobody tells you about the creator economy: the first 18 months are brutal and the income is wildly inconsistent. I made $47 in my first month and didn't cross $1,000 monthly until month 14. During that period I was working 30+ hours per week on content while still holding a day job.
-
-The trade-off is time versus security. Building this income stream required sacrificing evenings and weekends for over a year with no guarantee it would work. I had savings to cushion the risk, and I'd recommend anyone considering this path have at least six months of living expenses saved before going full-time.
-
-The other trade-off: you become your own boss, which means you're also your own IT department, accountant, customer service rep, and editor. The business side of creating takes roughly 40% of my time. If you only enjoy the creative part, that ratio will frustrate you.
-
-## What I'd Do Differently Starting Over
-
-I'd pick one platform and go deep for six months before touching a second one. I spread myself across four platforms initially and built thin audiences everywhere instead of a deep one somewhere. Depth beats breadth for the first two years. You can expand once the core audience is engaged and paying.
-
-I'd also start the email list from day one. Even with 200 subscribers, an email list gives you a direct line that no platform can take away. I waited eight months to start mine, which cost me a chunk of early audience I can never recover.
-
-## The Real Metric That Matters
-
-Forget follower counts. Track revenue per hour of content work. My current number is around $68 per hour when I include all revenue streams and all hours spent on the business. That's the number I optimize for. It tells me whether creating is actually a better use of my time than the alternatives, and it keeps me honest about which content formats and platforms are worth my energy.
-
-The creator economy isn't a get-rich-quick system. It's a slow-build business with real upside if you treat it that way from the start.
+If you are starting out, my advice is to pick one stream and one platform, and run it for ninety days before adding anything. The stack above took three years to assemble. Trying to build all five at once is how most people burn out.
