@@ -1,52 +1,46 @@
 # Automation merch quote
 
-# Automating Merch Quotes: Cut Response Time From Hours to Minutes
+# How I Automate Quote Merch for Pinterest Pins
 
-When a customer asks "how much for 50 embroidered hats?" I used to drop everything, open my spreadsheet, run the math, and fire off an email. Average turnaround: about four hours. Half the time the lead went cold. So I built a quoting bot that handles the standard stuff while I sleep.
+I stopped designing quote merch by hand after spending an entire afternoon on ten pins that collectively earned less than thirty dollars. Now I run a system that turns a single spreadsheet into a month of Pinterest-ready merchandise images in under an hour, and I only touch the designs when something needs to change.
 
-## What I Actually Automated
+Here is the exact workflow I use.
 
-Not the whole business. Just the first reply. The bot collects the inputs I'd ask anyway — quantity, product type, decoration method, colors — runs my cost formula, and sends back a range, not a final price.
+## 1. Build a master template in Canva
 
-Inputs the form captures:
-- Product type (hat, tee, tote, sticker)
-- Quantity
-- Decoration method (embroidery, screen print, DTF, vinyl)
-- Number of ink/thread colors
-- Ship destination ZIP
+I create one base design at 1000 by 1500 pixels, which is the standard 2:3 ratio Pinterest favors for product pins. The template includes:
 
-The formula I encode is dead simple:
+- A placeholder text box for the quote
+- A placeholder text box for the attribution
+- A fixed brand mark in the corner
+- A transparent background layer where the merch mockup goes
 
-```
-unit_cost = base_item + (color_surcharge × colors) + decoration_fee
-quote = unit_cost × quantity × 1.6
-```
+I save this as a Canva template and duplicate it whenever I need a new batch. I never start from a blank canvas.
 
-That 1.6 is my margin multiplier. Not glamorous, but consistent.
+## 2. Source quotes in bulk
 
-## The Stack
+I keep a running list of one hundred short quotes in a Google Sheet, with two columns: the quote text and the author. Each quote is under fifteen words so it stays readable on mobile screens. I avoid copyrighted material and stick to public-domain sayings or original lines I write myself.
 
-- **Form:** Tally (free tier, embeds anywhere)
-- **Logic:** Make.com (3-step scenario: receive form → calculate → send email)
-- **Delivery:** Gmail with a template that says "estimate, not final quote"
-- **CRM log:** Airtable row created automatically so I have a record
+## 3. Generate the designs with bulk create
 
-Total cost: about $15/month. Setup took one weekend.
+Using Canva’s Bulk Create tool, I connect the Google Sheet to the template. I map the quote column to the quote text box and the author column to the attribution box. Canva generates all one hundred designs at once. I scroll through them, delete any with awkward line breaks, and download the approved set as PNG files.
 
-## The Honest Limitation
+## 4. Add merch mockups
 
-The bot can't judge weird requests. A customer asking for a left-chest monogram on a mesh trucker hat with a 3D puff logo? That needs human eyes. My form has a "something unusual" checkbox that routes those to my inbox instead of sending the auto-quote. About 15% of requests go that route, and that's where my actual value is — the bot buys me time for the hard ones.
+I place each quote design over a product mockup—usually a t-shirt, tote bag, or mug—using Canva’s mockup library or a third-party mockup generator. I match the product color to the quote color so the text pops. For example, white text on a navy tee, black text on a cream mug. I export each finished pin as a high-quality PNG.
 
-## Three Rules I Follow
+## 5. Upload to print-on-demand
 
-1. Always label it an estimate. Never "your quote is $X."
-2. Include a follow-up question: "What's your deadline?" — captures urgency I'd otherwise miss.
-3. Cap auto-quotes at 500 units. Anything bigger gets a manual response within 24 hours.
+I upload the approved designs to a print-on-demand provider such as Printful or Printify. I set the markup so each sale nets me between eight and twelve dollars after production and shipping costs. I connect the store to my Etsy or Shopify listing so orders fulfill automatically.
 
-## Results After Three Months
+## 6. Schedule pins on Pinterest
 
-- Response time: 4 hours → under 3 minutes
-- Quote-to-order conversion: 22% → 31%
-- Leads that ghosted: dropped noticeably (I didn't track precisely, but my inbox felt lighter)
+I upload the finished images directly to Pinterest and schedule them using Pinterest’s native scheduler. I space them out at three pins per day, pointing each pin to the corresponding product listing. I use board names that describe the niche—such as “Minimalist Office Decor” or “Funny Coffee Lover Gifts”—rather than generic boards like “My Pins.”
 
-The weird-request checkbox is the part most people skip. Don't. An auto-quote that's wrong is worse than a slow human one.
+## The numbers
+
+One batch of fifty quote designs takes me roughly forty-five minutes from spreadsheet to scheduled pins. At a three-pin-per-day cadence, that batch lasts about seventeen days. If one design sells once a week at a ten-dollar profit, a single batch can generate roughly two hundred dollars in monthly profit before ad spend. The system works because the marginal cost of each additional pin is close to zero after the first template is built.
+
+## One honest limitation
+
+The trade-off is saturation. Because the tools are accessible, dozens of shops can launch identical quote merch in the same niche within days. Automated designs tend to look similar, so I only stay profitable when I narrow into a specific micro-niche and refresh the visual style every few months. Without that differentiation, the pins get impressions but rarely clicks.
