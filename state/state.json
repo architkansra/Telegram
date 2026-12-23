@@ -4,7 +4,7 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798033769.5527334,
+    "social": 1798044928.9563766,
     "article": 1798037905.2616146,
     "devto": 1798037905.2616146,
     "bluesky": 1798037905.2616146,
@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "ba4631bafcb6d947c75337d0eb2b7975f2ee7293",
+  "last_commit": "55edcdda04c910cc573292b61316cc65ade2c4d8",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
@@ -489,7 +489,7 @@
       "article": 4,
       "star_subscriptions": 1,
       "teepublic": 1,
-      "social": 3,
+      "social": 4,
       "devto": 2,
       "bluesky": 2,
       "pinterest": 2,
@@ -516,6 +516,6 @@
       "hashnode": "2026-12-23T15:18:42Z"
     }
   },
-  "heartbeat": 1798041898.7107387,
+  "heartbeat": 1798044741.9999838,
   "pending_reminders": {}
 }
