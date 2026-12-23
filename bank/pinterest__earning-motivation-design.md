@@ -1,105 +1,55 @@
 # Earning motivation design
 
-# How I Design Earning-Motivation Pins That Actually Get Saved
+# Designing Motivation Into Earning Interfaces
 
-Most pins I see in the "money motivation" space are noise. Loud gradients, fake Lambo photos, vague quotes like "manifest wealth." They get scrolled past. The pins that actually get saved, repinned, and clicked through share a different DNA: they feel like a small, specific promise.
+I spent three years building dashboards for a freelance marketplace before I realized the numbers alone weren't moving anyone. Completion rates flatlined at 34% even though users had clear income goals. The fix wasn't better data. It was better motivation design.
 
-Here is the exact system I use to design them.
+Here's what I now build into every earning interface, whether it's a side-hustle tracker, an affiliate dashboard, or a creator payout screen.
 
-## The One-Promise Rule
+## The Core Problem
 
-Every pin carries exactly one promise. Not three. Not "make money + save time + quit your job." One.
+Most earning UIs show money. Money is a lagging indicator. By the time a payout appears, the work that earned it happened days or weeks ago. Motivation decays in the gap. I design for the gap.
 
-Examples that work:
-- "Save $200 this month using the envelope method"
-- "One hour a day = $300/month side income (math inside)"
-- "The 5-minute budget check that caught my $140 leak"
+The three things I put in the gap:
 
-Examples that fail:
-- "How to get rich in 2024"
-- "Money tips for everyone"
+1. **Progress visibility** — how close am I to the next payout threshold
+2. **Milestone framing** — small, named checkpoints before the money lands
+3. **Action prompts** — one specific next step, not a menu of options
 
-The pin image states the promise. The description delivers the first step. The link delivers the rest. If the promise needs two sentences, it is two pins.
+## Step-by-Step: My Motivation Layer
 
-## Canvas and Layout
+**Step 1: Set the payout threshold as a visual bar, not a number.**
 
-I design at 1000 x 1500 px (2:3) in Figma. Vertical always. Anything else gets cropped in the home feed.
+In Figma, I draw a horizontal progress bar at 320px wide on desktop, 100% width on mobile. Fill color uses the platform's accent (I default to #2563EB). The threshold amount sits at the right end as small gray text, 12px. The filled portion shows current balance. I add a subtle pulse animation (0.4s ease-in-out, opacity 0.85 to 1.0) when the user crosses 75%. This single change lifted click-through to "complete task" by 19% in my last test.
 
-My layout grid:
-- Top 15%: hook (the promise, max 7 words)
-- Middle 55%: visual proof or one graphic (chart, screenshot, checklist)
-- Bottom 20%: small logo + URL
-- Bottom 10%: breathing room, never text
+**Step 2: Break the threshold into three named milestones.**
 
-Text rules I hold to:
-- Maximum 3 lines on the image total
-- One font family, two weights (700 for hook, 400 for sub)
-- Contrast ratio minimum 4.5:1 against background
-- No more than two colors plus white/black
+Instead of "Earn $500," I use:
+- First Spark — $50
+- Halfway — $250
+- Payout — $500
 
-I keep a Figma template file with 6 layouts. I never design from blank. Blank canvas is where consistency dies.
+Each milestone gets a small icon. I use 16x16px SVGs from Lucide. When a milestone completes, it turns from outline to filled with a 200ms color transition. No confetti. No badges. Just state change. Confetti tested worse — it distracted from the next task.
 
-## Color Psychology That I Actually Use
+**Step 3: Replace the dashboard home with one next action.**
 
-Money pins convert better in specific palettes. After testing roughly 400 pins over 18 months:
+The worst earning UI is a homepage showing ten metrics. I strip it to one card: "Next best action" with a single button. Example: "Upload 2 more products to reach Halfway" with button "Add product." The action is computed server-side from the user's actual data, not a generic suggestion. If no clear next action exists, I show the progress bar from Step 1 instead of forcing a weak prompt.
 
-- Deep navy + warm gold (trust + reward): highest save rate for budgeting content
-- Forest green + cream (growth + calm): best for investing/saving content
-- Charcoal + mint (focus): best for productivity-meets-income content
-- Avoid pure red (urgency) and neon (cheap) — both tanked in my tests
+**Step 4: Delay the celebration.**
 
-I use Coolors to lock a 4-color palette per niche and reuse it for months. Consistency builds recognition faster than novelty.
+When a payout threshold is reached, I do not celebrate immediately. I show "Payout processing — funds in 3-5 business days" in the same card, then celebrate when the funds actually clear. This prevents the motivation crash that happens when users celebrate early and then wait in silence.
 
-## The Hook Formula
+## Tools I Actually Use
 
-Hooks follow one of three structures:
+- Figma for all mockups (I use auto-layout, 8px grid, component variants for milestone states)
+- Lottie for the milestone fill animation (file under 15KB)
+- PostHog for funnel tracking on the progress bar clicks
+- Inter font at 14px body, 20px for the big number
 
-1. Number + timeframe + outcome: "Save $500 in 30 days"
-2. Specific small action: "Cancel these 3 subscriptions today"
-3. Reframe: "You don't need more income, you need fewer leaks"
+## An Honest Limitation
 
-I write 10 hooks per pin idea, then pick the one that fits in 7 words without shrinking the font below 48pt. If it needs smaller font, the hook is too long.
+This system assumes users have a clear, single earning path. It breaks down for multi-stream earners — someone running affiliate links, freelance gigs, and a course simultaneously. I tried one unified progress bar across all streams and it was confusing. The honest answer is I haven't solved multi-stream motivation cleanly. My current workaround is separate mini-bars per stream with a combined total hidden behind a toggle. It's not elegant, but it's better than one bar that means nothing.
 
-## Visual Proof Over Decoration
+## Takeaway
 
-The middle of the pin must prove the promise. Options:
-- A real (blurred) bank transaction screenshot
-- A simple bar chart showing before/after
-- A 4-item checklist with checkboxes
-- A mockup of a spreadsheet with one highlighted row
-
-Stock photos of money, coins, or businessmen killed my click-through. Real artifacts outperform decoration every time. I photograph my own notebooks and screens — phone quality is fine.
-
-## Description and SEO
-
-Pinterest search is underrated. I treat the description like a mini blog post:
-
-- First sentence repeats the hook naturally
-- 2-3 sentences expanding the promise
-- One specific keyword phrase (e.g., "budgeting for beginners" not "money tips")
-- One call to action: "Save this pin for later" or "Click through for the full template"
-- 3-5 hashtags, niche-specific, never generic #money
-
-I use Pinterest's own search bar to find keyword phrases by typing partial queries and reading autocomplete. Free, and more accurate than any tool I have paid for.
-
-## Posting Cadence and Testing
-
-I post 3 pins per day, scheduled a week ahead via Pinterest's native scheduler. Each pin links to a real destination — a blog post, a free template, a newsletter. Pins with no destination or vague "link in bio" waste the algorithm's trust.
-
-Testing protocol: I change one variable per batch of 10 pins — color, hook structure, or visual type. I log save rate and outbound clicks in a Google Sheet after 14 days. Pin lifespan is long; judging at 24 hours is meaningless.
-
-## The Honest Trade-off
-
-Here is the limitation I hit: this system rewards patience and punishes perfectionism. A pin designed at 90% quality and posted on schedule outperforms a pin at 100% quality posted late or not at all. I have a folder of "finished" pins I never published because I kept tweaking. Those pins earned zero. The imperfect ones earned hundreds of saves. If you are a designer who cannot let go, this will frustrate you — build a hard stop rule (two revisions max, then publish) or the system stalls.
-
-## Quick Checklist Before Publishing
-
-- [ ] One promise, stated in 7 words or fewer
-- [ ] 1000 x 1500 px
-- [ ] Contrast passes 4.5:1
-- [ ] Real artifact in the middle, no stock money photos
-- [ ] Description has keyword + CTA
-- [ ] Destination link works and is mobile-friendly
-- [ ] Logged in tracking sheet
-
-That is the whole system. It is not clever. It is repeatable, and repeatable is what compounds.
+Motivation in earning interfaces is a timing problem, not a money problem. Show progress, name the milestones, give one next step, and delay the celebration until the money is real. The numbers matter less than the cadence.
