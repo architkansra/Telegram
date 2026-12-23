@@ -1,43 +1,46 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# I Sell Small Automations to Local Businesses
 
-I have turned my knack for building repeatable digital workflows into a side hustle that generates steady income while I focus on other projects. The core of the business is simple: find a tedious, rule‑based task, automate it with a tool that fits the client’s stack, and deliver the finished result for a flat monthly fee. Below is a concrete walk‑through of the process, the tools I use, the numbers I charge, and the one trade‑off I keep honest about.
+The first automation I sold was a lead-capture bridge between a Typeform and a Google Sheet. It took six hours to build and debug, and the client paid $400. I still use that same pattern today for other clients, just with different tools.
 
-## Step 1 – Spot a high‑frequency manual process  
-The first thing I do is watch a client’s daily routine for at least 15 minutes and note any repetitive action that takes 5–30 minutes each time. Common examples are:
+Most of my side-hustle revenue comes from solving one specific problem: a business owner is manually copying data from one place to another, and they hate it. I find the repetition, map the data flow, and build a system that moves the information without human intervention.
 
-* pulling new leads from a public directory and entering them into a spreadsheet  
-* copying email attachments into a folder hierarchy  
-* generating a weekly report from three separate SaaS dashboards  
+## What I actually build
 
-I ask the client to keep a tally of how many times the task repeats in a typical cycle. The count becomes the basis for pricing.
+I keep the scope small. A single automation usually does one of three things:
 
-## Step 2 – Choose the automation engine  
-I match the task’s technical requirements to a platform:
+- **Lead intake.** A website form submission gets added to a spreadsheet, tagged in a CRM, and triggers a Slack notification to the owner—all within thirty seconds.
+- **Invoice follow-up.** When a payment is overdue in accounting software, the system sends a reminder email and logs the attempt in a tracking sheet.
+- **Inventory sync.** Product quantities update across two platforms (for example, a marketplace and a local point-of-sale system) so the owner doesn't oversell.
 
-* **Zapier** – best for SaaS‑to‑SaaS connections (e.g., Google Forms → Airtable).  
-* **Make (formerly Integromat)** – ideal for multi‑step visual workflows with routers and aggregators.  
-* **Python scripts** – used when the data source is a website that needs scraping (e.g., with BeautifulSoup and Selenium).  
-* **Airtable API** – provides a lightweight database that can be updated via HTTP requests.  
+I rarely build anything more complex than a five-step workflow. The simpler the automation, the easier it is to hand off and the less likely it is to break.
 
-For the lead‑extraction example I selected Python + Selenium because the target site required interaction with a JavaScript‑loaded table.
+## My stack
 
-## Step 3 – Build the workflow  
-I break the build into three phases:
+I use a mix of no-code and light-code tools depending on the client's budget and technical comfort.
 
-1. **Prototype** – Write a short script that logs into the site, scrolls to the table, and extracts the fields I need. I test it on a single page to verify accuracy.  
-2. **Iterate** – Add a loop to handle pagination, store each record in a local CSV, and then push the CSV to Airtable via its REST endpoint. I also add error handling for occasional CAPTCHAs; if a CAPTCHA appears, the script pauses for 2 minutes and retries.  
-3. **Package** – Wrap the script in a Docker container, set up a cron job on a low‑cost VPS (digital‑ocean droplet, $5/month), and create a simple webhook endpoint using Flask that the client can call manually or schedule via Zapier.
+- **Make** for multi-step workflows with conditional logic. It costs less than Zapier at higher volumes and gives me more control over data formatting.
+- **Zapier** when the client needs something dead simple and is willing to pay a monthly premium for it.
+- **Airtable** as a lightweight database when the client wants to view and edit records in a spreadsheet-like interface.
+- **Google Apps Script** for free automations inside Google Workspace, especially when the client already lives in Gmail and Sheets.
+- **Python with BeautifulSoup** for occasional scraping jobs, though I try to avoid scraping because it breaks when a website changes its layout.
 
-## Step 4 – Test with a real client  
-I run the prototype for a full cycle (the client’s typical workload) and measure the time saved. In one case the script reduced a 2‑hour manual process to 5 minutes of client‑side verification, freeing roughly 8 hours per month. I charge a flat fee of $150 per month, which translates to a $18.75 hourly rate for the client — well below the market average for a developer.
+## Pricing and client acquisition
 
-## Step 5 – Deliver and iterate  
-After the client signs off, I hand over:
+I charge flat fees for builds and monthly retainers for maintenance.
 
-* a short README that explains how to trigger the workflow (a single “Run” button in a web UI I build with Streamlit)  
-* a monthly usage report that shows the number of records processed and the time saved  
-* a backup of the Docker image and the cron schedule instructions  
+- **Build fee:** $300 to $1,200, depending on the number of apps involved and whether I need to write custom code.
+- **Maintenance:** $50 to $150 per month to monitor error logs, fix broken connections, and make small tweaks.
 
-I schedule a 30‑minute check‑in call every quarter to confirm the automation still meets the client’s evolving needs and to discuss any new tasks that could
+Most of my clients come from local business Facebook groups and cold email. I search for posts where someone complains about manual data entry, then I reply with a short video showing a similar automation I built for a different industry. I do not post about "passive income" or "make money while you sleep." I talk about saving five hours a week on copying and pasting.
+
+## A typical project, step by step
+
+Here is the exact process I follow for a standard lead-intake automation:
+
+1. **Record the manual task.** I ask the client to show me their current workflow over a screen share. I note every click, every copy-paste, and every place where they make a decision.
+2. **Map the data.** I draw a simple diagram: source app, trigger event, data fields, destination app, and any filters (for example, only send leads from a specific zip code).
+3. **Build in Make.** I connect the apps using their official modules, set up the trigger, and map each field. I use dummy data first so no real customer information gets exposed during testing.
+4. **Add error handling.** I configure Make to email me if a module fails, so I find out before the client does.
+5. **Document and hand off.** I record a five-minute Loom video showing how to turn the automation on and off, where to find the logs
