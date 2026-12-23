@@ -32,11 +32,11 @@
   "last_commit": "6d00cfd3f8a822da9bb72bdb4da6dd89bd3454a2",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Claude Maker Says Sorry To Its AI, As Critics Warn Of A Dangerous Path - NDTV",
+    "topic": "a stripe-powered notion dashboard that automates client onboarding for $49 digit",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -252,7 +252,8 @@
     "a-slack-bot-that-parse-hr-emails-and-automates-performance-r": 1798035240.501049,
     "ask-hn-will-ai-safety-and-guardrails-ultimately-lead-us-to-a": 1798035864.7576156,
     "building-a-recovery-app-with-ai-carefully-ai": 1798035890.4946713,
-    "claude-maker-says-sorry-to-its-ai-as-critics-warn-of-a-dange": 1798036182.644261
+    "claude-maker-says-sorry-to-its-ai-as-critics-warn-of-a-dange": 1798036182.644261,
+    "a-stripe-powered-notion-dashboard-that-automates-client-onbo": 1798036347.3910449
   },
   "warmup": {
     "last_run": "2026-12-23 13:48",
