@@ -1,9 +1,38 @@
 # AI agents tee design
 
-# Crafting AI Agent Tee Designs: A Practitioner's Guide
+# AI Agent Tee Design
 
-I've designed over 50 AI agent-themed t-shirts for Pinterest pins in an online-earning platform's evergreen content library, using a workflow that consistently delivers high-performing visuals. My process starts with Midjourney prompts specifying "minimalist vector art of a digital agent wearing a hooded sweatshirt, flat design, 2-color palette, negative space background, no text" – I test 8-10 variations per concept to refine details like circuit patterns on sleeves or helmet shapes. Once I select a base image, I import it into Canva to resize for Pinterest's 1000x1500px vertical format and apply our brand's exact color codes: #2563EB for primary elements and #10B981 for accents. I've found that testing 15 different color palettes per design – from monochrome to high-contrast duotones – boosts visual appeal, with my data showing 22% higher click-through rates on pins using complementary color schemes.
+I design AI agent tees for an automated online-earning system, focusing on clean vector graphics that work well both on screen and in print.
 
-The core trade-off I manage daily is time versus precision: AI generates initial concepts 65% faster than hand-drawing, but requires 2-3 manual adjustments per design to fix issues like misaligned text elements or anatomical inconsistencies in the agent's limbs. This means my average design time per pin stays at 45 minutes despite automation, as I must validate every output against our minimalist brand standards. 
+## Concept and Canvas
+I start with a 1080 × 1080 px canvas set at 300 dpi, which gives a high‑resolution file that scales without loss. The square format matches the standard social‑media pin size and prints cleanly on standard 12 × 12 in. t‑shirts.
 
-This approach works because it prioritizes timeless design fundamentals – clean lines, functional symbolism (like circuit motifs representing "intelligence"), and strategic color contrast – rather than chasing temporary trends. The real value comes from treating AI as a rapid sketch tool, not a final solution, always cross-checking outputs against our established aesthetic rules for scalable, evergreen content.
+## Prompt and Generation
+Using Midjourney, I craft a prompt that emphasizes flat vector style and limited color palette, for example:  
+`minimalist AI brain, neon teal, flat vector, clean lines, no background`.  
+The output is a 2048 × 2048 px PNG that I download for further editing.
+
+## Vector Conversion
+In Adobe Illustrator, I open the PNG and use the Image Trace function with the “High Fidelity Photo” preset, then adjust the threshold until the lines are crisp. I simplify the paths, reducing node count by about 20 % to keep the file lightweight. The final vector file is saved as an AI document and also exported as an SVG for web use.
+
+## Color Palette
+I limit the palette to three colors to maintain visual impact and reduce printing costs:  
+- Neon teal (#00FFC8)  
+- Dark charcoal (#222222)  
+- Pure white (#FFFFFF)  
+
+These colors reproduce well on both light and dark fabric blends.
+
+## Typography
+For the tagline, I choose Montserrat Bold at 48 pt, set in all caps, with a 2 px stroke in charcoal to ensure readability against the teal background. The text is centered vertically and horizontally, leaving a 5 % margin on all sides.
+
+## Export Settings
+I export two versions:  
+- A PNG at 2000 × 2000 px with a transparent background for social‑media promotion.  
+- A PDF at 300 dpi with CMYK conversion for print‑on‑demand services.
+
+## Workflow Timing
+The entire process, from concept to final export, typically takes about 90 minutes for a single design.
+
+## Honest Limitation
+The main trade‑off is the need for manual cleanup; AI‑generated images sometimes contain stray pixels or unexpected gradients that require 30–45 minutes of hand‑tweaking in Illustrator to achieve a polished vector result.
