@@ -32,11 +32,11 @@
   "last_commit": "eff2eefb5b6a9866c2616851b4b47031b13be001",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "oicl ao recruitment notification",
+    "topic": "How a solo developer turned a Notion AI template into $4,200 monthly recurring r",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -231,7 +231,8 @@
     "top-10-ai-stories-of-2026-computer-weekly": 1798018967.6859567,
     "bluesky-notification-router-that-sells-priority-alerts": 1798019001.9822407,
     "creator-economy-tools": 1798019098.6487615,
-    "oicl-ao-recruitment-notification": 1798019998.787141
+    "oicl-ao-recruitment-notification": 1798019998.787141,
+    "how-a-solo-developer-turned-a-notion-ai-template-into-4-200-": 1798020178.0624418
   },
   "warmup": {
     "last_run": "2026-12-23 09:46",
