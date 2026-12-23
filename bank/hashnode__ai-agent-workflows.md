@@ -1,117 +1,97 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows Without the Chaos
+# I Built a Reliable AI Agent Workflow in a Week—Here's the Exact Setup
 
-I spent three weekends cleaning up an agent that could search a product catalog, create a cart, and submit an order. It worked in demos. In production it hallucinated SKUs, retried the same failed API call eleven times, and once tried to “help” by changing a shipping address. The fix was not a better prompt. The fix was treating the agent like a small distributed system with strict contracts.
+I spent about a year treating LLMs like fancy autocomplete: paste a prompt, read the answer, copy the useful part. It worked, but it was slow, and I kept repeating the same scaffolding every time. Eventually I built a small multi-step agent workflow that does the boring parts for me. It's not magic, and it's not autonomous in the sci-fi sense. It's a pipeline of focused steps with guardrails, and it cut my repetitive task time from roughly two hours a day to about twenty minutes.
 
-This is the workflow I now use for task-oriented agents. It is slower to build than a single prompt with tools, but it fails in ways I can see and repair.
+Here's the exact setup, what each piece does, and where it still breaks.
 
-## Start with a workflow, not autonomy
+## What I mean by "agent workflow"
 
-Most agent tasks do not need open-ended reasoning. They need a predictable path with a few decision points. Before adding an LLM, I write the happy path as a plain diagram:
+I use the term loosely. There's no single brain making decisions. My workflow is a chain of small, specialized LLM calls, each with one job, connected by plain code. The "agent" part is just the loop: take output, decide next step, call the right tool or model, repeat until done.
 
-1. Receive user request.
-2. Classify intent.
-3. Gather required facts.
-4. Propose one action.
-5. Validate the action.
-6. Execute it.
-7. Summarize the result.
+The three jobs my workflow handles:
+1. Intake: turn messy input (emails, notes, voice transcripts) into structured data.
+2. Action: generate a draft deliverable (reply, summary, task list, code change).
+3. Review: a second model checks the draft against rules before anything ships.
 
-If a step cannot be described in one sentence, it is probably two steps. I also define the allowed tools before I write any prompt. For an order assistant, the tool list might be only `search_products`, `get_product`, `create_cart`, `add_item`, and `submit_order`. Five tools. Not twenty.
+That's it. Three stages. Anything more complex I split into a separate workflow rather than bloating one.
 
-A useful rule: if the agent can call a tool, the tool must return a structured result, not prose. The model can read prose, but my validation code cannot.
+## The stack
 
-## Define one explicit state object
+- **Orchestration:** a simple Python script with a `while` loop and a state dict. No framework. I tried a popular agent framework first and spent more time fighting abstractions than building. Plain Python with functions was faster to debug.
+- **LLM calls:** two models. A fast/cheap one for intake and review (classification, extraction, rule-checking). A slower, stronger one for generation (drafting, summarizing, code).
+- **Tools:** four. A search API, a filesystem reader, a calendar API, and a "send draft to Slack" function. Each tool is a plain Python function with a typed signature and a docstring. That's the entire tool schema; the model reads the docstring to decide when to call it.
+- **State store:** a single JSON file per run. Append-only log of every step, input, output, and timestamp. I can replay any run by feeding the log back in.
+- **Human gate:** one approval step. Drafts go to a Slack channel; nothing is sent or committed until I react with a specific emoji.
 
-I keep agent state in a single object that every node reads and writes. Nothing hidden in chat history. A typical state looks like this:
+## Step 1: Intake with strict output shape
 
-```json
-{
-  "user_goal": "buy two black XL hoodies under $80 total",
-  "intent": "purchase",
-  "constraints": {
-    "max_budget": 80,
-    "quantity": 2,
-    "size": "XL",
-    "color": "black"
-  },
-  "facts": {
-    "candidates": [],
-    "selected_product_id": null,
-    "cart_id": null
-  },
-  "plan": [],
-  "next_action": null,
-  "status": "gathering",
-  "tool_calls": 0,
-  "errors": []
-}
-```
+The intake prompt asks for JSON only, with a fixed schema. I use a JSON schema validator on the response and, if it fails, I retry once with the validation error appended. That single retry pattern eliminated about 90% of malformed outputs.
 
-The LLM is not allowed to overwrite arbitrary fields. Each node has a narrow job. The classifier writes `intent`. The searcher writes `facts.candidates`. The planner writes `next_action`. This makes debugging much easier because I can print the state before and after every node.
-
-## Make tools boring and idempotent
-
-The biggest improvement came from making tools less “smart.” A tool should do one thing, accept typed inputs, and return a receipt.
-
-Bad tool:
-
-```python
-def update_cart(item_description: str):
-    # model describes item; tool searches and adds
-```
-
-Better tool:
-
-```python
-def add_item(cart_id: str, product_id: str, quantity: int):
-    # returns {"cart_id": ..., "line_item_id": ..., "quantity": ...}
-```
-
-I also add idempotency keys for write actions. If the agent retries `add_item`, the second call should not create a duplicate line. For payments or order submission, I require a human approval node before execution.
-
-Every tool returns three fields:
-
-- `ok`: boolean
-- `data`: object or null
-- `error`: string or null
-
-The agent never has to guess whether a tool failed. If `ok` is false, the workflow routes to error handling instead of continuing.
-
-## Separate planning from execution
-
-I do not let the model call tools directly in a free loop. Instead, I ask it to propose the next action as JSON:
+Example schema I use for email triage:
 
 ```json
 {
-  "action": "search_products",
-  "arguments": {
-    "query": "black hoodie XL",
-    "max_price": 40
+  "sender_type": "customer | vendor | internal | unknown",
+  "intent": "question | complaint | request | info | spam",
+  "urgency": "low | medium | high",
+  "needs_reply": true,
+  "extracted_entities": {
+    "dates": [],
+    "amounts": [],
+    "names": []
   },
-  "reason": "Need candidates within half the budget."
+  "one_line_summary": "string"
 }
 ```
 
-Then a validator checks the proposal:
+Two details that matter: I give three concrete examples in the prompt (few-shot), and I set temperature to 0. The few-shot examples did more for accuracy than any prompt engineering trick I tried.
 
-- Is the action in the allowlist?
-- Are required arguments present?
-- Are values within allowed ranges?
-- Is the tool call budget exhausted?
-- Does the action duplicate a recent failed call?
+## Step 2: Generation with a narrow job
 
-Only after validation does the executor run the tool. This adds latency, but it prevents the most common failure mode: the model inventing a parameter name or calling a tool with incomplete data.
+The generation model receives the structured intake output plus the relevant context (thread history, docs retrieved via search). Its prompt is one paragraph describing the deliverable and a handful of rules. I keep prompts under 400 words. Long prompts made the model drift; short, specific ones stayed on task.
 
-The planner sees the current state, not the entire conversation. I summarize the conversation into constraints and facts. Full chat logs are useful for debugging, but they make planning noisy and expensive.
+For drafting replies, I include a "voice sample"—three past replies I actually wrote. That single addition cut edit time significantly because the tone matched mine instead of generic assistant prose.
 
-## Keep memory layered
+## Step 3: Review as a separate model call
 
-I use three memory layers:
+This is the piece most people skip, and it's the one that made the workflow trustworthy. A separate, cheaper model gets the draft plus a checklist of rules ("no commitments beyond X," "must reference the original question," "no placeholders like [name]"). It returns pass/fail per rule with a reason. On fail, the draft goes back to generation with the review feedback appended, max two retries. After two failures, it escalates to me with the draft and the failure reasons.
 
-1. **Working state**: the JSON object above, updated during the run.
-2. **Session summary**: a short paragraph of what the user wants and what has been tried.
-3. **Long-term memory**: retrieved facts with source references, such as past orders or saved preferences.
+False positives happen—maybe 1 in 8 drafts gets flagged for something harmless. But false negatives (bad drafts passing review) are rare, and that's the direction I want the error to go.
 
-I do not store raw transcripts in
+## Tool calling: keep it boring
+
+Each tool has a docstring like this:
+
+```python
+def search_docs(query: str, max_results: int = 5) -> list[dict]:
+    """Search the internal knowledge base. Use when the user references
+    a policy, procedure, or product detail you cannot answer from context.
+    Returns list of {title, snippet, url}."""
+```
+
+The model decides whether to call it based on the docstring. I cap tool calls at 3 per run to prevent runaway loops. I also log every tool call with inputs and outputs; that log is how I debug when something goes wrong.
+
+## The honest limitation
+
+Here's where it still fails: multi-step reasoning across tools. If a task needs "search, then read three docs, then compare, then write a decision memo," the workflow degrades. The model either over-calls tools or under-calls them, and the intermediate reasoning gets lossy. For those tasks I still do it manually or break it into separate, simpler workflows with me as the glue between steps. I tried letting the agent run longer loops with more tools and it got worse, not better. My current rule: if a task needs more than three tool calls or more than two retries, it's not a good candidate for automation yet.
+
+## Numbers from my usage
+
+- Average run: 4 LLM calls (intake, generation, review, maybe one retry).
+- Median end-to-end time: about 8 seconds for a reply draft.
+- Cost per run: roughly a few cents, mostly from the generation call.
+- Time saved: from ~2 hours/day of manual triage and drafting to ~20 minutes of reviewing and approving.
+- Review pass rate on first attempt: around 70%. After one retry, ~92%.
+
+## What I'd do differently starting over
+
+1. Build the review step first. It's the thing that makes everything else trustworthy.
+2. Start with one workflow, not five. I built three in parallel and two of them were wrong.
+3. Log everything from day one. I added logging after the first week and wished I'd had it for the first week's failures.
+4. Keep prompts short. Every word in a prompt is a chance to confuse the model.
+
+## Getting started this week
+
+If you
