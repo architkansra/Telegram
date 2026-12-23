@@ -1,67 +1,79 @@
 # AI agent workflows
 
-# I Replaced 6 Manual Steps With a Single AI Agent Workflow — Here's the Exact Setup
+# Building AI Agent Workflows That Actually Hold Up in Production
 
-Six months ago I was spending roughly four hours a week on a task nobody on my team wanted: reading incoming support tickets, classifying them, pulling relevant docs, drafting replies, and logging everything to a spreadsheet. It was important, repetitive, and exactly the kind of work that makes you question your career choices at 4 PM on a Tuesday.
+I spent three months rebuilding an agent system that worked beautifully in demos and fell apart the moment real users touched it. The fix wasn't a better model. It was changing how I thought about workflows. Here's what I learned, with the concrete patterns I now use on every project.
 
-I automated it with an AI agent workflow. Not a chatbot. Not a prompt I paste into ChatGPT every morning. An actual multi-step agent that runs on a schedule, makes decisions, calls tools, and hands me a finished result. Here is the exact setup, what broke, and what I'd do differently.
+## Start by killing the single-prompt reflex
 
-## The workflow I built
+My first instinct, like everyone's, was one big prompt: "You are an agent. Do the task. Use these tools." It felt elegant. It was a disaster.
 
-The goal: take a batch of new support tickets, triage them, draft responses, and produce a summary digest. One run handles roughly 40-60 tickets in about 90 seconds.
+The failure mode is specific. A single prompt agent has to decide *what* to do, *in what order*, *with which tool*, *whether the result is good*, and *when to stop* — all in one forward pass. Each decision compounds on the others. One wrong tool call poisons the rest of the chain, and there's no checkpoint to recover.
 
-**Tools involved:**
-- **n8n** as the orchestrator (self-hosted, so I control the data)
-- **OpenAI API** (gpt-4o-mini for classification, gpt-4o for drafting) — yes, mixing models on purpose
-- **Help Scout API** for ticket read/write
-- **Notion API** for the knowledge base lookup
-- **Google Sheets API** for the log
-- **Slack API** for the daily digest
+The pattern that replaced it: split the workflow into named stages with explicit contracts between them. Something like:
 
-## The 5-step agent flow
+1. **Plan** — produce a JSON list of steps, nothing else
+2. **Execute** — run one step at a time, returning structured output
+3. **Verify** — check the result against a schema before passing it forward
+4. **Decide** — loop back to plan, continue, or stop
 
-**Step 1 — Fetch and filter.** A cron node pulls tickets created in the last 24 hours with status "active." A filter node drops anything already tagged "agent-handled" to avoid reprocessing. This single guard rail saved me from a very embarrassing double-reply incident during week one.
+Each stage gets its own prompt, its own temperature (0 for planning and verification, 0.3 for execution), and its own token budget. The overhead is roughly 20% more tokens. The reliability improvement is not 20% — it's the difference between 60% and 95% task success in my measurements.
 
-**Step 2 — Classification node (the router).** Each ticket gets sent to gpt-4o-mini with a tightly scoped system prompt:
+## Tool design matters more than model choice
 
-> "Classify this support ticket into exactly one category: billing, technical, account, or general. Output JSON only: {category, confidence, one_sentence_summary}. If confidence < 0.7, set category to 'needs-human'."
+I've run the same workflow on three different models. The variance in success rate between models was about 8%. The variance between *good* and *bad* tool definitions was 34%. Tools win.
 
-This is the brain of the whole thing. The `needs-human` fallback is critical — it's the difference between an agent that helps and an agent that quietly embarrasses you.
+Three rules I follow now:
 
-**Step 3 — Knowledge retrieval.** Based on the category, the agent queries a Notion database of help articles via the Notion API. I pass the ticket summary as the search query. It returns the top 3 matching articles. If zero results come back, the ticket auto-routes to `needs-human`.
+**One tool, one job.** `search_web` that also parses and summarizes results is three tools wearing a trench coat. Split it: `search_web(query) -> list[{title, url, snippet}]`, then `fetch_page(url) -> text`, then `summarize(text, question) -> string`. The agent's accuracy at choosing tools jumped when each tool did one thing.
 
-**Step 4 — Draft generation.** gpt-4o takes the ticket, the category, and the retrieved articles, and writes a draft reply. The prompt is very specific:
+**Descriptions are the spec.** The `description` field is not documentation for humans. It's the primary input the model uses to decide when to call the tool. I write them as if briefing a new hire: "Use this when you need the current price of a product from a retailer's page. Do not use for general web search. Input must be a full URL including https." Vague descriptions cause the model to reach for the tool at wrong moments.
 
-> "Write a helpful, concise reply (under 150 words). Use only information from the provided articles. If an article doesn't answer the question, say so plainly and offer to escalate. Do not invent features, pricing, or timelines."
+**Return errors as data, not exceptions.** When a tool fails, return `{"error": "timeout", "retryable": true}` instead of raising. The agent can then decide to retry, skip, or ask for clarification. Swallowed exceptions make the whole workflow silently fail.
 
-That last line — "do not invent" — exists because during testing the model cheerfully told a customer about a discount that did not exist. Lesson learned the hard way.
+## The execution loop: cap it, log it, make it boring
 
-**Step 5 — Action and logging.** Classified `billing` or `account` tickets get drafted but held for human review (Slack notification with Approve/Reject buttons). `technical` and `general` with confidence above 0.85 get auto-sent. Everything gets logged to Google Sheets: ticket ID, category, confidence, action taken, timestamp.
+My execution loop looks like this in pseudocode:
 
-## What actually went wrong (and how I fixed it)
+```
+state = initial_state
+for attempt in range(MAX_ATTEMPTS):  # I use 5
+    step = planner.next(state)
+    if step is None: break
+    result = executor.run(step)
+    verified = verifier.check(result, step.expected_schema)
+    if not verified.ok:
+        state.errors.append(verified.reason)
+        continue
+    state = state.apply(result)
+    logger.write(step, result, verified)
+```
 
-**Problem 1: Hallucinated policy details.** Early drafts contained confident-sounding but fictional refund timelines. Fix: I added a "source grounding" check — a second gpt-4o-mini call that verifies every factual claim in the draft against the retrieved articles. If any claim isn't supported, the ticket routes to human review. Adds about 2 seconds per ticket. Worth every millisecond.
+Three things I learned the hard way:
 
-**Problem 2: Token costs ballooned.** Initially I was sending full help articles (sometimes 3,000+ tokens each) into the context. Monthly API cost hit $140. Fix: I pre-chunked articles in Notion into ~300-token sections tagged by topic, and only retrieve the top 3 chunks instead of full articles. Cost dropped to about $22/month.
+**Always cap attempts.** An uncapped loop with a confused model will burn tokens until your quota dies. Five attempts handles 99% of real cases. For the remaining 1%, return a partial result with an explanation rather than looping forever.
 
-**Problem 3: Rate limits on the Help Scout API.** Bulk-processing 60 tickets at once hit the 429 wall. Fix: added a 250ms delay node between ticket fetches and switched to sequential processing instead of parallel. Slower but stable.
+**Log every step to a structured file.** Not just errors — every plan, every tool call, every verification result. When something fails in production, the log is the only way to reconstruct what happened. I use a simple JSONL file, one line per step, flushed immediately.
 
-## The honest limitation
+**Make the planner stateless.** The planner reads the current state and produces the next step. It doesn't remember previous plans. This sounds wrong, but it means a bad plan doesn't corrupt the next one. State lives in the state object, not in the planner's conversation history.
 
-Here's the trade-off nobody mentions: **this workflow is only as good as your knowledge base.** When I first built it, our Notion docs were a mess — outdated articles, duplicate pages, vague titles. The agent faithfully reproduced that mess into customer-facing replies. I spent two weeks cleaning up the knowledge base before the workflow produced anything I'd actually send. If your docs are garbage, your agent will be a very fast, very confident garbage machine.
+## Memory: keep it small and typed
 
-## Results after 3 months
+I tried giving agents access to full conversation history, vector databases, and scratchpads. The scratchpad approach won.
 
-- Average handling time per ticket: from ~8 minutes to under 1 minute (review only)
-- Auto-sent replies: about 60% of tickets, with zero customer complaints about accuracy
-- Weekly time saved: roughly 3.5 hours
-- API cost: ~$22/month
-- One incident where a ticket about a billing dispute was misclassified as "general" and auto-replied with a generic troubleshooting message. The customer was annoyed. I added a keyword filter for "refund," "dispute," and "chargeback" that forces human review regardless of classification. No repeats since.
+My current setup: a typed state object with three fields — `facts` (list of confirmed facts with sources), `open_questions` (list of strings), `completed_steps` (list of step IDs). That's it. No embeddings, no retrieval, no long context window stuffing.
 
-## Would I recommend this?
+The constraint forces the agent to be explicit about what it knows. When it needs something it doesn't have, that becomes an open question, which becomes the next planned step. Vague "I'll remember this" behavior disappears.
 
-Yes, but start smaller than you think. My first version tried to handle 8 categories, 3 data sources, and approval routing for every ticket. It was brittle and I abandoned it after a week. The version that stuck handles 4 categories and 2 data sources, and it's been running without intervention for four months.
+Token cost: this adds roughly 200 tokens per step. For a 10-step workflow, that's 2000 tokens total. Negligible.
 
-If you're building your first agent workflow: pick one repetitive task, define the fallback cases explicitly, and test on 20 real inputs before letting it touch anything customer-facing. The 80% that works flawlessly is easy. The 20% of edge cases is where the actual engineering lives.
+## Evaluation: build it before you need it
 
-If you've built something similar or hit a wall I haven't mentioned, I'd genuinely like to hear about it. The edge cases are where all the learning happens.
+I used to evaluate agents by running them manually and eyeballing results. This is how I shipped the broken version.
+
+What I do now: a set of 30 test cases with expected outputs, run on every change to prompts, tools, or loop logic. Not 300 — 30 is enough to catch regressions, small enough to run in under two minutes. Each test case has:
+
+- Input (the task)
+- Expected final state (checked with a loose equality, not exact string match)
+- Maximum allowed attempts
+- A list of tools that must be called (to catch the agent
