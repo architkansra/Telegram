@@ -1,37 +1,45 @@
 # AI workflows
 
-# The AI Workflow I Use to Turn Rough Ideas Into Finished Work
+# The Four-Step AI Workflow That Took My Research Time From 90 Minutes to 25
 
-I used to keep 73 half-finished drafts in a folder called `drafts_final_v2`. Most were good starts with no ending. The problem was not writing; it was deciding what to write, in what shape, and when to stop polishing. My current workflow fixes that by separating thinking, drafting, editing, and publishing into four distinct passes.
+I used to spend 90 minutes every morning reading feeds, copying quotes into a notes app, and outlining before I could write a single paragraph. The reading wasn't the problem — the problem was that I had no system for turning it into something useful. Notes piled up. Outlines got abandoned. By lunch I'd have 40 tabs open and zero drafts.
 
-## 1. Idea bank with strict fields
+This is the workflow I landed on after about six months of trial and error. It is not clever. It is boring on purpose, and that is why it stuck.
 
-I keep one Notion database called **Idea Bank**. Every row has five fields:
+## Step 1: Capture with a hard cap
 
-- **Topic**: one sentence, no cleverness allowed
-- **Reader problem**: the specific frustration the piece should solve
-- **Format**: explainer, checklist, case study, or opinion
-- **Proof**: one number, example, or personal mistake I can include
-- **Status**: `raw`, `briefed`, `drafted`, `edited`, `published`
+Every piece of input goes into Obsidian within 30 seconds of encountering it. Not a polished note — a raw quote, a link, or a half-formed thought with one sentence of context. The rule is that I never close a tab until it is captured or deliberately discarded.
 
-I do not start writing until a row reaches `briefed`. A brief is five bullets: reader, promise, main argument, three supporting points, and one caveat. If I cannot write the brief in three minutes, the idea is not ready.
+The constraint that made this work: I capped it at 12 captures per day. Before the cap, I hoarded. After the cap, I started judging whether something was actually worth keeping. Most things weren't.
 
-## 2. Batched prompting, not one-off chatting
+Tools: Obsidian (free), plus the QuickAdd plugin so I can append to a daily note without opening the app properly.
 
-When 15 to 25 rows are marked `briefed`, I export them as a CSV and run a small script that turns each row into a prompt file. The prompt template is deliberately plain:
+## Step 2: A weekly triage, not a daily one
 
-> Write a 900-word practical article for [reader]. Problem: [problem]. Argument: [argument]. Include three concrete examples and one honest limitation. Tone: direct, no hype, no generic introductions. End with a short checklist.
+Daily triage is a trap. You end up re-reading the same notes and feeling productive while producing nothing. I triage once a week, on a fixed day, for 45 minutes maximum.
 
-I generate outlines first and reject any outline that could fit ten other topics. Only the surviving outlines become drafts. This step alone removes about 30% of ideas that looked good in my head but were too vague on paper.
+Triage means: group captures into themes, delete anything older than two weeks that I haven't touched, and promote three to five items into "active projects" — notes with a stated question at the top. The question is the thing I'm trying to answer, not a topic. "What makes a habit stick?" is a topic. "Why did I abandon the last three habit trackers I tried?" is a question. The question is what drives the next step.
 
-## 3. Two-model drafting with a human gate
+## Step 3: AI only enters here
 
-I use one model for structure and another for prose. The first produces a numbered outline with section jobs. The second writes from that outline only, with a hard instruction not to add new claims.
+This is the part people get wrong. I do not let AI touch my reading or my notes. If the model summarizes your sources, you never develop the instinct for what matters. AI enters at step three, after the question is written.
 
-My editing pass is non-negotiable and takes about 12 minutes per 900 words:
+The prompt I use, saved as a template:
 
-1. Delete the first paragraph if it sounds like a brochure.
-2. Replace every abstract phrase with a concrete object, number, or action.
-3. Check each factual claim against a source or my own notes.
-4. Add one mistake I actually made.
-5.
+> You are helping me answer this specific question: [question]. Below are my raw notes. Do not summarize them. Identify the three strongest tensions or contradictions between them, name the single assumption I am probably making that the notes don't support, and propose one outline that would force me to resolve that tension. Output in under 400 words.
+
+I run this against Claude with a 200k context window, feeding it the active project note plus the three to five promoted captures. The output is not a draft. It is a diagnostic. I read it, disagree with at least one of its points (if I agree with all of them, the question was too easy), and then write the actual outline myself.
+
+## Step 4: Drafting with a constraint, not a prompt
+
+When I draft, I paste the outline into a separate document and write without AI assistance for the first pass. The only AI use here is a final check prompt:
+
+> Here is my draft. List every claim that is not supported by something I could point to in the notes above. Do not rewrite. Just list.
+
+This catches the drift that happens when you've been writing for an hour and start asserting things you believe but didn't earn.
+
+## The honest trade-off
+
+The trade-off is speed at the front. This workflow is slower than "ask ChatGPT to write me an article about X." If I needed ten mediocre posts a week, I would do that. I don't. I need two or three pieces a month that I'm willing to put my name on. The 90-minutes-to-25 claim is real for the research phase, but the writing phase is still mostly mine, and it still takes a couple of hours. AI didn't make me faster at writing. It made me faster at knowing what to write about.
+
+If you adopt only one thing from this, adopt the question-as-gate in step two. Everything else is optional. A vague question produces vague AI output, which produces vague writing, and no tool fixes that.
