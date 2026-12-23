@@ -245,10 +245,10 @@
     "i-gave-openclaw-a-broken-checkout-and-took-away-its-shell-op": 1798033472.8550029
   },
   "warmup": {
-    "last_run": "2026-12-23 13:27",
-    "spent": 7,
+    "last_run": "2026-12-23 13:48",
+    "spent": 22,
     "queue_posts": 8,
-    "bank_posts": 8
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
