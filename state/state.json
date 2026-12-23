@@ -32,11 +32,11 @@
   "last_commit": "e817c38c808af134bf245ca8354ea66fb1203f3a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "december 23 gold rates india",
+    "topic": "a-n8n-workflow-that-turns-youtube-community-polls-into-a-micro-saas-feature-road",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -279,7 +279,8 @@
     "the-security-updates-meant-to-protect-you-are-now-helping-ai": 1798039402.0170283,
     "gemini-agent-handoff-exporter-turning-google-workspace-tasks": 1798039911.5931761,
     "ai-solves-the-beal-conjecture-a-difficult-generalization-of-": 1798040276.4496748,
-    "december-23-gold-rates-india": 1798040684.7448974
+    "december-23-gold-rates-india": 1798040684.7448974,
+    "a-n8n-workflow-that-turns-youtube-community-polls-into-a-mic": 1798040850.8689075
   },
   "warmup": {
     "last_run": "2026-12-23 14:57",
