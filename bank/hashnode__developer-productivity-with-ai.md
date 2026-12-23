@@ -1,56 +1,73 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (Without Making It Worse)
+# My AI-Assisted Developer Workflow
 
-I have used AI coding assistants on real projects for long enough to stop treating them like magic and start treating them like a very fast junior developer who never gets tired but occasionally lies with confidence. This is the workflow that stuck after several abandoned ones.
+I once spent an entire afternoon writing boilerplate for a new API endpoint. Now I do that same work in minutes. The difference is not that I type faster. It is that I stopped doing the repetitive parts by hand.
 
-## The honest starting point
+## The setup
 
-I did not become 10x faster. That number gets thrown around and it is not what happened to me. What happened is more specific and more useful: I cut the *mechanical* parts of my day by roughly 60-70%, and I reinvested that time into the parts that actually need a human brain—architecture, naming, edge cases, and reading other people's code.
+I use three things daily:
 
-Before AI, a typical feature day looked like: 20% thinking, 60% typing boilerplate and glue, 20% debugging. After, it is closer to 35% thinking, 25% typing, 40% reviewing and correcting AI output. The total hours did not collapse. The *quality* of the hours improved.
+- An AI pair programmer inside my editor for inline suggestions.
+- A chat window for explaining unfamiliar code and drafting architecture.
+- A saved prompt template for generating unit tests.
 
-## What I delegate, specifically
+I do not pay for enterprise tiers. The free or standard individual plans handle everything I describe here.
 
-**1. Boilerplate and scaffolding.** New Express route with validation, a Prisma schema migration, a React component with loading and error states. I write a one-paragraph spec in a comment above the function signature, generate the body, then read it line by line. This alone saved me about 45 minutes per feature on a recent SaaS backend.
+## Step 1: Generate the skeleton, not the logic
 
-**2. Test first drafts.** I ask for tests *before* implementation. "Write failing tests for a function `calculateProration(originalPrice, startDate, endDate)` that handles partial months and DST transitions." The tests are usually 70% right. I fix the wrong ones. Then I implement against them. This inverts my old habit of writing tests after, which meant I rarely wrote them at all.
+When I start a new feature, I write the interface first. Then I ask the AI to fill in the implementation based on that interface.
 
-**3. Refactors with a clear target.** "Convert this class component to a functional component with hooks, preserving prop types." Bounded, verifiable, low risk. I would never ask it to "make this codebase cleaner" without a definition of cleaner.
+Example:
 
-**4. Explaining unfamiliar code.** Pasting a 200-line module and asking "what are the invariants here, and where could state get out of sync?" is where I get the most value per token. It is faster than reading docs that do not exist.
+```typescript
+export function calculateShippingRate(
+  weightKg: number,
+  destinationCountry: string,
+  isExpress: boolean,
+): Promise<ShippingRate>
+```
 
-## What I do not delegate
+I paste that into the chat and ask for a stub implementation. The AI returns a function with the correct signature, placeholder logic, and JSDoc comments. I replace the placeholders with real business rules. This saves me from typing the same function signature three times across the interface, implementation, and types file.
 
-- **Anything with money, auth, or data deletion.** I write this by hand and review it twice. AI suggestions here get treated as hints, not code.
-- **Performance-critical paths.** It will write a working sort and you will not notice it is O(n²) until production.
-- **Decisions about dependencies.** It happily suggests packages that are unmaintained or have known CVEs. I check npm download counts and last commit dates myself.
+## Step 2: Write tests before the edge cases occur
 
-## My review checklist for AI-generated code
+I used to skip edge-case tests because writing them felt tedious. Now I feed the AI a function and ask for ten test cases, including invalid inputs and boundary values.
 
-I run through this every time, in order:
+Input:
+```
+function formatCurrency(amount: number, locale: string): string
+```
 
-1. Does it compile and do the tests pass? (obvious, but skipping this wastes hours)
-2. Are there hardcoded values that should be config?
-3. Does it handle the empty/null/error case, or did it assume happy path?
-4. Did it invent an API method? (Very common. It will call `Array.prototype.foo` with total confidence.)
-5. Is the diff larger than it needs to be? AI loves rewriting working code for style. I reject those hunks.
-6. Would I be comfortable explaining this in a PR review? If not, I rewrite it until I am.
+Prompt:
+```
+Write Jest test cases for this function. Include negative numbers, zero, very large numbers, and an invalid locale string.
+```
 
-Step 4 catches roughly one issue per session. That alone justifies the checklist.
+The AI returns a test block. I review it, delete any cases that do not apply to my domain, and run the suite. A task that used to take twenty minutes now takes two minutes of review.
 
-## The trade-off nobody mentions
+## Step 3: Refactor with context, not guesswork
 
-The honest limitation: **AI makes me faster at producing code I do not fully understand**, which is a dangerous kind of fast. Three months in, I noticed I could ship features but was slower to debug them, because I had not built the mental model that comes from typing the implementation myself.
+When I inherit a 400-line function with unclear variable names, I paste it into the chat and ask for a refactor that preserves behavior. I specifically request that the AI not change the public API.
 
-My fix was deliberately unglamorous: for every AI-generated module I keep, I spend five minutes writing, in my own words, a short note in a `NOTES.md` at the repo root: what it does, the invariant, and the one thing most likely to break. That note has saved me more than once at 2am.
+The AI often suggests extracting helper functions and renaming variables. I accept the suggestions that make sense and reject the ones that obscure the original logic. I treat the AI output as a junior developer's draft: useful, but not ready to merge without review.
 
-## A concrete before/after
+## Numbers I track
 
-On a recent invoice-generation feature: spec to PR took me 6 hours before AI. With this workflow, 2.5 hours. The difference was not faster typing—it was that I spent the saved time on two things I used to skip: a property-based test for rounding, and a migration plan for the existing data. Both caught real bugs.
+I do not keep formal metrics, but I can point to repeatable patterns:
 
-## If you are starting tomorrow
+- Boilerplate API endpoints: reduced from roughly one hour to fifteen minutes.
+- Unit test generation: reduced from twenty minutes to two minutes.
+- Legacy function explanation: reduced from forty-five minutes to ten minutes.
 
-Pick one task type—just one—and use AI only for that for two weeks. I suggest boilerplate. Measure the time honestly, including review time. If it does not save you time after two weeks, your prompting or your review bar is wrong, not the tool. Adjust one at a time.
+The common factor is that the AI handles the volume, and I handle the correctness.
 
-The goal is not to use AI everywhere. The goal is to be a better engineer who happens to type less.
+## The honest trade-off
+
+AI writes confident, plausible code that is sometimes subtly wrong. It will invent method names, use deprecated parameters, or import libraries that do not exist in my project. I have merged broken code because I trusted a suggestion too far. Now I treat every AI-generated line as untrusted until it passes my test suite and my own read-through. The time I save on typing is partially offset by the time I spend reviewing.
+
+## What I do not use AI for
+
+I do not ask it to design system architecture from scratch. I do not let it choose database schemas or security boundaries without my input. Those decisions require context about my users, my infrastructure, and my constraints that a chat window does not have.
+
+If you want to start, pick one repetitive task you do weekly—writing tests, writing boilerplate, or writing SQL migrations—and offload the first draft to an AI tool. Keep the review step strictly manual. That single change will change how fast you ship.
