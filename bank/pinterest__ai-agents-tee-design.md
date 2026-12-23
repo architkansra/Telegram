@@ -1,34 +1,24 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Sell
+# How I Use AI Agents to Design and Sell T-Shirts on Pinterest
 
-I run a print-on-demand tee shop, and for the last few design cycles I have relied on AI agents to handle the concept phase. My process is repeatable, and it does not depend on what is trending this week.
+I run a print-on-demand tee shop where AI agents handle most of the design production. I do not draw the shirts myself. I set up a workflow where an image generator creates the base art, an upscaler cleans it, and a mockup tool places it on a garment before I schedule the pin to Pinterest.
 
-## My workflow
+**Step 1: Generate the design concept.**  
+I use Midjourney with a specific prompt structure: subject + style + "t-shirt graphic, centered composition, white background, vector aesthetic, no text." I run 40 to 60 variations per niche. I save winners at 1024x1024 pixels.
 
-**1. Pick a narrow niche**  
-I start with a specific audience instead of a broad category. Examples: backyard beekeepers, entry-level Python developers, or people who own greyhounds. Narrow niches convert better because the buyer feels the design was made for them.
+**Step 2: Remove background and vectorize.**  
+I upload the winner to Remove.bg to strip the background, then open it in Adobe Illustrator or Inkscape to trace into SVG. This keeps the design crisp on large prints and prevents pixelation when the tee is scaled up.
 
-**2. Generate base concepts with an AI image agent**  
-I use Midjourney for illustration-style shirts and Ideogram when the design needs legible text. A typical prompt looks like this:
+**Step 3: Build the mockup.**  
+I use Placeit or Canva to drop the SVG onto a blank tee mockup. I set the Pinterest pin image to 1000x1500 pixels, which is the 2:3 ratio Pinterest favors. I add a short text overlay in a bold sans-serif font, no more than three words, positioned in the upper third so it does not cover the shirt.
 
-> Minimalist vector t-shirt graphic, a single bee holding a dipper, flat colors, thick outline, white background, no shading, --no photorealistic, text, watermark --ar 4:5
+**Step 4: Publish to Pinterest.**  
+I create a board per niche (for example, minimalist mountain tees, vintage cat graphics, or coastal typography). I upload the pin, write a description under 500 characters with two to three search terms, and link it directly to the product page on my store. I schedule pins in batches of ten to fifteen at a time.
 
-I run batches of 20 variations per session and keep the three or four that read clearly at thumbnail size.
+**Step 5: Fulfill through print-on-demand.**  
+When a customer buys, the order routes to Printful or Printify. I set the tee price at $27.99. After the base garment cost and platform fees, I keep roughly $8 to $11 per sale, depending on the shirt color and size.
 
-**3. Prep the file for production**  
-Print-on-demand vendors require raster files at 300 DPI. I upscale the AI output to 4500 x 5400 pixels, then run it through Remove.bg to strip the background. If the design has text, I fix spelling and kerning in Photoshop before saving a transparent PNG.
+**The honest limitation:** AI agents frequently miss small text details or generate extra fingers, distorted letters, or awkward spacing on the graphic. I reject about one in four outputs, and I always order one physical sample before scaling a design to paid ads.
 
-**4. Upload to a fulfillment partner**  
-I use Printify because it connects directly to my Etsy and Shopify listings. I select a standard unisex cotton tee, set the print area to 11 x 11 inches centered on the chest, and order one physical sample to check color accuracy before I list it publicly.
-
-**5. Build the listing**  
-I write a title that matches how people search, such as "Beekeeper T-Shirt, Minimalist Apiary Gift, Beekeeping Hobby Tee." I use six to nine tags, upload three mockups generated in Canva, and set the price so I keep between $8 and $12 per shirt after the base cost and platform fees.
-
-## The honest limitation
-
-AI agents are fast at concepts, but they still struggle with clean typography and complex anatomy. I spend roughly 15 minutes cleaning up every design before it is upload-ready, and I reject about 75 percent of what the model generates because it will not print well on fabric.
-
-## Why this works
-
-The system separates ideation from execution. The AI agent handles the blank page, and I handle the quality control. That split lets me publish new designs without hiring a freelancer for every idea, while keeping the final product under my own quality standard.
+If you want to replicate this, start with one niche, produce twenty designs, and pin five per week. Consistency matters more than volume.
