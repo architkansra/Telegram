@@ -1,35 +1,39 @@
 # Passive income systems
 
-# The Passive Income Systems That Actually Pay Me Every Month
+# What I Actually Built: Three Passive Income Systems That Pay Me While I'm Not Working
 
-I have been building income streams that do not require me to show up at a desk every day for about six years now. The word "passive" is doing a lot of heavy lifting in that sentence, and I want to be precise about what it means in practice. None of these streams were passive on day one. Each one cost me months of unpaid work before it produced a single pound. But several of them now deposit money into my account while I sleep, travel, or work on something else entirely. This is a field report from someone who has built a few that work and abandoned many that did not.
+I spent four years trying to crack passive income the way most people do — buying courses, chasing shiny platforms, abandoning projects after month two. What finally worked wasn't a secret method. It was treating each income stream like a tiny business with a fixed job, a deadline, and a maintenance budget of exactly zero hours per week after launch.
 
-## What I Mean by a System
+Here are the three systems still paying me, with the numbers attached.
 
-A passive income stream, to me, is a system where the marginal effort of earning the next unit of revenue is close to zero. Writing a book once and selling a thousand copies qualifies. Writing a blog post every week to keep a site ranking does not. The distinction matters because I have wasted years on the second kind and called it the first.
+## System 1: A $19 Notion Template That Earns $400–$900 a Month
 
-The test I use before investing time is simple: if I stop working on this for three months, does revenue hold or grow? If it collapses, it is not passive. It is just a job with irregular hours.
+I built a single Notion template for freelancers tracking client deliverables. Total build time: 11 hours spread over a weekend. I listed it on Gumroad for $19, embedded a 90-second Loom walkthrough, and wrote a short blog post answering one specific question people Google: "how to track freelance projects in Notion."
 
-## The Three Systems I Actually Keep
+That post now ranks on page one for a long-tail phrase nobody big bothers with. It sends roughly 30–60 visitors a month, and about 2% buy. No ads, no email list, no social media. The maintenance is updating one screenshot when Notion changes its UI, which happens maybe twice a year.
 
-**Digital products on a marketplace.** I sell a small library of Notion templates and a short guide on building content calendars. I host them on Gumroad. My total catalog has eleven products. The best seller is a quarterly planning template that retails for £12. I update it once a year, usually in an afternoon. Last quarter it brought in £1,840 across all products, which is not life-changing money but it arrives without me touching anything. The reason it works is that Gumroad handles payment, delivery, and tax. I tried self-hosting with a Stripe integration once and spent an entire weekend debugging a checkout flow that failed on mobile. Never again.
+The trick was scope. I didn't build a "productivity system." I built one page that solves one annoying problem. People buy because the demo answers their question in the first 20 seconds.
 
-**A small portfolio of niche websites.** I own four sites in narrow hobby niches. I built them, wrote the initial content myself, and now earn through display advertising and affiliate links. Three of them are profitable. The fourth I should shut down because it costs more in hosting than it earns. Combined, the three winners produce roughly £2,200 per month. The catch is that I paid a writer £600 a year per site to add fresh content, because even "passive" sites need occasional feeding or they decay in search rankings. I consider that a cost of doing business, not active labor, because I review the drafts in batch once a month.
+## System 2: A Niche Affiliate Site With 14 Pages
 
-**Dividend equities.** This one is the most genuinely passive and the least exciting. I hold a global dividend ETF and a handful of individual UK-listed shares in an ISA. The yield averages about 4.2 percent. I reinvest automatically. It took me years to accumulate enough principal to make this meaningful, and it will never make me rich on its own, but it is the only stream in my portfolio that requires literally zero minutes per month.
+This one took longer. I picked a boring B2B category — field service management software for small landscaping companies — and wrote 14 honest comparison pages. No AI filler, no "top 10" roundups pretending to be objective. Each page tests actual software, includes screenshots, and states clearly which one I'd pick for which team size.
 
-## The Systems I Abandoned
+Traffic: about 1,800 monthly organic visitors after nine months. Affiliate revenue: $320–$600 monthly, mostly from one program paying $75 per signup. Hosting costs $12 a month. I spend roughly two hours every quarter refreshing prices and screenshots.
 
-I tried a YouTube channel. It paid well for a while, but the algorithm rewards weekly uploads and I found myself on a treadmill. I stopped posting and revenue fell to zero within ninety days. I tried print-on-demand merchandise. Margins were thin, customer service was constant, and the platform changed its fee structure twice in one year. I tried an online course. It sold well at launch, but students expected me to answer questions, which meant I had built a support job, not a system.
+The honest limitation: this system is fragile. One affiliate program changed its commission structure and cut my income by 40% overnight. I only recovered by adding a second program. If you build one of these, never let a single program exceed 50% of your revenue. Diversify the monetization before you need to.
 
-The pattern I noticed: anything that depends on my face, my voice, or my ongoing presence is not passive. It is content work, and content work is a job.
+## System 3: Dividend Index Funds — Boring and Predictable
 
-## The Honest Limitation
+The least exciting and the most reliable. I automate a fixed monthly buy into a broad dividend-focused index fund. Current yield sits around 3.4%, which on my balance means roughly $110–$140 a month in dividends, automatically reinvested. No research, no stock picking, no tax gymnastics beyond keeping it in a tax-advantaged account.
 
-Here is the trade-off nobody mentions. Passive income systems trade time for money on a delay, and the delay is longer than you expect. My first digital product took four months to build and earned nothing for the first three months after launch. My first niche site took eight months of writing before it ranked for anything. If you need money next month, passive income is the wrong strategy. It is a strategy for people who can afford to work for free now in exchange for income later. I could only do it because I had a day job covering my expenses. Anyone telling you otherwise is selling a course.
+The numbers are modest because the principal is modest. But the effort is literally zero after setup, and it's the only system that survives total neglect. The template site and affiliate site both need me eventually. The index fund doesn't.
 
-## What I Would Do Differently
+## What I Actually Spend
 
-I would start with digital products first, because the feedback loop is fastest. You learn within weeks whether anyone wants what you built. I would build fewer things and maintain them better. I would track revenue per hour spent, including the upfront hours, because a stream that earns £500 a month but cost me 400 hours to build is a worse deal than it looks.
+Across all three: about $40 a month in hosting and tools, roughly six hours a quarter of maintenance, and the initial build cost of about 60 hours total. Current combined monthly range: $830–$1,640.
 
-And I would ignore every "passive income" guru who does not show their actual tax return. The ones who are honest sound boring, because the honest version of this story is: do unglamorous work for a long time, automate what you can, and accept that most attempts will fail. The boring version is the one that actually pays.
+## The Trade-Off Nobody Mentions
+
+Passive income isn't passive at the start. Every system above cost me real, focused hours before it paid anything. The honest deal is front-loaded labor for back-loaded, decaying returns. Maintenance isn't zero — it's just small and schedulable. If you can't commit to finishing a boring project to completion, none of this works, and you're better off selling hours at a premium instead.
+
+Pick one system. Ship it in 30 days. Then decide whether to build the second.
