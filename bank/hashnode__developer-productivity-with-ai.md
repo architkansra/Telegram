@@ -1,47 +1,75 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (Without Breaking Things)
+# I Stopped Fighting My Editor and Let AI Handle the Boring 40% of My Job
 
-I've been writing code professionally for about nine years, and for the last two I've wired AI into almost every part of my workflow. Some of it genuinely saved me hours per week. Some of it quietly wasted time dressed up as productivity. Here's the honest breakdown of what stuck, what didn't, and the single trade-off I still haven't resolved.
+I spent about six months treating AI coding assistants like a novelty. Tab completion on steroids. Then I actually sat down and measured where my week went, and the result was embarrassing: roughly 40% of my engineering time went to mechanical work that didn't require judgment — writing boilerplate, translating between formats, chasing down API docs, refactoring repeated patterns, and writing tests for trivial branches.
 
-## The parts that actually saved time
+That's the part I now hand off. Here's the exact setup, numbers, and the one trade-off nobody warns you about.
 
-**1. Boilerplate and scaffolding — the obvious win**
+## The Audit That Changed My Mind
 
-Generating CRUD endpoints, DTOs, migration files, and test stubs. I stopped writing these by hand roughly eighteen months ago. A typical slice:
+Before adopting anything, I logged one week in 15-minute blocks. The breakdown:
 
-- Define the entity and a one-line description of the endpoint.
-- Prompt for the controller, service, repository, and DTO.
-- Review diff, fix naming conventions, commit.
+- 31% — actual feature work requiring design decisions
+- 24% — reading and navigating code I didn't write
+- 19% — tests, types, and boilerplate
+- 14% — documentation, PR descriptions, commit messages
+- 12% — debugging and reproduction
 
-A task that used to take 45 minutes now takes about 8. The catch: I still read every line. Not because the model is wrong often — it's wrong maybe 1 in 10 times — but because that 1 in 10 is always the case that matters (wrong status code mapping, missing null check, swallowed exception).
+The last three buckets (45% total) were where AI helped. The first two were where it mostly got in the way.
 
-**2. Reading unfamiliar code**
+I'm explicit about this split because most "AI productivity" posts skip it. The tool isn't a multiplier on all of your work. It's a multiplier on the mechanical third.
 
-This is the underrated one. Pointing a model at a 600-line module I didn't write and asking "what are the three main responsibilities and where does state mutate" gets me oriented in 30 seconds instead of 20 minutes. I use this constantly when onboarding to a new service.
+## My Actual Stack
 
-**3. Writing the boring tests**
+I use three things in combination. Each has a different job.
 
-Table-driven tests, edge cases for parsers, regex coverage. I give it the function and ask for "tests that would fail if someone changed this behavior subtly." The output isn't great, but it's a strong starting point and I edit from there. Net gain: maybe 2x on test authoring speed.
+**1. An in-editor completion tool** (I've used Copilot and Cursor's tab; both are fine). Job: inline completion for boilerplate, test scaffolding, repetitive transforms. I set it to suggest only on explicit trigger, not on every keystroke — constant ghost text destroyed my flow.
 
-## What wasted time
+**2. A chat assistant with my repo context.** Job: "explain this module," "where is X configured," "what does this regex actually do." I keep it scoped to files I point at. Unscoped queries return confident nonsense.
 
-**Architecture decisions.** I tried it for "should I use a queue here or synchronous calls?" The answers were always reasonable-sounding and always generic. It doesn't know my latency budget, my team's ops capacity, or how often this path fires. I wasted a week leaning on it for a decision I should have just made with a whiteboard.
+**3. A terminal agent for repetitive shell work.** Job: "rename this variable across the repo and update the tests," "generate a migration from this diff." I review every diff it proposes. Always.
 
-**Debugging production issues.** Paste the stack trace, get a confident wrong answer 60% of the time. The model has no access to my deploy history, config flags, or which commit actually shipped. I now treat AI debug suggestions as one hypothesis among several, not as a diagnosis.
+The combination matters. Using just completion, I got maybe 8% time back. Using all three with clear role boundaries, I got to 25–30%.
 
-**Refactoring large files.** Anything over ~300 lines, the model loses coherence. It'll rename half the variables and silently drop a branch. I keep refactors manual for anything substantial.
+## The Workflow That Actually Stuck
 
-## My actual setup
+Here's a concrete example from last month. I needed to add CSV export to a report endpoint.
 
-Nothing exotic. I use inline completion in my editor for small completions, and a chat interface for larger tasks. I keep a personal prompt file — a markdown doc with patterns I've found that work, like "explain this function as if I'm reviewing a PR from a junior dev" or "list the assumptions this code makes that aren't validated." The file is about 80 lines. It took two months to stabilize.
+1. **Scaffold** — asked the chat assistant: "Given this existing JSON endpoint, what's the minimal change to add CSV?" Got a 4-line diff plus a missing-content-type header I'd have forgotten.
+2. **Types** — completion tool filled in the `CsvRow` interface from the JSON shape. I checked field names against the DB schema. One was wrong (it hallucinated a `created_at` that was actually `created`). Caught it because I check.
+3. **Tests** — asked the agent to generate tests for the three branches: empty, single row, unicode in names. It produced 11 tests. Two were wrong (they asserted on formatting I didn't care about). I deleted them, kept nine.
+4. **PR description** — pasted the diff, got a summary. Rewrote the "why" paragraph myself because the model doesn't know my team's context.
 
-One habit that mattered more than any tool: I write the interface or test signature first, by hand, then let the model fill in the body. That keeps me in the driver's seat on design and keeps the model in the implementation lane where it's actually good.
+Total: about 45 minutes. My estimate without AI: 2.5 hours. The saving was real, but notice what I did in each step: I checked, deleted, and rewrote. The AI never shipped anything alone.
 
-## The trade-off I haven't resolved
+## Numbers From Three Months of Tracking
 
-Speed vs. memory. I'm noticeably faster at producing code I didn't deeply think through. Six months later, when that code breaks, I'm slower to fix it because I never built the mental model. I've started forcing myself to write a short note — three sentences in the commit message or a comment — explaining *why* the implementation is shaped the way it is, every time AI wrote the bulk of it. It helps. It doesn't fully fix it.
+I kept a simple log: task, estimated time without AI, actual time with AI, error rate.
 
-## If you're starting out
+- Boilerplate-heavy tasks (new CRUD endpoint, migration, config file): **60–70% faster**. This is where the tool shines.
+- Debugging: **roughly neutral**. Sometimes faster at "what could cause this," sometimes a confident wrong answer that cost me 20 minutes to disprove.
+- Architecture decisions: **slower if I let it influence me.** I now ban AI from design discussions. Its suggestions sound plausible and average, which is the enemy of good design.
+- Code review: **modestly faster** for me as reviewer — the assistant summarizes the diff. As author, I write my own PR descriptions now; the generated ones were too generic and reviewers started skimming.
 
-Pick one workflow — probably boilerplate generation — and get good at reviewing the output. Don't try to automate everything at once. The failure mode isn't that AI writes bad code; it's that you stop reading carefully enough to notice. The skill that matters most isn't prompting. It's review discipline.
+Net: about 25% more shipped per week. Not 10x. Not even 2x. But consistent, and compounding.
+
+## The Honest Trade-Off
+
+Here's the part I think people understate: **AI makes me faster at producing code and slower at understanding it.**
+
+When I write code by hand, I build a mental model as I go. When I accept a generated block, I skip that step. Three weeks in, I caught myself modifying a module I didn't really understand, because the assistant had written most of it. The change I made was locally correct and globally wrong. It took a full day to untangle.
+
+The fix I landed on: **for any code I didn't write, I read it before editing it.** Not skim — read. If I can't explain a function in one sentence, I ask the assistant to explain it, then verify the explanation against the code. This costs 3–5 minutes per module. It's the price of the speedup.
+
+The second trade-off: **dependency on the tool's availability.** When my completion tool had an outage for two hours, my flow broke harder than I expected. I'd atrophied the "just type it" muscle. I now do one task a week fully by hand to keep it.
+
+## What I'd Tell Someone Starting Out
+
+1. **Measure first.** Log a week before adopting anything. Otherwise you can't tell whether you're faster or just busier.
+2. **Assign roles.** Decide what each tool is for. Mixing them ("just ask the AI anything") produces inconsistent results.
+3. **Never ship unreviewed generated code.** Review it as strictly as a junior's PR. The model will confidently invent APIs that don't exist.
+4. **Keep design and architecture human.** Use AI for the "how," never the "what" or "why."
+5. **Read before you edit.** Compensate for the lost mental model explicitly.
+
+The 25% is real and worth it. But it comes from discipline, not from the tool. The tool is a fast typist with amnesia. Treat it like one.
