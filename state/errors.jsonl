@@ -1,5 +1,3 @@
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: 2026 in Charts: How Data Told the AI Story - Bain & Company) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T17:34:10Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 1)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:34:46Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 2)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:35:26Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 3)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:36:06Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 4)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:36:53Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: I run four agents from four files. Here is every line of the) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T13:15:31Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Content automation - Dec 2026 edition) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T13:24:30Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Europe bets on factory know-how in AI robot race against US,) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T13:38:50Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-23T13:40:11Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Mistral launching new Max-Tier: $1.8k in Vibe usage) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T13:40:42Z"}

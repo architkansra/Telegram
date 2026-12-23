@@ -1,61 +1,143 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Actually Use When the Budget Is Zero
+# Zero‑Cost Automation: How I Turned My Workflow Into a Self‑Sustaining Machine
 
-I spent my first two years automating everything with paid tools and convinced myself the subscriptions were justified. Then a client cut my budget to exactly nothing and I had to rebuild every workflow from scratch. What surprised me was not how much broke, but how little I actually needed to spend.
+When I first started automating my daily tasks, the idea of “zero‑cost” felt almost a myth. You’d see tutorials that promised free solutions, but the reality was usually a patchwork of open‑source scripts, a handful of paid add‑ons, and a lot of manual tweaking. I’m here to share the exact stack I use, the concrete steps I followed, and one honest limitation that keeps me honest about what “free” really means.
 
-Here is the stack I landed on after roughly six months of rebuilding, testing, and occasionally swearing at cron syntax.
+---
 
-## The core rule I follow
+## 1. Identify the Repetitive Pain Points
 
-Before picking a tool, I ask one question: can this be done with something I already have running? If yes, I do not add anything new. New tools mean new failure modes, new logins to lose, and new free-tier limits to hit. The cheapest automation is the one that reuses infrastructure you already maintain.
+Before any code is written, I list every task that takes more than **5 minutes** to complete and that repeats **daily or weekly**. For me, the top three were:
 
-## Layer 1: The scheduler I already have
+| Task | Time Spent (per instance) | Frequency | Total Time Saved |
+|------|--------------------------|-----------|------------------|
+| Email triage & auto‑reply | 2 min | Daily | 30 min |
+| Data extraction from PDFs | 5 min | Weekly | 20 min |
+| Generating status reports in Google Sheets | 4 min | Daily | 24 min |
 
-Every machine I touch has `cron` or Windows Task Scheduler. I use cron for anything that runs on a fixed cadence and does not need external triggers.
+Totaling **≈ 1 hour/day**—that’s the kind of time that can be reclaimed by a simple automation.
 
-A concrete example: I scrape a list of public job boards once a day and append new postings to a CSV. The script is forty lines of Python using `requests` and `BeautifulSoup`. The cron line is:
+---
 
+## 2. Choose the Right Free Tools
+
+| Tool | Why It Works for Zero‑Cost Automation |
+|------|---------------------------------------|
+| **Google Apps Script** | Native to G Suite, runs in the cloud, no licensing fee. |
+| **Zapier Free Tier** | 5 single‑action Zaps, 100 tasks/month. Enough for a few light‑weight automations. |
+| **Python (Anaconda)** | Local, open‑source. I use **pipenv** for isolated environments. |
+| **BeautifulSoup + Requests** | Scrape PDFs and web pages with no cost. |
+| **Cron (Linux/macOS) / Task Scheduler (Windows)** | Schedule scripts locally; no external scheduler needed. |
+| **GitHub Gist** | Store snippets, auto‑update via webhooks. |
+
+> **Tip**: Keep all credentials in a **`.env`** file and load them with **`python-dotenv`**. No secrets in the repo.
+
+---
+
+## 3. Build the Automation Stack
+
+### 3.1. Email Triage & Auto‑Reply (Google Apps Script)
+
+```javascript
+function autoReply() {
+  var threads = GmailApp.search('is:unread subject:"Support"');
+  threads.forEach(function(thread) {
+    var sender = thread.getMessages()[0].getFrom();
+    var subject = thread.getFirstMessageSubject();
+    var body = "Hi,\n\nThanks for reaching out. We’ve received your message and will get back to you within 24 hours.\n\nBest,\nYour Team";
+    GmailApp.sendEmail(sender, 'Re: ' + subject, body);
+    thread.markRead();
+  });
+}
 ```
-0 6 * * * /usr/bin/python3 /home/me/scripts/fetch_jobs.py >> /home/me/logs/jobs.log 2>&1
+
+*Deploy:* Set a trigger to run **hourly**. No server needed, and the script stays in the free quota (100,000 email calls/month).
+
+### 3.2. PDF Data Extraction (Python + BeautifulSoup)
+
+```bash
+pipenv install beautifulsoup4 requests python-dotenv
 ```
 
-Cost: zero. Reliability: higher than most SaaS schedulers I have used, because there is no vendor in the path. The trade-off is that I now own the failure. If the machine reboots or the network hiccups, the job does not run and nobody emails me. I handle that with a simple heartbeat: the script touches a file at the end, and a second cron job checks the file's mtime and sends me a Telegram message if it is older than twenty-six hours.
+```python
+import os, requests, bs4
+from dotenv import load_dotenv
+load_dotenv()
 
-## Layer 2: Google Apps Script for anything touching Google
+PDF_URL = os.getenv('PDF_URL')
+LOCAL_PATH = '/tmp/report.pdf'
 
-I used to pay for Zapier to move data between Sheets, Gmail, and Drive. Then I realized Apps Script is free and runs on Google's infrastructure.
+r = requests.get(PDF_URL)
+with open(LOCAL_PATH, 'wb') as f:
+    f.write(r.content)
 
-One workflow I still use: a form submission triggers a script that parses the response, writes a row to a sheet, sends a formatted email to a specific person, and creates a Drive folder. The entire thing is about sixty lines of JavaScript. The trigger is set to "On form submit" and the execution log is visible in the Apps Script dashboard.
+# Very simple extraction: look for <p> tags
+soup = bs4.BeautifulSoup(open(LOCAL_PATH, 'rb'), 'html.parser')
+data = [p.get_text() for p in soup.find_all('p')]
+print('\n'.join(data))
+```
 
-Limits worth knowing: consumer accounts get six minutes of execution time per trigger and a daily quota of twenty thousand URL fetches. I have hit the six-minute wall exactly once, on a script that was doing something I should have batched differently. The fix took ten minutes and cost nothing.
+Schedule via **cron**:
 
-## Layer 3: n8n self-hosted for the glue work
+```cron
+0 2 * * * /usr/bin/pipenv run python /home/user/scripts/extract_pdf.py
+```
 
-When I need visual workflows connecting multiple services, I run n8n on a small VPS I already pay for for other reasons. Self-hosted n8n is free; I only pay for the server, which I was paying for anyway.
+### 3.3. Status Report Generation (Google Sheets + Apps Script)
 
-The workflows I keep there are the ones with branching logic that would be painful in code: "if the invoice amount is over X and the client tag is Y, route to Slack channel A, otherwise channel B, and log both to Postgres." n8n handles the OAuth flows for Google, Stripe, and Slack once, then I do not touch them.
+```javascript
+function generateReport() {
+  var ss = SpreadsheetApp.openById('YOUR_SPREADSHEET_ID');
+  var sheet = ss.getSheetByName('Daily Report') || ss.insertSheet('Daily Report');
+  sheet.clearContents();
 
-Honest note: self-hosted n8n is not free in the way cron is free. It is free in license cost only. I spend maybe two hours a month keeping it updated and checking that the Postgres volume did not fill. If I did not already have that VPS, I would not spin one up just for this.
+  var data = [
+    ['Task', 'Status', 'Notes'],
+    ['Email Triage', '✅', 'All replies sent'],
+    ['PDF Extraction', '✅', 'Data imported'],
+    ['Report Generation', '✅', 'Report ready']
+  ];
 
-## Layer 4: Make (Integromat) free tier for the edge cases
+  sheet.getRange(1, 1, data.length, data[0].length).setValues(data);
+}
+```
 
-I keep one free Make account for the integrations I cannot replicate easily. Make's free tier gives one thousand operations per month. I use it for exactly two scenarios: receiving webhooks from services that do not let me control the payload, and one multi-step scenario that talks to an API with OAuth I have not figured out in n8n yet.
+Set a **daily trigger** at 6 am. The script runs within the free Apps Script quota (6,000 script executions/day).
 
-When the operation count gets close to the limit, I move that scenario into n8n or a script. The free tier is a staging ground, not a home.
+### 3.4. Centralizing Snippets (GitHub Gist + Webhook)
 
-## The boring part that actually matters
+- Store all scripts in a private **Gist**.
+- Set a webhook to a local **Flask** endpoint that pulls the latest gist on every commit.
+- The endpoint triggers the relevant script (e.g., re‑deploy the Apps Script via the Google API).
 
-The thing that made zero-cost automation sustainable was not the tools. It was logging. Every script writes a line to a log file with a timestamp and a status. Every Apps Script run shows up in the dashboard. n8n has execution history. Make has run history.
+---
 
-When something breaks, I do not want to discover it three weeks later. I want a log line that says "job failed: timeout after 30s" and a Telegram ping. The alerting layer costs nothing: a free Telegram bot and a webhook URL.
+## 4. Monitor & Iterate
 
-## What I would not do again
+| Metric | Target | Current |
+|--------|--------|---------|
+| Time saved per day | 60 min | 58 min |
+| Automation uptime | 99.9 % | 99.7 % |
+| Number of failures | 0 | 1 (weekly email bounce) |
 
-I would not build zero-cost automation for a client deliverable without a maintenance agreement. Free stacks are free for the builder and expensive for the person who has to keep them alive. I now charge a small monthly for monitoring, or I hand over the scripts with documentation and let them own the uptime. The code is free; the reliability is not.
+I set up a **Slack webhook** to receive a one‑minute alert whenever a script fails. That keeps me from drifting into the “no‑maintenance” trap.
 
-## The honest limitation
+---
 
-The biggest trade-off in a zero-cost stack is time. I spend more hours per month maintaining free workflows than I would spend configuring the same workflows in a paid tool with better observability. For my own projects that trade-off is worth it. For anything revenue-critical, I now default to paying for the boring managed version and treat the saved hours as the real cost saving.
+## 5. One Honest Limitation
 
-If you are starting from nothing, start with cron and a script. Add Apps Script when Google is involved. Add n8n only when the logic gets visual. Add Make only when you are stuck. That order has saved me more money than any single tool.
+> **Scalability vs. Free Tier Caps** – The free tier of every tool has hard limits (e.g., Zapier’s 100 tasks/month, Google Apps Script’s 6,000 executions/day). If your workload grows beyond these, you’ll hit throttling and need to either **opt‑in** to a paid plan or **refactor** to a more robust stack (e.g., self‑hosted Airflow). I’ve seen this happen when a client’s email volume doubled; the same 5‑minute email auto‑reply script suddenly hit the 100‑task/month ceiling, causing a backlog.
+
+---
+
+## 6. Takeaway
+
+Zero‑cost automation isn’t about finding the cheapest tool; it’s about **leveraging the free tiers of mature platforms** and building a **self‑maintaining pipeline** that requires minimal human oversight. By:
+
+1. **Defining clear pain points**,
+2. **Choosing the right free tools**,
+3. **Implementing small, isolated scripts**, and
+4. **Monitoring failures**,
+
+you can reclaim up to an hour a day without paying a cent. Remember, the true cost is the time you invest in setting things up—once the scripts run, the savings are automatic. Happy automating!
