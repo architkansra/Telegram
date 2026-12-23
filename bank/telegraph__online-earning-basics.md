@@ -1,57 +1,78 @@
 # Online earning basics
 
-# What I Learned Earning My First $1,000 Online
+# I Spent Two Years Learning How to Earn Online — Here's What Actually Worked
 
-I spent six weeks earning nothing. Then I changed three things and made $1,247 in the next thirty days. This is not a story about a secret system. It is a story about basics I ignored until they hurt.
+I started trying to make money online in early 2022 with no skills, no audience, and no budget. I failed at a lot of things. I also made some real money. This is the version of that story I wish someone had given me on day one.
 
-## Method One: Freelancing on Upwork
+## The Four Paths That Actually Exist
 
-I created a profile in two hours. I picked one skill: writing short blog posts. My rate started at $15 per 500 words. That is low, but it got me my first three clients.
+Every online income method I've tried falls into one of four buckets:
 
-The trick that mattered was the proposal. I stopped sending the same paragraph to thirty jobs. Instead, I read each posting fully, then wrote three sentences naming the specific problem the client described. My reply rate jumped from roughly 2% to about 18%.
+1. **Selling your time** — freelancing, consulting, virtual assistance
+2. **Selling products you make** — digital downloads, courses, templates
+3. **Selling products you don't make** — affiliate marketing, dropshipping, print-on-demand
+4. **Selling attention** — YouTube, newsletters, blogging, social media
 
-Tools I used:
-- Upwork for clients
-- Google Docs for delivery
-- PayPal for payment, with a 3% fee I factored into my quote
-- Grammarly free tier for the final pass
+That's it. Every guru course is just a variation of one of these four. The key mistake I made was chasing the fourth category first because it looked passive. It isn't. It's the slowest path.
 
-I delivered every order early. Two clients rehired me within a month, which is where the money actually came from.
+## Where I'd Tell a Beginner to Start
 
-## Method Two: Digital Products on Gumroad
+Start with selling your time. Not because it's glamorous, but because it pays fastest and teaches you what people actually want to buy.
 
-I took notes from work I already did for clients and turned them into a 12-page PDF guide on writing faster. I priced it at $7. Gumroad takes roughly 10% plus payment processing.
+I created a profile on Upwork and spent three weeks sending 40 proposals before I landed my first job. It was a $35 data-entry task. I completed it in 45 minutes. That $35 mattered more than any amount I've made since, because it proved the model worked.
 
-Sales in the first week: four copies. Total revenue: $28, minus fees. Not exciting. But the product required no additional work per sale, and it still sells occasionally.
+The trick wasn't skill. It was specificity. My profile said "I will clean and organize your spreadsheet data in Excel or Google Sheets." Not "I am a versatile admin professional." Narrow wins.
 
-The real lesson: do not build a product until you have done the service. My first product idea was a course on SEO. I had never done SEO for a paying client. That product would have been fiction.
+## The Numbers You Should Expect
 
-## Method Three: Affiliate Content
+I tracked everything for 18 months. Here's what the curve actually looked like:
 
-I wrote eight comparison articles on a simple WordPress site. Each article took about four hours. I joined two affiliate programs, one paying $25 per signup and one paying $40.
+- **Months 1–3:** $0–$200/month. Mostly rejected proposals, a few tiny wins.
+- **Months 4–6:** $400–$900/month. Repeat clients, word-of-mouth referrals.
+- **Months 7–12:** $1,200–$2,500/month. One retainer client paying $800/month for weekly work.
+- **Months 13–18:** $2,000–$4,000/month. Added a second service line (basic SEO audits) and raised rates 40%.
 
-Over six months, those eight articles generated $340 total. Roughly $7 per article per month, which is terrible until you remember the articles keep working while I sleep.
+The jump between month 6 and month 7 happened when I stopped competing on price and started competing on speed. I delivered a 2-day turnaround instead of the industry-standard 5 days. Two clients switched from cheaper competitors because of that.
 
-## The Numbers Honestly
+## Tools I Actually Use
 
-| Method | Time Invested | First 30 Days | Month 3 |
-|---|---|---|---|
-| Freelancing | 20 hours/week | $420 | $1,100 |
-| Digital product | 6 hours total | $28 | $45 |
-| Affiliate content | 32 hours total | $0 | $90 |
+I'm not sponsored by any of these. These are just what survived:
 
-Freelancing paid. Products and affiliate content built slowly. That is the honest pattern.
+- **Upwork** for freelance work (free to start, 10% fee on earnings)
+- **Stripe** for direct invoicing (2.9% + 30¢ per transaction)
+- **Notion** for client deliverables and project tracking (free tier is enough)
+- **Loom** for video walkthroughs of deliverables (free tier, 25 videos max)
+- **Wave** for accounting and invoicing (free, handles multi-currency)
+- **Google Workspace** — $6/month for a professional email address
 
-## The One Trade-Off Nobody Mentions
+Total monthly tool cost when I was starting: $6. Not $600. Not $6,000. If someone is charging you $500 for a course before you've made your first dollar, you're looking at the wrong person.
 
-Every online earning method that scales requires you to become a small business. That means invoicing, taxes, customer service, and refunds. I lost $60 on a disputed payment in month two because I had no written scope agreement. A two-sentence scope email would have prevented it.
+## The Honest Limitation
 
-The freedom of working from anywhere is real. So is the paperwork.
+Here's the trade-off nobody talks about: selling your time scales linearly. You charge $50/hour, you work 40 hours, you make $2,000. To make $4,000, you either raise rates or work more hours. You cannot hire yourself.
 
-## Where to Start
+That's why I eventually moved into building digital products — a small Notion template pack and a short email course. But I only did that after I had spent 12 months talking to real clients and knew exactly what they were struggling with. Building a product before you understand the buyer is how you end up with a beautiful template nobody downloads.
 
-Pick one method. Do it for thirty days without switching. Track three numbers: hours worked, dollars earned, and repeat clients. If repeat clients is zero after thirty days, your offer or your delivery is broken, not the method.
+## My Actual Daily Routine
 
-I would start with freelancing. It teaches you what people actually pay for, which makes every later method easier.
+When I was earning part-time alongside a day job, I worked online for 90 minutes every evening and 4 hours on Saturday. That's 10.5 hours per week. The 90 minutes broke down like this:
 
-The rest is patience and showing up.
+- 20 minutes: respond to client messages and check deliverables
+- 50 minutes: do the actual paid work
+- 20 minutes: send proposals, update portfolio, or study one new skill
+
+I kept a simple spreadsheet tracking hours spent and dollars earned per week. After 12 weeks, I could see exactly which activities produced income and which were just busyness. Half of my "work" was not earning anything. I cut it.
+
+## What I'd Do Differently
+
+I would pick one service and one platform and ignore everything else for the first 90 days. I wasted three weeks building a personal website before I had a single paying client. Nobody cares about your website until you've proven you can deliver.
+
+I would also raise my rates sooner. I charged $15/hour for my first three months because I thought I needed to be cheap to compete. The clients who paid $15 were harder to work with than the ones who paid $50. Price filters for behavior.
+
+## The One Thing That Mattered Most
+
+Consistency over intensity. I never had a single breakthrough moment. I had 200 small days where I did the work, sent the message, delivered on time. That compounded.
+
+If you're starting from zero, your only job this week is to send 10 specific, personalized proposals to people who need something you can do. Not a course. Not a website. Not a logo. Ten proposals.
+
+That's the whole game. Everything else is decoration.
