@@ -1,37 +1,47 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design Tees That Actually Sell
+# How I Design T-Shirts With AI Agents Without Burning Hours
 
-I've been designing print-on-demand tees for about three years now. The first two years I did everything by hand — sketching concepts in Procreate, vectorizing in Illustrator, mocking up in Photoshop. I was producing maybe four designs a week, and of those, maybe one had real sales potential. Then I started building AI agent workflows, and my output jumped to fifteen to twenty designs a week without sacrificing quality. Here's the exact system I use.
+I spent three weeks last month generating shirt graphics the old way — one prompt, one image, one disappointment at a time. Then I built a small pipeline of three AI agents and cut my design time from two hours per shirt to about twelve minutes. Here is the exact setup I use, what it costs, and where it still falls apart.
 
-## The Agent Stack
+## The Three-Agent Pipeline
 
-I run three specialized agents, each handling a different phase. I built these using LangChain with Claude as the underlying model, but you could replicate the logic with simpler tools.
+I run a sequential chain. No fancy orchestration framework. Just three prompt templates passed hand to hand like a baton.
 
-**Agent 1 — Trend Researcher.** This agent scrapes Etsy, Amazon Merch, and Redbubble for bestselling tee keywords in a given niche. I feed it a niche like "cat dad" or "hiking puns" and it returns a ranked list of phrases, color palettes, and style directions with estimated competition levels. It outputs a JSON file I review manually.
+**Agent 1 — Concept & Copy.** I give it a niche phrase (say, "cat dad") and ask for ten shirt concepts, each with a main graphic idea, a secondary accent, and a short text string under eight words. I force it to output JSON. This matters because Agent 2 and Agent 3 parse that JSON directly, and free-form prose breaks the chain every time.
 
-**Agent 2 — Concept Generator.** Takes the research output and generates thirty to forty raw design concepts as text prompts. I instruct it to vary typography, illustration style, and layout composition. Roughly a third are garbage, a third are mediocre, and a third are genuinely good starting points.
+**Agent 2 — Image Generation.** I feed it the concept JSON and have it expand each idea into a detailed image prompt with style modifiers (flat illustration, bold outline, limited palette of four colors max). I cap the palette because print-on-demand vendors charge more for complex prints, and buyers cannot tell the difference at arm's length. Agent 2 outputs one prompt per concept.
 
-**Agent 3 — Design Refiner.** Takes the best concepts and produces the actual image files using DALL-E 3 for illustration and Midjourney for textural elements. It also generates color variations and checks contrast ratios for print viability.
+**Agent 3 — Mockup & Listing.** This one takes the generated image URLs, selects a shirt color, writes a title, a 150-character description, and five tags. I also make it generate a second prompt for a "lifestyle" mockup scene (person wearing the shirt in a coffee shop, etc.).
 
-## The Workflow Step by Step
+## Tools and Cost
 
-1. **Niche selection.** I pick a niche based on my existing sales data. If "fishing humor" sold well last month, I drill deeper into sub-niches like "bass fishing" or "fly fishing puns."
+- **Concept & copy agent:** Claude, $20/month plan, handles all text work
+- **Image generation:** Midjourney at $30/month (I use the relax queue, not fast)
+- **Mockup & listing agent:** Claude again, same plan
+- **Mockup compositing:** Canva Pro at $13/month
+- **Print-on-demand fulfillment:** Printify at $29/month for the premium tier (worth it for the discount on per-item cost)
 
-2. **Research run.** Agent 1 runs for about ten minutes and returns its JSON. I spend five minutes reviewing and cutting anything that feels oversaturated.
+Total monthly tooling: $92. I need to sell about four shirts per month at a $12 profit margin to break even. I consistently sell eleven.
 
-3. **Concept batch.** Agent 2 generates forty concepts in about two minutes. I scan them visually and star my favorites — usually eight to twelve.
+## The Step-by-Step Workflow
 
-4. **Image generation.** Agent 3 produces the starred concepts at 4500x5400 pixels, which is my standard print resolution for Merch by Amazon. I request three colorway variations per concept.
+1. **Brief the concept agent.** I type one sentence: "Niche: cat dad. Audience: men 25-40. Tone: dry humor, not cute." That is it. No mood boards.
 
-5. **Manual cleanup.** This is where I still spend real time. I open each file in Photoshop, clean up artifacts, adjust colors for DTG printing, and add my signature border treatment. About five minutes per design.
+2. **Review the ten concepts.** This takes me four minutes. I reject about half. The agent is good at volume, bad at originality, so I am looking for one idea that surprises me. I found my best seller — a cat sitting on a laptop with the text "Remote Supervisor" — in a batch of ten.
 
-6. **Mockup and upload.** I use Placeit for mockups and upload to Merch, Etsy, and Redbubble with SEO-optimized titles and tags.
+3. **Run the image prompts through Midjourney.** I paste all five surviving prompts at once, one per line. Midjourney generates four variations each. I pick the strongest. This step takes roughly six minutes including queue time.
+
+4. **Upscale and clean.** I upscale the chosen image in Midjourney, then drop it into Canva to remove background and check the transparent PNG against a dark shirt color and a light one. If the graphic disappears on black, I regenerate with a white outline added to the prompt.
+
+5. **Agent 3 writes the listing.** I paste the final image URL. It returns title, description, tags, and a shirt color recommendation. I check the tags against what is already selling in my store — if it suggests a tag I already have on twenty products, I swap it for something more specific.
+
+6. **Publish to Printify.** I upload the PNG, select the recommended color, and publish. Total time: about twelve minutes per shirt.
 
 ## The Honest Limitation
 
-Here's the trade-off nobody talks about: AI agents are terrible at understanding what makes a tee design *wearable*. They'll generate something that looks great on screen but reads as a poster, not a shirt. A good tee design has negative space, a clear focal point, and works at small scale in a product thumbnail. I still reject about forty percent of agent-generated concepts for this reason. The agents handle volume and ideation; I handle the taste filter. If you let the system run fully automated, you'll end up with a catalog of clever graphics that nobody wants to wear.
+The pipeline breaks on humor. Agent 1 can brainstorm "dry humor" concepts all day, but the punchline timing that makes a shirt actually funny lives in the gap between image and text, and no agent in my chain understands that relationship. I have published shirts where the graphic is perfect and the caption lands flat. My fix is manual: I write the final text string myself for any shirt that relies on a joke. That costs me an extra three minutes per design and saves me from publishing something embarrassing.
 
-## Results
+## What I Would Do Differently
 
-After six months running this workflow, my monthly revenue from print-on-demand tees tripled. More importantly, my time investment dropped from twenty-five hours a week to about eight. The agents don't replace my design sense — they give me more raw material to apply it to.
+If I started over, I would add a fourth agent at the very end — a critic that scores each listing on originality and flags anything that sounds like a shirt I have seen before. I have not built it yet because the manual review in step two catches most problems. But I am close to the point where volume makes manual review unsustainable, and that is the next bottleneck I need to solve.
