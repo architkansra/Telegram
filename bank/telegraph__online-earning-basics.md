@@ -1,83 +1,86 @@
 # Online earning basics
 
-# How I Built My First $500/Month Online Income Stream (And the Mistakes That Cost Me Three Months)
+# How I Built My First $500/Month Online Income Stream (And What I'd Do Differently)
 
-I started with a $12 domain name and a $6/month hosting plan. Twelve months later, that same site brings in $400–$600 monthly with about four hours of maintenance work per month. The path wasn't linear. I wasted roughly 90 days chasing methods that don't work for beginners. Here's what actually moved the needle.
+I started with zero audience, zero technical skills, and a full-time job. Three years later, the same system brings in $400–$600 monthly with about five hours of maintenance per week. Here's the exact path.
 
-## The First Dollar Came From a Skill I Already Had
+## The Methods I Tested (And Abandoned)
 
-I didn't invent a product. I didn't dropship. I didn't run ads. I took a skill I'd used in my day job—technical writing for software documentation—and packaged it as a service on Upwork.
+**Dropshipping** — Spent $2,300 on Facebook ads over six weeks. Made $180 in sales. Margins vanished after returns and ad costs. Quit.
 
-My first profile was terrible. Generic headline. No portfolio. I bid on 47 jobs before landing a $150 project rewriting API documentation for a fintech startup. That project took 11 hours. Effective hourly rate: $13.60. Not impressive, but it proved the model.
+**Print-on-demand** — Uploaded 200 designs to Redbubble and Merch by Amazon. Earned $12 in the first year. The volume game requires thousands of designs and trend-chasing I wasn't willing to do.
 
-**What I'd do differently:** Build a portfolio *before* creating the profile. Three sample pieces hosted on a simple Notion page would have cut my ramp-up time in half.
+**Affiliate sites** — Built two niche sites with 50 articles each. One hit $30/month before a Google update killed traffic. The other never ranked. Content costs alone were $1,200.
 
-## The Platform Pivot That Doubled My Rate
+**Freelance writing** — This worked. Started at $0.03/word on content mills. Moved to $0.10/word within four months by specializing in B2B SaaS case studies. Capped at $1,200/month because I couldn't scale hours.
 
-After six months on Upwork, I hit a ceiling. The platform takes 10% fee. Clients expect platform pricing. I moved my best client off-platform with a simple email:
+## What Finally Stuck: Digital Product + Email Funnel
 
-> "I'm reducing my Upwork workload. If you'd like to continue working together directly, I can offer a 15% discount on my current rate and faster turnaround since I'm not managing platform overhead."
+In month 18, I packaged my SaaS writing process into a $47 Notion template + 7-email sequence. First month: $312. Sixth month: $587. Twelfth month: $623.
 
-They agreed. That single client now pays $2,200/month on a retainer. No platform fees. Direct relationship.
+**The system:**
+1. **Lead magnet** — A free 14-point SaaS case study checklist (built in Notion, hosted on Gumroad)
+2. **Tripwire** — $17 "Case Study Template Pack" (3 templates + 2 recorded walkthroughs)
+3. **Core product** — $47 "SaaS Case Study System" (Notion workspace + 90-minute video course)
+4. **Email sequence** — 7 emails over 14 days, 30% open rate, 4.2% conversion from subscriber to buyer
 
-**Tool I use:** Wave Accounting (free) for invoicing. It handles recurring invoices automatically and connects to my bank for reconciliation.
+**Tools I actually use (monthly cost: $49):**
+- ConvertKit (free tier → $29/month at 1,000 subscribers)
+- Gumroad (10% + $0.30 per sale, no monthly fee)
+- Notion (free personal plan)
+- Loom (free for recording)
+- Carrd ($19/year for landing page)
 
-## The Asset That Changed Everything
+## The Build Process (Took 6 Weeks, 8 Hours/Week)
 
-Service income stops when you stop working. I knew this. But I kept delaying "building an asset" because it felt vague.
+**Week 1–2: Research & Outline**
+- Interviewed 12 past clients about what they'd pay to learn
+- Analyzed 50 competitor products on Gumroad ($19–$97 range)
+- Mapped 3-module curriculum: Research → Interview → Structure → Deliver
 
-What finally worked: a 32-page PDF guide on "Technical Writing for Developers Who Hate Writing." I wrote it in six evenings using Google Docs. Designed the cover in Canva (free tier). Hosted it on Gumroad (10% + $0.30 per sale).
+**Week 3–4: Production**
+- Recorded 90 minutes of Loom videos (3 takes per module, kept best)
+- Built Notion workspace with databases for client intake, interview questions, draft templates
+- Wrote 7-email sequence in Google Docs, imported to ConvertKit
 
-First month: 3 sales. $47.70.
-Third month: 19 sales. $283.50.
-Twelfth month: 67 sales. $1,001.30.
+**Week 5: Launch Prep**
+- Built Carrd landing page (headline, 3 bullets, testimonial placeholder, buy button)
+- Set up Gumroad product with tiered pricing ($47 / $67 with 30-min consult)
+- Created 10 Pinterest pins and 5 LinkedIn posts for organic traffic
 
-The guide now sells 40–80 copies monthly with zero ongoing effort. I update it once per year.
+**Week 6: Soft Launch**
+- Posted to my 300 LinkedIn connections + 2 relevant Slack communities
+- First 14 buyers at $47 = $658 revenue
+- Collected 5 video testimonials for landing page
 
-**Specific numbers:** 6,400 words. 32 pages. Price point: $19. Conversion rate from landing page: 3.2%. Traffic source: 78% organic search, 22% referral from my client work.
+## Numbers That Matter
 
-## The Traffic Source Nobody Talks About
+| Metric | Month 1 | Month 6 | Month 12 |
+|--------|---------|---------|----------|
+| Email subscribers | 240 | 1,100 | 2,300 |
+| Conversion rate | 5.8% | 4.2% | 3.9% |
+| Monthly revenue | $312 | $587 | $623 |
+| Hours maintenance/week | 8 | 5 | 4 |
+| Refund rate | 2.1% | 1.8% | 1.4% |
 
-I don't run ads. I don't do TikTok. I don't have a newsletter with 50k subscribers.
+Traffic sources (month 12): 62% organic search (blog posts ranking for "SaaS case study template"), 28% LinkedIn, 10% referral.
 
-My traffic comes from answering highly specific questions on Stack Overflow and Reddit's r/technicalwriting. When someone asks "How do I document REST API error codes?" I write a thorough answer, then add: "I wrote a full guide on this with templates—happy to share the link if useful."
+## The Honest Trade-Off
 
-No affiliate links in answers. No hard sells. Just genuine help with a soft pointer to the paid resource.
+**You own the product but not the platform.** Gumroad takes 10% + fees. ConvertKit raises prices at subscriber milestones. If either changes terms or shuts down, you migrate — and 15–20% of subscribers don't follow. I export my list monthly and keep a Notion backup of every asset. It's insurance that costs 30 minutes per month.
 
-**Time investment:** 20 minutes per day, 4 days per week. That's it.
+## If I Started Over
 
-## The Honest Limitation
+1. **Skip the content mills.** Build a portfolio with 3 spec pieces for real companies, then pitch $0.15/word directly.
+2. **Launch the digital product at month 6, not month 18.** Use client questions as product research.
+3. **Invest in SEO from day one.** My first 10 blog posts (written month 3) now drive 60% of sales. Compound interest is real.
+4. **Charge more earlier.** $47 leaves money on the table. Next version launches at $97 with a $197 "done-with-you" tier.
 
-This model caps around $3,000–$4,000/month without hiring or building a course. The PDF is a one-time purchase. No recurring revenue. No upsell funnel. I've tested a $97 video course version—conversion dropped to 0.8% and refund requests hit 12%. The $19 PDF converts at 3.2% with near-zero refunds.
+## Quick-Start Checklist
 
-To scale past $4k, I'd need to either:
-- Build a cohort-based course (high effort, high support burden)
-- Hire writers and become an agency (management overhead I don't want)
-- Create a subscription community (churn risk, constant content demand)
-
-I've chosen to stay at $2,500–$3,500/month and keep my freedom. That's the trade-off nobody mentions in "passive income" threads.
-
-## The Stack If You're Starting Today
-
-| Component | Tool | Cost |
-|-----------|------|------|
-| Portfolio site | Carrd.co | $19/year |
-| Invoicing | Wave | Free |
-| Digital delivery | Gumroad | 10% + $0.30/sale |
-| Design | Canva | Free |
-| Writing | Google Docs | Free |
-| Keyword research | Ubersuggest | Free tier (3 searches/day) |
-| Analytics | Plausible | $9/month (privacy-friendly) |
-
-Total monthly overhead: ~$9. No subscriptions stacking up.
-
-## The First 30 Days If I Started Over
-
-**Week 1:** Pick one skill you can prove. Write three portfolio pieces. Publish on Carrd.
-**Week 2:** Create profiles on Upwork and Contra. Bid only on jobs matching your portfolio exactly. Target 15 proposals.
-**Week 3:** Deliver first project. Ask for testimonial. Request permission to use work in portfolio.
-**Week 4:** Package your process into a 15–25 page guide. List on Gumroad. Answer 5 relevant questions daily on forums with soft link to guide.
-
-That's it. No course to buy. No mastermind. No "secret strategy."
-
-The $500/month mark isn't magic. It's just the point where the math becomes undeniable: a few hours of work, a few tools, and a willingness to be unglamorous for a while.
+- [ ] Pick one skill you've been paid for at least 3 times
+- [ ] Document the exact process in Notion (screenshots, templates, checklists)
+- [ ] Create a 1-page PDF lead magnet from the most valuable step
+- [ ] Set up ConvertKit free tier + 5-email welcome sequence
+- [ ] Build Gumroad product at $27–$47 (price based on 5 competitor benchmarks)
+- [ ] Write 3 SEO articles targeting "[skill] template" / "[skill] process"
