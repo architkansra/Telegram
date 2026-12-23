@@ -16,6 +16,14 @@ if not YOUTUBE_COOKIES and YOUTUBE_COOKIES_FILE:
             YOUTUBE_COOKIES = _cookies_handle.read()
     except OSError:
         pass
+INSTAGRAM_COOKIES = os.getenv("INSTAGRAM_COOKIES", "")
+INSTAGRAM_COOKIES_FILE = os.getenv("INSTAGRAM_COOKIES_FILE", "")
+if not INSTAGRAM_COOKIES and INSTAGRAM_COOKIES_FILE:
+    try:
+        with open(INSTAGRAM_COOKIES_FILE, encoding="utf-8") as _ig_cookies_handle:
+            INSTAGRAM_COOKIES = _ig_cookies_handle.read()
+    except OSError:
+        pass
 POSTING_WEBHOOK_URL = os.getenv("POSTING_WEBHOOK_URL", "")
 STATE_DIR = os.getenv("STATE_DIR", "state")
 CHAT_ID = os.getenv("CHAT_ID", "")

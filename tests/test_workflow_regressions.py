@@ -40,6 +40,7 @@ class WorkflowRegressionTest(unittest.TestCase):
         for name in ("bot", "post"):
             text = (ROOT / ".github" / "workflows" / f"{name}.yml").read_text(encoding="utf-8")
             self.assertIn("YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}", text)
+            self.assertIn("INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}", text)
 
     def test_poke_skips_recent_completed_run(self):
         latest = {"status": "completed", "updated_at": datetime.now(timezone.utc).isoformat()}

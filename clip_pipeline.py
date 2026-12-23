@@ -143,11 +143,17 @@ def _download_section(video: dict) -> str:
     return f"{start}-{end}"
 
 
-def _youtube_cookie_args() -> tuple[list[str], str]:
-    cookie_data = getattr(config, "YOUTUBE_COOKIES", "")
+def _source_cookies(url: str) -> str:
+    lowered = (url or "").lower()
+    if "instagram.com" in lowered:
+        return getattr(config, "INSTAGRAM_COOKIES", "")
+    return getattr(config, "YOUTUBE_COOKIES", "")
+
+
+def _cookie_args(cookie_data: str) -> tuple[list[str], str]:
     if not cookie_data:
         return [], ""
-    handle = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", prefix="yt-cookies-", delete=False)
+    handle = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", prefix="clip-cookies-", delete=False)
     try:
         with handle:
             handle.write(cookie_data)
@@ -360,7 +366,7 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
     ]
     cookie_path = ""
     try:
-        cookie_args, cookie_path = _youtube_cookie_args()
+        cookie_args, cookie_path = _cookie_args(_source_cookies(video.get("url", "")))
         if cookie_args:
             dl_cmd[1:1] = cookie_args
         result = _run_yt_dlp(dl_cmd)
