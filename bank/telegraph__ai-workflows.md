@@ -1,97 +1,57 @@
 # AI workflows
 
-# Designing AI Workflows That Actually Deliver
+# The AI Workflow That Actually Stuck: Three Steps, Two Tools, Zero Hype
 
-When I first started building AI solutions, I imagined a smooth pipeline that would magically turn raw data into insights with minimal fuss. That dream turned into a lesson: an AI workflow is only as good as the clarity of its stages, the repeatability of its steps, and the sanity of its monitoring. Below, I lay out a practical, step‑by‑step guide that has worked for me across a variety of projects—from classification models for healthcare images to recommendation engines for e‑commerce.
+I tried the "AI does everything" approach for a while. It didn't work. The outputs were confident, well-formatted, and subtly wrong in ways that took longer to fix than starting from scratch. So I stopped asking AI to finish work and started asking it to do the parts I'm worst at: blank-page paralysis, structure, and the second draft.
 
----
+Here's the workflow I've settled into. It's boring. That's the point.
 
-## 1. Define the Business Problem Clearly
+## Step 1: The Brain-Dump Prompt (10 minutes)
 
-| Element | Why It Matters | How I Do It |
-|---------|----------------|-------------|
-| **Outcome** | AI is a tool, not a goal. | I write a one‑sentence statement: *“Predict the probability that a customer will churn within the next 90 days.”* |
-| **Success Metric** | Determines the model’s evaluation criteria. | I set a threshold: *“A churn prediction model with at least 80 % precision at 70 % recall.”* |
-| **Stakeholder Input** | Keeps the team aligned. | I hold a 30‑minute workshop with product, marketing, and ops to capture constraints (e.g., data privacy, latency). |
+I never ask AI to "write an article about X." I ask it to interview me. My prompt looks roughly like this:
 
-> **Trade‑off**: Tight deadlines often push teams to skip this step, but a vague problem statement usually leads to a model that solves the wrong thing.
+> "You're interviewing me about [topic]. Ask me 8 questions, one at a time, that force me to commit to specific claims, numbers, and personal experience. Don't let me stay vague. Push back if I answer with generalities."
 
----
+Then I answer in voice or typing, badly, with half-formed thoughts. The AI doesn't write the piece here. It just makes me say things I wouldn't have said on a blank page. I've found that 8 questions is the sweet spot — fewer and I don't cover the topic, more and I start repeating myself.
 
-## 2. Assemble a Robust Data Pipeline
+The output of this step is a messy transcript. I keep it.
 
-1. **Data Ingestion**  
-   *Tools:* Apache Kafka, AWS Kinesis, or Azure Event Hubs.  
-   *Tip:* Use a schema registry to enforce consistency.  
-2. **Storage**  
-   *Formats:* Parquet for analytical workloads, CSV for quick prototyping.  
-   *Where:* Snowflake or Redshift for structured data; S3 or Blob Storage for raw files.  
-3. **Cleaning & Feature Engineering**  
-   *Libraries:* Pandas, Dask, or Spark for large‑scale transformations.  
-   *Example:* For a churn model, engineer features like *“average session length”* or *“days since last purchase”*.  
-4. **Versioning**  
-   *Tool:* DVC or MLflow Tracking.  
-   *Why:* Keeps a record of feature sets and data snapshots.  
+## Step 2: Structure Before Prose (5 minutes)
 
----
+Second prompt:
 
-## 3. Build the Model with Reproducibility in Mind
+> "Here's my interview transcript. Propose three possible outlines for a 900-word piece. For each, give me the thesis in one sentence and the section headers. Don't write any body text."
 
-| Step | Tool | Key Configuration |
-|------|------|-------------------|
-| **Experiment Tracking** | MLflow, Weights & Biases | Log hyperparameters, code hashes, and evaluation metrics. |
-| **Modeling** | Scikit‑learn, PyTorch, TensorFlow | Use a consistent random seed (e.g., `np.random.seed(42)`). |
-| **Hyperparameter Search** | Optuna, Ray Tune | Run a bounded grid search (e.g., 50 trials) to avoid over‑fitting on a single run. |
-| **Evaluation** | `sklearn.metrics` | Compute precision, recall, ROC‑AUC, and calibration curves. |
+I pick the outline that sounds most like something I'd actually want to read. Usually it's the second one. Then I ask it to expand only the section headers into bullet points of what each section must contain — claims, examples, the one limitation.
 
-> **Honest Limitation**: Even with strict versioning, the “real world” can drift. A model trained on yesterday’s data may perform poorly when user behavior changes; continuous monitoring is essential.
+Key discipline here: I do not let it write prose yet. Every time I skip this step and go straight to drafting, I end up with a piece that sounds like every other piece on the internet.
 
----
+## Step 3: The Human First Draft (45-90 minutes)
 
-## 4. Deploy with Automation
+I write the draft myself, using the outline and bullets. This is the part that can't be delegated. The AI doesn't know which of my client stories I'm allowed to tell, which numbers I'd round down, which colleague I'd rather not quote directly. It also doesn't know my voice — and voice is the only thing that separates my writing from the noise.
 
-1. **Containerization**  
-   *Tool:* Docker.  
-   *Best Practice:* Keep images lightweight; pin all dependencies to specific versions.  
-2. **Orchestration**  
-   *Tool:* Kubernetes or ECS.  
-   *Why:* Enables horizontal scaling for inference traffic spikes.  
-3. **CI/CD**  
-   *Tools:* GitHub Actions, GitLab CI, or ArgoCD.  
-   *Pipeline:* Lint → Test → Build → Deploy → Smoke Test.  
-4. **Model Serving**  
-   *Framework:* TorchServe, TensorFlow Serving, or FastAPI for custom logic.  
-   *Metrics:* Log latency and error rates; expose Prometheus endpoints.  
+What I *do* use AI for during drafting: I keep a second window open and ask narrow questions. "What's a concrete example of someone misusing a pivot table?" "Give me three ways to phrase 'this took longer than expected' that don't sound whiny." Micro-requests, not macro-requests.
 
----
+## Step 4: The Critic Pass (10 minutes)
 
-## 5. Monitor, Alert, and Iterate
+Final prompt, and this is the one that earns its keep:
 
-| Metric | Threshold | Action |
-|--------|-----------|--------|
-| **Prediction Drift** | 10 % change in feature distribution | Retrain on recent data |
-| **Latency** | > 200 ms | Scale replicas or optimize model |
-| **Accuracy** | < 78 % precision | Investigate data quality or model overfitting |
+> "Here's my draft. Act as a skeptical editor. Find: (1) every claim I make without evidence, (2) every place I hedge unnecessarily, (3) every sentence that could be cut without losing meaning. Be harsh. Don't rewrite — just annotate."
 
-- **Dashboards**: Grafana + Prometheus for real‑time visibility.  
-- **Alerts**: Slack or PagerDuty integration for critical thresholds.  
+I accept maybe 60% of its suggestions. The other 40% are wrong because the AI doesn't know my audience — it'll flag a necessary technical detail as jargon, or suggest cutting a sentence that earns its keep in paragraph three. But the 60% it gets right are things I'd never have caught myself, because I'm too close to the draft.
 
----
+## The Tools
 
-## 6. Documentation & Knowledge Transfer
+I use two, deliberately. One for the interview and structure steps (I use Claude for this — it asks better follow-up questions and doesn't pad). One for the critic pass (I use ChatGPT here — it's more ruthless and less agreeable, which is what I want from an editor). I've tried doing all of it in one tool and the critic pass gets soft; the model starts protecting its own earlier suggestions.
 
-- **Model Card**: Summarize purpose, data sources, performance, and known biases.  
-- **Code Review**: Pair‑programming sessions to embed best practices.  
-- **Runbook**: Step‑by‑step guide for troubleshooting and retraining.
+I keep a text file of my prompts. Not a fancy prompt library — just a notes file I append to when something works. The interview prompt took about four iterations before it stopped producing generic questions.
 
----
+## The Honest Limitation
 
-## 7. One Honest Caveat
+This workflow is slower than "just ask AI to write it." A piece that AI could draft in two minutes takes me about two hours start to finish. The trade-off is that I can publish it under my name without flinching. The two-minute version, in my experience, needs at least an hour of fact-checking and voice-fixing anyway — and still reads like it came from a machine.
 
-AI workflows thrive on data, but data is rarely perfect. Missing values, label noise, and shifting user behavior can derail even the most carefully engineered pipeline. The key is to build in **continuous learning**: schedule nightly retrains, monitor drift, and iterate quickly. Without this, a workflow becomes a static artifact rather than a living system.
+The other limitation: this only works for topics I already know. When I'm writing about something I don't understand, the interview step exposes it immediately, and no prompt fixes that. I have to go learn the thing first.
 
----
+## What I'd Tell Someone Starting Out
 
-### Final Thought
-
-An AI workflow is an ecosystem of people, processes, and technology. When each component is explicitly defined, versioned, and monitored, the system not only delivers reliable predictions but also adapts gracefully to change. By treating the workflow as a living, breathing entity—rather than a one‑off project—you ensure that the value it delivers is sustainable, scalable, and, most importantly, aligned with business goals.
+Don't build a system. Build one prompt that solves one problem — the blank page, the weak structure, the soft edit — and use it ten times before changing anything. The workflow I have now is the third version of something I started with a single prompt and a sticky note. The compounding comes from repetition, not from cleverness.
