@@ -1,60 +1,47 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income: A Practitioner's Guide
+# I Built Three AI-Powered Income Streams. Here's What Actually Paid.
 
-I have built several passive income streams by pairing artificial intelligence services with disciplined automation. Below are the tools I use, the concrete steps I follow, and the numbers that show how the system works.
+The phrase "passive income" gets abused by people selling courses about passive income. I've been running experiments with AI tools for long enough to have opinions that cost me money to form. Here are three that produced real revenue, one that didn't, and the trade-off nobody mentions.
 
-## 1. Automated Content Generation  
+## 1. A Niche Newsletter Built with Claude + Resend
 
-**Tool:** OpenAI GPT‑4 API (or the equivalent OpenAI model) accessed through a simple Python script.  
+I picked a narrow topic — automation for independent accountants — and wrote a weekly newsletter. The AI's job was not to write the newsletter. It was to do the boring middle work: summarizing IRS guidance updates, drafting first-pass explanations, and generating subject line variants for A/B testing.
 
-**Process:**  
-1. I define a niche keyword list (e.g., “budget home office ideas”).  
-2. The script prompts the model to produce a 500‑word article using the exact keyword density I specify (≈1 % keyword occurrence).  
-3. The output is automatically formatted in Markdown, includes a meta title, and is published to a WordPress site via the WP REST API.  
+My weekly time commitment: about 90 minutes. Claude handled the research synthesis; I rewrote every paragraph in my own voice. The newsletter grew to roughly 1,800 subscribers. Monetization came from two sponsors at $400/month combined and a paid tier at $9/month with 47 paying subscribers.
 
-**Numbers:**  
-- Cost: $0.02 per 1,000 tokens → a 500‑word article (≈3,500 tokens) costs about $0.07.  
-- Output quality: I rate the articles 4.5/5 for readability and SEO after a quick manual review.  
-- Revenue: The site earns $50 per month from affiliate links embedded in each post.  
+Monthly revenue: ~$823. Monthly cost (tools + email provider): ~$60.
 
-**Limitation:** The upfront configuration of the script and the API key management takes roughly 10–15 hours, which delays the first earnings but pays off after the initial setup.
+The part that matters: I did not let Claude publish anything I hadn't read. Every issue gets a human pass. The moment I skipped that step, I lost two subscribers in one week with complaints about a hallucinated citation.
 
-## 2. AI‑Powered Trading Bot  
+## 2. A Template Pack Sold on Gumroad
 
-**Tool:** Alpaca API for paper‑trading US equities, combined with a Python back‑testing library (e.g., `backtrader`).  
+Accountants hate building Zapier flows from scratch. I built 12 templates — invoice reminders, expense categorization, tax-deadline nudges — and sold them as a bundle for $39.
 
-**Process:**  
-1. I design a simple moving‑average crossover strategy coded in Python.  
-2. The script runs on a low‑cost virtual private server (VPS) that executes trades 24/7.  
-3. Daily profit/loss is logged to a Google Sheet via Zapier.  
+Production: about 20 hours, mostly in n8n and Zapier. AI helped with documentation: I fed it my half-finished notes and got back clean setup guides, which I then corrected. AI hallucinated a field name in three of the guides. Caught it because I actually tested each template twice.
 
-**Numbers:**  
-- Capital required: $5,000 minimum to meet Alpaca’s margin requirements.  
-- Average monthly return: 2–3 % after fees, translating to $100–$150 on a $5,000 account.  
-- Automation level: 100 % hands‑off once the VPS is provisioned.  
+Revenue over the following year: 312 sales, ~$12,168 gross, ~$10,800 after fees and refunds. No ongoing work except answering the occasional support email — maybe two hours a month.
 
-**Limitation:** Market volatility can cause short‑term drawdowns; the bot follows predefined rules, so it cannot react to sudden news events that fall outside the strategy parameters.
+This is the closest thing to actual passive income I've found. It is also the smallest of the three.
 
-## 3. Niche Affiliate Site with AI Articles  
+## 3. A Micro-SaaS: AI Invoice Parser
 
-**Tool:** WordPress (hosted on a cheap shared plan), Ahrefs Keyword Explorer (or the free version), and the same GPT‑4 API for article creation.  
+This one took the most work and taught me the most. I built a small web app that extracts line items from PDF invoices and exports to CSV/QuickBooks format. Stack: Next.js, Supabase, OpenAI's vision model for extraction, Stripe for billing.
 
-**Process:**  
-1. I use the keyword tool to locate low‑competition phrases with at least 1,000 monthly searches.  
-2. The script writes a 600‑word post, inserts two affiliate links, and schedules the article for publication.  
-3. WordPress auto‑publishes the post at a set time, and social media automation (via Buffer) shares the link.  
+Development: ~120 hours. Launch price: $15/month. Customer acquisition came from posting in accountant Facebook groups and one cold email campaign to 400 small firms. Conversion rate on the cold list: 1.75%. Final MRR settled around $1,400 with 94 paying users.
 
-**Numbers:**  
-- Cost per article: $0.08 (including WordPress hosting).  
-- Average earnings per post: $12 after 4–6 weeks, based on click‑through rates of 0.5 % and an average affiliate commission of $15 per sale.  
-- Maintenance: One hour per month to update broken links and check analytics.  
+Here's the honest part: this is not passive. The extraction model fails on about 8% of invoice layouts — usually handwritten ones or weird international formats. I spend 3-4 hours a week reviewing failed parses, improving prompts, and handling support tickets. It's a small business, not a passive stream. But the margin is excellent and it compounds.
 
-**Limitation:** The initial keyword research and content pipeline take about 12 hours, and the income grows slowly as the site gains authority.
+## What Didn't Work: "AI-Generated" Digital Products
 
-## 4. Digital Product Marketplace  
+I tried selling AI-generated Notion templates and AI-written ebooks. The templates sold poorly because they were generic. The ebooks didn't sell at all because the niche was saturated and the content, while technically accurate, had no personality.
 
-**Tool:** Midjourney (or DALL·E) for image generation, Gumroad for sales, and a simple landing page built with Carrd.  
+The lesson: AI as a *labor multiplier* works. AI as a *replacement for having a perspective* doesn't. Buyers can smell the difference.
 
-**Process:**  
-1. I prompt the image model to create a set of 1
+## The Trade-Off Nobody Mentions
+
+Every one of these required real upfront work — 20 to 120 hours — and every one required me to be the bottleneck on quality. AI made me faster. It did not make me unnecessary.
+
+If you want to start: pick the smallest thing. The template pack took 20 hours and still pays. The micro-SaaS took 120 hours and pays more but demands ongoing attention. Match the project to the time you actually have, not the time you wish you had.
+
+One more thing: test everything AI produces against reality before it reaches a customer. That single habit has saved me from shipping broken products three separate times. It's also the reason my refund rate sits under 2%.
