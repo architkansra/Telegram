@@ -1,46 +1,34 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design Print-on-Demand Tees That Actually Sell
+# How I Design AI Agent T-Shirts That Actually Sell
 
-I sell graphic tees on two print-on-demand platforms, and for the last several months I've been running a small fleet of AI agents to handle the design pipeline. Not the final artistic decisions — those stay mine — but the repetitive scaffolding that used to eat about twelve hours a week: niche research, prompt drafting, mockup generation, and listing copy. Here's the exact workflow I landed on after burning through three failed iterations.
+I've been running a print-on-demand storefront for three years, and the single biggest shift in my workflow was learning to treat AI not as a one-click image generator but as a small team of agents with separate jobs. When I let one prompt do everything, I got muddy, generic tees. When I split the work into specialized agents — concept, art direction, generation, cleanup, mockup — my approval rate on designs went from roughly one in eight to about one in three, and my best-selling shirt of last year was produced entirely inside that pipeline.
 
-## The agent stack
+Here's the exact system I use, with the tools, settings, and one trade-off I still haven't solved.
 
-My setup uses four agents, each with a single job:
+## The agent split
 
-1. **Research agent** — pulls search-volume and competition data from Etsy and Amazon Merch using a scraping script I wrote in Python. It outputs a CSV of 30–50 keyword phrases ranked by a simple ratio: monthly search volume divided by the number of competing listings. I keep anything above a 1.5 ratio.
+I run five roles in a fixed order. Each one hands a structured artifact to the next, not just a chat message.
 
-2. **Prompt agent** — takes the top 10 keywords from that CSV and generates 3–4 image-generation prompts per keyword, each targeting a different visual style (minimalist line art, vintage badge, bold typography, illustration). I use GPT-4 with a system prompt that constrains it to specific art-direction vocabulary so outputs stay consistent.
+1. **Concept agent.** I give it a niche and a product type (e.g., "retro tech wear, unisex tee, $24 price point"). It returns a creative brief: theme, color palette with hex codes, typography style, and three layout options. I constrain it to a JSON schema so the downstream agents can parse it reliably. Roughly 40% of my concepts get rejected at this stage, which is cheap — I'd rather kill ideas before generating pixels.
 
-3. **Generation agent** — feeds those prompts into Midjourney (v6) and DALL-E 3 in parallel, producing 6–8 variations per prompt. It also handles upscaling and background removal via a Replicate API call to remove.bg's model.
+2. **Art direction agent.** Takes the brief and expands it into a generation prompt, a negative prompt, and a style reference list (e.g., "1970s screen print, limited palette, halftone texture"). It also specifies garment color and print area dimensions. This agent is where most of the quality lives; I spent two weeks tuning its system prompt and it repaid the effort immediately.
 
-4. **Listing agent** — writes titles, tags, and descriptions in a format pre-mapped to both platforms' character limits and tag counts.
+3. **Generation agent.** I route this to an image model with seed control. I request four variants per brief at 1024×1024, then upscale the strongest to 4096×4096. Seed locking matters here — when a design lands, I can reproduce variations without drifting the style.
 
-## The workflow, step by step
+4. **Cleanup agent.** This is the unglamorous step that most people skip. I run the winning image through background removal, then vectorize at 80% fidelity with manual node cleanup on anything with fine lines. Screen printers reject soft edges; vector files are non-negotiable for me.
 
-**Monday: research batch.** I run the research agent once. It takes about four minutes and hands me a ranked list. I manually review the top 10 and cut anything that feels too niche or too saturated. Usually I keep 6–8.
+5. **Mockup agent.** It takes the vector, drops it onto three garment colors, and renders front/back lifestyle shots. I review these as a batch, not the raw art, because a design that looks great flat often dies on a shirt.
 
-**Tuesday: prompt and generate.** The prompt agent produces 24–32 prompts. I review them, delete maybe a third that are off-brand or too complex for tee printing, and run the remainder through generation. That yields roughly 100 raw images.
+## Settings I actually use
 
-**Wednesday: curation day.** This is the step I will not automate. I look at every single image at 100% zoom on my second monitor, checking for anatomical errors, unreadable text, and artifacts near the edges. I keep 15–20 designs. The rest go into an archive folder in case I want to revisit them later.
+- Generation: 4 variants, 28–35 inference steps, CFG scale 6–7.5. Above 8 I get overcooked contrast; below 6 the palette goes flat.
+- Upscale: 4×, then downscale to 14×18 inches at 300 DPI. That gives me a 4200×5400 px print area with margin to spare.
+- Vectorization threshold: 80% fidelity, but I raise it to 90% for designs with thin typography and accept the manual cleanup.
+- File delivery: vector plus a 300 DPI PNG fallback, both packaged per design.
 
-**Thursday: mockups and listings.** The listing agent drafts copy. I paste designs into my mockup templates in Photoshop (I have 12 templates set up with smart objects — drop in the design, export, done). Then I upload to both platforms.
+## Where this breaks
 
-## What I got wrong the first two times
+The honest trade-off: agent pipelines multiply failure modes. When the concept agent misreads a niche, the art direction agent faithfully executes a bad brief, and I don't catch it until mockup review — which means I've spent generation credits and time on a dead end. I've added a cheap "sanity check" step where the concept agent critiques its own brief against a checklist (palette coherence, typography legibility at 6 inches, brand fit), and that catches maybe half the problems. The other half I still catch by eye. If you need 100% hands-off, this system isn't it; it's closer to 70% hands-off, and the remaining 30% is where the money is.
 
-**Iteration one:** I let the generation agent auto-select the best image from each prompt based on a CLIP similarity score. Disaster. The scores favored visually complex, colorful designs that looked great as thumbnails but printed terribly on tees — too many colors, too much fine detail lost in the ink transfer. I now curate by hand.
-
-**Iteration two:** I had the prompt agent write in natural language ("a cool t-shirt design about cats"). Results were generic and duplicated across competitors. The fix was locking the prompt template to a strict format: subject, style modifier, color palette, negative space instruction, and a line-weight directive ("clean 2px stroke, no gradients"). That single change cut my rejection rate during curation from about 60% to 25%.
-
-## The limitation I still live with
-
-The biggest unsolved problem is font rendering inside AI-generated images. Midjourney and DALL-E both produce gorgeous lettering that falls apart when you zoom in — kerning is uneven, individual glyphs warp, and certain combinations of letters morph into each other. For any design that relies on text, I generate the illustration only, then set the type myself in Illustrator using a licensed font. This adds 10–15 minutes per design and breaks the fully automated pipeline. I've tried several text-specific models and none are reliable enough to skip the manual step. If a design is 70% typography, I usually just build it from scratch rather than generating it.
-
-## Numbers from the last full month
-
-- Designs published: 47
-- Designs that sold at least one unit: 19
-- Best performer: a vintage-style line-art design of a French bulldog in a space helmet, sold 34 units across both platforms
-- Time spent per published design: roughly 35 minutes (down from about 90 before the agent pipeline)
-
-The 40% sell-through rate is modest, but it's double what I had when I was designing everything manually and guessing at niches. The real gain isn't the designs themselves — it's that I can test more of them faster, which is what actually moves revenue in print-on-demand.
+If you're starting, build just the concept-to-generation loop first and run it for two weeks before adding cleanup and mockup automation. The boring steps are where the quality actually compounds.
