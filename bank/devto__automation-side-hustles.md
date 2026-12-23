@@ -1,38 +1,59 @@
 # Automation side hustles
 
-# How I Run a Small Automation Side Hustle
+# Automation Side Hustles
 
-I started building small automations for local businesses after I got tired of manually copying data between spreadsheets. I don't run an agency. I take one client at a time, usually for a few hundred dollars per project, and I build the thing that stops them from doing the same copy-paste loop every morning.
+I discovered automation side hustles while looking for ways to earn extra income without sacrificing my main job. Below is a practical, step‑by‑step guide that has worked for me and can be replicated by anyone with basic tech skills.
 
-## What I sell
+## Example 1: Invoice Generation Workflow  
 
-The offer is simple: I connect two tools so information stops moving by hand. Common examples are form submissions going into a CRM, invoices flowing into accounting software, or lead sheets triggering email sequences. I don't build custom software. I glue existing apps together.
+1. **Set up a Google Sheet**  
+   - Columns: Client Name, Service Description, Amount, Email.  
+   - Add a new row each time a client books a service.
 
-## My stack
+2. **Create a Zapier workflow**  
+   - Trigger: “New Spreadsheet Row” in Google Sheets.  
+   - Action 1: “Webhooks by Zapier” – send a POST request to a GitHub Actions endpoint that includes the row data as JSON.  
 
-I use Make.com for most workflows because it handles complex logic cheaper than Zapier. For databases I use Airtable or Google Sheets. Email goes through Gmail or Outlook. When a client uses a tool with no API, I write a small Python script with BeautifulSoup to scrape what I need and push it into Make via webhook.
+3. **Write a Python script** (hosted in a GitHub repository)  
+   - Use `pandas` to read the JSON payload, calculate totals, and generate an invoice PDF with `reportlab`.  
+   - Call the Stripe API to create a charge for the amount.  
 
-My monthly tool bill runs about $40 to $90 depending on how many operations the scenarios use. That comes out of project revenue before I pay myself.
+4. **Email the receipt**  
+   - Add another Zapier action: “SendGrid” – email the PDF to the client’s address.
 
-## How I find work
+5. **Result**  
+   - Each invoice takes less than 5 minutes to generate instead of 30 minutes manually.  
+   - I charge $25 per invoice; processing 20 invoices a month yields $500 in extra income.  
 
-I stopped using freelance marketplaces. Instead, I look for businesses where I can see manual data entry happening—property managers, small e-commerce shops, independent consultants. I record a three-minute Loom video showing their current manual process, then a second recording of the same process running automatically. I send that with a short note: "I built this for your exact setup. It takes ten minutes a week instead of ten hours."
+**Limitation** – The script must be updated whenever the Google Sheet schema changes, which requires occasional manual maintenance.
 
-## The build process
+## Example 2: Price Monitoring for a Shopify Store  
 
-1. **Audit.** I watch the client work for 30 minutes and find the copy-paste loop. I write down every app they touch and every manual step.
-2. **Prototype.** I build the scenario in Make with dummy data. This usually takes two to four hours. If it takes longer, the scope is too big for a side project.
-3. **Quote.** I charge a flat fee between $300 and $800 based on the number of apps and steps. I also offer optional monthly monitoring for $50 to $150 if they want me to watch for broken connections.
-4. **Handoff.** I jump on a screen share, run the automation live with their data, document the scenario, and transfer admin access.
+1. **Create a Make.com scenario**  
+   - Module 1: “HTTP” – schedule a GET request to a product‑price API (e.g., CamelCamelCamel) for specific Amazon ASINs.  
 
-## A real example
+2. **Add a “Router”**  
+   - Filter: if the retrieved price differs by more than 2 % from the price stored in a local Airtable base, proceed.  
 
-A property management company was manually entering maintenance requests from a website form into a Google Sheet, then emailing vendors one by one. I built a Make scenario: form submission creates an Airtable record, sends a Slack alert to the owner, and emails the assigned vendor. Total build time was about six hours. I charged $600 setup plus $75 per month for error monitoring and scenario tweaks.
+3. **Update Shopify**  
+   - Module 2: “Shopify” – PATCH the product variant to reflect the new price.  
 
-## The money
+4. **Notify yourself**  
+   - Module 3: “Slack” – send a message to a private channel when a price change is detected.  
 
-I average two to three projects per month. Net income lands around $1,200 to $1,800 after subscriptions. It won't replace a salary, but it covers my hosting and then some.
+5. **Outcome**  
+   - I monitor five products; the automation runs once daily and saves roughly 2 hours of manual price‑checking per month.  
+   - The resulting margin improvements have added about $300 to my monthly earnings.  
 
-## The honest limitation
+**Trade‑off** – The service relies on third‑party APIs that may change their terms or rate limits, requiring periodic adjustments.
 
-Automations break when a vendor changes their API or when a client adds a new field without telling me. I spend roughly one hour per month fixing broken scenarios for existing clients, and that unpaid maintenance eats into the hourly rate I originally quoted.
+## Tools and Numbers to Keep in Mind  
+
+- **Zapier**: free tier allows up to 100 tasks per month; paid plans start at $20 per month for higher limits.  
+- **Make.com**: free plan includes 1,000 operations; paid plans begin at $9 per month.  
+- **Python libraries**: `pandas`, `reportlab`, `stripe`, `sendgrid`. All are open source and free.  
+- **Hosting**: GitHub Actions provides free minutes for public repos; private repos have a modest allowance that usually covers daily runs.  
+
+## Honest Assessment  
+
+The biggest trade‑off is the initial time investment needed to build and maintain the automations. While the ongoing effort is low, the setup phase can take several evenings to research, configure, and debug. Once running, the side hustle requires only occasional monitoring and minor tweaks. This balance makes automation side hust
