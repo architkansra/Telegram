@@ -1,115 +1,25 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: Running CI/CD and Scheduled Tasks Without Paying a Cent  
+# Zero-Cost Automation: The Free Stack I Use to Remove Repetitive Work
 
-I’ve spent the last few years stitching together free tiers from several platforms so that my personal projects and a handful of client prototypes never incur a hosting bill. Below is the exact stack I rely on, the concrete steps to get it running, and the one trade‑off I accept every time.
+I used to copy the same client details from a contact form into a spreadsheet, then into an invoice tracker, then into an email draft. Nothing about that work required judgment. It required attention, and attention is expensive when it is spent on copy-paste.
 
-## Why I chase a $0 bill  
+I run a small service business, and for a long time I treated automation as something I would buy after revenue grew. Then I wrote down every recurring admin task I could remember and found eleven of them were just moving data between apps. I spent a weekend rebuilding the most painful ones with free tools. The result was not a fully autonomous company, but it removed a meaningful amount of manual work and made small mistakes easier to catch before they reached a client.
 
-* **Predictable budgeting** – no surprise invoices when a workflow spikes.  
-* **Portability** – every piece runs on standard containers or serverless runtimes, so I can move it later without rewriting.  
-* **Learning surface** – the constraints force me to understand the underlying primitives (Docker, cron, event‑driven triggers) rather than leaning on a managed UI.
+## What I Automated First
 
-## Core free‑tier building blocks  
+I did not start with the fanciest workflow. I started with the one that happened most often and had the clearest input: lead intake.
 
-| Service | Free allowance (as of the current tier) | What I use it for |
-|---------|------------------------------------------|-------------------|
-| **GitHub Actions** | 2 000 minutes/month on Ubuntu runners, 5 concurrent jobs, 6 h max run time | CI/CD pipelines, nightly tests, artifact publishing |
-| **GitLab CI/CD** | 400 CI minutes/month on shared runners, unlimited private repos | Alternative when a project lives on GitLab |
-| **Cloudflare Workers (Free)** | 100 000 requests/day, 10 ms CPU per request | Edge‑side redirects, lightweight API glue |
-| **Netlify Functions (Free)** | 125 k invocations/month, 10 s max execution | Form handling, webhook receivers |
-| **n8n (self‑hosted on a $0 VPS via Oracle Cloud Free Tier)** | 1 CPU, 1 GB RAM, 50 GB block storage | Visual workflow orchestration, scheduled jobs, custom nodes |
-| **IFTTT / Zapier (Free plans)** | 5 applets / 100 tasks per month | Quick “if this then that” prototypes without code |
+Before automation, a prospect filled out a contact form. I received an email, copied the details into a spreadsheet, decided whether the project fit my minimum budget, and replied manually. That workflow had four failure points: forgetting to reply, mistyping an email address, losing a lead in my inbox, and sending the wrong pricing tier.
 
-All of these tiers have been stable for years; the numbers above are the publicly documented limits and rarely change without notice.
+The replacement workflow looks like this:
 
-## End‑to‑end example: Nightly test suite on GitHub Actions  
+1. A prospect submits a Tally form.
+2. Make, on its free plan, receives the submission.
+3. Make adds a row to a Google Sheet with name, email, project type, budget, source, and timestamp.
+4. Make checks the budget field. If it is below my minimum, it sends a polite decline email through Gmail. If it is at or above the minimum, it sends a scheduling link and a short questionnaire.
+5. Make creates a task in Notion with the lead summary and a due date.
 
-### 1. Repository layout  
+Tally handles unlimited submissions on its free tier. Make’s free plan includes 1,000 operations per month, which is enough for a small pipeline if the scenario is kept tight. Google Sheets and Gmail cost nothing for this volume. Notion’s free plan handles the task database.
 
-```
-my‑project/
-├─ .github/
-│  └─ workflows/
-│     └─ nightly‑tests.yml
-├─ src/
-│  └─ …                # application code
-├─ tests/
-│  └─ …                # pytest / jest / whatever
-├─ Dockerfile          # optional, for a reproducible test env
-└─ README.md
-```
-
-### 2. Workflow file (`.github/workflows/nightly‑tests.yml`)  
-
-```yaml
-name: Nightly Test Suite
-
-on:
-  schedule:
-    # Runs at 02:30 UTC every day – adjust the cron to your preferred window
-    - cron: "30 2 * * *"
-  workflow_dispatch:   # manual trigger for debugging
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30                # safety net against runaway suites
-    strategy:
-      matrix:
-        python-version: ["3.10", "3.11"]   # test multiple runtimes in parallel
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python-version }}
-
-      - name: Cache pip dependencies
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
-          restore-keys: |
-            ${{ runner.os }}-pip-
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
-      - name: Run test suite
-        run: |
-          pytest --maxfail=5 --tb=short -q
-
-      - name: Upload coverage artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: coverage-${{ matrix.python-version }}
-          path: htmlcov/
-```
-
-**What this does**  
-
-1. **Triggers** – a cron schedule (daily at 02:30 UTC) plus a manual button.  
-2. **Matrix** – runs the same suite on two Python versions simultaneously, consuming two of the five concurrent‑job slots.  
-3. **Caching** – restores the pip cache, shaving ~30 seconds per run.  
-4. **Timeout** – caps each job at 30 minutes, well under the 6‑hour hard limit.  
-5. **Artifacts** – stores HTML coverage reports for 90 days (GitHub’s default retention).  
-
-With a typical suite of ~1 200 tests, each matrix leg finishes in ~4 minutes, costing ~8 minutes of the 2 000‑minute monthly budget. That leaves >1 900 minutes for other workflows.
-
-## Second example: Scheduled data pull with self‑hosted n8n  
-
-### 1. Provision the free Oracle Cloud VM  
-
-* **Shape** – VM.Standard.E2.1.Micro (1 OCPU, 1 GB RAM).  
-* **OS** – Ubuntu 22.04 LTS.  
-* **Network** – open ports 22 (SSH) and 5678 (n8n UI) to your IP only.
-
-### 2. Install Docker & n8n  
-
-```bash
-sudo
+The important part is not the tool list. It
