@@ -1,47 +1,102 @@
 # Automation side hustles
 
-# I Made $1,200/Month Automating Other People's Boring Work
+# I Built Three Automation Side Hustles — Here's What Actually Paid
 
-I want to be honest upfront: this isn't passive income. It's leveraged income. There's a difference, and if you skip that distinction you'll waste three months building something that dies when you stop touching it.
+I didn't start these as a grand business plan. I started because I kept doing the same boring task twice a week: copying form submissions into a spreadsheet, then sending the same follow-up email. After automating that for myself, I realized other people were paying for exactly that kind of relief.
 
-## What an "automation side hustle" actually is
+Here are the three automation side hustles that brought in real money, what I charged, and where I wasted time.
 
-It's not writing Python scripts for clients. It's not building custom SaaS. It's connecting tools that already exist — CRMs, form builders, email platforms, spreadsheets — so that data moves without a human copy-pasting it.
+## 1. Lead Intake Cleanup for Small Service Businesses
 
-The clients are small businesses. Dentists, real estate agents, e-commerce stores, coaches. They have 5–50 employees, use 8–12 SaaS tools, and none of them talk to each other. Someone is manually entering leads into a spreadsheet, then into a CRM, then into an email tool. That someone usually costs $20–$35/hour and hates their job.
+This was the easiest to sell because the pain is visible. A plumber, consultant, or photographer gets inquiries from a website form, Instagram DMs, and email. Half go missing. The ones that arrive get copied into a spreadsheet by hand.
 
-You replace that person with a $50/month Zapier subscription and charge $1,000–$3,000 to set it up.
+**My deliverable:** one form, one spreadsheet, one notification system, one follow-up email.
 
-## My actual stack and pricing
+**Tool stack:**
 
-I started with Zapier because the UI is friendly and clients can understand a "Zap." I now use Make for anything complex (branching logic, loops, HTTP calls) because it's cheaper at scale — a scenario that costs me $15/month in Make would run $80–$120 in Zapier tasks.
+- Typeform for intake
+- Zapier for routing
+- Airtable for the pipeline
+- Gmail for the auto-reply
+- Slack for internal alerts
 
-My pricing structure after 18 months of iteration:
+**Setup steps:**
 
-- **Audit + blueprint: $300 flat.** 90-minute call, I map every manual data flow, deliver a Notion doc with the proposed automations and estimated time savings.
-- **Implementation: $1,200–$2,500 per workflow.** Priced by complexity, not hours. A simple "form submission → CRM contact + Slack notification" is $1,200. A multi-branch lead routing system with enrichment is $2,500.
-- **Maintenance retainer: $200–$400/month.** This is the real business. Tools change APIs, fields get renamed, integrations break. I charge 2 hours/month minimum and bill overage at $125/hour.
+1. Map the exact path a lead should take from submission to booked call.
+2. Rebuild the form so every field is required and formatted consistently.
+3. Create an Airtable base with columns for name, service, budget, source, status, and next action.
+4. Build a Zap: new Typeform response -> create Airtable record -> send Gmail reply -> post Slack message.
+5. Add a second Zap for status changes: when Airtable status becomes "Booked," send a calendar link.
+6. Test with 20 fake submissions before handing it over.
 
-Average client: 3 automations built, $4,500 project revenue, $300/month retainer. 6 active clients = $1,800/month recurring. Project work on top of that lands around $1,200/month averaged over the year (it's lumpy — some months $0, some months $4,000).
+**Pricing:** $250 setup plus $40 per month for monitoring and small changes.
 
-## Three automations that paid for themselves
+The $40 monthly fee mattered more than the setup fee. Setup is one-time adrenaline. Maintenance is where the side hustle becomes predictable.
 
-**1. Lead ingestion for a real estate team.** They were getting leads from Zillow, Realtor.com, Facebook ads, and their website form. Four sources, four inboxes, one assistant entering everything into Follow Up Boss. I built a Make scenario that catches webhooks from each source, normalizes the fields, deduplicates by phone number using a Google Sheets lookup, and creates the contact with the correct lead source tag. Assistant time: 12 hours/week → 45 minutes/week of spot-checking. Client saves ~$18,000/year in labor. I charged $2,200.
+## 2. Invoice Reminder Automation for Freelancers
 
-**2. Invoice reconciliation for a small agency.** Stripe payments come in, QuickBooks invoices need matching, and the bookkeeper was doing it manually. I used Zapier + a Google Sheets lookup table to match payment to invoice by customer email + amount, mark the invoice paid, and post a Slack summary. Breaks about once a month on edge cases (partial payments, duplicate emails). That's where the retainer earns its keep.
+Freelancers don't usually want a full accounting system. They want to stop remembering to chase payments.
 
-**3. Content repurposing for a coach.** New YouTube video → transcript via Descript API → GPT-4 drafts 5 tweets, 3 LinkedIn posts, 1 newsletter section → all land in a Notion content calendar for review. This one is the most fragile — I've rewritten the prompt four times and the output quality still drifts. Client knows this and treats it as a first draft, not publish-ready. Charged $1,500.
+**My deliverable:** a Stripe-to-email reminder sequence with escalation.
 
-## The honest limitation
+**Tool stack:**
 
-Here's the trade-off nobody mentions: you become on-call infrastructure. When a client's Zap breaks at 9pm because HubSpot renamed a custom property, you get the email. The retainer covers this in theory, but in practice a single broken integration can eat 6 hours of debugging, and you can't easily say "that's out of scope" when the client's sales pipeline is stalled.
+- Stripe for invoices
+- Make for logic
+- Gmail or a transactional email provider for messages
+- Google Sheets for a simple dashboard
 
-The fix isn't better contracts — it's choosing clients whose automations fail gracefully. I now refuse builds where a single failure blocks revenue. If a lead doesn't sync to the CRM for 2 hours, that's recoverable. If an invoice doesn't match, that's recoverable. If an automated payment reminder doesn't fire and a client loses a $50,000 contract — that's my problem, and I don't want that risk for $300/month.
+**Setup steps:**
 
-## Getting started in 30 days
+1. Connect Stripe to Make and trigger on invoice creation.
+2. Add a delay module that waits 7 days.
+3. Check invoice status. If paid, stop.
+4. If unpaid, send reminder one.
+5. Wait another 7 days. If still unpaid, send reminder two with a slightly firmer tone.
+6. Wait 7 more days. If still unpaid, send a final notice and create a task in a task manager.
 
-1. **Pick one niche.** Not "small businesses" — dentists, or real estate teams, or e-commerce stores. You need to learn the tools they already use so your build time drops from 20 hours to 4.
-2. **Build 2–3 automations for free or cheap** for businesses you have access to. A friend's company, your own freelancing admin work. Document them as case studies.
-3. **Cold outreach with a specific observation.** Not "I do automation." Instead: "I noticed your website form doesn't connect to your CRM — I can fix that in a day for $1,200 and it'll save your assistant 6 hours/week." Specificity converts.
-4. **Charge for the audit first.** The $300 audit filters out tire-kickers and gives you the blueprint before you quote implementation. It also trains you to diagnose fast.
-5. **Track your hours on the first 5 builds.** You need to know your real effective hourly rate. My first build took 18 hours and I charged $1,200 —
+**Pricing:** $150 setup, no monthly fee unless the client wanted reporting.
+
+This one was lower margin but faster to build. I could finish one in an afternoon if the client's Stripe account was already organized. The trade-off was that clients often had messy invoice history, and cleaning that up was not automation work. I started charging separately for data cleanup.
+
+## 3. Content Repurposing for Busy Founders
+
+This was the highest effort and the most fragile. Founders wanted one long piece of writing turned into smaller posts without hiring a full-time social media person.
+
+**My deliverable:** a semi-automated pipeline that drafts variants, not a magic content machine.
+
+**Tool stack:**
+
+- Google Docs for source material
+- Make for orchestration
+- A text generation API for drafts
+- Buffer for scheduling
+- Airtable for approvals
+
+**Setup steps:**
+
+1. Define 3-5 output formats: short post, thread, email snippet, and quote card caption.
+2. Build a Make scenario that reads a new Google Doc, extracts sections, and sends structured prompts to the API.
+3. Store every draft in Airtable with status "Needs review."
+4. Require human approval before anything reaches Buffer.
+5. Add a feedback loop: approved drafts update the prompt template for next time.
+
+**Pricing:** $400 setup plus $75 per month.
+
+I refused to sell this as fully automatic. The honest version includes a human review step because generated drafts still make tone mistakes. That limitation actually helped sales. Clients trusted the system more once I admitted it needed supervision.
+
+## What Didn't Work
+
+I tried selling "custom automations" with no niche. That pitch failed. People don't buy automations; they buy fewer missed leads, fewer late invoices, and fewer hours spent copying data.
+
+I also tried hourly pricing. It made clients anxious and made me rushed. Fixed packages with a clear scope worked better.
+
+## The Honest Limitation
+
+The biggest risk is tool drift. Zapier changes a trigger. Airtable changes a field type. Stripe adds a webhook. An automation that worked perfectly can quietly stop working. I learned to build a simple monthly check: run 5 test records through each client's system and confirm the output. That 20-minute check saved me from discovering failures during a client's busy season.
+
+## What I'd Do If Starting Again
+
+Pick one niche and one painful workflow. Build it three times for three clients. Charge less for the first, charge normal for the second, charge more for the third. Keep the scope tight enough that you can support it without becoming a full-time agency.
+
+Automation side hustles work best when you sell a boring, specific outcome. The money is not in cleverness. It is in reliability.
