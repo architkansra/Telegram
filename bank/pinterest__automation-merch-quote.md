@@ -1,65 +1,71 @@
 # Automation merch quote
 
-# How I Automated Merch Quotes to Cut 6 Hours of Manual Pricing Each Week
+# How I Automated Merch Quotes and Cut Response Time to Under 3 Minutes
 
-Manual merch quoting used to eat my Tuesday and Thursday mornings. A client would email asking for 500 custom hoodies, 200 tote bags, and 1,000 stickers, and I'd spend the next two hours bouncing between supplier portals, building spreadsheets, and chasing down tiered pricing. Now it takes about 12 minutes end to end.
+I run a small custom merch business — shirts, hoodies, mugs, the usual. For the first two years, every quote was a manual spreadsheet dance: client describes what they want, I look up blank costs, calculate print fees, add margin, format an email, send. Average time per quote was about 18 minutes. I was losing orders to competitors who replied faster.
 
-Here's the system I built.
+So I automated the quoting pipeline. Here's the exact setup, what it cost, and the one trade-off I still live with.
 
 ## The Stack
 
-I run everything through three tools:
+- **Airtable** as the single source of truth for blank costs, print method pricing, and margin rules
+- **Typeform** for client intake (item, quantity, colors, print locations, deadline)
+- **Zapier** to glue intake → Airtable lookup → quote generation
+- **PandaDoc** to send a branded, signable quote PDF
+- **Slack** notification to me for any quote over $500 so I can review before it goes out
 
-- **Google Sheets** as the quote database and template engine
-- **Make.com** (formerly Integromat) as the automation glue
-- **Printful's API** for live product pricing, with two backup suppliers' static price CSVs as fallback
+Total monthly cost: $68. Airtable Pro at $20, Typeform at $25, Zapier at $19.99, PandaDoc at $3, essentially free on their lowest tier.
 
-No custom code. The whole flow is visual drag-and-drop scenarios in Make.
+## The Airtable Schema
 
-## Step 1: A Single Intake Form
+Three tables matter:
 
-I built a Google Form that captures the six fields I actually need: product type, quantity, color count, size range, decoration method (DTG, screen print, embroidery), and shipping destination. Clients fill it out, or I fill it on a call. The responses land in a sheet called "Inbox."
+1. **Blanks** — SKU, supplier, cost per unit at tier breaks (1–11, 12–24, 25–49, 50+), lead time
+2. **Print Methods** — screen print, DTG, embroidery, DTF; setup fee, per-unit cost, color-count multiplier, minimum quantity
+3. **Margin Rules** — a simple lookup: under $100 order = 2.5x markup, $100–$500 = 2.2x, over $500 = 2.0x
 
-Every row also gets a timestamp and a unique quote ID like `Q-1042`. That ID matters later for versioning.
+The magic is a single formula column in Blanks that calculates total blank cost given quantity. Zapier passes quantity from Typeform, Airtable returns the tiered cost, then a second Zap step calculates print cost based on locations and colors, then applies margin.
 
-## Step 2: Live Price Pull From the API
+## The Zap Flow
 
-Make watches the Inbox sheet for new rows. When one appears, it triggers a scenario that:
+1. New Typeform submission → create Airtable record in "Quotes" table
+2. Lookup Blanks and Print Methods by the item/method the client selected
+3. Run a Code step (Python) that calculates: blank cost + print cost + setup fees, then applies margin rule based on order total
+4. Generate a PandaDoc document from a template, populated with line items, total, and validity date (7 days)
+5. Send to client email automatically
+6. Post summary to my Slack channel
 
-1. Reads the product type and maps it to a Printful catalog product ID (stored in a lookup table in Sheets)
-2. Calls Printful's pricing endpoint with the quantity and variant
-3. Parses the response, pulling base cost, print cost, and shipping estimate
-4. Writes all three into a "Price Raw" sheet
+End to end: about 2 minutes 40 seconds from form submission to quote in inbox.
 
-The API call usually returns in under 2 seconds. I set a 10-second timeout and a fallback branch: if it fails, Make reads from a cached CSV of my top 20 most-quoted items instead. That cache gets refreshed weekly by a separate scenario that re-pulls all base prices.
+## Intake Form Design
 
-## Step 3: Tiered Margin Logic
+This mattered more than I expected. The form asks, in order:
 
-This is where the real work was. I encode my margin rules directly in the spreadsheet with nested IF formulas:
+- What item? (dropdown of 12 product types — not 40, I consolidated)
+- Quantity? (number input, validated min 12)
+- Print method? (radio, with one-line descriptions)
+- Number of print locations? (1, 2, or full front/back)
+- Colors per location? (1–4)
+- Deadline? (dropdown: standard 10 business days, rush 5, super rush 3)
+- Artwork ready? (yes/no — affects whether I flag for art fee)
 
-- Under 100 units: cost × 1.65
-- 100–499 units: cost × 1.50
-- 500–999 units: cost × 1.40
-- 1,000+: cost × 1.32
+I cut questions about "preferred brand" and "budget" because they added friction and I can ask those after the quote lands. Conversion on the form went from about 31% to 58% after trimming.
 
-Shipping gets a flat 12% markup. Rush fees are a manual add-on column I fill by hand, because they're irregular and I don't trust automation to judge urgency well.
+## The One Honest Limitation
 
-The quoted price lands in a "Quote Output" sheet, formatted with my branding header, payment terms, and expiration line (I quote 14 days out on everything).
+The system handles 90% of standard orders cleanly. The 10% it breaks on are mixed-item orders — say 24 hoodies plus 48 tees plus 12 mugs, all with different print methods. My Airtable formula assumes one item type per quote. When someone submits a mixed cart, the Zap still fires and produces a quote, but it only prices the first item. I catch these manually because I added a Zapier filter: if the Typeform "item count" field is greater than 1, skip auto-send and route to a Slack "manual review" channel instead.
 
-## Step 4: Delivery and Tracking
+That's the trade-off. Building true multi-line quoting would require a more complex data model and probably a custom app. For my volume — roughly 60 quotes a month, of which maybe 6 are mixed — manual handling on those is cheaper than engineering the fix. I revisit it every quarter. So far, the threshold hasn't justified the build.
 
-Make then generates a PDF using Google Docs' mail-merge feature, saves it to a Drive folder named by quote ID, and emails it to the client with a personalized subject line. A second email goes to me with the full breakdown so I can sanity-check before the client sees anything.
+## Results After Three Months
 
-I also added a follow-up scenario: if the quote isn't marked "accepted" in my pipeline sheet within 7 days, I get a reminder nudge email. That single addition recovered about $3,400 in deals last quarter that I would have forgotten about.
+- Average quote turnaround: 18 minutes → 2 minutes 40 seconds
+- Quote-to-order conversion: 22% → 34%
+- Time spent quoting per week: ~6 hours → ~45 minutes
+- First-order clients who mentioned "fast response" in feedback: roughly 40%
 
-## The Honest Trade-Off
+The conversion bump surprised me most. I expected speed to help; I didn't expect it to be the single biggest lever. Clients apparently interpret fast, clean quotes as competence.
 
-The system handles about 80% of quotes perfectly. The other 20% break when a client asks for something the form doesn't capture well — like mixed decoration methods on the same garment, or a custom dye lot. For those, I still build the quote by hand and paste the result into the tracker. Trying to automate the edge cases made the whole flow brittle, so I stopped. The 80% automation freed up enough time that the manual 20% feels reasonable again.
+## If You're Starting From Scratch
 
-## Numbers After Six Months
-
-- Average quote time: 12 minutes (down from 47)
-- Quotes sent per week: 28 (up from 9)
-- Close rate: unchanged at ~31%, which tells me the speed didn't hurt quality
-
-If you're doing even 10 merch quotes a week by hand, the setup pays for itself in the first month. Make's free tier covers most of what I do; I pay $16/month for the higher scenario limit.
+Don't automate first. Run 30 manual quotes, log every field you actually use, and note which questions clients hesitate on. That becomes your form. Then build the Airtable model around real data, not assumed data. The biggest mistake I see people make is automating a process they haven't done enough times to understand.
