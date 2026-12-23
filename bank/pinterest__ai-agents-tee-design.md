@@ -1,60 +1,50 @@
 # AI agents tee design
 
-# AI Agents Tee Design: My Workflow for Selling AI-Themed Shirts on Print-on-Demand
+# How I Use AI Agents to Design T-Shirts That Actually Sell
 
-I started designing AI-themed tees last year after noticing that every AI joke shirt on Etsy looked like it was made in five minutes with a default Canva font. The bar was low, and that was the opportunity. Here is the exact workflow I use now, including the one trade-off that keeps costing me sales if I am not careful.
+I've been running a print-on-demand tee shop for about three years. For the first eighteen months, I designed everything by hand in Illustrator. Then I started testing AI agents to handle the repetitive parts of the workflow. Here's what actually works and what doesn't.
 
-## The Concept Phase: Pick One Joke, Not Five
+## The Setup I Actually Use
 
-The biggest mistake I made early was cramming multiple AI references onto one shirt. "ChatGPT said this" plus a robot plus a circuit board plus a neural network diagram equals visual noise and zero sales.
+My current stack is simple. I use a single AI agent (I built mine on top of a fine-tuned vision-language model, but you could use any agent framework that supports image generation and file output) to handle three jobs: trend research, mockup generation, and listing copy. I keep the design decision itself human.
 
-My rule now: one concept per tee. Examples that have actually sold for me:
+The agent runs on a cron job every morning. It pulls from three sources: Etsy bestseller tags in my niche, Google Trends data for my keyword list, and my own shop's conversion data. It outputs a ranked list of ten concepts with estimated demand scores. I review that list over coffee and pick two or three to pursue.
 
-- A minimal line-art robot holding a coffee mug with the caption "I'm not lazy, my agent is still thinking"
-- A terminal-style prompt graphic: `> run agent` with a small loading spinner
-- A "404: Human not found" design with clean sans-serif type
-- A circuit heart with "trained on your love language"
+## From Concept to Print-Ready File
 
-Each design takes me about 20 minutes to finalize once the concept is locked. The concept itself usually comes from overhearing something funny in a Discord server or reading an error message that made me laugh.
+Once I pick a concept, I brief the agent with a structured prompt that includes:
 
-## Tools I Actually Use
+- Target audience (age range, interests, aesthetic preference)
+- Color palette constraints (max four colors for screen printing cost control)
+- Text requirements (exact wording if any, font style preference)
+- Print area (chest pocket, full front, back only)
 
-- **Affinity Designer** for vector work. I switched from Illustrator because the one-time $70 price beat a subscription I was not using enough.
-- **Midjourney** for generating base imagery, but only as a starting point. I never sell raw AI output. I always retrace, adjust proportions, and clean up artifacts in Affinity.
-- **Printify** connected to my Shopify store for fulfillment. I tested Printful too and stuck with Printify because the margin on Gildan 64000 tees was about $1.20 higher per unit.
-- **Canva Pro** only for mockups. I built a template with 12 mockup scenes and swap the design in. Each listing takes me 4 minutes to mock up.
+The agent generates four variations. I pick one, then run it through a separate upscaling step. I use a 4x upscaler to get files above 4500 pixels on the longest edge. Anything below 3600 pixels gets rejected. Print-on-demand providers will accept lower, but I've had issues with fuzzy prints at 300 DPI below that threshold.
 
-## Sizing and Placement Rules That Took Me 40 Failed Listings to Learn
+Then comes the manual part I won't skip: I open the file in Photoshop and check it at 100% zoom. I look for text artifacts, weird fingers on any character illustrations, and color banding. About one in three AI-generated designs has a text error. Every single time. I fix those manually with the clone tool and text replacement.
 
-Print-on-demand shirts die on bad placement. My rules:
+## The Mockup Step That Changed My Conversion Rate
 
-- Maximum print area: 14 inches wide, centered 3 inches below the collar for a standard chest print
-- For oversized designs, I use the full 16x20 area but only on sizes L and up. On small sizes the print wraps weirdly
-- Always design at 300 DPI minimum. I work at 300 DPI on a 15x18 inch canvas so I can scale down without quality loss
-- Text must be at least 24pt at final print size. Anything smaller bleeds during printing and looks muddy
-- Avoid pure white backgrounds on designs meant for white shirts. It looks like a sticker
+Before I used AI agents, I was spending forty minutes per design on mockups. Now the agent generates twelve mockup variations using my template library in about ninety seconds. I have six base templates (three flat-lay, three on-model) and the agent swaps in the design, adjusts perspective, and outputs PNG files.
 
-## The Color Strategy
+The one template that outperforms everything else: a simple black tee on a white background with the design centered. That single mockup drives roughly sixty percent of my click-throughs. I stopped making elaborate lifestyle mockups after testing showed they performed worse for my audience.
 
-I offer each design on 5 shirt colors maximum: black, white, heather grey, navy, and one seasonal accent color. More colors create decision fatigue in buyers and multiply my inventory tracking. Black shirts outsell everything else by roughly 3 to 1, so I always make sure the design pops on black first.
+## Listing Copy That Doesn't Sound Robotic
 
-## Honest Trade-Off: The Copyright Risk
+I have the agent draft titles and descriptions, but I edit every word. The agent tends to stuff keywords aggressively. I cut titles down to under sixty characters and descriptions to under two hundred words. I include three specific details in every listing: fabric weight (I use 180 GSM cotton), print method (DTG), and care instructions. Those three details reduced my return rate from six percent to under two percent.
 
-Here is the part nobody talks about. AI-themed shirts sit in a weird legal space. I never use real company logos, brand names like "ChatGPT" or "Claude," or likeness of real AI researchers. My captions are generic enough to be funny without infringing. I also run every design through a reverse image search before listing.
+## What I Learned About Pricing
 
-The trade-off is that generic phrasing converts worse than brand-specific jokes. A shirt that says "My AI agent does my job" sells. A shirt that says "My ChatGPT does my homework" sells faster but could get me a takedown notice. I chose the slower, safer path and accept lower conversion rates in exchange for not losing my store.
+I tested three price points: nineteen dollars, twenty-four dollars, and twenty-nine dollars. At nineteen, margins were too thin after provider fees. At twenty-nine, conversion dropped by forty percent. Twenty-four dollars is my sweet spot for standard tees. For designs with back printing, I charge twenty-seven.
 
-## Pricing
+## The Honest Limitation
 
-- Cost per shirt through Printify: $8.50 to $11 depending on color
-- Retail price: $22.99
-- Shopify transaction fee: 2.9% plus $0.30
-- Net margin: roughly $10.50 per shirt
+Here's the trade-off I haven't solved: AI agents are excellent at generating visual volume but poor at brand consistency. If you want a cohesive shop identity where every design feels like it belongs together, you'll spend significant time editing outputs to match your established style. My shop has a specific illustration style I've refined over two years, and the agent drifts from it about half the time. I've considered training a custom model, but the cost and time investment hasn't justified the return yet.
 
-I do not run sales. Discounting trains buyers to wait.
+The other issue: niche saturation. When multiple sellers use similar AI tools, designs converge. I've seen my own concept appear on three other shops within a month. The agent can't protect originality. My workaround is to always add one hand-drawn element or custom text treatment to every design. That single human touch makes the design uncopyable and gives me a defensible style.
 
-## What Actually Moves Units
+## My Weekly Numbers
 
-Pinterest is my main traffic source. I pin each mockup with a vertical 2:3 image, keyword-rich title, and link directly to the product page. About 60% of my traffic comes from pins older than 30 days, which is why evergreen designs matter more than chasing trends.
+I produce twelve designs per week. About eight make it to live listings. Four of those eight sell at least one unit in the first month. Two of those four become consistent sellers. I run about sixty active listings at any time and retire designs that haven't sold after ninety days.
 
-The shirts that sell are the ones where someone can wear it to a meetup and get a laugh. Not the ones that look like a tech conference giveaway.
+The math works at this volume because my marginal cost per design is roughly forty cents in API calls plus my time. When I was designing manually, I was producing three designs per week. The agent didn't make me a better designer. It made me faster at the parts that weren't creative anyway.
