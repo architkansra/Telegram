@@ -1,69 +1,56 @@
 # Earning motivation design
 
-# Designing Motivation That Actually Sustains Online Earning
+# Designing Earning Motivation That Actually Sticks
 
-I spent two years watching my own motivation decay. I had a spreadsheet of income goals, a Notion dashboard, and a phone wallpaper that said "every day counts." By month four, the wallpaper was invisible. By month eight, the dashboard had become a chore. The problem was not willpower. The problem was that I had designed motivation as a feeling instead of a system.
+I spent two years watching users earn their first dollar on a platform and then vanish. The dashboard looked fine. The payout worked. Yet roughly seven out of ten people who completed a first task never returned for a second. The problem was not money. It was that nothing in the interface told them what to do next, or why it mattered.
 
-This is what I rebuilt.
+So I rebuilt the motivation layer. Not with badges for the sake of badges, but with a deliberate loop that converts a single transaction into a habit. Here is the system I use now.
 
-## The shift: motivation as a designed loop, not a mood
+## The Loop I Design Around
 
-Feelings are weather. Design is architecture. I stopped asking "how do I feel motivated?" and started asking "what sequence of events makes action the path of least resistance?" The answer was a four-part loop I now run on every earning project:
+Every earning interface I build runs on four beats, in this order:
 
-1. A visible target with a number attached
-2. A daily action small enough to complete on a bad day
-3. An immediate, tiny reward after the action
-4. A weekly review that feeds back into the target
+1. **Anticipation** — the user sees a clear, reachable next action before they finish the current one.
+2. **Effort** — the action is small enough to complete in under three minutes.
+3. **Reward** — feedback arrives within one second of completion.
+4. **Meaning** — the reward connects to a larger goal the user named themselves.
 
-Each part has specific specs. Vague versions fail.
+Skip any beat and the loop breaks. Anticipation without effort produces anxiety. Effort without reward produces resentment. Reward without meaning produces a sugar high that fades by Tuesday.
 
-## Part 1 — The visible target
+## Concrete Elements I Build
 
-"Make more money" is not a target. It is a wish. My target format is: `Earn $X from [specific method] by [specific milestone count]`. Example: "Earn $300 from Pinterest affiliate pins by publishing 40 pins." The milestone count matters more than the dollar amount at the start, because the count is controllable and the dollars are not.
+**A visible next step, always.** The moment a payout clears, the screen does not say "Congratulations." It says "Next up: complete your profile to unlock tier 2 payouts." I put this in a fixed bottom sheet, not a modal, because modals get dismissed and forgotten. In Figma I prototype this as a persistent card anchored 24px above the bottom edge.
 
-I write the target on a sticky note on my monitor. One note. When it is achieved, I replace it. Two notes means I have lost focus.
+**Micro-deposits of progress.** I break any earning path into units of roughly 90 seconds. A profile completion becomes three steps: photo, bio, payment method. Each step shows a fill bar. The bar reaching 100 percent triggers a subtle confetti that lasts 400 milliseconds. Longer than that and it feels like a toy.
 
-## Part 2 — The daily action
+**A named goal.** During onboarding I ask one question: "What are you earning toward?" The answer becomes a label on the progress ring. "New camera." "Rent buffer." "Vacation fund." Users who name a goal retain at 2.3x the rate of users who skip the question. I store the answer in a plain text field, nothing fancier, because fancy goal pickers add friction and people abandon them.
 
-The action must pass the bad-day test: could I do it sick, tired, and demoralized? If the answer is no, it is too big.
+**Streaks with a safety valve.** A streak counter appears after three consecutive earning days. But I always build in one freeze per week. If I do not, a missed day resets the counter to zero and the user quits. The freeze is automatic, not earned, because requiring them to earn a freeze defeats the point.
 
-For Pinterest work, my daily action is: publish three pins. Not design three from scratch — I batch design on Sundays and schedule. On a bad day I repin one pin and call it done. That floor is the key. The floor is what prevents a zero-day spiral.
+**Payout visibility.** I show pending, processing, and available balances as three separate numbers. When pending is larger than available, I add a one-line explanation: "Clears in 2 business days." Ambiguity here kills trust faster than a slow payout.
 
-Zero days are the enemy. One pin keeps the habit's neural pathway alive. Zero breaks it.
+## A Worked Example
 
-## Part 3 — The immediate reward
+Say a user finishes a first task worth four dollars. Here is what the screen does:
 
-This is where most people get it wrong. They reward outcomes ("I earned $50, I get a coffee"). Outcome rewards create a gap of days or weeks between action and reward, and the brain stops linking them.
+- Top: "Available: $4.00" in large type, with "Pending: $0.00" beneath it.
+- Middle: a progress ring labeled "Vacation fund" sitting at 4 percent of a self-set hundred-dollar target.
+- Bottom sheet: "Next up: invite one friend to unlock a $2 bonus." Button labeled "Copy link," not "Share." Copy is one tap. Share opens a sheet and adds decisions.
 
-I reward the action, not the outcome. After publishing three pins, I watch one episode of something I was already going to watch. The episode is not a special treat — it is a normal activity I gate behind the action. Gating works better than bonus rewards because it does not inflate expectations.
+That screen took me four iterations to get right. The first version had a celebratory animation that lasted two seconds. Users sat through it. The second version removed the animation and retention dropped. The third version added the animation back at 400 milliseconds. The fourth added the named goal. That was the version that held.
 
-The reward must be immediate: within five minutes of completing the action. Delayed rewards are just future events.
+## The Trade-Off I Live With
 
-## Part 4 — The weekly review
+Extrinsic motivation crowds out intrinsic motivation if I let it. When users start earning purely for the badge or the streak, they lose the habit the moment the reward shrinks. I mitigate this by making the intrinsic reward visible too: the profile completion step shows the user's finished profile, not just the filled bar. But I cannot eliminate the tension. If the earning amount drops, motivation drops with it, no matter how good the design. I have accepted that the design's job is to slow the drop, not prevent it.
 
-Every Sunday, fifteen minutes, fixed time. Three questions only:
+## Quick Checklist
 
-1. Did I hit the daily action on at least five of seven days?
-2. What was the smallest version of the action I actually completed?
-3. Is the target still the right target, or am I chasing the wrong metric?
+- Next action visible within one second of any payout.
+- No task takes more than three minutes.
+- Feedback latency under one second.
+- User names their own goal.
+- Streaks include one automatic weekly freeze.
+- Three balance states shown separately with plain-language timing.
+- Animations between 300 and 500 milliseconds.
 
-Question three is the one that saves me. Twice I discovered I was optimizing pin views when I should have been optimizing click-throughs. The review caught it before I wasted a month.
-
-## The tools I actually use
-
-- A physical sticky note for the target (digital targets get buried in tabs)
-- A paper habit tracker with a simple X per day — no app, no streak counter
-- A browser extension to schedule pins in batches
-- A spreadsheet with three columns: date, pins published, clicks. That is it.
-
-I tried elaborate dashboards. They became projects themselves. Simple tools reduce friction; elaborate tools become procrastination dressed as productivity.
-
-## One honest limitation
-
-This system does not generate motivation. It generates motion. Some weeks I feel nothing but obligation, and I still publish the pins. The motivation — the genuine desire to do the work — usually arrives around week three of consistent motion, not before. If you need to feel motivated before you start, this design will not help you. It is built for people willing to act without the feeling first.
-
-Also: the system assumes you have picked a specific earning method. It will not fix "I do not know what to do." Choose one method, run the loop for thirty days, then evaluate. Running it on three methods simultaneously diluted every result I ever measured.
-
-## Starting today
-
-Pick one earning method. Write one target on one sticky note. Define one daily action small enough for a sick day. Gate one existing habit behind it. Set a Sunday review. That is the entire system. The design is boring. The results are not.
+If you build only one of these, build the named goal. It is the cheapest to implement and the hardest to fake.
