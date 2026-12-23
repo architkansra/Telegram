@@ -1,57 +1,69 @@
 # AI agents tee design
 
-# AI Agents Tee Design: How I Build Shirts That Actually Sell
+# AI Agents Tee Design: From Concept to Print-Ready in One Afternoon
 
-I've been designing AI-agent-themed tees for about two years now, mostly for print-on-demand stores. The niche is crowded, but most sellers make the same mistake: they slap a robot face on a shirt and call it a day. Here's the workflow that separates the shirts that get saved from the ones that get scrolled past.
+I design niche graphic tees for print-on-demand, and AI-agent-themed shirts have become one of my most consistent sellers. The appeal is simple: developers, founders, and ops people love wearing inside jokes about agents, loops, and tool calls. Here is the exact workflow I use to go from idea to upload-ready file in about three hours.
 
-## The Concept Phase
+## Why This Niche Works
 
-I start with a specific agent archetype, not a generic robot. My bestsellers have come from these five:
+AI agent culture has its own vocabulary: "tool use," "planner," "critic," "memory," "chain of thought," "autonomous." That vocabulary is visual gold. A shirt that says "I AM THE PLANNER" with a tiny robot holding a clipboard reads instantly to the right buyer. The niche is small enough to avoid copyright landmines but big enough to sustain steady search traffic on Etsy and Redbubble.
 
-1. **The Autonomous Researcher** — glasses, notebook, floating data orbs. Sells well to dev audiences.
-2. **The Quiet Assistant** — minimal line art, small desk, subtle glow. Appeals to productivity buyers.
-3. **The Workflow Conductor** — orchestra metaphor, baton, nodes connecting. Great for automation niches.
-4. **The Memory Keeper** — vault, shelves, labeled drawers. Resonates with knowledge workers.
-5. **The Agent Swarm** — small geometric creatures working together. My highest-engagement design.
+## The Design Stack I Use
 
-I sketch each as a one-inch thumbnail first. If the silhouette doesn't read at thumbnail size, the concept is dead. This single filter kills about 60% of my ideas before I waste time on detail.
+- **Ideation:** ChatGPT or Claude to brainstorm 20 punchlines in one prompt
+- **Visual generation:** Midjourney v6 for hero art, DALL-E 3 for quick icon variations
+- **Vector cleanup:** Adobe Illustrator or Inkscape (free) to trace and refine
+- **Typography:** DaFont and Google Fonts; I keep a folder of 12 licensed display fonts
+- **Mockups:** Placeit or Printify's built-in mockup generator
+- **File prep:** 300 DPI, 4500 x 5400 px, PNG with transparent background, sRGB
 
-## Tools I Actually Use
+## Step-by-Step Workflow
 
-- **Midjourney v6** for initial concept exploration, 4x iterations
-- **Illustrator** for vectorizing and cleaning linework
-- **Photoshop** for texture, halftone, and print-ready separation
-- **Placeit** for mockups (I test 3 background colors before committing)
-- **Printful** for fulfillment testing on one sample before bulk listing
+### 1. Brainstorm Punchlines (20 minutes)
 
-I keep a 48px grid in Illustrator. Most of my tees are single-color or two-color max because multi-color prints eat margin fast and look muddy on dark garments.
+I prompt with: "Give me 20 short t-shirt slogans about AI agents, mixing humor and pride, under 8 words each, no copyrighted terms." I then cut to 5 that feel original. Examples I've actually used:
 
-## The Design Rules That Matter
+- "My Agent Has Memory. I Don't."
+- "Tool Call: Coffee"
+- "Planner Mode: Activated"
+- "Human in the Loop (Sometimes)"
+- "I Don't Debug. I Prompt."
 
-**Rule 1: Design for the garment, not the screen.** A design that looks great on a monitor at 200% zoom often disappears on a chest. I always preview at 15% scale, roughly actual print size on a phone screen.
+### 2. Generate Hero Art (40 minutes)
 
-**Rule 2: Leave breathing room.** Center-chest prints should stay under 11 inches wide. Anything wider rides up into armpits. I keep my art within a 10.5 x 10.5 inch safe zone.
+In Midjourney I use a style anchor prompt to keep a cohesive look across a collection:
 
-**Rule 3: Typography is the real product.** My "Agent at Work" serif lockup outsells any illustration I've made. Simple phrases like "Let the agent handle it" and "Autonomous by design" move units. I use Söhne, Inter Display, or GT America — never default system fonts.
+> "Minimalist line art illustration of a small robot with a clipboard, single color, black on white, clean vector style, no shading, --ar 4:5 --style raw --v 6"
 
-**Rule 4: Mockup matters more than the design.** I use 4 mockup angles minimum: front flat, worn on model, close-up of print, and lifestyle flat-lay. The flat-lay alone converts 2x better for me than model shots.
+I generate 16 variations, upscale the top 3, and pick one. Consistency matters more than brilliance because buyers often buy two or three from the same collection.
 
-## Color Strategy
+### 3. Typography and Layout (45 minutes)
 
-Dark tees (black, navy, charcoal) with light ink dominate my sales 3:1. On light tees I invert to dark ink. I avoid mid-tones entirely — heather gray kills contrast on most illustrations. My go-to palette is bone white ink on black, or ink black on bone white tee. Two colors max, usually with a single accent color like a muted amber or sage for one small element.
+I bring the PNG into Illustrator, Image Trace at high fidelity, then expand. I pair the art with a bold display font (Bebas Neue, Anton, or Montserrat Black) sized so the design fills roughly 80% of the print area. Rule of thumb: if the design looks good at phone-screen size, it will read on a shirt.
 
-## The Honest Limitation
+### 4. Color Strategy (15 minutes)
 
-Here's the trade-off I can't solve: AI-agent imagery ages fast. A design that feels cutting-edge this quarter feels dated next quarter because the visual language of "AI" shifts constantly — glowing brains, circuit patterns, and robot heads already look cliché. My workaround is to lean on metaphor (orchestra conductor, memory keeper, swarm) rather than literal AI iconography. It extends shelf life by maybe six months, but nothing in this niche is truly evergreen. I've accepted that some designs will be one-season products and priced accordingly.
+I ship each design in three colorways: black ink on white tee, white ink on black tee, and one accent (usually a muted teal or rust on heather gray). Three colorways triples listing count without tripling design work.
 
-## Listing and Pricing
+### 5. File Prep and Upload (30 minutes)
 
-I price at $28-32 retail with a $14-16 base cost target. Titles follow a pattern: [Archetype] + [Action phrase] + "Tee" — example: "The Memory Keeper Tee — Autonomous Design." Tags include the archetype name, the agent concept, and three audience tags (developer, productivity, automation). First 100 characters of description carry the hook; rest is sizing and care.
+Export 300 DPI PNG, transparent background. Upload to Printify, create 5 mockup variants (front, back, lifestyle male, lifestyle female, flat lay). Write titles with long-tail keywords: "AI Agent T-Shirt Planner Mode Developer Gift."
 
-## What I Test Before Scaling
+## Pricing and Margins
 
-I run each new design through a $20 promoted pin budget over 14 days. If click-through exceeds 1.2% and saves exceed 0.8%, I order a sample and list on Etsy. If either metric misses, I kill it. This has saved me from printing roughly 40 designs that looked good to me but not to buyers.
+On Printify with a Bella+Canvas 3001 base, my cost is roughly $9.50 per shirt. I retail at $24.99, keeping about $15.50 before platform fees. Etsy takes roughly 6.5% plus payment processing, so net per sale lands near $13.80. Break-even on design time happens around 4 sales per design.
 
-## Final Note
+## One Honest Trade-off
 
-The niche rewards specificity. "AI agent shirt" loses to "autonomous research agent tee for developers" every time. Pick an audience, pick an archetype, and commit to it fully. Half-measures in this space read as generic, and generic doesn't convert.
+The limitation: AI-generated art can drift off-brand between designs. Midjourney's "same style" is not truly consistent, so a collection can look mismatched after 10 shirts. I solve this by locking one style anchor prompt and reusing it verbatim, then doing manual cleanup in Illustrator. Even so, expect to discard about one in four generated images.
+
+## Quick Checklist Before Publishing
+
+- [ ] Design is original enough to not trigger IP flags
+- [ ] Transparent PNG, 300 DPI, correct dimensions
+- [ ] Mockups show fit on multiple body types
+- [ ] Title includes 2-3 long-tail keywords
+- [ ] Tags filled to platform maximum (13 on Etsy)
+- [ ] Priced to clear platform fees with margin intact
+
+That is the whole system. The bottleneck is never the design work; it is writing titles and tags that match how buyers actually search. Spend your extra 20 minutes there.
