@@ -1,62 +1,63 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Run a Freelance Business (Without Losing the Human Touch)
+# How I Use AI Agents to Handle the Boring 40% of My Freelance Work
 
-I charge $85/hour for full-stack freelance work, and about 60% of my billable hours now involve an AI agent somewhere in the loop. That number surprised me when I first calculated it, because I still feel like I'm the one doing the work. The agents aren't replacing my judgment; they're absorbing the parts of the job I used to do on autopilot.
+I used to spend Tuesday mornings reformatting client briefs into project plans. Three hours, every week, turning messy notes into structured tasks with dependencies and timelines. Now an agent does it in four minutes while I drink coffee.
 
-Here is the actual setup, what I delegate, what I never delegate, and the one trade-off that almost made me stop.
+Here's the setup that actually works for me.
 
-## The stack I actually use
+## The Stack
 
-I keep this deliberately boring and cheap.
+**Primary agent:** Claude with a custom system prompt I've refined over six months. **Orchestration:** Zapier for triggering, Notion for context storage, Linear for task output. **Cost:** About $40/month in API calls, saves me roughly 12 hours weekly.
 
-- **Claude** for writing, refactoring, and long-context reasoning. I pay for the pro tier and it earns its keep on any task over 200 lines of code.
-- **Cursor** as my editor, with the agent mode on for boilerplate and tests.
-- **n8n** (self-hosted) for glue: a webhook fires, an agent classifies the message, a draft reply lands in my inbox, I hit send or rewrite.
-- **A local SQLite database** logging every agent run, token cost, and whether I shipped the output unchanged. This is the only reason I know the 60% number.
+The prompt lives in a Notion page so I can version it. Current iteration is v7.2. Each version solves a specific failure mode from the previous one.
 
-Total tooling cost: roughly $45/month. Everything else is prompt engineering and discipline.
+## What I Actually Delegate
 
-## What I delegate without thinking
+**Brief-to-spec conversion.** Clients send voice notes, Slack threads, half-formed emails. The agent extracts: project scope, success criteria, technical constraints, timeline, budget guardrails. Outputs a Linear project with epics, issues, and dependencies. I review in 10 minutes instead of writing for three hours.
 
-**First-pass code.** I describe the feature in a paragraph, paste the relevant files, and ask for an implementation plus tests. I read every line. I almost never accept the first output unchanged, but the scaffold saves me 40 minutes on a typical three-hour task.
+**Recurring status reports.** Every Friday, the agent pulls Linear activity, GitHub commits, and Notion updates. Generates a client-facing summary: what shipped, what's blocked, what needs decisions. I add two sentences of context and send. Used to take 45 minutes. Now takes three.
 
-**Client communication drafts.** Status updates, scope-change emails, polite "this is out of scope" messages. The agent gets the tone right about 80% of the time. I edit for specifics and send.
+**Invoice drafting.** The agent reads my time-tracking exports, matches entries to client projects, applies the right rates, formats to each client's preferred template. I verify totals and send. Eliminates the Sunday night invoice panic.
 
-**Research and comparison.** "Compare these three auth libraries against these five criteria, with citations to their docs." I verify the citations. The agent is wrong about details often enough that I treat its output as a starting point, not an answer.
+**Proposal scaffolding.** New inquiry comes in. Agent pulls the client's industry, company size, tech stack from public sources. Drafts a proposal structure with relevant case studies, suggested approach, timeline options, pricing tiers. I customize the strategy section and pricing. Cuts proposal time from four hours to 90 minutes.
 
-**Test generation.** Given a function, produce edge cases. This is the single highest-ROI use. It catches bugs I would have missed and takes two minutes.
+## The Prompt Pattern That Works
 
-## What I never delegate
+```
+You are a senior project manager at a boutique dev shop.
+Context: [Notion page with client details, rates, templates]
+Task: [specific deliverable]
+Constraints: [format, tone, required sections]
+Output: [Linear-ready JSON / Markdown / HTML]
+Failure mode: If uncertain, flag for human review rather than guess.
+```
 
-**Architecture decisions.** An agent will happily propose a microservice split for a CRUD app. The cost of a bad architecture is months of pain, and the agent has no stake in that pain.
+The "flag for review" instruction is the single most important line. Without it, the agent hallucinates dependencies or invents budget numbers. With it, I get a clean draft plus a "needs clarification" list.
 
-**Pricing and scope.** I tried letting an agent draft a proposal once. It underpriced by 30% because it optimized for "reasonable" rather than "what this specific client will pay." Pricing is judgment plus market knowledge, neither of which I can prompt in.
+## Where It Falls Apart
 
-**Anything security-sensitive.** Auth flows, payment handling, anything touching user data. I write these by hand and review them twice.
+**Context drift.** After three or four handoffs between agents (brief → spec → tasks → status), the original client nuance degrades. A joke about "make it pop" becomes a literal UI requirement. I catch this in review, but it means I can't fully step away.
 
-**Final client-facing copy.** Landing page copy, case studies, anything with my name on it. Agents produce competent, generic prose. Competent and generic is how you become invisible.
+**New client onboarding.** First project with a new client always needs heavy human involvement. The agent doesn't know their communication style, their stakeholders, their unwritten rules. I spend the first two weeks manually managing, then feed those patterns back into the system.
 
-## The workflow that actually works
+**Scope creep detection.** The agent flags explicit scope changes. It misses implicit ones—client casually mentioning "while you're in there" during a Loom call. That's still on me.
 
-1. I write a one-paragraph spec before touching any tool. If I can't write it, the task isn't ready for an agent.
-2. I run the agent on a scoped subtask, not the whole feature.
-3. I review the diff like I'm reviewing a junior developer's PR. I'm looking for subtle wrongness, not syntax errors.
-4. I log the run: prompt, output, what I changed, time saved, cost.
-5. Monthly, I read the log and adjust. Tasks where I changed more than half the output stop getting delegated.
+## The Numbers
 
-That last step is the one most freelancers skip. Without it you have no idea whether your agents are helping or just moving work around.
+| Task | Before | After | Review Time |
+|------|--------|-------|-------------|
+| Brief → spec | 3 hrs | 4 min | 10 min |
+| Weekly status | 45 min | 3 min | 2 min |
+| Invoice draft | 60 min | 2 min | 5 min |
+| Proposal scaffold | 4 hrs | 90 min | 30 min |
 
-## The honest limitation
+Net weekly savings: ~11.5 hours. That's not "10x productivity." It's reclaiming the administrative tax so I can bill for strategy and code instead.
 
-Here is the trade-off I almost quit over: **agents make me faster at producing code and slower at understanding it.**
+## What I'd Tell My Past Self
 
-When I write a function by hand, I hold the whole model in my head. When I accept an agent's version, I understand the surface and miss the seams. Twice in one quarter I shipped code that passed tests and broke in production because I didn't deeply understand a code path the agent had generated. Both times the fix took longer than writing it myself would have.
+Start with one workflow. Not "AI agents" plural. One specific handoff that hurts. For me it was brief-to-spec. I built that prompt over three weekends, tested on five past projects, measured the delta. Only then did I add the second workflow.
 
-My compromise: for any code I expect to maintain for more than three months, I rewrite the agent's output in my own style after it works. Slower upfront. Cheaper later. I treat the agent's version as a prototype I am allowed to throw away, not as the deliverable.
+Don't try to build a general-purpose assistant. Build a specialist that does one annoying thing perfectly. Then clone the pattern.
 
-## If you are starting out
-
-Pick one task you do every week that is genuinely tedious and well-defined. Automate that one thing for a month before adding anything else. Measure whether you actually saved time, not whether it felt faster. Most people skip the measurement and end up with a pile of half-working automations and a higher token bill.
-
-The agents are real leverage. They are also very good at making you feel productive while quietly eroding the deep understanding that makes you valuable. Keeping both of those facts in view is the whole job.
+The system prompt is now the most valuable IP in my business. I back it up weekly. If Notion disappears tomorrow, I lose my project history—but I keep the brain.
