@@ -32,11 +32,11 @@
   "last_commit": "ba4631bafcb6d947c75337d0eb2b7975f2ee7293",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How to Stop Proving the Wrong Bug Theory [discuss]",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "a-n8n-workflow-that-scrapes-product-hunt-launches-summarizes-with-ollama-and-pos",
+    "until": 1798065054.7639093,
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -271,10 +271,10 @@
     "how-to-stop-proving-the-wrong-bug-theory-discuss": 1798042700.3488176
   },
   "warmup": {
-    "last_run": "2026-12-23 16:04",
-    "spent": 7,
-    "queue_posts": 0,
-    "bank_posts": 0
+    "last_run": "2026-12-23 16:31",
+    "spent": 13,
+    "queue_posts": 7,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
