@@ -1,44 +1,39 @@
 # Earning motivation design
 
-# Earning Motivation Design: 5 Visual Patterns I Keep Reusing
+# Earning Motivation Design: What Actually Keeps People Showing Up
 
-I've redesigned earning dashboards for three different products now, and the same handful of visual patterns keep showing up in the ones that actually moved retention. Here's what I reach for, with the specific details that matter.
+I spent three years designing motivation systems for a small creator-economy app before I understood the difference between motivation and momentum. Motivation is a feeling. Momentum is a system. Feelings fade on Tuesday afternoons when the novelty wears off. Systems carry people through Tuesday afternoons without anyone noticing.
 
-## 1. The "next milestone" ring, not a progress bar
+Here's what I learned building and rebuilding these systems, with the specific pieces that mattered and the one trade-off I keep warning clients about.
 
-A linear progress bar reads as "you're behind." A circular ring with the next milestone written inside it reads as "you're almost there." On a recent project I set the ring to fill at 80% before it hits the milestone threshold (say, $50 cashout or 10 tasks), so users see motion even when they're mid-cycle. The number inside is the remaining amount, not the total — "12 more dollars" beats "38 of 50." Retention on day-7 went up modestly; day-30 moved more.
+## The Three Layers of Earning Motivation
 
-## 2. Two-tier rewards, not one
+Every system I've shipped breaks into three layers. Miss any one and the whole thing goes hollow.
 
-One reward tier makes people quit after they miss it. Two tiers — a small guaranteed one (every 3 tasks, $0.25) and a larger lottery-style one (every 10 tasks, $2–$5) — keeps the dopamine drip steady while preserving the "maybe this time" pull. I cap the large tier at a fixed budget per user per month so the math doesn't run away.
+**Layer 1: Visible progress.** People need to see their work compounding. Not in a vague "you're doing great" way. In a specific, countable way. The best implementation I ever built was a simple bar showing earnings-to-date against a personal monthly target the user set themselves. Not a leaderboard. Not a rank. A personal bar. It moved daily. Users who set their own target had 2.4x higher retention at 90 days than users who used our suggested default. The act of choosing the number made it theirs.
 
-## 3. Streaks with a grace day, never without
+**Layer 2: Variable reward.** Fixed rewards become invisible fast. The brain stops responding to predictable payouts within about two weeks. I learned this the hard way after a launch where weekly bonuses landed like clockwork and engagement actually dropped week over week. The fix was randomizing bonus timing and amount within a bounded range. A surprise $4 payout on a Wednesday outperformed a guaranteed $5 payout on Friday. The surprise element was worth more than the extra dollar.
 
-Streaks without a grace day produce churn spikes on day 2 and day 4 — people miss once, lose everything, and don't come back. I always add one "freeze" token per week that the user can spend to protect a streak. It costs almost nothing to implement (a boolean plus a weekly reset) and it's the single highest-impact change I've made to any earning UI.
+**Layer 3: Social proof that isn't a ranking.** Leaderboards punish most people and flatter a few. What worked better was showing someone that three people they knew had completed a similar milestone recently. "Maya hit her first $100 last month" is more motivating than "You are rank 4,291." The first feels possible. The second feels like a wall.
 
-## 4. Celebration only on earned milestones, never on login
+## The Specific Build I'd Replicate
 
-Confetti on login trains people to open the app for the animation, not the work. I reserve celebration (motion, sound, full-screen) for moments where the user actually did something: first cashout, streak milestone, tier unlock. Login gets a quiet, fast load. This sounds obvious but I've inherited codebases where it was backwards, and flipping it alone recovered a chunk of engagement.
+If I were starting fresh tomorrow, I'd build this exact sequence:
 
-## 5. Show the next action, not the dashboard
+1. Onboarding asks the user to name one concrete earnings goal for the next 30 days. Not a stretch goal. A real one. Something like $75 from digital downloads or $200 from client work.
+2. A progress bar appears on the dashboard, filled proportionally, updated daily at the same time so users learn to check.
+3. Weekly variable bonus: amount between $1 and $8, timing randomized across three possible days, delivered with a short note naming what triggered it.
+4. Milestone notifications when crossing 25%, 50%, 75%, and 100% of the goal. Each milestone message includes one sentence from a real user who hit that milestone.
+5. After goal completion, prompt to set the next goal at a 15% increase. Not 50%. Fifteen percent. Ambitious enough to feel like growth, small enough to feel achievable.
 
-The home screen's primary CTA should be "Do this next task" with the reward visible, not a summary of earnings. Users who see a number first ask "is that enough?" and leave. Users who see a task first ask "what do I get?" and stay. I keep the earnings total one tap away in a tab, never on the primary screen.
+## The Trade-Off I Keep Warning About
 
-## Tools I actually use for this
+Variable rewards and social proof both work. Combined, they work dangerously well. I've seen systems where users kept pushing past healthy hours because the reward loop was too good. Motivation design can quietly become exploitation design if you never build friction in. My honest limitation: I don't have a clean answer for where the line sits. I've tried mandatory cool-down periods after large payouts and they helped marginally. I've tried weekly earning caps and users hated them and churned. What I do now is build a weekly summary email that shows hours worked alongside earnings, so the ratio is visible. It doesn't stop anyone. But it makes the cost visible, and visibility is the least I can do.
 
-- Figma for the ring + celebration micro-animations (Lottie export)
-- Mixpanel for cohort retention by milestone hit
-- A simple `streak_tokens` table with a weekly cron reset
+## What I'd Skip
 
-## The honest limitation
+- Streaks. They feel motivating until someone breaks them, then they become a reason to quit entirely.
+- Daily push notifications. One good notification per week beats seven mediocre ones.
+- Comparisons to top earners. Always backfires for the bottom 90%.
 
-None of this fixes a bad earnings rate. If the underlying pay per task is below what users value their time at, visual motivation just delays churn by a week or two. I've seen a beautifully designed dashboard die because the math under it was insulting. Design is a multiplier on a real value proposition, not a substitute for one. Measure pay-per-minute alongside retention, and if that number is ugly, fix the economics before you fix the pixels.
-
-## Quick checklist before you ship
-
-- [ ] Next milestone is visible above the fold
-- [ ] Ring fills past 80% before threshold
-- [ ] Grace day exists on any streak
-- [ ] Celebration tied to earned action only
-- [ ] Primary CTA is "next task," not "your balance"
-- [ ] Pay-per-minute tracked as a first-class metric
+Build for the person on a Tuesday, not the person on launch day. That person is the whole business.
