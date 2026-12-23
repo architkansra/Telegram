@@ -32,21 +32,14 @@
   "last_commit": "55edcdda04c910cc573292b61316cc65ade2c4d8",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "a-notion-database-trigger-that-converts-client-feedback-into-paid-micro-template",
+    "topic": "A cron job that scrapes Hacker News 'who is hiring' threads every Monday, feeds ",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "devto",
     "used_by": [
-      "bluesky"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "ask-hn-where-did-you-move-to-from-claude-code": 1797961951.3989382,
-    "anthropic-and-opus-5-6-safeguards-block-researching-your-own": 1797962163.037427,
-    "routine-errors-can-trigger-ai-agent-meltdowns-tech-xplore": 1797962331.8538532,
-    "indian-nonprofit-asks-competition-regulator-to-block-muse-on": 1797962367.6165707,
-    "gujarat-makes-ai-compulsory-for-college-students-should-the-": 1797962385.6405702,
-    "ai-earning-systems": 1797962485.2607493,
-    "ai-agents": 1797962610.2691035,
     "ai-changed-work-in-2026-just-not-how-most-predicted-the-guar": 1797963946.3862052,
     "fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-": 1797964106.934553,
     "passive-income-systems": 1797964314.200651,
@@ -266,7 +259,8 @@
     "galatasaray-vs-mu-1984-mu-spor": 1798047800.6475816,
     "a-calendly-to-gumroad-pipeline-that-delivers-ai-coaching-ses": 1798048027.0457194,
     "a-zapier-to-telegram-bot-that-turns-stripe-disputes-into-ref": 1798048194.77548,
-    "a-notion-database-trigger-that-converts-client-feedback-into": 1798048336.7479532
+    "a-notion-database-trigger-that-converts-client-feedback-into": 1798048336.7479532,
+    "a-cron-job-that-scrapes-hacker-news-who-is-hiring-threads-ev": 1798049457.0619643
   },
   "warmup": {
     "last_run": "2026-12-23 17:53",
