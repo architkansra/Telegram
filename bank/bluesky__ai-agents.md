@@ -1,15 +1,19 @@
 # AI agents
 
-# AI Agents: A Small, Honest Production Setup
+# How I run a 3-agent content pipeline for about $40 a month
 
-**Post 1**
-I run a small AI agent that triages support tickets. Stack: LangGraph + GPT-4o, ~$12/mo in API costs, handles ~40 tickets/day. It classifies, drafts a reply, and escalates anything below 0.8 confidence.
+I spent six weeks testing agent setups before settling on one I actually trust. Here's the working version.
 
-**Post 2**
-Setup took one weekend: 3 nodes (classify → draft → review), a Postgres checkpointer for state, and a Slack webhook for escalations. Biggest win: I stopped manually sorting tickets after dinner.
+The setup: three agents, each with one job. Agent 1 researches a topic and returns 5 ranked angles with sources. Agent 2 drafts a 900-word post from the chosen angle. Agent 3 edits for tone, checks claims, and flags anything it can't verify.
 
-**Post 3**
-Honest trade-off: it still hallucinates on ambiguous refund requests. I review 1 in 5 outputs, and the review loop itself is where most of my time goes now.
+Tools: I use LangGraph for orchestration, Claude Sonnet for drafting and editing, and the Perplexity API for research. Total API cost runs about $38–42 per month at roughly 12 posts per week.
 
-**Post 4**
-If you're building one: start with the smallest loop that saves you 30 min/week. Add tools only after the core loop is boring.
+The rules that made it reliable:
+
+- Each agent gets a strict output schema (JSON, validated with Pydantic). No free-form text between agents.
+- Agent 3 is never allowed to publish. It only returns a pass/fail plus a list of fixes. A human approves.
+- Retry cap of 2 on any failed validation, then route to a human queue instead of looping.
+
+The limitation: agents drift. After about 40 runs, Agent 2 started padding intros. I fixed it by adding a 120-word intro cap and a "no throat-clearing" rule in the system prompt. It creeps back every few weeks, so I re-check the prompt on a monthly cycle.
+
+If you're starting: build the smallest agent first (research), get its output schema right, then chain. Don't build all three at once.
