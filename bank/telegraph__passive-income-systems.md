@@ -1,55 +1,69 @@
 # Passive income systems
 
-# The Quiet Architecture of Income That Does Not Need You
+# Passive Income Systems: What Actually Worked for Me After Three Failures
 
-I run five small income streams, and I am about to kill two of them. That sentence would have horrified me three years ago, when I treated every passive-income idea as a trophy. Now I treat them like experiments: keep the ones that pay without me, cut the ones that quietly tax my attention.
+I built my first "passive" income product in a weekend. A Notion template for freelance writers. I listed it for $12, shared it twice, and made $36. Then nothing for six weeks. I declared passive income a myth and moved on.
 
-Here is what I have learned, stripped of the fantasy.
+That was wrong. The product wasn't the problem. The system around it was.
 
-## What "Passive" Actually Means
+I've since built three income streams that genuinely earn while I sleep: a template shop, a small affiliate site, and a licensed course. Combined, they generate roughly $2,400 to $3,100 per month. None of them are fully passive. All of them require less than four hours per week to maintain. Here's what I changed.
 
-Passive income is not income that requires zero work. It is income whose *marginal* work approaches zero. A dividend portfolio still needs rebalancing. A digital product still needs occasional updates. A rental still needs a plumber at 2 a.m. The realistic goal is not zero effort; it is decoupling earnings from hours traded.
+## The One Shift That Mattered
 
-I use a simple test: if I disappear for thirty days, does the income survive? If yes, it is passive. If no, it is a job with a clever name.
+I stopped treating passive income as a product and started treating it as a funnel.
 
-## The Three Layers I Actually Use
+A product sitting on a page is decoration. A product connected to a traffic source, an email list, and a checkout flow is a system. The difference between my $36 month and my current months was not a better product. It was plumbing.
 
-**Layer 1 — Capital-based (slowest, most durable)**
+My working formula now looks like this:
 
-Index funds and treasury instruments. Boring, and that is the point. I automate contributions on the first of each month into a broad market index fund and a short-term government bond fund. Current allocation: 70 percent equity, 30 percent bonds. The yield is modest — roughly 3 to 4 percent annually on the bond slice, with equity appreciation doing the heavy lifting over longer periods. No skill required, no clients, no platform risk. The trade-off is obvious: you need capital, and you accept market volatility without complaint.
+1. **One traffic source** — I chose organic search because it compounds. I write one article per week targeting a specific long-tail keyword. Each article takes about four hours. After six months, I had 24 articles. Traffic grew from 40 visits per day to 600.
+2. **One capture mechanism** — A free lead magnet (a checklist version of my template). I placed it at the end of every article and in a site-wide banner. Conversion rate sits at 4.2%.
+3. **One email sequence** — Five emails over ten days. Email one delivers the magnet. Emails two through four teach one small skill each. Email five introduces the paid product with a single link. Open rates average 38%. Click-through to the product page is 11%.
+4. **One checkout** — Gumroad. I tried Stripe directly and abandoned it after spending two days on tax compliance logic. Gumroad handles VAT, EU digital goods rules, and affiliate payouts. They take 10% plus 50 cents per transaction. Worth it for the hours saved.
 
-**Layer 2 — Asset-based (medium speed, medium skill)**
+## The Numbers on My Template Shop
 
-Digital products and licensed content. I sell a small set of templates and a short guide. The work is front-loaded: research, write, format, publish. After that, a listing on a marketplace and a basic landing page do the distribution. I refresh the product once a year. Last year that layer produced around $1,200 a month with roughly eight hours of total maintenance. The honest limitation: it depends entirely on platform traffic and search ranking, neither of which I control. When a platform changes its algorithm, my income dips before I even notice.
+- Price: $29
+- Monthly traffic to product page: ~1,100 visits
+- Conversion to purchase: 2.8%
+- Average monthly revenue: $900
+- Refund rate: 3.1%
 
-**Layer 3 — Systems-based (fastest, most fragile)**
+The conversion rate is unremarkable. I've tested higher prices ($49) and lower ($19). $29 won on total revenue. At $49, conversion dropped to 1.4%, and revenue fell. At $19, volume doubled but revenue still dropped. Price testing took three months. I wish I'd done it sooner.
 
-Automated services and affiliate arrangements built on top of an existing audience. This includes a small email list with a welcome sequence that recommends tools I actually use, and a simple automation that delivers a lead magnet, tags subscribers, and sends a short nurture series. Setup took about two weeks. Revenue is inconsistent — some months $300, some months $900 — because it rides on traffic I generate elsewhere. The moment I stop feeding the top of the funnel, this layer thins out within ninety days.
+## The Affiliate Stream
 
-## The Build Order I Recommend
+This one surprised me. I added affiliate links to a single comparison article — "Notion vs. Obsidian for Writers" — and it now earns about $400 to $600 monthly through two programs paying 20% to 30% commission. The article itself is 2,100 words, took me a full Saturday to write, and ranks for a keyword with roughly 1,400 monthly searches.
 
-Do not start with Layer 3. Everyone does, because it sounds exciting, and most people quit there because the results are noisy and discouraging. Start with Layer 1, even if the amounts are tiny. The habit of automated investing matters more than the dollar amount. Then add Layer 2 once you have a specific, narrow skill or knowledge worth packaging. Layer 3 is the multiplier, not the foundation.
+I added a disclosure banner at the top and a "how I tested" section with screenshots. Click-through to affiliate links is 6.7%. I attribute the decent rate to showing my actual workflow screenshots rather than marketing copy.
 
-I made the mistake of building Layer 3 first. I spent six weeks on automations and funnels for an audience that did not exist yet. Zero revenue. Then I spent a weekend writing one genuinely useful guide, listed it, and earned my first dollar within days. The lesson was expensive and simple: build the asset before the machine.
+## The Course
 
-## Tools That Earn Their Keep
+Smaller than I expected. I recorded a 90-minute course on organizing a freelance writing business in Notion. Eight modules, each 8 to 14 minutes. I priced it at $79 and sold 22 copies in the first month, then it settled into 6 to 11 sales monthly. Roughly $600 per month.
 
-I keep the stack small on purpose:
+Production cost: $0 for software (I used OBS and existing tools), about 30 hours of my time. I recorded it in two days with a $40 lapel microphone. Audio quality is fine. I spent zero on video editing beyond trimming. Nobody has complained.
 
-- A simple brokerage with auto-invest and fractional shares
-- A password manager and a separate email for each product
-- One landing-page builder with built-in checkout
-- A lightweight email tool with basic automation
-- A spreadsheet tracking revenue by layer, updated monthly
-
-That is it. I have tried larger stacks and they produced the same revenue with more maintenance. Complexity is a tax.
+The course lives on Teachable. I chose it over Podia because of the built-in affiliate system — I give affiliates 40%. Two affiliates drive 30% of my course sales. Finding them took longer than building the course. I asked three people in my niche whose work I respected. Two said yes.
 
 ## The Honest Limitation
 
-Here is the part most content skips. Passive income is patient capital in reverse: you invest labor now for uncertain, delayed payoff. Two of my product ideas earned nothing. One earned less than the hosting cost. The index fund slice would have been a better use of that same time and money. I only know which was which because I tracked them honestly instead of rationalizing.
+Here it is: passive income is not passive. It's deferred labor with low maintenance.
 
-Also, "passive" becomes "neglected" quickly. Products go stale. Links break. Platforms change terms. I now spend one fixed day per month reviewing all streams: checking links, refreshing copy, confirming payouts, and asking the thirty-day test question again. That single discipline has saved me more money than any new tactic.
+My four-hour weekly maintenance breaks down like this: 90 minutes writing one article, 60 minutes replying to customer emails and fixing template bugs, 60 minutes updating affiliate links and checking that products still work, 30 minutes reviewing email sequence metrics and tweaking subject lines. Four hours is honest. Anyone claiming zero hours is either lying or about to have a broken system they don't know about yet.
 
-## A Closing Thought
+The deeper trade-off: I gave up time I could have spent on client work. In my first six months, I estimate I spent 120 hours building these systems. At my client rate, that's roughly $9,000 in foregone income. I broke even at month seven. If I had quit at month four — when total revenue was $180 — I would have lost money.
 
-The goal is not to stop working. It is to make your work compound. A small, durable stream that runs without you is worth more than a large one that depends on your energy every morning. Build slowly, track ruthlessly, and be willing to kill what does not earn its keep. The best passive income system is the one you can forget about for a month and trust to still be there when you return.
+This is the part nobody puts in the headline. Passive income requires a runway. Not just money. Tolerance for months of invisible work.
+
+## What I Would Do Differently
+
+Start with one stream. I built all three simultaneously in my first attempt and burned out by month three. The template shop alone would have been enough to prove the model. I added the affiliate article in month four and the course in month eight, only after the template shop was stable.
+
+Pick one traffic source and stay with it. I wasted three weeks on Pinterest pins before accepting that search fit my skills better. Pinterest works for people who make pins well. I do not make pins well.
+
+Set a break-even deadline before starting. Mine was month nine. I hit it at month seven, which felt like a relief rather than a triumph. Having the number in advance kept me from quitting at month four.
+
+## Tools I Actually Use
+
+- **Traffic:** WordPress with Rank Math for on-page SEO. Nothing else.
+- **Email:** ConvertKit. Free tier covers up to 1,000 subscribers. I
