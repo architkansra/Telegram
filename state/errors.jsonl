@@ -1,4 +1,3 @@
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 32)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:12:07Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 33)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:12:16Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 34)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:12:24Z"}
 {"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: Zero-cost automation playbooks) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T20:12:46Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "brain", "detail": "nim: HTTP 503", "heal": "", "ts": "2026-12-23T18:47:52Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: AI agents) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T18:48:48Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: a-make-com-scenario-that-watches-shopify-abandoned-carts-ove) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T18:59:40Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI’s Future May Be Smaller Than You Think - Forbes) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T19:07:38Z"}
