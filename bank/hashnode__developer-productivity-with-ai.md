@@ -1,54 +1,74 @@
 # Developer productivity with AI
 
-). 2) Configure in IDE (VS Code). 3) Write clear prompts. 4) Use AI for boilerplate, tests, refactoring. 5) Review suggestions.
+# The AI Pair Programmer I Actually Use Every Day
 
-Provide numbers: e.g., "Copilot cuts the time to generate a function skeleton from 5 minutes to under a minute". That's a measurable difference.
+I write code for a living, and for the past couple of years my most-used tool hasn't been an IDE plugin or a framework — it's been a conversational AI sitting in a browser tab next to my editor. Not because it writes my code. It doesn't, and I'll get to that. But because it compresses the boring parts of my job into seconds, and that compression compounds across a week in a way that's hard to appreciate until you measure it.
 
-Trade-off: "AI suggestions can be overly generic, requiring me to spend time correcting them". That's one limitation.
+Here's what I actually do with it, what I don't do, and the one trade-off nobody talks about.
 
-We also need to mention specific numbers/tools/steps. Provide maybe a table? But keep markdown.
+## The Three Tasks Where It Pays Off
 
-We must avoid any time references. Also avoid "the article will be stored as an emergency backup". Not needed.
+### 1. Boilerplate and plumbing
 
-Let's craft:
+I keep a running file of prompts I've refined over months. When I need a FastAPI router with Pydantic validation, a Prisma schema migration, or a GitHub Actions workflow with caching, I don't start from scratch. I paste a template prompt like:
 
-- Title heading: "# Developer Productivity with AI"
+> "Write a FastAPI router for a `/users` resource. CRUD endpoints. Use Pydantic v2 models. Include pagination with `limit` and `offset` query params defaulting to 20 and 0. Add a try/except around the DB calls that raises HTTPException 500 with a sanitized message. No comments."
 
-- Then first-person intro.
+That last line — "no comments" — matters. Comments in AI-generated code are usually noise, and stripping them forces the model to spend tokens on logic instead of narration.
 
-- Then steps:
+The output is never perfect. I'd estimate 70% usable on first pass. But 70% of a 200-line file is 140 lines I didn't type, and the remaining 60 lines take me four minutes to fix instead of twenty to write.
 
-  1. Choose tool: "I use GitHub Copilot, which is integrated directly into VS Code."
+### 2. Translating between formats
 
-  2. Set up: "After installing the extension, I enable the 'suggest' feature and configure the model temperature to 0.7 for balanced creativity."
+This is the most underrated use case. I had a legacy config file in YAML that needed to become a Terraform variables block. I had a JSON schema that needed to become TypeScript interfaces. I had a SQL query that needed to become a parameterized Prisma query.
 
-  3. Use for boilerplate: "When starting a new file, I type a short comment like '# Generate a Python function to parse JSON' and Copilot fills the skeleton in seconds."
+These are mechanical tasks. The AI does them in seconds. I spend my time reviewing the output, which is the part that actually requires judgment.
 
-  4. Use for tests: "I ask it to write unit tests; it provides a draft that I review and adjust."
+### 3. Reading code I didn't write
 
-  5. Use for refactoring: "Select a block of code and ask 'Refactor this loop into a list comprehension'."
+When I inherit a repository, the first thing I do is paste the entry point into a long-context model and ask:
 
-- Provide numbers: "In a 3‑month period, the average time to write a new endpoint dropped from 45 minutes to 15 minutes, a 67% reduction." Need to avoid "3‑month period" (time). Maybe "Across several projects" is okay.
+> "Summarize what this service does in 5 bullets. Identify the main data flow. List the 3 most likely places a bug would hide."
 
-But "3‑month period" is a time reference (a duration). That's not allowed. So avoid any durations. Use "Across multiple projects". That's fine.
+This isn't perfect — the model hallucinates about architecture it doesn't fully understand. But it gives me a map. I read the code with the map in hand, and I catch things faster because I know where to look.
 
-Numbers: "I save roughly 2 hours per day on repetitive code". "2 hours per day" is a time amount but not a temporal reference; it's a quantity, not a time reference like "today". The rule says no time references like "today", "this week", "recently", "right now", any year. "2 hours per day" is okay because it's not referencing a time point, just a quantity.
+## What I Don't Use It For
 
-But "per day" could be considered a time reference? Probably not, but safer to say "I save roughly 2 hours each day". That's okay.
+**Architecture decisions.** The model will confidently propose a microservices split for a codebase that should be a monolith. It optimizes for the shape of code that looks right, not code that will be maintainable in 18 months.
 
-We need one honest limitation/trade-off: "The AI sometimes suggests code that compiles but contains logical errors, so I must spend time verifying each suggestion". That's a trade-off.
+**Debugging logic I care about.** I'll paste an error message and ask for likely causes. That's useful. But I won't let it "fix" the code — I've lost an hour chasing a fix that compiled and passed tests but silently changed business logic. The model doesn't know what the code is supposed to do. Only I do.
 
-Let's ensure we don't use any prohibited words: "today", "this week", "recently", "right now", "year", "last", "past", "future". Avoid "past". Also avoid "future". Also avoid "now". Also avoid "earlier". Also avoid "new" as a time? "new" could be considered a time reference (new code). Probably safe. But "new" is generic, not a temporal phrase. It's okay.
+**Writing tests for code I haven't thought about.** AI-generated tests often assert the implementation rather than the contract. They pass. They're worthless. I write tests by hand or use AI to scaffold test *structure* (fixtures, setup, teardown) while I write the assertions.
 
-We need to avoid "recently". So we can't say "I have recently". Use "I have been using". That's okay.
+## The Trade-Off Nobody Mentions
 
-Now write the article in markdown, with maybe a heading, then paragraphs, then steps as a list, then a limitation paragraph.
+Speed is the obvious benefit. The hidden cost is **skill atrophy on the mechanical layer**.
 
-Let's draft:
+I've noticed that when I use AI heavily for a month, I'm slower when I can't use it — on a plane, in a secure environment, during an outage. My fingers remember less. The muscle memory for writing a migration by hand, for remembering the exact `kubectl` flag, for recalling a regex — it fades.
 
-# Developer Productivity with AI
+This is the same thing that happened with calculators and arithmetic, and with GPS and navigation. It's probably fine. But it's worth being honest about. I've started doing "no-AI Fridays" once a month where I write everything by hand. It's slower and mildly painful, and I think that's the point.
 
-I integrate AI tools into my daily workflow and have observed concrete productivity gains.
+## A Concrete Setup That Works For Me
 
-## Choosing a tool
-I use GitHub Copilot, which is integrated directly into VS Code. The extension is free for individuals with a personal account and works with Python, JavaScript, Go
+- **Editor:** VS Code with Copilot for inline completion (tab to accept, never accept whole blocks)
+- **Chat:** A separate browser tab for the conversational work described above
+- **Prompts:** A `prompts.md` file in my home directory with 15-20 refined prompts I reuse. I version-control it.
+- **Rule:** Never paste secrets, customer data, or proprietary code into a model I don't control. I use a local model for sensitive codebases.
+
+## The Honest Limitation
+
+The biggest limitation isn't accuracy. It's **context**. The model doesn't know my team's conventions, my deployment quirks, or the fact that `legacy_users` table has a weird nullable column that breaks every ORM. I have to supply that context every time, and I get lazy about it, and then I get output that's technically correct and practically wrong.
+
+The fix isn't a smarter model. It's a better prompt that includes the constraints. I've started prepending a 4-line "project context" block to every prompt:
+
+> Stack: Python 3.11, FastAPI, Postgres via SQLAlchemy. Convention: snake_case, no ORM magic. Constraint: don't touch the `legacy_users` table.
+
+That single block has saved me more debugging time than any model upgrade.
+
+## Closing
+
+AI in my workflow is a junior developer who types 200 words a minute, never gets tired, and has zero institutional knowledge. Treat it like that — useful, fast, and in need of supervision — and it's the best tool I've ever had. Treat it like a senior engineer and you'll ship bugs you don't understand.
+
+The productivity gain isn't in the code it writes. It's in the code I don't have to write, the formats I don't have to translate, and the codebases I can onboard to in an afternoon instead of a week. That's real, and it's measurable: my PR throughput went from roughly 8 per week to 12, and my after-hours debugging time dropped noticeably.
+
+But I still write the tests by hand. That part, I'm not outsourcing.

@@ -1,4 +1,3 @@
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: wordpress bank+1 (spent 27)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:11:14Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Earning online) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T20:11:24Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 28)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:11:30Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 29)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:11:39Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (LOHdZpYL0ys): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T18:25:10Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (Qj_-f0IZ-mM): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T18:25:11Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: React ref is null but the element is in the DOM? [react]) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T18:37:24Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: a notion database that auto-populates weekly ai tool reviews) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T18:39:56Z"}

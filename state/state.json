@@ -32,11 +32,11 @@
   "last_commit": "8fd997b336fc79b650da6253bb011d3727964eab",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "React ref is null but the element is in the DOM? [react]",
+    "topic": "a notion database that auto-populates weekly ai tool reviews from reddit rss and",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -257,7 +257,8 @@
     "a-notion-database-trigger-that-converts-client-feedback-into": 1798048336.7479532,
     "a-cron-job-that-scrapes-hacker-news-who-is-hiring-threads-ev": 1798049457.0619643,
     "build-a-subdomain-based-ai-affiliate-link-rotator-that-pulls": 1798049916.7401578,
-    "react-ref-is-null-but-the-element-is-in-the-dom-react": 1798051044.769182
+    "react-ref-is-null-but-the-element-is-in-the-dom-react": 1798051044.769182,
+    "a-notion-database-that-auto-populates-weekly-ai-tool-reviews": 1798051196.3306847
   },
   "warmup": {
     "last_run": "2026-12-23 18:19",
