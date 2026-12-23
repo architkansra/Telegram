@@ -1,94 +1,90 @@
 # AI agents tee design
 
-# Designing Tee Graphics with AI Agents: A Practical Workflow  
+# Designing AI‑Agent Themed T‑Shirts That Sell on Pinterest  
 
-I’ve been turning AI‑generated concepts into printable tee designs for a few years now. Below is the exact process I follow, the tools I rely on, and the one trade‑off I’ve learned to live with.
+I’ve been turning AI‑generated concepts into printable tee designs for a few years now, and Pinterest remains the most reliable traffic source for my shop. Below is the exact workflow I follow from idea to a pin that consistently drives sales.
 
----
+## 1. Niche research – 30 minutes, 5‑7 keywords  
+1. Open Pinterest’s search bar and type “AI agent”, “machine learning tee”, “robot illustration shirt”.  
+2. Pull the top 20 pins, note the color palettes, typography styles, and tag phrasing.  
+3. Export the keyword list into a spreadsheet; I keep 5‑7 high‑volume, low‑competition terms (e.g., “neural network graphic tee”, “autonomous agent art”).  
 
-## 1. Define the brief in a single sentence  
+## 2. Concept generation – 3‑5 distinct directions  
+| Direction | Core visual | Target keyword |
+|-----------|-------------|----------------|
+| Minimal line‑art agent | Single continuous line forming a stylized robot head | “minimal AI tee” |
+| Retro‑futuristic dashboard | Vintage CRT screen with scrolling code | “retro AI shirt” |
+| Abstract data flow | Swirling particles forming a neural net | “data science apparel” |
+| Character mascot | Friendly anthropomorphic bot with accessories | “cute AI agent tee” |
+| Typographic focus | Bold “AGENT” lettering with circuit accents | “typography AI shirt” |
 
-> “Create a bold, retro‑futuristic illustration of a robotic gardener tending neon‑glowing plants, limited to a 4‑color palette for screen printing.”
+I sketch each direction on paper (5 minutes each) before moving to AI.
 
-Writing the brief this way forces the AI to respect color‑count constraints from the start.
+## 3. Prompt engineering – 10‑15 variations per direction  
+Using Midjourney v6 (or DALL·E 3) I run a batch of prompts. Example for the minimal line‑art direction:
 
----
+```
+/imagine prompt: minimal continuous line drawing of a friendly AI agent head, single stroke, black on white, vector‑ready, --ar 1:1 --stylize 250 --v 6
+```
 
-## 2. Generate the base artwork  
+I vary:
+- **Stroke weight** (thin, medium, bold)  
+- **Background** (white, off‑white, subtle grid)  
+- **Add‑ons** (tiny circuit nodes, subtle glow)  
 
-| Tool | Settings I use | Why |
-|------|----------------|-----|
-| **Midjourney v6** | `--v 6 --ar 3:4 --q 2 --stylize 750 --no text, watermark` | High‑detail, 3:4 aspect matches a standard tee front (12 × 16 in). |
-| **Stable Diffusion XL (local)** | `sampler: DPM++ 2M Karras`, `steps: 50`, `cfg: 7`, `resolution: 3072×4096` | Gives me a full‑resolution PNG I can edit without up‑scaling artifacts. |
+Each batch yields 4 images; I keep the 2‑3 that cleanly separate from the background.
 
-I run three to five prompts per concept, then pick the strongest composition. Typical prompt length: 120‑150 characters.
+## 4. Vector cleanup – 15‑20 minutes per design  
+AI output is raster. I import the chosen PNG into **Adobe Illustrator** (or **Inkscape** for a free route) and:
+1. **Image Trace** → “Black & White Logo”, 2‑color threshold.  
+2. **Expand**, then **Simplify** (Curve Precision 98 %).  
+3. Remove stray points, unify stroke width (usually 2 pt for screen‑print).  
+4. Create a **spot‑color swatch** (PANTONE 7541 C for navy, 123 C for teal) for print consistency.
 
----
+*Limitation*: Complex gradients or fine shading from the AI often break during tracing, forcing a manual redraw. I budget an extra 10 minutes per design for this.
 
-## 3. Clean up the raw output  
+## 5. Color palette lock – 2‑3 palettes per design  
+I build palettes in **Coolors.co** using the brand’s primary colors plus two accent shades. Example for the retro‑futuristic dashboard:
 
-1. **Background removal** – `remove.bg` (API) or Photoshop’s “Select Subject” + “Refine Edge”.  
-2. **Color reduction** – In Photoshop: `Image → Mode → Indexed Color → 4 colors`, then manually map each index to the exact Pantone values required by the printer (e.g., 185 C, 299 C, 355 C, Black).  
-3. **Vectorize line work** – Export the indexed PNG, open in Illustrator, run `Image Trace → 4 Colors → Expand`. This yields clean, editable paths that scale without loss.
+| Palette | Hex | Use |
+|---------|-----|-----|
+| Primary | #0B1D3A | Shirt base (dark navy) |
+| Accent 1 | #E8A838 | CRT glow |
+| Accent 2 | #FFFFFF | Text & line work |
+| Accent 3 | #00FFAA | Data‑flow highlights |
 
----
+I export each palette as an ASE file for quick swatch loading.
 
-## 4. Add typography (if needed)  
+## 6. Mock‑up creation – 5‑7 pins per design  
+Using **Placeit** (or **Smartmockups**) I generate:
+- Front‑view flat lay (1080 × 1080 px)  
+- Lifestyle model (1080 × 1350 px)  
+- Close‑up detail (1080 × 1080 px)  
 
-AI agents still struggle with legible, print‑ready type. I set all copy in Illustrator using a single licensed font (e.g., **Bebas Neue** at 120 pt, tracked 10). I keep the text on its own layer so the printer can swap it later.
+I keep the file naming convention: `designName_variant_colorMockup.jpg`. This makes bulk upload to Pinterest painless.
 
----
+## 7. Pin SEO – title, description, hashtags  
+**Title** (max 100 chars):  
+`Minimal AI Agent Line‑Art Tee – Navy & Teal – Print‑Ready Vector`
 
-## 5. Prepare print‑ready files  
+**Description** (≈ 300 chars, keyword‑rich, natural):  
+`Grab this clean, single‑stroke AI agent graphic printed on a soft‑touch navy tee. Vector‑ready artwork ensures crisp screen‑print results. Perfect for data scientists, developers, or anyone who loves minimal tech style. #AIapparel #MinimalDesign #TechFashion`
 
-| Specification | Value |
-|---------------|-------|
-| **File format** | PDF/X‑1a (CMYK) + separate PNG (transparent) for DTG |
-| **Resolution** | 300 dpi at final size (12 × 16 in → 3600 × 4800 px) |
-| **Bleed** | 0.125 in on all sides |
-| **Color profile** | US Web Coated (SWOP) v2 |
-| **Layer naming** | `Artwork`, `Type`, `Registration` |
+**Hashtags** (5‑7): `#AItee #MachineLearningFashion #VectorArt #ScreenPrintReady #TechWear #PinterestFinds`
 
-I upload the PDF to the fulfillment partner (Printful, Teemill, or a local screen‑print shop) and keep the PNG as a backup for direct‑to‑garment runs.
+## 8. Board strategy – 3 boards, 5‑7 pins each  
+1. **AI & Tech Apparel** – broad audience  
+2. **Minimal Graphic Tees** – design‑focused followers  
+3. **Print‑Ready Vector Art** – attracts designers & sellers  
 
----
+I pin each mockup to all three boards, spacing them 2‑3 days apart using **Tailwind** (or manual scheduling).  
 
-## 6. Test print & iterate  
+## 9. Performance tracking – 30‑day test window  
+Metrics I watch in Pinterest Analytics:
+- **Impressions** > 5 k per pin  
+- **Outbound clicks** > 150 per pin  
+- **Save rate** > 2 %  
 
-I order a single sample (usually a 100 % cotton 180 gsm tee). Checklist on the sample:
+If a design falls below these thresholds after 30 days, I retire the pin set and iterate on the prompt (step 3) or palette (step 5).
 
-- **Color fidelity** – Compare printed swatches to Pantone chips.  
-- **Registration** – No mis‑alignment between color layers.  
-- **Durability** – Wash once (cold, inside‑out) and inspect for cracking.  
-
-If any color shifts > ΔE 2, I adjust the indexed palette in Photoshop and re‑export.
-
----
-
-## 7. Publish & automate  
-
-Once the sample passes, I add the design to my product catalog via the platform’s API (e.g., Printful’s `POST /sync/products`). I tag the SKU with `ai‑generated:true` so future analytics can separate human‑drawn from AI‑assisted work.
-
----
-
-## Honest limitation  
-
-**Fine typography and micro‑detail still require a human hand.**  
-Even with the latest diffusion models, letterforms below 12 pt or intricate linework (e.g., filigree) come out jagged or miss‑registered after vectorization. I budget ~15 minutes per design to manually rebuild any text or ultra‑fine elements in Illustrator. If you need a design that’s 90 % type‑heavy, the AI shortcut saves little time.
-
----
-
-### Quick reference cheat‑sheet  
-
-| Step | Tool | Key command / setting |
-|------|------|-----------------------|
-| Prompt | Midjourney / SDXL | `--ar 3:4 --q 2 --stylize 750` |
-| Upscale | Gigapixel AI (optional) | 2×, “Standard” model |
-| Background removal | remove.bg API | `POST /v1/remove` |
-| Index colors | Photoshop | `Image → Mode → Indexed Color → 4` |
-| Vector trace | Illustrator | `Image Trace → 4 Colors → Expand` |
-| Print file | Illustrator → Export | PDF/X‑1a, 300 dpi, 0.125 in bleed |
-| Sample order | Printful / local shop | 1 pc, 180 gsm cotton |
-| Catalog sync | Printful API | `POST /sync/products` |
-
-Follow the sequence, respect the color‑count constraint early, and you’ll consistently turn AI concepts into sellable tee graphics without surprise re‑prints. Happy designing.
+## 10.
