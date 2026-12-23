@@ -1,93 +1,101 @@
 # Automation side hustles
 
-# How I Built a $2,300/Month Automation Side Hustle Without Writing Code for Clients
+# How I Built a $2,400/Month Automation Side Hustle Without Writing Code for Clients
 
-I started automating boring tasks for local businesses three years ago. My first client was a plumbing company that manually copied leads from their website contact form into a Google Sheet, then into their CRM, then sent a welcome email. Three separate copy-paste steps for every single inquiry.
+I started selling automation setups three years ago because I was tired of explaining to small business owners why their manual processes were costing them money. The pitch was simple: I'd build them a system once, they'd pay me once, and they'd stop losing hours every week.
 
-They paid me $500 to build a Zapier workflow that did it automatically. Took me four hours including testing. That was my proof of concept.
+It worked. But not the way most people expect.
 
-## The Model That Actually Works
+## What I Actually Sell
 
-Most people try to sell "automation consulting" or "custom workflows." That's a time-for-money trap. The model that scales:
+I don't sell "automation consulting." I sell three specific packages:
 
-**Productized automation packages for specific verticals.**
+**Package A — Lead Capture to CRM ($497)**
+- Webform → Zapier/Make → Airtable/Notion/HubSpot
+- Auto-tag by source, auto-assign to sales person
+- Slack notification when lead score hits threshold
+- Delivery time: 2 days
 
-I pick one industry, learn their three most painful manual processes, and sell a fixed-scope setup for a fixed price. No hourly billing. No scope creep. The plumber got "Lead Capture Automation — $500 flat." The real estate agency got "Showing Feedback Collection — $750 flat." The insurance broker got "Policy Renewal Reminders — $600 flat."
+**Package B — Invoice to Accounting ($697)**
+- Stripe/PayPal webhook → Make → QuickBooks/Xero
+- Line-item mapping, tax handling, customer matching
+- Failed payment retry sequence with email
+- Delivery time: 3 days
 
-Each package uses the same three tools: Zapier (or Make), Airtable, and Gmail/Outlook. I reuse 80% of the logic. Only the field mappings and trigger conditions change.
+**Package C — Content Repurposing ($897)**
+- New blog post → Make → OpenAI → LinkedIn, Twitter, newsletter drafts
+- Image generation via DALL-E for social cards
+- Approval workflow in Notion before publishing
+- Delivery time: 4 days
 
-## My Current Stack and Why
+Each package includes 30 days of support and a Loom walkthrough. I've delivered 147 of these.
 
-**Zapier** for clients who need simple, reliable, "set it and forget it." Their error handling and replay features save me support time. Cost: $29–$73/month per client account, billed to them.
+## The Stack That Keeps Me Moving
 
-**Make (formerly Integromat)** for complex multi-step workflows with conditional logic, iterators, and routers. Visual builder lets me debug faster. Cost: $9–$29/month per client.
+**Make (formerly Integromat)** — My primary engine. Visual scenario builder, error handling, 1,500+ apps. $29/month covers everything I need.
 
-**Airtable** as the universal middle layer. Every client gets a base with standardized tables: Leads, Tasks, Communications, Reports. I own the base design; they own the data. Cost: Free tier covers most; Pro at $20/month if they need extensions.
+**Airtable** — Lightweight database for clients who don't need a full CRM. $20/month per base on Pro plan.
 
-**Google Workspace / Microsoft 365** for email triggers and document generation. Already paid for by the client.
+**Notion** — Client-facing dashboards, approval workflows, documentation. Free tier works for most.
 
-Total tool cost per client: $40–$120/month. My margin stays above 85% after the first month.
+**Zapier** — Only when a client already has it and refuses to switch. More expensive, less flexible.
 
-## The Sales Process That Closes Cold
+**n8n** — Self-hosted on a $6 DigitalOcean droplet for clients who need data sovereignty or complex logic. One-time setup fee covers the server.
 
-I don't pitch automation. I pitch **one specific number**.
+## How I Find Clients Without Cold Outreach
 
-"Right now your team spends 6 hours a week manually entering web leads. At $18/hour fully loaded, that's $432/month in labor. My package costs $500 once, then $49/month. You break even in month two."
+I stopped pitching. Instead:
 
-I get that number by asking three questions on a 15-minute discovery call:
-1. "Walk me through what happens when a lead comes in from your website."
-2. "Which step takes the longest or breaks most often?"
-3. "How many leads per month?"
+1. **I publish one case study per month** on my site. Real numbers: "How a roofing company saved 14 hours/week on estimate follow-ups." No client names without permission.
 
-Then I calculate live on the call. They watch me do the math. No proposal PDF. No follow-up email sequence. They say yes or no before we hang up.
+2. **I answer questions in three specific communities** — Indie Hackers, r/smallbusiness, and a paid Slack for agency owners. When someone describes a manual process, I reply with a rough architecture diagram drawn in Excalidraw. Takes 10 minutes.
 
-Close rate: 40% on qualified calls. Average deal: $650 setup + $49/month recurring.
+3. **I run a free 5-day email course** — "Automate Your First Workflow This Week." 2,300 subscribers. 12% convert to a discovery call.
 
-## The Delivery System
+4. **Referral credit** — Existing clients get $200 off their next package for each referral that closes. 40% of my business comes from this.
 
-**Week 1:** Kickoff call (30 min), credentials exchange via 1Password shared vault, map current process in Whimsical.
+## The Pricing Math
 
-**Week 2:** Build in sandbox account. Record Loom video walking through each Zap/scenario. Send for review.
+| Package | Price | Build Time | Tools Cost | Net |
+|---------|-------|------------|------------|-----|
+| A | $497 | 4 hrs | $12 | $485 |
+| B | $697 | 6 hrs | $18 | $679 |
+| C | $897 | 8 hrs | $25 | $872 |
 
-**Week 3:** Revision round (max 2 hours included). Deploy to production. Client tests with 5 real leads.
+At 12 packages/month (my current pace), that's $7,200 gross, ~$6,800 net after tool costs. Minus $400/month for hosting, domain, email platform, Loom Pro — call it $6,400.
 
-**Week 4:** Handoff call (20 min). Share documentation Notion page with: workflow diagrams, credential locations, troubleshooting guide, "what to do if Zapier emails you an error" checklist.
+I spend 15 hours/week building. 5 hours on admin/sales. 20 hours total.
 
-Total delivery time: 6–8 hours spread over 4 weeks. I run 4–5 clients in parallel.
+## The Limitation Nobody Talks About
 
-## The Honest Limitation
+**Maintenance debt accumulates silently.**
 
-**Client churn at month 6–8.**
+A client's CRM changes an API endpoint. A webhook URL expires. A new team member breaks the approval workflow. I include 30 days of support, but after that, I'm either:
+- Charging a $97/month retainer (30% take it)
+- Selling a "fix pack" of 5 hours for $350 (40% take it)
+- Watching them struggle until they come back (30%)
 
-Businesses change CRMs, switch email providers, hire admins who "don't trust the robot," or get acquired. My recurring revenue graph looks like a sawtooth: climbs for 5 months, drops 15% when two clients leave, climbs again.
+I've tried documentation, video libraries, handoff calls. None prevent the "it stopped working" email six months later. The honest answer: automation isn't set-and-forget. It's set-and-monitor. I don't have a clean solution for this yet.
 
-I've tried annual contracts. They refuse. I've tried quarterly check-ins. They ghost. The only thing that helps: building a new package for the same vertical every quarter so I can upsell existing clients before they churn. "Hey, I built a Review Request Automation for plumbers. $400 setup, same $49/month. Want it added?"
+## What I'd Do Differently
 
-About 30% say yes. That extends average lifetime value from 7 months to 11.
+If I started over:
+- **Niche down to one vertical** (dentists, agencies, e-commerce) instead of generalist. Faster builds, better case studies, easier referrals.
+- **Build a template library** in Make/airtable/n8n that I can duplicate instead of rebuilding from scratch. I have 40 scenarios now — should've templated from day one.
+- **Charge more.** My first package was $197. Imposter syndrome. The market bears $497+ for a working system with documentation.
 
-## Numbers That Matter
+## The Real Work
 
-- **Active clients:** 12
-- **Monthly recurring:** $588
-- **Average setup fee collected this year:** $6,200
-- **Hours/week maintaining:** 3 (monitoring error emails, quarterly updates)
-- **Hours/week selling:** 5 (2 discovery calls, 3 hours outreach)
-- **Net monthly:** ~$2,300 after tool costs and 1Password/Loom/Notion subscriptions
+The automation part is straightforward. The work is:
+- Translating "we waste time on X" into a flowchart the client understands
+- Setting expectations so they don't ask for AI chatbots when they need a webhook
+- Saying no to scope creep ("can you also build our website?")
+- Following up on invoices (I use a Make scenario for this — irony not lost)
 
-## How to Start This Weekend
+## Start This Weekend
 
-1. **Pick one vertical** you already understand. Former restaurant worker? Restaurants. Ex-receptionist? Medical offices. Your dad runs a roofing company? Construction trades.
+Pick one manual process you've done three times this month. Map it in Excalidraw. Build it in Make's free tier. Document it in Notion. Record a Loom.
 
-2. **Interview 3 business owners** in that vertical. Buy them coffee. Ask: "What's the most annoying spreadsheet you update every week?" Record the answer. Don't sell.
+That's your first case study. That's your portfolio piece. That's the thing you show the next person who says "we should automate this someday."
 
-3. **Build one prototype** in a free Zapier/Make account. Use your own Gmail and a test Airtable base. Make it real: actual webhook from a test form, actual email sent, actual record created.
-
-4. **Price it at 2x your build time** in hours × $75. If it took 6 hours, charge $900. That's your first package.
-
-5. **Show the prototype** to the 3 people you interviewed. "I built this. It solves [specific problem]. $900 setup, $49/month. Want it?"
-
-One will say yes. That's your first case study. The rest compounds from there.
-
----
-
-*No course to sell. No community to join. Just the exact playbook I run. If you try it, the hardest part isn't the technical build — it's picking up the phone for those first three interviews.*
+Someday is this weekend.
