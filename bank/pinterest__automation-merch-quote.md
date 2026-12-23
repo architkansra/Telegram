@@ -1,27 +1,17 @@
 # Automation merch quote
 
-# Automation Merch Quote for Pinterest Design Pins
+# Designing a Timeless Automation Merch Quote for Pinterest Pins
 
-I craft a ready‑to‑use quote that works on mugs, tees, and digital prints, especially for the Pinterest design pin workflow of an automated online‑earning system.
+I begin by selecting a concise automation quote that captures the core promise of earning without manual effort. The quote I choose is limited to 8–10 words, such as “Automate income, live freely.”  
 
-**Quote text**  
-*Automation multiplies effort, not replaces it.*
+The canvas size is set to 1080 × 1920 pixels, matching the standard vertical pin dimension, and I export at 300 dpi for crisp printing.  
 
-**Step‑by‑step creation**
+Using Canva’s free version, I create a new design, lock the background layer, and add a solid color block in #1A1A1A. I import the quote text, set the font to Montserrat Bold, size 48 pt, and apply a white color #FFFFFF for high contrast.  
 
-1. **Canvas setup** – Open Canva and create a new design with dimensions **1080 × 1350 px**, the standard Pinterest pin size.  
-2. **Background** – Apply a linear gradient from deep teal **#006D77** at the top to warm sand **#E9C46A** at the bottom, set the gradient opacity to **15 %** so the text remains the focal point.  
-3. **Typography** –  
-   - Main quote: **Montserrat Bold**, size **60 pt**, color **#FFFFFF**.  
-   - Attribution line (e.g., “— Your Brand”): **Lora Italic**, size **30 pt**, color **#FFFFFF**.  
-4. **Alignment** – Center the quote vertically and horizontally; place the attribution 10 % below the bottom edge of the canvas.  
-5. **Export** – Download the design as **PNG** with a transparent background to allow seamless placement on merchandise mock‑ups.  
+To add visual interest, I place a subtle gear icon in the upper left corner, scaled to 15 % of the canvas width, and set its opacity to 70 %. I align the text centrally, add a 2 % margin on all sides, and use the “Distribute” tool to keep spacing even.  
 
-**Publishing on Pinterest**
+I apply a soft drop shadow to the text, offset by 4 px, blur radius 6 px, and opacity 30 % to improve legibility on mobile screens.  
 
-- Upload the PNG to a new pin, add the timeless hashtags **#Automation #PassiveIncome #DesignTips**, and write a concise description that repeats the quote and mentions its use on merch.  
-- Pin the image to a board dedicated to “Automation Merch Ideas” for easy retrieval later.  
+The final file is saved as a PNG, named “automation‑quote‑pin.png,” and uploaded to the Pinterest board dedicated to automated income resources.  
 
-**Honest limitation**
-
-The main trade‑off is that the quote’s broad message can appear generic among other automation graphics; a distinctive visual hook — such as a custom icon or pattern — is essential to stand out on merch and on Pinterest.
+**Limitation or trade‑off**: The main trade‑off is that a generic quote may blend into the vast sea of similar pins, requiring additional visual hooks to stand out, which can increase design time without guaranteeing higher engagement.
