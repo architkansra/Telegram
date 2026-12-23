@@ -1,115 +1,116 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Actually Pay the Bills
+# How I Built Three Automation Side Hustles That Pay My Rent
+
+I didn't set out to build a portfolio of automated income streams. I just got tired of doing the same repetitive tasks for clients and started asking: "What if this ran without me?"
+
+Three years later, three systems cover my rent. Here's exactly how each one works, what it costs to run, and where they break.
 
 ---
 
-I've been building automation side projects for six years. The first two failed completely. The third pays my mortgage. Here's what actually works, what doesn't, and the specific tools I use.
+## Hustle 1: E-commerce Product Description Generator
 
-## The Three That Work
+**Monthly revenue:** $1,200–$1,800  
+**Time to build:** 6 weeks  
+**Ongoing maintenance:** 2 hours/month
 
-### 1. PDF Processing Pipeline for Real Estate Agents
+### The problem
+Shopify store owners with 500+ SKUs hate writing product descriptions. They'll pay $3–$5 per SKU for decent copy, but agencies charge $15–$25 and take weeks.
 
-**Monthly revenue:** $2,400–$3,100  
-**Time investment:** 4 hours/month maintenance  
-**Stack:** Python, pdfplumber, Zapier, Google Sheets API
+### The stack
+- **Frontend:** Simple Next.js dashboard (Vercel free tier)
+- **Backend:** Python FastAPI on Railway ($5/month)
+- **LLM:** GPT-4o-mini via API (~$0.00015 per 1K tokens)
+- **Queue:** Redis + BullMQ for batch jobs
+- **Auth:** Clerk free tier (up to 10K MAU)
+- **Payments:** Stripe Connect for marketplace payouts
 
-Real estate agents drown in PDFs—contracts, disclosures, inspection reports. They need specific data extracted into their CRM. I built a pipeline that watches a shared Google Drive folder, extracts structured data from new PDFs, and pushes it to their follow-up system.
+### How it works
+1. Store owner installs the Shopify app (OAuth, 3 clicks)
+2. Selects products needing descriptions
+3. Chooses tone: "technical," "lifestyle," "minimalist," "conversion-focused"
+4. System pulls product data (title, vendor, tags, images via alt text)
+5. Batched prompts sent to GPT-4o-mini with few-shot examples per tone
+6. Results written back via Shopify Admin API
+7. Owner reviews/edits in dashboard, clicks "Publish All"
 
-**The concrete workflow:**
-1. Agent drops PDF in "Processing" folder
-2. Cloud function triggers on file creation
-3. `pdfplumber` extracts tables and form fields
-4. Regex patterns pull: property address, purchase price, contingency dates, agent commission split
-5. Clean JSON pushes to their CRM via webhook
-6. Original file moves to "Processed" folder
+### The numbers
+- Average job: 200 SKUs
+- API cost per job: ~$0.40
+- Charge: $3.50/SKU = $700/job
+- Net per job: ~$650 after Stripe fees, hosting, domain
+- 2–3 jobs/month = rent covered
 
-**Pricing model:** $197/month per agent, capped at 500 documents. Most agents process 150–300/month. I have 14 agents on retainer.
-
-**The hard part:** PDFs are chaos. One brokerage uses a custom form builder that positions fields differently per template. I spend 2–3 hours quarterly updating extraction logic for their new forms.
-
-### 2. Etsy Shop Order Automation for Digital Products
-
-**Monthly revenue:** $1,800–$2,200  
-**Time investment:** 1 hour/month  
-**Stack:** Node.js, Etsy API, Printful API, Airtable
-
-A friend sells wedding planner templates. She was manually downloading orders, personalizing PDFs with buyer names/dates, uploading to Google Drive, emailing links. Three hours per order at peak season.
-
-**What I built:**
-- Webhook catches new Etsy orders
-- Checks Airtable for existing customer record
-- Generates personalized PDF using `pdf-lib` with merge fields
-- Uploads to Google Drive, creates shareable link
-- Updates Etsy order with download link via API
-- Logs everything in Airtable for her bookkeeper
-
-**Revenue model:** She pays me 15% of gross sales (averages $1,200/month) plus $200/month maintenance. I own the code; she owns the customer relationship.
-
-**Limitation:** Etsy's API rate limits are brutal during holiday rushes. I've had orders queue for 4+ hours. Built a retry queue with exponential backoff, but it's still a bottleneck I can't fully control.
-
-### 3. LinkedIn Lead Enrichment for B2B Agencies
-
-**Monthly revenue:** $3,500–$4,800  
-**Time investment:** 6 hours/month  
-**Stack:** Python, Selenium (headless), Apollo.io API, PostgreSQL, n8n
-
-Agencies buy lead lists but get garbage data—wrong titles, stale emails, no company size. I enrich their CSV exports with verified data before their SDRs touch them.
-
-**Pipeline:**
-1. Agency uploads CSV to shared folder (or I pull via API)
-2. n8n workflow normalizes columns, deduplicates
-3. For each row: query Apollo for current title, verified email, company headcount, tech stack
-4. Cross-reference with LinkedIn public profile (headless browser, careful rate limiting)
-5. Score leads: 0–100 based on ICP match
-6. Output enriched CSV + summary report
-
-**Pricing:** $0.18 per enriched lead, $500 minimum. Average agency sends 2,000–3,000 leads/month.
-
-**The trade-off:** LinkedIn scraping is a cat-and-mouse game. I've had two IP blocks in three years. Now I rotate residential proxies ($180/month) and limit to 30 profiles/hour per IP. It works, but it's the fragile part of the stack.
+### The limitation
+**Image-heavy products (furniture, art, clothing) still need human eyes.** The alt text rarely captures texture, fit, or room context. I added a "flag for review" toggle, but 15% of SKUs still get manual edits. Can't fully automate visual judgment.
 
 ---
 
-## Tools I Actually Use (Not Just Recommend)
+## Hustle 2: Lead Enrichment for Cold Email Agencies
 
-| Category | Tool | Why |
-|----------|------|-----|
-| Orchestration | n8n (self-hosted) | Visual workflows, runs on my $6 DigitalOcean droplet, no per-execution fees |
-| Scheduling | cron + systemd timers | Simpler than Celery for my volumes |
-| Monitoring | Uptime Kuma + custom webhook alerts | Free, runs alongside n8n, pings me on Telegram when jobs fail |
-| Secrets | Bitwarden CLI | Injects API keys at runtime, nothing in code |
-| Testing | pytest + vcrpy | Records real API responses, replays offline |
+**Monthly revenue:** $800–$1,400  
+**Time to build:** 4 weeks  
+**Ongoing maintenance:** 1 hour/month
 
-**Hosting costs total:** ~$45/month for everything. Three $6 droplets, one $12 managed Postgres, proxies.
+### The problem
+Agencies buy lead lists (Apollo, ZoomInfo, Lusha) but get 30–40% bounce rates and missing data points: company size, tech stack, funding stage, hiring signals.
+
+### The stack
+- **Worker:** Cloudflare Workers (free tier: 100K requests/day)
+- **Data sources:** 
+  - Clearbit API (company enrichment) — $99/month for 2,500 credits
+  - Hunter.io (email verification) — $49/month for 5,000 verifications
+  - BuiltWith API (tech stack) — $295/month for 10K lookups
+  - Crunchbase API (funding) — free tier 50/day, then $29/month
+- **Storage:** Cloudflare D1 (SQLite, free)
+- **Delivery:** Webhook to agency's Google Sheet or Airtable
+
+### How it works
+1. Agency POSTs CSV/JSON with domains or emails to `/enrich`
+2. Worker fans out to 4 APIs in parallel (Promise.allSettled)
+3. Merges results, deduplicates, scores confidence
+4. Returns enriched JSON + webhook callback
+5. Agency pays per successful enrichment ($0.15/record)
+
+### The numbers
+- Average batch: 5,000 records
+- API costs per batch: ~$180 (Clearbit + Hunter + BuiltWith)
+- Revenue per batch: 5,000 × $0.15 = $750
+- Net: ~$550/batch
+- 2–3 batches/month from 4 recurring agency clients
+
+### The limitation
+**Data freshness decays fast.** Company size, tech stack, funding — all change quarterly. Agencies re-enrich lists every 90 days, which is recurring revenue, but I can't guarantee accuracy beyond the API's last update. BuiltWith especially lags 60–120 days on tech stack changes.
 
 ---
 
-## How I Get Clients
+## Hustle 3: Content Repurposing Pipeline for Course Creators
 
-No cold email. No Upwork. Three channels:
+**Monthly revenue:** $600–$1,000  
+**Time to build:** 3 weeks  
+**Ongoing maintenance:** 3 hours/month
 
-1. **Referrals from agency owners** I met at a local coworking space in 2019. They introduce me when their ops person quits.
-2. **Niche Facebook groups** for real estate agents and Etsy sellers. I answer automation questions for free. When someone posts "I'm drowning in PDFs," three people tag me.
-3. **One technical blog post per quarter** on my personal site. Not SEO content—case studies with code snippets. The PDF pipeline post brought four agents directly.
+### The problem
+Course creators record 2–4 hour workshops. They want: 8–10 TikTok/Reels clips, a blog post, a newsletter, 5 tweet threads, LinkedIn carousel. Manual editing takes 6–8 hours per workshop.
 
----
+### The stack
+- **Video processing:** ffmpeg on Modal.com (GPU seconds, ~$0.0001/sec)
+- **Transcription:** Whisper large-v3 via Modal (free tier covers ~10 hrs/month)
+- **LLM:** Claude 3.5 Sonnet for chunking + formatting ($3/month API)
+- **Clip selection:** Custom heuristic (engagement markers: volume spikes, pace changes, keyword density)
+- **Captioning:** Auto-generated SRT + manual review UI (React + Tailwind)
+- **Scheduling:** Buffer API (free tier: 10 posts/month per channel)
 
-## The Honest Limitation
+### How it works
+1. Creator uploads MP4 to dashboard (presigned S3 URL, 5 GB limit)
+2. Whisper transcribes with word-level timestamps
+3. Claude segments transcript into "atomic ideas" (self-contained 30–90 sec concepts)
+4. Heuristic scores each segment: keyword density + silence gaps + speaker energy
+5. Top 10 segments auto-clipped with ffmpeg (vertical crop, captions burned in)
+6. Creator reviews in dashboard, toggles clips on/off, edits captions
+7. One click pushes to Buffer queue across 4 platforms
 
-**I cannot scale past ~$12K/month without hiring.**
-
-Each hustle requires domain knowledge I hold in my head. The real estate PDF parser knows 47 brokerage-specific form quirks. The Etsy automation knows exactly how my friend's template variables map. The LinkedIn enricher knows which Apollo fields lie.
-
-Documenting this for a contractor would take 80+ hours per project. Training someone to maintain the LinkedIn scraper without getting banned? Another 40 hours. At current margins, hiring eats all the profit.
-
-So I stay small. I turn down work. I raise prices until demand matches my capacity. It's a lifestyle business, not a startup—and that's exactly what I wanted.
-
----
-
-## If You're Starting Today
-
-Pick **one** painful, repetitive process in an industry you already understand. Not "automation" broadly. "Automating invoice data entry for HVAC contractors using ServiceTitan."
-
-Build it for one person. Charge them. Make it survive their edge cases. Then find the second person.
-
-The money is in the specificity. The general "I automate things" market doesn't exist.*Want to see the actual n8n workflow for the PDF pipeline? I've open-sourced a sanitized version [on GitHub](https://github.com/yourhandle/pdf-pipeline-template) with the brokerage-specific logic removed.*
+### The numbers
+- Average workshop: 2.5 hours → 12 atomic ideas → 8 usable clips
+- Modal compute per workshop: ~$0.80
+- Claude API: ~$0.1
