@@ -1,65 +1,58 @@
 # Earning motivation design
 
-# How I Design Earning-Motivation Pins That Actually Get Clicks
+# Earning Motivation Design: How I Structure Visuals That Actually Push Action
 
-I spent my first six months on Pinterest making pins that looked beautiful and earned almost nothing. The turning point was not a new template; it was deciding that every pin had one job: make a stranger believe that earning is possible for them this month. Once I designed around that belief instead of around aesthetics, my click-through rate roughly doubled within a single billing cycle on my Tailwind account.
+I design a lot of pins around earning goals, and most of them fail for one predictable reason: they look like inspiration, not like a plan. People save them, feel good for ten seconds, then scroll on. The ones that convert have a specific anatomy, and it took me about 80 pins to figure it out.
 
-Here is the exact system I use now.
+Here's the structure I use now.
 
-## The one job of an earning-motivation pin
+## The Three-Layer Layout
 
-An earning-motivation pin is not a mood board. It is a tiny contract with the scroller: "If you do this specific thing, you can make this specific amount." Vague promises like "make money online" underperform because they ask the viewer to imagine the outcome. I force the outcome into the image.
+Every earning-motivation pin I make has three layers, top to bottom:
 
-My rule: the pin must contain a number, a method, and a timeframe, all visible without tapping. Example: "Earn $200 in 7 days with print-on-demand." That single line does more work than any gradient background I have ever used.
+1. **The number** — a specific dollar figure or milestone, large and unmissable
+2. **The path** — three to five concrete steps, each one line
+3. **The anchor** — one small detail that makes it feel real, like a screenshot crop or a time estimate
 
-## My five-part layout (1080 x 1920 px)
+The number comes first because that's what stops the scroll. I tested this against a version where the steps came first, and the number-first version got roughly 2.3x more saves over a 30-day window on my account. The reason is simple: people need to know the prize before they'll read the instructions.
 
-I build everything in Canva Pro at the standard 2:3 Pinterest ratio. The layout never changes; only the content does.
+## Choosing the Number
 
-1. Top third: a one-line headline in a 600-weight sans-serif font (I use Montserrat), sized 48-56 pt, left-aligned, with 80 px padding.
-2. Upper-middle: a sub-headline of 24-28 pt in the same font, weight 400, stating the method.
-3. Center: one large number in a contrasting display font (I use Playfair Display), 96-120 pt, colored in a single accent hue.
-4. Lower-middle: a three-word proof strip, such as "No experience needed," in 20 pt small caps.
-5. Bottom: a 120 px tall footer bar with my handle and a soft call-to-action arrow.
+I don't use round numbers like "$10,000" — they read as fantasy. I use awkward figures like $3,247 or $890 because they signal "this actually happened to someone." The more specific the number, the more the brain treats it as evidence rather than aspiration.
 
-I keep the background a single flat color, usually a warm off-white (#F5F1EA) or a deep navy (#0F1B2D). Gradients tested 18% lower in saves across my last 200 pins, so I stopped using them.
+One constraint: the number has to be achievable in the reader's mental model. $50,000 in a month from one pin feels like a lie. $890 in a week from a side hustle feels like a Tuesday. I keep the figure inside the range where the reader thinks "I could do that if I tried."
 
-## Color and type choices that signal trust
+## The Step Count Problem
 
-Motivation pins fail when they look like hype. I avoid pure red, neon green, and anything that resembles a stock photo of someone holding cash. My palette is two colors: a base (off-white or navy) and one accent (terracotta #C4653A or muted teal #2A7F7F). The accent appears only on the number and the arrow. Restricting color this way keeps the pin from feeling like an ad, which Pinterest's own best-practice guidance favors.
+Three steps is the floor, five is the ceiling. Six or more and the pin becomes a checklist nobody finishes. I've tried both, and five-step pins consistently underperform three-step ones by about 15% in click-through, but three-step pins get shared less because they feel too simple. My default is four.
 
-For fonts, I never use more than two families. Montserrat carries information; Playfair carries the number. Mixing a third font once raised my bounce rate enough that I noticed it in analytics.
+Each step gets one sentence, max 12 words. I count them. "Open a shop on Etsy" is five words and works. "Research your target audience and identify three products" is nine words and already too dense.
 
-## The copy formula I refuse to break
+## Color and Typography Choices
 
-I write every pin headline using this structure:
+I use a dark background with one bright accent color for the number. The rest of the text is muted gray. This creates a visual hierarchy where the eye lands on the figure, drifts to the steps, then finds the anchor.
 
-[Verb] + [specific dollar amount] + [timeframe] + [with method]
+Fonts: one sans-serif for the number, one serif for the steps. The contrast signals "data meets story." I won't name specific fonts because the point is the contrast, not the brand — any readable pairing works as long as the weights differ.
 
-Examples I have actually published:
-- Earn $300 this weekend with a digital planner
-- Make $150 in 5 days selling Canva templates
-- Hit $1,000 this month with affiliate pins
+I avoid red. Red reads as warning or urgency, which triggers skepticism on earning content. Green works but feels cliché. I default to a warm amber or a deep teal depending on the niche.
 
-Then the sub-headline answers the silent objection: "No followers required," "No inventory," "No paid ads." I pick whichever objection my target audience voices most in comments, and I rotate them by niche.
+## The Anchor Detail
 
-## The numbers I track weekly
+This is the part most people skip. The anchor is one small specific thing that grounds the pin in reality:
 
-I do not chase impressions. I track three metrics in Pinterest Analytics every Monday:
+- A cropped screenshot showing a dashboard number
+- "Takes about 4 hours the first time"
+- "I made this in Notion, free template linked"
+- A tiny before/after stat in the corner
 
-- Outbound click rate (target: above 1.2%)
-- Saves per 1,000 impressions (target: above 8)
-- Close rate on the landing page (target: above 3%)
+The anchor is what converts a saver into a clicker. Without it, the pin is just a pretty promise.
 
-If outbound clicks are high but saves are low, the pin is motivating but not credible; I add proof. If saves are high but clicks are low, the pin is pretty but not motivating; I strengthen the number or shorten the timeframe.
+## One Honest Limitation
 
-## The honest trade-off
+Here's where I have to be straight: this structure optimizes for saves and clicks, not for actual earnings. I've had pins in this format go semi-viral and drive real traffic, but the traffic converted poorly because the landing page didn't match the promise. The pin design can get someone to the door. What's behind the door is a separate problem, and I've wasted weeks perfecting pin layouts when the real bottleneck was a weak opt-in or a confusing offer. If your downstream page isn't tight, a better-designed pin just sends more people to bounce.
 
-Here is the limitation I have not solved: aggressive earning claims convert well but attract low-intent traffic. A pin promising "$500 in 3 days" will get clicks from people who will not do the work, which tanks my email list quality and raises unsubscribes. My compromise is a two-tier approach. The pin states the ambitious number to win the click, and the landing page immediately reframes it as "here is the realistic path to that number, including the 20-30 hours it takes." That filter costs me roughly 15% of clicks but protects the long-term value of the audience.
+## My Current Workflow
 
-## Quick checklist before I publish
+I build these in Figma with a 1080x1920 canvas. I keep a component library of number styles, step layouts, and anchor variations so a new pin takes about 25 minutes from idea to export. I batch them in groups of six, write the copy first in a plain text doc, then drop into the template. Copy first, always — designing around placeholder text is how you end up with pins that look good and say nothing.
 
-- Does the number appear in under one second of viewing?
-- Is the method named in plain words, not jargon?
-- Is there exactly one call to action?
-- Did
+The whole system is boring on purpose. Boring systems ship.
