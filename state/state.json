@@ -5,7 +5,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798060938.53793,
-    "article": 1798053098.2110555,
+    "article": 1798068571.2299721,
     "devto": 1798067530.7833319,
     "bluesky": 1798067530.7833319,
     "hashnode": 1798058258.1101005,
@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "969ae4fbab3c2f01335a1623164da84e4ec35dbf",
+  "last_commit": "bdecf6dc9133e756e36323de1af9d3d16ccf0673",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "\u0d15\u0d4d\u0d30\u0d3f\u0d38\u0d4d\u0d31\u0d4d\u0d31\u0d4d\u0d2f\u0d3e\u0d28\u0d4b \u0d31\u0d4a\u0d23\u0d3e\u0d33\u0d4d\u0d21\u0d4b",
@@ -331,7 +331,9 @@
       "129b6a5b63f27aee",
       "3b1222385572ea1f",
       "5580765a459b9cb9",
-      "a8e1897fdc22ecca"
+      "a8e1897fdc22ecca",
+      "4e715444143278cd",
+      "c5068ff144b140a8"
     ],
     "social": [
       "6c521ef2ac985d63"
@@ -438,7 +440,7 @@
   "today": {
     "date": "2026-12-23",
     "counts": {
-      "article": 5,
+      "article": 6,
       "star_subscriptions": 1,
       "teepublic": 1,
       "social": 5,
@@ -454,7 +456,7 @@
       "affiliate_deals": 1
     },
     "posted": {
-      "article": 5
+      "article": 6
     },
     "failed": {
       "hashnode": 1
@@ -464,11 +466,11 @@
     },
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-23T19:11:44Z",
+      "article": "2026-12-23T23:30:37Z",
       "teepublic": "2026-12-23T01:46:16Z",
       "hashnode": "2026-12-23T15:18:42Z"
     }
   },
-  "heartbeat": 1798065760.9082217,
+  "heartbeat": 1798068515.6772988,
   "pending_reminders": {}
 }
