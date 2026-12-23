@@ -1,5 +1,3 @@
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: wordpress bank+1 (spent 33)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T19:30:20Z"}
-{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Automation tips) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T19:30:43Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 35)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T19:30:47Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 36)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T19:30:53Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 37)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T19:31:01Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-23T16:02:01Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "brains ne approve nahi kiya (topic: Cancelled Nvidia orders spark glut in secondhand AI chip mar) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T16:10:25Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: SAP poised to add €3bn AI Pigment to palette - Computer Week) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T16:12:40Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:ReadTimeout", "heal": "", "ts": "2026-12-23T16:15:48Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: How to Stop Proving the Wrong Bug Theory [discuss]) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T16:18:20Z"}
