@@ -1,44 +1,63 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run My Workflows on Free Tools Alone
+# Zero-Cost Automation: The Stack I Actually Run for Free
 
-I run a one-person operation with a tight budget, so every automation I built had to cost exactly zero dollars at the start. Over time I learned that free tiers are genuinely enough for a surprising amount of real work — but only if you design around their limits instead of fighting them.
+I run about fifteen automations across my side projects and none of them cost a dollar in hosting or software. That is not a brag about being clever. It is a statement about how much of the internet's automation layer is now free if you are willing to accept constraints and do a little glue work.
 
-## The stack I actually use
+This is the stack, the specific automations, and the one place where "free" stops being a good deal.
 
-- **Make** — free tier gives 1,000 operations per month. I use it for lightweight, multi-step flows.
-- **Zapier** — free tier gives 100 tasks per month with single-step Zaps. I reserve it for one-off triggers, not chains.
-- **n8n** — self-hosted on a free Oracle Cloud instance. Unlimited executions, but I pay in maintenance time.
-- **Google Apps Script** — runs on triggers I set in Sheets, Docs, or Gmail. No task cap, just a 6-minute execution limit per run.
-- **GitHub Actions** — 2,000 free minutes per month on private repos, unlimited on public ones. I use it for scheduled jobs and scraping.
-- **IFTTT** — free tier covers simple applets like "new RSS item → save to Pocket."
+## The four pieces that do everything
 
-## A concrete pipeline: inbound lead to task
+**1. GitHub Actions for scheduled jobs.** Public repositories get unlimited minutes on the free tier. I keep a private repo called `automation-hub` with a handful of workflow files that run on cron schedules. Each one is a Python script in a folder. GitHub checks out the repo, runs the script, exits. No server to babysit.
 
-Here is a flow I run daily that touches four free tools and costs nothing:
+A typical workflow file looks like this:
 
-1. A form submission lands in Google Sheets via the native form integration.
-2. A Google Apps Script trigger fires on new row, parses the email, and POSTs a JSON payload to a Make webhook.
-3. Make checks the sender domain against a list in a second Sheet tab. If it matches, Make creates a card in Trello using the free Trello account tier.
-4. Make then sends a Slack message to a channel using Slack's free Incoming Webhooks.
-5. If the domain is unknown, Make logs the row to a "review" tab and emails me via Gmail's free SMTP.
+```yaml
+name: weekly-digest
+on:
+  schedule:
+    - cron: '0 8 * * 1'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python scripts/weekly_digest.py
+```
 
-Total per run: 4 operations in Make, well under the 1,000/month cap even at 10 leads a day.
+**2. Google Apps Script for anything touching Google data.** Sheets, Gmail, Calendar, Drive. It is free, runs in Google's cloud, and triggers on time-based or event-based schedules. I use it for the boring stuff: copying rows between sheets, sending myself a weekly summary email, filing receipts into a Drive folder by month.
 
-## Where I put the heavy lifting
+**3. Make.com free tier for connecting third-party apps.** One thousand operations per month. That sounds small until you realize most of my scenarios run three or four operations each, which means roughly two hundred fifty scenario runs per month. Plenty for a solo operator.
 
-Anything that needs more than 1,000 monthly operations goes to n8n on the free Oracle instance. I keep n8n for batch work — nightly CSV exports, scheduled API syncs, retry queues — and reserve Make/Zapier for user-facing triggers where latency matters. GitHub Actions handles the truly dumb scheduled stuff: pinging an endpoint every 15 minutes, pulling a RSS feed, committing results to a repo.
+**4. n8n self-hosted on a free Render or Fly.io instance for the complicated stuff.** When a Make.com scenario would eat too many operations, or when I need branching logic, I drop into n8n. Self-hosting it on a free tier container is more work, but it removes the operation cap.
+
+## Three automations that save me the most time
+
+**Weekly content digest.** Every Monday at 8am, a GitHub Actions job pulls the last seven days of analytics from three sources, formats them into a markdown table, and commits the result to a private repo. I read it in five minutes with coffee. Before this, I spent thirty minutes clicking through dashboards. That is roughly twenty hours a year back.
+
+**Lead intake to CRM.** A Make.com scenario watches a Google Form. On submission it creates a row in a Google Sheet, sends a templated email to the lead, and posts a notification to a Slack channel. Four operations per lead. At my current volume that is maybe sixty operations a month.
+
+**Receipt filing.** A Gmail filter labels incoming receipts. An Apps Script runs daily, reads the labeled messages, downloads attachments to a Drive folder named by month and vendor, and marks the messages as processed. I have not manually filed a receipt in over a year.
+
+## The numbers that matter
+
+- GitHub Actions free minutes: two thousand per month for private repos, unlimited for public. My hub uses about four hundred.
+- Make.com free operations: one thousand per month. I use roughly two hundred.
+- Apps Script quotas: six minutes per execution, twenty thousand calls per day. I have never hit either.
+- Render free tier: enough to keep an n8n instance awake if you accept it sleeping after fifteen minutes of inactivity.
 
 ## The honest limitation
 
-Free automation is brittle in one specific way: **each tool is its own silo with its own cap, and the moment one changes a pricing tier or rate limit, the whole chain wobbles.** I have had a Zapier trigger silently stop firing because a "premium app" moved behind a paywall, and a Make scenario paused mid-month because I blew through operations during a launch spike. The trade-off is that I spend roughly two hours a month auditing and patching these flows — time I would not spend if I paid for a single unified platform. For my volume that trade still favors free, but I would not recommend this stack to anyone whose downtime costs real money.
+Free automation is cheap in money and expensive in time. Every free tier has a ceiling, and when you hit it, you are doing engineering work to stay under it. I have spent entire evenings rewriting a Make.com scenario to shave off two operations per run. I have debugged GitHub Actions cron jobs that silently failed because of a YAML indentation error I could not see. I have rebuilt an n8n flow because the free hosting instance restarted and dropped its in-memory state.
 
-## Practical rules I follow
+The trade-off is this: paid automation tools sell you reliability and support. Free automation sells you ownership of every failure. If your automation runs a business process that costs real money when it breaks, the free stack is the wrong choice. If it runs a personal process that you can fix tomorrow, the free stack is genuinely hard to beat.
 
-- Keep each tool doing one job. Mixing logic across three platforms makes debugging painful.
-- Log every execution to a Sheet row with timestamp and status. When something breaks, the log is the only evidence.
-- Design flows to fail gracefully: if a step errors, write to a "dead letter" tab instead of retrying forever.
-- Re-audit caps at the start of each month before a launch or campaign.
-- Move a flow to paid only when its monthly cost in lost time exceeds the subscription price.
+## Where I would start if I were starting over
 
-Zero-cost automation is not free in effort, but it is free in cash — and for a solo operator, that is usually the right trade.
+Pick one repetitive task that takes you ten minutes a week. Automate just that. Use GitHub Actions if it is code-friendly, Apps Script if it touches Google data, Make.com if it connects two apps you already use. Resist the urge to automate everything at once. The first automation teaches you the failure modes. The fifth one is where it starts to feel like leverage.
+
+One task. One script. One week. Then decide if the free stack fits how you actually work.
