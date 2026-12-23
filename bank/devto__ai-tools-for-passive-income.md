@@ -1,89 +1,92 @@
 # AI tools for passive income
 
-# How I Built $2,300/Month in Passive Income Using AI Tools (And Where It Actually Fails)
+# How I Built Three AI-Powered Income Streams That Actually Pay Rent
 
-I didn't set out to build passive income streams. I set out to stop trading hours for dollars on client work that bored me. The AI tools were just the lever that made the math work.
+I've been experimenting with AI tools for passive income since GPT-3's API opened up. Most "passive income with AI" content is fantasy. Here's what actually worked for me, the real numbers, and where it still requires active work.
 
-Here's the actual breakdown of what I built, what it costs, and where the model breaks.
+## The Three Streams
 
-## The Three Streams That Actually Pay
+### 1. Niche Micro-SaaS: PDF Form Filler for Insurance Adjusters
 
-### 1. Digital Templates on Gumroad ($1,100/mo)
+**What it does:** Upload a claim PDF, get structured JSON back. Adjusters at three firms use it daily.
 
-I sell Notion templates for freelancers: project trackers, client onboarding boards, invoice databases. Built the first one in a weekend using Notion AI to draft the structure, then refined it manually.
+**Stack:** GPT-4 Vision API + FastAPI + Railway hosting + Stripe
 
-**Tools used:**
-- Notion AI ($10/mo) for initial structure drafting
-- Figma ($12/mo) for cover graphics
-- Gumroad (10% + $0.30 per sale) for distribution
-- ConvertKit ($29/mo) for email sequences
+**Revenue:** $2,840/month from 47 subscribers at $60/month
 
-**The numbers:** 47 templates sold last month at $29 average. Net after fees and tools: ~$1,100.
+**Build time:** 3 weeks (evenings/weekends)
 
-**What AI actually did:** Cut template creation from 3 days to 4 hours. Notion AI gave me a usable database schema in seconds. I still had to design the views, write the help docs, and record the Loom walkthroughs.
+**Ongoing maintenance:** 2-3 hours/week handling edge cases in PDF parsing
 
-### 2. Micro-SaaS: SEO Title Generator ($780/mo)
+**The honest part:** PDF parsing is a nightmare. GPT-4 Vision handles 85% of forms cleanly. The other 15% — handwritten notes, scanned tables, weird fonts — require custom preprocessing rules I'm still writing. I budget $200/month for API costs. Margins are 78% but support eats weekends.
 
-A simple tool that takes a keyword and spits out 50 click-worthy titles using GPT-4. Built on Bubble.io in two weeks.
+### 2. Automated Content Site: Vintage Camera Repair Guides
 
-**Stack:**
-- Bubble.io ($32/mo personal plan)
-- OpenAI API (~$45/mo at current usage)
-- Stripe (2.9% + $0.30)
-- Vercel for custom domain ($20/mo)
+**What it does:** 340 articles on repairing specific camera models. AI writes drafts, I verify against service manuals, publish to WordPress.
 
-**Revenue:** 156 subscribers at $5/mo. Churn runs 8% monthly. LTV ~$62. CAC ~$12 (organic search + one Reddit post that hit).
+**Stack:** GPT-4 + custom prompts + WordPress REST API + Ahrefs for keyword research
 
-**Where AI failed me:** The prompt engineering took 40+ iterations. GPT-4 hallucinates "power words" that sound spammy. I had to build a validation layer that scores titles against a database of 10,000 high-CTR headlines I scraped from BuzzSumo. That part wasn't AI—it was grunt work.
+**Revenue:** $1,200/month from Mediavine ads + $380/month Amazon Associates
 
-### 3. Affiliate Content Site ($420/mo)
+**Traffic:** 42,000 sessions/month, 68% organic
 
-Niche site reviewing project management software for creative agencies. 47 articles, 3,200 sessions/mo.
+**Content cost:** ~$0.80/article in API calls. I've spent $272 total on generation.
 
-**Tools:**
-- KoalaWriter ($49/mo for 100 articles) for first drafts
-- Surfer SEO ($89/mo) for optimization
-- Ahrefs ($99/mo) for keyword research
-- WordPress on Cloudways ($28/mo)
+**The honest part:** Google's helpful content update killed three competitor sites doing pure AI spam. My moat is the verification step — I physically own or have accessed service manuals for every model covered. That manual check takes 15-20 minutes per article. Not passive. But the compounding traffic makes it worth it.
 
-**Reality check:** KoalaWriter gets me 70% of the way there. I rewrite every intro, add screenshots from actual tool usage, and insert comparison tables manually. The articles that rank are the ones where I spent 3+ hours editing. The ones I published raw? Page 4 at best.
+### 3. Digital Product: Notion Template Pack for Freelance Developers
 
-## The Hidden Costs Nobody Mentions
+**What it does:** Project tracker, client portal, invoice generator, rate calculator — all in one Notion workspace.
 
-**Maintenance tax:** The micro-SaaS needs a database migration every 6 weeks. The affiliate site loses 2-3 rankings per algorithm update. The Gumroad templates get "this looks outdated" comments when Notion changes their UI. I spend ~6 hours/mo just keeping revenue flat.
+**Stack:** Notion + Gumroad + ConvertKit for email sequence
 
-**Platform risk:** Gumroad could change fees. OpenAI could 10x API pricing. Google could deindex my niche. I own zero of the distribution.
+**Revenue:** $4,100 total over 8 months (one-time $47 purchase)
 
-**Support load:** 156 SaaS subscribers = 8-12 tickets/week. "How do I cancel?" "The API key isn't working." "Can you add X feature?" I automated the first two with a knowledge base. The feature requests require judgment.
+**Build time:** 10 days to build templates, 2 weeks to write copy and set up funnel
 
-## The Honest Limitation
+**Marketing:** 90% organic Twitter/LinkedIn, 10% $500 in sponsored newsletter placements
 
-**AI removes the blank page problem. It doesn't remove the taste problem.**
+**The honest part:** Sales spiked at launch ($2,300 first month) then decayed to $150-300/month. No recurring revenue. I'd need to constantly create new products or build a subscription tier to make this sustainable. The "build once, sell forever" myth is exactly that.
 
-I can generate 50 title variations in seconds. Picking the 3 that actually convert? That's still me, staring at analytics, running A/B tests, learning what my specific audience responds to. The template structure? AI gave me tables. The workflow logic that makes freelancers actually *use* it? That came from 4 years of watching clients ignore complex systems.
+## Tools I Actually Pay For
 
-The tools compress execution. They don't replace the compounding knowledge of what works for *your* audience.
+| Tool | Monthly Cost | Use Case |
+|------|-------------|----------|
+| GPT-4 API | ~$180 | Micro-SaaS vision, content generation |
+| Claude API | ~$45 | Code review, longer context for manuals |
+| Railway | $20 | Hosting (usage-based, scales to $5) |
+| Ahrefs Lite | $99 | Keyword research for content site |
+| ConvertKit | $29 | Email automation for digital product |
+| Gumroad | 10% + fee | Payment processing |
 
-## What I'd Build Next (If I Started Over)
+**Total overhead:** ~$373/month
 
-1. **Higher-ticket digital products** ($97-297 courses) instead of $29 templates. Same creation effort, 10x revenue per customer, lower support volume.
+## The Work That Isn't Passive
 
-2. **Usage-based SaaS pricing** instead of subscriptions. Aligns incentives. Customers pay when they get value. Reduces churn anxiety.
+- **Customer support:** 4-6 emails/week for the SaaS. Mostly "why did this field extract wrong?"
+- **Content verification:** 3-4 hours/week for camera guides
+- **Template updates:** Notion changes APIs quarterly. Things break.
+- **Tax accounting:** Three revenue streams = quarterly estimated payments, 1099-K tracking, state nexus questions
 
-3. **Email-first distribution** instead of SEO dependence. I own the list. Algorithms can't take it.
+## What I'd Do Differently
 
-## The Starter Stack If You're At $0
+1. **Start with distribution, not product.** The camera site succeeded because I knew the keywords first. The SaaS succeeded because I had three beta customers before writing code. The Notion templates? Built in isolation, marketed after. Hard mode.
 
-| Need | Tool | Cost |
-|------|------|------|
-| Writing first drafts | Claude (free tier) or KoalaWriter | $0-49/mo |
-| Keyword research | LowFruits (credits-based) | ~$20/mo |
-| Hosting | Cloudways DigitalOcean | $11/mo |
-| Payments | Stripe + Lemon Squeezy | 2.9% + $0.30 |
-| Email | ConvertKit free tier (1k subs) | $0 |
+2. **Charge more, earlier.** $60/month for the SaaS was a guess. Could be $120. $47 for templates was too low for the support burden.
 
-Total: ~$40/mo to start. Reinforce what works. Kill what doesn't.
+3. **Build one thing to $5k/month before starting the second.** Context switching between SaaS, content, and digital products costs me ~40% efficiency.
+
+## The Realistic Timeline
+
+- Month 1-2: Build + launch first product ($0-500)
+- Month 3-6: Iterate, get 10-20 real users, hit $1-2k
+- Month 6-12: Systematize, document processes, consider second stream
+- Year 2+: Compound or diversify
+
+## One Hard Truth
+
+AI removed the *coding* bottleneck. It didn't remove the *business* bottlenecks: finding painful problems, reaching the right buyers, handling support, staying compliant. The tools are leverage. You still need the fulcrum.
 
 ---
 
-**The bottom line:** AI tools let me build three income streams in the margins of a full-time contracting schedule. They didn't make it passive—they made it *possible* alongside everything else. The passivity comes from systems, not software. And the systems still need a human who cares about the output.
+**Want the prompt templates I use for the camera guides?** Reply "prompts" and I'll share the exact system prompt + few-shot examples that produce publishable drafts 80% of the time.
