@@ -32,16 +32,14 @@
   "last_commit": "ba4631bafcb6d947c75337d0eb2b7975f2ee7293",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Cancelled Nvidia orders spark glut in secondhand AI chip market - The Guardian",
+    "topic": "SAP poised to add \u20ac3bn AI Pigment to palette - Computer Weekly",
     "until": 0,
-    "started_by": "stars_paid_media",
+    "started_by": "devto",
     "used_by": [
-      "stars_paid_media"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "ai-earning-tips": 1797955853.4260356,
-    "automation-guides": 1797955905.2991395,
     "tool-recommendations": 1797955999.9946954,
     "oppo-coloros-17-december-update": 1797956069.9449334,
     "how-i-built-a-no-code-ai-agent-that-scans-expired-domain-bac": 1797956120.7804134,
@@ -276,7 +274,8 @@
     "december-23-gold-rates-india": 1798040684.7448974,
     "a-n8n-workflow-that-turns-youtube-community-polls-into-a-mic": 1798040850.8689075,
     "ai-enters-its-voice-era-as-openai-anthropic-and-meta-vie-to-": 1798041413.718461,
-    "cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-mar": 1798042225.4527006
+    "cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-mar": 1798042225.4527006,
+    "sap-poised-to-add-3bn-ai-pigment-to-palette-computer-weekly": 1798042360.409982
   },
   "warmup": {
     "last_run": "2026-12-23 16:04",

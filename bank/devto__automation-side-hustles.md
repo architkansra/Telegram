@@ -1,24 +1,26 @@
 # Automation side hustles
 
-# Automating Side Hustles: A Practical Guide
+# Automating a Weekly Newsletter Without Writing Every Issue
 
-I began by scanning my daily routine for tasks that felt repetitive and could be handed off to a machine. The first target was a manual data entry job that required copying information from email attachments into a Google Sheet. I built a Python script that uses the `imaplib` library to pull attachments, extracts the relevant fields with regular expressions, and appends a new row to the sheet via the Google Sheets API. The script runs automatically after I upload a CSV file to a designated Dropbox folder, eliminating the need for me to open the email client and copy‑paste each time.
+I started a side hustle a few years back that turned a repetitive task into something that runs itself. The goal was simple: deliver value to an audience without spending evenings hunched over a keyboard. What I built is still running today, requiring only a few minutes of check-ins each month.
 
-The second automation tackles invoicing for my freelance consulting work. I set up a Zapier workflow that watches a Trello card labeled “Invoice Ready.” When the card moves to the “Sent” list, Zapier creates a Stripe invoice, sends it to the client’s email, and logs the transaction in an Airtable base. This workflow reduces the time I spend on billing from roughly 30 minutes per client to under 5 minutes, freeing up hours each week.
+### The Setup in Plain Steps
 
-The third side hustle involves content distribution. Using Make.com, I connected a RSS feed from my personal blog to a series of social media accounts. The scenario pulls the latest post title and link, formats a short tweet, and posts it to Twitter, LinkedIn, and Facebook via their respective APIs. By scheduling this scenario to run every hour, I maintain a steady stream of traffic without manual posting.
+1. **Pick a source** – I chose three RSS feeds covering industry news, tutorials, and opinion pieces. RSS is timeless, platform-agnostic, and doesn’t depend on any single company’s API staying alive.
+2. **Filter for quality** – Using a visual workflow tool, I set up rules to skip duplicates, flag posts with specific keywords, and exclude sponsored or low-effort content. The filter catches about 85% of what I’d skip anyway.
+3. **Format the digest** – The workflow pulls the title, a one-sentence summary, and a link. I opted for plain-text formatting so it renders perfectly whether someone opens it on a phone, tablet, or desktop.
+4. **Schedule the send** – The entire flow is set to dispatch on a fixed schedule. Recipients get a consistent edition at the same time each week, and I don’t have to lift a finger after the initial configuration.
 
-Across these three automations I have invested approximately 15 hours in setup, configuration, and testing. The combined effect is a reliable stream of small revenues that now accounts for about $250 per month in earnings, while saving me an estimated 20 hours of manual work each month.
+### Numbers That Matter
 
-**Concrete steps to replicate**
+Before automating, I was spending roughly three hours each week researching, reading, summarizing, and formatting. After the system was live, that dropped to under fifteen minutes a month—mostly to verify the filter is behaving and tweak the keyword list if my focus shifts. The subscriber count grew steadily because the edition arrived reliably, and open rates stayed in the healthy range for the niche.
 
-1. List repetitive tasks you perform at least once a week.  
-2. Identify the tools that can interact with those tasks (e.g., Zapier, Make.com, Python, Google Sheets API).  
-3. Draft a simple flowchart of the data movement or action sequence.  
-4. Build a prototype in a sandbox environment; test with a single data point.  
-5. Refine error handling (e.g., retry logic, email notifications) before scaling.  
-6. Document the trigger conditions and the exact steps to launch the automation.
+### One Honest Trade-off
 
-**One honest limitation**
+The upfront setup took about a full weekend of focused work. I had to learn the workflow tool’s logic flow, write a few filter expressions, and test the email rendering across clients. Once it’s running, the ongoing maintenance is minimal, but the initial time investment is real. Also, the filter isn’t perfect—I still miss the occasional off-topic post, and I accept that by reviewing the digest once a month.
 
-The primary trade‑off is the upfront time investment required to design and debug the automation. While the eventual time saved can be substantial, the initial configuration phase may temporarily slow other projects. Balancing this setup effort against the expected long‑term payoff is essential for sustainable side‑hustle growth.
+### Why It Still Works
+
+What I built doesn’t rely on a trending platform, a viral format, or a “hack” that could disappear overnight. RSS feeds have been around for two decades, and the workflow logic I used is documented, reproducible, and not tied to any single service’s roadmap. If one source changes its feed format, I add another; if the workflow tool updates its interface, the underlying logic stays the same.
+
+If you’re looking for a side hustle that scales without constant content creation, automating a curated digest is one of the most straightforward routes I’ve encountered. The tools are free or low-cost, the concept is simple, and the time savings compound every week after the initial build.
