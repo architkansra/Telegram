@@ -1,50 +1,73 @@
 # AI workflows
 
-# The AI Workflow I Use to Produce More Without Losing Quality
+# How I Run Three AI Workflows That Save Me 14 Hours a Week
 
-I run a small content operation. Articles, product descriptions, email newsletters — roughly thirty pieces a month across two niche sites. For a while I tried to write everything by hand, and it worked until it didn't. The bottleneck wasn't ideas; it was the mechanical middle of the process: outlining, drafting, formatting, and the first pass of editing. That's where I now use AI tools, and the results have been genuinely useful once I stopped treating them as magic.
+I build content systems for a living, and for a long time my AI use looked like most people's: paste a prompt, copy the output, paste again, curse at the formatting, repeat. Then I watched a freelancer friend automate her entire client onboarding pipeline with three chained steps and a webhook. That weekend I rebuilt how I work. The difference is not smarter prompts. It is workflows: defined inputs, defined outputs, and human checkpoints in the exact places where judgment matters.
 
-The big lesson: AI output is only as good as the container you put it in. A vague prompt produces vague text. So I built a workflow with checkpoints, and each checkpoint exists because I failed without it.
+Here is the stack I actually run, with the honest cost of each.
 
-## The Brief Before the Prompt
+## Workflow 1: Research synthesis, 4 hours down to 45 minutes
 
-Every piece starts as a one-page brief in Notion. Not a title and a topic — an actual brief. It contains:
+Input: a topic, a target audience, and a deliverable type (article, email sequence, product page). Output: a structured brief with sources, angles, and a rough outline.
 
-- The single question the piece must answer
-- The reader I'm writing for, described specifically (e.g., "a freelance designer who bills hourly and is considering retainer pricing")
-- Three points the piece must make, in order
-- One concrete example or number I want included
-- Target length, usually 1,200 to 1,800 words
-- Tone notes: formal, conversational, technical, etc.
+Tools: a feed reader with saved searches, Perplexity for first-pass sourcing, Claude for synthesis, a Notion template.
 
-I fill this out myself. This takes ten to fifteen minutes and it is the highest-leverage part of the entire workflow. When I skip it — and I have tried — the AI produces something that reads like a competent Wikipedia article about nothing in particular.
+Steps:
+1. I drop 8 to 12 source links into a Notion page. Takes 6 minutes.
+2. I run a prompt that extracts claims, stats, and quotes, and flags anything that looks unverifiable. Takes 3 minutes.
+3. I read the flagged items and kill the weak ones. This is the human checkpoint. Takes 15 minutes.
+4. Claude drafts the brief in my template format. Takes 2 minutes.
+5. I edit. Takes 20 minutes.
 
-## Outline First, Always
+Trade-off: Perplexity hallucinates citations. I have caught it inventing a study title that sounded real. The flagged-claims step exists because of that. If I skip it, I lose trust in the whole brief.
 
-With the brief done, I ask the model to produce an outline: H2 sections with one-sentence descriptions of what each section argues. I do not let it draft the full article. Outlines are cheap to reject; full drafts are expensive to fix.
+## Workflow 2: Draft production, 6 hours down to 90 minutes
 
-I read the outline against my brief. Does it answer the single question? Does it hit the three points? Usually it gets two of three right and invents a fourth point I didn't ask for. I edit the outline by hand, then feed the corrected version back in as the structure for drafting.
+Input: the approved brief. Output: a first draft in my voice, 80 percent complete.
 
-This single habit cut my revision time roughly in half. The model writes better when it's filling a known shape than when it's deciding the shape.
+Tools: Claude with a system prompt containing 6 past articles of mine, a style guide doc, and a banned-phrases list.
 
-## Drafting in Sections
+Steps:
+1. Brief goes in. Claude outputs section by section, not the whole piece at once. I request this because long single outputs drift.
+2. Each section gets a 30-second scan before I ask for the next. If the voice is off, I correct once with a specific example. Takes 10 minutes total.
+3. Full draft assembled. I run a pass for rhythm: sentence length variation, cut hedges, kill passive voice. Takes 40 minutes.
+4. Final read aloud. Takes 10 minutes.
 
-I draft section by section, not the whole piece at once. A 1,500-word article generated in one pass tends to drift: the intro promises one thing, the middle delivers another, and the conclusion apologizes for both.
+The system prompt is 1,200 words. It took me a Saturday to write. It is the single highest-leverage artifact in my business.
 
-For each section I include in the prompt: the section's one-sentence job, the brief's reader description, a relevant fact or example from my own notes, and a short sample of my writing voice (two or three paragraphs from a previous piece). That voice sample matters more than any other instruction. Without it, the output sounds like every other AI article on the internet.
+Honest limitation: Claude still overuses "crucial" and "robust." I have not fully trained it out. The banned-phrases list catches most of it but not all.
 
-I paste each generated section into the document, then immediately do a light edit: fix awkward transitions, delete filler, tighten sentences. Then I move to the next section. Total drafting time for a 1,500-word piece: about forty-five minutes.
+## Workflow 3: Repurposing, 3 hours down to 25 minutes
 
-## The Verification Pass
+Input: one finished long-form piece. Output: 5 LinkedIn posts, 3 email newsletter snippets, 1 thread outline, 1 short video script.
 
-This is the step most people skip, and it's the one that has saved me from publishing errors.
+Tools: a Claude Project with my voice samples, a Make scenario, Notion.
 
-After the draft is assembled, I run a separate prompt: "List every factual claim, statistic, or specific number in this text that would need a source to verify." The model returns a list, often twelve to twenty items. I then check each one. Roughly a third turn out to be invented or unverifiable — not always wrong, but not traceable to anything real.
+Steps:
+1. Paste the article into the Project. Ask for 5 LinkedIn hooks based on distinct sections. Takes 2 minutes.
+2. I pick 3. Ask for full posts with a specific constraint: under 180 words, one concrete example each, no emoji. Takes 3 minutes.
+3. Email snippets: extract 3 quotable passages, frame each as a question. Takes 2 minutes.
+4. Thread outline: 7 tweets, each one idea, each under 240 characters. Takes 2 minutes.
+5. Video script: 45 seconds, hook in first 3 seconds, one takeaway. Takes 2 minutes.
+6. Everything lands in Notion via Make. Takes 1 minute.
 
-I remove or replace those. If a number matters to the argument, I find a real source. If it's decoration, I cut it. This pass takes twenty minutes and has caught more errors than my human editors ever did.
+Trade-off: the repurposed pieces are competent but rarely great. They need a human pass to add a personal detail or a sharper edge. I budget 15 minutes of editing across the batch. If I skip that, the output reads like everyone else's.
 
-## The Human Edit
+## The numbers
 
-The AI draft is a starting point, not a finished piece. My editing pass focuses on three things:
+Before: 13 hours per week on research, drafting, and repurposing for one client deliverable cycle.
+After: 2 hours and 40 minutes.
+Cost: $20 per month for Claude Pro, $16 for Make, $12 for Perplexity. Total $48 monthly.
+Payback: I bill by the hour on some projects and by value on others. On hourly work, the saved 10 hours 20 minutes at my rate covers the tool cost in under a day.
 
-1. **Voice.** I add one personal anecdote or specific observation per piece. Something the model could not have generated: a client conversation, a mistake I made, a tool I tried that failed. This is what makes the
+## The three rules that made this work
+
+1. One input, one output per step. Chaining only happens after each step is reliable on its own.
+2. Human checkpoints go where being wrong is expensive. For me that is sourcing and final voice.
+3. The system prompt is a product. I version it, test it, and update it quarterly. My v4 is dramatically better than v1.
+
+## What I would not automate
+
+Client communication. Proposals that require reading the room. Anything where a misread tone costs a relationship. AI can draft the words. It cannot read the silence between them.
+
+If you take one thing from this: write the system prompt first. Everything else is plumbing.
