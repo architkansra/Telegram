@@ -32,15 +32,14 @@
   "last_commit": "8fd997b336fc79b650da6253bb011d3727964eab",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "a notion database that auto-populates weekly ai tool reviews from reddit rss and",
+    "topic": "Passive income systems",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "how-to-sell-a-29-notion-template-that-updates-itself-with-za": 1797964893.7681744,
     "ai-s-year-of-uncertain-funding-wsj": 1797965457.9162903,
     "new-iaea-training-applying-ai-to-strengthen-nuclear-security": 1797966705.5747328,
     "is-ai-moving-beyond-the-transformer-ieee-spectrum": 1797967050.7727022,
@@ -258,7 +257,8 @@
     "a-cron-job-that-scrapes-hacker-news-who-is-hiring-threads-ev": 1798049457.0619643,
     "build-a-subdomain-based-ai-affiliate-link-rotator-that-pulls": 1798049916.7401578,
     "react-ref-is-null-but-the-element-is-in-the-dom-react": 1798051044.769182,
-    "a-notion-database-that-auto-populates-weekly-ai-tool-reviews": 1798051196.3306847
+    "a-notion-database-that-auto-populates-weekly-ai-tool-reviews": 1798051196.3306847,
+    "passive-income-systems": 1798051469.003877
   },
   "warmup": {
     "last_run": "2026-12-23 18:19",
