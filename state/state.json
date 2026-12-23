@@ -4,12 +4,12 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798017247.792756,
+    "social": 1798033769.5527334,
     "article": 1798020565.5198016,
     "devto": 1798014204.7159488,
     "bluesky": 1798014204.7159488,
     "hashnode": 1798015934.5066361,
-    "mastodon": 1798015934.5066361,
+    "mastodon": 1798033769.5527334,
     "nostr": 1798015934.5066361,
     "pinterest": 1798017247.792756,
     "medium": 1798017247.792756,
@@ -29,21 +29,17 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "12538fc17290c2af9478c6a9b2ec34df291f5e0d",
+  "last_commit": "6d00cfd3f8a822da9bb72bdb4da6dd89bd3454a2",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "I gave OpenClaw a broken checkout and took away its shell [openclawchallenge]",
+    "topic": "a-slack-bot-that-parse-hr-emails-and-automates-performance-review-summaries-with",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "nostr",
     "used_by": [
-      "telegraph"
+      "nostr"
     ]
   },
   "topic_blocklist": {
-    "i-m-going-on-parental-leave-devjournal": 1797947885.0234346,
-    "ai-could-blow-110bn-hole-in-britain-s-public-finances-by-203": 1797948459.2277007,
-    "germany-s-sap-sets-sights-on-2-3-billion-ai-business-plannin": 1797948545.7135067,
-    "ai-agents-organize-wedding-write-poetry-in-the-latest-instan": 1797948794.643363,
     "sleepless-nights-job-cut-fears-inside-oracle-s-263-billion-a": 1797948963.4264143,
     "china-and-eu-criticise-us-move-to-restrict-ai-chip-exports-b": 1797950372.5905645,
     "human-error-ai-error-and-accountability-in-the-laboratory-ch": 1797952762.8260093,
@@ -242,7 +238,19 @@
     "content-automation-dec-2026-edition": 1798032270.0280817,
     "europe-bets-on-factory-know-how-in-ai-robot-race-against-us-": 1798033130.6497257,
     "mistral-launching-new-max-tier-1-8k-in-vibe-usage": 1798033242.1514196,
-    "i-gave-openclaw-a-broken-checkout-and-took-away-its-shell-op": 1798033472.8550029
+    "i-gave-openclaw-a-broken-checkout-and-took-away-its-shell-op": 1798033472.8550029,
+    "selling-gemini-agent-handoff-templates-to-indian-freelancers": 1798033895.7903872,
+    "ai-tools-for-passive-income-dec-2026-edition": 1798034285.404684,
+    "utm-5-brings-snapshots-and-disposable-vms-to-apple-virtualiz": 1798034337.1242375,
+    "ai-agents-dec-2026-edition": 1798034426.4201388,
+    "revisiting-micropython-building-a-journal-worth-trusting-mic": 1798034600.7095478,
+    "tata-building-cyber-defense-platform-as-ai-threats-increase-": 1798034695.0155172,
+    "a-mastodon-hashtag-monitor-that-drafts-notion-product-ideas-": 1798034786.2495277,
+    "at-neurips-2026-intel-demonstrates-scalable-physical-ai-with": 1798034815.0947018,
+    "mastodon-auto-boosts-posts-from-accounts-monetizing-via-cryp": 1798034913.0353162,
+    "a-shopify-flow-and-whisper-bot-that-turns-voicemails-into-re": 1798035028.9323804,
+    "how-to-set-up-an-automated-ai-content-generation-funnel-that": 1798035093.929266,
+    "a-slack-bot-that-parse-hr-emails-and-automates-performance-r": 1798035240.501049
   },
   "warmup": {
     "last_run": "2026-12-23 13:48",
@@ -464,13 +472,14 @@
       "article": 3,
       "star_subscriptions": 1,
       "teepublic": 1,
-      "social": 2,
+      "social": 3,
       "devto": 1,
       "bluesky": 1,
       "pinterest": 1,
       "medium": 1,
       "telegram_channel": 1,
-      "stars_paid_media": 1
+      "stars_paid_media": 1,
+      "mastodon": 1
     },
     "posted": {
       "article": 3
@@ -485,6 +494,6 @@
       "teepublic": "2026-12-23T01:46:16Z"
     }
   },
-  "heartbeat": 1798020511.98004,
+  "heartbeat": 1798033699.9076605,
   "pending_reminders": {}
 }
