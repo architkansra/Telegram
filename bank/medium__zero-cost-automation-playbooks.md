@@ -1,72 +1,76 @@
 # Zero-cost automation playbooks
 
-# I Built a Zero-Cost Automation Stack That Runs My Entire Side Business
+# The Zero-Cost Automation Stack I Actually Run (And Where It Breaks)
 
-When I started automating work for my side business, I had two constraints: no budget for SaaS subscriptions, and no tolerance for tools that required a credit card "just to try." What follows is the exact stack I ended up with after six months of testing, deleting, and replacing pieces. Total monthly cost: zero. Total hours saved per week: roughly twelve.
+I run a small service business with no employees and no software budget. Every recurring task either gets automated or gets dropped. Over the past three years I have tested roughly forty automation tools and settled on a stack that costs me nothing in cash and about four hours a week in maintenance. This is the exact playbook.
 
-## The Philosophy Before the Tools
+## The Four Layers That Matter
 
-The biggest mistake I made early on was automating tasks before I understood them. I spent three weeks building a Zapier flow that moved data between a form and a spreadsheet, only to realize I could have solved the whole thing with a single Google Apps Script in an afternoon. The lesson: automate the boring repetition, not the thinking.
+I think about automation in four layers: triggers, logic, actions, and verification. Miss verification and you will not trust the system. Miss logic and you will build brittle chains that break on the first edge case.
 
-My rule now is simple. If a task takes under two minutes and happens fewer than five times a week, I do it manually. Automation has setup cost. If the math doesn't favor it, skip it.
+**Layer 1 — Triggers.** A trigger is the event that starts everything. In my stack, triggers come from three places: Gmail labels, Google Calendar events, and new rows in a Google Sheet. I do not use complex webhook infrastructure. Webhooks are powerful and they are also the first thing that breaks at 2 AM when a payload format changes. Gmail labels and sheet rows are boring, and boring is what you want at 2 AM.
 
-## The Stack
+**Layer 2 — Logic.** This is where most people overcomplicate things. My logic layer is Google Apps Script. It is free, it runs on Google's servers, it has access to every Google Workspace API, and it does not require me to host anything. I have a single script file with about 2,400 lines of JavaScript that handles nine distinct workflows. Is it elegant? No. Does it run? Yes.
 
-Here's what I actually run, in order of how much value each piece delivers.
+**Layer 3 — Actions.** Actions are the things that actually happen: sending an email, creating a task, appending a row, posting a message. I route actions through three tools:
 
-### 1. Make.com (Free Tier) as the Router
+- **Google Apps Script** for anything inside Google Workspace (Gmail, Sheets, Calendar, Drive)
+- **IFTTT** free tier for simple external integrations (Slack, Trello, Dropbox)
+- **n8n self-hosted** on a free Oracle Cloud instance for anything requiring conditional branching or API calls to services without native integrations
 
-Make.com's free tier gives 1,000 operations per month. That sounds small until you realize most small workflows use one to three operations per run. My lead-capture workflow uses two: one to receive the webhook, one to append a row to Google Sheets. At roughly forty leads per month, I use eighty operations. Plenty of headroom.
+**Layer 4 — Verification.** Every automation writes a log row to a single "Audit" Google Sheet with a timestamp, workflow name, status, and error message. A separate script reads that sheet every morning at 7 AM and emails me a summary. If anything shows status "error," I fix it before starting real work. This is the layer most people skip, and it is the reason most people abandon automation after the first failure.
 
-I switched from Zapier specifically for this. Zapier's free tier caps at one hundred tasks per month, which I blew through in four days. Make also lets you see the data visually between modules, which matters when you're debugging at eleven at night.
+## Playbook 1: Lead Intake to First Response
 
-One caveat: Make's free tier runs scenarios at fifteen-minute intervals minimum. If you need real-time triggers, you'll either pay or accept the delay. For lead capture, fifteen minutes is fine.
+**The problem:** A potential client fills out a contact form on my site. The form goes to my email. I used to check email manually and respond within a few hours. Now the response goes out in under ninety seconds.
 
-### 2. Google Apps Script for Anything Sheets-Related
+**The stack:**
 
-Apps Script is the most underrated free tool on the internet. It runs inside Google Sheets, Docs, and Forms, and it's just JavaScript. I use it for three things:
+1. Form submission (Tally, free tier) sends an email to a dedicated Gmail address with a subject line starting with "LEAD:"
+2. A Gmail filter auto-labels it "NewLead" and skips the inbox
+3. Apps Script runs every five minutes, searches for unread messages labeled "NewLead"
+4. Script parses the email body for name, email, and project description using regex (not AI — regex is free and deterministic)
+5. Script creates a row in "Leads" sheet with the parsed data and a timestamp
+6. Script sends a templated reply email from my Gmail account with a Calendly link and a brief qualification question
+7. Script labels the original email "Processed" so it is not picked up again
 
-- Auto-sending a templated email when a new row appears in my order sheet. The script triggers on form submission, reads the row, fills a template, and sends via GmailApp. Takes about fifteen lines.
-- Nightly cleanup of duplicate entries in my CRM sheet. A time-driven trigger runs at 2 AM, dedupes by email address, and logs the count to a separate tab.
-- Generating a weekly summary email to myself listing open invoices. This is the one that saves me the most time. Before it, I'd manually scan the sheet every Friday. Now I just read the email.
+**Time saved:** About four minutes per lead. With twelve to fifteen leads per week, that is roughly an hour weekly.
 
-The honest limitation here: Apps Script has a six-minute execution timeout. If your script does heavy computation or processes thousands of rows, it will die mid-run. I chunk large operations into batches of fifty rows and use a continuation token pattern. It adds complexity but works.
+**Failure mode:** If someone's email has a different format (some forms send HTML, some send plain text), the regex misses fields. My fix is a fallback: if parsing fails, the script sends me a Slack message via IFTTT with the raw email and I handle it manually. This happens about once a month.
 
-### 3. Notion as the Knowledge Layer
+## Playbook 2: Invoice Follow-Up
 
-I use Notion's free personal plan as my single source of truth. Every automation I build gets a page with three sections: what it does, how to turn it off, and what broke last time. That third section is the one that matters. When an automation fails at 2 AM and I'm groggy, I don't want to reverse-engineer my own logic.
+**The problem:** Chasing unpaid invoices is the most demoralizing task in freelancing. I used to do it manually and hated every second.
 
-Notion's API is also free and pairs well with Make.com. I have one workflow that creates a Notion page whenever a new client fills out my intake form. The page includes their details, a checklist of onboarding steps, and a linked database entry. It replaced about twenty minutes of manual setup per client.
+**The stack:**
 
-### 4. Cloudflare Workers for Webhook Routing
+1. When I send an invoice (via Google Doc template), I add a row to "Invoices" sheet with client name, amount, due date, and status "Sent"
+2. A daily Apps Script checks all rows where status is "Sent" and due date is within three days
+3. For invoices three days before due: script sends a polite reminder email
+4. For invoices one day past due: script sends a firmer follow-up
+5. For invoices seven days past due: script sends a final notice and flags the row red
+6. Every action logs to the Audit sheet
 
-This is the piece most people skip, and it's the one that makes everything else work smoothly. Cloudflare Workers' free tier allows 100,000 requests per day. I use a single worker as a router: it receives webhooks from various sources, validates a shared secret, and forwards clean payloads to Make.com or Apps Script.
+**Time saved:** About thirty minutes per week. More importantly, it removed the emotional labor entirely. The script does not feel awkward about asking for money. I did.
 
-Why not send webhooks directly? Because most form tools send messy, inconsistent payloads. The worker normalizes everything into a standard JSON shape before downstream tools see it. It also logs every request to a Cloudflare KV store (free tier: 100,000 reads and 1,000 writes per day), which means I can debug failed automations by checking the log.
+**Failure mode:** One client replied to an automated follow-up saying "I already paid this, check your bank." The script had no way to know. I added a "Paid" status column and a manual step: when payment hits my bank, I mark the row "Paid" and the script stops. This is a two-second action per invoice. Full automation here would require bank API access, which I do not have for free. This is the honest trade-off.
 
-The limitation: Workers run on V8 isolates, not Node.js. If you're used to npm packages, you'll need to find lightweight alternatives or bundle carefully. I rewrote one script three times before finding a parser that worked within the size limits.
+## Playbook 3: Content Pipeline
 
-### 5. Cal.com for Scheduling
+**The problem:** I write articles for my own site and need a consistent publishing rhythm without spending money on a CMS subscription.
 
-Cal.com's free tier handles booking pages, confirmations, and reminders. I replaced Calendly with it after Calendly reduced their free plan to one active event type. Cal.com gives unlimited event types on the free tier.
+**The stack:**
 
-The useful automation angle: Cal.com fires webhooks on booking creation, cancellation, and rescheduling. I route these through my Cloudflare Worker into Make.com, which then creates a Notion page for the meeting and adds a row to my revenue-tracking sheet. Zero manual data entry for bookings.
+1. I write drafts in Google Docs inside a "Drafts" folder
+2. An Apps Script runs every Sunday evening and checks for docs with status "Ready" in the document properties
+3. For each ready doc, the script:
+   - Extracts the title and body
+   - Creates a new file in my site's GitHub repo via the GitHub API (free)
+   - Triggers a GitHub Pages build
+   - Moves the Google Doc to an "Published" folder
+   - Logs the URL in a "Content Log" sheet
+4. IFTTT posts the URL to my Slack channel so I can share it manually on social
 
-## The Playbook Structure
+**Time saved:** About twenty minutes per article in manual file management.
 
-I keep all my automations documented in a single Notion database with these columns:
-
-- **Name**: Short label, like "Lead Capture to Sheet"
-- **Trigger**: What starts it
-- **Steps**: Numbered list of what happens
-- **Owner**: Which tool owns each step
-- **Failure mode**: What breaks and how I'll notice
-- **Last tested**: Date I last confirmed it works
-
-That last column is the one I'm worst at updating. I now set a monthly calendar reminder to test every active automation. Roughly one in four has some silent failure each month—a changed API field, an expired token, a renamed sheet column. Catching these during a scheduled test beats discovering them when a client complains.
-
-## The Honest Trade-Off
-
-Zero-cost automation is not free. It costs time instead of money. Every tool I've listed has limits that paid tools don't: rate caps, execution timeouts, manual re-authentication when tokens expire, and no customer support when something breaks. I spend roughly two hours per month maintaining this stack. A paid alternative like Zapier plus Calendly plus Notion Pro would cost around sixty dollars monthly and save me most of that maintenance time.
-
-For where I am right now, the trade is worth it. The constraints forced me to learn how these systems actually work, and that knowledge is more valuable than the time it cost. But if my business grows past a certain point, I'll buy the convenience without guilt. The goal was never to avoid spending money forever. It was to prove the system
+**Failure mode:** GitHub API rate limits are generous (5,000 requests per hour) but if I batch-publish multiple articles at once, I have hit the limit. My fix is sequential processing with a two-second delay between API calls. It is slow but it has

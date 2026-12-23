@@ -32,11 +32,11 @@
   "last_commit": "eff2eefb5b6a9866c2616851b4b47031b13be001",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "bluesky-notification-router-that-sells-priority-alerts",
+    "topic": "Creator economy tools",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "medium",
     "used_by": [
-      "bluesky"
+      "medium"
     ]
   },
   "topic_blocklist": {
@@ -230,7 +230,8 @@
     "a-9-mo-zapier-to-sheets-bot-that-flags-profitable-etsy-digit": 1798018209.6650388,
     "nvidia-s-70-billion-investment-spree-in-2026-deepens-ai-comp": 1798018562.322062,
     "top-10-ai-stories-of-2026-computer-weekly": 1798018967.6859567,
-    "bluesky-notification-router-that-sells-priority-alerts": 1798019001.9822407
+    "bluesky-notification-router-that-sells-priority-alerts": 1798019001.9822407,
+    "creator-economy-tools": 1798019098.6487615
   },
   "warmup": {
     "last_run": "2026-12-23 09:12",
