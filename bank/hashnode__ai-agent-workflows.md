@@ -1,70 +1,65 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Ship
+# Building Reliable AI Agent Workflows That Actually Work in Production
 
-I spent six months building agent systems that failed in production. The pattern was always the same: impressive demos, catastrophic edge cases. Here's what I learned the hard way.
+I've spent the last two years moving AI agents from "cool demo" to "handles our support queue at 3 AM without waking me up." The gap between those two states is wider than most tutorials suggest. Here's what actually matters when you're the one getting paged.
 
-## The Architecture That Works
+## The Architecture That Held Up
 
-My current stack: LangGraph for orchestration, PostgreSQL for state persistence, and a custom evaluation harness that runs before every deploy.
+My team runs a three-agent pipeline for Tier 1 support triage: **Classifier → Router → Responder**. Each agent has a single responsibility and a hard timeout.
 
 ```
-User Request → Classifier → Planner → Tool Executor → Critic → Response
-                    ↓
-              State Store (PostgreSQL)
+User Message → Classifier (intent + urgency) → Router (queue + context) → Responder (draft + citations)
 ```
 
-The classifier routes to one of four planners: `research`, `code`, `analysis`, or `creative`. Each planner has its own tool budget—research gets 15 tool calls, code gets 8, analysis gets 12, creative gets 20. Hard limits prevent runaway loops.
+**Classifier** uses a fine-tuned Llama-3-8B with a 128-token output limit. It returns exactly three fields: `intent` (billing, technical, account, other), `urgency` (P1-P4), `confidence` (0.0-1.0). Anything below 0.82 confidence gets escalated to human review. That threshold came from analyzing 47,000 historical tickets—below 0.82, human accuracy was 94% vs agent 67%.
 
-## Concrete Numbers From Production
+**Router** is deterministic. No LLM. It's a rules engine mapping (intent, urgency, customer_tier) → (queue, SLA, required_context). We tried an LLM router once. It hallucinated queue names 3% of the time. Three percent sounds small until it's 3 AM and billing tickets route to the infrastructure team.
 
-- **147** distinct tool definitions across the system
-- **3.2s** median latency for single-agent tasks
-- **18.7s** median for multi-agent workflows (3+ agents)
-- **0.8%** hallucination rate on grounded tasks (measured against 2,000 eval cases)
-- **$0.034** average cost per completed workflow (GPT-4o-mini for planning, Haiku for execution)
+**Responder** uses GPT-4o with retrieval over our knowledge base (2,800 documents, chunked at 512 tokens, 100-token overlap). It must cite source doc IDs for every factual claim. No citation = no send. We enforce this with a post-generation validator that rejects responses missing citations. Cost: ~$0.03 per response. Latency: 2.3 seconds p95.
 
-The cost number matters. I tried GPT-4o for everything—$2.40 per workflow. Swapping planners to 4o-mini cut costs 98% with negligible quality drop on structured tasks.
+## The Guardrails That Prevent Disasters
 
-## The Evaluation Harness
+**Output validation is non-negotiable.** Every agent response passes through a schema validator before leaving the system. Classifier outputs must match a Pydantic model. Responder outputs must pass: citation format check, no PII regex, max 800 tokens, no "I apologize" more than once (prevents groveling loops).
 
-Every PR runs 500 test cases before merge. Three categories:
+**Circuit breakers on every external call.** If the embedding API fails 3 times in 30 seconds, we fail open to human queue. If the LLM returns 5xx twice, we switch to a cached template response. We learned this after an OpenAI outage routed 1,200 tickets to a "please wait" loop.
 
-1. **Golden paths** (200 cases) — expected happy flows
-2. **Adversarial** (150 cases) — prompt injections, tool misuse, infinite loops
-3. **Regression** (150 cases) — previous production failures
+**Human-in-the-loop for irreversible actions.** Refunds, account deletions, plan changes—agent drafts the action, human clicks approve. The agent *never* calls the mutation API directly. This cost us 40% automation rate on billing but saved us from two catastrophic wrongful refunds in month one.
 
-Failures block merge. I learned this after a "minor" prompt tweak broke date parsing for European users—cost me three hours of debugging.
+## Observability You'll Actually Use
 
-## State Management That Survives Restarts
+We log every agent decision with a correlation ID that traces across all three agents. Dashboard shows: intent distribution, confidence histogram, escalation rate, citation coverage, cost per resolved ticket.
 
-Every agent step writes to PostgreSQL with this schema:
+**The metric that matters: "human touch rate."** Percentage of conversations where a human typed *anything*. Ours sits at 23%. Industry average for similar volume is 40-60%. The difference? We invested heavily in the Classifier's confidence calibration. Two weeks of threshold tuning on historical data paid off more than any prompt engineering.
 
-```sql
-CREATE TABLE agent_state (
-    workflow_id UUID PRIMARY KEY,
-    current_node VARCHAR(64),
-    context JSONB,
-    tool_history JSONB,
-    created_at TIMESTAMP,
-    updated_at TIMESTAMP
-);
-```
-
-The `context` blob carries everything: user preferences, retrieved documents, intermediate calculations. On restart, the workflow resumes from `current_node` with full context. I've recovered 40+ hour research runs after spot instance termination.
+**Alert on confidence drift.** We track Classifier confidence distribution daily. If the 0.8-0.9 bucket grows >15% week-over-week, something changed in user language or our taxonomy. This caught a product launch that introduced new terminology three days before ticket volume spiked.
 
 ## The Honest Limitation
 
-**Parallel agent coordination still feels brittle.**
+**Agents cannot handle ambiguity that requires institutional knowledge.** 
 
-I have a `research` workflow that spawns three sub-agents: one searches academic papers, one queries internal docs, one hits web search. They write findings to shared context. But when sub-agent B needs sub-agent A's result to formulate its next query, I either block (slow) or race (inconsistent). LangGraph's `Send` API helps but doesn't solve the fundamental tension: coordination overhead vs. consistency.
+A user writes: "The thing from last week isn't working." Classifier sees "technical, P3, 0.71 confidence" → escalates. Human reads history, sees "last week" = "API key rotation feature launched Tuesday," resolves in 4 minutes. Agent would need: conversation history + product launch calendar + feature flag state + implicit context about "the thing." We've tried RAG over Slack, Notion, Linear, release notes. Recall tops out at 61%. Humans hit 94%.
 
-Current workaround: sequential phases with explicit handoffs. It works but feels like admitting defeat.
+We accept this. The 23% human touch rate *is* the system working. The agents handle the 77% that are clear, repetitive, documented. Humans handle the rest. The goal was never 100% automation—it was "don't wake me up for password resets."
 
-## What I'd Build Next
+## What I'd Do Differently
 
-A proper message bus between agents with durable queues, not shared memory. Something like Temporal but designed for LLM workflows—retries, timeouts, visibility into which agent is stuck and why. The current "hope the context blob is right" approach doesn't scale past ~5 agents.
+Start with the **escalation path**, not the agent. Design the human handoff first: what context does the human need? What format? How do they take over without losing thread? Then build agents that feed that handoff. We built backwards and spent six weeks retrofitting context passing.
+
+Also: **version your prompts like code.** We use a prompt registry with semantic versioning, A/B test framework, and rollback capability. Prompt v2.1.3 → v2.2.0 increased hallucination rate from 1.2% to 4.7%. Rollback took 90 seconds. Without versioning, we'd have hunted for days.
+
+## The Stack (If You're Curious)
+
+- **Orchestration:** Temporal (durable execution, retries, visibility)
+- **LLMs:** Self-hosted Llama-3-8B (Classifier), GPT-4o via Azure (Responder)
+- **Embeddings:** BGE-large-en-v1.5, self-hosted on 4x A10G
+- **Vector DB:** Qdrant, 2.8M vectors, hybrid search
+- **Validation:** Pydantic + custom citation checker
+- **Observability:** Datadog + custom correlation ID tracing
+- **Human queue:** Front.app with custom sidebar showing agent reasoning
+
+Total monthly cost: ~$3,400 (compute + API). Handles ~45,000 tickets/month. Cost per automated resolution: $0.08. Cost per human-escalated: $4.20 (agent time + human time).
 
 ---
 
-*Running this in production since January. Happy to share the eval harness code if there's interest.*
+The system isn't magic. It's boring engineering: clear boundaries, strict validation, measurable guardrails, and accepting that 23% human touch is a feature, not a bug.
