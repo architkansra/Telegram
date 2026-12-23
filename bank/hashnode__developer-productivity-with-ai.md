@@ -2,70 +2,54 @@
 
 # How I Actually Use AI to Ship Code Faster (Without Losing My Mind)
 
-I used to think AI coding tools were either magic or garbage, depending on which demo I watched last. After about eighteen months of using them on real client work, my answer is more boring: they're a very good junior engineer who never sleeps, has no ego, and occasionally invents APIs that don't exist.
+I almost cancelled my AI coding assistant subscription after the first week. The first suggestion it gave me was a function that looked right, compiled, and quietly corrupted a JSON payload on edge cases. I spent two hours debugging what I thought was my bug. That was the week I learned the real rule: treat AI like a very fast junior developer who never gets tired and never gets offended when you rewrite their work.
 
-This post is the workflow that survived. Not the one I tried for a week and abandoned. The one I still use.
+Fast forward, and I use AI tools on most days. Not for everything. For the right things, the speed gain is real and measurable.
 
-## The Problem I Was Trying to Solve
+## Where the time actually goes
 
-I'm a solo consultant. I ship full-stack features for clients who pay by the milestone, not by the hour. My bottleneck was never typing speed. It was context switching: jumping between a React component, a Prisma migration, a Stripe webhook handler, and a Slack thread asking "is this done yet?"
+Before AI, my week looked roughly like this on a typical 40-hour project:
 
-AI didn't make me type faster. It made me stay in the problem longer without breaking flow.
+- 12 hours: boilerplate and glue code (DTOs, mappers, config, CRUD scaffolding)
+- 8 hours: writing and fixing tests
+- 6 hours: reading docs and hunting for the right API call
+- 6 hours: refactoring and cleanup
+- 8 hours: actual feature logic
 
-## My Actual Workflow
+The first three buckets are where AI pays for itself. The last one is where it can quietly cost you.
 
-I use three tools, each with a strict job. Mixing their jobs is where people waste hours.
+## My stack and what each tool is for
 
-### 1. Copilot for the mechanical stuff
+I keep three tools in rotation, and I assign them jobs based on their strengths.
 
-GitHub Copilot lives in my editor and handles the code I already know how to write but don't want to type. Boilerplate, test scaffolding, CRUD endpoints, repetitive JSX. The rule I follow: if I can describe the next ten lines in one sentence, Copilot writes them.
+**Cursor** — my primary editor. I use it for multi-file edits, refactors across a module, and "explain this codebase" sessions when I inherit something. The inline diff review is the feature I rely on most.
 
-Concrete example: I was building an admin table with sortable columns, pagination, and row selection. I wrote the header component, then typed a comment `// sortable column header with asc/desc indicator` and accepted the suggestion. Copilot generated 40 lines. I changed three variable names and moved on. Total time saved: maybe twelve minutes. That's not glamorous, but twelve minutes times thirty features is a real afternoon.
+**GitHub Copilot** — inline completions while typing. Best for repetitive patterns: test cases, mapping functions, switch statements, config objects. I accept maybe one in three suggestions; the rest I edit or reject.
 
-The trick is accepting partial suggestions. I never hit "accept all" on a full function. I accept one block, read it, then decide on the next. This sounds slow, but it keeps me from committing code I don't understand.
+**Claude / ChatGPT in a separate window** — architecture discussions, drafting PR descriptions, rubber-ducking a stuck bug, and generating one-off scripts (migrations, data transforms). I paste context deliberately rather than dumping the whole repo.
 
-### 2. A chat model for design, not code
+## The workflow that stuck
 
-When I'm stuck on architecture, I stop coding and open a chat window. I paste the relevant files, state the constraint in plain English, and ask for three options with trade-offs.
+1. **Write the contract first.** I write the function signature, docstring, and expected inputs/outputs before asking for a body. This forces me to think and gives the model constraints.
+2. **Prompt with a slice, not the whole repo.** One file plus its tests plus the relevant interface. Smaller context, better suggestions.
+3. **Review the diff line by line.** Every line. No exceptions. This is the tax that makes the speedup safe.
+4. **Run the test suite immediately.** If there are no tests, I write a quick smoke test before accepting anything non-trivial.
+5. **Commit small.** AI-assisted changes get smaller commits so I can bisect later.
 
-Last month I had a billing feature where a payment could be retried three times and I needed idempotency keys that survived server restarts. I described the data model and asked for approaches. The model suggested a Redis lock, a database unique constraint, and an in-memory map. I rejected the in-memory map immediately (obvious), asked it to compare the other two under failure scenarios, and picked the database constraint. The whole decision took twenty minutes. Without it, I would have spent an hour reading docs and then picked the first thing that compiled.
+## Where it bites (the honest part)
 
-I do not paste chat output into my codebase. I treat it as a rubber duck that reads faster than I do.
+The limitation that matters most to me: AI is confidently wrong about APIs that changed after its training cutoff, and it will invent method signatures that look plausible. I have caught it hallucinating a database driver option, a framework lifecycle hook, and a CLI flag. None of them threw at compile time in my case. Two of them failed in production.
 
-### 3. A dedicated agent for refactors and migrations
+My trade-off rule: **AI writes the first draft; I own the second.** If I cannot explain every line in the final diff, it does not get merged. That rule has saved me more than once, and it is the reason I still write complex, novel logic by hand. The model is great at the known; it is unreliable at the new.
 
-For large mechanical changes, I use an agent-style tool that can edit multiple files. Renaming a domain concept across forty files, upgrading a framework version, migrating from one ORM to another. These are tasks with a clear before and after, which is exactly where agents shine.
+A second cost: skill atrophy. When I lean on autocomplete for a year, I get slower at reading unfamiliar code without assistance. I counter this by doing one "no AI" task per week — usually a tricky bug or a small feature — to keep the muscle.
 
-My rule: the task must have a verification step I can run automatically. If I can't write a test or a build command that proves it worked, I don't delegate it. "Make the code cleaner" is not a task. "Rename `user` to `account` everywhere and keep tests green" is.
+## A concrete example
 
-## Where It Falls Apart
+Last quarter I had to migrate ~200 stored records from a legacy shape to a new schema, with validation and a dry-run mode. I wrote the spec and types by hand (15 minutes), gave the model the types plus a sample input/output, and got back ~160 lines of transform logic. I rewrote the error handling entirely, added three edge cases it missed (null arrays, duplicate IDs, timezone offsets), and added 22 tests. Total time: about 2 hours. By hand, I estimate 5-6. The ratio held because the task was repetitive and well-specified — exactly the profile AI handles well.
 
-Here's the honest part. AI is terrible at three things in my experience.
+## Closing thought
 
-First, anything with hidden state. If a bug depends on the order events fire, or a race condition in a queue, the model will confidently write a fix that doesn't reproduce the problem. I've wasted hours chasing AI-generated patches for bugs that were in the test setup, not the code.
+AI did not make me a 10x developer. It made the boring 60% of my work take 60% less time, which left more room for the work that actually needs a human. The trap is forgetting which is which.
 
-Second, unfamiliar libraries. Give Copilot a library it hasn't seen much of, and it will hallucinate methods. I once spent forty minutes debugging a "method does not exist" error before realizing the suggestion was for a different version of the package. Now I verify every unfamiliar API call against the docs before accepting.
-
-Third, security-sensitive code. I never let AI write auth logic, payment validation, or anything touching secrets. I'll use it to explain a standard, but the implementation is mine. The risk of a subtle bug in auth code is not worth the time saved.
-
-## What I Stopped Doing
-
-I stopped using AI for code I don't understand. Early on I accepted suggestions for a WebSocket reconnection strategy because it looked right. Three weeks later I was debugging ghost connections at 2am. I rewrote it myself in an afternoon. The AI version was subtly wrong about backoff timing, and I had shipped it without reading it carefully.
-
-Now my rule is simple: if I can't explain the suggestion to a colleague, I don't merge it. This single habit probably saved me more time than all the tools combined.
-
-## A Simple Starting Plan
-
-If you're starting from zero, don't install everything at once. Do this:
-
-1. Turn on inline completion in your editor for one week. Use it only for boilerplate and tests. Track how many suggestions you actually keep. If it's under thirty percent, your codebase might be too unusual for good completions, or your prompts are too vague.
-
-2. Pick one recurring task that annoys you. For me it was writing migration files. Automate just that. Don't generalize yet.
-
-3. After two weeks, add a chat window for architecture questions only. Keep code out of it. Notice whether your decisions get faster or just more complicated. If more complicated, you're asking it to do too much.
-
-4. Add agents only when you have a test suite you trust. Agents without tests are a liability.
-
-## The Real Metric
-
-People ask me how much faster I am now. I honestly don't know, and I think the question is wrong. I ship roughly the same number of features per
+If you are starting out: pick one tool, use it for two weeks on only boilerplate and tests, review everything, and measure. If it does not save you time on that narrow slice, it will not save you time anywhere.
