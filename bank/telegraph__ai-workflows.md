@@ -1,142 +1,63 @@
 # AI workflows
 
-# How I Cut My Content Production Time by 70% With AI Workflows (And Where It Still Fails Me)
+# How I Built an AI Workflow That Handles 80% of My Content Research
 
-I used to spend six hours writing a 2,000-word article. Research, outline, draft, edit, format, publish. Now the same piece takes me ninety minutes on a good day, two hours when I'm distracted.
+## The problem I was actually trying to solve
 
-The difference isn't magic. It's a pipeline I built over eighteen months of trial and error. Here's exactly how it works, what tools I use at each stage, and the one place where the whole thing still falls apart.
+Six months ago I was spending three to four hours every Monday morning just gathering sources for the week's articles. Not writing. Not editing. *Gathering*. RSS feeds, newsletters, Twitter threads, academic papers, competitor blogs—all manually copied into Notion, tagged, and summarized.
 
-## The Pipeline Overview
+The breaking point wasn't the time. It was the inconsistency. Some weeks I'd catch everything important. Other weeks I'd miss a major study because it was buried in a substack I hadn't checked yet.
 
-**Input:** Raw idea or client brief  
-**Output:** Published article, newsletter version, three social posts, one tweet thread  
-**Time:** 90–120 minutes total  
-**Tools:** 7 core tools, 3 supporting tools, zero custom code
+## The workflow that replaced it
 
----
-
-## Stage 1: Research & Outline (15 minutes)
-
-**Tools:** Perplexity Pro, Notion, my swipe file
-
-I start every piece in Perplexity with a specific prompt template saved in Notion:
-
-> "Research [topic] for a practitioner audience. Give me: 1) 5–7 contrarian or non-obvious insights, 2) specific numbers/studies with citations, 3) common misconceptions, 4) 3 real-world examples with outcomes. Format as bullet points I can paste directly into an outline."
-
-Perplexity returns cited sources. I verify the top three claims manually—that's non-negotiable. Hallucinated stats have burned me twice.
-
-Then I dump everything into a Notion page using my outline template:
-- Hook (one sentence)
-- Thesis (one sentence)
-- 5–7 section headers
-- Key evidence per section
-- Counterargument I'll address
-- CTA
-
-This template lives in Notion's template gallery. Duplicate, fill, done.
-
----
-
-## Stage 2: First Draft (45 minutes)
-
-**Tools:** Claude 3.5 Sonnet (via API), my prompt library
-
-I don't chat with Claude. I run a structured prompt chain through a simple Python script I wrote (200 lines, no framework). Each stage gets its own system prompt and context window.
-
-**Prompt 1 — Voice setup (runs once per session):**
 ```
-You are a practitioner who's built and sold three SaaS products. 
-You write like you're explaining something to a smart friend over coffee. 
-No corporate speak. No "in today's world." 
-Use contractions. Start sentences with "And" or "But." 
-One idea per paragraph. Max 3 sentences per paragraph.
+RSS/Newsletter sources → n8n → GPT-4o-mini (summarize + tag) → Notion database → Daily digest email
 ```
 
-**Prompt 2 — Section by section:**
+That's the whole thing. Here's what each piece actually does:
+
+**n8n** (self-hosted on a $6/month Hetzner VPS) pulls from 47 RSS feeds and 12 newsletter forwards via a dedicated Gmail address. Runs every four hours. Cost: basically zero after the VPS.
+
+**GPT-4o-mini** processes each new item with a structured prompt: extract the core claim, identify the evidence type (study, anecdote, data release, opinion), assign 1-3 topic tags from my controlled vocabulary, and write a two-sentence summary. Temperature 0.3. Cost: roughly $0.00015 per item, so about $2.30/month at current volume.
+
+**Notion database** receives the structured output via API. Properties: Source, URL, Core Claim, Evidence Type, Tags, Summary, Date Added, Status (Unread/Queued/Used/Archived). I built a filtered view that shows only Unread items tagged with my active topics.
+
+**Daily digest** is a simple Notion-to-email script (also n8n) that sends me 15-20 items every morning at 7am, grouped by tag, with one-click "Mark Queued" buttons that update the database via webhook.
+
+## The numbers that matter
+
+- **Setup time**: ~6 hours over two weekends (including learning n8n's expression syntax)
+- **Ongoing maintenance**: 15 minutes/week adjusting feed list or prompt tweaks
+- **Items processed**: 340-420 per week
+- **False positive rate**: ~8% (items tagged relevant that aren't actually useful)
+- **Miss rate**: ~3% (spot-checked against manual review of sources)
+- **Time saved**: 2.5-3.5 hours/week consistently
+
+## The prompt that does the heavy lifting
+
 ```
-Write section [X] of this outline. 
-Context: [previous sections + research notes]
-Constraint: Include at least one specific number, tool name, or personal anecdote.
-Length: 150–250 words.
+You are a research analyst for a technology writer. Analyze the following article/content and output ONLY valid JSON with these fields:
+- core_claim: one sentence, the central argument or finding
+- evidence_type: one of [peer_reviewed_study, preprint, industry_report, company_announcement, expert_analysis, data_release, opinion_editorial, case_study, other]
+- tags: array of 1-3 from this exact list: [ai_agents, llm_eval, rag, fine_tuning, prompting, ai_economics, ai_regulation, hardware, open_source, benchmarks, ai_safety, coding_agents, voice_video, other]
+- summary: two sentences max, plain language, no hype words (breakthrough, revolutionary, game-changer, etc.)
+- relevance_score: 1-10 integer, how likely this is useful for technical deep-dives
+
+Title: {{ $json.title }}
+Content: {{ $json.contentSnippet }}
+Source: {{ $json.feedTitle }}
 ```
 
-**Prompt 3 — Transitions:**
-```
-Read the full draft. Rewrite only the transition sentences between sections. 
-Make them feel inevitable, not formulaic.
-```
+The `relevance_score` field lets me filter the digest view to only show items scoring 6+. That single field cut my morning review from 25 minutes to 8.
 
-I review each section as it generates. About 30% gets rewritten immediately. The other 70% is usable with light editing.
+## Where it fails
 
----
+The system cannot evaluate *credibility* of the source itself. It treats a rigorous benchmarking study from Epoch AI the same as a vendor blog post claiming "99% accuracy" with no methodology. I still have to apply judgment. The workflow surfaces candidates; it doesn't vet them.
 
-## Stage 3: Edit & Polish (20 minutes)
+Also: paywalled content. The RSS feeds only give abstracts. For full-text analysis I'd need to integrate a browser automation layer (Playwright + 2Captcha for paywalls), which introduces fragility and cost I haven't justified yet.
 
-**Tools:** Hemingway Editor, Grammarly (free), read-aloud
+## What I'd build next if I had the time
 
-Hemingway catches my worst habits: passive voice, adverb clutter, sentences over 25 words. I aim for Grade 7–8 readability. Not because my audience is unsophisticated—because cognitive load kills retention.
+A second-stage prompt that takes the top 5 items per tag each week and writes a "landscape brief"—synthesizing agreements, contradictions, and gaps across sources. Basically automating the synthesis step I currently do manually on Sunday nights.
 
-Grammarly catches the typos Hemingway misses. I ignore 40% of its style suggestions.
-
-Then I read the whole thing aloud. My mouth catches what my eyes miss: rhythm breaks, repeated words, sentences that sound written instead of spoken. This step is non-negotiable. Skip it once, regret it forever.
-
----
-
-## Stage 4: Format & Repurpose (15 minutes)
-
-**Tools:** Notion → Markdown → Ghost/Substack, Typefully, Canva template
-
-Notion exports clean Markdown. One click publishes to Ghost (my blog) and Substack (newsletter) via their APIs. I use a Zapier webhook—set up once, never touched.
-
-For social, I have a Typefully thread template:
-- Tweet 1: Hook + thesis
-- Tweets 2–6: One insight per tweet, numbered
-- Tweet 7: Counterargument
-- Tweet 8: CTA to full article
-
-Canva template for the LinkedIn carousel: same insights, visual format. Takes four minutes to swap text.
-
----
-
-## The Numbers That Matter
-
-| Metric | Before | After |
-|--------|--------|-------|
-| Time per 2K-word article | 6 hours | 1.5–2 hours |
-| Articles per month | 4 | 12–16 |
-| Revenue per article (avg) | $400 | $380 |
-| Editor revisions requested | 3–4 rounds | 0–1 rounds |
-
-Revenue per article dropped slightly because I take on lower-budget clients now that volume is easy. Total monthly revenue tripled.
-
----
-
-## Where This Still Fails Me
-
-**The pipeline cannot originate genuine insight.**
-
-It synthesizes, structures, and polishes. But the contrarian angle in Stage 1? I have to provide it. The personal anecdote in Stage 2? I have to supply it. The counterargument that makes the piece worth reading? Mine.
-
-When I feed the pipeline a generic topic—"productivity tips for remote workers"—it produces competent filler. When I feed it "why I deleted my Notion workspace after three years and what I use instead," it produces my best-performing pieces.
-
-The workflow amplifies signal. It doesn't generate signal.
-
-I learned this the hard way: three articles published last quarter that hit every technical mark—readability, structure, SEO, zero typos—and flatlined. No shares, no replies, no leads. They had no *me* in them.
-
----
-
-## What I'd Build Next If I Had Time
-
-A feedback loop. Currently, performance data (views, dwell time, conversions) lives in four different dashboards. I want one weekly digest that tells me: "Articles with personal anecdotes in the first 200 words get 3.2x more newsletter signups." Then feed that back into the prompt library automatically.
-
-But that's a weekend project that keeps becoming next weekend's project. The pipeline works. The meta-pipeline doesn't exist yet.
-
----
-
-## Start Small
-
-You don't need seven tools. You need one repeatable process.
-
-Pick your most frequent content type. Document every step you take. Find the step you hate most. Automate or AI-assist *only that step*. Measure. Repeat.
-
-My pipeline started as "use Claude to write outlines." Everything else accreted over eighteen
+But the current system pays for itself in time saved every single week. That's the threshold I needed to clear.
