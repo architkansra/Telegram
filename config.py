@@ -9,6 +9,13 @@ GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
 GITHUB_REPO = os.getenv("GITHUB_REPO", "architkansra/Telegram")
 GITHUB_BRANCH = os.getenv("GITHUB_BRANCH", "vibe/telegram-earning-bot-3c4ce3")
 YOUTUBE_COOKIES = os.getenv("YOUTUBE_COOKIES", "")
+YOUTUBE_COOKIES_FILE = os.getenv("YOUTUBE_COOKIES_FILE", "")
+if not YOUTUBE_COOKIES and YOUTUBE_COOKIES_FILE:
+    try:
+        with open(YOUTUBE_COOKIES_FILE, encoding="utf-8") as _cookies_handle:
+            YOUTUBE_COOKIES = _cookies_handle.read()
+    except OSError:
+        pass
 POSTING_WEBHOOK_URL = os.getenv("POSTING_WEBHOOK_URL", "")
 STATE_DIR = os.getenv("STATE_DIR", "state")
 CHAT_ID = os.getenv("CHAT_ID", "")

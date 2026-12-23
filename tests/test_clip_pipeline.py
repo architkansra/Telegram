@@ -146,5 +146,62 @@ class ClipPipelineTest(unittest.TestCase):
             self.assertEqual(make_clip.call_count, 2)
 
 
+    def test_run_once_cached_entry_with_errors_does_not_duplicate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest_path = os.path.join(tmp, "manifest.jsonl")
+            with open(manifest_path, "w", encoding="utf-8") as handle:
+                handle.write(json.dumps({
+                    "campaign": "Test Brand",
+                    "video_id": "v1",
+                    "status": "ready_to_post",
+                }) + "\n")
+            campaign = {"brand": "Test Brand"}
+            video = {"video_id": "v1", "title": "Old", "url": "https://example.com/v1"}
+            with (
+                patch.object(clip_pipeline, "STATE_DIR", tmp),
+                patch.object(clip_pipeline, "MANIFEST_PATH", manifest_path),
+                patch.object(clip_pipeline, "_clip_entry_errors", return_value=["clip file missing"]),
+                patch.object(clip_pipeline, "targets", return_value=[{"campaign": campaign, "video": video}]),
+                patch.object(clip_pipeline, "make_clip", return_value={"out": "old.mp4", "caption": "old.txt", "cached": True}),
+                patch.object(clip_pipeline.errorbox, "record_event"),
+                patch("router.send_lane"),
+            ):
+                result = clip_pipeline.run_once(max_clips=1)
+            with open(manifest_path, encoding="utf-8") as handle:
+                rows = [json.loads(line) for line in handle if line.strip()]
+            self.assertEqual(result["made"], 0)
+            self.assertEqual(len(rows), 1)
+
+    def test_run_once_reclip_updates_existing_entry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest_path = os.path.join(tmp, "manifest.jsonl")
+            with open(manifest_path, "w", encoding="utf-8") as handle:
+                handle.write(json.dumps({
+                    "campaign": "Test Brand",
+                    "video_id": "v1",
+                    "status": "ready_to_post",
+                    "out": "old.mp4",
+                    "caption": "old.txt",
+                }) + "\n")
+            campaign = {"brand": "Test Brand"}
+            video = {"video_id": "v1", "title": "Old", "url": "https://example.com/v1"}
+            with (
+                patch.object(clip_pipeline, "STATE_DIR", tmp),
+                patch.object(clip_pipeline, "MANIFEST_PATH", manifest_path),
+                patch.object(clip_pipeline, "_clip_entry_errors", return_value=["clip file missing"]),
+                patch.object(clip_pipeline, "targets", return_value=[{"campaign": campaign, "video": video}]),
+                patch.object(clip_pipeline, "make_clip", return_value={"out": "new.mp4", "caption": "new.txt", "cached": False}),
+                patch.object(clip_pipeline.errorbox, "record_event"),
+                patch("router.send_lane"),
+            ):
+                result = clip_pipeline.run_once(max_clips=1)
+            with open(manifest_path, encoding="utf-8") as handle:
+                rows = [json.loads(line) for line in handle if line.strip()]
+            self.assertEqual(result["made"], 1)
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["out"], "new.mp4")
+            self.assertEqual(rows[0]["caption"], "new.txt")
+
+
 if __name__ == "__main__":
     unittest.main()
