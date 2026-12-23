@@ -1,45 +1,45 @@
 # Passive income systems
 
-# How I Built a Passive Income System That Actually Pays
+# The Passive Income Systems I Actually Run (And One That Failed)
 
-I used to think passive income was a scam word. Then I spent three years building a boring one that quietly covers my rent. No courses, no coaching, no guru. Just three legs that hold each other up: index funds, one small rental, and a digital product I made once.
+I want to be straight with you: most "passive income" is just regular income with better marketing. The money I earn while I sleep still required months of unglamorous setup, and several of my experiments died quietly. What follows is the honest version.
 
-Here's exactly how it works, what it costs, and where it breaks.
+## What I Count as Passive
 
-## The Three Legs
+My rule is simple: if I have to show up for it to generate revenue this month, it is not passive. That eliminates consulting, freelance writing, and anything with a deliverable. What remains falls into four buckets I have actually operated.
 
-**Leg 1: Dividend-paying index funds.** I set up an automatic transfer of $400 a month into a total stock market index fund through Vanguard. Dividends get reinvested until I need them. I don't pick stocks. I don't time the market. I just feed it.
+## System 1: Index Dividend Portfolio
 
-**Leg 2: One house-hacked duplex.** I bought a two-unit property, lived in one side, and rented the other. The tenant's rent covered most of the mortgage. When I moved out, both units rented and the property now nets roughly $350 a month after maintenance reserves and property management.
+I invest in a low-cost S&P 500 index fund and a dividend-focused ETF. Combined, they throw off roughly 2.8 percent yield annually. On a portfolio built up over years, that produces a predictable monthly cash flow. I reinvest dividends automatically until I need the income, then flip the switch.
 
-**Leg 3: A Notion template sold on Gumroad.** I built a project-tracking template for freelancers, priced it at $19, and wrote one detailed tutorial post. It sells between $200 and $500 a month with zero ongoing work beyond replying to the occasional email.
+The mechanics are boring by design. I use a broker with fractional shares, set up automatic monthly purchases of £300, and forget about it. Rebalancing happens once a year. The limitation is obvious: you need capital first. There is no shortcut around the arithmetic.
 
-## The Setup, Step by Step
+## System 2: Digital Product on Gumroad
 
-1. **Automate the money first.** Before anything else, I set my checking account to sweep 20% of every paycheck into a high-yield savings account and then into the index fund. If the money never lands in checking, I never spend it. This alone took me from saving nothing to saving consistently.
+I wrote a technical guide once, formatted it as a PDF, and listed it on Gumroad at £19. It sells between 8 and 25 copies a month without promotion. After Gumroad's fee, that is roughly £300 to £600 monthly. The setup took three weekends: writing, designing in Figma, and building a simple landing page.
 
-2. **House hack before buying big.** I didn't buy a dream home. I bought a duplex I could afford on one income, with a second unit that paid the bills. I used a conventional loan with 10% down. The key math: rent from the other unit had to cover at least 75% of the mortgage, insurance, and taxes combined before I signed.
+The trade-off is maintenance. Every six months I update a section because screenshots go stale. Ignore it long enough and refund requests climb.
 
-3. **Build one digital asset, not ten.** I picked a problem I'd already solved for myself — tracking client work — and turned it into a template. I used Notion for the product, Gumroad for checkout and delivery, and ConvertKit for a simple email capture. Total setup cost: about $12 for a custom domain.
+## System 3: Niche Affiliate Site
 
-4. **Create one traffic source.** I wrote one long, genuinely useful post about how I manage freelance projects. That post ranks for a low-competition search term and drives steady buyers. I did not start a YouTube channel, a podcast, or a newsletter. One channel, done well.
+A 40-page WordPress site reviewing tools in a narrow B2B category. I published 30 articles over four months, then largely stopped. It earns £400 to £900 monthly from affiliate commissions. I check analytics weekly and update two articles per month to keep rankings stable.
 
-## What the Numbers Look Like
+The honest part: this took eighteen months to become profitable. For the first year it earned almost nothing, and I nearly shut it down twice.
 
-- Index fund dividends: roughly $150 a month once the portfolio crossed $55,000, reinvested until I chose to take them as cash.
-- Duplex net cash flow: about $350 a month after setting aside 10% for vacancy and repairs.
-- Template sales: $200 to $500 a month, lumpy but consistent across a quarter.
+## System 4: Rental Property (The Cautionary Tale)
 
-Total: somewhere between $700 and $1,000 a month without me trading hours for it directly. Not retire-and-move-to-Bali money. Enough to remove financial panic from my life.
+I bought a small flat and expected passive income. It was not passive. Tenants, boilers, void periods, and a letting agent taking 12 percent meant the "passive" income required roughly 15 hours a month of decisions. I eventually sold and reinvested the proceeds into the index fund. Sometimes the passive choice is to remove the asset.
 
-## The Catch
+## The Pattern Behind All Four
 
-Here's the honest part: none of this is passive at the start. The index fund required earning the money first. The duplex required a down payment, a inspection, and two weekends of repairs. The template took a full week to build and another week to write the traffic post.
+Every working system had three things in common. First, a real upfront cost, whether time or money. Second, a distribution mechanism that does not depend on me personally (a broker, a platform, a search engine). Third, a tolerance for the flat months where nothing happens.
 
-And it stays semi-passive. The duplex needs a plumber every so often. The fund drops 20% in bad years, which tests your nerve. The template needs occasional updates when Notion changes a feature. I spend maybe four hours a month keeping all three alive. That's the real trade-off: low ongoing labor in exchange for real upfront labor and real risk.
+## One Honest Limitation
 
-## If You're Starting From Zero
+Passive income compounds slowly. None of these systems replaced my salary quickly. They replaced it eventually, and only because I stacked them. If you need money next month, none of this helps. Build the income first, then make it passive.
 
-Don't build all three at once. Pick one based on your position:
+## Where I Would Start Today
 
-- **No savings, no property:** Build the digital asset first. It costs almost nothing and teaches you how to
+If I were beginning again with £500 and ten hours a week, I would skip the property entirely. I would put £300 into an index fund monthly, spend six weekends writing one digital product, and publish it on a platform with built-in traffic. Then I would start the affiliate site as a long-term bet, expecting nothing for a year.
+
+The boring systems win. They just take longer than the internet promises.
