@@ -186,10 +186,10 @@
     "i-do-not-consent-to-be-governed-by-ai-corporations": 1797987679.8697505
   },
   "warmup": {
-    "last_run": "2026-12-23 00:16",
-    "spent": 5,
-    "queue_posts": 8,
-    "bank_posts": 1
+    "last_run": "2026-12-23 01:03",
+    "spent": 14,
+    "queue_posts": 10,
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
