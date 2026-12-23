@@ -1,47 +1,70 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Actually Ship Work
+# Building Agent Pipelines That Actually Ship: A Practitioner's Notes
 
-I burned through six weeks building agent pipelines that produced nothing publishable. The first version could write a thousand words in under a minute, and every single piece was unusable — confident, fluent, and wrong in ways that took longer to fix than writing from scratch. The problem wasn't the models. It was that I treated an agent pipeline like a smarter single prompt instead of what it actually is: a small production system with handoffs, failure modes, and accounting.
+The first time I strung three LLM calls together and called it a "pipeline," it worked on my laptop and nowhere else. The second time, I over-engineered it into a graph of eleven agents that took four minutes per run and cost more than the value it produced. The version I finally put into production for a client's document-processing workflow has four agents, runs in about 18 seconds, and costs roughly $0.04 per document. That gap between the two failures and the working system is what this post is about.
 
-This is what changed after I stopped demoing and started shipping.
+## What an agent pipeline actually is
 
-## What an Agent Pipeline Actually Is
+An agent pipeline is a system where multiple LLM-driven agents are connected so the output of one becomes the input of the next, or where a coordinator dispatches work to specialists and assembles results. The key word is *connected*. A single agent with a long prompt is not a pipeline. A chain of prompts where each step is validated before passing forward is.
 
-A single LLM call takes a prompt and returns text. An agent pipeline chains multiple calls where each step's output becomes the next step's input, and at least one step can decide what to do next — call a tool, retry, or hand off to another specialized agent. The point isn't more tokens. The point is division of labor: a research agent that only gathers facts, a structuring agent that only outlines, a writer that only drafts from the outline, a checker that only verifies claims against sources.
+The simplest useful shape looks like this:
 
-Each agent gets a narrow job and a narrow context. That constraint is the entire product. Give one agent everything and you get the six-weeks-of-garbage problem again.
+1. **Extractor** — pulls structured fields from messy input
+2. **Validator** — checks those fields against rules, flags gaps
+3. **Enricher** — fills gaps using a different source or tool
+4. **Formatter** — produces the final artifact
 
-## The Pipeline I Run Now
+Each agent has one job, a narrow prompt, and a defined input/output schema. That constraint is what makes the system debuggable.
 
-I build these in plain Python with the OpenAI and Anthropic SDKs, orchestrated by a simple queue — Redis for the job list, SQLite for state. No framework. I tried LangChain early on and spent more time debugging the abstraction than the agents. A pipeline is just functions calling functions with a shared state dict.
+## When to use a pipeline instead of one big prompt
 
-My current content pipeline has five agents:
+I default to a single agent unless one of these is true:
 
-1. **Research agent** (Claude Sonnet). Input: a topic and a list of seed URLs I've pre-approved. Output: a JSON object with `claims` (array of {statement, source_url, quote}) and `gaps` (what couldn't be verified). It uses a web fetch tool, capped at 8 page fetches per run. Average cost: about $0.04 per run.
+- The task has distinct phases with different context needs (a legal document needs extraction, then risk scoring, then plain-language summary — three different frames of mind).
+- One step needs tools the others don't (only the enricher calls a database).
+- You need to retry or branch mid-flow without rerunning everything.
+- A single prompt consistently drops or confuses steps beyond 600-800 tokens of instruction.
 
-2. **Outline agent** (GPT-4o mini). Input: the claims JSON. Output: a heading structure with each section tagged to specific claim IDs. No prose yet. This step exists because letting the writer invent structure produced essays that buried the lede every time.
+If none of those apply, a well-structured single prompt with XML-style sections will usually beat a pipeline on latency and cost.
 
-3. **Draft agent** (Claude Sonnet). Input: outline + the claims it references. Output: full draft. Prompt is strict: every factual statement must cite a claim ID inline like `[C3]`. Statements without a claim ID are flagged automatically by a regex pass.
+## Four patterns I actually use
 
-4. **Fact-check agent** (GPT-4o). Input: draft + original claims. Output: per-claim verdict — supported, overstated, unsupported, or missing nuance. Anything not "supported" gets a rewrite instruction.
+**Sequential.** Agent A → Agent B → Agent C. Good for document transformation. Each step's output is validated before handoff. This is 80% of what I build.
 
-5. **Format agent** (GPT-4o mini). Input: approved draft. Output: final markdown with consistent heading levels, link insertion, and a generated meta description under 155 characters.
+**Router.** A classifier agent reads input and routes to one of several specialist agents. I use this when input types vary (invoice vs. contract vs. receipt) and a single prompt would need "if invoice, do X" branching that degrades quality.
 
-End to end: about 4 minutes, roughly $0.11 in API cost per finished piece.
+**Parallel fan-out.** One input, multiple agents working simultaneously, results merged by a final agent. I use this for analysis tasks where independent dimensions matter (sentiment, entities, risk flags). It cuts wall-clock time roughly in half versus sequential, at higher token cost.
 
-## The Rules That Made It Work
+**Hierarchical.** A manager agent plans, delegates to workers, reviews, and iterates. Powerful but expensive and slow. I've shipped exactly one of these, for a research-synthesis use case where quality justified 30-40 second runs.
 
-**Cap every tool.** My research agent can fetch at most 8 pages. Without that cap it would happily fetch 40 and blow through the context window, producing a summary of summaries that lost every specific number. Constraints make agents honest.
+## A concrete walkthrough: invoice processing
 
-**Make agents return structure, not prose, whenever possible.** The outline agent returns JSON. The fact-checker returns JSON. Prose is where meaning drifts; structured output is where you can actually validate. I use JSON mode with a schema and reject any response that doesn't parse. Retry once on parse failure, then fail the job rather than silently degrading.
+Input: a PDF invoice, possibly scanned, possibly with line items.
 
-**Give each agent a kill condition.** The draft agent must cite claim IDs. If a paragraph has zero citations, the pipeline doesn't move forward — it loops back to the outline agent with a note about which section was unsupported. This caught the single biggest failure mode I had: agents confidently filling gaps with plausible-sounding filler.
+- **Extractor** (GPT-4o, vision enabled): returns JSON with vendor, date, total, line items, tax. Prompt is 400 tokens. Output validated against a Pydantic schema; if validation fails, retry once with the error message appended.
+- **Validator** (Claude Haiku, cheaper): checks arithmetic (line items sum to total), date format, currency consistency. Returns `{valid: bool, issues: [...]}`.
+- **Enricher** (GPT-4o-mini): if vendor is new, calls a vendor-lookup tool to fetch payment terms and tax status. Only runs when needed — branch in the graph.
+- **Formatter** (deterministic, no LLM): renders to the client's accounting schema and writes to their system.
 
-**Log the state dict at every handoff.** When something breaks at 2 AM, I need to see exactly what the research agent handed the outline agent. I store the full state after each step in SQLite with a run ID. Replay is trivial: re-run from any step with the saved input.
+Total: 3 LLM calls in the happy path, 4 if enrichment runs. Schema validation between each step is what makes this production-grade. Without it, a malformed date from step 1 poisons everything downstream and you won't know until a human complains.
 
-**Separate "decide" from "do."** The only agent that gets to make choices is the research agent picking which pages to fetch. Everything else follows a fixed sequence. The moment I let the draft agent decide whether to re-research a topic, runs started taking 40 minutes and costs quadrupled. Autonomy is expensive; I buy it only where it pays.
+## Tools and frameworks
 
-## The One Honest Limitation
+I've shipped with four setups:
 
-Pipelines compound errors. A small mistake in step 1 — say, the research
+- **LangGraph** — my default for anything with branching, loops, or state. Steep learning curve, excellent observability with LangSmith. State is explicit, which I want.
+- **CrewAI** — fastest to prototype multi-agent flows. Role-based mental model is intuitive. I've found it harder to debug in production than LangGraph.
+- **n8n with AI nodes** — right choice when the client already runs n8n and the pipeline is 70% business logic, 30% LLM. Non-engineers can read and edit it.
+- **Hand-rolled with direct SDK calls** — when latency matters and I want zero framework overhead. A sequential pipeline in plain Python with async calls is maybe 100 lines. I reach for this more often than frameworks.
+
+I've used AutoGen on two projects and found the conversation-loop model hard to bound predictably. Your mileage may vary; I just couldn't get termination conditions reliable.
+
+## Implementation rules I follow
+
+1. **Schema between every step.** Pydantic, Zod, or JSON Schema. Never pass free text downstream when you can avoid it.
+2. **Retry with the error, not a blind rerun.** Append the validation error to the prompt. This resolves about 70% of extraction failures in one retry.
+3. **Cap retries at 2.** Three failed attempts means the input is bad or the prompt is wrong; escalate to a human queue.
+4. **Log every step's input, output, latency, and cost.** LangSmith, Braintrust, or a simple SQLite table. You will need this the first time a client asks "why did this document get processed wrong."
+5. **Make each agent independently testable.** A folder of 20 test inputs with expected outputs per agent. Run them in CI. Prompt regressions are real and they're silent.
+6. **Use the cheapest model that passes your evals.** I start with a strong model, build evals, then downgrade step by step until quality drops. Haiku often handles validation and formatting; Son
