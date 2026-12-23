@@ -1,11 +1,3 @@
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-23T09:43:09Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T09:43:09Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T09:43:09Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T09:43:15Z"}
-{"type": "brain_topic_gen", "id": "bluesky", "work": "bluesky", "detail": "brain ne bilkul naye topics bane: bluesky-notification-router-that-sells-priority-al", "ts": "2026-12-23T09:43:15Z"}
-{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: bluesky-notification-router-that-sells-priority-al - 6h window, sab content works isko use karenge", "ts": "2026-12-23T09:43:15Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T09:43:21Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T09:43:21Z"}
 {"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: bluesky-notification-router-that-sells-priority-alerts) - post BLOCK", "ts": "2026-12-23T09:43:21Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: bluesky-notification-router-that-sells-priority-al", "ts": "2026-12-23T09:43:21Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): bluesky-notification-router-that-sells-priority-al", "ts": "2026-12-23T09:43:21Z"}
@@ -398,3 +390,11 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-23T11:45:31Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T11:46:22Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-23T11:46:22Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: मध्य प्रदेश लोक सेवा आयोग - 6h window, sab content works isko use karenge", "ts": "2026-12-23T11:46:25Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T11:47:18Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T11:47:18Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: मध्य प्रदेश लोक सेवा आयोग) - post BLOCK", "ts": "2026-12-23T11:47:18Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: मध्य प्रदेश लोक सेवा आयोग", "ts": "2026-12-23T11:47:18Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): मध्य प्रदेश लोक सेवा आयोग", "ts": "2026-12-23T11:47:18Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T11:48:16Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-23T11:48:16Z"}
