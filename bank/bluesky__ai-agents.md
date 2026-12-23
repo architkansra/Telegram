@@ -1,5 +1,5 @@
 # AI agents
 
-# AI Agents I Actually Use
+# A 3-Step AI Agent Loop I Trust
 
-I give an agent one job, 3 tools (browser, notes, calculator), and a stop rule. Example: read 5 URLs, extract 3 facts each, write a 1-page summary. Setup: define output, test 2 samples, cap at 10 tool calls, review before send. Trade-off: autonomy saves time, but more tools cause wandering; narrow scope first.
+I treat Claude like a narrow agent: gather 5 source links, ask for an outline with citations, then draft 600 words. I check hook, 3 evidence points, one caveat. Unsourced claims get cut. Trade-off: writing drops from 90 to 25 minutes, but I still verify every number by hand.
