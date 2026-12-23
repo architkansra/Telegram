@@ -1,74 +1,48 @@
 # Developer productivity with AI
 
-# The AI Pair Programmer I Actually Use Every Day
+# How I Actually Use AI to Ship Code Faster (Without Losing My Mind)
 
-I write code for a living, and for the past couple of years my most-used tool hasn't been an IDE plugin or a framework — it's been a conversational AI sitting in a browser tab next to my editor. Not because it writes my code. It doesn't, and I'll get to that. But because it compresses the boring parts of my job into seconds, and that compression compounds across a week in a way that's hard to appreciate until you measure it.
+I've been writing software professionally for nine years. Over the past couple of years, I've integrated AI assistants into nearly every stage of my development workflow. Some of it genuinely changed how I work. Some of it is overhyped garbage. This is what actually stuck.
 
-Here's what I actually do with it, what I don't do, and the one trade-off nobody talks about.
+## The setup that works for me
 
-## The Three Tasks Where It Pays Off
+I use three tools consistently: GitHub Copilot in my editor, Claude for longer reasoning tasks, and a simple shell script that pipes git diffs into a prompt template for commit messages and PR descriptions.
 
-### 1. Boilerplate and plumbing
+The Copilot autocomplete is the single biggest time-saver. I type a function signature, and it completes the body about 70% of the time in a way I'd accept as-is. For the other 30%, it gives me a starting structure I can edit faster than writing from scratch. My rough estimate: I save around 45 minutes per day on boilerplate and repetitive code. That's not nothing, but it's also not the "10x developer" fantasy.
 
-I keep a running file of prompts I've refined over months. When I need a FastAPI router with Pydantic validation, a Prisma schema migration, or a GitHub Actions workflow with caching, I don't start from scratch. I paste a template prompt like:
+The bigger win is context switching. I used to spend 15 minutes reading documentation for an API I'd used before but forgotten the specifics. Now I paste the docs snippet in and ask for a working example. That's maybe 3 minutes instead. Multiply that across a day and the savings compound.
 
-> "Write a FastAPI router for a `/users` resource. CRUD endpoints. Use Pydantic v2 models. Include pagination with `limit` and `offset` query params defaulting to 20 and 0. Add a try/except around the DB calls that raises HTTPException 500 with a sanitized message. No comments."
+## Where AI actually shines
 
-That last line — "no comments" — matters. Comments in AI-generated code are usually noise, and stripping them forces the model to spend tokens on logic instead of narration.
+**Test generation.** I write the implementation, then ask the assistant to generate edge cases. It's surprisingly good at spotting null checks, empty arrays, and boundary conditions I miss when I'm tired. I still review every test, but the starting point is higher quality than my first draft.
 
-The output is never perfect. I'd estimate 70% usable on first pass. But 70% of a 200-line file is 140 lines I didn't type, and the remaining 60 lines take me four minutes to fix instead of twenty to write.
+**Refactoring.** Renaming variables, extracting functions, converting callbacks to async/await. These are tedious, mechanical transformations that I used to dread. Now I highlight the block, describe the refactor, and spend 30 seconds reviewing instead of 5 minutes doing it by hand.
 
-### 2. Translating between formats
+**Explaining legacy code.** When I inherit a module with no tests and no documentation, I paste chunks into Claude and ask it to explain the control flow. It gets the broad strokes right most of the time. It's wrong often enough that I verify against the code, but even being 80% right saves me hours of tracing.
 
-This is the most underrated use case. I had a legacy config file in YAML that needed to become a Terraform variables block. I had a JSON schema that needed to become TypeScript interfaces. I had a SQL query that needed to become a parameterized Prisma query.
+## Where it falls apart
 
-These are mechanical tasks. The AI does them in seconds. I spend my time reviewing the output, which is the part that actually requires judgment.
+**Architecture decisions.** I've tried asking AI to design systems. The output looks reasonable on the surface. Dig in and you'll find it suggests patterns that are technically correct but operationally absurd for your scale. It recommended a microservice architecture for a project with four endpoints and one developer. It suggested Redis caching for data that gets read twice a day. These aren't bugs; they're pattern-matching without context.
 
-### 3. Reading code I didn't write
+**Debugging complex issues.** When the bug involves timing, race conditions, or interactions between three services, AI suggestions are usually noise. It pattern-matches on the error message and gives you the most common cause, which is rarely the actual cause in a complex system. I've wasted hours going down AI-suggested rabbit holes that turned out to be red herrings.
 
-When I inherit a repository, the first thing I do is paste the entry point into a long-context model and ask:
+**Anything requiring taste.** Naming things, structuring a codebase for future extensibility, deciding what to abstract and what to leave inline. These require understanding the product roadmap and team dynamics. AI doesn't have that.
 
-> "Summarize what this service does in 5 bullets. Identify the main data flow. List the 3 most likely places a bug would hide."
+## My daily workflow
 
-This isn't perfect — the model hallucinates about architecture it doesn't fully understand. But it gives me a map. I read the code with the map in hand, and I catch things faster because I know where to look.
+1. Morning: Review yesterday's Copilot completions that I accepted. Occasionally I catch one I shouldn't have. This takes 5 minutes and has prevented at least three bugs from reaching production.
+2. Coding: Copilot autocomplete on, Claude open in a side tab for questions.
+3. Before committing: Run my diff-to-PR-description script. Edit the output. It gets me 80% there.
+4. Code review: I don't use AI for reviewing others' code. I tried it. It misses the things that actually matter (logic errors, missing edge cases) and flags style nitpicks. Human review is still better here.
 
-## What I Don't Use It For
+## The honest trade-off
 
-**Architecture decisions.** The model will confidently propose a microservices split for a codebase that should be a monolith. It optimizes for the shape of code that looks right, not code that will be maintainable in 18 months.
+The real cost nobody talks about: I'm slower at writing code without AI now. My muscle memory for boilerplate has atrophied. When I'm on a machine without Copilot, I feel it. That's a dependency I didn't intend to create, and it bothers me more than I expected.
 
-**Debugging logic I care about.** I'll paste an error message and ask for likely causes. That's useful. But I won't let it "fix" the code — I've lost an hour chasing a fix that compiled and passed tests but silently changed business logic. The model doesn't know what the code is supposed to do. Only I do.
+The fix I've settled on: one day a week, I disable autocomplete entirely. I write everything by hand. It's painful for the first two hours, then my brain adjusts. I think this keeps the underlying skill sharp while still getting the productivity benefit the other six days.
 
-**Writing tests for code I haven't thought about.** AI-generated tests often assert the implementation rather than the contract. They pass. They're worthless. I write tests by hand or use AI to scaffold test *structure* (fixtures, setup, teardown) while I write the assertions.
+## The bottom line
 
-## The Trade-Off Nobody Mentions
+AI makes me maybe 20-30% faster on average. Not 2x. Not 10x. The gains are real but concentrated in specific areas: boilerplate, test scaffolding, documentation lookup, mechanical refactoring. For anything requiring judgment, it's a distraction.
 
-Speed is the obvious benefit. The hidden cost is **skill atrophy on the mechanical layer**.
-
-I've noticed that when I use AI heavily for a month, I'm slower when I can't use it — on a plane, in a secure environment, during an outage. My fingers remember less. The muscle memory for writing a migration by hand, for remembering the exact `kubectl` flag, for recalling a regex — it fades.
-
-This is the same thing that happened with calculators and arithmetic, and with GPS and navigation. It's probably fine. But it's worth being honest about. I've started doing "no-AI Fridays" once a month where I write everything by hand. It's slower and mildly painful, and I think that's the point.
-
-## A Concrete Setup That Works For Me
-
-- **Editor:** VS Code with Copilot for inline completion (tab to accept, never accept whole blocks)
-- **Chat:** A separate browser tab for the conversational work described above
-- **Prompts:** A `prompts.md` file in my home directory with 15-20 refined prompts I reuse. I version-control it.
-- **Rule:** Never paste secrets, customer data, or proprietary code into a model I don't control. I use a local model for sensitive codebases.
-
-## The Honest Limitation
-
-The biggest limitation isn't accuracy. It's **context**. The model doesn't know my team's conventions, my deployment quirks, or the fact that `legacy_users` table has a weird nullable column that breaks every ORM. I have to supply that context every time, and I get lazy about it, and then I get output that's technically correct and practically wrong.
-
-The fix isn't a smarter model. It's a better prompt that includes the constraints. I've started prepending a 4-line "project context" block to every prompt:
-
-> Stack: Python 3.11, FastAPI, Postgres via SQLAlchemy. Convention: snake_case, no ORM magic. Constraint: don't touch the `legacy_users` table.
-
-That single block has saved me more debugging time than any model upgrade.
-
-## Closing
-
-AI in my workflow is a junior developer who types 200 words a minute, never gets tired, and has zero institutional knowledge. Treat it like that — useful, fast, and in need of supervision — and it's the best tool I've ever had. Treat it like a senior engineer and you'll ship bugs you don't understand.
-
-The productivity gain isn't in the code it writes. It's in the code I don't have to write, the formats I don't have to translate, and the codebases I can onboard to in an afternoon instead of a week. That's real, and it's measurable: my PR throughput went from roughly 8 per week to 12, and my after-hours debugging time dropped noticeably.
-
-But I still write the tests by hand. That part, I'm not outsourcing.
+If you're spending hours configuring prompt templates and evaluating model benchmarks, you're probably doing it wrong. Pick one tool, learn its quirks, and get back to shipping.
