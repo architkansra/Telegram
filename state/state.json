@@ -32,11 +32,11 @@
   "last_commit": "6156ee972893b196221e029d01a4c51874a76c9f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How to price micro-automation workflows for SMBs without undercharging",
+    "topic": "How I built a $3.2K/mo micro-SaaS using Gemini 2.5's new computer-use API \u2014 the ",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "devto",
     "used_by": [
-      "bluesky"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -217,7 +217,8 @@
     "abu-dhabi-ai-start-up-seeks-valuation-of-3bn-financial-times": 1798012145.9226632,
     "how-i-built-a-400-month-digital-product-using-only-make-com-": 1798012423.220899,
     "the-recode-data-selling-playbook-for-creators-pricing-anonym": 1798012565.993793,
-    "how-to-price-micro-automation-workflows-for-smbs-without-und": 1798012974.425549
+    "how-to-price-micro-automation-workflows-for-smbs-without-und": 1798012974.425549,
+    "how-i-built-a-3-2k-mo-micro-saas-using-gemini-2-5-s-new-comp": 1798013499.9293869
   },
   "warmup": {
     "last_run": "2026-12-23 08:04",
