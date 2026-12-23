@@ -32,11 +32,11 @@
   "last_commit": "8fd997b336fc79b650da6253bb011d3727964eab",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "n8n-workflow-that-turns-substack-welcome-email-replies-into-a-7-notion-template-",
+    "topic": "AI agents",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -259,7 +259,8 @@
     "react-ref-is-null-but-the-element-is-in-the-dom-react": 1798051044.769182,
     "a-notion-database-that-auto-populates-weekly-ai-tool-reviews": 1798051196.3306847,
     "passive-income-systems": 1798051469.003877,
-    "n8n-workflow-that-turns-substack-welcome-email-replies-into-": 1798051611.2085664
+    "n8n-workflow-that-turns-substack-welcome-email-replies-into-": 1798051611.2085664,
+    "ai-agents": 1798051728.138305
   },
   "warmup": {
     "last_run": "2026-12-23 18:19",

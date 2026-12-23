@@ -1,22 +1,29 @@
 # AI agents
 
-# The 3-Tool Agent Stack I Actually Run Daily
+# How I Actually Use AI Agents in My Workflow
 
-I stopped chasing "agent frameworks" six months ago and went back to three tools. Here's the setup, with the honest downside at the end.
+I spent three months building an agent that books meetings for me. It took 47 hours of debugging and saves me about 6 hours a week. Here's what actually works.
 
-## The stack
+**What an agent is (plainly):** a loop. The model reads a task, picks a tool, runs it, reads the result, and repeats until done. That's it. No magic.
 
-**1. A planner that only plans.**
-I use a separate prompt (not a tool call) that takes a goal and returns a numbered task list with success criteria for each step. No execution. This sounds obvious but it's the single biggest accuracy improvement I made. When the model both plans and executes in one shot, it skips checks.
+**My stack:**
+- Python 3.11, LangGraph for the loop
+- Claude as the reasoning model
+- Calendly API + Gmail API as tools
+- A PostgreSQL table holding conversation state
 
-**2. A runner with a strict allowlist.**
-My execution agent can call exactly four functions: read_file, write_file, run_shell (sandboxed), and fetch_url. That's it. No "do whatever you think is best." Every other capability is a deliberate addition, not a default.
+**The loop I run:**
+1. Receive an inbound email request
+2. Agent calls `check_availability` (reads my calendar)
+3. Agent proposes 3 time slots
+4. Agent drafts the reply email
+5. Human (me) clicks send — I kept this gate on purpose
 
-**3. A verifier that re-reads the output.**
-After every run, a third agent (different system prompt, lower temperature) checks the result against the original success criteria. Catches about 1 in 6 failures the runner missed. Costs me an extra $0.03 per task. Worth it.
+**Three things I learned the hard way:**
+- Give agents a budget: max 8 tool calls per task. Without it, mine once looped 40 times trying to parse a malformed JSON response.
+- Log every tool call to a file. When it fails (and it will), you need the trace.
+- Start with one tool. I launched with five and spent two weeks debugging which one was broken.
 
-## The honest trade-off
+**The honest trade-off:** my agent is slower than me at booking a single meeting. It earns its keep only on volume — roughly 12+ bookings a week. Below that, the maintenance cost outweighs the savings.
 
-This setup is slower and more expensive than a single "do everything" agent. A one-shot agent finishes in 4 seconds. My pipeline takes 20-40 seconds and roughly 3x the tokens. I accept that because my error rate dropped from "noticeable" to "rare."
-
-The catch: for trivial tasks (rename a file, summarize a paragraph), the overhead is absurd. I keep a separate one-shot path for those. If you build this, build the escape hatch on day one or you'll resent the pipeline within a week.
+If you're starting: build the dumbest possible version first. Mine v1 was a 60-line script with no memory. It worked, and it taught me what to actually automate.
