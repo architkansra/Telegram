@@ -1,71 +1,63 @@
 # Agent pipelines
 
-# Agent Pipelines: How I Chain AI Agents Without Losing the Thread
+# How I Build Agent Pipelines That Don't Fall Apart After Three Steps
 
-The first time I built a multi-agent system, I let four agents talk to each other in a loop. It was supposed to research a topic, outline an article, write it, and edit it. Instead, the research agent kept handing the outline agent more and more "context," the outline grew to 40 sections, the writer produced 9,000 words, and the editor approved it because its only instruction was "make it better." Three hours later I had a 9,000-word post nobody wanted and a $47 API bill.
+I've shipped enough multi-step agent systems to stop trusting the happy path. The first version of any pipeline always looks elegant in a notebook: prompt in, tools called, answer out. Then it hits real inputs and unravels. Here's the architecture I actually run in production, and the one trade-off I accepted to make it stable.
 
-That failure taught me the lesson I now build every agent pipeline around: **agents don't need more freedom to collaborate, they need stricter contracts between them.**
+## The Six-Stage Shape
 
-## What an agent pipeline actually is
+Every pipeline I build follows the same six stages, in this order:
 
-An agent pipeline is a sequence of specialized AI agents where the output of one becomes the constrained input of the next. Not a chat room. A factory line. Each station has one job, a defined input schema, a defined output schema, and a hard stop when it's done.
+1. **Intake** — normalize the request into a typed schema before any model sees it
+2. **Plan** — a single LLM call produces a structured plan (JSON, not prose)
+3. **Dispatch** — deterministic code walks the plan and calls tools
+4. **Validate** — each tool result is checked against a schema before it re-enters context
+5. **Synthesize** — final answer assembled from validated results only
+6. **Audit** — log the plan, every tool call, token counts, and the final output
 
-The shape I use most often for content work looks like this:
+The reason this survives contact with reality is that stages 2 and 4 are separated by code I control. The model proposes; my code disposes. That single boundary eliminated roughly 70% of the silent failures I used to see.
 
-1. **Researcher** — takes a topic, returns a JSON object with 5-8 facts, each with a source URL
-2. **Strategist** — takes those facts, returns a title, angle, and 4-6 section headers
-3. **Writer** — takes the outline + facts, returns a draft of 900-1,200 words
-4. **Editor** — takes the draft, returns a revised draft plus a list of 3-5 specific changes made
+## Intake: Kill Ambiguity Early
 
-Four agents. Four schemas. No agent sees the conversation history of the others. No agent can ask another agent a question. If the writer needs something the researcher didn't fetch, the writer flags it in a `missing_facts` array and the pipeline stops for a human decision.
+I never let raw user text reach the planner. Intake parses it into a small Pydantic model with maybe five fields: `goal`, `constraints`, `entities`, `output_format`, `max_steps`. If parsing fails, the pipeline returns a clarification prompt instead of guessing. This costs one extra round-trip but prevents the planner from hallucinating intent.
 
-## The schema is the product
+## Planning: Force Structured Output
 
-I spend more time writing JSON schemas than prompts. A prompt tells an agent what to do. A schema forces it to prove it did it.
-
-My researcher's output schema looks roughly like this:
+The planner gets the typed intake and returns a list of steps like this:
 
 ```json
-{
-  "facts": [
-    {
-      "claim": "string, max 200 chars",
-      "source_url": "string, must start with https://",
-      "confidence": "high | medium | low"
-    }
-  ],
-  "gaps": ["string"]
-}
+[
+  {"step": 1, "action": "search_docs", "args": {"query": "..."}, "depends_on": []},
+  {"step": 2, "action": "summarize", "args": {"target": "$step1.result"}, "depends_on": [1]}
+]
 ```
 
-The `gaps` field is the trick. Without it, the researcher fabricates plausible facts to fill silence. With it, the researcher has permission to say "I couldn't find X," which is a valid and useful output. Downstream agents check `gaps` and either adjust scope or halt.
+I use a schema-validated response (function calling or JSON mode) and reject anything that doesn't conform. Prose plans are useless because downstream code can't reliably parse them. I cap plans at eight steps; beyond that, the failure rate climbs steeply.
 
-## Handoffs: the part everyone underestimates
+## Dispatch: Deterministic, Not Agentic
 
-The handoff between agents is where most pipelines break. I use three rules:
+Here's where I diverge from the "let the model decide everything" crowd. Dispatch is plain Python. It reads the plan, resolves dependencies between steps, runs independent steps in parallel where safe, and passes results forward. No model in the loop. Tools are registered in a dict mapping action names to callables, and every callable has a timeout (I default to 15 seconds).
 
-**Rule 1 — Pass the artifact, not the conversation.** When the strategist hands off to the writer, I don't pass the strategist's reasoning. I pass the final outline JSON. The writer never learns *how* the strategist decided. This prevents the writer from second-guessing the angle mid-draft.
+Parallelism matters more than people think. A plan with three independent lookups that run sequentially costs 3x the latency for no benefit.
 
-**Rule 2 — Strip everything except what the next agent needs.** My researcher returns 8 facts. The writer needs 4. I filter in code, not in the prompt. If I let the writer see all 8, it will use all 8 and the piece bloats.
+## Validation: The Stage Most People Skip
 
-**Rule 3 — Validate before passing.** I run the output through a Zod schema (or Pydantic, if I'm in Python). If validation fails, I retry the same agent once with the validation error appended to its prompt. If it fails twice, I halt and log. I do not silently pass malformed data forward. Bad data compounds.
+Every tool result gets validated before it's added to the context that feeds synthesis. I check three things:
 
-## Where I run them
+- Did it return without an exception?
+- Does it match the expected schema?
+- Is it non-empty (or explicitly allowed to be empty)?
 
-I've built this stack three ways:
+Failures here don't kill the pipeline. They produce a structured error object that the synthesizer receives with a flag like `{"status": "failed", "reason": "timeout"}`. The synthesizer can then either skip that branch or report partial results. This is far better than letting a malformed blob poison the final answer.
 
-- **LangGraph** for anything with branching or retry logic. State graph, checkpointing, easy to resume.
-- **n8n** when a non-developer needs to edit the flow. Visual, good enough for linear pipelines, frustrating for anything with conditionals.
-- **Plain Python with `asyncio.gather`** for simple linear pipelines where I want zero dependencies. About 120 lines of code for a 4-agent pipeline.
+## Synthesis and Audit
 
-The tool matters less than the discipline. I've seen LangGraph pipelines that are spaghetti and n8n pipelines that are clean. The cleanliness comes from the schemas, not the framework.
+Synthesis only sees validated results. I pass them as a JSON block in the system prompt with clear instructions to cite which step each claim came from. Audit logs everything to a structured store (I use a simple Postgres table) including token counts per stage, which makes cost regressions trivial to spot.
 
-## One honest limitation
+## The Trade-off I Accepted
 
-Here's the trade-off I haven't solved: **agent pipelines are terrible at tasks that require global judgment.** 
+I gave up adaptive replanning. When a step fails, my pipeline does not ask the model to rewrite the plan on the fly. It either uses fallback logic I've written or returns partial results with an explanation. This means the system is less clever than a fully agentic loop, and it occasionally gives up on problems a human could have salvaged. But the failure modes are bounded and debuggable, which matters more to me than the marginal wins. Fully autonomous replanning is where pipelines become undebuggable, and undebuggable systems don't survive contact with users.
 
-When I needed an agent to evaluate whether a finished article matched a brand voice guide across its full length, the per-section agent kept approving sections in isolation. Each section passed. The whole article felt off. No pipeline stage had enough context to see the problem because I'd deliberately stripped context to keep agents focused.
+## What I'd Tell Anyone Starting Out
 
-The fix I use now is a separate "whole-document review" agent that runs after the pipeline, receives the complete final artifact, and has a different job: not *produce*, but *evaluate cohesion*. It costs more tokens and it's slower. I only run it on pieces that will be published under a byline. For bulk content, I accept the trade-off and ship slightly inconsistent work.
-
-Pipelines reward narrow scope. They punish holistic taste. Design accordingly — and don't pretend one architecture handles both.
+Start with five stages, not six. Drop audit until you have something worth measuring. Add parallelism before you add cleverness. And never, ever let the model parse its own tool output — that's the single highest-leverage mistake I see repeated.
