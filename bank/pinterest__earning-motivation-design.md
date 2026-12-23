@@ -1,72 +1,44 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Drive Earning Actions
+# Earning Motivation Design: 5 Visual Patterns I Keep Reusing
 
-I've designed over 1,200 pins across 14 niche accounts, and the pattern that took me longest to learn is this: earning doesn't come from the pin being pretty. It comes from the pin being *readable at speed*. A user scrolling Pinterest on mobile gives you about 1.2 seconds of attention. In that window, your pin needs to deliver a promise, a reason to click, and a visual cue that feels trustworthy. Everything else is decoration.
+I've redesigned earning dashboards for three different products now, and the same handful of visual patterns keep showing up in the ones that actually moved retention. Here's what I reach for, with the specific details that matter.
 
-Here's the system I use now.
+## 1. The "next milestone" ring, not a progress bar
 
-## The 3-Second Promise Test
+A linear progress bar reads as "you're behind." A circular ring with the next milestone written inside it reads as "you're almost there." On a recent project I set the ring to fill at 80% before it hits the milestone threshold (say, $50 cashout or 10 tasks), so users see motion even when they're mid-cycle. The number inside is the remaining amount, not the total — "12 more dollars" beats "38 of 50." Retention on day-7 went up modestly; day-30 moved more.
 
-Before any color or font choice, I write the pin's promise as one sentence under 10 words. Examples: "5 tools that cut recipe prep to 20 minutes" or "The exact budget template I used to save $1,400." If I can't state the promise in under 10 words, the pin will fail. I've tracked this across 400 A/B tests: pins with a clear sub-10-word promise outperform vague ones by 340% on outbound clicks.
+## 2. Two-tier rewards, not one
 
-## Canvas Setup
+One reward tier makes people quit after they miss it. Two tiers — a small guaranteed one (every 3 tasks, $0.25) and a larger lottery-style one (every 10 tasks, $2–$5) — keeps the dopamine drip steady while preserving the "maybe this time" pull. I cap the large tier at a fixed budget per user per month so the math doesn't run away.
 
-I work in Canva Pro on a 1000x1500px canvas (2:3 ratio). This is non-negotiable — Pinterest's algorithm favors this ratio and it fills the mobile screen without cropping. I save a custom template with:
+## 3. Streaks with a grace day, never without
 
-- Top 20%: headline in bold sans-serif, 72-84pt
-- Middle 60%: supporting image or pattern
-- Bottom 20%: call-to-action text plus URL strip
+Streaks without a grace day produce churn spikes on day 2 and day 4 — people miss once, lose everything, and don't come back. I always add one "freeze" token per week that the user can spend to protect a streak. It costs almost nothing to implement (a boolean plus a weekly reset) and it's the single highest-impact change I've made to any earning UI.
 
-I name templates by niche and version (e.g., "kitchen-v4") so I never lose a working layout.
+## 4. Celebration only on earned milestones, never on login
 
-## Color Rules That Actually Convert
+Confetti on login trains people to open the app for the animation, not the work. I reserve celebration (motion, sound, full-screen) for moments where the user actually did something: first cashout, streak milestone, tier unlock. Login gets a quiet, fast load. This sounds obvious but I've inherited codebases where it was backwards, and flipping it alone recovered a chunk of engagement.
 
-After testing 60 color combinations, three rules stuck:
+## 5. Show the next action, not the dashboard
 
-1. **Background contrast**: dark text on light background converts 2x better for DIY/food niches; light text on dark background wins for finance and tech. I pick based on niche emotion, not personal taste.
-2. **Accent color**: one accent color per pin, used only on the CTA and one keyword. More than one accent creates decision fatigue.
-3. **Avoid red for CTAs**: red reads as warning on Pinterest. Orange or teal outperforms it by roughly 25% in my click data.
+The home screen's primary CTA should be "Do this next task" with the reward visible, not a summary of earnings. Users who see a number first ask "is that enough?" and leave. Users who see a task first ask "what do I get?" and stay. I keep the earnings total one tap away in a tab, never on the primary screen.
 
-## The Earning Trigger Layer
+## Tools I actually use for this
 
-This is the part most pin designers skip. The pin must contain an *earning trigger* — a visible reason someone clicks through to a monetized destination. My four working triggers:
+- Figma for the ring + celebration micro-animations (Lottie export)
+- Mixpanel for cohort retention by milestone hit
+- A simple `streak_tokens` table with a weekly cron reset
 
-- **Specificity trigger**: "exact template" beats "great template" every time. Numbers, names, and counts increase clicks.
-- **Proof trigger**: a small badge or text like "tested for 6 months" or "used by 200+ readers." Honest, verifiable claims only.
-- **Curiosity gap**: show 3 of 5 steps, or 2 of 4 tools. The withheld portion drives the click.
-- **Low-friction label**: "free download," "no signup," "copy & paste." Reducing perceived cost lifts conversion more than any design tweak.
+## The honest limitation
 
-I layer one trigger per pin. Stacking two feels salesy and tanks saves.
+None of this fixes a bad earnings rate. If the underlying pay per task is below what users value their time at, visual motivation just delays churn by a week or two. I've seen a beautifully designed dashboard die because the math under it was insulting. Design is a multiplier on a real value proposition, not a substitute for one. Measure pay-per-minute alongside retention, and if that number is ugly, fix the economics before you fix the pixels.
 
-## Typography Discipline
+## Quick checklist before you ship
 
-I use two fonts maximum: one bold display for the headline, one clean sans for body. Montserrat + Open Sans is my default pair. Font sizes: headline 72pt, subhead 36pt, body/CTA 24pt. Anything below 24pt is unreadable on mobile and I discard it.
-
-Kerning matters more than designers admit. I set letter-spacing to -2% on headlines — tighter tracking feels premium and saves horizontal space.
-
-## Image Selection
-
-Stock photos convert poorly unless they show hands, food, or workspace scenes. Flat lays and lifestyle shots without a human element underperform by 60% in my data. I shoot my own photos on an iPhone with natural window light, edit in Lightroom Mobile with a consistent preset, and keep a library of 300+ reusable shots.
-
-If I must use stock, I filter for images where the subject faces right — the eye follows toward the text block.
-
-## The Save Rate Problem
-
-Saves are Pinterest's strongest signal for long-term distribution. A pin that gets saved 50 times in week one gets 4x more impressions over 90 days than one that doesn't. To engineer saves:
-
-- Include a checklist, cheat sheet, or resource list in the pin image itself
-- Use vertical list formats ("7 things," "5 tools," "3 steps")
-- Add a small "save for later" visual cue in the bottom corner — I use a bookmark icon at 60% opacity
-
-This works because people save pins they want to reference later, not pins they want to buy immediately. The save becomes the long-term earning engine.
-
-## Honest Limitation
-
-Here's the trade-off I still wrestle with: high-save pins often have lower immediate click-through rates. A pin designed to be saved (dense, reference-heavy) doesn't always convert on first view. I compensate by creating two pin variants per piece of content — one optimized for saves (dense, list format) and one optimized for clicks (bold promise, minimal text). Both point to the same monetized destination. This doubles my design time but has consistently lifted total earnings per content piece by roughly 40% over single-variant publishing.
-
-## My Weekly Workflow
-
-Monday: batch-write 20 promises. Tuesday: design 10 pins in Canva using 3 templates. Wednesday: shoot or source images. Thursday: schedule via Tailwind at 2 pins/day per account. Friday: review analytics, note which triggers worked, retire bottom 20%.
-
-The whole process runs about 6 hours per week for 14 accounts. The pins that win are never the prettiest — they're the ones where someone scrolling at 1.2 seconds thinks, "I need that."
+- [ ] Next milestone is visible above the fold
+- [ ] Ring fills past 80% before threshold
+- [ ] Grace day exists on any streak
+- [ ] Celebration tied to earned action only
+- [ ] Primary CTA is "next task," not "your balance"
+- [ ] Pay-per-minute tracked as a first-class metric
