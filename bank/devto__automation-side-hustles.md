@@ -1,102 +1,80 @@
 # Automation side hustles
 
-# I Built Three Automation Side Hustles — Here's What Actually Paid
+# I Make Side Income Automating Boring Tasks for Small Businesses
 
-I didn't start these as a grand business plan. I started because I kept doing the same boring task twice a week: copying form submissions into a spreadsheet, then sending the same follow-up email. After automating that for myself, I realized other people were paying for exactly that kind of relief.
+Most small businesses do not need a custom app. They need the same spreadsheet, form, and email routine to stop eating two hours a day. That gap is where my automation side income comes from.
 
-Here are the three automation side hustles that brought in real money, what I charged, and where I wasted time.
+I started by fixing my own workflow: moving client intake data from a web form into a spreadsheet, then into a CRM, then into a follow-up email. Once I built it once, I realized every service business had a version of the same problem. A plumber, a tutor, a bookkeeper, a real estate agent — all of them were copying and pasting the same fields into different tools.
 
-## 1. Lead Intake Cleanup for Small Service Businesses
+Today, my best projects are small, boring, and very specific. I automate one painful handoff at a time.
 
-This was the easiest to sell because the pain is visible. A plumber, consultant, or photographer gets inquiries from a website form, Instagram DMs, and email. Half go missing. The ones that arrive get copied into a spreadsheet by hand.
+## The Stack I Actually Use
 
-**My deliverable:** one form, one spreadsheet, one notification system, one follow-up email.
+I keep the stack intentionally simple. Complex architecture turns a side hustle into unpaid maintenance.
 
-**Tool stack:**
+- **Zapier** or **Make** for connecting SaaS tools without code
+- **Google Sheets** or **Airtable** as the lightweight database
+- **Typeform**, **Jotform**, or native website forms for intake
+- **Gmail**, **SendGrid**, or **Mailchimp** for follow-up emails
+- **Python** with `requests`, `pandas`, and `schedule` when an API behaves badly or I need data cleanup
+- **Notion** or **ClickUp** when the client wants a simple dashboard
 
-- Typeform for intake
-- Zapier for routing
-- Airtable for the pipeline
-- Gmail for the auto-reply
-- Slack for internal alerts
+For most clients, I do not touch their main website. I build around it. That lowers risk and makes the project easier to quote.
 
-**Setup steps:**
+## The Project Shape That Pays Best
 
-1. Map the exact path a lead should take from submission to booked call.
-2. Rebuild the form so every field is required and formatted consistently.
-3. Create an Airtable base with columns for name, service, budget, source, status, and next action.
-4. Build a Zap: new Typeform response -> create Airtable record -> send Gmail reply -> post Slack message.
-5. Add a second Zap for status changes: when Airtable status becomes "Booked," send a calendar link.
-6. Test with 20 fake submissions before handing it over.
+My sweet spot is a "single handoff" automation.
 
-**Pricing:** $250 setup plus $40 per month for monitoring and small changes.
+Example: A cleaning company gets inquiries through its website. The owner manually copies names, addresses, service type, and preferred dates into a spreadsheet, then emails a confirmation. I replace that with one flow:
 
-The $40 monthly fee mattered more than the setup fee. Setup is one-time adrenaline. Maintenance is where the side hustle becomes predictable.
+1. Form submission creates a row in Airtable.
+2. Airtable formula normalizes the service type and flags missing fields.
+3. Make sends an internal Slack or email alert to the owner.
+4. A templated confirmation email goes to the customer.
+5. If the customer selects "deep clean," a task is created in the owner's task manager.
 
-## 2. Invoice Reminder Automation for Freelancers
+That is not glamorous. It is also the kind of automation a business owner understands in five minutes. I charge **$400 to $1,200** for a build like that, depending on form complexity and how messy the existing data is. A clean version takes **3 to 6 hours**. A messy version can take **10 to 15 hours**, mostly because the client has three years of inconsistent spreadsheet data.
 
-Freelancers don't usually want a full accounting system. They want to stop remembering to chase payments.
+## Pricing Without Guessing
 
-**My deliverable:** a Stripe-to-email reminder sequence with escalation.
+I do not price by the hour. Hourly pricing punishes me for getting faster and makes clients nervous about scope.
 
-**Tool stack:**
+My usual structure:
 
-- Stripe for invoices
-- Make for logic
-- Gmail or a transactional email provider for messages
-- Google Sheets for a simple dashboard
+- **Discovery and audit:** $75 to $150, credited toward the build if they proceed
+- **Small automation:** $300 to $600
+- **Multi-step workflow with cleanup and dashboards:** $900 to $2,500
+- **Monthly maintenance:** $50 to $150 for monitoring, small fixes, and minor changes
 
-**Setup steps:**
+The maintenance retainer is the quiet part of the income. A $75/month retainer is not exciting, but ten of them is meaningful, and they are usually low-effort if the original build was clean.
 
-1. Connect Stripe to Make and trigger on invoice creation.
-2. Add a delay module that waits 7 days.
-3. Check invoice status. If paid, stop.
-4. If unpaid, send reminder one.
-5. Wait another 7 days. If still unpaid, send reminder two with a slightly firmer tone.
-6. Wait 7 more days. If still unpaid, send a final notice and create a task in a task manager.
+I always define what is not included. "Add a new form field" is included if it fits the existing logic. "Switch CRMs" is a new project. That sentence alone has saved me from scope creep more than any contract clause.
 
-**Pricing:** $150 setup, no monthly fee unless the client wanted reporting.
+## How I Find Clients
 
-This one was lower margin but faster to build. I could finish one in an afternoon if the client's Stripe account was already organized. The trade-off was that clients often had messy invoice history, and cleaning that up was not automation work. I started charging separately for data cleanup.
+I do not market as an "automation expert." That phrase means nothing to a busy owner.
 
-## 3. Content Repurposing for Busy Founders
+I say: "I help service businesses stop copying form submissions into spreadsheets."
 
-This was the highest effort and the most fragile. Founders wanted one long piece of writing turned into smaller posts without hiring a full-time social media person.
+My best lead sources:
 
-**My deliverable:** a semi-automated pipeline that drafts variants, not a magic content machine.
+- Local business owners in Facebook groups asking about software
+- Upwork and Contra for small integration jobs
+- Referrals from bookkeepers and virtual assistants, who see the mess before anyone else
+- Cold outreach to businesses with obvious intake friction, like a PDF form that must be emailed manually
 
-**Tool stack:**
+When I cold outreach, I send a short loom-style message with one observed problem and one possible fix. I avoid long proposals. A good first message is five sentences:
 
-- Google Docs for source material
-- Make for orchestration
-- A text generation API for drafts
-- Buffer for scheduling
-- Airtable for approvals
+> I noticed your contact form asks for service type, but your booking page still requires a manual email. I build small automations that move that data into your spreadsheet and send a confirmation automatically. If useful, I can audit the current flow for $100 and show you exactly what would change. No commitment beyond that.
 
-**Setup steps:**
+That works better than promising "digital transformation."
 
-1. Define 3-5 output formats: short post, thread, email snippet, and quote card caption.
-2. Build a Make scenario that reads a new Google Doc, extracts sections, and sends structured prompts to the API.
-3. Store every draft in Airtable with status "Needs review."
-4. Require human approval before anything reaches Buffer.
-5. Add a feedback loop: approved drafts update the prompt template for next time.
+## The Honest Trade-Off
 
-**Pricing:** $400 setup plus $75 per month.
+The trade-off is maintenance. Automation is easy to sell and annoying to support.
 
-I refused to sell this as fully automatic. The honest version includes a human review step because generated drafts still make tone mistakes. That limitation actually helped sales. Clients trusted the system more once I admitted it needed supervision.
+APIs change. A field name in a form gets renamed. A client adds a new service category without telling me. Zapier tasks fail silently. A Google Sheet permission gets changed. The automation "breaks" in a way that looks like my fault, even when the client changed something upstream.
 
-## What Didn't Work
+I handle this by building boring, observable systems. Every flow has:
 
-I tried selling "custom automations" with no niche. That pitch failed. People don't buy automations; they buy fewer missed leads, fewer late invoices, and fewer hours spent copying data.
-
-I also tried hourly pricing. It made clients anxious and made me rushed. Fixed packages with a clear scope worked better.
-
-## The Honest Limitation
-
-The biggest risk is tool drift. Zapier changes a trigger. Airtable changes a field type. Stripe adds a webhook. An automation that worked perfectly can quietly stop working. I learned to build a simple monthly check: run 5 test records through each client's system and confirm the output. That 20-minute check saved me from discovering failures during a client's busy season.
-
-## What I'd Do If Starting Again
-
-Pick one niche and one painful workflow. Build it three times for three clients. Charge less for the first, charge normal for the second, charge more for the third. Keep the scope tight enough that you can support it without becoming a full-time agency.
-
-Automation side hustles work best when you sell a boring, specific outcome. The money is not in cleverness. It is in reliability.
+- A log row with timestamp, source, status
