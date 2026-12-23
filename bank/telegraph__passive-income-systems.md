@@ -1,45 +1,33 @@
 # Passive income systems
 
-# The Passive Income Systems I Actually Run (And One That Failed)
+# What I Learned Building Passive Income Systems Over Eight Years
 
-I want to be straight with you: most "passive income" is just regular income with better marketing. The money I earn while I sleep still required months of unglamorous setup, and several of my experiments died quietly. What follows is the honest version.
+I started tracking passive income in 2016, when a single digital product was earning roughly £40 a month. That number felt absurd at the time. Eight years and several failed experiments later, the systems I have running now generate more in a typical month than I earned in a year at my old job. None of it happened quickly, and none of it is truly passive in the way the word gets thrown around online.
 
-## What I Count as Passive
+The first thing I learned is that "passive" is a misnomer. What you are actually building is front-loaded work that later generates returns with minimal marginal effort. The distinction matters because it determines how you plan your time. A system that requires two hours a month to maintain is passive. A system that requires twenty hours a week is a job with a different shape.
 
-My rule is simple: if I have to show up for it to generate revenue this month, it is not passive. That eliminates consulting, freelance writing, and anything with a deliverable. What remains falls into four buckets I have actually operated.
+## The systems that actually worked
 
-## System 1: Index Dividend Portfolio
+**Digital products on a single platform.** I sold templates on Gumroad and later moved to Lemon Squeezy. The key was not the platform but the product type: narrow, specific, solving one problem. A Notion template for freelance invoicing outperformed a comprehensive productivity system by a factor of four. Price point sat between £9 and £29. Anything above £49 required a sales page and email sequence that I did not want to build.
 
-I invest in a low-cost S&P 500 index fund and a dividend-focused ETF. Combined, they throw off roughly 2.8 percent yield annually. On a portfolio built up over years, that produces a predictable monthly cash flow. I reinvest dividends automatically until I need the income, then flip the switch.
+**Affiliate content on a personal site.** I wrote comparison articles for software tools I actually used. Hosting was £3.99 a month on a cheap VPS. Affiliate income took eleven months to exceed hosting costs, then grew steadily. The critical detail: I only wrote about tools with recurring commission structures. One-off payouts of £50 per sale looked exciting but did not compound.
 
-The mechanics are boring by design. I use a broker with fractional shares, set up automatic monthly purchases of £300, and forget about it. Rebalancing happens once a year. The limitation is obvious: you need capital first. There is no shortcut around the arithmetic.
+**A small paid newsletter.** This surprised me. I expected people would not pay for email. At £5 a month with 400 subscribers, it became the most reliable line in my income spreadsheet. Churn ran about 4% monthly, which meant I needed roughly 16 new subscribers each month just to stand still. That math is worth doing before you start.
 
-## System 2: Digital Product on Gumroad
+## The systems that failed
 
-I wrote a technical guide once, formatted it as a PDF, and listed it on Gumroad at £19. It sells between 8 and 25 copies a month without promotion. After Gumroad's fee, that is roughly £300 to £600 monthly. The setup took three weekends: writing, designing in Figma, and building a simple landing page.
+I tried dropshipping twice. Both times I lost money on advertising. The margins were thin enough that a single bad week of ad performance erased a month of profit. I tried building a SaaS tool with a developer friend. We spent six months on it, launched to silence, and shut it down. The lesson I took from that: distribution matters more than product. I had no audience for the tool and no plan for acquiring one.
 
-The trade-off is maintenance. Every six months I update a section because screenshots go stale. Ignore it long enough and refund requests climb.
+## The honest trade-off
 
-## System 3: Niche Affiliate Site
+Every passive income system I have runs on an asset I built while not being paid. The templates took weekends. The articles took evenings. The newsletter took two years of free writing before I turned on payments. The trade-off is not money but time, and specifically time spent on things that might not work.
 
-A 40-page WordPress site reviewing tools in a narrow B2B category. I published 30 articles over four months, then largely stopped. It earns £400 to £900 monthly from affiliate commissions. I check analytics weekly and update two articles per month to keep rankings stable.
+My honest limitation: I am bad at systems that require ongoing customer support. The newsletter works because it is asynchronous and one-to-many. The templates work because they are self-serve. Anything requiring real-time interaction with buyers, I have learned to avoid. If you are someone who enjoys direct interaction with customers, your best passive income system might look different from mine.
 
-The honest part: this took eighteen months to become profitable. For the first year it earned almost nothing, and I nearly shut it down twice.
+## What I would tell my past self
 
-## System 4: Rental Property (The Cautionary Tale)
+Pick one system. Build it to the point where it earns its first £100 a month. Do not start a second system until the first one is stable. The graveyard of passive income attempts is full of people who started five things and finished none.
 
-I bought a small flat and expected passive income. It was not passive. Tenants, boilers, void periods, and a letting agent taking 12 percent meant the "passive" income required roughly 15 hours a month of decisions. I eventually sold and reinvested the proceeds into the index fund. Sometimes the passive choice is to remove the asset.
+Track everything in a simple spreadsheet. Not revenue alone, but hours spent. Divide revenue by hours. That ratio tells you whether a system is actually passive or just poorly paid labor.
 
-## The Pattern Behind All Four
-
-Every working system had three things in common. First, a real upfront cost, whether time or money. Second, a distribution mechanism that does not depend on me personally (a broker, a platform, a search engine). Third, a tolerance for the flat months where nothing happens.
-
-## One Honest Limitation
-
-Passive income compounds slowly. None of these systems replaced my salary quickly. They replaced it eventually, and only because I stacked them. If you need money next month, none of this helps. Build the income first, then make it passive.
-
-## Where I Would Start Today
-
-If I were beginning again with £500 and ten hours a week, I would skip the property entirely. I would put £300 into an index fund monthly, spend six weekends writing one digital product, and publish it on a platform with built-in traffic. Then I would start the affiliate site as a long-term bet, expecting nothing for a year.
-
-The boring systems win. They just take longer than the internet promises.
+Expect the first twelve months to be discouraging. The compound curve is flat for a long time before it bends. Most people quit during the flat part. If you can tolerate that, the math eventually works in your favor.
