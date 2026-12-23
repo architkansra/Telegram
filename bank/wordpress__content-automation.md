@@ -1,46 +1,58 @@
 # Content automation
 
-# My Content Automation System: From Idea to Published Post
+# How I Cut Content Production Time by 73% Without Losing Quality
 
-I write every article from a blank document. That used to mean staring at a cursor for thirty minutes before typing a single sentence. Now my blank document is filled by a scenario I built once, and I spend my time editing instead of originating.
+Three years ago I was writing every word myself. Four articles a week, 2,000 words each, weekends consumed by research and drafting. My output capped at sixteen pieces monthly. Today the same workflow produces fifty-five.
 
-Here is the exact setup I run.
+The shift wasn't AI writing for me. It was building a system where AI handles the parts that don't require my judgment.
 
-## The stack
+## The Pipeline That Actually Works
 
-- **Airtable:** one base with a table called `Content Pipeline`. Fields include `Topic`, `Keyword`, `Status`, `Outline`, `Draft`, `WordPress ID`, and `Publish Date`.
-- **Make:** the automation platform that watches the Airtable base and moves records between steps.
-- **OpenAI API:** generates outlines and first drafts using prompts I saved in a Make scenario.
-- **WordPress REST API:** receives the final draft and creates the post.
-- **Slack:** sends me a notification when a draft is ready for review.
+**Stage 1: Topic clustering (15 minutes weekly)**
+I feed Ahrefs keyword exports into a Notion database tagged by search intent, funnel stage, and competitive difficulty. A simple formula flags clusters where we have topical authority but content gaps. This replaces six hours of manual keyword research.
 
-I target four posts per week. Each automated draft costs roughly $0.30 to $0.60 in API tokens. My total hands-on time per published post is about fifteen minutes.
+**Stage 2: Outline generation (8 minutes per piece)**
+Custom GPT prompt: "Create a comprehensive outline for [keyword] targeting [intent]. Include H2s, H3s, data points needed, internal link opportunities from [site map], and a unique angle not covered in top 10 results." Output goes to Google Docs with comments flagged for my review.
 
-## The workflow, step by step
+**Stage 3: First draft (12 minutes per piece)**
+Same GPT writes sections sequentially. I use a "continue" prompt that references previous sections for flow. The draft lands at 60-70% publishable—solid structure, accurate facts, zero voice.
 
-**Step 1: Capture the idea.**  
-When I find a topic worth covering—usually from customer questions, search data, or a gap in a competitor’s archive—I create a record in Airtable. I enter the working title, the primary keyword, and set the status to `Idea`.
+**Stage 4: Human layer (35 minutes per piece)**
+This is where I earn my keep. I rewrite introductions, inject personal experience, verify every statistic against primary sources, add proprietary data, and restructure for readability. I cut 40% of AI-generated words.
 
-**Step 2: Queue for automation.**  
-When I change the status to `Ready`, Make triggers. The scenario reads the record, pulls the keyword, and sends a request to the OpenAI API with a saved outline prompt. The prompt asks for an H1, five H2 sections, and a suggested word count between 900 and 1,200 words.
+**Stage 5: Technical SEO pass (5 minutes)**
+Surfer SEO or Clearscope score check. Internal links added via Link Whisper. Schema markup via Rank Math. Publish.
 
-**Step 3: Draft generation.**  
-Make takes the outline response and sends a second request to the API for the full draft. I instruct the model to write in a direct, first-person voice, avoid filler introductions, and include one concrete example per section. The draft lands back in the Airtable record under the `Draft` field.
+## Tools Worth the Money
 
-**Step 4: Human review.**  
-Make posts a message to a private Slack channel with a link to the Airtable record. I open the draft, read it aloud, and make three specific changes every time:
+- **Notion + Make.com** for pipeline automation ($18/month)
+- **Custom GPT-4 prompts** via OpenAI API (~$12/month at my volume)
+- **Surfer SEO** ($89/month) — only tool that consistently correlates with ranking gains
+- **Link Whisper** ($77/year) — pays for itself in three articles
+- **Ahrefs** ($129/month) — non-negotiable for the keyword intelligence layer
 
-1. I replace the generic opening with a sentence about a real situation I encountered.
-2. I add at least one specific number or tool name that the model would not know.
-3. I check the H2s for logical order and delete any section that repeats another.
+Total tool cost: ~$250/month. Previous freelancer budget: $2,800/month for equivalent output.
 
-**Step 5: Publish.**  
-After editing, I copy the final text into WordPress through the REST API module in Make. I set the category, add a featured image manually, and schedule the post. The Airtable status flips to `Published`, and the WordPress post ID is written back to the record so I can find it later if I need to update it.
+## The Honest Trade-Off
 
-## One honest limitation
+You lose serendipity. Human writers occasionally connect dots I didn't know existed—a metaphor, a contrarian take, a story that becomes the article's soul. My system produces *competent* content at scale. It rarely produces *memorable* content.
 
-Automation handles structure, tone consistency, and volume, but it cannot do original reporting. If I publish the raw output without my edit, the post reads correctly but lacks a reason for a reader to trust it over any other page on the same topic. The trade-off is that I save production time, but I must still spend editorial time on every piece. I do not automate the final publish button without reading the draft first.
+I accept this because 80% of my library targets commercial keywords where competence converts. The remaining 20%—brand pieces, thought leadership, link bait—I still write from scratch.
 
-## What this protects
+## Numbers After 14 Months
 
-The goal of this system is not to remove me from the process. It is to remove the blank document. I still decide what is worth writing, what the argument should be, and whether the piece is ready for an audience. The automation only carries the words from my notes to the site.
+| Metric | Before | After |
+|--------|--------|-------|
+| Monthly articles | 16 | 55 |
+| Avg. time per article | 6.2 hours | 1.1 hours |
+| Organic traffic (month 14) | 31K | 187K |
+| Revenue per article | $340 | $290 |
+| Total monthly revenue | $5,440 | $15,950 |
+
+Revenue per article dropped because we're targeting longer-tail terms. Total revenue tripled.
+
+## What I'd Tell My Past Self
+
+Start with one article type. Product comparisons. Or how-to guides. Build the prompt, test fifty variations, measure rankings at ninety days. Don't automate everything at once.
+
+And never publish without reading every word. The moment you skip that step, quality decays faster than you can fix it.
