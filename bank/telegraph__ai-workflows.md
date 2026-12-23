@@ -1,49 +1,43 @@
 # AI workflows
 
-# How I Run Five AI Workflows That Actually Save Me Time Each Week
+# The Three-Stage AI Workflow I Actually Use Every Day
 
-I used to treat AI like a search engine with extra steps. Type a question, get an answer, move on. It took me months to realize the real gain comes from chaining small tasks into repeatable workflows rather than asking one-off questions. Once I made that shift, I stopped spending my evenings on admin work I never enjoyed.
+I have wasted more hours on AI tools than I care to admit. Not because the tools are bad, but because I kept treating them like magic answer machines instead of like very fast, very confident interns who need supervision. What finally worked was stopping the hunt for one perfect tool and instead building a small pipeline where each tool does one job and then gets out of the way.
 
-Here are five workflows I run every week. Each one took roughly an afternoon to build and now runs in under ten minutes.
+Here is the workflow I run on almost every substantial piece of writing, research, or analysis I produce. It has three stages: gather, draft, verify. Each stage uses a different model and a different prompt shape, and the whole thing takes roughly ninety minutes for a project that used to take me half a day.
 
-## 1. Inbox triage to task list
+## Stage one: gather with a research tool
 
-Every morning I export my inbox to a text file and feed it to a local model with a single instruction: classify each message as "reply needed," "delegate," "archive," or "waiting on others," and extract any deadline mentioned. The output lands in a markdown table. I paste it into my task manager and I'm done.
+I start in a tool built for retrieval, not generation. Perplexity is my usual first stop, though anything that cites sources works. The prompt I use is almost always the same shape: "Find me the three to five strongest sources on X, with one-sentence summaries of what each argues, and flag where they disagree."
 
-The trick is the prompt. I give it three example classifications from my own email so it learns my taste. Without those examples, it flags half my newsletters as "reply needed."
+Two things matter here. First, I cap the number at five sources. More than that and I am not researching, I am hoarding. Second, I explicitly ask where sources disagree, because that disagreement is usually where the interesting angle lives. If everything agrees, the topic is settled and probably boring to write about.
 
-Time spent per run: four minutes. Time saved: about thirty minutes of manual sorting.
+I paste the output into a plain text document and read it myself. This is the step most people skip. I do not let the model summarize the summaries. I read the actual snippets it returns and click through to at least two of the original sources. Twenty minutes spent here saves an hour of hallucinated detail later.
 
-## 2. Meeting notes into action items
+## Stage two: draft with a strong reasoning model
 
-I record meetings with a transcription tool and drop the transcript into a workflow that does two things. First, it pulls out decisions made. Second, it lists action items with owners and deadlines. I then review and correct before sending.
+For drafting I switch to a different model. I use Claude for this, mostly because I have found it follows structural instructions more reliably than others I have tried. The prompt is a contract, not a wish. I give it the research notes, the audience, the length, the tone, and the outline as a numbered list.
 
-The correction step matters. The model once assigned a budget approval to me that I had explicitly declined in the meeting. Now I treat the output as a draft, not a record.
+A concrete example of the instruction I send:
 
-Time spent per run: ten minutes of review. Time saved: roughly an hour of note-writing and follow-up emails.
+"Using the notes below, write a first draft of roughly 1,200 words aimed at practitioners, not beginners. Tone: direct, no hype. Follow this outline exactly: 1) the problem, 2) why common fixes fail, 3) the method, 4) one honest limitation, 5) takeaway. Do not invent statistics. If you need a number and the notes do not contain one, write [NEED SOURCE] in brackets instead."
 
-## 3. First draft of recurring reports
+That last instruction is the most important line in the whole workflow. It converts hallucination from an invisible failure into a visible marker I can chase down later. I have never had a model ignore it entirely, and even when it slips, the brackets make the slip easy to spot.
 
-I have three weekly reports that follow the same structure. I keep a template and a folder of raw numbers. The workflow fills in the template, writes the narrative summary, and flags any number that deviates more than fifteen percent from the prior week.
+The draft comes back in about thirty seconds and is never publishable. That is fine. It is scaffolding, not a finished wall.
 
-The flagging rule is the useful part. It forces me to look at what changed instead of skimming identical paragraphs. I still verify every figure by hand before sending.
+## Stage three: verify with a fresh model
 
-Time spent per run: fifteen minutes. Time saved: about ninety minutes.
+This is the step that separates a workflow from a party trick. I take the draft and feed it to a third model, usually GPT-4-class, with a completely different prompt: "You are an editor who has never seen this topic. List every factual claim in this text that you cannot verify from general knowledge. For each, say whether it sounds plausible, suspicious, or clearly wrong. Do not rewrite anything."
 
-## 4. Research synthesis
+I do not ask it to fix the text. Fixing is my job. I only want a second set of eyes flagging claims. The overlap between what this model flags and what I already suspected is usually high, and occasionally it catches something I would have missed.
 
-When I need to understand a new topic, I collect five to ten source documents, drop them into a context window, and ask for a structured summary with three sections: key claims, points of disagreement between sources, and gaps where no source gives evidence. The third section is where the value lives. It tells me what to investigate next instead of letting me think I'm finished.
-
-Time spent per run: twenty minutes of reading the summary plus follow-up questions. Time saved: hard to measure, but I'd guess two to three hours of unfocused reading.
-
-## 5. Code review pre-check
-
-Before I submit a pull request, I run the diff through a model with a checklist prompt: are there obvious bugs, missing error handling, or style violations against our guide? It catches the boring stuff I miss when I'm tired. It does not catch architecture problems, and I learned that the hard way after a refactor that passed every check but broke a downstream service.
-
-Time spent per run: five minutes. Time saved: fewer review cycles with teammates, maybe an hour per PR.
+Then I do the actual verification myself: check the bracketed gaps, confirm the quotes, and re-read for voice. The model drafts; I own the output.
 
 ## The honest limitation
 
-Every workflow above requires me to stay in the loop. The moment I treated any output as final, the quality dropped and, in one case, a wrong number reached a client. These tools are fast drafters. They are not decision-makers. The time I save comes from not writing first drafts, not from skipping review.
+The trade-off is speed versus surprise. This pipeline is fast for the kind of work where I already know the shape of the answer and just need help producing and stress-testing it. It is slow and often counterproductive for genuinely exploratory work, where the act of writing is the thinking. When I am trying to figure out what I believe about something, the first draft should come from my own hands, because the friction of writing is where the ideas form. I have ruined essays by letting a model produce a fluent first version that sounded right but was built on assumptions I had never examined.
 
-If you build your own set, start with one workflow you run weekly, measure the time honestly for two weeks, and only add a second once the first one feels boring. That discipline kept me from building automations I'd abandon.
+So the rule I follow: if the goal is to communicate something I already understand, use the pipeline. If the goal is to understand something I do not yet, close the chat window and open a blank document.
+
+That single distinction has saved me more bad work than any prompt trick I have ever learned.
