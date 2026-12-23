@@ -1,68 +1,87 @@
 # Developer productivity with AI
 
-# I Gave My Entire Workflow to AI for 90 Days. Here's What Actually Stuck.
+# How I Use AI to Ship Code Faster Without Trusting It Blindly
 
-Six months ago I was spending roughly 40% of my coding time on boilerplate — writing CRUD endpoints, generating test cases, formatting config files, and the endless cycle of "search docs, copy snippet, adapt, debug." I decided to systematically test every AI tool I could get my hands on and keep only what measurably saved time without degrading code quality. This is the honest result, including the two tools I uninstalled.
+I treat AI like a fast junior developer who never sleeps, never gets bored, and occasionally invents an API that does not exist. That last part matters. The productivity gain does not come from letting it write everything. It comes from giving it boring, well-bounded work and then checking the result like a paranoid reviewer.
 
-## The Setup
+My baseline is simple: I build full-stack applications, mostly TypeScript on the frontend and Python or Node on the backend. Before I started using AI seriously, a typical feature took me six hours from branch creation to a clean pull request. Today that number is closer to three and a half hours. The difference is not magic. It is a repeatable workflow.
 
-I work on a mid-size SaaS product — roughly 120k lines of TypeScript, a Node backend, React frontend, Postgres. My team is four engineers. Nothing exotic. I tracked everything in a simple spreadsheet: task type, time before, time after, number of edits needed on generated code, and whether it made it through review unmodified.
+## Start With a Written Task, Not a Prompt
 
-I tested GitHub Copilot (inline completions), Cursor (full IDE with chat), Claude for architecture discussions, and a couple of CLI tools. I gave each a fair shot — two weeks minimum — before deciding.
+I do not open an AI chat and type "build user settings page." That produces a pile of plausible-looking code that ignores my actual architecture.
 
-## What Earned a Permanent Spot
+Instead, I write a tiny spec first:
 
-**1. Inline completions for the boring 60%**
+- What the user can do
+- Which routes or endpoints change
+- Which tables or models are involved
+- What the acceptance tests must prove
+- What I am not changing
 
-Copilot's inline suggestions are genuinely useful for one category of work: code that follows a clear pattern. Writing a new React component that mirrors an existing one? It gets 90% right. Adding a new field to a Zod schema and updating the corresponding Prisma model, validation, and form? It tracks the pattern across files if you're in a single file long enough for context. I estimate I save about 2-3 hours per week here. The catch: it over-suggests. I disabled it for prose and commit messages because the noise-to-signal ratio was terrible.
+Then I feed that spec to the assistant. A good prompt looks like this:
 
-**2. Chat-driven debugging — but only with full context**
+> You are helping with an existing React + TypeScript app using our internal UI library. Add a "notification preferences" section to the settings page. Use the existing `useSettings` hook. Do not create new API clients. Return only the component and tests. Here is the spec...
 
-I moved my debugging workflow into Cursor's chat panel. The key was pasting the entire error trace, the relevant code, and the input that caused it — not just the error. When I gave it full context, it found the root cause on the first try about 70% of the time. When I gave it just the error, it hallucinated fixes that compiled but broke other tests. That's a massive gap, and it's entirely about input quality.
+The spec becomes a contract. When the model drifts, I can point back to it instead of arguing from memory.
 
-**3. Test generation with a specific prompt**
+## Use AI for Scaffolding, Not Decisions
 
-This was the biggest surprise. I use a prompt template that I've refined over months:
+The best use of AI in my day is generating the dull middle of a feature.
 
-```
-Generate unit tests for the following function. 
-Cover: happy path, empty input, null input, boundary values, 
-and one adversarial case. Use Jest. Do not mock dependencies 
-that are pure functions. Explain each test case in one sentence 
-before the code.
-```
+For example, if I need a new settings component, I ask for:
 
-The "explain each test case" constraint is what made it useful — it forces the model to articulate its reasoning, which I can skim to catch wrong assumptions before running anything. Generated tests that pass on first run: about 60%. The other 40% needed one or two corrections, mostly around mock setup. Still faster than writing from scratch.
+1. The component skeleton with props typed
+2. Loading, empty, and error states
+3. Form validation with the same library the rest of the app uses
+4. Three tests: renders, submits valid data, handles server error
 
-**4. Schema and migration drafting**
+I still decide the data flow. I still choose where state lives. I still name things. The assistant fills in the mechanical parts while I keep the architecture in my head.
 
-I describe the data model change in plain English and ask for a Prisma migration plus the corresponding Zod schemas. This works because the task is highly structured and verifiable. I'd estimate 45 minutes of work becomes 5 minutes plus review.
+A concrete result: a form that used to take me 90 minutes now takes about 35 minutes. The remaining 20 minutes is review and cleanup, not generation.
 
-## What I Uninstalled
+## Let It Write Tests, Then Make Them Earn Their Keep
 
-**1. AI code review bots on PRs**
+I use AI heavily for tests, but I do not accept tests that merely assert the code ran. I ask for tests that describe behavior.
 
-I tried three different GitHub-integrated review bots. Every single one produced comments that were either obvious (unused variable, missing semicolon) or wrong (flagging intentional patterns as bugs). The signal-to-noise ratio was so bad that I started ignoring all bot comments, including the ones from my human colleagues that got buried underneath. Removed all of them. Code review stays human.
+Prompt pattern:
 
-**2. AI-generated commit messages**
+> Write tests for this function. Include edge cases for null input, empty arrays, duplicate IDs, and network failure. Do not mock the database unless necessary. If a test needs a mock, explain why.
 
-I wanted this to work. It didn't. The messages were either too vague ("update files") or tried to infer intent that wasn't there. I write better commit messages in 15 seconds than any tool I tried. This is pure time waste disguised as automation.
+Then I run them. If a generated test passes immediately, I am suspicious. A useful test should fail at least once while I am changing code. If it never fails, it is probably testing implementation details instead of behavior.
 
-## The Honest Limitation
+My coverage on touched files usually moves from around 55 percent to 75 percent after this step. Coverage is not the goal, but it is a useful signal that I actually exercised the branches.
 
-Here's the thing nobody talks about: AI assistance has a **review tax**. Every line generated is a line I have to read critically. For boilerplate, that tax is low. For anything with side effects, concurrency, or security implications, the tax approaches or exceeds the cost of writing it myself — because I'm now debugging someone else's logic instead of my own.
+## Refactoring Is Where AI Pays for Itself
 
-My rule of thumb: if I can't verify the output in under 60 seconds of reading, I write it by hand. This disqualifies AI from most algorithmic work, anything involving auth flows, and any database query that touches more than two tables. The tools are incredible at pattern completion and mediocre at reasoning. Knowing which is which is the entire skill.
+Refactoring is tedious because it requires holding many constraints at once. AI is good at mechanical transformations when the instructions are precise.
 
-## Numbers
+I use it for:
 
-- Weekly hours saved: ~6-8, concentrated in boilerplate and test writing
-- Weekly hours lost to review and correction: ~1.5-2
-- Net gain: roughly 4-6 hours per week
-- Code review rejection rate on AI-assisted code vs. hand-written: statistically identical (I tracked this specifically)
+- Renaming a concept across multiple files
+- Converting callback-based code to async/await
+- Extracting a pure function from a messy component
+- Updating tests after an API rename
 
-## What I'd Tell Someone Starting Today
+The trick is to make the change small. I never ask for "refactor the billing module." I ask for "extract `calculateProration` from `InvoiceService` into a pure function and update its tests." Small diffs are reviewable. Large diffs are fiction.
 
-Start with one tool. Not three. Pick the pain point that eats the most time and measure it for two weeks before and after. Don't chase the newest model — chase the workflow that fits your actual codebase. And keep a kill list: if a tool adds more friction than it removes after a fair trial, uninstall it without guilt. The market will still be there in six months.
+On a recent refactor of a payment helper, I changed 14 files in 40 minutes. Doing that by hand would have taken most of an afternoon. I still reviewed every hunk, but the typing was gone.
 
-The biggest gain wasn't any single tool. It was the discipline of identifying what I was doing that was actually just pattern-matching, and automating that specifically.
+## Debugging With AI Requires a Different Posture
+
+For debugging, I stop asking for fixes and start asking for hypotheses.
+
+Instead of:
+
+> Why is this failing?
+
+I ask:
+
+> Here is the failing test, the stack trace, and the relevant function. Give me three likely causes, ranked by probability. For each, tell me what evidence would confirm or rule it out.
+
+This keeps me in control. AI is good at generating plausible explanations, but plausible is not the same as true. I want a short list of experiments, not a confident answer.
+
+One habit that helps: I paste the minimal reproduction, not the whole app. If the bug needs 300 lines of context to make sense, I have not understood it well enough to use AI yet.
+
+## Documentation and Commit Messages Are Low-Risk Wins
+
+I use AI for the things
