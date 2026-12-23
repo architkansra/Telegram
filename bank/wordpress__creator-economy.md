@@ -1,52 +1,63 @@
 # Creator economy
 
-# The Creator Economy, Explained by Someone Actually In It
+# How I Built a Sustainable Creator Income With 3,200 Followers
 
-I've been earning income online through content for about six years now, and the phrase "creator economy" gets thrown around like it means something uniform. It doesn't. Let me be specific about what it actually is from the inside, what the money looks like, and where people waste their first year.
+I want to be straight with you: I never went viral. My biggest single post got around 11,000 views. I don't have a team, a manager, or a media kit designed by an agency. What I do have is a niche audience of about 3,200 people who trust me, and a business that pays my rent and then some.
 
-## What "Creator Economy" Actually Means
+The creator economy conversation online is dominated by outliers. That skews how people think about the math. So here's the unglamorous version of what worked for me, with real numbers.
 
-Forget the venture-capital definition. Practically, it means: a person with an audience sells directly to that audience, and the platform takes a cut only at the moment of transaction. That's the whole thing. Everything else — the newsletters, the courses, the sponsorships — is a downstream effect of having attention you own rather than rent.
+## The Audience Size Myth
 
-I want to be precise here because this distinction cost me about fourteen months of wasted effort. When I started, I treated YouTube views as the product. They're not. Views are distribution. The product is something the viewer pays for or opts into. Until I made that switch mentally, I had a hobby with metrics.
+The first thing I had to unlearn was that I needed to be big to earn. I spent my first year chasing follower growth and made almost nothing. The shift happened when I stopped optimizing for reach and started optimizing for trust inside a narrow niche.
 
-## The Revenue Stack I Actually Use
+I write about home coffee roasting for beginners. That's it. Not "coffee." Not "food." Home roasting for people who own a $200-400 machine and want better results. That specificity is the entire business. When I tried "coffee content" broadly, nothing converted. When I posted a 90-second video on how to fix a baked roast, three people bought my guide that week.
 
-I run four income streams, and they are not equally important. In a typical month, ranked by revenue:
+## My Revenue Breakdown
 
-1. **Digital product (template pack)** — roughly 40% of income. One-time purchase, $29–$49 price point, sold through Gumroad. No fulfillment, no inventory.
-2. **Paid newsletter** — roughly 25%. Annual subscribers at $60/year, monthly at $7/month. Hosted on Beehiiv.
-3. **Sponsorships** — roughly 20%. Two slots per month in the newsletter, one in the podcast. Rates I quote: $200–$400 CPM equivalent, but I actually charge flat fees based on past conversion data I've tracked.
-4. **Affiliate** — roughly 15%. Mostly tools I use anyway: hosting, email software, editing tools. I only recommend what I pay for.
+Here's a typical month for me now, rounded:
 
-The thing nobody tells you: the mix matters more than any single number. When sponsorships dried up in one quarter (they do, unpredictably), the newsletter and product carried me. If all four had been one stream, that quarter would have been a crisis.
+- Digital product (a $39 roasting course): $2,300
+- Affiliate commissions (roasters, scales, green beans): $740
+- Sponsored post or two: $1,100
+- One-off consulting call: $200
+- **Total: roughly $4,300**
 
-## The Tools, With Actual Costs
+The course is the engine. Everything else is bonus. The reason it works: my audience is small but high-intent. A 3% conversion rate on a $39 product to a list of 1,800 email subscribers is the whole story.
 
-People ask me about tooling constantly, so here's the honest stack with what I pay:
+## The System I Actually Run
 
-- **Email platform (Beehiiv):** $0 to start, $42/month at my list size. I switched from Substack specifically because I wanted ownership of the subscriber list and export rights. Substack's 10% cut of paid revenue became painful past 500 paid subscribers.
-- **Video hosting/editing:** Descript at $24/month. I cut editing time from ~6 hours per video to ~2.5 hours. Worth it.
-- **Payment/fulfillment:** Gumroad, 10% + 30¢ per transaction. Yes, the fee hurts. I've calculated switching to Stripe + a self-hosted checkout would save ~$1,200/year but cost me a weekend of setup and ongoing maintenance. I haven't switched. That's a real trade-off I've made deliberately.
-- **Scheduling:** Buffer at $15/month. Honestly optional; I could use native scheduling. I keep it for the analytics.
-- **Total fixed tooling cost:** ~$103/month. I started at $0 using only free tiers and didn't pay for anything until I'd made my first $1,000.
+Nothing here is original. It's just consistent.
 
-## A Realistic 90-Day Path
+**1. One platform, one content type.** I chose short video because that's where my people discover things. I post three times a week. I stopped trying to be everywhere and dropped Twitter and a podcast that drained me.
 
-This is the sequence I'd follow if I started over tomorrow. It's slower than most gurus promise and faster than most people actually execute.
+**2. A lead magnet with a real job.** I offer a free "first roast checklist" PDF. It's genuinely useful and it's the only way to get on my email list. Roughly 8% of video viewers opt in. That number matters more than views.
 
-**Days 1–14: Pick one platform, one format.** I'd choose short-form video or a newsletter, not both. I picked both originally and diluted both. Write down a specific person you're making content for. "Entrepreneur" is not specific enough. "A freelance designer who bills hourly and wants to productize" is.
+**3. Email over everything.** My list is about 1,800 people. I send one email a week. No fancy sequences beyond a five-email welcome series that pitches the course once. That series alone accounts for about 40% of course sales.
 
-**Days 15–45: Publish 30 pieces.** Volume matters early because your first 20 pieces are probably bad and you need to find out fast. I published my first 25 blog posts in about five weeks. Twelve were mediocre, eight were fine, five actually resonated. Those five became my entire content strategy for the next year.
+**4. A single product, priced cheap.** $39. Not $499. Not a membership. The course takes about 90 minutes to consume. I chose low price, high volume, low support burden. I could charge more, but then I'd need customer service, and I'm one person.
 
-**Days 46–75: Build the email list.** Add a lead magnet — a checklist, a template, anything — and put the link in every piece of content. My first lead magnet was a one-page Google Doc. It converted at 4.2%. I now have a nicer one that converts at 6.8%. The difference in conversion rate did not justify the two weeks I spent designing it. Start ugly.
+**5. Sponsorships last.** I waited until I had 2,000 followers before pitching brands, and I pitched with audience data, not enthusiasm. My first deal was $350. I now charge $550 per sponsored post and cap it at two per month so it doesn't erode trust.
 
-**Days 76–90: Make one offer.** Not five. One. Price it between $19 and $49. The number matters less than you think; the clarity of what it does matters more. My first product was a Notion template bundle at $24. It made $312 in its first month to an email list of 400 people. That's a 0.8% conversion rate. Industry standard for cold-ish lists is 1–3%. I was below average and it still felt like magic because it was money I didn't have to trade hours for.
+## Tools
 
-## The Honest Limitation
+- **ConvertKit** for email and the lead magnet delivery
+- **Gumroad** for the course (zero monthly fee, takes a cut per sale)
+- **Stripe** for consulting payments
+- **Notion** for my content calendar and sponsor tracking
+- **Canva** for thumbnails and the PDF
 
-Here's the trade-off I want to be straight about: this model optimizes for *freedom of schedule*, not for *income ceiling*. My income is predictable but capped in a way a job or a funded startup isn't. In my best month I've made roughly $11,400. In my worst, $2,100. The variance is the cost of the freedom.
+Total tool cost: under $50 a month. I didn't buy a course on how to build a course. I didn't hire an editor. I recorded on my phone with a $30 lav mic.
 
-The other thing: you are the product and the business. When I got sick for two weeks last year, revenue didn't drop immediately — it dropped six weeks later, when the content pipeline dried up. There's no sick leave. No manager covering. If you want pure scalability, this isn't it. If you want to trade a ceiling for control over your Tuesday afternoon, it works well.
+## The Trade-Off I Live With
 
-## What I'd
+Here's the honest part. This setup is stable but it has a ceiling. Because I priced low and capped sponsorships, my income doesn't scale linearly with effort. To double revenue, I'd need to either raise prices (which changes who buys and how much support they expect) or build a second product (which costs me the time I currently spend making content). I've chosen not to chase growth, which means I've also chosen not to build something that could sell later. That's a real trade, and I made it on purpose, but it's worth knowing before you copy any of this.
+
+## Where I'd Start If I Were Beginning Now
+
+1. Pick a niche narrow enough that you can name the exact person you're talking to.
+2. Post consistently for 90 days before judging results.
+3. Build the email list before building the product.
+4. Sell one cheap thing before you sell anything expensive.
+5. Track opt-in rate, not follower count.
+
+The creator economy isn't a lottery. It's a funnel with math you can control. The boring version works. It just doesn't make a good headline.
