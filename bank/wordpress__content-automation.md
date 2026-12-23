@@ -1,37 +1,39 @@
 # Content automation
 
-# The Content Automation Stack That Actually Saves Me Hours
+# How I Automated My Content Pipeline (And What Broke First)
 
-I publish twelve posts a month across two sites, and I have not written a first draft from a blank page in over a year. Not because I outsourced my brain, but because I built a pipeline that turns raw ideas into publish-ready drafts while keeping the parts that matter manual.
+I spent about three years publishing manually before I admitted that most of my time went to moving text between tabs rather than thinking. The fix was not a single tool. It was a pipeline with four stages, each one small enough to debug on its own.
 
-Here is the exact stack and the order I run it in.
+## The four stages
 
-## 1. Idea capture in Notion
+**Capture.** Every idea lands in one place. I use a single Notion database with three fields: title, angle, source link. No tags, no priority scores. If I cannot write the angle in one sentence, the idea is not ready.
 
-Every idea lands in a single database with four fields: topic, angle, source link, and status. Status moves from "seed" to "outlined" to "drafted" to "edited." Nothing leaves that database until it has an angle sentence attached. "Angle" is just one line describing who this helps and what they will do differently afterward. If I cannot write that line, the idea is not ready.
+**Draft.** I pull the approved ideas into a Google Doc template with H2 placeholders already written. The template forces structure before prose. I write the body in one sitting, usually 45 to 60 minutes per piece.
 
-I keep a standing filter for ideas older than thirty days with no angle. Those get archived. Roughly one in four ideas survives that filter, which sounds brutal, but it keeps the queue honest.
+**Route.** A Make.com scenario watches the Notion database for a status change to "ready." When that happens, it creates a WordPress draft via the REST API, attaches the featured image from a shared Drive folder, and pings a Slack channel I check twice a day. Total runtime: about 8 seconds per post.
 
-## 2. Outline before any AI touches it
+**Distribute.** A second scenario takes the published post, extracts the excerpt and title, and schedules three social variants through Buffer. I write the variants myself in the same template, so the automation only handles timing and posting.
 
-I write the outline by hand in a Google Doc: H2s, one sentence per section, and the specific example I will use. This takes about ten minutes. The rule is simple: if the outline is fuzzy, the draft will be worse, no matter what tool generates it.
+## The numbers that matter
 
-## 3. First draft via template, not prompt
+- Manual version: roughly 2 hours per post from idea to publish.
+- Automated version: 65 minutes, most of it writing.
+- I publish about 12 posts a month. That is 15 hours saved, and the saved time went into editing and outreach, not more volume.
+- Failure rate before adding the Slack ping: I forgot to publish three drafts in one month. After the ping: zero.
 
-I use a drafting template with fixed slots: hook, problem, three steps, one failure mode, close. I paste the outline into those slots and let an AI writing assistant fill the connective tissue. I never ask it to "write a post about X." I ask it to expand specific bullets into paragraphs of a target length. That constraint is what keeps the output sounding like me instead of a generic explainer.
+## What actually broke
 
-## 4. Repurposing pass
-
-One long post becomes three short pieces: a LinkedIn-style post, an email newsletter blurb, and a short-form video script. I do this with a repurposing prompt that receives the finished draft and outputs each format with a length cap. The caps matter. Without them, every format bloats to the same size.
-
-## 5. Scheduling with a two-day buffer
-
-Everything gets scheduled at least two days ahead. I use a scheduler for social and the CMS native scheduler for the site. The two-day buffer is not about perfectionism. It is about catching the one factual error I always find on a second read.
-
-## 6. The manual gate
-
-Before publish, I read the draft out loud once. I cut anything that sounds like a brochure. I add back one specific number or tool name the assistant smoothed over. This step takes about fifteen minutes per post and is the single highest-leverage part of the whole system.
+The first version failed in two boring ways. The WordPress API call would silently drop the featured image when the file name had spaces, so I added a rename step in Make that strips spaces and lowercases the name. The second failure was duplicate posts: if I toggled the status twice, two drafts appeared. I fixed that by adding a "published_at" timestamp field and making the scenario skip any row that already has one.
 
 ## The honest limitation
 
-Automation flattens judgment. The pipeline is great at producing competent, structured content at volume, and it is bad at deciding what not to say. Early on I published a post that was technically fine and completely pointless because no part of the flow asked "does this earn its place." I now keep a kill step in the workflow: every Friday I review the next week's queue and delete one item. That one habit has saved more reader trust than any tool in the stack.
+Automation rewards consistency, which means it amplifies whatever you feed it. If your drafts are thin, the pipeline publishes thin posts faster and more reliably than you ever could by hand. The time you save does not disappear; it has to be reinvested in research, editing, or distribution, or the output quality slides. I still read every post aloud before it goes live, and that step is not automated on purpose.
+
+## A starter version in one weekend
+
+1. Pick one bottleneck, not the whole pipeline. For most people that is scheduling and cross-posting.
+2. Use native tools first. WordPress's built-in scheduling plus Buffer covers 80 percent of the need without a single integration.
+3. Add one automation only when you can describe its trigger, action, and failure mode in one sentence each.
+4. Keep a "manual override" field in whatever database you use. Automation that cannot be bypassed by a human becomes a liability the first time something is wrong.
+
+The goal is not zero-touch publishing. It is removing the parts of the job that do not require judgment, so the parts that do get more of your attention.
