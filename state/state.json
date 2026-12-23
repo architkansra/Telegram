@@ -32,11 +32,11 @@
   "last_commit": "12538fc17290c2af9478c6a9b2ec34df291f5e0d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How Jeff Bezos' Nvidia board advice reframes AI leadership for solo founders",
+    "topic": "I run four agents from four files. Here is every line of the setup. [ai]",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "telegraph",
     "used_by": [
-      "bluesky"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -235,7 +235,10 @@
     "5-ways-to-practice-a-tech-talk-or-your-next-standup-before-i": 1798028516.9503012,
     "your-ai-gift-agent-trusts-the-product-page-that-s-the-vulner": 1798028896.4528203,
     "how-i-used-make-com-to-auto-reply-to-etsy-reviews-and-lift-r": 1798029113.0848992,
-    "how-jeff-bezos-nvidia-board-advice-reframes-ai-leadership-fo": 1798029316.9704425
+    "how-jeff-bezos-nvidia-board-advice-reframes-ai-leadership-fo": 1798029316.9704425,
+    "ethbench-how-well-does-ai-understand-ethereum-ethereum-org": 1798031419.9766684,
+    "madhuri-dixit-personality-rights-lawsuit": 1798031547.9927883,
+    "i-run-four-agents-from-four-files-here-is-every-line-of-the-": 1798031731.3625615
   },
   "warmup": {
     "last_run": "2026-12-23 12:36",
