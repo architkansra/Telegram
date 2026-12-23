@@ -32,11 +32,11 @@
   "last_commit": "e88395315f4d591e80b5bec235c6059ab9f17ddb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "christmas eve cold supermoon",
+    "topic": "How a three-step AI agent stack turns one paid newsletter issue into 7 income st",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -207,7 +207,8 @@
     "cloudflare-s-responsible-ai-page-stops-saying-they-don-t-tra": 1798007897.7261438,
     "c-bytes-fail-fast-on-allocation-failure-beginners": 1798008166.6479173,
     "how-much-was-spent-on-the-ai-race-in-2026-al-jazeera": 1798008607.082122,
-    "christmas-eve-cold-supermoon": 1798008698.851421
+    "christmas-eve-cold-supermoon": 1798008698.851421,
+    "how-a-three-step-ai-agent-stack-turns-one-paid-newsletter-is": 1798008886.8800642
   },
   "warmup": {
     "last_run": "2026-12-23 06:47",
