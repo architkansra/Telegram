@@ -32,11 +32,11 @@
   "last_commit": "eff2eefb5b6a9866c2616851b4b47031b13be001",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Top 10 AI stories of 2026 - Computer Weekly",
+    "topic": "bluesky-notification-router-that-sells-priority-alerts",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -229,7 +229,8 @@
     "ai-earning-tips-dec-2026-edition": 1798018178.992226,
     "a-9-mo-zapier-to-sheets-bot-that-flags-profitable-etsy-digit": 1798018209.6650388,
     "nvidia-s-70-billion-investment-spree-in-2026-deepens-ai-comp": 1798018562.322062,
-    "top-10-ai-stories-of-2026-computer-weekly": 1798018967.6859567
+    "top-10-ai-stories-of-2026-computer-weekly": 1798018967.6859567,
+    "bluesky-notification-router-that-sells-priority-alerts": 1798019001.9822407
   },
   "warmup": {
     "last_run": "2026-12-23 09:12",
