@@ -32,11 +32,11 @@
   "last_commit": "708f1a905620afe4856908da19ca0668c7f0c725",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Show HN: Tracking HN sentiment on AI labs and their models",
+    "topic": "\u0d15\u0d4d\u0d30\u0d3f\u0d38\u0d4d\u0d31\u0d4d\u0d31\u0d4d\u0d2f\u0d3e\u0d28\u0d4b \u0d31\u0d4a\u0d23\u0d3e\u0d33\u0d4d\u0d21\u0d4b",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -263,10 +263,10 @@
     "show-hn-tracking-hn-sentiment-on-ai-labs-and-their-models": 1798060167.4449854
   },
   "warmup": {
-    "last_run": "2026-12-23 21:06",
-    "spent": 37,
-    "queue_posts": 7,
-    "bank_posts": 5
+    "last_run": "2026-12-23 21:18",
+    "spent": 8,
+    "queue_posts": 2,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
