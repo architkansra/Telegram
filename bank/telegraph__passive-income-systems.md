@@ -1,86 +1,106 @@
 # Passive income systems
 
-# The Uncomfortable Truth About Building Income That Works While You Sleep
+# The Passive Income Systems That Actually Paid My Rent (And the Ones That Didn't)
 
-I used to believe passive income meant building something once and watching money arrive automatically. Three years and £47,000 in failed experiments later, I know better. The systems that actually work require more upfront effort than a second job — they just shift when that effort happens.
+I spent three years building what gurus call "passive income streams." Most failed. Two succeeded well enough that I haven't needed a W-2 job since 2019. Here's the honest breakdown of what worked, what didn't, and the specific numbers behind each.
 
-Here's what I've learned building revenue streams that now generate £3,200 monthly with roughly six hours of weekly maintenance.
+## The Mental Model Shift
 
-## The Definition Problem
+Stop thinking "passive." Think "front-loaded work, deferred payout." Every system below required 200–400 hours before the first dollar arrived. The "passive" part only kicks in after you've built the machine and debugged it.
 
-Most people confuse "passive" with "effortless." The IRS definition is useful: income from trade or business activities in which you don't materially participate. But that's tax law, not operational reality.
+## System 1: Digital Product Ladder (My Primary Income)
 
-My working definition: a system where the marginal cost of each additional unit sold approaches zero, and where your ongoing involvement is bounded and predictable. Not zero. Bounded.
+**What it is:** A tiered product suite solving one problem at increasing depth.
 
-The distinction matters because it determines what you build. If you expect zero work, you'll buy courses promising Amazon FBA riches and lose £15,000 like I did. If you accept bounded work, you'll build assets with genuine leverage.
+**My stack:**
+- **Free lead magnet:** 12-page PDF checklist (converts at 28% opt-in rate from cold traffic)
+- **$27 entry product:** 3-hour video course + templates (12% conversion from email list)
+- **$197 core product:** 8-week implementation program with weekly office hours (4% conversion)
+- **$997/year membership:** Ongoing templates, community, quarterly updates (18% annual churn)
 
-## The Three Systems That Survived
+**Traffic source:** SEO content + Pinterest (not Instagram, not TikTok). I publish 2 long-form articles monthly targeting 1,500–3,000 monthly search volume keywords with KD < 25.
 
-### 1. Digital Product Ladder (£1,800/month)
+**Numbers (12-month trailing):**
+- Email list: 8,400 subscribers
+- Monthly revenue: $14,200–$18,600
+- Hours/week maintenance: 6–8 (content + support + quarterly launches)
+- Customer support tickets: ~40/week (handled by one VA at $22/hr)
 
-I sell Notion templates for project managers. Started with a £27 template solving one specific problem: sprint planning for distributed teams. Took three weekends to build properly — including screen-recorded walkthroughs, a 12-page PDF guide, and email sequences.
+**The hard part:** Creating the $197 product took 340 hours over 11 weeks. Zero revenue during build. If you can't float that, start with the $27 product.
 
-Revenue progression:
-- Month 1: £340 (mostly friends and LinkedIn connections)
-- Month 3: £890 (organic search kicked in)
-- Month 6: £1,400 (added upsell: £67 advanced template)
-- Month 12: £1,800 (launched £197 cohort course)
+## System 2: Affiliate Content Sites (Declining but Still Pays)
 
-The system: Gumroad for delivery, ConvertKit for email, Notion for product creation, Ahrefs for keyword research. Total monthly tool cost: £89.
+**What it is:** Niche review/comparison sites monetized via Amazon Associates and SaaS affiliates.
 
-Maintenance: two hours weekly answering support emails, updating templates quarterly when Notion releases features, writing one blog post monthly targeting long-tail keywords like "Notion sprint planning template remote teams."
+**Current portfolio:** 3 sites in home office, pet tech, and indie software niches.
 
-The trade-off: platform risk. Gumroad takes 10% plus payment processing. If they change terms or disappear, I lose the storefront. I mitigate this by owning the email list (4,200 subscribers) and hosting backup downloads on my own domain.
+**Traffic:** 85% organic search, 15% email newsletter cross-promo.
 
-### 2. Affiliate Content Site (£900/month)
+**Numbers:**
+- Combined monthly revenue: $2,800–$4,100 (down from $7,200 peak in 2021)
+- Content costs: $0.08/word via trusted writer pool (I edit, don't write)
+- Link maintenance: 3 hours/month checking broken links, updating prices
+- Biggest risk: Google core updates. Lost 42% traffic overnight in March 2023. Recovered 60% over 8 months.
 
-A niche site reviewing ergonomic office equipment for people with chronic back pain. 47 articles, each targeting a specific keyword cluster: "best office chair for herniated disc L5-S1," "standing desk converter lower back pain," etc.
+**Honest limitation:** This model is dying for pure affiliate sites. Google prefers brands and first-party experience. I'm not starting new ones. I'm slowly converting existing traffic to my digital products.
 
-Built on WordPress with GeneratePress theme. Content costs: £0 (I wrote the first 30), then £120/article for two specialist writers I found on ProBlogger job board. They have physiotherapy backgrounds — crucial for credibility.
+## System 3: Print-on-Demand (Failed Twice, Works Now on Third Try)
 
-Traffic sources: 78% organic search, 12% Pinterest, 10% direct. No social media maintenance beyond pinning new articles to three relevant boards (takes 15 minutes weekly).
+**Attempt 1 (2018):** Generic motivational quotes on tees. $0 sales after 200 designs. Lesson: nobody searches "hustle harder t-shirt."
 
-Monetisation: Amazon Associates (4% on furniture), direct affiliate programmes from three manufacturers (8-12%), display ads via Mediavine (requires 50k sessions/month — took 14 months to qualify).
+**Attempt 2 (2020):** Niche hobby designs (mechanical keyboards, ergonomic setups). 400 designs, $312 lifetime revenue. Lesson: too niche, no search volume.
 
-Maintenance: four hours monthly updating prices, checking broken links with Screaming Frog, adding comparison tables when new models launch. One full content audit annually.
+**Attempt 3 (2022–present):** Professional template bundles for Notion, Obsidian, Figma. Sold as "printables" on Etsy + own Shopify.
 
-The limitation: Google algorithm updates. The March 2023 core update dropped traffic 34% overnight. Recovery took six months of improving E-E-A-T signals — adding author bios with credentials, original product photography, comparison videos. Diversification across traffic sources is the only real defence.
+**What changed:**
+- Solved actual workflow problems (meeting notes, project trackers, habit systems)
+- Targeted keywords: "Notion project management template" (2,400/mo), "Obsidian daily note template" (1,800/mo)
+- Priced at $12–$22 (impulse buy, low refund rate)
+- Built email capture on delivery PDF → upsell to $27 course
 
-### 3. Micro-SaaS Tool (£500/month)
+**Numbers:**
+- 47 active listings
+- Monthly revenue: $1,800–$3,200
+- Hours/month: 4 (new designs + keyword research + ad spend management)
+- Etsy ads: $0.35 CPC, 3.2% conversion, 4.1x ROAS
+- Shopify organic: growing 15% MoM via SEO
 
-A Chrome extension that extracts action items from Notion meeting notes and pushes them to Linear/Trello/Asana. Built by a developer I hired on Upwork (£3,200 fixed price, six weeks). I handle product decisions, support, marketing.
+**Trade-off:** Platform dependency. Etsy can suspend you. Algorithm changes kill traffic overnight. I'm aggressively moving buyers to my email list (currently 34% opt-in rate post-purchase).
 
-Pricing: £8/month or £78/year. 64 paying users. Churn: 3.2% monthly. LTV: £187.
+## System 4: Course Licensing (The Surprise Winner)
 
-Growth channel: Product Hunt launch (£0, 340 signups, 47 converted), SEO for "Notion to Linear integration" (12 articles, 890 monthly visits), Chrome Web Store optimisation.
+I licensed my $197 course to a corporate training provider for $8,000/year + $15/seat over 50 seats.
 
-Maintenance: one hour weekly support tickets, monthly feature requests review, quarterly developer retainer (£400) for browser compatibility updates.
+**How it happened:** A student worked at a 200-person agency. She pitched my course as their onboarding module. I said yes to a pilot.
 
-The hard truth: this is the least "passive" of the three. Browser API changes break things. Users expect rapid support. But the revenue per hour invested is highest, and the asset value is substantial — similar tools sell for 3-5x ARR on Acquire.com.
+**Structure:**
+- They white-label the content (remove my branding, add theirs)
+- I update content annually (8–10 hours work)
+- They handle all support, delivery, billing
+- Contract: 3-year term, 30-day termination clause either side
 
-## The Meta-System: How They Connect
+**Revenue:** $11,200 first year (50 seats + base), $14,800 second year (120 seats).
 
-These aren't three isolated bets. They're a portfolio with deliberate overlap:
+**Limitation:** One client = concentration risk. I'm negotiating with two more but sales cycle is 6–9 months.
 
-- The Notion templates feed the affiliate site (I link to recommended chairs in my "home office setup" template)
-- The affiliate site captures emails for the template newsletter (lead magnet: "7 Notion templates for pain-free productivity")
-- The Chrome extension users become template customers (onboarding email sequence includes 20% discount code)
-- All three build the same email list, segmented by interest
+## The Tool Stack (What I Actually Use)
 
-This cross-pollination means each new customer has 2.3x the lifetime value of a single-channel acquisition. The system compounds.
+| Function | Tool | Monthly Cost |
+|----------|------|--------------|
+| Email/list | ConvertKit | $149 |
+| Course platform | Circle | $99 |
+| Landing pages | Carrd + ConvertKit | $19 |
+| Payments | Stripe + ThriveCart (one-time $495) | ~$40 |
+| SEO | Ahrefs Lite | $99 |
+| Keyword research | LowFruits | $29 |
+| Design | Figma (free tier) | $0 |
+| Project mgmt | Notion | $0 |
+| VA management | Slack + Loom | $0 |
+| Analytics | Google Analytics + Search Console | $0 |
+| **Total** | | **~$435/mo** |
 
-## The Real Costs Nobody Mentions
+## The One Honest Trade-Off Nobody Talks About
 
-**Opportunity cost:** The 18 months before meaningful revenue arrived. I worked evenings and weekends while keeping my consulting practice. If you need income this month, build a service business instead.
+**You cannot build these in parallel.** I tried. Failed miserably.
 
-**Psychological cost:** The silence. Months of publishing, building, optimising with zero feedback. No client meetings, no immediate validation. You need internal metrics to trust — I tracked "assets completed" (articles published, templates launched, features shipped) rather than revenue.
-
-**Technical debt:** The Chrome extension needs a Manifest V3 migration (£800 estimated). The affiliate site needs schema markup overhaul. The template delivery needs migration from Gumroad to self-hosted for margin improvement. Maintenance isn't optional — it's the price of compounding.
-
-**Tax complexity:** Three income streams, mixed VAT treatment (digital services to EU consumers require OSS registration), allowable expenses across shared tools. I pay an accountant £180/month. Worth every penny.
-
-## The Decision Framework
-
-Before starting any new stream, I run it through this filter:
-
-1. **Marginal cost test:** Does the 1,000th unit cost significantly less than the 1st? (Templates:
+Year 1: Built digital product ladder. Ignored
