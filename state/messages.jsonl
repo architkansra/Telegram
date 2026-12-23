@@ -1,5 +1,3 @@
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 22/30, queue total 8, bank total 3", "ts": "2026-12-23T14:57:32Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "21 campaigns live, 0 naye, 17 bade-budget", "ts": "2026-12-23T14:57:41Z"}
 {"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-23T14:57:48Z"}
 {"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "18 sources, 2 naye videos ready, kind={'youtube': 2, 'kick': 0, 'manual': 13, 'twitch': 1}, searches=1", "ts": "2026-12-23T14:57:56Z"}
 {"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-23T14:58:19Z"}
@@ -398,3 +396,5 @@
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): december 23 gold rates india", "ts": "2026-12-23T15:44:44Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T15:44:54Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-23T15:44:54Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T15:45:07Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-23T15:45:07Z"}
