@@ -1,43 +1,62 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income  
+# How I Built Small Passive Income Streams With AI Tools
 
-I have built several streams of passive income by combining off‑the‑shelf AI services with simple automation workflows. Below is the exact setup I use, the tools involved, the steps I follow, and the realistic trade‑off I accept.
+I didn't quit my job to do this. I carved out two evenings a week and tested a handful of AI-assisted income ideas. Most failed quietly. Three produced small but real recurring revenue. Here's the honest breakdown, including the one that still loses me sleep.
 
-## 1. Choose a evergreen niche  
+## What "passive" actually means here
 
-I start by selecting a topic that consistently attracts search traffic, such as “budget travel tips,” “home office ergonomics,” or “beginner gardening.” The niche is broad enough to allow many sub‑articles but specific enough to rank well in search engines.
+Nothing is fully passive. Each stream needed an upfront build and occasional maintenance. My goal was to push effort to the front and keep ongoing work under an hour a week. If a project demanded daily attention, I killed it.
 
-## 2. Create a website  
+## Stream 1: A niche template pack ($19, sold 47 copies)
 
-I use WordPress because it offers a low‑cost hosting plan (approximately $5 per month) and a large library of SEO plugins. After installing a clean theme, I configure the Yoast SEO plugin, set up a sitemap, and enable caching to keep page load times under two seconds.
+I noticed freelancers in one specific profession kept asking the same question in forums: how to structure a client onboarding doc. I built a template pack with a language model drafting the sections and an image generator producing the cover art.
 
-## 3. Generate content with AI  
+- Build time: roughly 12 hours
+- Ongoing time: about 2 hours a month answering buyer questions
+- Revenue: $893 before platform fees, then steady $40–$90 a month
+- Biggest surprise: buyers cared more about the checklist than the pretty design
 
-For each article I use the OpenAI API (GPT‑4) to draft outlines and full texts. I feed the model a brief prompt that includes the target keyword, desired word count (typically 1,200 words), and a list of sub‑headings. The API cost is $0.02 per 1,000 tokens; a 1,200‑word article consumes about 1,500 tokens, so the expense per piece is roughly $0.03. I schedule the API calls with a simple Python script that runs on a free-tier AWS Lambda function, incurring less than $1 per month in compute costs.
+The trick was narrowing the niche until it felt almost too small. Broad template packs drown in search results. Specific ones convert.
 
-## 4. Publish and optimize  
+## Stream 2: A small content site with programmatic pages
 
-Once the AI draft is generated, I review it for factual accuracy and readability. I make minor edits — usually 10‑15% of the text — to add personal anecdotes and ensure the voice matches my brand. After publishing, I set up Google Analytics to track organic traffic and Google AdSense to capture ad revenue. On average, each article generates $2–$5 per month after the first three months, when the content begins to rank.
+I picked a topic with stable, evergreen demand and low competition: comparison pages for a boring B2B tool category. I used an API to generate first drafts of structured comparison tables, then edited every page by hand before publishing.
 
-## 5. Automate social sharing  
+- Pages published: 38
+- Time per page after editing: ~25 minutes
+- Monthly revenue after six months of indexing: $110–$260 from display ads and one affiliate program
+- Traffic source: almost entirely organic search
 
-To keep the traffic flow steady without manual effort, I connect the WordPress site to Zapier. When a new post is published, Zapier triggers a tweet, a LinkedIn post, and a Reddit submission using pre‑written templates. This automation saves roughly 5 hours per week that would otherwise be spent on manual promotion.
+The editing step mattered. Unedited AI pages ranked poorly and, honestly, read like garbage. The human pass is where the value came from.
 
-## 6. Monetize with affiliate links  
+## Stream 3: An automated research digest
 
-I join Amazon’s affiliate program and embed relevant product links within each article. Using a spreadsheet, I track click‑through rates and conversion percentages. For a 2,000‑word article that includes three affiliate links, I typically see a 1% conversion rate, resulting in $15–$30 in monthly commissions.
+I set up a pipeline that collects public RSS feeds and new papers in a narrow field, summarizes them, and emails a weekly digest to subscribers. A small group pays $5 a month.
 
-## 7. Scale with additional AI tools  
+- Subscribers: 63
+- Monthly revenue: ~$315 before payment fees
+- Build time: one weekend plus a week of debugging
+- Ongoing time: 30 minutes a week reviewing the draft before it sends
 
-For visual content, I employ Canva’s AI image generator (free tier) to create featured images, and I use Synthesia to produce short video summaries that I embed on the page. Both tools add value without significant ongoing cost, and they increase average time on page, which improves SEO rankings.
+The limitation here is real: the summarizer occasionally hallucinates a citation. I catch most of them in review, but I worry about the one I miss. I added a disclaimer and a "report an error" link, which has saved me twice.
 
-## 8. Monitor and iterate  
+## What didn't work
 
-Every month I review the analytics dashboard to identify posts with declining traffic. If a page’s impressions drop below 100 per month, I refresh the content using the same AI prompt, update statistics, and republish. This iterative process maintains a steady income stream with minimal additional effort.
+- A faceless video channel. Too much production friction, and the output felt hollow.
+- A "done-for-you" AI consulting offer. Clients wanted custom work, which is a job, not passive income.
+- Reselling AI-generated art prints. Margins evaporated after printing and shipping costs.
 
-## Honest limitation  
+## The honest trade-off
 
-The primary trade‑off is the need for occasional manual editing. While the AI can produce coherent drafts, it sometimes generates factual errors or repetitive phrasing. I must allocate roughly 1–2 hours per article to quality‑check and refine the text, which reduces the overall “set‑and‑forget” nature of the model. This time investment is the cost I accept for the speed and low upfront expense of AI‑driven content creation.
+Every stream depends on platforms I don't control: search algorithms, marketplaces, email deliverability. The income is small enough that a single algorithm change could zero it out. I treat this as supplemental money, never as a salary replacement. That mental framing keeps me from over-investing in any one channel.
 
-By following these concrete steps and using the specific tools listed, I have established a reliable passive income stream that continues to generate revenue without daily active involvement. The system scales with each new article, and the only ongoing requirement is periodic oversight to maintain quality.
+## A simple starting checklist
+
+1. Pick one boring, specific niche with stable demand.
+2. Build the smallest possible product or page set.
+3. Use AI for the first draft only; do a human editing pass.
+4. Publish, then wait at least two months before judging results.
+5. Track time spent, not just money earned. If ongoing time creeps above one hour a week, simplify or shut it down.
+
+Start with one stream. Get it to a
