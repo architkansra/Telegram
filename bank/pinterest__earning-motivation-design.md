@@ -1,90 +1,105 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Actually Drive Earning Motivation Clicks
+# How I Design Earning-Motivation Pins That Actually Get Saved
 
-I've spent three years testing pin designs for the "make money online" niche across six different accounts. The pins that consistently outperform aren't the prettiest—they're the ones that match the searcher's exact mental state at 11 PM on a Tuesday.
+Most pins I see in the "money motivation" space are noise. Loud gradients, fake Lambo photos, vague quotes like "manifest wealth." They get scrolled past. The pins that actually get saved, repinned, and clicked through share a different DNA: they feel like a small, specific promise.
 
-## The Core Problem Most Creators Miss
+Here is the exact system I use to design them.
 
-People searching "side hustle ideas" or "passive income streams" aren't browsing for inspiration. They're anxious. They need rent money. They're tired. Your pin has three seconds to prove you respect that reality.
+## The One-Promise Rule
 
-I learned this the hard way after 400+ pins that averaged 12 outbound clicks monthly. The redesign that changed everything: removing every decorative element that didn't directly answer "what do I do first?"
+Every pin carries exactly one promise. Not three. Not "make money + save time + quit your job." One.
 
-## The Framework That Works
+Examples that work:
+- "Save $200 this month using the envelope method"
+- "One hour a day = $300/month side income (math inside)"
+- "The 5-minute budget check that caught my $140 leak"
 
-### 1. Headline Placement: Top 15% of Pin Real Estate
+Examples that fail:
+- "How to get rich in 2024"
+- "Money tips for everyone"
 
-Pinterest crops pins at 2:3 ratio in feed. Your headline must survive that crop.
+The pin image states the promise. The description delivers the first step. The link delivers the rest. If the promise needs two sentences, it is two pins.
 
-**My template:**
-- Font: Inter Bold, 48pt minimum
-- Color: #1a1a1a on #fafafa background (not pure white—reduces eye strain)
-- Max 6 words, ideally 4
-- Example: "3 Digital Products Under $50 Startup Cost"
+## Canvas and Layout
 
-### 2. The "First Step" Visual Proof
+I design at 1000 x 1500 px (2:3) in Figma. Vertical always. Anything else gets cropped in the home feed.
 
-Don't show lifestyle shots. Show the actual interface.
+My layout grid:
+- Top 15%: hook (the promise, max 7 words)
+- Middle 55%: visual proof or one graphic (chart, screenshot, checklist)
+- Bottom 20%: small logo + URL
+- Bottom 10%: breathing room, never text
 
-For a printable planner pin: screenshot the Notion template with sample data visible. For affiliate marketing: show the ClickBank dashboard with $0.00 earnings blurred but the "Create HopLink" button highlighted in red.
+Text rules I hold to:
+- Maximum 3 lines on the image total
+- One font family, two weights (700 for hook, 400 for sub)
+- Contrast ratio minimum 4.5:1 against background
+- No more than two colors plus white/black
 
-Tools I use:
-- **CleanShot Mac** ($29 one-time) for annotated screenshots
-- **Figma** (free tier) for pin assembly—artboards set to 1000x1500px
-- **Remove.bg** API ($0.20/image) for clean product cutouts
+I keep a Figma template file with 6 layouts. I never design from blank. Blank canvas is where consistency dies.
 
-### 3. Numbered Micro-Steps in the Lower Third
+## Color Psychology That I Actually Use
 
-Three steps max. Each step: verb + noun + time estimate.
+Money pins convert better in specific palettes. After testing roughly 400 pins over 18 months:
 
-```
-1. Choose niche (15 min)
-2. Build lead magnet (2 hrs)
-3. Run $5/day ads (ongoing)
-```
+- Deep navy + warm gold (trust + reward): highest save rate for budgeting content
+- Forest green + cream (growth + calm): best for investing/saving content
+- Charcoal + mint (focus): best for productivity-meets-income content
+- Avoid pure red (urgency) and neon (cheap) — both tanked in my tests
 
-Font: Inter Medium, 28pt. Icons: Heroicons outline set (free). Each step gets a 24px numbered circle in #2563eb.
+I use Coolors to lock a 4-color palette per niche and reuse it for months. Consistency builds recognition faster than novelty.
 
-### 4. Trust Signal Bar (Bottom 8%)
+## The Hook Formula
 
-Small but critical. Mine includes:
-- "0 coding required" badge
-- "Updated Jan 2024" (I update quarterly—see limitation below)
-- Profile photo + "@yourhandle" for accountability
+Hooks follow one of three structures:
 
-## Color Psychology That Converts
+1. Number + timeframe + outcome: "Save $500 in 30 days"
+2. Specific small action: "Cancel these 3 subscriptions today"
+3. Reframe: "You don't need more income, you need fewer leaks"
 
-After A/B testing 40 color schemes across 12,000 impressions:
+I write 10 hooks per pin idea, then pick the one that fits in 7 words without shrinking the font below 48pt. If it needs smaller font, the hook is too long.
 
-| Scheme | CTR | Save Rate | Best For |
-|--------|-----|-----------|----------|
-| Navy #1e3a8a + Amber #f59e0b | 2.8% | 4.1% | High-ticket courses |
-| Emerald #059669 + Cream #fefce8 | 3.4% | 5.2% | Low-cost digital products |
-| Slate #475569 + Rose #f43f5e | 2.1% | 3.8% | Service-based offers |
+## Visual Proof Over Decoration
 
-Emerald/cream wins for "earning motivation" specifically. It signals growth without aggression.
+The middle of the pin must prove the promise. Options:
+- A real (blurred) bank transaction screenshot
+- A simple bar chart showing before/after
+- A 4-item checklist with checkboxes
+- A mockup of a spreadsheet with one highlighted row
 
-## The Workflow (22 Minutes Per Pin)
+Stock photos of money, coins, or businessmen killed my click-through. Real artifacts outperform decoration every time. I photograph my own notebooks and screens — phone quality is fine.
 
-1. **Keyword pull** (3 min): Pinterest Trends + AnswerThePublic free tier → 5 long-tail phrases
-2. **Outline in Notion** (2 min): Headline + 3 steps + trust signals
-3. **Screenshot capture** (5 min): CleanShot, annotate with red arrows/circles
-4. **Figma assembly** (8 min): Drop into template, swap text, export PNG
-5. **Pin scheduling** (4 min): Tailwind Create (free 20 pins/mo) → 3 board rotations
+## Description and SEO
 
-Batch 10 pins per sitting. Context switching kills quality.
+Pinterest search is underrated. I treat the description like a mini blog post:
 
-## Metrics I Track Weekly
+- First sentence repeats the hook naturally
+- 2-3 sentences expanding the promise
+- One specific keyword phrase (e.g., "budgeting for beginners" not "money tips")
+- One call to action: "Save this pin for later" or "Click through for the full template"
+- 3-5 hashtags, niche-specific, never generic #money
 
-- **Outbound click rate** (target: >2.5%)
-- **Save-to-click ratio** (target: <3:1—high saves/low clicks = inspiration porn)
-- **7-day repin velocity** (should peak day 2-3, not day 1)
-- **Cost per email subscriber** from pin traffic (my north star)
+I use Pinterest's own search bar to find keyword phrases by typing partial queries and reading autocomplete. Free, and more accurate than any tool I have paid for.
 
-## One Honest Limitation
+## Posting Cadence and Testing
 
-**Seasonal decay is real.** My "tax refund side hustle" pins crater after April 15. "Holiday gift income" pins die January 2. I rebuild 30% of my pin library quarterly. The evergreen ones—"Pinterest affiliate marketing setup," "Notion template creation"—hold steady for 18+ months. But nothing stays evergreen forever in this niche. Plan for quarterly refreshes or watch CTR drop 40% year-over-year.
+I post 3 pins per day, scheduled a week ahead via Pinterest's native scheduler. Each pin links to a real destination — a blog post, a free template, a newsletter. Pins with no destination or vague "link in bio" waste the algorithm's trust.
 
----
+Testing protocol: I change one variable per batch of 10 pins — color, hook structure, or visual type. I log save rate and outbound clicks in a Google Sheet after 14 days. Pin lifespan is long; judging at 24 hours is meaningless.
 
-**Next step:** Open Figma. Build one template with your brand colors. Produce five pins this week using only the framework above. Measure. Iterate. The design system compounds; the one-off pins don't.
+## The Honest Trade-off
+
+Here is the limitation I hit: this system rewards patience and punishes perfectionism. A pin designed at 90% quality and posted on schedule outperforms a pin at 100% quality posted late or not at all. I have a folder of "finished" pins I never published because I kept tweaking. Those pins earned zero. The imperfect ones earned hundreds of saves. If you are a designer who cannot let go, this will frustrate you — build a hard stop rule (two revisions max, then publish) or the system stalls.
+
+## Quick Checklist Before Publishing
+
+- [ ] One promise, stated in 7 words or fewer
+- [ ] 1000 x 1500 px
+- [ ] Contrast passes 4.5:1
+- [ ] Real artifact in the middle, no stock money photos
+- [ ] Description has keyword + CTA
+- [ ] Destination link works and is mobile-friendly
+- [ ] Logged in tracking sheet
+
+That is the whole system. It is not clever. It is repeatable, and repeatable is what compounds.
