@@ -1,71 +1,67 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows That Don't Fall Apart
+# Building AI Agent Workflows That Actually Ship
 
-I spent three months watching my multi-agent system confidently hallucinate a refund policy that didn't exist. The agents were fast, polite, and wrong. That failure taught me more than any framework tutorial ever did.
+I spent six weeks last year rebuilding a customer-support assistant three times before it stopped hallucinating refund policies. The difference between the first attempt and the third wasn't the model — it was the workflow around it. An AI agent is just a loop: observe, decide, act, repeat. Most teams I've watched fail treat that loop like a chatbot with extra steps. Here's what I've learned shipping agent workflows in production.
 
-Here is the architecture I use now. It is not clever. It is boring on purpose.
+## What an agent workflow actually is
 
-## The Pattern: One Router, Specialized Workers, A Critic
+A plain LLM call takes input and returns output. An agent adds a loop: the model inspects the current state, picks a tool, observes the result, and decides whether to act again or stop. My simplest production agent has five steps and two tools. My most complex has fourteen steps and eleven tools. The gap between those two numbers is where most of the engineering lives.
 
-I split every workflow into three roles.
+The core components I always define explicitly:
 
-**Router.** A cheap, fast model reads the incoming request and classifies it into one of five buckets: billing, technical, account, escalation, or unclear. I use GPT-4o-mini for this. It costs fractions of a cent per classification and runs in under 400ms. The router outputs only a label and a confidence score. Nothing else.
+- **State**: a typed object holding the conversation, tool results, and any intermediate decisions. I use a dataclass in Python with explicit fields, not a loose dict. Loose dicts drift.
+- **Tools**: functions with JSON schemas. I cap at roughly eight tools per agent. Beyond that, tool selection accuracy drops measurably.
+- **Decision policy**: the prompt that tells the model when to stop, when to retry, and when to escalate to a human.
+- **Termination rules**: a hard step limit (I use twelve) plus a token budget (I use 40,000 tokens per run).
 
-**Worker.** A more capable model handles the actual task. I use Claude Sonnet or GPT-4o depending on the domain. Each worker gets a single system prompt, a narrow tool set, and a hard token budget of 2,000 output tokens. I never let one worker do two things. If a task needs both a database lookup and an email draft, that is two workers, not one.
+## The architecture I actually use
 
-**Critic.** A third model reviews the worker output against a checklist I wrote by hand. The critic checks for: fabricated facts, unsupported claims, policy violations, and tone mismatches. It returns a verdict of pass or fail plus one sentence of reasoning. If fail, the task retries once with the critic's feedback appended. If it fails again, it goes to a human queue.
+I've tried single-agent and multi-agent designs. Single-agent with good tools wins more often than people expect. Multi-agent shines when tasks decompose cleanly into independent subtasks with different expertise.
 
-That retry cap matters. Without it, agents loop forever and burn money.
+My default stack:
 
-## A Concrete Example: Support Ticket Triage
+- **Orchestration**: LangGraph for stateful flows with branches and retries. I've also used CrewAI for simpler role-based pipelines. LangGraph gives me more control; CrewAI gets me to a prototype faster.
+- **Model routing**: a fast model (I use a small, cheap one) for tool selection and routing, a stronger model for final synthesis. This roughly halves cost versus running everything through the strongest model.
+- **Memory**: short-term is the conversation window. Long-term is a vector store queried only when the agent explicitly calls a `search_memory` tool. I never auto-inject memory — it bloats context and degrades decisions.
+- **Observability**: every run logs each step, tool call, latency, and token usage. Without this, debugging is guesswork.
 
-A customer emails: "I was charged twice and your app keeps crashing."
+## A concrete workflow example
 
-1. Router classifies as billing (confidence 0.91).
-2. Billing worker receives the ticket, calls the payment API to fetch transactions, and drafts a refund explanation.
-3. Critic checks the draft. It notices the worker claimed a refund was "processed" when the API only returned pending status. Verdict: fail.
-4. Worker retries with feedback. Second draft says "initiated, pending review."
-5. Critic passes. Output sent to customer with a human-in-the-loop flag for the refund itself.
+Take a support-ticket triage agent. Input: a ticket. Output: either a drafted reply, a refund action, or an escalation.
 
-Total latency: about 6 seconds. Cost per ticket: roughly $0.004. Before this architecture, the same flow took 45 seconds and cost $0.031 because one agent did everything in a single long chain.
+The steps:
 
-## Tools I Actually Use
+1. Classify intent (billing, technical, account).
+2. Fetch relevant account data via a `get_account` tool.
+3. Search the knowledge base via a `search_kb` tool, top three results.
+4. Decide: reply, refund, or escalate.
+5. If refund: validate against policy tool, then call `issue_refund` with the approved amount.
+6. Draft response grounded in retrieved KB snippets.
+7. Human review gate for refunds over a threshold.
 
-- **LangGraph** for state management. The graph structure forces me to make transitions explicit. I can see every edge between nodes.
-- **Pydantic** for output validation. Every worker returns a typed schema. If the model emits garbage, Pydantic rejects it before it reaches the critic.
-- **Redis** for short-term memory between agent steps. I store tool results with a 10-minute TTL. No long-term memory by default.
-- **OpenTelemetry** for tracing. Every agent call, tool call, and retry gets a span. When something breaks, I can replay the trace.
+The refund threshold is $50 in my setup. Anything above goes to a human. This single rule cut erroneous refunds to near zero.
 
-I do not use agent frameworks that hide the control flow. If I cannot draw the state machine on a whiteboard in two minutes, I will not ship it.
+## Failure modes I've hit
 
-## The Hard Part: Tool Design
+**Tool sprawl.** I once gave an agent twenty-three tools. Tool selection accuracy collapsed. Trimmed to six. Accuracy recovered. If a tool isn't used in twenty runs, delete it.
 
-The biggest mistake I made early on was giving agents too many tools. I started with 12 tools per worker. Accuracy dropped below 60%. I cut it to 3 tools per worker and accuracy jumped to 91%.
+**Silent loops.** The agent calls the same tool repeatedly with slightly different arguments. I fixed this by tracking tool-call hashes in state and forcing a stop after three identical calls.
 
-Each tool description is now under 40 words. Parameters are typed. Return values are small JSON objects, never raw HTML or full database rows. I truncate anything over 500 characters.
+**Context rot.** Long conversations degrade the model's focus. I summarize tool results aggressively — keep only the fields the decision needs, drop raw payloads.
 
-I also added a rule: a worker may call at most 4 tools per turn. After that, it must summarize and hand off. This prevents the agent from entering a research spiral where it calls tool after tool without ever producing an answer.
+**Over-trusting outputs.** I never let an agent's final answer reach a user without a validation step. For structured outputs, I parse against a schema and retry on failure up to twice.
 
-## Memory Strategy
+## Measuring whether it works
 
-I do not give agents persistent memory across sessions. It sounds useful and it is dangerous. Old context poisons new decisions. Instead, I pass a structured summary of relevant facts as part of the prompt. The summary is generated by a separate summarizer agent and is limited to 300 tokens.
+I track three numbers:
 
-For multi-turn conversations, I keep the last 4 messages verbatim and summarize the rest. Anything older than that is dropped. This keeps the context window clean and predictable.
+- **Task success rate**: did the agent complete the goal? I define this per workflow with explicit acceptance criteria.
+- **Cost per successful run**: total tokens divided by successful runs. My support triage agent runs about $0.04 per successful task.
+- **Human escalation rate**: percentage of runs that hit a human. Too low means the agent is overconfident; too high means it's underperforming. I target 10–20%.
 
-## Honest Limitation
+## The trade-off I keep hitting
 
-The critic agent is the weakest link. It catches obvious errors well, but it shares the same blind spots as the worker because both are LLMs trained on similar data. If the worker confidently hallucinates something that sounds plausible, the critic often lets it through. My mitigation is a human review queue for high-stakes outputs and a growing set of golden examples I test against weekly. But the fundamental problem remains: an LLM checking an LLM is not a real verification layer. It is a speed bump, not a wall.
+Every gain in autonomy costs control. More agent steps means more capability and more variance. The honest limitation: agent workflows are harder to test than traditional code because outputs are probabilistic. I mitigate with evaluation sets of fifty to one hundred labeled cases run on every change, plus human review of a random sample weekly. That doesn't make it deterministic. It makes the variance visible and bounded.
 
-## Results After Six Iterations
-
-- Hallucination rate on factual outputs: down from 14% to 2.3%.
-- Average cost per workflow: down from $0.031 to $0.006.
-- p95 latency: down from 48 seconds to 9 seconds.
-- Human escalation rate: up from 3% to 11%. This is actually good. I would rather escalate than ship wrong answers.
-
-## What I Would Tell My Past Self
-
-Do not build the clever version first. Build the boring version with explicit routing, narrow tools, and a critic that you do not trust. Add complexity only when you have a metric proving the simple version fails. Measure hallucination rate before you measure latency. Latency problems are fixable. Trust problems are not.
-
-If you are starting today, pick one workflow, give it three agents, cap retries at one, and instrument everything. You will learn more in a week than in a month of framework tutorials.
+If you're starting out, build one tool, one loop, one clear stop condition. Ship that. Complexity earns its place only when the simple version fails at something specific.
