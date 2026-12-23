@@ -32,11 +32,11 @@
   "last_commit": "12538fc17290c2af9478c6a9b2ec34df291f5e0d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Content automation - Dec 2026 edition",
+    "topic": "Europe bets on factory know-how in AI robot race against US, China - Reuters",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "devto",
     "used_by": [
-      "wordpress"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -239,7 +239,8 @@
     "ethbench-how-well-does-ai-understand-ethereum-ethereum-org": 1798031419.9766684,
     "madhuri-dixit-personality-rights-lawsuit": 1798031547.9927883,
     "i-run-four-agents-from-four-files-here-is-every-line-of-the-": 1798031731.3625615,
-    "content-automation-dec-2026-edition": 1798032270.0280817
+    "content-automation-dec-2026-edition": 1798032270.0280817,
+    "europe-bets-on-factory-know-how-in-ai-robot-race-against-us-": 1798033130.6497257
   },
   "warmup": {
     "last_run": "2026-12-23 13:27",

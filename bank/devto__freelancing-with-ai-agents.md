@@ -1,34 +1,61 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Workflow That Holds Up
+# How I Use AI Agents to Deliver Freelance Work Faster (Without Losing Quality)
 
-I started adding AI agents to my freelance pipeline a few years ago, not because they were trendy, but because I needed to take on more clients without burning out on repeatable tasks. What followed was a shift in how I structure projects, set rates, and deliver value—without compromising the human judgment that clients hire me for.
+I've been freelancing on Upwork for about four years. Eighteen months ago I started building small agent workflows into my delivery process, and my weekly billable hours went from 32 to roughly 50 without adding more working days. The money side improved too, but the bigger change was that I stopped turning down projects I would have skipped before.
 
-### The Three Agents I Keep in the Rotation
+This isn't a post about replacing your brain with a bot. It's about where agents actually save time in real client work, and where they'll quietly ruin you if you trust them too far.
 
-I don’t build custom systems from scratch. I use three purpose-built agents that fit into a single, repeatable workflow:
+## The three places agents earn their keep
 
-1. **Research Agent** – I prompt it to pull industry data, competitor summaries, and trend angles. On a typical project, this cuts my prep time from roughly eight hours to under two. The summaries are usually about 90% accurate out of the gate, which means I spend less time hunting and more time deciding what matters.
+### 1. First drafts of structured deliverables
 
-2. **Writing Agent** – I ask it to draft outlines and first sections, specifying tone, word count, and three key points. I cap the first draft at 600 words and request three revision rounds. With that structure, the edit cycle drops from about three days to roughly six hours total.
+The biggest time sink in my work isn't thinking. It's producing the first 80% of a deliverable that follows a pattern I've done before. API integration docs, migration checklists, test plans, README scaffolding, data mapping spreadsheets.
 
-3. **Code/Execution Agent** – If a project involves data cleaning, simple scripts, or API testing, I hand off the routine parts. It catches edge cases I might miss after a long day of client calls, but I always review the output before it goes to the client.
+I built a small agent in Claude's agent SDK that takes a client's repo or spec, asks me three clarifying questions, then generates a structured first draft. It writes to markdown files in a folder I review. The key word is first draft. I never send agent output to a client. I treat it like a junior dev's pull request.
 
-### Concrete Numbers From My Practice
+For a typical API integration doc, my drafting time went from four hours to about forty minutes, and most of that forty minutes is reading and correcting. The agent gets the structure right. It gets the tone wrong about half the time, and it invents endpoint parameters roughly one in five runs. That last part matters, which I'll get to.
 
-Last year, I averaged about 12 client projects per quarter using this setup. My effective hourly rate increased by roughly 18% because I spent less time on administrative drudgery and more time on strategy and check-ins. I don’t track every minute, but the pattern is consistent: the agents handle the predictable, I handle the decisions.
+### 2. Research and synthesis across many sources
 
-The specific tools I rely on vary, but the workflow stays the same: brief → agent output → human edit → client delivery. I’ve found that setting clear boundaries—word limits, revision counts, and explicit tone prompts—keeps the agent useful without letting it drift off track.
+Clients hire me for opinions, not just code. That means reading. A lot of reading. Specs, competitor docs, library changelogs, Stack Overflow threads, GitHub issues.
 
-### The One Honest Trade-Off
+I use an agent with web search and a retrieval tool to gather and summarize. I give it a specific question, not a vague topic. "What are the known limitations of Redis Stream consumer groups when running across multiple Redis Cluster shards?" gets me a useful three-page synthesis with links. "Tell me about Redis" gets me garbage.
 
-The limitation is that AI agents aren’t naturally attuned to a nuanced brand voice. They need a handful of upfront examples, a clear style guide, and often a “voice check” round before they sound like me. Until I provide that grounding, the output can feel generic or flat. I’ve learned to budget about 30 minutes of my time for voice calibration per new client, and I’m upfront about that with anyone I onboard.
+The discipline here is writing good questions. I keep a file of prompt templates I've refined over months. Each one has a specific output format and a "what to ignore" section. That second part is what keeps the agent from padding responses with irrelevant context.
 
-### What stays true, no matter when you read this
+### 3. Repetitive code transformation
 
-- AI agents are tools, not replacements for client trust or strategic thinking.
-- A repeatable workflow—brief, agent output, human edit, delivery—scales better than ad-hoc efforts.
-- Setting explicit limits on output length, revision rounds, and tone keeps the agent productive without surrendering control.
-- The trade-off is always: more efficiency in exchange for upfront calibration and ongoing quality checks.
+Renaming conventions across a codebase. Converting a REST API to GraphQL resolvers. Migrating from one ORM to another. These are mechanical tasks that eat an afternoon and produce no insight.
 
-If you’re thinking about adding agents to your freelance line, start with one task that eats up your time each week, pick a tool that handles that specific type of work, and measure the time saved before scaling up. The goal isn’t to automate the whole practice; it’s to free up the hours you need for the work only you can do.
+I use Cursor with custom agent rules for codebase-wide edits, and for bigger migrations I write a one-off agent using the OpenAI Agents SDK with file system tools. The agent reads files, proposes changes, and applies them one at a time with a diff I approve. It's slow by design. Speed without review is how you ship bugs that take a week to find.
+
+## The tools I actually use
+
+I'm not loyal to any single stack. Here's what's in rotation:
+
+- **Claude agent SDK** for document and research agents. Strong at following structured output formats. Weak at knowing when to stop researching.
+- **OpenAI Agents SDK** for codebase agents. Better tool calling reliability in my experience, though the two converge.
+- **Cursor** for in-editor agent edits with human-in-the-loop approval.
+- **Aider** for terminal-based refactoring sessions when I want to see every diff.
+- **LangSmith** for tracing when an agent misbehaves and I need to find which tool call went wrong. This is non-optional. Without tracing you're debugging blind.
+
+I use LangSmith even for small agents. The cost is low and the first time you catch an agent calling the wrong tool three steps deep, you'll never skip tracing again.
+
+## The honest limitation
+
+Here's the trade-off nobody selling courses mentions. Agents are confident. They produce output that looks finished, sounds professional, and is wrong in ways that take longer to find than doing it yourself would have.
+
+I caught an agent writing an integration guide that referenced an endpoint that doesn't exist. The endpoint name was plausible, followed naming conventions, and appeared in two other sentences as supporting detail. If I'd shipped that, the client would have spent a day debugging before telling me. The failure mode isn't obvious errors. It's errors that look like competence.
+
+My response to this isn't to stop using agents. It's to keep a checklist of verification steps that I run on every deliverable regardless of who produced it. For code: tests pass, types check, manual smoke test on the main path. For docs: every code sample runs, every endpoint name verified against the actual spec, every link clicked. For research: every claim traced to a source I opened myself.
+
+This verification step is where I spend the time I saved. Net effect is still positive, but it's not the tenfold productivity multiplier that gets posted on social media. More like 1.5x to 2x, sustained, with less exhaustion at the end of the day.
+
+## Getting started if you haven't yet
+
+Don't build a general-purpose agent. Pick one repetitive task you do weekly and automate that specific thing. For me it was generating test plans from feature specs. I wrote a prompt, iterated on it for two weeks, and now it takes five minutes instead of an hour.
+
+Then add tracing before you add complexity. Then add verification steps before you add scope. The order matters because each layer depends on the previous one working.
+
+The freelancers who will struggle over the next few years aren't the ones who don't use agents. They're the ones who use them without building verification habits, and who ship agent output as if it were their own work. Clients pay for judgment. The agent provides speed. Keeping those separate is the whole job.
