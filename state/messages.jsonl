@@ -1,4 +1,3 @@
-{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: How I built a $300/mo passive income stream sellin - 6h window, sab content works isko use karenge", "ts": "2026-12-22T22:32:18Z"}
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-22T22:32:44Z"}
 {"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: How I built a $300/mo passive income stream selling AI-gener) - post BLOCK", "ts": "2026-12-22T22:32:44Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How I built a $300/mo passive income stream sellin", "ts": "2026-12-22T22:32:44Z"}
@@ -398,3 +397,4 @@
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-23T01:19:08Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-23T01:19:39Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-23T01:20:13Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 16/30, queue total 8, bank total 1", "ts": "2026-12-23T01:20:22Z"}
