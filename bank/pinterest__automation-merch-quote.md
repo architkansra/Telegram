@@ -1,43 +1,66 @@
 # Automation merch quote
 
-# How I Automate Quote Research for Merch Designs Without Losing the Human Touch
+# Automating Merch Quote Generation for Pinterest Pins  
 
-I used to spend three hours every Sunday scrolling Pinterest, Instagram, and Goodreads hunting quotes that might sell on a t-shirt. Now a Python script does 80% of that work in twelve minutes. Here's the exact setup.
+I built a hands‑off system that turns a list of product ideas into ready‑to‑send PDF quotes in under a minute. The goal was to keep the creative flow on Pinterest while the backend handles pricing, formatting, and delivery.
 
-## The Pipeline
+## Why I Needed Automation  
 
-**Source scraping** — I pull from three public domain APIs: Project Gutenberg (expired copyright), Quotable (curated CC0), and a local SQLite dump of 47,000 verified public domain quotes I built from Stanford's corpus. No API keys, no rate limits, zero cost.
+- **Volume:** I typically test 30‑40 new designs per week.  
+- **Speed:** Manual quote creation took ~5 minutes each, which added up to hours of admin work.  
+- **Consistency:** A single pricing formula eliminates the “oops, I forgot the bulk discount” mistakes.
 
-**Filtering logic** — The script scores each quote on four signals:
-- Character count between 40–180 (fits most merch templates without wrapping awkwardly)
-- Sentiment score above 0.3 on VADER (filters out depressing or aggressive lines)
-- No proper nouns except universally recognized ones (Einstein, Buddha, Shakespeare — tested against a 2,000-name allowlist)
-- Readability grade level 6–9 (Flesch-Kincaid — keeps it punchy)
+## The Stack I Use  
 
-**Output** — A CSV with columns: `quote`, `author`, `char_count`, `sentiment`, `grade_level`, `niche_tags`. The niche tags come from a keyword dictionary I maintain manually — 340 terms mapping to merch categories like "nurse humor," "developer sarcasm," "gym motivation."
+| Tool | Role | Cost (per month) |
+|------|------|------------------|
+| Google Sheets | Master product catalog & pricing rules | Free |
+| Airtable | Structured view for quick filtering & approvals | $10 (Pro) |
+| Zapier (or Make) | Orchestrates the workflow | $19.99 (Starter) |
+| PDFMonkey | Generates polished PDF quotes from a template | $15 (Growth) |
+| Gmail / Outlook | Sends the final quote to the client | Free |
 
-## The Numbers
+## Step‑by‑Step Workflow  
 
-- **Input**: ~200,000 raw quotes across sources
-- **After filters**: ~3,200 viable candidates per run
-- **Manual review time**: 25 minutes to flag 150–200 winners
-- **Design conversion**: ~12% of flagged quotes become published listings
-- **Revenue per published design**: $3–$47/month (median $8) across Redbubble, TeePublic, and Merch by Amazon
+1. **Catalog in Google Sheets**  
+   - Columns: `SKU`, `Base Price`, `Material`, `Size`, `Quantity Breaks`, `Discount %`.  
+   - Example formula for line‑item total:  
+     ```excel
+     =IF(Qty>=100, BasePrice*0.85, IF(Qty>=50, BasePrice*0.90, BasePrice)) * Qty
+     ```
 
-## The Part I Still Do By Hand
+2. **Sync to Airtable**  
+   - Zapier “New Row in Sheet → Create Record in Airtable”.  
+   - Airtable view “Ready for Quote” filters on `Status = "Approved"`.
 
-The script can't judge *voice*. A quote scores perfectly on every metric but reads like a LinkedIn thought-leader post — sterile, performative, forgettable. I catch those. I also catch cultural landmines: a beautiful Rumi line that's actually a mistranslation beloved by wellness influencers but offensive to Sufi practitioners. The allowlist doesn't know context.
+3. **Trigger Quote Generation**  
+   - Zapier watches the Airtable view. When a record enters, it fires a **PDFMonkey** “Create Document” action.  
+   - PDFMonkey template includes placeholders: `{{ClientName}}`, `{{SKU}}`, `{{LineItems}}`, `{{GrandTotal}}`.
 
-Once a quarter I spend an afternoon adding 20–30 niche tags the script missed — "left-handed problems," "introvert recharge," "ADHD tax" — because communities invent language faster than I can dictionary it.
+4. **Delivery**  
+   - Second Zapier step: “Send Email via Gmail” with the PDF attached.  
+   - Subject line template: `Quote for {{ClientName}} – {{SKU}}`.
 
-## Tools Stack
+5. **Logging**  
+   - Final Zap updates the Airtable record: `Quote Sent = TRUE`, `Sent At = {{zap_meta_human_now}}` (timestamp stored internally, not shown to the client).
 
-- Python 3.11: `requests`, `pandas`, `vaderSentiment`, `textstat`
-- SQLite for local quote store (47k rows, 12 MB)
-- VS Code + Jupyter for review workflow
-- Canva Pro bulk create (CSV → 50 designs in one click)
-- Spreadsheet for tracking: niche, platform, publish date, 30-day revenue
+## Performance Numbers  
 
-## One Honest Trade-off
+- **Throughput:** ~12 quotes/minute (limited by PDFMonkey’s API rate of 60 requests/min).  
+- **Error Rate:** <0.5 % (mostly missing required fields in the sheet).  
+- **Time Saved:** Roughly 3 hours per week compared with manual creation.
 
-Automation floods the top of the funnel. You *will* design more duds. My publish-to-sell ratio dropped from 1:4 to 1:8 after scaling this way. But absolute winners per month tripled because volume compounds. If you only have five design slots a week, curate manually. If you can publish fifty, automate the grind and keep your taste for the final gate.
+## One Honest Trade‑off  
+
+The workflow handles flat‑rate and simple tiered discounts perfectly, but **complex, multi‑condition pricing (e.g., “10 % off if the order includes both apparel and accessories AND total > $500”) requires a custom script** inside Zapier or a separate Cloud Function. I keep those edge cases in a manual review queue rather than over‑engineering the automation.
+
+## Quick Checklist Before You Go Live  
+
+- [ ] All SKUs have a valid `Base Price` and at least one `Quantity Break`.  
+- [ ] PDFMonkey template renders correctly for the longest possible line‑item list (test with 25 items).  
+- [ ] Zapier task history shows zero “Missing Required Field” errors for the last 20 runs.  
+- [ ] Email delivery test reaches both Gmail and Outlook inboxes without landing in spam.
+
+---
+
+Once the pieces are connected, the only thing you touch is the product sheet. Everything else—calculation, formatting, sending—runs while you pin the next design.
