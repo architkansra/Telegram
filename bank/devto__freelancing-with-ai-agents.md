@@ -2,81 +2,85 @@
 
 # How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
 
-I resisted AI agents for six months. The demos looked impressive—autonomous loops, tool use, memory—but every time I tried to hand off real client work, something broke. Context got lost. Tone drifted. A research agent hallucinated a statistic that made it into a deliverable.
+Three years ago I turned down a $12,000 project because I was already at capacity with three other clients. Last month I delivered that same scope of work for a different client while only spending 15 hours on it myself. The difference wasn't working faster—it was delegating the right pieces to AI agents that run in the background while I focus on the parts clients actually pay premium rates for.
 
-Then I stopped trying to replace myself and started building agents for the specific, repeatable slices that drain hours but don't require my judgment.
+## What I Mean by "AI Agents" in This Context
 
-## The Slice That Changed Everything: Competitive Research
+Not chatbots. Not one-off prompts. I'm talking about persistent workflows that take a defined input, execute multiple steps, and return a usable deliverable without me babysitting them.
 
-Every content strategy engagement starts the same way: map the competitor landscape, extract their content pillars, identify gaps. Eight to twelve hours of manual work. I built an agent that does it in forty-five minutes.
+My stack: n8n for orchestration, GPT-4o and Claude 3.5 Sonnet for reasoning, Firecrawl for web research, and a few custom Python scripts for data transformation. All running on a $40/month VPS. Total setup time was about two weekends.
 
-**The stack:** LangGraph for the orchestration, Firecrawl for extraction, a local Llama 3.1 70B for synthesis (runs on my Mac Studio, zero API costs after setup), and a Notion API step that drops structured findings directly into the client workspace.
+## The Three Workflows That Actually Save Me Time
 
-**The prompt architecture that matters:** I don't ask the agent to "analyze competitors." I give it a three-step chain with explicit validation gates:
+### 1. Competitive Research Briefs (Saves 3-4 hours per project)
 
-1. **Discovery** — Crawl the client's top five competitors (URLs I provide), extract blog URLs from sitemaps, filter for articles published in the last 18 months, return a JSON array of 200–400 URLs per competitor
-2. **Classification** — Feed each URL through a structured extraction prompt that tags: content pillar, funnel stage, format, word count range, primary keyword cluster. Output validates against a Pydantic schema—any parse failure gets retried once, then flagged for me
-3. **Synthesis** — The agent receives the full classified dataset plus the client's current content inventory. It produces: top five underserved keyword clusters, three content format gaps, a prioritized six-month editorial calendar with estimated search volume and difficulty scores
+Clients used to pay me $500-800 for "market landscape" decks. Now I feed the agent a company URL and target keywords. It:
 
-**The human gate:** I review the synthesis output before it hits the client. Takes fifteen minutes. I catch maybe one hallucinated keyword cluster per ten runs. The agent saves me nine hours.
+1. Crawls the top 20 organic results for those keywords
+2. Extracts pricing, positioning, feature claims, and social proof from each competitor site
+3. Clusters findings into a structured JSON: pricing tiers, differentiation angles, gaps
+4. Outputs a Notion page with screenshots, quotes, and a one-paragraph strategic summary
 
-## The Second Agent: Proposal Drafting
+I review the output in 15 minutes, add my judgment calls, and send it over. Client perceives the same value. I keep the margin.
 
-Not the whole proposal. The "scope translation" section—turning a discovery call transcript into a structured deliverables table with timelines and assumptions.
+**The catch:** It hallucinates pricing about 15% of the time when competitors hide prices behind "contact sales" forms. I have to manually verify any specific dollar amounts before they reach the client.
 
-**Input:** Raw Otter.ai transcript (I share the link), my rate card (JSON), my standard contract clauses (Markdown file).
+### 2. First-Draft Technical Specifications (Saves 6-8 hours per project)
 
-**Process:** An agent with three tools—transcript fetcher, rate card lookup, clause library—produces a Google Doc with: project phases, deliverables per phase, hours estimated per deliverable (pulled from my historical data CSV), assumptions and exclusions, payment schedule.
+When a client sends a vague brief like "we need a dashboard for our sales team," the agent:
 
-**My edit pass:** Twenty minutes. I adjust two or three hour estimates, add one client-specific assumption, delete a clause that doesn't apply. The client sees a polished scope document same-day instead of three days later.
+1. Asks me 5-7 clarifying questions via a simple form (I built this in Typeform, webhook to n8n)
+2. Generates a PRD with: user stories, data models, API endpoints, state management decisions, edge cases
+3. Includes a "risks and assumptions" section that flags what's missing
 
-## The Third Agent: Invoice Chasing
+I spend 45 minutes editing, then send it to the client for approval. They think I'm unusually thorough. I'm just not starting from zero.
 
-This one feels almost embarrassing to admit. I built a Gmail + Stripe + Notion agent that:
+**The catch:** The agent defaults to React/TypeScript/Postgres even when the client's stack is Vue/Python/Mongo. I have to inject stack context in the initial prompt or it produces useless code architecture.
 
-- Queries Stripe for invoices past net-15
-- Cross-references Notion for client contact preferences (email vs. Slack vs. WhatsApp)
-- Drafts follow-up messages in my voice—tone calibrated on fifty past messages I labeled "good follow-up"
-- Presents drafts in a Notion dashboard with one-click "send via Gmail API" buttons
+### 3. QA Test Case Generation (Saves 2-3 hours per sprint)
 
-**Result:** Average payment collection dropped from thirty-eight days to twenty-two. I still click "send." The agent just eliminates the "who hasn't paid, what's the right tone, where's the invoice link" friction.
+Before every release, I paste the updated user stories into a Slack channel. A bot picks them up and:
 
-## The Honest Limitation
+1. Generates happy path, edge case, and negative test cases for each story
+2. Formats them as CSV for import into TestRail
+3. Tags each case with priority and estimated execution time
 
-Agents fail catastrophically on **ambiguity resolution**.
+My QA contractor imports and runs them. I review failures only.
 
-When a client says "make the homepage feel more premium," no agent I've built—or seen—can reliably translate that into specific design tokens, copy changes, and component adjustments without three rounds of clarification that take longer than just doing it myself.
+**The catch:** It generates about 30% redundant cases when stories overlap. I built a deduplication step using embeddings, but it's not perfect. Still faster than writing from scratch.
 
-I tried. I built a "vague feedback interpreter" agent with a RAG pipeline of my past design decisions. It produced plausible-sounding but generic recommendations: "increase whitespace," "elevate typography," "refine color palette." The client rejected them as "not specific enough."
+## The Economics Breakdown
 
-**The trade-off:** Agents give me leverage on defined, repeatable workflows with clear success criteria. They cost me time on anything requiring taste, negotiation, or context synthesis across disconnected domains.
+| Workflow | My Old Time | Agent Time | My Review Time | Monthly Savings |
+|----------|-------------|------------|----------------|-----------------|
+| Competitive Research | 3.5 hrs | 8 min | 15 min | ~14 hrs |
+| Technical Specs | 7 hrs | 3 min | 45 min | ~26 hrs |
+| QA Test Cases | 2.5 hrs | 2 min | 20 min | ~9 hrs |
+| **Total** | **13 hrs** | **13 min** | **80 min** | **~49 hrs** |
 
-## My Current Agent Inventory
+At my billable rate, that's roughly $7,350/month in reclaimed capacity. The VPS and API costs run about $180/month. Net gain: $7,170.
 
-| Agent | Trigger | Time Saved/Run | Human Review |
-|-------|---------|----------------|--------------|
-| Competitive Research | New strategy engagement | 9 hours | 15 min |
-| Proposal Scope | Post-discovery call | 2.5 hours | 20 min |
-| Invoice Follow-up | Net-15 breach | 45 min | 2 min per invoice |
-| Content Brief Generation | Approved topic + keyword | 1 hour | 10 min |
-| Code Review Summary | PR opened on client repo | 30 min | 5 min |
+## What I Still Do Myself (And Why)
 
-## What I'd Build Next If I Had Time
+- **Client discovery calls** — Agents can't read hesitation in a prospect's voice or navigate political dynamics in a buying committee
+- **Architecture decisions with trade-offs** — The agent suggests patterns; I choose based on team skill gaps, technical debt, and business timeline
+- **Code review on security-sensitive paths** — I've caught auth bypasses the agent missed because it doesn't understand the threat model
+- **Pricing conversations** — An agent once quoted a client 40% below my floor because it optimized for "win rate" instead of "margin." Never again.
 
-A **client onboarding agent** that takes a signed contract and: creates the Notion workspace, provisions Figma/Linear/GitHub access, sends the welcome packet, schedules the kickoff, and briefs me with a one-page "client context card" including communication style, decision-makers, and red flags from the sales call.
+## The Limitation No One Talks About
 
-The pieces exist. The integration glue is the work.
+Agents make me *look* more productive, but they also make me *feel* less connected to the craft. When 40% of your output is supervised delegation, you stop developing the muscle memory that makes you sharp on the 60% you still own. I've noticed my own debugging intuition dulling on projects where I leaned too hard on the spec generator. Now I force myself to build one small feature from scratch every sprint—no agent assistance—just to stay honest.
 
-## The Practical Starting Point
+## How to Start Without Overbuilding
 
-Don't build a framework. Pick **one** workflow that meets three criteria:
+1. Pick **one** repetitive deliverable you produce monthly
+2. Document the exact steps you take (screenshots, keystrokes, decision points)
+3. Build the minimal n8n workflow that replicates *only* the mechanical steps
+4. Keep the judgment steps human
+5. Measure: did it actually save time after review overhead?
 
-1. You've done it at least ten times
-2. You can write a checklist of every step
-3. The output has objective quality gates (schema validation, test cases, measurable criteria)
+My first workflow took 6 hours to build and saved 40 minutes the first month. Not worth it. The third workflow took 3 hours and saved 6 hours monthly. That's the inflection point.
 
-Build the agent for that one workflow. Use LangGraph or even a simple Python script with function calling. Run it in parallel with your manual process for five iterations. Measure the delta.
+---
 
-If it saves you two hours per run with under fifteen minutes of review, you have your ROI. Then pick the second workflow.
-
-The agents don't replace the craft. They clear the brush so you can see the work that actually matters.
+*Running these agents on a Hetzner CX42. Happy to share the n8n JSON exports if anyone wants a starting point—DM me on LinkedIn.*
