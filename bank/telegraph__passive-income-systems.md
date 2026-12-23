@@ -1,51 +1,61 @@
 # Passive income systems
 
-# The Three-Layer Passive Income System I Wish I'd Built Sooner
+# I Built Four Passive Income Streams Over Three Years — Here's What Actually Worked
 
-I spent four years chasing "passive income" the wrong way — buying courses, watching webinars, and collecting half-finished spreadsheets. The breakthrough came when I stopped treating it like a single income stream and started treating it like a system with three separate layers, each feeding the next.
+I spent the first six months of my "passive income journey" watching YouTube videos and buying courses. Then I stopped consuming and started building. Three years later, I have four income streams that collectively generate roughly $3,400 per month without requiring daily involvement. None of them made me rich. Two of them failed completely. This is the honest account of what worked, what didn't, and what I'd do differently.
 
-## Layer One: The Asset That Works While I Sleep
+## Stream One: A Niche Blog Monetised Through Display Ads
 
-Every system I trust has a core asset that generates revenue without daily attention. For me, that's a small library of digital templates — Notion dashboards, spreadsheet budget trackers, and a handful of checklists — sold through a single storefront.
+I started a blog about indoor plant care — specifically troubleshooting common problems like yellowing leaves, root rot, and pest infestations. I chose this niche because I had genuine experience with it, and because the search intent was clear: people type a specific problem into Google, land on a solution, and leave.
 
-The setup took roughly 40 hours spread across three weekends. I built the templates in Notion and Google Sheets, exported them, and listed them on Gumroad with prices between $12 and $49. The key decision was pricing low enough to drive impulse purchases but high enough to filter out refund headaches. My refund rate sits at 2.3%, which I accept as the cost of doing business.
+I published three articles per week for the first four months. That's roughly 50 articles. Each article was between 1,200 and 2,000 words, heavily structured with headings, and answered one specific question. I used a free keyword research tool to find low-competition search terms with decent volume — phrases like "why are my monstera leaves turning brown" rather than broad terms like "houseplant care."
 
-Maintenance is about two hours per month: updating broken links, responding to the occasional support email, and refreshing one template quarterly. That's it.
+At month five, I applied to an ad network and was accepted. My first month earned $47. By month twelve, the blog earned $1,100 per month. It now earns approximately $1,400 per month from ads alone, with occasional affiliate commissions adding another $200-$400.
 
-## Layer Two: The Traffic Engine
+The work required after the initial push is minimal: one new article per week, plus occasional updates to older articles when plant care advice changes or when I notice a ranking drop.
 
-An asset with no traffic is a museum piece. I use two channels, and only two.
+**The honest limitation:** Display ad revenue depends entirely on traffic, and traffic depends on search engine algorithms I don't control. One core update knocked my traffic down by 30% for six weeks. I recovered, but the volatility is real. This stream also required roughly 200 hours of upfront writing before it generated meaningful income.
 
-The first is a weekly email newsletter with 3,400 subscribers. I write it in 45 minutes each Sunday morning. It links to one template per issue. Open rate averages 41%, click rate 9%. That single link generates roughly 60% of my template revenue.
+## Stream Two: A Digital Product (A Plant Care Tracker Template)
 
-The second is a long-form blog with 60 articles, each targeting one specific search query like "Notion budget tracker template" or "freelancer invoice spreadsheet." I wrote these over eight months, publishing two per week. They now bring in 8,000 monthly visitors organically, converting at roughly 1.2% to buyers.
+I created a simple spreadsheet template that helps people track watering schedules, fertilising dates, and repotting history for their plants. I built it in Notion, exported it as a PDF with instructions, and listed it on a marketplace for $9.
 
-I deliberately avoided social media. The return on time invested was terrible for my skills and audience. Email and search compound; social media resets daily.
+It sells between 15 and 30 copies per month. That's roughly $180-$360 per month. The creation took about 12 hours — four hours of design, four hours of writing instructions, and four hours of setting up the listing and delivery system.
 
-## Layer Three: The Reinvestment Loop
+The reason this works is specificity. General plant care guides are free everywhere. A tracker that solves a narrow organisational problem — "I keep forgetting which plants I've watered" — commands a small price because it saves time and mental load.
 
-Here's where most people stop and where I made my biggest mistake for two years. Revenue from the templates goes into a separate account. Every quarter, I allocate it three ways:
+I also created a follow-up product: a printable plant identification card set for $12. It sells less frequently — maybe 8 copies per month — but the creation cost was similar, and it shares the same audience.
 
-- 40% to building the next asset (new templates or a mini-course)
-- 30% to paid traffic experiments ($200-$500 tests on newsletter sponsorships and search ads)
-- 30% to a low-risk index fund
+**The honest limitation:** Marketplace fees eat into margins significantly. After transaction fees and platform commissions, I keep roughly 60% of each sale. The products also require occasional updates when the marketplace changes its requirements or formatting standards.
 
-This loop is the actual engine. Layer One without Layer Two is dead inventory. Layer Two without Layer Three means you're treading water, because search algorithms and inbox competition change constantly. The reinvestment layer is what turned $400/month into $3,800/month over 18 months.
+## Stream Three: An Email Newsletter with Affiliate Recommendations
 
-## The Honest Trade-Off
+I started a weekly email newsletter for plant enthusiasts. It now has approximately 4,200 subscribers. Each week, I write a short, practical email — usually about 300 words — recommending one product, one tool, or one technique.
 
-The limitation nobody mentions: this system rewards patience and punishes perfectionism. For the first six months, I earned $47 total. I almost quit twice. The system only "clicked" around month nine, when the blog articles started ranking and the email list crossed 1,000 subscribers.
+The affiliate commissions average $500-$700 per month. The best-performing recommendations are specific tools: a particular soil moisture meter, a specific brand of grow lights, a fertiliser with a well-known name. Generic recommendations perform poorly.
 
-If you need money within 30 days, this architecture won't save you. It's a compounding machine, not a rescue raft. I still keep a freelance client retainer on the side specifically because I don't want to make desperate decisions about my templates — discounting them, rushing new ones, or chasing trends that don't fit.
+I built the subscriber list through a free lead magnet — a one-page "plant watering cheat sheet" that I offered on my blog. Every blog visitor saw a small pop-up. About 3% of visitors subscribed. Over eighteen months, that compounded to 4,200 subscribers.
 
-## Starting Point
+**The honest limitation:** Newsletter income is tied to trust. If I recommend a product that disappoints my readers, unsubscribe rates spike and affiliate conversion rates drop. I've had to turn down higher-paying affiliate partnerships because the products didn't meet my standards. The income ceiling is also low unless the list grows substantially — which requires ongoing content production to drive blog traffic.
 
-If I were rebuilding from scratch, I'd do this in order:
+## Stream Four: A Micro-Course on Propagating Houseplants
 
-1. Pick one format you can produce in under 10 hours (template, checklist, or swipe file)
-2. Build an email capture page before building the product
-3. Write 10 SEO articles targeting buyer-intent keywords
-4. Launch at a single price point and don't touch it for 90 days
-5. Reinvest the first $500, not the first $5,000
+I recorded a 90-minute video course showing exactly how to propagate common houseplants — step by step, with close-up footage of cutting techniques, rooting hormone application, and water propagation setups. I priced it at $29 and hosted it on a course platform.
 
-The system works. It's just slow, boring, and requires you to tolerate silence for months before it speaks back.
+It sells 10-15 copies per month, generating roughly $350-$500 per month after platform fees. The production took about 40 hours: 10 hours of scripting and planning, 15 hours of filming, and 15 hours of editing. I used a smartphone with a tripod, natural light, and free editing software.
+
+The course works because it's narrow and practical. "How to propagate houseplants" is a skill people can use immediately. It's not a theoretical course — it's a "watch me do this, then do it yourself" course.
+
+**The honest limitation:** Course platforms take 10-30% of revenue depending on the plan. More importantly, courses require maintenance. I've had to re-record two sections when propagation techniques I recommended were updated by horticultural research. A course that goes stale loses credibility and reviews.
+
+## What Failed
+
+**Stream one failure: Print-on-demand merchandise.** I designed plant-themed t-shirts and mugs and listed them on a print-on-demand platform. I sold 11 items over six months. Total profit: $34. The problem was that generic plant art has no differentiation, and I had no audience driving traffic to the listings.
+
+**Stream two failure: A membership community.** I tried launching a paid Discord community at $5 per month for "plant enthusiasts." I got 12 members in the first month, spent 10 hours per week moderating and creating content, and earned $60 per month. The math was terrible. I shut it down after three months.
+
+## What I'd Do Differently
+
+If I were starting over, I'd focus on one stream first — the blog — and build it to $1,000 per month before adding anything else. I spread myself too thin in the first year, trying to build four things simultaneously. The blog was the foundation that made the newsletter, the digital product, and the course possible. Without the blog audience, none of the others would have worked.
+
+I'd also set a clear definition of "passive" from the start. None of these streams are truly passive.
