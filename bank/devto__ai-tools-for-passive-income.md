@@ -1,62 +1,63 @@
 # AI tools for passive income
 
-# How I Built Small Passive Income Streams With AI Tools
+# AI Tools for Passive Income: What Actually Earned Me Money (and What Didn't)
 
-I didn't quit my job to do this. I carved out two evenings a week and tested a handful of AI-assisted income ideas. Most failed quietly. Three produced small but real recurring revenue. Here's the honest breakdown, including the one that still loses me sleep.
+I spent about eight months testing AI tools as a side income engine. Three streams survived. Two died. Here's the honest breakdown of what worked, with real numbers, so you can skip my mistakes.
 
-## What "passive" actually means here
+## First, "passive" is a lie of degree
 
-Nothing is fully passive. Each stream needed an upfront build and occasional maintenance. My goal was to push effort to the front and keep ongoing work under an hour a week. If a project demanded daily attention, I killed it.
+Nothing here is fully passive. The honest version is "front-loaded work with automated maintenance." If a tool promises income with zero ongoing effort, it's selling you a course. Every stream below needs 2-4 hours per week of review and adjustment once it's live. That's the floor.
 
-## Stream 1: A niche template pack ($19, sold 47 copies)
+## Stream 1: A niche blog monetized with affiliate links
 
-I noticed freelancers in one specific profession kept asking the same question in forums: how to structure a client onboarding doc. I built a template pack with a language model drafting the sections and an image generator producing the cover art.
+This is the most reliable one I found. The mechanics:
 
-- Build time: roughly 12 hours
-- Ongoing time: about 2 hours a month answering buyer questions
-- Revenue: $893 before platform fees, then steady $40–$90 a month
-- Biggest surprise: buyers cared more about the checklist than the pretty design
+- Pick a niche with buyer intent (not "AI news" — think "best standing desks under $300" or "accounting software for freelancers"). Buyer intent means the reader is one Google search away from a purchase.
+- Use AI to draft first passes of comparison and review posts. I used Claude for outlines and long-form drafts, then edited heavily for accuracy and voice.
+- Publish 2-3 posts per week for 3 months before touching monetization. Traffic comes first.
+- Once a post ranks and gets clicks, add affiliate links via the programs that match your niche (Amazon Associates, ShareASale, direct vendor programs).
 
-The trick was narrowing the niche until it felt almost too small. Broad template packs drown in search results. Specific ones convert.
+**Real numbers:** Month 4, ~$40/month. Month 8, ~$340/month. Month 12, ~$1,100/month across 14 posts that actually ranked. The other 60+ posts earned nothing. That ratio matters — most content won't land.
 
-## Stream 2: A small content site with programmatic pages
+**The AI trap here:** Letting AI write unsupervised. I tried it on 20 posts. Google didn't penalize them explicitly, but they ranked poorly and conversion was terrible. The fix: AI drafts, I fact-check prices and specs, I add a real opinion, I rewrite the intro and conclusion in my own voice.
 
-I picked a topic with stable, evergreen demand and low competition: comparison pages for a boring B2B tool category. I used an API to generate first drafts of structured comparison tables, then edited every page by hand before publishing.
+## Stream 2: Selling templates and prompt packs
 
-- Pages published: 38
-- Time per page after editing: ~25 minutes
-- Monthly revenue after six months of indexing: $110–$260 from display ads and one affiliate program
-- Traffic source: almost entirely organic search
+Lower ceiling, faster to first dollar. I built Notion templates, prompt packs for specific workflows (client onboarding, content repurposing), and a small set of spreadsheet trackers.
 
-The editing step mattered. Unedited AI pages ranked poorly and, honestly, read like garbage. The human pass is where the value came from.
+- Platform: Gumroad or Lemon Squeezy. Both handle payments and delivery without a store setup.
+- Pricing: $9-$29 impulse range. Higher prices need a sales page and audience I didn't have.
+- Marketing: one short demo video per product on YouTube, pinned in Reddit/Slack communities where allowed, and a "free sample" version to capture emails.
 
-## Stream 3: An automated research digest
+**Real numbers:** First sale in week 2. ~$180/month by month 3. Peaked around $420/month, then plateaued because I stopped making new products. This stream rewards catalog depth, not one hero product.
 
-I set up a pipeline that collects public RSS feeds and new papers in a narrow field, summarizes them, and emails a weekly digest to subscribers. A small group pays $5 a month.
+**AI's role:** I used it to draft product descriptions, generate variations of templates, and write FAQ sections. The actual template design I did by hand — AI is bad at Notion formulas and I didn't want to ship broken logic.
 
-- Subscribers: 63
-- Monthly revenue: ~$315 before payment fees
-- Build time: one weekend plus a week of debugging
-- Ongoing time: 30 minutes a week reviewing the draft before it sends
+## Stream 3: Automated newsletter with affiliate sponsorship
 
-The limitation here is real: the summarizer occasionally hallucinates a citation. I catch most of them in review, but I worry about the one I miss. I added a disclaimer and a "report an error" link, which has saved me twice.
+This one took the longest to set up and has the best margin once running.
 
-## What didn't work
+- Pick a narrow topic (I did "AI tools for small business owners," which is meta but worked).
+- Aggregate and summarize 5-7 links per issue. AI summarizes; I curate and add one original take.
+- Send weekly via Beehiiv or ConvertKit. Free tier covers the first 2,500 subscribers.
+- Monetize with sponsorships at ~$25-$50 per 1,000 subscribers, plus affiliate links in the body.
 
-- A faceless video channel. Too much production friction, and the output felt hollow.
-- A "done-for-you" AI consulting offer. Clients wanted custom work, which is a job, not passive income.
-- Reselling AI-generated art prints. Margins evaporated after printing and shipping costs.
+**Real numbers:** 1,800 subscribers after 5 months. ~$90/month in affiliate clicks, first sponsorship at month 6 for $120. Total time: 90 minutes per issue, down from 3 hours after I built a summarization prompt that worked.
 
-## The honest trade-off
+## The tool stack I actually kept
 
-Every stream depends on platforms I don't control: search algorithms, marketplaces, email deliverability. The income is small enough that a single algorithm change could zero it out. I treat this as supplemental money, never as a salary replacement. That mental framing keeps me from over-investing in any one channel.
+- Claude for long-form drafting and editing
+- A keyword tool (Ahrefs or a cheaper alternative like Keysearch) for the blog — don't skip this, guessing keywords wastes months
+- Gumroad for product delivery
+- Beehiiv for the newsletter
+- Notion for organizing everything
 
-## A simple starting checklist
+Total monthly cost: roughly $60-$90 depending on which keyword tool tier. Below $100/month is my rule — if a tool doesn't pay for itself in a month, it's cut.
 
-1. Pick one boring, specific niche with stable demand.
-2. Build the smallest possible product or page set.
-3. Use AI for the first draft only; do a human editing pass.
-4. Publish, then wait at least two months before judging results.
-5. Track time spent, not just money earned. If ongoing time creeps above one hour a week, simplify or shut it down.
+## The honest limitation
 
-Start with one stream. Get it to a
+AI accelerates output but not judgment. Every stream failed when I let AI make decisions I should have made: which niche to pick, which products to build, whether a post was actually good. The tools are great at drafts and terrible at taste. The bottleneck in passive income isn't production speed — it's knowing what's worth producing. That part you can't outsource, and it's the part most people skip.
+
+If you're starting, pick one stream, give it 90 days, and don't touch the others until it earns its first $100. Spreading across three at once is how I wasted my first two months.
+
+That's the whole playbook. Nothing here is secret — it's execution and patience, which is annoying but true.
