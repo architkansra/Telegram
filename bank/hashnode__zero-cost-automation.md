@@ -1,72 +1,79 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run a 12-Step Workflow for $0/Month
+# Zero-Cost Automation: How I Reclaimed 12 Hours of Recurring Admin Work
 
-I automate more of my daily work than anyone I know, and my monthly tooling bill is exactly zero. Not because I found a magic unlimited free tier — those don't exist — but because I stopped chasing all-in-one platforms and started stitching together free tiers that each do one job well.
+I run a small freelance operations business with no full-time admin support. For a long time, my week was eaten by the same five tasks: copying lead details into a tracker, sending invoice reminders, formatting status reports, renaming and filing receipts, and posting weekly summaries to a client channel. None of these tasks required judgment. They required attention, and attention was the expensive part.
 
-Here's the honest version of how that works, including where it breaks.
+I decided to automate all five before buying another tool. The result was a zero-cash-cost stack built from free tiers, built-in scripting, and one Python script. It took about 18 hours of setup and now saves roughly 12 hours of manual work each cycle. The trade-off is that I became the maintainer.
 
-## What "zero-cost" actually means
+## Start With a Task Audit, Not a Tool
 
-Zero-cost automation isn't free forever, and it isn't free at scale. It means: for the volume and complexity I personally operate at, every tool I use has a free tier that covers me, and I haven't hit any paid wall yet. The moment my volume crosses a threshold, I'll either pay or re-architect. That's the deal I signed.
+I listed every recurring admin task for two weeks and recorded four fields for each one:
 
-The real skill isn't finding free tools. It's designing workflows that stay *under* the limits of the free tiers I picked. That constraint shapes every decision below.
+- **Task**: what happened
+- **Trigger**: what started it
+- **Inputs**: where the data came from
+- **Output**: where the result had to go
 
-## The stack
+Then I scored each task from 1 to 5 on two questions:
 
-These are the tools I actually use, in the order they appear in my pipeline:
+1. Is the process deterministic?
+2. Does it happen more than once per week?
 
-- **Google Apps Script** — runs on top of Google Sheets/Docs/Drive. Unlimited executions for personal use, generous daily quotas (6 min per execution, 90 min total per day). I use it for anything that touches Google data.
-- **Make.com** (free tier) — 1,000 operations/month. I treat this as my glue layer. One "operation" is one module execution, so a 5-step scenario costs 5 operations per run. That math matters.
-- **n8n (self-hosted)** — open source, runs on a $0 Oracle Cloud free-tier VM. Unlimited workflows, limited only by the VM's 1 OCPU and 1 GB RAM. I moved anything Make couldn't handle for free onto this.
-- **GitHub Actions** — 2,000 minutes/month on free accounts. I use it for scheduled jobs that don't need a UI: scraping, file generation, deploys.
-- **Cloudflare Workers** — 100,000 requests/day free. Edge functions for webhooks that need sub-100ms response.
-- **Notion API** — free with any Notion account. My human-facing dashboard lives here.
+Anything scoring below 4 on either question stayed manual. That removed two tasks immediately: client escalation notes and custom proposal drafts. Both looked automatable from a distance, but both required context I could not encode cleanly.
 
-Total cost: $0. Total hours spent maintaining it: roughly 3-4 per month, mostly fixing things that broke.
+The remaining five tasks were mechanical enough to automate.
 
-## A concrete workflow: lead capture to follow-up
+## My Zero-Cash Stack
 
-Let me walk through one real automation end to end. It captures form submissions, enriches them lightly, logs them, and sends a follow-up email. About 14 steps, all free.
+I deliberately avoided paid software. The stack was:
 
-**Step 1 — Trigger.** A Tally form (free tier, unlimited submissions) posts a webhook to a Cloudflare Worker.
+- **Google Sheets** as the database and dashboard
+- **Google Apps Script** for spreadsheet and email automation
+- **Make** free tier for webhook and app connections
+- **GitHub Actions** for scheduled Python jobs
+- **Python standard library** for parsing, validation, and file handling
+- **Gmail filters and labels** for lightweight routing
 
-**Step 2 — Validation.** The Worker checks for required fields and rejects junk. Returns 200 OK to Tally so it doesn't retry.
+Each tool has limits, and those limits are the real price. Make's free tier allowed 1,000 operations per month. GitHub Actions gave 2,000 free minutes per month on a private repository. Apps Script had daily quota limits for email and triggers. I designed every workflow to stay well below those ceilings.
 
-**Step 3 — Enrichment.** Worker calls a free email-verification API (I use a service with a 100-checks/day free tier). If invalid, drop it.
+## Example 1: Invoice Reminders From a Spreadsheet
 
-**Step 4 — Storage.** Worker writes a row to a Google Sheet via Apps Script endpoint. The Sheet is my source of truth.
+I kept invoices in a Google Sheet with columns for client, amount, due date, status, and last reminder date. An Apps Script ran once per day and sent reminders only when three conditions were true:
 
-**Step 5 — Routing.** Apps Script checks a "priority" column (based on a simple keyword match in the message field). If priority, it calls Make.com webhook.
+1. Status was "unpaid"
+2. Due date was within three days
+3. No reminder had been sent in the last seven days
 
-**Step 6 — Make scenario (3 operations).** Reads the row, creates a Notion page, sends a Slack message to me. Three modules = three operations.
+The script used `MailApp.sendEmail` and updated the last reminder date after sending. It also logged every sent reminder to a separate sheet called `reminder_log`.
 
-**Step 7 — Follow-up email.** Make's Gmail module sends a templated reply from a dedicated Gmail account. One more operation.
+```javascript
+function sendInvoiceReminders() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("invoices");
+  const rows = sheet.getDataRange().getValues();
+  const today = new Date();
 
-**Step 8 — Scheduled digest.** GitHub Actions runs daily at 09:00 UTC, reads the Sheet via Apps Script, builds a markdown summary, commits it to a private repo. I read it with my morning coffee.
+  for (let i = 1; i < rows.length; i++) {
+    const [client, email, amount, dueDate, status, lastReminder] = rows[i];
 
-That's 8 logical steps, ~6 operations per submission on Make, plus one GitHub Actions run per day. At my volume (roughly 80 submissions/month), I use ~480 Make operations and ~30 GitHub minutes. Both well under limits.
+    if (status !== "unpaid") continue;
+    if (!email) continue;
 
-## The design rules that keep it free
+    const daysUntilDue = (new Date(dueDate) - today) / 86400000;
+    const daysSinceReminder = lastReminder
+      ? (today - new Date(lastReminder)) / 86400000
+      : 999;
 
-These are the rules I impose on myself. Breaking any of them usually means a bill appears within a week.
+    if (daysUntilDue <= 3 && daysSinceReminder >= 7) {
+      MailApp.sendEmail(
+        email,
+        `Invoice reminder: ${amount}`,
+        `Hi ${client}, this is a reminder that ${amount} is due on ${dueDate}.`
+      );
+      sheet.getRange(i + 1, 6).setValue(today);
+    }
+  }
+}
+```
 
-1. **One source of truth per data type.** My leads live in one Sheet. Notion is a *view*, not a database. If I let Notion become the source of truth, I'd need the paid API tier for bulk operations.
-
-2. **Filter before you automate.** I validate and dedupe at the edges (the Worker, then Apps Script) so Make only ever processes clean rows. Every junk row that reaches Make costs an operation.
-
-3. **Prefer polling over webhooks where volume is low.** For the daily digest, polling once a day is cheaper than maintaining a webhook listener. Counterintuitive, but true at small scale.
-
-4. **Batch whenever possible.** GitHub Actions runs once daily, not per-event. One 2-minute run beats sixty 1-second runs, even though the total compute is similar — the overhead of cold starts and per-run setup dominates at small durations.
-
-5. **Keep state in plain files.** JSON in a GitHub repo, CSV in a Sheet. No database. Databases are where free tiers end.
-
-## Where it breaks: the honest trade-off
-
-Here's the part most "free automation" articles skip.
-
-**The maintenance tax is real.** Free tiers change. Make reduced their free operations from 1,000 to... well, it's been stable, but I've watched other services cut free tiers with 30 days' notice. Twice in the past two years I've had to migrate a workflow off a service that changed its pricing. That's 6-10 hours of rework each time, for $0 saved.
-
-**Debugging is worse.** Without paid observability, I'm grepping logs across six systems. When a submission disappears, I check the Worker logs, then the Sheet, then Make's execution history, then the Notion API response. There's no single pane. I've lost leads because of this — probably 3-4 over the past year that I never traced.
-
-**Concurrency is the hidden killer.** Free tiers often have tight concurrency limits. Make's free tier allows limited parallel executions. If 15 form submissions arrive in one minute, some queue up and time out. I've had to add a queue (a Sheet column with a "processed" flag
+The important part was not the email. It was the guardrails. Without the "last reminder" check, a bad date format could spam a client
