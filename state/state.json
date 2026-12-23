@@ -32,17 +32,14 @@
   "last_commit": "12538fc17290c2af9478c6a9b2ec34df291f5e0d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u092e\u0927\u094d\u092f \u092a\u094d\u0930\u0926\u0947\u0936 \u0932\u094b\u0915 \u0938\u0947\u0935\u093e \u0906\u092f\u094b\u0917",
+    "topic": "Tell HN: Claude Is Stopping My Everything",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "exclusive-whatsapp-hit-with-india-antitrust-scrutiny-over-it": 1797940486.3439393,
-    "opus-5-6-blocks-any-research-in-number-theory-and-algebraic-": 1797941071.714794,
-    "india-women-apos-s-national-cricket-team-vs-south-africa-wom": 1797941460.3594332,
     "i-m-going-on-parental-leave-devjournal": 1797947885.0234346,
     "ai-could-blow-110bn-hole-in-britain-s-public-finances-by-203": 1797948459.2277007,
     "germany-s-sap-sets-sights-on-2-3-billion-ai-business-plannin": 1797948545.7135067,
@@ -233,7 +230,8 @@
     "the-47-dollars-i-wasted-on-make-com-before-switching-to-n8n-": 1798023335.9461553,
     "how-a-solo-creator-used-a-12-make-com-scenario-to-auto-gener": 1798023435.5134864,
     "how-i-built-a-387-monthly-mrn-agent-that-monitors-upwork-rfp": 1798023643.4765916,
-    "an-n8n-workflow-that-scrapes-reddit-r-forhire-every-hour-wri": 1798026021.0575793
+    "an-n8n-workflow-that-scrapes-reddit-r-forhire-every-hour-wri": 1798026021.0575793,
+    "tell-hn-claude-is-stopping-my-everything": 1798028486.0851722
   },
   "warmup": {
     "last_run": "2026-12-23 11:59",
