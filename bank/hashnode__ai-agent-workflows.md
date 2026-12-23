@@ -1,200 +1,159 @@
 # AI agent workflows
 
-# Mastering AI Agent Workflows: A Practical Guide
+# Building Reliable AI Agent Workflows Without Turning Everything Into an Agent
 
-I’ve spent the last several years turning scattered ideas about autonomous agents into repeatable, scalable workflows. In this article I’ll walk you through the full cycle—from concept to deployment—using tools that are widely available and techniques that are proven to work. Whether you’re building a personal productivity assistant or a production‑grade data‑processing bot, the same core principles apply.
+An AI agent is useful when a task requires a model to choose what to do next, use tools, and adjust based on the results. It is not automatically better than a script or a single model call.
 
----
+I use agents for bounded workflows where the input can vary but the outcome is clear: triaging a support request, gathering information from approved sources, or preparing a draft for human review. For predictable tasks, I prefer ordinary code. A rule-based script is easier to test, cheaper to run, and less likely to improvise.
 
-## 1. Define the Agent’s Purpose
+Here is the workflow structure I reach for when an agent is justified.
 
-The first step is the most critical: **clarify what the agent must achieve**.
+## 1. Define the job and its stopping point
 
-| Goal | Success Metric |
-|------|----------------|
-| Summarize legal contracts | 90 % factual accuracy, 5 min turnaround |
-| Automate data entry from PDFs | 95 % error‑free extraction, 1 hour/day |
-| Recommend products to users | 20 % lift in click‑through rate |
+Start with a narrow job description. “Handle customer support” is too broad. “Classify a support message, retrieve the matching help article, and draft a response without sending it” is testable.
 
-Ask yourself:
+I write down four things before choosing a model:
 
-1. **What problem am I solving?**  
-2. **Who is the end‑user?**  
-3. **What does success look like?**  
+- **Input:** What does the agent receive?
+- **Allowed actions:** Which tools may it call?
+- **Output:** What must it return?
+- **Stop condition:** When is the task complete, or when must it ask for help?
 
-Write a single‑sentence mission statement. For example: *“An agent that reads incoming support tickets, extracts the issue, and auto‑routes them to the correct team with a confidence score.”*  
+For example, a ticket-triage agent might receive a message and a customer ID. It can search a read-only knowledge base and label the ticket. It returns a category, a short rationale, and either a draft reply or an escalation reason. It cannot change billing details or send a message.
 
----
+The stop condition matters. Without one, an agent may keep searching, repeat tool calls, or produce an answer even when it lacks enough information.
 
-## 2. Choose a Framework
+## 2. Keep the workflow small
 
-A solid framework gives you structure and reduces boilerplate. I recommend the **LangChain** stack for its flexibility and community support. If you prefer a more “out‑of‑the‑box” approach, try **OpenAI’s Agentic API** or **Anthropic’s Claude Agent**. The choice depends on:
+A useful starting workflow has three parts:
 
-- **Language model** (GPT‑4, Claude 3.5, etc.)  
-- **Integration depth** (API‑only vs. SDK)  
-- **Extensibility** (custom tools, memory)  
+1. A model interprets the input and proposes an action.
+2. Application code validates and runs the action.
+3. A model or deterministic formatter turns the result into the required output.
 
-**LangChain Quick‑Start**
+The model should not directly control the whole application. I keep permissions, retries, logging, and business rules in code, where they can be inspected and tested.
 
-```bash
-pip install langchain langchain-openai
-```
+A simple tool loop looks like this:
 
 ```python
-from langchain import PromptTemplate, LLMChain
-from langchain.llms import OpenAI
+MAX_STEPS = 5
 
-llm = OpenAI(model="gpt-4o-mini", temperature=0.1)
+for step in range(MAX_STEPS):
+    response = model.respond(
+        messages=messages,
+        tools=available_tools,
+    )
 
-template = PromptTemplate(
-    input_variables=["issue"],
-    template="Summarize the following support issue in 3 sentences: {issue}"
-)
+    if response.tool_call is None:
+        return validate_final_answer(response.text)
 
-chain = LLMChain(llm=llm, prompt=template)
+    tool_call = validate_tool_call(response.tool_call)
+    result = run_allowed_tool(tool_call)
 
-response = chain.run(issue="User cannot log in after password reset.")
-print(response)
+    messages.append(response.as_message())
+    messages.append(tool_result_message(tool_call.id, result))
+
+raise WorkflowLimitExceeded("Agent did not finish within five steps")
 ```
 
----
+The important details are not the loop itself. They are the boundaries around it:
 
-## 3. Design the Toolset
+- `validate_tool_call` checks the tool name and arguments.
+- `run_allowed_tool` enforces permissions and applies timeouts.
+- `validate_final_answer` checks that the result matches the expected schema.
+- The step limit prevents an unbounded loop.
 
-Agents don’t just speak—they *act*. Build a toolbox of functions the agent can call.
+I also set limits on input size, output size, and tool execution time. A workflow that cannot finish within its budget should fail clearly rather than consume resources indefinitely.
 
-| Function | Purpose | Example Implementation |
-|----------|---------|------------------------|
-| `fetch_ticket(email_id)` | Retrieve ticket content from the inbox | `requests.get(f"https://api.mailbox.com/tickets/{email_id}")` |
-| `route_ticket(team, priority)` | Assign ticket to a team | `POST /api/teams/{team}/tickets` |
-| `generate_summary(text)` | Summarize long texts | `llm_chain.run(issue=text)` |
+## 3. Give tools narrow, explicit interfaces
 
-**Tip:** Keep each function small and idempotent. If a function fails, the agent can retry or fallback gracefully.
+Tool design has a large effect on agent reliability. A tool called `do_anything` gives the model too much room to act. A tool called `search_help_articles(query, limit)` is easier to reason about.
 
----
+I prefer tools that:
 
-## 4. Build the Prompt Strategy
+- Have one purpose.
+- Accept typed, validated arguments.
+- Return structured results.
+- Expose only the permissions needed for the task.
+- Fail with clear errors the workflow can handle.
 
-The prompt is the agent’s brain. Use **structured prompts** to keep the LLM focused.
+For example, a search tool could return:
 
-### 4.1. Prompt Template
-
-```text
-You are a help‑desk assistant. Follow these steps:
-1. Read the ticket description.
-2. Determine the issue type: login, payment, bug, feature request.
-3. Rate confidence from 0 to 1.
-4. Output JSON:
-   {
-     "issue_type": "...",
-     "confidence": ...,
-     "summary": "..."
-   }
-Ticket: {ticket_text}
+```json
+{
+  "results": [
+    {
+      "article_id": "refund-policy",
+      "title": "Refund eligibility",
+      "excerpt": "Refunds are available for qualifying purchases..."
+    }
+  ]
+}
 ```
 
-### 4.2. Example Run
+It should not return an unfiltered dump of the entire database. Smaller, relevant results reduce noise and make the agent’s next decision easier to inspect.
 
-```python
-prompt = PromptTemplate(
-    input_variables=["ticket_text"],
-    template=structured_prompt
-)
-chain = LLMChain(llm=llm, prompt=prompt)
-result = chain.run(ticket_text="I forgot my password and cannot log in.")
-print(result)
+For any action that changes external state—sending a message, issuing a refund, deleting a record—I add a separate approval step. In many workflows, the best agent is one that prepares an action for a person rather than carrying it out.
+
+## 4. Treat model output as untrusted input
+
+A model can return malformed JSON, invent a tool name, omit a required field, or provide arguments that do not match the task. I validate every response before using it.
+
+For a structured response, define a schema such as:
+
+```json
+{
+  "category": "billing",
+  "confidence": 0.82,
+  "evidence": ["Customer asks about a duplicate charge"],
+  "next_action": "draft_reply"
+}
 ```
 
-The JSON output can be parsed and passed to `route_ticket()`.
+Then check that:
 
----
+- `category` belongs to an allowed set.
+- `confidence` is a number in the range from 0 to 1.
+- `evidence` contains text from the input or retrieved material.
+- `next_action` is permitted for this workflow.
 
-## 5. Manage State and Memory
+A schema check does not prove that an answer is correct. It catches structural problems and blocks some unsafe actions. I still need content-level checks, such as verifying that cited article IDs came from the search tool.
 
-Agents often need context from previous interactions. Two common approaches:
+## 5. Separate retrieval from reasoning
 
-1. **Short‑term memory** – store the last N turns in a list.  
-2. **Long‑term memory** – persist key facts in a vector database (e.g., Pinecone, Weaviate).
+When an agent needs internal information, I retrieve relevant material through an explicit search tool rather than asking the model to rely on memory. The search results become part of the workflow state and can be logged or inspected.
 
-Example with LangChain’s `ConversationBufferMemory`:
+For a small knowledge base, a basic sequence is:
 
-```python
-from langchain.memory import ConversationBufferMemory
+1. Normalize the user’s query.
+2. Search for a limited number of relevant records.
+3. Pass the records, with their IDs, to the model.
+4. Ask the model to answer only from those records.
+5. Check that any references in the response match retrieved IDs.
 
-memory = ConversationBufferMemory(k=5)
-chain = LLMChain(llm=llm, prompt=prompt, memory=memory)
-```
+This does not eliminate errors. The search can miss a useful document, and the model can misread a result. It does make the information path clearer: I can inspect what the agent actually saw.
 
----
+## 6. Add retries only for recoverable failures
 
-## 6. Orchestrate with a Scheduler
+Retries are useful when a tool fails temporarily. They are not a general cure for a bad workflow.
 
-If your agent runs on a schedule, pick a scheduler that matches your stack.
+I distinguish between:
 
-| Scheduler | Use Case | Example |
-|-----------|----------|---------|
-| **cron** | Linux server | `0 * * * * /usr/bin/python agent.py` |
-| **Airflow** | Data pipelines | Define DAG with `PythonOperator` |
-| **GitHub Actions** | CI/CD | `on: schedule: - cron: '0 0 * * *'` |
+- **Transient errors:** network timeouts or temporary service failures. A limited retry may help.
+- **Invalid requests:** malformed arguments or unsupported actions. Retrying the same request usually will not help.
+- **Insufficient information:** the agent should ask a question or escalate.
+- **Model uncertainty:** the workflow may request human review instead of producing a confident-sounding guess.
 
-For real‑time triggers, hook into webhooks or message queues (e.g., RabbitMQ, Kafka).
+For a network call, I might allow two retries with exponential backoff and a total timeout. For an invalid tool call, I return a clear error to the agent once and then stop if it repeats the mistake.
 
----
+I also make state-changing tools idempotent where possible. If a retry occurs after a timeout, an idempotency key can help prevent duplicate actions.
 
-## 7. Error Handling and Retries
+## 7. Log enough to diagnose failures
 
-No LLM is perfect. Implement a retry loop with exponential backoff.
+A useful trace records the workflow’s inputs and decisions without collecting more personal data than necessary. For each run, I want to know:
 
-```python
-import time
-
-def safe_call(func, *args, **kwargs):
-    for attempt in range(4):
-        try:
-            return func(*args, **kwargs)
-        except Exception as e:
-            if attempt == 3:
-                raise
-            time.sleep(2 ** attempt)
-```
-
----
-
-## 8. Evaluate and Iterate
-
-Measure performance against your success metrics. Typical KPI dashboards include:
-
-- **Accuracy** – % of correctly routed tickets.  
-- **Latency** – average processing time per ticket.  
-- **Confidence distribution** – histogram of confidence scores.
-
-Use A/B tests: run the new agent against the legacy system and compare metrics.
-
----
-
-## 9. Deployment
-
-Pack the agent into a container for portability.
-
-```dockerfile
-FROM python:3.12-slim
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
-COPY . .
-CMD ["python", "agent.py"]
-```
-
-Push to a registry and deploy on any platform that supports Docker—Kubernetes, ECS, or even a VPS.
-
----
-
-## 10. Honest Trade‑Off
-
-**Latency vs. Cost** – Running GPT‑4o‑mini on every request gives high accuracy but incurs higher token usage. If you need sub‑second response times, consider a smaller model (GPT‑4o‑mini or Claude 3.5) or a local LLM with quantization. The trade‑off is a slight drop in understanding nuance, which can be mitigated by fine‑tuning or adding a rule‑based fallback.
-
----
-
-## Final Thoughts
-
-Building an AI agent workflow is a blend of clear goal definition, solid tooling, structured prompting, and robust orchestration. Start small—solve one micro‑task—and iterate. With the right architecture, your agent can evolve from a single‑purpose helper into a full‑blown autonomous system that scales with your needs. Happy building!
+- Which workflow version ran.
+- Which model and settings were used.
+- Which tools were called and with what validated arguments.
+- How long each step took.
+- Whether the run completed, failed, or
