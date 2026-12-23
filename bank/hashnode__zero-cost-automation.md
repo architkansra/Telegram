@@ -1,24 +1,79 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Actually Use
+# I Run Six Automations for $0/Month. Here Is the Exact Stack.
 
-I run a handful of automations that cost me zero dollars in software subscriptions. That does not mean they are free. They cost attention, patience, and the occasional evening when a selector changes and a flow stops working. I accept that trade because the jobs are small, the failure cost is low, and I would rather own a fragile script than rent a polished one.
+People ask how I keep my content pipeline moving without spending on tooling. The honest answer is that I pay for exactly zero automation software, and I have not needed to change that in over two years. The catch is that "zero cost" is not "zero effort." Every free tier has a wall, and most of those walls are invisible until you hit them at 2 a.m.
 
-The rule I use before automating anything is simple: if a task happens less than ten times a week, or if a missed run would cause real damage, I leave it manual. Zero-cost automation is best for low-stakes repetition: collecting leads, monitoring prices, moving files, sending reminders, and checking whether a page changed.
+This is the stack I actually use, what each piece does, and where each one breaks.
 
-## What "zero cost" means to me
+## The Rule I Follow
 
-Zero cost means no recurring software bill. It does not mean no hardware, no learning curve, and no maintenance. I use services with free tiers, open-source tools I can self-host on hardware I already own, and built-in automation features inside tools I already pay for in some other context. If a flow needs a new paid account to stay alive, I usually kill it and replace it with a simpler version.
+Free automation tools are not worse than paid ones. They are just metered differently. Zapier charges per task. Make charges per operation. IFTTT charges per applet. The trick is to route high-volume, low-value tasks through free native integrations, and save the flexible middleware for the three or four flows where I actually need logic.
 
-I also keep a manual fallback for every automation. A spreadsheet, a checklist, or a five-minute manual routine is enough. If the automation breaks, the work still gets done, just slower.
+I cap myself at 100 automation runs per day across everything. If a flow would exceed that, I either batch it or I build it in code.
 
-## The stack
+## Layer 1: Google Apps Script (the workhorse)
 
-**Google Apps Script + Google Sheets**
-This is my default glue. Sheets is the database and Apps Script is the worker. A form submission can write a row, call an external API, and send an email without a separate backend. Apps Script has a six-minute execution limit per run, so I keep jobs small and idempotent. For anything that needs more time, I split it into chunks and store progress in a sheet cell.
+Google Sheets plus Apps Script handles roughly 60% of my automation. It is free, it runs on Google's servers, and it has a trigger system that most people ignore.
 
-**GitHub Actions**
-I use Actions as a free cron server. A workflow file can run a Python script every day, scrape a page, compare the result, and open an issue or send an alert if something changed. When the repository is public and contains no secrets, Actions minutes are not a practical limit for small jobs. When I need secrets, I use repository secrets and keep the job under a few minutes.
+What I use it for:
+- A daily script that pulls my RSS feeds into a tab, deduplicates by URL, and writes the new ones to a "to triage" sheet.
+- A weekly script that takes approved topics from that sheet and creates draft documents in a specific Drive folder, named with a slug and date.
+- A form-response handler that takes newsletter signups, validates the email format, and appends clean rows to a subscriber sheet.
 
-**Make or Zapier free tier**
-I use these for fast, visual glue between services I do not want to code. Make gives me 1,000 operations per month on the free plan; Zapier gives me 100 tasks per month. I reserve them for simple bridges, such as "new form response -> create a task," and I avoid long chains because one runaway loop can burn a month of quota in an afternoon
+The limits that matter: Apps Script has a 6-minute execution cap per run, a 20,000 email quota per day (rarely relevant), and a 100 MB payload limit on URL fetches. If a script runs longer than six minutes it dies silently unless you wrap it in try/catch and log to a sheet. I learned that the hard way during a feed run that ingested 800 items.
+
+My fix was chunking. I store a cursor in PropertiesService, process 50 items per run, and schedule the trigger every 10 minutes. That keeps each execution under 30 seconds.
+
+## Layer 2: GitHub Actions (the scheduler I trust)
+
+I needed a cron that runs at exact times, in a specific timezone, and GitHub Actions gives me that for free on public repos and with a generous allowance on private ones.
+
+My setup: a single workflow file with four scheduled jobs.
+
+```yaml
+on:
+  schedule:
+    - cron: '0 6 * * *'   # morning backup
+    - cron: '0 14 * * 1'  # weekly digest build
+    - cron: '30 18 * * *' # evening stat pull
+    - cron: '0 0 * * 0'   # weekly cleanup
+```
+
+Each job runs a Python script from the repo. The scripts do things like pull stats from three APIs, write a markdown summary, and commit it back to the repo. Because everything lives in Git, I have a full audit trail of every automated run, which is more than I can say for most SaaS dashboards.
+
+The limit: 2,000 free minutes per month on private repos. My four jobs use about 180 minutes total. If I ever added a fifth heavy job, I would move it to Apps Script or split it across days.
+
+One gotcha: GitHub disables scheduled workflows on repos with no commits in 60 days. I solved this with a trivial commit bot that touches a file weekly. Ugly, but it works.
+
+## Layer 3: n8n self-hosted on a free VM
+
+For flows that need real logic (branches, retries, transformations), I run n8n on a free-tier virtual machine. I use Oracle Cloud's Always Free tier, which gives two small VMs with 1 GB RAM each. n8n runs comfortably on one of them behind a reverse proxy.
+
+My n8n instance handles four flows:
+1. New bookmark from Raindrop → enrich with Open Graph metadata → append to a reading list sheet.
+2. New row in a "published" sheet → post to three social channels with slightly different copy per channel.
+3. Inbound email from a specific alias → parse subject line → route to the correct project folder in Drive.
+4. Weekly: aggregate analytics from four sources → send me a single digest email.
+
+The honest trade-off: self-hosting means I am the sysadmin. When n8n updates and breaks a node, that is my problem. I pin to a specific version and update quarterly, not continuously. I also run a weekly backup of the n8n database to a separate bucket. Twice I have restored from backup after a bad update. Both times I was grateful for the discipline.
+
+## Layer 4: Native integrations I never replaced
+
+Some automations are just settings, not tools. These cost nothing and need no maintenance:
+- Stripe → email receipts (built in).
+- Substack → RSS feed (built in).
+- GitHub → email notifications on failed workflows (built in).
+- Calendly → Google Calendar (built in).
+
+Every native integration I can use, I use. They do not count against any quota, and they rarely break because the vendor owns both ends.
+
+## What I deliberately do not automate
+
+This matters as much as the stack. I do not automate replies to humans, I do not automate publishing without a manual review step, and I do not automate anything that spends money. The first two are judgment calls. The third is a hard rule: no automation touches a billing endpoint, ever. I have seen a runaway loop burn through a Stripe balance in a weekend. The automation was "working as designed." That is the problem.
+
+## The honest limitation
+
+Zero-cost automation has a hidden tax: time. My stack takes roughly four hours per month to maintain. Checking logs, bumping versions, re-authenticating expired OAuth tokens, rewriting a script when an API changes its response shape. That is four hours I am not writing or shipping.
+
+Paid tools buy you that time back. If your time is worth more than about $25/hour, a $30/month automation SaaS probably pays for itself
