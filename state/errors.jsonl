@@ -1,7 +1,3 @@
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 36)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T19:30:53Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 37)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T19:31:01Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 38)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T19:31:10Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 39)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T19:31:21Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 40)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T19:31:29Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Beyond the bottleneck: Rapid AI prototyping with Model Speci) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T19:54:06Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Linux on Apple Silicon M1-M6) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T19:56:43Z"}
@@ -398,3 +394,7 @@
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:ReadTimeout", "heal": "", "ts": "2026-12-23T16:15:48Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: How to Stop Proving the Wrong Bug Theory [discuss]) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T16:18:20Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: a-n8n-workflow-that-scrapes-product-hunt-launches-summarizes) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T16:45:42Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-23T16:49:18Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-23T16:49:19Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-23T16:49:19Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Claude 5.6 kills guaranteed JSON outputs and bills you when ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T16:51:08Z"}

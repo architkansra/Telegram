@@ -32,12 +32,11 @@
   "last_commit": "ba4631bafcb6d947c75337d0eb2b7975f2ee7293",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "a-n8n-workflow-that-scrapes-product-hunt-launches-summarizes-with-ollama-and-pos",
+    "topic": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "hashnode",
     "used_by": [
-      "telegraph",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -268,7 +267,8 @@
     "cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-mar": 1798042225.4527006,
     "sap-poised-to-add-3bn-ai-pigment-to-palette-computer-weekly": 1798042360.409982,
     "how-to-stop-proving-the-wrong-bug-theory-discuss": 1798042700.3488176,
-    "a-n8n-workflow-that-scrapes-product-hunt-launches-summarizes": 1798044342.5949147
+    "a-n8n-workflow-that-scrapes-product-hunt-launches-summarizes": 1798044342.5949147,
+    "claude-5-6-kills-guaranteed-json-outputs-and-bills-you-when-": 1798044668.358955
   },
   "warmup": {
     "last_run": "2026-12-23 16:31",
