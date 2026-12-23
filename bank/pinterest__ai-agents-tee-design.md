@@ -1,68 +1,79 @@
 # AI agents tee design
 
-# AI Agent Tee Design: My 5-Step Workflow for Clean Print-on-Demand Art
+# AI Agents Tee Design: How I Build Shirt Graphics Without a Design Degree
 
-I sell simple print-on-demand shirts, and “AI agent” designs are one of my best-performing niches. The trick is not making the shirt look like a software dashboard. I keep one clear idea, one character or symbol, and a short phrase. Busy graphics shrink badly on fabric and look muddy after washing.
+I sell print-on-demand shirts, and for the first two years I paid a freelancer $15-$40 per design. That worked until I needed fifty designs a month and the turnaround killed my listing pace. Now I run a small agent stack that takes a niche idea and spits out a print-ready graphic in about twelve minutes. It is not magic, and the output is not always usable, but it cut my cost per design to roughly $0.30 in API credits.
 
-## What I Mean by an AI Agent Tee
+Here is the exact workflow I use, plus the one limitation that still makes me review every file before it goes live.
 
-For me, an AI agent tee is not a literal robot with twelve arms. It is one recognizable idea that suggests assistance, memory, or action. My best sellers usually fall into four buckets:
+## The stack I actually use
 
-- A small robot holding a checklist
-- A friendly “agent” badge with a simple circuit pattern
-- A speech bubble that says one short command phrase
-- A minimal brain icon with arrows showing input and output
+Three tools, no more:
 
-I avoid long technical terms on the front. If a customer needs to explain the shirt, it is too complicated.
+- **Claude** (Anthropic) for the brief and prompt writing. I give it the niche, audience, and shirt style, and it returns five prompt variations.
+- **Midjourney v6** for the image generation. I tried DALL-E and Ideogram, but Midjourney's texture handling on fabric mockups is still the cleanest for me.
+- **Canva Pro** for cleanup, sizing to 4500x5400px at 300 DPI, and adding transparent backgrounds.
 
-## My Tool Stack
+Total monthly cost: roughly $30 for Midjourney Standard, $20 for Canva Pro, and whatever I spend on Claude API calls, usually under $5.
 
-I keep this deliberately small so I can repeat it without overthinking:
+## Step 1: Build the brief with an agent
 
-- Midjourney for first concept images
-- Adobe Illustrator for cleanup and vector work
-- Canva for quick mockup text and layout tests
-- Printify for product setup
-- A plain 100% cotton tee blank in black, white, or heather gray
+I do not write prompts from scratch anymore. I keep a Claude Project called "Tee Brief" with these instructions saved:
 
-I do not use more than one AI image tool in the same project. Switching styles midstream makes the final set look unrelated.
+```
+You are a t-shirt design prompt writer. Given a niche and audience,
+produce 5 Midjourney prompts. Rules:
+- Centered composition, single focal subject
+- Flat vector or retro illustration style unless I specify otherwise
+- No text unless requested (text in AI images usually breaks)
+- Include "transparent background, isolated subject, high contrast"
+- Keep prompts under 60 words
+```
 
-## Step-by-Step Workflow
+Then I type something like: "Niche: fly fishing. Audience: 45-60 year old men, Pacific Northwest. Style: vintage outdoor poster."
 
-### 1. Write 10 one-line concepts before generating anything
+I get five prompts back. I pick two. The other three go in a backlog file.
 
-I force myself to write 10 concepts in a notes app before opening any image tool. Each line has one visual and one phrase. Example: “small robot with a sticky note that says ‘I’ll handle it.’” This prevents me from generating random pretty images that do not work as shirt art.
+## Step 2: Generate and curate
 
-### 2. Generate 4 variations for only the top 3 concepts
+I paste into Midjourney with `--ar 4:5 --v 6.0 --style raw` for apparel. I generate 8-12 images per prompt, so roughly 20 images per niche session.
 
-I pick 3 concepts and generate 4 variations each, for 12 images total. I use a consistent prompt base: centered subject, flat illustration style, bold shapes, minimal background, 3-color palette. I do not ask for photographic realism. Flat shapes print more reliably.
+Here is the honest part: maybe 4 of 20 are usable. The rest have the usual AI problems - merged fish tails, six-fingered hands on human subjects, text that looks like alien scripture. I delete them immediately so I do not talk myself into using them later.
 
-### 3. Reduce each winner to 3 colors
+I upscale the 4 keepers in Midjourney, then download.
 
-My rule is 3 colors maximum: shirt color plus two ink colors. If a design needs more, I either simplify it or reject it. For a black shirt, I might use white plus one accent color, like electric blue. For a white shirt, I use black plus one accent.
+## Step 3: Clean up in Canva
 
-### 4. Clean the art in Illustrator
+This is where most people stop too early. Raw Midjourney output on a shirt looks amateurish. I do four things in Canva:
 
-I place the chosen image, trace it, and remove tiny details smaller than 2 mm. Thin lines crack or disappear in screen printing and direct-to-garment prints. I check the art at 25% zoom. If the main shape still reads clearly, it is ready.
+1. **Remove background** using Canva's background remover. Midjourney's "transparent background" prompt helps, but it is never actually transparent.
+2. **Resize** to 4500x5400px, 300 DPI. Printify and Merch by Amazon both reject under 300 DPI.
+3. **Add a bleed margin** - I extend the canvas 0.25 inches beyond the design edge so nothing clips during printing.
+4. **Run the mockup test** - I drop the design onto a black, white, and heather grey shirt mockup. If the contrast dies on heather grey, I either darken the subject or drop that colorway from my listing.
 
-### 5. Build 3 mockups and choose 1
+## Step 4: Listing copy
 
-I make three mockups: front chest print, larger front print, and a left-chest badge version. I usually choose the larger front print for AI agent tees because the character needs room. Then I export a 4500 x 5400 pixel PNG at 300 DPI for the print file.
+I go back to Claude. Same project, different prompt:
 
-## File Specs I Use
+```
+Write a Printify listing title (max 60 chars), 5 bullet features,
+and a 120-word description. Niche: [niche]. Tone: casual, outdoorsy.
+Include care instructions.
+```
 
-These numbers are boring, but they save reprints:
+I review and tweak, but it saves me about 15 minutes per listing.
 
-- Print area: 12 x 14 inches maximum
-- Main graphic width: 10 inches
-- Minimum line weight: 2 pt
-- Export size: 4500 x 5400 pixels
-- Resolution: 300 DPI
-- File type: transparent PNG
-- Color mode: RGB for my printer, converted only if required
+## The limitation I will not pretend away
 
-I keep a folder named “approved prints” and never overwrite files there. Version names include the concept number and color count, such as `agent-03-blue-3color.png`.
+AI agents are bad at **text on shirts**. If your design needs "World's Okayest Fisherman," generate the graphic without text, then add the lettering in Canva using a real font. I learned this after printing 40 shirts with gibberish where the slogan should have been. Returns were brutal.
 
-## One Honest Limitation
+Also, the agent stack has no taste. It will happily generate a beautiful image of a trout that looks like it belongs on a corporate conference banner instead of a shirt. You still need to curate. Plan on a 20% keeper rate and budget your generation credits accordingly.
 
-The limitation is that AI image tools often add decorative details that look great on screen but fail in print. I have wasted money on test prints where tiny circuit lines vanished or faces looked muddy. My fix is simple: I always remove one more detail than
+## My numbers after six months
+
+- Designs produced per week: 35-45
+- Time per design: ~12 minutes (was 90+ minutes with a freelancer)
+- Cost per design: ~$0.30 in API credits
+- Return rate on print quality complaints: under 2%, same as my freelancer era
+
+If you try this, start with one niche and run 30 designs before expanding. The first ten will be garbage while you calibrate your prompts. That is normal and expected.
