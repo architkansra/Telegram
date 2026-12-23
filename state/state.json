@@ -33,20 +33,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Inside Anthropic, Humans Struggle to Keep Up With AI Agents - WSJ",
-    "until": 1798067632.288311,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
-      "telegraph"
+      "telegraph",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "exclusive-intel-wins-major-china-ai-chip-commitments-as-nvid": 1797959009.9642248,
-    "bigg-boss-double-trouble-winner": 1797959192.1040592,
-    "mufg-ipo-allotment-status": 1797959460.5133045,
-    "mc-stan-bigg-boss-winner": 1797959699.9417307,
-    "devengers-weekly-2-6-top-7-wins-early-access-pro-org-200-sta": 1797960056.4832337,
-    "2026-in-charts-how-data-told-the-ai-story-bain-company": 1797960850.0419605,
-    "pyaar-ka-pressure-cooker": 1797961208.6173809,
     "ask-hn-where-did-you-move-to-from-claude-code": 1797961951.3989382,
     "anthropic-and-opus-5-6-safeguards-block-researching-your-own": 1797962163.037427,
     "routine-errors-can-trigger-ai-agent-meltdowns-tech-xplore": 1797962331.8538532,
@@ -268,7 +262,8 @@
     "a-n8n-workflow-that-scrapes-product-hunt-launches-summarizes": 1798044342.5949147,
     "claude-5-6-kills-guaranteed-json-outputs-and-bills-you-when-": 1798044668.358955,
     "intel-gpu-d270-software-ready-for-evolving-ai-models-intel": 1798045070.9211614,
-    "n8n-stripe-perplexity-selling-29-competitor-audit-pdfs-to-sh": 1798045262.9403086
+    "n8n-stripe-perplexity-selling-29-competitor-audit-pdfs-to-sh": 1798045262.9403086,
+    "inside-anthropic-humans-struggle-to-keep-up-with-ai-agents-w": 1798047621.071027
   },
   "warmup": {
     "last_run": "2026-12-23 17:16",
