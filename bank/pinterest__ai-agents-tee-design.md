@@ -1,62 +1,47 @@
 # AI agents tee design
 
-# Designing AI Agent T-Shirts That Actually Sell
+# Designing T-Shirts With AI Agents: My Repeatable Workflow
 
-I've sold over 400 print-on-demand tees in the AI niche, and the agent-themed ones outperform generic "AI art" designs by about 3x. Here's the workflow I actually use.
+I design and sell print-on-demand tees, and about half my catalog now starts with an AI agent rather than a blank canvas. The agent does not replace my taste; it compresses the boring parts. Here is the exact pipeline I run from idea to a print-ready file, plus the one place it still bites me.
 
-## The Concept Stage
+## What "AI agent" means in this context
 
-AI agent tees work because they carry a specific identity signal: the buyer wants to look like someone who *uses* agents, not someone who just heard about ChatGPT. So I design for that person, not for the technology.
+I am not talking about a chatbot that spits out one image. I use an agent setup that chains three jobs: research, generation, and cleanup. First it scans a niche (say, "retro hiking club") and proposes 10 concepts with short copy. Then it generates 4-6 image variations per concept. Then it flags which ones have clean negative space, readable text, and no obvious copyrighted logos. That triage alone saves me roughly 6-8 hours per collection.
 
-My best-performing concepts fall into three buckets:
+If your agent cannot do multi-step reasoning, you can fake it with three separate prompts saved as templates. The key is keeping the steps explicit so you can rerun them.
 
-- **Operator vibes**: "I run a fleet" energy, terminal aesthetic, monospace type, dark backgrounds
-- **Playful agent personification**: small mascot creatures doing tasks (one I use is a raccoon with a checklist)
-- **Inside-joke slogans**: phrases only agent users recognize, like "context window exceeded" or "tool call failed"
+## My tool stack
 
-I keep a swipe file of 60+ slogans in a Notion table. About 1 in 8 makes it to a final design.
+- **Image generation:** Midjourney for texture and style, DALL-E 3 when I need legible text in the design.
+- **Vector cleanup:** Vectorizer.ai or Adobe Illustrator's Image Trace. I never ship a raster file to a printer.
+- **Upscaling:** Topaz Gigapixel or a free 4x upscaler. Target 300 DPI at 15x15 inches minimum.
+- **Mockups:** Placeit or a Photoshop action set I bought years ago.
+- **Agent orchestration:** A simple agent builder (I use one that chains LLM calls with a small Python script). Nothing fancy.
 
-## The Design Workflow
+## The workflow, step by step
 
-**Step 1: Concept sketch (5 minutes).** I write the slogan and a 2-sentence visual description. No art yet. Example: "Slogan: 'I don't prompt, I deploy.' Visual: black tee, small monospace text, tiny robot icon bottom-left."
+**1. Niche + angle.** I give the agent a niche and a constraint. Example: "Retro hiking club tees, 1970s national-park poster style, no text longer than 4 words." Constraints are what make outputs usable.
 
-**Step 2: Generate base art with Midjourney v6.** I use a consistent prompt template:
+**2. Concept list.** I ask for 12 concepts, each with a headline, a visual description, and a target buyer. I discard 8 immediately. The agent is good at volume, bad at filtering for taste.
 
-```
-minimalist [SUBJECT], single color illustration, [COLOR] on black, clean vector style, no gradients, t-shirt design, centered composition --style raw --v 6.0
-```
+**3. Generate.** 4 images per surviving concept. I use `--stylize 250` and `--chaos 15` in Midjourney as a starting point, then tighten. For text-heavy designs I switch to DALL-E 3 because Midjourney still mangles longer words.
 
-I run 4 variations per concept. Total cost per design: roughly 4 credits, about $0.20.
+**4. Triage.** I check each image against three rules: (a) is the focal element centered and readable at thumbnail size? (b) is there at least 2 inches of clear space around it for print margins? (c) does it contain anything that looks like a real brand or character? Fail any rule, regenerate.
 
-**Step 3: Vectorize in Vectorizer.ai.** PNGs don't print well at scale. Vectorizer.ai costs me $9/month and converts each design in about 10 seconds. I check the output at 400% zoom; if edges are jagged, I re-run Midjourney with "--no texture."
+**5. Vectorize and clean.** I trace in Illustrator, reduce colors to a maximum of 6-8 for screen printing (or keep full color for DTG), and fix broken paths. This step takes 10-20 minutes per design and is where most of my actual skill goes.
 
-**Step 4: Typography in Canva Pro.** I add the slogan using one of three fonts: JetBrains Mono, Space Grotesk, or a condensed Anton. Font size: 3.5 inches wide for chest placement on a standard adult L.
+**6. Upscale and export.** Final PNG at 300 DPI, transparent background, sRGB. I also export the vector as an SVG backup.
 
-**Step 5: Mockup in Printful's generator.** I check 3 placements: standard chest, pocket print (4x4 inches), and oversized back (12x16 inches). The pocket print version consistently gets 40% higher click-through on Pinterest.
+**7. Mockup and list.** Three mockups (front flat, lifestyle, folded). Title, 13 tags, description with sizing. I batch 20 listings in one afternoon.
 
-## Pinterest-Specific Rules
+## Pricing and margins
 
-Pinterest buyers scroll fast. My pin specs:
+My tees retail between $24 and $32. Print cost runs $8-12 depending on method. After platform fees I net roughly $9-13 per shirt. The agent workflow does not raise my price; it raises my throughput. I went from 4 new designs a month to about 25, which is where the money is.
 
-- 2:3 ratio, 1000x1500 pixels
-- First 3 seconds must show the design clearly (no lifestyle fluff)
-- Title under 100 characters including the word "tee"
-- Description includes 3-5 long-tail keywords like "AI agent shirt developer gift"
+## The honest limitation
 
-I post 3 pins per design: mockup front, mockup back, and a flat-lay with the design on a desk. The flat-lay converts worst but drives the most saves, which feeds the algorithm.
+Text. AI agents still cannot reliably produce correct, stylized, multi-word text on a design. "Hiking Club" comes back as "Hikng Clb" half the time, and even when it is right, the kerning is dead. I now generate the graphic without text, then add typography myself in Illustrator. If you need lettering-heavy tees, budget extra manual time or use a separate text-focused model. This is the single biggest gap between "looks cool on screen" and "ships to a customer."
 
-## The Honest Trade-Off
+## If you are starting today-ish
 
-Here's the limitation nobody mentions: agent-themed humor expires fast. A slogan about "GPT-4" felt dated within 8 months. I now avoid model names entirely and write slogans about *behaviors* instead of *products*. "Tool call failed" will still be funny in 3 years; "ChatGPT shirt" will not.
-
-The other trade-off: this workflow produces designs that look similar. My shop has a recognizable style, which builds repeat buyers, but it also means I can't pivot into the broader streetwear market without starting over. I've accepted that.
-
-## Numbers From Last Quarter
-
-- 12 designs published
-- 4 became "evergreen" (consistent daily sales)
-- Average time per design: 45 minutes
-- Best seller: pocket-print raccoon mascot, 87 units
-- Worst seller: full-color photo-realistic agent face, 2 units
-
-The realistic design didn't work. People buy the identity, not the likeness. That was the lesson that took me a year to learn.
+Start with 5 designs, not 50. Run them through a real printer or a test order. Fix the one that fails. Then scale. The agent gives you volume for free; discipline is what keeps you from printing 40 shirts nobody wants.
