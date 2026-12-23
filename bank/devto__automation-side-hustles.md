@@ -1,59 +1,15 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automating My Side Hustle Income
 
-I discovered automation side hustles while looking for ways to earn extra income without sacrificing my main job. Below is a practical, step‑by‑step guide that has worked for me and can be replicated by anyone with basic tech skills.
+I started automating my side hustle after realizing manual tasks were eating up my evenings. The first thing I automated was my weekly email newsletter using Zapier. I set it up to pull content from a Google Sheet, format it in Mailchimp, and send it without manual intervention. Now, I spend less than 30 minutes weekly on this task instead of 4 hours. The specific setup: I created a Google Sheet with article ideas, connected it to Mailchimp via Zapier, and configured it to send every Monday morning. I use the free tier of Zapier for this, which handles up to 100 tasks monthly—more than enough for my needs.
 
-## Example 1: Invoice Generation Workflow  
+My most reliable automation is a Python script that scrapes tech news from Hacker News and Reddit. It runs daily on a $5 DigitalOcean droplet, costing me $50 annually. The script uses the `requests` and `BeautifulSoup` libraries to extract headlines, then filters out non-technical posts using simple keyword checks. I wrote it in 3 hours over two evenings. The output saves me 2 hours weekly by eliminating manual browsing. A key detail: I set up email alerts via Gmail API to notify me when new relevant articles appear, so I only review the filtered list.
 
-1. **Set up a Google Sheet**  
-   - Columns: Client Name, Service Description, Amount, Email.  
-   - Add a new row each time a client books a service.
+For invoicing, I use Stripe and Google Sheets. When a client pays via Stripe, Zapier automatically generates a PDF invoice in Google Docs and emails it to them. This reduced my invoicing time from 1 hour per client to 5 minutes. The trade-off? I had to learn Stripe's API documentation, which took 2 hours of focused effort. I now handle 15 clients with zero manual invoicing work.
 
-2. **Create a Zapier workflow**  
-   - Trigger: “New Spreadsheet Row” in Google Sheets.  
-   - Action 1: “Webhooks by Zapier” – send a POST request to a GitHub Actions endpoint that includes the row data as JSON.  
+The biggest limitation I've encountered is initial setup time. For example, configuring the Twitter API scraper required troubleshooting rate limits and authentication errors. It took 5 hours over three days to get it running smoothly. But once operational, it runs without maintenance. I use the free tier of Twemoji for image generation in my newsletter, which handles 1000 requests monthly—sufficient for my volume.
 
-3. **Write a Python script** (hosted in a GitHub repository)  
-   - Use `pandas` to read the JSON payload, calculate totals, and generate an invoice PDF with `reportlab`.  
-   - Call the Stripe API to create a charge for the amount.  
+Automation isn't about replacing human effort entirely. It's about redirecting time to higher-value work. The tools are affordable: Zapier's free tier covers basic tasks, DigitalOcean droplets cost pennies daily, and Python libraries are open-source. The honest trade-off is upfront time investment versus long-term efficiency. I've saved over 200 hours in the past year, which I now spend on client acquisition instead of administrative tasks.
 
-4. **Email the receipt**  
-   - Add another Zapier action: “SendGrid” – email the PDF to the client’s address.
-
-5. **Result**  
-   - Each invoice takes less than 5 minutes to generate instead of 30 minutes manually.  
-   - I charge $25 per invoice; processing 20 invoices a month yields $500 in extra income.  
-
-**Limitation** – The script must be updated whenever the Google Sheet schema changes, which requires occasional manual maintenance.
-
-## Example 2: Price Monitoring for a Shopify Store  
-
-1. **Create a Make.com scenario**  
-   - Module 1: “HTTP” – schedule a GET request to a product‑price API (e.g., CamelCamelCamel) for specific Amazon ASINs.  
-
-2. **Add a “Router”**  
-   - Filter: if the retrieved price differs by more than 2 % from the price stored in a local Airtable base, proceed.  
-
-3. **Update Shopify**  
-   - Module 2: “Shopify” – PATCH the product variant to reflect the new price.  
-
-4. **Notify yourself**  
-   - Module 3: “Slack” – send a message to a private channel when a price change is detected.  
-
-5. **Outcome**  
-   - I monitor five products; the automation runs once daily and saves roughly 2 hours of manual price‑checking per month.  
-   - The resulting margin improvements have added about $300 to my monthly earnings.  
-
-**Trade‑off** – The service relies on third‑party APIs that may change their terms or rate limits, requiring periodic adjustments.
-
-## Tools and Numbers to Keep in Mind  
-
-- **Zapier**: free tier allows up to 100 tasks per month; paid plans start at $20 per month for higher limits.  
-- **Make.com**: free plan includes 1,000 operations; paid plans begin at $9 per month.  
-- **Python libraries**: `pandas`, `reportlab`, `stripe`, `sendgrid`. All are open source and free.  
-- **Hosting**: GitHub Actions provides free minutes for public repos; private repos have a modest allowance that usually covers daily runs.  
-
-## Honest Assessment  
-
-The biggest trade‑off is the initial time investment needed to build and maintain the automations. While the ongoing effort is low, the setup phase can take several evenings to research, configure, and debug. Once running, the side hustle requires only occasional monitoring and minor tweaks. This balance makes automation side hust
+This system works because it's built on simple, maintainable components. No complex AI or expensive tools are needed—just clear logic and reliable integrations. The income stream remains stable regardless of market shifts, as the automation handles the repetitive work consistently. It's sustainable because the initial effort creates ongoing time dividends. The only ongoing cost is the $50 annual droplet fee, which I consider negligible compared to the time saved.
