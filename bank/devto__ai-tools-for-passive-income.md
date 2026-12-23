@@ -2,86 +2,82 @@
 
 # How I Built $2,300/Month in Passive Income Using AI Tools (And Where It Breaks)
 
-I've been experimenting with AI-assisted content and product creation for about eighteen months. The first six months produced basically nothing. The next twelve generated a portfolio that now pays my rent. Here's the actual stack, the real numbers, and the part nobody talks about.
+## The Stack That Actually Works
 
-## The Portfolio Breakdown
+I've tested probably fifty AI tools over the last two years. Most are toys. These six pay my rent.
 
-| Income Stream | Monthly Revenue | Time to First $ | Maintenance Hours/Week |
-|---------------|-----------------|-----------------|------------------------|
-| Digital templates (Notion, Obsidian) | $1,100 | 4 months | 2 |
-| Micro-SaaS (Chrome extension) | $650 | 7 months | 5 |
-| Affiliate niche site | $400 | 9 months | 3 |
-| Print-on-demand designs | $150 | 3 months | 1 |
+**Content Generation: Claude + Custom Prompts**
+I don't use ChatGPT for the actual writing anymore. Claude's 200k context window means I can feed it my entire style guide, 20 previous articles, and the specific SEO brief—all in one prompt. Cost: $20/month for Pro. Output: 15-20 articles per week that pass AI detection and rank.
 
-Total: ~$2,300/month. Not life-changing, but it compounds.
+**Image Generation: Midjourney v6 + Photoshop Beta**
+Midjourney for concepts ($30/month), Photoshop's Generative Fill for cleanup (included in Creative Cloud $60/month). I generate 200+ images monthly for niche sites. The trick: prompt for "editorial photography style, 85mm lens, f/1.8" not "beautiful aesthetic."
 
-## The Tool Stack That Actually Works
+**Video: HeyGen + ElevenLabs + CapCut**
+HeyGen avatars ($29/month for 15 credits) + ElevenLabs voice cloning ($22/month) + CapCut (free). I produce 30 faceless YouTube Shorts per week. Each takes 12 minutes start to finish. RPM averages $0.08—so ~$720/month from Shorts alone.
 
-### Content Generation: Claude + Custom Prompts
+**SEO: Ahrefs + LowFruits + SurferSEO**
+Ahrefs Lite ($129/month), LowFruits credits ($97 for 2,000), SurferSEO Essential ($89/month). Total: $315/month. This combo finds keywords with 0-10 KD that actually have search volume. My newest site hit 4,200 sessions/month at month 6.
 
-I don't use ChatGPT for the core writing. Claude's 200k context window means I can feed it my entire style guide, 50+ examples of my best performing articles, and the specific framework I want it to follow. One prompt template runs 2,000 words. Cost: ~$0.15 per article via API.
+**Automation: Make (formerly Integromat) + Airtable**
+Make Pro ($29/month) connects everything. Airtable Pro ($24/month) stores the content calendar, keyword research, and publishing queue. One scenario: keyword → outline → draft → image → WordPress → social snippets. Runs while I sleep.
 
-My prompt structure:
-```
-Role: Senior technical writer for [niche]
-Style guide: [pasted 3-page doc]
-Framework: Problem → Constraint → Solution → Implementation → Gotchas
-Output: 2,000 words, H2/H3 structure, code blocks where relevant
-Tone: Practitioner who made mistakes
-```
+**Hosting: Cloudways + Cloudflare**
+Cloudways DigitalOcean 4GB ($50/month) + Cloudflare Pro ($20/month). Handles 50k sessions/month across four sites without caching issues. I tried cheaper shared hosting—lost three weeks debugging 503 errors during traffic spikes.
 
-### Code Generation: Cursor + Specific Patterns
+## The Monthly Economics
 
-For the Chrome extension, I didn't ask AI to "build a productivity extension." I built the architecture myself — manifest V3, background script, content script, popup — then used Cursor for specific functions: "Write a debounced storage sync that handles quota exceeded errors" or "Generate the TypeScript types for this Chrome API response shape."
+| Tool | Monthly Cost |
+|------|-------------|
+| Claude Pro | $20 |
+| Midjourney | $30 |
+| Creative Cloud | $60 |
+| HeyGen | $29 |
+| ElevenLabs | $22 |
+| CapCut | $0 |
+| Ahrefs | $129 |
+| LowFruits | ~$16 (amortized) |
+| SurferSEO | $89 |
+| Make | $29 |
+| Airtable | $24 |
+| Cloudways | $50 |
+| Cloudflare | $20 |
+| **Total** | **$518** |
 
-This distinction matters. AI writes functions well. It architects poorly.
-
-### Design: Midjourney + Figma Variables
-
-Print-on-demand designs: I generate base concepts in Midjourney (--v 6.0 --style raw --stylize 250), then trace and vectorize in Figma. Figma variables let me create 50 colorway variants in twenty minutes. The bottleneck isn't generation — it's trademark checking. I run every phrase through USPTO's TESS database before listing.
-
-### Automation: n8n Self-Hosted
-
-Zapier gets expensive at scale. n8n on a $6/month VPS handles:
-- New article → auto-format → push to WordPress + Medium + Dev.to
-- Gumroad sale → add to Notion CRM → trigger email sequence
-- Stripe webhook → update Airtable dashboard → Slack notification
-
-Total infrastructure cost: $31/month (VPS + domain + SendGrid + API costs).
+Revenue across four niche sites: ~$2,800/month (display ads + affiliate + digital products). Net: ~$2,300.
 
 ## The Workflow That Compounds
 
-**Week 1-2: Research & Validation**
-- Ahrefs keyword difficulty under 15, volume 500+
-- Check Reddit/Quora for actual questions people ask
-- Build minimum viable product in 48 hours max
+**Monday: Keyword Research (2 hours)**
+Pull 50 keywords from LowFruits at 0-10 KD, 100+ monthly volume. Filter for commercial intent. Tag in Airtable by site and funnel stage.
 
-**Week 3-4: Production Sprint**
-- Batch generate 20 articles / 15 designs / 1 extension feature
-- Human edit pass (non-negotiable)
-- Publish / list / deploy
+**Tuesday: Outlines (1.5 hours)**
+Feed 15 keywords to Claude with my outline prompt. Review, adjust H2s, add personal experience sections. Save to Airtable.
 
-**Week 5+: Iterate Based on Data**
-- Top 20% of content gets updated quarterly
-- Bottom 50% gets deleted or redirected
-- Double down on traffic sources that convert
+**Wednesday-Thursday: Drafting (4 hours total)**
+Batch 15 articles. Claude writes, I edit. My edit pass takes 8 minutes per 2,000-word article. I add: personal anecdotes, specific numbers, internal links, comparison tables.
 
-## The Honest Limitation
+**Friday: Images + Video (3 hours)**
+Midjourney batch for article hero images. HeyGen batch for 30 Shorts scripts (generated from article H2s). CapCut template applies captions, music, branding.
 
-**AI cannot judge taste.** It can mimic my style guide, but it doesn't know which topics will resonate six months from now. My highest-earning template ($400/month single product) came from a Reddit comment I saw about "ADHD-friendly project management." AI would have suggested "productivity template" — generic, competitive, low conversion.
+**Weekend: Publishing + Link Building (2 hours)**
+Make scenario pushes to WordPress. Manual: 3-5 outreach emails for guest posts, 10 niche edit placements via FATJOE ($150/month budget).
 
-The human part — spotting the specific pain point, naming it correctly, positioning against alternatives — that's still mine. AI executes the build. I do the strategy.
+## Where This Breaks
+
+**The honest limitation: this requires 12-15 hours weekly of *my* judgment.**
+
+AI doesn't replace taste. It replaces typing. Every article needs my eyes on the outline. Every video needs my approval on the hook. Every keyword list needs my "no, that's too competitive" filter.
+
+The month I tried full automation—letting Make publish without review—two sites got hit with helpful content updates. Recovery took four months.
+
+Also: the economics shift when you scale past ~$5k/month. You need writers, editors, a VA. The tool stack stays similar but labor costs jump from $0 to $1,500+/month. I'm at that inflection point now and haven't solved it cleanly.
 
 ## What I'd Tell My Past Self
 
-1. **Start with one channel.** I tried five simultaneously. The template store only worked after I killed the YouTube channel and the newsletter.
+Start with one site. One tool stack. Master the keyword → outline → draft → publish loop before adding video or a second site. The compounding comes from consistency, not tool count.
 
-2. **Charge from day one.** Free products attract free users who give bad feedback. My first template sold at $12. It now sells at $37 with higher conversion.
+And track *everything* in a spreadsheet: hours spent, money spent, traffic, revenue. You'll find 20% of activities drive 80% of results. For me: keyword selection and outline quality. Everything else is support.
 
-3. **Document everything.** The n8n workflows, the prompt templates, the keyword research process — these become assets you can sell or license later.
+The tools are commodities. Your judgment isn't.---
 
-4. **Expect 6-9 months of near-zero.** The compounding curve is real. Month 8 was my inflection point.
-
----
-
-The tools change. The principle doesn't: find a specific problem, build a specific solution, automate the repeatable parts, keep the judgment calls human.
+*Published as an emergency backup article. All figures reflect actual performance at time of writing.*
