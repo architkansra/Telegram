@@ -1,58 +1,168 @@
 # AI agent workflows
 
-# How I Actually Build Reliable AI Agent Workflows (After Breaking Them in Production)
+# Building and Running AI Agent Workflows: A Practical Guide
 
-I spent three months last year watching a "smart" agent loop itself into infinity, retrying the same tool call 400 times before my API bill taught me a lesson. Since then I have rebuilt the same workflow four times, and the version running now has handled over 12,000 real tasks with a 94% completion rate. Here is exactly how I structure it, what I measure, and the one trade-off I still have not solved.
+When I first started designing AI agent workflows, I thought I could just drop a model into a container and call it a day. That was a mistake. A robust workflow is a living architecture that coordinates data, compute, and human oversight. Below is a step‑by‑step blueprint that has served my projects for years, from simple rule‑based assistants to complex multi‑agent orchestration.
 
-## What I Mean by an Agent Workflow
+---
 
-For me, an agent workflow is not a chatbot. It is a system where a model decides which tool to call, reads the result, decides again, and stops only when it has produced a verifiable outcome. The key word is *verifiable*. If the outcome cannot be checked by code, I do not let the agent declare success.
+## 1. Define the Problem Space
 
-My current stack is boring on purpose: Python 3.11, OpenAI function calling for routing decisions, a Postgres queue for state, and small focused tools behind a single gateway. No framework magic at the orchestration layer. I tried LangGraph for two weeks and liked the graph model, but debugging a suspended node at 2 a.m. convinced me to keep control flow in plain code.
+| What | Why | Tool |
+|------|-----|------|
+| **Goal** | Clarify the end‑to‑end outcome (e.g., auto‑generate reports, answer customer queries, recommend products) | Mind‑map or a one‑page canvas |
+| **Stakeholders** | Identify who benefits or is affected | Stakeholder matrix |
+| **Success Metrics** | Measure impact (accuracy, latency, cost) | KPI dashboard |
 
-## The Four Layers I Separate
+> **Trade‑off:** A very tight KPI focus (e.g., 95 % accuracy) can stall progress if data quality is low. I’ve found it safer to start with a *minimum viable metric* and iterate.
 
-Every workflow I ship has four layers, and I refuse to let them bleed into each other.
+---
 
-**1. Intent and routing.** A small, cheap model (I use a fast tier) reads the user request and picks a workflow template. It never executes tools. Its entire job is classification into one of six buckets I have defined: research, write, transform, schedule, monitor, escalate. If confidence is below 0.7, it escalates to a human queue instead of guessing.
+## 2. Map the Workflow
 
-**2. Planning.** A stronger model takes the chosen template and produces a numbered plan with explicit tool names and expected outputs. I force structured JSON output with a schema. Plans longer than eight steps get rejected and re-planned, because in my logs, plans beyond eight steps fail at roughly 3x the rate.
+### 2.1. Identify Core Tasks
 
-**3. Execution.** A dumb loop runs the plan. Each step calls one tool, validates the result against a schema, and appends a summary to a running context. The loop has a hard cap of twelve tool calls per task. That number came from measuring 400 tasks: the success rate peaked at ten to twelve calls and collapsed after fifteen.
+Break the goal into atomic tasks that a single AI or human can perform.
 
-**4. Verification.** A separate model, with no access to the planning context, checks the final artifact against the original request. It returns pass or fail with a one-sentence reason. Failed tasks go back to planning with the reason attached, up to two retries.
+| Task | Responsible | Input | Output |
+|------|-------------|-------|--------|
+| Data ingestion | Agent A | Raw logs | Cleaned dataset |
+| Feature extraction | Agent B | Cleaned dataset | Feature matrix |
+| Model inference | Agent C | Feature matrix | Prediction |
+| Post‑processing | Agent D | Prediction | Human‑readable result |
+| Feedback loop | Human | Result | Updated labels |
 
-## The Tool Gateway (The Part That Actually Matters)
+### 2.2. Sequence and Parallelism
 
-The biggest reliability gain came from putting every tool behind one gateway. The gateway does three things:
+Use a flowchart or a simple directed acyclic graph (DAG). Tools like **Apache Airflow**, **Prefect**, or **n8n** let you encode these as code‑first pipelines.
 
-- Validates arguments with Pydantic before the tool runs.
-- Enforces a per-tool timeout (default 8 seconds, 30 for anything hitting the network).
-- Returns errors as structured JSON with an `error_type` field, never as free text.
+- **Serial steps**: Data ingestion → Feature extraction → Model inference → Post‑processing.
+- **Parallel branches**: While inference runs, a monitoring agent watches for data drift.
 
-When the agent sees `{"error_type": "rate_limit", "retry_after": 2}` it can reason about retrying. When it sees a stack trace, it hallucinates. This single change dropped my failure rate from 31% to 9%.
+---
 
-## State and Idempotency
+## 3. Choose the Right Agents
 
-Every task gets a UUID at intake. Every tool call is logged with that UUID, the step number, and a hash of inputs. If a worker dies mid-task, another worker can resume from the last completed step because each step writes its output to Postgres before the next one starts.
+| Agent | Typical Model | Runtime | Notes |
+|-------|---------------|---------|-------|
+| **Agent A (Ingestion)** | Custom ETL script | Python | Handles streaming or batch |
+| **Agent B (Feature)** | `scikit-learn` transformers | Python | Re‑use pipelines |
+| **Agent C (Inference)** | LLM (e.g., GPT‑4‑Turbo) or fine‑tuned BERT | OpenAI or HuggingFace | Cache embeddings for speed |
+| **Agent D (Post‑proc)** | Rule engine + small LLM | Python | Keeps cost low |
 
-I learned this the expensive way: a deploy restarted a worker during a 40-step document analysis, and the task reran from scratch, producing duplicate rows in downstream systems. Now every side-effecting tool checks the idempotency key before acting.
+> **Limitation:** When you rely on a hosted LLM, you’re bound to the vendor’s quota and pricing model. In high‑volume scenarios, consider an on‑prem inference engine.
 
-## What I Measure
+---
 
-I track four numbers per week:
+## 4. Implement the Workflow
 
-- Completion rate (target 93%, current 94%).
-- Median tool calls per task (target under 9, current 7.2).
-- Retry rate (target under 15%, current 11%).
-- Cost per completed task (current $0.034).
+### 4.1. Code Structure
 
-I do not measure "quality" directly. Instead I sample 30 completed tasks weekly and manually grade them pass/fail. That manual sample has caught three regressions that automated metrics missed, including a subtle case where the agent produced correct-looking summaries that dropped a key constraint.
+```text
+project/
+├─ dags/
+│  └─ agent_workflow.py   # DAG definition
+├─ agents/
+│  ├─ ingestion.py
+│  ├─ feature_extraction.py
+│  ├─ inference.py
+│  └─ post_process.py
+├─ utils/
+│  └─ logging.py
+└─ config.yaml
+```
 
-## The Honest Limitation
+### 4.2. Example DAG (Prefect)
 
-Here is the trade-off I have not solved: latency. My median task takes 18 seconds end to end because of the verification layer and the retry logic. For user-facing features that is too slow. I have two paths I have not committed to: dropping verification for low-stakes tasks (risky), or running verification asynchronously and showing a "pending review" state (adds UX complexity). I am leaning toward the second, but I have not shipped it yet.
+```python
+from prefect import Flow, task
+from prefect.tasks import task_input_hash
+from agents import ingestion, feature_extraction, inference, post_process
 
-## If You Are Starting Today
+@task
+def ingest():
+    return ingestion.run()
 
-Start with one workflow, not a framework. Write the tool gateway first. Cap tool calls hard. Add verification only after you have 50 real tasks to learn from. And log everything with an idempotency key from day one. The agent will break in ways you cannot predict; the logs are the only thing that will let you reconstruct why.
+@task
+def extract(raw_data):
+    return feature_extraction.run(raw_data)
+
+@task
+def infer(features):
+    return inference.run(features)
+
+@task
+def post_process(prediction):
+    return post_process.run(prediction)
+
+with Flow("agent_workflow") as flow:
+    raw = ingest()
+    features = extract(raw)
+    pred = infer(features)
+    result = post_process(pred)
+
+flow.run()
+```
+
+### 4.3. Data Persistence
+
+- **Metadata Store**: PostgreSQL or DynamoDB for tracking job IDs, timestamps, and status.
+- **Artifact Store**: S3 or GCS for raw and processed files. Use versioning to rollback.
+
+---
+
+## 5. Monitoring & Alerting
+
+| Metric | Tool | Alert Condition |
+|--------|------|-----------------|
+| Latency | Prometheus + Grafana | > 3 s for any step |
+| Error rate | Sentry | > 5 % |
+| Drift | Evidently AI | Feature distribution shift > 0.1 |
+
+Set up a **Slack** or **Teams** channel for real‑time alerts. Include the job ID and a link to the logs for quick triage.
+
+---
+
+## 6. Human‑in‑the‑Loop (HITL)
+
+1. **Review Stage** – After post‑processing, a human verifies results before publishing.
+2. **Feedback Loop** – Capture corrections and feed them back into the training set.
+3. **Audit Trail** – Log every HITL interaction with timestamps and user IDs.
+
+---
+
+## 7. Cost Management
+
+| Component | Typical Cost | Optimization |
+|-----------|--------------|--------------|
+| LLM inference | $0.03 per 1k tokens | Batch requests; cache embeddings |
+| Data storage | $0.023 per GB/month | Lifecycle policies |
+| Compute (VM) | $0.10–$0.30 per hour | Spot instances; autoscaling |
+
+Use a **budget alert** in your cloud console to catch runaway costs early.
+
+---
+
+## 8. Continuous Improvement
+
+1. **A/B Test** new models or feature sets by branching the workflow.
+2. **Model Retraining**: Trigger nightly jobs that ingest new labeled data.
+3. **Governance**: Keep a changelog of model versions and associated performance.
+
+---
+
+## 9. Common Pitfalls & How I Avoided Them
+
+| Pitfall | Fix |
+|---------|-----|
+| **Over‑engineering** | Start with a minimal viable workflow; add complexity only when needed. |
+| **Ignoring data drift** | Implement drift detection early; schedule re‑training. |
+| **Vendor lock‑in** | Use open‑source models where possible; keep your own inference API. |
+
+---
+
+## 10. Final Thoughts
+
+Designing AI agent workflows is less about choosing the hottest technology and more about building a resilient, observable system that can evolve. By treating each agent as a modular micro‑service, you gain flexibility and can replace or upgrade components without breaking the whole chain.
+
+Feel free to tweak the structure above to suit your domain—whether you’re automating customer support, generating content, or orchestrating robotic process automation. The key is to keep the pipeline simple, observable, and open to human oversight.
