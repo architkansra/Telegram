@@ -1,61 +1,105 @@
 # Zero-cost automation
 
-# I Run 14 Automations for $0/Month — Here's the Stack
+# Zero-Cost Automation: Building Reliable Workflows Without Spending a Dime
 
-I got tired of paying $40–$60/month across Zapier, Make, and a handful of SaaS tools just to move data between apps. So I rebuilt everything on free tiers and open-source software. Fourteen automations run today on a budget of exactly zero, and most of them have been running for over a year without intervention. This is the stack and the patterns that made it work.
+I’ve spent the last few years stitching together scripts, CI pipelines, and self‑hosted tools to keep my side projects running without a monthly bill. The pattern that repeats itself is simple: pick a free execution environment, write the smallest possible glue code, and let the platform handle scheduling and retries. Below is the exact playbook I use today, complete with the tools, commands, and the one trade‑off I still live with.
 
-## The rule I set before rebuilding
+---
 
-No new subscriptions. That meant three allowed categories:
+## 1. Why “zero‑cost” matters for a solo operator
 
-1. Free tiers that don't expire after a trial
-2. Open-source tools I can self-host
-3. Services I already pay for that have spare capacity (a VPS, a domain, an email inbox)
+* **Predictable budget** – No surprise invoices when a workflow spikes.
+* **Portability** – All the pieces run on commodity Linux or in a free CI runner, so moving hosts is a copy‑paste job.
+* **Learning curve** – You learn the underlying primitives (cron, webhooks, Git) instead of a vendor’s DSL.
 
-If a step couldn't be done within those three, I either cut the automation or redesigned it. That constraint sounds painful, but it forced simpler designs, which turned out to be more reliable.
+---
 
-## The stack
+## 2. The toolbox I actually run
 
-**GitHub Actions (free tier).** Public repositories get unlimited minutes; private ones get 2,000 minutes per month. I use Actions for anything that runs on a schedule and doesn't need to keep state between runs. Cron syntax in the workflow file, Python or Node script in the repo, secrets stored in repo settings. Zero cost, version-controlled, and I can trigger a run manually from the Actions tab when debugging.
+| Category | Tool (free tier) | What it gives me | Typical limits |
+|----------|------------------|------------------|----------------|
+| **Scheduler** | `cron` on a $5/mo VPS (or a always‑on Raspberry Pi) | Runs any script every *n* minutes/hours | Requires a host you control |
+| **CI/CD** | GitHub Actions (2 000 min/mo on private repos) | Executes containers on push, schedule, or `workflow_dispatch` | 2 000 min/month, 6 h max per job |
+| **Workflow engine** | n8n self‑hosted (Docker) | Visual nodes for HTTP, DB, Google Sheets, etc. | You maintain the server |
+| **Event bridge** | IFTTT / Zapier free tier (100 tasks/mo) | Quick webhook → Google Sheet / Slack / Email | 100 runs/month, limited actions |
+| **Storage** | GitHub Packages / Docker Hub (public) / Cloudflare R2 (10 GB free) | Artifact storage for logs, backups, containers | Public only on Docker Hub; R2 free tier 10 GB |
 
-**n8n, self-hosted.** This is the glue. I run it on an Oracle Cloud "Always Free" ARM instance — 4 OCPU, 24GB RAM, which is absurdly generous for a workflow engine. n8n gives me visual workflows, webhooks, and 400+ integrations without per-execution pricing. The catch: I'm responsible for updates and uptime. More on that below.
+All of these have a **hard $0 price tag** as long as you stay inside the quoted limits.
 
-**Google Sheets as a database.** Not elegant, but it works for small datasets (under ~10,000 rows). The Sheets API is free within quota, and I can inspect and edit data without opening a database client. For anything larger or relational, I use SQLite on the same VPS.
+---
 
-**Gmail SMTP + a free Resend account.** Transactional email. Resend's free tier covers 100 emails per day and 3,000 per month, which is plenty for alerts and digests.
+## 3. A concrete end‑to‑end example: Nightly static‑site backup to Cloudflare R2
 
-**A single VPS.** One machine runs n8n, a small SQLite instance, a static site, and a couple of Python services behind Caddy. Cost: already paid for, so marginal cost is zero.
+> **Goal** – Every 6 hours, tar the `public/` folder of my Hugo site, encrypt it, and push it to an R2 bucket.  
+> **Cost** – $0 (GitHub Actions minutes + 10 GB R2).  
+> **Time to first run** – ~5 minutes.
 
-## A concrete example: the daily price tracker
+### 3.1. Prerequisites (one‑time)
 
-This is the automation that replaced a $15/month SaaS tool.
+1. **Cloudflare account** → create an R2 bucket named `hugo-backups`.  
+2. Generate an **API token** with `Object Read/Write` scope.  
+3. Store the token and bucket endpoint as **GitHub repository secrets**:  
+   * `R2_ACCOUNT_ID`  
+   * `R2_ACCESS_KEY_ID`  
+   * `R2_SECRET_ACCESS_KEY`  
+   * `R2_BUCKET` (`hugo-backups`)  
+   * `ENCRYPTION_PASSPHRASE` (any long random string).
 
-**What it does:** checks prices of 40 products on 6 retailers every morning, logs changes, emails me only when something drops by more than 5%.
+### 3.2. The workflow file (`.github/workflows/backup.yml`)
 
-**Steps:**
+```yaml
+name: Backup Hugo public folder to R2
 
-1. GitHub Actions cron fires at 06:00 UTC (`0 6 * * *`).
-2. A Python script uses `requests` + `BeautifulSoup` to scrape each product page. Retailers change layouts, so I keep CSS selectors in a YAML config file rather than hardcoding them — when a selector breaks, I fix one file.
-3. Results append to a Google Sheet via the Sheets API (service account credentials stored as GitHub secrets).
-4. A second script compares today's prices to yesterday's and flags drops > 5%.
-5. Flagged rows get sent to a n8n webhook, which formats an email and sends it via Resend.
+on:
+  schedule:
+    - cron: '0 */6 * * *'   # every 6 hours
+  workflow_dispatch:        # manual trigger
 
-**Failure handling:** if a scrape fails, the script writes `ERROR` to that row instead of skipping it. That way a broken selector shows up visibly in the sheet the next morning instead of silently disappearing. I also have GitHub Actions send me an email on workflow failure, so a completely broken run isn't silent.
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
 
-**Time to build:** about 4 hours, mostly fighting selectors. **Time to maintain:** roughly 20 minutes per month when a site changes its layout.
+      - name: Install Hugo (static site generator)
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y hugo
 
-## Patterns that made $0 work
+      - name: Build site (produces ./public)
+        run: hugo --minify
 
-**Prefer polling over real-time.** Webhooks are nicer, but polling on a cron is simpler and free. Most of my automations don't need sub-minute latency.
+      - name: Create encrypted tarball
+        env:
+          PASS: ${{ secrets.ENCRYPTION_PASSPHRASE }}
+        run: |
+          tar -czf - public | \
+          openssl enc -aes-256-cbc -pbkdf2 -pass pass:"$PASS" -out backup-${{ github.run_id }}.tar.gz.enc
 
-**Keep state in files, not memory.** GitHub Actions runners are ephemeral. Anything that needs to persist goes to Sheets, SQLite, or a repo commit.
+      - name: Upload to Cloudflare R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+        run: |
+          aws s3 cp backup-${{ github.run_id }}.tar.gz.enc \
+            s3://${{ secrets.R2_BUCKET }}/backup-${{ github.run_id }}.tar.gz.enc \
+            --endpoint-url $AWS_ENDPOINT_URL
 
-**One tool per job, not one tool for everything.** Zapier wants to be your entire pipeline. Splitting across tools means each piece stays within free limits.
+      - name: Clean up local artifact
+        if: always()
+        run: rm -f backup-${{ github.run_id }}.tar.gz.enc
+```
 
-**Log everything to the sheet.** The sheet is my dashboard. I can see history, debug failures, and manually correct data without touching code.
+**What this does, step‑by‑step**
 
-## The honest trade-off
-
-Here's the part that SaaS marketing won't tell you: **zero-cost automation trades money for attention.** I spend roughly 2–3 hours per month on maintenance — updating n8n, fixing broken selectors, rotating expired tokens, and restarting the VPS after an unplanned reboot. When I paid for managed tools, that time was zero but the bill was real.
-
-There's also a reliability ceiling. GitHub Actions can be delayed by minutes during peak load. The free Oracle VM has been rebooted by the provider without warning twice. Resend's free tier has a daily
+| Step | Command | Why it matters |
+|------|---------|----------------|
+| Checkout | `actions/checkout@v4` | Gives the runner the repo source. |
+| Install Hugo | `apt-get install -y hugo` | No custom Docker image needed; 30 s install. |
+| Build | `hugo --minify` | Generates the exact `public/` folder you want to back up. |
+| Encrypt | `tar … | openssl enc …` | AES‑256 with a passphrase you control; the file never leaves the runner unencrypted. |
+| Upload | `aws s3 cp … --endpoint-url …` | Uses the S3‑compatible API that R2 exposes. |
+| Clean | `rm -f …` | Keeps
