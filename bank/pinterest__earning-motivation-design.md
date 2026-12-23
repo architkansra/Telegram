@@ -2,45 +2,68 @@
 
 # Earning Motivation Design: How I Build Pins That Make People Want to Act
 
-I design pins for a system that needs steady clicks, not vanity likes. Over the last few years of testing, I have learned that motivation is a visual problem first and a copy problem second. People do not read a pin; they feel it in about two seconds, then decide whether to tap.
+I treat every pin like a tiny sales page with one job: turn a passing scroll into a clear next step. Earning motivation design is not about shouting “make money” in big letters. It is about reducing the distance between desire and action until the click feels obvious.
 
-Here is the exact process I use.
+## The 4-part canvas I use
 
-## Start with one concrete outcome
+I design each pin around four blocks, in this order:
 
-Before I open Canva, I write one sentence: "After clicking, the reader can do X." X must be specific and measurable. "Save $200 this month" beats "Make money online." Vague promises get scrolls; specific outcomes get clicks. I keep a running list of outcomes in a plain text file and pick one per pin.
+1. **Hook**: a 6–9 word promise that names a specific result.
+2. **Proof**: one small credibility cue, such as a number, method, or before/after contrast.
+3. **Path**: the first step, written as something doable in under 10 minutes.
+4. **Friction remover**: one line that answers the quiet objection, usually time, skill, or cost.
 
-## Use a two-color rule with one accent
+If I cannot fit all four into a readable 1000x1500 canvas, the idea is too big for one pin.
 
-I limit every pin to two base colors plus one accent. My default is a dark navy background, white text, and a single warm accent like amber or coral for the number or the button. Three colors max. More than that and the eye has nowhere to land. I tested this against five-color designs and the simpler pins won on click-through by roughly 30 percent across a sample of 120 pins.
+## My visual rules
 
-## Make the number the hero
+I keep the palette to three colors: one background, one text color, one accent. The accent appears only on the CTA or key number. I use one headline font and one body font. The headline stays at 44–58 px, body text at 24–30 px, and I leave at least 80 px of empty space at the top and bottom so the pin does not feel crowded in a feed.
 
-Motivation pins need a number. It can be dollars, hours saved, or steps. I set that number at 140 to 180 points in a heavy sans-serif font, centered or top-weighted, with the accent color applied only to that number. The rest of the text stays smaller and quieter. If I cannot find a real number, I do not make the pin. Fabricated stats destroy trust faster than a low click rate.
+I avoid stock images of money, laptops, or handshakes. They read as decoration. Instead, I use simple shapes, progress bars, checklists, or a cropped screenshot-style panel that looks like a real workspace.
 
-## Show a before-and-after in five words
+## The copy formula
 
-Under the number, I write one line of context. "From $0 to $400 in 30 days" is too long and too loud. I prefer "Before: scattered. After: one system." That line does the motivational work without sounding like a sales pitch. I keep it to five words or fewer.
+My headline usually follows this pattern:
 
-## Place the call to action like a button, even if it is not one
+**[Specific outcome] without [common pain]**
 
-Pinterest pins are not buttons, but viewers read them like buttons. I put a rectangular shape at the bottom third with a short verb phrase: "Read the steps," "Get the template," "Start here." The rectangle is the accent color. I avoid "Learn more" because it is passive. "Start here" outperformed it in my tests by about 18 percent.
+Examples of the shape, not the exact wording:
 
-## Design for the phone, not the desktop
+- “First sale without a big audience”
+- “Weekly income tracker without spreadsheet chaos”
+- “Client outreach without cold-call dread”
 
-Eighty percent of my traffic comes from phones. I preview every pin at 100 percent on a phone screen before exporting. Text that looks fine at desktop size becomes unreadable at thumb size. My rule: if I cannot read the headline from arm's length, the font is too small. I also keep critical text in the center vertical band so it survives Pinterest's cropping.
+Then I add a subheadline of 12–18 words that explains the mechanism:
 
-## The one trade-off I accept
+> “Use a 3-step board layout, one saved search, and a 15-minute weekly review.”
 
-Simpler pins convert better, but they are harder to differentiate across a large board. If every pin uses the same two colors and the same layout, the board looks repetitive and individual pins blur together. My fix is to vary the number and the accent shade while keeping the structure identical. It is not perfect. A board with forty nearly identical pins can still feel flat, and I have not found a layout that fully solves that tension. I accept the repetition because the click data favors consistency over variety.
+The CTA is never “Learn more.” I use action-specific phrases such as:
 
-## A quick checklist before I publish
+- “Save this checklist”
+- “Copy the template”
+- “Start the 7-day log”
 
-- One specific outcome stated clearly
-- Two base colors plus one accent
-- One large number as the hero
-- Five-word before-and-after line
-- Rectangle CTA with a strong verb
-- Phone preview at arm's length
+## My Canva workflow
 
-That is the whole system. It is not glamorous, and it will not go viral on novelty alone. It does produce steady, repeatable clicks from people who were already looking for a reason to start.
+I build from a master template with locked margins. The workflow is:
+
+1. Duplicate the master.
+2. Replace the hook and subheadline.
+3. Swap the proof element.
+4. Adjust only the accent color and CTA.
+5. Export at 1000x1500 and upload with a title plus 3–5 exact keywords in the description.
+
+I keep a separate “proof bank” in Notion with reusable numbers: response rates, time saved, number of steps, and completion counts. I only pull proof I can explain in one sentence.
+
+## The trade-off I accept
+
+Motivation design can lift clicks, but it cannot rescue a weak offer. A beautifully designed pin that points to vague advice will earn attention and lose trust. I would rather ship a plain pin with a strong, specific path than a polished pin with no real next step.
+
+## Pre-publish checklist
+
+- The hook names one result, not five.
+- The proof is visible in under 3 seconds.
+- The first step fits in one sentence.
+- The CTA matches the landing page.
+- The design still reads when zoomed out to phone size.
+- No element touches the edge of the canvas.
