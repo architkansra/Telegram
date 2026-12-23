@@ -1,84 +1,62 @@
 # Zero-cost automation
 
-# How I Built a Fully Automated Workflow Stack for $0 (and Where It Broke)
+# How I Automated My Daily Workflow for $0
 
-I spent two years paying $40–$80/month for automation tools I barely used. Zapier, Make, a couple of SaaS connectors, a cron job service. Then I audited what I was actually doing and realized 90% of my workflows were simple: move data from A to B, send a message when X happens, sync a spreadsheet. None of that needed a paid plan.
+I used to spend about ninety minutes every morning on tasks that felt productive but weren't: copying leads from a form into a spreadsheet, sending follow-up emails, posting the same update to three platforms, and logging hours in a tracker. None of it required thinking. It just required time. So I automated it. The total monthly cost is still zero, and the time savings stuck.
 
-So I rebuilt everything on free tiers and self-hosted tools. Total monthly cost: $0. Here's the exact stack, how I wired it together, and the one place it still bites me.
+Here's exactly what I built, what broke, and what I'd do differently.
 
-## The $0 stack I actually run
+## The stack
 
-| Job | Tool | Cost |
-|---|---|---|
-| Webhook glue + scheduled jobs | n8n (self-hosted on a free Oracle Cloud VM) | $0 |
-| Form capture | Tally (free tier) | $0 |
-| Email sending | Resend free tier (3,000 emails/month) | $0 |
-| Data store | Google Sheets + Airtable free tier | $0 |
-| Uptime / cron pings | UptimeRobot free tier | $0 |
-| Code snippets / custom logic | GitHub Actions free tier (2,000 min/month) | $0 |
+Everything runs on free tiers. That's a real constraint, not a marketing angle. Free tiers have limits, and I hit them twice.
 
-The Oracle Cloud Always Free tier is the linchpin. It gives you an ARM-based VM with 24GB RAM — genuinely generous — and n8n runs comfortably on 1GB. I set it up once with Docker:
+- **Trigger layer:** Google Forms + Google Sheets. Forms feed sheets natively. No Zapier needed for this part.
+- **Orchestration:** n8n (self-hosted on a free Render instance) and Make.com (free tier, 1,000 ops/month). I use both because Make's free tier runs out mid-month and n8n picks up the slack.
+- **Email:** Gmail API via n8n. No SendGrid, no Mailgun. Gmail's daily send limit is 500 messages, which I never approach.
+- **Social:** Buffer free tier (3 channels, 10 queued posts). I queue a week's worth of posts in one sitting.
+- **Logging:** Notion free plan. A single database tracks every automated action with a timestamp and status.
 
-```bash
-docker run -d --name n8n \
-  -p 5678:5678 \
-  -v n8n_data:/home/node/.n8n \
-  -e N8N_BASIC_AUTH_ACTIVE=true \
-  -e N8N_BASIC_AUTH_USER=admin \
-  -e N8N_BASIC_AUTH_PASSWORD=change-me \
-  n8nio/n8n
-```
+## What I actually automated
 
-Then I put Caddy in front of it for HTTPS with a free domain from DuckDNS. Total setup time: about 90 minutes, most of it fighting firewall rules.
+**1. Lead intake (saves ~25 min/day)**
 
-## Workflow 1: Lead capture → CRM → welcome email
+A Google Form collects name, email, and project type. On submission, n8n reads the new row, checks if the email already exists in the Notion leads database, and either updates the record or creates one. Then it sends a templated acknowledgment email through Gmail. Duplicate detection is a simple filter node comparing email strings. Not elegant, but it works.
 
-Tally form submission → webhook → n8n → appends a row to Google Sheets → sends a templated welcome email via Resend.
+**2. Follow-up sequence (saves ~20 min/day)**
 
-The Tally webhook fires instantly. In n8n I use an HTTP Request node to call Resend's API:
+If a lead doesn't reply within 48 hours, a scheduled n8n workflow checks the Notion database for leads with status "contacted" and last-updated older than two days. It sends a follow-up email and updates the status to "followed up." One follow-up only. I tested two and got replies that said "stop emailing me." One is the right number.
 
-```json
-{
-  "from": "me@mydomain.com",
-  "to": "{{ $json.email }}",
-  "subject": "Welcome — here's what happens next",
-  "html": "<p>Hi {{ $json.name }},</p><p>Thanks for reaching out. I'll reply within 48 hours.</p>"
-}
-```
+**3. Cross-posting (saves ~15 min/day)**
 
-Latency from form submit to email delivered: about 3–5 seconds. On Zapier's free tier I was limited to 100 tasks/month and single-step Zaps. Now I run roughly 400 executions/month at zero cost.
+When I publish a post on my primary platform, Make.com watches an RSS feed. It reformats the title and link into platform-specific text templates and pushes to Buffer. Buffer queues them. I review the queue before anything goes live. I never auto-publish to all channels without a glance. I learned that the hard way when a template pulled the wrong URL and I didn't catch it for two days.
 
-## Workflow 2: Scheduled digest from three sources
+**4. Time tracking (saves ~10 min/day)**
 
-Every morning at 07:00 UTC, an n8n cron trigger pulls new items from an RSS feed, a Notion database (via the free API), and a GitHub repo's commit log. It deduplicates by URL, formats a markdown digest, and posts it to a Discord channel via webhook.
+A simple n8n workflow logs a row in a Google Sheet every time I start a timer in Toggl (via webhook). At end of day it emails me a summary of hours by project. The summary is plain text, no charts. Charts would require a paid tool or a Python script I don't want to maintain.
 
-The dedup logic is a small Code node (JavaScript):
+## What broke and how I fixed it
 
-```js
-const seen = new Set();
-return items.filter(item => {
-  if (seen.has(item.json.url)) return false;
-  seen.add(item.json.url);
-  return true;
-});
-```
+**Render's free tier sleeps.** n8n on Render spins down after 15 minutes of inactivity. Webhooks wake it, but cold starts take 30-60 seconds. My first fix was a cron job pinging the instance every 14 minutes. That violated Render's terms for free tiers and got flagged. My second fix was moving time-sensitive triggers to Make.com and keeping n8n for batch jobs that run once daily. This is the honest trade-off: free hosting has uptime constraints, and you work around them by splitting responsibilities.
 
-This replaced a $15/month "RSS to Slack" SaaS I used to pay for. The Discord webhook is free and instant.
+**Make.com ran out of ops.** 1,000 operations sounds like a lot until an RSS watch fires for every post in a feed and each social channel counts as a separate operation. I now filter the RSS trigger to only posts published in the last 24 hours, which cut operations by 80%.
 
-## Workflow 3: Repo → deploy notification
+**Gmail throttling.** Sending 20+ emails in rapid succession from a single Gmail account triggers a temporary block. I added a 2-second delay between sends in n8n using a wait node. Problem solved. It's ugly but reliable.
 
-GitHub Actions (free tier) runs on every push to `main`, builds the site, and on success hits an n8n webhook. n8n then posts a formatted message to Discord with the commit SHA, author, and deploy URL. On failure it posts to a separate `#alerts` channel.
+## The limitation I accept
 
-GitHub Actions minutes used per month: roughly 120 of the 2,000 free allowance. Plenty of headroom.
+Free tiers mean zero support. When Make.com changed their free tier operation counting in a way that broke my RSS workflow, I spent three hours debugging before finding the changelog. There was no email notification. If my automation breaks at 2 AM, nobody pages me. I check a Notion status board every morning as a manual safety net. That five-minute check is the cost of free.
 
-## The honest limitation
+## Numbers after three months
 
-Self-hosting n8n means you are the SRE. When the Oracle VM reboots after maintenance, n8n goes down until Docker restarts it — and it doesn't always restart cleanly. I've lost two or three executions to a stuck container that I didn't notice for hours because my uptime monitor was pinging the wrong endpoint.
+- Time saved: roughly 70 minutes per day, which is about 290 hours per year.
+- Monthly cost: $0.
+- Maintenance time: about 2 hours per month for fixing broken nodes and updating templates.
+- Net gain: still heavily positive, but only because I batch maintenance into one session instead of fixing things reactively.
 
-The fix is boring but necessary: enable Docker's `--restart unless-stopped`, point UptimeRobot at the actual n8n health endpoint (`/healthz`), and keep a backup of your `n8n_data` volume on a separate machine. I do a weekly tarball copy to a free Backblaze B2 bucket (10GB free). That's the one piece I'd actually pay for if B2 ever charged me — losing workflow history would hurt.
+## If I were starting over
 
-## What I'd tell someone starting today
+I'd start with Make.com only. n8n's power is real but the self-hosting overhead (keeping Render alive, managing updates, debugging Docker containers) eats time that Make's visual interface doesn't. I'd add n8n later only when a workflow needed logic that Make's free tier can't handle, like the duplicate-check filter for leads.
 
-Don't begin with self-hosting. Start with Make's free tier (1,000 operations/month) or n8n Cloud's trial. Build the workflow. Prove it saves you time. Only migrate to self-hosted when you're hitting free-tier limits *and* the workflow is critical enough to justify 90 minutes of setup and occasional maintenance.
+I'd also build the Notion status board on day one instead of week three. Knowing what ran and what failed is worth more than any individual automation.
 
-Zero-cost automation is real, but "free" is a tax paid in attention instead of money. Whether that trade is worth it depends entirely on how much you enjoy debugging Docker at midnight. I enjoy it. Your mileage may vary.
+The whole system took a weekend to build and about two weeks of tweaking to feel stable. After that, it ran quietly in the background. That's the real payoff: not the tools, but the absence of the task.
