@@ -32,11 +32,11 @@
   "last_commit": "6d00cfd3f8a822da9bb72bdb4da6dd89bd3454a2",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "a stripe-powered notion dashboard that automates client onboarding for $49 digit",
+    "topic": "A Make.com scenario that turns Bluesky quote posts into Stripe-paid Notion swipe",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -253,7 +253,8 @@
     "ask-hn-will-ai-safety-and-guardrails-ultimately-lead-us-to-a": 1798035864.7576156,
     "building-a-recovery-app-with-ai-carefully-ai": 1798035890.4946713,
     "claude-maker-says-sorry-to-its-ai-as-critics-warn-of-a-dange": 1798036182.644261,
-    "a-stripe-powered-notion-dashboard-that-automates-client-onbo": 1798036347.3910449
+    "a-stripe-powered-notion-dashboard-that-automates-client-onbo": 1798036347.3910449,
+    "a-make-com-scenario-that-turns-bluesky-quote-posts-into-stri": 1798036510.200388
   },
   "warmup": {
     "last_run": "2026-12-23 13:48",

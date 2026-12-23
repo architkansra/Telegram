@@ -1,4 +1,3 @@
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 15)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:29:54Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-22T18:30:08Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 16)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T18:30:37Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Passive income systems) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T18:31:54Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-23T14:25:54Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Claude Maker Says Sorry To Its AI, As Critics Warn Of A Dang) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T14:29:42Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: a stripe-powered notion dashboard that automates client onbo) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T14:32:27Z"}
+{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: A Make.com scenario that turns Bluesky quote posts into Stri) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T14:35:10Z"}
