@@ -1,109 +1,103 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
+# How I Use AI Agents to Handle the Boring 60% of Freelance Work (And Where They Still Fall Short)
 
-Last month I billed 120 hours. Roughly 48 of those hours never touched my keyboard.
+I've been freelancing for seven years. The last eighteen months, I've quietly replaced about 60% of my non-billable admin work with a small fleet of AI agents. Not chatbots. Agents—systems that take a goal, break it into steps, execute across tools, and hand me a result.
 
-I'm not talking about ChatGPT prompts or GitHub Copilot suggestions. I mean actual agents—autonomous loops that plan, execute, and iterate on defined tasks while I'm asleep or in a client meeting.
+Here's the actual setup, what it costs, where it saves me hours, and the one place I still have to step in manually.
 
-Here's the system I built, what it actually handles, and where it still falls short.
+---
 
-## The Stack That Actually Works
+## The Stack (And What It Costs)
 
-**Primary orchestration:** LangGraph (not LangChain—the graph-based state machine approach handles branching logic without the spaghetti code)
+**Core orchestration:** n8n self-hosted on a $6/month DigitalOcean droplet. I tried Zapier and Make first—hit the 10k task/month ceiling in week three. n8n's fair-code license means I own the infrastructure and pay only for compute.
 
-**LLM providers:** Claude 3.5 Sonnet for planning and code generation, GPT-4o for structured extraction and classification tasks. I route by capability, not loyalty.
+**LLM routing:** OpenRouter as the gateway. I route different task types to different models:
+- GPT-4o-mini for classification, extraction, formatting ($0.15/1M input tokens)
+- Claude 3.5 Sonnet for code review, technical writing, complex reasoning ($3/1M input)
+- Local Llama 3.1 70B via Ollama for anything with client data that can't leave my machine (free after hardware)
 
-**Tooling layer:** Custom Python wrappers around the usual suspects—GitHub API, Linear, Notion, Stripe, Slack. Each tool has a strict schema and retry logic with exponential backoff.
+**Memory/context:** PostgreSQL + pgvector for long-term memory. Each agent has a persistent namespace—client preferences, project glossaries, past decisions. No more re-explaining the same style guide every project.
 
-**Observability:** LangSmith for tracing, but I export critical runs to a local SQLite database for my own audit trail. Cloud observability is nice; local queries are faster when a client asks "why did the agent do X?"
+**Tool access:** Custom n8n nodes wrapping APIs I actually use: GitHub, Linear, Notion, Slack, Gmail, Stripe, Upwork's private API (reverse-engineered, fragile, but functional).
 
-## Three Agents That Earn Their Keep
+**Monthly burn:** ~$47 (droplet + OpenRouter credits). Replaces roughly 25 hours of $75/hr admin time. Do the math.
 
-### 1. The Proposal Drafter
+---
 
-**Trigger:** New lead in Notion with status "Qualified"
+## Agent 1: Lead Triage & Qualification
 
-**Flow:**
-1. Pulls lead context: company size, tech stack, stated problem, budget signals
-2. Queries my past proposals (vector store of 200+ proposals, tagged by industry, tech, outcome)
-3. Generates three variants: conservative, standard, aggressive scope
-4. Scores each against my win-rate heuristics (industry match × budget clarity × timeline realism)
-5. Presents top variant in Notion with tracked changes highlighting assumptions
-
-**My edit time:** 12 minutes average. Down from 90 minutes.
-
-**Hard constraint:** Never sends without my explicit approval. The agent creates; I commit.
-
-### 2. The Spec-to-Task Decomposer
-
-**Trigger:** Signed SOW moved to "Active" in Linear
+**Trigger:** New message in Upwork/email/LinkedIn webhook → n8n webhook endpoint.
 
 **Flow:**
-1. Ingests the full SOW, acceptance criteria, and any client-provided docs
-2. Builds a dependency graph of deliverables
-3. Generates Linear issues with: title, description, acceptance criteria, story points, suggested assignee (me or subcontractor), and blocked-by links
-4. Flags ambiguities—missing API specs, undefined edge cases, vague "fast" or "scalable" requirements
-5. Posts summary to the project Slack channel with a "Review & Approve" button
+1. Extract: client name, project description, budget signals, timeline, tech stack mentions
+2. Classify: `high_intent` / `tire_kicker` / `wrong_stack` / `spam`
+3. Enrich: cross-reference domain against BuiltWith, check company size via Clearbit free tier, look for red flags in phrasing ("quick fix," "simple website," "exposure")
+4. Score: 0-100 based on weighted criteria I tuned over 200+ leads
+5. Output: Notion database entry + Slack DM with summary, score, suggested response template
 
-**Accuracy:** ~85% of generated tasks survive my review unchanged. The 15% are usually integration details the SOW glossed over.
+**Result:** I open Slack, see "Score: 87 — React/Node, $15k budget, 6-week timeline, decision-maker." I reply with a semi-custom template in 90 seconds. Before: 15-20 minutes per lead reading, researching, drafting.
 
-**Time saved:** 3-4 hours per project kickoff.
+**Numbers:** 340 leads processed last quarter. 23 converted. False positive rate (high score, bad fit): ~8%. False negative rate (low score, would've converted): ~3%—mostly referrals with vague initial messages.
 
-### 3. The Invoice & Follow-Up Agent
+---
 
-**Trigger:** Calendar date (1st and 15th) OR project milestone marked "Delivered" in Linear
+## Agent 2: Proposal Drafting
+
+**Trigger:** I tag a Notion lead entry `#draft-proposal`.
 
 **Flow:**
-1. Cross-references completed milestones against payment schedule in Notion
-2. Generates invoice PDF via Stripe API with line items mapped to SOW sections
-3. Sends via email with client-specific payment terms (Net 15, Net 30, etc.)
-4. Schedules escalation: polite nudge at Day 7, firmer at Day 14, "pause work" notice at Day 21
-5. Logs everything in Notion with payment status sync
+1. Pull: lead data, my relevant case studies (vector search on project embeddings), rate card, standard terms
+2. Generate: three-tier proposal (core / recommended / stretch) with specific deliverables, timeline, payment schedule
+3. Inject: client-specific language mirroring their job post phrasing, tech stack callouts, risk mitigations for their stated constraints
+4. Output: Google Doc in my "Proposals" folder, comment-ready
 
-**Collection rate:** 94% within terms. The 6% are almost always enterprise procurement delays, not client resistance.
+**My edit pass:** 5-8 minutes. Mostly adjusting scope boundaries and swapping one case study for a more relevant one. The agent writes 85% of the words.
 
-## The Workflow That Connects Them
+**Trade-off:** It occasionally hallucinates a deliverable I didn't intend. Caught two "ongoing maintenance included" slips last month before sending. Always read the scope section line by line.
 
-```
-Lead → Proposal Agent → Signed SOW → Decomposer → Linear Project
-                                                        ↓
-                            Invoice Agent ← Milestone Done ← Execution (me)
-```
+---
 
-Each agent writes structured JSON to a shared "context bus" (a Postgres table with JSONB columns). This means:
-- Agents can be swapped independently
-- I can replay any agent run with modified parameters
-- Debugging is `SELECT * FROM agent_runs WHERE run_id = '...'`
+## Agent 3: Project Onboarding & Context Pack
 
-## Where It Breaks (The Honest Part)
+**Trigger:** Signed contract webhook (DocuSign → n8n) or manual Notion status change.
 
-**Context rot.** Agents work on the information they're given. When a client Slacks me "actually, can we also add dark mode?" and I forget to update the Linear issue, the decomposer agent doesn't know. The invoice agent bills for the original scope. The proposal agent's win-rate model learns from stale data.
+**Flow:**
+1. Create: Linear project with epic/tasks from proposal scope
+2. Generate: `CONTEXT.md` in the repo — architecture decisions, coding standards, deployment flow, environment variables, contact escalation path
+3. Spin up: Preview environment (Railway/Render via API), seed database, configure secrets from 1Password CLI
+4. Notify: Slack channel created, client added to shared Notion workspace with read-only scope view
+5. Schedule: Recurring standup reminder, bi-weekly demo calendar invite
 
-I've tried auto-ingesting Slack/email. The noise-to-signal ratio destroys more than it creates. My current fix: a daily 10-minute "context sync" where I manually update the source of truth. It's not automated. It works.
+**Time saved:** ~3 hours per project. The `CONTEXT.md` alone used to take me 45 minutes to write fresh.
 
-**Hallucinated dependencies.** The decomposer occasionally invents blocking relationships that don't exist—usually when the SOW uses vague language like "integrate with existing auth." I catch these in review, but they slip through ~8% of the time.
+**Limitation:** The agent can't negotiate access to client infra. I still hop on a 15-min call to get VPN creds, AWS roles, staging DB dumps. That human handshake is also where I catch scope drift early.
 
-**Client-facing risk.** I never let agents communicate directly with clients. The proposal draft goes to me. The invoice goes to me first. The task list goes to me. One misworded automated email to a VP of Engineering costs more than a year of agent savings.
+---
 
-## Numbers That Matter
+## Agent 4: Code Review & PR Summaries
 
-| Metric | Before Agents | After Agents |
-|--------|---------------|--------------|
-| Proposal turnaround | 2-3 days | 4 hours |
-| Kickoff-to-first-task | 4 hours | 45 minutes |
-| Invoice generation | 30 min | 3 min |
-| Overdue invoices (>30 days) | 18% | 6% |
-| My weekly admin hours | 12 | 5 |
+**Trigger:** PR opened on `main` or `staging` branch.
 
-**Revenue impact:** Not directly measurable. But I've taken on 3 additional retainer clients in the same working hours because the administrative ceiling lifted.
+**Flow:**
+1. Fetch: diff, linked Linear ticket, related files (via GitHub API + embedding similarity)
+2. Review: Claude 3.5 Sonnet runs through a checklist I encoded — security (secrets, SQLi, XSS), performance (N+1, missing indexes), maintainability (naming, coupling, test coverage gaps), accessibility (ARIA, semantic HTML)
+3. Output: Inline comments on PR + summary posted to Linear ticket + Slack thread
 
-## What I'd Tell My Past Self
+**My config:** 120-line system prompt with project-specific patterns (e.g., "we use Zod for validation, never class-validator," "API responses follow `{ data, meta, errors }` envelope").
 
-Start with one agent. The invoice agent. It's the lowest risk, highest immediate ROI, and teaches you the orchestration patterns without touching client-facing deliverables.
+**Accuracy:** Catches ~70% of what I'd flag manually. Misses: architectural coupling across services, business logic edge cases only a domain expert knows. I still do a 10-minute human pass on every PR.
 
-Don't build a framework. Build one agent, hardcode its tools, make it work. Extract patterns *after* the third agent.
+**Cost:** ~$0.08 per PR. Worth it for the baseline hygiene.
 
-Pay for the good LLM. The difference between Sonnet and Haiku on complex decomposition is the difference between "review and approve" and "rewrite from scratch."
+---
 
-And keep the daily context sync. No agent fixes human forgetfulness.
+## Agent 5: Invoice & Payment Chasing
+
+**Trigger:** Cron (1st and 15th) + Stripe webhook on `invoice.payment_failed`.
+
+**Flow:**
+1. Generate: Invoice from Linear time entries (harvested via Toggl API) + fixed-fee milestones
+2. Send: Stripe invoice + email via Resend (branded, tracked)
+3. Monitor: Payment status webhook updates Notion
+4. Escalate: Day 3 un
