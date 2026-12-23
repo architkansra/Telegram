@@ -1,122 +1,61 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half Using AI (And Where It Still Falls Short)
+# How I Cut My Coding Time in Half With AI (And Where It Still Fails Me)
 
-I used to spend 40% of my day writing boilerplate. Now it's closer to 15%. Here's the actual workflow that got me there, the tools I pay for, and the places where AI still wastes my time.
+I used to spend three hours writing a GraphQL resolver with proper error handling, pagination, and tests. Last week I did it in 47 minutes. The difference wasn't skill—it was changing how I prompt.
 
-## The Baseline: What I Was Doing Before
+## The Workflow That Actually Works
 
-Six months ago, a typical feature ticket looked like this:
+**Step 1: Spec first, code second.** I write a markdown file called `SPEC.md` before touching my editor. It contains the function signature, expected inputs, edge cases, and a few example calls. The AI generates better code when it understands the contract upfront.
 
-1. Read the spec (15 min)
-2. Set up the file structure, imports, types (20 min)
-3. Write the happy path logic (45 min)
-4. Handle edge cases and error states (30 min)
-5. Write tests (35 min)
-6. Debug the tests (20 min)
-7. PR description and review fixes (25 min)
+**Step 2: One file at a time.** I never ask for "a REST API." I ask for "a FastAPI endpoint at `/api/v1/users/{id}/posts` that returns paginated results with cursor-based pagination, handles 404s, and uses the existing `PostService` class from `services/posts.py`." Specificity eliminates the back-and-forth.
 
-**Total: ~3 hours for a medium-complexity CRUD feature.**
+**Step 3: Test-driven prompting.** After the first generation, I paste the code into my test file and ask: "Write pytest cases covering the happy path, empty results, invalid cursor, and database timeout." The AI writes tests I would have skipped.
 
-The frustrating part? Steps 2, 4, and 5 were mostly mechanical. I knew the patterns. I'd written them hundreds of times. But I still had to type them.
+**Step 4: Iterate in context.** I keep the conversation in one thread per feature. When I need changes, I say "In the previous endpoint, add request validation for the `limit` parameter—max 100, default 20." Context persistence beats re-explaining.
 
-## The Setup That Actually Works
+## Tools I Actually Pay For
 
-I don't use one tool. I use three, each for a specific job:
+| Tool | Monthly Cost | What I Use It For |
+|------|-------------|-------------------|
+| GitHub Copilot | $10 | Inline completions, boilerplate, test generation |
+| Cursor | $20 | Multi-file refactors, codebase-aware chat |
+| Claude 3.5 Sonnet (API) | ~$15-30 | Complex architecture decisions, debugging unfamiliar codebases |
 
-### 1. Cursor (IDE) — $20/month
-This replaced VS Code for me. The `Cmd+K` inline edit and `Cmd+L` chat are where 80% of my AI interaction happens. Key settings I changed:
-- **Disable auto-complete** — it's too aggressive and breaks my flow
-- **Enable "Apply to File" only on explicit accept** — prevents silent bugs
-- **Custom instructions** in `.cursorrules`: "Prefer explicit types. No `any`. Use Zod for validation. Follow existing file patterns."
+I canceled ChatGPT Plus. The API gives me better control and I can script repetitive tasks.
 
-### 2. GitHub Copilot Chat — $10/month (included with Copilot)
-Better for cross-file refactors and "explain this legacy code" questions. I keep it open in a side panel.
+## Concrete Time Savings
 
-### 3. Claude 3.5 Sonnet (API) — ~$15/month via OpenRouter
-For architecture decisions, complex algorithms, and "write me a complete module" tasks. I paste context, get a full file back, then review line by line.
+- **Database migrations:** 20 minutes → 3 minutes (I describe the schema change, AI writes the Alembic revision)
+- **API client generation:** 45 minutes → 8 minutes (OpenAPI spec → typed TypeScript client with React Query hooks)
+- **Regex/validation logic:** 15 minutes → 2 minutes (describe the format, get tested patterns)
+- **Documentation:** 30 minutes → 5 minutes (paste function, get docstrings + README section)
 
-**Total tool cost: ~$45/month.** My employer covers it, but I'd pay personally — it saves me ~40 hours/month.
+## The Honest Limitation
 
-## My Actual Workflow Now
+AI writes code that *looks* correct but introduces subtle bugs in business logic. Last month it generated a payment reconciliation function that handled floating-point math correctly but forgot to check idempotency keys—duplicate webhooks would have double-charged customers. My test suite caught it because I wrote the idempotency test myself.
 
-Same feature ticket, new process:
+**Rule I follow:** AI writes the plumbing. I write the invariants. Never delegate the rules that lose money or data.
 
-### 1. Spec → Prompt (5 min)
-I write a structured prompt in a scratchpad:
+## My Prompt Template
 
 ```
-Build a POST /api/v1/subscriptions endpoint.
-- Input: { planId: string, paymentMethodId: string, trialDays?: number }
-- Auth: Bearer token, require 'billing:write' scope
-- Validation: Zod schema, reject unknown keys
-- DB: Prisma, create Subscription + PaymentMethod records in transaction
-- Idempotency: Accept Idempotency-Key header, return existing if duplicate
-- Events: Emit 'subscription.created' to Redis stream
-- Tests: Vitest, 80% coverage minimum, mock Prisma and Redis
-- Follow patterns in src/routes/billing.ts and src/services/stripe.ts
+Context: [2-3 lines on the codebase—framework, key modules, conventions]
+Task: [One specific function/endpoint/class]
+Constraints: [Performance, libraries to use/avoid, error handling style]
+Examples: [Input/output pairs or existing similar code]
+Tests needed: [Specific scenarios]
 ```
 
-### 2. Generate Scaffold (3 min)
-In Cursor: `Cmd+K` → paste prompt → accept. I get routes, services, types, and test files in ~30 seconds.
+Copy-paste this into every new chat. It saves me 3-4 clarification rounds.
 
-### 3. Review and Fix Types (8 min)
-This is where I catch the hallucinations:
-- AI invents Prisma methods that don't exist (`findUniqueOrThrow` → actually `findUnique` + manual throw)
-- Missing imports for custom error classes
-- Zod schemas that don't match the Prisma model exactly
+## What I Stopped Doing
 
-### 4. Write the Tricky Logic Myself (15 min)
-The idempotency key handling, the Redis stream payload shape, the transaction rollback edge case — I write these. AI gets the retry logic wrong 60% of the time.
+- Asking for "best practices" (too vague)
+- Pasting entire files for "review" (context window waste)
+- Accepting first output (always iterate at least once)
+- Using AI for code I don't understand (debugging generated code takes longer than writing it)
 
-### 5. Generate Tests, Then Curate (12 min)
-`Cmd+K` in the test file: "Add tests for: duplicate idempotency key returns 409, invalid planId returns 400, missing auth returns 401, DB timeout returns 503."
+---
 
-I get 12 tests. I delete 4 that test implementation details. I add 3 the AI missed (concurrent requests with same idempotency key, partial transaction failure).
-
-### 6. Run and Iterate (5 min)
-`pnpm test` → fix 2-3 failures → done.
-
-**New total: ~48 minutes.** That's 3.75x faster.
-
-## Where AI Still Costs Me Time
-
-**The honest trade-off: Debugging AI-generated code takes longer than debugging my own.**
-
-When I write code, I have a mental model. When it breaks, I know where to look. When AI writes it, I have to *reconstruct* the model first.
-
-Example: Last week, an AI-generated Prisma transaction had a subtle bug — it created the Subscription before validating the PaymentMethod belonged to the user. The test passed because the mock didn't enforce referential integrity. Production didn't.
-
-Finding that took 45 minutes. Writing the correct version from scratch would've taken 10.
-
-**Rule I follow now:** AI writes the *structure*, I write the *invariants*.
-
-## Specific Patterns That Work Reliably
-
-| Task | AI Success Rate | My Approach |
-|------|-----------------|-------------|
-| Zod schemas from TypeScript types | 95% | Accept, verify field names |
-| CRUD route handlers | 90% | Generate, add auth/validation manually |
-| Test boilerplate (describe/it/mock setup) | 95% | Generate, write assertions myself |
-| Database migrations | 60% | Never trust — write by hand |
-| Complex regex | 80% | Verify with test cases |
-| Refactor across 5+ files | 40% | Do manually, use AI for single-file pieces |
-| Architecture decisions | 30% | Use as sounding board, decide myself |
-
-## The Metrics I Track
-
-I added a simple script to my git hooks that logs:
-- Files changed
-- Lines added/removed
-- Time from first commit to PR open (via timestamp in commit message)
-
-Last 20 features:
-- **Median time to PR: 52 minutes** (was 180)
-- **Lines of my code per feature: ~180** (was ~450)
-- **AI-generated lines accepted without edits: ~35%**
-- **Bugs caught in review: unchanged** (AI doesn't reduce logic errors)
-
-## What I'd Tell My Past Self
-
-1. **Pay for the good models.** The difference between GPT-4o and Claude 3.5 Sonnet for code is real. Don't cheap out on $15/month.
-2. **Build a prompt library.** I have 12
+The productivity gain isn't magic. It's treating AI like a junior dev who types fast but needs precise specs and rigorous review. When I do that, I ship twice as fast. When I don't, I clean up messes.
