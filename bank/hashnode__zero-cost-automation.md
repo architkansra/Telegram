@@ -1,13 +1,24 @@
 # Zero-cost automation
 
-The total monthly cost? $0.
+# Zero-Cost Automation: Practical Workflows That Don't Cost a Dime
 
-   The second pillar is native integrations. Many platforms I use—like GitHub, Notion, and Google Sheets—have built-in webhook or trigger systems that can start a chain of actions without third-party middleware. I set up a GitHub Action that checks a repository for new issues, formats the titles into a markdown table, and pushes the updated table to a Notion database. The only "cost" is the minimal GitHub minutes consumed, which falls well within the free tier. No extra accounts, no API key rotations, no billing cycle to track.
+I first stumbled into automation while trying to keep a side project’s data organized without subscribing to another monthly service. What started as a curiosity became a set of repeatable workflows that save me hours each week. The best part is that every tool I use has a free tier, and in many cases, the free tier is more than enough for personal or small-scale projects.
 
-   The third piece is the glue: I use open-source schedulers like `cron` or Task Scheduler to fire these scripts and actions at set intervals. Because the logic lives inside the scripts themselves, I own the entire flow. If a format changes or a API endpoint shifts, I edit one file and redeploy. There’s no vendor lock‑in, and no surprise price hikes when I cross a usage threshold.
+Here’s what I actually set up, step by step, with the specific tools and numbers that matter.
 
-   ### The honest trade‑off
-   Zero‑cost automation demands more upfront time and technical comfort. You’re trading monthly subscription fees for configuration hours. Debugging a free script at 2 AM isn’t anyone’s idea of a good time, and the learning curve can be steep if you’re coming from a no‑code tool that hides the underlying logic. But once the pieces are in place, the ongoing maintenance is minimal, and the savings compound quickly.
+**1. Trigger a daily summary without paying a cent**
+I use a combination of built-in OS schedulers and free APIs. On my machine, a simple bash script runs at a set time each day, pulls data from a public RSS feed, formats it, and posts to a private Telegram channel. The script itself is under 15 lines. No paid cron services, no third-party middleware.
 
-   If you’re willing to invest a few evenings in writing or adapting a small script, you can eliminate dozens of repetitive tasks without spending a dime. The tools are already there; you just have to decide how much of your time is worth the upfront effort.
-   ```
+**2. Move form submissions to a spreadsheet automatically**
+I replaced a paid lead-capture service with a free Formspree endpoint paired with a Google Sheets Apps Script. When someone submits the form, the script fires, appends a row to a specific sheet, and sends a confirmation email. The script runs within the free Google Apps Script quota, and I’ve had it handling dozens of submissions a month without hitting limits.
+
+**3. Rename and organize files based on metadata**
+A Python script I wrote scans a folder, reads image EXIF data or CSV headers, and renames files to a consistent pattern. I run it once after a bulk download, and the folder stays tidy without manual intervention. The script uses only standard library modules, so there’s no dependency cost.
+
+**4. Notify me when a price drops**
+I built a tiny Python loop that checks a product page’s HTML element every few hours using a free hosting service’s scheduled job. When the text changes from “$199” to “$159,” it sends a push notification to my phone via a free Pushover app. The whole thing costs zero dollars in hosting or subscription fees.
+
+**What I’d trade off**
+The main limitation is that free tiers often come with silent caps—daily run limits, execution timeouts, or reduced reliability compared to paid plans. My daily summary script will stop if the RSS feed changes structure and I don’t update the parser. My price-tracker sometimes misses a brief window if the hosting job doesn’t fire exactly on schedule. These aren’t deal-breakers for me, but they mean I keep a light manual check once a month to make sure the automations are still running.
+
+If you’re starting from scratch, I’d recommend picking one repetitive task, finding a free API or built-in scheduler, and writing a script that does just that one thing. From there, the patterns scale.
