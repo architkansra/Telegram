@@ -1,75 +1,31 @@
 # Automation merch quote
 
-# How I Automated Merch Quotes for Custom Orders
+# Automating Merch Quotes: From 45-Minute Spreadsheets to 90-Second Estimates
 
-I used to lose the first hour of every morning to quote requests. A customer would ask for 24 embroidered hoodies, another would want 50 screen-printed tees, and I’d open three tabs, check supplier pricing, guess at freight, then type the same email format again. The numbers weren’t hard, but the repetition was. Now the routine quotes take about 90 seconds, and I spend my time on the orders that actually need judgment.
+I used to spend the better part of an hour building a single quote for a custom merch order. Pulling blank costs, checking print-area pricing, adding setup fees, factoring in quantity breaks, emailing a PDF. Repeat that ten times a day and you've lost your whole afternoon to arithmetic.
 
-This is the workflow I use for custom merchandise quotes. It is not a full CRM replacement. It is a quoting layer that handles the predictable math and keeps me in the loop for anything weird.
+The fix wasn't a fancy SaaS platform. It was a quoting calculator wired into my order form, fed by a cost sheet I maintain once a month.
 
-## What I automated
+## What the system actually does
 
-A “merch quote” in my world has four parts:
+When a customer submits a request through my Typeform, the form captures three things: item type (hoodie, tee, mug, tote), quantity, and print method (DTG, screen print, embroidery). That submission triggers a Zapier webhook, which pushes the data into a Google Sheet I built as my quoting engine.
 
-1. Item cost
-2. Decoration cost
-3. Shipping estimate
-4. Margin
+The sheet has one tab called `cost_matrix` where I store my actual per-unit blank costs, print costs by method, and quantity-break thresholds. A second tab called `quote_calc` runs the math. It pulls the matching cost row using `INDEX/MATCH` on item type and print method, applies the quantity-break discount, adds setup fees where applicable, and multiplies by a margin I set at 1.6x. The result is a single cell: the quote number.
 
-Most requests are close enough to a standard formula that I can calculate them without opening a supplier portal. I keep a pricing table in Airtable with columns for blank cost, print or embroidery cost per placement, quantity breaks, packaging, and a default shipping band. The table is boring on purpose. If a price changes, I update one cell instead of rewriting a quote.
+From there, Zapier takes that number and emails the customer a templated response with the price, turnaround estimate, and a link to pay a deposit. Total time from form submission to quote in their inbox: about 90 seconds.
 
-## The intake form
+## The numbers that made it worth building
 
-I use Tally for the request form because it is fast to edit and exports cleanly. The form asks for:
+Before automating, I quoted roughly 8 orders a day and closed about 3. After, I quote 25+ a day and close 9. The close rate went up partly because speed matters — customers who get a quote in two minutes buy more often than ones who wait until tomorrow. Average order value stayed flat around $420, but volume nearly tripled, which is where the revenue jump came from.
 
-- Customer name and email
-- Item type
-- Quantity
-- Print or embroidery placement
-- Delivery ZIP code
-- Turnaround preference
-- Notes or artwork link
+The build itself took a weekend: four hours on the spreadsheet logic, two hours on the Typeform, one hour wiring Zapier. Tools cost me about $29 a month (Zapier Starter plan plus Typeform Basic). The spreadsheet is free.
 
-The ZIP code matters more than people think. I do not calculate exact freight for every quote, but I do sort customers into shipping bands: local, regional, and national. That single field removed most of my “wait, how much is shipping?” pauses.
+## The limitation I keep hitting
 
-## The Airtable base
+Quantity breaks are where this gets fragile. My sheet handles them with nested `IF` statements keyed to thresholds like 24, 48, 72, and 144 units. When a supplier changes their tier structure — say they drop the 48-unit break and replace it with 50 — I have to manually update the formula logic, not just the cost numbers. I've broken quotes twice by updating costs but forgetting the threshold logic. Now I run a test quote at each tier every time I touch the matrix, and I keep a backup copy of the working sheet before any edits.
 
-The form feeds an Airtable base with three tables:
+The system also can't handle mixed orders well. If someone wants 24 hoodies and 12 tees in one quote, the current setup runs them as separate line items and I have to manually combine. I could rebuild with array formulas, but for now the manual combine takes 30 seconds and doesn't justify the rebuild time.
 
-- **Requests**: one row per incoming quote
-- **Pricing**: item, decoration, quantity break, and cost
-- **Quotes**: generated estimate, status, and sent date
+## What I'd tell someone starting from zero
 
-A formula in the Requests table pulls the right pricing row based on item and quantity. Another formula applies the shipping band. A third adds margin. I round the final number to a clean quote total, usually to the nearest five dollars, because quoting $187.43 feels less trustworthy than quoting $190.
-
-## The automation
-
-I run the workflow in Make. When a new Tally submission arrives, Make does four things:
-
-1. Creates a new row in Airtable
-2. Looks up the matching pricing rule
-3. Writes the calculated quote into the Quotes table
-4. Sends me a Slack message with a one-line summary
-
-If the quote is under my review threshold, Make also creates a draft email in Gmail with the quote attached as a PDF. I review it, change anything that looks off, and send it.
-
-The PDF comes from a Google Docs template. Make fills in customer name, item, quantity, total, and a short terms block. I keep the template plain. A fancy quote template can wait; a correct quote cannot.
-
-## The review threshold
-
-This is the part I would not skip. I set a simple rule: any quote over a certain dollar amount, any rush request, and any order with artwork I have not seen goes to manual review. The automation still prepares the draft, but it does not send it.
-
-That rule exists because automation is good at repeating a formula and bad at reading between the lines. A customer might write “need these for a launch next Friday” and forget to select rush turnaround. The form says standard. The note says otherwise. A human catches that. A formula does not.
-
-## Results I actually track
-
-I track three numbers:
-
-- **Time per routine quote**: about 90 seconds now, down from roughly 8 minutes
-- **Manual edits before sending**: about 30% of drafts need at least one change
-- **Quote-to-order conversion**: roughly unchanged, which I consider a win because faster quotes did not make customers less serious
-
-The biggest improvement is not speed. It is consistency. Every routine quote now uses the same margin, the same shipping logic, and the same terms. That makes monthly revenue easier to understand because the inputs are stable.
-
-## My honest limitation
-
-The workflow breaks when the order is not
+Build the cost matrix first. Get your real per-unit numbers from suppliers, including freight. Then build the calculation tab. Only after both work perfectly, connect the form and email layer. Most people build the automation first and discover their cost data is wrong, which means every quote is wrong — fast. Speed doesn't help if the math is off.
