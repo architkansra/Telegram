@@ -1,65 +1,38 @@
 # Automation side hustles
 
-# Automation Side Hustles: A Repeatable Service Model
+# How I Run a Small Automation Side Hustle
 
-I started selling small automations after I built one for my own consulting business. It took me four hours to set up and saved me six hours a month. A client saw it and paid me $800 to build the same thing for their sales team. That was the first side hustle. I have sold about a dozen similar micro-automations. Most take under a day to build and sell for between $400 and $1,200.
+I started building small automations for local businesses after I got tired of manually copying data between spreadsheets. I don't run an agency. I take one client at a time, usually for a few hundred dollars per project, and I build the thing that stops them from doing the same copy-paste loop every morning.
 
-The secret is not selling automation. It is selling a boring business outcome: fewer missed leads, faster invoicing, or less manual data entry. Clients do not care about webhooks. They care that something happens without them remembering to do it.
+## What I sell
 
-## The stack I actually use
+The offer is simple: I connect two tools so information stops moving by hand. Common examples are form submissions going into a CRM, invoices flowing into accounting software, or lead sheets triggering email sequences. I don't build custom software. I glue existing apps together.
 
-I keep the toolbox small. Every automation I sell runs on this combination:
+## My stack
 
-- **Make.com** for the workflow logic. The free tier handles 1,000 operations per month, which is enough for most small business automations.
-- **Google Sheets** as the lightweight database. It is easy for clients to edit and free to start.
-- **Gmail** for outgoing messages. I draft emails rather than sending them automatically so a human can review before anything goes out.
-- **Airtable** when a client needs a relational database instead of a flat sheet.
-- **Slack** for internal notifications.
-- **PDF.co** or similar for generating invoices and contracts from template data.
+I use Make.com for most workflows because it handles complex logic cheaper than Zapier. For databases I use Airtable or Google Sheets. Email goes through Gmail or Outlook. When a client uses a tool with no API, I write a small Python script with BeautifulSoup to scrape what I need and push it into Make via webhook.
 
-Total monthly tool cost for a simple setup usually stays under $30. I pass that cost to the client as a line item or absorb it into the setup fee.
+My monthly tool bill runs about $40 to $90 depending on how many operations the scenarios use. That comes out of project revenue before I pay myself.
 
-## Three templates I sell repeatedly
+## How I find work
 
-### 1. New lead enrichment
+I stopped using freelance marketplaces. Instead, I look for businesses where I can see manual data entry happening—property managers, small e-commerce shops, independent consultants. I record a three-minute Loom video showing their current manual process, then a second recording of the same process running automatically. I send that with a short note: "I built this for your exact setup. It takes ten minutes a week instead of ten hours."
 
-A service business gets website form submissions but never has time to research the companies before calling.
+## The build process
 
-**The setup:**
-1. Form submissions land in a Google Sheet.
-2. Make.com watches the sheet for new rows.
-3. The scenario takes the email domain, looks up company size and industry, and writes the data back into adjacent columns.
-4. A Slack message pings the sales channel with the enriched lead.
-5. The salesperson calls the lead within the hour instead of researching first.
+1. **Audit.** I watch the client work for 30 minutes and find the copy-paste loop. I write down every app they touch and every manual step.
+2. **Prototype.** I build the scenario in Make with dummy data. This usually takes two to four hours. If it takes longer, the scope is too big for a side project.
+3. **Quote.** I charge a flat fee between $300 and $800 based on the number of apps and steps. I also offer optional monthly monitoring for $50 to $150 if they want me to watch for broken connections.
+4. **Handoff.** I jump on a screen share, run the automation live with their data, document the scenario, and transfer admin access.
 
-**What I charge:** $500 flat setup, $100 per month for monitoring and fixes.
+## A real example
 
-### 2. Overdue invoice follow-up
+A property management company was manually entering maintenance requests from a website form into a Google Sheet, then emailing vendors one by one. I built a Make scenario: form submission creates an Airtable record, sends a Slack alert to the owner, and emails the assigned vendor. Total build time was about six hours. I charged $600 setup plus $75 per month for error monitoring and scenario tweaks.
 
-A freelancer or agency forgets to chase unpaid invoices until they are 60 days late.
+## The money
 
-**The setup:**
-1. A Google Sheet tracks invoice number, client email, amount due, and date sent.
-2. Make.com runs once per day and flags anything unpaid after 14 days.
-3. The automation drafts a polite follow-up email in Gmail with the invoice attached.
-4. The owner reviews the draft and hits send.
-5. The sheet logs the follow-up date so the same client does not get emailed twice in one week.
+I average two to three projects per month. Net income lands around $1,200 to $1,800 after subscriptions. It won't replace a salary, but it covers my hosting and then some.
 
-**What I charge:** $700 flat setup, $75 per month for maintenance.
+## The honest limitation
 
-### 3. Content repurposing
-
-A consultant writes one long-form article per week and wants it turned into a newsletter, three LinkedIn posts, and a Twitter thread without manual copy-pasting.
-
-**The setup:**
-1. The article is published to a CMS or dropped into a Google Doc.
-2. Make.com watches for new documents.
-3. The scenario sends the text to an AI writing API with a prompt for each format.
-4. Outputs are saved as drafts in a separate Google Sheet for review.
-5. The owner copies and pastes into social platforms.
-
-**What I charge:** $900 flat setup, $150 per month.
-
-## Finding the first client
-
-I do not find clients on automation marketplaces. I find them where the problem is visible: local service businesses, real estate teams, and solo consultants who
+Automations break when a vendor changes their API or when a client adds a new field without telling me. I spend roughly one hour per month fixing broken scenarios for existing clients, and that unpaid maintenance eats into the hourly rate I originally quoted.

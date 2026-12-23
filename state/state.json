@@ -33,14 +33,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "AI enters its voice era as OpenAI, Anthropic and Meta vie to win users - CNBC",
-    "until": 1798062546.2235415,
+    "until": 0,
     "started_by": "bluesky",
     "used_by": [
-      "bluesky"
+      "bluesky",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "live-cricket-match-today": 1797954933.4536045,
     "mistral-discovery-open-science-research-team-mistral-ai": 1797955451.0727003,
     "what-s-your-chinese-zodiac-animal-join-the-third-cup-s-new-y": 1797955520.6205068,
     "i-sold-37-ai-written-notion-habit-trackers-in-14-days-and-he": 1797955608.774166,
@@ -280,7 +280,8 @@
     "gemini-agent-handoff-exporter-turning-google-workspace-tasks": 1798039911.5931761,
     "ai-solves-the-beal-conjecture-a-difficult-generalization-of-": 1798040276.4496748,
     "december-23-gold-rates-india": 1798040684.7448974,
-    "a-n8n-workflow-that-turns-youtube-community-polls-into-a-mic": 1798040850.8689075
+    "a-n8n-workflow-that-turns-youtube-community-polls-into-a-mic": 1798040850.8689075,
+    "ai-enters-its-voice-era-as-openai-anthropic-and-meta-vie-to-": 1798041413.718461
   },
   "warmup": {
     "last_run": "2026-12-23 15:49",
