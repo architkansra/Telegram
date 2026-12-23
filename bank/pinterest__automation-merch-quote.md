@@ -1,25 +1,48 @@
 # Automation merch quote
 
-# Automating Merch Quotes: How I Cut Quote Time from Hours to Minutes
+# How I Automated Merch Quotes So I Stopped Losing 40 Minutes Per Inquiry
 
-Before I automated the process, quoting merchandise for new clients ate most of my mornings. A single request meant opening three supplier portals, copying unit costs into a spreadsheet, adding decoration fees, and emailing a PDF. On busy days that was easily four hours of repetitive work.
+When I started selling custom merchandise, every quote request was a small ritual. I'd open a spreadsheet, find the base cost for the blank, add the print method, factor in quantity tiers, calculate setup fees, then type it all into an email. Forty minutes later, the client sometimes ghosted. I was spending my evenings doing math for people who never replied.
 
-Now I run the same flow in under five minutes.
+So I built a quoting automator. It's not glamorous, but it changed my business.
 
-## The bottleneck
+## The Problem With Manual Quotes
 
-The slow part was never the math. It was hunting for blanks, checking minimums, and re-entering the same client details. Every quote needed five pieces of data: product style, quantity, decoration method, shipping zone, and turnaround. I was retyping all five every time.
+My blanks came from three suppliers with different tier structures. Screen printing had setup fees per color. DTG had no setup but higher per-unit cost. Embroidery priced by stitch count. Mixing these meant I was constantly recalculating, and I made mistakes—twice quoting below cost on large orders. That second error cost me about $340 in margin.
 
-## What I automated
+## What I Built
 
-I built a simple pipeline that turns a form submission into a priced quote without me touching it.
+I created a Google Sheet with named ranges and a simple Apps Script that generates a quote PDF. Here's the structure:
 
-1. **Intake form** — A short Google Form collects the five data points. Clients pick from dropdowns instead of typing free text, which keeps the inputs clean.
-2. **Lookup sheet** — A Google Sheet holds my cost table: blank cost, print cost, embroidery cost, and shipping by zone. Each row is keyed by style number.
-3. **Quote generator** — An Apps Script reads the form response, looks up costs, applies my markup, and writes a formatted quote into a Google Doc template.
-4. **Delivery** — The script emails the PDF to the client and logs the quote in my CRM tab.
+**Input tab:** Client name, product type, quantity, print method, number of colors, design complexity (simple/medium/complex), rush flag.
 
-## Tools I used
+**Pricing logic:**
+- Base blank cost from a supplier lookup table
+- Print cost per unit from a method table
+- Setup fee = colors × $25 (screen print only)
+- Volume discount: 5% off at 50 units, 10% at 100, 15% at 250
+- Rush multiplier: 1.35× if needed within 7 days
+- Minimum order surcharge: $15 if under 12 units
 
-- Google Forms + Sheets + Docs (free)
-- Google Apps Script
+The Apps Script takes these inputs, calculates totals, and emails a branded PDF with a "valid for 14 days" note.
+
+## The Workflow Now
+
+1. Lead fills out a Typeform with the same fields as my input tab
+2. Zapier pushes the response into the Google Sheet
+3. Apps Script triggers, generates the PDF quote
+4. Quote lands in the client's inbox within 90 seconds
+
+I review every quote before it sends—I just don't write them anymore. Review takes me about two minutes. That's the honest trade-off: I saved 38 minutes per quote but added a two-minute review step. I kept the review because the script once misclassified a 6-color design as 4-color and would have undercharged by $60. Automation is only as good as your input validation.
+
+## Numbers That Mattered
+
+Before automation: ~12 quotes per week, 8 hours total, conversion rate around 22%.
+
+After: same 12 quotes, 45 minutes total, conversion rate 31%. I think the faster response time helped more than anything. People impulse-buy merch; waiting a day kills the mood.
+
+## One Limitation
+
+The system handles standard combinations well. It struggles with "weird" requests—mixed methods on one garment, all-over prints, or specialty blanks I don't carry. For those, I still quote manually. Maybe 2-3 per month.
+
+If you're quoting merch by hand right now, start with just the spreadsheet and a PDF template. Automate the delivery last. The math is the real time sink.
