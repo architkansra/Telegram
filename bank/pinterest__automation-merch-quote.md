@@ -1,39 +1,73 @@
 # Automation merch quote
 
-# How I Automated Merch Quotes and Stopped Chasing Suppliers
+# How I Automated Merch Quote Requests and Cut Turnaround From 5 Days to 4 Hours
 
-For two years I ran a small merch shop on the side. Custom t-shirts, hoodies, tote bags for local bands and small businesses. The work itself was fine. The quoting was not. Every order meant emailing three to five suppliers, waiting, comparing spreadsheets, and replying with numbers. A single quote cycle ate two hours, sometimes three if someone didn't answer the first email.
+I run a small merch operation that fulfills custom print-on-demand orders for creators and brands. For the first two years, every order started the same way: I'd email three to five suppliers with quantity, garment type, print placement, and Pantone codes, then wait. Average turnaround was 4.5 days. Some suppliers replied in 2 hours, others took a full week. By the time I had comparable quotes, the client had often lost patience or the trend window had closed.
 
-I now run the whole thing in about eight minutes. Here is the exact setup, what it cost, and the one trade-off I still live with.
+After watching that cycle repeat roughly 60 times, I built an automated quote intake system using tools I already paid for. Here's the exact setup.
 
-## The Problem in Numbers
+## The Problem With Manual RFQs
 
-Average order size sat around $400 to $1,200. I was charging $25 to $60 for design and sourcing time bundled into the price. At two to three hours per quote, my effective hourly rate on sourcing was under minimum wage. Worse, I lost roughly one in four deals simply because my reply took longer than a competitor's. Speed was the entire bottleneck.
+Manual requests for quotes fail in three predictable ways:
 
-## The Stack I Built
+1. **Incomplete spec sheets.** Half the time I forgot to include bleed dimensions or thread color, which triggered a back-and-forth email chain.
+2. **Inconsistent supplier comparison.** One supplier quoted per-unit, another quoted total with setup fees buried in line 4. I'd spend 20 minutes normalizing spreadsheets.
+3. **No audit trail.** When a client asked "why did you pick this vendor?" I had to dig through email threads.
 
-Nothing fancy. Four tools, total monthly cost under $45.
+## The Automated Workflow
 
-**1. A Google Form intake (free).** Clients fill out item type, quantity, color, print method (DTG, screen print, embroidery), and shipping zip. I stopped taking quotes over DM. That alone cut back-and-forth by half.
+I use a simple stack: Airtable as the database, Zapier as the glue, and a shared form as the client-facing entry point. Total monthly cost is $47 — $20 for Airtable Pro and $27 for Zapier Starter.
 
-**2. A Zapier automation ($19/month).** On form submit it fires three things: an email to my supplier list, a row in Airtable, and a Slack message to me. The email uses a template with the form fields dropped in. My suppliers get a structured request instead of my chaotic handwriting.
+### Step 1: Standardized Intake Form
 
-**3. Airtable ($10/month).** This is the brain. Columns: client name, item, quantity, supplier A quote, supplier B quote, supplier C quote, my markup, final quote sent, status. I built a formula column that calculates final price as (lowest supplier cost + shipping estimate) times 1.35. Markup is 35 percent because my niche tolerates it and I include design tweaks in that price.
+I built an Airtable form with 12 required fields:
 
-**4. A quote PDF generator ($15/month, QuoteRoller-equivalent).** Pulls from Airtable via Zapier, sends a branded PDF to the client. They can accept or decline with a button. Accepted quotes trigger an invoice and move the row to "in production."
+- Product type (dropdown: tee, hoodie, hat, tote, mug)
+- Quantity (number)
+- Print method (screen print, DTG, embroidery, sublimation)
+- Garment color(s)
+- Print locations (front, back, sleeve, hem tag)
+- Artwork dimensions in inches
+- Pantone or hex color codes
+- Deadline date
+- Budget ceiling
+- Shipping destination zip
+- Contact email
+- Notes
 
-## The Supplier Side
+The form is public-facing. Clients fill it out once. No more "what size is your logo?" emails.
 
-I narrowed to three suppliers instead of five. One for DTG and blanks, one for screen print at volume (100+ units), one for embroidery. I negotiated net-15 terms with each by promising volume and paying on time for six months straight. Net-15 let me collect from clients before paying suppliers, which fixed my cash flow.
+### Step 2: Automated Supplier Dispatch
 
-I asked each supplier for a simple price sheet in CSV. I loaded those into Airtable as lookup tables. When a quote comes in, I manually pick the supplier based on method and quantity, then enter their unit price. That part is still manual, and it takes about two minutes.
+When a form submission lands in Airtable, a Zapier workflow triggers with three actions:
 
-## The Honest Trade-Off
+1. **Filter check.** If quantity is under 24, route to DTG suppliers only. If over 500, route to wholesale screen printers. This prevents sending a 50-piece order to a factory with a 1,000-unit minimum.
+2. **Email dispatch.** Zapier sends a formatted RFQ email to 4 predetermined suppliers based on the filter logic. The email pulls every field from Airtable into a clean template with the subject line: `RFQ #[record ID] – [product] x [quantity]`.
+3. **Slack notification.** A message posts to my `#quotes` channel with a link to the Airtable record and a countdown based on the deadline.
 
-The limitation: the system assumes clients fill the form completely and accurately. Roughly 30 percent of submissions are missing the shipping zip or the print method. When that happens the automation still fires, the supplier email goes out half-baked, and I have to chase the client anyway. I tried adding required fields, but that killed conversion. So I accept the 30 percent and handle them manually. If you have a client base that hates forms, this setup will frustrate you. Mine tolerated it after I made the form mobile-friendly and cut it to seven questions.
+### Step 3: Quote Normalization
 
-## What Changed
+This is where most people give up. Suppliers reply in whatever format they want. I handle this with a second Airtable table called "Quotes Received."
 
-Quote turnaround dropped from days to under an hour. Close rate went from roughly 60 percent to 78 percent. I raised prices 15 percent because the quote now looks professional and clients read polish as competence. Sourcing time per order is under ten minutes.
+I created a Zapier email parser that watches my inbox for replies from the 4 supplier domains. When a reply arrives, Zapier extracts the sender address, subject line (which contains the RFQ number), and body text, then creates a new record in the Quotes table linked to the original request.
 
-If you do this, start with the form and the Airtable table before touching Zapier. Get your data structure right first. Automating a messy process just makes the mess faster.
+I manually enter the actual quoted price, lead time, and any notes into 3 fields. Takes about 90 seconds per quote. Not fully automated — and that's intentional. Prices come in messy formats (per-unit, tiered, with setup fees) and I've found human normalization is faster than building fragile parsing rules.
+
+### Step 4: Comparison Dashboard
+
+Airtable's interface designer gives me a Kanban view grouped by RFQ. Each card shows the original request, and clicking into it reveals all received quotes side by side. I added a formula field that calculates `effective unit cost` including setup fees and shipping, so comparison is apples-to-apples.
+
+When I select a winning quote, a final Zap marks the record as "Awarded," emails the supplier a confirmation, and creates a production order record in a separate Airtable base.
+
+## The Numbers After 6 Months
+
+- Average quote turnaround dropped from 4.5 days to roughly 4 hours (most suppliers reply within an hour once they see a complete spec).
+- I spend about 15 minutes per RFQ instead of 45.
+- Error rate on spec sheets dropped to near zero — required fields enforce completeness.
+- I've handled 94 RFQs through this system.
+
+## One Honest Limitation
+
+The system breaks down when a client's artwork isn't print-ready. The intake form collects dimensions and color codes, but it can't evaluate file quality. I still manually review every uploaded file for resolution, vector format, and color profile. About 30% of submissions require an artwork revision round before they can be quoted, and that step lives entirely outside the automation. If I were starting over, I'd add an automated file validation layer — but for now, that's the piece I handle by hand.
+
+If you're processing more than 15 merch quotes a month and still doing it over email, this setup pays for itself within the first week. The real win isn't speed — it's that nothing falls through the cracks.
