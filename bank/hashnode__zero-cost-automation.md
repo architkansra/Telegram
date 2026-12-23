@@ -1,48 +1,91 @@
 # Zero-cost automation
 
-## Zero‑Cost Automation: A Practical Blueprint
+# Zero-Cost Automation: The Stack I Use to Run Scripts for Free
 
-I spend my days juggling repetitive chores that eat up time and energy. The good news is that I can eliminate most of them without spending a dime. Below is the exact workflow I use, with concrete tools, numbers, and steps that anyone can replicate.
+I used to pay $29 a month for a workflow tool that emailed me when a product price dropped. The tool worked, but I was paying for something my laptop could do while idle. I replaced it with a 40-line Python script and a free scheduled job. That was the moment I stopped treating automation as a subscription and started treating it as a skill.
 
-### 1. Identify the repetitive task  
-I look for any manual step that occurs **each time** a specific event happens. In my case, the trigger is a new entry in a Google Form, and the manual work involves copying the response data into a spreadsheet and then emailing a summary to a client.
+## The zero-cost stack I actually run
 
-### 2. Choose free tools  
-- **Google Forms** – collects the data at no cost.  
-- **Google Sheets** – stores the responses; I keep a single sheet that grows automatically.  
-- **Google Apps Script** – a built‑in JavaScript environment that runs inside Google Sheets; it is free and requires only a few lines of code.  
+These are the tools I keep installed and configured. None of them require a credit card to start.
 
-### 3. Set up the trigger  
-I open the Google Sheet linked to the Form, click **Extensions → Apps Script**, and write a simple function:
+- **Linux or WSL** for the shell environment
+- **Bash and cron** for scheduling on a machine I already own
+- **Python 3** for logic, parsing, and API calls
+- **GitHub Actions** for cloud-based scheduling without maintaining a server
+- **Google Apps Script** for automating Google Sheets, Gmail, and Drive
+- **SQLite** for local storage instead of a paid database
 
-```javascript
-function onFormSubmit(e) {
-  const row = e.range.getRow();
-  const values = e.values; // array of the submitted fields
-  // Build the email body
-  const body = `New submission received:
-  Name: ${values[0]}
-  Email: ${values[1]}
-  Message: ${values[2]}`;
-  // Send the email
-  MailApp.sendEmail('client@example.com', 'New Form Submission', body);
-}
+## Concrete example: a price monitor
+
+I built a script that checks a product page, extracts the current price, compares it to the last recorded price, and sends me an email only when the price drops.
+
+**Tools:** Python, `requests`, `BeautifulSoup`, `smtplib`, `sqlite3`, and `cron`.
+
+**Numbers:** It checks 12 product URLs, runs every 6 hours, completes in about 8 seconds, and stores 300 price records in a 200 KB SQLite file.
+
+### Step-by-step setup
+
+1. Install Python 3 and pip if they are not already present.
+2. Create a project folder and a `requirements.txt` file:
+   ```
+   requests
+   beautifulsoup4
+   ```
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Write the monitor script (`monitor.py`). Key components:
+   - Fetch the page with `requests.get()`.
+   - Parse the price element with `BeautifulSoup`.
+   - Read the previous price from `prices.db` using `sqlite3`.
+   - If the new price is lower, send an email through an SMTP server and update the database.
+5. Test it manually:
+   ```bash
+   python3 monitor.py
+   ```
+6. Schedule it with cron. Open your crontab:
+   ```bash
+   crontab -e
+   ```
+   Add this line to run every 6 hours:
+   ```
+   0 */6 * * * /usr/bin/python3 /home/yourname/automation/monitor.py >> /home/yourname/automation/monitor.log 2>&1
+   ```
+
+## Moving to the cloud without paying
+
+If I do not want to leave a computer running at home, I use GitHub Actions. A free account includes enough monthly build minutes for small scheduled jobs.
+
+I create a `.github/workflows/monitor.yml` file:
+
+```yaml
+name: Price Monitor
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run monitor
+        env:
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
+        run: python3 monitor.py
 ```
 
-I then add a **trigger**: **Edit → Current project's triggers → Add trigger → onFormSubmit → From spreadsheet → On form submit**. The trigger fires automatically each time a new row appears, so the script runs without any manual intervention.
+Secrets like email credentials live in the repository settings, never in the code itself.
 
-### 4. Test and verify  
-I submit a test entry in the Form. Within seconds, the script executes, and I receive the email with the correct data. I check the Sheet to confirm the row was appended. The whole cycle takes less than a minute, and I have verified that it works for dozens of entries.
+## Google Apps Script for spreadsheet glue
 
-### 5. Scale the workflow  
-If the volume grows, I duplicate the script for additional sheets or add a second email step. Because the script runs on Google’s servers, there is no extra cost, and the only limitation is the **daily quota for email sends** (approximately 100 emails per day for a free Google account). When I exceed that limit, I switch to a bulk‑mail service that also offers a free tier, keeping the automation cost‑free.
-
-### 6. One honest limitation  
-The free tier of Google Apps Script imposes a **hard cap on the number of executions per month** (roughly 20 000 runs). If my form receives more than that, the automation will stop until the quota resets. To mitigate this, I schedule a secondary script that aggregates multiple submissions into a single email, reducing the total number of executions.
-
-### 7. The trade‑off  
-While the solution costs nothing and runs entirely in the cloud, it **requires basic scripting knowledge**. Setting up the first trigger takes about an hour for a beginner, and any mistake in the code can cause missed emails. I accept this trade‑off because the time saved on manual copying and emailing far outweighs the learning curve.
-
----
-
-By following these concrete steps — using only free services, writing a short script, and monitoring execution limits — I have built a zero‑cost automation that runs continuously, freeing up hours each week for higher‑value work. The same blueprint can be adapted to other repetitive tasks, making it a versatile, timeless solution.
+For tasks inside Google Workspace, I write Google Apps Script.
