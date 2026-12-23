@@ -1,19 +1,15 @@
 # Automation tips
 
-# The Automation Rule I Wish I'd Learned Sooner
+# Automation tips that actually stuck for me
 
-I've automated 30+ workflows, and the single rule that saved me the most hours: never automate a task I haven't done manually at least 20 times.
+I save about six hours a week with three automations that took one afternoon to set up. None of them are clever. They're just boring and reliable.
 
-Manual repetition exposes the edge cases first — the invoice with a missing tax ID, the customer who emails in ALL CAPS, the CSV with a trailing comma. Bots choke on those. Humans barely notice them.
+**1. Text expansion for repetitive replies.** I use Espanso (free, open source) on desktop. Typing `;intro` expands to my standard client intro paragraph. I have 14 snippets saved. Roughly 20 minutes a day back.
 
-My stack: **n8n** for self-hosted logic, **Zapier** for quick SaaS glue, and a cron job on a $5 VPS for anything needing shell access. Every flow logs the input payload to a SQLite table so I can replay the exact input when something breaks.
+**2. Zapier between Gmail and Notion.** New client email → Notion row with subject, sender, date. Free tier covers 100 tasks a month. I pay $19.99/mo for 750 tasks. The payoff is never losing a lead in my inbox again.
 
-Three rules I follow:
+**3. A booking link instead of email ping-pong.** Cal.com, self-hosted, $0. Cut scheduling back-and-forth by about 3 emails per meeting.
 
-1. **Idempotency first.** Every action checks "did I already do this?" before running again. Prevents duplicate charges and double emails.
-2. **Fail loud, not silent.** A Slack ping on error. Silent failures cost days to discover.
-3. **Human gate for money.** Any flow touching payments pauses for a manual approve click. Worth the friction.
+**The honest trade-off:** automations break when tools update their UI or API. I check mine monthly and budget 30 minutes for fixes. Not zero-maintenance, but close.
 
-Honest trade-off: automation debt. I spend roughly 3 hours a month maintaining flows that save me about 12. Net positive — but only because I budget that maintenance. Skip it and the whole thing rots.
-
-If you're starting: pick ONE painful repetitive task, time it for a week, automate only that, measure, then pick the next.
+One thing I deliberately keep manual: follow-up emails to leads. Automated follow-ups read robotic and I've lost deals that way. Some things should stay human.
