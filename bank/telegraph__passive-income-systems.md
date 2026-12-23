@@ -1,43 +1,42 @@
 # Passive income systems
 
-# The Slow Architecture of Passive Income: What Actually Survives After the Setup Work Ends
+# Building Passive Income Systems That Actually Pay Out
 
-I spent three years building income streams that were supposed to run without me, and the honest summary is this: most of them didn't. The ones that did survive share a specific structure, and the difference between the survivors and the failures is not the niche or the platform. It is whether the system was built to be maintained cheaply or built to be abandoned entirely.
+I spent three years building income streams that keep paying after the work stops. Most of what I tried failed. What survived shares three traits: it runs on a documented system, it needs less than two hours a month to maintain, and it started with money or effort I already had.
 
-Let me walk through the three that still pay me, what they cost to build, and the one I killed because it lied to me.
+Here is the stack I still run.
 
-## Stream One: A Niche Site With a Single Monetization Layer
+## 1. Dividend Index Funds
 
-I run a small site in the repair-and-maintenance niche. It has forty-one articles. Each article targets a single long-tail problem, e.g. "how to fix a stripped screw in a wooden door frame." Traffic is low, roughly nine hundred visitors a month, but buyer intent is high.
+I put $400 a month into a broad-market index fund with a 2.1% dividend yield. Dividends reinvest automatically. After eighteen months of contributions, the position pays roughly $28 a month. That number is small, but it compounds without decisions. I use a brokerage with automatic investment and fractional shares so every dollar goes to work.
 
-Revenue comes from one Amazon Associates account and one display ad network. Monthly average: £340. Peak month: £612. Lowest month: £198.
+Steps that matter:
 
-The setup took four months of evenings. The maintenance takes ninety minutes a month: checking broken affiliate links with a link-checker tool, updating two or three articles, and replying to comments.
+- Pick one fund with a low expense ratio (under 0.10%).
+- Set an automatic transfer for the day after payday.
+- Turn on dividend reinvestment.
+- Check the balance once a month. Do not trade.
 
-The trade-off: the site is worthless if Amazon changes its commission structure again. I have no email list, no product, no diversification. I accepted that. The site is a cash-flowing asset, not a business I can sell.
+## 2. A Single Digital Product
 
-## Stream Two: A Digital Template Sold Through a Marketplace
+I wrote a 40-page guide on automating client invoicing. It sells on Gumroad for $19. It took two weekends to write and one weekend to format. Average sales: four to six copies a month. That is $76 to $114 before platform fees. The system is simple: one landing page, one email capture, one automated delivery.
 
-I built a budget-tracking spreadsheet in Google Sheets, refined it over six weeks based on feedback from a small forum, and listed it on a digital-goods marketplace. Price: £9. I have sold 1,247 copies. Refunds: 11.
+The honest part: sales come in waves. Some months sell nothing. I do not promote it actively, so traffic is whatever the platform and a pinned tweet send. I treat it as a bonus, not rent money.
 
-The work now is zero. The marketplace handles payment, delivery, and updates. My only ongoing task is answering an email roughly once a fortnight from a buyer who can't find the formula in row 47.
+## 3. One Rental Unit
 
-Monthly average: £280. The number has been flat for eighteen months, which I consider a success. Flat is the goal.
+I bought a small studio in a secondary city for $95,000. Rent is $780 a month. After the mortgage, insurance, and a maintenance reserve of $75 a month, net cash flow is about $140 a month. I use a property manager who takes 8% of collected rent. That fee buys me zero phone calls.
 
-## Stream Three: A Small Rental of a Physical Asset
+The trade-off: a single vacancy month wipes out a full year of profit. I keep three months of mortgage payments in a separate account for exactly that reason.
 
-I own a commercial-grade pressure washer. I rent it out through a peer-to-peer rental platform in my area. Rate: £35 per day. Average bookings: six per month. Revenue: £210. Insurance and platform fees: £45. Net: £165.
+## 4. Affiliate Links in a Niche Blog
 
-This is the least passive of the three. It requires cleaning the machine between rentals, meeting renters for handover, and occasionally replacing a nozzle. But the asset was £400 new, so it paid for itself in three months. Everything after that is profit on a depreciating machine.
+I write about spreadsheet templates for freelancers. The blog gets modest traffic. Affiliate links to two tools I actually use generate about $60 a month. Setup: one review post per tool, updated when features change, with a clear disclosure at the top.
 
-## The One I Killed
+## The System Behind the Systems
 
-I built a course. It was well-made. It sold fourteen copies in three months, which is not nothing, but the support burden was enormous. Every buyer had questions. I was effectively a customer-service department for a £120 product. I refunded six people, spent roughly forty hours on support, and made £960 gross. Hourly rate: £24. I could have earned more in a weekend of contracting.
+All four run on one spreadsheet with three columns: stream, expected monthly, actual monthly. I update it on the first of each month. If a stream misses by more than 20% two months in a row, I either fix it or shut it down.
 
-I killed it. The lesson I carry: passive income is a function of how much support each sale requires. A product that needs you after purchase is not passive. It is just a low-margin service business with a storefront.
+The honest limitation: none of this is truly passive at the start. The funds needed capital. The guide needed writing. The rental needed a down payment and a tenant search. What I bought with that effort was a system that asks for minutes, not hours, once it is running.
 
-## The Honest Framework
-
-If you are starting, ignore anything that requires ongoing customer contact. Ignore anything that requires you to produce new content on a schedule. Ignore anything where the platform can change the rules and erase your income overnight without a migration path.
-
-Build systems where the work front-loads into a discrete project, the distribution is handled by a platform you do not control but also do not depend on emotionally, and the support burden is near zero. Then accept that the income will be modest, boring, and stable. That is the whole game. Anyone selling you excitement is selling you a course.
+If I started over with $500, I would skip the rental and the blog. I would put $300 into the index fund, $150 into writing the guide, and $50 into a domain and hosting. Then I would wait.
