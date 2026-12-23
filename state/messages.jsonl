@@ -1,4 +1,3 @@
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 19 bade-budget", "ts": "2026-12-23T02:34:50Z"}
 {"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-23T02:34:57Z"}
 {"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "18 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 13, 'twitch': 1}, searches=1", "ts": "2026-12-23T02:35:15Z"}
 {"type": "clip_ready", "id": "clip_pipeline", "work": "clip_pipeline", "detail": "Highlight: ❄️ LACY x CLIX ❄️ THE DUO IS BACK ❄️ IN NEW YORK  ready (drafts/clips/reach/v2965578834.mp4)", "ts": "2026-12-23T02:39:39Z"}
@@ -398,3 +397,4 @@
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-23T06:20:46Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-23T06:21:11Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-23T06:21:37Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-23T06:22:10Z"}

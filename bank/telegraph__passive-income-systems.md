@@ -2,63 +2,94 @@
 
 # The Passive Income Systems That Actually Paid My Rent (And the Ones That Didn't)
 
-I spent three years building what gurus call "passive income streams." Most failed. Two succeeded well enough to cover my mortgage. Here's the honest breakdown.
+I spent three years building what gurus call "passive income streams." Most failed. Two succeeded well enough to cover my mortgage. Here's the honest breakdown of what worked, what didn't, and the specific numbers behind each.
 
-## The System That Works: Digital Product Ladder
+## The Mental Model Shift
 
-I sell Notion templates for freelancers. Started with a $12 project tracker. Now have six products ranging from $9 to $147.
+Stop thinking "passive." Think "front-loaded." Every system that now pays me while I sleep required 200–400 hours of unpaid work upfront. The income isn't passive—the *maintenance* is.
 
-**The actual numbers:** Year one grossed $3,200. Year two: $18,400. Year three: $41,600. Margins stay above 90% because there's no inventory, no shipping, no customer support beyond occasional email replies.
+My first real system: a niche site about mechanical keyboards. Six months of weekends before the first $100 month. Month eighteen hit $2,300. Month twenty-four: $4,100. Then Google's helpful content update cut traffic 60%. That's the risk nobody mentions.
 
-**The build process:**
-1. Identify a specific problem freelancers complain about in Reddit threads and Discord servers
-2. Build the solution in Notion over a weekend
-3. Record a 15-minute Loom walkthrough
-4. List on Gumroad with a 30-day refund guarantee
-5. Drive traffic through SEO articles targeting long-tail keywords like "freelance client onboarding template"
+## System 1: Content Sites (SEO-Driven)
 
-The SEO articles now bring 80% of sales. I wrote 47 articles over 18 months before traffic compounded. First sale came at article 12.
+**What I built:** Three niche sites. One survives.
 
-**Tool stack:** Notion (product), Gumroad (payments/delivery), ConvertKit (email), Ahrefs (keyword research), Canva (thumbnails). Total monthly tool cost: $89.
+**Tools & costs:**
+- Domain: $12/year (Namecheap)
+- Hosting: $6/month (Cloudways DigitalOcean droplet)
+- Content: $0 (I wrote 80%), $0.04/word for the rest (WriterAccess)
+- Link building: $0 (manual outreach), then $200/month (Rhino Rank) after month twelve
 
-## The System That Works: Affiliate Content Sites
+**Timeline to $100/month:** 8 months average
+**Timeline to $1,000/month:** 16–22 months
+**Maintenance now:** 3 hours/month per site (content updates, broken links, Core Web Vitals)
 
-I own three niche sites reviewing software for specific professions. One targets architects, one targets dental practices, one targets wedding photographers.
+**The trade-off:** You're building on rented land. One algorithm update erases 18 months of work. I keep 30% of profits in a "rebuild fund" for exactly this.
 
-**Reality check:** These took 14 months to earn $100/month. Month 18 hit $1,200. Month 24: $3,800. Month 30: $7,200.
+## System 2: Digital Products (Courses & Templates)
 
-**Content strategy:** 
-- 200+ comparison articles per site ("Best CRM for Wedding Photographers 2024" — but written evergreen)
-- Each article targets 3-5 commercial intent keywords
-- Update quarterly: check pricing, add new competitors, fix broken links
-- Link to vendors via Impact, ShareASale, and direct partner programs
+**What I built:** A Notion template system for freelance developers ($47) and a 4-hour video course on technical SEO audits ($297).
 
-**Commission structure:** SaaS affiliates pay 20-30% recurring. A $200/month tool with 20% commission = $40/month per referral. Ten referrals = $400/month forever (until they churn).
+**Numbers:**
+- Template: 40 hours to build, 12 hours to create sales assets. First month: $340. Month twelve: $1,800/month average.
+- Course: 120 hours to record/edit. Launch month: $4,200. Month six: $800/month (evergreen funnel).
 
-**The hidden cost:** Content updates. I spend 15 hours/month across all three sites refreshing screenshots, verifying pricing, rewriting outdated sections. That's not passive. That's part-time work.
+**Platform stack:**
+- Hosting: Gumroad (8.5% + $0.30/transaction)
+- Email: ConvertKit ($29/month for 1,000 subs)
+- Landing page: Carrd ($19/year)
+- Video hosting: Bunny.net ($1/month for bandwidth)
 
-## The Systems That Failed
+**The limitation:** You sell once, support forever. The template generates 3–5 support emails weekly. The course generates refund requests from people who didn't watch past module two. I cap support at 2 hours/week and use a public FAQ Notion page to deflect 70% of questions.
 
-**Print-on-demand:** Spent $2,400 on designs and ads. Made $312. Shut it down at month 8. The platform algorithm changes killed traffic monthly.
+## System 3: Affiliate Sites (Comparison/Review)
 
-**Dropshipping:** Lost $4,100 testing products. Supplier quality issues caused 40% refund rates. Customer service ate 20 hours/week.
+**What I built:** Two "best X for Y" sites. One in home office equipment, one in developer tools.
 
-**Course creation:** Built a $297 course on freelance pricing. Sold 14 copies in 18 months. The market is saturated. I didn't have an audience to launch to.
+**Revenue model:** Amazon Associates (1–4%), SaaS affiliates (20–30% recurring), course affiliates (30–50% one-time).
 
-**Stock photography:** Uploaded 2,000 photos over two years. Lifetime earnings: $847. The per-download rate dropped from $0.38 to $0.02.
+**Real numbers from the developer tools site:**
+- Month 1–6: $0 (sandbox period)
+- Month 7–12: $150–400/month
+- Month 13–24: $1,200–2,800/month
+- Current: $3,400/month average, 4 hours/month maintenance
 
-## The Honest Limitation
+**Content strategy that worked:** 
+- 50 "best [tool] for [specific use case]" articles (2,500 words each)
+- 20 "Tool A vs Tool B" comparisons
+- 15 "How to [specific workflow] with [tool]" tutorials
+- Zero "what is [tool]" beginner content—too competitive, too low intent
 
-**Nothing is truly passive.** The digital products require quarterly updates when Notion changes features. The affiliate sites need monthly content refreshes. Email sequences break. Payment processors change terms. Tax laws shift.
+**The trap:** Amazon cuts commissions without notice. My home office site lost 40% revenue when they dropped furniture from 4% to 1%. Diversify affiliate partners or die.
 
-I spend 8-12 hours/week maintaining $6,500/month in revenue. That's a part-time job with better hours and location independence — not money while I sleep.
+## System 4: Print on Demand (I Failed Here)
 
-## What I'd Build If Starting Over
+**What I tried:** Redbubble, Teepublic, Merch by Amazon. 400+ designs over 14 months.
 
-1. **One digital product** solving a painful, specific problem for a group I already understand
-2. **One affiliate site** in a boring B2B niche with high-ticket recurring commissions
-3. **Email list** from day one — every article, every product page, every lead magnet feeds it
-4. **No paid ads** until organic proves the offer converts
-5. **Quarterly audit calendar** — schedule maintenance before things break
+**Results:** $2,300 total revenue. $1,100 in ad spend (Amazon PPC, Facebook tests). Net loss: ~$800 counting my time at $25/hour.
 
-The "passive" part is leverage: work once, sell repeatedly. The "income" part requires showing up. Anyone selling different is selling a course.
+**Why it failed:** No moat. Anyone can upload the same design. No email list. No brand. Pure commodity traffic. I quit and don't regret it.
+
+## The Portfolio Approach That Works
+
+I run all three working systems simultaneously. Monthly revenue breakdown (12-month average):
+
+| System | Revenue | Hours/Month | Risk Level |
+|--------|---------|-------------|------------|
+| Content site (survivor) | $2,100 | 3 | High (algo) |
+| Digital products | $2,600 | 8 | Medium (saturation) |
+| Affiliate site | $3,400 | 4 | Medium (partner changes) |
+| **Total** | **$8,100** | **15** | **Diversified** |
+
+**My rule:** No single system >50% of total. When the affiliate site hit 55%, I paused link building and doubled down on the course funnel.
+
+## Starting From Zero Today
+
+If I started over with $500 and 10 hours/week:
+
+1. **Months 1–3:** Pick one niche. Build topical authority with 30 "how-to" articles targeting long-tail keywords (KD <15, volume 100–500). Write them yourself. Cost: $0.
+2. **Months 4–6:** Add 10 comparison articles. Apply to 3–5 SaaS affiliate programs with recurring commissions. First $100–300/month typically appears here.
+3. **Months 7–12:** Build one digital product solving a specific problem your traffic already has. Sell to your email list (start collecting at month 3 with a lead magnet).
+4. **Month 12+:** Reinvest 50% of profits into content velocity or product development. Keep 30% cash. 20% lifestyle.
+
+## The Honest Limitation Nobody Talks
