@@ -1,70 +1,64 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Actually Ship: A Practitioner's Notes
+# Agent Pipelines: How I Chain Small AI Workers Into a Content Machine
 
-The first time I strung three LLM calls together and called it a "pipeline," it worked on my laptop and nowhere else. The second time, I over-engineered it into a graph of eleven agents that took four minutes per run and cost more than the value it produced. The version I finally put into production for a client's document-processing workflow has four agents, runs in about 18 seconds, and costs roughly $0.04 per document. That gap between the two failures and the working system is what this post is about.
+I spent three months running a single large prompt through one model and wondering why my output kept drifting off-topic. The fix wasn't a better prompt. It was splitting the job into a pipeline of smaller agents, each with one job, passing structured handoffs between them.
 
-## What an agent pipeline actually is
+## What an Agent Pipeline Actually Is
 
-An agent pipeline is a system where multiple LLM-driven agents are connected so the output of one becomes the input of the next, or where a coordinator dispatches work to specialists and assembles results. The key word is *connected*. A single agent with a long prompt is not a pipeline. A chain of prompts where each step is validated before passing forward is.
+An agent pipeline is a sequence of specialized workers where the output of one becomes the input of the next. Instead of asking one model to research, outline, draft, edit, and format in a single pass, you assign each step to a focused agent with its own prompt, constraints, and (often) its own model.
 
-The simplest useful shape looks like this:
+The difference in quality is dramatic. A monolithic prompt tries to hold five goals in working memory at once. A pipeline lets each agent optimize for one.
 
-1. **Extractor** — pulls structured fields from messy input
-2. **Validator** — checks those fields against rules, flags gaps
-3. **Enricher** — fills gaps using a different source or tool
-4. **Formatter** — produces the final artifact
+## My Standard Four-Stage Pipeline
 
-Each agent has one job, a narrow prompt, and a defined input/output schema. That constraint is what makes the system debuggable.
+Here's the configuration I've settled on after roughly sixty iterations.
 
-## When to use a pipeline instead of one big prompt
+**Stage 1 — Researcher.** Input: a topic slug and a target audience. Output: a structured brief with five to seven key points, two to three cited sources, and a recommended angle. I use a cheaper, faster model here because the task is extraction, not creativity. The prompt forces JSON output so the next stage can parse it reliably.
 
-I default to a single agent unless one of these is true:
+**Stage 2 — Outliner.** Input: the research brief. Output: a headline, a one-sentence hook, three to five section headers with one-line descriptions, and a closing CTA. This agent runs on a mid-tier model. The constraint I enforce: no section may exceed a single theme, and the total outline must fit in under 200 words.
 
-- The task has distinct phases with different context needs (a legal document needs extraction, then risk scoring, then plain-language summary — three different frames of mind).
-- One step needs tools the others don't (only the enricher calls a database).
-- You need to retry or branch mid-flow without rerunning everything.
-- A single prompt consistently drops or confuses steps beyond 600-800 tokens of instruction.
+**Stage 3 — Drafter.** Input: the outline. Output: the full article in markdown. I give this agent a strict word-count target (usually 900–1,200 words) and a tone instruction. It does not research. It does not pick headlines. It writes to the outline. If it encounters a gap, it inserts a placeholder tag like `[NEEDS_SOURCE]` instead of hallucinating.
 
-If none of those apply, a well-structured single prompt with XML-style sections will usually beat a pipeline on latency and cost.
+**Stage 4 — Editor.** Input: the draft. Output: the final post. This agent checks for repetition, trims filler, verifies that placeholder tags are resolved, and enforces a readability ceiling (I target grade 8 reading level). It also generates the meta description and slug.
 
-## Four patterns I actually use
+## The Handoff Format
 
-**Sequential.** Agent A → Agent B → Agent C. Good for document transformation. Each step's output is validated before handoff. This is 80% of what I build.
+The thing that makes or breaks a pipeline is the contract between stages. I use a simple envelope:
 
-**Router.** A classifier agent reads input and routes to one of several specialist agents. I use this when input types vary (invoice vs. contract vs. receipt) and a single prompt would need "if invoice, do X" branching that degrades quality.
+```
+{
+  "stage": "researcher",
+  "version": "1.2",
+  "payload": { ... },
+  "confidence": 0.0-1.0,
+  "errors": []
+}
+```
 
-**Parallel fan-out.** One input, multiple agents working simultaneously, results merged by a final agent. I use this for analysis tasks where independent dimensions matter (sentiment, entities, risk flags). It cuts wall-clock time roughly in half versus sequential, at higher token cost.
+Every agent must return valid JSON in this shape. If parsing fails, the pipeline halts and logs the raw output. I don't retry automatically — I review, because a parse failure usually means the prompt is ambiguous.
 
-**Hierarchical.** A manager agent plans, delegates to workers, reviews, and iterates. Powerful but expensive and slow. I've shipped exactly one of these, for a research-synthesis use case where quality justified 30-40 second runs.
+## Routing and Model Selection
 
-## A concrete walkthrough: invoice processing
+I run a cost comparison monthly. The pattern I've found:
 
-Input: a PDF invoice, possibly scanned, possibly with line items.
+- Research: cheapest model that supports JSON mode. ~$0.002 per run.
+- Outline: mid-tier. ~$0.008 per run.
+- Draft: strongest model I can budget. ~$0.04 per run.
+- Edit: mid-tier again. ~$0.008 per run.
 
-- **Extractor** (GPT-4o, vision enabled): returns JSON with vendor, date, total, line items, tax. Prompt is 400 tokens. Output validated against a Pydantic schema; if validation fails, retry once with the error message appended.
-- **Validator** (Claude Haiku, cheaper): checks arithmetic (line items sum to total), date format, currency consistency. Returns `{valid: bool, issues: [...]}`.
-- **Enricher** (GPT-4o-mini): if vendor is new, calls a vendor-lookup tool to fetch payment terms and tax status. Only runs when needed — branch in the graph.
-- **Formatter** (deterministic, no LLM): renders to the client's accounting schema and writes to their system.
+Total per article: roughly six cents. Compare that to a single large-model pass at twelve cents with worse quality and I'll take the pipeline every time.
 
-Total: 3 LLM calls in the happy path, 4 if enrichment runs. Schema validation between each step is what makes this production-grade. Without it, a malformed date from step 1 poisons everything downstream and you won't know until a human complains.
+## Where Pipelines Break
 
-## Tools and frameworks
+Three failure modes I've hit repeatedly:
 
-I've shipped with four setups:
+**1. Context loss between stages.** The drafter doesn't know *why* a point matters because the researcher's reasoning didn't survive the handoff. Fix: include a "rationale" field in every brief item, not just the claim.
 
-- **LangGraph** — my default for anything with branching, loops, or state. Steep learning curve, excellent observability with LangSmith. State is explicit, which I want.
-- **CrewAI** — fastest to prototype multi-agent flows. Role-based mental model is intuitive. I've found it harder to debug in production than LangGraph.
-- **n8n with AI nodes** — right choice when the client already runs n8n and the pipeline is 70% business logic, 30% LLM. Non-engineers can read and edit it.
-- **Hand-rolled with direct SDK calls** — when latency matters and I want zero framework overhead. A sequential pipeline in plain Python with async calls is maybe 100 lines. I reach for this more often than frameworks.
+**2. Cascading errors.** If the outliner misreads the brief, the drafter amplifies the mistake. Fix: add a validation gate between stages — a lightweight check that the outline references at least three points from the brief. If not, reject and re-run.
 
-I've used AutoGen on two projects and found the conversation-loop model hard to bound predictably. Your mileage may vary; I just couldn't get termination conditions reliable.
+**3. Latency.** Four sequential calls add up. For batch work I parallelize where possible: the editor can start on section 1 while the drafter finishes section 4. This requires chunking the draft into sections, which adds plumbing but cuts end-to-end time by about a third.
 
-## Implementation rules I follow
+## The Honest Trade-Off
 
-1. **Schema between every step.** Pydantic, Zod, or JSON Schema. Never pass free text downstream when you can avoid it.
-2. **Retry with the error, not a blind rerun.** Append the validation error to the prompt. This resolves about 70% of extraction failures in one retry.
-3. **Cap retries at 2.** Three failed attempts means the input is bad or the prompt is wrong; escalate to a human queue.
-4. **Log every step's input, output, latency, and cost.** LangSmith, Braintrust, or a simple SQLite table. You will need this the first time a client asks "why did this document get processed wrong."
-5. **Make each agent independently testable.** A folder of 20 test inputs with expected outputs per agent. Run them in CI. Prompt regressions are real and they're silent.
-6. **Use the cheapest model that passes your evals.** I start with a strong model, build evals, then downgrade step by step until quality drops. Haiku often handles validation and formatting; Son
+Pipelines are more work to maintain than a single prompt. When I change one agent's prompt, I sometimes break downstream parsing. I've spent evenings debugging a JSON edge case that a monolithic prompt would have sidestepped entirely. If your volume is low — say, under ten articles a month — the overhead may not be worth it. The pipeline pays off when you're running dozens of jobs and need consistency more than you need simplicity.
