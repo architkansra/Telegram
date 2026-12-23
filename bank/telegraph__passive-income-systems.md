@@ -1,53 +1,45 @@
 # Passive income systems
 
-# The Passive Income Systems That Actually Survived My First Three Years
+# How I Built a Passive Income System That Actually Pays
 
-I'm not going to tell you I make $50,000 a month sleeping. I make roughly $1,800 to $2,400 a month across five small streams that took me three years to build, and two of them still require real attention. Here's what actually worked, what didn't, and the unglamorous machinery behind it.
+I used to think passive income was a scam word. Then I spent three years building a boring one that quietly covers my rent. No courses, no coaching, no guru. Just three legs that hold each other up: index funds, one small rental, and a digital product I made once.
 
-## What I Mean by "Passive"
+Here's exactly how it works, what it costs, and where it breaks.
 
-Nothing is fully passive. The honest definition I use: income that keeps arriving when I stop *initiating* new work for a stretch of time. A YouTube video still gets views while I'm on holiday. A dividend still pays while I'm asleep. But both required real setup, and both decay without occasional maintenance.
+## The Three Legs
 
-## System One: A Tiny Niche Newsletter
+**Leg 1: Dividend-paying index funds.** I set up an automatic transfer of $400 a month into a total stock market index fund through Vanguard. Dividends get reinvested until I need them. I don't pick stocks. I don't time the market. I just feed it.
 
-I run a weekly email list of around 4,200 subscribers in a narrow B2B niche. It generates about $600 to $900 monthly through a single sponsorship slot, plus occasional affiliate commissions for tools I actually use.
+**Leg 2: One house-hacked duplex.** I bought a two-unit property, lived in one side, and rented the other. The tenant's rent covered most of the mortgage. When I moved out, both units rented and the property now nets roughly $350 a month after maintenance reserves and property management.
 
-Tools: ConvertKit for delivery and automations, Stripe for payments, a one-page Carrd site for signups. Cost to run: roughly $79 a month.
+**Leg 3: A Notion template sold on Gumroad.** I built a project-tracking template for freelancers, priced it at $19, and wrote one detailed tutorial post. It sells between $200 and $500 a month with zero ongoing work beyond replying to the occasional email.
 
-The engine underneath is simple: one genuinely useful email per week, plus a five-email welcome sequence that runs automatically. The welcome sequence converts about 3% of new subscribers into affiliate clicks. That 3% is unglamorous and it compounds.
+## The Setup, Step by Step
 
-The catch: sponsorships only come if I send consistently. Miss three weeks and the rate card becomes negotiable.
+1. **Automate the money first.** Before anything else, I set my checking account to sweep 20% of every paycheck into a high-yield savings account and then into the index fund. If the money never lands in checking, I never spend it. This alone took me from saving nothing to saving consistently.
 
-## System Two: A Small Digital Product
+2. **House hack before buying big.** I didn't buy a dream home. I bought a duplex I could afford on one income, with a second unit that paid the bills. I used a conventional loan with 10% down. The key math: rent from the other unit had to cover at least 75% of the mortgage, insurance, and taxes combined before I signed.
 
-I sell a $29 Notion template bundle and a $79 mini-course. Combined revenue hovers around $400 to $700 a month. The funnel is a free lead magnet, an email sequence, then the paid offer. Traffic comes from two places: the newsletter and a handful of evergreen blog posts.
+3. **Build one digital asset, not ten.** I picked a problem I'd already solved for myself — tracking client work — and turned it into a template. I used Notion for the product, Gumroad for checkout and delivery, and ConvertKit for a simple email capture. Total setup cost: about $12 for a custom domain.
 
-The real secret here isn't the product. It's that I picked a problem I'd already solved for myself and packaged it. I didn't invent anything. I just documented a workflow other people wanted.
+4. **Create one traffic source.** I wrote one long, genuinely useful post about how I manage freelance projects. That post ranks for a low-competition search term and drives steady buyers. I did not start a YouTube channel, a podcast, or a newsletter. One channel, done well.
 
-## System Three: Index Fund Dividends
+## What the Numbers Look Like
 
-The most genuinely passive of the bunch. I invest a fixed amount monthly into broad index funds through a low-fee brokerage. Dividends land quarterly and get reinvested automatically. Current yield contributes roughly $150 to $250 a month to the pile, depending on market conditions.
+- Index fund dividends: roughly $150 a month once the portfolio crossed $55,000, reinvested until I chose to take them as cash.
+- Duplex net cash flow: about $350 a month after setting aside 10% for vacancy and repairs.
+- Template sales: $200 to $500 a month, lumpy but consistent across a quarter.
 
-I'm not going to give you a ticker symbol or pretend I beat the market. I didn't. The value here is behavioral: the money leaves my account on payday before I can spend it. Discipline, not alpha.
+Total: somewhere between $700 and $1,000 a month without me trading hours for it directly. Not retire-and-move-to-Bali money. Enough to remove financial panic from my life.
 
-## System Four: Affiliate Content
+## The Catch
 
-A small blog with roughly 30 posts ranks for a few long-tail keywords. Two posts generate almost all the traffic and affiliate revenue, about $300 to $500 monthly. I use Amazon Associates plus two niche-specific programs with higher commissions.
+Here's the honest part: none of this is passive at the start. The index fund required earning the money first. The duplex required a down payment, a inspection, and two weekends of repairs. The template took a full week to build and another week to write the traffic post.
 
-The honest part: I wrote 27 posts that went nowhere. Only three mattered. I only know which three because I waited a year and looked at the analytics. Most people quit before the data arrives.
+And it stays semi-passive. The duplex needs a plumber every so often. The fund drops 20% in bad years, which tests your nerve. The template needs occasional updates when Notion changes a feature. I spend maybe four hours a month keeping all three alive. That's the real trade-off: low ongoing labor in exchange for real upfront labor and real risk.
 
-## System Five: A Light Consulting Retainer
+## If You're Starting From Zero
 
-This one is barely passive, but I count it because it's predictable. One client pays me a monthly retainer to review their metrics and send a short memo. About four hours of work a month for $500. I'm including it because pure passivity is rare and this is the bridge income that kept me fed while the others matured.
+Don't build all three at once. Pick one based on your position:
 
-## The Uncomfortable Trade-Off
-
-Every passive income system I have is really a distribution system bolted onto an audience or asset I already owned. The newsletter needs the list. The product needs the traffic. The dividends need the capital. The affiliate posts need the rankings. None of them started from zero.
-
-The trap is the "passive income" framing itself. It makes people think the work disappears. It doesn't. It just moves earlier in the timeline. You pay upfront with months of unpaid effort, then collect slowly. If you're not willing to do the unpaid year, the systems won't exist to be passive later.
-
-## What I'd Do Differently
-
-I'd pick one system and push it to $1,000 a month before starting a second. I ran five in parallel and scattered my attention. Three years in, the newsletter and the product are the only ones with real leverage. Everything else is supporting cast.
-
-Start with the thing you already know better than most people. Build the distribution. Let the income arrive later than you want and earlier than you fear.
+- **No savings, no property:** Build the digital asset first. It costs almost nothing and teaches you how to
