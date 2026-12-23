@@ -2,111 +2,108 @@
 
 # How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
 
-Last year I billed 1,200 hours. Roughly 480 of those hours never touched my keyboard.
+Last month I billed 120 hours. Roughly 48 of those hours never touched my keyboard.
 
-I'm not talking about ChatGPT prompts. I mean actual agents—autonomous loops that plan, execute, verify, and iterate without me babysitting them. They draft proposals, refactor legacy codebases, generate test suites, and even negotiate scope changes via email drafts I approve with one click.
+I'm not talking about ChatGPT prompts or GitHub Copilot suggestions. I mean actual agents—autonomous loops that plan, execute, and iterate on defined tasks while I'm asleep or in a client meeting.
 
-Here's the system that works, the tools that actually deliver, and where it still breaks.
+Here's the system I built, what it actually handles, and where it still falls short.
 
----
+## The Stack That Actually Works
 
-## The Architecture: Three Layers, Not One Magic Bot
+**Primary orchestration:** LangGraph (not LangChain—the graph-based state machine approach handles branching logic without the spaghetti code)
 
-Most freelancers try to stuff everything into a single prompt. That fails. My setup separates concerns:
+**LLM providers:** Claude 3.5 Sonnet for planning and code generation, GPT-4o for structured extraction and classification tasks. I route by capability, not loyalty.
 
-**Layer 1: Orchestration (n8n + custom Python)**
-This is the brain. It watches my inbox, GitHub webhooks, Linear tickets, and Calendly events. When a trigger fires—new lead, PR opened, deadline approaching—it spins up the right agent with the right context.
+**Tooling layer:** Custom Python wrappers around the usual suspects—GitHub API, Linear, Notion, Stripe, Slack. Each tool has a strict schema and retry logic with exponential backoff.
 
-**Layer 2: Specialized Agents (LangGraph + Claude 3.5 Sonnet / GPT-4o)**
-Each agent has a single job and a strict contract:
-- **Proposal Agent**: Reads RFP, checks my Notion rate card, pulls relevant case studies from my portfolio database, outputs a Google Doc with tracked changes
-- **Code Agent**: Clones repo, runs static analysis, writes failing tests first, implements fix, runs CI, pushes branch, opens PR with summary
-- **QA Agent**: Spins up Playwright, runs visual regression against Chromatic baselines, reports diffs with screenshots
-- **Admin Agent**: Categorizes expenses, drafts invoices in FreshBooks, follows up on net-30 payments after day 31
+**Observability:** LangSmith for tracing, but I export critical runs to a local SQLite database for my own audit trail. Cloud observability is nice; local queries are faster when a client asks "why did the agent do X?"
 
-**Layer 3: Human Gates (Slack + Linear)**
-Every agent output lands in a `#agent-review` channel with an approve/reject button. I review 15-20 items each morning with coffee. Average review time: 3 minutes per item.
+## Three Agents That Earn Their Keep
 
----
+### 1. The Proposal Drafter
 
-## Concrete Numbers From My Last Quarter
+**Trigger:** New lead in Notion with status "Qualified"
 
-| Metric | Before Agents | After Agents | Delta |
-|--------|---------------|--------------|-------|
-| Proposal turnaround | 4-6 hours | 45 minutes | -87% |
-| Bug fix cycle (simple) | 2-3 hours | 35 minutes | -80% |
-| Test coverage on new features | 62% | 91% | +29pp |
-| Invoice collection time | 38 days | 22 days | -42% |
-| My billable coding hours | 65% | 78% | +13pp |
+**Flow:**
+1. Pulls lead context: company size, tech stack, stated problem, budget signals
+2. Queries my past proposals (vector store of 200+ proposals, tagged by industry, tech, outcome)
+3. Generates three variants: conservative, standard, aggressive scope
+4. Scores each against my win-rate heuristics (industry match × budget clarity × timeline realism)
+5. Presents top variant in Notion with tracked changes highlighting assumptions
 
-The proposal agent alone saved me ~120 hours last quarter. It pulls from a Notion database of 47 past proposals, 12 case studies, and my current rate card. It knows which clients prefer fixed-price vs. retainer, which industries need HIPAA language, which want weekly standups baked in.
+**My edit time:** 12 minutes average. Down from 90 minutes.
 
----
+**Hard constraint:** Never sends without my explicit approval. The agent creates; I commit.
 
-## The Stack I Actually Pay For
+### 2. The Spec-to-Task Decomposer
 
-**Core (monthly):**
-- n8n Cloud Pro: $50/month (self-hosted on Railway, $5/month)
-- Anthropic API: ~$180/month (Claude 3.5 Sonnet, ~1.2M tokens)
-- OpenAI API: ~$90/month (GPT-4o for structured output, embeddings)
-- LangGraph Cloud: $100/month (managed state, human-in-the-loop)
-- Linear + GitHub + Slack: already in my stack
+**Trigger:** Signed SOW moved to "Active" in Linear
 
-**Infrastructure:**
-- Railway for n8n + custom Python workers: $25/month
-- Chromatic (visual regression): $150/month (team plan, worth it)
-- Playwright on GitHub Actions: included in my plan
+**Flow:**
+1. Ingests the full SOW, acceptance criteria, and any client-provided docs
+2. Builds a dependency graph of deliverables
+3. Generates Linear issues with: title, description, acceptance criteria, story points, suggested assignee (me or subcontractor), and blocked-by links
+4. Flags ambiguities—missing API specs, undefined edge cases, vague "fast" or "scalable" requirements
+5. Posts summary to the project Slack channel with a "Review & Approve" button
 
-**Total: ~$600/month.** I recover that in the first billable hour saved.
+**Accuracy:** ~85% of generated tasks survive my review unchanged. The 15% are usually integration details the SOW glossed over.
 
----
+**Time saved:** 3-4 hours per project kickoff.
 
-## A Real Workflow: "Fix the Checkout Bug" Ticket Lands
+### 3. The Invoice & Follow-Up Agent
 
-1. **Linear webhook** fires → n8n catches it
-2. **Context builder** pulls: repo URL, branch strategy, CI config, last 5 PRs, linked Figma spec
-3. **Code Agent** spins up:
-   - Clones repo, runs `npm ci && npm test` (baseline)
-   - Reads error logs from Sentry link in ticket
-   - Writes failing test reproducing the bug
-   - Implements fix (usually 1-3 files)
-   - Runs full test suite + typecheck + lint
-   - Pushes branch `agent/fix-checkout-race-condition-<ticket-id>`
-   - Opens PR with: summary, test output, risk assessment, rollback plan
-4. **QA Agent** triggers on PR open:
-   - Spins up preview deployment
-   - Runs 47 Playwright specs against it
-   - Compares screenshots to Chromatic baselines
-   - Posts visual diff report in PR comments
-5. **I get Slack notification** with approve/reject buttons
-6. **One click approve** → auto-merges, deploys to staging, moves ticket to "Ready for Review"
+**Trigger:** Calendar date (1st and 15th) OR project milestone marked "Delivered" in Linear
 
-My median touch time: 4 minutes. The agent does 95% of the work.
+**Flow:**
+1. Cross-references completed milestones against payment schedule in Notion
+2. Generates invoice PDF via Stripe API with line items mapped to SOW sections
+3. Sends via email with client-specific payment terms (Net 15, Net 30, etc.)
+4. Schedules escalation: polite nudge at Day 7, firmer at Day 14, "pause work" notice at Day 21
+5. Logs everything in Notion with payment status sync
 
----
+**Collection rate:** 94% within terms. The 6% are almost always enterprise procurement delays, not client resistance.
 
-## Where It Breaks: The Honest Limitation
+## The Workflow That Connects Them
 
-**Agents cannot navigate ambiguous human dynamics.**
+```
+Lead → Proposal Agent → Signed SOW → Decomposer → Linear Project
+                                                        ↓
+                            Invoice Agent ← Milestone Done ← Execution (me)
+```
 
-Last month a client's PM sent a vague Slack: "The dashboard feels slow, can we make it snappier?" My agent opened a PR adding React.memo and useMemo to three components. Technically correct. Completely missed the point—the real issue was an unindexed PostgreSQL query hitting 12-second latency on their production dataset.
+Each agent writes structured JSON to a shared "context bus" (a Postgres table with JSONB columns). This means:
+- Agents can be swapped independently
+- I can replay any agent run with modified parameters
+- Debugging is `SELECT * FROM agent_runs WHERE run_id = '...'`
 
-The agent saw "frontend performance" because that's what the ticket implied. It didn't have access to their RDS metrics, didn't know to ask for query plans, didn't understand the organizational context that the PM would never approve a backend sprint.
+## Where It Breaks (The Honest Part)
 
-I caught it in review. But if I'd been sick that day? The client gets a "fix" that doesn't solve their problem, trust erodes, and I look like I'm automating incompetence.
+**Context rot.** Agents work on the information they're given. When a client Slacks me "actually, can we also add dark mode?" and I forget to update the Linear issue, the decomposer agent doesn't know. The invoice agent bills for the original scope. The proposal agent's win-rate model learns from stale data.
 
-**Trade-off: Speed for judgment.** Agents excel at well-defined, repeatable tasks with clear success criteria. They fail at:
-- Interpreting vague stakeholder requests
-- Making architectural decisions with long-term consequences
-- Navigating office politics or hidden requirements
-- Knowing when *not* to build something
+I've tried auto-ingesting Slack/email. The noise-to-signal ratio destroys more than it creates. My current fix: a daily 10-minute "context sync" where I manually update the source of truth. It's not automated. It works.
 
-I now tag every ticket: `agent-ready` or `human-only`. About 60% qualify for agents. The rest stay on my plate.
+**Hallucinated dependencies.** The decomposer occasionally invents blocking relationships that don't exist—usually when the SOW uses vague language like "integrate with existing auth." I catch these in review, but they slip through ~8% of the time.
 
----
+**Client-facing risk.** I never let agents communicate directly with clients. The proposal draft goes to me. The invoice goes to me first. The task list goes to me. One misworded automated email to a VP of Engineering costs more than a year of agent savings.
 
-## Getting Started Without Drowning
+## Numbers That Matter
 
-Don't build the full stack at once. My path:
+| Metric | Before Agents | After Agents |
+|--------|---------------|--------------|
+| Proposal turnaround | 2-3 days | 4 hours |
+| Kickoff-to-first-task | 4 hours | 45 minutes |
+| Invoice generation | 30 min | 3 min |
+| Overdue invoices (>30 days) | 18% | 6% |
+| My weekly admin hours | 12 | 5 |
 
-**Week 1:** One n8n workflow. Trigger: new GitHub issue with label `agent:proposal
+**Revenue impact:** Not directly measurable. But I've taken on 3 additional retainer clients in the same working hours because the administrative ceiling lifted.
+
+## What I'd Tell My Past Self
+
+Start with one agent. The invoice agent. It's the lowest risk, highest immediate ROI, and teaches you the orchestration patterns without touching client-facing deliverables.
+
+Don't build a framework. Build one agent, hardcode its tools, make it work. Extract patterns *after* the third agent.
+
+Pay for the good LLM. The difference between Sonnet and Haiku on complex decomposition is the difference between "review and approve" and "rewrite from scratch."
+
+And keep the daily context sync. No agent fixes human forgetfulness.
