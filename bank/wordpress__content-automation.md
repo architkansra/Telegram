@@ -1,45 +1,43 @@
 # Content automation
 
-# What Actually Happened When I Automated 80% of My Content Pipeline
+# Content Automation: The Workflow I Use to Publish 12 Posts a Month Without Burning Out
 
-I run a small portfolio of niche sites and newsletters, and for a long time the bottleneck was never ideas — it was production. I'd sit down Sunday night with a list of twelve topics and publish two. The rest died in drafts. So about eighteen months into that grind, I stopped trying to "work harder" and started automating the parts of content that didn't require my judgment.
+I used to stare at a blank WordPress editor every Tuesday and Thursday morning, and most weeks I'd produce one decent post and one filler post I hoped nobody read. That rhythm broke me twice. The second time, I built a content automation pipeline that took my monthly output from 4 posts to 12 without adding hours to my week. This is the exact system, the tools I pay for, and the one place where I deliberately refuse to automate.
 
-This is what that looks like in practice, including the one piece I refuse to automate and the mistake that cost me a month of traffic.
+## What I Actually Mean by "Automation"
 
-## What I actually automated (and in what order)
+I don't mean pressing a button and getting a finished article. I've tried that, and the output reads like a Wikipedia summary with bullet points. What works for me is automating everything *around* the writing: research aggregation, outline scaffolding, SEO metadata, internal linking suggestions, and distribution. The writing itself stays human, but it becomes a 90-minute task instead of a 6-hour one because the scaffolding is already done.
 
-I did not start with AI writing. That's the trap. I started with research logistics, because that's where my hours were actually disappearing.
+## The Pipeline, Step by Step
 
-**Step 1: Keyword and topic triage.** I use a simple script that pulls search volume and difficulty from my keyword tool's API, filters for volume between 200 and 2,000, and writes the survivors to a Google Sheet. That single automation replaced roughly four hours a week of manual spreadsheet work. The threshold matters: under 200 searches, the page rarely earns back its cost; over 2,000, I'm competing with sites that have domain authority I don't.
+**1. Topic and keyword capture (Zapier + a Google Sheet).** I keep a sheet with columns for topic, primary keyword, search intent, and status. A Zapier automation watches my RSS feeds and bookmarking tool (I use Raindrop) and appends any article I tag "research" to a backlog tab. Every Sunday I sort that tab and pick the next week's topics. Ten minutes, no inspiration required.
 
-**Step 2: Outline generation.** Once a keyword is approved, a template feeds it into an LLM with a fixed prompt: "Produce a structured outline with 4-6 H2 sections, each with two supporting points, targeting a reader who already knows the basics." I review every outline. I reject about one in three. The ones I reject are almost always the ones where the model invented a "section" that sounds clever but has no search intent behind it.
+**2. Outline generation (Claude, with a fixed prompt).** I feed the primary keyword, search intent, and 3 competitor URLs into a prompt I've refined over months. It returns an H2/H3 outline with suggested word counts per section and 5 questions the article should answer. I edit the outline before moving on; about 30% of the time I throw out one section entirely. This step takes 8 minutes per article.
 
-**Step 3: Drafting.** Here's where I drew the line. I let the model write the *first* draft of informational sections only — definitions, step lists, tool comparisons. I do not let it write introductions, conclusions, personal anecdotes, or anything resembling an opinion. Those are the parts readers actually use to decide whether to trust the page. If I automate trust-building, the whole thing collapses.
+**3. Drafting (still me, but constrained).** I write against the outline in a Google Doc, not WordPress. The outline gives me a path, so I'm never deciding *what* to write next, only *how*. My drafts run 1,200 to 1,800 words and take 60 to 90 minutes. I've tried dictating drafts and editing later; that cut drafting time to 40 minutes but raised editing time to 3 hours, so net it's worse.
 
-**Step 4: Image and asset handling.** Screenshots get generated via a headless browser script that captures the relevant UI state. Not glamorous, but it saved me from manually cropping forty screenshots a week.
+**4. SEO pass (Surfer SEO, $89/month).** I paste the draft into Surfer, check the content score, and adjust: adding terms I missed, trimming sections that pushed me over the recommended length, fixing heading structure. I don't chase a perfect 100; I target 75-80. That's the threshold where I've seen rankings move.
 
-**Step 5: Publishing and internal linking.** A CMS integration pushes approved drafts as scheduled posts and runs an internal-linking pass against a maintained map of my own URLs.
+**5. WordPress staging and internal links (Link Whisper, $77/year).** Link Whisper scans my published posts and suggests internal links for the new draft. I accept roughly 60% of its suggestions and reject the rest, usually because they're forced. This step saves me 20 minutes of manual searching through old posts.
 
-## The numbers that matter
+**6. Publish and distribute.** A Zapier automation watches for posts moving to "Published" status, then creates a draft in Buffer for LinkedIn and X, and drops a snippet in my email newsletter queue in ConvertKit. I still edit those drafts before they go live.
 
-Before automation, I published 6-8 pieces a month across my sites. After, 22-28. Revenue per piece didn't drop in the first four months, which surprised me — I expected quality dilution. What I did see was a 30% increase in time-on-page on the automated drafts versus my old hand-written ones, which I attribute to tighter structure, not better prose. My own writing tends to wander; the templated outline doesn't.
+## The Honest Trade-Off
 
-The honest cost: my editing time went *up* per piece, from about 45 minutes to about 70. I'm not writing less; I'm reviewing more carefully, because the failure mode of automated content is confident-sounding nonsense, and that's harder to catch than sloppy writing.
+Here's where I draw the line: I do not automate the actual prose, and I do not automate fact-checking. Surfer will tell you to add a keyword 4 more times; sometimes that makes the sentence read like a robot wrote it, and I'll intentionally leave it at 2 mentions. I also manually verify every statistic and tool price in every post, because my automation once published a piece citing a tool at $49/month when the real price had been $79 for months. One wrong price costs more trust than ten posts can rebuild.
 
-## The mistake
+## What Actually Moved the Needle
 
-I once let the model auto-generate FAQ sections across an entire batch of posts without reviewing them. It produced answers that were technically plausible but wrong about pricing for two tools. One of those pages ranked, got traffic, and I only noticed because a reader emailed me. I pulled six posts, rewrote the FAQs by hand, and now FAQ sections are on my "never automate without review" list alongside anything involving prices, comparisons, or recommendations.
+The single biggest gain wasn't any tool. It was moving drafting out of WordPress and into a doc with a pre-built outline. WordPress's block editor is a fine publishing tool and a terrible writing environment; the formatting decisions constantly interrupted my flow. Separating "write" from "format" cut my per-post time from 4 hours to 90 minutes.
 
-## The limitation I accept
+The second gain was batching. I write all four weekly drafts on Monday morning in one 4-hour block. The consistency of context means post #4 takes 40 minutes, not 90. Automation supports this; it doesn't replace it.
 
-Automation scales production. It does not scale taste. The posts that actually earn — the ones people link to, bookmark, come back for — are still the ones where I sat down and wrote the opinion myself. Automation gets me to the table. It does not close the deal. If I had to choose, I'd rather publish ten mediocre hand-written posts with a real point of view than thirty polished ones that say nothing only I could say.
+## What I'd Skip If Starting Over
 
-## Where I'd start if I were doing this from scratch
+I'd skip the SEO tool for the first 20 posts. Early on, search volume data is noise; you don't yet have a baseline to compare against. I'd also skip Link Whisper until I had at least 50 published posts, since the suggestion pool is thin below that.
 
-1. Automate research and triage first. Measure hours saved before touching drafting.
-2. Automate outlines second. Keep a rejection rate you can actually track.
-3. Automate first drafts of *informational* sections only, with a mandatory edit pass.
-4. Never automate opinions, prices, comparisons, or recommendations.
-5. Track time-on-page and return-visitor rate per piece, not just volume. Volume is vanity; those two are signal.
+If you're building this from scratch, start with the outline prompt and the drafting separation. Add tooling only when a specific step is costing you more than 30 minutes per post. That rule has kept me from buying four tools I didn't need.
 
-The system I have now took about six months to build and two more to trust. It's not magic. It's a pipeline with a human checkpoint at every place where being wrong would cost me something. That checkpoint is the whole product.
+---
+
+*The author runs a solo content site and has no affiliate relationship with any tool mentioned. Prices listed are the ones paid at time of writing and may have changed.*
