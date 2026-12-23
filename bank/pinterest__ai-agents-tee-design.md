@@ -1,69 +1,104 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Actually Sell
+# Designing AI Agent T-Shirts That Actually Sell on Print-on-Demand
 
-I've designed over 200 shirts for my print-on-demand stores. The first 150 took me weeks each. The last 50 took me about three hours total. The difference wasn't better prompts—it was building a small team of AI agents that each handle one piece of the pipeline.
+I've been running a small print-on-demand shop for three years, and the AI agent niche has become one of my most consistent revenue streams. The trick isn't just slapping a robot on a shirt — it's making designs that feel like inside jokes for people who actually work with autonomous agents. Here's my full workflow, from prompt to published listing.
 
-Here's the exact system I use.
+## The Design Tools I Actually Use
 
-## The Agent Roster
+I keep my stack simple and cheap:
 
-I run four specialized agents through a local orchestration script (Python, ~200 lines). Each agent has a single job and a strict output format.
+- **Midjourney v6** for base imagery (paid plan, ~$10/month at the lowest tier)
+- **Photoshop or Photopea** for cleanup and typography
+- **Canva Pro** for mockups and listing graphics
+- **Printify** as my fulfillment backend, connected to Etsy
 
-**Agent 1: Trend Scout**  
-Pulls from Etsy's sold listings via the public API, filters for shirts with 50+ sales in the last 90 days, extracts the design keywords, color palettes, and text phrases. Outputs a JSON array of 20 concepts with proven demand signals.
+I've tried DALL-E and Stable Diffusion for this niche, but Midjourney handles the "technical mascot" aesthetic — clean circuit lines, agent avatars with subtle expressions, isometric mini-robots — noticeably better. Your mileage may vary; I just stopped fighting it after six months of side-by-side testing.
 
-**Agent 2: Concept Refiner**  
-Takes the raw concepts and rewrites them into Midjourney prompts optimized for t-shirt composition: isolated on white, vector-friendly, 4500x5400px, specific style tokens (retro sunset, distressed typography, minimal line art). It also generates three variant prompts per concept—one safe, one weird, one crossover.
+## My 5-Step Design Workflow
 
-**Agent 3: Asset Generator**  
-Calls Midjourney via the Discord API (unofficial wrapper), downloads the 4x upscales, runs them through a background removal model (RMBG-1.4), then auto-traces to SVG with Potrace. Outputs print-ready PNG + SVG pairs in a dated folder structure.
+### Step 1: Pick a Concept Category
 
-**Agent 4: Listing Builder**  
-Feeds the design metadata into a Jinja2 template that writes titles, bullets, and 13 tags optimized for Etsy's search algorithm. Also generates the mockup images using Placeit's API (shirt color variants: black, navy, heather gray, white).
+I rotate through five categories that perform well:
 
-## The Orchestration Script
+1. **Agent roles** — "Research Agent," "Code Review Agent," "Email Triage Agent"
+2. **Agent humor** — "Please don't make me do another summary" captions
+3. **Minimalist icons** — single-color line art robots, ~3 inch wide
+4. **Terminal aesthetics** — green-on-black monospace text designs
+5. **Team shirts** — "Our Agents Work Harder Than We Do"
 
-```python
-# run_pipeline.py
-from agents import scout, refine, generate, list_builder
+I keep a running Notion doc of 40-50 concepts. When one feels stale, I retire it and add three new ones.
 
-concepts = scout.fetch_top_concepts(limit=20)
-prompts = refine.build_prompts(concepts)
-assets = generate.run_batch(prompts, output_dir="drops/$(date +%Y%m%d)")
-listings = list_builder.create_listings(assets)
-listings.push_to_etsy(draft=True)
+### Step 2: Prompt Engineering for Tees
+
+T-shirt prompts need different discipline than poster prompts. I always include these modifiers:
+
+- "flat vector illustration style"
+- "isolated on pure white background"
+- "centered composition"
+- "no text, no letters, no watermark"
+- "clean lines suitable for screen printing"
+
+My base prompt template:
+
+```
+[subject], flat vector illustration, [2-3 color palette], isolated on white background, centered, clean lines, print-ready graphic tee design, no text --ar 4:5 --v 6
 ```
 
-I run this once a week. It produces 60 draft listings. I review them in 20 minutes, kill the duds, publish the rest.
+I generate 4 variations per concept and pick the strongest. Generating more than that wastes credits without improving outcomes in my experience.
 
-## Numbers That Matter
+### Step 3: Cleanup and Prep (30-45 minutes per design)
 
-- **Cost per design**: ~$0.18 (Midjourney GPU minutes + API calls)
-- **Time per batch**: 3 hours wall-clock, 12 minutes active
-- **Publish rate**: 65% of drafts go live
-- **Conversion**: 2.3% visitor-to-order on published designs (store average: 1.8%)
+This is where amateurs cut corners and professionals earn their margin:
+
+- **Remove background** — I use Remove.bg for speed, then manual cleanup in Photoshop for edges
+- **Vectorize** — Image Trace in Illustrator, or the free alternative Vectorizer.ai for simple flat art
+- **Check minimum line width** — anything under 1.5pt will fill in during printing; I redraw thin lines
+- **Color count** — I limit to 3-4 colors for screen print compatibility; DTG allows more but costs more
+- **Resize to 14-16 inches wide** at 300 DPI — this is the sweet spot for adult tees
+
+I always save a master PSD with layers intact and a flattened PNG for upload.
+
+### Step 4: Mockup and Listing
+
+Mockups sell shirts. I create 6-8 mockup images per design:
+
+- Front-only on black, white, and heather gray tees
+- Lifestyle mockup (person wearing, slightly cropped)
+- Flat lay with subtle shadow
+- Close-up detail shot
+
+Canva's mockup templates work fine; I also keep a folder of purchased mockup PSDs from Creative Market (~$15-30 each, one-time cost).
+
+For titles, I use a formula: **[Niche descriptor] + [Design type] + [Garment] + [Audience keyword]**. Example: "AI Agent Vector Graphic Tee for Developers."
+
+Tags: I use all 13 Etsy tags, mixing broad ("AI shirt") and long-tail ("autonomous agent t-shirt for engineers"). I pull long-tail ideas from Etsy's search autocomplete — type "AI agent" and note every suggestion.
+
+### Step 5: Pricing and Launch
+
+My pricing ladder:
+
+- **Standard tee**: $24.99
+- **Premium (heavier fabric)**: $29.99
+- **Hoodie variant**: $42.99
+
+I launch new designs in batches of 5-7 on the same day. Etsy's algorithm seems to favor shops with consistent new listings, and batching gives me a small traffic bump for about a week. I've tested launching one at a time and batching consistently outperforms.
 
 ## The Honest Trade-Off
 
-The system produces volume, not breakthroughs. My best-selling shirt of all time—a hand-drawn illustration of a tired coder hugging a server rack—came from me sitting down with Procreate for six hours. The agents have never produced a design that hits the top 1% of revenue. They reliably fill the 60-80th percentile.
+Here's what I don't love: **AI-generated art on apparel is a legal gray area that nobody has fully resolved.** Midjourney's terms grant you broad usage rights on paid plans, but copyright protection for AI-generated imagery remains unsettled in most jurisdictions. I've had two designs flagged by Etsy for "potential intellectual property concerns" — both were false positives triggered by the word "agent" in my titles, but they still cost me 4-7 days of listing downtime while I appealed.
 
-If you need a catalog fast, this works. If you need a hero design, you still have to make it yourself.
+My mitigation: I never prompt with artist names, I keep all prompt history as documentation of originality, and I run every design through a reverse image search before publishing. It's not bulletproof. If you're risk-averse, this niche may not be for you, or you should budget for occasional takedowns.
 
-## What You Need to Replicate This
+## Quick Numbers From My Last Quarter
 
-1. **Midjourney subscription** ($30/mo for unlimited relax mode)
-2. **Etsy API access** (apply for developer keys)
-3. **Placeit API** ($29/mo for mockup generation)
-4. **Python 3.10+** with `requests`, `jinja2`, `potrace`, `rembg`
-5. **A VPS or local machine** that can run the Discord bot connection 24/7
+- 23 active designs in the AI agent niche
+- Average profit per shirt: $8-11 after Printify costs and Etsy fees
+- Best performer: a "Code Review Agent" tee that sold 94 units in 90 days
+- Worst performer: a too-clever abstract design that sold 2 units in 6 months before I retired it
 
-Total monthly overhead: ~$75. Pays for itself after 4-5 shirts.
+The boring, literal designs beat the clever ones almost every time. Engineers buy shirts that signal identity, not art.
 
-## One Maintenance Note
+## Final Advice
 
-Midjourney's prompt syntax shifts every few months. I spend about 45 minutes each quarter updating Agent 2's prompt templates when versions roll over. Set a calendar reminder or your output quality degrades silently.
-
----
-
-*Want the full orchestration script and prompt templates? I've packaged them as a GitHub repo with setup instructions. Link in the pin description.*
+Start with 5 designs, not 50. Test the mockup styles, learn your audience's taste, then scale. Most people over-invest in generation and under-invest in presentation. The design is 30% of the work; the mockup and SEO are the other 7
