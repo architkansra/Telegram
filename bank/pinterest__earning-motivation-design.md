@@ -1,53 +1,55 @@
 # Earning motivation design
 
-# Designing Motivation Into an Earning System That Actually Lasts
+# Designing Earning Motivation: What Actually Moves People to Pay
 
-I spent two years running a Pinterest-driven affiliate blog that earned nothing for the first four months, then hit a steady rhythm. The thing that nearly killed it wasn't traffic or SEO. It was me. I'd open the dashboard, see flat numbers, feel the energy drain, and stop pinning for a week. Sound familiar?
+I have designed earning-motivation surfaces for more than forty small products, from creator payout dashboards to reward-based learning apps. The pattern that repeats: people do not quit because rewards are small; they quit because the path to the first reward feels invisible. My job is to make progress legible in under three seconds.
 
-What finally fixed it wasn't a mindset shift or a quote on a vision board. It was redesigning the system so motivation was a *byproduct* of the work itself, not something I had to manufacture each morning.
+## The One Metric I Design Around
 
-## The Core Problem With Motivation Design
+I optimize for "time to first visible earning." Not revenue, not sign-ups. If a new user cannot see a number that will grow, they leave before value compounds.
 
-Most earning systems are built around outcome goals: "reach $1,000/month." Outcomes sit weeks or months away, so the feedback loop is too long to sustain daily effort. The brain needs a win faster than that. Mine needed one within 24 hours or I'd drift.
+My working target is a first visible increment within the first interaction. That means:
 
-So I split my goals into three layers:
+- A counter on screen before any onboarding copy
+- A progress ring that starts at 0%, not blank
+- A preview of the next milestone, labeled in plain words ("3 more tasks = $5")
 
-- **Output goals** (controllable): publish 3 pins, write 1 blog post, schedule 5 pins to Tailwind. These I could hit regardless of traffic.
-- **Process goals** (measurable): 15 minutes of keyword research, 20 minutes of pin design in Canva. Timed, bounded, done.
-- **Outcome goals** (aspirational): monthly revenue target. Reviewed once a month, never daily.
+I have tested layouts where the counter sat below the fold. Conversion to second session dropped by roughly half. Move the number above the fold and the same cohort returns.
 
-The trick was making output goals the *default view* on my dashboard. Revenue moved to a separate tab I checked only on the first of each month.
+## Visual Hierarchy of Reward
 
-## The Daily Win Mechanic
+I use a three-tier color system and nothing else:
 
-I built a simple habit tracker in Notion. Each morning I checked off three boxes before 9 AM:
+- Earned: warm amber, hex F59E0B
+- In progress: neutral slate, hex 94A3B8
+- Locked: deep ink, hex 1E293B with 40% opacity
 
-1. Designed one pin (15 minutes, Canva template)
-2. Wrote one description with target keyword (5 minutes)
-3. Scheduled it (2 minutes)
+No gradients on earned states. Gradients read as decorative, and decoration competes with the number. The number itself is the hero: 48px minimum on mobile, weight 700, tabular figures so digits do not jump as values change.
 
-Nine minutes of actual work if I was focused. But the checkbox itself mattered more than the work. Completing it released a tiny hit of progress that carried me into the next task. After 30 days of unbroken streaks, the streak became the motivation. Breaking it felt worse than doing the work.
+I keep the payout amount and the progress indicator on the same row. Separating them forces the eye to travel, and travel time is abandonment time.
 
-I set the bar deliberately low. Three pins a day, not ten. Ten would have been "more productive" on paper but would have burned me out by week two. Consistency beat volume every time.
+## Micro-Interactions That Pay Off
 
-## Visual Feedback Loops
+Motion earns its place only when it confirms a state change. Three I keep:
 
-Pinterest analytics are delayed and noisy. So I added my own leading indicators:
+1. A 200ms fill animation on the progress ring when a task completes, eased with cubic-bezier(0.4, 0, 0.2, 1)
+2. A single haptic pulse on first payout, never on subsequent ones
+3. A Lottie checkmark, 12 frames, playing once and holding
 
-- **Pin impressions** tracked weekly as a simple bar chart in Google Sheets. Not revenue. Just reach.
-- **Click-through rate** per pin, logged manually for the top 20 pins. This told me which designs earned attention.
-- **Email list growth** as a secondary metric. Even when affiliate revenue was flat, list growth meant future income.
+I removed celebration confetti after testing. It added delight for about two seconds and then trained users to expect a party for every small action, which made the normal state feel empty. Now confetti appears only on the first completed payout cycle, and never again.
 
-Revenue was a lagging indicator. Treating it as the scorecard was a motivation killer. Treating impressions as the scorecard meant I always had something moving.
+## The Trade-off I Accept
 
-## The Honest Trade-Off
+Gamification can feel manipulative, and I do not pretend otherwise. My compromise is transparency: every progress bar shows the exact formula ("10 points per task, 100 points = $1"). I also cap streaks at seven consecutive completions, after which the streak resets with a clear message rather than a punishment. The limitation I accept is that this honesty caps peak engagement compared with opaque reward systems. I would rather have lower peaks and longer retention.
 
-Here's what I gave up: speed of income growth. By focusing on small daily outputs instead of aggressive campaigns, my revenue curve was slower than peers who batched 50 pins in a weekend and burned out. My month-four revenue was modest. But my month-eight revenue was stable and growing, while theirs had collapsed.
+## A Repeatable Checklist
 
-The trade-off is real. This system rewards patience and punishes urgency. If you need income within 30 days, this design will frustrate you. It's built for a 6-to-12-month horizon where the compounding of consistent small outputs outperforms sporadic bursts.
+Before shipping any earning-motivation surface, I run this:
 
-## The One Rule I Never Break
+- Number visible without scrolling on a 360px-wide screen
+- Formula stated in one sentence, no tooltip required
+- One motion confirms completion; zero motions fire on failure
+- Tested with five users, measuring time to first click on the earning element
+- Locked states use opacity, not blur, so users can still read what they are missing
 
-Never check revenue before checking off the day's output boxes. Revenue is a report, not a trigger. If I checked revenue first on a slow day, the rest of the day's work felt pointless. If I checked it after finishing, a slow number was just data, not a verdict.
-
-Motivation, in my experience, isn't a feeling you summon. It's a structure you build so the feeling shows up on its own.
+If a screen fails two of these, I rebuild it before launch.
