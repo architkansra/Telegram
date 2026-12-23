@@ -1,33 +1,47 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practitioner's Pattern
+# Building Reliable AI Agent Workflows: A Practical Pattern
 
-When I first started stitching together AI agents that could do more than just answer a single prompt, the biggest surprise wasn't the model's capability—it was the gap between a working prototype and a workflow that actually survives real use. Over hundreds of iterations, I landed on a pattern that’s held up across different domains, and I’ll walk through it here without referencing any specific release cycle or trending benchmark.
+I started building agent workflows because I was tired of copying data between three tools manually. My first attempt was a single prompt that tried to research, summarize, and format everything in one shot. It failed roughly six out of ten times. The fix wasn't a larger model; it was splitting the work into a loop where the system decides its next step based on what the previous step actually returned.
 
-### The Core Loop: Perceive → Decide → Act → Observe
+An agent workflow differs from a standard chain in one key way: a chain follows a fixed path, while an agent chooses its path. It observes tool output, decides whether the task is complete, and corrects itself if it is not.
 
-Every reliable agent workflow I’ve built circles around this four-step repeat. It sounds simple, but the implementation details determine whether you’re debugging a crash at 2 AM or scaling to thousands of daily runs.
+Here is the pattern I use, the tools I have run it with, and the numbers that come out of it.
 
-**1. Perceive: Structuring the Input**
-I start by stripping away any fluff. The agent receives a clean, structured payload—usually a JSON object with explicitly named fields: `objective`, `context`, `constraints`. I avoid open-ended free-text prompts as the primary entry point because they become nightmares to debug when the agent starts hallucinating missing parameters. If the incoming request is natural language, I use a deterministic parser (regex or small LLM call with strict output formatting) before anything hits the reasoning core.
+## The four-node loop
 
-**2. Decide: The Planning Step**
-This is where most workflows fail or succeed. I used to let the model freely generate steps, but I switched to a hybrid approach: a lightweight planner (often just a few-shot prompt or a tiny rule engine) outlines the sequence of thoughts or tool calls, then the main model executes each step. This keeps the reasoning traceable. Each “thought” is logged with a running ID, so if the agent loops endlessly, I can see exactly where the feedback loop broke.
+Every agent workflow I maintain follows the same four nodes:
 
-**3. Act: Tool Use and External Interactions**
-The agent only touches external systems through explicitly defined interfaces. I keep a tight list of allowed tools: a search API, a data fetch function, a file writer, maybe a code interpreter. Every tool call is wrapped in a try/except block that returns a standardized error payload instead of a raw stack trace. This means the model always sees a consistent interface, whether the tool succeeded or failed, and can decide whether to retry, escalate, or abort.
+1. **Planner** — An LLM receives the goal and available tools, then emits a single next action.
+2. **Executor** — A deterministic tool runs that action (API call, browser click, database query, code execution).
+3. **Observer** — A second LLM or a hard-coded check compares the result against success criteria.
+4. **Reflector** — If the criteria are not met, the reflector appends the error and context back to the planner. The loop repeats until success or until a step cap is hit.
 
-**4. Observe: Feedback and Memory**
-After each action, the result is fed back into the perception step for the next iteration. I keep a short-term memory buffer (last N interactions) and optionally a vector store for long-term context retrieval. The key is that the memory is *searchable* and *versioned*. I’ve seen too many workflows collapse because the agent started referencing a conversation from three months ago that no longer applied.
+I usually cap the loop at five iterations. Without a cap, a misconfigured tool can burn through tokens and time chasing its own tail.
 
-### Concrete Numbers That Matter
+## A concrete example: lead enrichment
 
-Over time, I track three metrics that tell me more about a workflow's health than any benchmark score:
+I run a workflow that takes a company domain and returns a structured profile: industry, employee count, pricing page URL, and a one-paragraph summary.
 
-- **Iteration depth:** The average number of perceive-decide-act cycles per task. I aim for under 4. If it’s consistently above 6, the planner is probably misaligned or a tool is misbehaving.
-- **Tool success rate:** The percentage of tool calls that return a valid result on the first attempt. I keep this above 85 %; anything lower and I revisit the tool’s error handling or the prompts describing its contract.
-- **Cost per run:** Roughly $0.03 to $0.12 per full workflow in my setup (using a mix of caching, prompt compression, and selective tool calls). If a single run creeps above $0.50, I usually find an unnecessary LLM call or a missing cache key.
+- **Input:** `example.com`
+- **Step 1:** Planner decides to query a business-data API and fetch the homepage.
+- **Step 2:** Executor calls Clearbit for firmographics and Playwright to scrape the homepage HTML.
+- **Step 3:** Observer checks whether a `/pricing` or `/plans` link exists in the scraped HTML.
+- **Step 4:** If missing, the planner tries the sitemap XML. If still missing after two tries, the observer marks pricing as "not found" and the workflow ends.
 
-### One Honest Limitation
+Total runtime: about 90 seconds. Token cost: roughly $0.06 to $0.10 per lead, depending on page length. API fees for enrichment are separate.
 
-The trade-off I’ve accepted is that adding rigor to the loop—structured inputs, explicit planners, tool contracts—reduces the agent's ability to handle truly open-ended, creative tasks
+## The stack I actually use
+
+- **Orchestration:** LangGraph (Python). I prefer it over higher-level frameworks because the state graph is explicit, which makes debugging failed loops easier.
+- **LLM:** GPT-4o or Claude 3.5 Sonnet via API. I route simple routing decisions to the cheaper model and reserve the larger model for synthesis and reflection.
+- **Memory:** Redis for short-term thread state within a single run; Pinecone for long-term knowledge across runs.
+- **Tools:** Serper for search, Playwright for browser automation, SMTP for outbound email, and a few internal REST endpoints.
+- **Deployment:** A webhook on Railway or Fly.io that triggers the graph and returns the final state as JSON.
+
+## How I build one, step by step
+
+1. **Define the goal and success criteria in one sentence.** If you cannot write the criteria, the observer cannot judge completion.
+2. **List the tools with strict input/output schemas.** Vague tool descriptions cause the planner to hallucinate parameters.
+3. **Code the happy path first.** Run the planner, executor, and observer manually with print statements. Confirm the data flows correctly before adding the reflection loop.
+4. **Add the loop and a step cap.** Test with a bad input on purpose—give it a domain that does not exist—and verify it stops after
