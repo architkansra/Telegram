@@ -1,41 +1,49 @@
 # Creator economy tools
 
-# The $45/Month Creator Stack I Actually Kept After Cutting Everything Else
+# The Tool Stack That Actually Pays My Bills (And The Ones I Regret Buying)
 
-I spent two years paying for software I opened twice a month. At one point I had fourteen subscriptions and a spreadsheet to track them. The spreadsheet was the only thing getting used. So I did a ruthless audit: keep only tools that either make money directly, save me a measurable hour each week, or replace something I was already paying for. Here is the stack that survived, what each one costs, and the one trade-off that still bugs me.
+I've spent roughly $4,200 on creator tools over the last three years. About $3,800 of that was wasted on software I used twice.
 
-## The four tools that survived the cut
+Here's what stayed.
 
-**1. Canva Pro — $13/month**
-I resisted this for a long time because free Canva felt "good enough." It wasn't. The brand kit, background remover, and resize features save me roughly three hours a week on thumbnail and carousel work. The concrete test: if a tool saves you more than two hours a month at minimum wage, it pays for itself. Canva Pro clears that bar in a single afternoon.
+## The Core Four (Used Daily)
 
-**2. Descript — $24/month**
-This is my recording and editing hub. I record audio and video directly into it, edit by deleting text in the transcript, and export clips. The filler-word removal alone justifies the price. My workflow: record a 20-minute video, cut the transcript down to 12 minutes, export a horizontal master plus three vertical clips. That used to take me a full day in a traditional editor. Now it takes ninety minutes.
+**ConvertKit — $59/month for 5,000 subscribers**
+Email is the only channel I own. I've tested Beehiiv, Substack, and MailerLite. ConvertKit's automation visual builder lets me see the entire subscriber journey in one screen. The tag-based system means I can segment "bought course" from "opened 3 emails but didn't buy" without building custom fields. Deliverability has held at 98%+ for me.
 
-**3. Buffer — $6/month (Essentials, one channel)**
-I post to one primary platform and cross-post manually to a second. Buffer handles scheduling for the primary. I do not use it for analytics — the native platform tools are better. I use it purely so I can write three posts on Sunday and not think about social media for the rest of the week.
+Trade-off: The landing page builder is rigid. I still use Carrd for actual pages.
 
-**4. Notion — free tier**
-I run my content calendar, idea capture, and client notes here. I tried paid project tools and they were overkill. The free tier's database views are enough if you resist the temptation to build elaborate dashboards. My rule: if a Notion setup takes more than an hour to maintain per week, it is too complex.
+**Notion — $8/month (Personal Pro)**
+My entire content pipeline lives here. One database for ideas (tagged by platform, format, status), one for production calendar, one for sponsorship tracking with formula fields that calculate net rate after agency fees. I've tried Airtable, ClickUp, Trello. Notion's flexibility means I build the system around my workflow instead of adapting to theirs.
 
-## What I cut and why
+Limitation: Mobile app still lags on large databases. I do heavy planning on desktop.
 
-- **A dedicated landing page builder ($29/month):** Replaced with a single Notion page linked from my bio. Conversions did not drop.
-- **An all-in-one email platform ($39/month):** Moved to the free tier of a simpler tool. I have under 1,000 subscribers and was paying for automations I never built.
-- **A stock photo subscription ($15/month):** Canva's built-in library covers ninety percent of my needs. The remaining ten percent I shoot on my phone.
+**Descript — $24/month (Creator plan)**
+I record one 15-minute video weekly. Descript's text-based editing cut my post-production from 3 hours to 45 minutes. Overdub voice cloning handles pickup lines without re-recording. The "remove filler words" button catches 80% of ums and ahs — I still manually review because it occasionally cuts legitimate pauses.
 
-## The workflow that ties it together
+**Canva Pro — $12/month**
+Thumbnails, Instagram carousels, slide decks for webinars. Brand kit keeps hex codes and fonts consistent. The "resize" feature alone saves me 2 hours weekly. I've used Photoshop since 2012; Canva is faster for 90% of what I actually publish.
 
-1. Ideas land in a single Notion database with three tags: video, post, or email.
-2. On recording day I batch all audio and video in Descript.
-3. Thumbnails and carousels happen in Canva using the brand kit.
-4. Social posts get scheduled in Buffer on Sunday.
-5. Nothing goes out without a "would I read this?" check the next morning.
+## The Specialists (Used Weekly)
 
-## The honest limitation
+**Riverside.fm — $24/month**
+Remote interview recording with local backup on each guest's machine. Learned this the hard way after a Zoom recording corrupted 40 minutes of a sponsor conversation. Riverside's progressive upload means even if internet dies, the high-res file exists locally.
 
-Descript's transcription is good but not perfect. Accents, technical jargon, and fast speech all produce errors that I have to fix manually before editing. I budget ten minutes of cleanup per recording. If your content is heavy on specialized terminology, budget more or plan on a manual correction pass. It is not a dealbreaker for me, but it is the one friction point I would warn someone about before they commit.
+**Tally — Free tier covers everything I need**
+Forms that don't look like forms. I use it for sponsorship applications, coaching intake, newsletter feedback. Webhook to Notion creates database entries automatically. Typeform charges $50/month for logic jumps Tally includes free.
 
-## Final note
+**Loom — $12.50/month**
+Async video replies to client questions, sponsor check-ins, quick tutorials for editors. The "remove silence" and "filler word" features arrived late but work well. 4K export requires Business tier — I stay on Pro and upscale in Descript if needed.
 
-The total is roughly $43 to $45 a month depending on taxes and annual billing. The thing I learned is that the cost of a tool is not its price — it is the maintenance it demands. A cheap tool you have to babysit is expensive. A pricier tool you use every day is cheap. Audit by hours saved, not by dollars spent.
+## The Graveyard (What I Cancelled)
+
+- **Buffer/Hootsuite/Later** — Native scheduling on each platform is now better. LinkedIn's scheduler handles first comment. Twitter's handles threads. Instagram's handles Reels. I was paying $50/month for a dashboard I opened once a week.
+- **Jasper/Copy.ai** — Tried three AI writing tools. Spent more time editing hallucinated facts than writing from scratch. My voice is too specific for current LLMs to replicate without heavy rewriting.
+- **Kajabi** — $149/month for course hosting. Moved to ThriveCart ($495 one-time) + ConvertKit sequences. Same functionality, no recurring fee. Migration took a weekend.
+- **Notion templates I bought** — $27-$97 each. Built my own system in two afternoons. The templates assumed workflows I don't have.
+
+## What I'd Tell My Past Self
+
+Start with ConvertKit + Notion + Canva. Total: $79/month. Run that stack for 90 days before adding anything. Every tool I regret buying was purchased because "successful creators use it" — not because I had a specific problem it solved.
+
+The best tool is the one you actually open.*Word count: ~680*
