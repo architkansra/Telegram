@@ -1,87 +1,54 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Trusting It Blindly
+# How I Actually Use AI to Ship Code Faster (And Where It Slows Me Down)
 
-I treat AI like a fast junior developer who never sleeps, never gets bored, and occasionally invents an API that does not exist. That last part matters. The productivity gain does not come from letting it write everything. It comes from giving it boring, well-bounded work and then checking the result like a paranoid reviewer.
+I'm a solo developer who ships a small SaaS on the side, and AI tooling genuinely changed my throughput — but not in the "10x developer" way the marketing implies. The gains are real, uneven, and easy to lose if you don't build habits around them. Here's what's worked for me, with the parts I got wrong first.
 
-My baseline is simple: I build full-stack applications, mostly TypeScript on the frontend and Python or Node on the backend. Before I started using AI seriously, a typical feature took me six hours from branch creation to a clean pull request. Today that number is closer to three and a half hours. The difference is not magic. It is a repeatable workflow.
+## Where AI earns its keep
 
-## Start With a Written Task, Not a Prompt
+I get the most value from AI on work that is *mechanical but not trivial*. Three categories:
 
-I do not open an AI chat and type "build user settings page." That produces a pile of plausible-looking code that ignores my actual architecture.
+1. **Boilerplate with a twist.** Writing a CLI flag parser is easy; writing one that handles nested subcommands, validation, and help text is tedious. I describe the desired behavior in a comment block and let the assistant draft it, then I rewrite the parts that smell off. A task that used to take 45 minutes now takes about 15, and most of that 15 is reading.
+2. **Tests for pure functions.** Given an existing function and its type signature, I ask for edge cases. I don't trust the output blindly — I run them, and roughly one in four assertions turns out to be wrong about expected behavior. But even the wrong ones are useful, because they force me to articulate what the function *should* do.
+3. **Explaining code I didn't write.** Pointing an assistant at a 300-line module and asking "what invariants does this rely on?" is faster than tracing it myself. I treat the answer as a hypothesis and verify it against the code.
 
-Instead, I write a tiny spec first:
+What I don't use it for: anything touching money, auth, or data deletion. Those get written by hand, slowly, with tests first.
 
-- What the user can do
-- Which routes or endpoints change
-- Which tables or models are involved
-- What the acceptance tests must prove
-- What I am not changing
+## A workflow that survived contact with reality
 
-Then I feed that spec to the assistant. A good prompt looks like this:
+My loop for a feature looks like this:
 
-> You are helping with an existing React + TypeScript app using our internal UI library. Add a "notification preferences" section to the settings page. Use the existing `useSettings` hook. Do not create new API clients. Return only the component and tests. Here is the spec...
+1. Write the failing test. This is the spec; it's the one thing AI can't do for me, because it doesn't know my intent.
+2. Let the assistant propose an implementation in a separate file or branch, not inline in my editor. Keeping it out of my main buffer forces me to review it as a diff rather than accept it as autocomplete.
+3. Run the test suite. If it passes, I still read every changed line. About a third of the time I find something I wouldn't have written: a swallowed exception, an off-by-one in a boundary check, a `console.log` left behind.
+4. Commit with a message that says what I changed and why, never "AI-generated."
 
-The spec becomes a contract. When the model drifts, I can point back to it instead of arguing from memory.
+The single biggest improvement was step 2. Inline autocomplete made me lazy and I merged code I didn't fully understand. Moving suggestions to a reviewable surface cost me speed and gained me confidence.
 
-## Use AI for Scaffolding, Not Decisions
+## Prompting habits that actually matter
 
-The best use of AI in my day is generating the dull middle of a feature.
+Vague prompts get vague code. The prompts that work for me share three things:
 
-For example, if I need a new settings component, I ask for:
+- **Context, not just the task.** I paste the relevant types and the surrounding function, plus a one-line description of the codebase's conventions ("we use Result types, never throw").
+- **Constraints.** "No external dependencies," "must handle null input," "keep it under 40 lines."
+- **An example.** One input/output pair does more than a paragraph of description.
 
-1. The component skeleton with props typed
-2. Loading, empty, and error states
-3. Form validation with the same library the rest of the app uses
-4. Three tests: renders, submits valid data, handles server error
+I keep a small snippet file of prompts I've reused. The best one I have is roughly: *"Implement X. Here is the type signature, one example, and the existing style. List any assumptions you made at the end."* That last sentence is the part that pays off — it surfaces the silent guesses I'd otherwise miss.
 
-I still decide the data flow. I still choose where state lives. I still name things. The assistant fills in the mechanical parts while I keep the architecture in my head.
+## Where it slows me down
 
-A concrete result: a form that used to take me 90 minutes now takes about 35 minutes. The remaining 20 minutes is review and cleanup, not generation.
+Honest trade-off: AI is a confident generator of plausible-looking wrong code, and debugging that code takes longer than writing it from scratch. The failure mode I hit most often is **hallucinated APIs**. An assistant will happily call a method that doesn't exist on a library, with correct-looking arguments, and the error only shows up at runtime. My guardrails:
 
-## Let It Write Tests, Then Make Them Earn Their Keep
+- Pin library versions in the prompt and check every call against the installed docs, not memory.
+- Run the code before trusting it. Every time. No exceptions.
+- Keep changes small. A 200-line AI diff is a liability; a 30-line one is a tool.
 
-I use AI heavily for tests, but I do not accept tests that merely assert the code ran. I ask for tests that describe behavior.
+The other cost is **review fatigue**. Generating code is cheap, reviewing it isn't, and I've had weeks where I produced more lines than I could responsibly check. My fix was a personal rule: no AI-suggested diff over ~50 lines without a written note on why it's structured that way. It slows me down and that's the point.
 
-Prompt pattern:
+## Security and privacy notes
 
-> Write tests for this function. Include edge cases for null input, empty arrays, duplicate IDs, and network failure. Do not mock the database unless necessary. If a test needs a mock, explain why.
+I never paste production data, secrets, or customer identifiers into a prompt. For anything sensitive I either strip it to a synthetic example or run a local model. I also assume anything I send to a hosted assistant may be retained or reviewed, and I write prompts accordingly — no "here's our billing logic" with real account numbers attached.
 
-Then I run them. If a generated test passes immediately, I am suspicious. A useful test should fail at least once while I am changing code. If it never fails, it is probably testing implementation details instead of behavior.
+## What I'd tell a teammate starting out
 
-My coverage on touched files usually moves from around 55 percent to 75 percent after this step. Coverage is not the goal, but it is a useful signal that I actually exercised the branches.
-
-## Refactoring Is Where AI Pays for Itself
-
-Refactoring is tedious because it requires holding many constraints at once. AI is good at mechanical transformations when the instructions are precise.
-
-I use it for:
-
-- Renaming a concept across multiple files
-- Converting callback-based code to async/await
-- Extracting a pure function from a messy component
-- Updating tests after an API rename
-
-The trick is to make the change small. I never ask for "refactor the billing module." I ask for "extract `calculateProration` from `InvoiceService` into a pure function and update its tests." Small diffs are reviewable. Large diffs are fiction.
-
-On a recent refactor of a payment helper, I changed 14 files in 40 minutes. Doing that by hand would have taken most of an afternoon. I still reviewed every hunk, but the typing was gone.
-
-## Debugging With AI Requires a Different Posture
-
-For debugging, I stop asking for fixes and start asking for hypotheses.
-
-Instead of:
-
-> Why is this failing?
-
-I ask:
-
-> Here is the failing test, the stack trace, and the relevant function. Give me three likely causes, ranked by probability. For each, tell me what evidence would confirm or rule it out.
-
-This keeps me in control. AI is good at generating plausible explanations, but plausible is not the same as true. I want a short list of experiments, not a confident answer.
-
-One habit that helps: I paste the minimal reproduction, not the whole app. If the bug needs 300 lines of context to make sense, I have not understood it well enough to use AI yet.
-
-## Documentation and Commit Messages Are Low-Risk Wins
-
-I use AI for the things
+Don't optimize for lines written. Optimize for **verified understanding**. AI is best treated as a fast, unreliable junior developer: give it bounded tasks, review its work like you'd review a PR, and take the blame when it
