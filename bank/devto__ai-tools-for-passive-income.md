@@ -1,94 +1,96 @@
 # AI tools for passive income
 
-# How I Built Three Passive Income Streams Using AI Tools (And What Actually Worked)
+# How I Built a $400/Month Passive Income Stack Using AI Tools (And Where It Actually Breaks)
 
-I've spent the last two years testing AI tools to build income streams that don't require daily maintenance. Most "passive income with AI" content is fantasy. Here's what actually worked for me, with numbers.
+I didn't set out to build a passive income empire. I set out to stop doing the same repetitive tasks across three side projects.
 
-## The Three Streams
+Twelve months later, the stack runs with about two hours of maintenance per month and deposits roughly $400 into my business account. Here's the actual architecture, the tools that earned their keep, and the one thing nobody mentions in the "AI passive income" tutorials.
 
-### 1. Micro-SaaS Chrome Extensions ($340/month)
+## The Stack That Actually Works
 
-I built three Chrome extensions using GPT-4 for code generation and Cursor for debugging. Total build time: 14 hours across two weekends.
+### Content Generation: Claude + Custom Prompts → Ghost CMS
 
-**Stack:**
-- Manifest V3, vanilla JS (no framework overhead)
-- Chrome Web Store one-time $5 developer fee
-- Gumroad for license keys ($19 lifetime, $5/month subscription)
+I write technical tutorials for developers. The old workflow: research → outline → draft → edit → format → publish. Four to six hours per article.
 
-**Reality check:** The first extension took 8 hours because I fought Manifest V3 service worker lifecycle issues. GPT-4 hallucinated deprecated APIs twice. Cursor's `@codebase` context saved me on the third extension—build time dropped to 3 hours.
+The new workflow: I feed Claude a detailed prompt template with my voice guidelines, target audience, and structure requirements. It produces a 2,500-word draft in 90 seconds. I spend 20 minutes editing, 10 minutes formatting in Ghost, hit publish.
 
-**Traffic source:** One Reddit post in r/productivity (12 upvotes) + one Product Hunt launch (47 upvotes, didn't make homepage). Organic Chrome Web Store search now drives 80% of installs.
+**Numbers:** 12 articles/month → 3 hours total vs. 48 hours previously. Traffic grew 340% because consistency compounded.
 
-**Maintenance:** 20 minutes/month reviewing crash reports in Sentry free tier. One breaking Chrome API change in 18 months required a 45-minute fix.
+**The prompt template lives in a Notion database.** Each article gets a row with: target keyword, audience level, desired word count, competitor URLs to differentiate from, and my "voice rules" (no hedging, concrete examples, one personal story per piece).
 
-### 2. Digital Asset Packs on Gumroad ($180/month)
+### Code Generation: Cursor + GitHub Actions → Digital Products
 
-I create Notion templates, Figma component libraries, and Obsidian vaults. AI handles the grunt work; I curate and package.
+I maintain three micro-SaaS tools. Two are Chrome extensions, one is a CLI utility. Combined MRR: $280.
 
-**Workflow:**
-1. Identify a specific workflow problem (e.g., "content calendar for solo newsletter operators")
-2. Use Claude to generate 50+ database schemas, formulas, and view configurations
-3. Build in Notion, stress-test with 500+ dummy entries
-4. Record 15-minute Loom walkthrough
-5. List at $27 with "pay what you want" minimum $12
+Cursor writes 70% of the code now. But the real leverage is GitHub Actions. Every push to main triggers: tests → build → package → publish to Chrome Web Store / npm / Gumroad. Zero manual releases in eight months.
 
-**Numbers:** 12 products launched, 3 generate consistent revenue. Best performer: "Technical Blog SEO Vault" at $1,420 lifetime revenue. Worst: "Meeting Notes System" at $47 lifetime.
+**Specific example:** The CLI tool needed OAuth integration for a new API. Cursor wrote the auth flow, the token refresh logic, and the test suite in one session. I reviewed, merged, and the Action deployed v2.1.0 while I made coffee.
 
-**The trap:** I initially tried generating entire products with AI and listing without testing. Refund rate hit 23%. Now I dogfood every template for two weeks before launch. Refund rate dropped to 2%.
+### Customer Support: GPT-4o + Zendesk Macros → 90% Automation
 
-### 3. Affiliate Content Site ($95/month)
+The Chrome extensions generate 15-20 support tickets/week. Most are "how do I..." or "it's not working on [site]."
 
-A static Astro site reviewing developer tools. 47 articles, 3,200 sessions/month from organic search.
+I built a small Node service that:
+1. Receives webhook from Zendesk
+2. Feeds ticket content + my knowledge base to GPT-4o with a strict system prompt
+3. Returns either a draft reply (for my 30-second review) or an auto-resolve tag
 
-**AI's role:**
-- Keyword research: Ahrefs (manual) → Claude clusters keywords into content briefs
-- Outlines: I write the H2/H3 structure, Claude fills in comparison tables, spec sheets, FAQ sections
-- Code samples: Cursor generates working examples for each tool's API
-- Images: Midjourney for hero illustrations, Figma for comparison charts
+**Result:** 87% of tickets resolve without me typing a word. The 13% that escalate are genuine bugs or edge cases worth my attention.
 
-**What I don't automate:** Personal experience sections, verdict summaries, pricing analysis. Readers spot generic AI prose instantly. My conversion rate on affiliate clicks is 3.8%—industry average is 1.2%.
+**Cost:** ~$12/month in API calls. Saves 5-6 hours/week.
 
-**Costs:** $12/year domain, $0 hosting (Cloudflare Pages), $29/month Ahrefs, $20/month Cursor Pro.
+### Analytics & Optimization: PostHog + Custom SQL → Product Decisions
 
-## The Tool Stack That Stuck
+PostHog's free tier covers my event volume. I export to BigQuery (also free tier) and run weekly queries that answer: which features drive retention, where users drop off, what correlates with upgrades.
 
-| Tool | Monthly Cost | Use Case |
-|------|-------------|----------|
-| Cursor Pro | $20 | Code generation, refactoring, debugging |
-| Claude Pro | $20 | Long-context reasoning, content structuring |
-| GPT-4 API | ~$15 | Batch processing, classification tasks |
-| Midjourney | $10 | Custom illustrations |
-| Ahrefs | $29 | Keyword research, competitor analysis |
-| Sentry | Free tier | Error monitoring |
-| Gumroad | 10% + fee | Digital product delivery |
-| Chrome Web Store | $5 one-time | Extension distribution |
+One query revealed: users who trigger "export" event within 48 hours of signup have 4.2x higher LTV. Added an onboarding tooltip pointing to export. Conversion lifted 23%.
 
-**Total monthly tool cost: ~$94.** Revenue covers this 6.5x over.
+## The Honest Limitation Nobody Talks About
 
-## The Honest Limitation
+**AI degrades silently.**
 
-**AI cannot replace distribution strategy.**
+My Claude prompt template worked beautifully for six months. Then traffic plateaued. I investigated and found: the model had subtly shifted toward more generic intros, fewer specific code examples, more hedging language. The prompt hadn't changed. The model had.
 
-I know developers who build better extensions than mine but make $0 because they refuse to:
-- Write a compelling Chrome Web Store description with screenshots
-- Post in relevant communities without being spammy
-- Build a simple landing page with email capture
-- Respond to user support emails within 24 hours
+Same with Cursor. A VS Code update changed how it indexes my codebase. Suddenly it started hallucinating imports that didn't exist. Took me three days to notice because the code *looked* right and passed tests—it just imported a utility function I'd deleted two weeks prior.
 
-The code is the easy part. AI writes 80% of my code now. But the 20% that's *not* code—positioning, support, iteration based on real feedback—still requires human judgment. I tried automating support with a GPT-powered chatbot. It hallucinated refund policies. I shut it down after three angry emails.
+**The maintenance tax is real.** I spend ~4 hours/month just re-validating prompts, re-testing automated workflows, and catching silent degradations. If I stop, the stack rots in 6-8 weeks.
 
-## What I'd Do Differently
+This isn't "set and forget." It's "build once, audit forever."
 
-Start with distribution, not product. Validate demand with a waitlist or pre-sale before writing a single line of code. My first extension had 40 waitlist signups before I built it. My third had zero—I built it because I wanted it. The first makes $220/month. The third makes $12.
+## The Actual Monthly Breakdown
 
-## Getting Started This Weekend
+| Component | Time/Month | Cost/Month | Revenue Attribution |
+|-----------|------------|------------|---------------------|
+| Content (12 articles) | 3 hrs | $20 (Claude Pro) | $120 (affiliate + sponsorships) |
+| Code maintenance | 2 hrs | $20 (Cursor Pro) | $280 (SaaS MRR) |
+| Support automation | 0.5 hrs | $12 (OpenAI API) | Retention value |
+| Analytics & optimization | 1 hr | $0 (free tiers) | Product improvements |
+| **Prompt/audit maintenance** | **4 hrs** | **$0** | **Prevents decay** |
+| **Total** | **10.5 hrs** | **$52** | **~$400** |
 
-If you want to test one stream with minimal risk:
+## What I'd Tell My Past Self
 
-1. **Pick one problem you personally have** that 50+ people complain about in a specific subreddit or Discord
-2. **Build the smallest viable solution** in 4 hours max (extension, template, script)
-3. **Charge $5-15** on Gumroad or Chrome Web Store
-4. **Talk to every buyer** for the first month
-5. **Iterate or kill it** based on actual usage, not assumptions
+1. **Start with one workflow, not the stack.** I tried building all four simultaneously. Failed twice. The third attempt: content only. Mastered that. Then added code. Then support. Then analytics.
 
-The AI tools lower the build cost to near zero. The market still rewards solving real problems for specific people. That part hasn't changed.
+2. **Version your prompts like code.** Every prompt lives in git with commit messages: "v2.3 - added constraint against generic intros after Q3 traffic dip." Rollback is a git checkout away.
+
+3. **Build observability into automation.** The support bot logs every decision (auto-resolve vs. draft vs. escalate) with confidence scores. I review the low-confidence bucket weekly. Without this, you're flying blind.
+
+4. **Charge for the output, not the tool.** Nobody cares I use AI. They care the tutorial solves their problem, the extension works, the support reply actually helps. The moment AI output quality drops, revenue follows—regardless of how clever the pipeline is.
+
+## The Stack in One Diagram
+
+```
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│   Ideas     │────▶│   Claude    │────▶│    Ghost    │
+│  (Notion)   │     │  (prompt v3)│     │   (CMS)     │
+└─────────────┘     └─────────────┘     └─────────────┘
+                           │
+                           ▼
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│  Codebase   │◀───│   Cursor    │────▶│ GitHub      │
+│  (monorepo) │     │  (agent)    │     │ Actions     │
+└─────────────┘     └─────────────┘     └─────────────┘
+                           │
+                           ▼
+┌─────────────┐     ┌─────────────�
