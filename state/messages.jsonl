@@ -1,5 +1,3 @@
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 7/30, queue total 0, bank total 0", "ts": "2026-12-23T16:04:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $9,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-23T16:05:04Z"}
 {"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "21 campaigns live, 1 naye, 18 bade-budget", "ts": "2026-12-23T16:05:04Z"}
 {"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-23T16:05:07.454602+00:00"}
 {"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-23T16:05:07.866282+00:00"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-23T18:41:48Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T18:42:05Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-23T18:42:05Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T18:42:16Z"}
+{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2026-12-23T18:42:16Z"}
