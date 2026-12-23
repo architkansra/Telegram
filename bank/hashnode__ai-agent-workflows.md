@@ -1,86 +1,159 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows That Actually Ship
-
-I spent six months last year debugging a multi-agent system that worked perfectly in my notebook and failed spectacularly in production. The agents would hallucinate tool calls, get stuck in loops, or silently drop context between handoffs. Here's what I learned building workflows that survive contact with real users.
-
-## The Architecture That Held Up
-
-My production setup uses three layers:
-
-**Orchestrator layer** — A single LangGraph state machine that owns the conversation lifecycle. It doesn't do reasoning; it routes. Every agent registers its capabilities as a JSON schema, and the orchestrator validates inputs/outputs against those schemas before passing control.
-
-**Specialist agents** — Each handles one domain: code generation, data retrieval, document synthesis. They're stateless functions with strict contracts. No shared memory, no implicit context. If Agent B needs something from Agent A, it's passed explicitly in the payload.
-
-**Verification layer** — Every agent output passes through a lightweight validator before the user sees it. For code: syntax check + unit test execution in a sandbox. For data: row-count assertions against known baselines. For text: a second LLM call with a strict rubric (factual consistency, tone, completeness).
-
-This cost me about 40% more latency per turn, but eliminated the class of bugs where an agent confidently returns garbage that propagates downstream.
-
-## Concrete Tool Choices
-
-| Layer | Tool | Why |
-|-------|------|-----|
-| Orchestration | LangGraph (v0.1+) | Explicit state, human-in-the-loop checkpoints, retry policies |
-| Agents | Instructor + Pydantic v2 | Structured outputs with validation, no parsing gymnastics |
-| Verification | Custom validators + pytest for code | Deterministic checks beat LLM-as-judge for latency/cost |
-| Observability | LangSmith + custom event log | Full trace reconstruction, not just metrics |
-
-I tried AutoGen and CrewAI early on. Both are fine for prototypes. Neither gave me the per-node control I needed for production guardrails — specifically, the ability to intercept a tool call, mutate its arguments, and retry without the agent knowing.
-
-## The Pattern That Reduced Hallucination by 80%
-
-**Tool schemas as contracts, not suggestions.**
-
-Every agent receives a system prompt that includes the exact JSON schema for each tool it can call. The schema includes `description` fields that read like API docs: required parameters, enum constraints, examples of valid/invalid calls.
-
-```python
-# Example: strict schema for a code execution tool
-execute_code_schema = {
-    "type": "object",
-    "properties": {
-        "language": {"type": "string", "enum": ["python", "javascript", "sql"]},
-        "code": {"type": "string", "minLength": 1, "maxLength": 5000},
-        "timeout_seconds": {"type": "integer", "minimum": 1, "maximum": 30, "default": 10}
-    },
-    "required": ["language", "code"],
-    "additionalProperties": False
-}
-```
-
-The orchestrator validates the agent's tool call against this schema *before* execution. Invalid calls get rejected with the specific validation error, and the agent retries. After two failures, the orchestrator escalates to a human or falls back to a simpler path.
-
-This eliminated the "agent invents a parameter that doesn't exist" failure mode entirely.
-
-## Handling Context Without Exploding Token Budgets
-
-My agents don't share a conversation history. They share a **structured context object** that the orchestrator maintains and prunes.
-
-```python
-@dataclass
-class WorkflowContext:
-    user_request: str
-    retrieved_docs: List[Document] = field(default_factory=list)
-    generated_artifacts: Dict[str, Artifact] = field(default_factory=dict)
-    validation_results: List[ValidationResult] = field(default_factory=list)
-    turn_count: int = 0
-```
-
-Each agent receives only the fields it declares as dependencies. The code agent gets `user_request` and `retrieved_docs`. The synthesis agent gets `generated_artifacts` and `validation_results`. Nothing else.
-
-Pruning strategy: after each turn, the orchestrator drops `retrieved_docs` older than 3 turns unless flagged as "pinned" by a validation step. This keeps context under 8k tokens for 95% of workflows.
-
-## The Honest Trade-off
-
-**You lose emergent behavior.**
-
-Tight contracts, explicit handoffs, and validation gates mean agents can't "figure it out together" in unexpected ways. I've had stakeholders ask why the system doesn't spontaneously discover a better approach like a human team would. It doesn't. It executes the workflow you designed.
-
-If your problem needs open-ended exploration, this architecture fights you. If your problem needs reliable, auditable, debuggable execution — this is the architecture that ships.
-
-## What I'd Build Next
-
-A **workflow compiler** that takes a directed graph of agent specs + validation rules and emits the LangGraph boilerplate, the Instructor models, the pytest harness, and the observability wiring. Right now I copy-paste 300 lines of scaffolding for each new workflow. That's the real bottleneck — not the agent logic, not the prompts, the glue code.
+# Building and Running AI Agent Workflows
 
 ---
 
-*Running this in production since Q3. Happy to share the scaffold repo if there's interest — drop a comment.*
+## 1. Why an AI Agent Workflow?
+
+When you let an AI model do more than answer a single question, you need a system that can:
+
+- **Track the state** of the task (which step is next, what data is ready).
+- **Orchestrate multiple calls** to different models or APIs.
+- **Persist data** so you can resume or audit the process.
+- **Handle failures** without losing progress.
+
+A workflow is the skeleton that turns a collection of model calls into a repeatable, maintainable process.
+
+---
+
+## 2. Core Components of a Workflow
+
+| Component | Purpose | Typical Tool |
+|-----------|---------|--------------|
+| **Trigger** | Starts the workflow (user input, webhook, cron). | Custom web server, Zapier, AWS EventBridge |
+| **State Store** | Holds intermediate data and metadata. | PostgreSQL, SQLite, Redis, Firestore |
+| **Orchestrator** | Decides next step, passes data, handles loops. | Temporal, Airflow, Step Functions, custom script |
+| **Agents** | The AI models that perform work (LLMs, vision, retrieval). | OpenAI GPT‑4, Claude, Gemini, custom fine‑tuned model |
+| **Action Executors** | Convert agent output into real actions (API calls, file writes). | Custom code, HTTP clients, SDKs |
+| **Error Handler** | Retries, fallbacks, alerts. | Same orchestrator or external monitoring (Sentry) |
+
+---
+
+## 3. Step‑by‑Step Example: “Generate a Product Description”
+
+> **Goal:** Receive a product name, fetch specifications, and produce a compelling description.
+
+### 3.1. Trigger
+
+```python
+# Flask endpoint
+@app.post("/describe")
+def describe():
+    data = request.json
+    product_id = data["product_id"]
+    workflow_id = orchestrator.start("product_description", {"product_id": product_id})
+    return {"workflow_id": workflow_id}
+```
+
+### 3.2. Persist Initial State
+
+```sql
+INSERT INTO workflows (id, name, status, payload)
+VALUES ($1, 'product_description', 'running', '{"product_id": "123"}');
+```
+
+### 3.3. Orchestrator Logic (Pseudo‑Python)
+
+```python
+def product_description_workflow(state):
+    # Step 1: Retrieve specs
+    specs = api_fetch_specs(state.payload["product_id"])
+    state.update({"specs": specs})
+    persist(state)
+
+    # Step 2: Ask LLM for draft
+    prompt = f"Write a short, engaging product description for: {specs}"
+    draft = llm.generate(prompt)
+    state.update({"draft": draft})
+    persist(state)
+
+    # Step 4: Review & polish
+    polish_prompt = f"Polish the following description:\n\n{draft}"
+    polished = llm.generate(polish_prompt)
+    state.update({"polished": polished, "status": "completed"})
+    persist(state)
+```
+
+### 3.4. Action Executor
+
+```python
+def api_fetch_specs(product_id):
+    resp = requests.get(f"https://api.example.com/products/{product_id}")
+    resp.raise_for_status()
+    return resp.json()
+```
+
+### 3.5. Error Handling
+
+```python
+try:
+    result = api_fetch_specs(...)
+except requests.HTTPError as e:
+    if e.response.status_code == 404:
+        state.update({"status": "failed", "error": "Product not found"})
+    else:
+        retry_or_fail(state)
+```
+
+---
+
+## 4. Tools & Libraries That Make It Easy
+
+| Use‑case | Library / Service | Why |
+|----------|------------------|-----|
+| **Orchestration** | **Temporal** | Fine‑grained retries, stateful workflows, language‑agnostic SDKs. |
+| | **Airflow** | DAG visualisation, scheduling, rich plugin ecosystem. |
+| | **Node‑JS** with **BullMQ** | Simple queue‑based workflows, Redis persistence. |
+| **State Store** | **PostgreSQL** | ACID guarantees, JSONB for flexible schema. |
+| | **Redis** | Fast in‑memory store, useful for short‑lived data. |
+| | **FireStore** | Serverless, auto‑scaling, easy integration with Firebase. |
+| **LLM Integration** | **OpenAI SDK** | Straightforward calls, built‑in token limits. |
+| | **LangChain** | Chain multiple models, prompt templating, memory handling. |
+| **Monitoring** | **Sentry** | Capture unhandled exceptions, performance traces. |
+| | **Grafana** | Visualise workflow metrics from Prometheus. |
+
+---
+
+## 5. Trade‑off: Simplicity vs. Reliability
+
+- **Simplicity**: A single script that calls the model and writes the result works fine for prototypes.  
+  *Pros*: Minimal code, quick to iterate.  
+  *Cons*: No retries, no state persistence → data loss on crashes, hard to debug.
+
+- **Reliability**: Using a dedicated orchestrator (Temporal or Airflow) with a durable state store guarantees that even if a worker dies, the workflow can resume.  
+  *Pros*: Resilience, auditability, clear failure handling.  
+  *Cons*: Requires more setup, additional infrastructure cost.
+
+Choose the level of complexity that matches your risk tolerance and scale.
+
+---
+
+## 6. Common Pitfalls and How to Avoid Them
+
+1. **Hard‑coding LLM prompts**  
+   *Fix*: Store prompts in a versioned file or database and use templating.
+
+2. **Ignoring token limits**  
+   *Fix*: Trim input, use summarization agents, or split long content into chunks.
+
+3. **No retry policy**  
+   *Fix*: Implement exponential backoff for transient errors (network, rate limits).
+
+4. **Lack of observability**  
+   *Fix*: Log every state transition, expose metrics (running, succeeded, failed).
+
+5. **Security leaks**  
+   *Fix*: Encrypt sensitive data in transit and at rest, restrict IAM roles.
+
+---
+
+## 7. Wrap‑Up
+
+An AI agent workflow turns a set of model calls into a dependable business process. By clearly separating triggers, state, orchestration, agents, and action executors, you can build systems that:
+
+- Scale horizontally.
+- Recover gracefully from failures.
+- Provide audit trails for compliance.
+
+Start small, iterate, and layer in orchestration only when the complexity demands it. Happy building!
