@@ -1,70 +1,45 @@
 # AI agent workflows
 
-# How I Actually Build AI Agent Workflows That Don't Break in Production
+# The Anatomy of an AI Agent Workflow That Actually Ships
 
-The first agent workflow I shipped to production was a customer-support triage agent. It worked beautifully in my local tests, passed every demo, and then quietly started misclassifying tickets about billing as "general inquiries" within the first week. The reason wasn't a bad prompt. It was that I'd built it as a single monolithic chain instead of treating it like a system with boundaries, failure modes, and observability.
+Every agent demo looks magical. A single prompt, a flurry of tool calls, a polished answer at the end. I've built enough of them to know that the demo is the easy 20%. The other 80% is the plumbing that decides whether the thing ever leaves a notebook.
 
-This is the approach I use now after that mistake.
+Here is the shape of an agent workflow that I've actually shipped, the pieces I consider non-negotiable, and the one trade-off I still haven't fully resolved.
 
-## The Architecture I Actually Use
+## What I mean by "agent workflow"
 
-I stopped building agents as one big prompt. Instead, every workflow I build now has four distinct layers:
+An agent, in my working definition, is a loop: a model receives a goal, decides on an action, executes it through a tool, reads the result, and either acts again or stops. That loop is the whole architecture. Everything else is scaffolding around it.
 
-1. **Intent classifier** — small, cheap model, single job
-2. **Router** — code, not AI, that decides which tool path to take
-3. **Specialist agents** — one per task domain, each with its own prompt and tool set
-4. **Verifier** — a separate model call that checks the output before it reaches the user
+The mistake I made early on was treating the model as the agent. It isn't. The model is the planner inside the agent. The agent is the loop plus the state it carries between iterations.
 
-The classifier and verifier both run on Claude Haiku or GPT-4o-mini. The specialists run on Sonnet or GPT-4o. This split alone cut my token costs by roughly 60% compared to running everything through the largest model.
+## The five pieces I won't ship without
 
-## A Concrete Example: Invoice Processing
+**1. A planner with a bounded iteration budget.** Left unbounded, a planner will happily call tools forty times and burn through a context window chasing its own tail. I cap every run at a fixed number of iterations — eight for most workflows, twelve for research-heavy ones. When the budget runs out, the agent returns whatever partial result it has, clearly labeled as incomplete. That label matters more than the result.
 
-Here's a real workflow I built for a client processing ~400 invoices monthly. Total budget was tight, so latency and cost both mattered.
+**2. Tools with narrow, typed contracts.** Every tool my agents call takes a typed input and returns a typed output. No free-text "search the database" tools. A tool like `lookup_customer_by_email(email: str) -> CustomerRecord` is debuggable. A tool like `query_database(sql: str)` is a liability. Narrow tools also make the planner's job easier, because the model has fewer decisions to make per step.
 
-**Step 1 — Classifier (Haiku, ~$0.001 per call):**
-Takes OCR text from the invoice PDF and outputs one of: `standard_invoice`, `credit_note`, `purchase_order`, `receipt`, `unknown`.
+**3. A scratchpad, not raw history.** Stuffing the full conversation into context works for short runs and collapses for long ones. I maintain a separate scratchpad — a structured list of findings, dead ends, and open questions — that gets injected into the planner's prompt each iteration. The scratchpad is rewritten, not appended, which keeps token growth roughly linear instead of exponential.
 
-**Step 2 — Router (Python, deterministic):**
-Maps the classification to a specialist. `unknown` routes to a human review queue. No model involved. This single decision point eliminated an entire class of hallucinated routing errors I'd seen before.
+**4. Guardrails at the tool boundary.** The planner never calls a tool directly. A thin validation layer sits between them: it checks arguments against a schema, enforces rate limits, and blocks certain operations outright (deleting records, sending external messages) unless an explicit confirmation flag is set. This is where most production incidents get prevented.
 
-**Step 3 — Specialist (Sonnet):**
-Extracts vendor name, invoice number, line items, tax, total. Outputs structured JSON matching a Pydantic schema I defined in code. I use LangChain's `with_structured_output()` but honestly, native function calling from OpenAI or Anthropic works just as well and is easier to debug.
+**5. An evaluator that runs after the loop.** The loop produces an answer. A separate, cheaper model call checks that answer against the original goal and a small set of acceptance criteria. If it fails, the loop re-runs once with the failure reason appended. One retry, not infinite retries. Infinite retries are how you get a $400 invoice from a single user request.
 
-**Step 4 — Verifier (Haiku, ~$0.002 per call):**
-Checks the specialist output against rules: does the sum of line items equal the total? Is the vendor name non-empty? Is the invoice date within the last 90 days? If any check fails, the invoice goes to human review.
+## A concrete example: ticket triage
 
-Total cost per invoice: about $0.015. Processing time: 8-12 seconds. Human review rate dropped from 100% (manual) to roughly 12%.
+Here is the workflow I use for support-ticket triage, end to end.
 
-## The Three Things That Actually Matter
+1. Input: a raw ticket body plus metadata (customer tier, product area).
+2. Planner receives the ticket and the available tools: `lookup_customer`, `search_kb`, `check_status_page`, `classify_ticket`.
+3. Iteration 1: planner calls `lookup_customer` and `search_kb` in parallel, since they are independent.
+4. Iteration 2: reads both results into the scratchpad, calls `check_status_page` if the KB results suggest a known incident.
+5. Iteration 3: calls `classify_ticket` with the accumulated context.
+6. Evaluator checks that the classification matches the ticket's stated symptoms and the customer's tier.
+7. Output: a structured record — category, priority, suggested response draft, confidence score.
 
-### 1. Structured Output Over Free-Form Generation
+Total wall time: 4 to 9 seconds. Token cost per ticket: roughly 3,000 to 6,000 tokens depending on KB hit length. I run this on every incoming ticket. The alternative was a human reading each ticket first, which was the bottleneck.
 
-If your agent outputs free text that you then parse with regex or string matching, you will have a bad time. Force JSON. Use schemas. Validate with Pydantic or Zod. When the model fails to conform, retry with the validation error fed back as context. This retry-with-error pattern catches roughly 80% of format failures on the second attempt.
+## The numbers that matter to me
 
-### 2. Observability Before Optimization
-
-I log every single agent call: input, output, model, tokens, latency, and the routing decision. I use LangSmith for this, but Phoenix by Arize works too and is open source. Without this, when something breaks at 3 AM, you're guessing. With it, you can replay the exact failing case, modify the prompt, and re-test in minutes.
-
-### 3. Idempotency in Tool Calls
-
-Any tool that modifies state — sending an email, creating a database record, charging a card — must be idempotent or gated behind a confirmation step. I learned this the hard way when a retry loop in my error handling fired the same "send notification" tool 47 times to the same customer in one night. Now every state-changing tool takes an idempotency key derived from the input hash.
-
-## The Honest Limitation
-
-Here's the trade-off nobody talks about enough: **this architecture is slower to build and harder to debug than a single-prompt agent.** A monolithic chain takes an afternoon to prototype. The layered approach takes a week. You'll write boilerplate routing code, you'll maintain schemas, you'll manage multiple prompt templates.
-
-For a prototype or an internal tool used by 5 people, the single-prompt approach is genuinely the right choice. I still use it for things like meeting summarizers and draft email generators. But the moment the workflow touches money, customer-facing output, or compliance requirements, the layered approach isn't optional — it's the only thing that survives contact with real users.
-
-## My Starter Checklist
-
-When I begin a new agent project now, I go through this before writing any prompt:
-
-- What are the failure modes, and which ones are acceptable?
-- What's the human review rate I'm willing to tolerate?
-- Which steps genuinely need AI, and which are just code pretending to be AI?
-- How will I replay a failed run to debug it?
-- What's the cost ceiling per execution?
-
-If I can't answer the first two questions, I'm not ready to build yet. That discipline alone has saved me more hours than any framework or tool ever has.
-
-The tools will change. The models will get faster and cheaper. But the principle of separating concerns, adding verification steps, and treating AI calls as unreliable network requests rather than deterministic functions — that part stays constant.
+- **Iterations per run:** 3 to 5 median, 8 cap.
+- **Evaluator pass rate on first attempt:** around 92%. The 8% that fail on first pass almost always pass on the single retry.
+- **Cost per completed workflow:** between $0.02 and $0.08 depending on model
