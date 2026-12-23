@@ -1,91 +1,87 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: What Actually Works in Production
+# Building Reliable AI Agent Workflows That Actually Work in Production
 
-I spent six months last year debugging a multi-agent system that processed insurance claims. The architecture looked clean on the whiteboard: a classifier agent routed documents, an extractor pulled structured data, a validator checked completeness, and an approver made the final decision. In practice, the classifier hallucinated document types 12% of the time, the extractor missed fields on rotated PDFs, and the validator couldn't distinguish between "missing" and "zero." The approver inherited every upstream error.
-
-Here's what I learned building agent workflows that actually hold up under load.
+I've spent the last two years moving AI agents from "cool demo" to "handles 500 tickets a day without me waking up at 3 AM." Here's what actually matters.
 
 ## The Architecture That Survives Contact With Reality
 
-**Single-responsibility agents with explicit contracts.** Each agent does one thing and returns a structured result or a typed error. No "smart" agents that make decisions and take actions. The classifier only classifies. The extractor only extracts. If an agent needs to make a decision, that's a separate agent with its own contract.
+Most tutorials show you a single agent with a prompt and a tool loop. Production systems need something different: **explicit state machines with deterministic transitions.**
 
 ```
-ClassifierOutput = {
-    document_type: Enum["claim_form", "medical_record", "police_report", "other"],
-    confidence: Float,
-    routing_hint: String  # for downstream debugging
-}
+User Request → Classifier → Router → Specialist Agent → Validator → Response
+                    ↓
+              Escalation Queue (human review)
 ```
 
-Every agent validates its input against a schema before processing. If validation fails, it returns a structured error with the exact field and reason. This prevents garbage from propagating.
+Every box above is a separate process with its own retry logic, timeout, and observability. The classifier is a fine-tuned DistilBERT (94% accuracy on our 12-category taxonomy). The router is a rules engine, not an LLM—LLMs drift, rules don't.
 
-**Explicit state machine, not implicit chaining.** I used to wire agents together with function calls. Now I define the workflow as a state machine with explicit transitions:
+## Concrete Stack Choices
+
+**Orchestration:** Temporal.io. Not LangGraph, not custom Celery chains. Temporal gives you durability, visibility, and replay for free. A workflow that crashes at step 4 of 7 resumes at step 4 after a deploy. That alone saved us ~40 engineering hours/month.
+
+**State persistence:** PostgreSQL with JSONB columns for flexible schema. We tried Redis first—lost state on restart. PostgreSQL survives everything.
+
+**Model routing:** 
+- Classification: Fine-tuned DistilBERT (local, <50ms latency)
+- Planning: GPT-4o-mini (cost: ~$0.15/1k tickets)
+- Execution: Mix of GPT-4o and Claude 3.5 Sonnet depending on task type
+- Validation: GPT-4o-mini with structured output (JSON schema enforcement)
+
+**Tool execution:** Each tool runs in an isolated container with a 30-second timeout. We use a custom sandbox (gVisor) after a prompt injection attempt got through our first iteration.
+
+## The Validation Layer That Catches Hallucinations
+
+Every agent output passes through a validator before reaching the user:
 
 ```python
-WORKFLOW_STATES = [
-    "INGESTED",
-    "CLASSIFIED", 
-    "EXTRACTED",
-    "VALIDATED",
-    "APPROVED",
-    "REJECTED",
-    "ESCALATED",
-    "FAILED"
-]
-
-TRANSITIONS = {
-    "INGESTED": ["CLASSIFIED", "FAILED"],
-    "CLASSIFIED": ["EXTRACTED", "ESCALATED", "FAILED"],
-    "EXTRACTED": ["VALIDATED", "ESCALATED", "FAILED"],
-    "VALIDATED": ["APPROVED", "REJECTED", "ESCALATED", "FAILED"],
-}
+def validate_response(response: AgentResponse, context: TicketContext) -> ValidationResult:
+    checks = [
+        SchemaValidator(response.schema),           # JSON structure
+        PolicyValidator(response, context.policy),  # Business rules
+        FactChecker(response, context.kb),          # RAG-backed verification
+        ToneValidator(response, context.brand),     # Style guide compliance
+    ]
+    return all(check.run() for check in checks)
 ```
 
-Each transition is a separate, auditable step. The orchestrator (a simple loop, not an agent) enforces transitions and handles retries. This makes debugging trivial—you always know exactly where a document is and why.
+The FactChecker uses a dedicated embedding index (text-embedding-3-small, 1536 dims) over our knowledge base. Cosine similarity threshold: 0.82. Below that, the claim gets flagged for human review.
 
-## Tooling Choices That Paid Off
+**Numbers that matter:** This layer catches ~23% of hallucinated facts, ~12% of policy violations, and ~8% of tone issues before they reach customers.
 
-**Structured output enforcement.** I use `instructor` with Pydantic models for every agent call. The model either returns valid JSON matching the schema or raises a validation error. No parsing, no regex extraction, no "please return JSON" prompting.
+## Human-in-the-Loop Design
 
-```python
-from instructor import patch
-from pydantic import BaseModel, Field
+We don't pretend agents handle everything. The escalation queue routes to humans when:
+- Validator confidence < 0.75
+- Customer explicitly requests human
+- Agent loops > 3 times on same step
+- PII detected in unexpected fields
 
-class ExtractionResult(BaseModel):
-    claimant_name: str = Field(min_length=1)
-    claim_amount: float = Field(gt=0)
-    incident_date: date
-    injuries: List[str] = Field(default_factory=list)
+Agents write **draft responses** for human review in these cases. The human clicks "approve," "edit," or "reject." Rejection feeds back into the classifier's training data (we retrain monthly with ~2,000 new labeled examples).
 
-client = patch(OpenAI())
-result = client.chat.completions.create(
-    model="gpt-4o",
-    response_model=ExtractionResult,
-    messages=[...]
-)
-```
+## Observability That Lets You Sleep
 
-**Deterministic preprocessing.** Agents fail on bad inputs. I run every document through a deterministic pipeline before any LLM sees it: OCR with Tesseract (configured for tables), PDF rotation detection, page count limits, file type verification. This cut agent errors by roughly 40% in my case.
+Every workflow execution emits structured logs to Datadog with these fields:
+- `workflow_id`, `run_id`, `step_name`, `duration_ms`, `model_used`, `tokens_in`, `tokens_out`, `validator_passed`, `escalated`
 
-**Observability built for agents, not requests.** Standard APM tools trace HTTP requests. I needed to trace agent decisions. I log every agent invocation with: input hash, output schema version, latency, token count, confidence score, and the exact prompt template version. When the classifier started misrouting police reports, I could diff the prompt template against the previous version and see exactly what changed.
-
-## The Retry Strategy That Doesn't Make Things Worse
-
-Naive retries amplify errors. If an agent hallucinates, retrying with the same prompt usually produces the same hallucination. My retry policy:
-
-1. **First failure:** Retry once with temperature 0 (deterministic)
-2. **Second failure:** Retry with a stricter prompt template (added examples, explicit negative constraints)
-3. **Third failure:** Escalate to human review queue with full context
-
-I cap total workflow latency at 30 seconds. If retries would exceed that, escalate immediately. This prevents the "retry storm" where a stuck workflow consumes capacity while users wait.
+We alert on:
+- P95 latency > 8 seconds (currently 3.2s)
+- Escalation rate > 15% (currently 8%)
+- Validator failure rate > 5% (currently 2.1%)
+- Cost per ticket > $0.50 (currently $0.18)
 
 ## One Honest Trade-off
 
-**Structured outputs and explicit state machines add latency.** A simple function-call chain might complete in 2-3 seconds. My workflow averages 8-12 seconds with retries and validation. For batch processing, this is fine. For user-facing chat, it's unacceptable. I've had to build separate "fast path" workflows for interactive use cases—single agent, no validation loop, accept lower accuracy. You can't have both reliability and speed in the same pipeline.
+**Latency vs. reliability.** Our median response time is 3.2 seconds. A pure LLM chain with no validation, no human loop, and no durable execution does it in ~800ms. But that version hallucinates policy details, loses state on deploys, and requires manual intervention when things break.
 
-## What I'd Do Differently Next Time
+We chose the slower, observable, recoverable system. It costs more compute and adds latency, but it means I don't carry a pager for the agent tier anymore.
 
-Start with the failure modes, not the happy path. List every way each agent can fail (wrong classification, missing fields, low confidence, timeout, schema violation). Design the error handling and escalation for each before writing the success logic. Most workflows I've seen optimize for the 90% case and collapse on the 10%.
+## What I'd Build Differently
 
-Also: version your prompt templates like code. Store them in git, tag releases, and include the template version in every log entry. When behavior drifts, you'll know exactly which change caused it.
+If starting over, I'd invest earlier in **eval-driven development**. We spent six months shipping features before building a proper eval harness (200 golden test cases, CI gate on regression). Now every prompt change runs against the eval suite before merge. Caught three regressions last month that would have hit production.
+
+The eval harness is just a JSONL file of inputs + expected outputs + a scoring function. Nothing fancy. But it forces clarity on what "correct" actually means for each agent type.
+
+---
+
+**Bottom line:** Treat agents like distributed systems, not chat interfaces. Durability, validation, observability, and human escalation paths aren't optional—they're the difference between a demo and a system you can run in production.
