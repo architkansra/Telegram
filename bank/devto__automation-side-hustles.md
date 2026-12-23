@@ -1,74 +1,76 @@
 # Automation side hustles
 
-# Building a Reliable Automation Side Hustle: My Step‑by‑Step Playbook  
+# Building Automation Side Hustles That Actually Pay the Bills
 
-I started automating repetitive tasks for small businesses three years ago, and the income has become a steady supplement to my full‑time job. Below is the exact framework I follow every time I launch a new automation service, the tools I rely on, the numbers I track, and the one trade‑off I’ve learned to accept.
+I've built three automation side projects that now generate between $400–$2,200 monthly with roughly five hours of maintenance per month combined. None of them required venture funding, a co-founder, or quitting my day job. Here's what worked, what didn't, and the specific stack I'd use if I started over today.
 
----
+## The Three Projects
 
-## 1. Pick a Niche You Can Speak About in One Sentence  
+**1. PDF Invoice Parser for Freelance Designers** ($1,800/mo)
+A designer friend complained about manually entering invoice data into QuickBooks. I built a wrapper around `pdfplumber` + `regex` that extracts line items, converts to CSV, and emails it to them. Charges $29/mo per seat. 42 paying users. Costs $12/mo on a $5 DigitalOcean droplet + $7 SendGrid.
 
-**Rule:** If you can’t explain the problem you solve in a single line, the market is too vague.  
+**2. Shopify Order Sync for Etsy Sellers** ($2,200/mo)
+Multi-channel sellers hate copy-pasting orders. This polls Shopify's REST API every 15 minutes, transforms to Etsy's format, pushes via their API. $49/mo. 38 users. Runs on Railway ($20/mo) with a PostgreSQL add-on ($9/mo).
 
-| Niche | One‑sentence pitch | Typical client size |
-|-------|-------------------|---------------------|
-| E‑commerce order routing | “Automatically split Shopify orders to the cheapest fulfillment center based on inventory and shipping cost.” | 5‑50 orders/day |
-| Lead enrichment for agencies | “Pull LinkedIn, Clearbit, and Hunter data into a Google Sheet the moment a new HubSpot contact is created.” | 200‑2 000 leads/month |
-| Content‑calendar sync | “Push Notion editorial calendar entries to Buffer, Later, and a shared Airtable view without manual copy‑paste.” | 10‑30 posts/week |
+**3. Airtable → Notion Sync for Content Teams** ($400/mo)
+Niche but sticky. Bi-directional sync for specific field types. $19/mo. 18 users. Runs entirely on GitHub Actions (free tier) + a $5/mo Supabase instance for state.
 
-I keep a running spreadsheet of 12 niches I’ve validated with at least three paid pilots each. The conversion rate from pilot to retainer averages **38 %**.
+## The Stack I'd Choose Again
 
----
+| Layer | Tool | Why |
+|-------|------|-----|
+| Hosting | Railway / Fly.io | Zero-config deploys, pay-for-what-you-use |
+| Database | PostgreSQL (Supabase/Neon) | JSONB columns handle messy API payloads |
+| Queue | Redis + BullMQ | Retries, backoff, visibility into stuck jobs |
+| Scheduling | Cron on the worker itself | Simpler than separate scheduler services |
+| Monitoring | Healthchecks.io + Sentry | $0–$26/mo, catches silent failures fast |
+| Billing | Stripe Billing Portal | Handles proration, cancellations, invoices |
 
-## 2. Tool Stack That Pays for Itself  
+## The 6-Week Build Cycle I Actually Use
 
-| Layer | Tool | Why it stays in the stack | Monthly cost (USD) |
-|-------|------|---------------------------|--------------------|
-| Integration engine | **n8n (self‑hosted on a $5 DigitalOcean droplet)** | Full control, no per‑execution fees, easy version‑control with Git | $5 |
-| UI for clients | **Retool (free tier, up to 5 users)** | Build a branded dashboard in hours, not days | $0 |
-| Monitoring | **Healthchecks.io (free 20 checks)** | Instant alerts when a workflow stalls | $0 |
-| Docs & SOPs | **Notion (personal plan)** | Searchable, shareable, versioned | $0 |
-| Payments | **Stripe Billing (2.9 % + $0.30)** | Handles subscriptions, proration, tax | Variable |
+**Week 1: Ugly Prototype**
+Hardcode one user's credentials. Make it work for exactly their data. No auth, no UI, just a script that runs and produces the right output. Deploy to Railway. Give them the URL.
 
-Total fixed overhead: **≈ $7/month**. The first client covering $150/month already yields a 20× margin.
+**Week 2: Hardening**
+Add retries with exponential backoff. Handle rate limits (Shopify: 2 req/sec, Etsy: 1 req/sec). Log every API call with request/response bodies to a `debug_logs` table. This saves weeks of "it worked yesterday" debugging.
 
----
+**Week 3: Multi-tenancy**
+Add `account_id` to every table. Build a minimal admin dashboard (I use AdminJS on Express) to see who's active, last sync status, error counts. Stripe webhook → create account row → generate API key for them.
 
-## 3. First Project Walk‑Through (E‑commerce Order Routing)
+**Week 4: Onboarding Flow**
+OAuth for Shopify/Etsy/Notion. Store encrypted tokens (libsodium via `tweetnacl`). Self-serve setup: they connect, pick fields to sync, hit "Test Sync," see results, then "Go Live."
 
-1. **Discovery call (30 min)** – Capture the client’s current flow, pain points, and the exact fields they need (SKU, warehouse, shipping zone).  
-2. **Map the data** – Sketch a flowchart in draw.io; each node becomes an n8n node.  
-3. **Build the workflow**  
-   - **Trigger:** Shopify “Order Created” webhook.  
-   - **Function node:** Pull inventory levels from the client’s ERP via REST API.  
-   - **Switch node:** Compare shipping cost matrix (stored in a Google Sheet) and pick the cheapest warehouse that has stock.  
-   - **Action node:** Update Shopify order with `location_id` and add a tag `auto‑routed`.  
-   - **Error handling:** On any failure, send a Slack message to the client’s #ops channel and create a Healthchecks.io ping.  
-4. **Test with 20 historical orders** – Run the workflow in “manual” mode, compare results to the client’s manual spreadsheet. Accuracy target: **≥ 98 %**.  
-5. **Deploy** – Push the n8n JSON to the droplet via GitHub Actions; enable the webhook in Shopify.  
-6. **Hand‑off** – Give the client a Retool dashboard showing real‑time routing stats, a “re‑run” button, and a download CSV of the last 30 days.  
-7. **Billing** – Set up a Stripe subscription: **$250/month** for up to 500 orders, $0.30 per extra order.
+**Week 5: Billing + Email**
+Stripe Subscription + Customer Portal. Three transactional emails: welcome, sync failed (with retry link), invoice paid. SendGrid templates, zero marketing fluff.
 
-**Time invested:** 12 hours total (including docs). **First‑month revenue:** $250. **Ongoing maintenance:** ~1 hour/month for log review.
+**Week 6: Documentation + Launch**
+Notion page with: setup video (Loom, 3 min), FAQ, known limitations, changelog. Post in 2–3 relevant communities (Reddit, Discord, Indie Hackers). First 5 users get 50% off forever.
 
----
+## Numbers That Matter
 
-## 4. Scaling Without Adding Headcount  
+- **Time to first dollar:** 11 days (Invoice Parser), 19 days (Shopify Sync), 34 days (Airtable Sync)
+- **Churn:** 3.2% monthly average across all three
+- **Support load:** ~2 emails/week total, mostly "how do I change my mapped fields?"
+- **Biggest cost:** My time debugging webhook signature verification (Shopify HMAC, Etsy OAuth state parameter)
 
-| Scaling lever | How I apply it | Result |
-|---------------|----------------|--------|
-| Template library | Store each finished workflow as a reusable n8n template (JSON + README). | New client onboarding drops from 12 h → 4 h. |
-| Tiered pricing | Basic (≤ 500 orders) $250, Pro (≤ 2 000) $600, Enterprise (custom) $1 200+. | Average revenue per client rises 2.3× after 6 months. |
-| Upsell monitoring | Add a “health score” widget in Retool; charge $50/month for proactive alerts. | 30 % of clients upgrade within 90 days. |
-| Referral loop | Offer a $100 credit for each referred client that signs a 3‑month contract. | 1‑2 new clients per quarter from existing base. |
+## The Honest Trade-off
 
----
+**You own the integration maintenance burden forever.**
 
-## 5. Pricing Model That Reflects Value, Not Hours  
+APIs change. Shopify deprecated their REST Admin API in favor of GraphQL — that was a two-week rewrite. Etsy changed their OAuth flow and broke 12 users' connections overnight. Notion's API still doesn't support webhooks, so I poll every 5 minutes and burn through rate limits.
 
-| Metric | Formula | Example |
-|--------|---------|---------|
-| Base price | `monthly_orders * $0.30` (rounded up to nearest $50) | 1 200 orders → $360 → $400 |
-| Minimum floor | $250/month (covers infra + 1 h support) | Guarantees profit on tiny accounts |
-| Overage | $0.30 per order beyond tier limit | Transparent, no surprise invoices |
-| Annual discount | 10 %
+If you stop maintaining, the product rots. There's no "feature complete" with third-party integrations. Budget 20% of your ongoing time for "API broke again" work.
+
+## What I'd Skip Next Time
+
+- Custom admin dashboards (AdminJS or Forest Admin saves days)
+- Building your own auth (Clerk or Supabase Auth, even for B2B)
+- Supporting more than 2 platforms per product — each additional API multiplies edge cases
+- Free tiers — they attract tire-kickers who file support tickets but never convert
+
+## Start Small, Charge Early
+
+Pick one painful manual workflow you've personally watched someone do. Build the ugliest version that solves it. Charge $19–$49/mo. Talk to the first 10 users weekly. Kill it or double down at $500 MRR.
+
+The market for "boring automation that saves 10 hours a week" is wider than you think. It just doesn't look like a startup.---  
+*Originally published on [dev.to](https://dev.to). No dates, no hype — just systems that keep running.*
