@@ -213,10 +213,10 @@
     "how-a-3-person-agency-replaced-its-lead-gen-with-a-bluesky-n": 1798009198.6706378
   },
   "warmup": {
-    "last_run": "2026-12-23 06:47",
-    "spent": 10,
-    "queue_posts": 3,
-    "bank_posts": 0
+    "last_run": "2026-12-23 07:00",
+    "spent": 40,
+    "queue_posts": 8,
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,
