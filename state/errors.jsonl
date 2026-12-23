@@ -1,8 +1,3 @@
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: wordpress bank+1 (spent 21)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:09:52Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: wordpress bank+1 (spent 22)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:10:05Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: wordpress bank+1 (spent 23)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:10:18Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: wordpress bank+1 (spent 24)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:10:32Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: wordpress bank+1 (spent 25)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:10:44Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: wordpress bank+1 (spent 26)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:11:03Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: wordpress bank+1 (spent 27)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:11:14Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Earning online) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T20:11:24Z"}
@@ -398,3 +393,8 @@
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: a-notion-database-trigger-that-converts-client-feedback-into) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T17:52:16Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: A cron job that scrapes Hacker News 'who is hiring' threads ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T18:10:57Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Build a subdomain‑based AI affiliate link rotator that pulls) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T18:18:36Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (-1Oaw-ykGZU): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T18:20:22Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (K18RZOROIQM): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T18:20:23Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (1MZauBk-VVc): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T18:25:08Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (LOHdZpYL0ys): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T18:25:10Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (Qj_-f0IZ-mM): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T18:25:11Z"}
