@@ -1,154 +1,49 @@
 # Developer productivity with AI
 
-# Boosting Developer Productivity with AI
+# How I Actually Use AI to Ship Code Faster Without Losing Understanding
 
-When I sit at my desk, the first thing I do is open a terminal, launch my favorite IDE, and pull up the latest codebase. I’ve been doing this for almost a decade, and one constant has remained: the sheer volume of repetitive tasks that drain time and energy. Over the past few years, AI-powered tools have become an indispensable part of my workflow, turning tedious chores into automated, almost invisible helpers. Below is a practical, step‑by‑step guide that shows how I use AI to keep my productivity high, the tools I rely on, and a candid look at one trade‑off that every developer should be aware of.
+I write code for a living, and like most engineers I spent a long time pretending I did not need help. Then I tried using AI seriously for two months, kept a log of where it helped and where it lied, and cut my feature cycle time from roughly two days to about twelve hours. That is not magic. It is workflow.
 
-## 1. Code Completion and Refactoring with Copilot
+Here is what actually works for me.
 
-### What I Use
-- **GitHub Copilot** (or any LLM‑based code completion tool)
-- **Kite** for language‑specific completions
-- **SonarLint** for static analysis
+## The setup
 
-### How It Works
-1. **Start a New File**  
-   I open a new file in my IDE and type a brief comment describing the function I need.  
-   ```python
-   # Calculates the factorial of a number
-   ```
-2. **Let Copilot Suggest**  
-   Copilot immediately proposes a full implementation:
-   ```python
-   def factorial(n: int) -> int:
-       if n <= 1:
-           return 1
-       return n * factorial(n - 1)
-   ```
-3. **Review and Refine**  
-   I run the snippet, check the output, and tweak the algorithm if necessary.  
-4. **Integrate with SonarLint**  
-   SonarLint flags any potential bugs or code smells, ensuring the final version is clean.
+I run three tools, each with a specific job:
 
-### Result
-What would normally take me 15–20 minutes to write and test now takes less than a minute. The real gain is the time freed up to focus on higher‑level design.
+- **GitHub Copilot** inside VS Code for inline completion while typing. Acceptance rate sits around 30%. Anything lower and I disable it for that language.
+- **Cursor** for multi-file edits and refactors. I use it when a change touches more than one module.
+- **Claude** in a browser tab for design discussion, test generation, and reviewing diffs before I open a PR. I paste the diff, not the whole repo.
 
-## 2. Automated Documentation with Natural Language Generation
+I do not use AI for architecture decisions. It is good at generating code inside a decided shape. It is bad at deciding the shape.
 
-### What I Use
-- **OpenAI’s GPT‑4** (via the API or the ChatGPT interface)
-- **DocFX** or **Sphinx** for static site generation
-- **Markdown** for inline comments
+## The workflow
 
-### How It Works
-1. **Generate Docstrings**  
-   I feed the function signature into GPT‑4 and ask it to produce a detailed docstring:
-   ```text
-   Provide a comprehensive docstring for the following Python function:
-   def fibonacci(n: int) -> List[int]:
-       ...
-   ```
-2. **Paste into Code**  
-   The model outputs:
-   ```python
-   """
-   Computes the first `n` Fibonacci numbers.
+**1. Write the test first, then ask for the implementation.**
 
-   Parameters
-   ----------
-   n : int
-       The number of terms to generate. Must be non‑negative.
+I write a failing test by hand, including the exact function signature I want. Then I feed the test plus the module skeleton to the model and ask for the implementation that makes it pass. This cuts hallucinated APIs dramatically, because the test pins the contract.
 
-   Returns
-   -------
-   List[int]
-       A list containing the first `n` Fibonacci numbers.
+**2. Constrain the diff.**
 
-   Examples
-   --------
-   >>> fibonacci(5)
-   [0, 1, 1, 2, 3]
-   """
-   ```
-3. **Build Docs**  
-   I run DocFX or Sphinx, and the generated documentation includes these docstrings automatically.
+Every AI request is scoped to a single function or a single file. "Refactor this whole service" produces garbage. "Extract this validation block into a function named `validatePayload` that returns a typed result" produces something reviewable.
 
-### Result
-The documentation is consistent, accurate, and requires minimal manual editing. I no longer have to write boilerplate comments for every function.
+**3. Treat output like a junior engineer's PR.**
 
-## 3. Testing with AI‑Generated Test Cases
+I read every line. I run the tests. I check edge cases the model ignored: null inputs, empty arrays, unicode in strings, timezone boundaries. The model is fast and confident and occasionally wrong in ways that look plausible. That last property is the dangerous one.
 
-### What I Use
-- **Python’s `hypothesis`** for property‑based testing
-- **OpenAI’s GPT‑4** for generating edge‑case scenarios
-- **GitHub Actions** for continuous integration
+**4. Keep a personal prompt library.**
 
-### How It Works
-1. **Define a Hypothesis Strategy**  
-   ```python
-   @given(st.integers(min_value=0, max_value=1000))
-   def test_factorial(x):
-       assert factorial(x) == ...
-   ```
-2. **Generate Edge Cases**  
-   I ask GPT‑4 to produce a list of edge cases for a given function:
-   ```text
-   Generate 10 edge cases for a function that calculates the factorial of an integer.
-   ```
-3. **Incorporate Into Test Suite**  
-   I add the returned values as additional `@given` parameters or as explicit test cases.
+I store about fifteen prompts in a markdown file. Examples: "Generate property-based tests for this function using fast-check", "Find the bug in this stack trace, do not rewrite, only diagnose", "Convert this callback chain to async/await preserving error handling". Reusing prompts removes the friction of phrasing the same request repeatedly.
 
-### Result
-Test coverage improves dramatically, and I catch corner cases that would otherwise slip into production.
+**5. Measure, not feel.**
 
-## 4. Code Review Automation with LLMs
+I track three numbers weekly: PR cycle time, number of review comments, and escaped defects. AI moved the first two in the right direction. The third did not move until I added step 3 discipline. Numbers kept me honest about whether I was actually faster or just producing more code.
 
-### What I Use
-- **GitHub Review Assistant** (a custom script that calls GPT‑4)
-- **CodeQL** for static analysis
-- **Pull Request Templates**
+## Where it falls apart
 
-### How It Works
-1. **Run the Assistant**  
-   When a PR is opened, the assistant scans diffs and produces a review comment:
-   ```text
-   Suggestion: Rename `temp` to `temporary_value` for clarity.
-   ```
-2. **Merge with Human Oversight**  
-   I review the AI’s suggestions, approve or modify them, and then merge.
+The limitation I keep hitting is **cognitive debt**. When I accept a block of code I did not write, I understand it less deeply. Six weeks later, debugging a subtle bug in that code takes longer than if I had written it myself. I now force a rule: if I cannot explain a function in one sentence without reading it, I rewrite it by hand before merging. That costs time on the day I merge and saves time on the day it breaks.
 
-### Result
-The review process becomes faster, and I spend fewer hours on nitpicky style issues.
+The second problem is dependency invention. Models happily import packages that do not exist or use APIs from older versions. A quick `npm install` or compilation check catches most of it, but only if I actually run the check instead of trusting the output.
 
-## 5. Continuous Learning and Knowledge Management
+## The honest summary
 
-### What I Use
-- **Obsidian** for personal knowledge base
-- **ChatGPT** for quick explanations
-- **Zapier** to auto‑add relevant Stack Overflow answers to Obsidian
-
-### How It Works
-1. **Ask a Question**  
-   I ask GPT‑4 to explain a complex concept:
-   ```text
-   Explain how dependency injection works in Python, with a code example.
-   ```
-2. **Save the Answer**  
-   I paste the answer into an Obsidian note, tag it, and link it to related topics.
-3. **Automate Updates**  
-   A Zapier workflow watches my GitHub issues; when I add a new tag, the relevant stack overflow answer is automatically fetched and added.
-
-### Result
-I maintain a living, searchable knowledge base that grows with my projects.
-
-## Honest Limitation: The “Black‑Box” Trade‑Off
-
-While AI tools dramatically speed up many tasks, they also introduce a level of opacity. When Copilot proposes a complex algorithm, I must still understand its logic to ensure it aligns with project requirements. Relying too heavily on AI-generated code can lead to subtle bugs if the model misinterprets a requirement or omits edge cases. My mitigation strategy is to always:
-
-- **Run Unit Tests**: Verify every AI‑generated snippet against a suite of tests.
-- **Read the Code**: Even a quick mental scan can catch glaring issues.
-- **Keep Human Oversight**: Treat AI suggestions as first drafts, not final solutions.
-
-## Bottom Line
-
-AI is not a silver bullet; it’s a powerful assistant that, when integrated thoughtfully, can shave hours off repetitive tasks, improve code quality, and free developers to tackle more creative problems. By combining tools like Copilot, GPT‑4, Hypothesis, and a disciplined knowledge base, I maintain a workflow that stays productive and resilient, no matter how the tech landscape evolves.
+AI did not make me a better engineer. It made me a faster typist and a faster reader of my own future code, once I added review discipline. Without that discipline, it makes me a faster producer of bugs. The tool is not the productivity gain. The workflow around the tool is.
