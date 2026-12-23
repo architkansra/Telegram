@@ -1,64 +1,45 @@
 # Agent pipelines
 
-# Agent Pipelines: Building Reliable Automated Earning Workflows  
+# Agent Pipelines: The Five-Stage Blueprint I Trust in Production
 
-I’ve spent the last three years architecting agent pipelines for an online‑earning platform that automatically monetizes user actions. Below is the full workflow I use, the tools that keep it humming, and the single trade‑off I’ve learned to live with.  
+I built my first agent pipeline by wiring a planner directly to a browser tool and letting it run. It worked on the demo, failed on the third real request, and then spent eleven minutes trying to buy the same item twice. That was the day I stopped treating “agent” as a single model call and started treating it as a pipeline with checkpoints.
 
----  
+This is the shape I use now for production agent work: intake, plan, execute, review, finalize. It is not clever, and that is the point. Most of the failures I see in agent systems come from cleverness that has no rollback path.
 
-## 1. Ingestion Layer  
+## What an agent pipeline actually is
 
-- **Source APIs** – I pull raw event data from three partner APIs using **REST** calls. Each API returns JSON objects that represent a user click, a completed micro‑task, or a referral conversion.  
-- **Buffer** – The incoming stream lands in an **Amazon S3** bucket (standard‑infrequent access tier). I write a **Kinesis Firehose** delivery stream that batches records in 5‑second windows, keeping latency under 10 seconds while reducing per‑record cost.  
-- **Volume** – The pipeline currently handles **≈5,200 events per hour**, which translates to about **125,000 events per day**.  
+An agent pipeline is a state machine where each stage has a narrow job, a typed output, and a place to stop. The model is one worker inside the system, not the system itself. I use LangGraph for the state machine, Pydantic for every boundary, Redis for short-lived memory, Postgres for the audit trail, and OpenTelemetry for traces. The model is chosen per stage: a small, cheap model for classification and routing, a larger model for planning and final writing.
 
-## 2. Raw Storage & Versioning  
+The rule I keep on my desk is simple: if a stage cannot fail safely, it is not a stage. It is a bug waiting for a customer.
 
-- **Landing zone** – Raw JSON files are stored under `s3://earning‑raw/YYYY/MM/DD/` (the path format is purely structural; no calendar references are used).  
-- **Checksum verification** – Each file is accompanied by a **SHA‑256** checksum saved in a DynamoDB table. This guarantees data integrity across retries.  
+## The five stages
 
-## 3. Processing Layer  
+### 1. Intake and classification
 
-- **Orchestrator** – I run **Apache Airflow** DAGs on a **Kubernetes** cluster (4‑node pool, each node with 8 vCPU and 32 GB RAM). The DAGs are version‑controlled in Git and trigger via the Airflow REST API.  
-- **Transformations** – The core logic lives in **Python 3.11** scripts that use **pandas** for tabular operations and **PyArrow** for efficient columnar processing. Typical steps include:  
-  1. **Deduplication** – Remove duplicate event IDs using the checksum table.  
-  2. **Enrichment** – Join with a **PostgreSQL** reference table that holds user tier information (free, premium, affiliate).  
-  3. **Feature extraction** – Compute per‑user aggregates (e.g., total clicks, average payout per minute) with **SQL window functions** for speed.  
-- **Parallelism** – Each DAG task runs in a Docker container (base image `python:3.11-slim`) with a concurrency limit of 3 to balance CPU usage and cost.  
+The first stage does not solve the problem. It decides what kind of problem exists and whether the system is allowed to touch it.
 
-## 4. Validation & Quality Gates  
+I parse the request into a typed object with fields like `intent`, `risk_level`, `required_tools`, and `missing_information`. A classifier with a strict schema returns one of a small set of intents. If confidence is below 0.80, the pipeline asks a clarifying question instead of guessing. If `risk_level` is high, it routes to a human queue before any tool runs.
 
-- **Schema validation** – I use **Great Expectations** to assert that required fields (user_id, event_type, payout_amount) exist and conform to type constraints.  
-- **Anomaly detection** – A lightweight **Scikit‑Learn** Isolation Forest model flags outlier payout amounts (>3 σ from the rolling 7‑day mean). Flagged records are routed to a **dead‑letter queue** in S3 for manual review.  
-- **Metrics** – Airflow captures task success/failure rates; I push custom **Prometheus** metrics (processing latency, row count, error rate) to a Grafana dashboard for real‑time monitoring.  
+This single gate removed a large share of bad runs in my systems. Agents are much better at planning once the task has been framed narrowly.
 
-## 5. Output & Distribution  
+### 2. Plan
 
-- **Aggregated tables** – Processed results are written to a **Snowflake** data warehouse (cluster size X‑Small). The tables are partitioned by `event_date` (again, a structural placeholder) to enable fast query performance.  
-- **API serving** – A **FastAPI** service reads from Snowflake via the **Snowpark** Python SDK and exposes endpoints such as `/earning/summary?user_id=XYZ`. The service runs behind an **AWS ALB** with auto‑scaling based on request count.  
-- **Delivery to earnings engine** – The earnings engine (a separate microservice) consumes the API responses through **AWS SQS** queues, ensuring at‑least‑once delivery and easy retry handling.  
+The planner receives the classified request and produces a plan with numbered steps, expected inputs, expected outputs, and a stop condition. I cap plans at six steps. Longer plans almost always mean the task should be split into separate jobs.
 
-## 6. Monitoring & Alerting  
+Each step must name a tool or a reasoning action. “Think about it” is not a step. “Search the knowledge base for refund policy sections matching order type” is a step.
 
-- **Logs** – All components emit structured JSON logs to **CloudWatch**. I use **Metric Filter** patterns to detect spikes in error rates (>2 % failure per hour).  
-- **Alert thresholds** – I’ve set alerts for:  
-  - Processing latency > 30 seconds (indicates bottleneck).  
-  - Dead‑letter queue growth > 5 % of daily volume (suggests data quality issue).  
-- **Runbooks** – Each alert references a concise runbook stored in Confluence, outlining step‑by‑step remediation (e.g., restart a specific Airflow worker, clear a temporary S3 prefix).  
+I also require the planner to state what would make the plan invalid. For example: “If no order ID is found, stop and ask the user.” That line has saved me from many confident wrong actions.
 
----  
+### 3. Execute with bounded tools
 
-## Honest Limitation  
+Execution is where agents earn their reputation for chaos, so I keep it boring.
 
-The biggest trade‑off I manage is **latency versus cost**. Tightening the processing window to sub‑5‑second latency requires larger Kinesis batches and more aggressive parallelism, which spikes the hourly compute cost by roughly **35 %**. I’ve chosen a middle ground: 5‑second batching with a modest concurrency limit, keeping costs predictable while still meeting the platform’s service‑level target of “near‑real‑time” payout updates.  
+Each tool has a typed input schema, a timeout, and a retry policy. I use a default timeout of eight seconds and a maximum of two retries with exponential backoff. Tool outputs are validated before they enter state. If validation fails, the pipeline records the raw output, marks the step failed, and moves to review instead of feeding garbage forward.
 
----  
+I also keep a tool allowlist per intent. A billing agent cannot call the email-sending tool. A research agent cannot call the refund tool. This is not paranoia; it is the difference between an inconvenient error and a very expensive one.
 
-### Quick Checklist for Replication  
+### 4. Review
 
-- **S3 + Kinesis Firehose** for reliable, low‑cost ingestion.  
-- **Airflow on Kubernetes** for orchestration and version control.  
-- **Python/pandas/PyArrow** for fast, columnar transformations.  
-- **Great Expectations** + **Isolation Forest** for data quality.  
-- **Snowflake** for analytical storage, **FastAPI** for serving.  
-- **CloudWatch
+The reviewer is a separate model call with a different prompt and, ideally, a different model family. It receives the original request, the plan, and the collected evidence. It must answer three questions:
+
+1. Did we complete the user’s actual goal?
