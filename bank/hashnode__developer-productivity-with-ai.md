@@ -1,74 +1,122 @@
 # Developer productivity with AI
 
-# How I Boost My Developer Productivity with AI Tools  
+# How I Cut My Coding Time in Half Using AI (And Where It Still Falls Short)
 
-I’ve been writing production code for more than a decade, and the biggest shift in my workflow came when I started treating an AI assistant as a pair‑programmer rather than a magic wand. Below is the exact process I follow, the tools I rely on, and the one trade‑off I still negotiate every day.
+I used to spend 40% of my day writing boilerplate. Now it's closer to 15%. Here's the actual workflow that got me there, the tools I pay for, and the places where AI still wastes my time.
 
-## 1. Choose a single, well‑integrated assistant  
+## The Baseline: What I Was Doing Before
 
-| Tool | Why it stays in my toolbox |
-|------|----------------------------|
-| **GitHub Copilot** (VS Code / JetBrains) | Native autocomplete, inline chat, and a consistent model across languages. |
-| **Cursor** (stand‑alone editor) | Full‑file generation and a built‑in “explain this code” pane. |
-| **Tabnine** (local model option) | Runs offline when I need zero‑latency suggestions on a plane. |
+Six months ago, a typical feature ticket looked like this:
 
-I keep only one active at a time. Switching between them adds friction and dilutes the mental model I build around the assistant’s style.
+1. Read the spec (15 min)
+2. Set up the file structure, imports, types (20 min)
+3. Write the happy path logic (45 min)
+4. Handle edge cases and error states (30 min)
+5. Write tests (35 min)
+6. Debug the tests (20 min)
+7. PR description and review fixes (25 min)
 
-## 2. Prime the context before I ask  
+**Total: ~3 hours for a medium-complexity CRUD feature.**
 
-1. **Open the relevant files** – the module, its tests, and any interface definitions.  
-2. **Add a short comment** at the top of the file describing the goal (e.g., `// Refactor payment validation to use the new schema`).  
-3. **Run the test suite** once so the assistant sees the current failure output.  
+The frustrating part? Steps 2, 4, and 5 were mostly mechanical. I knew the patterns. I'd written them hundreds of times. But I still had to type them.
 
-This 30‑second ritual cuts the number of clarification rounds roughly in half.
+## The Setup That Actually Works
 
-## 3. Use prompt patterns that produce reviewable diffs  
+I don't use one tool. I use three, each for a specific job:
 
-| Pattern | Example prompt | What I get |
-|---------|----------------|------------|
-| **“Write a function that …”** | `Write a function that validates the new payment schema and returns a Result<T, Error>.` | A single, self‑contained function with doc‑comments. |
-| **“Refactor this block to …”** | `Refactor the `processOrder` block to use early returns and eliminate the nested `if`.` | A clean diff I can apply with `git apply`. |
-| **“Generate a test for …”** | `Generate a table‑driven test for `validatePayment` covering valid, missing‑field, and malformed‑json cases.` | A test file that compiles on the first try ~85 % of the time. |
+### 1. Cursor (IDE) — $20/month
+This replaced VS Code for me. The `Cmd+K` inline edit and `Cmd+L` chat are where 80% of my AI interaction happens. Key settings I changed:
+- **Disable auto-complete** — it's too aggressive and breaks my flow
+- **Enable "Apply to File" only on explicit accept** — prevents silent bugs
+- **Custom instructions** in `.cursorrules`: "Prefer explicit types. No `any`. Use Zod for validation. Follow existing file patterns."
 
-I never ask for “the whole feature” in one go. Small, scoped prompts keep the generated code readable and the review loop short.
+### 2. GitHub Copilot Chat — $10/month (included with Copilot)
+Better for cross-file refactors and "explain this legacy code" questions. I keep it open in a side panel.
 
-## 4. Review, run, and iterate  
+### 3. Claude 3.5 Sonnet (API) — ~$15/month via OpenRouter
+For architecture decisions, complex algorithms, and "write me a complete module" tasks. I paste context, get a full file back, then review line by line.
 
-1. **Apply the diff** (or copy‑paste the snippet).  
-2. **Run the related tests** – if they fail, I paste the error back into the chat and ask for a fix.  
-3. **Run the full suite** once the local tests pass.  
+**Total tool cost: ~$45/month.** My employer covers it, but I'd pay personally — it saves me ~40 hours/month.
 
-On average this loop takes **2–4 minutes** per change, compared with 10–15 minutes when I write the same code from scratch.
+## My Actual Workflow Now
 
-## 5. Automate the repetitive glue  
+Same feature ticket, new process:
 
-- **Boilerplate generation** – I have a snippet library (e.g., `crate::error::AppError` impl, `serde` derive macros) that the assistant expands with a single trigger word.  
-- **Documentation** – After a module stabilizes, I ask the assistant to “write a module‑level README in Markdown” and then prune the fluff.  
-- **CI checks** – A small GitHub Action runs `cargo clippy -- -D warnings` on every push; the assistant’s output rarely triggers new warnings because it follows the project’s style guide.
+### 1. Spec → Prompt (5 min)
+I write a structured prompt in a scratchpad:
 
-## 6. Measure the impact  
+```
+Build a POST /api/v1/subscriptions endpoint.
+- Input: { planId: string, paymentMethodId: string, trialDays?: number }
+- Auth: Bearer token, require 'billing:write' scope
+- Validation: Zod schema, reject unknown keys
+- DB: Prisma, create Subscription + PaymentMethod records in transaction
+- Idempotency: Accept Idempotency-Key header, return existing if duplicate
+- Events: Emit 'subscription.created' to Redis stream
+- Tests: Vitest, 80% coverage minimum, mock Prisma and Redis
+- Follow patterns in src/routes/billing.ts and src/services/stripe.ts
+```
 
-| Metric | Before AI | After AI (steady state) |
-|--------|-----------|------------------------|
-| Lines of hand‑written code per day | ~350 | ~210 |
-| Time spent on boilerplate | 45 min | 8 min |
-| Bug‑regression rate (per 1 k LOC) | 3.2 | 2.1 |
+### 2. Generate Scaffold (3 min)
+In Cursor: `Cmd+K` → paste prompt → accept. I get routes, services, types, and test files in ~30 seconds.
 
-The numbers are averages across three medium‑size services (≈30 k LOC each) over a six‑month window. They’re not a guarantee, but they reflect the consistent pattern I see.
+### 3. Review and Fix Types (8 min)
+This is where I catch the hallucinations:
+- AI invents Prisma methods that don't exist (`findUniqueOrThrow` → actually `findUnique` + manual throw)
+- Missing imports for custom error classes
+- Zod schemas that don't match the Prisma model exactly
 
-## The honest trade‑off  
+### 4. Write the Tricky Logic Myself (15 min)
+The idempotency key handling, the Redis stream payload shape, the transaction rollback edge case — I write these. AI gets the retry logic wrong 60% of the time.
 
-**Hallucinated APIs** – The assistant occasionally invents a method that doesn’t exist in the current crate version (e.g., `Vec::dedup_by_key` on an older Rust edition). I catch it only when the compiler complains. The mitigation is a **mandatory compile‑step before any commit**, which adds a few seconds but prevents the bug from reaching CI.
+### 5. Generate Tests, Then Curate (12 min)
+`Cmd+K` in the test file: "Add tests for: duplicate idempotency key returns 409, invalid planId returns 400, missing auth returns 401, DB timeout returns 503."
 
----
+I get 12 tests. I delete 4 that test implementation details. I add 3 the AI missed (concurrent requests with same idempotency key, partial transaction failure).
 
-### TL;DR  
+### 6. Run and Iterate (5 min)
+`pnpm test` → fix 2-3 failures → done.
 
-1. Pick one assistant and keep it integrated.  
-2. Prime context with open files, a goal comment, and a failing test.  
-3. Prompt for small, reviewable diffs using repeatable patterns.  
-4. Apply, test, and iterate in a tight loop.  
-5. Offload boilerplate, docs, and CI glue to the assistant.  
-6. Track concrete metrics; accept that you’ll still need to verify every generated line.
+**New total: ~48 minutes.** That's 3.75x faster.
 
-Following this routine has turned AI from a novelty into a reliable productivity multiplier for me—without surrendering code ownership or quality.
+## Where AI Still Costs Me Time
+
+**The honest trade-off: Debugging AI-generated code takes longer than debugging my own.**
+
+When I write code, I have a mental model. When it breaks, I know where to look. When AI writes it, I have to *reconstruct* the model first.
+
+Example: Last week, an AI-generated Prisma transaction had a subtle bug — it created the Subscription before validating the PaymentMethod belonged to the user. The test passed because the mock didn't enforce referential integrity. Production didn't.
+
+Finding that took 45 minutes. Writing the correct version from scratch would've taken 10.
+
+**Rule I follow now:** AI writes the *structure*, I write the *invariants*.
+
+## Specific Patterns That Work Reliably
+
+| Task | AI Success Rate | My Approach |
+|------|-----------------|-------------|
+| Zod schemas from TypeScript types | 95% | Accept, verify field names |
+| CRUD route handlers | 90% | Generate, add auth/validation manually |
+| Test boilerplate (describe/it/mock setup) | 95% | Generate, write assertions myself |
+| Database migrations | 60% | Never trust — write by hand |
+| Complex regex | 80% | Verify with test cases |
+| Refactor across 5+ files | 40% | Do manually, use AI for single-file pieces |
+| Architecture decisions | 30% | Use as sounding board, decide myself |
+
+## The Metrics I Track
+
+I added a simple script to my git hooks that logs:
+- Files changed
+- Lines added/removed
+- Time from first commit to PR open (via timestamp in commit message)
+
+Last 20 features:
+- **Median time to PR: 52 minutes** (was 180)
+- **Lines of my code per feature: ~180** (was ~450)
+- **AI-generated lines accepted without edits: ~35%**
+- **Bugs caught in review: unchanged** (AI doesn't reduce logic errors)
+
+## What I'd Tell My Past Self
+
+1. **Pay for the good models.** The difference between GPT-4o and Claude 3.5 Sonnet for code is real. Don't cheap out on $15/month.
+2. **Build a prompt library.** I have 12
