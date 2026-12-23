@@ -1,56 +1,37 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Don't Fall Apart at Step Three
+# How I Build Agent Pipelines That Actually Ship
 
-I've shipped enough agent pipelines to know the pattern: the demo works on Tuesday, production breaks on Wednesday, and by Friday you're wondering why you didn't just write a script. The gap between a working agent and a working pipeline is almost never the model. It's everything around it.
+I spent three months watching single agents fail at tasks that looked trivial on paper. The fix wasn't a better model. It was splitting the work into a pipeline of small, opinionated agents that hand off clean artifacts to each other. This is the exact setup I run for everything from research briefs to invoice processing.
 
-Here's how I structure agent pipelines now, after a few painful iterations.
+## What a Pipeline Actually Is
 
-## What an Agent Pipeline Actually Is
+A single agent tries to plan, gather, reason, and format in one pass. It forgets half of what it gathered by the time it writes. A pipeline breaks that into stages, each with one job and one output schema. Stage one finds sources. Stage two extracts facts. Stage three writes. Each stage gets a fresh context window with only what it needs.
 
-A single agent call is a prompt and a response. A pipeline is a sequence where each step's output becomes the next step's input, and somewhere in that chain a model has to decide what to do next. The moment you introduce branching — "if the retrieval returned nothing, try a different query" — you've left scripted territory.
+The rule I follow: no stage should need more than 2,000 tokens of input to do its job. If it does, I split it again.
 
-The danger isn't complexity. It's invisible failure. A pipeline can produce a confident, well-formatted wrong answer, and nothing in your logs will tell you it happened.
+## The Five Stages I Always Use
 
-## The Five-Step Structure I Actually Use
+**1. Intake.** A tiny agent parses the request into a structured job object. Fields: goal, audience, constraints, deliverable type. I use a JSON schema with `required` on every field. If parsing fails, the job bounces back with a clarifying question instead of guessing.
 
-I stopped writing pipelines as one big prompt and started breaking them into five explicit stages. Each stage has a contract: defined input, defined output, defined failure mode.
+**2. Research.** This agent gets the job object and a search tool. It returns a list of 5 to 8 sources, each with a URL, a one-sentence summary, and a relevance score from 1 to 5. It is forbidden from writing prose. Pure extraction.
 
-**1. Intake and normalization.** Raw input in, clean structured data out. This is where I strip noise, validate schema, and reject garbage before it reaches an expensive model call. I use Pydantic for this. If the input doesn't validate, the pipeline stops here with a clear error, not a hallucination downstream.
+**3. Fact check.** A second agent takes those sources, opens each one, and pulls 3 to 5 verifiable claims per source. Claims must include the exact quote or data point. If a source contradicts another, both claims are flagged with a conflict note. This stage is the one I almost skipped early on, and it's the one that saved me from publishing garbage twice.
 
-**2. Retrieval.** Fetch relevant context. I use hybrid search — dense embeddings plus keyword — because pure semantic search misses exact terms like product SKUs and error codes. My chunk size is 512 tokens with 64-token overlap. I retrieve 8 chunks, then re-rank to the top 4. That re-ranking step cost me an afternoon to add and cut my wrong-answer rate roughly in half.
+**4. Draft.** Only now does a writing agent touch the content. It receives the job object plus the verified claims list. It never sees raw search results. Drafting takes 8 to 15 seconds for a 1,200-word post.
 
-**3. Planning.** The model decides what to do. This is the one step where I let the model be creative, but I constrain the output format hard: a JSON array of actions with a schema I validate against. If it produces something that doesn't parse, I retry once with a stricter prompt, then fail. Two retries max. Three is where pipelines start hiding problems.
+**5. Review.** A final agent checks the draft against the job object and a checklist: keyword presence, tone match, no unsupported claims, reading level. It returns either `PASS` with a score, or a list of specific fixes. If it fails twice, the job goes to a human queue.
 
-**4. Execution.** Run the planned actions — tool calls, API requests, database queries. Each action runs in isolation with its own timeout (8 seconds default, 30 for anything hitting an external API). I log every input and output. If an action fails, the pipeline doesn't crash; it records the failure and continues, because the plan can often still be partially useful.
+## The Tools and Numbers
 
-**5. Synthesis and validation.** The model writes the final answer, but a separate validation pass checks it against the retrieved facts. I use a second, cheaper model for this — same family, smaller size. It scores the answer for groundedness: does every claim trace back to retrieved context? Below a threshold, the answer gets flagged for review rather than shipped.
+I run the whole thing on a single VPS with 4 vCPUs and 8GB RAM. The orchestrator is a 200-line Python script using LangChain's LCEL for wiring. Each stage is a separate prompt file in a `/prompts` folder, versioned in git. Costs average $0.03 to $0.07 per completed job depending on research depth. A typical job finishes in 45 to 90 seconds end to end.
 
-## The Three Failure Modes That Keep Coming Back
+For tracing, I pipe every stage's input, output, and token count into SQLite. When something drifts, I can replay stage three on its own with the exact same input and see where it broke. That debugging loop is worth more than any framework feature.
 
-**Context window pressure.** Pipelines accumulate state. By step four, you've got the original input, retrieved chunks, the plan, tool results, and conversation history. I set a hard budget: 60% of the context window for accumulated state, 20% for the current prompt, 20% reserved for the response. If state exceeds the budget, I summarize aggressively rather than truncate — truncation loses the wrong things.
+## The One Trade-Off I Accept
 
-**Tool call loops.** An agent that can call tools will sometimes call the same tool three times with the same arguments because the result "didn't look right." I track tool calls by hash of arguments. Three identical calls in one pipeline run triggers an abort. It's crude but it works.
+Pipelines are slower to iterate than single agents. Changing one prompt means re-running the full chain to see the downstream effect, and a full run costs about 60 seconds. I tried parallelizing stages 2 and 3, but the fact checker needs the researcher's source list, so they're sequential by nature. If you need sub-second responses, this architecture is the wrong tool. For anything where quality beats speed, the trade-off pays for itself by the third published piece.
 
-**Silent degradation.** The model gets worse at following the plan format as the context grows. I monitor parse success rate per step. If it drops below 95% over a rolling window of 50 runs, I get an alert. This catches prompt drift before users notice.
+## Closing Thought
 
-## Tooling Choices
-
-- **Orchestration:** LangGraph. I tried building my own state machine twice. The first version broke on branching. The second version broke on retries. LangGraph handles both, and the graph visualization is genuinely useful for debugging.
-- **Observability:** LangSmith or OpenTelemetry with a custom exporter. Every span includes the model, token counts, latency, and the full prompt/output. Without this, debugging a pipeline failure is archaeology.
-- **Validation:** Pydantic for schemas, JSON Schema for model output constraints. I use constrained decoding where the provider supports it — it eliminates parse failures almost entirely.
-- **Testing:** I keep a golden dataset of 40 inputs with expected outputs. Every change to the pipeline runs against it. Not a benchmark — a regression suite. It catches the changes that "obviously" can't break anything.
-
-## The Honest Trade-off
-
-Here's the thing I don't love admitting: pipelines like this are slower and more expensive than a well-crafted single prompt with good retrieval. For a lot of use cases, the single prompt wins. I've built pipelines that were objectively worse than a simpler approach, and the only honest fix was deleting half the steps.
-
-The pipeline earns its complexity only when the task genuinely requires branching decisions that a single prompt can't make reliably. Routing customer tickets by intent and urgency? Single prompt. Researching a topic across multiple sources, deciding what to read next based on what you've found so far? Pipeline.
-
-The other cost: every step is a failure point, and every failure point needs monitoring. A five-step pipeline with logging, validation, and retries at each step is roughly 3x the engineering effort of a single agent call. I budget for that upfront now instead of discovering it in week three.
-
-## Where I'd Start
-
-If you're building your first pipeline, don't start with the full five-step structure. Start with intake and execution only — validate input, call one tool, format output. Add retrieval when you have a real need for external knowledge. Add planning when you have evidence that the model makes better decisions when it writes them down explicitly. Add synthesis validation last, because it's the most expensive step to get right and the least impactful until the other four are solid.
-
-The best pipeline I've built is the one where I could explain every step's purpose in one sentence. If I can't do that for a step, it doesn't belong in the pipeline yet.
+The biggest mistake I made was optimizing prompts before fixing the handoffs. Once the artifacts between stages had strict schemas, the prompts became simple and the failures became rare. Build the contracts first, then tune the words.
