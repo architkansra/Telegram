@@ -1,58 +1,69 @@
 # Content automation
 
-# How I Cut Content Production Time by 73% Without Losing Quality
+# How I Automate 80% of My Content Production Without Losing Quality
 
-Three years ago I was writing every word myself. Four articles a week, 2,000 words each, weekends consumed by research and drafting. My output capped at sixteen pieces monthly. Today the same workflow produces fifty-five.
+I used to spend 15 hours a week writing, editing, and formatting blog posts. Now I spend three. The difference isn't AI magic—it's a repeatable system that handles the mechanical work while I focus on the parts that actually require judgment.
 
-The shift wasn't AI writing for me. It was building a system where AI handles the parts that don't require my judgment.
+## The System Architecture
 
-## The Pipeline That Actually Works
+**Layer 1: Idea Capture & Triage**
+Every topic lands in a Notion database with three fields: working title, target keyword (from Ahrefs, minimum 500 monthly searches, KD under 30), and content angle. I batch-add 20-30 ideas every Monday morning. Takes 45 minutes.
 
-**Stage 1: Topic clustering (15 minutes weekly)**
-I feed Ahrefs keyword exports into a Notion database tagged by search intent, funnel stage, and competitive difficulty. A simple formula flags clusters where we have topical authority but content gaps. This replaces six hours of manual keyword research.
+**Layer 2: Outline Generation**
+A custom GPT prompt takes the keyword and angle, pulls the top 10 ranking pages via DataForSEO API, extracts their H2/H3 structure, and builds a merged outline with unique gaps highlighted. Cost: $0.03 per outline. I review each in 90 seconds—delete redundant sections, add my proprietary frameworks, reorder for narrative flow.
 
-**Stage 2: Outline generation (8 minutes per piece)**
-Custom GPT prompt: "Create a comprehensive outline for [keyword] targeting [intent]. Include H2s, H3s, data points needed, internal link opportunities from [site map], and a unique angle not covered in top 10 results." Output goes to Google Docs with comments flagged for my review.
+**Layer 3: First Draft Production**
+The same prompt writes 2,000-2,500 words section by section, not all at once. I feed it my voice samples (five previous posts), style guide (active voice, max 22-word sentences, one metaphor per 500 words), and the approved outline. Output lands in a Google Doc via Make.com webhook.
 
-**Stage 3: First draft (12 minutes per piece)**
-Same GPT writes sections sequentially. I use a "continue" prompt that references previous sections for flow. The draft lands at 60-70% publishable—solid structure, accurate facts, zero voice.
+**Layer 4: Human Edit Pass**
+This is the only non-negotiable manual step. I spend 25-35 minutes per post: fact-check every statistic, replace generic examples with client case studies, insert internal links (minimum 3, maximum 7), add custom screenshots. Grammarly catches the rest.
 
-**Stage 4: Human layer (35 minutes per piece)**
-This is where I earn my keep. I rewrite introductions, inject personal experience, verify every statistic against primary sources, add proprietary data, and restructure for readability. I cut 40% of AI-generated words.
+**Layer 5: Publishing Pipeline**
+Another Make.com scenario: pulls the edited Doc, converts to WordPress blocks via WP REST API, injects schema markup, sets featured image from my Unsplash collection (tagged by topic), schedules for Tuesday/Thursday 9 AM EST. Zero clicks after I move the Notion status to "Ready."
 
-**Stage 5: Technical SEO pass (5 minutes)**
-Surfer SEO or Clearscope score check. Internal links added via Link Whisper. Schema markup via Rank Math. Publish.
+## Tools & Costs (Monthly)
 
-## Tools Worth the Money
+| Tool | Purpose | Cost |
+|------|---------|------|
+| Notion | Idea database, status tracking | $0 (personal) |
+| Ahrefs | Keyword research | $99 |
+| DataForSEO | SERP scraping for outlines | $40 |
+| OpenAI API | GPT-4 Turbo for drafting | $120-180 |
+| Make.com | Workflow automation | $29 |
+| Grammarly Business | Editing safety net | $15 |
+| WordPress + Rank Math | Publishing & SEO | $0 (self-hosted) |
 
-- **Notion + Make.com** for pipeline automation ($18/month)
-- **Custom GPT-4 prompts** via OpenAI API (~$12/month at my volume)
-- **Surfer SEO** ($89/month) — only tool that consistently correlates with ranking gains
-- **Link Whisper** ($77/year) — pays for itself in three articles
-- **Ahrefs** ($129/month) — non-negotiable for the keyword intelligence layer
+**Total: ~$300-360/month for 25-30 published posts.** That's $10-14 per post versus $150-300 I used to pay freelancers.
 
-Total tool cost: ~$250/month. Previous freelancer budget: $2,800/month for equivalent output.
+## The One Trade-Off I Accept
 
-## The Honest Trade-Off
+The system produces structurally sound, SEO-optimized content that ranks. But it cannot originate *new* frameworks. Every proprietary concept—my "Content Compass" model, the "3-2-1 Repurposing Rule," the "Zero-Click Trust Metric"—came from me staring at a blank page, not from a prompt. Automation amplifies distribution of original thinking. It doesn't replace the thinking itself.
 
-You lose serendipity. Human writers occasionally connect dots I didn't know existed—a metaphor, a contrarian take, a story that becomes the article's soul. My system produces *competent* content at scale. It rarely produces *memorable* content.
+If you automate the thinking, you get generic commodity content that ranks for two weeks then disappears. I learned that the hard way with 47 posts in Q2 2023 that now get zero traffic.
 
-I accept this because 80% of my library targets commercial keywords where competence converts. The remaining 20%—brand pieces, thought leadership, link bait—I still write from scratch.
+## My Quality Gate Checklist
 
-## Numbers After 14 Months
+Before any post moves from "Draft" to "Ready" in Notion, it must pass:
 
-| Metric | Before | After |
-|--------|--------|-------|
-| Monthly articles | 16 | 55 |
-| Avg. time per article | 6.2 hours | 1.1 hours |
-| Organic traffic (month 14) | 31K | 187K |
-| Revenue per article | $340 | $290 |
-| Total monthly revenue | $5,440 | $15,950 |
+- [ ] Primary keyword in H1, first 100 words, and two H2s
+- [ ] Minimum three original data points (my analytics, client results, proprietary research)
+- [ ] Zero "in today's world" or "delve into" phrases
+- [ ] At least one vulnerable admission or failed experiment
+- [ ] Custom visual (screenshot, chart, diagram) every 400 words
+- [ ] Internal links to two pillar pages and one recent post
+- [ ] Meta description under 155 characters with active verb
 
-Revenue per article dropped because we're targeting longer-tail terms. Total revenue tripled.
+## Scaling Decision Matrix
 
-## What I'd Tell My Past Self
+| Monthly Posts | Recommended Approach |
+|---------------|---------------------|
+| 1-4 | Manual with AI editing assist only |
+| 5-12 | Semi-auto: AI outlines + human drafts |
+| 13-30 | Full system as described above |
+| 30+ | Add dedicated editor; split outline/draft/review across two people |
 
-Start with one article type. Product comparisons. Or how-to guides. Build the prompt, test fifty variations, measure rankings at ninety days. Don't automate everything at once.
+I'm currently at 28 posts/month. Next quarter I'll hire a part-time editor to handle Layer 4 so I can push to 40 without quality decay. The system scales; my attention doesn't.
 
-And never publish without reading every word. The moment you skip that step, quality decays faster than you can fix it.
+---
+
+**Start small.** Pick one repetitive task—outline research, meta description writing, internal link auditing—and build a single Make.com scenario for it. Run 10 posts through. Measure time saved versus quality delta. Only then add the next layer.
