@@ -2,33 +2,44 @@
 
 # How I Design AI Agent T-Shirts That Actually Sell
 
-I've been running a print-on-demand storefront for three years, and the single biggest shift in my workflow was learning to treat AI not as a one-click image generator but as a small team of agents with separate jobs. When I let one prompt do everything, I got muddy, generic tees. When I split the work into specialized agents — concept, art direction, generation, cleanup, mockup — my approval rate on designs went from roughly one in eight to about one in three, and my best-selling shirt of last year was produced entirely inside that pipeline.
+I started making AI-agent-themed tees because my desk job has me staring at terminals all day and I wanted something to wear that wasn't a boring logo shirt. The first batch sold out in two weeks. Here's the exact process I use now, including the parts that didn't work.
 
-Here's the exact system I use, with the tools, settings, and one trade-off I still haven't solved.
+## The Concept Stage
 
-## The agent split
+I sketch concepts around three visual languages: terminal/CLI aesthetics, node-graph diagrams, and abstract "agent" silhouettes. The terminal approach converts best. A simple black tee with green monospace text reading `agent.run()` or a stylized prompt box moves roughly 3x more units than abstract robot illustrations. People want to signal membership, not cosplay.
 
-I run five roles in a fixed order. Each one hands a structured artifact to the next, not just a chat message.
+I keep a running list in Notion of phrases that hit the right tone. Current top performers: "autonomous," "tool use," "orchestration," "planner," and "memory." Avoid anything that sounds like a corporate press release. "Revolutionizing" kills conversions.
 
-1. **Concept agent.** I give it a niche and a product type (e.g., "retro tech wear, unisex tee, $24 price point"). It returns a creative brief: theme, color palette with hex codes, typography style, and three layout options. I constrain it to a JSON schema so the downstream agents can parse it reliably. Roughly 40% of my concepts get rejected at this stage, which is cheap — I'd rather kill ideas before generating pixels.
+## Design Tools and Specs
 
-2. **Art direction agent.** Takes the brief and expands it into a generation prompt, a negative prompt, and a style reference list (e.g., "1970s screen print, limited palette, halftone texture"). It also specifies garment color and print area dimensions. This agent is where most of the quality lives; I spent two weeks tuning its system prompt and it repaid the effort immediately.
+I design in Figma at 4500x5400px (15x18 inches at 300 DPI), which covers most POD provider specs. For the typography-heavy tees, I use JetBrains Mono or IBM Plex Mono at 140-180pt for the hero text, with a secondary line in Inter at 48-60pt. The contrast between mono and sans-serif is the whole visual trick.
 
-3. **Generation agent.** I route this to an image model with seed control. I request four variants per brief at 1024×1024, then upscale the strongest to 4096×4096. Seed locking matters here — when a design lands, I can reproduce variations without drifting the style.
+Color palette stays tight: black tee + white/green text, or natural tee + black text. I tried a four-color palette with orange accents once and it looked like a conference giveaway. Two colors maximum.
 
-4. **Cleanup agent.** This is the unglamorous step that most people skip. I run the winning image through background removal, then vectorize at 80% fidelity with manual node cleanup on anything with fine lines. Screen printers reject soft edges; vector files are non-negotiable for me.
+For illustrations, I generate base concepts in Midjourney v6 with prompts like "minimalist line art of a robot hand holding a clipboard, terminal aesthetic, single weight stroke, no shading, white background" then trace over them in Figma with the pen tool. The tracing step is non-negotiable — raw AI output on fabric looks muddy, and the print-on-demand color profiles shift unpredictably.
 
-5. **Mockup agent.** It takes the vector, drops it onto three garment colors, and renders front/back lifestyle shots. I review these as a batch, not the raw art, because a design that looks great flat often dies on a shirt.
+## Print-on-Demand Setup
 
-## Settings I actually use
+I use Printful for fulfillment and Shopify for storefront. Printful's DTG (direct-to-garment) printing handles fine text well if you keep stroke widths above 2px in the source file. Anything thinner fractures on the press.
 
-- Generation: 4 variants, 28–35 inference steps, CFG scale 6–7.5. Above 8 I get overcooked contrast; below 6 the palette goes flat.
-- Upscale: 4×, then downscale to 14×18 inches at 300 DPI. That gives me a 4200×5400 px print area with margin to spare.
-- Vectorization threshold: 80% fidelity, but I raise it to 90% for designs with thin typography and accept the manual cleanup.
-- File delivery: vector plus a 300 DPI PNG fallback, both packaged per design.
+Product listing structure: one hero image (front mockup on a model), one flat lay, one detail shot of the print texture, and one size chart. Four images total. Listings with more than four images actually underperform in my testing — decision paralysis.
 
-## Where this breaks
+Pricing: base cost from Printful runs $12-14 for a standard cotton tee depending on color. I price at $28. That's a 50-57% margin, which covers ad spend and still leaves room. Pricing below $24 trains buyers to expect discount-bin quality.
 
-The honest trade-off: agent pipelines multiply failure modes. When the concept agent misreads a niche, the art direction agent faithfully executes a bad brief, and I don't catch it until mockup review — which means I've spent generation credits and time on a dead end. I've added a cheap "sanity check" step where the concept agent critiques its own brief against a checklist (palette coherence, typography legibility at 6 inches, brand fit), and that catches maybe half the problems. The other half I still catch by eye. If you need 100% hands-off, this system isn't it; it's closer to 70% hands-off, and the remaining 30% is where the money is.
+## The Honest Limitation
 
-If you're starting, build just the concept-to-generation loop first and run it for two weeks before adding cleanup and mockup automation. The boring steps are where the quality actually compounds.
+Here's what doesn't work: trend-chasing. I tried making tees around specific agent frameworks and model names. Those sell for about six weeks then die completely, and I'm left with inventory risk if I ever move to bulk ordering. The evergreen winners are conceptual phrases that work regardless of which tool someone uses. "Tool use" sells today and will sell whenever someone builds a new agent framework.
+
+Also, black tees show every lint speck in product photos. I iron each sample with a lint roller before shooting. Annoying but visible.
+
+## Quick Checklist Before Publishing
+
+- Source file at 300 DPI minimum
+- Text stroke weight verified above 2px
+- Mockups shot on neutral backgrounds
+- Size chart included
+- Two-color palette confirmed
+- Product title under 80 characters
+- Description mentions fabric weight (I use 6oz cotton for the standard line)
+
+That's the whole system. Start with one phrase, one font, one color, and iterate from there.
