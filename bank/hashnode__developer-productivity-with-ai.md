@@ -1,49 +1,43 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Control
+# How I Actually Use AI to Ship Code Faster (And Where It Slows Me Down)
 
-I write production backend code every day, and AI has become part of my workflow the same way a second monitor did a few years ago. It is not a magic button. It is a fast, occasionally wrong junior partner that I have learned to manage. Here is the exact system I use to get real speed without letting hallucinated APIs or bloated diffs into my repositories.
+I've been writing software for about eight years, and for the last two I've had an AI assistant open in a side pane on nearly every task. My output went up, but not in the ways the marketing suggests. Here's what actually changed, what stayed the same, and the one place I had to deliberately stop using it.
 
-## The Setup I Actually Use
+## The setup that works for me
 
-I keep three tools in rotation and use each for one job:
+I keep it simple: VS Code with GitHub Copilot inline, plus a separate chat window (Claude or ChatGPT depending on the task) for reasoning-heavy work. No custom agents, no fancy orchestrators. Two tools, two jobs.
 
-- **GitHub Copilot** in VS Code for inline completions while typing
-- **Claude** in a browser tab for architecture questions, refactoring plans, and anything where I need to paste more than a screen of context
-- **Cursor** only when I want the editor to apply a multi-file edit and I am willing to review every hunk manually
+Copilot earns its keep on **boilerplate and pattern continuation**. Generating a CRUD endpoint from an existing one in the same file. Writing the seventh similar React component. Filling in TypeScript types when I've already typed the first three. These are low-risk, high-frequency tasks, and the suggestion is right often enough that I accept it without slowing down. Roughly 30% of my keystrokes are now accepted completions.
 
-I do not let any of them commit or open PRs. Every line that reaches the codebase passes through my hands first.
+The chat window is for **exploration, not generation**. "Here's a stack trace and the relevant code — what are three plausible causes?" or "I want to migrate this module from Express to Fastify; what's the dependency graph I should worry about?" I rarely paste code in and say "write this for me." I ask it to reason, then I write.
 
-## Where the Speed Actually Comes From
+## Where the real time savings happen
 
-Most of my gains come from four small habits, not from asking an AI to "write the feature."
+The biggest win isn't typing less — it's **context switching less**. Before, I'd leave my editor to read docs, search Stack Overflow, or re-read a framework's source. Now I can ask a focused question and stay in flow. A task that used to take 40 minutes of tab-hopping takes 15. Across a day with 6-8 such interruptions, that compounds.
 
-### 1. I write the spec in comments before any code
+Second win: **first drafts of tests**. I write the happy-path test myself, then ask the model to generate edge cases I haven't considered. I review each one, delete the garbage (there's always some), and keep maybe 60%. Still faster than brainstorming alone, and it catches real bugs — null inputs, boundary values, race conditions in async code.
 
-Before touching implementation, I write a short block comment describing inputs, outputs, error cases, and edge cases. Then I ask the AI to propose an approach in plain English, not code. If the approach is wrong, I correct it in one sentence. Only then do I let it draft implementation. This single habit cut my rework time roughly in half because the model stops guessing at intent.
+Third: ** Rubber-ducking with infinite patience**. Explaining a bug out loud to a model that responds coherently forces me to articulate assumptions. Half the time I solve it mid-explanation before the reply even loads.
 
-### 2. Boilerplate and tests, never logic I do not understand
+## Where it actively hurts
 
-I happily generate CRUD endpoints, DTO mapping, serialization, and unit test scaffolding. I do not generate business rules I have not reasoned about. The test scaffolding is especially valuable: I prompt with "write tests for these three behaviors: X, Y, Z" and then delete the cases that assert implementation details instead of outcomes.
+Here's the honest part: **AI makes me lazy about reading code I didn't write.** When I accept a suggestion, I skim it. Two months ago I merged a function that looked correct but had an off-by-one in a pagination offset. It passed the tests I had. It didn't pass production. I spent four hours debugging something I should have caught in thirty seconds of careful reading.
 
-### 3. Debugging with a forced root-cause step
+The fix I adopted: **never accept a suggestion I can't explain line by line.** If I can't, I reject it and write it myself. This rule costs me maybe 10% of the speed gains, but it eliminated the "mystery code" problem.
 
-When a test fails or a request 500s, I paste the error, the relevant function, and the stack trace. I explicitly ask: "Give me three possible root causes ranked by likelihood, and do not propose a fix yet." Forcing the diagnosis first prevents the model from applying a patch that makes the error disappear while hiding a real bug.
+Other places it hurts:
 
-### 4. Refactoring in small, reviewed chunks
+- **Debugging subtle logic bugs.** The model is confidently wrong about concurrency and state. It will tell you a race condition is fine. Trust it on syntax, never on timing.
+- **Learning a new library.** It hallucinates APIs that don't exist. I've lost hours chasing methods that were plausible but fictional. For new frameworks, I go to the docs first.
+- **Refactoring large codebases.** It doesn't hold enough context. It'll suggest changes that break callers three files away. I do refactors manually now, using AI only for small, local transformations.
 
-I never accept a "refactor this whole module" prompt. I ask for one transformation at a time: "extract this validation into a pure function," then "rename these parameters for clarity," then "move this to the repository layer." Each diff is small enough to review in under a minute, which keeps me the actual author of the code.
+## The metric that matters
 
-## The Numbers
+I tracked my time for a month. Feature delivery: roughly 25% faster. Bug rate on new code: unchanged. Bug rate on *accepted AI suggestions* specifically: 40% higher than code I wrote by hand. That second number is why the "can I explain this line" rule exists.
 
-On a typical week I ship about the same feature count as before, but I spend noticeably less time on mechanical work. Roughly six hours a week move from typing and debugging toward design and review. My PRs are smaller, and review comments from teammates focus on intent rather than syntax. Test coverage on new code is higher because generating tests became cheap.
+## My recommendation
 
-## The Honest Limitation
+Use AI as a **fast junior developer who never sleeps but also never takes responsibility**. Let it draft, let it suggest, let it rubber-duck. You remain the engineer. Review everything like it was written by someone who doesn't understand your system — because in a real sense, it doesn't.
 
-The biggest trade-off is confidence theater. AI suggestions look finished. They compile, they pass the obvious happy path, and they use plausible names. But they regularly invent methods on libraries that do not exist, especially for less popular frameworks or newer versions of common ones. I once accepted a generated migration that referenced a column rename API that sounded right and was completely fictional. It failed only at runtime in staging.
-
-My fix is boring: I verify every external API call against the actual documentation or source, and I run the generated code before I trust it. The speed gain disappears if I skip review. That is the tax, and it is non-negotiable.
-
-## A Rule I Never Break
-
-If I cannot explain every line of a diff in a code review without looking it up, I do not merge it. AI makes me faster at producing code. It does not make me faster at owning it. The moment I blur that line, the productivity gain becomes technical debt with a clean commit message.
+The productivity gain is real. The quality risk is also real. The difference between the two is just discipline.
