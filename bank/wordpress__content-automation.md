@@ -1,51 +1,58 @@
 # Content automation
 
-# Content Automation: What Actually Saves Time (And What Just Moves the Work Elsewhere)
+# The Content Automation Stack I Actually Run (And Where It Breaks)
 
-I have automated content production for three sites now, and the honest summary is this: automation saves me roughly twelve hours a week, but only after I spent about forty hours getting it wrong first. Most of what gets sold as "content automation" is really content *assembly* — moving the same manual labor into a different window of the day. The kind that actually compounds is narrower and less glamorous than the tool demos suggest.
+I automate roughly 60% of my content pipeline. Not because I'm lazy — because the other 40% is where the actual money is.
 
-Here is what I have running right now, what it costs, and where it breaks.
+Let me be specific. I run a small portfolio of WordPress sites in the home-improvement and outdoor-gear niches. My automation stack has four layers: keyword intake, draft generation, on-page formatting, and publishing. Each layer saved me a different amount of time, and each one has a failure mode I've learned to live with.
 
-## The Stack I Actually Use
+## Layer 1: Keyword intake
 
-Four tools, no more. I tried nine over a two-year stretch and kept four.
+I use a Google Sheets template I built three years ago. It pulls from three sources: Ahrefs (keywords with KD under 30), Reddit threads in relevant subreddits, and Amazon product titles (for product-focused posts). Every Monday I spend about 45 minutes reviewing the sheet and tagging each keyword with an intent label: informational, commercial, or transactional.
 
-**1. A scheduling layer.** I publish on a fixed cadence — two long posts a week, one short update. Buffer handles the social side; the blog itself runs on WordPress with WP-Cron for timed publishing. Total cost: about twelve dollars a month. The scheduling layer is the least exciting part of the stack and also the part that has never once failed me.
+That 45 minutes is manual on purpose. I tried automating the tagging with a classification prompt, and it kept confusing "best" queries with "how to" queries. The error rate was around 20%, which is worse than just doing it myself.
 
-**2. A research and outline assistant.** I use a single LLM with a fixed prompt template to turn a seed keyword into an outline with H2s, a suggested angle, and a list of questions the post should answer. I do not let it write the post. The outline takes about four minutes instead of twenty-five. Cost: API usage, roughly eight dollars a month at my volume.
+## Layer 2: Draft generation
 
-**3. A templated image pipeline.** Canva templates with locked brand elements, triggered by a Zapier webhook when a post moves to "draft" status. Featured image, Pinterest pin, and one social graphic, generated in about ninety seconds. Cost: Canva Pro plus Zapier, roughly twenty-two dollars a month.
+This is where most of my time savings live. I use a Python script that takes a keyword plus a SERP scrape (top 5 results, extracted headings and key points) and sends it to an LLM with a structured prompt. The prompt asks for:
 
-**4. A repurposing queue.** One long post becomes four shorter pieces: a LinkedIn post, a short-form script, an email newsletter segment, and a thread. I batch these on Sundays. The automation here is a spreadsheet that tracks which source post each derivative came from and when it last ran, so I do not accidentally repost the same piece twice.
+- A title under 60 characters
+- An outline with H2s and H3s
+- A 1,200–1,800 word draft
+- A meta description
+- Three internal link suggestions
 
-Total monthly cost: around forty-two dollars. Time saved after setup: about twelve hours a week, most of it in the image and repurposing steps.
+The script outputs Markdown files into a local folder. I review every single draft. Average review time is 25 minutes per post — down from about 90 minutes when I wrote from scratch. That's a 65-minute saving per post, which compounds fast across 8–12 posts a week.
 
-## The Step That Refuses to Automate
+The trick that made this work was constraining the prompt. My first version said "write a helpful article" and produced fluff. The current prompt specifies word count, heading structure, and a tone instruction: "write like someone who has used the product, not like a marketer." Big difference.
 
-Writing the first draft. I have tried every approach: full AI drafts, sentence-by-sentence generation, voice-to-text dumps fed into a model for polishing. The drafts that come back are coherent and lifeless. They rank adequately for low-competition terms and they do not build an audience. Every post that has ever brought me repeat readers was written by hand in a text editor with the outline on one side of the screen.
+## Layer 3: On-page formatting
 
-I now use AI to generate the outline, three to five reference links, and a list of objections a skeptical reader might raise. Then I write. The writing takes the same two to three hours it always did. What changed is that I no longer spend forty minutes staring at a blank document deciding what to say, because the outline already settled that.
+I use a small WordPress plugin I wrote (about 120 lines of PHP) that reads the Markdown files, converts them to Gutenberg blocks, and creates draft posts. It also:
 
-This is the honest limitation I would put in front of anyone: **automation did not make me faster at writing. It made me faster at everything around writing, which protected the writing time instead of crowding it.** If your goal is to publish more by writing less, the tools will help you publish more of nothing. If your goal is to write the same amount but stop losing two evenings to image resizing and social scheduling, the tools will give you those evenings back.
+- Sets the featured image from a stock photo pool I pre-licensed
+- Adds the meta description to my SEO plugin
+- Assigns categories and tags based on keyword intent
 
-## How I Set It Up (In Order, Because Order Matters)
+This layer saves maybe 10 minutes per post. Small, but it's the part that prevents me from skipping posts on busy days.
 
-1. **Nail the cadence before touching a tool.** I published manually for three months on a fixed schedule. Only after the schedule was real did I automate it. Automating a schedule you do not actually keep just produces silence on a timer.
-2. **Build the outline prompt last, not first.** I wrote thirty posts by hand, then reverse-engineered what I actually needed from an outline assistant. The prompt I use now is four sentences long and specific to my niche. Prompts borrowed from other creators' templates never fit.
-3. **One tool per bottleneck.** I added the image pipeline only after I measured that images were taking me ninety minutes a week. I added repurposing tracking only after I reposted the same thread twice and got called out for it. Never install a tool to solve a problem you have not measured.
-4. **Keep a manual override for everything.** Every automated step has a documented fallback: if Zapier fails, I can build the image set in twelve minutes by hand; if the outline API is down, I outline on paper. A single broken integration should never block a publication.
+## Layer 4: Publishing
 
-## Numbers From the Last Quarter
+I do not automate publishing. Ever. Every post goes live only after I've read it in the WordPress preview, checked mobile rendering, and confirmed the links work. This is my last quality gate and I refuse to delegate it.
 
-- Posts published: 24 (target was 24, hit exactly)
-- Time spent writing: 71 hours total, about 3 hours per post
-- Time spent on images, scheduling, and repurposing: 14 hours, down from roughly 55 before automation
-- Subscriber growth: 18% over the quarter, which I attribute mostly to the repurposing queue keeping old posts in circulation
+## Where it breaks
 
-I do not have a clean A/B on whether automation improved reach. I can say that publishing consistently — which the automation made possible — correlated with growth, and that the growth stopped during a two-week period when I disabled the scheduling layer to test. That is not proof, but it is the closest I have.
+Here's the honest trade-off: automation makes it easy to publish mediocre content at scale. I've caught myself approving drafts that were "good enough" instead of "actually good." The volume pressure crept in and quality dipped for about two months before I noticed my bounce rate climbing.
 
-## The Trade-Off Nobody Mentions
+My fix was a rule: no more than 3 posts per site per week, regardless of how many drafts are ready. If I have 12 drafts queued, 9 of them wait. This single constraint did more for my traffic than any tool.
 
-Automation makes your content more uniform. My posts now have the same image dimensions, the same intro structure, the same call-to-action block. That consistency helps a small operation look professional. It also means my best-performing post and my worst-performing post look almost identical, and a reader has no visual signal for when I am phoning it in versus when I have something important to say. I am currently experimenting with breaking the template once a month on purpose — a different format, a longer image, no CTA — to see whether that variation earns attention I am otherwise trading away for efficiency.
+## The numbers
 
-If you are starting from zero: do not automate yet. Write ten posts by hand, find out which steps actually eat your time, then automate those specific steps. The tools will still be there when you are ready, and they will be cheaper.
+- Time per post: ~25 minutes review + ~5 minutes publishing = 30 minutes total
+- Weekly output per site: 2–3 posts
+- Monthly cost: ~$45 (API calls, stock photos, tool subscriptions)
+- Revenue per site: varies, but the automation pays for itself within the first month
+
+If you're starting this, my advice is to automate layer 1's data collection first, then layer 3's formatting, and only touch layer 2 once you have a prompt you've tested on 20+ posts. Skip layer 4 entirely.
+
+The biggest win isn't speed. It's consistency. I publish on schedule now, and that alone improved my indexing rate.
