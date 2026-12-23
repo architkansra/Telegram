@@ -1,49 +1,59 @@
 # Automation merch quote
 
-# How I Build Automation Merch Quote Pins That Actually Get Saved
+# Automating Merch Quotes: How I Stopped Losing Hours to Manual Estimates
 
-I run a small print-on-demand side that feeds Pinterest pins into a merch pipeline, and the highest-performing category by saves is automation-themed quote designs. Not hustle-culture slogans. Quiet, slightly dry ones about machines doing the boring parts. Think "I automated the tedious part" on a mug, or "Let the script handle it" on a tote. These pins don't go viral in clicks, but they get saved by engineers, ops people, and solo founders who later buy. That saved-to-purchase lag is the whole game, and it's why I treat each pin as a long shelf-life asset rather than a traffic grab.
+I run a small custom merch shop — shirts, hoodies, tote bags, the usual. For the first year, every quote was a manual spreadsheet exercise. A customer would email "50 hoodies, 3 colors, embroidery on chest," and I'd open four supplier tabs, check blank costs at different quantity breaks, factor in print setup fees, add margin, and type it all back into an email. Forty-five minutes per quote, sometimes more. Half the time the customer had already gone elsewhere.
 
-## The Design System I Use Every Time
+So I built an automation. Here's exactly what it does, what it cost me, and where it still breaks.
 
-I keep a Figma file with three locked templates: a square 1000x1000, a tall 1000x1500, and a story 1080x1920. Every automation quote pin is generated from one of these, never from scratch. The template has:
+## The Stack
 
-- A two-color palette: off-white background (#F6F4EF) and near-black text (#1A1A1A), with one accent color per quote category (amber for developer quotes, slate blue for ops quotes, sage for founder quotes).
-- One display font for the quote (I use Space Grotesk Bold) and one mono font for the small "merch available" line (JetBrains Mono).
-- A 40px safe margin on all sides because Pinterest crops aggressively on mobile.
-- A subtle grid or dot pattern at 4% opacity so flat backgrounds don't look like screenshots.
+I didn't buy a SaaS quoting tool. I tried three and none fit merch well because margin rules for blanks differ from decoration, and decoration depends on stitch count or print area. Instead I wired together:
 
-I export as PNG at 2x, which lands around 350-500KB per pin. Anything heavier and Pinterest's uploader chokes on batch runs.
+- **Airtable** as the quote database (free tier, then $20/mo)
+- **Zapier** to catch form submissions and trigger actions ($29/mo, Starter plan)
+- **A custom Python script** on a $5/mo DigitalOcean droplet that calculates blank + decoration + shipping + margin
+- **SendGrid** for the outgoing quote email ($19/mo for 50k emails)
 
-## Quote Sourcing and the Rule That Keeps Me Out of Trouble
+Total: about $73/mo. I recovered that in the first week from two quotes I would have missed.
 
-I maintain a Notion database of quotes. Roughly 60% are original lines I write, 30% are public-domain tech-adjacent sayings, and 10% are licensed short quotes under 15 words. I never pin anything longer than a sentence because long text fails on mobile thumbnail size. My rule: if the quote needs more than two lines at 48pt, it's not a pin, it's a product description.
+## How a Quote Flows Now
 
-I tag each quote with a persona (developer, ops, founder, maker) and a mood (dry humor, earnest, slightly sarcastic). That tagging drives which template variant and accent color I assign later.
+1. Customer fills a form on my site: product type, quantity, decoration method, artwork file link, zip code.
+2. Zapier catches the submission and POSTs the JSON to my droplet endpoint.
+3. Python pulls the current blank cost from a cached supplier CSV (refreshed nightly via cron), calculates decoration cost based on method (embroidery uses stitch-count tiers; screen print uses color count × quantity breaks), applies my margin rules, adds estimated shipping from a zone table, and returns a quote object.
+4. Zapier writes the result into Airtable as a new record with status "Draft."
+5. A second Zap sends the formatted email via SendGrid with a "reply to accept" link.
 
-## The Build Pipeline (About 40 Minutes Per Batch of 12)
+The whole thing runs in about 8 seconds. I get a Slack ping with the quote summary. If the customer replies "accept," another Zap flips the Airtable status to "Approved" and creates a production ticket.
 
-1. Pull 12 quotes from the Notion database, filtered to ones not pinned in the last 90 days.
-2. Drop them into a Figma plugin called Batch Studio that swaps text layers per variant. I run all three aspect ratios in one pass.
-3. Auto-export with a naming convention: `quote-slug_aspect_persona.png`. Example: `let-the-script-handle-it_tall_dev.png`.
-4. Run a small Node script that reads the filename and writes a CSV with title, description, link, and tags. The description is templated: quote + one sentence about the merch + a CTA line. I keep descriptions under 200 characters because longer ones get truncated in the feed.
-5. Upload via Pinterest's bulk CSV import with a board destination per persona. I separate boards because mixed boards tank save rates in my experience.
-6. Schedule pins 2-3 days apart using a scheduler at 9:15 AM in the target timezone. I avoid Monday mornings, which underperform for this audience.
+## The Margin Rules (The Part That Took Longest)
 
-## The Merch Link Strategy
+This is where most generic tools fail. My rules:
 
-The pin links to a landing page, not directly to a product page. The landing page shows the quote on 3-4 product mockups (mug, tee, tote, sticker) with one click to checkout. Direct-to-product links convert worse because buyers want to see options. I use a simple page builder and keep load time under 1.2 seconds; slower pages lose the click-to-purchase handoff entirely.
+- Blanks: cost + 40% markup
+- Decoration: cost + 55% markup (higher because of setup labor)
+- Orders under $200: flat $15 handling fee
+- Orders over $1,000: 5% discount on total
+- Rush (under 5 business days): +25%
 
-## One Honest Limitation
+Encoding these as nested if-statements in Python took an afternoon. The tricky part was embroidery, where stitch count scales non-linearly. I built a tier table: 0–5k stitches, 5k–10k, 10k+. Each tier has a base fee plus per-1k increments. That alone cut quote variance by about 12% compared to my old gut estimates.
 
-The whole system assumes the audience actually wants merch with these quotes on it, and that's the part I can't automate. Pins get saved by people who find the quote funny, but saved doesn't mean bought. My conversion from save to sale is low and inconsistent, and I've accepted that. What the pipeline does reliably is keep a steady drip of evergreen pins in front of a niche audience with near-zero marginal effort after setup. If the merch itself doesn't resonate, no amount of pin optimization fixes it. I've had quotes I loved get 400 saves and zero sales, and quotes I thought were throwaway hit 40 sales. The pins are the distribution layer. The product is the product.# Automation Merch Quote Pins: My Evergreen Pinterest System
+## What Broke (And Still Breaks)
 
-I sell print-on-demand merch aimed at people who build and run automations — developers, ops folks, founders, solo consultants. The pins that consistently earn saves and clicks are not lifestyle shots or mockup carousels. They are text-first quote pins: a dry one-liner about automation on a clean background, linking to a product page. This piece is the exact system I use to produce them, batch them, and keep them working months after upload.
+Supplier pricing changes. My nightly CSV refresh catches most of it, but one supplier updated their site layout and my scraper silently returned cached stale prices for 11 days before I noticed. I now have a sanity check: if blank cost for any item shifts more than 15% day-over-day, the script flags it and holds the quote for manual review instead of sending. That's saved me twice.
 
-## Why Quote Pins and Not Mockups
+Artwork is the other weak point. If a customer uploads a 72dpi JPEG for a 12-inch screen print, the quote goes out fine, but production comes back impossible. I added a form field asking for dimensions and DPI, and the script warns (but doesn't block) when inputs look wrong. Blocking would lose orders; warning keeps me in the loop.
 
-Mockup pins look great and convert poorly for cold traffic. A mug on a desk tells the viewer nothing about why they should care. A quote pin tells them everything in 1.5 seconds: this is for people like me. The merch is the reward after the resonance. My rough ratio: for every 100 saves on a quote pin, I see 3 to 6 clicks to the store, and roughly 1 sale per 40-60 clicks depending on product price. Those numbers are modest, but they are stable, and stability is what makes a Pinterest channel worth maintaining.
+## Honest Trade-Off
 
-## The Template Rules I Never Break
+The system is great for standard orders. It's mediocre for anything custom-shaped: all-over print, cut-and-sew, or items from suppliers without structured pricing pages. For those, I still quote manually — maybe 3–4 times a month. I considered building a more flexible rules engine, but the maintenance cost would exceed the time saved. The 80/20 rule holds here: automating the common cases bought back roughly 6 hours a week, which I now spend on sourcing new products instead of typing numbers.
 
-I work in Figma with one master file containing three frames: 1000x1000, 1000x150
+## Results After Six Months
+
+- Quote turnaround: 45 minutes → under 10 seconds
+- Quote volume I can handle: ~4/day before → ~15/day now
+- Conversion rate on quotes: 22% → 31% (I attribute this to speed — customers quote-shop, and being first matters)
+- Margin accuracy: within 3% of final invoice on 94% of orders
+
+If you're quoting merch manually and it's eating your week, start with just the Airtable + form + email piece. You don't need the Python layer until the volume justifies it. But if you do build it, put the sanity checks in from day one — silent stale pricing is worse than no automation at all.
