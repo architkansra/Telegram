@@ -32,11 +32,11 @@
   "last_commit": "12538fc17290c2af9478c6a9b2ec34df291f5e0d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Tell HN: Claude Is Stopping My Everything",
+    "topic": "5 ways to practice a tech talk (or your next standup) before it counts [career]",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -231,7 +231,8 @@
     "how-a-solo-creator-used-a-12-make-com-scenario-to-auto-gener": 1798023435.5134864,
     "how-i-built-a-387-monthly-mrn-agent-that-monitors-upwork-rfp": 1798023643.4765916,
     "an-n8n-workflow-that-scrapes-reddit-r-forhire-every-hour-wri": 1798026021.0575793,
-    "tell-hn-claude-is-stopping-my-everything": 1798028486.0851722
+    "tell-hn-claude-is-stopping-my-everything": 1798028486.0851722,
+    "5-ways-to-practice-a-tech-talk-or-your-next-standup-before-i": 1798028516.9503012
   },
   "warmup": {
     "last_run": "2026-12-23 11:59",
