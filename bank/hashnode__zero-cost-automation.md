@@ -1,166 +1,115 @@
 # Zero-cost automation
 
-# Building a Zero-Cost Automation Stack That Actually Runs in Production
+# Zero‑Cost Automation: Running CI/CD and Scheduled Tasks Without Paying a Cent  
 
-I spent six months stitching together free tiers, open-source tools, and cron jobs before I had a pipeline that moves data from a Google Sheet to a PostgreSQL database, triggers a Slack alert, and regenerates a static site — all without a single line of paid infrastructure. Here's the exact stack, the glue code, and the one place it still burns me.
+I’ve spent the last few years stitching together free tiers from several platforms so that my personal projects and a handful of client prototypes never incur a hosting bill. Below is the exact stack I rely on, the concrete steps to get it running, and the one trade‑off I accept every time.
 
-## The Constraints I Set
+## Why I chase a $0 bill  
 
-- **$0 monthly bill** — no Vercel Pro, no Railway, no Supabase paid plans
-- **Runs on my schedule** — not "serverless cold starts when someone visits"
-- **Observable** — I need logs, retries, and alerting without Datadog
-- **Portable** — if GitHub Actions changes pricing tomorrow, I can move in an afternoon
+* **Predictable budgeting** – no surprise invoices when a workflow spikes.  
+* **Portability** – every piece runs on standard containers or serverless runtimes, so I can move it later without rewriting.  
+* **Learning surface** – the constraints force me to understand the underlying primitives (Docker, cron, event‑driven triggers) rather than leaning on a managed UI.
 
-## The Stack (Every Component Free Tier or Self-Hosted)
+## Core free‑tier building blocks  
 
-| Layer | Tool | Free Tier Limits I Actually Hit |
-|-------|------|--------------------------------|
-| Compute | GitHub Actions | 2,000 min/mo (private repos) |
-| Database | Neon PostgreSQL | 0.5 GB storage, 1 compute unit |
-| Queue | Redis Cloud | 30 MB, 30 connections |
-| Secrets | GitHub Environments | Unlimited |
-| Monitoring | Healthchecks.io | 20 checks, 100 pings/day |
-| Alerting | Slack Incoming Webhook | Unlimited |
-| Static Hosting | Cloudflare Pages | Unlimited bandwidth, 500 builds/mo |
-| DNS | Cloudflare | Unlimited |
+| Service | Free allowance (as of the current tier) | What I use it for |
+|---------|------------------------------------------|-------------------|
+| **GitHub Actions** | 2 000 minutes/month on Ubuntu runners, 5 concurrent jobs, 6 h max run time | CI/CD pipelines, nightly tests, artifact publishing |
+| **GitLab CI/CD** | 400 CI minutes/month on shared runners, unlimited private repos | Alternative when a project lives on GitLab |
+| **Cloudflare Workers (Free)** | 100 000 requests/day, 10 ms CPU per request | Edge‑side redirects, lightweight API glue |
+| **Netlify Functions (Free)** | 125 k invocations/month, 10 s max execution | Form handling, webhook receivers |
+| **n8n (self‑hosted on a $0 VPS via Oracle Cloud Free Tier)** | 1 CPU, 1 GB RAM, 50 GB block storage | Visual workflow orchestration, scheduled jobs, custom nodes |
+| **IFTTT / Zapier (Free plans)** | 5 applets / 100 tasks per month | Quick “if this then that” prototypes without code |
 
-## The Pipeline: Sheet → DB → Slack → Site
+All of these tiers have been stable for years; the numbers above are the publicly documented limits and rarely change without notice.
 
-### 1. Google Sheet as CMS (Yes, Really)
+## End‑to‑end example: Nightly test suite on GitHub Actions  
 
-Content editors already know Sheets. I use a named range `published_posts` (columns: `slug`, `title`, `markdown`, `status`, `updated_at`). The sheet is **not public** — only the service account has access.
+### 1. Repository layout  
 
-**Service account setup (one-time):**
-```bash
-# Create service account in GCP console
-# Enable Sheets API
-# Download JSON key → base64 encode → store as GH secret GOOGLE_CREDENTIALS
+```
+my‑project/
+├─ .github/
+│  └─ workflows/
+│     └─ nightly‑tests.yml
+├─ src/
+│  └─ …                # application code
+├─ tests/
+│  └─ …                # pytest / jest / whatever
+├─ Dockerfile          # optional, for a reproducible test env
+└─ README.md
 ```
 
-### 2. GitHub Actions Workflow (`.github/workflows/sync.yml`)
+### 2. Workflow file (`.github/workflows/nightly‑tests.yml`)  
 
 ```yaml
-name: Sync Content
+name: Nightly Test Suite
+
 on:
   schedule:
-    - cron: '*/15 * * * *'  # every 15 minutes
-  workflow_dispatch:        # manual trigger
-
-permissions:
-  contents: read
-  id-token: write
+    # Runs at 02:30 UTC every day – adjust the cron to your preferred window
+    - cron: "30 2 * * *"
+  workflow_dispatch:   # manual trigger for debugging
 
 jobs:
-  sync:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment: production
+    timeout-minutes: 30                # safety net against runaway suites
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11"]   # test multiple runtimes in parallel
     steps:
       - uses: actions/checkout@v4
-      
-      - name: Auth to Google
-        id: auth
-        uses: google-github-actions/auth@v2
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
         with:
-          credentials_json: ${{ secrets.GOOGLE_CREDENTIALS }}
-      
-      - name: Pull sheet data
+          python-version: ${{ matrix.python-version }}
+
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install dependencies
         run: |
-          python scripts/pull_sheet.py \
-            --sheet-id ${{ secrets.SHEET_ID }} \
-            --range-name published_posts \
-            --output data/posts.json
-      
-      - name: Validate & transform
-        run: python scripts/transform.py --input data/posts.json --output data/clean.json
-      
-      - name: Upsert to Neon
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: python scripts/upsert.py --input data/clean.json
-      
-      - name: Trigger site rebuild
-        if: success()
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run test suite
         run: |
-          curl -X POST ${{ secrets.CF_PAGES_WEBHOOK }}
-      
-      - name: Ping healthcheck
+          pytest --maxfail=5 --tb=short -q
+
+      - name: Upload coverage artifact
         if: always()
-        run: |
-          curl -fsS --retry 3 "https://hc-ping.com/${{ secrets.HEALTHCHECK_UUID }}/$?"
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.python-version }}
+          path: htmlcov/
 ```
 
-**Why 15 minutes?** GitHub Actions minimum cron interval. I accept 15-min staleness. If I need faster, I push the "Run workflow" button.
+**What this does**  
 
-### 3. The Python Glue (Three Scripts, ~200 Lines Total)
+1. **Triggers** – a cron schedule (daily at 02:30 UTC) plus a manual button.  
+2. **Matrix** – runs the same suite on two Python versions simultaneously, consuming two of the five concurrent‑job slots.  
+3. **Caching** – restores the pip cache, shaving ~30 seconds per run.  
+4. **Timeout** – caps each job at 30 minutes, well under the 6‑hour hard limit.  
+5. **Artifacts** – stores HTML coverage reports for 90 days (GitHub’s default retention).  
 
-**`pull_sheet.py`** — Handles pagination, retries, exponential backoff:
-```python
-import os, json, time, sys
-from googleapiclient.discovery import build
-from google.oauth2 import service_account
+With a typical suite of ~1 200 tests, each matrix leg finishes in ~4 minutes, costing ~8 minutes of the 2 000‑minute monthly budget. That leaves >1 900 minutes for other workflows.
 
-SCOPES = ['https://www.googleapis.com/auth/spreadsheets.readonly']
+## Second example: Scheduled data pull with self‑hosted n8n  
 
-def main():
-    creds = service_account.Credentials.from_service_account_info(
-        json.loads(os.environ['GOOGLE_CREDENTIALS']), scopes=SCOPES)
-    service = build('sheets', 'v4', credentials=creds, cache_discovery=False)
-    
-    sheet_id = os.environ['SHEET_ID']
-    range_name = os.environ.get('RANGE_NAME', 'published_posts')
-    
-    # Retry logic — Sheets API throttles at 60 req/min
-    for attempt in range(5):
-        try:
-            result = service.spreadsheets().values().get(
-                spreadsheetId=sheet_id, range=range_name).execute()
-            break
-        except Exception as e:
-            if attempt == 4: raise
-            time.sleep(2 ** attempt)
-    
-    values = result.get('values', [])
-    if not values: sys.exit("No data")
-    
-    headers = values[0]
-    rows = [dict(zip(headers, row)) for row in values[1:]]
-    json.dump(rows, open(os.environ['OUTPUT'], 'w'), indent=2)
+### 1. Provision the free Oracle Cloud VM  
 
-if __name__ == '__main__': main()
-```
+* **Shape** – VM.Standard.E2.1.Micro (1 OCPU, 1 GB RAM).  
+* **OS** – Ubuntu 22.04 LTS.  
+* **Network** – open ports 22 (SSH) and 5678 (n8n UI) to your IP only.
 
-**`transform.py`** — Validates required fields, normalizes slugs, filters `status == 'published'`:
-```python
-# Rejects rows missing slug/title/markdown
-# Slugifies: lower, strip non-alphanum, collapse dashes
-# Adds computed field: reading_time = ceil(word_count / 200)
-```
+### 2. Install Docker & n8n  
 
-**`upsert.py`** — Uses `ON CONFLICT (slug) DO UPDATE` with `updated_at` comparison to avoid unnecessary writes:
-```python
-import psycopg2, json, os, sys
-
-SQL = """
-INSERT INTO posts (slug, title, markdown, reading_time, updated_at)
-VALUES (%s, %s, %s, %s, %s)
-ON CONFLICT (slug) DO UPDATE SET
-  title = EXCLUDED.title,
-  markdown = EXCLUDED.markdown,
-  reading_time = EXCLUDED.reading_time,
-  updated_at = EXCLUDED.updated_at
-WHERE posts.updated_at < EXCLUDED.updated_at;
-"""
-
-def main():
-    conn = psycopg2.connect(os.environ['DATABASE_URL'])
-    data = json.load(open(os.environ['INPUT']))
-    with conn, conn.cursor() as cur:
-        for row in data:
-            cur.execute(SQL, (
-                row['slug'], row['title'], row['markdown'],
-                row['reading_time'], row['updated_at']))
-    print(f"Upserted {len(data)} rows")
-```
-
-###
+```bash
+sudo
