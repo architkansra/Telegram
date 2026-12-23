@@ -1,50 +1,34 @@
 # Content automation
 
-# How I Automated 80% of My Content Pipeline (And the 20% I Still Do by Hand)
+# How I Automated 80% of My Content Workflow Without Losing My Voice
 
-I run a content operation that publishes across a blog, an email list, and two social channels. At peak, I was spending roughly 25 hours a week just moving drafts between tools and formatting posts. That number is now closer to 5, and the quality did not drop. Here is the exact stack and the one place I refuse to automate.
+I run a one-person content operation, and for a long time the bottleneck wasn't ideas — it was the mechanical middle. Research tabs, outline drafts, formatting, scheduling, repurposing. I was spending roughly twelve hours a week on work that felt like data entry with a keyboard. So I built a pipeline that now handles about 80% of that mechanical work, and I want to walk through the exact shape of it because most automation advice skips the boring parts that actually matter.
 
-## What I Actually Automated
+## The pipeline in five stages
 
-I automated logistics, not judgment. The distinction matters. Every piece of content still has a human idea, a human angle, and a human edit. What disappeared was the copy-paste layer between tools.
+**1. Idea capture into one inbox.** Every idea lands in a single Notion database with three fields: the raw thought, a source link if any, and a tag (tutorial, opinion, case study). I do not organize ideas further. The goal is zero friction at the capture moment. Anything that takes more than ten seconds gets skipped and lost, which is fine — if it was worth keeping, it comes back.
 
-The pipeline has six stages:
+**2. A weekly triage pass.** Once a week I spend twenty minutes moving five to eight ideas into a "ready to outline" view. I rank them by a simple question: does this solve a problem someone emailed me about? If yes, it jumps the queue. This single filter cut my abandoned-draft rate from about half to under fifteen percent.
 
-1. **Idea capture.** A Notion database with five fields: topic, angle, target reader, one-sentence thesis, and source link. Ideas get dumped in 30 seconds. No formatting.
-2. **Batch selection.** I pick five ideas at a time and tag them "queued." That is the only decision point before drafting begins.
-3. **First draft generation.** A Make.com scenario watches the Notion database. When an idea is tagged queued, it sends a structured prompt to an AI model along with my brand-voice document (a 600-word style guide with examples of openings I like and openings I hate). The model returns a draft into a Google Doc. This takes about 90 seconds per post.
-4. **Human edit.** I spend 20 to 30 minutes per draft. I rewrite the opening, cut generic filler, add one specific anecdote or number from my own experience, and verify every claim. The AI draft is a scaffold, not a finished product.
-5. **Publishing.** A second Make.com scenario pushes the edited Google Doc into WordPress via the REST API, sets the category, adds a featured image pulled from a Canva template folder, and saves as a draft. I review in WordPress for 5 minutes, then hit publish.
-6. **Distribution.** Excerpts and links go out to LinkedIn and X automatically. The email newsletter is compiled from the week's published posts and sent as a digest.
+**3. Automated first-pass research.** This is where the time savings live. I use a workflow tool to watch the "ready to outline" view. When a row changes status, it triggers a script that pulls the top ten search results for the topic's main keyword, extracts the headings from each page, and drops them into a Google Doc along with a short summary. I do not trust any of that output as fact. I treat it as a map of what already exists so I can find the gap. The whole step takes about ninety seconds per article and replaces roughly forty minutes of manual tab-hopping.
 
-Total hands-on time per post: roughly 35 minutes. Previously: roughly 4 hours.
+**4. Drafting with a skeleton, not a generator.** I write the draft myself, in one sitting, aiming for a bad first version in under forty-five minutes. The research doc sits in a split pane. The skeleton matters: I force myself to write the subheadings first, then fill each section with one concrete example, one number, and one honest caveat. That triad keeps me from drifting into vague "best practices" territory.
 
-## The Tools and What Each One Costs
+**5. Formatting and distribution automation.** When the draft moves to "final," a webhook sends it to a formatter that converts markdown to my WordPress template, generates a meta description draft, and schedules the post. A second branch creates three social snippets from the subheadings and queues them. Total human time for this stage: about five minutes of review.
 
-- **Notion** for idea storage: free tier works for a solo operator.
-- **Make.com** for orchestration: $16 per month covers my scenario volume (around 800 operations per month).
-- **OpenAI API** for drafting: roughly $4 to $6 per month at my volume, using a mid-tier model. Cheaper models produce drafts I spend more time fixing, so the math favors the better model.
-- **Google Docs** as the draft surface: free, and it is the one place where my editor and I collaborate.
-- **WordPress REST API** for publishing: built in, no extra cost.
-- **Canva Pro** for featured images: $13 per month. The template system is the real feature, not the editor.
+## The honest numbers
 
-Total monthly cost: around $33. That replaced roughly 60 hours of labor per month.
+Before: roughly twelve hours a week of content-adjacent work for two published pieces.
+After: roughly four hours a week for three published pieces, and the quality ceiling went up because I spend the saved time on editing instead of assembly.
 
-## The Prompt That Actually Works
+## The trade-off I accepted
 
-The biggest mistake I made early on was asking for "a blog post about X." The output was generic and unusable. The prompt that works has four parts:
+Automation made my drafts faster but also more uniform. Left alone, the pipeline produces competent, forgettable posts. The fix is a deliberate human pass I call the "specificity sweep": I go through the draft and replace every generic claim with a concrete one — a real tool name, a real number from my own logs, a real mistake. That pass adds about twenty minutes per piece and is the single highest-leverage step in the whole system. If I skip it, the post reads like everyone else's.
 
-1. **Role and voice.** "You are a practitioner writing for other practitioners. Use first person. Short paragraphs. No hype words."
-2. **Structure.** A fixed outline: hook (one concrete scene), problem, three numbered steps with specifics, one limitation, closing thought. I hand it the outline rather than asking it to invent one.
-3. **Inputs.** The idea, the thesis, the target reader, and three bullet points of evidence or personal experience I want included. The model cannot invent my experience; it can only shape it.
-4. **Constraints.** Word count range (900 to 1100), no section longer than 200 words, no bullet lists longer than five items, banned phrases listed explicitly.
+## A limitation worth stating plainly
 
-I keep this prompt in a text file and version it like code. When output quality drifts, I adjust one constraint at a time and test on three old ideas.
+This setup assumes you already have a voice worth protecting. Automation amplifies throughput; it does not create point of view. If your underlying ideas are thin, speeding up production just publishes more thinness faster. The pipeline is a multiplier, and multipliers work in both directions.
 
-## Where I Draw the Line
+## What I'd do differently starting over
 
-Two things I will not automate:
-
-**The opening paragraph.** The hook is the highest-leverage sentence in any post. AI openings are grammatically fine and emotionally dead. I write every first paragraph by hand, usually starting from a specific moment: a number I saw, a mistake I made, a client question. If the opening is weak, the rest of the post does not matter.
-
-**Fact-checking.** The model will confidently cite statistics
+I would not automate research extraction first. I automated formatting first, which saved ten minutes a week and felt like progress, but it postponed the real bottleneck. If you are starting from zero, build the idea-to-outline triage before anything else. Every hour saved downstream is wasted if the upstream filter is broken.
