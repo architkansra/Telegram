@@ -1,100 +1,131 @@
 # AI agent workflows
 
-# Designing Reliable AI Agent Workflows: A Practitioner’s Playbook  
+# Building Reliable AI Agent Workflows: A Practitioner’s Playbook  
 
-I’ve spent the last few years stitching together autonomous agents for everything from data‑enrichment pipelines to customer‑support triage. The pattern that keeps surfacing is a small set of repeatable stages—each with a clear contract, a measurable budget, and a fallback plan. Below is the exact workflow I use, the tools that make it tick, and the one trade‑off I still wrestle with.
-
----
-
-## 1. Define the Goal as a Testable Specification  
-
-| Element | What I Write Down | Why It Matters |
-|---------|-------------------|----------------|
-| **Objective** | “Extract all product‑feature mentions from 10 k support tickets and output a CSV with ticket‑id, feature, sentiment.” | Gives every downstream agent a single source of truth. |
-| **Success Metric** | ≥ 95 % recall, ≤ 5 % false‑positive rate on a held‑out 500‑ticket sample. | Turns “good enough” into a number I can automate. |
-| **Budget** | ≤ $0.12 per 1 k tokens (GPT‑4‑Turbo) + ≤ $0.02 per 1 k tokens for the embedding model. | Keeps the experiment financially bounded. |
-
-I store this spec in a `spec.yaml` that every agent reads at start‑up. If the spec changes, the whole pipeline re‑validates automatically.
+I’ve spent the last few years wiring together language‑model agents for everything from data‑extraction pipelines to multi‑step research assistants. Below is the concrete process I follow each time I need a workflow that runs unattended for days without manual babysitting.
 
 ---
 
-## 2. Choose the Agent Framework and Lock Versions  
+## 1. Define the End‑Goal in One Sentence  
 
-| Framework | Version (locked) | Reason |
-|-----------|------------------|--------|
-| **LangChain** | `0.2.13` | Mature prompt‑template system, easy to swap LLMs. |
-| **CrewAI** | `0.4.1` | First‑class support for multi‑agent orchestration and shared memory. |
-| **OpenAI SDK** | `1.23.0` | Stable streaming API for token‑level cost tracking. |
+Before any code, I write a single, testable objective:  
 
-All dependencies live in a `requirements.txt` pinned to exact hashes. Docker builds the same image every time—no “works on my machine” surprises.
+> “Given a list of 1,000 product URLs, return a CSV with *product name, price, and availability* for each entry.”
+
+A crisp goal lets me measure success (e.g., 98 % coverage, < 2 % hallucination rate) and prevents scope creep.
 
 ---
 
-## 3. Build the Agent Graph (3‑Agent Pattern)  
+## 2. Decompose Into Atomic Tasks  
 
+| Step | Description | Typical Agent Count |
+|------|-------------|---------------------|
+| **Fetch** | HTTP GET each URL, handle redirects, retries (3×) | 1 |
+| **Parse** | Extract DOM, locate price & stock selectors | 1 |
+| **Validate** | Cross‑check price against a known range, flag outliers | 1 |
+| **Aggregate** | Write rows to CSV, deduplicate | 1 |
+
+Four agents keep the graph shallow; deeper graphs add latency and debugging surface.
+
+---
+
+## 3. Choose the Orchestration Layer  
+
+| Tool | Why I Use It | Typical Config |
+|------|--------------|----------------|
+| **LangGraph** (or **LangChain** `RunnableSequence`) | Explicit DAG, built‑in checkpointing | `max_retries=2`, `timeout=30s` |
+| **CrewAI** | Role‑based crews, easy human‑in‑the‑loop hooks | `crew_size=4`, `memory=redis` |
+| **Custom asyncio + Tenacity** | When I need zero‑dependency control | `retry=stop_after_attempt(3)` |
+
+I default to LangGraph because its visual graph export makes hand‑offs to teammates trivial.
+
+---
+
+## 4. Implement Each Agent as a Pure Function  
+
+```python
+async def fetch(url: str) -> str:
+    async with aiohttp.ClientSession() as sess:
+        for _ in range(3):
+            try:
+                resp = await sess.get(url, timeout=10)
+                resp.raise_for_status()
+                return await resp.text()
+            except Exception:
+                await asyncio.sleep(1)
+    raise RuntimeError(f"Failed after retries: {url}")
 ```
-+----------------+      +----------------+      +-----------------+
-|  Extractor     | ---> |  Normalizer    | ---> |  Validator      |
-|  (LLM + tools) |      |  (deterministic) |   |  (rule‑based)   |
-+----------------+      +----------------+      +-----------------+
+
+*No global state, no side‑effects.* This makes unit testing a one‑liner and lets the orchestrator replay a single node without re‑running the whole pipeline.
+
+---
+
+## 5. Add Deterministic Guardrails  
+
+1. **Schema validation** – every agent returns a Pydantic model; the orchestrator rejects mismatches instantly.  
+2. **Confidence scoring** – the parsing agent emits a `confidence: float` (0‑1). Anything < 0.7 triggers a human‑review queue.  
+3. **Idempotency keys** – the fetch agent stores `url → hash(html)` in Redis; re‑runs skip unchanged pages, cutting API calls by ~30 %.
+
+---
+
+## 6. Observability Stack  
+
+| Metric | Tool | Alert Threshold |
+|--------|------|-----------------|
+| **Latency per node** | Prometheus + Grafana | > 5 s (p95) |
+| **Error rate** | Sentry | > 2 % per hour |
+| **Hallucination flag rate** | Custom log + Loki | > 1 % of rows |
+
+Dashboards are version‑controlled (JSON) so any environment spins up identical views.
+
+---
+
+## 7. Run a “Smoke‑Test” Suite Before Full Scale  
+
+```bash
+pytest -k smoke --maxfail=3 -q
 ```
 
-### 3.1 Extractor  
-* **Prompt** – a 1,200‑token system prompt that enumerates the feature taxonomy (≈ 150 entries).  
-* **Tools** – `tiktoken` for token counting, `retry` decorator (max 3 attempts, exponential back‑off).  
-* **Output** – JSON lines: `{ticket_id, feature, raw_span, confidence}`.
-
-### 3.2 Normalizer  
-* Pure Python, no LLM calls.  
-* Maps raw spans to canonical feature IDs, lower‑cases, strips punctuation.  
-* Emits a Parquet file partitioned by `feature_id` for downstream analytics.
-
-### 3.3 Validator  
-* Rule‑engine (≈ 30 `if/else` checks) that flags:  
-  * duplicate feature per ticket  
-  * confidence < 0.6  
-  * unknown feature IDs  
-* Writes a `validation_report.json` with counts and a list of ticket IDs that need human review.
+The suite exercises each agent with 10 curated URLs (including edge cases: 404, JavaScript‑rendered, price‑in‑meta‑tag). Pass rate must be 100 % before the production run.
 
 ---
 
-## 4. Cost & Latency Guardrails  
+## 8. Scale Horizontally, Not Vertically  
 
-| Guardrail | Implementation | Threshold |
-|-----------|----------------|-----------|
-| **Token budget per ticket** | `tiktoken` count inside Extractor | ≤ 1,500 tokens |
-| **Wall‑clock per batch (1 k tickets)** | `time.perf_counter` around the whole graph | ≤ 45 seconds |
-| **Error‑rate** | Validator’s `error_count / total` | ≤ 2 % |
-
-If any guardrail trips, the orchestrator (CrewAI’s `ProcessManager`) pauses the run, writes a `guardrail_alert.log`, and sends a Slack webhook. I can then decide to retry, downgrade the model, or expand the spec.
+I spin up a pool of 8‑12 worker containers (Docker Compose / Kubernetes Deployment) each pulling from a shared RabbitMQ queue. The queue depth never exceeds 200 items, keeping memory footprints < 250 MiB per worker.
 
 ---
 
-## 5. Observability Stack (Zero‑Vendor‑Lock)  
+## 9. Post‑Run Audit  
 
-| Layer | Tool | What I Capture |
-|-------|------|----------------|
-| **Logs** | `structlog` → JSON → Loki | Prompt, token usage, tool calls |
-| **Metrics** | Prometheus client → Pushgateway | Latency, token cost, guardrail hits |
-| **Traces** | OpenTelemetry → Jaeger | End‑to‑end flow per ticket |
-| **Dashboard** | Grafana (pre‑built panels) | Real‑time cost per 1 k tickets, recall trend |
+After the batch finishes, a lightweight script:
 
-All exporters run as sidecars in the same Kubernetes pod, so the stack works on any cluster without a SaaS contract.
+```python
+def audit(csv_path: Path) -> dict:
+    df = pd.read_csv(csv_path)
+    return {
+        "rows": len(df),
+        "missing_price": df["price"].isna().sum(),
+        "out_of_range": ((df["price"] < 0) | (df["price"] > 10_000)).sum(),
+    }
+```
 
----
-
-## 6. Continuous Evaluation Loop  
-
-1. **Nightly** – Pull the latest 500‑ticket hold‑out set from the data lake.  
-2. **Run** the full graph in “eval” mode (no writes to production tables).  
-3. **Compare** recall/precision against the spec.  
-4. **If** recall drops > 1 % → open a GitHub issue tagged `model‑drift`.  
-5. **When** the issue is resolved → bump the `spec.yaml` version, rebuild the Docker image, and promote via ArgoCD.
-
-This loop has caught two silent regressions (a tokenizer update and a taxonomy change) before they hit production.
+If `out_of_range > 5`, I trigger a manual review of the flagged rows.
 
 ---
 
-## 7. The Honest Trade‑off  
+## 10. One Honest Trade‑off  
 
-**Latency vs. Determinism** – The Extractor’s LLM call is the only non‑deterministic step. I can shrink latency by switching to a smaller model (e.g., `gpt-3.5-turbo`), but recall drops 3–4 % on the hold‑out set. Keeping the larger model preserves quality but adds ~12 seconds per 1 k tickets. In practice I run the large model for the nightly evaluation and the smaller model for the high‑throughput daytime pipeline, accepting a modest quality dip during peak hours
+**Cost vs. Reliability** – Running a 4‑agent graph with retries, guardrails, and a 12‑worker pool on a modest cloud VM costs roughly **$0.12 per 1,000 URLs** (including LLM token usage for the validation agent). Cutting the validation agent saves ~30 % cost but raises hallucination‑related rework from 1 % to ~4 %. I accept the higher spend because downstream manual correction is far more expensive in engineer hours.
+
+---
+
+### TL;DR Checklist  
+
+- [ ] One‑sentence goal + measurable success criteria  
+- [ ] 3‑5 atomic agents, each a pure async function  
+- [ ] Orchestration via LangGraph (or equivalent) with checkpointing  
+- [ ] Pydantic schemas + confidence scores + idempotency keys  
+- [ ] Prometheus/Grafana + Sentry + Loki for observability  
+- [ ] Smoke‑test suite ≥ 10 curated cases, 100 % pass  
+- [ ] Horizontal worker pool (8‑12) behind a
