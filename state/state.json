@@ -199,10 +199,10 @@
     "press-information-bureau": 1797995646.4752433
   },
   "warmup": {
-    "last_run": "2026-12-23 02:34",
-    "spent": 12,
-    "queue_posts": 3,
-    "bank_posts": 0
+    "last_run": "2026-12-23 03:25",
+    "spent": 36,
+    "queue_posts": 8,
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,
