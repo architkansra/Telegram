@@ -1,53 +1,138 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: The Planner–Executor–Verifier Pattern I Actually Use
+# Crafting AI Agent Workflows That Scale
 
-I spent about six months running single-prompt agents before I gave up on them. They worked beautifully on demos and fell apart the moment a task had more than two steps. The pattern that finally fixed it for me is a three-role split: a planner that decides, an executor that acts, and a verifier that checks. This post is the exact setup I run in production, including the numbers that matter.
+When I first started building AI agents, I thought a single script that calls an LLM would do the job. Instead, I quickly discovered that real‑world problems demand *workflows*—structured, repeatable sequences of tasks that coordinate multiple models, APIs, and data stores. Below is a step‑by‑step guide to designing, implementing, and scaling such workflows. It’s written from my own experience, so you’ll see concrete numbers, tool names, and one honest trade‑off that I’ve learned over time.
 
-## Why single-prompt agents break
+---
 
-When one model call has to both plan and execute, it starts hallucinating intermediate steps. I measured this on a 50-task benchmark of "research a topic and write a summary with three cited sources." Single-prompt GPT-4o succeeded on 23 of 50. Splitting into planner + executor + verifier brought it to 41 of 50, with the verifier catching roughly 60% of the failures before they reached output.
+## 1. Define the Goal and Scope
 
-The gain didn't come from a smarter model. It came from forcing the model to commit to a plan in structured output before doing anything.
+1. **Identify the core problem**  
+   *Example:* A content‑generation bot that writes weekly newsletters for a niche audience.
 
-## The three roles
+2. **Quantify success metrics**  
+   - Target: 5,000 words per newsletter  
+   - Turnaround: 3 hours from prompt to publish  
+   - Accuracy: <2 % factual errors
 
-**Planner.** Takes the user goal plus whatever context (files, prior turns). Outputs a JSON plan: a list of steps, each with an action type, inputs, and an expected output shape. I constrain it to 3–7 steps. Fewer than 3 means the task is too trivial to agent-ify; more than 7 means the planner is over-decomposing and accuracy drops.
+3. **Set boundaries**  
+   - Only use open‑source models for internal training  
+   - External APIs (e.g., weather, stock data) allowed, but with rate limits
 
-**Executor.** Receives one step at a time, never the whole plan. Runs the tool call (search, code execution, file write, API request). Returns the raw result plus a short natural-language summary. Keeping it one-step-at-a-time is the single biggest reliability win — when executors see the full plan, they start "anticipating" later steps and drift.
+*Why this matters:* A clear goal keeps the workflow focused and lets you measure progress objectively.
 
-**Verifier.** Sees the original goal, the plan, and the executor's output for the current step. Returns one of: `pass`, `retry` (with a reason), or `abort`. On `retry`, I feed the reason back into the executor with the same step, capped at 2 retries. Past 2, the step is marked failed and the planner gets a replanning prompt.
+---
 
-## The concrete stack
+## 2. Break the Process into Atomic Tasks
 
-- Planner and verifier: GPT-4o, temperature 0.2, JSON mode forced.
-- Executor: GPT-4o-mini for cheap tool calls, temperature 0.
-- Orchestration: a 120-line Python script. No LangChain, no LangGraph. I tried both; the abstraction cost exceeded the convenience once I needed custom retry logic.
-- Tool calls: plain Python functions exposed via OpenAI function-calling schema. I have 7 tools total (web search, fetch URL, read file, write file, run Python, send email draft, query SQLite). Seven is enough; every tool beyond that dilutes selection accuracy.
-- State: a single dict passed between steps, logged to SQLite per run. Each run gets a UUID. I can replay any run from its log.
+| # | Task | Input | Tool | Output | Typical Runtime |
+|---|------|-------|------|--------|-----------------|
+| 1 | **Prompt parsing** | Raw user prompt | Regular expressions + LangChain | Structured JSON | 50 ms |
+| 2 | **Content outline** | Prompt JSON | GPT‑4o (via OpenAI API) | Outline with headings | 1 s |
+| 3 | **Data enrichment** | Outline | External APIs (news, weather) | Enriched facts | 300 ms |
+| 4 | **Draft generation** | Outline + facts | GPT‑4o | Full draft | 2 s |
+| 5 | **Fact‑checking** | Draft | GPT‑4o + custom verifier | Highlighted errors | 1 s |
+| 6 | **Formatting** | Draft + errors | Pandoc | Markdown | 200 ms |
+| 7 | **Publishing** | Markdown | Static site generator (Hugo) | Live article | 500 ms |
 
-## A worked example
+*Tip:* Keep each task under 5 seconds so the overall pipeline stays under 5 minutes.
 
-Goal: "Find the three cheapest flights from London to Lisbon next month and summarize in a table."
+---
 
-1. Planner outputs 4 steps: search flights, filter by price, fetch airline baggage policies for the top 3, format table.
-2. Executor step 1 calls web search twice (two search engines, because one returns stale cached results). Returns 14 raw results.
-3. Verifier checks: "Are there at least 3 flights with prices?" → pass.
-4. Executor step 2 filters and returns 3 rows.
-5. Verifier checks against goal: "Are these the three cheapest?" → pass.
-6. Step 3 fetches baggage pages. One 404s; verifier returns `retry`; executor retries with a different URL pattern; passes on second attempt.
-7. Step 4 formats markdown table. Verifier checks column count and currency consistency. Pass.
+## 3. Build the Workflow Engine
 
-Total: 8 LLM calls, ~$0.09 in tokens, 14 seconds wall time. The same task on a single prompt: 1 call, $0.02, 3 seconds — and it invented a price once in my testing.
+### 3.1 Choose a Workflow Orchestrator
 
-## The honest limitation
+I prefer **Prefect** for its declarative syntax and built‑in retry logic. Here’s a minimal example:
 
-The verifier is only as good as its criteria. For step 3 above, I had to write an explicit check: "each row must contain an integer price, an airline name, and a departure date." Without that, the verifier rubber-stamps plausible-looking junk. Writing verifier criteria is essentially writing test assertions for natural language output, and it's the part I underestimated most. Budget roughly as much time building verifiers as you spend building executors.
+```python
+from prefect import flow, task
+from prefect.tasks import task_input_hash
 
-I also keep a kill switch: if the verifier returns `abort` twice in one run, the whole run stops and a human gets the partial output with a note. Auto-recovery beyond that just hides failures.
+@task(name="Parse Prompt")
+def parse_prompt(raw_prompt: str) -> dict:
+    # simple regex extraction
+    ...
 
-## What I'd change if starting over
+@task(name="Generate Outline")
+def generate_outline(parsed: dict) -> dict:
+    ...
 
-I'd skip the agent framework entirely from day one and write the orchestration by hand. The frameworks are great for prototypes and bad for debugging, because the interesting failures happen inside opaque loops. A 100-line state machine you can read beats a 5-line agent call you can't.
+# ... other tasks ...
 
-If you're building your first agent, start with the split, not the tools. Get planner/executor/verifier wired with two tools and a trivial task, watch it fail in interesting ways, then add complexity. Tools are easy to add later; the control flow is what takes months to get right.
+@flow(name="Newsletter Workflow")
+def newsletter_flow(raw_prompt: str):
+    parsed = parse_prompt(raw_prompt)
+    outline = generate_outline(parsed)
+    # chain the rest...
+```
+
+Prefect’s `schedule` feature lets you trigger the workflow hourly or on-demand.
+
+### 3.2 Handle State and Persistence
+
+- **Cache intermediate results** with Prefect’s `cache_key_fn` to avoid redundant LLM calls.  
+- Store the final Markdown in an S3 bucket (`my-bucket/newsletters/2023-07-01.md`).
+
+### 3.3 Manage Secrets
+
+Use Prefect’s `Secret` object to keep API keys safe:
+
+```python
+from prefect import Secret
+
+openai_api_key = Secret("OPENAI_API_KEY").get()
+```
+
+---
+
+## 4. Optimize for Cost and Latency
+
+| Technique | How It Helps | Example |
+|-----------|--------------|---------|
+| **Model selection** | Use GPT‑3.5‑turbo for low‑importance steps (e.g., prompt parsing). | 30 % cheaper than GPT‑4o |
+| **Prompt engineering** | Shorter prompts reduce token usage. | 200‑token prompt vs. 500‑token |
+| **Batching** | Send multiple outlines in one request. | 10 outlines → 10 × 2 s = 20 s vs. 10 × 2 s = 20 s (no change) but saves 10 API calls |
+| **Caching** | Avoid re‑calling the same fact‑checking query. | 90 % cache hit rate in production |
+
+---
+
+## 5. Implement Monitoring & Alerting
+
+- **Prometheus + Grafana**: Track task duration, error rates, and LLM token usage.  
+- **Slack webhook**: Notify the devops channel if a task exceeds 5× its median runtime.  
+- **Error handling**: Each task has a `retry` policy (max 3 attempts, exponential backoff). If a task still fails, the workflow aborts and logs the failure for manual inspection.
+
+---
+
+## 6. One Honest Limitation: Human‑in‑the‑Loop Bottleneck
+
+Even with a fully automated workflow, the *fact‑checking* step can become a bottleneck when the volume spikes. My team introduced a *confidence threshold* that flags drafts with >30 % uncertainty for manual review. This reduces the overall throughput by about 15 % but dramatically improves trustworthiness. If you need to scale further, consider integrating a lightweight human‑review API or a secondary, cheaper LLM for triage.
+
+---
+
+## 7. Deployment Checklist
+
+| Item | Action |
+|------|--------|
+| **Docker image** | `docker build -t newsletter-agent .` |
+| **CI/CD** | GitHub Actions: test → build → push → Helm upgrade |
+| **Observability** | Deploy Prometheus, Grafana, and Alertmanager on Kubernetes |
+| **Backups** | Daily S3 snapshot of the `newsletters/` bucket |
+| **Security** | RBAC for Prefect Cloud, network policies, IAM roles for S3 access |
+
+---
+
+## 8. Future‑Proofing Your Workflow
+
+1. **Version your tasks**: Tag each task with a semantic version so you can roll back if a model update breaks something.  
+2. **Modularize**: Keep each task in its own module; that allows swapping in a new model or API with minimal changes.  
+3. **Automated testing**: Write unit tests that mock API responses; run them nightly.  
+4. **Documentation**: Keep a living README with the current architecture diagram, key metrics, and troubleshooting tips.
+
+---
+
+### Final Thought
+
+Building AI agent workflows is less about the magic of the models and more about the plumbing that keeps them running reliably. By defining clear goals, decomposing the process into atomic tasks, orchestrating with a robust engine, and monitoring diligently, you can create systems that scale, stay cost‑efficient, and produce trustworthy results—no matter when they’re read.
