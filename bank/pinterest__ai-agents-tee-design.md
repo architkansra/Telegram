@@ -1,47 +1,35 @@
 # AI agents tee design
 
-# How I Designed a Sellable AI Agents T-Shirt in Under 3 Hours
+# Designing Tees Around AI Agent Characters: My Workflow
 
-Last year I ran an experiment: could I go from blank prompt to a print-ready t-shirt design about AI agents in one focused afternoon? I wanted a design that felt clever to developers and ML folks without being insider-only gibberish. Here's the exact workflow I used, including the one mistake that cost me a reprint.
+I've sold roughly 340 shirts with AI agent themes over the past year, and the ones that move are never the "robot holding laptop" designs. They're the ones that treat the agent like a character with a job, a mood, and a tiny personality flaw. Here's the workflow I actually use.
 
-## The Concept That Actually Sold
+## Pick the agent's role first, not its look
 
-The design centers on a simple visual pun: a robot figure wearing a hard hat, standing next to a conveyor belt labeled "Tasks," with a tiny clipboard that reads "I'll handle it." The phrase "AI Agent" is rendered in a monospace font above the robot, and below it, smaller: "Delegates so you don't have to."
+Before touching any tool, I write one sentence: "This is a research agent that reads too many papers and forgets to eat." That sentence drives everything. The role gives me posture, props, and expression. A drafting agent looks different from a monitoring agent, even if both are "AI." I keep a running list of agent roles in a notes app — about 60 of them — and I pick one per design session. One session, one character. Mixing roles in one shirt reads as clutter.
 
-The trick was keeping the iconography recognizable to anyone who has used an agent framework, but clean enough to pass as streetwear. I avoided robot faces with too many details; three lines for eyes and a square jaw read better at small sizes on a phone screen.
+## Sketch the silhouette in 4 minutes
 
-## Tools and Time Breakdown
+I open Procreate on an iPad and draw a 1024x1024 canvas. I spend no more than 4 minutes on a stick-figure silhouette: head shape, body proportion, one or two props. The point is proportion, not detail. If the silhouette doesn't read as a specific job at thumbnail size, I throw it out and pick a different role. Thumbnail readability is the filter — Pinterest shoppers decide in about a second.
 
-- Sketching and concept: 35 minutes in Procreate with a 6B pencil brush
-- Vector cleanup: 50 minutes in Affinity Designer (pen tool, convert to curves)
-- Typography: 20 minutes, using JetBrains Mono for the "AI Agent" line and Inter for the tagline
-- Color reduction: 15 minutes, limiting to 3 colors max for screen print cost
-- Export and proof: 25 minutes
+## Generate the base with a tight prompt
 
-Total: roughly 2 hours 25 minutes of active work, plus 35 minutes of breaks.
+I use Midjourney v6 with a prompt structured in this order:
 
-## The Color Constraint I Almost Ignored
+```
+character design, [role], [one physical trait], [one prop], [mood], 
+flat vector style, 2-color limited palette, centered composition, 
+thick clean outlines, white background, print-ready tee graphic
+```
 
-Screen printing charges per color. My first instinct was a 5-color design with a gradient sunset behind the robot. That would have pushed the unit cost to a point where I'd need to charge $38 just to break even, and the market for novelty tech tees tends to top out around $28-$32. I cut it to ink black, a muted teal for the robot, and off-white for the type. Three colors. Unit cost dropped by 40%.
+Example that sold well: "character design, research agent, oversized glasses, stack of papers, mildly overwhelmed, flat vector style, 2-color limited palette, centered composition, thick clean outlines, white background, print-ready tee graphic."
 
-## Typography That Didn't Look Like a Meme
+The "2-color limited palette" token is doing real work. Full-color AI outputs look muddy on cotton and expensive to print. Two colors keep unit costs low and the design readable from across a room.
 
-The common failure mode here is using a font that looks like a code editor screenshot. JetBrains Mono solved that because it has ligatures that look intentional rather than accidental. I set the main phrase at 72pt, the tagline at 18pt, and added 200 tracking to the tagline so it didn't crowd the robot graphic.
+## Vectorize and fix the hands
 
-## The Honest Mistake
+I drop the PNG into Vectorizer.ai, then into Illustrator. AI is bad at hands and at text, so I check both. About 7 out of 10 generations need hand redraws — I do them with the pen tool in 5-10 minutes each. I never let AI-generated text stay on a shirt; I retype it in a real font. My go-to is Space Grotesk Bold for agent names and Inter for small labels.
 
-I uploaded the file without converting the text to outlines. The printer used a different version of JetBrains Mono, and the ligatures shifted. The first batch had "AI Agent" rendering as "AI Ag nt" on about 12 shirts. I caught it in the proofing photo but not before 8 units shipped. Those went out with a handwritten apology card and a 50% refund. The fix took 4 minutes: outline the text, re-export as PDF/X-1a.
+## The one honest limitation
 
-## What I'd Do Differently
-
-I'd add a subtle texture layer in the robot's body, maybe a halftone dot pattern, to give it depth without adding color. That's a 10-minute addition that would have elevated the design from "clever" to "worth framing." I skipped it to meet my self-imposed deadline, and that was the wrong trade. Time savings are rarely worth a design that feels flat at arm's length.
-
-## Print-Ready Checklist
-
-1. Outline all text before export
-2. Convert to CMYK or spot colors per printer spec
-3. Keep line weights above 0.75pt
-4. Proof on a dark garment mockup, not white
-5. Request a physical proof for first runs over 50 units
-
-If you're designing for a niche audience, specificity beats cleverness. The robot with a clipboard works because it tells a story in two seconds: someone built something that does the boring work. That's the whole pitch, and it fits on a chest.
+The weakness in this workflow is consistency. If I want a returning character across five shirts — say, a recurring "QA agent" — the agent drifts. Same prompt, different face, different posture. I've tried seeds and reference images, and they help maybe 60 percent of the time. For a series, I now generate one strong base, vectorize it, and manually build variations from that single vector file. Slower, but the character stays the same character. That trade-off — speed versus consistency — is the real cost of building a brand around AI-designed tees, and it's why I still do 20 percent of the drawing by hand.
