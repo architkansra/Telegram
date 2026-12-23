@@ -1,87 +1,65 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows That Actually Work in Production
+# Building Deterministic-ish AI Agent Workflows
 
-I've spent the last two years moving AI agents from "cool demo" to "handles 500 tickets a day without me waking up at 3 AM." Here's what actually matters.
+I stopped treating AI agents like chatbots and started treating them like unreliable junior employees. They can draft, research, and format, but they forget instructions, invent sources, and get stuck in loops. The fix is not a smarter model. It is a stricter workflow.
 
-## The Architecture That Survives Contact With Reality
+Here is the pattern I use, the tools I rely on, and the one trade-off I accept.
 
-Most tutorials show you a single agent with a prompt and a tool loop. Production systems need something different: **explicit state machines with deterministic transitions.**
+## What I mean by an agent workflow
 
-```
-User Request → Classifier → Router → Specialist Agent → Validator → Response
-                    ↓
-              Escalation Queue (human review)
-```
+To me, an agent workflow is a directed graph of steps where an LLM decides which tool to call next, based on the output of the previous step. It is not a single prompt that hopes for the best. It is a sequence: plan, act, observe, correct, repeat.
 
-Every box above is a separate process with its own retry logic, timeout, and observability. The classifier is a fine-tuned DistilBERT (94% accuracy on our 12-category taxonomy). The router is a rules engine, not an LLM—LLMs drift, rules don't.
+I separate the agent logic from the business logic. The agent handles reasoning and tool selection. The tools handle deterministic work like fetching data, writing files, or running calculations.
 
-## Concrete Stack Choices
+## My stack
 
-**Orchestration:** Temporal.io. Not LangGraph, not custom Celery chains. Temporal gives you durability, visibility, and replay for free. A workflow that crashes at step 4 of 7 resumes at step 4 after a deploy. That alone saved us ~40 engineering hours/month.
+I build these in Python using LangGraph for orchestration, the OpenAI API for model calls, and SQLite for state persistence. I do not use a no-code builder because I need to inspect every transition and cap every loop.
 
-**State persistence:** PostgreSQL with JSONB columns for flexible schema. We tried Redis first—lost state on restart. PostgreSQL survives everything.
+Specific settings I use across projects:
 
-**Model routing:** 
-- Classification: Fine-tuned DistilBERT (local, <50ms latency)
-- Planning: GPT-4o-mini (cost: ~$0.15/1k tickets)
-- Execution: Mix of GPT-4o and Claude 3.5 Sonnet depending on task type
-- Validation: GPT-4o-mini with structured output (JSON schema enforcement)
+- **Planner temperature:** 0.1
+- **Writer temperature:** 0.7
+- **Max agent iterations:** 5
+- **Tool retry limit:** 3
+- **State store:** SQLite table with columns `run_id`, `step`, `status`, `output`, `error`
 
-**Tool execution:** Each tool runs in an isolated container with a 30-second timeout. We use a custom sandbox (gVisor) after a prompt injection attempt got through our first iteration.
+If a step fails three times, the workflow halts and flags the run for manual review. I do not let agents retry forever.
 
-## The Validation Layer That Catches Hallucinations
+## A concrete example: research-to-draft workflow
 
-Every agent output passes through a validator before reaching the user:
+I use this pattern for turning a topic into a published-ready outline. It has five nodes.
+
+**Node 1: Planner**
+Input: topic string.  
+Output: JSON array of three search queries and one hypothesis.  
+Prompt constraint: "Return only valid JSON. No markdown fences."
+
+**Node 2: Search tool**
+Runs the three queries against a search API. Returns raw snippets and URLs. This is deterministic Python code; the LLM does not touch the internet directly.
+
+**Node 3: Summarizer**
+Input: snippets + hypothesis.  
+Output: a 600-word brief with inline citations.  
+Constraint: "Do not include claims that lack a source URL."
+
+**Node 4: Critic**
+Input: brief + source snippets.  
+Output: pass or fail, plus a list of unsupported claims.  
+If fail, the workflow loops back to Node 3 with the critic’s notes appended. Maximum two loops.
+
+**Node 5: Writer**
+Input: approved brief.  
+Output: final draft in Markdown.
+
+Here is a simplified version of the loop guard I write:
 
 ```python
-def validate_response(response: AgentResponse, context: TicketContext) -> ValidationResult:
-    checks = [
-        SchemaValidator(response.schema),           # JSON structure
-        PolicyValidator(response, context.policy),  # Business rules
-        FactChecker(response, context.kb),          # RAG-backed verification
-        ToneValidator(response, context.brand),     # Style guide compliance
-    ]
-    return all(check.run() for check in checks)
-```
+MAX_LOOPS = 2
 
-The FactChecker uses a dedicated embedding index (text-embedding-3-small, 1536 dims) over our knowledge base. Cosine similarity threshold: 0.82. Below that, the claim gets flagged for human review.
-
-**Numbers that matter:** This layer catches ~23% of hallucinated facts, ~12% of policy violations, and ~8% of tone issues before they reach customers.
-
-## Human-in-the-Loop Design
-
-We don't pretend agents handle everything. The escalation queue routes to humans when:
-- Validator confidence < 0.75
-- Customer explicitly requests human
-- Agent loops > 3 times on same step
-- PII detected in unexpected fields
-
-Agents write **draft responses** for human review in these cases. The human clicks "approve," "edit," or "reject." Rejection feeds back into the classifier's training data (we retrain monthly with ~2,000 new labeled examples).
-
-## Observability That Lets You Sleep
-
-Every workflow execution emits structured logs to Datadog with these fields:
-- `workflow_id`, `run_id`, `step_name`, `duration_ms`, `model_used`, `tokens_in`, `tokens_out`, `validator_passed`, `escalated`
-
-We alert on:
-- P95 latency > 8 seconds (currently 3.2s)
-- Escalation rate > 15% (currently 8%)
-- Validator failure rate > 5% (currently 2.1%)
-- Cost per ticket > $0.50 (currently $0.18)
-
-## One Honest Trade-off
-
-**Latency vs. reliability.** Our median response time is 3.2 seconds. A pure LLM chain with no validation, no human loop, and no durable execution does it in ~800ms. But that version hallucinates policy details, loses state on deploys, and requires manual intervention when things break.
-
-We chose the slower, observable, recoverable system. It costs more compute and adds latency, but it means I don't carry a pager for the agent tier anymore.
-
-## What I'd Build Differently
-
-If starting over, I'd invest earlier in **eval-driven development**. We spent six months shipping features before building a proper eval harness (200 golden test cases, CI gate on regression). Now every prompt change runs against the eval suite before merge. Caught three regressions last month that would have hit production.
-
-The eval harness is just a JSONL file of inputs + expected outputs + a scoring function. Nothing fancy. But it forces clarity on what "correct" actually means for each agent type.
-
----
-
-**Bottom line:** Treat agents like distributed systems, not chat interfaces. Durability, validation, observability, and human escalation paths aren't optional—they're the difference between a demo and a system you can run in production.
+def critic_node(state):
+    result = critic_chain.invoke(state["brief"])
+    if result["verdict"] == "pass" or state["loop_count"] >= MAX_LOOPS:
+        return {"status": "approved", "brief": state["brief"]}
+    return {
+        "brief": state["brief"] + "\n\nCorrections
