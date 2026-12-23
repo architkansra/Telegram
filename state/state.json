@@ -32,7 +32,7 @@
   "last_commit": "55edcdda04c910cc573292b61316cc65ade2c4d8",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+    "topic": "n8n + Stripe + Perplexity: Selling $29 Competitor-Audit PDFs to Shopify Store Ow",
     "until": 0,
     "started_by": "hashnode",
     "used_by": [
@@ -40,8 +40,6 @@
     ]
   },
   "topic_blocklist": {
-    "identity-and-access-lessons-from-banking-kyc-for-ai-governan": 1797958384.6670344,
-    "us-hospitals-are-pushing-ai-nurses-say-it-makes-everything-w": 1797958744.4606812,
     "exclusive-intel-wins-major-china-ai-chip-commitments-as-nvid": 1797959009.9642248,
     "bigg-boss-double-trouble-winner": 1797959192.1040592,
     "mufg-ipo-allotment-status": 1797959460.5133045,
@@ -268,7 +266,9 @@
     "sap-poised-to-add-3bn-ai-pigment-to-palette-computer-weekly": 1798042360.409982,
     "how-to-stop-proving-the-wrong-bug-theory-discuss": 1798042700.3488176,
     "a-n8n-workflow-that-scrapes-product-hunt-launches-summarizes": 1798044342.5949147,
-    "claude-5-6-kills-guaranteed-json-outputs-and-bills-you-when-": 1798044668.358955
+    "claude-5-6-kills-guaranteed-json-outputs-and-bills-you-when-": 1798044668.358955,
+    "intel-gpu-d270-software-ready-for-evolving-ai-models-intel": 1798045070.9211614,
+    "n8n-stripe-perplexity-selling-29-competitor-audit-pdfs-to-sh": 1798045262.9403086
   },
   "warmup": {
     "last_run": "2026-12-23 16:52",
