@@ -1,39 +1,55 @@
 # Zero-cost automation
 
-# How I Automated My Entire Solo Workflow for $0/Month
+# Zero-Cost Automation: The Stack I Actually Run for Free (and Where It Breaks)
 
-I run a one-person content and product business. A year ago I was paying $147/month across Zapier, Buffer, ConvertKit, and a scheduling tool. Now I pay $0. The automation still covers: lead capture, email sequences, social cross-posting, invoice reminders, and weekly reporting. Here is the exact stack and what each piece costs me.
+I run a surprising amount of my daily plumbing on zero dollars a month. Not as a flex — I'm not allergic to paying for tools — but because the free tiers are genuinely generous if you design around their limits instead of bumping into them. This is the stack, three real flows, and the honest trade-off I pay instead of money.
 
-## The free tiers I actually use
+## The Principle: Design for the Free Tier
 
-**n8n (self-hosted).** I run it on a $5/month VPS — wait, that's not zero. So instead I run n8n locally on my laptop via Docker and trigger it with GitHub Actions cron jobs. The GitHub Actions free tier gives 2,000 minutes/month on private repos. My automations consume about 180 minutes/month. Net cost: $0. The trade-off: if my laptop is off, scheduled jobs don't run until GitHub Actions picks them up. That's fine for my use case.
+The mistake I made early was treating free tiers like paid ones and then being surprised when I hit a wall. Now I treat each limit as a spec. Before I build a flow, I write down: how many runs per day, how many API calls per run, how long each run takes. If the math fits the free tier with 30% headroom, I build it. If it doesn't, I either shrink the scope or pay. No exceptions, no "I'll just watch it."
 
-**Make (Integromat) free tier.** 1,000 operations/month. I use it only for the one workflow that needs a managed OAuth connection I couldn't be bothered to maintain myself: new Gumroad sale → add row to Airtable → send Telegram message. That's ~40 operations/month. Well within limits.
+## The Tools I Actually Use
 
-**ConvertKit free tier.** Up to 10,000 subscribers. I'm at 3,400. The free tier includes landing pages, forms, and broadcasts. What it does NOT include: visual automations and sequences. I work around this with n8n webhooks — ConvertKit fires a webhook on new subscriber, n8n waits 24 hours, then calls the ConvertKit API to send the next email via their broadcast endpoint. Hacky but functional.
+These are the ones that have stayed free long enough to be worth building on. (Limits change; verify before you depend on them.)
 
-**Buffer free tier.** 3 channels, 10 scheduled posts per channel. I only post to 2 channels (X and LinkedIn) and batch-schedule exactly 10 posts per channel every Monday. That's 20 posts/week covered. Anything beyond that goes out manually.
+- **Make (free tier):** 1,000 operations per month. Good for low-volume glue: RSS → filter → append to sheet → email.
+- **Zapier (free tier):** 100 tasks per month, single-step Zaps. Fine for "when X happens, do Y once."
+- **GitHub Actions (free for public repos; 2,000 minutes/month on free accounts):** Lint, test, deploy, scheduled jobs.
+- **Google Apps Script:** Free with a Google account. ~6 minutes max execution per run, ~20,000 URL fetch calls per day. Great for sheets/email/calendar glue.
+- **n8n (self-hosted):** Unlimited executions, but you provide the server. I run it on a machine I already pay for (or already own).
+- **cron + a script on an existing machine:** The original zero-cost automation. Ugly, reliable.
 
-**Plausible Analytics** — not free. I use **Umami** self-hosted on Vercel free tier instead. Setup took 20 minutes. I get pageviews, referrers, and device breakdown. No cookie banner needed.
+## Three Flows I Run Today-ish (Timelessly: Three Flows I Run)
 
-**GitHub Actions for cron.** This is the backbone. I have 6 workflows:
-- Monday 6am: fetch RSS feeds, dedupe, post to Buffer via API
-- Daily 8am: check Stripe for new payments, log to Google Sheet
-- Daily 9am: send invoice reminders (3 days overdue, 7 days overdue)
-- Wednesday 10am: compile analytics into a markdown report, commit to a private repo
-- Friday 5pm: backup Airtable base to JSON, commit
-- Sunday 11pm: clean up expired cache in a Cloudflare KV namespace
+### 1. RSS digest to my inbox (Make)
 
-Total runtime last month: 142 minutes. Zero cost.
+I follow about a dozen feeds. Make checks them twice a day, filters out anything I've already seen (tracked in a Google Sheet), and emails me the rest as a single digest.
 
-## The one integration that almost killed the whole thing
+- Trigger: RSS module, 12 feeds
+- Filter: skip if URL in sheet
+- Action: append new rows, then send one email
 
-OAuth token refresh. Every service expires tokens. n8n handles this for most connectors, but for the ones it doesn't (my custom Stripe webhook verification, my Gumroad polling script), I wrote a 40-line Python script that runs on GitHub Actions, refreshes tokens, and stores them in GitHub Secrets via the Actions API. It broke twice in the first month because I didn't handle the case where the refresh token itself had expired. Now it alerts me via Telegram when refresh fails, and I re-auth manually. That's the honest trade-off: $0 automation means you become your own on-call engineer. When something breaks at 2am, there's no Zapier support chat. It's you, the logs, and patience.
+Cost: ~24 runs/day × ~6 items = under 200 operations/month. Well inside the 1,000 limit. The trick is batching the email into one action instead of one per item.
 
-## The limitation I accepted
+### 2. Lint, test, deploy (GitHub Actions)
 
-No redundancy. If GitHub Actions has an outage (it has, twice in the last year), my Monday posting batch doesn't run. I missed one week of scheduled content. If I were paying for Zapier, that wouldn't have happened — their uptime is better and they have retry logic I'd have to build myself. For my revenue level (under $4k/month), the $147/month savings is worth one missed week per year. If I were at $20k/month, I'd pay for managed tools without thinking.
+On push to main: install deps, run tests, build, deploy to my host over SSH. Scheduled nightly job runs a link checker.
 
-## What I'd tell someone starting today
+```yaml
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci && npm test
+```
 
-Pick one workflow. Not five. Automate the one that annoys you most — for me it was invoice reminders, which used to take me 90 minutes/week manually. Build that end to end. Verify it runs for 30 days without intervention. Then add the next one. I tried to automate everything in a weekend once. It took 3 weeks to debug, and two workflows silently failed for a month before I noticed. Slow is fast here.
+Cost: ~400 minutes/month. Under the free allowance because I cache `node_modules` and skip redundant runs with path filters.
+
+### 3. Webhook router (n8n, self-hosted)
+
+Form submissions, Stripe events, and GitHub webhooks all land on one n8n instance. It normalizes payloads, dedupes by idempotency key, and forwards to the right place. Self-hosting means no per-exec
