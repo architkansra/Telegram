@@ -32,13 +32,11 @@
   "last_commit": "d643da049eabfa5c105736637addbe535f1b2383",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Why Are We Rewriting Everything in Rust? [rust]",
-    "until": 0,
+    "topic": "The Blood programming language",
+    "until": 1798021160.132039,
     "started_by": "devto",
     "used_by": [
-      "devto",
-      "hashnode",
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
