@@ -1,54 +1,143 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Ship
+# Building Reliable AI Agent Workflows: A Practical Blueprint  
 
-I spent six months last year trying to get a multi-agent system to reliably process customer support tickets. The first three versions failed silently in production. The fourth one has handled 47,000 tickets with a 94% resolution rate. Here's what changed.
+When I first tried to stitch together a language model, a vector store, and a few custom scripts, the result was a fragile chain that broke the moment a prompt changed or an API throttled. Over the past few years I’ve refined a repeatable pattern that lets me ship agents that stay up for weeks without manual babysitting. Below is the exact structure I use, the tools that make it work, and the one trade‑off I still accept.
 
-## The Architecture That Worked
+---
 
-**Orchestrator → Specialist → Verifier → Human-in-the-loop**
+## 1. Define the Agent’s Contract First  
 
-That's the four-layer pattern. Not five. Not three. Four.
+Before any code, I write a **contract document** (Markdown, 1‑2 pages) that spells out:
 
-The orchestrator receives the incoming ticket, classifies intent (billing, technical, account, refund), and routes to exactly one specialist agent. Each specialist has a narrow domain: billing knows Stripe webhooks and proration logic; technical knows our API error codes and Redis cache invalidation patterns; account knows OAuth flows and GDPR deletion procedures.
+| Element | What I Capture |
+|---------|----------------|
+| **Goal** | One‑sentence outcome (e.g., “Summarize incoming support tickets and suggest a reply”). |
+| **Inputs** | Exact schema – JSON, CSV, or API payload – with required fields and data types. |
+| **Outputs** | Expected format, success/failure codes, and any side‑effects (email, DB write). |
+| **Constraints** | Latency budget (≤ 2 s), token budget (≤ 1 500 tokens), cost ceiling (≤ $0.02 per run). |
+| **Failure Modes** | What the caller should see when the agent can’t comply (retry, fallback, escalation). |
 
-The verifier runs after the specialist produces a response. It checks: does the response actually answer the question? Are there hallucinated API endpoints? Does it reference the correct ticket context? If confidence drops below 0.87, it escalates to a human with a summary and suggested reply.
+Having this contract forces every downstream decision—model choice, prompt design, orchestration—to be justified against a measurable target.
 
-## Concrete Tool Choices
+---
 
-**Orchestrator:** LangGraph with a custom state machine. I tried AutoGen first — too much chatter between agents, token costs exploded. LangGraph's deterministic routing cut our token usage by 63%.
+## 2. Choose the Right Model Tier  
 
-**Specialists:** Each is a fine-tuned Llama-3-70B on 2,000 labeled examples per domain. We use vLLM with continuous batching. Latency p99: 1.2 seconds per specialist call.
+| Tier | Typical Use | Cost per 1 k tokens (USD) | Latency (ms) |
+|------|-------------|---------------------------|--------------|
+| **Small (e.g., 7B)** | Classification, extraction, routing | $0.0004 | 120 |
+| **Medium (e.g., 13B‑30B)** | Summarization, multi‑step reasoning | $0.0012 | 250 |
+| **Large (e.g., 70B+)** | Open‑ended generation, code synthesis | $0.006 | 600 |
 
-**Verifier:** A separate 7B model trained on 15,000 (response, label) pairs where label ∈ {accurate, partial, hallucinated, unsafe}. It outputs a confidence score and flags specific spans.
+I start with the smallest tier that satisfies the contract’s latency and quality thresholds. If the evaluation set (see §4) shows > 5 % error, I step up one tier. This “tier‑ladder” approach keeps the average cost per run under $0.015 for most of my agents.
 
-**Human queue:** Retool internal tool. Shows ticket, agent response, verifier flags, and one-click "approve/edit/reject" buttons. Average human review time: 47 seconds.
+---
 
-## The Numbers That Matter
+## 3. Prompt Engineering as Code  
 
-| Metric | Before Agents | After v4 |
-|--------|--------------|----------|
-| Median first response | 4.2 hours | 3.1 minutes |
-| Human touches per ticket | 1.0 | 0.18 |
-| Cost per resolution | $12.40 | $0.31 |
-| CSAT | 78% | 89% |
+I treat prompts like version‑controlled source files:
 
-The cost number assumes $0.0008/1K tokens on our self-hosted GPUs. Your mileage varies wildly with API pricing.
+```
+prompts/
+├── v1/
+│   ├── system.md
+│   ├── user_template.md
+│   └── few_shot_examples.json
+└── v2/
+    └── …
+```
 
-## What Broke Along the Way
+* **System prompt** – static, defines role, tone, and hard constraints (e.g., “Never reveal internal IDs”).  
+* **User template** – Jinja2‑style placeholders for the contract’s input fields.  
+* **Few‑shot examples** – 3‑5 curated input/output pairs that cover edge cases (empty fields, ambiguous language).  
 
-**Version 1:** Single agent with all tools. It hallucinated refund policies 23% of the time because the context window drowned in irrelevant documentation.
+Every change goes through a PR, runs the evaluation suite (next section), and only merges when the regression test passes.
 
-**Version 2:** Two agents (router + executor). The router misclassified 31% of billing tickets as "account" because the training data was imbalanced. Fixed by oversampling the minority classes and adding a confidence threshold — if router confidence < 0.82, default to human.
+---
 
-**Version 3:** Added the verifier but no human fallback. Verifier false negatives (missing hallucinations) caused 3 customer-facing errors in week one. Added the human-in-the-loop layer and set the escalation threshold conservatively.
+## 4. Automated Evaluation Loop  
 
-## The Honest Limitation
+### 4.1 Test Set Construction  
 
-This architecture works because our support domain is **bounded and repetitive**. 87% of tickets fall into 12 intent categories with well-documented procedures.
+* **Size** – 200‑300 real‑world samples (pulled from production logs, anonymized).  
+* **Coverage** – At least 10 % each of: happy path, missing optional fields, adversarial phrasing, out‑of‑domain inputs.  
 
-If your domain requires genuine reasoning — debugging novel distributed systems failures, negotiating custom enterprise contracts, handling legal threats — this pattern degrades fast. The verifier can't reliably judge correctness when there's no ground truth. We still route those to senior engineers directly.
+### 4.2 Metrics  
 
-## One Practical Takeaway
+| Metric | Target |
+|--------|--------|
+| **Exact‑match accuracy** (for classification) | ≥ 96 % |
+| **ROUGE‑L** (for summarization) | ≥ 0.42 |
+| **Token usage** | ≤ 1 200 tokens |
+| **Latency (p95)** | ≤ 1.8 s |
+| **Cost per run** | ≤ $0.018 |
 
-Start with the verifier. Build a small evaluation set (500 examples) of real agent outputs labeled by your best humans. Train a classifier. Measure its precision/recall on a holdout set. Only then build the specialists to feed it. The verifier is your quality gate — everything else is just plumbing.
+### 4.3 CI Integration  
+
+A GitHub Actions workflow runs on every push to `prompts/`:
+
+```yaml
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Run eval
+        run: python -m eval.run --prompt-dir prompts/v${{ github.ref_name }} --dataset data/eval.jsonl
+      - name: Fail on regression
+        if: ${{ steps.eval.outputs.regressed == 'true' }}
+        run: exit 1
+```
+
+If any metric drops below its target, the workflow fails and the PR cannot be merged.
+
+---
+
+## 5. Orchestration Layer  
+
+I use **Temporal** (or **Prefect** if you prefer a lighter footprint) to turn the agent into a durable workflow:
+
+```python
+@workflow.defn
+class SummarizeTicket:
+    @workflow.run
+    async def run(self, ticket: Ticket) -> Summary:
+        # 1️⃣ Validate input against contract schema
+        validated = validate(ticket, TicketSchema)
+
+        # 2️⃣ Call the LLM activity (retries, timeouts baked in)
+        raw = await workflow.execute_activity(
+            llm_summarize,
+            validated,
+            start_to_close_timeout=timedelta(seconds=3),
+            retry_policy=RetryPolicy(maximum_attempts=3),
+        )
+
+        # 3️⃣ Post‑process & enforce output schema
+        summary = parse_and_validate(raw, SummarySchema)
+
+        # 4️⃣ Persist & notify
+        await workflow.execute_activity(save_summary, summary)
+        await workflow.execute_activity(notify_slack, summary)
+
+        return summary
+```
+
+**Why Temporal?**  
+* Automatic retries with exponential back‑off.  
+* Visibility into every execution (history, stack traces).  
+* Ability to pause a workflow for human‑in‑the‑loop review without losing state.
+
+---
+
+## 6. Observability & Guardrails  
+
+| Tool | What I Track |
+|------|--------------|
+| **OpenTelemetry + Grafana** | End‑to‑end latency, token count, error rates per workflow version. |
+| **Prometheus alerts** | `p95_latency > 2s` → page on‑call; `cost_per_run > $0.02` → Slack warning. |
+| **LangKit / Guardrails AI** | Runtime checks: PII leakage, disallowed tokens, output schema conformity. |
+| **Human‑review queue** | Any run flagged by guardrails lands in a small internal dashboard for a 30‑second

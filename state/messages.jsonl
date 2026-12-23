@@ -1,7 +1,3 @@
-{"type": "evergreen_topic", "id": "buttondown", "work": "buttondown", "detail": "work ke evergreen topics me se naya: Weekly AI earning digest", "ts": "2026-12-23T01:40:10Z"}
-{"type": "campaign_start", "id": "buttondown", "work": "buttondown", "detail": "topic: Weekly AI earning digest - 6h window, sab content works isko use karenge", "ts": "2026-12-23T01:40:10Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T01:40:37Z"}
-{"type": "gate_reject", "id": "buttondown", "work": "buttondown", "detail": "final gate reject (topic: Weekly AI earning digest) - post BLOCK", "ts": "2026-12-23T01:40:40Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Weekly AI earning digest", "ts": "2026-12-23T01:40:40Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Weekly AI earning digest", "ts": "2026-12-23T01:40:40Z"}
 {"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-23T01:40:40Z"}
@@ -398,3 +394,7 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-23T04:26:24Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-23T04:26:51Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-23T04:27:14Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: The Blood programming language", "ts": "2026-12-23T04:27:17Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T04:27:40Z"}
+{"type": "last_brain_guard", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-23T04:28:28Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-23T04:32:09Z"}
