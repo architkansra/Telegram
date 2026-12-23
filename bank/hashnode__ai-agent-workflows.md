@@ -1,131 +1,112 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practitioner’s Playbook  
+# Building AI Agent Workflows That Actually Ship
 
-I’ve spent the last few years wiring together language‑model agents for everything from data‑extraction pipelines to multi‑step research assistants. Below is the concrete process I follow each time I need a workflow that runs unattended for days without manual babysitting.
+I spent six months last year debugging a multi-agent system that was supposed to automate our code review pipeline. The architecture looked clean on paper: a planner agent, a coder agent, a reviewer agent, and a tester agent, all orchestrated by a supervisor. In practice, it hallucinated file paths, got stuck in loops, and once tried to refactor a 3,000-line legacy module into a microservice at 2 AM.
 
----
+Here's what I learned building agent workflows that survive contact with production.
 
-## 1. Define the End‑Goal in One Sentence  
+## The Core Pattern: Plan → Execute → Verify → Loop
 
-Before any code, I write a single, testable objective:  
-
-> “Given a list of 1,000 product URLs, return a CSV with *product name, price, and availability* for each entry.”
-
-A crisp goal lets me measure success (e.g., 98 % coverage, < 2 % hallucination rate) and prevents scope creep.
-
----
-
-## 2. Decompose Into Atomic Tasks  
-
-| Step | Description | Typical Agent Count |
-|------|-------------|---------------------|
-| **Fetch** | HTTP GET each URL, handle redirects, retries (3×) | 1 |
-| **Parse** | Extract DOM, locate price & stock selectors | 1 |
-| **Validate** | Cross‑check price against a known range, flag outliers | 1 |
-| **Aggregate** | Write rows to CSV, deduplicate | 1 |
-
-Four agents keep the graph shallow; deeper graphs add latency and debugging surface.
-
----
-
-## 3. Choose the Orchestration Layer  
-
-| Tool | Why I Use It | Typical Config |
-|------|--------------|----------------|
-| **LangGraph** (or **LangChain** `RunnableSequence`) | Explicit DAG, built‑in checkpointing | `max_retries=2`, `timeout=30s` |
-| **CrewAI** | Role‑based crews, easy human‑in‑the‑loop hooks | `crew_size=4`, `memory=redis` |
-| **Custom asyncio + Tenacity** | When I need zero‑dependency control | `retry=stop_after_attempt(3)` |
-
-I default to LangGraph because its visual graph export makes hand‑offs to teammates trivial.
-
----
-
-## 4. Implement Each Agent as a Pure Function  
+Every reliable agent workflow I've seen follows this cycle. The planner doesn't write code—it produces a structured task list with acceptance criteria. The executor takes one task at a time, writes the diff, and hands off to the verifier. The verifier runs tests, lints, and checks against the acceptance criteria. If anything fails, the loop restarts with the error context fed back to the planner.
 
 ```python
-async def fetch(url: str) -> str:
-    async with aiohttp.ClientSession() as sess:
-        for _ in range(3):
-            try:
-                resp = await sess.get(url, timeout=10)
-                resp.raise_for_status()
-                return await resp.text()
-            except Exception:
-                await asyncio.sleep(1)
-    raise RuntimeError(f"Failed after retries: {url}")
+# Minimal orchestrator skeleton
+class AgentWorkflow:
+    def __init__(self, planner, executor, verifier, max_retries=3):
+        self.planner = planner
+        self.executor = executor
+        self.verifier = verifier
+        self.max_retries = max_retries
+    
+    def run(self, goal: str):
+        plan = self.planner.create_plan(goal)
+        for task in plan.tasks:
+            for attempt in range(self.max_retries):
+                diff = self.executor.execute(task)
+                result = self.verifier.verify(diff, task.criteria)
+                if result.passed:
+                    break
+                task.context = result.errors  # feed back for retry
+            else:
+                raise WorkflowError(f"Task failed after {self.max_retries} attempts: {task.id}")
 ```
 
-*No global state, no side‑effects.* This makes unit testing a one‑liner and lets the orchestrator replay a single node without re‑running the whole pipeline.
+This looks simple. The devil is in the interfaces between agents.
 
----
+## Structured Outputs Are Non-Negotiable
 
-## 5. Add Deterministic Guardrails  
-
-1. **Schema validation** – every agent returns a Pydantic model; the orchestrator rejects mismatches instantly.  
-2. **Confidence scoring** – the parsing agent emits a `confidence: float` (0‑1). Anything < 0.7 triggers a human‑review queue.  
-3. **Idempotency keys** – the fetch agent stores `url → hash(html)` in Redis; re‑runs skip unchanged pages, cutting API calls by ~30 %.
-
----
-
-## 6. Observability Stack  
-
-| Metric | Tool | Alert Threshold |
-|--------|------|-----------------|
-| **Latency per node** | Prometheus + Grafana | > 5 s (p95) |
-| **Error rate** | Sentry | > 2 % per hour |
-| **Hallucination flag rate** | Custom log + Loki | > 1 % of rows |
-
-Dashboards are version‑controlled (JSON) so any environment spins up identical views.
-
----
-
-## 7. Run a “Smoke‑Test” Suite Before Full Scale  
-
-```bash
-pytest -k smoke --maxfail=3 -q
-```
-
-The suite exercises each agent with 10 curated URLs (including edge cases: 404, JavaScript‑rendered, price‑in‑meta‑tag). Pass rate must be 100 % before the production run.
-
----
-
-## 8. Scale Horizontally, Not Vertically  
-
-I spin up a pool of 8‑12 worker containers (Docker Compose / Kubernetes Deployment) each pulling from a shared RabbitMQ queue. The queue depth never exceeds 200 items, keeping memory footprints < 250 MiB per worker.
-
----
-
-## 9. Post‑Run Audit  
-
-After the batch finishes, a lightweight script:
+Free-text communication between agents fails. The planner outputs JSON. The executor expects JSON. The verifier returns JSON. I use Pydantic models for every handoff:
 
 ```python
-def audit(csv_path: Path) -> dict:
-    df = pd.read_csv(csv_path)
-    return {
-        "rows": len(df),
-        "missing_price": df["price"].isna().sum(),
-        "out_of_range": ((df["price"] < 0) | (df["price"] > 10_000)).sum(),
-    }
+class Task(BaseModel):
+    id: str
+    description: str
+    files_to_modify: list[str]
+    acceptance_criteria: list[str]
+    context: dict = {}
+
+class VerificationResult(BaseModel):
+    passed: bool
+    errors: list[str]
+    coverage_delta: float
+    lint_issues: list[str]
 ```
 
-If `out_of_range > 5`, I trigger a manual review of the flagged rows.
+When the executor receives a task, it knows exactly which files to touch and what "done" looks like. No ambiguity, no "I think you meant..." loops.
 
----
+## Tool Access: Give Agents Real Tools, Not Shell Access
 
-## 10. One Honest Trade‑off  
+Early versions let agents run arbitrary bash commands. Bad idea. An agent with `rm -rf` access will eventually use it. Instead, wrap every capability in a typed function:
 
-**Cost vs. Reliability** – Running a 4‑agent graph with retries, guardrails, and a 12‑worker pool on a modest cloud VM costs roughly **$0.12 per 1,000 URLs** (including LLM token usage for the validation agent). Cutting the validation agent saves ~30 % cost but raises hallucination‑related rework from 1 % to ~4 %. I accept the higher spend because downstream manual correction is far more expensive in engineer hours.
+```python
+@tool
+def read_file(path: str) -> str:
+    """Read a file from the workspace. Path must be relative to repo root."""
+    # validation, sandboxing, logging
+    ...
 
----
+@tool
+def write_file(path: str, content: str) -> None:
+    """Write content to a file. Creates parent directories if needed."""
+    ...
 
-### TL;DR Checklist  
+@tool
+def run_tests(pattern: str = "test_*.py") -> TestResult:
+    """Run pytest with the given pattern. Returns structured results."""
+    ...
+```
 
-- [ ] One‑sentence goal + measurable success criteria  
-- [ ] 3‑5 atomic agents, each a pure async function  
-- [ ] Orchestration via LangGraph (or equivalent) with checkpointing  
-- [ ] Pydantic schemas + confidence scores + idempotency keys  
-- [ ] Prometheus/Grafana + Sentry + Loki for observability  
-- [ ] Smoke‑test suite ≥ 10 curated cases, 100 % pass  
-- [ ] Horizontal worker pool (8‑12) behind a
+The agent's system prompt lists available tools with signatures. It calls them by name with JSON arguments. The orchestrator executes the function and returns the result. This gives you audit trails, rate limiting, and the ability to swap implementations (local vs. CI vs. staged environment) without changing the agent.
+
+## Context Management: The 80/20 Rule
+
+Agents drown in context. A 50-file codebase exceeds most context windows once you add conversation history, tool results, and error traces. My rule: **never pass more than 8,000 tokens to any single agent call.**
+
+Strategies that work:
+- **Summarize aggressively**: After each task, have a summarizer agent condense the conversation to 500 tokens of "what changed and why."
+- **RAG for codebase context**: Index the repo with embeddings. When the planner needs to understand a module, it queries the index instead of reading entire files.
+- **Checkpoint state**: Persist the workflow state (plan, completed tasks, current task, error history) to a database. If the orchestrator crashes, it resumes from the last checkpoint.
+
+## The Verification Agent Is Where Quality Lives
+
+Don't skimp here. My verifier runs:
+1. **Syntax/lint** — ruff, mypy, eslint (parallel, <10 seconds)
+2. **Unit tests** — only tests touching modified files (pytest --co, ~30 seconds)
+3. **Integration smoke** — a curated subset of 15 critical-path tests (~2 minutes)
+4. **Acceptance criteria check** — LLM evaluates the diff against the task's criteria list
+
+If any stage fails, the verifier returns structured errors. The executor gets a fresh attempt with those errors as context. After three failures, the task escalates to a human with a Slack message containing the full trace.
+
+## One Honest Trade-off
+
+**Latency kills iteration speed.** A single task cycle (plan → execute → verify) takes 45–90 seconds with GPT-4-class models. A 20-task feature takes 15–30 minutes end-to-end. I've tried smaller models for the executor—Llama-3-70B runs 3x faster but fails verification 40% more often. The math only works if you parallelize independent tasks, which requires a planner that correctly identifies independence. That's still a research problem for me.
+
+## What I'd Build Next
+
+If I started over, I'd invest first in:
+1. **A local evaluation harness** — synthetic tasks with known-good diffs to measure agent accuracy before deploying
+2. **Deterministic replay** — record every agent decision, tool call, and model output so failures are reproducible
+3. **Human-in-the-loop checkpoints** — not just on failure, but on high-risk files (auth, payments, migrations)
+
+The workflow pattern is solid. The engineering around it—observability, evals, rollback—is where the time goes. Plan for that.
