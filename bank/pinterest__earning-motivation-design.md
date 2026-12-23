@@ -1,52 +1,58 @@
 # Earning motivation design
 
-# Designing Earning Motivation That Actually Sticks
+# How I Design Pinterest Pins That Actually Motivate People to Click and Buy
 
-I've spent the last four years designing reward and earning flows for a handful of apps — loyalty programs, cashback wallets, gig platforms, referral systems. The pattern I keep seeing is the same: teams pour energy into the *reward* and almost none into the *motivation architecture* around it. Users sign up, complete one action, collect a tiny payout, and disappear. The fix isn't bigger rewards. It's designing the motivation loop itself.
+Most pins look nice and earn nothing. The difference is rarely the photo — it's whether the pin tells a tired scroller exactly what they'll gain and how fast. Here's the framework I use when designing earning-motivated pins for clients.
 
-Here's the framework I use.
+## The Three-Second Test
 
-## The Four States a User Moves Through
+A pin has roughly three seconds to answer three questions: *What is this? Who is it for? What do I get?* If any answer is missing, the scroll continues. I check every design by squinting at it from arm's length. If I can't read the headline in that state, the font is too small or the contrast is too weak.
 
-Every earning experience has four states, and most products only design for one or two:
+My rule of thumb: headline text at a minimum of 60pt on a 1000x1500 canvas, with at least 7:1 contrast against the background. Anything smaller and mobile users skip it.
 
-1. **Anticipation** — the user believes earning is possible and knows what to do next.
-2. **Action** — the user performs the earning behavior.
-3. **Confirmation** — the user sees proof the action counted.
-4. **Accumulation** — the user watches earnings grow toward a meaningful threshold.
+## Color Does the Heavy Lifting
 
-Skip anticipation and nobody starts. Skip confirmation and nobody trusts you. Skip accumulation and nobody comes back.
+I stopped relying on pretty palettes and started using color as a signal. Warm tones — burnt orange, mustard, coral — tend to drive action on lifestyle and home pins. Cool tones — slate, teal, soft navy — work better for finance and productivity niches because they read as trustworthy.
 
-## Concrete Design Rules I Apply
+The trick isn't picking one color. It's limiting the pin to two dominant colors plus one accent used only on the call-to-action. Three colors max. More than that and the eye doesn't know where to land, and clicks drop.
 
-**Set the first reward under 3 minutes of effort.** I target a first payout that a new user can reach in under 180 seconds of combined effort — filling a profile, completing a tutorial task, making a first referral. The number itself doesn't need to be large; $0.50 or 50 points works fine. What matters is the *time-to-first-win*. I've measured this across three projects: when first-win time drops below 3 minutes, day-2 retention jumps roughly 22–28%. Above 8 minutes, it collapses.
+## Text Overlay Structure
 
-**Show progress as a bar, never as a number alone.** "You have 430 points" means nothing. A bar that reads "430 / 500 points to your first $5 payout" creates a Zeigarnik-style open loop. The user sees the gap. Gaps get closed. I use a horizontal progress indicator on every earning screen, always anchored to the *next* reward, never the lifetime total.
+I use a simple three-line stack:
 
-**Use stepped thresholds, not a single goal.** One big number at the end is demotivating. I break the journey into 3–4 intermediate milestones: first payout at $5, next at $15, next at $30, then $50. Each milestone unlocks a small bonus (5–10% extra). The psychology is simple — each completed step is a dopamine event that renews motivation for the next.
+1. **Hook line** — the outcome, not the topic. "Save $400 on groceries" beats "Grocery budgeting tips."
+2. **Qualifier line** — who it's for or how long it takes. "In 30 minutes a week."
+3. **Action line** — the CTA. "Get the free list →"
 
-**Make earnings visible within 1 second of the action.** If a user completes a task and has to wait for a page reload or a background sync to see their balance update, the motivational link breaks. I animate the balance incrementally (counter ticking up over 600ms) so the reward feels immediate and physical. If your backend can't confirm synchronously, show a "pending" state with an animation and reconcile later — but never leave the screen static.
+Keep each line under six words. Longer lines wrap awkwardly on mobile and kill readability. I set the hook line at roughly 1.6x the size of the other two.
 
-**Name the earning action as a verb the user controls.** "Earn" is passive and vague. "Invite a friend," "Complete 3 surveys," "Scan a receipt" are concrete. I rewrite every vague label in onboarding. Vague verbs reduce click-through on the earning CTA by a measurable margin in my tests.
+## Image Selection
 
-## The Accumulation Trap
+I never use generic stock photos of smiling people pointing at laptops. They scream "ad" and get scrolled past. Instead I use:
 
-Here's the honest trade-off. Accumulation design works beautifully for short-term motivation but creates a long-term problem: once users hit a meaningful balance, the urgency drops. They've "won." I've seen cashback apps lose 40% of weekly active users right after a payout clears.
+- Flat lays with one clear subject and negative space on the right for text
+- Screenshots of real results (earnings, dashboards, before/after)
+- Hand-drawn or sketch-style elements that feel human
 
-My mitigation: reset the frame. After payout, immediately surface the next earning opportunity with a fresh progress bar starting from zero. Don't let the screen sit on "you earned $12." Show "your next $5 starts now" within the same session. The reset feels like a new game, not a loss.
+The subject should occupy the lower two-thirds of the canvas. That leaves the top third for the headline where thumbs don't cover it on mobile.
 
-## One Limitation I'll Be Straight About
+## The Honest Trade-Off
 
-This framework assumes your earning action has genuine value exchange — the user does something real and gets real value back. If your "earning" is just engagement bait (watch ads for points that are nearly impossible to redeem), motivation design will only delay churn, not prevent it. I've walked away from two projects where the redemption math didn't work. You can't design around a bad deal. Fix the economics first, then design the motivation.
+Here's the limitation I keep hitting: high-motivation design reduces saves from browsers who just want inspiration. A pin screaming "Earn $500 this weekend" gets clicks but fewer saves, which hurts long-term reach in the algorithm. A soft, aesthetic pin gets saves but no clicks and no revenue.
 
-## Quick Checklist
+I've settled on an 80/20 split — 80% of pins in a client's account are action-oriented with strong CTAs, 20% are softer inspiration pins that build the save ratio. It's not elegant, but it keeps both metrics healthy.
 
-- First win achievable in under 3 minutes
-- Progress bar anchored to next reward, always visible
-- 3–4 stepped thresholds with small milestone bonuses
-- Balance updates visually within 1 second of action
-- Earning CTAs use concrete verbs
-- Post-payout screen immediately surfaces next earning opportunity
-- Redemption path is mathematically fair before you optimize motivation
+## Tools I Actually Use
 
-Build the loop, measure time-to-first-win, and let the data tell you which state is leaking users. That's the whole game.
+- **Canva Pro** for layout and brand kits — the Brand Kit folder saves about 20 minutes per pin batch
+- **Coolors** for generating two-color palettes with accessibility checks built in
+- **Remove.bg** for isolating product subjects cleanly
+- **Pinterest Trends** (free) to confirm a keyword has steady search volume before designing around it
+
+I design in batches of ten pins per niche, using one template per batch with swapped colors and headlines. Consistency trains the algorithm and the audience to recognize the account.
+
+## One Last Check Before Publishing
+
+I preview every pin on my phone at actual size. If the CTA button or arrow is smaller than my thumb, I resize. Then I read the headline aloud — if it sounds like something I'd actually say to a friend, it stays. If it sounds like marketing copy, I rewrite it.
+
+The pins that earn best don't feel like pins. They feel like a friend handing you a shortcut.
