@@ -1,76 +1,42 @@
 # AI workflows
 
-# How I Built an AI Workflow That Actually Saves Me 12 Hours a Week
+# The AI Workflow That Saves Me Six Hours a Week — And the One That Cost Me Three
 
-I spent six months trying to string together ChatGPT, Zapier, and Notion into something resembling a system. Most of it failed. The breakthrough wasn't a new tool—it was accepting that AI workflows aren't magic. They're plumbing.
+I have built roughly forty AI workflows over the past couple of years. About twelve of them still run daily. The rest I killed, quietly, after they ate more time than they returned. The gap between those two groups is not talent or budget. It is whether I bothered to write down the failure mode before I started.
 
-Here's the setup that stuck.
+## The workflow that actually works
 
-## The Core Loop
+My highest-ROI setup is boring, and that is the point. Every Monday morning, an automated job pulls the previous week's support tickets from Zendesk, groups them by product area using a classification prompt, and writes a one-page summary into a Notion database. The summary lists the top three recurring issues, the affected user count, and one suggested fix per issue. My engineering lead reads it before standup. Total human time: four minutes of review. Total compute cost: about eleven cents per run.
 
-Every workflow I run now follows the same three-stage pattern: **Capture → Transform → Route**.
+Here is the exact chain, because vague descriptions of workflows are useless:
 
-**Capture** means getting raw input into a single inbox without context-switching. I use a dedicated Gmail address (`workflow-inbox@mydomain.com`) and the iOS Shortcuts widget on my phone. Voice memo, photo of a whiteboard, forwarded email, highlighted text from Kindle—all land in that one inbox. No triage at capture time. Just dump.
+1. **Trigger:** Zapier fires at 06:00 local time on Mondays, pulling tickets created in the last 168 hours.
+2. **Filter:** A Python step drops tickets tagged "spam" or "duplicate," which removes roughly 18% of volume.
+3. **Classify:** The remaining tickets go to Claude (Sonnet) with a prompt that forces JSON output: `{"area": "billing|onboarding|integrations|other", "summary": "...", "severity": 1-3}`. Forced JSON matters. Free-text summaries varied wildly in length and made the Notion page unreadable.
+4. **Aggregate:** A small script counts per-area totals and picks the top three by frequency, breaking ties by severity.
+5. **Write:** A second Claude call turns the aggregate into a 120-word brief. I cap it at 120 words because anything longer does not get read.
+6. **Publish:** Notion API writes the page to a database my lead has bookmarked.
 
-**Transform** is where the LLM earns its keep. I run a single n8n workflow (self-hosted on a $6/month Hetzner VPS) that polls the inbox every 15 minutes. Each item gets classified by type: `meeting_notes`, `article_ideas`, `code_snippets`, `action_items`, `reference`. The prompt is 347 tokens, refined over 40 iterations. Key detail: I include a few-shot example for each category because zero-shot classification drifted after about 200 items.
+The reason this one stuck is that every failure mode is visible. If the classifier mislabels a ticket, it shows up as a wrong category in the summary, and my lead corrects it in ten seconds. The error is cheap to spot and cheap to fix. That property — cheap detection, cheap correction — is the single thing I now require before building anything new.
 
-**Route** pushes structured output to the right destination. Meeting notes → Obsidian daily note with `#meeting` tag. Article ideas → Notion database with status `backlog`. Code snippets → GitHub Gist (private) with language tag. Action items → Todoist with project and label. Reference → Raindrop.io with nested tags.
+## The workflow that failed
 
-Total latency: ~8 seconds per item. Cost: ~$0.003 per item via GPT-4o-mini.
+I also built an automated content pipeline. It pulled keyword lists, generated article drafts, ran them through a plagiarism checker, and scheduled them to a CMS. On paper it saved twelve hours a week. In practice it cost me three.
 
-## The Prompt That Made It Work
+The problem was detection cost. A bad keyword choice did not fail loudly. It produced a plausible, grammatically fine article that ranked for nothing and converted no one. I only noticed after six weeks, when I audited organic traffic and found a flatline. The workflow had been quietly publishing mediocrity at speed. Fixing it meant rewriting the prompts, re-auditing every published piece, and pulling half of them. The "savings" evaporated.
 
-The classification prompt lives in a text file version-controlled in my dotfiles repo. Here's the skeleton:
+## The trade-off I now accept
 
-```
-You are a classifier for a personal knowledge workflow. 
-Input: raw text from multiple sources (email, voice, web, Kindle).
-Output: JSON with fields: category, confidence, extracted_entities, suggested_title.
+Fast, cheap AI output is only valuable when the cost of a mistake is low and the feedback loop is short. My support-ticket summary is checked by a human who already knows the product, so errors die in thirty seconds. My content pipeline had no human in the loop until the damage was done. I could have added an editor, but that would have eliminated most of the time savings, which defeats the purpose.
 
-Categories:
-- meeting_notes: discussions, decisions, action items from calls
-- article_ideas: topics, angles, outlines for future writing
-- code_snippets: reusable functions, config, debugging traces
-- action_items: discrete tasks with owner and deadline
-- reference: documentation, specs, pricing, research
+So I have a rule now: before I build, I write one sentence — "If this is wrong, who notices, and how fast?" If the answer is "nobody, for weeks," I do not automate it. I either keep a human in the loop at the step where errors are cheapest to catch, or I do not build it at all.
 
-Rules:
-- If uncertain, default to reference
-- Extract people, dates, tools, metrics as entities
-- Suggested_title must be under 60 chars, imperative mood
-```
+## What I would do differently starting over
 
-I store few-shot examples in a separate JSON file (23 examples total) and inject them dynamically. This keeps the prompt maintainable and lets me A/B test by swapping the example set.
+I would keep a running log of every workflow's actual hours saved, measured rather than estimated. My estimates were off by 40–60% in both directions. The support summary I initially guessed saved two hours; measured, it saves six. The content pipeline I guessed saved twelve; measured, it cost three. Without measurement, I would have kept building the wrong things.
 
-## Where the Time Actually Goes
+I would also standardize on one model for classification tasks and one for generation. Switching models mid-project to chase a benchmark introduced subtle output-format changes that broke downstream parsers. Consistency beats marginal quality gains.
 
-The 12-hour savings claim breaks down like this:
+## The honest bottom line
 
-- **Meeting synthesis**: 3 hrs/week → 45 min. I record via Granola (local-first, no bot in the call), drop the transcript in the inbox, get back structured notes with decisions highlighted and action items pre-populated in Todoist.
-- **Research compilation**: 4 hrs/week → 1 hr. Forward newsletters, save tweets, clip PDFs. The workflow extracts key claims, sources, and contradictions into a Notion page tagged by project.
-- **Content drafting**: 5 hrs/week → 2.5 hrs. Article ideas arrive pre-outlined with angle, target audience, and three reference links. I still write every word, but the blank-page problem is gone.
-
-The remaining 2.5 hours? Review. Every Friday I spend 30 minutes auditing the previous week's routing. Misclassifications get corrected and fed back into the few-shot set.
-
-## The Honest Trade-off
-
-This system is brittle. If I change email providers, rename a Notion database property, or Todoist updates their API, something breaks. I've spent entire Saturdays debugging a webhook signature mismatch because n8n's OAuth token refreshed silently.
-
-I mitigate this with a weekly "smoke test" workflow that sends a known-good test item through the full pipeline and alerts me via Telegram if any stage fails. But the maintenance tax is real: ~2 hours/month minimum. If you're not comfortable reading n8n execution logs and editing JSON in vim, this will frustrate you.
-
-## Tools I Actually Pay For
-
-- **n8n Cloud** ($20/mo) — I started self-hosted but migrated after the third VPS kernel panic. Worth it for the managed queue and retry logic.
-- **Granola** ($10/mo) — Local recording, no meeting bot, excellent speaker diarization.
-- **GPT-4o-mini API** (~$3/mo) — Cheap enough to classify everything without thinking about it.
-- **Obsidian Sync** ($4/mo) — Encrypted, works offline, my notes survive platform death.
-
-Everything else (Notion, Todoist, Raindrop, GitHub) runs on free tiers.
-
-## What I'd Build Next
-
-A feedback loop that learns from my corrections automatically. Right now I manually update the few-shot file. I have a prototype that writes misclassified items to a Google Sheet, I review weekly, and a script regenerates the example set. But the prompt engineering to make the LLM *use* its own correction history reliably? Still unsolved.
-
----
-
-**Bottom line**: AI workflows work when you treat them like infrastructure—version-controlled, monitored, and boring. The magic isn't the model. It's the discipline to keep the plumbing clean.
+AI workflows are not a technology problem. They are a measurement problem wearing technology's clothes. The ones that survived in my stack are the ones where I could answer "what does failure look like, and who sees it?" in a single sentence. The ones I killed were the ones where I could not.
