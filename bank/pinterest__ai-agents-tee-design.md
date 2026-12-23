@@ -1,48 +1,69 @@
 # AI agents tee design
 
-# Designing AI Agent T-Shirts That Actually Sell: My Print-on-Demand Workflow
+# How I Use AI Agents to Design T-Shirts That Actually Sell
 
-I've been running a small print-on-demand tee shop for a few years now, and the designs that consistently outsell everything else aren't clever jokes or trendy memes. They're the ones that feel like insider shorthand — the kind of image someone in tech sees and thinks, "that's me." AI agent designs hit that nerve perfectly right now, but only when they're designed with restraint.
+I spent three months selling exactly zero shirts. Then I stopped treating AI image generators like slot machines and started treating them like a design team with a brief. That shift turned into a small but real income stream.
 
-Here's the workflow I've settled on after burning through dozens of iterations that flopped.
+Here is the exact workflow I use now, with real numbers.
 
-## The Concept Phase (Keep It to One Idea)
+## The Stack I Actually Pay For
 
-Every design starts as a single sentence. Not a paragraph. If I can't describe the tee in one sentence, the design is too busy. Examples that have worked for me:
+- **Midjourney** for base imagery ($10/month, Standard plan)
+- **ChatGPT** for copy, keyword research, and prompt iteration ($20/month Plus)
+- **Canva Pro** for layout, typography, and mockups ($12.99/month)
+- **Printify** for production and shipping (free tier, pay per order)
 
-- "A small robot quietly organizing a chaotic desk while the human sleeps"
-- "An agent terminal with a tiny cursor that says 'I'll handle it'"
-- "Minimalist line-art of an autonomous agent handing off a task"
+Total fixed cost: roughly $43 per month. I need to sell about four shirts a month to break even. Most months I clear that.
 
-I sketch these in Procreate on an iPad, usually spending no more than fifteen minutes per concept. The goal at this stage is volume and clarity, not polish. I aim for ten concepts in a sitting; three usually survive.
+## Step 1: Mine a Niche Before Touching a Prompt
 
-## Color and Composition Rules
+I do not start with "cool dragon." I start with a buyer.
 
-AI agent imagery can get dark and cluttered fast — circuits, glowing eyes, neon grids. I avoid all of that. My best sellers use a two-color palette: one foreground, one background, with plenty of negative space. Black on cream, navy on soft grey, or forest green on off-white. The agent itself is always small on the shirt, centered on the chest, leaving the bottom two-thirds empty. That empty space is what makes the design feel premium rather than promotional.
+I keep a spreadsheet of niche communities: pickleball players, hospice nurses, indie bookstores, retired teachers, corgi owners. For each niche I write down three things they complain about, three things they celebrate, and three phrases they use. That takes twenty minutes per niche and it is the single highest-leverage step.
 
-For typography — if I use any — I stick to one sans-serif font, usually a clean geometric like Inter or Helvetica Neue, in a single weight. No drop shadows, no gradients, no distressed textures. Distressed looks great on a screen and prints muddy on cotton.
+Example: hospice nurses. Complaints: being called an angel, emotional exhaustion, short staffing. Celebrations: "good deaths," families at peace. Phrases: "patient first," "hospice heart," "11 to 7."
 
-## Tool Stack and File Prep
+## Step 2: Write the Brief in Plain English
 
-My production pipeline is simple:
+I ask ChatGPT to act as a merchandising assistant. My prompt looks like this:
 
-1. Sketch in Procreate (iPad, 300 DPI, sRGB)
-2. Vectorize in Adobe Illustrator — I use Image Trace with the "Line Art" preset, then manually clean the paths
-3. Final export as transparent PNG, 4500 x 5400 pixels, 300 DPI, sRGB color profile
-4. Upload to Merch by Amazon, Redbubble, and Printify simultaneously
+> You are a t-shirt copywriter for a print-on-demand shop. Niche: hospice nurses. Audience pain points: emotional exhaustion, being called an angel, short staffing. Celebrations: patient-centered care, family peace. Write 10 shirt slogans that are specific, not generic. Avoid clichés like "angels among us." Include one short tagline per slogan.
 
-The 4500 x 5400 pixel spec matters. Amazon requires 15 inches wide at 300 DPI for their premium tee tier, and undersized files get auto-upscaled into blurry messes. I learned this after a batch of 200 shirts printed soft and I had to eat the cost.
+I get back ten options. I usually keep three. The specificity test: if a stranger could wear it without belonging to the niche, I reject it.
 
-One tool I've added recently: Mockup World for lifestyle mockups. I photograph my own mockups on a plain wall with a mannequin, but for the listing thumbnails I composite the design onto stock mockups. Real photos convert better; mockups get the click.
+## Step 3: Generate Images With Constraints
 
-## The Listing Side
+This is where most people waste money. I do not prompt "hospice nurse t-shirt design." I prompt for a single visual element that pairs with the slogan.
 
-Titles follow a formula: [Descriptive phrase] + [AI agent / autonomous agent / automation] + [tee / t-shirt]. Description is three sentences max. Tags are 15 per platform, pulled from actual search volume I check in Etsy's search bar autocomplete. If the autocomplete doesn't suggest it, I don't use it.
+For a slogan like "Patient first, always," I might prompt:
 
-## The Honest Trade-Off
+> Minimal line art illustration of two hands gently holding, single continuous line, soft gray on white background, centered composition, negative space around, t-shirt graphic style, no text, clean vector aesthetic --ar 1:1 --v 6
 
-Here's the limitation I live with: minimalist designs have a lower impulse-buy rate. A flashy, detailed AI illustration will get more clicks but fewer purchases, because it reads as novelty rather than wardrobe. My minimalist tees convert at a higher rate but get fewer impressions. I've accepted the trade — fewer eyeballs, more buyers — but it means I have to list more designs to hit the same revenue. On a slow month, that volume is exhausting.
+I generate sixteen variations, pick four, upscale two. That costs roughly forty cents in fast hours. I never accept the first grid.
 
-## What I'd Tell Someone Starting
+## Step 4: Typography in Canva, Not in Midjourney
 
-Don't design for the algorithm. Design for the person who'll wear it to a standup meeting and have a coworker ask where they got it. That's the whole game. Ten quiet designs will outperform one loud one, and they'll still be selling two years from now when the loud one is forgotten.
+Midjourney typography is still unreliable. I bring the image into Canva, add the slogan in a font I have tested for print legibility: usually Montserrat Bold or Oswald at 72pt minimum. I keep text to five words or fewer. Any longer and it reads as a poster, not a shirt.
+
+I mock it up on a flat-lay and a lifestyle model. Printify's mockup generator works, but I prefer Canva's mockup frames because I can adjust sleeve fold and collar shadow.
+
+## Step 5: List With Search Intent, Not Vibes
+
+I write titles like "Hospice Nurse T-Shirt, Patient First Design, Healthcare Worker Gift" instead of "Cool Nurse Shirt." I use all fourteen tags Printify allows, pulling phrases from Etsy autocomplete and Amazon search suggestions. Each listing takes me about twelve minutes.
+
+## The Numbers After Six Months
+
+- Designs published: 147
+- Designs with at least one sale: 31
+- Best seller units: 42 (a pickleball shirt at $24.99)
+- Average margin per shirt: $8.40 after production and shipping
+- Total profit: roughly $1,900 over six months
+- Time invested: about six hours per week
+
+That is not quit-your-job money. It is grocery money with a hobby attached, which is the honest framing.
+
+## The Trade-Off I Live With
+
+AI gives me volume and speed, but it cannot give me taste. The shirts that sell are the ones where I rewrote the slogan twice, rejected six image variations, and agonized over font weight. The shirts I rushed through sit at zero sales. The limitation is not the tool. It is my own willingness to edit.
+
+If I were starting over, I would publish half as many designs and spend twice as long on each. Volume feels productive. Editing is what pays.
