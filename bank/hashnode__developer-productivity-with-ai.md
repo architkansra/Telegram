@@ -1,38 +1,11 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (Without Fooling Myself)
+The AI suggested a clean split into three modules, and I reviewed each one. The whole thing took about 20 minutes of my time, plus 5 minutes of back-and-forth to match the existing style. That’s roughly a 40% reduction in time compared to doing it entirely by hand.
 
-I've been writing production code for over a decade, and AI tooling has changed my day-to-day more than any other shift. The honest version: it makes me faster on the parts of the job that were already mechanical, and it is dangerous on the parts that require judgment. This is the workflow I've settled on after burning time on both sides of that line.
+I also keep a short “prompt library” in a markdown file. When I’m switching contexts—say, moving from a Python service to a Node endpoint—I pull up a few saved prompts that ask the model to output code in my preferred style, with specific imports and error-handling patterns. It’s not about delegating the thinking, but about reducing the friction of typing out the same structures repeatedly.
 
-## Where AI Genuinely Saves Me Hours
+*One honest trade-off:* AI can produce code that looks correct at first glance but subtly mismatches the project’s conventions or introduces edge-case bugs. I’ve learned to treat the output as a first draft that I review with the same care I’d give a junior teammate’s pull request. The speed gain is real, but it comes with a review overhead that I factor into my estimation.
 
-**Scaffolding and boilerplate.** Generating a DTO, a migration, a repository interface, and matching unit-test skeletons for a 12-field entity used to take me roughly 45 minutes. With inline completion, the same set takes about 8 minutes, and most of that is me reading the diff. Across a feature with five entities, that's a real, measurable chunk of a day returned to me.
+*What stays constant:* The most productive habit I’ve formed is using AI for the “middle” of a task—the boilerplate, the scaffolding, the repetitive logic—while keeping the start (problem definition, requirements) and end (testing, polishing, decision-making) firmly in my hands. That balance lets me move faster without losing the architectural awareness that only comes from writing and reasoning through the code myself.
 
-**Explaining code I didn't write.** Pasting a 200-line function and asking for a plain-language summary plus a list of side effects beats stepping through it manually, especially in a legacy module where the original author is gone. I still verify, but I start from a map instead of from scratch.
-
-**Test generation for pure functions.** Give the model the function signature and three example inputs, ask for edge cases plus tests. I expect roughly 70% of the generated tests to be usable as-is and the remaining 30% to need fixes for bad assertions or hallucinated imports. Even with that rework, it's faster than writing from a blank file.
-
-**Mechanical refactors.** Renaming a concept across 30 files, converting callback-style code to async/await, or migrating a config format. These are high-volume, low-reasoning tasks where the model's speed compounds.
-
-## My Actual Workflow
-
-I treat the model like a very fast junior developer who has read every tutorial but has never shipped to production.
-
-1. **Write the spec first.** Inputs, outputs, error cases, invariants. If I can't state these, I'm not ready to prompt; I'm still thinking.
-2. **Generate a first draft** with Copilot in the editor or Cursor for multi-file edits.
-3. **Run the full test suite and the type checker.** Feed compiler errors and failing test output back into the prompt verbatim.
-4. **Review the diff line by line.** I check for changed behavior, missing error handling, swallowed exceptions, and anything that touches auth, money, or data deletion.
-5. **Commit only what I can explain** to a teammate in under 30 seconds per file.
-
-Roughly 60% of the lines in my merged PRs are AI-drafted. 100% are human-reviewed. That ratio is the whole game.
-
-## Prompts That Actually Work
-
-Vague prompts produce vague code. These patterns hold up:
-
-- "Implement this function. Signature and three example input/output pairs are below. Do not change the signature."
-- "List edge cases for this input validation, grouped by category, then generate tests for each."
-- "Refactor to remove duplication. Preserve the public API exactly. Show a diff."
-- "Explain what this function does, what it assumes, and what could throw."
-
-The constraint clauses
+If you’re curious about trying this, I’d suggest picking one recurring task you do weekly and instrumenting it: time the task, add an AI step, time it again, and compare. The numbers will tell you whether the trade-off works for your workflow, and the habit of measuring will outlast any specific tool.
