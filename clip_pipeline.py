@@ -37,11 +37,20 @@ def _load_manifest() -> list[dict]:
         return []
 
 
-def _append_manifest(entry: dict) -> None:
+def _upsert_manifest(entry: dict) -> None:
+    entries = _load_manifest()
+    key = (entry.get("campaign"), entry.get("video_id"))
+    for index, existing in enumerate(entries):
+        if (existing.get("campaign"), existing.get("video_id")) == key:
+            entries[index] = entry
+            break
+    else:
+        entries.append(entry)
     try:
         os.makedirs(STATE_DIR, exist_ok=True)
-        with open(MANIFEST_PATH, "a", encoding="utf-8") as handle:
-            handle.write(json.dumps(entry) + "\n")
+        with open(MANIFEST_PATH, "w", encoding="utf-8") as handle:
+            for item in entries:
+                handle.write(json.dumps(item) + "\n")
     except OSError:
         pass
 
@@ -483,8 +492,6 @@ def run_once(max_clips: int = 1, preferred_brand: str = "", max_attempts: int = 
     manifest_keys = {
         (m.get("campaign"), m.get("video_id"))
         for m in _load_manifest()
-        if m.get("status") == "posted"
-        or (m.get("status") == "ready_to_post" and not _clip_entry_errors(m))
     }
     for t in tg:
         if made >= max_clips or attempts >= max_attempts:
@@ -522,9 +529,8 @@ def run_once(max_clips: int = 1, preferred_brand: str = "", max_attempts: int = 
             "took_s": round(time.monotonic() - start, 1),
             "ts": datetime.now(timezone.utc).isoformat(),
         }
-        if not result.get("cached") or key not in manifest_keys:
-            _append_manifest(entry)
-            manifest_keys.add(key)
+        _upsert_manifest(entry)
+        manifest_keys.add(key)
         details.append(f"{t['campaign'].get('brand', '')}: {t['video'].get('title', '')[:40]}")
         errorbox.record_event("clip_ready", "clip_pipeline", f"{t['video'].get('title', '')[:60]} ready ({result['out']})")
         try:
