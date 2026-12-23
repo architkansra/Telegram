@@ -32,11 +32,11 @@
   "last_commit": "fe262909030765d08c3ab9a2edd32d5ec69bfe6e",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+    "topic": "c-bytes - Fail Fast On Allocation Failure [beginners]",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -204,7 +204,8 @@
     "openai-s-wedding-report-shows-the-risks-of-humanizing-ai-exp": 1798005944.3454318,
     "google-got-gemini-back-to-the-frontier": 1798006229.426978,
     "jahid-ahmed-hdfc-bank-exit": 1798007006.515714,
-    "cloudflare-s-responsible-ai-page-stops-saying-they-don-t-tra": 1798007897.7261438
+    "cloudflare-s-responsible-ai-page-stops-saying-they-don-t-tra": 1798007897.7261438,
+    "c-bytes-fail-fast-on-allocation-failure-beginners": 1798008166.6479173
   },
   "warmup": {
     "last_run": "2026-12-23 06:24",
