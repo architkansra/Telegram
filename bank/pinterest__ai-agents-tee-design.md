@@ -1,45 +1,23 @@
 # AI agents tee design
 
-# How I Design AI Agent T-Shirts That Actually Sell
+# Designing AI Agent Themed T-Shirts That Actually Sell
 
-I started making AI-agent-themed tees because my desk job has me staring at terminals all day and I wanted something to wear that wasn't a boring logo shirt. The first batch sold out in two weeks. Here's the exact process I use now, including the parts that didn't work.
+I've sold AI-themed shirts for about two years now, and the ones that move are never the ones with a giant brain graphic and the word "AI" slapped across the chest. Those sit in my inventory for months. The shirts that sell consistently feature specific agent archetypes—names like "Research Agent," "Code Reviewer," or "Email Triage"—rendered like vintage job titles or union badges. Buyers want identity, not slogans.
 
-## The Concept Stage
+## The design system that works
 
-I sketch concepts around three visual languages: terminal/CLI aesthetics, node-graph diagrams, and abstract "agent" silhouettes. The terminal approach converts best. A simple black tee with green monospace text reading `agent.run()` or a stylized prompt box moves roughly 3x more units than abstract robot illustrations. People want to signal membership, not cosplay.
+I build every shirt around a three-part layout. Top: a small role label in a monospace font like JetBrains Mono at 14pt. Middle: a minimalist line-art mascot (usually a geometric robot silhouette or an abstract orbital). Bottom: a tagline under ten words. I use Figma for layout, then export at 4500x5400 pixels at 300 DPI for print-on-demand. That resolution holds up on DTG prints without muddying fine lines.
 
-I keep a running list in Notion of phrases that hit the right tone. Current top performers: "autonomous," "tool use," "orchestration," "planner," and "memory." Avoid anything that sounds like a corporate press release. "Revolutionizing" kills conversions.
+Color strategy matters more than people think. I limit palettes to three colors maximum, and I always include a black shirt variant because black tees outsell every other color in my shop by roughly 60 percent. A dark navy or heather gray second option captures buyers who want something softer for office wear.
 
-## Design Tools and Specs
+## Workflow I actually use
 
-I design in Figma at 4500x5400px (15x18 inches at 300 DPI), which covers most POD provider specs. For the typography-heavy tees, I use JetBrains Mono or IBM Plex Mono at 140-180pt for the hero text, with a secondary line in Inter at 48-60pt. The contrast between mono and sans-serif is the whole visual trick.
+1. Sketch the archetype concept on paper first. Ten minutes max—this forces clarity.
+2. Build the mascot in Figma using vector shapes only. No raster elements.
+3. Test readability at 2 inches wide on a thumbnail. If the role label disappears, enlarge it.
+4. Export PNG, upload to print platform, order one sample.
+5. Wear the sample for a week. If I'm embarrassed to wear it to a coffee shop, I revise.
 
-Color palette stays tight: black tee + white/green text, or natural tee + black text. I tried a four-color palette with orange accents once and it looked like a conference giveaway. Two colors maximum.
+## Honest limitation
 
-For illustrations, I generate base concepts in Midjourney v6 with prompts like "minimalist line art of a robot hand holding a clipboard, terminal aesthetic, single weight stroke, no shading, white background" then trace over them in Figma with the pen tool. The tracing step is non-negotiable — raw AI output on fabric looks muddy, and the print-on-demand color profiles shift unpredictably.
-
-## Print-on-Demand Setup
-
-I use Printful for fulfillment and Shopify for storefront. Printful's DTG (direct-to-garment) printing handles fine text well if you keep stroke widths above 2px in the source file. Anything thinner fractures on the press.
-
-Product listing structure: one hero image (front mockup on a model), one flat lay, one detail shot of the print texture, and one size chart. Four images total. Listings with more than four images actually underperform in my testing — decision paralysis.
-
-Pricing: base cost from Printful runs $12-14 for a standard cotton tee depending on color. I price at $28. That's a 50-57% margin, which covers ad spend and still leaves room. Pricing below $24 trains buyers to expect discount-bin quality.
-
-## The Honest Limitation
-
-Here's what doesn't work: trend-chasing. I tried making tees around specific agent frameworks and model names. Those sell for about six weeks then die completely, and I'm left with inventory risk if I ever move to bulk ordering. The evergreen winners are conceptual phrases that work regardless of which tool someone uses. "Tool use" sells today and will sell whenever someone builds a new agent framework.
-
-Also, black tees show every lint speck in product photos. I iron each sample with a lint roller before shooting. Annoying but visible.
-
-## Quick Checklist Before Publishing
-
-- Source file at 300 DPI minimum
-- Text stroke weight verified above 2px
-- Mockups shot on neutral backgrounds
-- Size chart included
-- Two-color palette confirmed
-- Product title under 80 characters
-- Description mentions fabric weight (I use 6oz cotton for the standard line)
-
-That's the whole system. Start with one phrase, one font, one color, and iterate from there.
+This approach sells to a niche audience—developers, AI hobbyists, and tech workers. It will not perform well in broad marketplaces where buyers search generic terms like "funny shirt." The narrow appeal is the trade-off for higher conversion among the right people. Expect slower volume but steadier margins.
