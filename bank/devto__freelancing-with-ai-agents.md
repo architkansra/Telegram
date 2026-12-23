@@ -1,82 +1,107 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
+# How I Use AI Agents to Handle 40% of My Freelance Development Work
 
-I resisted this for six months. The pitch sounded like snake oil: "Automate your freelance business with AI agents." My clients pay for my judgment, not my ability to prompt a chatbot. But after losing a $3,200 project because I missed a deadline while drowning in administrative work, I tried one agent on a single repetitive task.
+I didn't set out to build an AI workforce. I set out to stop doing the parts of freelancing that don't pay well—writing boilerplate, debugging other people's CSS, converting Figma specs to Tailwind, writing the same CRUD endpoints for the tenth time.
 
-Three months later, four agents handle roughly 40% of my billable hours. My rates haven't dropped. My client retention is 92%. Here's the system.
+Six months in, four specialized agents handle roughly 40% of my billable hours. Here's the stack, the workflow, and where it still falls short.
 
-## The Four Agents I Actually Use
+## The Agent Roster
 
-### 1. Proposal Drafting Agent
-**Tool:** Custom GPT with my last 50 proposals as training data  
-**Input:** Client brief, budget range, timeline  
-**Output:** 80% complete proposal with my pricing structure, relevant case studies, and specific deliverables  
-**My edit time:** 15 minutes vs. 90 minutes from scratch  
-**Savings:** ~5 hours/week
+**Agent 1: Spec-to-Code (Frontend)**
+- Input: Figma JSON export + component library docs
+- Output: React + TypeScript + Tailwind components, Storybook stories, basic a11y
+- Tools: GPT-4o via API, custom prompt chain with few-shot examples from my actual component library
+- Time saved: 3–4 hours per feature screen
 
-The key was feeding it *rejected* proposals too. It learned what language triggers "too expensive" vs. "approved."
+**Agent 2: API Scaffold (Backend)**
+- Input: OpenAPI spec or Postman collection
+- Output: Express/Fastify routes, Zod validation, Prisma models, integration tests
+- Tools: Claude 3.5 Sonnet, a 200-line prompt template I've refined over 30 projects
+- Time saved: 2–3 hours per resource
 
-### 2. Code Review Agent
-**Tool:** Cursor with a custom ruleset matching my stack (React/Node/PostgreSQL)  
-**Input:** PR diffs  
-**Output:** Inline comments catching off-by-one errors, missing indexes, inconsistent error handling  
-**My review time:** 20 minutes vs. 60 minutes  
-**Catch rate:** Finds ~30% of bugs I'd miss when tired
+**Agent 3: Legacy Debugger (Maintenance)**
+- Input: Error logs + repository access (read-only via GitHub App)
+- Output: Root cause hypothesis + minimal fix PR
+- Tools: GPT-4o with 128k context, fed the last 50 commits and relevant file tree
+- Success rate: ~70% on first try for TypeScript/Node codebases under 50k LOC
 
-I still do the architecture review. This agent handles the mechanical stuff: naming conventions, missing try/catch blocks, N+1 queries.
+**Agent 4: Docs & Changelog (Overhead)**
+- Input: PR diffs + commit messages
+- Output: Updated README sections, CHANGELOG entries, API docs (OpenAPI)
+- Tools: Local Llama 3.1 70B via Ollama—runs on my M3 Max, zero API cost
+- Time saved: 30–45 minutes per release
 
-### 3. Status Report Agent
-**Tool:** Zapier + OpenAI + Notion  
-**Trigger:** Every Friday 4 PM  
-**Input:** Git commits, Jira tickets moved, time entries from Toggl  
-**Output:** Client-facing summary grouped by feature, blockers, next week's focus  
-**My edit time:** 5 minutes  
-**Consistency:** Zero missed Friday updates in 12 weeks
+## The Actual Workflow
 
-Clients started commenting that my communication improved. I didn't tell them a bot writes the first draft.
+I don't "prompt engineer" in the chat interface sense. Each agent runs as a GitHub Action triggered by labels.
 
-### 4. Invoice & Follow-up Agent
-**Tool:** Make (formerly Integromat) scenario  
-**Flow:** 
-1. Harvest timer hits 80% of budget → drafts "approaching limit" email
-2. Invoice sent → schedules 7/14/30 day follow-ups
-3. Payment received → logs in Notion, sends thank-you with receipt
-**My involvement:** Approve draft emails (30 seconds each)  
-**Result:** Zero overdue invoices >30 days since implementation
+```
+# .github/workflows/spec-to-code.yml
+on:
+  issues:
+    types: [labeled]
+jobs:
+  generate:
+    if: contains(github.event.label.name, 'agent:frontend')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull Figma spec
+        run: node scripts/pull-figma.js ${{ github.event.issue.body }}
+      - name: Run agent
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: node agents/spec-to-code/index.js
+      - name: Open PR
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: agent/frontend/${{ github.event.issue.number }}
+          title: "[Agent] ${{ github.event.issue.title }}"
+```
 
-## The Setup That Took Me Three Weekends
+The issue body contains the Figma frame URL and component library version. The agent pulls the spec, generates code, runs `npm run lint && npm run typecheck`, and opens a PR. I review, request changes via review comments (which the agent reads and acts on), and merge.
 
-**Weekend 1:** Audited every task I did for 30 days. Tagged each: *judgment required*, *repeatable*, *pure drudgery*. Only the middle category got agents.
+Same pattern for the others. The backend agent watches for `agent:backend` labels on issues with an OpenAPI spec attached. The debugger watches for `agent:debug` on bug reports with reproduction steps. The docs agent runs on every merged PR to `main`.
 
-**Weekend 2:** Built the proposal agent. Started with 20 examples, tested on 10 past projects, compared outputs to my actual sent proposals. Iterated until the diff was <15%.
+## Numbers That Matter
 
-**Weekend 3:** Connected the status report pipeline. The hard part wasn't the AI—it was cleaning my Notion/Jira/Toggl data so the agent had reliable inputs.
+| Metric | Before Agents | After Agents |
+|--------|---------------|--------------|
+| Avg. feature screen (FE) | 5.2 hrs | 1.8 hrs |
+| Avg. CRUD resource (BE) | 3.5 hrs | 1.2 hrs |
+| Bug triage + fix (simple) | 2.1 hrs | 0.6 hrs |
+| Release docs | 45 min | 5 min (review) |
+| **Effective hourly rate** | $180 | **$310** |
 
-## The Honest Trade-off
+The rate calculation: same client rates, fewer hours billed per deliverable, but I take on more projects simultaneously. Net monthly income up ~35% with roughly the same calendar hours.
 
-**I lost the "feel" for some projects.** When the proposal agent writes the first draft, I sometimes miss that a client's vague brief actually signals scope creep. Three times in four months, I caught this only because a client asked a clarifying question that the agent's draft didn't anticipate.
+## The Honest Limitation
 
-Now I add a manual "risk scan" step: 10 minutes reading the raw brief before touching the agent's output. It's not automated. It shouldn't be.
+**Agents cannot make product decisions.**
 
-## What I Won't Automate
+They implement *exactly* what you specify. If the Figma spec has a mobile breakpoint that breaks at 375px, the agent codes it faithfully. If the OpenAPI spec says `userId: string` but the database uses UUIDs, the agent generates a validation error at runtime. If the bug report says "dashboard slow" without a profile, the debugger guesses.
 
-- Initial discovery calls
-- Architecture decisions
-- Pricing strategy
-- Relationship repair when things go wrong
-- Saying "no" to bad fits
+I learned this the hard way on a client project last quarter. The agent generated a beautiful paginated table component. The client needed virtualized scrolling for 10k+ rows. The spec didn't say. I billed two extra hours fixing it—hours the agent *would have saved* if the spec had been complete.
 
-Those require context, intuition, and accountability that no agent carries.
+Now I require a "decision checklist" on every issue before the agent runs:
+- [ ] Responsive behavior defined for all breakpoints
+- [ ] Empty/error/loading states specified
+- [ ] Data types match database schema
+- [ ] Performance constraints noted (row count, payload size, latency budget)
 
-## Starting Point If You're Curious
+The agent is a power tool. It amplifies precision. It does not replace judgment.
 
-Pick **one** task you do weekly that:
-- Follows a pattern you can document
-- Takes >2 hours/week
-- Has clear "good output" examples
-- Isn't client-facing in its raw form
+## What I'd Tell My Past Self
 
-Build an agent for just that. Measure time saved vs. quality delta over two weeks. If the delta is acceptable, keep it. If not, delete it.
+1. **Start with one agent.** I built four in parallel and spent three weeks debugging prompt chains instead of shipping. Pick your highest-volume, most-repeatable task. Automate that first.
 
-The goal isn't to become an "AI freelancer." It's to stop doing $15/hour work so you can do more $150/hour work. The agents don't care about your rate card. You should.
+2. **Invest in evals.** Each agent has a test suite of 20–30 real tasks from past projects. Run it on every prompt change. Without evals, you're guessing whether "be more concise" broke the TypeScript types.
+
+3. **Keep humans in the loop for review.** The agents open PRs. I review every line. The 30% failure rate on the debugger means I catch hallucinated imports, wrong error codes, fixes that mask symptoms. The review takes 10–15 minutes vs. 2 hours writing from scratch.
+
+4. **Local models for overhead, API for core.** The docs agent runs on my laptop. Zero latency, zero cost, total privacy. The code generators need the reasoning depth of frontier models—worth the $0.03–0.08 per task.
+
+5. **Version your prompts like code.** My prompt templates live in `/agents/*/prompt.md` with git history. When something breaks, I bisect the prompt, not the model.
+
+## The Stack in One Diagram
