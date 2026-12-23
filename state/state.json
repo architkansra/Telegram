@@ -32,11 +32,11 @@
   "last_commit": "12538fc17290c2af9478c6a9b2ec34df291f5e0d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Your AI Gift Agent Trusts the Product Page. That's the Vulnerability. [ai]",
+    "topic": "How I Used Make.com to Auto-Reply to Etsy Reviews and Lift Repeat Sales 14%",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -233,7 +233,8 @@
     "an-n8n-workflow-that-scrapes-reddit-r-forhire-every-hour-wri": 1798026021.0575793,
     "tell-hn-claude-is-stopping-my-everything": 1798028486.0851722,
     "5-ways-to-practice-a-tech-talk-or-your-next-standup-before-i": 1798028516.9503012,
-    "your-ai-gift-agent-trusts-the-product-page-that-s-the-vulner": 1798028896.4528203
+    "your-ai-gift-agent-trusts-the-product-page-that-s-the-vulner": 1798028896.4528203,
+    "how-i-used-make-com-to-auto-reply-to-etsy-reviews-and-lift-r": 1798029113.0848992
   },
   "warmup": {
     "last_run": "2026-12-23 11:59",
