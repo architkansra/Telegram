@@ -6,8 +6,8 @@
     "report": 1797733484.4035747,
     "social": 1798005670.5743864,
     "article": 1798005670.5743864,
-    "devto": 1797999018.2111435,
-    "bluesky": 1797999018.2111435,
+    "devto": 1798014204.7159488,
+    "bluesky": 1798014204.7159488,
     "hashnode": 1797997035.1626184,
     "mastodon": 1798001493.143684,
     "nostr": 1798001493.143684,
@@ -29,14 +29,14 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "6156ee972893b196221e029d01a4c51874a76c9f",
+  "last_commit": "904d5f2e3daa655cb81b70390ae21b4504c5333c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "\u092e\u0941\u0916\u094d\u092f\u092e\u0902\u0924\u094d\u0930\u0940 \u0915\u093f\u0938\u093e\u0928 \u0915\u0932\u094d\u092f\u093e\u0923 \u092f\u094b\u091c\u0928\u093e",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -218,7 +218,8 @@
     "how-i-built-a-400-month-digital-product-using-only-make-com-": 1798012423.220899,
     "the-recode-data-selling-playbook-for-creators-pricing-anonym": 1798012565.993793,
     "how-to-price-micro-automation-workflows-for-smbs-without-und": 1798012974.425549,
-    "how-i-built-a-3-2k-mo-micro-saas-using-gemini-2-5-s-new-comp": 1798013499.9293869
+    "how-i-built-a-3-2k-mo-micro-saas-using-gemini-2-5-s-new-comp": 1798013499.9293869,
+    "i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-f": 1798014218.491948
   },
   "warmup": {
     "last_run": "2026-12-23 08:20",
@@ -438,7 +439,9 @@
       "article": 2,
       "star_subscriptions": 1,
       "teepublic": 1,
-      "social": 1
+      "social": 1,
+      "devto": 1,
+      "bluesky": 1
     },
     "posted": {
       "article": 2
@@ -453,6 +456,6 @@
       "teepublic": "2026-12-23T01:46:16Z"
     }
   },
-  "heartbeat": 1798011234.6570628,
+  "heartbeat": 1798014050.138545,
   "pending_reminders": {}
 }
