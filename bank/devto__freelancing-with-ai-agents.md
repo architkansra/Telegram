@@ -1,53 +1,47 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: What Actually Works for Me
+# How I Run a Solo Freelance Practice With AI Agents (And Where It Still Bites Me)
 
-I freelance as a developer and technical writer, and AI agents are now a normal part of my toolkit. Not a replacement for judgment, and not a magic income multiplier. Just a set of tools that shave hours off repetitive work when I use them with clear boundaries.
+Last month I shipped a client's internal dashboard in nine days. Six months ago that same scope would have taken me three weeks. The difference wasn't a new framework or a lucky week. It was a small stack of AI agents I wired into my workflow, each with one boring, well-defined job.
 
-## What I Mean by "Agent"
+I'm not talking about "ask ChatGPT to write code." I mean actual agents: systems that take a task, use tools, check their own work, and hand back a result I can review. Here's the setup that stuck, the numbers behind it, and the one place it still costs me time.
 
-For me, an agent is a language model that can call tools in a loop: search the web, read files, run code, query a database. The loop matters. A plain chatbot answers once. An agent can try, check, and retry. That difference is what makes it useful for freelance work beyond simple text generation.
+## The three agents that earn their keep
 
-## Three Tasks I Delegate
+I work mostly in TypeScript and Python for small B2B clients. My stack is deliberately cheap and replaceable.
 
-### 1. Prospect research
+**1. The proposal agent.** When a lead comes in, I paste the thread into a Claude project that has my rate card, past proposals, and a checklist of questions I always ask. It drafts a scope document, flags missing requirements, and suggests a price based on my historical hours-per-feature data. I still rewrite the tone, but the skeleton saves me 60-90 minutes per proposal. At my rate, that's real money on a 40% close rate.
 
-I keep a Notion table of leads. For each company I want to pitch, I used to spend about twenty minutes clicking through their site, docs, and job posts. Now I run an agent with a prompt like:
+**2. The codegen agent.** I use Aider in my terminal, pointed at the repo, with a strong system prompt that says "prefer small diffs, never add dependencies without asking, always add a test." It handles the mechanical work: CRUD endpoints, form validation, database migrations, Storybook stories. I review every diff in `git diff` before committing. On a typical feature, it writes about 70% of the lines and I write the other 30% — the glue, the edge cases, the naming.
 
-> Read these three URLs. Return JSON with: company_summary, likely_tech_stack, one_concrete_pain_point, one_idea_for_how_I_can_help, confidence_score.
+**3. The review agent.** A separate pass using Claude Code with a read-only prompt: "find bugs, security issues, missing tests, and anything that contradicts the spec." It runs after I think I'm done. It catches roughly one real issue per feature — usually a missing auth check or an unhandled null. That's the highest ROI agent of the three.
 
-I review the JSON before any outreach. The agent cuts research to roughly two minutes per lead, and the structured output keeps me from skimming past useful details.
+## The workflow, step by step
 
-### 2. First drafts, never finals
+1. Scope the feature in plain English in a `spec.md` file in the repo.
+2. Ask the codegen agent to implement it in a feature branch, one small chunk at a time.
+3. Run the tests. If they fail, paste the failure back to the agent. Repeat until green.
+4. Run the review agent. Fix what it flags.
+5. Write the commit message myself. Deploy. Bill the client.
 
-For a blog post, I hand the agent a brief: audience, goal, three must-cover points, and a tone note. It returns an outline with headings and bullet evidence. I write the prose myself. The outline saves me about thirty minutes of staring at a blank page.
+Total time on a mid-size feature: about 4 hours, down from 10-12. I bill the same hourly rate. The client gets faster delivery; I get the margin.
 
-For code, I use an agent to scaffold tests and boilerplate. I still read every line before committing. The agent is faster at typing the boring parts; I am still responsible for correctness.
+## What I stopped doing
 
-### 3. QA and cleanup
+I stopped using agents for anything client-facing that needs judgment. No agent writes my emails to clients. No agent estimates deadlines. No agent decides scope cuts. Those are the moments where a wrong word costs a relationship, and the agent has no skin in the game.
 
-Before I deliver a project, I run an agent over the repo with a checklist: lint errors, missing env examples, obvious security smells, unused dependencies. It is not a substitute for a real review, but it catches the small stuff I forget when tired.
+I also stopped trying to make one "do everything" agent. A generalist agent with 40 tools is worse than four specialists with 5 tools each. Narrow scope, narrow prompt, narrow tool set. That's the whole game.
 
-## The Tools I Actually Use
+## The honest limitation
 
-I keep the stack boring on purpose:
+Agents hallucinate confidently, and the failure mode is invisible until it isn't. Three times this year I've merged code that passed tests but did the wrong thing in production — once an off-by-one in a billing calculation that undercharged a client by $340. The tests were green because the agent wrote tests that asserted its own buggy logic. I caught it in a manual review of the diff, which is why I still read every line.
 
-- **Claude** for reasoning-heavy tasks like outlining and code review prompts.
-- **Cursor** for in-editor code changes and quick refactors.
-- **n8n** for automating the glue between tools, like turning a lead URL into a Notion row with the agent's JSON attached.
+My rule now: agent-written tests are a starting point, not proof. I add at least one test myself for any code path that touches money, auth, or data deletion. That single rule has prevented two more incidents.
 
-I do not chase every new framework. Switching tools costs me more than any marginal gain.
+The other cost is token spend. My monthly bill across providers runs about $180. That's cheap compared to the hours saved, but it's not zero, and it scales with client count. If I doubled my roster without changing the setup, I'd hit $400/month and start noticing.
 
-## What I Charge For
+## If you're starting tomorrow
 
-Clients pay for outcomes, not for how I produced them. I do not advertise "AI-powered" in proposals. I advertise faster turnaround and thoroughness, then deliver. A typical technical blog post that used to take me six hours now takes about three, and I reinvest that time into better research and editing. My rate did not drop; my margin improved.
+Don't buy a platform. Pick one repetitive task you do weekly — proposal drafting, boilerplate CRUD, PR review notes — and build one agent for it using whatever you already have access to. Measure time saved for two weeks before adding a second. The compounding comes from discipline, not from the number of agents.
 
-## The Honest Limitation
-
-Agents hallucinate. Confidently. I once received a beautifully written summary of a company's product that was half wrong because the agent invented features from marketing language. That is the trade-off: speed versus verification. My rule is simple. Nothing leaves my desk for a client without a human pass. If I cannot verify a claim in five minutes, the agent's output goes in the trash, not the deliverable.
-
-There is also a privacy line. I never paste client code, internal docs, or credentials into a hosted agent. For sensitive work, I use local models or redact aggressively. Convenience is not worth a breach.
-
-## If You Want to Start
-
-Pick one repetitive task that eats at least thirty minutes a week. Write a prompt with a strict output format. Run it ten times. Keep a note of every mistake it makes. Adjust the prompt until the mistake rate is tolerable, then add a human review step. That is the whole system. The agents get better, but only if your instructions get better first.
+The leverage is real. So is the risk. The freelancers who do well with this aren't the ones who automate the most; they're the ones who know exactly which 30% of the work still needs a human, and protect it.
