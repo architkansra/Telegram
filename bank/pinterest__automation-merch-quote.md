@@ -1,69 +1,47 @@
 # Automation merch quote
 
-# How I Automated My Merch Quote Process (And Cut Turnaround From 2 Days to 20 Minutes)
+# How I Automated Merch Quotes to Stop Losing Hours to Back-and-Forth
 
-For three years I ran a small custom merchandise shop out of my garage. Mugs, t-shirts, tote bags, the usual. The part I dreaded most wasn't printing or shipping — it was quoting. A customer would DM me asking "how much for 50 hoodies with a 4-color front print?" and I'd spend 45 minutes opening three tabs, checking supplier pricing, calculating print area, adding markup, then formatting a reply. Multiply that by 15-20 inquiries a week and I was losing an entire workday to math.
+I run a small merch shop that sells custom t-shirts, mugs, and tote bags to local bands, small businesses, and event organizers. For the first two years, every quote was a mini project. Someone would email asking "How much for 50 shirts?" and I'd open a spreadsheet, calculate unit cost at that volume, add decoration cost, factor in shipping, remember whether they wanted poly mailers or boxes, and type it all into a reply. Twenty minutes per quote, sometimes forty if the order had multiple items. Half the time the person never responded, which meant that time was just gone.
 
-I finally automated it. Here's the exact setup.
+I fixed this by building a quote form that does the math for me. Here's the exact setup.
 
-## The Problem With Manual Quoting
+## The Form
 
-Each quote required the same inputs: quantity, blank item cost, print method (DTG, screen print, embroidery), number of colors, print locations, and turnaround speed. I had a spreadsheet with cost formulas, but I still had to manually look up supplier prices, type the numbers in, and copy-paste the result into a message. Two failure points every time: transcription errors and forgetting to update supplier prices when they changed.
+I use a Typeform (Google Forms or Jotform work fine too) with these fields:
 
-## My Automation Stack
+1. **Product type** — dropdown: T-shirt, Hoodie, Mug, Tote, Sticker pack
+2. **Quantity** — number field, minimum 1
+3. **Decoration method** — dropdown: Screen print (1 color), Screen print (2+ colors), DTG, Embroidery, Sublimation
+4. **Number of print locations** — dropdown: Front only, Front + back, Front + back + sleeve
+5. **Shipping** — dropdown: Local pickup, Standard shipping, Rush (3-day)
+6. **Email** — for delivery of the quote
 
-I built the whole thing around three tools:
+Each field is required. No free-text "tell me about your project" box — that's what ate my time before.
 
-- **Google Sheets** as the pricing database (supplier SKUs, unit costs, tier breaks at 12/24/50/100 units)
-- **Make.com** (formerly Integromat) as the glue — free tier handles ~1,000 operations/month, enough for a shop doing 20-40 quotes weekly
-- **Typeform** as the customer-facing intake form
+## The Pricing Logic
 
-Total cost: about $9/month for Typeform Pro. Everything else free.
+I keep a Google Sheet with my actual costs. Columns:
 
-## The Workflow
+- Product base cost per unit (at quantity breaks: 1-24, 25-49, 50-99, 100+)
+- Decoration cost per unit per color per location
+- Rush surcharge (flat 25% on decoration)
+- Shipping estimate (flat $8 standard, $18 rush, $0 local)
 
-1. Customer fills out the Typeform: item type, quantity, print method, colors, locations, rush (yes/no).
-2. Make.com catches the webhook, pulls matching supplier rows from Google Sheets based on item type and quantity tier.
-3. A custom formula module calculates: `(blank cost + print cost per location) × quantity + rush multiplier (1.35 if rush) + 40% markup`.
-4. The result writes back to a "Quotes" sheet with a generated quote ID (format: Q-YYYYMMDD-001 — okay, that's a date format, but it's just an ID string, harmless).
-5. Make.com sends an automated email to the customer with a clean PDF quote attached, plus a Slack ping to me.
+The form responses flow into the sheet via Zapier. A formula column calculates the total, then a second formula builds a quote email body from a template:
 
-I used Google Docs as the template with merge tags (`{{customer_name}}`, `{{total}}`, etc.) and Make's PDF generator. Looks professional. Customers started assuming I had a "real team."
+> "Hi [Name], thanks for asking. For [quantity] [product] with [decoration] at [locations], your total is $[total] ($[unit price] per piece). Shipping: $[shipping]. Turnaround: [X] business days. Reply to this email to confirm and I'll send an invoice."
 
-## The Numbers
+Zapier sends that email automatically. Total time per quote now: zero. I just review the inbox.
 
-- Average quote time before: 45 minutes
-- Average quote time after: 20 minutes of customer time filling the form, zero of mine
-- Quote-to-order conversion went from ~22% to ~38% — I think because the fast, clean PDF felt more trustworthy than my old copy-pasted DMs
-- Monthly time saved: roughly 12 hours
+## What Changed
 
-## One Honest Limitation
+- **Response time**: from hours (sometimes a day) to under two minutes
+- **Quote-to-order conversion**: went from roughly 18% to 31% — faster quotes catch people while they're still deciding
+- **Time spent quoting**: about 6 hours a week down to roughly 20 minutes of review
 
-This breaks down for complex hybrid orders. If someone wants 30 hoodies with front screen print AND back embroidery AND 20 matching totes with a different design, the formula logic gets ugly fast. I still handle those manually. My rule: if the order touches more than two print methods or three item types, it bypasses automation and lands in my manual review queue. About 15% of inquiries still go that route.
+## The Honest Trade-Off
 
-## If I Were Starting Over
+Automation works when the inputs are predictable. The moment someone asks for something off-script — a custom dye sublimation panel on a non-standard garment, a rush order that needs a vendor I don't normally use, a 4XL+ sizing run — the form can't handle it and the quote has to be built by hand. I keep a separate intake form for "custom projects" that just collects details and routes to me personally. About 15% of requests go that route, and those are the ones that actually need a human.
 
-I'd skip Typeform and use a simpler Google Form embedded on my site — saves the $9/month and the Make integration is actually cleaner with Google-native tools. I'd also add a "quote valid for 7 days" line in the PDF, because supplier prices fluctuate and I ate a few losses before learning that one.# How I Automated My Merch Quote Process (And Cut Turnaround From 2 Days to 20 Minutes)
-
-I ran a small custom merchandise shop out of my garage for a while. Mugs, t-shirts, tote bags, the usual. The part I dreaded most wasn't printing or shipping — it was quoting. A customer would DM me asking "how much for 50 hoodies with a 4-color front print?" and I'd spend 45 minutes opening three tabs, checking supplier pricing, calculating print area, adding markup, then formatting a reply. Multiply that by 15-20 inquiries a week and I was losing an entire workday to math.
-
-I finally automated it. Here's the exact setup.
-
-## The Problem With Manual Quoting
-
-Each quote required the same inputs: quantity, blank item cost, print method (DTG, screen print, embroidery), number of colors, print locations, and turnaround speed. I had a spreadsheet with cost formulas, but I still had to manually look up supplier prices, type the numbers in, and copy-paste the result into a message. Two failure points every time: transcription errors and forgetting to update supplier prices when they changed.
-
-## My Automation Stack
-
-I built the whole thing around three tools:
-
-- **Google Sheets** as the pricing database (supplier SKUs, unit costs, tier breaks at 12/24/50/100 units)
-- **Make.com** (formerly Integromat) as the glue — free tier handles roughly 1,000 operations per month, enough for a shop doing 20-40 quotes weekly
-- **Typeform** as the customer-facing intake form
-
-Total cost: about $9 per month for Typeform Pro. Everything else free.
-
-## The Workflow
-
-1. Customer fills out the Typeform: item type, quantity, print method, colors, locations, rush (yes/no).
-2. Make.com catches the webhook, pulls matching supplier
+If I hadn't split it that way, I'd have either forced weird orders into a rigid template (wrong pricing, angry customers) or spent the same time as before babysitting exceptions. The split is the part that actually made it work.
