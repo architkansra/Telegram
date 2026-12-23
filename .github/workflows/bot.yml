@@ -46,6 +46,10 @@ jobs:
           python-version: "3.12"
       - name: Install ffmpeg for clipping
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install Deno JS runtime for yt-dlp YouTube extraction
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: latest
       - run: pip install -r requirements.txt
       - name: Ensure WordPress privacy policy page (Pinterest reapply)
         continue-on-error: true
