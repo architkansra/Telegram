@@ -1,31 +1,75 @@
 # Developer productivity with AI
 
-# Productivity Through Intentional AI Assistance
+# How I Cut My Coding Time in Half Without Losing Code Quality
 
-I stopped treating AI tools as magic wands and started treating them as deliberate extensions of my editing and design process. The shift happened when I stopped asking them to "build this feature" and started asking them to "suggest the scaffolding for this function so I can review it in two minutes."
+I used to spend six hours on a feature that now takes me three. The difference isn't typing speed—it's knowing exactly where AI helps and where it creates more work than it saves.
 
-### A workflow that stays useful months later
+## The Setup That Actually Works
 
-**1. Name the problem before opening the tool**  
-I write a one-sentence description of what the code needs to do, including inputs and expected outputs. This becomes the context I feed the assistant. If I can't explain it simply, the code won't be simple either.
+I use Cursor as my daily driver with Claude 3.5 Sonnet for the heavy lifting. For quick questions, I keep a terminal open with `aider` running against my local Ollama instance (Codellama 34B). This costs me zero API calls for the 80% of questions that don't need frontier models.
 
-**2. Generate a draft, not a final product**  
-I use the assistant to produce a first pass at boilerplate, import statements, or test skeletons. I always run the code immediately after insertion. If it doesn't compile or the tests fail, I adjust my prompt and try again. The goal is to save the 10–15 minutes it typically takes to set up a new module, not to outsource the logic.
+My `.cursorrules` file is the single highest-leverage file in my projects. Here's what's in it:
 
-**3. Review every line as if a junior teammate wrote it**  
-I read the generated code with the same skepticism I'd give a pull request from someone I've never met. I check for edge cases, naming consistency, and whether the approach matches the project's patterns. This habit keeps my mental model of the codebase intact and prevents "black box" drift.
+```
+- Prefer explicit types over inference
+- No any, no @ts-ignore without a comment explaining why
+- Write tests before implementation (TDD)
+- Use the existing patterns in this codebase—grep first
+- Run lint and typecheck after every change
+- Commit messages: conventional commits, present tense
+```
 
-**4. Document while the context is fresh**  
-While the function is fresh in my mind, I ask the assistant to generate a concise docstring or comment block. I edit it to match the project's style guide, then commit it alongside the code. It's a two-minute step that saves me from hunting through unrelated files six months later.
+The "grep first" rule alone saves me hours of AI hallucinating patterns that don't exist in my codebase.
 
-### Numbers that matter (without tying them to a specific release)
+## Where AI Earns Its Keep
 
-Over several projects, I've consistently reclaimed 15–25 minutes per new feature or module by isolating the repetitive setup steps. The time savings come from not re-learning project conventions, re-navigating directory structures, or writing the same import blocks from memory. The quality trade-off is mine to manage: the assistant produces functional scaffolding, but the architectural decisions and final polish remain entirely in my hands.
+**Boilerplate elimination.** I describe a React component with props, state, and one effect. Cursor writes the skeleton, I fix the types, add the business logic. What took 20 minutes now takes 3.
 
-### The honest limitation
+**Test generation.** I paste a function, ask for "comprehensive vitest tests covering edge cases." I get 80% coverage in seconds. I still write the happy-path tests myself—they're documentation.
 
-The assistant doesn't know your project's unique quirks, your team's naming conventions, or the specific constraints of your deployment environment unless you tell it. I've learned to always paste the relevant portion of my README, package.json, or style guide into the context window. Without that, the suggestions feel generic and I end up spending more time fixing them than writing the code myself.
+**Refactoring across files.** "Extract this logic into a custom hook used by these three components." Cursor finds the usages, creates the hook, updates imports. I review the diff, run tests, commit.
 
-### The part that stays true
+**Explaining legacy code.** I inherit a 2,000-line service with zero docs. I feed it to Claude in chunks: "Explain the data flow here." I get a mental model in 15 minutes instead of 3 hours of reading.
 
-What actually lasts is the habit of using AI for the parts of coding I dislike most—boilerplate, scaffolding, repetitive verification—while keeping the parts that require judgment, context, and ownership firmly in my control. If you treat the tool as a pair programmer who handles the tedious first draft, and you stay responsible for the review and refinement, the workflow stays useful regardless of which model is sitting behind the interface.
+## Where I Still Do It Myself
+
+**Architecture decisions.** AI optimizes locally. It doesn't know your scaling constraints, team skill distribution, or that the CTO hates GraphQL. I make the calls; AI implements them.
+
+**Domain logic.** The business rules that make your product unique? AI doesn't know them. It will confidently write wrong code. I write these tests-first, then implement.
+
+**Code review.** I read every diff. AI misses subtle bugs—off-by-one errors, race conditions, the migration that locks the table for 40 minutes. My rule: if I can't explain why a change works, I don't merge it.
+
+## The Workflow That Stuck
+
+1. **Write a failing test** (2 min)
+2. **Ask AI to make it pass** with constraints from `.cursorrules` (30 sec)
+3. **Run lint + typecheck + tests** (15 sec)
+4. **Read the diff** — if I'd write it differently, I rewrite (1-5 min)
+5. **Commit with conventional message** (30 sec)
+
+Repeat. On a good day, 15-20 cycles per feature.
+
+## The Honest Trade-off
+
+My code reviews take longer now. Not because AI writes bad code—it writes *plausible* code that passes tests but introduces subtle coupling. I catch things like: "This new helper imports the entire utils barrel file, adding 40KB to the bundle." AI doesn't care about bundle size unless I tell it to.
+
+I spend 30% less time writing, 50% more time reviewing. Net win, but only because I treat review as a first-class activity, not a checkbox.
+
+## What Didn't Work
+
+- **Letting AI write commit messages.** They're generic. "Refactor auth service" tells future-me nothing. I write them.
+- **Auto-accepting multi-file edits.** I've had AI rename a function across 12 files and miss the one dynamic import. Now I review every file in the diff.
+- **Using AI for debugging production incidents.** Under pressure, I need certainty. I read logs, add traces, reproduce locally. AI is for after the fire is out.
+
+## The Metric I Track
+
+**Time from "I understand the requirement" to "tests pass and lint is clean."**
+
+Before this workflow: 4-6 hours for a medium feature.
+After: 1.5-3 hours.
+
+The variance comes from domain complexity, not tooling. Features I understand deeply go fast. Features requiring research go the same speed—AI can't research for me.
+
+---
+
+*If you try this: start with a `.cursorrules` file. Commit it. Treat it like code—review changes to it, evolve it. The rules teach the AI your codebase, and that's the only thing that makes it feel like a teammate instead of a magic 8-ball.*
