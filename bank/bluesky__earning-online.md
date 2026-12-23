@@ -1,31 +1,7 @@
 # Earning online
 
-# Building a Reliable Affiliate Income Stream from Scratch
+# Earning Online: A Simple Freelance Routine That Actually Pays
 
-I started with a single niche — home‑office ergonomics — because the search volume was steady and the product price points allowed a decent commission per sale.  
+I earn online with a boring system, not lucky breaks. I pick one niche (B2B software), write three sample articles in Google Docs, and pitch 15 founders through LinkedIn and Upwork. My proposal stays at five lines: one specific compliment, one observed problem, one article idea, the price, and a portfolio link. I charge $300 for a 1,200-word article or $0.15 per word for longer work. Half my clients come from one follow-up message. I track leads, status, price, due date, and invoice link in a Notion table. Stripe handles payment, and I require 50% before drafting and 50% on delivery. My usual pace is six articles for about $1,800, with two repeat clients reducing outreach. The honest trade-off: income is uneven, and a slow client can delay payment even after delivery. This only works if pitching is treated like a standing appointment, not a mood.
 
-**Tools I used**  
-- **Keyword research:** Ahrefs (free trial, then $99/mo) to find 150 low‑competition keywords with 1,000–3,000 monthly searches each.  
-- **Site platform:** WordPress on a SiteGround shared plan ($6.99/mo).  
-- **Content workflow:** Google Docs for drafting, Grammarly for editing, and Surfer SEO for on‑page optimization.  
-- **Link building:** Guest posts on 12 relevant blogs (average DA 45) and a handful of niche‑specific resource page placements.  
-- **Monetization:** Amazon Associates (4 % on furniture, 8 % on accessories) plus a private ergonomic‑chair affiliate program (12 % recurring).
-
-**Step‑by‑step process**  
-
-1. **Niche validation** – Exported the keyword list, filtered for “buyer intent” terms (e.g., “best ergonomic chair for back pain”), and confirmed at least 30 keywords met the volume/competition criteria.  
-2. **Domain & hosting** – Registered a short, brandable .com (≈$12/yr) and pointed it to SiteGround.  
-3. **Site architecture** – Built a silo structure: a pillar page for each major product category, supporting articles for each keyword cluster, and a comparison table template reused across posts.  
-4. **Content production** – Wrote 30 articles averaging 1,600 words each, targeting one primary keyword and 3–5 secondary keywords per post. Used Surfer’s content score to hit ≥80 before publishing.  
-5. **On‑page SEO** – Added schema markup for product reviews, optimized images (WebP, <100 KB), and set up internal linking from every article to the relevant pillar page.  
-6. **Link acquisition** – Pitched 20 guest‑post ideas; secured 12 placements within two outreach cycles. Added 5 resource‑page links by emailing site owners with a concise value proposition.  
-7. **Monetization setup** – Inserted Amazon native shopping ads in the sidebar, placed contextual affiliate links inside the comparison tables, and added the private program’s deep‑link banners on the chair‑review pages.  
-8. **Tracking & iteration** – Connected Google Analytics 4 and Search Console; set up UTM parameters for each affiliate link. Reviewed top‑performing pages monthly and refreshed content when rankings slipped.
-
-**Results (steady state)**  
-- Organic traffic: ~12,000 sessions per month.  
-- Affiliate revenue: $2,300–$2,600 per month, split roughly 60 % Amazon, 40 % private program.  
-- Conversion rate on chair reviews: 3.2 % click‑through, 0.9 % purchase.
-
-**Honest limitation**  
-The biggest trade‑off is the upfront time investment. It took roughly 200 hours of research, writing, and outreach before the first commission appeared, and the income only became predictable after the site accumulated a critical mass of indexed pages and backlinks. If you need cash quickly, this model isn’t the right fit.
+#Freelance #Writing
