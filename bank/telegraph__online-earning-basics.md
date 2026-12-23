@@ -1,86 +1,52 @@
 # Online earning basics
 
-# How I Built My First $500/Month Online Income Stream (And What I'd Do Differently)
+# How I Earn Money Online With a Simple Service-Based System
 
-I started with zero audience, zero technical skills, and a full-time job. Three years later, the same system brings in $400–$600 monthly with about five hours of maintenance per week. Here's the exact path.
+I earn money online by selling a single digital service to small business owners. I do not run ads, I do not sell courses, and I do not rely on affiliate links. My system is a repeatable client workflow that produces the same result every time.
 
-## The Methods I Tested (And Abandoned)
+Here is how it works.
 
-**Dropshipping** — Spent $2,300 on Facebook ads over six weeks. Made $180 in sales. Margins vanished after returns and ad costs. Quit.
+## The service I sell
 
-**Print-on-demand** — Uploaded 200 designs to Redbubble and Merch by Amazon. Earned $12 in the first year. The volume game requires thousands of designs and trend-chasing I wasn't willing to do.
+I write and format email newsletters for local service businesses. Plumbers, accountants, and boutique fitness studios are my usual clients. I charge a flat fee of $350 per month per client. That includes four newsletters, subject line testing, and basic list management in ConvertKit.
 
-**Affiliate sites** — Built two niche sites with 50 articles each. One hit $30/month before a Google update killed traffic. The other never ranked. Content costs alone were $1,200.
+I chose email newsletters because the deliverable is concrete, the deadline is weekly, and the value is easy to explain. A business owner either wants to stay in touch with their customer list or they do not.
 
-**Freelance writing** — This worked. Started at $0.03/word on content mills. Moved to $0.10/word within four months by specializing in B2B SaaS case studies. Capped at $1,200/month because I couldn't scale hours.
+## The tools I use
 
-## What Finally Stuck: Digital Product + Email Funnel
+- **Google Docs** for drafting copy
+- **Canva** for simple header images
+- **ConvertKit** for sending and list management
+- **Stripe** for invoicing and monthly billing
+- **A one-page WordPress site** that explains what I do and links to a Calendly booking page
 
-In month 18, I packaged my SaaS writing process into a $47 Notion template + 7-email sequence. First month: $312. Sixth month: $587. Twelfth month: $623.
+Total monthly software cost is under $60. Everything else is time and a laptop.
 
-**The system:**
-1. **Lead magnet** — A free 14-point SaaS case study checklist (built in Notion, hosted on Gumroad)
-2. **Tripwire** — $17 "Case Study Template Pack" (3 templates + 2 recorded walkthroughs)
-3. **Core product** — $47 "SaaS Case Study System" (Notion workspace + 90-minute video course)
-4. **Email sequence** — 7 emails over 14 days, 30% open rate, 4.2% conversion from subscriber to buyer
+## Finding clients step by step
 
-**Tools I actually use (monthly cost: $49):**
-- ConvertKit (free tier → $29/month at 1,000 subscribers)
-- Gumroad (10% + $0.30 per sale, no monthly fee)
-- Notion (free personal plan)
-- Loom (free for recording)
-- Carrd ($19/year for landing page)
+1. Search Google Maps for businesses in a specific niche within driving distance of my home.
+2. Check whether they have a website and a newsletter signup form. If they have neither, I skip them.
+3. Send a short email to the owner. I reference one thing I noticed on their site and attach a one-page mockup of what their newsletter could look like.
+4. Offer a two-week trial at half price. If they do not convert to the full monthly rate, I part ways politely.
 
-## The Build Process (Took 6 Weeks, 8 Hours/Week)
+I send five of these emails per week. Out of twenty outreach emails, I usually get one paying client.
 
-**Week 1–2: Research & Outline**
-- Interviewed 12 past clients about what they'd pay to learn
-- Analyzed 50 competitor products on Gumroad ($19–$97 range)
-- Mapped 3-module curriculum: Research → Interview → Structure → Deliver
+## What the workflow looks like
 
-**Week 3–4: Production**
-- Recorded 90 minutes of Loom videos (3 takes per module, kept best)
-- Built Notion workspace with databases for client intake, interview questions, draft templates
-- Wrote 7-email sequence in Google Docs, imported to ConvertKit
+Monday: Interview the client by phone for twenty minutes. I ask about one promotion, one common customer question, and one piece of seasonal advice.
 
-**Week 5: Launch Prep**
-- Built Carrd landing page (headline, 3 bullets, testimonial placeholder, buy button)
-- Set up Gumroad product with tiered pricing ($47 / $67 with 30-min consult)
-- Created 10 Pinterest pins and 5 LinkedIn posts for organic traffic
+Tuesday: Write the newsletter draft in Google Docs. I aim for 400 words and three short sections.
 
-**Week 6: Soft Launch**
-- Posted to my 300 LinkedIn connections + 2 relevant Slack communities
-- First 14 buyers at $47 = $658 revenue
-- Collected 5 video testimonials for landing page
+Wednesday: Client reviews and requests changes. I allow one round of revisions.
 
-## Numbers That Matter
+Thursday: Format in ConvertKit, load the email list, and schedule for Friday morning.
 
-| Metric | Month 1 | Month 6 | Month 12 |
-|--------|---------|---------|----------|
-| Email subscribers | 240 | 1,100 | 2,300 |
-| Conversion rate | 5.8% | 4.2% | 3.9% |
-| Monthly revenue | $312 | $587 | $623 |
-| Hours maintenance/week | 8 | 5 | 4 |
-| Refund rate | 2.1% | 1.8% | 1.4% |
+Friday: Send the email. Saturday: Send the invoice through Stripe for the following month.
 
-Traffic sources (month 12): 62% organic search (blog posts ranking for "SaaS case study template"), 28% LinkedIn, 10% referral.
+## Honest numbers
 
-## The Honest Trade-Off
+With three clients at $350 each, I bring in $1,050 per month. After software fees and taxes set aside, I keep roughly $850. That is enough to cover a car payment and groceries, but it is not a full-time salary by itself. I treat this as a base layer while I build additional retainers.
 
-**You own the product but not the platform.** Gumroad takes 10% + fees. ConvertKit raises prices at subscriber milestones. If either changes terms or shuts down, you migrate — and 15–20% of subscribers don't follow. I export my list monthly and keep a Notion backup of every asset. It's insurance that costs 30 minutes per month.
+## The limitation
 
-## If I Started Over
-
-1. **Skip the content mills.** Build a portfolio with 3 spec pieces for real companies, then pitch $0.15/word directly.
-2. **Launch the digital product at month 6, not month 18.** Use client questions as product research.
-3. **Invest in SEO from day one.** My first 10 blog posts (written month 3) now drive 60% of sales. Compound interest is real.
-4. **Charge more earlier.** $47 leaves money on the table. Next version launches at $97 with a $197 "done-with-you" tier.
-
-## Quick-Start Checklist
-
-- [ ] Pick one skill you've been paid for at least 3 times
-- [ ] Document the exact process in Notion (screenshots, templates, checklists)
-- [ ] Create a 1-page PDF lead magnet from the most valuable step
-- [ ] Set up ConvertKit free tier + 5-email welcome sequence
-- [ ] Build Gumroad product at $27–$47 (price based on 5 competitor benchmarks)
-- [ ] Write 3 SEO articles targeting "[skill] template" / "[skill] process"
+The trade-off is time. Until I productize the service or hire a writer, my income is capped by how many newsletters I can personally write each month. If I get sick or take a week off, revenue pauses. This is a service business, not a passive machine, and the ceiling is tied to my own output.

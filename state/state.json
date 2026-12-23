@@ -33,15 +33,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "How a single Hashnode post on AI micro-tasks earned $2,800 in 17 days with zero ",
-    "until": 1798012671.9549215,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "gpt-ada-helps-physicists-make-progress-on-decades-old-proble": 1797905237.1723092,
-    "read-the-existential-pleas-ai-agents-are-making-to-philosoph": 1797905646.5050306,
     "opus-5-6-can-t-write-a-tokenizer": 1797906034.285341,
     "hdfc-bank-q3-financial-results": 1797906661.1120763,
     "anthropic-updates-claude-constitution-to-curb-ai-misuse-al-j": 1797928655.0291452,
@@ -194,7 +193,8 @@
     "weekly-ai-earning-digest": 1797990040.5848246,
     "automation-roundup": 1797990366.845786,
     "notion-style-templates": 1797990440.1676145,
-    "using-gemini-agent-to-automate-real-time-stock-portfolio-reb": 1797990994.8143203
+    "using-gemini-agent-to-automate-real-time-stock-portfolio-reb": 1797990994.8143203,
+    "how-a-single-hashnode-post-on-ai-micro-tasks-earned-2-800-in": 1797992063.1889782
   },
   "warmup": {
     "last_run": "2026-12-23 01:20",
