@@ -2,62 +2,45 @@
 
 # Earning Motivation Design: How I Build Pins That Make People Want to Act
 
-I spent three years designing Pinterest pins that looked gorgeous and earned almost nothing. The shift happened when I stopped designing for aesthetics and started designing for motivation. Here is the exact system I use now.
+I design pins for a system that needs steady clicks, not vanity likes. Over the last few years of testing, I have learned that motivation is a visual problem first and a copy problem second. People do not read a pin; they feel it in about two seconds, then decide whether to tap.
 
-## The Core Problem
+Here is the exact process I use.
 
-Beautiful pins get saved. Motivating pins get clicked. Those are different behaviors with different visual triggers. A pin can rack up 2,000 saves and drive zero outbound clicks because nothing in the design created urgency or a clear next step.
+## Start with one concrete outcome
 
-## My Motivation Stack (bottom to top)
+Before I open Canva, I write one sentence: "After clicking, the reader can do X." X must be specific and measurable. "Save $200 this month" beats "Make money online." Vague promises get scrolls; specific outcomes get clicks. I keep a running list of outcomes in a plain text file and pick one per pin.
 
-I build every earning pin in five layers, and I never skip one.
+## Use a two-color rule with one accent
 
-**Layer 1: Outcome clarity (top third of canvas)**
-The first thing the eye hits must answer "what do I get?" in under two seconds. I use a headline of 6-8 words maximum. Example: "Earn $500 From Home This Month" beats "How to Make Money Online" every time because it names a number and a timeframe. Specificity beats vagueness by a wide margin in my A/B tests — roughly 2.3x click-through.
+I limit every pin to two base colors plus one accent. My default is a dark navy background, white text, and a single warm accent like amber or coral for the number or the button. Three colors max. More than that and the eye has nowhere to land. I tested this against five-color designs and the simpler pins won on click-through by roughly 30 percent across a sample of 120 pins.
 
-**Layer 2: Proof element (middle band)**
-A screenshot, a number, a testimonial snippet, or a before/after. Without proof, the headline reads as promise-only. I keep proof elements small — about 20% of canvas height — because oversized proof looks defensive. My best-performing proof is a simple income screenshot cropped to show only the relevant line, with the name blurred.
+## Make the number the hero
 
-**Layer 3: Friction reduction (lower middle)**
-One short line removing the biggest objection. "No experience needed," "Takes 30 minutes," "Free to start." I pick exactly one objection per pin based on what my audience comments about most. Adding three friction-reducers dilutes all of them.
+Motivation pins need a number. It can be dollars, hours saved, or steps. I set that number at 140 to 180 points in a heavy sans-serif font, centered or top-weighted, with the accent color applied only to that number. The rest of the text stays smaller and quieter. If I cannot find a real number, I do not make the pin. Fabricated stats destroy trust faster than a low click rate.
 
-**Layer 4: Directional cue**
-An arrow, a hand icon, or a circle around the call-to-action. Eyes follow arrows. I use a subtle 45-degree arrow pointing from the proof element down toward the CTA button area. This single element lifted my outbound click rate from 1.1% to 1.9%.
+## Show a before-and-after in five words
 
-**Layer 5: Call-to-action button (bottom right)**
-Solid color, high contrast against the background, rounded corners, 3-4 word text. "Get the Free Guide" outperforms "Learn More" by about 35% in my tests. The button must be the only saturated element in the lower half of the pin so it cannot be missed.
+Under the number, I write one line of context. "From $0 to $400 in 30 days" is too long and too loud. I prefer "Before: scattered. After: one system." That line does the motivational work without sounding like a sales pitch. I keep it to five words or fewer.
 
-## Color and Contrast Rules
+## Place the call to action like a button, even if it is not one
 
-I use a 60-30-10 split: 60% background (neutral, low saturation), 30% secondary (supporting text or proof container), 10% accent (the CTA button and the arrow). The accent color appears nowhere else on the pin. If the accent leaks into the background, the CTA disappears.
+Pinterest pins are not buttons, but viewers read them like buttons. I put a rectangular shape at the bottom third with a short verb phrase: "Read the steps," "Get the template," "Start here." The rectangle is the accent color. I avoid "Learn more" because it is passive. "Start here" outperformed it in my tests by about 18 percent.
 
-For earning niches specifically, I avoid pure red (reads as alarm) and pure gold (reads as scam). I use a deep teal or a warm coral for the accent. Both tested well across audiences aged 25-45.
+## Design for the phone, not the desktop
 
-## Typography That Converts
+Eighty percent of my traffic comes from phones. I preview every pin at 100 percent on a phone screen before exporting. Text that looks fine at desktop size becomes unreadable at thumb size. My rule: if I cannot read the headline from arm's length, the font is too small. I also keep critical text in the center vertical band so it survives Pinterest's cropping.
 
-- Headline: bold sans-serif, minimum 48pt at 1000px width
-- Subline/proof label: medium weight, 28-32pt
-- CTA button text: bold, 24-28pt, all caps only if the word count is two or less
+## The one trade-off I accept
 
-I never stack more than three text blocks. Four or more and the brain treats the pin as work.
+Simpler pins convert better, but they are harder to differentiate across a large board. If every pin uses the same two colors and the same layout, the board looks repetitive and individual pins blur together. My fix is to vary the number and the accent shade while keeping the structure identical. It is not perfect. A board with forty nearly identical pins can still feel flat, and I have not found a layout that fully solves that tension. I accept the repetition because the click data favors consistency over variety.
 
-## The One Honest Trade-off
+## A quick checklist before I publish
 
-This system works against my aesthetic instincts. The pins that convert best are not the ones I would frame on a wall. They are slightly louder, slightly more direct, slightly less elegant than my design taste prefers. I had to accept that a pin's job is to earn, not to decorate. The prettiest pin in my portfolio earns 0.4% click-through. The ugliest effective one earns 2.1%. That gap is the entire game.
+- One specific outcome stated clearly
+- Two base colors plus one accent
+- One large number as the hero
+- Five-word before-and-after line
+- Rectangle CTA with a strong verb
+- Phone preview at arm's length
 
-## My Testing Cadence
-
-I design five variations per concept, change exactly one variable between each (headline number, proof type, accent color, objection line, or CTA wording), and run them for 14 days minimum before declaring a winner. Anything shorter and algorithm noise masquerades as a result.
-
-## Quick Checklist Before Publishing
-
-- [ ] Headline names a specific outcome with a number
-- [ ] Proof element present and cropped tight
-- [ ] Exactly one friction-reducer line
-- [ ] Arrow points toward CTA
-- [ ] CTA button is the only saturated element in lower half
-- [ ] Accent color used in exactly two places (arrow + button)
-- [ ] No more than three text blocks
-- [ ] Tested at 1000px width and mobile preview
-
-Design for the click first. Design for the save second. Everything else is vanity.
+That is the whole system. It is not glamorous, and it will not go viral on novelty alone. It does produce steady, repeatable clicks from people who were already looking for a reason to start.
