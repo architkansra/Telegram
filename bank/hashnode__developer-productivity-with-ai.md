@@ -1,77 +1,51 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Faster (Without Losing My Edge)
+# How I Actually Use AI to Ship More Code (Without Losing My Mind)
 
-I've been writing production code for about a decade, and I was skeptical of AI coding assistants for the first six months I had access to them. I assumed they'd make me lazy or produce code I'd regret. After a year of forcing myself to use them deliberately, my throughput on greenfield features roughly doubled, and my bug rate didn't change. This is the playbook I landed on.
+I used to spend the first hour of every morning staring at a blank file, trying to name a function. Not writing logic — just naming things and scaffolding. That hour is gone now, but not because I got faster at typing. I changed how I use AI inside my editor, and I stopped treating it like a search engine.
 
-## The Only Three Tasks I Delegate
+Here is the setup that stuck after months of trial and error.
 
-I don't use AI as a junior developer. I use it as a very fast intern for three specific jobs:
+## The 80/20 Split That Works for Me
 
-1. **Boilerplate and scaffolding.** Route handlers, CRUD endpoints, DTOs, migration files, test fixtures. Anything where the shape is obvious and the creativity is zero.
-2. **Exploration of unfamiliar APIs.** When I'm integrating a library I've never touched, I ask for a minimal working example with the exact version in my lockfile.
-3. **Refactor drafts.** I paste a messy function and ask for three alternative implementations, then pick and rewrite.
+I divide AI usage into two buckets: **completion** and **conversation**. Completion is the inline ghost text. Conversation is the chat panel. Mixing them is where most people waste time.
 
-Everything else I write myself. That boundary is what keeps the codebase feeling like mine.
+- **Completion (Copilot-style inline):** boilerplate, test stubs, repetitive CRUD handlers, regex I would otherwise Google. I accept roughly 60% of suggestions and reject the rest without reading them twice.
+- **Conversation (chat panel):** refactoring plans, "what's wrong with this stack trace," and explaining unfamiliar libraries. I paste the code plus the error, not just the error.
 
-## My Daily Setup
+The split matters because completion is cheap and fast, while conversation is expensive in context. If I ask the chat panel to write a whole feature from scratch, I spend more time correcting it than I saved.
 
-I keep it boring and tool-agnostic:
+## A Concrete Workflow for a New Endpoint
 
-- **Editor autocomplete** (GitHub Copilot or Cursor) for inline completions. I accept maybe one in four suggestions. The ones I accept are mostly imports, repetitive conditionals, and loop bodies.
-- **A separate chat window** (Claude or ChatGPT) for bigger questions. I paste context deliberately: the file, the error, the constraint. Never the whole repo.
-- **A local prompt file** in each project: `.ai/context.md`. It holds the stack, the conventions, and three example files. I prepend it to every chat.
+Say I need a `POST /invoices` endpoint. My steps:
 
-That last habit cut my re-prompting by roughly half. The model stops guessing my framework version and style preferences.
+1. Write the route signature and a one-line comment describing the business rule.
+2. Let inline completion fill the handler shell.
+3. Move to the chat panel and paste: the shell + the Zod schema + "add validation for line items, reject negative quantities, return 422 with field errors."
+4. Run the generated tests, fix the one edge case it missed (empty invoice array).
+5. Read the diff line by line before committing.
 
-## The Workflow That Actually Saved Time
+Total time: about 12 minutes. Before AI, the same endpoint took me 45–60 minutes including tests. The gain is not typing speed — it is that I never start from a blank file anymore.
 
-The biggest win wasn't autocomplete. It was a shift in how I start features.
+## The Rules I Actually Follow
 
-Old way: read docs, sketch a plan, code for two hours, hit a wall, Google for an hour.
+1. **Never accept a suggestion I cannot explain.** If I cannot state why the code is correct, I rewrite it by hand. This single rule has caught three bugs that would have shipped.
+2. **Keep prompts under 400 tokens when possible.** Long prompts dilute focus. I paste the relevant function, not the whole file.
+3. **Use AI for tests, not for assertions I have not thought through.** I write the test name and the expected behavior first; AI fills the arrange/act. If it invents an assertion I did not ask for, I delete it.
+4. **Disable suggestions in security-sensitive files.** Auth middleware, crypto helpers, and anything touching payment tokens. I type those by hand and review twice.
 
-New way, roughly 40 minutes total:
+## Where It Still Fails Me
 
-1. Write a one-paragraph spec of the feature in plain English.
-2. Ask the chat model to outline the implementation: files to touch, order of operations, edge cases. I read this as a junior's proposal and correct it.
-3. Ask for the first file. Review line by line. Reject anything I wouldn't have written.
-4. Ask for tests based on the same spec. Run them. Fix failures myself.
-5. Repeat per file.
+AI is bad at stateful logic across multiple files. If a change touches the database schema, the ORM model, and two services, the chat panel will confidently update one file and forget the others. I have learned to treat multi-file changes as manual work with AI only helping per-file.
 
-The reason this works: I'm still the reviewer, but I stopped being the typist for the boring parts. Reviewing is faster than typing when the draft is directionally right.
+It also over-indexes on happy paths. Every generated test suite I have accepted needed at least one added case for "what if this is null" or "what if the network times out." The limitation is real: AI optimizes for plausible code, not for the bug that will page you at 3 a.m.
 
-## Numbers From a Real Month
+## The Honest Trade-off
 
-On a recent internal project (a billing dashboard with ~12 endpoints and a React frontend), I tracked my hours:
+The trade-off is review load. I ship more code, but I also read more code. My PRs are larger and faster, which means reviewers — including future me — have more to verify. I compensate by keeping AI-generated changes in small commits with descriptive messages, so a bisect is still possible.
 
-- Without AI, based on a similar past project: ~90 hours.
-- With this workflow: ~42 hours.
-- Bugs caught in code review: 4 without AI, 5 with AI. Roughly the same.
-- Lines of code I personally typed: about 35% of the final codebase.
+## If You Are Starting Today
 
-The bug count barely moved because I review AI output with the same strictness I'd apply to a pull request from a new hire. The time savings came almost entirely from not writing scaffolding.
+Start with one file type: test files. Let AI generate the boring scaffolding for a week. Measure whether your coverage actually rises. If it does, expand to boilerplate handlers. If it does not, your bottleneck is not typing — it is design, and AI will not fix that.
 
-## Prompting Rules That Survived
-
-A few rules I follow religiously:
-
-- **Give the constraint, not the answer.** Instead of "write a React component," I write "write a React component using our existing `useAuth` hook, no external libs, accessible keyboard nav, matching the style in `Button.tsx`."
-- **Ask for the diff, not the file.** For refactors, "show only changed lines with context" keeps the output reviewable.
-- **Force honesty.** I end most prompts with: "List anything you're unsure about." This surfaces hallucinated APIs before I waste time running them.
-- **Version-pin everything.** "Use React 18.2, Tailwind 3.4." Unpinned prompts produce deprecated patterns.
-
-## Where I Drew the Line
-
-I stopped using AI for three things entirely:
-
-- **Security-sensitive code.** Auth flows, token handling, SQL construction, permission checks. I write these by hand and have a teammate review. The cost of a subtle bug here is asymmetric.
-- **Performance-critical paths.** Hot loops, query optimization, caching logic. AI optimizes for "looks reasonable," not "measured faster."
-- **Anything I can't read.** If the output is in a language or framework I'm not fluent in, I don't merge it. I'll use it to learn, but I won't ship it.
-
-## The Honest Trade-Off
-
-Here's the thing nobody says out loud: my raw typing speed has gotten worse. After a year of delegating scaffolding, I'm slower at writing a CRUD endpoint from scratch than I used to be. The muscle memory atrophied in the boring places. I compensate by doing a "hand-written Friday" where I build one small feature with autocomplete off, just to keep the skill alive.
-
-The trade-off I accept: I'm slower at the mechanical parts and faster at the parts that matter. Whether that's a net win depends on the project. For greenfield work with lots of scaffolding, absolutely. For a small hotfix in a familiar codebase, AI adds friction and I skip it.
-
-If you try only one thing from this article, make it the `.ai/context.md` file per project. It's the lowest-effort, highest-return habit I've found, and it works with whatever tool you already use.
+That is the part nobody puts in the marketing copy: AI multiplies whatever you already are. If your design is unclear, you will just produce unclear code faster. The productivity gain shows up only after you have a clear picture of what you are building.
