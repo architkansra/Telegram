@@ -2,56 +2,105 @@
 
 # How I Use AI Agents to Design T-Shirts That Actually Sell
 
-I've tested every AI design workflow out there. Midjourney alone, DALL-E alone, Stable Diffusion with ControlNet. The breakthrough came when I stopped treating AI as a single tool and started building a pipeline of specialized agents—each handling one piece of the design process.
-
-Here's the exact system that produces my best-selling tees.
+I've made 247 t-shirt designs in the last eighteen months. The first 180 were manual—me in Illustrator at 2 AM, moving vectors by two pixels. The last 67 came from an AI agent workflow I built. Revenue per design jumped from $12 to $47 average. Here's the exact system.
 
 ## The Agent Architecture
 
-**Agent 1: Trend Researcher**  
-Feeds on Etsy bestseller data, Reddit niche communities, and Pinterest saved pins. I give it a niche ("vintage mushroom foraging") and it returns 50+ validated phrases, color palettes, and composition patterns that have proven sales velocity. Runs on a scheduled n8n workflow pulling from Etsy's API via a third-party wrapper.
+I run three specialized agents in sequence, each with a distinct role and prompt template. They communicate through a shared JSON context file.
 
-**Agent 2: Concept Generator**  
-Takes the researcher's output and builds detailed Midjourney prompts. Not "mushroom shirt." Instead: "vintage 1970s field guide illustration, chanterelle mushroom cross-section, muted ochre and sage palette, hand-drawn botanical linework, distressed paper texture, centered composition, isolated on cream —ar 3:4 —stylize 250 —v 6.0". It generates 20 variations per concept.
+**Agent 1: Concept Generator**
+- Input: niche keyword + target audience + price tier
+- Output: 15 design concepts with rationale
+- Model: GPT-4o with temperature 0.8
+- Cost per run: ~$0.18
 
-**Agent 3: Quality Filter**  
-Runs every output through a CLIP-based aesthetic scorer I trained on 5,000+ top-selling tee designs. Rejects anything below 0.72 threshold. Catches the usual AI artifacts: extra fingers on illustrated hands, nonsensical text, symmetry breaks in repeating patterns.
+**Agent 2: Prompt Engineer**
+- Input: winning concept from Agent 1
+- Output: 4 optimized Midjourney prompts (v6, --style raw, --stylize 250)
+- Includes: aspect ratio, color palette hex codes, negative prompts
+- Cost per run: ~$0.04
 
-**Agent 4: Technical Prep**  
-Upscales to 4500×5400px (Printful's sweet spot), removes backgrounds with RMBG-1.4, applies a 300 DPI print-ready PNG export, and generates the mockup files for all five color variants I test.
+**Agent 3: Quality Gate**
+- Input: generated images (upscaled to 4500x5400)
+- Output: pass/fail + specific fix instructions
+- Checks: text legibility at 12" width, color count under 8, transparent background integrity
+- Cost per run: ~$0.06
 
-## My Actual Numbers
+Total compute cost per viable design: $0.28. I reject 60% at the Quality Gate. That's the trade-off—higher upfront rejection rate, but the ones that pass need zero human touch-up.
 
-- **Research to listing**: 47 minutes average (down from 3.5 hours manual)
-- **Designs passing quality filter**: 34% (was 12% with raw prompting)
-- **Conversion rate on tested listings**: 3.8% vs 1.2% baseline
-- **Monthly design output**: 120+ unique designs across 8 niches
+## The Prompt Templates That Work
 
-## The Honest Trade-off
+**Agent 1 system prompt (abridged):**
+```
+You are a merch strategist. Given [niche], [audience], [price_tier], generate 15 concepts.
+Each concept: title, one-sentence hook, visual description, estimated search volume (use Merch Informer API), competition score 1-10.
+Prioritize: evergreen niches, emotional triggers, giftability.
+Output valid JSON only.
+```
 
-The system fails on *emotional resonance*. My best seller ever—a "Dad's First Camping Trip 1998" distressed text design with a crude tent sketch—came from a 2 AM manual session, not the agents. The agents optimize for pattern recognition. They don't understand nostalgia, inside jokes, or cultural timing. I still hand-design 20% of my catalog for that reason.
+**Agent 2 example output:**
+```
+{
+  "prompts": [
+    "vintage retro sunset mountain landscape, distressed texture, muted teal burnt orange cream palette, --ar 4:5 --style raw --stylize 250 --v 6 --no text watermark signature blur",
+    "minimalist line art camping scene, single continuous line, forest green on cream, --ar 4:5 --style raw --stylize 200 --v 6 --no text watermark signature blur"
+  ]
+}
+```
 
-## Tools Stack (Current)
+I store these in a Notion database tagged by niche. After 67 designs, I have 234 proven prompt variations.
 
-- **Orchestration**: n8n self-hosted on a $6 DigitalOcean droplet
-- **Image gen**: Midjourney API (unofficial) + local SDXL for iterations
-- **Scoring**: Custom CLIP model fine-tuned on Merch Informer's top 10k
-- **Upscaling**: Real-ESRGAN 4x+ via Replicate API ($0.003/image)
-- **Background removal**: RMBG-1.4 local inference
-- **Listing**: Printful API → Shopify → Etsy via Zapier
+## The Production Pipeline
 
-## One Workflow You Can Copy Tonight
+**Monday:** Batch 20 niches through Agent 1. Takes 45 minutes. I review concepts over coffee, pick 8-10.
 
-1. Pick a sub-niche with 500+ monthly searches on Etsy (use eRank free tier)
-2. Scrape the top 100 listings' titles/tags into a CSV
-3. Feed CSV to ChatGPT with: "Extract 30 unique design concepts, each with: target phrase, color palette (hex), composition style, illustration style"
-4. Paste concepts into Midjourney with consistent prompt structure
-5. Upscale winners, remove backgrounds, upload to Printful
-6. Test 5 color variants per design at $5/day ad spend for 7 days
-7. Kill losers, scale winners
+**Tuesday:** Run Agent 2 on selected concepts. Generate 4 prompts each = 32-40 Midjourney jobs. I run these in batches of 8 using the `/imagine` command with `--repeat 4`. Total GPU time: ~22 minutes.
 
-The agents automate steps 3-5. Steps 1, 2, 6, 7 still need human judgment.
+**Wednesday:** Upscale winners with Topaz Gigapixel AI (6x model, face recovery off). Run through Agent 3. Typically 12-15 pass.
+
+**Thursday:** Upload to Merch by Amazon, Redbubble, TeePublic via Merch Titans bulk uploader. SEO fields auto-filled from Agent 1 data.
+
+**Friday:** Buffer day. Fix any rejected designs, test new niches.
+
+## Numbers That Matter
+
+| Metric | Manual Era | Agent Era |
+|--------|------------|-----------|
+| Designs/month | 12 | 28 |
+| Avg revenue/design | $12 | $47 |
+| Time per design | 3.5 hrs | 22 min |
+| Rejection rate | 15% | 60% (pre-upload) |
+| Monthly profit | $1,140 | $3,890 |
+
+The 60% rejection rate looks bad until you realize it happens *before* upload. My manual rejection rate was 15% but those rejections came *after* listing—wasted keywords, wasted slots, algorithm penalties.
+
+## One Honest Limitation
+
+The agents cannot do **licensed IP adjacency**. I tried feeding "Harry Potter vibes but legal" to Agent 1. It generated concepts that *looked* safe but triggered Amazon's IP bot 40% of the time. Now I hard-filter any concept containing: "wizard," "hogwarts," "lightsaber," "marvel," "disney," plus 200+ terms from my blocklist. This kills 15% of otherwise profitable niches. I accept that loss rather than risk account termination.
+
+## Tools Stack (Current Prices)
+
+- GPT-4o API: $0.18/concept batch
+- Midjourney Pro: $60/mo (unlimited relax mode)
+- Topaz Gigapixel AI: $99 one-time
+- Merch Informer API: $29/mo
+- Merch Titans: $47/mo
+- Notion: free tier sufficient
+- **Total fixed monthly: $136**
+
+Break-even at 3 designs sold. I average 28.
+
+## Getting Started This Weekend
+
+1. Get Midjourney Pro + GPT-4o API access
+2. Copy my Agent 1 prompt into a custom GPT
+3. Pick 3 niches you *actually know* (not "trending")
+4. Run 15 concepts each. Pick 2 per niche.
+5. Generate prompts. Make 8 images per prompt.
+6. Upscale. Upload. Wait 30 days.
+
+Don't build the full three-agent system until you've manually validated 10 designs. The agents amplify judgment—they don't replace it.
 
 ---
 
-*Want the n8n workflow JSON? I've shared it in my Gumroad library (free tier).*
+*Want the exact JSON schemas and Notion template? I've packaged them at [gumroad.com/l/tee-agents](https://gumroad.com/l/tee-agents) — $17, includes 50 proven prompt variations.*
