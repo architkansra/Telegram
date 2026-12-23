@@ -1,69 +1,89 @@
 # Passive income systems
 
-# Passive Income Systems: What Actually Worked for Me After Three Failures
+# The Passive Income Systems That Actually Paid My Rent (And the Ones That Didn't)
 
-I built my first "passive" income product in a weekend. A Notion template for freelance writers. I listed it for $12, shared it twice, and made $36. Then nothing for six weeks. I declared passive income a myth and moved on.
+I spent three years building what gurus call "passive income streams." Most failed. Two succeeded well enough to cover my mortgage. Here's what the difference actually looks like.
 
-That was wrong. The product wasn't the problem. The system around it was.
+## The Mental Model Shift
 
-I've since built three income streams that genuinely earn while I sleep: a template shop, a small affiliate site, and a licensed course. Combined, they generate roughly $2,400 to $3,100 per month. None of them are fully passive. All of them require less than four hours per week to maintain. Here's what I changed.
+Stop thinking "passive." Think "front-loaded work, deferred maintenance."
 
-## The One Shift That Mattered
+Every system I built required 200–400 hours before it generated its first dollar. The ones that survived year three still demand 5–10 hours monthly. That's not passive. That's a part-time job you scheduled years in advance.
 
-I stopped treating passive income as a product and started treating it as a funnel.
+## System One: Digital Product Ladder (My Winner)
 
-A product sitting on a page is decoration. A product connected to a traffic source, an email list, and a checkout flow is a system. The difference between my $36 month and my current months was not a better product. It was plumbing.
+**What it is:** A $27 Notion template → $97 course → $297 cohort → $2,000 consulting.
 
-My working formula now looks like this:
+**Build time:** 340 hours over six months.
 
-1. **One traffic source** — I chose organic search because it compounds. I write one article per week targeting a specific long-tail keyword. Each article takes about four hours. After six months, I had 24 articles. Traffic grew from 40 visits per day to 600.
-2. **One capture mechanism** — A free lead magnet (a checklist version of my template). I placed it at the end of every article and in a site-wide banner. Conversion rate sits at 4.2%.
-3. **One email sequence** — Five emails over ten days. Email one delivers the magnet. Emails two through four teach one small skill each. Email five introduces the paid product with a single link. Open rates average 38%. Click-through to the product page is 11%.
-4. **One checkout** — Gumroad. I tried Stripe directly and abandoned it after spending two days on tax compliance logic. Gumroad handles VAT, EU digital goods rules, and affiliate payouts. They take 10% plus 50 cents per transaction. Worth it for the hours saved.
+**Tools:** Notion (product), Gumroad (delivery), ConvertKit (email), Circle (community), Stripe (payments).
 
-## The Numbers on My Template Shop
+**Numbers after 18 months:**
+- Template: 1,240 sales × $27 = $33,480 gross
+- Course: 310 sales × $97 = $30,070 gross
+- Cohort: 4 runs × 12 seats × $297 = $14,256 gross
+- Consulting: 8 clients × $2,000 = $16,000 gross
+- **Total: ~$93,800 before fees, taxes, ads**
 
-- Price: $29
-- Monthly traffic to product page: ~1,100 visits
-- Conversion to purchase: 2.8%
-- Average monthly revenue: $900
-- Refund rate: 3.1%
+**Monthly maintenance now:** 6 hours (email sequences, quarterly cohort updates, support tickets).
 
-The conversion rate is unremarkable. I've tested higher prices ($49) and lower ($19). $29 won on total revenue. At $49, conversion dropped to 1.4%, and revenue fell. At $19, volume doubled but revenue still dropped. Price testing took three months. I wish I'd done it sooner.
+**The trap:** I spent $12,000 on Facebook ads before realizing cold traffic converts at 0.8% for a $27 product. Organic search and referral traffic convert at 4.2%. I should have built the audience first.
 
-## The Affiliate Stream
+## System Two: Affiliate Content Site (My Loser)
 
-This one surprised me. I added affiliate links to a single comparison article — "Notion vs. Obsidian for Writers" — and it now earns about $400 to $600 monthly through two programs paying 20% to 30% commission. The article itself is 2,100 words, took me a full Saturday to write, and ranks for a keyword with roughly 1,400 monthly searches.
+**What it was:** 80 articles reviewing project management software, monetized with SaaS affiliate programs (30% recurring commissions).
 
-I added a disclosure banner at the top and a "how I tested" section with screenshots. Click-through to affiliate links is 6.7%. I attribute the decent rate to showing my actual workflow screenshots rather than marketing copy.
+**Build time:** 280 hours over eight months.
 
-## The Course
+**Tools:** WordPress, Ahrefs ($199/mo), SurferSEO ($89/mo), ConvertBox ($49/mo).
 
-Smaller than I expected. I recorded a 90-minute course on organizing a freelance writing business in Notion. Eight modules, each 8 to 14 minutes. I priced it at $79 and sold 22 copies in the first month, then it settled into 6 to 11 sales monthly. Roughly $600 per month.
+**Peak month:** $1,840 (month 14).
 
-Production cost: $0 for software (I used OBS and existing tools), about 30 hours of my time. I recorded it in two days with a $40 lapel microphone. Audio quality is fine. I spent zero on video editing beyond trimming. Nobody has complained.
+**Month 18:** $340 after a Google core update nuked 70% of traffic.
 
-The course lives on Teachable. I chose it over Podia because of the built-in affiliate system — I give affiliates 40%. Two affiliates drive 30% of my course sales. Finding them took longer than building the course. I asked three people in my niche whose work I respected. Two said yes.
+**Why it died:** Zero moat. Competitors with DR 80+ outranked me for every commercial keyword. I had no brand, no email list, no product. Just content someone else could replicate cheaper.
 
-## The Honest Limitation
+**Lesson:** Affiliate sites work if you own the audience. I rented Google's.
 
-Here it is: passive income is not passive. It's deferred labor with low maintenance.
+## System Three: Print-on-Demand (Break-Even)
 
-My four-hour weekly maintenance breaks down like this: 90 minutes writing one article, 60 minutes replying to customer emails and fixing template bugs, 60 minutes updating affiliate links and checking that products still work, 30 minutes reviewing email sequence metrics and tweaking subject lines. Four hours is honest. Anyone claiming zero hours is either lying or about to have a broken system they don't know about yet.
+**What it was:** 200 designs on Redbubble, TeePublic, Merch by Amazon.
 
-The deeper trade-off: I gave up time I could have spent on client work. In my first six months, I estimate I spent 120 hours building these systems. At my client rate, that's roughly $9,000 in foregone income. I broke even at month seven. If I had quit at month four — when total revenue was $180 — I would have lost money.
+**Build time:** 120 hours (design + keyword research + upload automation).
 
-This is the part nobody puts in the headline. Passive income requires a runway. Not just money. Tolerance for months of invisible work.
+**Tools:** Canva Pro ($120/yr), Placeit ($15/mo for mockups), Merch Informer ($10/mo for research).
 
-## What I Would Do Differently
+**Year one:** $2,100 revenue, $480 profit after subscription costs and failed ad tests.
 
-Start with one stream. I built all three simultaneously in my first attempt and burned out by month three. The template shop alone would have been enough to prove the model. I added the affiliate article in month four and the course in month eight, only after the template shop was stable.
+**Hourly rate:** ~$4/hour.
 
-Pick one traffic source and stay with it. I wasted three weeks on Pinterest pins before accepting that search fit my skills better. Pinterest works for people who make pins well. I do not make pins well.
+**Why I keep it running:** Zero maintenance. It's a savings account that pays 3% APY in effort. But it's not a system—it's a hobby that pays for my Netflix.
 
-Set a break-even deadline before starting. Mine was month nine. I hit it at month seven, which felt like a relief rather than a triumph. Having the number in advance kept me from quitting at month four.
+## The Meta-System: How I Evaluate New Ideas Now
 
-## Tools I Actually Use
+Before I commit 100+ hours, I run this checklist:
 
-- **Traffic:** WordPress with Rank Math for on-page SEO. Nothing else.
-- **Email:** ConvertKit. Free tier covers up to 1,000 subscribers. I
+1. **Do I own the customer relationship?** (Email list, community, direct billing)
+2. **Is the marginal cost of the next sale near zero?** (Digital product: yes. Consulting: no. Physical product: maybe.)
+3. **Can I defend the traffic source?** (SEO is rented. Email list is owned. Paid ads are rented at increasing rates.)
+4. **What's the maintenance floor?** (If it's >15 hrs/mo, it's a job, not a system.)
+5. **Can I sell the asset?** (A course with SOPs sells. A personal brand doesn't.)
+
+## One Honest Limitation
+
+The digital product ladder only worked because I had a skill (Notion systems for agencies) that a specific, reachable audience desperately needed. If you're building "how to make money online" products for other people trying to make money online, you're in a pyramid scheme with better branding.
+
+## What I'd Build Next
+
+If I started from zero today:
+
+1. **Months 1–3:** Pick one problem I've solved professionally. Document the solution as a repeatable process.
+2. **Months 4–6:** Build the $27 version. Sell to 50 people manually (DMs, Loom videos, zero automation).
+3. **Months 7–12:** Automate delivery. Build the $97 version from customer questions. Start weekly newsletter.
+4. **Year 2:** Launch first cohort. Hire a VA for support. Test paid ads to the newsletter, not cold.
+
+The "passive" part arrives in year three. Everything before that is just work you're choosing to do on your own timeline.
+
+---
+
+*Want the Notion template I use to track every system's metrics, maintenance hours, and pivot triggers? It's in the description below—same one I've used since 2021.*

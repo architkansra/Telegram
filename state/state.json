@@ -33,11 +33,12 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "The Blood programming language",
-    "until": 1798021160.132039,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
-      "hashnode"
+      "hashnode",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -199,7 +200,8 @@
     "warriors-vs-mavericks": 1797995152.2456126,
     "press-information-bureau": 1797995646.4752433,
     "why-are-we-rewriting-everything-in-rust-rust": 1797998281.0366821,
-    "department-of-higher-education-ut-ladakh-organises-google-ai": 1798004064.823945
+    "department-of-higher-education-ut-ladakh-organises-google-ai": 1798004064.823945,
+    "the-blood-programming-language": 1798004514.7494402
   },
   "warmup": {
     "last_run": "2026-12-23 04:39",
