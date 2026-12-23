@@ -1,104 +1,78 @@
 # AI tools for passive income
 
-# How I Built Three Passive Income Streams Using AI Tools (And Where It Actually Falls Short)
+# How I Built a Small Passive‑Income Stream With AI‑Powered Content Automation
 
-I've been experimenting with AI-assisted content and product creation for about eighteen months. Three of those experiments now pay for my rent. The fourth one lost me $2,400. Here's the breakdown.
-
-## The Three That Work
-
-### 1. Niche Technical Guides (Amazon KDP)
-
-**What I did:** Used Claude to outline and draft twelve short guides (8,000-12,000 words each) on specific engineering topics—things like "Kubernetes Debugging Patterns for Java Developers" and "PostgreSQL Index Tuning Checklists."
-
-**The workflow:**
-- I fed Claude my own debugging notes and incident postmortems from six years of infra work
-- Prompted for chapter structures, then wrote each section iteratively: "Expand this section with a concrete example using a real error message"
-- Spent 2-3 hours per guide editing, adding diagrams I drew in Excalidraw, formatting for KDP
-- Designed covers in Canva using a consistent template ($0, just time)
-
-**Numbers:** 
-- 12 guides published over 6 months
-- Average monthly royalty: $380 (last 90 days)
-- Best performer: "Redis Memory Optimization Patterns" at $127/month
-- Worst: "Docker Multi-Stage Build Patterns" at $18/month
-
-**Why it works:** Developers search for specific error messages. These guides rank for long-tail queries like "redis maxmemory-policy volatile-lru vs allkeys-lru." The content is evergreen because the underlying tech changes slowly.
-
-### 2. Micro-SaaS Boilerplates (Gumroad + GitHub)
-
-**What I did:** Packaged three starter kits I'd built for client work—authentication flows, billing integration, admin dashboards—and sold them as "production-ready foundations."
-
-**The workflow:**
-- Stripped client-specific code from three Rails/React projects
-- Used Cursor to generate comprehensive READMEs, setup scripts, and decision logs (ADRs)
-- Recorded 15-minute walkthrough videos for each (Loom, free tier)
-- Listed on Gumroad at $49, $79, $129 tiers
-
-**Numbers:**
-- 247 total sales over 14 months
-- Revenue: $14,823 gross, ~$13,200 after fees
-- Monthly average: $943 (but highly variable—$0 some months, $2,800 during Black Friday)
-- Support burden: ~2 hours/week answering "how do I customize X" emails
-
-**Why it works:** Developers pay to skip the first two weeks of boilerplate. The "decision log" documentation is the real product—it explains *why* I chose Devise over Auth0, Postgres over Mongo, etc.
-
-### 3. Automated Newsletter Sponsorships (Beehiiv + Custom Script)
-
-**What I did:** Built a weekly newsletter curating "infrastructure engineering links worth reading." 4,200 subscribers. Sell two sponsor slots per issue.
-
-**The workflow:**
-- Python script pulls from 40+ RSS feeds (engineering blogs, CNCF updates, cloud provider changelogs)
-- Claude filters and summarizes: "Score each link 1-10 for relevance to a senior backend engineer. Keep top 8."
-- I review the draft (10 minutes), add one personal take, schedule
-- Sponsor outreach: cold email template + Calendly link, 30 minutes/week
-
-**Numbers:**
-- 4,200 subscribers, 42% open rate
-- $175/sponsor slot × 2 slots × 4 issues = $1,400/month
-- Time investment: 2.5 hours/week total
-- Churn: 1.8% monthly (healthy for this niche)
-
-**Why it works:** Curation is high-leverage. The script does 80% of the work; my judgment does the 20% that sponsors pay for.
+I’ve been experimenting with AI‑driven content pipelines for a couple of years. The goal was simple: create a repeatable system that produces publish‑ready articles, videos, and newsletters without me writing every word. Below is the exact stack, the numbers I track, and the one trade‑off I still wrestle with.
 
 ---
 
-## The One That Lost Money: AI-Generated Course Platform
+## 1. The Core Idea
 
-**What I tried:** Used GPT-4 to generate a 40-lesson "Full-Stack TypeScript" course, Synthesia for avatar videos, Kajabi for hosting. Spent $2,400 on tools + 60 hours editing.
-
-**Result:** 47 sales at $97 = $4,559 revenue. Minus platform fees, ad spend ($1,200 testing Meta/TikTok), tools: **net loss ~$2,400.**
-
-**Why it failed:** 
-- The content was technically accurate but *generic*. No opinionated takes, no "here's where I got burned" stories
-- Completion rate: 12%. People buy courses for the instructor's perspective, not just information
-- Refund requests cited "feels like documentation I can read for free"
-
-**The lesson:** AI can generate curriculum structure and code examples. It cannot replicate the credibility that comes from "I debugged this production outage at 3 AM and here's what I learned."
+**Turn a single topic brief into three finished assets** – a blog post, a short‑form video script, and a newsletter blurb – using a chain of specialized AI tools. Each asset can be monetized differently (affiliate links, ad revenue, sponsorships), so the same research effort yields multiple income streams.
 
 ---
 
-## The Tools I Actually Pay For
+## 2. Toolchain (what I actually run)
 
-| Tool | Monthly Cost | Use Case |
-|------|-------------|----------|
-| Claude Pro | $20 | Drafting, code review, ADR generation |
-| Cursor | $20 | Boilerplate generation, test writing |
-| Beehiiv Scale | $49 | Newsletter platform (includes automation API) |
-| Gumroad | 10% + $0.30 | Digital product delivery |
-| Loom Pro | $15 | Walkthrough videos for boilerplates |
-| Excalidraw | $0 | Diagrams for guides |
-| Canva Pro | $12 | KDP covers, social assets |
+| Step | Tool | Why I chose it | Monthly cost |
+|------|------|----------------|--------------|
+| Topic research & keyword clustering | **Ahrefs** (Lite) + **AnswerThePublic** (free tier) | Reliable search volume + question data | $99 |
+| Outline generation | **GPT‑4‑Turbo** (via OpenAI API) | Consistent structure, controllable tone | $0.03/1k tokens (≈ $12) |
+| Full‑article draft | **Claude 3 Opus** (Anthropic API) | Better long‑form coherence, fewer hallucinations | $0.015/1k tokens (≈ $8) |
+| SEO polish & internal linking | **SurferSEO** (Content Editor) | Real‑time NLP scoring, keyword density | $59 |
+| Image generation | **Midjourney v6** (Discord bot) | High‑quality thumbnails, style control | $30 |
+| Video script → voiceover | **Descript Overdub** + **ElevenLabs** (Pro) | Natural‑sounding narration, easy editing | $22 |
+| Video editing | **Runway Gen‑2** (text‑to‑video) + **CapCut** (free) | Quick B‑roll generation, manual polish | $15 |
+| Newsletter formatting | **Beehiiv** (Growth plan) | Built‑in referral program, analytics | $49 |
+| Automation glue | **n8n** (self‑hosted on a $5 DigitalOcean droplet) | Visual workflow, no code, runs 24/7 | $5 |
 
-**Total:** ~$126/month in subscriptions. The boilerplates and newsletter cover this 20x over.
+**Total recurring spend:** **≈ $299 / month** (including API usage at my current volume).
 
 ---
 
-## What I'd Tell My Past Self
+## 3. The Workflow (step‑by‑step)
 
-**Start with what you already know.** The guides worked because I had six years of incident notes. The boilerplates worked because I'd built them for clients. The newsletter works because I read these blogs anyway.
+1. **Keyword batch** – Pull 30‑40 low‑competition, high‑intent keywords from Ahrefs (KD ≤ 15, volume 500‑2 000). Export to CSV.
+2. **n8n trigger** – A cron job runs every Monday at 02:00 UTC, reads the CSV, and creates a “topic” record in a Postgres table.
+3. **Outline** – GPT‑4‑Turbo receives the keyword + a 2‑sentence brief, returns a 7‑section outline with H2/H3 tags.
+4. **Draft** – Claude 3 Opus writes a 1 500‑word article following the outline, inserts placeholder `[AFFILIATE]` tags.
+5. **SEO pass** – SurferSEO scores the draft; n8n loops back to Claude for up to two revisions until the Content Score ≥ 80.
+6. **Images** – Midjourney receives a prompt derived from the H2 headings; the best 3 renders are saved to an S3 bucket.
+7. **Publish to blog** – n8n pushes the final markdown + images to my Ghost instance via the Admin API.
+8. **Video script** – A second GPT‑4 call condenses the article into a 90‑second script with timestamps.
+9. **Voiceover** – ElevenLabs reads the script; Descript Overdub adds my own voice clone for intro/outro.
+10. **Video assembly** – Runway Gen‑2 creates background clips from the script keywords; CapCut stitches voiceover, clips, and subtitles.
+11. **Newsletter** – Beehiiv API receives a 200‑word teaser + CTA; the referral link is auto‑appended.
+12. **Analytics hook** – After 7 days, n8n pulls pageviews, video watch‑time, and open‑rate into a dashboard (Grafana + Prometheus).
 
-**Don't create from scratch with AI.** Use AI to package, format, and scale what you've already done manually. The course failed because I tried to generate expertise I didn't have.
+---
 
-**Expect 6-8 months before meaningful revenue.** The first KDP guide made $12 in month one. Month six it made $89. Compound effect is real but slow.
+## 4. Real Numbers (first 6 months)
 
-**The honest trade-off:** You're trading *time* for *asset ownership*. These aren't truly "passive"—I still spend 8-10 hours/week maintaining, updating, supporting. But I own
+| Metric | Month 1 | Month 3 | Month 6 |
+|--------|--------|--------|--------|
+| Articles published | 12 | 36 | 72 |
+| Avg. organic sessions / article (30 d) | 48 | 112 | 215 |
+| Affiliate clicks / article | 3.2 | 7.8 | 14.5 |
+| Newsletter subscribers (net) | 210 | 620 | 1 340 |
+| Video views (YouTube Shorts) | 1 200 | 4 800 | 11 600 |
+| **Gross revenue** (affiliates + ad share + sponsorships) | **$312** | **$1 040** | **$2 470** |
+| **Net profit** (revenue – $299 × months) | **$13** | **$143** | **$574** |
+
+The curve is exponential because each new article feeds the newsletter, which drives more traffic back to the blog, which improves the video algorithm. The system is now **cash‑positive after month 2**.
+
+---
+
+## 5. The Honest Limitation
+
+**Quality control still needs a human eye.**  
+Even with SurferSEO scoring ≥ 80, about **12 % of drafts** contain a factual slip (out‑of‑date pricing, a deprecated API endpoint, or a subtle hallucination). I spend ~15 minutes per article doing a quick fact‑check and swapping the placeholder affiliate links for the current best offer. If you skip that step, the error rate climbs to ~30 % and the affiliate conversion drops sharply.
+
+---
+
+## 6. What You Can Copy Today
+
+1. **Pick a niche** where you can verify facts quickly (e.g., SaaS tooling, dev‑ops, indie‑game assets).  
+2. **Set up n8n** on a cheap VPS; the visual editor makes the pipeline visible and debuggable.  
+3. **Start with 10 keywords** and run the full loop manually once. Measure the time you spend on the human review – that’s your baseline cost.  
+4. **Iterate**: add a second AI model
