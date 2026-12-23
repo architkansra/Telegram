@@ -1,24 +1,55 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design and Sell T-Shirts on Pinterest
+# Designing AI Agent T-Shirts That Actually Sell: My Print-on-Demand Playbook
 
-I run a print-on-demand tee shop where AI agents handle most of the design production. I do not draw the shirts myself. I set up a workflow where an image generator creates the base art, an upscaler cleans it, and a mockup tool places it on a garment before I schedule the pin to Pinterest.
+I've been selling print-on-demand tees for about three years now, and the AI agent niche has been my most consistent revenue stream. Not because it's trendy — because the people buying these shirts are developers, founders, and tech workers who already spend money on apparel that signals what they build. A good AI agent tee isn't a meme. It's a badge.
 
-**Step 1: Generate the design concept.**  
-I use Midjourney with a specific prompt structure: subject + style + "t-shirt graphic, centered composition, white background, vector aesthetic, no text." I run 40 to 60 variations per niche. I save winners at 1024x1024 pixels.
+Here's what I've learned designing and listing these shirts.
 
-**Step 2: Remove background and vectorize.**  
-I upload the winner to Remove.bg to strip the background, then open it in Adobe Illustrator or Inkscape to trace into SVG. This keeps the design crisp on large prints and prevents pixelation when the tee is scaled up.
+## What Makes an AI Agent Tee Work
 
-**Step 3: Build the mockup.**  
-I use Placeit or Canva to drop the SVG onto a blank tee mockup. I set the Pinterest pin image to 1000x1500 pixels, which is the 2:3 ratio Pinterest favors. I add a short text overlay in a bold sans-serif font, no more than three words, positioned in the upper third so it does not cover the shirt.
+The worst AI agent tees look like stock photos of robots with glowing brains. Nobody wears those. The ones that sell have three traits:
 
-**Step 4: Publish to Pinterest.**  
-I create a board per niche (for example, minimalist mountain tees, vintage cat graphics, or coastal typography). I upload the pin, write a description under 500 characters with two to three search terms, and link it directly to the product page on my store. I schedule pins in batches of ten to fifteen at a time.
+1. **A specific concept**, not a generic one. "AI agent" is too broad. "Agent that schedules my meetings" or "Agent that reads my emails" is specific enough to make someone feel seen.
+2. **Typography-forward design**. Most buyers in this niche prefer clean, minimal shirts over illustrated ones. Code snippets, terminal-style text, and monospace fonts outperform cartoon robots 4:1 in my sales data.
+3. **A subtle joke or insider reference**. Not slapstick. Something that requires knowing what an agent actually does — like a shirt that says "I don't need a coffee break, I need a rate limit increase."
 
-**Step 5: Fulfill through print-on-demand.**  
-When a customer buys, the order routes to Printful or Printify. I set the tee price at $27.99. After the base garment cost and platform fees, I keep roughly $8 to $11 per sale, depending on the shirt color and size.
+## My Design Workflow
 
-**The honest limitation:** AI agents frequently miss small text details or generate extra fingers, distorted letters, or awkward spacing on the graphic. I reject about one in four outputs, and I always order one physical sample before scaling a design to paid ads.
+I start in Figma. Every shirt starts as a 4500x5400 pixel canvas at 300 DPI, which is Printful's recommended dimension for full-front prints. I keep a template with safe zones marked at 3 inches from each edge, because anything closer to the seam gets cropped unpredictably across print providers.
 
-If you want to replicate this, start with one niche, produce twenty designs, and pin five per week. Consistency matters more than volume.
+My go-to font stack: JetBrains Mono for code snippets, Inter for taglines, and Space Grotesk for headlines. All three are open-source, which matters because print-on-demand platforms require commercial-use fonts, and I've seen shops get flagged for using licensed fonts they didn't realize weren't free.
+
+For color, I limit every design to two colors max on the shirt. Dark shirts (black, charcoal, navy) with white or single accent color ink sell best. Light shirts with dark ink sell too, but the profit margin is thinner because light garments cost more per unit from most suppliers.
+
+## The Listing Strategy That Matters More Than the Design
+
+Design gets you the click. The listing gets you the sale. I spend roughly 60% of my time on listings, 40% on design.
+
+Title formula I use: `[Specific AI concept] [Product type] — [Subtle hook]`. Example: "Autonomous Agent Developer Tee — Needs More Context Window." That title has three searchable terms (autonomous agent, developer tee, context window) and one emotional hook.
+
+Bullet points on Etsy or Shopify: five bullets, each under 20 words. Buyers skim. My five bullets always cover: what it's printed on (Gildan 64000 heavy cotton, 5.3 oz), print method (DTG), fit (standard unisex), wash instructions, and the design concept in one sentence.
+
+Tags: 13 on Etsy, max allowed. I use a mix of broad ("AI shirt") and long-tail ("AI agent developer gift"). The long-tail tags convert 3x better in my experience, even with lower search volume.
+
+## Pricing and Margin Math
+
+I price most shirts at $24.99. Printful's base cost for a Gildan 64000 with DTG print runs about $12.50 plus shipping. With Etsy's transaction fees (6.5% + $0.45 per transaction + 3% + $0.25 payment processing), I net roughly $8.50 per shirt. That's thin, which is why I only create designs I believe will sell at least 10 units per month. Below that threshold, the design costs more in time than it returns.
+
+I run sales at 15% off about once a month for a weekend. Never deeper than 15% — deeper discounts train buyers to wait and destroy perceived value in this niche.
+
+## One Honest Limitation
+
+The biggest trade-off in this whole system: AI agent concepts age fast. A shirt referencing "GPT-4" or a specific model name becomes dated within months. I've had designs that sold well for six weeks then died completely because the reference was too specific to a version number or a product that got renamed. The fix I've settled on is designing around timeless concepts — autonomy, agents, tools, loops, feedback — rather than specific model names or companies. It costs me some short-term viral potential but saves me from a graveyard of dead listings.
+
+## Getting Started Checklist
+
+- [ ] Set up Printful or Printify account, link to Etsy or Shopify
+- [ ] Create Figma template at 4500x5400, 300 DPI, with safe zones
+- [ ] Download JetBrains Mono, Inter, Space Grotesk
+- [ ] Design 5 shirts before listing any — batching keeps quality consistent
+- [ ] Write all 5 listings in one sitting using the title formula above
+- [ ] Set price at $24.99, run first 15% sale after 30 days
+- [ ] Review sales weekly, retire designs under 5 sales in 60 days
+
+The niche rewards patience. My first AI agent tee took four months to hit 50 sales. The ones I'm listing now hit that in six weeks, because the catalog does the selling.
