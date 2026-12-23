@@ -1,47 +1,50 @@
 # AI workflows
 
-# The AI Workflow That Replaced Three Hours of My Week (And the One Step I Still Do by Hand)
+# The AI Workflow I Use to Produce More Without Losing Quality
 
-I used to spend about three hours a week moving information from one place to another. Not thinking. Not writing. Moving. Copying podcast transcripts into a notes doc, pulling out the three quotes worth keeping, drafting an email summary for my team, and filing everything in the right folder. Necessary work, but none of it required judgment. It required attention, and attention is the thing I run out of first.
+I run a small content operation. Articles, product descriptions, email newsletters — roughly thirty pieces a month across two niche sites. For a while I tried to write everything by hand, and it worked until it didn't. The bottleneck wasn't ideas; it was the mechanical middle of the process: outlining, drafting, formatting, and the first pass of editing. That's where I now use AI tools, and the results have been genuinely useful once I stopped treating them as magic.
 
-So I built a small AI workflow. Nothing clever. Four steps, two tools, and one place where I deliberately refused to automate. Here it is.
+The big lesson: AI output is only as good as the container you put it in. A vague prompt produces vague text. So I built a workflow with checkpoints, and each checkpoint exists because I failed without it.
 
-## Step 1: Capture the raw material in one place
+## The Brief Before the Prompt
 
-Every workflow I've tried that spans multiple apps has broken within a week. The first rule: one inbox. Mine is a single folder in my notes app called "inbox." Anything that needs processing goes there — a transcript, a forwarded email, a screenshot, a voice memo. I don't sort on the way in. Sorting is a decision, and decisions are what I'm trying to save.
+Every piece starts as a one-page brief in Notion. Not a title and a topic — an actual brief. It contains:
 
-The only discipline is daily: clear the inbox to zero or move everything to a "backlog" note. If I skip two days, the pile becomes a project and I stop touching it. That's the whole trick.
+- The single question the piece must answer
+- The reader I'm writing for, described specifically (e.g., "a freelance designer who bills hourly and is considering retainer pricing")
+- Three points the piece must make, in order
+- One concrete example or number I want included
+- Target length, usually 1,200 to 1,800 words
+- Tone notes: formal, conversational, technical, etc.
 
-## Step 2: Run one prompt, not five
+I fill this out myself. This takes ten to fifteen minutes and it is the highest-leverage part of the entire workflow. When I skip it — and I have tried — the AI produces something that reads like a competent Wikipedia article about nothing in particular.
 
-The mistake people make with AI workflows is chaining prompts. "Summarize this." Then "Now extract quotes." Then "Now format as email." Each step sounds fine; together they take longer than doing it by hand, and the output degrades at every handoff.
+## Outline First, Always
 
-Instead I use one prompt with three sections, in this order:
+With the brief done, I ask the model to produce an outline: H2 sections with one-sentence descriptions of what each section argues. I do not let it draft the full article. Outlines are cheap to reject; full drafts are expensive to fix.
 
-1. **Extract** — "Pull the 5 strongest quotes from this transcript. Each quote must be under 25 words. Include the timestamp."
-2. **Summarize** — "Write a 4-sentence summary for a teammate who was not in the meeting. Sentence 1: what was decided. Sentence 2: what is open. Sentence 3: next owner. Sentence 4: deadline if mentioned."
-3. **File** — "Suggest a filename and one folder from this list: [projects, clients, research, personal]."
+I read the outline against my brief. Does it answer the single question? Does it hit the three points? Usually it gets two of three right and invents a fourth point I didn't ask for. I edit the outline by hand, then feed the corrected version back in as the structure for drafting.
 
-I paste the raw transcript, run the prompt once, and get everything back in one response. Total time: about 40 seconds of me, plus 20 seconds of waiting.
+This single habit cut my revision time roughly in half. The model writes better when it's filling a known shape than when it's deciding the shape.
 
-## Step 3: Review with a 90-second rule
+## Drafting in Sections
 
-This is where most people hand the wheel to the model and it goes wrong. AI is confident about quotes. It will quietly swap a word, drop a "not," or attribute a sentence to the wrong speaker. So I review every quote against the original transcript. Every one. I give myself 90 seconds per item. If a quote doesn't check out in 90 seconds, I delete it rather than fix it. A wrong quote in a team email costs more than a missing quote.
+I draft section by section, not the whole piece at once. A 1,500-word article generated in one pass tends to drift: the intro promises one thing, the middle delivers another, and the conclusion apologizes for both.
 
-The summary I trust more, but I still read it. I'm checking for one specific failure: the model loves to invent deadlines. If "deadline if mentioned" returns a date, I verify it exists in the source. If it doesn't, I cut the sentence.
+For each section I include in the prompt: the section's one-sentence job, the brief's reader description, a relevant fact or example from my own notes, and a short sample of my writing voice (two or three paragraphs from a previous piece). That voice sample matters more than any other instruction. Without it, the output sounds like every other AI article on the internet.
 
-## Step 4: The one step I do by hand
+I paste each generated section into the document, then immediately do a light edit: fix awkward transitions, delete filler, tighten sentences. Then I move to the next section. Total drafting time for a 1,500-word piece: about forty-five minutes.
 
-I write the email myself. Not the summary — the actual email. The model drafts one and it's always fine, and "fine" is the problem. Fine emails get read and forgotten. I want the email to sound like me on a day I have energy, which means I rewrite the opening line and the closing line by hand every time.
+## The Verification Pass
 
-That takes about 60 seconds. It's the only part of the workflow that requires taste, and taste is the part I'm not willing to outsource.
+This is the step most people skip, and it's the one that has saved me from publishing errors.
 
-## What this actually saves
+After the draft is assembled, I run a separate prompt: "List every factual claim, statistic, or specific number in this text that would need a source to verify." The model returns a list, often twelve to twenty items. I then check each one. Roughly a third turn out to be invented or unverifiable — not always wrong, but not traceable to anything real.
 
-Before: roughly 3 hours a week across 6-8 items. After: about 35 minutes total, including the hand-written email lines. The math is unglamorous but real — I reclaimed about two and a half hours, which is most of a Tuesday afternoon.
+I remove or replace those. If a number matters to the argument, I find a real source. If it's decoration, I cut it. This pass takes twenty minutes and has caught more errors than my human editors ever did.
 
-## The honest trade-off
+## The Human Edit
 
-Here's the cost nobody mentions. The workflow works because I have a fixed list of folders and a fixed prompt. The moment I start customizing per item — "actually this one needs a different summary length" — I'm back to deciding, and the savings evaporate. The system only works if I let it be slightly worse than a bespoke version would be. That's the trade: consistency over quality, every time. If you can't tolerate "good enough" on the small stuff, automation will frustrate you more than it helps.
+The AI draft is a starting point, not a finished piece. My editing pass focuses on three things:
 
-Start with one workflow. One inbox, one prompt, one review rule, one hand-written step. Get that to muscle memory before adding a second. The second workflow is where most people quit, because the first one felt like a system and the second one feels like a job.
+1. **Voice.** I add one personal anecdote or specific observation per piece. Something the model could not have generated: a client conversation, a mistake I made, a tool I tried that failed. This is what makes the
