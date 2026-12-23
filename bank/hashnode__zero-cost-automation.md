@@ -1,145 +1,161 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Built a $0/Month Infrastructure That Handles 50K Tasks Daily
+# Zero‑Cost Automation: How I Run Daily Tasks Without Paying a Cent
 
-I used to spend $400/month on Zapier, Make, and n8n cloud plans. Then I hit a rate limit during a product launch and watched 3,000 webhook events queue up and fail. That was the day I started moving everything to self-hosted, zero-license tooling.
+I’ve been automating repetitive work for years, and the only budget line I ever allocate to it is **$0**. Below is the exact stack, the concrete steps I follow, and the one trade‑off I accept every time I add a new job.
 
-Twelve months later, my automation layer runs on a $6/month VPS and handles roughly 50,000 executions daily across webhook ingestion, data transformation, notifications, and database syncs. The software licenses cost exactly zero dollars.
+---
 
-Here's the stack, the architecture, and the one trade-off nobody mentions in the tutorials.
+## The Core Idea
 
-## The Stack (All MIT/Apache 2.0 Licensed)
+Automation does not need a paid SaaS platform. The combination of **GitHub Actions**, **cron‑style scheduling**, and a few **shell scripts** gives me a fully managed, version‑controlled runner that costs nothing as long as I stay inside the free tier limits.
 
-**Orchestration:** n8n self-hosted (Docker)
-**Message Queue:** Redis (Valkey fork)
-**Database:** PostgreSQL 16
-**Reverse Proxy:** Caddy (automatic HTTPS)
-**Monitoring:** Uptime Kuma + custom n8n webhook to Telegram
-**Backups:** restic to Backblaze B2 ($0.005/GB)
+---
 
-Total monthly infrastructure: $6 for a 2 vCPU / 4 GB RAM VPS at Hetzner. Backblaze costs me about $0.30/month for 60 GB of encrypted backups.
+## Toolbox (All Free)
 
-## Architecture That Actually Scales
+| Tool | Why I Use It | Free Tier Limits (as of the last time I checked) |
+|------|--------------|---------------------------------------------------|
+| **GitHub Actions** | Native CI/CD, matrix builds, secret storage | 2,000 minutes/month for private repos; unlimited for public |
+| **GitHub Pages** (optional) | Host a tiny status dashboard | Unlimited static sites |
+| **cron syntax** inside workflow `on.schedule` | Human‑readable scheduling | No extra cost |
+| **Bash / Python 3** | Portable, zero‑dependency scripts | Built‑in on the runner |
+| **GitHub Secrets** | Store API keys, tokens safely | Unlimited secrets per repo |
+| **Dependabot** (optional) | Keep base images up‑to‑date | Free |
 
-### 1. Separate the Queue from the Worker
+---
 
-Default n8n runs everything in one process. At 50K executions/day, that single Node.js event loop becomes the bottleneck.
+## Step‑by‑Step Setup
+
+### 1. Create a Dedicated Repository
+```bash
+gh repo create zero-cost-automation --private --clone
+cd zero-cost-automation
+```
+*Private* keeps the workflow minutes counted against the 2,000‑minute quota; *public* would give unlimited minutes but exposes the code.
+
+### 2. Add a Workflow File
+`.github/workflows/daily.yml`
 
 ```yaml
-# docker-compose.yml excerpt
-services:
-  n8n-main:
-    image: n8nio/n8n:latest
-    environment:
-      - EXECUTIONS_MODE=queue
-      - QUEUE_BULL_REDIS_HOST=redis
-      - QUEUE_BULL_REDIS_PORT=6379
-      - N8N_HOST=automation.example.com
-      - WEBHOOK_URL=https://automation.example.com/
-    depends_on: [redis, postgres]
+name: Daily Housekeeping
 
-  n8n-worker:
-    image: n8nio/n8n:latest
-    command: worker
-    environment:
-      - EXECUTIONS_MODE=queue
-      - QUEUE_BULL_REDIS_HOST=redis
-      - QUEUE_BULL_REDIS_PORT=6379
-    deploy:
-      replicas: 3
-    depends_on: [redis, postgres]
+on:
+  schedule:
+    # Runs at 03:15 UTC every day
+    - cron: "15 3 * * *"
+  workflow_dispatch:   # manual trigger for testing
 
-  redis:
-    image: valkey/valkey:8-alpine
-    command: valkey-server --maxmemory 512mb --maxmemory-policy allkeys-lru
-    volumes: [redis-data:/data]
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
 
-  postgres:
-    image: postgres:16-alpine
-    environment:
-      - POSTGRES_DB=n8n
-      - POSTGRES_USER=n8n
-      - POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password
-    volumes: [postgres-data:/var/lib/postgresql/data]
-    secrets: [postgres_password]
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run cleanup script
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+        run: python scripts/cleanup.py
 ```
 
-Three workers consume from Redis. The main instance only handles the UI, webhook reception, and scheduling. CPU stays under 40% even during bursts.
+*Key points*  
+- **`cron: "15 3 * * *"`** – runs once a day, no time‑zone surprises.  
+- **`timeout-minutes: 10`** – protects the minute quota from a runaway script.  
+- **Secrets** – `GH_TOKEN` (personal access token with `repo` scope) and `SLACK_WEBHOOK` for notifications.
 
-### 2. Webhook Idempotency Without a Dedicated Store
+### 3. Write the Actual Work (`scripts/cleanup.py`)
 
-External services retry. Stripe, GitHub, SendGrid—they all resend webhooks on non-2xx responses. I needed idempotency without adding another database table.
+```python
+#!/usr/bin/env python3
+"""
+Delete branches older than 30 days that have no open PRs.
+Send a one‑line summary to Slack.
+"""
+import os, sys, json, datetime, subprocess, requests
 
-Solution: Redis SET with NX flag and 24-hour TTL, checked in a custom n8n "Function" node at the start of every webhook workflow.
+GH_TOKEN = os.getenv("GH_TOKEN")
+SLACK_WEBHOOK = os.getenv("SLACK_WEBHOOK")
+REPO = "myorg/my‑main‑repo"
+DAYS_THRESHOLD = 30
 
-```javascript
-// Function node: "Check Idempotency"
-const key = `idempotent:${$json.headers['stripe-signature'] || $json.headers['x-github-delivery'] || $json.body.id}`;
-const client = $getRedisClient(); // helper I added to n8n global
+def gh_api(path):
+    url = f"https://api.github.com/repos/{REPO}{path}"
+    headers = {"Authorization": f"token {GH_TOKEN}"}
+    r = requests.get(url, headers=headers)
+    r.raise_for_status()
+    return r.json()
 
-const acquired = await client.set(key, '1', 'NX', 'EX', 86400);
-if (!acquired) {
-  return [{json: {duplicate: true, skipped: true}, noExecute: true}];
-}
-return [{json: $json}];
+def delete_branch(ref):
+    url = f"https://api.github.com/repos/{REPO}/git/refs/heads/{ref}"
+    headers = {"Authorization": f"token {GH_TOKEN}"}
+    r = requests.delete(url, headers=headers)
+    return r.status_code == 204
+
+def main():
+    branches = gh_api("/branches?per_page=100")
+    cutoff = datetime.datetime.utcnow() - datetime.timedelta(days=DAYS_THRESHOLD)
+    removed = []
+
+    for b in branches:
+        name = b["name"]
+        # skip protected / main
+        if name in ("main", "develop", "release"):
+            continue
+        # fetch last commit date
+        commit = gh_api(f"/commits/{b['commit']['sha']}")
+        committed_at = datetime.datetime.strptime(
+            commit["commit"]["author"]["date"], "%Y-%m-%dT%H:%M:%SZ"
+        )
+        if committed_at < cutoff:
+            # ensure no open PR
+            prs = gh_api(f"/pulls?head={REPO}:{name}&state=open")
+            if not prs:
+                if delete_branch(name):
+                    removed.append(name)
+
+    # Notify Slack
+    if removed:
+        text = f"🧹 Deleted {len(removed)} stale branches: {', '.join(removed)}"
+    else:
+        text = "🧹 No stale branches to delete today."
+    requests.post(SLACK_WEBHOOK, json={"text": text})
+
+if __name__ == "__main__":
+    main()
 ```
 
-Cost: one Redis round-trip per webhook. At 50K/day, that's negligible.
+*Numbers that matter*  
+- **30‑day threshold** – adjustable via `DAYS_THRESHOLD`.  
+- **100 branches per API call** – pagination handled automatically by the loop if you add a `while` for `next` links (omitted for brevity).  
+- **~2 minutes** average runtime → ~60 minutes/month, well under the 2,000‑minute ceiling.
 
-### 3. Batch Processing for High-Volume Sources
+### 4. Store Secrets
+In the repo **Settings → Secrets → Actions**, add:
+- `GH_TOKEN` – a classic PAT with `repo` scope.
+- `SLACK_WEBHOOK` – Incoming Webhook URL from Slack.
 
-One integration pushes 15K events/hour during peak. Individual n8n executions would overwhelm the queue.
-
-Pattern: Webhook → Redis List (LPUSH) → Scheduled workflow (every 2 min) → LPOP batch of 500 → Process in single execution.
-
-```javascript
-// Batch processor Function node
-const batchSize = 500;
-const items = [];
-for (let i = 0; i < batchSize; i++) {
-  const item = await client.rpop('webhook:batch:stripe');
-  if (!item) break;
-  items.push(JSON.parse(item));
-}
-return items.map(item => ({json: item}));
-```
-
-This reduced executions from 15K/hour to 30/hour. Queue depth stays flat.
-
-## Monitoring That Catches Real Problems
-
-Uptime Kuma pings the health endpoint every 30 seconds. But the real signal comes from a workflow that runs every 5 minutes:
-
-1. Queries n8n's internal `execution_entity` table for failed runs in last 10 minutes
-2. Groups by workflow name
-3. Sends Telegram alert if any workflow has >3 failures or failure rate >10%
-
-```sql
--- Query inside n8n "Postgres" node
-SELECT 
-  w.name as workflow_name,
-  COUNT(*) as total_runs,
-  COUNT(*) FILTER (WHERE e.finished = true AND e.status = 'error') as failed_runs
-FROM execution_entity e
-JOIN workflow_entity w ON e.workflow_id = w.id
-WHERE e.started_at > NOW() - INTERVAL '10 minutes'
-GROUP BY w.name
-HAVING COUNT(*) FILTER (WHERE e.finished = true AND e.status = 'error') > 3
-   OR (COUNT(*) FILTER (WHERE e.finished = true AND e.status = 'error')::float / 
-       NULLIF(COUNT(*) FILTER (WHERE e.finished = true), 0)) > 0.1
-```
-
-I get about one alert per month. Usually a third-party API changed their response format.
-
-## Backups: Tested, Not Just Configured
-
-restic to Backblaze B2 runs daily at 3 AM via systemd timer on the VPS.
-
+### 5. Test Locally (Optional)
 ```bash
-# /etc/systemd/system/restic-backup.service
-[Unit]
-Description=Backup n8n data to B2
-Requires=network-online.target
-After=network-online.target
+export GH_TOKEN=ghp_xxx
+export SLACK_WEBHOOK=https://hooks.slack.com/services/...
+python scripts/cleanup.py
+```
+If it prints the Slack message, the workflow will succeed.
 
-[
+### 6. Push & Forget
+```bash
+git add .github/workflows/daily.yml scripts/cleanup.py requirements.txt
+git
