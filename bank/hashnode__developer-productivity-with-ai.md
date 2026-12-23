@@ -1,64 +1,41 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (Without Losing Quality)
+# How I Actually Use AI to Ship Code Faster (And Where It Slows Me Down)
 
-I have been writing production code for over a decade, and for the last two years AI has been part of my daily loop. Not as a magic autopilot. As a very fast, very confident junior developer that needs supervision. Here is the workflow that stuck, with real numbers from my own projects.
+AI assistants now live inside my editor alongside the rest of my tooling, and after a couple of years of daily use I have a pretty honest picture of what they're good for. The short version: they're excellent at removing toil and mediocre at judgement. The rest of this piece is the long version, with the specifics that actually matter.
 
-## The 80/20 split that matters
+## The Setup I Actually Run
 
-Roughly 80% of my AI usage is boring: generating boilerplate, writing test skeletons, and explaining unfamiliar APIs. The remaining 20% is where the real leverage hides, and it is also where the risk lives. The mistake I made early on was treating both buckets the same. I now run them through different review intensities.
+I keep the stack boring on purpose. Complexity in tooling eats the time AI is supposed to save.
 
-A concrete example: I maintain a small SaaS billing service in Node/TypeScript. Before AI, adding a new payment provider integration took about three days: read docs, write adapter, write tests, debug edge cases. With AI assistance, the same task takes about one day. The savings are almost entirely in the first two hours of exploration and the last four hours of test writing. The middle part, the actual adapter logic, still needs my full attention.
+- **VS Code with GitHub Copilot** for inline completions while I type. This is where most of the saved keystrokes come from.
+- **Claude in a separate window** for anything that needs reasoning across more than one file: refactors, explaining an unfamiliar module, drafting a design note.
+- **Aider in the terminal** when I want an agent to make a coordinated change across several files and then show me the diff before committing.
 
-## My actual stack
+I deliberately do not run three different agents in parallel. Context switching between them costs more than the marginal speedup.
 
-I use three tools, and each has a distinct job.
+## Where AI Actually Pays Off
 
-1. **Cursor** (or your editor of choice with inline completion) for flow state. Tab completions, single-line fixes, generating a function body from a signature. Latency matters here: anything over 300ms breaks the typing rhythm, so I keep it on a fast local model for completions and save the heavy model for chat.
-2. **Claude or ChatGPT in a separate window** for architecture questions. "Here is my current schema, I want to add multi-tenancy, what are the three realistic options and their trade-offs?" I paste 200 to 400 lines of context, not the whole repo.
-3. **A test runner with coverage** as the source of truth. AI suggestions are hypotheses. Coverage is the verdict.
+Four use cases, in order of value.
 
-I do not use AI for git commit messages longer than one line, and I never let it write production migrations unsupervised.
+**1. Boilerplate and scaffolding.** DTOs, test stubs, migration scripts, config files. Copilot nails roughly eight out of ten of these on the first accept. The remaining two need small corrections. Net effect: a task that used to take an hour takes ten minutes, and the ten minutes is spent reading, not typing.
 
-## The prompt pattern that actually works
+**2. Exploring unfamiliar APIs.** When I'm dropped into a codebase that uses a library I haven't touched, I paste a snippet of its docs into Claude and ask for a minimal working example against my actual data shape. This beats reading three pages of reference material to find the one relevant paragraph.
 
-Vague prompts produce vague code. The pattern I settled on has four parts, in this order:
+**3. Mechanical refactors.** Renaming across modules, extracting a function, converting a callback to async/await. AI handles the tedious part; I handle the review. The diff is usually right, and when it isn't, the error is obvious on inspection.
 
-1. **Role and constraint**: "You are reviewing a TypeScript Express handler. Do not use any external libraries beyond what is already imported."
-2. **Input**: paste the relevant file, not the whole repository. 300 to 600 lines maximum.
-3. **Task**: one sentence. "Add idempotency-key handling to this endpoint."
-4. **Output contract**: "Return only the diff, no explanation, and flag any assumption you make."
+**4. Test generation.** AI is genuinely good at happy-path and boundary tests *if* I constrain it. I give it the function signature, the invariants, and a list of edge cases I care about. Without that constraint it produces tests that assert the implementation rather than the behavior, which is worse than no tests.
 
-The output contract is the part most people skip, and it is the part that saves me the most time. When the model has to declare its assumptions, I catch the silent ones: wrong date format, wrong currency rounding, wrong error code. I have measured this roughly: before adding the contract, about 1 in 4 suggestions had a hidden assumption I would have shipped. After, it dropped to about 1 in 10.
+## Where It Slows Me Down
 
-## Where the time actually goes (and where it doesn't)
+Here's the honest part. AI has cost me real time in three situations.
 
-A common claim is that AI makes you 2x faster. That is not what I see. My honest breakdown over a six-month sample of ~40 merged PRs:
+**Debugging subtle bugs, especially concurrency.** The assistant will confidently produce a fix that looks plausible and is wrong. Race conditions, ordering guarantees, off-by-one errors in async code — these are exactly the cases where the model's pattern matching fails silently. I now treat any AI-suggested fix for a concurrency bug as a hypothesis, not an answer, and verify it with a reproduction case before trusting it.
 
-- Boilerplate and scaffolding: ~4x faster
-- Test writing: ~2.5x faster
-- Debugging unfamiliar code: ~2x faster
-- Core business logic: ~1.2x faster, sometimes slower
-- Code review of my own work: unchanged, maybe slightly slower because there is more code to read
+**Large, unfamiliar monorepos.** The context window is not the codebase. Unless I feed the relevant files in explicitly, the model invents module boundaries and function signatures that don't exist. I've learned to paste the actual files rather than describe them, and to ask "what does this code do" before asking "how do I change it."
 
-The net is maybe 30 to 40% more output per week. Not 2x. Anyone promising 2x is either measuring lines of code or has a different definition of done than I do.
+**Over-confident wrong code.** The most expensive failure mode is code that compiles, passes the linter, and is subtly wrong. The review burden shifts from "did I make a typo" to "is this actually correct," and that second review is slower because the code looks finished. I've found I need to read AI-generated code more carefully than my own, not less.
 
-## The one limitation I have not solved
+## The Trade-Off I've Settled On
 
-AI is bad at the thing I most need help with: knowing what to delete. It will happily add a feature. It will not tell me that the feature I am adding makes an existing abstraction redundant, or that three files are now doing the same job. I still do a manual "what can I remove" pass at the end of every feature branch, and I budget about 20 minutes for it. That pass has prevented more technical debt than any AI suggestion has created.
-
-The second unsolved problem: context. Models forget. A function I rename on Tuesday, the model still calls by the old name on Thursday. I keep a small `CONTEXT.md` in each repo with the current architecture decisions and paste the relevant section. It is manual and slightly annoying, but it beats re-explaining the same thing every session.
-
-## A short checklist before you merge AI-assisted code
-
-- Run the full test suite locally, not just the new tests.
-- Read every line of the diff out loud. If you cannot explain a line, rewrite it.
-- Check for the three silent bugs: off-by-one in loops, swallowed errors in catch blocks, and hardcoded values that should be config.
-- Verify no new dependencies were added. AI loves to import packages.
-- Ask: "What did this change make obsolete?" and delete it if the answer is something.
-
-## Closing thought
-
-AI did not change what good engineering looks like. It changed the price of bad engineering. The developers who benefit are the ones who already had taste: they know what correct looks like, so they can accept, edit, or reject a suggestion in seconds. If you do not yet have that taste, AI will not give it to you. It will just help you produce more wrong code, faster. Start with the fundamentals, add AI on top, and keep a human in the loop for anything that touches money, auth, or data loss.
-
-That is the whole system. It is not glamorous. It ships.
+The honest limitation of this whole workflow: **speed upstream, verification downstream.** AI moves the bottleneck from writing to reading. That's a good trade for me — I'm faster at reading than writing — but it only holds
