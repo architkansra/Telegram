@@ -36,7 +36,9 @@
     "until": 1798007272.7573645,
     "started_by": "telegraph",
     "used_by": [
-      "telegraph"
+      "telegraph",
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {

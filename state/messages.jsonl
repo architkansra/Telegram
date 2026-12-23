@@ -1,17 +1,3 @@
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T22:26:35Z"}
-{"type": "brain_topic_gen", "id": "devto", "work": "devto", "detail": "brain ne bilkul naye topics bane: The $3,200 Month I Lost Chasing 'Fully Automated' ", "ts": "2026-12-22T22:26:42Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: The $3,200 Month I Lost Chasing 'Fully Automated'  - 6h window, sab content works isko use karenge", "ts": "2026-12-22T22:26:42Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-22T22:27:10Z"}
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: The $3,200 Month I Lost Chasing 'Fully Automated' Content Si) - post BLOCK", "ts": "2026-12-22T22:27:10Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: The $3,200 Month I Lost Chasing 'Fully Automated' ", "ts": "2026-12-22T22:27:10Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): The $3,200 Month I Lost Chasing 'Fully Automated' ", "ts": "2026-12-22T22:27:10Z"}
-{"type": "gate_bridge_stop", "id": "devto", "work": "devto", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-22T22:27:10Z"}
-{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: Beyond the bottleneck: Rapid AI prototyping with Model Specializer - Google Research", "ts": "2026-12-22T22:27:10Z"}
-{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 1/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-22-222711-beyond-t", "ts": "2026-12-22T22:27:12Z"}
-{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-22-222717-beyond-t", "ts": "2026-12-22T22:27:18Z"}
-{"type": "message", "id": "261222-222730-2f49", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): dev.to article: Beyond the bottleneck: Rapid AI prototyping with Model Specializer - G", "ok": true, "detail": "", "ts": "2026-12-22T22:27:32Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-22T22:27:32Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-22T22:27:32Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T22:27:32Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T22:27:32Z"}
 {"type": "brain_topic_gen", "id": "bluesky", "work": "bluesky", "detail": "brain ne bilkul naye topics bane: Micro-SaaS revenue stacking with no-code AI wrappe", "ts": "2026-12-22T22:27:40Z"}
@@ -398,3 +384,17 @@
 {"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: I do not consent to be governed by AI corporations - 6h window, sab content works isko use karenge", "ts": "2026-12-23T00:27:52Z"}
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T00:27:54Z"}
 {"type": "runs", "id": "tick budget se kata (420s): telegraph — agli cycle me wahi se continue", "work": "tick budget se kata (420s): telegraph — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-23T00:33:17Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-23T00:43:01Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-23T00:43:01Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T00:43:01Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T00:43:01Z"}
+{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: I do not consent to be governed by AI corporations", "ts": "2026-12-23T00:43:13Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T00:44:31Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-23T00:45:33Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The article claims Mistral AI's Discovery initiative 'proves' open science ecosystems as an alternative, but the excerpt - usi waqt remake", "ts": "2026-12-23T00:46:55Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The preview excerpt contains no concrete, checkable details from the 7 research sources (e.g., no specific Mistral Disco - usi waqt remake", "ts": "2026-12-23T00:48:46Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI tools for passive income", "ts": "2026-12-23T00:49:12Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: I do not consent to be governed by AI corporations", "ts": "2026-12-23T00:49:12Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T00:49:31Z"}
+{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-23T00:50:15Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-23T00:50:17Z"}
