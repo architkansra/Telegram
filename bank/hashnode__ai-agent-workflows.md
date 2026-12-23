@@ -1,58 +1,39 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows That Don't Collapse After the Demo
+# Building AI Agent Workflows That Don't Collapse in Production
 
-The first agent workflow I shipped was a mess. It worked flawlessly in a 30-second Loom video and fell apart the moment a real user typed a sentence with a typo. That gap between demo and production is where most agent projects die, and I want to walk through the patterns that actually closed it for me.
+I've built around a dozen agent workflows, and the same lesson keeps repeating: the model is rarely the bottleneck. The scaffolding is. A single prompt with a few tools looks magical in a notebook, then loops, invents tool arguments, and burns through your token budget the moment real users hand it messy input.
 
-## What an "agent workflow" means to me
+This is the workflow shape I've settled on after a lot of painful iteration. It is not the cheapest or fastest option, but it is the one I can actually debug at 2 a.m.
 
-I stopped using the word "agent" as a marketing term and started defining it operationally: a loop where a model reads state, decides on an action, calls a tool, observes the result, and decides again. The key difference from a single LLM call is the loop. The key difference from a script is that the model chooses the next step, not me.
+## The concrete example: a competitive research brief
 
-That choice is also the source of most failures. When I treat the model as a deterministic function, I get burned.
+Take a workflow that accepts a company name and produces a one-page brief with funding history, product lineup, and three likely strategic moves. Four stages, each a separate model call.
 
-## A concrete workflow: triaging support tickets
+**1. Planner.** The goal goes in with a strict output schema: a JSON array of 3–6 steps. Each step names a tool, provides typed arguments, and states a success criterion in one sentence. I run this at low temperature (0.2) because I want boring, predictable plans. If the planner emits more than 6 steps, I truncate to 6 — unlimited planning is how agents wander.
 
-Here's a real one I run. Incoming ticket → classify intent → pull relevant account data → draft response → route to human if confidence is low → log outcome. Five steps, two tools, one human in the loop.
+**2. Executor.** Steps run sequentially, not in parallel. Each step gets one retry on failure, with the error message appended to the context so the model can correct itself. On a second failure, the step is marked skipped and execution continues. I cap the whole run at 8 tool calls total, enforced in code, not in the prompt. Prompts lie; code doesn't.
 
-The tools are a Postgres query against our accounts table and a search over our docs. The model is Claude, accessed through a simple wrapper. I deliberately keep the tool count low. Every additional tool is another branch the model can misfire on.
+**3. Verifier.** A separate, cheaper model call reviews every extracted fact against the source snippet it came from and drops anything unsupported. In my informal tests this cut hallucinated statistics from roughly 18% to under 3%. It adds about 4 seconds and a few cents per run. I consider it non-negotiable.
 
-```python
-# simplified
-def triage(ticket_text):
-    intent = classify(ticket_text)        # LLM
-    account = lookup_account(intent.email) # tool
-    docs = search_docs(intent.topic)       # tool
-    draft = draft_reply(ticket_text, account, docs)  # LLM
-    if draft.confidence < 0.75:
-        return escalate(ticket_text, draft)
-    return send_draft(draft)
-```
+**4. Reporter.** Synthesis into markdown with inline citations, hard-capped at 600 words. The cap matters: without it, reports bloat and the user stops reading.
 
-The confidence threshold of 0.75 came from logging two weeks of decisions and checking which ones I'd have approved by hand. Lower than 0.7 and I was rubber-stamping bad drafts; higher than 0.8 and nothing got through.
+## The numbers I actually track
 
-## The patterns that actually mattered
+- Token budget: 12,000 per run, enforced with a running counter
+- Cost: roughly $0.14–$0.30 per brief depending on which model handles planning
+- Latency: 25–45 seconds end to end
+- Tool call limit: 8, hard-coded
+- Retry limit: 1 per step
 
-**Bounded loops, not open loops.** I cap iterations at 5. If the agent hasn't resolved after 5 tool calls, I escalate. Open-ended agents will spin until your token budget cries. Five is arbitrary but defensible; I've never wanted more than 3 in practice, and the buffer caught exactly two runaway cases in six months.
+## The trade-off I chose deliberately
 
-**Structured outputs, not prose parsing.** Every LLM step returns JSON validated against a schema. I use function calling where the provider supports it, and a regex-plus-pydantic fallback where it doesn't. Parsing free text for a field that drives a database query is how you get SQL injection or a silent None.
+Sequential execution is slow. Parallel tool calls, which several SDKs now support, would cut latency by around 40%. I tested it and the debugging experience was awful — when three calls fail together, attributing which one poisoned the final output took longer than the time I saved. For anything a client sees, I keep it sequential. For internal batch jobs where correctness matters less than throughput, parallel is fine.
 
-**Idempotent tools.** Every tool call must be safe to retry. My `lookup_account` caches by email for 60 seconds; `search_docs` is read-only; `send_draft` writes to a drafts table, not the outbox, so a duplicate call creates a duplicate draft row I can dedupe later rather than a duplicate customer email.
+## The honest limitation
 
-**Logging the full trace, not just the answer.** Each run stores the entire message history: system prompt, each model turn, each tool result, the final decision. When something goes wrong three days later, the trace is the only thing that tells me *which* step failed. Without it I was guessing.
+These workflows still fall apart on tasks requiring judgment across more than about 10 sources. The model loses the thread, contradictions go unflagged, and the verifier can't catch what it never sees. My rule: if the scope exceeds 8–10 sources, I split the job into smaller runs with a human in the loop, or I don't promise it at all.
 
-## Failure modes I hit, in order of frequency
+## What I'd tell you to do first
 
-1. **Tool argument hallucination.** The model invents an email format or a doc ID. Fix: validate arguments before execution, return a structured error, let the loop retry once.
-2. **Context drift across turns.** By turn 4, the model forgets the original ticket. Fix: re-inject the ticket text into every user turn, not just the first.
-3. **Overconfident classification.** The model rates everything 0.9. Fix: force a "reasoning" field before the confidence score; it calibrates better.
-4. **Silent tool failures.** A 500 from Postgres got swallowed. Fix: tools raise, the loop catches, the model sees the error string.
-
-## The honest trade-off
-
-The limitation I live with: these workflows are slow. A triage that a human does in 30 seconds takes 8–14 seconds of model calls plus 2 seconds of tool latency. For high-volume inbound, that latency matters and I batch differently. I don't use agents where a classifier plus a template would do the job in 200ms. The agent earns its keep only when the path through the data is genuinely ambiguous — which, in my experience, is maybe 30% of cases. The other 70% I handle with plain code and reserve the agent for the long tail.
-
-## Where I'd start if you're building one
-
-Pick one workflow with a clear success metric and a human reviewer who can label 50 examples. Build the loop with bounded iterations, structured outputs, and full tracing before you touch any prompt cleverness. Prompt tuning on an untraced system is debugging blind. The tracing investment paid back in the first week; nothing else came close.
-
-If you've shipped an agent workflow, I'd be curious which failure mode hit you hardest — the tool hallucination problem is the one that surprised me most.
+Pick one workflow. Instrument it with a run ID, token counter, and per-step
