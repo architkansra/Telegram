@@ -1,44 +1,79 @@
 # Earning motivation design
 
-# Earning Motivation Design: How I Build Pins That Make People Act
+# Designing Earning-Motivation Pins That Actually Get Saved
 
-I design pins for one job: get a stranger to stop scrolling and take the next small step. Not to admire the design, not to save it for later, but to click, read, or buy. Over hundreds of tests, the patterns that move people are surprisingly consistent, and they have nothing to do with being pretty.
+I build Pinterest pins for an automated online-earning workflow, and the pins that perform best are rarely the loudest ones. The ones that get saved are the pins that make the next step feel small, concrete, and repeatable. A pin is not a promise of income; it is a handle someone grabs when they want to remember a method later.
 
-## The 3-Second Test
+## The Pin Spec I Start With
 
-A pin lives or dies in about three seconds. I judge every draft by asking: if someone sees only the top third on a phone, do they know what they will get and why they should care? If the answer is no, I scrap it. I use a 1080 by 1920 canvas in Canva, keep the headline inside the top 25 percent, and make sure the subject is readable at thumbnail size. Big text, high contrast, one idea.
+I design at 1000 x 1500 pixels, the 2:3 ratio Pinterest favors for feed placement. I keep the canvas simple: one dominant headline, one supporting line, one small brand mark, and one call to action. Anything beyond that competes with itself on a phone screen.
 
-## The Three-Layer Layout
+My default palette is three colors:
 
-I build every pin in three layers:
+- Background: deep navy, `#1F2A44`
+- Accent: warm gold, `#F2C14E`
+- Text: off-white, `#F7F7F2`
 
-1. **Hook layer** — a short, specific promise. "Save $200 a month" beats "Smart money tips." Numbers outperform adjectives.
-2. **Proof layer** — one visual cue that the claim is real. A screenshot snippet, a mini chart, or a before-and-after. I blur or crop sensitive details, but I never fake data.
-3. **Action layer** — a single, low-friction instruction. "Read the guide" or "Grab the checklist." One CTA, never two.
+Three colors are enough to create contrast without making the pin look like an ad. If I need a fourth color, I use it only for a small badge or icon, never for body text.
 
-When I add a second CTA, click-through drops. When I remove the proof layer, saves go up but clicks go down. I trade saves for clicks because clicks pay.
+## The Layout That Holds Attention
 
-## Color and Contrast Rules
+I divide the pin into three vertical zones:
 
-I limit myself to two colors plus black or white. The background is muted; the hook text is high contrast. Red and orange draw the eye but read as urgency, so I reserve them for scarcity or deadlines. For evergreen content, I use deep blue or forest green as the accent — it signals trust without shouting. I test contrast with the grayscale toggle in Canva; if the headline disappears, the palette fails.
+1. **Hook zone (top third):** a bold headline, 44–56 px, readable at thumbnail size.
+2. **Proof zone (middle):** one number, one small checklist, or one before/after visual.
+3. **Action zone (bottom):** a short call to action, such as “Save this for your next income sprint.”
 
-## Typography That Travels
+The headline should name the outcome and the method, not the emotion. “Track Your First Affiliate Click in 5 Steps” is stronger than “Make Money Online.” The first tells someone what they will do. The second asks them to trust a vague future.
 
-I use one display font and one body font. The headline is never smaller than 48 pt at 1080 width; the subtext is 24 pt or larger. I avoid thin weights and script fonts entirely — they break on low-resolution screens. Kerning gets tightened by 2 to 4 percent on headlines, which makes them feel intentional instead of default.
+## Copy I Actually Use
 
-## The Honest Limitation
+I keep copy short enough to fit in two lines at most. A reliable formula:
 
-Here is the trade-off I accept: a pin optimized for clicks is rarely the one people pin to their boards for inspiration. High-conversion designs can feel blunt next to aesthetic pins. I solve this by running two variants — one "utility" pin and one "beauty" pin — and I let the account analytics tell me which earns. The utility pin usually wins on revenue; the beauty pin wins on reach. Neither is wrong, but only one pays the bills, and I design with that priority first.
+**Outcome + Method + Next Step**
 
-## A Repeatable Checklist
+Examples:
 
-Before I publish, I run this list:
+- “First Digital Product Sale: A Simple 7-Day Listing Plan”
+- “Track Affiliate Clicks with a Free Spreadsheet Template”
+- “Turn One Blog Post into Three Pinterest Pins”
 
-- Headline readable at 200 px wide
-- One CTA, placed in the lower third
-- Proof element present and honest
-- Contrast passes grayscale test
-- No more than two fonts
-- Alt text describes the outcome, not the design
+I avoid income claims, screenshots of earnings, or urgency language. Earning-motivation pins work better when they reduce friction than when they inflate expectations. The motivation comes from clarity: “I can see the first action.”
 
-I keep a swipe file of my top twenty performers and compare new drafts against them side by side. The gap between a good pin and a great one is usually one word or one color swap, and that is where the earning happens.
+## Visual Elements That Carry Weight
+
+I use Canva for most drafts and Figma when I need stricter alignment. My recurring elements:
+
+- A large, high-contrast headline with generous letter spacing.
+- One icon or illustration that repeats the idea, such as a checklist icon for “steps” or a chart for “tracking.”
+- A small footer with the brand name and “Save for later.”
+- Optional texture: a subtle paper grain at 8–12% opacity to keep the design from feeling flat.
+
+For photography, I use Pexels or Unsplash and crop tightly. A full background photo usually hurts readability, so I place photos inside a rounded card or behind a dark overlay at 60% opacity.
+
+## A Repeatable Build Process
+
+1. Sketch the headline and CTA on paper before opening any tool.
+2. Build one master template in Canva with locked brand colors and font sizes.
+3. Duplicate the template for each new pin.
+4. Swap only the headline, proof element, and supporting line.
+5. Export as PNG at full resolution.
+6. Name files with a simple pattern: `topic-variant-number.png`.
+7. Upload in batches to Pinterest with keyword-rich titles and descriptions.
+
+Batching matters because consistency beats inspiration. When I design five pins from one template, the set looks intentional, and the time cost drops sharply.
+
+## Keyword and Description Discipline
+
+I write descriptions before I upload. Each description gets:
+
+- One sentence explaining who the pin helps.
+- One sentence explaining what they will do.
+- Three to five natural keywords.
+- A clear call to action.
+
+I do not stuff keywords. Pinterest search rewards readable language, and readers reward honesty. A description that sounds like a person wrote it earns more trust than a list of search terms.
+
+## Testing Without Wasting Weeks
+
+I test variants by changing one element at a time: headline, background color, or proof element
