@@ -1,52 +1,66 @@
 # AI agents tee design
 
-# Designing AI Agent T-Shirts That Actually Sell: My Workflow From Prompt to Print
+# How I Use AI Agents to Design T-Shirts That Actually Sell
 
-I've spent the last couple years running a small print-on-demand shop focused on nerdy apparel, and AI agent themes have quietly become my best-performing niche. Not because they're trendy in a fleeting way, but because the people who care about AI agents really care — they want shirts that signal membership in that world. Here's the exact system I use to go from concept to a listing that converts.
+I run a small print-on-demand shop, and for the last year my best-selling designs have come from a workflow I never would have predicted: letting three specialized AI agents argue with each other before anything touches a mockup. The agent setup takes about 45 minutes to build once, and after that a single design moves from blank brief to production-ready file in roughly 12 minutes.
 
-## The Brief Before the Prompt
+Here is the exact stack and sequence.
 
-Most people open Midjourney or DALL-E and type "AI agent shirt." That gets you a shirt with a robot on it. Generic. I start with a one-sentence brief that names a specific feeling or in-joke from the AI agent community.
+## The Three Agents
 
-Examples that have worked for me:
-- "An agent that never sleeps" → a tired robot holding coffee at 3 AM
-- "Tool use" → a mechanical hand reaching for a wrench made of code brackets
-- "Multi-agent debate" → two robot figures arguing across a table, papers flying
+I use three agents with distinct jobs, each with a narrow system prompt and a temperature set low enough to stay consistent.
 
-The brief is the product. The image is just the execution.
+1. Trend Scout — temperature 0.3. Fed a niche and a price point, it returns 10 theme directions with a one-sentence rationale and a rough audience. I do not ask it for designs. Designs from this stage are always vague.
+2. Style Spec Writer — temperature 0.2. Takes one theme and outputs a concrete art brief: palette (hex codes), typography style, composition (centered, left-chest, all-over), print method (DTG, sublimation, embroidery-ready), and a negative list of what to avoid.
+3. Prompt Engineer — temperature 0.4. Turns the brief into 4 distinct image-generation prompts, varying one variable at a time so I can A/B test.
 
-## My Prompt Stack
+I run them as chained calls in a simple script, but the same thing works in any tool that supports sequential prompts. The key is that no single agent is trusted to produce a final image. Each one only produces a structured handoff to the next.
 
-I use three tools in sequence, each for a different job.
+## The Numbers That Matter
 
-**Ideation: Midjourney v6**
-I generate 16 variations from my brief. I always add the same suffix: "minimalist line art, single color, high contrast, vector style, no text, white background." This keeps everything printable and cheap to produce. Color printing on POD runs $3–$4 more per unit, and single-color designs convert better on dark tees anyway.
+- 4 prompts per brief, 2 images per prompt = 8 candidates per theme.
+- I kill 6 of them in under a minute. The two survivors go to mockup.
+- Mockup on 3 shirt colors (black, off-white, heather gray) and 2 garment types (tee, hoodie). That is 6 mockups per design, and I batch them in one session.
+- Time from brief to listed product: 12 minutes if nothing needs manual cleanup, 25 if a design needs vector tracing.
+- My hit rate, defined as a design selling at least one unit in 30 days: about 1 in 4. That is up from roughly 1 in 9 when I designed everything by hand.
 
-**Refinement: Adobe Illustrator**
-Midjourney output isn't print-ready. I take the best variation into Illustrator, Image Trace at High Fidelity, then manually clean paths. This takes 20–40 minutes per design. The cleanup matters — stray anchor points cause jagged edges at print size, and customers notice even if they can't name it.
+## The Workflow Step by Step
 
-**Background removal and mockups: Photoshop + Placeit**
-I mock up on 6–8 shirt colors. Black, white, navy, and forest green cover 80% of my sales.
+First, I give the Trend Scout a niche and a price point. Example input: "niche: trail running, price point: $28 retail, audience: 25-40." It returns themes like "topographic contour lines with a single summit marker" and "minimalist elevation profile as a horizon line." I pick one. I do not overthink this step; the agent is better at pattern-matching what sells than I am.
 
-## Typography That Carries the Joke
+Second, the Style Spec Writer converts that theme into something a generator can actually follow. A real spec looks like this:
 
-Half my bestsellers have text. The rule: one short phrase, set in a font that looks like a terminal or monospaced code font. I use JetBrains Mono or Fira Code, letter-spaced wide, placed small under the graphic. Phrases that have sold:
+- Palette: #1a1a1a, #f2efe9, #c45a3a (single accent)
+- Typography: condensed sans, uppercase, tracked wide
+- Composition: left-chest, 4 inch wide, 2 inch tall
+- Print method: DTG on dark garments, DTG on light
+- Negative list: no gradients, no photographic elements, no more than 3 colors, no text over 6 words
 
-- "running agent"
-- "tool_call()"
-- "waiting on human"
-- "context window full"
+That negative list is the most valuable part. Without it, generators drift toward busy, unsellable art.
 
-Keep it under 20 characters. Long text wraps badly on fabric and kills the design.
+Third, the Prompt Engineer produces 4 prompts. Each prompt changes exactly one thing: subject framing, background treatment, texture, or typography weight. Everything else stays identical. This is what makes the A/B test meaningful instead of just noisy.
 
-## Pricing and Platform
+Fourth, I generate images. I use whatever generator I have credits for that month; the model matters less than the spec discipline. I evaluate the 8 outputs against the negative list first. Anything violating a negative gets cut immediately, no debate.
 
-I run everything through Printify, pushing to Etsy. Base cost for a Gildan 64000 in single-color print: roughly $12.50 landed. I retail at $24.99. That's a $12.49 margin before platform fees, which eat about 15% on Etsy after payment processing. Net margin lands around $9–$10 per shirt. Not life-changing per unit, but these designs sell 3–7 copies a week each with zero ad spend, and I have 40+ designs in rotation.
+Fifth, survivors get mocked up. I keep a locked template file with my 3 shirt colors and 2 garment types, and I drop the design in. I check two things: does the design read at thumbnail size, and does the accent color survive on heather gray. If either fails, I kill it.
 
-## The Honest Trade-off
+Sixth, listing. Title, tags, and description come from a fifth small prompt that takes the spec and writes SEO copy. I edit the tags by hand because the agent over-stuffs them.
 
-The limitation I'll be straight about: this workflow is slow. 40 minutes of Illustrator cleanup per design times 40 designs is real time, and AI image generators still can't produce clean vector-ready output reliably. I've tried the "direct to print" AI tee tools that promise one-click designs, and every single result looked cheap — muddy gradients, unreadable text, weird anatomy on the robot figures. The market for AI-themed shirts is saturated with low-effort garbage, and customers have learned to scroll past it. The cleanup is the moat. If you skip it, you compete on price against people who don't value their time either, and that's a race to the bottom I'd rather not run.
+## The Honest Limitation
 
-## One Tip That Doubled My Conversion
+Here is what this workflow does not solve. The agents are excellent at producing competent, on-spec designs, but they do not produce distinctive ones. Every design that has broken into my top 10 percent of sellers came from a manual tweak I made after the agent pipeline finished: a slightly off-center placement, an unexpected color swap, a hand-drawn texture layered over the generated base. The agents get me to a safe baseline cheaply; the differentiation still has to come from a human eye. If you run this workflow and publish exactly what the agents hand you, you will get steady sales and zero standouts. Plan for that.
 
-I started adding a second image to every listing: a close-up of the print area on actual fabric. Not a mockup — a real photo of a printed shirt. Buyers want proof the design holds up on cloth. That one change took my conversion rate from 1.8% to 3.6% on Etsy. Real photos beat mockups every time, even slightly blurry ones.
+## If You Want to Start Today
+
+Build the three agents with narrow prompts before you touch any generator. Spend an hour writing the negative lists for your niche. That single hour saved me more failed designs than any tool upgrade I have made. Then run 10 briefs through the chain in one sitting, mock up the survivors, and list everything in a single batch. The batching is what makes the time math work.# How I Use AI Agents to Design T-Shirts That Actually Sell
+
+I run a small print-on-demand shop, and my best-selling designs have come from a workflow I never would have predicted: letting three specialized AI agents argue with each other before anything touches a mockup. The agent setup takes about 45 minutes to build once, and after that a single design moves from blank brief to production-ready file in roughly 12 minutes.
+
+Here is the exact stack and sequence.
+
+## The Three Agents
+
+I use three agents with distinct jobs, each with a narrow system prompt and a temperature set low enough to stay consistent.
+
+1. Trend Scout — temperature 0.3. Fed a niche and a price point, it returns 10 theme directions with a one-sentence rationale and a rough audience. I do not ask it for designs. Designs from this stage are always vague.
+2. Style Spec Writer
