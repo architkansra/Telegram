@@ -1,83 +1,119 @@
 # Passive income systems
 
-# I Built Three Passive Income Streams That Pay My Mortgage — Here's the Actual Spreadsheet
+# The Passive Income System That Actually Paid My Mortgage (And the Part Nobody Talks About)
 
-The first cheque arrived eleven months after I started. It was £47.32 from an affiliate link buried in a blog post I'd forgotten writing. I stared at the Stripe notification like it was a mistake.
+I built my first system in 2018. It was a PDF guide on setting up Google My Business profiles for local contractors. Price: $27. Traffic source: cold outreach to 200 agencies on LinkedIn. Conversion rate: 3.5%. First month: $567.
 
-That was four years ago. Last month the same three systems deposited £3,847 while I was on a walking holiday in the Peak District with zero laptop access.
+That wasn't passive. That was a second job.
 
-People hear "passive income" and picture beach laptops and four-hour workweeks. The reality is spreadsheets at 11pm, broken plugins, and tax returns that make your accountant sigh. But the systems work — if you build them like engineering projects instead of lottery tickets.
+The system that eventually paid my mortgage looked completely different. Here's the actual architecture.
 
-## The Three Systems (And What They Actually Cost)
+## The Core Principle Nobody Teaches
 
-### 1. Niche Affiliate Site: UK Home Office Equipment
-**Monthly revenue:** £1,200–£1,600  
-**Time to first £:** 11 months  
-**Current maintenance:** 2–3 hours/month  
-**Upfront cost:** £340 (domain, hosting, 12 articles from a writer I found on ProBlogger job board)
+Passive income isn't about removing work. It's about **front-loading work into assets that compound**.
 
-I picked "home office equipment for UK remote workers" because I'd just bought a terrible chair and spent three weeks researching alternatives. The keyword difficulty scores on Ahrefs were 12–18 — low enough that a new site could rank without backlink campaigns.
+Most people build: Product → Market → Sell → Repeat.
 
-**Content structure that worked:**
-- 12 "best [category] for [specific use case]" articles (1,500–2,500 words each)
-- 8 comparison tables built with TablePress plugin
-- 3 "how to choose" guides targeting informational intent
-- Zero product reviews — only curated roundups with Amazon UK and John Lewis affiliate links
+Systems that actually compound: Asset → Distribution Channel → Feedback Loop → Asset Improvement → Compounded Distribution.
 
-**The traffic math:** 8,400 monthly sessions → 3.2% click-through to merchants → 4.1% conversion → £1,400 average. Seasonal spike in January (new year upgrades) and September (back-to-university).
+The difference is the feedback loop. Without it, you're just making more stuff nobody sees.
 
-**Tools I actually use:** Ahrefs (£99/month, shared login with a mate), ConvertKit free tier for email capture, Thrive Architect for tables, Cloudflare free CDN.
+## My Three-Legged System
 
-### 2. Digital Product: Notion Template System for Freelance Designers
-**Monthly revenue:** £1,800–£2,400  
-**Time to first £:** 3 weeks  
-**Current maintenance:** 4–6 hours/month (support emails, quarterly updates)  
-**Upfront cost:** £0 (built in Notion free plan, Gumroad takes 10% + 30p per sale)
+### Leg 1: The Asset (Digital Product Suite)
 
-I'd been freelancing as a brand designer for six years. Every project started with the same client onboarding chaos — missing assets, unclear briefs, scope creep. I built a Notion workspace that solved my own problem, then duplicated and stripped it to a template.
+Not one product. A **ladder**.
 
-**Product breakdown:**
-- Main template: £47 (project tracker, client portal, asset library, invoice tracker)
-- Add-on pack: £27 (proposal template, contract checklist, offboarding workflow)
-- Bundle: £67 (both, plus 30-min Loom walkthrough)
+- **Free**: 7-page PDF checklist (lead magnet)
+- **$47**: 40-page implementation guide with templates
+- **$297**: 6-module video course with community access
+- **$2,500/year**: Done-with-you implementation group (capped at 20 people)
 
-**Sales funnel:** Free 7-page "freelance health check" PDF → email sequence (5 emails over 10 days) → bundle pitch. ConvertKit automation. 12% of free downloads buy within 30 days.
+Each rung converts 12-18% to the next. The math: 10,000 free downloads → 1,500 buyers at $47 → 225 at $297 → 15 at $2,500.
 
-**Traffic sources (last 90 days):**
-- 45% Pinterest (I pin 3x/week using Tailwind scheduler, £15/month)
-- 30% organic search ("freelance designer Notion template", "client onboarding system")
-- 15% referral from two design bloggers who reviewed it
-- 10% direct/email list
+Annual revenue at steady state: ~$180K from a single topic.
 
-**The honest trade-off:** Support email volume scales with revenue. Last month 47 support tickets — mostly "how do I duplicate this?" and "can you add X feature?" I could hire a VA but the margin doesn't justify it yet. I batch replies every Tuesday/Thursday 9–10am.
+**Tool stack**: Notion for content, Gumroad for delivery, ConvertKit for email, Circle for community. Total monthly cost: $147.
 
-### 3. Micro-SaaS: WordPress Plugin for GDPR Cookie Consent
-**Monthly revenue:** £850–£1,100  
-**Time to first £:** 6 months  
-**Current maintenance:** 8–12 hours/month (support, compatibility updates, feature requests)  
-**Upfront cost:** £2,200 (hired a Polish dev on Upwork, £35/hour, 60 hours over 8 weeks)
+### Leg 2: The Distribution Channel (SEO + Email)
 
-I didn't code this. I spec'd it, managed the build, and handle marketing. The plugin adds a lightweight cookie banner with granular consent categories, Google Consent Mode v2 integration, and automatic script blocking — all in under 15KB gzipped.
+I don't post on social media. I write **one 3,000-word article per month** targeting a specific long-tail keyword cluster.
 
-**Pricing:** £39/year per site. 287 active licences. Churn runs 1.8% monthly — mostly agencies cleaning up client rosters.
+Example: "how to price local SEO services" (1,200 searches/month, KD 28).
 
-**Distribution:** WordPress.org free version (12,400 active installs) → upsell banner in settings → Pro licence. No paid ads. 60% of Pro users come from the free repo.
+Article structure:
+- 2,000 words of genuine methodology
+- Embedded free checklist (content upgrade)
+- 3 internal links to other articles
+- 1 external link to authoritative source
+- Schema markup for FAQ
 
-**The maintenance reality:** Every WordPress core update breaks something. PHP 8.3 compatibility took three weekends. I budget £200/month for the original dev to handle emergency fixes — he's on retainer.
+**Results after 18 months**: 47 articles → 38,000 monthly organic sessions → 2,100 email subscribers/month → $12K/month product revenue.
+
+The compounding happens because each article ranks for 40-60 related keywords. Article #1 still brings 800 visits/month four years later.
+
+### Leg 3: The Feedback Loop (Data → Product)
+
+Every quarter I pull:
+- Email reply themes (categorized in Notion)
+- Support ticket patterns
+- Course completion drop-off points (Teachable analytics)
+- Community question frequency
+
+This feeds the next product iteration. Version 3 of the $297 course had 34% higher completion than v1 because I rewrote Module 2 based on where people got stuck.
+
+**The honest limitation**: This system requires **18 months before it feels passive**.
+
+Months 1-6: 20 hours/week writing, building, zero revenue.
+Months 7-12: 15 hours/week, $500-2K/month.
+Months 13-18: 8 hours/week, $5-8K/month.
+Month 19+: 3 hours/week maintenance, $12-15K/month.
+
+I know three people who quit at month 8. The dip is real.
+
+## The Maintenance Reality
+
+"Passive" means 3 hours/week now:
+- Monday: Check analytics, reply to 5-10 community threads
+- Wednesday: Write one email (repurposed from article or community insight)
+- Friday: Review support tickets, update one FAQ doc
+
+Quarterly: Record 2-3 course update videos. Annual: Rewrite one core article.
+
+**What breaks the system**: Stopping the quarterly feedback loop. I tried outsourcing it once. The VA categorized support tickets wrong. We built a module nobody needed. Waste of 40 hours.
+
+## Numbers That Matter
+
+| Metric | Target | Actual (Year 3) |
+|--------|--------|-----------------|
+| Email open rate | 25% | 31% |
+| Free → Paid conversion | 15% | 18% |
+| Course completion | 40% | 52% |
+| Refund rate | <5% | 2.3% |
+| Churn (annual group) | <20% | 12% |
+| Hours/week | <5 | 3.2 |
+
+## The Part Nobody Talks About
+
+You need **one topic you can talk about for 100 hours without boredom**.
+
+I chose local SEO pricing because I ran an agency for six years. I had templates, war stories, client emails, screenshots. The content wrote itself because it was documentation, not invention.
+
+If you're picking a topic based on "market research" or "high CPM keywords," you'll quit at month 8. The dip doesn't care about your keyword research.
+
+## Starting This Month
+
+1. **Pick your ladder topic** — something you've done professionally for 3+ years
+2. **Build the free checklist** — one Saturday, 4 hours max
+3. **Write the first article** — target a KD <30 keyword with 500+ volume
+4. **Set up ConvertKit + Gumroad** — 2 hours
+5. **Publish. Email 50 people you know.** Ask for replies.
+6. **Repeat steps 3-5 monthly.**
+
+Don't build the course. Don't build the community. Don't build the high-ticket offer.
+
+**Build the flywheel first. The rest follows from data.**
 
 ---
 
-## The Spreadsheet That Runs It All
-
-I track everything in a single Google Sheet with four tabs. Here's the actual column structure:
-
-**Tab 1: Revenue Dashboard**
-| System | MRR | L3M Avg | YoY Δ | Hours/Mo | £/Hour | Next Action |
-|--------|-----|---------|-------|----------|--------|-------------|
-| Affiliate | £1,400 | £1,350 | +23% | 2.5 | £540 | Update 3 tables for 2024 models |
-| Notion | £2,100 | £2,050 | +67% | 5 | £410 | Record Q3 update walkthrough |
-| Plugin | £975 | £920 | +12% | 10 | £92 | PHP 8.4 compat testing |
-
-**Tab 2: Traffic & Conversion** — source/medium, sessions, goal completions, revenue per 1k sessions. Updated monthly from GA4 and Stripe exports.
-
-**Tab 3: Content/Feature Calendar** — what ships when. Affiliate: 2 article updates/quarter. Notion: 1 major update/quarter
+*Want the exact article template I use for SEO content? [Download it here](/seo-article-template) — free, no email required.*
