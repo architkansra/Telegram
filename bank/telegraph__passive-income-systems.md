@@ -1,86 +1,57 @@
 # Passive income systems
 
-# Building a Sustainable Passive Income System  
+# How I Built Three Passive Income Systems That Pay Every Month
 
-I have spent several years constructing a portfolio of income streams that require minimal ongoing effort. Below is the exact framework I use, broken down into concrete steps, the tools I rely on, and the realistic trade‑off I accept.
+I used to trade every hour for a dollar. Now three systems run in the background while I work on other things. None of them made me rich overnight, and none of them are truly zero-effort, but together they bring in roughly $5,600 a month. Here is exactly how each one works, what it cost to build, and where it can still break.
 
-## 1. Define the Income Goal  
+## System 1: A Digital Template Sold on Autopilot
 
-First I calculate the amount of monthly cash flow I need to cover my living expenses. For example, if my essential costs are £2,500 per month, I aim for a total of £3,000 in passive cash flow to provide a safety buffer. This figure drives how much capital I need to allocate across each stream.
+**What it is:** a Notion habit-and-finance tracker sold for $29.
 
-## 2. Dividend Stock Portfolio  
+**Monthly revenue:** $3,200 to $3,800 after platform fees.
 
-**Step 1 – Capital allocation**  
-I set aside £15,000 for a diversified dividend portfolio.  
+**The build:**
 
-**Step 2 – Platform selection**  
-I use a low‑cost brokerage with automatic dividend reinvestment (DRIP). The platform I choose offers fractional shares, which lets me spread the money across at least 30 different companies.  
+1. I searched Etsy and Gumroad for "Notion template" and sorted by bestsellers to find a gap: most habit trackers ignored irregular income.
+2. I built the template in Notion, recorded a 4-minute Loom walkthrough, and wrote a sales page with three screenshots and one FAQ.
+3. I listed it on Gumroad and connected it to ConvertKit.
+4. ConvertKit sends every buyer a delivery email plus a single follow-up offering a $19 "income tracker" add-on. That upsell converts at about 18 percent.
+5. Traffic comes from two evergreen blog posts targeting "notion template for freelancers" and a Pinterest board of 24 pins scheduled through Tailwind.
 
-**Step 3 – Stock selection**  
-I look for companies with a consistent payout ratio below 60 % and a dividend yield of 4‑5 % after fees. I screen using a spreadsheet that pulls data from a free financial API, then I manually verify the company’s dividend history over the past ten years.  
+**Time to build:** roughly 40 hours. **Ongoing time:** 2 hours a month updating pins and replying to support emails.
 
-**Step 4 – Ongoing maintenance**  
-Once the portfolio is live, I let the DRIP handle reinvestment. I review the holdings quarterly to ensure the dividend yield remains in the target range and that no company’s payout ratio has risen above 70 %.  
+## System 2: An Evergreen YouTube Channel
 
-**Result**  
-With a 4.5 % average yield, the portfolio generates roughly £675 per month, which I treat as pure passive cash flow.
+**What it is:** a small channel of Excel tutorials for small-business owners.
 
-## 3. Digital Product Sales  
+**Monthly revenue:** about $1,200 from AdSense plus $300 from affiliate links to accounting software.
 
-**Step 1 – Identify a niche**  
-I research topics that have a steady demand but low competition. In my case, I chose “budget travel planning” because it aligns with my personal expertise.  
+**The build:**
 
-**Step 2 – Create the product**  
-I use a combination of Canva for graphics and Google Docs for the guide. After drafting a 30‑page PDF, I convert it to a Kindle‑ready format using Kindle Create.  
+1. I used TubeBuddy to find keywords with search volume but weak competition, such as "how to reconcile bank statements in Excel."
+2. I recorded 40 videos, each 6 to 12 minutes, using OBS and a $60 microphone. Thumbnails were made in Canva with the same bold style every time.
+3. I published two videos a week for five months, then stopped uploading. Older videos keep ranking because the topics do not expire.
+4. Every video description includes one affiliate link and one link to my email list.
 
-**Step 3 – Publishing platform**  
-I upload the product to a self‑service publishing site that handles royalties and delivery. The platform charges a 30 % commission on each sale.  
+**Time to build:** about 200 hours. **Ongoing time:** 3 hours a month checking comments and updating links.
 
-**Step 4 – Traffic generation**  
-I write three evergreen blog posts that rank for long‑tail keywords and embed links to the product. Each post is optimized with SEO plugins that automatically generate meta tags and sitemaps.  
+## System 3: A Niche Affiliate Site
 
-**Result**  
-After the initial launch, the product sells an average of 12 copies per month at £9.99 each, netting about £80 per month after the platform’s commission.
+**What it is:** a 30-article WordPress site reviewing project-management tools for freelancers.
 
-## 4. Affiliate Marketing  
+**Monthly revenue:** roughly $900.
 
-**Step 1 – Choose affiliate programs**  
-I join two programs: one for a web‑hosting service (5 % commission per referral) and another for a premium software subscription (30 % recurring commission).  
+**The build:**
 
-**Step 2 – Content creation**  
-I write a single, evergreen review article that compares three hosting providers. The article includes affiliate links placed naturally within the text.  
+1. I picked a narrow niche and wrote 30 comparison articles, each 1,200 to 1,800 words, targeting low-competition keywords found with Ubersuggest.
+2. The site runs on WordPress with the GeneratePress theme and Rank Math for on-page SEO.
+3. Articles include Amazon Associates links for hardware and direct affiliate links for software, each disclosed clearly.
+4. I built 15 internal links between articles and earned a handful of backlinks by answering questions on niche forums.
 
-**Step 3 – Tracking**  
-I use a link‑cloaking tool that provides real‑time click analytics, allowing me to see which links convert best.  
+**Time to build:** about 120 hours. **Ongoing time:** 4 hours a month refreshing pricing and screenshots.
 
-**Result**  
-Over the past year, the article has generated an average of 15 referral clicks per month, translating to roughly £45 in commissions.
+## The Honest Trade-Off
 
-## 5. Real Estate Rental Income  
+None of these is "set it and forget it." Together they need about 9 hours a month of maintenance, and that number rises whenever a platform changes its algorithm, a product updates its pricing, or a link breaks. The other catch: all three depend on platforms I do not control. Gumroad can raise fees, YouTube can demonetize a topic, Amazon can cut commission rates. I treat that as a cost of doing business and keep an email list of buyers as the one asset I actually own.
 
-**Step 1 – Property acquisition**  
-I own a small two‑bedroom apartment that I purchased with a 20 % down payment. The property’s purchase price was £120,000.  
-
-**Step 2 – Financing**  
-I secured a mortgage with a 3 % interest rate, resulting in a monthly payment of £650 (principal and interest).  
-
-**Step 3 – Management**  
-I employ a property management service that charges 8 % of the monthly rent. Tenants pay £900 per month, so after management fees the net cash flow is £762.  
-
-**Result**  
-The rental unit provides a steady £762 of passive income each month, with the added benefit of property appreciation over time.
-
-## 6. Honest Limitation  
-
-The primary trade‑off I accept is **upfront capital and time investment**. While the dividend portfolio and rental property generate cash flow with relatively low ongoing effort, the digital product and affiliate streams required several weeks of work to create and optimize. If you lack the initial capital or are unwilling to invest time in content creation, those components will underperform, limiting the overall passive income potential.
-
-## 7. Summary of Monthly Passive Cash Flow  
-
-- Dividend portfolio: £675  
-- Digital product: £80  
-- Affiliate marketing: £45  
-- Rental property: £762  
-
-**Total:** approximately £1,562 per month.  
-
-By following the steps outlined above and understanding the trade‑off of required upfront resources, you can build a resilient passive income system that continues to generate cash flow regardless of market
+If you want to start, pick one system, give it a 90-day window of consistent effort, and measure revenue before adding
