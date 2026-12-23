@@ -1,60 +1,65 @@
 # Automation side hustles
 
-# I Built a $4k/Month Automation Side Hustle Using Only Tools I Already Knew
+# Automation Side Hustles: A Repeatable Service Model
 
-Three years ago I was spending my evenings manually copying rows between spreadsheets for a friend's e-commerce store. Twenty hours a week. Mind-numbing. One night I wired up a Zapier flow that did the same job in forty seconds and then watched his reaction when I showed him the log. He asked what I'd charge to do this for other people. That question turned into a side business that now pays roughly four thousand dollars a month, part-time, on top of my day job.
+I started selling small automations after I built one for my own consulting business. It took me four hours to set up and saved me six hours a month. A client saw it and paid me $800 to build the same thing for their sales team. That was the first side hustle. I have sold about a dozen similar micro-automations. Most take under a day to build and sell for between $400 and $1,200.
 
-This is how I got there, what actually worked, and where I'd tell a beginner to start.
+The secret is not selling automation. It is selling a boring business outcome: fewer missed leads, faster invoicing, or less manual data entry. Clients do not care about webhooks. They care that something happens without them remembering to do it.
 
-## What I Actually Sell
+## The stack I actually use
 
-I don't sell "automation" as a vague service. I sell one specific outcome: moving data from place A to place B without a human touching it, reliably, every time. The buyers are small business owners who hate their own spreadsheets. A realtor who manually types new Zillow leads into a CRM. A bookkeeper who downloads bank CSVs and reformats them. A coach who pastes Calendly bookings into a welcome email sequence by hand.
+I keep the toolbox small. Every automation I sell runs on this combination:
 
-My pricing is flat-fee per build, not hourly. A simple two-app sync (say, Typeform to Google Sheets with a filter) runs $250. A multi-step flow with branching logic, error handling, and a Slack alert costs $600 to $900. Maintenance retainers are $50 to $150 per month, and about sixty percent of clients take one. That recurring layer is what made the income predictable instead of lumpy.
+- **Make.com** for the workflow logic. The free tier handles 1,000 operations per month, which is enough for most small business automations.
+- **Google Sheets** as the lightweight database. It is easy for clients to edit and free to start.
+- **Gmail** for outgoing messages. I draft emails rather than sending them automatically so a human can review before anything goes out.
+- **Airtable** when a client needs a relational database instead of a flat sheet.
+- **Slack** for internal notifications.
+- **PDF.co** or similar for generating invoices and contracts from template data.
 
-## The Stack I Use (and Why)
+Total monthly tool cost for a simple setup usually stays under $30. I pass that cost to the client as a line item or absorb it into the setup fee.
 
-I resisted learning to code for the first two years because I didn't need it. The tools that carry ninety percent of my revenue:
+## Three templates I sell repeatedly
 
-- **Make (formerly Integromat)** for complex flows with routers, filters, and error paths. I prefer it over Zapier for anything with more than three steps because the scenario canvas lets me see the whole logic at once.
-- **Zapier** for clients who want something simple and familiar, or who already have an account. Faster to build, harder to debug.
-- **n8n** (self-hosted on a $5 DigitalOcean droplet) for clients with privacy concerns or high volume, and for my own internal tools. Free to run, steep learning curve.
-- **Airtable** as a lightweight database when a client doesn't have a real CRM.
-- **Google Apps Script** for the edge cases: custom email formatting, PDF generation, anything that needs actual logic.
+### 1. New lead enrichment
 
-I added Python and the requests library in year two, after losing a contract because a client needed to parse an undocumented API. That took about three weekends of focused study. I'm not a developer. I just know enough to read a JSON response and write a loop.
+A service business gets website form submissions but never has time to research the companies before calling.
 
-## Finding Clients (the Part Everyone Skips)
+**The setup:**
+1. Form submissions land in a Google Sheet.
+2. Make.com watches the sheet for new rows.
+3. The scenario takes the email domain, looks up company size and industry, and writes the data back into adjacent columns.
+4. A Slack message pings the sales channel with the enriched lead.
+5. The salesperson calls the lead within the hour instead of researching first.
 
-I didn't build a website for the first eight months. My first three clients came from a single Reddit comment in r/smallbusiness where someone complained about manually copying Shopify orders into QuickBooks. I DM'd them, offered to build it for $200, and delivered in two days. They referred two others.
+**What I charge:** $500 flat setup, $100 per month for monitoring and fixes.
 
-After that I did two things consistently:
+### 2. Overdue invoice follow-up
 
-1. **Cold outreach with a free audit.** I'd find a business with an obvious manual process (check their job postings for "data entry" or "admin assistant" roles), record a two-minute Loom showing exactly how I'd automate it, and send it. Reply rate was around twelve percent. Not huge, but each close was worth $400+.
-2. **A niche.** I focused on e-commerce sellers using Shopify plus QuickBooks, because the integration is always slightly broken and the clients have money. Being the person who knows that specific bridge is worth more than being a generalist.
+A freelancer or agency forgets to chase unpaid invoices until they are 60 days late.
 
-I stopped doing broad freelance platform bidding after the first month. The race-to-the-bottom pricing there made me miserable.
+**The setup:**
+1. A Google Sheet tracks invoice number, client email, amount due, and date sent.
+2. Make.com runs once per day and flags anything unpaid after 14 days.
+3. The automation drafts a polite follow-up email in Gmail with the invoice attached.
+4. The owner reviews the draft and hits send.
+5. The sheet logs the follow-up date so the same client does not get emailed twice in one week.
 
-## The Build Process That Keeps Me Sane
+**What I charge:** $700 flat setup, $75 per month for maintenance.
 
-Every project follows the same shape, and I refuse to deviate because scope creep killed my first six months.
+### 3. Content repurposing
 
-1. **Discovery call (15 min).** I ask them to walk me through the exact manual process, screen share required. I record it.
-2. **Written spec.** Two paragraphs: input, output, trigger, error handling. They approve it in writing before I touch anything.
-3. **Build in their accounts, not mine.** This matters. If I build in my own Zapier workspace, I become a permanent dependency and support nightmare.
-4. **Test with real data.** Never dummy data. Dummy data lies.
-5. **Handover Loom + one maintenance month included.** After that, retainer or goodbye.
+A consultant writes one long-form article per week and wants it turned into a newsletter, three LinkedIn posts, and a Twitter thread without manual copy-pasting.
 
-The spec approval step is the one that saves me. Clients will casually ask for "just one more field" mid-build. With a signed spec, I can say yes, that's $75, and they usually decide they don't need it.
+**The setup:**
+1. The article is published to a CMS or dropped into a Google Doc.
+2. Make.com watches for new documents.
+3. The scenario sends the text to an AI writing API with a prompt for each format.
+4. Outputs are saved as drafts in a separate Google Sheet for review.
+5. The owner copies and pastes into social platforms.
 
-## The Honest Limitation
+**What I charge:** $900 flat setup, $150 per month.
 
-Here's the trade-off nobody advertises: automation work is front-loaded with client education, and some clients are not automatable. About one in five prospects I talk to has a process so chaotic, so full of exceptions and judgment calls, that automating it would cost more than it saves. I've learned to say no early, because a bad-fit project turns into unlimited support emails and a refund threat. My rule: if they can't describe the process in a linear sequence of "if X then Y," I decline. That single filter probably doubled my effective hourly rate.
+## Finding the first client
 
-The other reality: tools break. APIs change, auth tokens expire, a vendor updates a field name. I keep a monthly "check" task for each retainer client, which is unglamorous, recurring work that doesn't scale. If I ever want to grow past solo, that maintenance layer is the thing I'd have to hire or productize first.
-
-## Where I'd Start Today
-
-If I were beginning again with zero clients: pick one tool (Make, probably), pick one niche (pick something you already understand from your day job), build one automation for yourself or a friend for free, record the whole build as a Loom, and send that Loom to ten businesses in that niche. Don't pitch a service. Pitch a finished thing they can see working. The first paid client almost always comes from proof, not promises.
-
-Start with the boring problems. The sexy AI stuff is crowded. Nobody is competing for "move my Typeform responses into the right Airtable view," and that job pays fine.
+I do not find clients on automation marketplaces. I find them where the problem is visible: local service businesses, real estate teams, and solo consultants who

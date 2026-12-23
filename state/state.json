@@ -32,17 +32,14 @@
   "last_commit": "e817c38c808af134bf245ca8354ea66fb1203f3a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The Security Updates Meant To Protect You Are Now Helping AI Hackers - Forbes",
+    "topic": "Gemini agent handoff exporter: turning Google Workspace tasks into billable SOPs",
     "until": 0,
-    "started_by": "telegram_channel",
+    "started_by": "devto",
     "used_by": [
-      "telegram_channel"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "from-principles-to-practice-building-ai-ethics-capacities-in": 1797953168.816399,
-    "i-m-canceling-my-anthropic-max-subscription": 1797953278.072484,
-    "ask-hn-any-way-we-could-have-an-additional-non-ai-frontpage": 1797953393.9917343,
     "live-cricket-match-today": 1797954933.4536045,
     "mistral-discovery-open-science-research-team-mistral-ai": 1797955451.0727003,
     "what-s-your-chinese-zodiac-animal-join-the-third-cup-s-new-y": 1797955520.6205068,
@@ -279,7 +276,8 @@
     "a-shopify-app-that-auto-generates-niche-product-bundles-usin": 1798039199.4563043,
     "how-i-used-a-notion-stripe-webhook-to-auto-deliver-ai-prompt": 1798039274.8108308,
     "a-telegram-mini-app-that-delivers-a-12-dollar-ai-prompt-audi": 1798039355.2497983,
-    "the-security-updates-meant-to-protect-you-are-now-helping-ai": 1798039402.0170283
+    "the-security-updates-meant-to-protect-you-are-now-helping-ai": 1798039402.0170283,
+    "gemini-agent-handoff-exporter-turning-google-workspace-tasks": 1798039911.5931761
   },
   "warmup": {
     "last_run": "2026-12-23 14:57",

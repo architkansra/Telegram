@@ -1,5 +1,3 @@
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-22T19:22:21Z"}
-{"type": "error", "work": "stars_paid_media", "detail": "brains ne approve nahi kiya (topic: Mistral Discovery: Frontier AI in the hands of scientists) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T19:22:23Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: barnet vs leicester city) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T19:23:11Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-22T19:23:15Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: I automated client onboarding with Zapier and Calendly for $) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T19:25:04Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: How I used a Notion + Stripe webhook to auto-deliver AI prom) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T15:21:14Z"}
 {"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: a telegram mini-app that delivers a 12-dollar ai prompt audi) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T15:22:35Z"}
 {"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: The Security Updates Meant To Protect You Are Now Helping AI) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T15:23:22Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-23T15:30:46Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Gemini agent handoff exporter: turning Google Workspace task) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T15:31:51Z"}
