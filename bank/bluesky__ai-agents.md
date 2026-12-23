@@ -1,5 +1,5 @@
 # AI agents
 
-# A 3-Step AI Agent Loop I Trust
+# What I actually use an AI agent for
 
-I treat Claude like a narrow agent: gather 5 source links, ask for an outline with citations, then draft 600 words. I check hook, 3 evidence points, one caveat. Unsourced claims get cut. Trade-off: writing drops from 90 to 25 minutes, but I still verify every number by hand.
+I run a tiny agent that reads three spreadsheets, drafts my weekly summary, and pings me for edits. Two hours of manual work down to ten minutes. The catch: it invents numbers occasionally, so I always recheck totals before sending.
