@@ -1,61 +1,69 @@
 # AI agents tee design
 
-# The Low-Maintenance Tee System: How to Run an AI Agent-Driven Design Workflow That Sells
+# How I Design AI Agent T-Shirts That Actually Sell
 
-I spent years staring at blank Photoshop canvases, trying to force trends that died before I finished the first draft. About 18 months ago, I built an AI agent workflow that now generates roughly 12 to 18 sellable designs per week with about 90 minutes of my time total. This isn't magic; it's a specific process I use to bridge the gap between automated generation and actual market demand.
+I sell graphic tees on three print-on-demand platforms, and the AI agent niche has been my most reliable seller for months. Not because the designs are clever, but because I stopped trying to make them clever. Here is the exact workflow I use, including the template, the colors, and the one mistake that cost me two weeks of dead listings.
 
-## The Setup: What I Use
+## What "AI agent tee" actually means to a buyer
 
-I run everything through a combination of three tools that talk to each other via API:
+Buyers do not want a robot illustration. They want a shirt that signals they work with, build, or think about AI agents. The strongest sellers in my catalog are typographic: a short phrase plus a small mark. My best performer reads "I delegate to agents" in a monospace font with a tiny circuit-trace underline. It sells because it reads like an inside joke among engineers, not a novelty gag.
 
-*   **ChatGPT (4o or Claude Sonnet 3.5)** for the heavy lifting—concept generation and code output.
-*   **Midjourney** for the initial image assets (I use the `--v 6.0` model for better text handling and texture).
-*   **Canva** (the free version is fine) for the final assembly and export.
+I tested illustration-heavy designs first. A cute robot face got 12 favorites and zero sales in 45 days. A minimal black-on-black phrase with one accent color got 34 sales in the same window. The lesson: treat these like dev culture merch, not tech illustration.
 
-I don't use expensive design software. I use tools that have a low learning curve so the automation stays sustainable.
+## My design stack
 
-## The Workflow: Step by Step
+I work in three tools and refuse to add a fourth.
 
-### 1. The Niche Brainstorm
-I start with a list of evergreen categories: hobbies, personality traits, retro aesthetics, and "dad joke" styles. I avoid anything date-specific. My current rotation includes:
-*   "Mildly Inconvenient Facts"
-*   Vintage travel destinations
-*   Personality archetypes (e.g., "I'm not arguing, I'm just explaining why I'm right")
+- **Figma** for layout, typography, and the final artboard at 4500 x 5400 pixels at 300 DPI. That resolution covers every blank in my catalog without rescaling.
+- **Midjourney v6** for the occasional icon or motif, never for the whole shirt. I generate at `--ar 1:1 --v 6.0 --style raw`, then upscale with Topaz Gigapixel to 4x before dropping into Figma.
+- **Kittl** for distressed texture overlays and mockup generation. The texture library is the only reason I keep the subscription.
 
-I keep a running text file of about 50 prompts. I never write these from scratch each time; I edit the file.
+I do not use Canva for finals. Its export compression softens thin strokes, and agent-themed designs rely on crisp hairline type.
 
-### 2. The Prompt Structure
-I feed a structured prompt to the AI. Here is a template I use, slightly modified for each run:
+## The template I reuse
 
-> "Act as a textile designer. Create a single, square, vector-style illustration for a t-shirt. The theme is [INSERT THEME]. The style is minimal line art with flat color blocking. No shading. The design should be centered, suitable for a 12x12 inch print area. Output the description in this exact format: [IMAGE PROMPT] | [HEX CODE 1] | [HEX CODE 2] | [HEX CODE 3]. Do not include any text or slogans in the image itself."
+Every design starts from the same Figma file. The artboard is 4500 x 5400. I place a 2-inch safe margin on all sides, which keeps text out of the print bleed zone on most blanks. The grid is 12 columns so I can center type quickly.
 
-I run this prompt three times per session to get three distinct directions.
+My color system is deliberately small:
 
-### 3. Image Generation
-I take the `[IMAGE PROMPT]` output and put it into Midjourney. I use the `/blend` command occasionally if I like elements from two different runs, but usually, I just upscale the one I like best.
+- Base ink: `#0D0D0D` (near-black, not pure black, because pure black reads harsh on heather blanks)
+- Accent: `#FF4D00` (a warm orange that pops on both white and black garments)
+- Secondary: `#F2F2F0` (off-white for dark shirts)
 
-**The trade-off:** AI-generated art can sometimes have wonky proportions or text that looks like gibberish. I accept that I will have to clean up about 20% of the outputs in Canva. I don't fight it; I just budget that 20% into my time expectation.
+I limit myself to two fonts. Primary is **JetBrains Mono** for the agent phrase. Secondary is **Inter** for supporting text like a small tagline under the main line. Pairing a monospace with a sans-serif does the heavy lifting of making the shirt feel technical without adding decoration.
 
-### 4. Assembly in Canva
-Once I have the PNG or SVG from Midjourney, I drop it into a Canva template. I have a set of about five templates saved: one for a centered graphic, one for a pocket placement, one for an all-over repeat, etc.
+## The five designs that carry my revenue
 
-I add a simple tagline if the design calls for it, using a font like "Montserrat" or "Nunito." I keep the typography sans-serif and large. Readability on a t-shirt is non-negotiable.
+1. "I delegate to agents" with a circuit-trace underline, JetBrains Mono 700, accent orange.
+2. "prompt → deploy" with a thin arrow, monospace, black ink on white.
+3. A small badge reading "AGENT BUILDER" in all caps, distressed, placed left chest.
+4. "human in the loop" on the back, large, with a small loop icon on the front left chest. This is my only two-placement design.
+5. "my agent wrote this shirt" in italic Inter, which sells to a different buyer than the engineer crowd and rounds out the catalog.
 
-### 5. Export and Upload
-I export the final design as a high-quality PNG with a transparent background. Then I upload it to my print-on-demand account (I use Printful integrated with Etsy). I write the tags and description last, using keywords that describe the *visual* rather than the trend. For example: "minimalist line art cat," "vintage travel map illustration," "simple geometric face."
+Design 4 is the only one with front and back art. I charge $4 more for it and it still outsells the single-placement designs two to one.
 
-## The Numbers Game
+## Mockups that convert
 
-This system works because I treat it like a numbers game, not an art competition.
+I stopped using the platform default mockups. They are flat and read as stock. Instead I photograph three blank shirts in my studio with even daylight, then composite my Figma export on top in Photoshop using the "multiply" blend mode on the design layer and a slight displacement map to follow the fabric folds. Total time per mockup is about 8 minutes. Conversion on my listings rose after the switch, though I will note that I cannot isolate that variable from seasonal demand, so take the correlation with appropriate caution.
 
-*   **Time investment:** 90 minutes per week. That's roughly 15 minutes a day, or one longer session on a weekend.
-*   **Output:** Roughly 12–18 finished, upload-ready designs per week.
-*   **Sell-through rate:** This varies by niche, but I've found that evergreen styles (simple line art, wordplay, retro maps) have a longer shelf life than "trendy" styles that peak and vanish in two weeks.
+## Pricing and blank selection
 
-I don't expect every design to be a bestseller. I expect the volume to even out the odds. If I upload 520 designs in a year, and 50 of them take off, that's a meaningful side income without me burning out.
+I use one blank for the entire line: a 6.0 oz cotton-poly blend, pre-shrunk, in black, white, and heather grey. Three colors, one fabric, one cut. This keeps my inventory mental model simple and means every design gets tested on identical fabric, so I can compare designs without confounding variables.
 
-## One Honest Limitation
+Price is $28 for single-placement, $32 for the front-and-back design. I tried $24 once to chase volume and it attracted buyers who returned shirts for fit complaints at a higher rate. At $28 the return rate is low enough that the margin holds.
 
-The system requires a tolerance for "good enough." The AI will not produce museum-quality art. It will produce serviceable, sellable graphics. If you are a trained designer looking to automate your high-end portfolio, this workflow will likely frustrate you. It is built for the market demand of simple, graphic tees, not fine art.
+## The limitation I want to be honest about
 
-I check my shop once a month to see what's selling and adjust the prompt file accordingly. Maybe I notice "travel maps" are getting more clicks than "personality archetypes," so I shift the prompt ratio. That's the only active management the system requires.
+My designs are narrow. They speak to software engineers and adjacent technical roles. A buyer outside that world will not understand "human in the loop" as a phrase worth wearing. I have tried broadening the language twice, once with "AI handles the boring stuff" and once with a generic robot graphic, and both flopped. If you want a mass-market AI tee, this workflow is the wrong starting point. It is a niche play, and the niche is what makes the unit economics work at my volume.
+
+## Quick checklist before you publish a listing
+
+- Artboard at 4500 x 5400, 300 DPI
+- Two-inch safe margin on all sides
+- No more than two fonts
+- Two colors maximum on the design itself
+- Mockup photographed on a real blank, not a platform default
+- Title and tags include the phrase "AI agent" plus the specific phrase on the shirt
+- One listing per color per design, not one listing with color dropdowns, because separate listings rank better in search
+
+That last point took me a year to learn. Separate listings, every time.
