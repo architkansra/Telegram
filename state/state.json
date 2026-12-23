@@ -32,11 +32,11 @@
   "last_commit": "55edcdda04c910cc573292b61316cc65ade2c4d8",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "a-calendly-to-gumroad-pipeline-that-delivers-ai-coaching-session-recaps",
+    "topic": "a zapier-to-telegram bot that turns stripe disputes into refund scripts and upse",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -264,7 +264,8 @@
     "n8n-stripe-perplexity-selling-29-competitor-audit-pdfs-to-sh": 1798045262.9403086,
     "inside-anthropic-humans-struggle-to-keep-up-with-ai-agents-w": 1798047621.071027,
     "galatasaray-vs-mu-1984-mu-spor": 1798047800.6475816,
-    "a-calendly-to-gumroad-pipeline-that-delivers-ai-coaching-ses": 1798048027.0457194
+    "a-calendly-to-gumroad-pipeline-that-delivers-ai-coaching-ses": 1798048027.0457194,
+    "a-zapier-to-telegram-bot-that-turns-stripe-disputes-into-ref": 1798048194.77548
   },
   "warmup": {
     "last_run": "2026-12-23 17:16",
