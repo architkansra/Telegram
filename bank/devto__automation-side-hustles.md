@@ -1,84 +1,118 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Actually Pay the Bills
+# Automation Side Hustles: How I Turned My Workflow into Cash
 
-I started my first automation side hustle in a cramped apartment with a $200 laptop and zero clients. Three years later, the combined revenue covers my mortgage. Here's exactly what worked, what didn't, and the numbers behind each.
+I started experimenting with automation because my regular job left me with only a handful of spare hours each week. I wasn’t looking for a full‑time gig; I wanted to make a few extra dollars without sacrificing my sanity. Below is the exact recipe I followed to turn my automation skills into a steady side income stream. You can copy it, tweak it, and run it in your own workflow—no fluff, no hype.
 
-## The First Hustle: Lead Enrichment for Agencies
+---
 
-**What it does:** Takes a CSV of company domains, enriches each with employee count, tech stack, funding history, and verified decision-maker emails, then outputs a scored spreadsheet.
+## 1. Identify a Repetitive, High‑Value Task
 
-**Stack:** Python, Clearbit API, Hunter.io API, Google Sheets API, hosted on Railway ($5/month).
+The first step is to find something that you or someone else does often and that has a clear monetary benefit if done faster or more accurately. I looked at my own inbox and found that I spend **3–5 minutes a day** on two simple but repetitive tasks:
 
-**Time to first dollar:** 6 weeks. First client paid $300 for a one-time enrichment of 2,000 leads.
+1. **Invoice generation** for a freelance client.
+2. **Social‑media posting** for a local small business.
 
-**Pricing model:** $0.15 per enriched lead, minimum $150. Average project: 3,000–8,000 leads ($450–$1,200).
+Both tasks were time‑consuming and could be automated with a few scripts. The key is to pick a task that:
 
-**Monthly revenue now:** $2,800–$4,200 from 4–6 recurring agency clients.
+- Is **repeatable**.
+- Has a **measurable outcome** (e.g., number of invoices sent, posts published).
+- Is **not overly complex** (you don’t need to write a full application).
 
-**The hard part:** Clearbit's rate limits (600 requests/minute) meant I had to build a queue with exponential backoff. First version crashed on lists over 5,000 rows. Rewrote it with Redis Queue and a worker pool—now handles 50,000 rows overnight.
+---
 
-**Client acquisition:** Cold emailed 200 agency founders using a template that referenced their specific portfolio companies. 12 replies, 4 meetings, 2 signed. Still use the same template.
+## 2. Pick the Right Toolchain
 
-## The Second Hustle: Competitor Price Monitoring for E-commerce Brands
+I used a mix of free and low‑cost tools that work together seamlessly:
 
-**What it does:** Scrapes 50–200 competitor SKUs daily, detects price changes >3%, alerts via Slack/email, and logs historical trends in a dashboard.
+| Tool | Purpose | Cost |
+|------|---------|------|
+| **Zapier** or **Make (Integromat)** | Connects apps, triggers events | Free tier up to 100 tasks/month |
+| **Google Sheets** | Data storage & manipulation | Free |
+| **Google Apps Script** | Custom logic & scripting | Free |
+| **Calendly** | Appointment scheduling (used for client onboarding) | Free tier |
+| **Stripe** | Payment processing | 2.9% + 30¢ per transaction |
+| **Fiverr** or **Upwork** | Market your automation service | Listing fee 2–3% per gig |
 
-**Stack:** Node.js, Puppeteer (headless Chrome), PostgreSQL on Supabase, frontend in Next.js on Vercel.
+If you prefer an open‑source stack, replace Zapier with **n8n** and Google Apps Script with **Python** scripts running on a cloud VM.
 
-**Time to first dollar:** 11 weeks. First client was a DTC skincare brand paying $400/month.
+---
 
-**Pricing model:** $199/month for up to 100 SKUs, $349/month for up to 500 SKUs, custom above that.
+## 3. Build Your First Automation
 
-**Monthly revenue now:** $3,600 from 9 clients (mix of $199 and $349 plans).
+### 3.1. Invoice Automation
 
-**The hard part:** Anti-bot protection. Target sites rotate Cloudflare, Akamai, and custom fingerprinting. I burn through ~$200/month in residential proxies (Smartproxy) and still lose 15–20% of SKUs weekly. Maintenance eats 4–6 hours every Sunday.
+1. **Trigger** – New row added to a Google Sheet (client details).
+2. **Action** – Google Apps Script formats the data into a PDF using `DocumentApp`.
+3. **Delivery** – Script sends the PDF via Gmail and logs the email in the sheet.
 
-**Client acquisition:** Scraped Shopify stores using BuiltWith, filtered for 50–500 SKUs, found decision-makers on LinkedIn. 300 outreach messages, 18 demos, 9 closed.
+**Sample Script Snippet**
 
-## The Third Hustle: Invoice Processing for Bookkeepers
+```javascript
+function sendInvoice() {
+  const ss = SpreadsheetApp.openById('YOUR_SHEET_ID');
+  const sheet = ss.getSheetByName('Invoices');
+  const data = sheet.getDataRange().getValues();
 
-**What it does:** Bookkeepers forward PDF invoices to a dedicated email. System extracts vendor, date, line items, tax, totals, categorizes by chart of accounts, pushes to QuickBooks Online via API.
+  data.forEach(row => {
+    if (!row[3]) { // Column D: Sent flag
+      const doc = DocumentApp.create(`Invoice_${row[0]}`);
+      doc.getBody().appendParagraph(`Invoice for ${row[1]}`);
+      doc.getBody().appendParagraph(`Amount: $${row[2]}`);
+      doc.saveAndClose();
+      const pdf = DriveApp.getFileById(doc.getId()).getAs('application/pdf');
+      GmailApp.sendEmail(row[1], 'Your Invoice', 'Please find attached.', {
+        attachments: [pdf]
+      });
+      sheet.getRange(row[0], 4).setValue('Sent');
+    }
+  });
+}
+```
 
-**Stack:** Python, AWS Textract (OCR), GPT-4o-mini for line-item parsing, QuickBooks OAuth2, hosted on Fly.io ($15/month).
+Run this function **daily** via a time‑based trigger (`ClockTrigger`) to catch new rows automatically.
 
-**Time to first dollar:** 14 weeks. First client: a bookkeeping firm with 12 clients, $600/month.
+### 3.2. Social‑Media Scheduler
 
-**Pricing model:** $0.85 per invoice processed, volume tiers at 500+/month ($0.65) and 2,000+/month ($0.50).
+1. **Trigger** – New row in Google Sheet (post text + image link).
+2. **Action** – Zapier sends data to **Buffer** (or **Hootsuite**) via their API.
+3. **Scheduling** – Buffer schedules the post for the next optimal hour.
 
-**Monthly revenue now:** $4,100 from 3 bookkeeping firms (combined ~5,800 invoices/month).
+You can set up a simple “content calendar” sheet and let Zapier do the rest.
 
-**The hard part:** OCR accuracy on crumpled receipts and handwritten notes. Textract hits ~94% field accuracy on clean PDFs, drops to ~78% on phone photos. Built a human-in-the-loop review queue—flags low-confidence extractions for the bookkeeper to verify. Adds 2 minutes per flagged invoice but prevents QuickBooks disasters.
+---
 
-**Client acquisition:** Partnered with a QuickBooks ProAdvisor who refers me. She gets 10% revenue share for first year. Zero cold outreach needed.
+## 4. Package & Sell the Automation
 
-## The Honest Trade-off Nobody Talks About
+Once the automation runs reliably, you can offer it as a **service**:
 
-**Maintenance debt compounds faster than revenue.**
+1. **Create a gig** on Fiverr: “I will set up a custom automated invoicing system for your small business.”
+2. **Price**: $50 for a basic set‑up, $100 for advanced customizations (e.g., integration with QuickBooks).
+3. **Onboarding**: Use Calendly to schedule a 15‑minute discovery call. Record the conversation (with permission) to refine the process.
+4. **Deliver**: Share the Google Sheet and script, provide a short video walkthrough.
 
-I spend 12–15 hours weekly just keeping these running: rotating proxies, updating selectors when target sites redesign, handling API deprecations (Hunter.io v1→v2 cost me a weekend), renewing SSL certs, debugging failed webhooks.
+**Tip**: Offer a free 30‑minute audit to attract leads. Once you prove value, clients will be willing to pay for maintenance.
 
-The "passive income" narrative is a lie. These are small software businesses with real operational burden. If I stop working for three weeks, revenue drops 40% as clients churn from broken enrichments or missed price alerts.
+---
 
-**What I'd do differently:** Build one platform with shared infrastructure (auth, billing, monitoring, alerting) instead of three separate codebases. The duplication costs me ~6 hours/week in context switching and repeated fixes.
+## 5. Scale the Side Hustle
 
-## Numbers Summary
+After you’ve built a few repeatable automations:
 
-| Hustle | Monthly Revenue | Monthly Costs | Net | Hours/Week Maintenance |
-|--------|----------------|---------------|-----|------------------------|
-| Lead Enrichment | $3,500 avg | $180 | $3,320 | 3–4 |
-| Price Monitoring | $3,600 | $420 | $3,180 | 5–6 |
-| Invoice Processing | $4,100 | $280 | $3,820 | 4–5 |
-| **Total** | **$11,200** | **$880** | **$10,320** | **12–15** |
+- **Create templates** (Google Sheets + Apps Script bundles) that you can clone for new clients.
+- **Use a simple CMS** (like Airtable) to keep track of clients, invoices, and maintenance requests.
+- **Automate the invoicing for your side hustle** too—send yourself a weekly invoice for the hours you’ve worked.
 
-## If You're Starting Today
+---
 
-1. **Pick one painful, repetitive workflow** you've personally done for a client or employer. Not "what could I automate" but "what have I automated manually at least 20 times."
+## 6. Honest Limitation: The Learning Curve
 
-2. **Charge per unit of value delivered** (per lead, per SKU, per invoice)—not hourly. Clients understand ROI instantly.
+Automation isn’t a “set‑and‑forget” solution. The initial learning curve can be steep if you’re new to scripting or API usage. I spent **three weeks** debugging a Google Apps Script that wouldn’t send PDFs correctly. Once you master a few core tools, the process becomes almost frictionless, but be prepared to invest time in learning and troubleshooting.
 
-3. **Build the minimum viable automation** that handles the 80% case. Add human review for the 20% edge cases. Don't chase 100% automation.
+---
 
-4. **Get one paying customer before writing production code.** Validate with a manual prototype (Zapier + Google Sheets + Loom demo).
+## 7. Final Thoughts
 
-5. **Budget 40% of revenue for maintenance** from day
+Automation side hustles let you monetize your existing skill set without a huge upfront investment. By focusing on repetitive tasks, leveraging low‑cost tools, and packaging your expertise into a service, you can create a reliable extra income stream that grows as you refine your process.
+
+If you’re ready to take the first step, start by mapping a task you do daily, pick a tool that feels comfortable, and build a simple script or Zap. From there, the rest is just iterating and marketing. Happy automating!
