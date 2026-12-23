@@ -1,78 +1,91 @@
 # AI tools for passive income
 
-# How I Built a Small Passive‑Income Stream With AI‑Powered Content Automation
+# How I Use AI to Build and Maintain Three Passive Income Streams (And Where It Still Falls Short)
 
-I’ve been experimenting with AI‑driven content pipelines for a couple of years. The goal was simple: create a repeatable system that produces publish‑ready articles, videos, and newsletters without me writing every word. Below is the exact stack, the numbers I track, and the one trade‑off I still wrestle with.
+I've been building small software products for eight years. For the first six, every line of code, every blog post, every support email came from me. Two years ago I started letting AI handle specific pieces of the workflow. Three of my projects now earn $400–$2,200 monthly with under five hours of maintenance each.
 
----
+Here's the actual stack, the numbers, and where I still have to do the work myself.
 
-## 1. The Core Idea
+## The Three Projects
 
-**Turn a single topic brief into three finished assets** – a blog post, a short‑form video script, and a newsletter blurb – using a chain of specialized AI tools. Each asset can be monetized differently (affiliate links, ad revenue, sponsorships), so the same research effort yields multiple income streams.
+**1. Niche SEO content site** — $2,200/month  
+A 340-article site targeting long-tail keywords in the home inspection space. Built with Astro, deployed on Cloudflare Pages. Content pipeline: Ahrefs for keyword research → custom Python script pulls top 10 SERP results → GPT-4o writes outlines → Claude 3.5 Sonnet drafts articles → I edit and publish.
 
----
+**2. Micro-SaaS for Shopify merchants** — $1,100/month  
+A Chrome extension that auto-generates product description variants from a single input. React + TypeScript, Firebase backend, Chrome Web Store distribution. Cursor wrote 80% of the extension code. GPT-4o handles support ticket triage via a Zendesk webhook.
 
-## 2. Toolchain (what I actually run)
-
-| Step | Tool | Why I chose it | Monthly cost |
-|------|------|----------------|--------------|
-| Topic research & keyword clustering | **Ahrefs** (Lite) + **AnswerThePublic** (free tier) | Reliable search volume + question data | $99 |
-| Outline generation | **GPT‑4‑Turbo** (via OpenAI API) | Consistent structure, controllable tone | $0.03/1k tokens (≈ $12) |
-| Full‑article draft | **Claude 3 Opus** (Anthropic API) | Better long‑form coherence, fewer hallucinations | $0.015/1k tokens (≈ $8) |
-| SEO polish & internal linking | **SurferSEO** (Content Editor) | Real‑time NLP scoring, keyword density | $59 |
-| Image generation | **Midjourney v6** (Discord bot) | High‑quality thumbnails, style control | $30 |
-| Video script → voiceover | **Descript Overdub** + **ElevenLabs** (Pro) | Natural‑sounding narration, easy editing | $22 |
-| Video editing | **Runway Gen‑2** (text‑to‑video) + **CapCut** (free) | Quick B‑roll generation, manual polish | $15 |
-| Newsletter formatting | **Beehiiv** (Growth plan) | Built‑in referral program, analytics | $49 |
-| Automation glue | **n8n** (self‑hosted on a $5 DigitalOcean droplet) | Visual workflow, no code, runs 24/7 | $5 |
-
-**Total recurring spend:** **≈ $299 / month** (including API usage at my current volume).
+**3. Digital template marketplace** — $400/month  
+Notion templates for freelance developers: contract generators, project trackers, client onboarding flows. Built in Notion, sold via Gumroad. Midjourney v6 creates cover images. ChatGPT writes sales copy and email sequences.
 
 ---
 
-## 3. The Workflow (step‑by‑step)
+## The AI Tools That Actually Stay in My Workflow
 
-1. **Keyword batch** – Pull 30‑40 low‑competition, high‑intent keywords from Ahrefs (KD ≤ 15, volume 500‑2 000). Export to CSV.
-2. **n8n trigger** – A cron job runs every Monday at 02:00 UTC, reads the CSV, and creates a “topic” record in a Postgres table.
-3. **Outline** – GPT‑4‑Turbo receives the keyword + a 2‑sentence brief, returns a 7‑section outline with H2/H3 tags.
-4. **Draft** – Claude 3 Opus writes a 1 500‑word article following the outline, inserts placeholder `[AFFILIATE]` tags.
-5. **SEO pass** – SurferSEO scores the draft; n8n loops back to Claude for up to two revisions until the Content Score ≥ 80.
-6. **Images** – Midjourney receives a prompt derived from the H2 headings; the best 3 renders are saved to an S3 bucket.
-7. **Publish to blog** – n8n pushes the final markdown + images to my Ghost instance via the Admin API.
-8. **Video script** – A second GPT‑4 call condenses the article into a 90‑second script with timestamps.
-9. **Voiceover** – ElevenLabs reads the script; Descript Overdub adds my own voice clone for intro/outro.
-10. **Video assembly** – Runway Gen‑2 creates background clips from the script keywords; CapCut stitches voiceover, clips, and subtitles.
-11. **Newsletter** – Beehiiv API receives a 200‑word teaser + CTA; the referral link is auto‑appended.
-12. **Analytics hook** – After 7 days, n8n pulls pageviews, video watch‑time, and open‑rate into a dashboard (Grafana + Prometheus).
+### Coding: Cursor + Claude 3.5 Sonnet
+Cursor's Composer mode handles multi-file refactors. I feed it a PRD, it scaffolds the project structure, writes tests, configures CI. For the Shopify extension, it produced a working manifest v3 build with background scripts, content scripts, and popup UI in about 90 minutes. I spent another three hours fixing TypeScript errors it introduced and hardening the OAuth flow.
 
----
+**Cost:** $20/month Cursor Pro + $20/month Claude Pro (API usage runs ~$15/month across projects)
 
-## 4. Real Numbers (first 6 months)
+### Content: GPT-4o for outlines, Claude 3.5 Sonnet for drafting
+GPT-4o follows my outline template consistently. Claude writes cleaner prose with fewer hallucinations on technical topics. I run both through a custom prompt chain: keyword → SERP analysis → outline → draft → fact-check pass → human edit.
 
-| Metric | Month 1 | Month 3 | Month 6 |
-|--------|--------|--------|--------|
-| Articles published | 12 | 36 | 72 |
-| Avg. organic sessions / article (30 d) | 48 | 112 | 215 |
-| Affiliate clicks / article | 3.2 | 7.8 | 14.5 |
-| Newsletter subscribers (net) | 210 | 620 | 1 340 |
-| Video views (YouTube Shorts) | 1 200 | 4 800 | 11 600 |
-| **Gross revenue** (affiliates + ad share + sponsorships) | **$312** | **$1 040** | **$2 470** |
-| **Net profit** (revenue – $299 × months) | **$13** | **$143** | **$574** |
+**Cost:** ~$80/month API across all content
 
-The curve is exponential because each new article feeds the newsletter, which drives more traffic back to the blog, which improves the video algorithm. The system is now **cash‑positive after month 2**.
+### Images: Midjourney v6 + Photoshop Generative Fill
+Midjourney for template covers and blog hero images. Photoshop for cleanup — removing text artifacts, extending backgrounds, matching brand colors. I keep a prompt library of 40 proven styles.
+
+**Cost:** $30/month Midjourney + $23/month Creative Cloud
+
+### Support: GPT-4o mini via Zendesk webhook
+Classifies incoming tickets (bug, feature request, billing, how-to), drafts replies for how-to tickets, escalates bugs with context summary. Handles ~60% of volume without me. The other 40% are edge cases: "your extension broke my theme's CSS" or "I need a refund because I didn't read the description."
+
+**Cost:** ~$12/month API
 
 ---
 
-## 5. The Honest Limitation
+## The Pipeline That Works for Content Sites
 
-**Quality control still needs a human eye.**  
-Even with SurferSEO scoring ≥ 80, about **12 % of drafts** contain a factual slip (out‑of‑date pricing, a deprecated API endpoint, or a subtle hallucination). I spend ~15 minutes per article doing a quick fact‑check and swapping the placeholder affiliate links for the current best offer. If you skip that step, the error rate climbs to ~30 % and the affiliate conversion drops sharply.
+```
+1. Keyword research (Ahrefs, manual) → 2 hours/week
+2. SERP scrape + outline generation (Python + GPT-4o) → 15 min/article
+3. Draft (Claude 3.5 Sonnet) → 3 min/article
+4. Human edit + fact-check → 25 min/article
+5. Publish + internal link update (script) → 5 min/article
+6. Index check (Search Console API) → automated daily
+```
+
+**Total:** ~45 minutes per published article. I batch 8–12 articles per session.
+
+The Python script for step 2 is 180 lines. It pulls the top 10 results, extracts H2s, word counts, and common entities, then feeds a structured prompt to GPT-4o. The prompt enforces my outline template: target keyword in H1, 3–5 H2s with semantic variations, FAQ section, internal link targets.
 
 ---
 
-## 6. What You Can Copy Today
+## The Pipeline That Works for Code
 
-1. **Pick a niche** where you can verify facts quickly (e.g., SaaS tooling, dev‑ops, indie‑game assets).  
-2. **Set up n8n** on a cheap VPS; the visual editor makes the pipeline visible and debuggable.  
-3. **Start with 10 keywords** and run the full loop manually once. Measure the time you spend on the human review – that’s your baseline cost.  
-4. **Iterate**: add a second AI model
+```
+1. PRD written by me (1–2 pages) → 30 min
+2. Cursor Composer: scaffold + core features → 60–180 min
+3. Me: review, fix types, add error boundaries, write integration tests → 2–4 hours
+4. Cursor: generate CI config, Dockerfile, deploy scripts → 15 min
+5. Me: manual QA on staging → 30–60 min
+6. Deploy → 5 min
+```
+
+The Shopify extension took 11 hours end-to-end. A comparable build without AI would've been 35–40 hours. The time savings come from boilerplate: manifest config, build tooling, Firebase init, Chrome storage API wrappers, OAuth boilerplate.
+
+---
+
+## Where AI Still Fails Me (The Honest Trade-off)
+
+**Context window amnesia on large codebases.** Once a project exceeds ~3,000 lines across 15+ files, Cursor starts losing the plot. It forgets type definitions from three files ago, re-implements utilities that already exist, and suggests imports that create circular dependencies. I've learned to:
+
+- Keep modules under 200 lines
+- Use barrel exports aggressively
+- Maintain a `CONTEXT.md` file with architecture decisions, type signatures, and "do not touch" modules
+- Feed that file as context for every Composer session
+
+**Hallucinated APIs in niche libraries.** GPT-4o and Claude both confidently invent methods for smaller npm packages — Shopify's App Bridge, Chrome's `declarativeNetRequest`, Notion's unofficial API. I verify every external call against official docs or source code. Cost: ~15 minutes per feature.
+
+**Support edge cases require human judgment.** The auto-replier handles "how do I install this" perfectly. It fails on "your extension conflicts with my theme's lazy loading" or "I was charged twice." I still read every ticket. The triage saves me sorting; the replies save me typing. But I own the resolution.
+
+**Content freshness decay.** AI-written content ranks well initially. After 8–12 months, competitors publish better pieces, SERP features shift, and my articles drop. I run a quarterly audit: Search Console → filter pages with >20% click drop → rewrite top 10. AI drafts the rewrite; I inject new data, screenshots, and personal experience. Without that human layer, traffic halves in 18 months.
