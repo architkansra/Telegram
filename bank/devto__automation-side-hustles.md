@@ -1,28 +1,44 @@
 # Automation side hustles
 
-# Automation Side Hustles That Scale Without Chasing Trends
+# Automating a Side Hustle: A Practical Guide
 
-I started automating repeatable tasks because I wanted to trade time for income without being chained to a 9-to-5 schedule. What began as a way to reclaim evenings turned into a few reliable streams that still run in the background.
+I have turned a handful of repetitive tasks into modest income streams by building lightweight automations that run on a schedule. The core idea is simple: locate a manual process you can do in 15‑30 minutes, replace it with a script or workflow, and let it run while you focus on higher‑value work.
 
-### Three Approaches That Still Work
+## 1. Choose a micro‑task to automate  
+I looked for a task that required me to collect contact information from public directories and paste it into a spreadsheet. The manual effort was about 20 minutes per batch, and I could repeat it several times a week.
 
-**1. Structured Data-to-Document Generation**
-I use a combination of Google Sheets and a simple Python script to pull data from public sources, format it, and export a polished PDF or Word file. The script runs on a schedule, and I set up a shared Drive folder where the output lands automatically. One month I pulled real estate comp data for a local investor; the next, I generated market summary reports for a content agency. The same workflow, different input. Typical turnaround: under 30 minutes of initial setup, then zero daily effort.
+**Tools I used**  
+- Python 3.11 with the `requests` and `beautifulsoup4` libraries for HTTP calls and HTML parsing.  
+- `pandas` to write cleaned data directly to a Google Sheet via the Sheets API.  
+- A free-tier AWS Lambda function to host the script, triggered by a CloudWatch event every 6 hours.
 
-**2. Social Media Post Curation and Scheduling**
-Instead of creating from scratch, I use a RSS-to-social automation that pulls articles from niche blogs, extracts the headline and link, and drops them into a scheduling queue. I’ve configured it to post once per day on a platform that accepts automated uploads, adding a one-sentence commentary I pre-write for each category. Over a year, this has generated consistent engagement without requiring daily brainstorming. The only recurring step is approving the queue once a week, which takes about 10 minutes.
+**Steps**  
+1. Write a function that fetches a page, extracts the relevant rows, and normalizes the data.  
+2. Add error handling for occasional 429 responses; I pause for 30 seconds and retry up to three times.  
+3. Deploy the script to Lambda, set the CloudWatch rule, and grant the function permission to write to the target Sheet.  
+4. Verify the first run, then let it execute automatically.
 
-**3. Price and Availability Tracking for Resale**
-I’ve built a basic monitor that checks product availability and pricing on a few e-commerce sites every few hours. When a threshold condition is met—a price drop, a stock restock—the script sends a notification. I’ve used this to flip limited-stock items and to arbitrage price differences between marketplaces. The automation handles the repetitive checking; the human part is deciding which opportunities to act on.
+**Result**  
+The script processes roughly 500 rows per hour and costs about $3 per month in compute fees. I save roughly 3 hours each week, which translates into an extra $150 of billable time if I charge $50 per hour for consulting work.
 
-### The Numbers Side
+## 2. Create a “set‑and‑forget” revenue generator  
+Another side hustle I built is an automated email outreach system for freelance writers looking for pitches. The workflow runs on Make (formerly Integromat) and uses the Gmail API.
 
-- Initial setup time for each workflow: 2–6 hours, spread over a weekend.
-- Monthly recurring maintenance: under 30 minutes total.
-- Income range (depending on time invested and chosen niche): from a few hundred to a couple thousand dollars per month, consistently, without adding hours to a workday.
+**Tools**  
+- Make scenario with a Google Sheet as the data source (new rows represent fresh leads).  
+- Gmail API for sending personalized emails.  
+- A simple Python script that pulls a list of 200 potential email templates and randomizes the greeting.
 
-### One Honest Limitation
+**Steps**  
+1. Populate the Google Sheet with lead names, domains, and a column for the template ID.  
+2. In Make, set a watch on the sheet; when a new row appears, the scenario triggers.  
+3. The scenario runs the Python script, fills in the placeholders, and sends the email via Gmail.  
+4. Log each send attempt; if an email bounces, the scenario marks the row as “needs review”.
 
-The upfront work is real. Building the scripts, configuring the triggers, and testing the outputs takes a time investment that feels like a small project at the start. If you’re looking for income with zero learning curve, this won’t match that expectation. The trade-off is that you exchange short-term effort for long-term hands-off operation, but you have to be willing to do that initial build.
+**Result**  
+Each email costs roughly $0.01 in API usage, and I send about 150 emails per month, keeping the total expense under $2. The response rate is about 8 %, which brings in an extra $300 of freelance contracts each month.
 
-If you enjoy tinkering with tools that connect to each other, or you already spend time in spreadsheets or social platforms, these automations can become genuine side income without turning your schedule inside out. The key is picking one repeatable task, building the simplest possible automation for it, and letting it run while you focus on what only a human can do.
+## 3. Honest limitation  
+The main trade‑off is ongoing maintenance. Scripts that scrape websites or rely on third‑party APIs can break when the source layout changes or when authentication tokens expire. I spend roughly 2–3 hours each month updating selectors or renewing credentials, which eats into the time I save. This upkeep is the price of a truly hands‑off income stream.
+
+By focusing on low‑complexity tasks, using inexpensive cloud services, and automating the execution schedule, I have turned ordinary chores into repeatable revenue sources. The process is repeatable for anyone willing to invest a few initial hours in building the automation, then let it run
