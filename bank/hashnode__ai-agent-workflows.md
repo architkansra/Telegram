@@ -1,130 +1,108 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Keep Growing
+# Building AI Agent Workflows That Actually Ship
 
-I’ve spent the last few years turning ad‑hoc experiments with language models into reliable, repeatable pipelines. The result is a set of practices that let an AI agent do the heavy lifting while I focus on strategy and value creation. Below is a practical guide to setting up a workflow that’s robust, scalable, and, most importantly, evergreen.
+I spent six months last year debugging agent loops that ran for hours and produced nothing but API bills. The breakthrough wasn't a new framework—it was accepting that agents need the same engineering discipline as any other production system.
 
----
+## The Architecture That Works
 
-## 1. Define the Agent’s Purpose and Scope
+My current stack: LangGraph for orchestration, PostgreSQL for state persistence, and a thin FastAPI layer for human-in-the-loop checkpoints. Each agent is a single Python class with one responsibility. No inheritance hierarchies, no clever metaprogramming.
 
-Before writing a single line of code, ask:
+```
+Agent State (Postgres)
+    ↓
+LangGraph Node → Tool Call → Validation → Checkpoint
+    ↓
+Human Review (optional) → Next Node or Retry
+```
 
-| Question | Why It Matters | Practical Action |
-|----------|----------------|------------------|
-| What problem is the agent solving? | Prevents scope creep | Draft a one‑sentence mission statement. |
-| Who will interact with it? | Guides UI/UX choices | Create a user persona. |
-| What inputs does it need? | Determines data pipelines | List required data sources and formats. |
-| What outputs are expected? | Sets evaluation criteria | Specify output type, format, and quality thresholds. |
+The checkpoint table stores: `run_id`, `step_name`, `input_json`, `output_json`, `status`, `retry_count`. This lets me resume failed runs from any step without replaying the entire chain. Cost: ~$0.02 per 1,000 checkpoints on managed Postgres.
 
-Example: *“I want an agent that turns raw customer support tickets into prioritized, ready‑for‑action summaries for the CS team.”*
+## Concrete Patterns
 
----
+**Pattern 1: The Validator Agent**
 
-## 2. Choose the Right Foundation Model
+Every tool call passes through a validator before execution. The validator is a separate LLM call with a strict schema:
 
-| Model | Strengths | Typical Use Case | Cost (approx.) |
-|-------|-----------|------------------|----------------|
-| OpenAI GPT‑4 Turbo | Fast, cost‑effective, good summarization | Ticket triage, FAQ generation | $0.01 per 1k tokens |
-| Anthropic Claude 3.5 Sonnet | Strong safety mitigations, conversational | Voice‑assistant front‑end | $0.02 per 1k tokens |
-| HuggingFace Llama‑2‑70B | On‑prem, no API latency | Sensitive data processing | $1–2 per GPU hour |
+```python
+class ToolValidator:
+    def __init__(self):
+        self.schema = {
+            "type": "object",
+            "properties": {
+                "tool_name": {"type": "string", "enum": ALLOWED_TOOLS},
+                "args": {"type": "object"},
+                "idempotency_key": {"type": "string"}
+            },
+            "required": ["tool_name", "args", "idempotency_key"]
+        }
+    
+    def validate(self, tool_call: dict) -> ValidationResult:
+        # Schema validation first—cheap, catches 80% of errors
+        jsonschema.validate(tool_call, self.schema)
+        
+        # LLM validation for semantic errors
+        prompt = f"Does this tool call make sense for the current task? {tool_call}"
+        return self.llm.with_structured_output(ValidationResult).invoke(prompt)
+```
 
-Pick the model that aligns with your data sensitivity, latency needs, and budget. For most support‑ticket workflows, GPT‑4 Turbo offers an excellent balance.
+The idempotency key prevents duplicate charges when a step retries. I generate it from `hash(run_id + step_name + args_json)`. Stripe, Resend, and most APIs support idempotency keys natively—use them.
 
----
+**Pattern 2: Bounded Retry with Exponential Backoff**
 
-## 3. Build a Modular Pipeline
+```python
+@retry(
+    stop=stop_after_attempt(3),
+    wait=wait_exponential(multiplier=1, min=2, max=30),
+    retry=retry_if_exception_type((TimeoutError, RateLimitError))
+)
+async def call_tool_with_retry(tool, args):
+    return await tool.ainvoke(args)
+```
 
-I follow a **four‑step pipeline** that keeps everything decoupled:
+Three attempts max. After that, the workflow pauses at a human checkpoint. I've found that >3 retries almost always indicates a prompt or schema issue, not a transient failure.
 
-1. **Ingestion** – Pull tickets from Zendesk, email, or Slack. Use `python‑zendesk` or `slack-sdk` for APIs. Store raw JSON in a PostgreSQL table (`raw_tickets`).
-2. **Pre‑processing** – Clean text, remove signatures, and redact PII. A simple regex plus the `dedupe` library can reduce noise by ~30 %. Store cleaned text in `clean_tickets`.
-3. **Agent Processing** – Invoke the LLM with a carefully crafted prompt. Example prompt:
+**Pattern 3: Context Compression**
 
-   ```text
-   Summarize the following ticket into a concise, action‑able bullet list. Prioritize urgency and any missing information. Output in Markdown.
+Agents accumulate context until they hit token limits. Every 5 steps, a summarizer agent compresses history:
 
-   Ticket text:
-   {ticket_text}
-   ```
+```python
+def compress_history(messages: List[BaseMessage], keep_last: int = 3) -> List[BaseMessage]:
+    if len(messages) <= keep_last + 2:
+        return messages
+    
+    summary_prompt = f"Summarize this conversation preserving key decisions and facts: {messages[:-keep_last]}"
+    summary = llm.invoke(summary_prompt)
+    
+    return [SystemMessage(content=f"Previous context: {summary}")] + messages[-keep_last:]
+```
 
-   Capture the response in `agent_output`.
-4. **Post‑processing & Routing** – Convert Markdown to HTML, tag with priority, and push to a queue (e.g., RabbitMQ) for the CS team. A small Flask endpoint can expose the results as a REST API.
+This keeps 95% of runs under 32k tokens. The 5% that exceed it get flagged for manual review—usually they're stuck in a loop anyway.
 
-Each module lives in its own Python package, allowing independent testing and future swaps.
+## Measuring What Matters
 
----
+I track three metrics per workflow type:
 
-## 4. Automate with Task Scheduler
+| Metric | Target | Alert Threshold |
+|--------|--------|-----------------|
+| Steps per successful run | < 15 | > 25 |
+| Human intervention rate | < 10% | > 25% |
+| Cost per completed task | < $0.50 | > $2.00 |
 
-Use **Prefect** or **Airflow** to orchestrate the steps:
+The cost metric caught a regression where a prompt change made an agent call a $0.08 embedding API 40 times per run instead of 3. Fixed in 10 minutes because the dashboard spiked.
 
-- **Prefect Flow**:
+## The Honest Limitation
 
-  ```python
-  from prefect import Flow, task
+**Agents cannot reliably self-correct semantic errors.** If an agent misunderstands the task and produces plausible-but-wrong output, the validator often misses it because the output *looks* valid. Human checkpoints are not optional for anything that touches user data, charges money, or sends emails.
 
-  @task
-  def ingest():
-      ...
+I tried building a "critic agent" to catch this. It caught some errors but introduced false positives that required human review anyway. Net result: more latency, same human workload. Now I just put the checkpoint earlier.
 
-  @task
-  def preprocess():
-      ...
+## Getting Started
 
-  @task
-  def run_agent():
-      ...
+1. **Pick one workflow** — not "customer support," but "refund requests under $100 for digital products"
+2. **Write the happy path as deterministic code first** — no LLMs, just if/else and API calls
+3. **Replace the hardest decision point with an agent** — measure the delta
+4. **Add checkpoints before every external side effect** — payments, emails, database writes
+5. **Log everything to Postgres** — you'll thank yourself when debugging run #847
 
-  @task
-  def route():
-      ...
-
-  with Flow("Ticket Triage") as flow:
-      raw = ingest()
-      clean = preprocess(raw)
-      agent_res = run_agent(clean)
-      route(agent_res)
-
-  flow.run()
-  ```
-
-- Schedule it every 5 minutes to keep latency low.
-
----
-
-## 5. Monitor and Iterate
-
-| Metric | Tool | Frequency |
-|--------|------|-----------|
-| Agent accuracy (human‑graded) | Custom dashboard in Grafana | Weekly |
-| Latency per ticket | Prometheus metrics | Daily |
-| Cost per 1,000 tokens | OpenAI billing API | Daily |
-| Queue size | RabbitMQ UI | Real‑time |
-
-Set alerts when latency exceeds 2 s or cost spikes > 15 %. This keeps the workflow honest and prevents runaway expenses.
-
----
-
-## 6. Handling Limitations
-
-The biggest trade‑off I’ve seen is **context window size**. GPT‑4 Turbo supports 128 k tokens, but many tickets are short. However, when aggregating multiple tickets for a batch summary, the model can choke on longer inputs. To mitigate:
-
-- **Chunk** large inputs into 8 k token pieces.
-- **Summarize** each chunk independently, then feed the condensed version back into the model for a final synthesis.
-
-This adds a layer of complexity but keeps the agent’s output coherent.
-
----
-
-## 7. Next Steps
-
-1. **Add a Feedback Loop** – Let CS agents rate summaries; use those ratings to fine‑tune the prompt or even the model weights.
-2. **Introduce Retrieval Augmented Generation (RAG)** – Pull relevant knowledge base articles to improve answer quality.
-3. **Deploy to a Serverless Function** – Reduce operational overhead; use AWS Lambda or Vercel Edge Functions.
-
----
-
-### Closing Thought
-
-An AI agent workflow isn’t just about the model; it’s about the ecosystem—data ingestion, preprocessing, orchestration, and continuous monitoring. By treating each component as a replaceable module, you ensure that when a new model or API emerges, the rest of your pipeline stays intact. The result? A resilient system that delivers consistent value, no matter how the technology landscape evolves.
+The best agent workflows are mostly boring code with a few well-placed LLM calls. The rest is observability, retry logic, and accepting that humans are part of the system.
