@@ -1,76 +1,75 @@
 # Automation side hustles
 
-# Building Automation Side Hustles That Actually Pay the Bills
+# How I Built Three Automation Side Hustles That Actually Pay the Bills
 
-I've built three automation side projects that now generate between $400–$2,200 monthly with roughly five hours of maintenance per month combined. None of them required venture funding, a co-founder, or quitting my day job. Here's what worked, what didn't, and the specific stack I'd use if I started over today.
+I've been building automation tools for clients since 2019. Most of what I see sold as "passive income automation" is either snake oil or requires way more maintenance than advertised. Here's what actually worked for me, the numbers behind each, and where I still lose time.
 
-## The Three Projects
+## The Three That Stuck
 
-**1. PDF Invoice Parser for Freelance Designers** ($1,800/mo)
-A designer friend complained about manually entering invoice data into QuickBooks. I built a wrapper around `pdfplumber` + `regex` that extracts line items, converts to CSV, and emails it to them. Charges $29/mo per seat. 42 paying users. Costs $12/mo on a $5 DigitalOcean droplet + $7 SendGrid.
+### 1. Invoice Processing for Creative Agencies
 
-**2. Shopify Order Sync for Etsy Sellers** ($2,200/mo)
-Multi-channel sellers hate copy-pasting orders. This polls Shopify's REST API every 15 minutes, transforms to Etsy's format, pushes via their API. $49/mo. 38 users. Runs on Railway ($20/mo) with a PostgreSQL add-on ($9/mo).
+**What it does:** Watches a shared Google Drive folder, extracts line items from PDF invoices using OCR, validates against a rate card in Airtable, and pushes approved entries to QuickBooks via API.
 
-**3. Airtable → Notion Sync for Content Teams** ($400/mo)
-Niche but sticky. Bi-directional sync for specific field types. $19/mo. 18 users. Runs entirely on GitHub Actions (free tier) + a $5/mo Supabase instance for state.
+**Stack:** Python (pdfplumber, pytesseract), Google Drive API, Airtable API, QuickBooks Online API, hosted on Railway ($5/month).
 
-## The Stack I'd Choose Again
+**Revenue:** $2,800/month from 4 agencies on monthly retainer ($700 each).
 
-| Layer | Tool | Why |
-|-------|------|-----|
-| Hosting | Railway / Fly.io | Zero-config deploys, pay-for-what-you-use |
-| Database | PostgreSQL (Supabase/Neon) | JSONB columns handle messy API payloads |
-| Queue | Redis + BullMQ | Retries, backoff, visibility into stuck jobs |
-| Scheduling | Cron on the worker itself | Simpler than separate scheduler services |
-| Monitoring | Healthchecks.io + Sentry | $0–$26/mo, catches silent failures fast |
-| Billing | Stripe Billing Portal | Handles proration, cancellations, invoices |
+**Time to build:** 3 weeks of evenings. First paying client at week 4.
 
-## The 6-Week Build Cycle I Actually Use
+**Maintenance:** ~3 hours/month. Mostly handling edge cases—handwritten notes on scanned receipts, vendors who change invoice formats without notice, QuickBooks API rate limits during tax season.
 
-**Week 1: Ugly Prototype**
-Hardcode one user's credentials. Make it work for exactly their data. No auth, no UI, just a script that runs and produces the right output. Deploy to Railway. Give them the URL.
+**The catch:** I underestimated how often agencies switch accounting software. One client migrated to Xero mid-contract. Rebuilding the integration took 40 hours. Now I charge a $500 "platform migration fee" upfront.
 
-**Week 2: Hardening**
-Add retries with exponential backoff. Handle rate limits (Shopify: 2 req/sec, Etsy: 1 req/sec). Log every API call with request/response bodies to a `debug_logs` table. This saves weeks of "it worked yesterday" debugging.
+---
 
-**Week 3: Multi-tenancy**
-Add `account_id` to every table. Build a minimal admin dashboard (I use AdminJS on Express) to see who's active, last sync status, error counts. Stripe webhook → create account row → generate API key for them.
+### 2. E-commerce Listing Syndication
 
-**Week 4: Onboarding Flow**
-OAuth for Shopify/Etsy/Notion. Store encrypted tokens (libsodium via `tweetnacl`). Self-serve setup: they connect, pick fields to sync, hit "Test Sync," see results, then "Go Live."
+**What it does:** Takes a master product CSV from a supplier, transforms it for Shopify, Amazon, Etsy, and eBay simultaneously—handling each platform's required fields, image specs, and category mappings.
 
-**Week 5: Billing + Email**
-Stripe Subscription + Customer Portal. Three transactional emails: welcome, sync failed (with retry link), invoice paid. SendGrid templates, zero marketing fluff.
+**Stack:** Node.js, Supabase (PostgreSQL + cron), Shopify Admin API, Amazon SP-API, Etsy API, eBay Browse API. Hosted on Fly.io ($12/month).
 
-**Week 6: Documentation + Launch**
-Notion page with: setup video (Loom, 3 min), FAQ, known limitations, changelog. Post in 2–3 relevant communities (Reddit, Discord, Indie Hackers). First 5 users get 50% off forever.
+**Revenue:** $4,200/month from 6 sellers. Pricing: $500 setup + $200/month per store.
 
-## Numbers That Matter
+**Time to build:** 6 weeks. Amazon SP-API approval alone took 3 weeks.
 
-- **Time to first dollar:** 11 days (Invoice Parser), 19 days (Shopify Sync), 34 days (Airtable Sync)
-- **Churn:** 3.2% monthly average across all three
-- **Support load:** ~2 emails/week total, mostly "how do I change my mapped fields?"
-- **Biggest cost:** My time debugging webhook signature verification (Shopify HMAC, Etsy OAuth state parameter)
+**Maintenance:** ~8 hours/month. Amazon changes their flat-file templates quarterly. Etsy's API has undocumented rate limits that trigger 429s during holiday rushes. I built a retry queue with exponential backoff after losing 200 listings one Black Friday.
+
+**The catch:** Amazon SP-API is a nightmare. Their developer support is nonexistent. I spend 60% of maintenance time just on Amazon issues. If I started over, I'd skip Amazon and focus on the other three—they're 80% of revenue for 20% of the headaches.
+
+---
+
+### 3. Lead Enrichment for B2B Sales Teams
+
+**What it does:** Takes a domain list from a Google Sheet, enriches each company with employee count, tech stack, funding history, and decision-maker emails via Apollo and Clearbit APIs, then scores leads against the client's ICP criteria.
+
+**Stack:** TypeScript, n8n (self-hosted on Hetzner VPS, €4.50/month), Apollo API, Clearbit API, Google Sheets API.
+
+**Revenue:** $1,900/month from 3 clients on usage-based pricing ($0.15/enriched lead, $300/month minimum).
+
+**Time to build:** 2 weeks. n8n cut development time in half versus custom code.
+
+**Maintenance:** ~2 hours/month. API credits run out, webhook URLs change, clients add columns to the input sheet without telling me.
+
+**The catch:** Data quality varies wildly. Apollo's email verification is ~70% accurate for companies under 50 employees. I built a "confidence score" column so clients know which leads to trust, but I still get complaints when they bounce. I eat the cost of bad data—about $40/month in API credits on unverifiable leads.
+
+---
+
+## What I'd Tell My Past Self
+
+**Charge for onboarding.** Every client needs custom field mappings, test runs, and handoff documentation. My first two clients got 20 hours of "free" setup. Now I charge $1,500–$3,000 upfront depending on complexity.
+
+**Build observability first.** Every automation gets a health dashboard: last successful run, error rate, queue depth, API quota remaining. I use Grafana + Loki on the same Hetzner VPS. Clients can see it; I get alerted on Telegram when something breaks. This alone cut emergency calls by 90%.
+
+**Say no to "quick" custom requests.** A client once asked to "just add one more field" to the Amazon feed. That field required a parent-child variation restructure. 30 hours later, I learned to scope change requests formally with time estimates.
+
+**Document the failure modes.** Each system has a `RUNBOOK.md` with: common errors, how to replay failed jobs, API credential rotation steps, and my emergency contact. When I got COVID and was offline for a week, two clients kept running because they followed the runbook.
+
+---
 
 ## The Honest Trade-off
 
-**You own the integration maintenance burden forever.**
+**You are the reliability layer.** These aren't "set and forget." When an API deprecates, a client changes their process, or a platform bans an IP range, you fix it. The money is good—$8,900/month across three hustles—but it's not passive. It's a part-time job with better hourly rates and no meetings.
 
-APIs change. Shopify deprecated their REST Admin API in favor of GraphQL — that was a two-week rewrite. Etsy changed their OAuth flow and broke 12 users' connections overnight. Notion's API still doesn't support webhooks, so I poll every 5 minutes and burn through rate limits.
+I spend 15–20 hours/month maintaining all three. That's ~$45/hour effective rate after infrastructure costs. Not life-changing, but it paid off my student loans in 18 months and funds my index fund contributions automatically.
 
-If you stop maintaining, the product rots. There's no "feature complete" with third-party integrations. Budget 20% of your ongoing time for "API broke again" work.
-
-## What I'd Skip Next Time
-
-- Custom admin dashboards (AdminJS or Forest Admin saves days)
-- Building your own auth (Clerk or Supabase Auth, even for B2B)
-- Supporting more than 2 platforms per product — each additional API multiplies edge cases
-- Free tiers — they attract tire-kickers who file support tickets but never convert
-
-## Start Small, Charge Early
-
-Pick one painful manual workflow you've personally watched someone do. Build the ugliest version that solves it. Charge $19–$49/mo. Talk to the first 10 users weekly. Kill it or double down at $500 MRR.
-
-The market for "boring automation that saves 10 hours a week" is wider than you think. It just doesn't look like a startup.---  
-*Originally published on [dev.to](https://dev.to). No dates, no hype — just systems that keep running.*
+If you want true passive income, buy dividend stocks. If you want to build systems that solve painful problems and get paid well for the operational burden, automation side hustles deliver. Just know what you're signing up for.
