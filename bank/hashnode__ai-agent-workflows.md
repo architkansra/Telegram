@@ -1,63 +1,58 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows That Actually Work in Production
+**AI Agent Workflows That Actually Hold Up**
 
-I spent six months last year debugging a customer support agent that worked perfectly in testing but hallucinated refund policies the moment real users touched it. The problem wasn't the model—it was the workflow architecture. Here's what I learned building agent systems that survive contact with reality.
+When I first started stitching together autonomous agents, I thought the hardest part would be getting the model to talk to itself. What I learned is that the real work is in the gaps between prompts—the way context accumulates, how failures cascade, and where you draw the line between "automated" and "hand-held."
 
-## The Architecture That Held Up
+Below is the workflow I actually use, built from repeatable patterns rather than hype. It’s not a magic loop; it’s a disciplined structure that keeps agents useful without turning into a debugging nightmare.
 
-My production stack settled on three layers:
+### The Four-Phase Pattern I Rely On
 
-**Orchestration layer**: LangGraph (not LangChain's older AgentExecutor). The state machine approach means I can inspect, pause, and replay any execution. A typical support ticket flow runs 12-15 nodes before resolution.
+Every workflow I build follows the same skeleton. The names of the functions or services may change, but the shape stays the same.
 
-**Tool layer**: Custom wrappers around existing APIs with strict schemas. Every tool returns typed Pydantic models, not raw JSON. The refund tool, for example, validates the order exists, checks the 30-day window, confirms the item is returnable, then calls Stripe. Four validation steps before one external call.
+1. **Define the objective in a single sentence**  
+   Before any code runs, I write the goal as if I’m briefing a new hire. No abstractions, no “optimize everything.” Just one clear outcome. Example: “Generate a 300-word summary of this research PDF and export it as Markdown.”
 
-**Observability layer**: LangSmith for tracing, but I export to Datadog for alerting. I track token usage per workflow type, latency at each node, and—critically—human escalation rate. My target: under 8% escalation on tier-1 tickets.
+2. **Plan the tool chain**  
+   I map out exactly which operations need to happen, in order. Usually this looks like:  
+   - Parse input (PDF → text)  
+   - Pass a cleaned prompt to the model  
+   - Extract structured data from the response  
+   - Write the output file  
+   I keep this as a simple list or a directed graph on a whiteboard. If I can’t draw it without a fancy tool, it’s too complex to automate reliably.
 
-## Concrete Patterns That Reduced Failures
+3. **Execute with bounded loops**  
+   Instead of “run until done,” I set a hard limit on iterations (usually 3–5) and a clear success condition. If the agent hits the limit, it stops and returns a status flag + partial results. This keeps the system from looping endlessly on a vague prompt.
 
-**1. Explicit state schemas with validation**
+4. **Validate and hand off**  
+   The final step isn’t “done.” It’s a quick validation pass—either a regex check, a length guard, or a human review flag. If it passes, the output moves to the next stage (email, database, dashboard). If not, the workflow logs the failure and stops.
+
+### Concrete Tools I’ve Found Stable
+
+I don’t chase every new framework. My go-to stack has been stable for years and keeps the code readable:
+
+- **Python** for the orchestration glue (no heavy dependencies, easy to debug)
+- **OpenAI function calling** (or any LLM that supports structured output) to turn model responses into executable data
+- **JSON Schema** for defining what the agent is allowed to produce—this is the single most effective guardrail I’ve added
+- A tiny custom loop script that reads the schema, calls the model, checks the output against the schema, and either proceeds or exits with a reason
+
+Here’s a stripped-down example of the loop I run (language-agnostic in spirit, but written in Python for reproducibility):
 
 ```python
-class SupportState(TypedDict):
-    ticket_id: str
-    customer_tier: Literal["free", "pro", "enterprise"]
-    order_history: list[Order]
-    proposed_resolution: Optional[Resolution]
-    escalation_reason: Optional[str]
-    retry_count: int
+MAX_ITER = 3
+for i in range(MAX_ITER):
+    response = model.call(system_prompt + user_prompt)
+    if schema.validate(response):
+        write_output(response)
+        break
+    else:
+        user_prompt = f"Previous attempt failed validation. Try again. Attempt {i+1}/{MAX_ITER}"
+else:
+    log_failure("Schema validation failed after maximum iterations")
 ```
 
-Every node receives and returns this exact shape. No optional fields creeping in. The `retry_count` alone caught a loop where the agent kept re-querying the knowledge base with slightly different phrasing—capped at 3 retries, then escalate.
+The `schema.validate()` call is where most of the reliability comes from. I define the expected keys, types, and constraints upfront, and the model learns to respect that boundary.
 
-**2. Tool result caching with TTL**
+### One Honest Trade-Off
 
-The product catalog gets queried constantly. I cache tool results in Redis with a 4-hour TTL. Reduced external API calls by 67% and cut average workflow latency from 4.2s to 1.8s. The cache key includes the tool name, parameters hash, and a version tag so I can invalidate selectively when the catalog updates.
-
-**3. Human-in-the-loop as a first-class node**
-
-Not an afterthought. The escalation node packages full context: conversation history, tools attempted, confidence scores, and a suggested resolution draft. My support team resolves escalated tickets in 2.3 minutes average because they're not starting from zero.
-
-**4. Deterministic fallback chains**
-
-For the refund tool: try Stripe API → if timeout, try idempotency key retry → if declined, check manual override table → if nothing, escalate with specific error code. Each step logs structured data. No "try/except pass" anywhere.
-
-## Measuring What Matters
-
-I track three metrics weekly:
-
-| Metric | Target | Current |
-|--------|--------|---------|
-| End-to-end resolution rate | >85% | 87% |
-| Median workflow latency | <3s | 2.1s |
-| Hallucination rate (sampled) | <0.5% | 0.3% |
-
-The hallucination rate requires manual review of 200 random conversations per week. Automated evals catch obvious format errors, but only human review catches "sounds right but wrong policy" errors.
-
-## The Honest Trade-off
-
-**Building this way is slower.** A new workflow type takes 2-3 days instead of 4 hours with a prompt-only approach. The state schemas, tool wrappers, tests, and observability instrumentation are real engineering work.
-
-But: I've had zero "agent went rogue" incidents in production. Zero midnight pages. The system fails visibly and recoverably—escalation with context, not silent corruption.
-
-If you're building a demo or internal tool with low stakes, the prompt-only approach is fine. For anything customer-facing where errors cost money or trust, invest in the architecture upfront. The debugging time you save later compounds.
+The trade-off I’ve accepted is **complexity vs. flexibility**. The more I constrain the workflow—strict schemas, hard iteration limits, explicit validation—the more
