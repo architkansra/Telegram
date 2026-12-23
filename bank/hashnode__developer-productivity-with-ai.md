@@ -1,117 +1,44 @@
 # Developer productivity with AI
 
-# How AI Actually Changed My Development Workflow (And Where It Still Falls Short)
+# I Stopped Measuring AI Productivity in Lines of Code and Started Measuring It in Decisions
 
-I've been writing code professionally for twelve years. The last two have been the first time I've genuinely changed how I work day to day.
+For about two years I chased the wrong metric. Every time I integrated an AI tool into my workflow, I'd count how many lines it generated, how many files it touched, how fast the PR got merged. The numbers looked impressive. My actual stress level did not drop, and the bugs I shipped did not decrease.
 
-Not because of a new framework. Not because of a language shift. Because I started treating AI as a pair programmer who never gets tired, never judges my variable names, and occasionally hallucinates entire APIs.
+What changed was a shift in what I asked the tools to do. Instead of "write this feature," I started asking "help me decide whether to write this feature." That single reframe did more for my throughput than any autocomplete ever did.
 
-Here's what that looks like in practice.
+## Where AI Actually Saves Me Time
 
-## The Setup That Stuck
+Not everywhere. In four specific places:
 
-I use Cursor as my daily driver. Before that, VS Code with Copilot. Before that, ChatGPT in a browser tab I kept alt-tabbing to. Each step reduced friction.
+1. **Triage, not implementation.** When a bug report lands, I paste the stack trace and the relevant file into a chat model and ask for three plausible root causes ranked by likelihood. I still verify each one, but I skip the 20 minutes of staring. Roughly half the time the first hypothesis is right.
+2. **Test scaffolding.** I don't let AI write my assertions, but I do let it generate the boilerplate: describe blocks, fixture setup, edge-case enumerations. I go from "empty test file" to "reviewing 15 cases" in two minutes. The review is where the value is.
+3. **Refactor narration.** Before a big rename or extraction, I ask the model to describe what will break and what won't, file by file. It's wrong about 30% of the time, but the act of reading its prediction forces me to think about boundaries I would have skipped.
+4. **Documentation for future-me.** I write a rough paragraph of what a function does; the model expands it into docstrings. Then I delete half of what it wrote because it's noise. Net time saved: small but real, and it compounds.
 
-My current configuration:
-- **Cursor** with Claude 3.5 Sonnet as the default model
-- **Custom instructions** that encode my team's conventions: TypeScript strict mode, functional components, React Query for server state, Zod for validation, no default exports
-- **A `.cursorrules` file** that's 80 lines long and grows every sprint
+## A Workflow I Actually Use
 
-The custom instructions matter more than the model choice. Without them, the AI writes code that *works* but doesn't match the codebase. With them, it writes code that passes code review on the first pass about 70% of the time.
+When I pick up a ticket, I run a fixed sequence. It takes about fifteen minutes and prevents the "AI generated a pile of code I don't understand" trap.
 
-## What I Actually Delegate
+1. **Write the constraint in plain English first.** One paragraph: what must be true when this is done, what must not change. No code yet.
+2. **Ask for an approach, not code.** I prompt with the constraint plus the relevant interfaces. I want a paragraph and maybe a sketch. If it proposes an approach I dislike, I argue with it in the chat until one of us concedes. This is the cheapest iteration in the whole process.
+3. **Generate a skeleton only.** Signatures, types, empty function bodies. Review that skeleton like a design doc. If the structure is wrong, nothing downstream saves you.
+4. **Fill one function at a time, with tests in front.** I write the test expectation myself, then ask the model to make it pass. This keeps the AI honest about behavior, not just syntax.
+5. **Do a manual diff review last.** I read every changed line. If I can't explain a line, I delete it or rewrite it. No exceptions.
 
-### Boilerplate That Follows Patterns
+Steps four and five are where most people skip, and skipping them is exactly how you ship code you don't own.
 
-Last week I needed a new admin dashboard section: list view with filtering, detail drawer, create/edit modal, delete confirmation. Three related entities. Standard CRUD.
+## Tools I Reach For
 
-I described the data model and the UI requirements in a single prompt. Cursor generated:
-- Zod schemas for all three entities
-- React Query hooks with proper invalidation
-- A reusable `DataTable` component with column definitions
-- The modal form with field-level validation
-- Optimistic updates for mutations
+I won't rank them because the landscape shifts and rankings rot. What I will say is that I split tools by job:
 
-Time: 22 minutes. Would have taken me 3-4 hours. The code wasn't perfect—I had to fix a few TypeScript errors and adjust the date picker formatting—but the structure was solid.
+- **Inline completion** for mechanical, low-risk code: getters, mappings, repetitive switch cases. High acceptance rate, low cognitive load.
+- **Chat-based models** for reasoning tasks: design discussion, debugging hypotheses, explaining unfamiliar code in a dependency I didn't write.
+- **Agent-style tools** only for tasks with a clear, verifiable end state and a tight scope. I do not let them roam across a whole repo unsupervised. Every time I have, I spent the next hour reverting.
 
-### Exploring Unfamiliar Codebases
-
-I joined a project using NestJS with a custom CQRS implementation. Instead of spending two days reading source, I asked Cursor to:
-1. Map the command/query bus architecture
-2. Show me how validation pipes integrate
-3. Find where audit logging happens
-
-It produced a markdown diagram with file references. I verified the key paths in 30 minutes. Saved me roughly a week of orientation.
-
-### Refactoring With Guardrails
-
-We had 40+ components using a deprecated `useApi` hook. The replacement `useQuery`/`useMutation` pattern required different error handling.
-
-I wrote a codemod specification, had Cursor generate the jscodeshift transform, ran it on a test branch, fixed the three edge cases it missed (custom error types, optimistic update rollbacks, and one component that manually managed loading state), then applied it across the repo.
-
-Total time: 2 hours. Manual migration would have been two days.
-
-## The Workflow That Emerged
-
-**Morning**: I write a spec in markdown. One to three paragraphs describing the feature, the data shapes, the edge cases I'm worried about. I save it as `specs/feature-name.md`.
-
-**Planning**: I ask Cursor to break the spec into tasks, estimate complexity, and flag dependencies. We iterate until the task list looks right. This replaces my old "stare at the ceiling" phase.
-
-**Implementation**: I work through tasks one at a time. For each:
-1. Write a failing test (or describe the test I want)
-2. Ask Cursor to implement
-3. Review the diff line by line
-4. Run tests, fix what breaks
-5. Commit with a conventional message
-
-**Review**: Before pushing, I ask Cursor to review my own changes against the spec and the team's style guide. It catches things I miss—missing error boundaries, inconsistent naming, forgotten cleanup functions.
-
-## Concrete Numbers From My Last Sprint
-
-| Metric | Before AI | After AI |
-|--------|-----------|----------|
-| Time to first working prototype (CRUD feature) | 4-6 hours | 45-90 minutes |
-| Code review iterations per PR | 2-3 | 1-2 |
-| Time spent on boilerplate | ~30% | ~8% |
-| Time spent on architecture decisions | ~15% | ~25% |
-| Bugs caught in review vs production | 60/40 | 80/20 |
-
-The architecture percentage went *up* because I'm not drowning in implementation details. That's the real gain.
-
-## Where It Still Fails Me
-
-**It cannot design systems.**
-
-I asked it to propose a migration strategy for moving from a monolithic PostgreSQL database to a polyglot persistence layer with event sourcing. It gave me a reasonable-sounding plan with diagrams and code samples.
-
-But it missed:
-- The operational complexity of running Kafka in our current infrastructure
-- The team's actual capacity for running distributed systems
-- The regulatory requirements around data residency that drove the current architecture
-- The fact that three other teams depend on direct database access for reporting
-
-It optimized for *technical elegance* without *organizational context*. That's not a model limitation—it's a context limitation. No amount of prompt engineering fixes "you don't know what you don't know."
-
-I still make architectural decisions. I just make them faster because the research phase is compressed.
+The specific product matters less than the habit of matching the tool to the risk level of the task.
 
 ## The Honest Trade-off
 
-**I've lost some muscle memory.**
+AI assistance raises my ceiling and lowers my floor at the same time. On good days I ship work that would have taken me twice as long, and it's genuinely better because I spent the saved time on design. On bad days I accept a suggestion I didn't fully read, and I pay for it in a debugging session that costs more than the time I saved. The asymmetry matters: the wins are small and frequent, the losses are large and occasional. Net positive only if I'm disciplined about review.
 
-Six months ago, I could write a React Query mutation with optimistic updates, rollback logic, and proper TypeScript generics from memory. Now I often tab-complete through Cursor's suggestion and realize I couldn't reconstruct it from scratch without reference.
-
-Is that a problem? For me, no—I've internalized the *patterns* even if the syntax lives in the tool. But a junior developer using this workflow might never build the mental model that lets them debug when the AI is wrong.
-
-If you're early in your career: write the boilerplate by hand at least once. Understand why the pattern works. Then automate it.
-
-## What I'd Tell My Past Self
-
-Start with the `.cursorrules` file. Spend two hours documenting your team's actual conventions—not the ideal ones, the *real* ones. The inconsistent error handling pattern. The weird date format the backend expects. The component naming scheme everyone follows but nobody documented.
-
-That file is the difference between "AI writes code" and "AI writes *your* code."
-
-And keep a `specs/` folder. Writing specs forces clarity. The AI is a mirror—if your thinking is fuzzy, the output is fuzzy. The spec is where you make it sharp.
-
----
-
-The tools will change. The models will improve. But the loop—specify, generate, review, integrate—is the durable part. That's the skill worth building.
+The discipline is the product. The tool is just a very fast intern who never gets tired and never gets careful unless I make them.
