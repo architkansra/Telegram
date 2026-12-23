@@ -1,110 +1,62 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practical Guide to Boosting Your Workflow
+# How I Use AI Agents to Run a Freelance Business (Without Losing the Human Touch)
 
-I’ve spent the past few years building a freelance business that blends human creativity with machine efficiency. What I’ll share here isn’t a one‑size‑fits‑all playbook; it’s a set of tried‑and‑true tactics that have helped me juggle multiple clients, meet tight deadlines, and keep my sanity intact. If you’re a designer, writer, developer, or any other type of freelancer looking to harness AI tools, read on.  
+I charge $85/hour for full-stack freelance work, and about 60% of my billable hours now involve an AI agent somewhere in the loop. That number surprised me when I first calculated it, because I still feel like I'm the one doing the work. The agents aren't replacing my judgment; they're absorbing the parts of the job I used to do on autopilot.
 
----
+Here is the actual setup, what I delegate, what I never delegate, and the one trade-off that almost made me stop.
 
-## 1. Define the Value You Offer
+## The stack I actually use
 
-Before you start adding AI agents to your workflow, answer two questions:
+I keep this deliberately boring and cheap.
 
-| Question | Why it matters |
-|----------|----------------|
-| **What unique skill do you bring?** | AI can automate routine tasks, but it can’t replace human insight, storytelling, or brand voice. |
-| **Which parts of your service are bottlenecks?** | Identify the tasks that consume the most time—research, drafting, design iterations, or client communication. |
+- **Claude** for writing, refactoring, and long-context reasoning. I pay for the pro tier and it earns its keep on any task over 200 lines of code.
+- **Cursor** as my editor, with the agent mode on for boilerplate and tests.
+- **n8n** (self-hosted) for glue: a webhook fires, an agent classifies the message, a draft reply lands in my inbox, I hit send or rewrite.
+- **A local SQLite database** logging every agent run, token cost, and whether I shipped the output unchanged. This is the only reason I know the 60% number.
 
-Example: A copywriter may find that drafting first‑draft emails and SEO keyword research eat up 30% of a 40‑hour project. Those are the spots where AI can shine.
+Total tooling cost: roughly $45/month. Everything else is prompt engineering and discipline.
 
----
+## What I delegate without thinking
 
-## 2. Build an AI Toolbox
+**First-pass code.** I describe the feature in a paragraph, paste the relevant files, and ask for an implementation plus tests. I read every line. I almost never accept the first output unchanged, but the scaffold saves me 40 minutes on a typical three-hour task.
 
-Here’s a list of AI agents and platforms that consistently deliver measurable results. I’ve grouped them by function:
+**Client communication drafts.** Status updates, scope-change emails, polite "this is out of scope" messages. The agent gets the tone right about 80% of the time. I edit for specifics and send.
 
-| Category | Tool | Typical Use | Cost (approx.) |
-|----------|------|-------------|----------------|
-| **Content Generation** | ChatGPT, Claude, Gemini | Drafting copy, brainstorming headlines, generating outlines | $10–$50/mo |
-| **Research & Summaries** | Otter.ai, Scribe, Notion AI | Transcribing meetings, summarizing PDFs, extracting key points | $10–$30/mo |
-| **Design & Image** | DALL‑E, Midjourney, Canva AI | Creating mockups, generating illustrations, quick photo edits | $20–$70/mo |
-| **Project Management** | Notion, ClickUp, Monday.com | Task automation, reminders, time tracking | $15–$30/mo |
-| **Client Communication** | Loom, Calendly, EmailScripter | Video proposals, scheduling, auto‑reply templates | Free–$30/mo |
+**Research and comparison.** "Compare these three auth libraries against these five criteria, with citations to their docs." I verify the citations. The agent is wrong about details often enough that I treat its output as a starting point, not an answer.
 
-*Tip:* Start with one or two tools that solve your biggest pain points, then expand as needed.
+**Test generation.** Given a function, produce edge cases. This is the single highest-ROI use. It catches bugs I would have missed and takes two minutes.
 
----
+## What I never delegate
 
-## 3. Integrate AI Into Your Workflow
+**Architecture decisions.** An agent will happily propose a microservice split for a CRUD app. The cost of a bad architecture is months of pain, and the agent has no stake in that pain.
 
-### 3.1. Kickoff & Briefing
+**Pricing and scope.** I tried letting an agent draft a proposal once. It underpriced by 30% because it optimized for "reasonable" rather than "what this specific client will pay." Pricing is judgment plus market knowledge, neither of which I can prompt in.
 
-- **Prompt Engineering**: Write a concise brief for your AI agent.  
-  *Example prompt for a copywriter*:  
-  ```
-  Generate a 600‑word article for a SaaS company targeting mid‑market tech managers. Tone: conversational, data‑driven. Include 3 key benefits, a call‑to‑action, and a 150‑character meta description.
-  ```  
-- **Version Control**: Save each draft in a shared folder (Google Drive, Notion). Label files by “Project – AI Draft – Date”.
+**Anything security-sensitive.** Auth flows, payment handling, anything touching user data. I write these by hand and review them twice.
 
-### 3.2. Drafting & Editing
+**Final client-facing copy.** Landing page copy, case studies, anything with my name on it. Agents produce competent, generic prose. Competent and generic is how you become invisible.
 
-1. **Initial Draft** – Let the AI produce the first version.  
-2. **Human Polishing** – Read through, adjust voice, add personal anecdotes, fact‑check.  
-3. **Client Review** – Send the polished draft with a short note explaining the AI’s role and any changes made.
+## The workflow that actually works
 
-### 3.3. Design & Visuals
+1. I write a one-paragraph spec before touching any tool. If I can't write it, the task isn't ready for an agent.
+2. I run the agent on a scoped subtask, not the whole feature.
+3. I review the diff like I'm reviewing a junior developer's PR. I'm looking for subtle wrongness, not syntax errors.
+4. I log the run: prompt, output, what I changed, time saved, cost.
+5. Monthly, I read the log and adjust. Tasks where I changed more than half the output stop getting delegated.
 
-- **Prompt for Visuals**:  
-  ```
-  Create a 1200x628px banner for a LinkedIn post about remote work benefits. Use a blue‑green color palette, include an icon of a laptop and a coffee mug, and add the text “Work Anywhere, Anytime” in bold.
-  ```
-- **Iterate Quickly**: Use AI to generate multiple variations; choose the best one and tweak manually if necessary.
+That last step is the one most freelancers skip. Without it you have no idea whether your agents are helping or just moving work around.
 
-### 3.4. Project Management Automation
+## The honest limitation
 
-- **Automated Check‑Ins**: Set up a Notion database that triggers a Slack message when a task is moved to “In Review”.  
-- **Time Tracking**: Use a simple timer script (e.g., a Zapier trigger that starts a Toggl timer when a Notion task enters “In Progress”).
+Here is the trade-off I almost quit over: **agents make me faster at producing code and slower at understanding it.**
 
----
+When I write a function by hand, I hold the whole model in my head. When I accept an agent's version, I understand the surface and miss the seams. Twice in one quarter I shipped code that passed tests and broke in production because I didn't deeply understand a code path the agent had generated. Both times the fix took longer than writing it myself would have.
 
-## 4. Pricing Strategy with AI
+My compromise: for any code I expect to maintain for more than three months, I rewrite the agent's output in my own style after it works. Slower upfront. Cheaper later. I treat the agent's version as a prototype I am allowed to throw away, not as the deliverable.
 
-AI reduces labor hours, so you can adjust your rates accordingly.
+## If you are starting out
 
-| Service | Traditional Rate (per hour) | AI‑Enhanced Rate | Rationale |
-|---------|-----------------------------|------------------|-----------|
-| Copywriting | $80 | $70 | 20% time saved on drafting |
-| Design | $90 | $75 | 25% time saved on mockup iterations |
-| Research | $60 | $50 | 30% time saved on data gathering |
+Pick one task you do every week that is genuinely tedious and well-defined. Automate that one thing for a month before adding anything else. Measure whether you actually saved time, not whether it felt faster. Most people skip the measurement and end up with a pile of half-working automations and a higher token bill.
 
-*Honest Limitation*: Clients may question the “human touch” if they see AI-generated content. Be transparent—explain that the AI is a tool to accelerate delivery, not a replacement for your expertise.
-
----
-
-## 5. Quality Control & Ethics
-
-1. **Fact‑Check**: AI can hallucinate. Always verify data, statistics, and citations.  
-2. **Plagiarism Check**: Run drafts through a plagiarism checker (Turnitin, Copyscape).  
-3. **Brand Consistency**: Maintain a style guide; feed it into the AI for consistent tone.  
-
----
-
-## 6. Scaling Up
-
-- **Template Library**: Store reusable prompts for common deliverables (e.g., “Monthly Newsletter” prompt).  
-- **Batch Work**: Group similar projects (e.g., several blogs) and let AI draft all at once.  
-- **Outsourcing AI Tasks**: Consider hiring a junior freelancer to handle AI‑driven research or basic design, freeing you to focus on higher‑value work.
-
----
-
-## 7. One Honest Trade‑Off
-
-While AI can slash drafting time by 30–50%, it often requires a learning curve to craft effective prompts and to sift through imperfect outputs. If you’re new to AI, the initial setup and experimentation can consume a significant portion of your first project. Plan a buffer of 10–15% extra time during onboarding to accommodate this.
-
----
-
-## 8. Final Thought
-
-Freelancing with AI agents isn’t about replacing your creative brain; it’s about amplifying it. By strategically selecting tools, crafting precise prompts, and maintaining rigorous quality checks, you can deliver faster, higher‑quality work, and keep your rates competitive. The best part? The same workflow stays fresh, no matter how long you’ve been in the game.  
-
-Happy freelancing, and may your AI agents be as reliable as your coffee machine!
+The agents are real leverage. They are also very good at making you feel productive while quietly eroding the deep understanding that makes you valuable. Keeping both of those facts in view is the whole job.
