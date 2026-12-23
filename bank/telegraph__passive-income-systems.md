@@ -1,119 +1,35 @@
 # Passive income systems
 
-# The Passive Income Systems That Actually Paid My Mortgage (And the Ones That Didn't)
+# How I Built Three Passive Income Systems That Run Without Me
 
-I built my first "passive" income stream in 2019. It was a $29 PDF guide on Notion templates for freelancers. Made $47 the first month. I thought I'd cracked the code.
+I used to think passive income meant money appearing while I slept. It does not. It means work you do once that keeps paying, but only after you build the machine. I run three systems now. Each took different upfront effort, different tools, and different maintenance.
 
-Three years and twelve failed projects later, I have four systems that genuinely run without me. Two cover my mortgage. One pays for groceries. The fourth funds my travel budget.
+## System 1: Digital templates
 
-Here's what actually works, what the gurus get wrong, and the specific numbers behind each.
+I sell spreadsheet templates for freelancers through Gumroad. I built them in Google Sheets, exported them as Excel files, and uploaded them to Gumroad with a simple product page. I price each template between $12 and $29. Gumroad handles payment processing and file delivery automatically. I do not touch orders after a customer buys.
 
----
+The setup took about forty hours: designing the sheets, writing the instruction tab, recording a five-minute walkthrough video, and setting up the checkout page. I drive traffic with a few evergreen blog posts that rank for specific problems freelancers search for, such as tracking quarterly taxes or invoicing clients. Once the posts are indexed, they bring traffic without new writing.
 
-## System 1: Digital Product Ladder (The Mortgage Payer)
+Typical result: one template at $19 sells enough copies each month to cover my software subscriptions and hosting. It is not life-changing money, but it is money that arrives without me logging in.
 
-**What it is:** A tiered product suite — free lead magnet → $27 entry product → $197 flagship course → $997 cohort program.
+## System 2: Affiliate content
 
-**The numbers:** 
-- 2,400 email subscribers (grown at ~150/month organically)
-- 3.2% conversion from free to $27
-- 18% conversion from $27 to $197
-- 4% conversion from $197 to $997
-- Monthly revenue: $4,200–$6,800 depending on cohort timing
+I run a small content site reviewing tools for independent consultants. I write comparison articles—three tools at a time, with pros, cons, and pricing—and include affiliate links. When someone clicks and signs up, I receive a commission. I use WordPress for the site, Ahrefs for keyword research, and ConvertKit for an email newsletter that notifies subscribers when I publish a new comparison.
 
-**The stack:**
-- ConvertKit for email (sequences, tags, automations)
-- Gumroad for $27 product (instant delivery, zero maintenance)
-- Circle for $197 course community + $997 cohort
-- Zapier connecting Stripe → ConvertKit → Circle (handles access automatically)
+The honest part: I spent roughly two hundred hours writing and optimizing the first thirty articles before the site earned more than $100 in a month. Affiliate income fluctuates based on traffic and commission rate changes, so I treat it as a supplement rather than a foundation.
 
-**The work that isn't passive:**
-- Writing one email per week (45 minutes)
-- Running the $997 cohort live twice yearly (6 weeks × 10 hours/week)
-- Updating course material quarterly (8 hours)
-- Answering complex questions in Circle (30 minutes/day)
+## System 3: Index fund dividends
 
-**The honest trade-off:** The $997 cohort *requires* me. I've tried recording it and selling as evergreen — conversion drops 60%. People pay for access to me, not just the curriculum. I accept this because the cohort generates 55% of this system's revenue in 12 weeks of work.
+This is the slowest system. I set up automatic monthly transfers into a low-cost total stock market index fund through a brokerage account. The fund pays dividends quarterly, which I reinvest automatically. I do not pick individual stocks. I do not check the balance daily.
 
----
+The math is simple but slow: if you invest $500 per month in a fund returning an average of 7 percent annually, the compounding effect becomes visible after several years. In the first twelve months, the dividend income is negligible. After five or ten years, the quarterly payouts are large enough to matter. This system requires the least maintenance but the most patience.
 
-## System 2: Affiliate Content Library (The Grocery Money)
+## How they fit together
 
-**What it is:** 47 comparison articles and "best X for Y" guides ranking for high-intent keywords. Each recommends 3–5 tools with affiliate links.
+I use the digital templates for immediate cash flow, the affiliate site for medium-term growth, and the index fund for long-term stability. None of them require my daily attention once they are running, but none of them started that way.
 
-**The numbers:**
-- 180,000 monthly organic sessions (per Ahrefs)
-- 2.1% click-through to affiliate links
-- 8.4% conversion on clicks
-- Average commission: $47
-- Monthly revenue: $1,100–$1,900
+## The limitation
 
-**The stack:**
-- WordPress + GeneratePress + Rank Math SEO
-- Ahrefs for keyword research ($129/month)
-- Surfer SEO for content optimization ($89/month)
-- ThirstyAffiliates for link management
-- Custom Google Sheet tracking: URL, target keyword, position, clicks, revenue, last updated
+The trade-off is upfront labor. You cannot buy passivity; you build it with active work first. Templates need updates when software changes. Affiliate links break when companies alter their programs. Index funds do not protect you from market downturns. Passive income is better described as "upfront income"—you do the work once, then collect later, but you still have to do the work.
 
-**The work that isn't passive:**
-- Updating 8–12 articles monthly (pricing changes, new features, screenshots)
-- Adding 2–3 new articles quarterly
-- Negotiating custom rates with vendors (2–3 calls/month)
-- Recovering from algorithm updates (happens ~2×/year, takes 3–4 weeks to stabilize)
-
-**The honest trade-off:** I don't own the traffic. A core update in March 2023 cut revenue 40% for six weeks. I mitigate this by building email capture into every article (12% opt-in rate), but the asset value is fragile. If Google de-indexes me tomorrow, this income vanishes.
-
----
-
-## System 3: Micro-SaaS Portfolio (The Travel Fund)
-
-**What it is:** Three tiny B2B tools solving specific workflow problems. Two acquired, one built.
-
-**The numbers:**
-- Tool A (acquired $12K): $380 MRR, 94% retention, zero support tickets last quarter
-- Tool B (acquired $8K): $220 MRR, 87% retention, 2–3 tickets/week
-- Tool C (built): $650 MRR, 91% retention, 5–8 tickets/week
-- Total: $1,250 MRR
-
-**The stack:**
-- All on Bubble.io (no-code, $34/month each)
-- Stripe for billing
-- Postmark for transactional email
-- Sentry for error tracking
-- Notion for feature requests + changelog
-- Crisp.chat for support (free tier)
-
-**The work that isn't passive:**
-- Tool C needs weekly deployment (I'm still adding features)
-- Tool B needs migration off legacy database (postponed 3×)
-- Annual renewal negotiations with Bubble (pricing changes yearly)
-- Tax compliance across 3 countries where users pay VAT
-
-**The honest trade-off:** Acquisition looked easier than building. It wasn't. Tool A had undocumented spaghetti code — took 40 hours to understand before first fix. Tool B's seller disappeared after transfer; I reverse-engineered the auth system. Buying "passive" SaaS often means buying someone else's technical debt.
-
----
-
-## System 4: Print-on-Demand Niche Store (The Experiment That Stuck)
-
-**What it is:** 200 designs across 12 hyper-specific niches (vintage mushroom foraging, mechanical keyboard enthusiasts, urban bat rehabilitation — real niches, real buyers).
-
-**The numbers:**
-- 3,400 orders lifetime
-- $14.20 average order value
-- $4.80 average profit per order
-- Monthly profit: $300–$900 (highly seasonal, peaks Q4)
-- 60% of sales from organic Etsy search, 25% Pinterest, 15% direct
-
-**The stack:**
-- Printful for fulfillment (integrates with Etsy + Shopify)
-- Etsy for marketplace traffic ($0.20/listing + 6.5% fee)
-- Shopify for brand store ($29/month) — 15% of revenue
-- Canva Pro for design ($120/year)
-- eRank for Etsy SEO ($10/month)
-- Placeit for mockups ($15/month)
-
-**The work that isn't passive:**
-- Uploading 15–20 new designs monthly (trends shift fast)
-- Refreshing thumbnails quarterly (CTR drops 30%+ on stale mockups)
-- Handling customer service for sizing/shipping issues (Printful errors happen ~2% of orders)
-- Running Q
+If you want to start, pick one system, not all three. Build the machine, let it run, and add another only after the first one requires less than an hour of maintenance per month.
