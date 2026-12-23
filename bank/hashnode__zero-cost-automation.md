@@ -1,97 +1,115 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run 47 Daily Tasks Without Paying for Tools
+# Zero-Cost Automation: Building Production Workflows Without Spending a Dollar
 
-I used to spend $340 a month on automation subscriptions. Zapier's Team plan, Make's Pro tier, a handful of single-purpose SaaS tools that each solved one narrow problem. Then a client project forced me to rebuild everything on a $0 budget. Three years later, I haven't gone back.
+I've spent the last three years automating everything from invoice processing to social media scheduling without paying for a single SaaS subscription. My monthly tool bill sits at $0. Here's how I do it, where it breaks, and what I'd tell my past self.
 
-Here's the stack that replaced all of it, the specific workflows I run, and the one trade-off nobody mentions in the tutorials.
+## The Stack That Costs Nothing
 
-## The Core Stack
+**Core runtime:** GitHub Actions (2,000 free minutes/month on private repos, unlimited on public). I run 47 workflows across 12 repositories. My heaviest—a daily ETL pulling 3,400 rows from Airtable, transforming with Python, pushing to PostgreSQL—takes 3 minutes. That's 90 minutes/month. Plenty of headroom.
 
-**n8n self-hosted on a $5 DigitalOcean droplet** — This is the only money I spend, and it's optional. You can run n8n locally or on any VPS. The Community Edition gives you 400+ nodes, custom functions, webhooks, and no execution limits. I process roughly 12,000 workflow runs per month on a 1GB RAM droplet at 15% CPU utilization.
+**Scheduling:** Cron syntax in workflow YAML. No external cron service needed.
 
-**PostgreSQL on the same droplet** — n8n's default SQLite works fine under light load. Switch to Postgres once you hit ~50 concurrent executions or need reliable queue persistence. The migration takes 20 minutes using n8n's built-in CLI command.
+**Secrets management:** GitHub Environments with environment-specific secrets. Production gets its own approval gate. Staging auto-deploys.
 
-**Cloudflare Tunnel** — Exposes my local n8n instance to the internet without opening ports, managing SSL certs, or configuring nginx. Free for personal use. Adds ~50ms latency per request, negligible for async workflows.
+**Notifications:** Discord webhooks for success/failure alerts. Slack webhooks work identically. Zero cost, instant delivery.
 
-**GitHub Actions** — Handles scheduled jobs, repository dispatch events, and any workflow that needs to run in a clean environment. 2,000 free minutes/month on private repos. I use it for weekly report generation, dependency audits, and backup verification.
+**Data storage:** 
+- PostgreSQL on Supabase free tier (500MB, 2 projects)
+- Redis on Upstash free tier (10k requests/day, 256MB)
+- S3-compatible on Cloudflare R2 (10GB free, no egress fees)
 
-**Google Apps Script** — The glue layer for anything Google Workspace. Reads/writes Sheets, sends Gmail, manages Drive files, creates Calendar events. Zero cost, runs on Google's infrastructure, 30-second execution limit (6 minutes for Workspace accounts).
+**APIs:** Every service I integrate with has a generous free tier. Notion (1,000 requests/3 minutes), Airtable (5 requests/second), Google Sheets (500 requests/100 seconds). I've never hit a limit because I batch and cache.
 
-**Python scripts on cron** — For data transformation, API pagination, file processing, and anything that needs real libraries (pandas, requests, beautifulsoup4). Runs on the same droplet via systemd timers.
+## A Real Workflow: Invoice → Notion → Email
 
-## Workflow 1: Lead Capture → Enrichment → CRM → Slack
+Every Monday at 6 AM UTC, this runs:
 
-**Trigger:** Typeform webhook → n8n
+```yaml
+name: Weekly Invoice Sync
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python sync_invoices.py
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+```
 
-**Steps:**
-1. Validate payload schema (reject malformed submissions instantly)
-2. Clearbit enrichment via HTTP Request node — company size, tech stack, funding history
-3. Dedupe against Airtable base (primary key: email domain + role)
-4. Create Pipedrive deal with custom fields mapped from enrichment data
-5. Post formatted card to #leads Slack channel with "Claim" button (interactive component → n8n webhook → assigns deal owner)
-6. Log everything to PostgreSQL audit table with correlation ID
+The Python script:
+1. Queries Gmail for PDF attachments from `invoices@` sender (last 7 days)
+2. Extracts vendor, amount, date via `pdfplumber` + regex (94% accuracy, I review the other 6%)
+3. Checks Notion database for existing entry (dedupe on vendor + amount + date)
+4. Creates new pages for net-new invoices
+5. Posts summary to `#finance` Discord channel
 
-**Execution time:** 2.3 seconds median, 8 seconds p95
-**Monthly volume:** ~850 runs
-**Cost:** $0 marginal
+Total runtime: 42 seconds. Cost: $0.
 
-The Clearbit call is the only external API with rate limits (600/minute on free tier). I batch enrichments via a nightly cron job for bulk imports.
+## The Pattern I Use Everywhere
 
-## Workflow 2: Invoice Generation → Delivery → Reconciliation
+**1. One script, one job.** Each workflow does one thing. Easier to debug, easier to retry, easier to read six months later.
 
-**Trigger:** Stripe `invoice.paid` webhook → n8n
+**2. Idempotency keys everywhere.** Every external write uses a deterministic key: `sha256(vendor + amount + date)`. Re-runs don't create duplicates.
 
-**Steps:**
-1. Fetch line items, customer metadata, tax rates
-2. Render HTML template with Jinja2 (custom Function node) → convert to PDF via `wkhtmltopdf` binary on droplet
-3. Upload to Google Drive (Apps Script web app endpoint) → returns file ID
-4. Email PDF via SendGrid free tier (100/day) with dynamic template
-5. Create Xero invoice via API (idempotency key = Stripe invoice ID)
-6. Daily reconciliation job (GitHub Actions, 2 AM UTC): pull Stripe payouts, match against Xero bank transactions, flag discrepancies to Google Sheet
+**3. Structured logging to stdout.** GitHub Actions captures it all. I grep for `ERROR` or `WARN` in the UI. No logging service needed.
 
-**Tools involved:** n8n, Python (pdf generation), Apps Script, GitHub Actions, SendGrid free tier
-**Monthly volume:** ~320 invoices
-**Failure rate:** 0.3% (almost always Stripe metadata missing tax_number for EU customers)
+**4. Local-first development.** I run every script locally with a `.env` file before pushing. `act` (the local GitHub Actions runner) catches YAML syntax errors, but I mostly just run `python script.py` directly.
 
-## Workflow 3: Content Pipeline — Idea → Draft → Publish → Distribute
+**5. Secrets in 1Password, synced via CLI.** `op inject -i template.env -o .env` pulls 40+ secrets into local dev. Same secrets go to GitHub via `gh secret set` in a bootstrap script. Rotate once a quarter, takes 12 minutes.
 
-**Trigger:** Manual n8n form (I fill it on my phone) OR scheduled cron for recurring series
+## Where It Gets Painful
 
-**Steps:**
-1. Create Notion page in "Content Pipeline" database with status = "Drafting"
-2. Trigger n8n workflow that:
-   - Fetches top 10 Google results for target keyword (SerpAPI free tier: 100 searches/month)
-   - Extracts headings, word counts, common subtopics via Python + BeautifulSoup
-   - Generates detailed outline using local Ollama instance (llama3.1:8b) — prompt template stored in n8n credentials
-   - Writes outline back to Notion page
-3. When I move status to "Review," GitHub Action picks it up:
-   - Pulls Notion content via API
-   - Converts to Markdown with front matter
-   - Commits to `content/posts/` branch
-   - Opens PR with preview link (Netlify deploy preview)
-4. On merge: static site builds, deploys to Cloudflare Pages
-5. Distribution workflow (n8n, runs 1 hour post-publish):
-   - Creates LinkedIn post via API (personal token)
-   - Schedules 3 tweets via Buffer free tier (10 posts/month)
-   - Adds to newsletter queue (Buttondown API, free tier: 1,000 subscribers)
-   - Pings IndexNow API for instant Bing/Yandex indexing
+**Debugging flaky third-party APIs.** Notion returns 500s roughly 0.3% of requests. Airtable rate-limits silently if you burst. Google OAuth tokens expire every 7 days unless you request offline access and store the refresh token properly. I have a `retry_with_backoff` decorator I copy into every project:
 
-**Time from "I have an idea" to "published and distributed":** 12 minutes of my active time, 45 minutes wall-clock
-**Monthly volume:** 8-12 articles
-**Cost:** $0 (Ollama runs locally on same droplet, 4GB RAM allocated)
+```python
+import time
+import random
+from functools import wraps
 
-## Workflow 4: Infrastructure Monitoring → Alerting → Auto-Remediation
+def retry_with_backoff(max_retries=3, base_delay=2):
+    def decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            for attempt in range(max_retries):
+                try:
+                    return func(*args, **kwargs)
+                except Exception as e:
+                    if attempt == max_retries - 1:
+                        raise
+                    delay = base_delay * (2 ** attempt) + random.uniform(0, 1)
+                    time.sleep(delay)
+            return wrapper
+    return decorator
+```
 
-**Trigger:** Prometheus alerts → Alertmanager → n8n webhook
+**No observability stack.** When something fails at 3 AM, I get a Discord message with a stack trace. That's it. No distributed tracing, no metrics dashboard, no alerting on latency percentiles. If the workflow succeeds but takes 4x longer, I won't know until I check manually.
 
-**Steps:**
-1. Parse alert labels/annotations
-2. Check runbook repository (GitHub) for matching remediation playbook
-3. If playbook exists and confidence > 0.8: execute via SSH (restart service, clear disk, scale replica)
-4. Post result to #ops Slack with "Undo" button (reverts action via inverse playbook)
-5. If no playbook or low confidence: page on-call via Opsgenie free tier (5 users)
-6. Log all actions to PostgreSQL with before/after state snapshots
+**The honest trade-off:** You trade operational visibility for zero cost. I accept this because these are internal tools, not customer-facing systems. If you're building something where downtime costs money, pay for Datadog or Honeycomb. The $0 stack has blind spots.
 
-**Playbooks I've written:** 23
-**Auto-remediation success rate:** 67% (mostly
+## What I'd Build Next Time
+
+A tiny wrapper around GitHub Actions API to give me:
+- Workflow run history searchable by tag
+- Automatic re-run of failed jobs with exponential backoff
+- Slack/Discord button to trigger manual runs with parameters
+
+Currently a 200-line FastAPI app on my backlog. Maybe next quarter.
+
+## Start Small
+
+Pick one repetitive task. Write a script that does it. Put it in a repo. Add a workflow file. Push. Watch it run. Fix the three things that break. Repeat.
+
+The compounding value isn't in any single automation—it's in the library of reliable, zero-cost building blocks you accumulate. My 47 workflows share a common `utils/` directory. New automations take hours, not days.
+
+The bill stays at $0. The time saved compounds.
