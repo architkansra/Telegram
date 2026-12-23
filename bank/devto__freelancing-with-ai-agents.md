@@ -1,55 +1,30 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practitioner’s Guide
+# Freelancing with AI Agents: A Practical Workflow
 
-I have built a steady stream of AI‑augmented freelance work by treating large language models as reliable assistants rather than magic bullets. The core of my workflow revolves around three concrete steps: task selection, agent configuration, and client delivery.
+I started using AI agents for client work after a project that should have taken two weeks dragged into six. The bottleneck wasn’t coding. It was copying data between a CRM, a spreadsheet, and a Slack channel. I built a small agent to handle the handoffs. The client paid a flat fee, I delivered in three days, and the margin changed everything.
 
-## Choose tasks that benefit from autonomous prompting  
+## What an agent actually does
 
-I focus on repeatable, knowledge‑intensive activities where a well‑crafted prompt can replace hours of manual research. Typical projects include:
+An agent is an LLM with access to tools and the ability to chain steps without me clicking every button. It is not a chatbot, and it is not magic. It is a script that decides which tool to use next based on the output of the previous step.
 
-* Generating SEO‑optimized blog outlines (average 3 000 words per outline)  
-* Drafting email sequences for sales funnels (5‑7 emails per sequence)  
-* Creating code snippets and documentation for niche libraries (average 2 hours of developer time saved per snippet)  
+In my work, an agent usually handles three things: gathering information, transforming it, and delivering it somewhere useful. I still write the prompts, choose the tools, and review the results. The agent does the repetitive movement between them.
 
-I avoid one‑off creative pieces that require deep personal voice; those remain human‑only.
+## The stack I use
 
-## Set up an agent stack with concrete tools  
+I keep the stack boring so I can debug it at 11 p.m. without learning a new framework.
 
-1. **Framework** – I use LangChain for orchestration because it lets me chain prompts, memory, and external APIs without writing boilerplate code.  
-2. **Model access** – My primary endpoint is the OpenAI GPT‑4 API (128 k token context). I keep the cost predictable by setting a hard ceiling of $0.02 per 1 000 tokens, which translates to roughly $5 per day for a 250 k token budget.  
-3. **Prompt engineering** – I write prompts that include a clear role (“You are a concise technical writer”), a constraint (max 250 tokens), and a format example (JSON array). I test each prompt with a sample input and verify the output against a checklist before delivering to a client.  
-4. **Monitoring** – I log every API call in a Google Sheet, noting token count, response time, and any hallucination flags. This log lets me spot patterns, such as a 3 % increase in irrelevant citations when the temperature is set above 0.7.
+- **Orchestration:** CrewAI for role-based agents, n8n for glue between services
+- **Browser automation:** Browserbase for headless scraping when an API is not available
+- **LLM provider:** Anthropic or OpenAI API, keys stored in environment variables
+- **Client docs and task tracking:** Notion and Linear
+- **Payments:** Stripe for invoices and retainers
+- **Hosting:** A $5 Linux VPS running Python scripts via cron
 
-## Price your services with transparent calculations  
+I do not use low-code AI builders for client work. If I cannot read the code, I cannot fix it when a website changes its HTML structure.
 
-I calculate my hourly rate by factoring in three components:
+## A typical project from start to finish
 
-* **Base labor** – I estimate the time a human would need (e.g., 4 hours for a blog outline).  
-* **AI overhead** – I add 0.5 hours for prompt design, testing, and quality review.  
-* **Platform fees** – I allocate 15 % of the total to cover the AI API cost and any marketplace commission.
+Here is how I handled a recent engagement for a sales consultancy. The client needed monthly lead lists enriched and routed to their sales reps.
 
-For a typical 4‑hour blog outline, the calculation looks like this:
-
-* Base labor: 4 hours × $50 / hour = $200  
-* AI overhead: 0.5 hour × $50 / hour = $25  
-* Subtotal: $225  
-* Platform fees (15 %): $34  
-
-**Final price:** $259, which I round to $260 for simplicity. Clients see a clear breakdown, and I maintain a healthy margin even after API expenses.
-
-## Workflow for delivering AI‑augmented work  
-
-1. **Kick‑off call** – I confirm the client’s desired output format and any brand voice guidelines.  
-2. **Prompt creation** – I draft the prompt, run a quick test, and iterate until the output meets the word‑count and style constraints.  
-3. **Generation** – I trigger the agent with the final prompt, capture the response, and run a sanity check for factual accuracy.  
-4. **Review & edit** – I spend roughly 30 % of the original estimate reviewing the AI output, fixing any mis‑cited sources or tone mismatches.  
-5. **Delivery** – I package the final artifact in the client’s preferred format (Google Doc, Markdown file, or PDF) and send a brief summary of the steps taken.
-
-## Honest limitation / trade‑off  
-
-The biggest trade‑off I face is **cost volatility**. While the per‑token price is predictable, sudden spikes in API usage — often caused by longer contexts or higher temperature settings — can push my marginal cost above the initial estimate. To mitigate this, I cap the maximum token count per request and enforce a hard budget per project, but this sometimes forces me to truncate output and ask the client for clarification, which can affect satisfaction.
-
-## Closing thoughts  
-
-Treating AI agents as a disciplined teammate has
+**Step
