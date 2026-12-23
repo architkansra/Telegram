@@ -1,4 +1,3 @@
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-23T02:39:50Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T02:39:50Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T02:39:51Z"}
 {"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: thailand vs uzbekistan - 6h window, sab content works isko use karenge", "ts": "2026-12-23T02:39:52Z"}
@@ -398,3 +397,4 @@
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): jahid ahmed hdfc bank exit", "ts": "2026-12-23T06:23:26Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Content automation", "ts": "2026-12-23T06:23:45Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Content automation", "ts": "2026-12-23T06:24:08Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 32/40, queue total 8, bank total 5", "ts": "2026-12-23T06:24:21Z"}
