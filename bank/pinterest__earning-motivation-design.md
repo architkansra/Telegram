@@ -1,35 +1,45 @@
 # Earning motivation design
 
-# How I Design Earning Motivation Pins That People Actually Save
+# How I Design Earning Motivation That Actually Sticks
 
-I spent six months posting motivation quotes over stock photos before I realized nobody was saving them. The pin looked fine in my feed, but saves hovered around four per post and outbound clicks were nearly zero. The problem wasn't the message. It was that the design asked people to feel inspired instead of asking them to do one specific thing.
+I stopped relying on willpower to hit my income goals about two years ago. The shift happened when I treated motivation like a UI problem instead of a mood problem. Here is the system I built, the specific tools I use, and the one trade-off I still wrestle with.
 
-Here's the system I rebuilt around, step by step.
+## The core idea: make progress visible in three layers
 
-## The Single-Action Rule
+When earnings feel invisible, motivation collapses. I design visibility across three layers: **daily micro-progress**, **weekly trend**, and **milestone moments**.
 
-Every pin now has exactly one action verb in the title text. Not "Manifest Your Dream Income." Not "You Got This." Instead: "Track 5 Small Wins This Week" or "Write Your First Sales Email Tonight." One verb, one object, one time boundary implied by the verb itself (track, write, send, list). I limit the title to seven words maximum because Pinterest crops aggressively on mobile and anything beyond seven words gets truncated in the feed preview.
+**Layer 1 — Daily micro-progress.** Every morning I open a single Notion database row labeled with the date and log one number: yesterday's revenue. Not projected revenue, not pipeline. Just what landed. I keep this under 30 seconds. The point is not accuracy; the point is the act of seeing a number exist. A zero is allowed. A zero logged is better than a zero ignored.
 
-## The 2:3 Canvas With A Locked Safe Zone
+**Layer 2 — Weekly trend.** Every Friday I copy seven daily numbers into a simple Google Sheet with a sparkline. The sparkline is the entire point. A flat line for four days followed by a small bump teaches my brain that effort and result are separated by lag. I stopped checking daily analytics after this because the weekly view filters out noise.
 
-I build in Canva at 1000 × 1500 pixels. I keep all text inside a centered safe zone of 800 × 1200. Titles go in the top third, never the bottom, because the Pinterest overlay buttons (save, share) sit at the bottom-right and eat anything placed there. I've lost a headline to a "Save" button enough times to learn.
+**Layer 3 — Milestone moments.** I defined five income milestones in advance: first $100 day, first $500 week, first $2,000 month, first $10,000 quarter, first six-figure year. Each one has a pre-planned reward that costs under $50 — a specific restaurant, a specific book, a specific plant. The reward is chosen before the milestone so there is no decision fatigue at the moment of achievement.
 
-## The Earned-Progress Visual
+## The visual design rules I follow
 
-Motivation pins fail when they feel like wallpaper. I add one progress element: a checklist with two items already checked, or a progress bar filled to roughly forty percent. Not one hundred percent, because completion feels finished and finished doesn't prompt action. Forty percent says "you've started, keep going." I use Canva's built-in progress bar shape and set the fill color to a single accent, never a gradient.
+I am not a designer, but I learned these rules from watching what actually changed my behavior:
 
-## Typography That Survives Compression
+1. **One metric per screen.** My Notion dashboard shows revenue first, everything else below the fold. Subscribers, traffic, and conversion rates live on a second page. When four metrics compete, none of them feel urgent.
 
-Headline: 72pt minimum, bold, sans-serif. I use Montserrat or Inter. Subtext: 36pt, regular weight, max two lines. Anything smaller than 36pt turns to mush when Pinterest compresses the thumbnail. I test every pin by zooming out in Canva to twenty-five percent before exporting; if I can't read the headline at that zoom, it won't survive the feed.
+2. **Color means direction, not status.** Green only appears when a number is higher than the same day last week. Red appears for decline. Gray means "no data yet." I do not use red for "below target" because targets are arbitrary and I do not want to train myself to feel bad about arbitrary lines.
 
-## Color: Two Plus One
+3. **Progress bars, not countdowns.** A progress bar filling toward $500 feels different from "47 days left." Countdowns create anxiety. Progress bars create momentum. I use Tally.so to embed a live progress bar on my phone's home screen via a widget.
 
-Background in a muted neutral — I use #F5F1EB most often. Text in near-black, #1A1A1A, not pure black because pure black reads as harsh on mobile screens. One accent color for the progress element and the single call-to-action button shape. I rotate the accent across a saved palette of six colors so a board doesn't look like one repeated pin. That palette took me about an hour to build and it prevents the "same pin syndrome" where everything looks identical after twenty posts.
+4. **Celebrate in the same place you track.** My milestone rewards are logged in the same Notion database as the daily numbers, in a column called "marked." The visual of a checkmark next to a number reinforces that the system works.
 
-## The Caption Formula
+## The Pinterest pin design specifically
 
-Title field: the action-verb phrase plus a benefit in under fifty characters. Description: one sentence expanding the action, then three bullet points of what's inside the linked content, then a closing question. I never put hashtags in the description anymore — they read as spam and Pinterest's search doesn't weight them the way it used to in my experience.
+For the pin itself, I use Canva with a 1000x1500 template. The layout: a single large number at top (the milestone), a sparkline across the middle, and three words at the bottom. No screenshots of dashboards. No stock photos of laptops. The pin is meant to be saved, not scrolled past, so it has to read as a complete thought in under two seconds.
 
-## Honest Limitation
+## The honest trade-off
 
-This system works for pins that link to a specific resource — a template, a worksheet, a short guide. It does not work well for abstract mindset content. When I tried to apply the single-action rule to posts about "building resilience" or "overcoming fear of failure," the titles felt forced and the saves dropped back to baseline. Motivation pins that perform need a concrete deliverable on the other end of the click. If you don't have that deliverable yet, the right move is to build the deliverable first and design the pin second. I learned that by wasting about forty pins on ideas with nothing behind them.
+This system works for me because I am intrinsically numbers-oriented. I enjoy watching a line move. The limitation: if your motivation is primarily social or purpose-driven, a personal dashboard will feel hollow. I have friends who earn more than I do and track nothing because their drive comes from client relationships, not revenue graphs. For them, I recommend a different layer entirely — a "wins" log where you write one sentence about who you helped each day. I tried that and it felt like homework, so I stayed with numbers. Know your type before you build the system.
+
+## Tools recap
+
+- Notion (free tier) for daily logging
+- Google Sheets with sparklines for weekly trend
+- Tally.so for embedded progress bar on phone
+- Canva for pin design
+- A physical notebook as backup when screens feel like noise
+
+Start with layer one only. Add the others only when the habit is automatic.
