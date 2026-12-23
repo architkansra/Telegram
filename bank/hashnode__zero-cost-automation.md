@@ -1,52 +1,58 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The System I Use to Remove Repetitive Work
+# Zero-Cost Automation: The Stack I Actually Run for Free
 
-I used to spend roughly six hours a week copying data between tools, sending follow-up emails, and reformatting content for different channels. None of it required judgment. All of it was copy-paste. The fix was not a new app or a paid subscription; it was a rule I still follow: **do not pay for automation until a free version has already proven its value.**
+I've been automating parts of my workflow for years, and the honest truth is that 80% of my automations cost me nothing to run. Not "free trial" nothing. Actually free. The catch is that you trade money for attention, and most people aren't willing to pay that bill.
 
-This article is the exact system I use. It is not theoretical. Every tool mentioned has a free tier I have actually run in production.
+Here's the stack, the limits I've hit, and the one place I finally started paying.
 
-## The Rule That Keeps Costs at Zero
+## What "Zero-Cost" Actually Means
 
-Before I build anything, I write the workflow on paper in three lines:
+Free tiers exist because companies want you hooked. That's fine — use them honestly. A zero-cost automation is one where you stay inside the free limits permanently, not one where you'll "upgrade later." If your automation breaks the moment you hit a paywall, it was never free; it was a demo.
 
-1. **Trigger** — what event starts it (a form submission, a new row, a scheduled time).
-2. **Action** — what happens next (send email, create task, post message).
-3. **Log** — where proof of completion is stored (a spreadsheet row, a database record).
+The rule I follow: if an automation would cost money to scale, I only build it if the free tier covers my actual usage by at least 3x. That buffer is what keeps it free through normal growth.
 
-If I cannot describe the workflow in those three lines, it is too complex for a free tier and I break it into smaller pieces. That single constraint has saved me from building brittle automations that silently fail.
+## The Stack
 
-## A Real Workflow: Lead Capture to First Reply
+**Make.com** — 1,000 operations per month on the free tier. I use this for anything that needs visual branching. One "operation" is one module execution, so a 5-step scenario burns 5 ops per run. 1,000 ops sounds like a lot until you realize a scenario running every 15 minutes eats ~14,400 ops/month. I set schedules to hourly or daily for free-tier scenarios and never touch sub-hourly polling.
 
-This is the automation that removed the most manual work for me. It runs entirely on free tiers.
+**n8n self-hosted** — This is the real workhorse. I run it on a free Oracle Cloud Always Free instance (2 OCPU, 1GB RAM, runs 24/7). Unlimited executions. The setup took me an afternoon: Docker, a reverse proxy, basic auth. The trade-off is that I'm now the sysadmin. When it goes down at 2am, nobody calls me except me.
 
-**Trigger:** Someone submits a contact form (I use Tally, free tier).
+**Google Apps Script** — Still the most underrated free automation tool. Triggers run every minute, there's no ops limit beyond execution time (6 minutes per run), and it talks to every Google service natively. I use it for email triage, Sheets transformations, and Drive file routing. The editor is clunky and debugging is painful, but it's been running reliably for years.
 
-**Steps:**
-1. Tally sends a webhook to Make (free tier, 1,000 operations/month).
-2. Make creates a row in Google Sheets with timestamp, name, email, and message.
-3. Make sends me a Discord message with the lead details so I can reply fast.
-4. Make sends the submitter a templated confirmation email via Gmail.
+**GitHub Actions** — Free for public repos, 2,000 minutes/month for private. I use it for scheduled scraping and data pulls. Cron syntax, YAML config, logs included. The limitation: you can't easily store state between runs, so I push results to a Google Sheet or a free Supabase project.
 
-**Total build time:** about 40 minutes the first time. **Time saved per week:** roughly 90 minutes of copying and replying.
+**IFTTT** — I barely use it anymore, but the free tier still gives you 2 applets. Good for simple phone-to-service bridges. That's it. Don't build business logic here.
 
-The honest limitation shows up here: Make's free tier counts each module execution as one operation. A four-step flow burns four operations per lead. At around 250 leads per month, I hit the ceiling. That is the moment I either upgrade or move the flow to self-hosted n8n.
+**Supabase free tier** — 500MB database, 1GB storage, 50,000 monthly active users. I use it as a state store for n8n workflows that need to remember things between runs. The free project pauses after a week of inactivity, which has bitten me twice. I now have a cron job pinging it every 6 days.
 
-## The Free-Tier Stack I Actually Use
+## A Concrete Example: Lead Capture to CRM
 
-| Tool | Free Limit | Best For |
-|------|-----------|----------|
-| Make | 1,000 operations/month | Visual multi-step flows |
-| Zapier | 100 tasks/month, single-step only | Simple one-trigger-one-action |
-| n8n (self-hosted) | Unlimited (you pay hosting) | Complex branching logic |
-| GitHub Actions | 2,000 minutes/month | Scheduled scripts, scraping, deploys |
-| Google Apps Script | Free with Google account | Sheet/email/drive glue |
-| Airtable | 1,000 records/base | Lightweight databases |
-| Notion | Free personal workspace | Knowledge base and content calendar |
-| Tally | Unlimited forms and submissions | Form capture |
+Here's one I built that saves me about 4 hours a week.
 
-Two notes from experience. First, Google Apps Script has a six-minute execution limit per run, so it is wrong for long jobs but perfect for "send this digest email at 09:00." Second, self-hosted n8n is only truly free if you already run a server; otherwise the cheapest VPS becomes your real cost. I run mine on a low-cost VPS I use for other things, so the marginal cost is zero.
+**The problem:** Leads come in via a web form, a Typeform, and occasionally a forwarded email. They were landing in three places and I'd manually copy them into a Notion database.
 
-## Where Zero-Cost Breaks Down
+**The build:**
+1. Typeform has a webhook on submission. I pointed it at an n8n workflow.
+2. The workflow normalizes the payload — name, email, source, timestamp — using a Set node.
+3. It checks Supabase for an existing contact by email. If found, it appends a "touch" record. If not, it creates a new contact row.
+4. It then creates a Notion database page via the Notion API node.
+5. For the email leads, I have a Gmail filter that labels them "lead-inbound." An Apps Script runs every 5 minutes, reads unread labeled emails, extracts the sender and subject, and POSTs to the same n8n webhook. One endpoint, multiple sources.
 
-This is the part most automation content skips. Free tiers work until
+**Cost:** $0. Time to build: about 6 hours over two evenings. Maintenance: maybe 20 minutes a month when a field name changes upstream.
+
+**The honest part:** The email parsing breaks whenever someone sends a lead with an unusual subject line. I've spent more time tuning that regex than I care to admit. A paid tool like Zapier with better email parsing would handle it, but I'm stubborn.
+
+## The Trade-Off Nobody Mentions
+
+Zero-cost automation is not free. It's paid in a different currency.
+
+When you pay for Zapier or Make's paid tier, you're buying:
+- Someone else's uptime guarantee
+- Someone else's documentation
+- Someone else's support queue when things break
+- Faster execution and shorter polling intervals
+
+When you self-host n8n on a free VM, you're buying none of that. You get flexibility and zero recurring cost, but you own every failure mode. I've had workflows silently fail for three days because an API changed its response shape and my error handling was lazy. A paid platform would have alerted me. I noticed because a client mentioned they hadn't heard from me.
+
+That's the real cost of free: your attention, spent on maintenance, is the price. If your time is worth more than the subscription, pay for the subscription. I run a mix — paid Make for client-facing automations where reliability matters, free n8n for internal stuff where a day of downtime is annoying but not catastrophic
