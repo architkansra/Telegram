@@ -32,15 +32,14 @@
   "last_commit": "6d00cfd3f8a822da9bb72bdb4da6dd89bd3454a2",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "A Make.com scenario that turns Bluesky quote posts into Stripe-paid Notion swipe",
+    "topic": "gill kohli rohit odi rankings",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "devto",
     "used_by": [
-      "bluesky"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "china-and-eu-criticise-us-move-to-restrict-ai-chip-exports-b": 1797950372.5905645,
     "human-error-ai-error-and-accountability-in-the-laboratory-ch": 1797952762.8260093,
     "from-principles-to-practice-building-ai-ethics-capacities-in": 1797953168.816399,
     "i-m-canceling-my-anthropic-max-subscription": 1797953278.072484,
@@ -254,7 +253,8 @@
     "building-a-recovery-app-with-ai-carefully-ai": 1798035890.4946713,
     "claude-maker-says-sorry-to-its-ai-as-critics-warn-of-a-dange": 1798036182.644261,
     "a-stripe-powered-notion-dashboard-that-automates-client-onbo": 1798036347.3910449,
-    "a-make-com-scenario-that-turns-bluesky-quote-posts-into-stri": 1798036510.200388
+    "a-make-com-scenario-that-turns-bluesky-quote-posts-into-stri": 1798036510.200388,
+    "gill-kohli-rohit-odi-rankings": 1798037277.6458733
   },
   "warmup": {
     "last_run": "2026-12-23 14:36",
