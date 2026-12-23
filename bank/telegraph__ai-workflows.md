@@ -1,92 +1,42 @@
 # AI workflows
 
-# How I Build AI Workflows That Save Time Without Creating New Work
+# The AI Workflow I Use to Ship a 1,800-Word Article in 80 Minutes
 
-I used to answer the same customer questions six or seven times in a row, then rewrite the same follow-up email with slightly different wording. The work felt small in the moment, but it consumed the best part of my morning. The fix was not a bigger AI prompt. It was a workflow that decided when AI should speak, what it should read, and what a human still had to approve.
+I used to treat AI like a faster search engine: ask a question, paste an answer, then spend an hour rewriting it into something that sounded like me. That saved almost no time. The workflow below is the one that finally stuck, and it is the difference between an article taking three hours and one taking 80 minutes.
 
-This is the system I use for repetitive knowledge work: client emails, meeting notes, content drafts, and simple research summaries. It is deliberately boring. Boring workflows are the ones that survive.
+The trick is not a better prompt. It is splitting the work into four stages where the machine does the mechanical part and I do the judgment part.
 
-## The Problem I Was Actually Solving
+## The four stages
 
-Most AI experiments fail because they start with generation. Someone opens a chat window, types a vague request, gets a passable answer, and calls it productivity. Then the real work begins: checking facts, fixing tone, copying the result into another app, and remembering what happened.
+**1. Brief in 12 minutes.** I write a one-page brief in Notion before touching a model. It has five fields: reader, promise, three proof points, one personal example, and the angle I want to argue against. If I cannot fill those five fields, I do not have an article yet, and no model will fix that.
 
-I was not saving time. I was moving friction around.
+**2. Outline in 8 minutes.** I paste the brief into a long-context model and ask for a 7-section outline with a word budget per section. I reject the first outline about half the time. The usual problem is that it buries the strongest point in section six. I move that point to section two and delete one section entirely.
 
-So I stopped asking, “What can AI write?” and started asking, “Which step in this process is deterministic, repeatable, and low-risk enough to automate?”
+**3. Draft in 25 minutes.** I do not ask for the whole article at once. I request one section at a time, with a length range and a tone instruction: "350 to 450 words, plain language, no jargon, include one concrete example with numbers." I also add: "Mark anything you are unsure about with [CHECK]." That single instruction cuts my fact-checking time roughly in half.
 
-That question changed everything. AI works best when it is one worker inside a process, not the whole process.
+**4. Human edit in 35 minutes.** This is where the article becomes mine. I read aloud, cut filler, replace vague nouns with specific ones, and verify every claim flagged with [CHECK]. I also add the one detail only I know: a client conversation, a mistake, a number from my own spreadsheet.
 
-## My Four-Part Workflow
+## The tool stack
 
-I use the same four-part structure for most tasks:
+- **Long-context model** for outlining and section drafting. I prefer one that can hold the full brief plus two previous sections without losing the thread.
+- **A second model** for headlines and subhead alternatives. I ask for 15 options and keep two.
+- **Notion** for briefs and a running list of angles I have already used.
+- **Google Docs** for the final edit, because the comment and suggestion features make it easy to leave myself notes.
+- **Grammarly** as a last pass for typos, not for style. If I let it rewrite sentences, the voice flattens.
 
-1. **Capture** the raw input in one place.
-2. **Classify** the input into a small number of categories.
-3. **Draft** the response or document with a constrained prompt.
-4. **Review** before anything leaves my hands.
+## The prompt I reuse
 
-The constraint matters more than the model. A narrow prompt with clear rules beats a clever prompt with unlimited freedom.
+> Write section [number] in 350 to 450 words. Audience: [reader]. Tone: plain and direct. Must include one example with a specific number. Do not invent statistics, quotes, or case studies. Mark uncertain claims with [CHECK]. End with a transition to the next section.
 
-### 1. Capture: One Inbox, Not Five
+That is the whole prompt. The constraints do more work than clever wording.
 
-I send everything to one capture point. For messages, that is a shared email folder. For notes, it is a single Notion database. For files, it is one Airtable table with a status field.
+## Where it breaks
 
-The rule is simple: if a task cannot be found in one place, it does not exist. This removes the mental tax of searching Slack, email, browser tabs, and voice notes.
+The workflow fails on topics where I have no first-hand knowledge. If I am writing about a tool I have never opened, the model will produce plausible-sounding steps that are slightly wrong, and I will not catch them because I do not know better. For those pieces I either use the product for a week first or I interview someone who has. The honest trade-off is this: AI compresses the mechanical writing, but it cannot manufacture the judgment that comes from having done the thing. On a topic I know cold, the 80-minute version is as good as the three-hour version. On a topic I do not know, it is faster but worse, and I would rather publish nothing than publish something confident and wrong.
 
-I also add three fields to every captured item:
+## My rules
 
-- Source
-- Requested outcome
-- Owner
-
-That is enough structure to automate routing without building a complicated system.
-
-### 2. Classify: Small Labels, Clear Boundaries
-
-I use five labels, and I do not add more unless I have a painful reason:
-
-- Reply needed
-- Draft needed
-- Research needed
-- Log only
-- Escalate
-
-Classification happens before generation. If the item is “log only,” no AI is called. If it is “escalate,” a human handles it. This prevents the common mistake of using AI to polish work that should have been rejected or forwarded.
-
-A simple classifier prompt looks like this:
-
-> Read the message. Choose exactly one label from this list: Reply needed, Draft needed, Research needed, Log only, Escalate. Return only the label and one sentence explaining why.
-
-That one sentence is useful. It gives me an audit trail when the label is wrong.
-
-### 3. Draft: Constrained Prompts Beat Clever Prompts
-
-I do not ask AI to “write a great email.” I ask it to perform one bounded job.
-
-For a customer reply, my prompt includes:
-
-- The original message
-- The approved answer from my knowledge base
-- The desired tone
-- The maximum length
-- A list of phrases I do not use
-- A requirement to flag missing information
-
-A typical prompt:
-
-> You are drafting a reply to a customer support message. Use only the approved answer below. Keep the reply under 120 words. Do not promise refunds, timelines, or policy exceptions. If the approved answer does not fully answer the message, write NEEDS_HUMAN_REVIEW at the top. Do not invent details.
-
-The approved answer matters. I keep a small library of verified responses in Notion. When the product changes, I update the library first. The AI is not the source of truth; it is the formatter.
-
-### 4. Review: Human Approval Is Part of the Workflow
-
-I never publish AI output directly. The review step is where most of the value is created, because it is where bad assumptions get caught.
-
-My review checklist is short:
-
-- Is every claim supported by the source or approved answer?
-- Does the tone match the recipient?
-- Is there a hidden commitment, such as a deadline or refund?
-- Would I sign my name to this?
-
-If the answer to the last question is no, I rewrite it by hand.
+- Never publish a section I have not read aloud.
+- Every number gets a source or gets removed.
+- If a paragraph sounds like a brochure, delete it.
+- Keep one section where I say "I was wrong about this" or
