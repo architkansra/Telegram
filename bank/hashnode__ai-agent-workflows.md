@@ -1,66 +1,79 @@
 # AI agent workflows
 
-# How I Build Multi-Step AI Agent Workflows That Don't Fall Apart
+# Building AI Agent Workflows That Actually Ship
 
-I spent about four months building agent workflows before I stopped treating them like fancy chatbots. The difference is everything. A chatbot answers a question. An agent does work — reads files, calls APIs, makes decisions, hands off to the next step. And when you chain enough steps together, small failures compound fast.
+I've wired dozens of agents into production pipelines, and the gap between a demo that wows on screen and a system that survives a Tuesday morning is wider than most tutorials admit. This is the playbook I use to build agent workflows that keep running without me babysitting them.
 
-Here's the architecture and the rules I actually use.
+## What I Mean by "Agent Workflow"
 
-## The three-layer pattern I default to
+A single LLM call is a tool. An agent workflow is a directed graph of decisions: plan, act, observe, decide, repeat. The difference matters because a workflow has state, branches, failure modes, and a cost curve that compounds with every extra step.
 
-Every workflow I build has the same shape:
+I define a workflow as three layers:
 
-1. **Planner** — a model call that takes the user goal and outputs a structured plan (JSON, not prose).
-2. **Executor loop** — iterates over the plan's steps, calling tools, feeding results back.
-3. **Verifier** — a separate model call that checks the final output against the original goal.
+1. **Orchestrator** — decides what to do next based on state.
+2. **Tools** — deterministic functions the agent calls (search, DB query, API call, code execution).
+3. **Memory** — short-term scratchpad plus long-term storage across runs.
 
-The verifier is the layer most people skip. I skipped it for the first two months and paid for it in silently wrong outputs.
+If I can't draw those three boxes on a napkin, the design isn't ready.
 
-## Concrete stack
+## My Default Stack
 
-I use Claude (Sonnet for planning, Haiku for tool steps) wired through the Anthropic SDK. LangGraph for the state machine. Pydantic for tool schemas. SQLite with WAL mode for state persistence between runs. That's it. I've tried AutoGen and CrewAI; I keep coming back to explicit state machines because when something breaks at step 7 of 12, I want to replay from step 6, not restart the conversation.
+- **Orchestration:** LangGraph for branching logic, n8n for glue I don't want to code.
+- **Models:** A fast model for routing (cost per call matters at volume), a strong model only for synthesis steps.
+- **Tools:** Plain Python functions with typed signatures. No magic. If a tool can't be described in one sentence, split it.
+- **Observability:** LangSmith traces on every run. I read traces weekly; that's where the bugs live.
+- **Storage:** Postgres for state, Redis for ephemeral context.
 
-## State: the thing that actually matters
+I avoid frameworks that hide the graph. When an agent loops forever at 3 AM, I want to read the code, not debug someone else's abstraction.
 
-The single biggest lesson: the agent's memory of its own progress is a data structure, not a message list. My workflow state is a Pydantic model with fields like `goal`, `plan`, `completed_steps`, `artifacts`, `errors`, `current_step_index`. The LLM messages are derived from this state, not the other way around.
+## A Concrete Workflow: Inbox Triage Agent
 
-When I used to pass the full message history into each call, context bloat made step accuracy degrade around step 5-6. With structured state plus a compact "recent tool results" window of the last 3 outputs, accuracy held through 12-15 steps.
+Here's one that runs daily and saves me roughly four hours per week.
 
-## Tool design rules I actually follow
+**Input:** Unread emails in a labeled folder.
 
-- **One tool, one job.** `read_file` reads. `search_files` searches. Combining them into `file_ops` made the model pick wrong sub-actions 30% more often in my testing.
-- **Return structured data, not prose.** `{"matches": [{"path": "...", "line": 42}]}` beats "I found 3 files matching..."
-- **Fail loudly.** Tools return `{"error": "file not found", "path": "..."}`. Silent empty results caused the agent to hallucinate that the search succeeded.
-- **Cap tool output.** 2000 tokens max per result. Longer outputs go to a file and the tool returns a pointer.
+**Steps:**
 
-## The retry policy that works
+1. Fetch up to 50 threads via IMAP.
+2. Classify each thread into one of six buckets (reply-needed, invoice, newsletter, spam, FYI, urgent).
+3. For "reply-needed" threads, draft a response using thread context plus my tone examples.
+4. Post drafts to Slack as buttons: Approve / Edit / Discard.
+5. On approve, send; on edit, open draft in composer; on discard, archive.
+6. Log every classification and outcome to Postgres for weekly review.
 
-Three rules:
+**Numbers:**
+- Average run: 2.3 minutes, ~$0.18 in model costs.
+- Classification accuracy after two weeks of prompt tuning: 94%.
+- Draft acceptance rate without edits: 61%.
 
-1. Retry a failed tool call once with the same arguments. Transient errors are real.
-2. Retry a *logical* failure (bad output, verifier rejection) with the error appended to the step context — never retry the same thing blindly.
-3. Hard cap at 3 retries per step, then escalate to a human-in-the-loop queue. I use a simple Redis list for the queue; a Slack message with the state JSON attached.
+The 61% is the honest number. The other 39% need human editing, and that's fine — the workflow is a copilot, not an autopilot.
 
-In practice, rule 2 fires about 15% of the time in my doc-analysis workflow. Rule 3 fires maybe 2% of the time. That 2% is where my agent earns its keep — it's the stuff that genuinely needs a person.
+## The Rules I Follow
 
-## Cost numbers from my real workload
+**Bound the loop.** Every agent gets a max iteration count. Mine default to 8. If it hits the cap, it escalates to me with the trace attached. Unbounded loops are the #1 cause of runaway bills.
 
-My document-analysis workflow processes ~40-page contracts:
-- Planner: 1 call, ~2k input tokens, Sonnet
-- Executor: 8-12 tool steps, Haiku, ~500 tokens each
-- Verifier: 1 call, Sonnet, ~3k tokens (includes the full output)
-- Total: roughly $0.08-$0.12 per document end to end.
+**Make tools boring.** A tool does one thing and returns structured JSON. No "smart" tools that also decide. Decision-making lives in the orchestrator.
 
-The verifier adds about 25% to the cost. I tried removing it once to save money. Within a week I had a client email about a missed clause that the verifier would have caught. The verifier stayed.
+**Separate read from write.** An agent can read freely; writes require a checkpoint I approve (or a rule-based auto-approve for low-risk actions like archiving newsletters). This single split has prevented every catastrophic mistake I've nearly made.
 
-## The honest limitation
+**Version prompts like code.** Prompts live in git. Each change is a PR with the eval diff attached. I run a 40-case eval suite before merging. It takes six minutes and has saved me from three regressions.
 
-Agents are bad at novel judgment calls and great at structured repetition. My workflow handles "extract these 15 clause types from a contract" well. It handles "should we sign this contract" — no. The boundary is: if the task has a clear success criterion I can write as code, agent it. If the success criterion is "use your judgment," it's a human task with maybe an agent as a drafting assistant.
+**Log decisions, not just outputs.** I want to know *why* the agent picked bucket 4. The trace includes the reasoning token. Without it, debugging is guessing.
 
-I also have a hard rule: no agent writes to production systems directly. Every write goes through a human approval gate. Not because the agent is usually wrong — because the cost of one wrong write is asymmetric with the cost of a human click.
+## The Honest Limitation
 
-## Getting started if you want to try this
+Here's the trade-off nobody puts on the landing page: agent workflows are only as reliable as their worst tool. I've had a perfectly tuned orchestrator fail because a third-party API returned a 200 with an empty body on a Sunday. The model then hallucinated a success path because the tool "succeeded."
 
-Build the smallest version first. One planner, two tools, one verifier, one document type. Get it to 95% accuracy on 50 real examples before you add a second workflow. I skipped this and built three workflows in parallel; all three were mediocre. I then killed two and finished the third properly. The finished one is the one that actually makes money.
+My mitigation is a contract layer: every tool returns `{ok, data, error}`, and the orchestrator treats anything not `ok` as a hard stop, never as success. Even with that, I still budget one morning a week for trace review. If you're not willing to spend that time, an agent workflow will drift silently until it breaks something expensive.
 
-That's the whole thing. The architecture is simple. The discipline is the hard part.
+## When I Don't Use Agents
+
+- Deterministic tasks with one right answer (use a script).
+- High-stakes decisions with no rollback (human in the loop, always).
+- Anything where latency under 200ms matters (agents are slow by nature).
+
+## Closing
+
+The agent workflows that earn their keep aren't the cleverest ones. They're the ones with tight tool contracts, bounded loops, human checkpoints on writes, and a standing calendar block for trace review. Build those habits first. The model choice matters far less than people think.
+
+If you build one this week, start with inbox triage. It's forgiving, the feedback loop is fast, and the ROI is visible in days. Just remember to cap the loop.

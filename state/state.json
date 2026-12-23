@@ -32,15 +32,14 @@
   "last_commit": "12538fc17290c2af9478c6a9b2ec34df291f5e0d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0c2d\u0c3e\u0c30\u0c24\u0c40\u0c2f \u0c30\u0c3f\u0c1c\u0c30\u0c4d\u0c35\u0c4d \u0c2c\u0c4d\u0c2f\u0c3e\u0c02\u0c15\u0c4d",
+    "topic": "I built a $19 Notion template that auto-turns client meeting notes into proposal",
     "until": 0,
-    "started_by": "telegram_channel",
+    "started_by": "hashnode",
     "used_by": [
-      "telegram_channel"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "google-gemini-helium-matches-claude-opus-5-5-on-ai-intellige": 1797935819.42262,
     "i-can-t-give-you-that-tokenizer": 1797936723.559716,
     "100-hour-workweeks-job-cuts-inside-oracle-s-263-billion-ai-g": 1797937260.4194274,
     "deepseek-prices-may-be-causing-anthropic-to-influence-govern": 1797937624.513044,
@@ -230,7 +229,9 @@
     "bluesky-notification-router-that-sells-priority-alerts": 1798019001.9822407,
     "creator-economy-tools": 1798019098.6487615,
     "oicl-ao-recruitment-notification": 1798019998.787141,
-    "how-a-solo-developer-turned-a-notion-ai-template-into-4-200-": 1798020178.0624418
+    "how-a-solo-developer-turned-a-notion-ai-template-into-4-200-": 1798020178.0624418,
+    "a-no-code-micro-saas-that-turns-expired-domain-backlink-data": 1798022485.778214,
+    "i-built-a-19-notion-template-that-auto-turns-client-meeting-": 1798022519.1361518
   },
   "warmup": {
     "last_run": "2026-12-23 10:08",
