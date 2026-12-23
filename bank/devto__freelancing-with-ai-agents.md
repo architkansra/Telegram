@@ -2,107 +2,77 @@
 
 # How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
 
-Three years ago I was turning down projects because I couldn't keep up with the administrative overhead. Proposals, onboarding docs, status reports, invoice follow-ups, scope change negotiations—the non-billable hours were eating 15 hours a week. Now that same workload takes me about six hours, and the difference is almost entirely AI agents handling structured, repeatable tasks.
+I've been freelancing full-time for six years. Last year, I started delegating specific tasks to AI agents—not chatbots, but structured workflows with defined inputs, outputs, and quality gates. Four months in, they handle roughly 40% of my billable hours. Here's exactly how I set it up, what broke, and what I'd do differently.
 
-Here's the system I built, what it actually costs, and where it still falls short.
+## The Architecture: Three Agents, One Orchestrator
 
-## The Agent Architecture I Actually Use
+I don't use a single "AI assistant." I run three specialized agents coordinated by a simple Python orchestrator that lives in a cron job on a $5 DigitalOcean droplet.
 
-I don't use a single "AI assistant." I run four specialized agents, each with a distinct prompt file, tool access, and output format. They run locally via a simple Python orchestrator I wrote—no expensive platforms, no per-agent fees.
+**Agent 1: Proposal Drafter**
+- Input: Client brief (pasted into a Notion database), my rate card, past winning proposals
+- Process: RAG retrieval from my proposal library → structured draft with pricing tiers, timeline, risk mitigation
+- Output: Google Doc in my "Review" folder with tracked changes enabled
+- Time saved: 45–60 minutes per proposal
 
-### 1. Proposal Agent
-**Input:** Client brief (pasted text or PDF), my rate card, my portfolio index (a JSON file with project summaries, tech stacks, outcomes).
-**Tools:** Reads my rate card, portfolio index, and a template library (Markdown files).
-**Output:** A complete proposal draft in Google Docs format, including timeline, milestones, payment schedule, and three relevant case studies pulled from the portfolio index.
+**Agent 2: Code Review Prep**
+- Input: GitHub PR webhook → diff + linked Jira ticket + repo coding standards markdown
+- Process: Static analysis (ruff, eslint, sonarcloud) → LLM pass for logic gaps, security smells, missing tests
+- Output: Posted as PR review comments with severity labels; summary posted to Slack
+- Time saved: 20–30 minutes per PR
 
-**Prompt core:** "You are a senior technical proposal writer. Match the client's stated problem to my demonstrated experience. Use only projects from the portfolio index. Quote rates exactly from the rate card. Flag any scope ambiguity as a 'clarification needed' section."
+**Agent 3: Status Report Generator**
+- Input: Git commits, Linear tickets moved to Done, time entries from Toggl, client meeting notes (Otter.ai transcript)
+- Process: Template injection → narrative summary → risk/blocker extraction
+- Output: Markdown file committed to a private client repo; email sent via SendGrid
+- Time saved: 15 minutes per week per client
 
-**Time saved:** 45 minutes per proposal → 8 minutes review + edit.
+The orchestrator is 200 lines of Python. It handles retries, dead letter queues for failed runs, and a SQLite log I can query when something looks off.
 
-### 2. Onboarding Agent
-**Input:** Signed contract, client contact info, project repo access (if applicable).
-**Tools:** Creates Notion workspace from template, generates Slack channel invite links, drafts welcome email, sets up Linear project with milestones synced from proposal.
-**Output:** All assets created, links compiled in a single "onboarding complete" note.
+## The Prompt Engineering That Actually Matters
 
-**Prompt core:** "You are a project operations coordinator. Follow the onboarding checklist exactly. Do not improvise steps. If a tool API fails, note the failure and continue."
+Most people over-index on prompt cleverness. What moved the needle for me:
 
-**Time saved:** 90 minutes → 12 minutes (mostly waiting on API calls).
+**Few-shot with my actual work.** I exported 50 past proposals, stripped client names, and embedded them as few-shot examples in the proposal drafter's system prompt. The agent learned my structure: problem statement → approach → team (me) → timeline with buffers → pricing with "scope guardrails" → next steps. Before this, it wrote generic agency-speak.
 
-### 3. Status Report Agent
-**Input:** Linear project board (via API), Git commit log (last 7 days), my weekly bullet points (raw notes I dictate Friday afternoon).
-**Tools:** Reads Linear, GitHub API, my notes file.
-**Output:** Client-ready status report: executive summary, completed tickets, in-progress with blockers, next week's focus, risk flags.
+**Explicit negative constraints.** In the code review agent: "Never suggest style changes that ruff already catches. Never flag missing type hints on third-party library calls. Only flag logic that could cause production incidents." This cut false positives from ~40% to ~8%.
 
-**Prompt core:** "You are a technical project manager writing for a non-technical stakeholder. Translate commit messages into business outcomes. Never expose internal ticket IDs. Flag any ticket stuck >3 days as a risk."
+**Structured output schemas.** Every agent returns JSON validated against a Pydantic model. The proposal drafter returns `{"sections": [{"heading": "...", "content": "...", "requires_human_review": bool}], "estimated_hours": float, "red_flags": [...]}`. The orchestrator routes `requires_human_review: true` sections to me via Slack with a one-click "approve/edit/reject" button.
 
-**Time saved:** 30 minutes/week → 5 minutes review.
+## The Quality Gates I Built After Getting Burned
 
-### 4. Invoice & Collections Agent
-**Input:** Approved milestones (from Linear), rate card, payment terms, client AP contact.
-**Tools:** Generates PDF invoice via Stripe API, sends email with payment link, schedules follow-up reminders at day 15, 30, 45.
-**Output:** Invoice sent, reminders queued, payment status logged to Airtable.
+**Gate 1: Confidence threshold.** Each agent calculates a self-reported confidence score (0–1) based on retrieval relevance and token probability. Below 0.75 → human review required. This caught a proposal where the agent hallucinated a Kubernetes migration I'd never done.
 
-**Prompt core:** "You are an accounts receivable clerk. Be polite but firm. Never threaten. Escalate to me only after 45 days unpaid."
+**Gate 2: Diff-based regression test.** For code review prep, I keep a labeled dataset of 200 PRs with my actual review comments. Every agent update runs against this set. Precision must stay >85%, recall >70%. If it drops, the deploy blocks.
 
-**Time saved:** 20 minutes/invoice → 2 minutes (verify amount, hit send).
+**Gate 3: Client-facing review.** Zero client-facing output ships without my eyes on it. Proposals, status reports, deliverable summaries—all go through my review folder. The agents produce *drafts*, not final artifacts. This is non-negotiable.
 
-## The Orchestrator (It's 200 Lines of Python)
+## The Numbers After Four Months
 
-```python
-# agents/orchestrator.py
-import subprocess, json, os
-from pathlib import Path
+| Metric | Before Agents | After Agents | Notes |
+|--------|---------------|--------------|-------|
+| Proposals/month | 8 | 14 | Same win rate (~35%) |
+| Avg proposal time | 90 min | 35 min | Includes my review |
+| PR review prep | 25 min | 5 min | Only complex logic needs me |
+| Weekly status reports | 45 min/client | 8 min/client | 3 active clients |
+| Billable hours freed | — | ~32/month | Reinvested in deeper work |
 
-AGENTS = {
-    "proposal": "agents/proposal_agent.py",
-    "onboarding": "agents/onboarding_agent.py",
-    "status": "agents/status_agent.py",
-    "invoice": "agents/invoice_agent.py",
-}
+The 40% figure comes from: (32 hours freed) / (160 hours typical month) ≈ 20% direct savings, plus the compounding effect of taking on 6 more proposals/month without working weekends.
 
-def run_agent(name, input_data):
-    script = AGENTS[name]
-    result = subprocess.run(
-        ["python", script, json.dumps(input_data)],
-        capture_output=True, text=True, timeout=120
-    )
-    if result.returncode != 0:
-        return {"error": result.stderr}
-    return json.loads(result.stdout)
+## The Honest Trade-Off
 
-# Each agent script reads stdin, writes JSON to stdout.
-# Shared context (rate card, portfolio) lives in /context as JSON.
-```
+**Context switching tax is real.** When the proposal drafter flags a section for review, I have to context-switch from whatever deep work I'm doing. If I batch reviews (check Slack every 2 hours), clients get slower turnaround. If I respond immediately, my flow breaks. I settled on a 9 AM / 2 PM / 5 PM review cadence. It works, but it means some proposals sit for 3–4 hours. Two clients have mentioned it. I explain it as "quality gate"—they accept it, but it's a friction point.
 
-Each agent is a standalone script. They share context via a `/context` directory (rate_card.json, portfolio_index.json, templates/). No database, no message queue, no framework overhead. I trigger them manually from a terminal alias or a Raycast script. Total monthly compute cost: ~$12 in API calls (GPT-4o-mini for drafting, GPT-4o for final polish on proposals).
+Also: the orchestrator droplet went down once for 6 hours due to a DigitalOcean network issue. Three proposals and four status reports queued. I now have a fallback GitHub Action that runs the same logic on a schedule. Redundancy costs $2/month more. Worth it.
 
-## Concrete Results After 18 Months
+## What I'd Build Next (And What I Won't)
 
-| Metric | Before Agents | After Agents |
-|--------|---------------|--------------|
-| Non-billable hours/week | 15 | 6 |
-| Proposal turnaround | 2-3 days | 4 hours |
-| Onboarding completion | 1 day | 2 hours |
-| Late invoice rate | 22% | 4% |
-| Client satisfaction (NPS) | 68 | 79 |
+**Will build:** A "scope creep detector" that ingests Slack/email threads with clients, compares against the signed SOW, and alerts me when new asks exceed 15% of original scope. The data's there; just need the extraction pipeline.
 
-The NPS jump surprised me. Clients notice when proposals arrive fast, onboarding is smooth, and status reports actually make sense to their PMs.
+**Won't build:** Client-facing chatbot. Tempting to let clients "ask the agent" for status, but the liability surface is too high. One hallucinated deadline and I lose trust built over years. I'll keep the human-in-the-loop on all external comms.
 
-## The Honest Limitation
+## The Stack If You Want to Replicate
 
-**Agents cannot handle ambiguity.**
-
-When a client says "make the dashboard feel more premium," my proposal agent flags it as a clarification needed. My status agent cannot interpret that feedback into a Linear ticket. I still spend 2-3 hours a week on calls translating vague requests into scoped work. The agents amplify my execution; they don't replace my judgment.
-
-I tried giving the proposal agent a "creative interpretation" mode once. It invented a $40k scope item the client never asked for. Took me two calls to walk it back. Now the agents are strictly deterministic: they only assemble, format, and route. They never decide.
-
-## What You Need to Replicate This
-
-1. **Structured data.** Rate card, portfolio, templates must be machine-readable (JSON/Markdown). If yours live in PDFs or your head, start there.
-2. **API access.** Linear, GitHub, Notion, Stripe, Gmail/Outlook. If your tools lack APIs, the agents hit a wall.
-3. **Prompt discipline.** Each agent prompt is version-controlled. I test changes against a "golden set" of 20 past inputs before deploying.
-4. **Review habit.** I never send agent output unread. The 5-15 minute review is non-negotiable.
-
-## Start Small
-
-Pick your highest-volume, lowest-judgment task. For me it was status reports. Build
+- **Orchestrator:** Python + APScheduler + SQLite (or PostgreSQL if you need concurrent runs)
+- **LLM:** GPT-4o for proposals/reports, Claude 3.5 Sonnet for code review (better at logic analysis)
+- **RAG:** ChromaDB local, embedded with `text-embedding-3-large`
+- **Integrations
