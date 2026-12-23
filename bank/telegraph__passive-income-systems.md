@@ -1,57 +1,65 @@
 # Passive income systems
 
-# The Uncomfortable Truth About Building Income That Runs Without You
+# The Passive Income Systems That Actually Paid My Rent (And the Ones That Didn't)
 
-I've been running the same three revenue streams for six years. Two of them genuinely require less than two hours a month. The third takes ten hours a week and I still call it "passive" because the alternative is admitting I built myself another job.
+I've built seven income streams over the past decade. Four failed completely. Two barely covered their hosting costs. One— a niche directory site I started in 2016—still deposits $2,300 to $3,100 monthly with about four hours of maintenance per quarter.
 
-Here's what nobody tells you at the conference keynotes.
+Here's what the gurus won't tell you: "passive" is a lie. Every system requires front-loaded work, ongoing maintenance, or capital you could lose. The question isn't how to avoid work. It's which work you're willing to do once, and which work you're willing to repeat.
 
-## The First System: Digital Products That Actually Sell
+## The Three Models That Survived Contact With Reality
 
-My highest-leverage asset is a $97 course on Notion workspace design for architects. I built it in 2018 over three weekends using ScreenFlow and a $150 Blue Yeti microphone. The landing page runs on Carrd ($19/year). Payments process through Stripe. Email delivery uses ConvertKit's free tier up to 1,000 subscribers.
+### 1. Niche Directory Sites (My Winner)
 
-Last month it did $4,300 in revenue. I spent 47 minutes total: 12 minutes answering two support emails, 35 minutes updating a single lesson because Notion changed their database filtering syntax.
+**The model:** Curated listings for a specific industry—think "wedding venues in the Cotswolds" or "industrial equipment rental in Texas." Charge businesses $150-400/year for a featured listing. Sell sidebar ads at $200/month once traffic hits 15K sessions.
 
-The uncomfortable part: it took 14 months to hit $1,000/month. The first six months made $237 total. I almost deleted the Stripe account three separate times.
+**My numbers:** The Cotswolds wedding directory took 140 hours to build (research, outreach, WordPress setup, schema markup). First payment arrived at month 4. Month 12: $890. Month 24: $2,100. Month 48: $3,100. Current maintenance: quarterly link checks, annual plugin updates, one email newsletter per month to 2,300 subscribers.
 
-## The Second System: Affiliate Revenue That Compounds
+**Tools that mattered:** WordPress + GeoDirectory plugin ($199/year), Ahrefs Lite ($99/month for keyword research), Hunter.io for outreach emails, ConvertKit for the newsletter.
 
-I run a comparison site for project management software. Not a blog — a decision matrix. 47 tools scored across 12 criteria. Built with Airtable as the backend, Softr for the frontend, $49/month total hosting.
+**The catch:** You need a niche where businesses *already* pay for leads. I tried a "local hiking trails" directory—zero monetization because parks departments don't buy ads. Wedding venues, dental practices, commercial real estate: they have budgets.
 
-Traffic comes almost entirely from three keywords I targeted in 2019: "asana vs monday.com," "clickup pricing," "notion for teams." Combined search volume: 18,000/month. I rank positions 3, 1, and 4 respectively.
+### 2. Digital Product Ladders (The Grind That Compounds)
 
-The site generates $2,800-3,400/month in affiliate commissions. Maintenance: I update pricing tables quarterly when vendors change plans. Takes three hours per update.
+**The model:** Free lead magnet → $27 tripwire → $197 core course → $997 cohort/coaching. I sell a course on "Technical SEO for E-commerce Category Pages."
 
-The trade-off: Google could deindex me tomorrow. One algorithm update in 2021 cut traffic 60% for eight months. I had zero control. Diversification isn't a buzzword — it's survival.
+**My numbers:** 340 hours to record, edit, build the Teachable site, write the email sequence. First $1,000 month at month 6. Month 18: $4,200. Month 36: $7,800. But—this requires *constant* promotion. I spend 6-8 hours weekly on LinkedIn, podcast pitches, and updating the curriculum when Google changes something.
 
-## The Third System: The "Passive" Rental That Isn't
+**Tools that mattered:** ScreenFlow for recording, Descript for editing, Teachable Pro ($199/month), ConvertKit for sequences, Notion for curriculum management.
 
-I own a 2-bedroom flat in Manchester. Property management company handles everything: tenant sourcing, repairs, compliance, rent collection. Their fee: 12% + VAT of monthly rent.
+**The catch:** Platform risk. Teachable could change terms. Google could devalue the topic. I mitigate by owning the email list (4,200 subscribers) and hosting video backups on Bunny.net ($10/month for 500GB).
 
-Net yield after management, insurance, service charge, mortgage interest, and a 15% vacancy buffer: 3.2% annually on capital deployed.
+### 3. Dividend Portfolio (The Only Truly Passive One)
 
-It's the most "passive" income I have — and the lowest returning. I could sell tomorrow, deploy the equity into the digital systems above, and 4x the monthly cash flow. I don't, because the property represents optionality: a place to live, a hedge against platform risk, a borrowing collar for future deals.
+**The model:** Buy quality companies with 15+ year dividend growth histories. Reinvest automatically. Never sell unless the thesis breaks.
 
-But let's not pretend it's efficient capital allocation.
+**My numbers:** Started with $12,000 in 2015. Added $500/month automatically. Current value: ~$142,000. Annual dividend income: ~$4,800. Yield on cost: 6.8%. Time spent: 2 hours per year reviewing holdings.
 
-## The Meta-System: How I Actually Manage This
+**Holdings that carried the weight:** Microsoft, Johnson & Johnson, Procter & Gamble, Realty Income, Broadcom. I avoid high-yield traps (AT&T, Verizon) and REITs with payout ratios over 85%.
 
-Every Sunday at 7am, I open a Notion dashboard. Three databases:
+**The catch:** You need capital *and* time. This doesn't work if you need income next month. The first five years feel pointless—$200/year in dividends doesn't change your life. Year 10 is when compounding becomes visible.
 
-**Revenue Tracker** — Stripe, affiliate networks, property portal all connected via Zapier ($29/month). One view: MRR, trends, anomalies.
+## Two Models I Quit (And Why)
 
-**Maintenance Log** — Recurring tasks with due dates: "Update ClickUp pricing row" (quarterly), "Check Notion course for broken links" (monthly), "Review property management statement" (monthly). I complete 80% in under 90 minutes.
+**Print-on-demand (Merch by Amazon/Redbubble):** 800 designs uploaded over 18 months. Peak month: $340. The algorithm changes quarterly. You're building on rented land with no customer data. I deleted the account.
 
-**Experiment Queue** — Ideas I'm testing. Currently: a $29 Notion template pack (built, not launched), a YouTube channel repurposing course content (3 videos drafted), a second comparison site for design tools (keyword research done).
+**Affiliate niche sites (Amazon Associates):** Built three "best [product] for [use case]" sites. Google's helpful content update killed 80% of traffic in one week. Recovery took 14 months on one site; the other two never came back. I keep one as a case study. The other two I sold for 12x monthly earnings to a buyer who thought he could fix them.
 
-Rule: one experiment active at a time. No exceptions. I learned this after running four simultaneous tests in 2020 and finishing none.
+## The Framework I Use Now
 
-## The Honest Limitation
+Before starting anything, I answer five questions in a Notion page:
 
-Every "passive" system I own has a half-life. The course needs updates when Notion ships features. The comparison site needs content when vendors launch products. The property needs capital expenditure — boiler, roof, windows — on unpredictable timelines.
+1. **Who pays, and why?** If the answer is "ad networks," I stop. Ad revenue requires 50K+ sessions for meaningful money, and you control nothing.
+2. **What's the moat?** My directory has 340 verified listings—competitors would need 6-12 months of outreach to replicate. My course has 2,100 student results documented. My portfolio has 15 years of compounding.
+3. **What's the maintenance floor?** Directory: 4 hours/quarter. Course: 6 hours/week. Portfolio: 2 hours/year. Be honest.
+4. **What kills it?** Google update? Platform policy change? Industry regulation? Key person risk (me)?
+5. **What's the exit?** Can I sell it? The directory sells at 35-45x monthly profit. The course sells at 18-24x. The portfolio transfers to heirs.
 
-The only truly passive income is interest on capital you already have. Everything else is deferred active work.
+## The Honest Trade-Off
 
-I'm fine with that. Two hours a month for $7,000+ is a trade I'll take. But if you're building your first system, budget 12-18 months of active grinding before the maintenance mode kicks in. The gurus selling "weekend to passive income" are selling you the highlight reel, not the cutting room floor.
+**You cannot build meaningful passive income without either significant upfront capital or significant upfront skill acquisition.** 
 
-Start with one. Finish it. Let it pay for the next.
+I had neither in 2014. I had a $38,000 salary, $12,000 in student loans, and zero technical skills. The directory site worked because I spent 140 hours learning WordPress, schema, outreach, and sales—while working full-time. The portfolio worked because I automated $500/month investments before I could spend the money.
+
+If you're starting with $0 and no skills, expect 18-24 months before you see $500/month that doesn't vanish when you stop working. Most people quit at month 6. That's why the market isn't saturated—most people won't do the unpaid work.
+
+## What I'd Build Today If I Started Over
