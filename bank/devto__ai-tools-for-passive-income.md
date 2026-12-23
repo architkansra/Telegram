@@ -1,92 +1,102 @@
 # AI tools for passive income
 
-# How I Built Three AI-Powered Income Streams That Actually Pay Rent
+# How I Built a $400/Month Passive Income Stack Using AI Tools (And Where It Breaks)
 
-I've been experimenting with AI tools for passive income since GPT-3's API opened up. Most "passive income with AI" content is fantasy. Here's what actually worked for me, the real numbers, and where it still requires active work.
+I didn't set out to build a passive income empire. I set out to stop doing the same repetitive tasks every week.
 
-## The Three Streams
+Six months in, the system runs on about three hours of maintenance per month and pays for my car insurance. Here's the actual stack, the real numbers, and the part nobody talks about.
 
-### 1. Niche Micro-SaaS: PDF Form Filler for Insurance Adjusters
+## The Core Insight
 
-**What it does:** Upload a claim PDF, get structured JSON back. Adjusters at three firms use it daily.
+Passive income with AI isn't about pressing a button and watching money appear. It's about identifying repeatable workflows where the marginal cost of production approaches zero, then automating the handoffs between tools.
 
-**Stack:** GPT-4 Vision API + FastAPI + Railway hosting + Stripe
+My stack: **digital templates + AI content generation + automated delivery + SEO-driven traffic**.
 
-**Revenue:** $2,840/month from 47 subscribers at $60/month
+## Tool 1: Notion + Make (formerly Integromat) for Product Delivery
 
-**Build time:** 3 weeks (evenings/weekends)
+I sell Notion templates for freelance developers—proposal templates, client onboarding checklists, rate calculators. Each template takes 2-3 hours to build once.
 
-**Ongoing maintenance:** 2-3 hours/week handling edge cases in PDF parsing
+**The automation:**
+- Gumroad webhook → Make scenario → Notion API duplicates template to buyer's workspace → sends personalized email with access link
+- Cost: $9/month (Make core plan) + $0 (Notion API on free tier)
+- Maintenance: ~15 minutes/month checking error logs
 
-**The honest part:** PDF parsing is a nightmare. GPT-4 Vision handles 85% of forms cleanly. The other 15% — handwritten notes, scanned tables, weird fonts — require custom preprocessing rules I'm still writing. I budget $200/month for API costs. Margins are 78% but support eats weekends.
+**Revenue:** ~$180/month from 6 templates priced $12-25 each.
 
-### 2. Automated Content Site: Vintage Camera Repair Guides
+**The catch:** Notion's API rate limits (3 requests/second) mean bulk orders break the flow. I capped Gumroad inventory at 50 per template and manually process anything above that. Not passive at scale.
 
-**What it does:** 340 articles on repairing specific camera models. AI writes drafts, I verify against service manuals, publish to WordPress.
+## Tool 2: Claude + Custom Prompts for Content Products
 
-**Stack:** GPT-4 + custom prompts + WordPress REST API + Ahrefs for keyword research
+I package prompt libraries—"50 System Prompts for Code Review," "30 Debugging Workflows for React Developers." Each library is a PDF + Notion database.
 
-**Revenue:** $1,200/month from Mediavine ads + $380/month Amazon Associates
+**Workflow:**
+1. I draft the core prompts manually (this is the moat)
+2. Claude expands each into variations: beginner/intermediate/advanced, different languages, edge cases
+3. I curate, format in Notion, export to PDF via Notion's built-in export
+4. Same Make → Gumroad delivery pipeline
 
-**Traffic:** 42,000 sessions/month, 68% organic
+**Numbers:** 3 libraries × $15 = ~$90/month. Production time: ~4 hours per library, zero ongoing time.
 
-**Content cost:** ~$0.80/article in API calls. I've spent $272 total on generation.
+**The limitation:** Claude's context window means I can't feed it my entire codebase for highly specialized prompts. The best prompts still come from my actual work. AI amplifies; it doesn't originate.
 
-**The honest part:** Google's helpful content update killed three competitor sites doing pure AI spam. My moat is the verification step — I physically own or have accessed service manuals for every model covered. That manual check takes 15-20 minutes per article. Not passive. But the compounding traffic makes it worth it.
+## Tool 3: SEO Content Site with Programmatic Pages
 
-### 3. Digital Product: Notion Template Pack for Freelance Developers
+This one surprised me. I built a niche site targeting "how to [specific dev task] in [language/framework]"—long-tail, low competition, high intent.
 
-**What it does:** Project tracker, client portal, invoice generator, rate calculator — all in one Notion workspace.
+**Stack:**
+- Astro + MDX for static site generation
+- 200+ pages generated from a JSON dataset I curated
+- Each page: problem statement → 3 approaches (manual, library, AI-assisted) → copy-paste code blocks → when to use each
+- Claude writes the first draft of each approach; I verify every code snippet
 
-**Stack:** Notion + Gumroad + ConvertKit for email sequence
+**Traffic:** ~8,000 sessions/month after 4 months
+**Revenue:** ~$130/month from Carbon ads + one affiliate link (DigitalOcean)
+**Cost:** $0 hosting (Cloudflare Pages), $12/year domain
 
-**Revenue:** $4,100 total over 8 months (one-time $47 purchase)
+**The honest part:** 60% of pages get zero traffic. I wasted ~50 hours generating content for keywords with no search volume. Keyword research *before* generation would've saved me. I used Ahrefs' free keyword generator—good enough for this scale.
 
-**Build time:** 10 days to build templates, 2 weeks to write copy and set up funnel
+## Tool 4: GitHub Actions for Maintenance Automation
 
-**Marketing:** 90% organic Twitter/LinkedIn, 10% $500 in sponsored newsletter placements
+The "passive" part only works if things don't rot.
 
-**The honest part:** Sales spiked at launch ($2,300 first month) then decayed to $150-300/month. No recurring revenue. I'd need to constantly create new products or build a subscription tier to make this sustainable. The "build once, sell forever" myth is exactly that.
+**Workflows I run:**
+- Weekly: Check all external links on the SEO site (broken link checker action)
+- Monthly: Regenerate sitemap, ping IndexNow API
+- On push: Run code snippets in the SEO site through a test suite (Jest for JS, pytest for Python, etc.)
 
-## Tools I Actually Pay For
+**Cost:** Free on GitHub Actions (public repos)
+**Time saved:** Caught 3 broken affiliate links and 12 broken code examples before users reported them.
 
-| Tool | Monthly Cost | Use Case |
-|------|-------------|----------|
-| GPT-4 API | ~$180 | Micro-SaaS vision, content generation |
-| Claude API | ~$45 | Code review, longer context for manuals |
-| Railway | $20 | Hosting (usage-based, scales to $5) |
-| Ahrefs Lite | $99 | Keyword research for content site |
-| ConvertKit | $29 | Email automation for digital product |
-| Gumroad | 10% + fee | Payment processing |
+## The Financial Reality
 
-**Total overhead:** ~$373/month
+| Stream | Monthly Revenue | Setup Time | Monthly Maintenance |
+|--------|----------------|------------|---------------------|
+| Notion templates | $180 | 15 hrs | 15 min |
+| Prompt libraries | $90 | 12 hrs | 0 min |
+| SEO site | $130 | 60 hrs | 30 min |
+| **Total** | **$400** | **87 hrs** | **~45 min** |
 
-## The Work That Isn't Passive
+Hourly rate on setup: ~$55/hr and rising (revenue continues, setup time doesn't).
 
-- **Customer support:** 4-6 emails/week for the SaaS. Mostly "why did this field extract wrong?"
-- **Content verification:** 3-4 hours/week for camera guides
-- **Template updates:** Notion changes APIs quarterly. Things break.
-- **Tax accounting:** Three revenue streams = quarterly estimated payments, 1099-K tracking, state nexus questions
+## What Would Break This
 
-## What I'd Do Differently
+1. **Platform risk:** Gumroad takes 10% + fees. Notion could change API pricing. Google could deindex my site. I own the email list (ConvertKit, $15/month for 1,000 subs)—that's the only asset I control.
 
-1. **Start with distribution, not product.** The camera site succeeded because I knew the keywords first. The SaaS succeeded because I had three beta customers before writing code. The Notion templates? Built in isolation, marketed after. Hard mode.
+2. **Content saturation:** "AI prompts for developers" is getting crowded. My moat is specificity—prompts that work for *my* actual workflow, not generic "write better code" fluff.
 
-2. **Charge more, earlier.** $60/month for the SaaS was a guess. Could be $120. $47 for templates was too low for the support burden.
+3. **Model drift:** The code snippets in my SEO site will rot as frameworks update. I budget 2 hours/quarter for audits. If I stop, revenue decays.
 
-3. **Build one thing to $5k/month before starting the second.** Context switching between SaaS, content, and digital products costs me ~40% efficiency.
+## The Part Nobody Mentions
 
-## The Realistic Timeline
+The first $100 took 40 hours. The next $100 took 15. The marginal hour becomes more valuable *if* you build reusable systems.
 
-- Month 1-2: Build + launch first product ($0-500)
-- Month 3-6: Iterate, get 10-20 real users, hit $1-2k
-- Month 6-12: Systematize, document processes, consider second stream
-- Year 2+: Compound or diversify
+But there's a floor. Below ~$200/month, the mental overhead of tracking four platforms, two payment processors, and tax implications isn't worth it for most developers. I only pushed through because I enjoyed the engineering challenge.
 
-## One Hard Truth
+## If You're Starting Now
 
-AI removed the *coding* bottleneck. It didn't remove the *business* bottlenecks: finding painful problems, reaching the right buyers, handling support, staying compliant. The tools are leverage. You still need the fulcrum.
+1. Pick **one** product type (templates OR prompts OR content site)
+2. Build the delivery automation *first*—manual delivery kills momentum
+3. Set a revenue floor: "I'll shut this down if it's not at $X by month 3"
+4. Keep your day job. This is a side project that pays for groceries, not a business that pays rent.
 
----
-
-**Want the prompt templates I use for the camera guides?** Reply "prompts" and I'll share the exact system prompt + few-shot examples that produce publishable drafts 80% of the time.
+The AI tools are commodities. The system design is the product.
