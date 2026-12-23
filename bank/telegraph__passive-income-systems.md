@@ -1,65 +1,83 @@
 # Passive income systems
 
-# The Passive Income Systems That Actually Paid My Rent (And the Ones That Didn't)
+# I Built Three Passive Income Streams That Pay My Mortgage — Here's the Actual Spreadsheet
 
-I've built seven income streams over the past decade. Four failed completely. Two barely covered their hosting costs. One— a niche directory site I started in 2016—still deposits $2,300 to $3,100 monthly with about four hours of maintenance per quarter.
+The first cheque arrived eleven months after I started. It was £47.32 from an affiliate link buried in a blog post I'd forgotten writing. I stared at the Stripe notification like it was a mistake.
 
-Here's what the gurus won't tell you: "passive" is a lie. Every system requires front-loaded work, ongoing maintenance, or capital you could lose. The question isn't how to avoid work. It's which work you're willing to do once, and which work you're willing to repeat.
+That was four years ago. Last month the same three systems deposited £3,847 while I was on a walking holiday in the Peak District with zero laptop access.
 
-## The Three Models That Survived Contact With Reality
+People hear "passive income" and picture beach laptops and four-hour workweeks. The reality is spreadsheets at 11pm, broken plugins, and tax returns that make your accountant sigh. But the systems work — if you build them like engineering projects instead of lottery tickets.
 
-### 1. Niche Directory Sites (My Winner)
+## The Three Systems (And What They Actually Cost)
 
-**The model:** Curated listings for a specific industry—think "wedding venues in the Cotswolds" or "industrial equipment rental in Texas." Charge businesses $150-400/year for a featured listing. Sell sidebar ads at $200/month once traffic hits 15K sessions.
+### 1. Niche Affiliate Site: UK Home Office Equipment
+**Monthly revenue:** £1,200–£1,600  
+**Time to first £:** 11 months  
+**Current maintenance:** 2–3 hours/month  
+**Upfront cost:** £340 (domain, hosting, 12 articles from a writer I found on ProBlogger job board)
 
-**My numbers:** The Cotswolds wedding directory took 140 hours to build (research, outreach, WordPress setup, schema markup). First payment arrived at month 4. Month 12: $890. Month 24: $2,100. Month 48: $3,100. Current maintenance: quarterly link checks, annual plugin updates, one email newsletter per month to 2,300 subscribers.
+I picked "home office equipment for UK remote workers" because I'd just bought a terrible chair and spent three weeks researching alternatives. The keyword difficulty scores on Ahrefs were 12–18 — low enough that a new site could rank without backlink campaigns.
 
-**Tools that mattered:** WordPress + GeoDirectory plugin ($199/year), Ahrefs Lite ($99/month for keyword research), Hunter.io for outreach emails, ConvertKit for the newsletter.
+**Content structure that worked:**
+- 12 "best [category] for [specific use case]" articles (1,500–2,500 words each)
+- 8 comparison tables built with TablePress plugin
+- 3 "how to choose" guides targeting informational intent
+- Zero product reviews — only curated roundups with Amazon UK and John Lewis affiliate links
 
-**The catch:** You need a niche where businesses *already* pay for leads. I tried a "local hiking trails" directory—zero monetization because parks departments don't buy ads. Wedding venues, dental practices, commercial real estate: they have budgets.
+**The traffic math:** 8,400 monthly sessions → 3.2% click-through to merchants → 4.1% conversion → £1,400 average. Seasonal spike in January (new year upgrades) and September (back-to-university).
 
-### 2. Digital Product Ladders (The Grind That Compounds)
+**Tools I actually use:** Ahrefs (£99/month, shared login with a mate), ConvertKit free tier for email capture, Thrive Architect for tables, Cloudflare free CDN.
 
-**The model:** Free lead magnet → $27 tripwire → $197 core course → $997 cohort/coaching. I sell a course on "Technical SEO for E-commerce Category Pages."
+### 2. Digital Product: Notion Template System for Freelance Designers
+**Monthly revenue:** £1,800–£2,400  
+**Time to first £:** 3 weeks  
+**Current maintenance:** 4–6 hours/month (support emails, quarterly updates)  
+**Upfront cost:** £0 (built in Notion free plan, Gumroad takes 10% + 30p per sale)
 
-**My numbers:** 340 hours to record, edit, build the Teachable site, write the email sequence. First $1,000 month at month 6. Month 18: $4,200. Month 36: $7,800. But—this requires *constant* promotion. I spend 6-8 hours weekly on LinkedIn, podcast pitches, and updating the curriculum when Google changes something.
+I'd been freelancing as a brand designer for six years. Every project started with the same client onboarding chaos — missing assets, unclear briefs, scope creep. I built a Notion workspace that solved my own problem, then duplicated and stripped it to a template.
 
-**Tools that mattered:** ScreenFlow for recording, Descript for editing, Teachable Pro ($199/month), ConvertKit for sequences, Notion for curriculum management.
+**Product breakdown:**
+- Main template: £47 (project tracker, client portal, asset library, invoice tracker)
+- Add-on pack: £27 (proposal template, contract checklist, offboarding workflow)
+- Bundle: £67 (both, plus 30-min Loom walkthrough)
 
-**The catch:** Platform risk. Teachable could change terms. Google could devalue the topic. I mitigate by owning the email list (4,200 subscribers) and hosting video backups on Bunny.net ($10/month for 500GB).
+**Sales funnel:** Free 7-page "freelance health check" PDF → email sequence (5 emails over 10 days) → bundle pitch. ConvertKit automation. 12% of free downloads buy within 30 days.
 
-### 3. Dividend Portfolio (The Only Truly Passive One)
+**Traffic sources (last 90 days):**
+- 45% Pinterest (I pin 3x/week using Tailwind scheduler, £15/month)
+- 30% organic search ("freelance designer Notion template", "client onboarding system")
+- 15% referral from two design bloggers who reviewed it
+- 10% direct/email list
 
-**The model:** Buy quality companies with 15+ year dividend growth histories. Reinvest automatically. Never sell unless the thesis breaks.
+**The honest trade-off:** Support email volume scales with revenue. Last month 47 support tickets — mostly "how do I duplicate this?" and "can you add X feature?" I could hire a VA but the margin doesn't justify it yet. I batch replies every Tuesday/Thursday 9–10am.
 
-**My numbers:** Started with $12,000 in 2015. Added $500/month automatically. Current value: ~$142,000. Annual dividend income: ~$4,800. Yield on cost: 6.8%. Time spent: 2 hours per year reviewing holdings.
+### 3. Micro-SaaS: WordPress Plugin for GDPR Cookie Consent
+**Monthly revenue:** £850–£1,100  
+**Time to first £:** 6 months  
+**Current maintenance:** 8–12 hours/month (support, compatibility updates, feature requests)  
+**Upfront cost:** £2,200 (hired a Polish dev on Upwork, £35/hour, 60 hours over 8 weeks)
 
-**Holdings that carried the weight:** Microsoft, Johnson & Johnson, Procter & Gamble, Realty Income, Broadcom. I avoid high-yield traps (AT&T, Verizon) and REITs with payout ratios over 85%.
+I didn't code this. I spec'd it, managed the build, and handle marketing. The plugin adds a lightweight cookie banner with granular consent categories, Google Consent Mode v2 integration, and automatic script blocking — all in under 15KB gzipped.
 
-**The catch:** You need capital *and* time. This doesn't work if you need income next month. The first five years feel pointless—$200/year in dividends doesn't change your life. Year 10 is when compounding becomes visible.
+**Pricing:** £39/year per site. 287 active licences. Churn runs 1.8% monthly — mostly agencies cleaning up client rosters.
 
-## Two Models I Quit (And Why)
+**Distribution:** WordPress.org free version (12,400 active installs) → upsell banner in settings → Pro licence. No paid ads. 60% of Pro users come from the free repo.
 
-**Print-on-demand (Merch by Amazon/Redbubble):** 800 designs uploaded over 18 months. Peak month: $340. The algorithm changes quarterly. You're building on rented land with no customer data. I deleted the account.
+**The maintenance reality:** Every WordPress core update breaks something. PHP 8.3 compatibility took three weekends. I budget £200/month for the original dev to handle emergency fixes — he's on retainer.
 
-**Affiliate niche sites (Amazon Associates):** Built three "best [product] for [use case]" sites. Google's helpful content update killed 80% of traffic in one week. Recovery took 14 months on one site; the other two never came back. I keep one as a case study. The other two I sold for 12x monthly earnings to a buyer who thought he could fix them.
+---
 
-## The Framework I Use Now
+## The Spreadsheet That Runs It All
 
-Before starting anything, I answer five questions in a Notion page:
+I track everything in a single Google Sheet with four tabs. Here's the actual column structure:
 
-1. **Who pays, and why?** If the answer is "ad networks," I stop. Ad revenue requires 50K+ sessions for meaningful money, and you control nothing.
-2. **What's the moat?** My directory has 340 verified listings—competitors would need 6-12 months of outreach to replicate. My course has 2,100 student results documented. My portfolio has 15 years of compounding.
-3. **What's the maintenance floor?** Directory: 4 hours/quarter. Course: 6 hours/week. Portfolio: 2 hours/year. Be honest.
-4. **What kills it?** Google update? Platform policy change? Industry regulation? Key person risk (me)?
-5. **What's the exit?** Can I sell it? The directory sells at 35-45x monthly profit. The course sells at 18-24x. The portfolio transfers to heirs.
+**Tab 1: Revenue Dashboard**
+| System | MRR | L3M Avg | YoY Δ | Hours/Mo | £/Hour | Next Action |
+|--------|-----|---------|-------|----------|--------|-------------|
+| Affiliate | £1,400 | £1,350 | +23% | 2.5 | £540 | Update 3 tables for 2024 models |
+| Notion | £2,100 | £2,050 | +67% | 5 | £410 | Record Q3 update walkthrough |
+| Plugin | £975 | £920 | +12% | 10 | £92 | PHP 8.4 compat testing |
 
-## The Honest Trade-Off
+**Tab 2: Traffic & Conversion** — source/medium, sessions, goal completions, revenue per 1k sessions. Updated monthly from GA4 and Stripe exports.
 
-**You cannot build meaningful passive income without either significant upfront capital or significant upfront skill acquisition.** 
-
-I had neither in 2014. I had a $38,000 salary, $12,000 in student loans, and zero technical skills. The directory site worked because I spent 140 hours learning WordPress, schema, outreach, and sales—while working full-time. The portfolio worked because I automated $500/month investments before I could spend the money.
-
-If you're starting with $0 and no skills, expect 18-24 months before you see $500/month that doesn't vanish when you stop working. Most people quit at month 6. That's why the market isn't saturated—most people won't do the unpaid work.
-
-## What I'd Build Today If I Started Over
+**Tab 3: Content/Feature Calendar** — what ships when. Affiliate: 2 article updates/quarter. Notion: 1 major update/quarter
