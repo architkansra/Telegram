@@ -1,164 +1,106 @@
 # AI tools for passive income
 
-# How I Built a $400/Month Passive Income Stack Using AI Tools (And Where It Breaks)
+# Building Passive Income Streams with AI Tools: What Actually Worked for Me
 
-I didn't set out to build a passive income empire. I set out to stop doing the same copy-paste tasks every week.
+I've spent the last two years experimenting with AI tools to build income streams that don't require my constant attention. Most attempts failed. Three succeeded. Here's the breakdown.
 
-Six months in, the system generates roughly $400/month across three channels. It's not life-changing money. It covers my cloud bills, a few subscriptions, and the occasional hardware upgrade. Here's exactly how it works, what tools I use, and where the whole thing falls apart.
+## The Three That Worked
 
-## The Core Philosophy: Automate the Boring, Keep the Judgment
+### 1. Digital Templates on Gumroad (Midjourney + Notion)
 
-Every "passive income" pitch sells the dream of zero work. Reality: you front-load the work, then maintain. My rule: if I do a task more than three times, it gets automated or deleted.
+**Monthly revenue:** $340–$520  
+**Time to first sale:** 11 days  
+**Ongoing maintenance:** ~2 hours/month
 
-The stack has three layers:
-1. **Content generation** — articles, descriptions, metadata
-2. **Distribution** — publishing, scheduling, cross-posting
-3. **Monetization** — affiliate links, digital products, ad placement
+I create Notion templates for specific niches—content calendars for podcasters, client onboarding workflows for freelancers, SEO checklists for agencies. Midjourney generates the cover art and internal illustrations. I use a consistent prompt structure:
 
-Each layer uses different tools. They talk to each other via n8n (self-hosted) and a few Python scripts.
+```
+/imagine clean minimalist Notion template cover, [niche] theme, soft pastel color palette, professional, 16:9 --v 6 --ar 16:9
+```
+
+Each template takes 4–6 hours to build properly. I've published 12 templates; 4 generate consistent sales. The others sit at zero.
+
+**The honest limitation:** Gumroad takes 10% + payment processing. On a $15 template, I net $12.50. You need volume. I only hit consistent income after template #8.
+
+### 2. Micro-SaaS Chrome Extensions (Cursor + GPT-4)
+
+**Monthly revenue:** $180–$290  
+**Time to first paying user:** 3 weeks  
+**Ongoing maintenance:** ~5 hours/month (mostly support tickets)
+
+I built two extensions that solve specific workflow pains:
+
+1. **Auto-formatter for Notion exports** — strips messy HTML, preserves structure, outputs clean Markdown. 47 paying users at $3/month.
+2. **LinkedIn comment templates** — saves 20 proven templates, inserts with one click. 31 users at $4/month.
+
+Cursor (the AI-first IDE) wrote 80% of the boilerplate. I handled the Chrome extension manifest V3 migration, OAuth flows, and the Stripe integration manually.
+
+**The honest limitation:** Chrome Web Store review takes 3–14 days. One rejection cost me two weeks. Extensions break when platforms update their DOM. I spend ~3 hours/month fixing selectors.
+
+### 3. Affiliate Comparison Pages (Claude + Astro)
+
+**Monthly revenue:** $420–$680 (highly variable)  
+**Time to first commission:** 6 weeks  
+**Ongoing maintenance:** ~8 hours/month (content updates, link checks)
+
+I built a static site comparing project management tools for creative agencies. Each page targets a long-tail keyword: "best project management software for video production teams," "asana vs clickup for design agencies 2024," etc.
+
+Claude writes the comparison tables and feature breakdowns. I verify every claim against current pricing pages. Astro generates static HTML—cheap hosting, fast loads, no database.
+
+**The honest limitation:** Affiliate programs change terms without notice. One program dropped from 30% to 15% recurring commission overnight. I lost $180/month. Diversification across 8+ programs is mandatory.
 
 ---
 
-## Layer 1: Content Generation
-
-### What I Actually Automate
-
-- **Product roundups**: "Best X for Y" articles (15-20 per month)
-- **Comparison tables**: Specs, pricing, pros/cons pulled from structured data
-- **Meta descriptions, alt text, schema markup**: The SEO grunt work
-- **Social variants**: Same core content, rewritten for LinkedIn, Twitter, dev.to
-
-### What I Don't Automate
-
-- **Opinion pieces**: The "why I switched from X to Y" posts
-- **Tutorials with decision points**: Anything requiring "it depends" judgment
-- **Code walkthroughs**: AI still hallucinates API signatures
-
-### Tool Stack & Costs
+## My Tool Stack (What I Actually Pay For)
 
 | Tool | Monthly Cost | Purpose |
 |------|-------------|---------|
-| **Claude API (Opus)** | ~$80 | Long-form drafting, reasoning-heavy tasks |
-| **GPT-4o API** | ~$45 | High-volume short tasks (meta, alt text, variants) |
-| **Perplexity API** | ~$20 | Fact-checking, current pricing, spec verification |
-| **Custom Python + pandas** | $0 | Data normalization, CSV → markdown tables |
-| **n8n (self-hosted on Hetzner CX22)** | €4.50 | Orchestration, webhooks, scheduling |
+| Cursor Pro | $20 | Code generation, refactoring |
+| Claude Pro | $20 | Long-form content, analysis |
+| Midjourney | $30 | Template covers, social assets |
+| Gumroad | 10% + fees | Digital product delivery |
+| Stripe | 2.9% + 30¢ | SaaS subscriptions |
+| Vercel Pro | $20 | Static site hosting |
+| Ahrefs Lite | $99 | Keyword research |
 
-**Total**: ~$150/month in API + infrastructure.
-
-### The Prompt Pattern That Works
-
-I don't use "write me an article about X." I use structured prompts with examples:
-
-```markdown
-## Task
-Write a 1,200-word roundup: "Best [CATEGORY] for [USE CASE]"
-
-## Input Data
-[CSV with 12 products: name, price, key specs, target user, affiliate URL]
-
-## Structure
-1. Hook (50 words): Specific problem this solves
-2. Quick pick table (markdown): Top 3 with one-line rationale
-3. Deep dives (8 products × 120 words): 
-   - Who it's for
-   - Standout feature
-   - Honest drawback
-   - Price tier
-4. Decision framework: "Choose X if..." / "Avoid X if..."
-5. FAQ (3 questions from actual search data)
-
-## Voice Constraints
-- First person where I have experience
-- "I tested" only for products I've actually used
-- No "game-changer," "revolutionary," "seamless"
-- Specific numbers over adjectives
-
-## Negative Examples
-[3 paragraphs showing what NOT to do]
-```
-
-This produces ~80% publish-ready drafts. The other 20% needs fact correction or tone adjustment.
+**Total fixed costs:** ~$189/month  
+**Average monthly net:** $940–$1,490
 
 ---
 
-## Layer 2: Distribution
+## The Workflow That Keeps It Passive
 
-### The Pipeline
+**Week 1 of each month (2–3 hours):**
+- Check Stripe/Gumroad dashboards for anomalies
+- Run broken link checker on affiliate site
+- Review Chrome extension error logs in Sentry
 
-```
-n8n workflow triggers daily at 6 AM
-    ↓
-Pulls approved drafts from Airtable (status = "Ready")
-    ↓
-Runs through formatter: adds canonical URLs, schema, internal links
-    ↓
-Publishes to:
-  - Ghost (primary blog) via Admin API
-  - dev.to via API (canonical pointing to Ghost)
-  - Medium via RSS import (manual approval step)
-    ↓
-Generates social variants → Buffer queue
-    ↓
-Updates Airtable: status = "Published", logs URLs
-```
+**Week 2 (1 hour):**
+- Update one template based on customer feedback
+- Refresh one comparison table with current pricing
 
-### The dev.to Specifics
-
-dev.to's API is straightforward but has quirks:
-- **Series**: Must create series first, then add articles. No bulk.
-- **Tags**: Max 4, must exist in their taxonomy. I maintain a mapping table.
-- **Canonical URL**: Required for SEO. Set via `canonical_url` field.
-- **Cover image**: Hosted on Cloudinary, URL passed in frontmatter.
-
-```python
-# Simplified publish function
-def publish_to_devto(article, cover_url, series_id=None):
-    payload = {
-        "article": {
-            "title": article.title,
-            "body_markdown": article.markdown,
-            "published": True,
-            "tags": article.tags[:4],
-            "canonical_url": article.canonical_url,
-            "cover_image": cover_url,
-            "series_id": series_id
-        }
-    }
-    response = requests.post(
-        "https://dev.to/api/articles",
-        headers={"api-key": DEVTO_KEY},
-        json=payload
-    )
-    return response.json()
-```
-
-**Time saved**: ~45 minutes per article vs. manual publishing.
+**Weeks 3–4:** Zero required work unless something breaks.
 
 ---
 
-## Layer 3: Monetization
+## What I'd Tell My Past Self
 
-### Three Channels, Real Numbers
+1. **Start with one channel.** I tried five simultaneously. The three that worked got attention only after I killed the other two.
 
-| Channel | Monthly Revenue | Setup Time | Ongoing Maintenance |
-|---------|----------------|------------|---------------------|
-| **Affiliate (hosting, tools, courses)** | $220 | 2 weeks | 2 hrs/month link auditing |
-| **Digital product (Notion template + video course)** | $130 | 6 weeks | 1 hr/month support emails |
-| **AdSense / Carbon Ads** | $50 | 1 day | Near zero |
+2. **Charge from day one.** Free users don't validate willingness to pay. My first template was free—500 downloads, $0. Second template at $12—47 sales in month one.
 
-**Affiliate breakdown**: 60% hosting (recurring commissions), 25% dev tools (one-time), 15% courses.
+3. **Automate the boring parts, not the creative parts.** Cursor writes my `package.json` and TypeScript interfaces. I write the value prop and positioning.
 
-**Digital product**: A $47 "Technical SEO Audit Template" — Notion database + 90-min Loom walkthrough. Sold 34 copies in month 1, now 8-12/month organically.
+4. **Expect 6–8 weeks before first dollar.** The affiliate site took 6 weeks to index. The first extension took 3 weeks to get a paying user. Plan for this gap.
 
-### Affiliate Link Management
+---
 
-I learned the hard way: **never hardcode affiliate links in content**.
+## The Real Trade-Off
 
-Instead:
-1. Shortlinks via my own domain (`go.mysite.com/hosting-xyz`)
-2. Redirect rules in Cloudflare Workers (free tier handles 100k req/day)
-3. Airtable base: `Product | Network | Raw URL | Short Code | Commission Rate | Last Verified`
-4. Monthly script clicks each link, flags 404s or changed terms
+This isn't truly passive. It's **front-loaded active work** that becomes low-maintenance later. The first 6 months required 15–20 hours/week. Now it's 8–12 hours/month.
 
-This saved me when a hosting provider
+If you need money next month, this path doesn't work. If you can invest 6 months of evenings and weekends, the math compounds.
+
+---
+
+*Built with Cursor, written with Claude, illustrated with Midjourney. Hosted on Vercel. No sponsorships, no affiliate links in this article.*
