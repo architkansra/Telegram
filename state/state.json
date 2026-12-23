@@ -32,11 +32,11 @@
   "last_commit": "6156ee972893b196221e029d01a4c51874a76c9f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How I built a $3.2K/mo micro-SaaS using Gemini 2.5's new computer-use API \u2014 the ",
+    "topic": "\u092e\u0941\u0916\u094d\u092f\u092e\u0902\u0924\u094d\u0930\u0940 \u0915\u093f\u0938\u093e\u0928 \u0915\u0932\u094d\u092f\u093e\u0923 \u092f\u094b\u091c\u0928\u093e",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {

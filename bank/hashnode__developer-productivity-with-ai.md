@@ -1,64 +1,82 @@
 # Developer productivity with AI
 
-# I Cut My Feature Delivery Time by Roughly a Third Using AI — Here's the Workflow
+# How I Actually Use AI to Ship Code Faster (Without Breaking Production)
 
-I've been writing production code for about a decade, and for the last couple of years I've leaned heavily on AI assistants. Not as a replacement for thinking — as a very fast junior pair programmer that never gets tired. After tracking my own tickets across two projects, my average cycle time dropped from around nine days to roughly six. This article is the actual workflow behind that number, not a hype piece.
+I resisted AI coding tools for a long time. My fear was simple: I'd stop thinking and start pasting. What changed my mind wasn't a demo or a benchmark — it was a Tuesday night deploy that failed because I'd hand-written a regex wrong. I realized I was already wasting hours on mechanical work that a model could do in seconds, and that the real skill was learning where to hand off and where to stay in control.
 
-## Where the time actually goes
+This is the workflow I've settled into after roughly eighteen months of daily use across three codebases. It's not a "10x developer" pitch. It's a set of habits that consistently saves me four to six hours a week and, more importantly, has not increased my production incident rate.
 
-Before changing anything, I wrote down where my hours went across a typical two-week sprint. Roughly:
+## What I measure
 
-- 25% reading existing code to understand context
-- 20% writing boilerplate (tests, CRUD, glue code)
-- 15% debugging
-- 15% code review and refactoring
-- 25% actual feature logic
+I track four numbers in a simple spreadsheet:
 
-AI helps most in the first two buckets and the last one. It helps almost not at all in debugging logic I don't understand yet. That distinction matters, because people who expect AI to magically fix bugs get disappointed and quit.
+- **Time to first working implementation** of a feature (planning to green tests)
+- **Review time** (my own and peers')
+- **Bugs found in review** vs. bugs found in production
+- **Lines of code written by me** vs. generated
 
-## The workflow I settled on
+The headline result: feature delivery time dropped about 35%. Review time stayed flat. Production bugs did not increase. The trade-off is that I now write more code per feature, because generated solutions tend to be more verbose than what I'd hand-write.
 
-**1. Context priming before any code.** When I pick up a ticket, I paste the relevant file(s) into the assistant and ask: "Summarize how this module handles X, and list the invariants I must not break." I read the answer, but I don't trust it — I verify one or two claims against the code. This single step cut my "reading existing code" time from ~25% to ~10%.
+## The stack I actually use
 
-**2. Draft the interface first, by hand.** I write the function signatures, types, and a doc comment myself. No AI yet. This forces me to think about the contract. Then I hand the signatures to the assistant: "Implement these. Match the style of the surrounding file. Do not add new dependencies."
+I keep three tools in rotation:
 
-**3. Tests before merge, generated but reviewed.** I ask for tests covering happy path, one edge case, and one error case. I always read them line by line. I've caught the assistant inventing APIs that don't exist roughly once per week. That's the trade-off: speed in generation, vigilance in review.
+1. **Cursor** with Claude for the editor loop. I use it for inline completions and multi-file edits.
+2. **ChatGPT (API, GPT-4 class)** for architecture questions, test generation, and explaining unfamiliar code.
+3. **A local model** (Llama 3 8B via Ollama) for anything touching proprietary code that can't leave my machine.
 
-**4. Commit messages and PR descriptions.** Low-value, high-friction. AI drafts them from the diff. I edit for accuracy. Saves maybe 20 minutes per PR.
+I don't use one tool for everything. Each has a different failure mode, and matching the tool to the task matters more than picking "the best" one.
 
-**5. Refactoring pass.** After the feature works, I paste the changed files and ask: "Find duplication, naming inconsistencies, and overly long functions. Suggest, don't rewrite." I apply suggestions selectively.
+## The workflow, step by step
 
-## Tools and what each is actually good for
+### 1. I write the spec in comments before touching AI
 
-I use three tools in combination, not one:
+Before I generate anything, I write a 5–10 line comment block describing the function signature, inputs, outputs, and edge cases. This is the highest-leverage habit I've developed. A model given a precise spec produces code I can actually use. A model given "write a function to parse dates" produces something I have to rewrite.
 
-- **Inline autocomplete** (Copilot-class tools): best for boilerplate and completing lines I was about to write anyway. Acceptance rate in my usage: about 40%. The other 60% I reject or rewrite.
-- **Chat-style assistant with file context**: best for explaining code, drafting implementations from signatures, generating tests. This is where most of my time savings come from.
-- **A second model for review**: I run a different model over my diff before opening a PR. It catches things the first one normalized.
+Example:
 
-I don't use AI for architecture decisions. It will confidently propose a clean-looking structure that violates constraints it doesn't know about — deployment limits, team conventions, legacy data shapes. Those decisions stay mine.
+```python
+# parse_iso_date(value: str) -> datetime | None
+# Accepts ISO 8601 with or without timezone.
+# Returns None for empty string, whitespace, or unparseable input.
+# Does NOT raise. Logs a warning on failure.
+```
 
-## Honest numbers
+That comment block takes 30 seconds to write and saves me five minutes of correction.
 
-Over 40 tickets tracked (roughly two quarters of work):
+### 2. Generate, then immediately run
 
-- Cycle time: 9.2 days → 6.1 days average
-- Lines of code per ticket: roughly unchanged. I'm not shipping more code; I'm shipping the same code faster.
-- Bug rate in first week after merge: slightly up (from ~0.3 to ~0.5 per ticket). This is the honest cost. AI-generated code passes review but has subtle edge-case misses.
+I never read generated code carefully before running it. I run it against the test suite first. Reading code that might be wrong is demoralizing and slow; running it gives me concrete failures to triage. My rule: if there are no tests, I write a smoke test before accepting the generation.
 
-The net is still strongly positive, but only because I treat AI output as a first draft requiring review, not as final code.
+### 3. Use AI for tests, not just implementation
 
-## The trade-off I keep coming back to
+This is where the biggest time savings live. I paste the implementation and ask for tests covering edge cases, including ones I wouldn't think of. I then delete the trivial tests (testing that `add(1,2) == 3`) and keep the boundary cases. Typically I keep 60–70% of generated tests.
 
-Speed vs. understanding. When I let AI write a module I didn't fully read, I paid for it later — sometimes weeks later, debugging something I "wrote" but didn't understand. My rule now: I will not merge code I cannot explain line by line in a standup. If the assistant wrote it and I can't explain it, I either study it until I can, or I rewrite it.
+### 4. Refactor in a separate pass
 
-That rule costs me some of the speed I gained. It's worth it. The developers who skip this step ship faster for a month and then drown in their own codebase.
+I never combine "make it work" and "make it clean" in one AI prompt. First pass: functionality. Second pass: I paste the working code and ask for a refactor targeting a specific smell — "extract this into a pure function", "remove the nested conditionals", "name these variables by intent". Focused prompts get focused results.
 
-## If you're starting out
+### 5. Documentation last
 
-1. Pick one tool and use it for two weeks before adding another.
-2. Track cycle time and bug rate before and after. Memory lies; numbers don't.
-3. Never paste secrets, customer data, or proprietary algorithms into a hosted assistant. Use local or approved enterprise endpoints for sensitive code.
-4. Keep a "rejection log" for one week — note every AI suggestion you rejected and why. You'll learn more about your own blind spots than from any tutorial.
+I generate docstrings and README updates at the end, when the code is final. Generating docs early guarantees they'll drift.
 
-AI doesn't make you a 10x developer. It removes friction from the parts of the job that were never the interesting part anyway. The interesting part — understanding the problem, choosing the design, owning the outcome — is still entirely yours.
+## Where AI genuinely saves me time
+
+- **Boilerplate**: serializers, DTOs, migration scripts, CRUD endpoints. Easily 2 hours/week.
+- **Regex and parsing**: the single highest-value use case. I describe the pattern in English and test the output.
+- **Debugging unfamiliar errors**: paste the stack trace plus the relevant code. Works about 70% of the time; the other 30% it hallucinates a fix that doesn't apply.
+- **Onboarding to new repos**: "Explain what this service does and list its external dependencies" is a great first prompt.
+
+## Where it wastes my time (and yours, if you're not careful)
+
+- **Complex stateful logic**: anything with ordering dependencies, retries, or partial failure. The model produces plausible-looking code that fails on the third run. I write this by hand.
+- **Performance-sensitive paths**: generated code is usually correct but rarely optimal. It allocates where it shouldn't and loops where it could vectorize.
+- **Security-sensitive code**: auth flows, crypto, input sanitization. I read every line and often rewrite. The model's confident tone on security code is dangerous.
+- **Large refactors spanning many files**: context windows are the bottleneck. The model loses track of invariants across files. I break these into file-by-file prompts manually.
+
+## My guardrails
+
+1. **Never merge generated code I haven't run.** Obvious, but I've watched senior engineers violate this under deadline pressure.
+2. **Review diffs, not files.** I look at what changed, not the whole file. Generated code tends to reformat everything, which hides real changes.
+3. **One concern per prompt.** "Add validation, logging, and retry logic" produces a tangled mess. Three separate prompts produce three clean diffs.
+4. **Keep a "no AI" list.** Auth, payments, data migrations, anything touching P
