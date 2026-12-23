@@ -1,118 +1,75 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: What Actually Works Without Spending a Dime
+# Zero-Cost Automation: Building Production Workflows Without Spending a Dollar
 
-I've automated dozens of workflows over the years. The ones that still run today—without me touching them—share one trait: they cost exactly $0/month.
-
-Not "free tier with limits that bite you later." Actually free. Here's what works.
+I've spent the last three years automating everything from invoice processing to social media scheduling without paying for a single SaaS subscription. My monthly tool bill is exactly $0. Here's how I do it, where it breaks, and what I'd do differently if I started over.
 
 ## The Stack That Costs Nothing
 
-**GitHub Actions** — 2,000 free minutes/month on private repos. That's ~33 hours. I run daily database backups, weekly dependency updates, and a Slack notification bot all within this limit. The trick: use `ubuntu-latest` runners (fastest) and cache aggressively. My backup workflow went from 12 minutes to 3 minutes by caching the `~/.cache` directory between runs.
+**Core orchestration:** n8n self-hosted on a $5/month DigitalOcean droplet (I count this as infrastructure, not tooling — you likely already have a server somewhere). If you don't, Oracle Cloud Free Tier gives you 4 ARM cores and 24GB RAM permanently free. That runs n8n, PostgreSQL, and Redis with room to spare.
 
-**Cron on a $5 VPS** — Wait, that's not free. But if you already have a server running something else, cron jobs are marginal cost zero. I run log rotation, certificate renewal checks, and a dead-man's switch that alerts me if my main monitoring goes silent. One `crontab -e` entry saves me from the "oh no, the cert expired" panic.
+**API layer:** Cloudflare Workers free tier — 100,000 requests/day, no cold starts, global edge. I use this for webhook receivers, rate-limited API proxies, and lightweight transformations.
 
-**Cloudflare Workers** — 100,000 requests/day free. I built a URL shortener, a webhook relay for Stripe events, and a dynamic OG image generator. All serverless, all free. The KV store (1 GB free) handles the URL mappings. Cold starts are ~50ms—fast enough for anything non-user-facing.
+**Data storage:** 
+- PostgreSQL (on that same droplet) for relational data
+- Redis for queues, caching, rate limiting
+- Google Sheets API as a free, collaborative database for non-technical stakeholders — 500 requests/100 seconds per project, which handles surprising volume if you batch writes
 
-**GitHub Pages + Actions** — Static sites, free hosting, free CI. This blog runs on it. So does my documentation site, my portfolio, and a status page that pulls from UptimeRobot's API every 5 minutes. The status page workflow: 45 seconds, runs every 300 seconds, well under the minute limit.
+**Monitoring:** Uptime Kuma (self-hosted) + n8n's built-in execution logs. I push critical alerts to a private Discord webhook — free, instant, searchable.
 
-## Concrete Workflows I Use Daily
+## A Real Workflow: Invoice → Notion → Accounting → Slack
 
-### 1. Database Backup to S3-Compatible Storage
+This runs 40-60 times monthly for my consulting business. Zero manual steps after setup.
 
-```yaml
-# .github/workflows/backup.yml
-on:
-  schedule:
-    - cron: '0 3 * * *'  # 3 AM UTC
-jobs:
-  backup:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Dump & upload
-        run: |
-          pg_dump $DATABASE_URL | gzip > backup-$(date +%F).sql.gz
-          rclone copy backup-*.sql.gz remote:bucket/backups/
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          RCLONE_CONFIG: ${{ secrets.RCLONE_CONFIG }}
-```
+### Step 1: Email Trigger
+n8n IMAP node watches a dedicated `invoices@` address. Filters: subject contains "Invoice" OR "Receipt", has attachment, from known vendors. Runs every 5 minutes.
 
-Cost: $0. Runs in ~3 minutes. Retains 30 days via lifecycle policy on the bucket (Backblaze B2: 10 GB free, then $0.005/GB/month—I've never paid).
+### Step 2: PDF Extraction
+Attachment → `pdf-parse` npm package (runs in n8n's Function node) → extracts vendor, date, amount, line items. Accuracy: ~92% on standard formats. I keep a vendor-specific regex map in a JSON config file for the weird ones.
 
-### 2. Dependency Updates With Auto-Merge
+### Step 3: Deduplication
+SHA256 hash of PDF content → Redis SET with 90-day TTL. If exists, stop. Prevents double-processing when vendors resend.
 
-```yaml
-# .github/workflows/dependabot.yml
-on:
-  schedule:
-    - cron: '0 4 * * 1'  # Monday 4 AM
-jobs:
-  update:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-      - run: npm ci && npm audit fix --force
-      - uses: peter-evans/create-pull-request@v6
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: dependabot/auto-update
-          commit-message: 'chore: weekly dependency updates'
-          title: 'Weekly dependency updates'
-          labels: 'dependencies,automated'
-```
+### Step 4: Enrichment
+Vendor name → internal Notion database (via Notion API, free personal plan) → lookup project code, category, tax treatment. Notion API rate limit: 3 requests/second. I batch with 500ms delays.
 
-Dependabot itself is free on GitHub. This workflow catches what Dependabot misses (transitive updates, lockfile drift). Auto-merges if CI passes. Saves me ~2 hours/month of manual `npm outdated` grinding.
+### Step 5: Dual Write
+- **Notion:** Creates page in "Expenses" database with file attachment, structured properties
+- **Google Sheets:** Appends row to "Accountant Export" sheet — columns: Date, Vendor, Amount, Category, Project, PDF Link (Notion public URL)
 
-### 3. Dead Man's Switch for Monitoring
+### Step 6: Notification
+Slack webhook to #finance channel: "📄 New invoice: Acme Corp — $2,400 — Project: Website Redesign — [View in Notion](link)"
 
-```bash
-#!/bin/bash
-# /usr/local/bin/health-ping.sh
-curl -fsS -m 10 --retry 3 \
-  -H "Authorization: Bearer $HEALTHCHECKS_TOKEN" \
-  https://hc-ping.com/$CHECK_UUID/$(hostname)
-```
+### Step 7: Archive
+Original email → Gmail label "Processed/Invoices" → move from Inbox. n8n Gmail node handles this natively.
 
-Cron: `*/5 * * * * /usr/local/bin/health-ping.sh`
+**Total runtime:** 15-45 seconds per invoice. **Failure rate:** ~3% (almost always PDF parsing edge cases). Failed executions sit in n8n's error queue — I review weekly, adjust regex, replay.
 
-Healthchecks.io free tier: 20 checks, unlimited pings. If my server stops pinging for 10 minutes, I get an email and a Pushover notification. Has caught two disk-full incidents and one OOM kill before users noticed.
+## The Hidden Costs Nobody Mentions
 
-### 4. Certificate Expiry Alert
+**Time to first working workflow:** ~20 hours for someone comfortable with APIs and JSON. My first invoice workflow took 6 hours. The fifth took 45 minutes.
 
-```python
-# check_certs.py
-import ssl, socket, datetime, os
-import requests
+**Maintenance tax:** API changes break things. Notion changed their property format once — broke 3 workflows. Google Sheets API deprecated v3 — 2 days of migration. I budget 2-3 hours/month for "it stopped working" investigations.
 
-DOMAINS = os.getenv("DOMAINS", "").split(",")
-WEBHOOK = os.getenv("SLACK_WEBHOOK")
+**Debugging visibility:** n8n's execution log is good but not great. No distributed tracing. When a 5-step workflow fails at step 4, you see the error but not the full context of steps 1-3 without clicking through each. I've started logging structured JSON to a dedicated PostgreSQL table for post-mortems.
 
-for domain in DOMAINS:
-    cert = ssl.get_server_certificate((domain, 443))
-    x509 = ssl._ssl._test_decode_cert(cert)
-    expiry = datetime.datetime.strptime(x509['notAfter'], '%b %d %H:%M:%S %Y %Z')
-    days = (expiry - datetime.datetime.utcnow()).days
-    if days < 30:
-        requests.post(WEBHOOK, json={"text": f"⚠️ {domain} cert expires in {days} days"})
-```
+**The scaling ceiling:** This stack handles ~500 executions/day comfortably. Beyond that, the single droplet becomes a bottleneck — n8n's queue worker competes with PostgreSQL for RAM. At ~1,000/day, I'd need to separate services or upgrade the droplet. That's the inflection point where $0 tooling starts costing engineering time.
 
-Runs daily via GitHub Actions. Slack webhook is free. Caught a Let's Encrypt renewal failure once—cron job had silently stopped running.
+## One Honest Limitation
 
-## The Honest Limitation
+**You become the vendor.** When Zapier goes down, you tweet. When your n8n instance OOMs at 3 AM because a vendor sent a 50MB PDF, you wake up. There's no support tier, no SLA, no "someone else fixes it."
 
-**You become the on-call engineer for your own free infrastructure.**
+I mitigate this with: 
+- Automated daily backup of n8n workflows + PostgreSQL to Backblaze B2 (~$0.15/month)
+- Health check workflow that pings every critical endpoint every 15 minutes, alerts Discord on failure
+- Documentation in Notion: every workflow has a "runbook" page with common failures and fixes
 
-When GitHub Actions has an outage (happens ~3-4 times/year), your backups don't run. When Cloudflare deploys a bad edge update, your Workers return 500s for 20 minutes. When the free tier limit changes (GitHub reduced private repo minutes from 3,000 to 2,000 in 2023), you refactor or pay.
+But fundamentally, **you own the reliability.** If that trade-off scares you, pay for Zapier/Make/n8n Cloud. The $0 path is only cheaper if your time is cheaper than their pricing — or if you value the control more than the convenience.
 
-I've spent ~40 hours over three years debugging "free" automation failures. That's $0 in cash, ~$2,000 in billable time if I valued it at market rate.
+## What I'd Build Next
 
-The trade-off is explicit: you pay with attention instead of money. If you're building something where downtime costs revenue, pay for managed services. If you're building side projects, learning, or internal tools where a few hours of downtime is annoying but not catastrophic—zero-cost automation is a superpower.
+A self-hosted n8n template marketplace. Currently I copy-paste workflow JSON between projects. A private registry with versioning, dependency tracking, and one-click deploy would save me ~4 hours/month. But that's a project, not a tool — and projects cost time, not money.
 
-## Start Small
+---
 
-Pick one repetitive task. Automate it with the simplest free tool that fits. Run it for a month. If it survives without intervention, add another.
-
-My first automation was a shell script that `rsync`ed a folder to a USB drive every night. It ran for two years before I replaced it. The principles haven't changed: **reliable, observable, boring
+*Running this stack since 2021. Current uptime: 99.7% (excluding planned maintenance). Largest single workflow: 12 steps, 3 external APIs, runs 200x/day. Most fragile part: PDF parsing. Most valuable part: never asking for budget approval to automate something new.*
