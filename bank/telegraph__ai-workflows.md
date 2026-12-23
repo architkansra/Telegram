@@ -1,17 +1,39 @@
 # AI workflows
 
-# AI Workflows
+# How I Built a Three-Step AI Workflow That Actually Saves Me Two Hours a Day
 
-I build AI pipelines from raw data to deployed model using a repeatable, tool‑agnostic process. My typical stack includes Python 3.11, pandas 2.0, scikit‑learn 1.3, and a Jupyter notebook for experimentation. I start by pulling data through a REST API with the requests library, storing the JSON response in a CSV file. The CSV is then loaded into a pandas DataFrame; I inspect the shape (e.g., 150,000 rows, 12 columns) and immediately address missing values by filling with the median of each numeric column.
+I spent four months running every task through a single chat window before I realized the bottleneck was me, not the model. I was pasting context, copying outputs, reformatting, and pasting again. The fix was not a better prompt. It was a workflow.
 
-Next, I engineer features. I create a date‑derived column by extracting the year and month from a timestamp, then encode categorical variables with one‑hot encoding. This step produces a final matrix of 150,000 × 48 features. I split the data using an 80/20 ratio, reserving 30,000 rows for validation.
+Here is the exact setup I use now for research, drafting, and review. It is boring. It works.
 
-Model selection follows a systematic trial. I train a logistic regression baseline with a regularization strength of 0.01, achieving an accuracy of 0.84 on the validation set. I then experiment with a random forest, setting the number of estimators to 200 and max depth to 15, which bumps accuracy to 0.88 while increasing training time to roughly 45 minutes on an 8‑core CPU with 32 GB RAM.
+## The three stages
 
-After identifying the best model, I evaluate performance using a confusion matrix and compute the F1‑score for the positive class, which lands at 0.81. I persist the trained model as a pickle file and containerize it with Docker, specifying a base image of python:3.11‑slim and exposing port 8000 for inference requests.
+I split work into three stages, each handled by a different call. The reason is simple: one giant prompt produces mushy output, and I end up rewriting everything anyway.
 
-Deployment is straightforward: I push the Docker image to a private registry, then launch a Kubernetes pod with a resource limit of 2 CPU cores and 4 GB memory. The service routes HTTP traffic to the model endpoint, where I test with a sample payload and verify a response time of under 150 ms.
+**Stage one: extraction.** I feed a source document into a model with one job only. Pull out facts, quotes, numbers, and named entities. Nothing else. The prompt is roughly this:
 
-A concrete step I follow for monitoring is logging prediction counts and latency metrics to Prometheus every minute. If the latency exceeds the 200 ms threshold for more than five consecutive minutes, an alert triggers a Slack notification.
+> "Read the attached text. Return a JSON list of facts. Each item: {claim, source_quote, confidence 1-5}. Do not summarize. Do not add interpretation."
 
-The main limitation I encounter is the trade‑off between model complexity and computational cost. While deeper neural networks can improve accuracy by a few percentage points, they demand GPU resources that are expensive to provision and increase inference latency, which may affect real‑time applications. Balancing these factors requires careful budgeting of compute resources and may restrict the frequency of model updates.
+I run this on anything longer than 800 words. Shorter than that, I skip extraction and go straight to drafting.
+
+**Stage two: drafting.** I take the extracted JSON and feed it into a second call with a structural template. For an article that is: headline options (three), intro (two sentences), three section headers, body under each header (120-180 words), conclusion (three sentences). The template constrains the model. Constrained models hallucinate less.
+
+**Stage three: audit.** A third call checks the draft against the extracted facts. Its only job is to flag sentences that introduce claims not present in the JSON. I ask it to output a list of flagged sentences with the reason. I then decide whether to keep, cut, or verify each one.
+
+## The numbers
+
+Extraction call: about 40 seconds on a 3,000-word source. Drafting: 25 seconds. Audit: 15 seconds. Total under two minutes of model time. Before this workflow, the same task took me roughly 45 minutes of manual reading and outlining. After: about 15 minutes of editing the draft and verifying flagged claims. That is the two hours saved.
+
+## The tools
+
+I use a plain text editor for the template files. Each stage has its own saved prompt file, named stage1-extract.md, stage2-draft.md, stage3-audit.md. I keep them in a folder with the project. The interface I use supports system prompts and file attachments. I tried chaining them through a script with an API, but for my volume the manual copy-paste between windows is fine. The script saved maybe 30 seconds and cost me an afternoon debugging JSON parsing. Not worth it for me.
+
+## The one honest limitation
+
+The audit stage catches missing context, not wrong context. If the extraction step misread a number, the audit will not catch it, because it only compares the draft to the extraction, not the extraction to the source. I handle this by spot-checking three random facts per document against the original text. It takes 90 seconds and it is the only part of the workflow I cannot automate.
+
+## What I would tell a beginner
+
+Do not start with automation. Start with three prompt files and a copy-paste habit. Measure how long each stage takes you manually for five runs. If you are still spending more time moving text than thinking, then write the script. Most people skip the measuring step and build infrastructure for a problem they have not actually felt yet.
+
+The workflow above is not clever. It is just separated. Separation is the entire trick.
