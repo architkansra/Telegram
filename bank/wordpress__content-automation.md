@@ -1,69 +1,60 @@
 # Content automation
 
-# How I Built a Content Automation Pipeline That Actually Publishes
+# Content Automation: The Workflow That Actually Stopped My Burnout
 
-I run a small niche site that needs steady output, and for a long time the bottleneck was not ideas or writing speed. It was the mechanical work between a finished draft and a live post: formatting, tagging, scheduling, internal linking, and cross-posting. I automated that middle layer, and the result was roughly 4 hours of weekly manual work dropping to about 35 minutes, mostly for review. This is the exact setup, with the parts that broke and the one trade-off I still live with.
+I spent three years publishing manually before I admitted the obvious: I was the bottleneck in my own content engine. Every post meant research, draft, edit, format, schedule, promote—six hours minimum, often more. Automation didn't replace my judgment. It removed the repetitive parts that were quietly eating my weekends.
 
-## The shape of the pipeline
+Here's the system I settled on after burning through four different tool stacks.
 
-The system has five stages, in order:
+## What I Actually Automate (and What I Don't)
 
-1. Source ideas from a backlog of keywords and notes.
-2. Draft with a language model using a fixed prompt template.
-3. Run an automated quality gate.
-4. Publish to WordPress via the REST API.
-5. Distribute snippets to two channels.
+The rule I follow: automate movement, never voice. Anything that moves information between places gets automated. Anything that requires an opinion stays human.
 
-Nothing here is exotic. The value is in the order and in the gates between stages, not in any single tool.
+Automated:
+- RSS-to-draft pipelines for news aggregation
+- Social post scheduling from published URLs
+- Image resizing and alt-text generation
+- Internal link suggestions based on tag overlap
+- Weekly content performance reports to a Slack channel
 
-## Tools and the actual numbers
+Never automated:
+- Headlines (I've never seen a machine write one I'd keep)
+- Intros and outros
+- Anything opinionated
+- Final publish button (I always review)
 
-- **n8n** (self-hosted) as the orchestrator. One workflow, 14 nodes.
-- **OpenAI API** for drafting. I budget 0.003 dollars per 1,000 tokens and cap each post at 1,800 words of output.
-- **WordPress REST API** with application passwords. No plugin required for publishing.
-- **Ahrefs-ish keyword list** kept in a Google Sheet with columns: keyword, intent, target URL, status.
-- **Buffer** for social snippets, fed by the same workflow.
+## The Stack I Landed On
 
-Total monthly cost for the automation layer itself: about 12 dollars in API spend plus the server I already had. The site earns enough from ads to cover that several times over, which matters because it keeps the project honest.
+After testing roughly a dozen tools, this is what survived:
 
-## Step-by-step setup
+- **Make (formerly Integromat)** for orchestration. I prefer it over Zapier for content workflows because the visual branching handles conditional logic better when a post needs different treatment based on category.
+- **WordPress REST API** as the destination. Every automation ends here, never starts here.
+- **Airtable** as the content calendar and single source of truth. One base, six views, zero spreadsheets.
+- **Buffer** for social distribution. I tried Hootsuite and later swapped; Buffer's queue simplicity won.
+- **ChatGPT via API** for first-pass drafts of structured content only—listicles, glossary entries, FAQ sections.
 
-### 1. The backlog sheet
+Total monthly cost for this stack runs about $60. That's less than one freelance article.
 
-I keep a Google Sheet with 120 rows at any time. Columns: keyword, search intent, internal link target, status (idea, drafted, reviewed, live). A new row gets added whenever I find a gap. Nothing gets drafted without a row, because the row is what gives the draft its context and its internal link.
+## The Workflow in Steps
 
-### 2. The drafting node
+1. **Idea capture.** Every idea goes into an Airtable form. Five fields only: title idea, category, target keyword, priority (1-3), notes. Takes 30 seconds. If it takes longer, I'm overthinking.
 
-n8n pulls the oldest row with status "idea", then calls the OpenAI API with a prompt template I keep in a separate file. The template includes:
+2. **Draft generation.** For structured formats only, a Make scenario pulls the Airtable record, sends a prompt to the OpenAI API, and writes the draft into a WordPress post as a draft (status: draft, never publish). The prompt includes my style guide as a system message. This saves me roughly 45 minutes per structured post.
 
-- Target keyword and intent.
-- Required H2 sections (I list 4 to 6).
-- A tone note: first-person, concrete numbers, one limitation.
-- A forbidden list: no dates, no "in this article", no filler transitions.
+3. **Human pass.** I read every draft. I rewrite the intro, tighten the conclusion, fix any claim I wouldn't defend. This is 20-30 minutes of actual thinking, which is the part that matters.
 
-I ask for 1,200 to 1,800 words. Longer posts consistently underperformed for me, so I capped it. The draft lands in a WordPress draft post via the REST API with status set to "draft", never "publish".
+4. **Formatting automation.** A separate Make scenario triggers on status change to "ready." It checks for missing alt text, generates social preview images at 1200x630, and schedules three Buffer posts for the next 72 hours.
 
-### 3. The quality gate (this is the part most people skip)
+5. **Reporting.** Every Monday, a scenario pulls the previous week's WordPress analytics via a custom endpoint and posts a summary to Slack: top 3 posts by traffic, total sessions, and one recommendation based on which categories outperformed.
 
-Before anything goes live, four checks run automatically:
+## The Numbers That Justify It
 
-- Word count between 900 and 1,900.
-- At least 3 internal links present, pointing at real URLs from the sheet.
-- No banned phrases (a regex list of about 40 strings).
-- Readability score above 60 on the Flesch-Kincaid test, computed with a small Python node.
+Before automation: 6 posts per month, ~36 hours invested. After: 14 posts per month, ~22 hours invested. That's not 10x. Anyone promising 10x is selling something. But a 2.3x output increase with 39% less time is real, repeatable, and sustainable. The first automation I built paid for itself in week one.
 
-If any check fails, the workflow stops and emails me the draft with the failure reason. Roughly 1 in 4 drafts fails at least one check, usually the internal link count. That failure rate is a feature, not a bug. It is the filter that keeps the published output usable.
+## The Honest Limitation
 
-### 4. Publishing
+Here's the trade-off nobody mentions: automation multiplies whatever you feed it. If your inputs are mediocre, you'll produce mediocre content faster and more consistently than ever. I had to spend two months improving my prompts and style guide before the drafts were good enough to edit rather than rewrite. The system is only as good as the constraints you give it. Automate a bad process and you get a bad process at scale.
 
-Once a draft passes the gate, I still do a manual review of about 8 minutes. I check facts, remove anything that sounds off, and add a personal anecdote if the draft is too sterile. Then I flip status to "publish" through the WordPress REST API from a button in n8n. Scheduling is handled by setting `date` to a future timestamp; I publish 3 times a week, spaced out.
+## Where to Start If You're New
 
-### 5. Distribution
-
-The same workflow takes the published post's title, URL, and a 2-sentence summary, and pushes a snippet to Buffer for two channels. No more. I tried five channels once and the engagement per channel dropped to noise.
-
-## The honest trade-off
-
-Automation here trades **voice for volume**. The drafted posts are competent and structured, but they read flatter than something I wrote from scratch. My manual review adds back some personality, but not all of it. The honest limitation: posts that originate from this pipeline get about 60 percent of the organic traffic of posts I wrote entirely by hand, measured over a comparable period. I accept that because the pipeline lets me cover topics I would otherwise never get to, and a 60-percent post that exists beats a 100-percent post that does not.
-
-If your niche rewards deep expertise and personal experience, automate the scaffolding, not the thinking. Keep the parts where your judgment matters in human hands, and automate the parts that are genuinely mechanical. That line is the whole game.
+Don't build the whole thing. Pick one painful step. For most people that's scheduling. Set up Buffer or native WordPress scheduling for two weeks before touching anything else. Once that feels boring, add the next piece. The goal is a system you forget you have, not one you manage daily.
