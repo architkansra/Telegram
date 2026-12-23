@@ -1,11 +1,3 @@
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T18:48:35Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T18:48:35Z"}
-{"type": "evergreen_topic", "id": "bluesky", "work": "bluesky", "detail": "work ke evergreen topics me se naya: AI agents", "ts": "2026-12-23T18:48:35Z"}
-{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: AI agents - 6h window, sab content works isko use karenge", "ts": "2026-12-23T18:48:35Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T18:48:48Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T18:48:48Z"}
-{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: AI agents) - post BLOCK", "ts": "2026-12-23T18:48:48Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI agents", "ts": "2026-12-23T18:48:48Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI agents", "ts": "2026-12-23T18:48:48Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T18:48:54Z"}
 {"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents", "ts": "2026-12-23T18:48:54Z"}
@@ -398,3 +390,11 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-23T20:49:41Z"}
 {"type": "reserve_brain_used", "id": "pollinations", "work": "pollinations", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T20:49:50Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-23T20:49:50Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: Beating optimized CUDA with ordinary Rust - 6h window, sab content works isko use karenge", "ts": "2026-12-23T20:49:54Z"}
+{"type": "reserve_brain_used", "id": "pollinations", "work": "pollinations", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T20:50:07Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T20:50:07Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Beating optimized CUDA with ordinary Rust) - post BLOCK", "ts": "2026-12-23T20:50:07Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Beating optimized CUDA with ordinary Rust", "ts": "2026-12-23T20:50:07Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Beating optimized CUDA with ordinary Rust", "ts": "2026-12-23T20:50:07Z"}
+{"type": "reserve_brain_used", "id": "pollinations", "work": "pollinations", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T20:50:14Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-23T20:50:14Z"}

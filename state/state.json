@@ -32,11 +32,11 @@
   "last_commit": "708f1a905620afe4856908da19ca0668c7f0c725",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u2018Everybody could become a PI\u2019: Google research chief on how AI is changing science - Nature",
+    "topic": "Beating optimized CUDA with ordinary Rust",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -258,7 +258,8 @@
     "a-make-scenario-that-researches-new-airtable-clients-and-wri": 1798054072.7061636,
     "nostr-post-about-work-that-auto-generates-a-daily-micro-task": 1798054184.6626093,
     "is-kit-reached-300-stars-100-stars-in-just-one-month-typescr": 1798054879.331121,
-    "everybody-could-become-a-pi-google-research-chief-on-how-ai-": 1798058927.754642
+    "everybody-could-become-a-pi-google-research-chief-on-how-ai-": 1798058927.754642,
+    "beating-optimized-cuda-with-ordinary-rust": 1798059007.8765106
   },
   "warmup": {
     "last_run": "2026-12-23 20:13",
