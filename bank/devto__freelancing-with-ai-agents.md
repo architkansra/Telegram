@@ -1,38 +1,47 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# How I Run a Solo Freelance Practice With AI Agents (And Where It Breaks)
 
-I have built a sustainable freelance practice by delivering AI-powered solutions to small businesses and solo entrepreneurs. The work revolves around turning repetitive, rule‑based tasks into automated agents that can run with minimal human oversight.
+I ship 12-page marketing sites in roughly 9 hours of my own time. Two years back that was a 4-day job. The difference is not that I type faster — it is that I stopped doing the typing myself.
 
-## Understanding the client need
-Clients often approach me with specific pain points: data entry from PDFs into spreadsheets, generating weekly performance summaries, drafting outreach emails, or scraping product listings. I ask for a short brief that defines the desired output format, the frequency of execution, and any security constraints. For example, a recent brief required extracting 500 product names from supplier PDFs and appending them to a Google Sheet every Monday.
+Here is what the actual setup looks like, what I delegate, and the one place where the whole thing falls apart.
 
-## Building the agent
-I start each project by selecting the right tool stack. My typical setup includes:
+## The stack
 
-- **Python 3.11** for the core logic
-- **LangChain** to compose prompts, memory, and external calls
-- **OpenAI GPT‑4** API for language understanding and generation
-- **Supabase** for a lightweight, hosted database
-- **Docker** to containerize the agent for easy deployment
-- **Stripe** for invoicing and payment tracking
-- **Notion** for project notes and status updates
+I run four tools, nothing exotic:
 
-The workflow follows five concrete steps:
+- **Claude Code** for scaffolding, refactoring, and writing tests. It reads my repo, runs commands, and iterates on failures.
+- **Cursor** for inline edits while I am inside a file thinking through logic.
+- **n8n** (self-hosted) for the boring glue: form submissions to Slack, lead qualification, invoice reminders, client status pings.
+- **Playwright** driven by an agent for smoke tests before I hand a build to a client.
 
-1. **Define the chain** – I write a concise prompt template that captures the required format and injects any context the client provides. I also add a simple validation step that checks the output against a schema.
-2. **Prototype in a notebook** – Using a small sample of data, I run the chain in an interactive Jupyter environment. I iterate on the prompt until the agent consistently returns the correct structure.
-3. **Validate with manual review** – I select a random subset of 100 output rows and verify them against the source material. This step catches hallucinations early and sets a baseline accuracy.
-4. **Package and deploy** – I containerize the script with Docker, push the image to a private registry, and spin up a low‑cost VPS that runs the agent on a schedule (e.g., cron at 02:00 UTC). I configure environment variables for API keys and database credentials.
-5. **Automate reporting** – Each run writes a short status file to Supabase and sends a summary email via an SMTP service. The client receives a weekly dashboard in Notion that shows completed tasks, errors, and next steps.
+No custom frameworks. No "AI operating system." Just tools that read and write files and run commands.
 
-## Pricing and workflow
-I charge $50 per hour for the design and integration work, and a flat $300 for each fully deployed agent. Most projects require 6–8 billable hours from initial brief to final testing, which translates to a total fee of $300–$400. Invoicing is handled through Stripe, and I update the project board in Notion after each milestone.
+## What I actually delegate
 
-## Honest limitation
-The trade‑off I accept is the need for manual verification. Even with careful prompt engineering, AI agents can hallucinate details or misinterpret ambiguous instructions. Allocating time for a sanity check on every batch of results adds overhead, which reduces the number of billable hours I can deliver in a given week. I mitigate this by building automated validation checks into the chain, but a human review remains essential for high‑stakes outputs.
+I split work into three buckets.
 
-## Scaling the practice
-By reusing the same Docker image and prompt framework across multiple clients, I can launch new agents in under a day. This repeatability lets me take on several projects simultaneously without reinventing the technical foundation each time. The key is keeping the client brief focused and the validation process lightweight, so the overall cycle stays efficient.
+**Bucket 1 — Boilerplate and wiring (fully delegated).** Project setup, ESLint/Prettier config, Tailwind setup, auth scaffolding, CRUD routes, form validation, email templates. An agent writes these from a one-line spec. I review the diff and merge. This is where most of the time savings live — roughly 60% of a typical project.
 
-Freelancing with AI agents has turned what used to be a manual, time‑consuming process into a productized service that I can deliver reliably, price transparently, and scale with minimal additional
+**Bucket 2 — Feature logic (delegated, then rewritten).** I describe the feature in a paragraph, let the agent produce a first pass, then rewrite the parts that touch business rules. The agent gets me to a working skeleton in minutes; I spend my hours on the decisions that actually matter to the client.
+
+**Bucket 3 — Never delegated.** Pricing, scope conversations, anything client-facing in copy, and security review of anything auth-related. Agents are confident and wrong about authorization rules more often than you would expect.
+
+## A concrete project
+
+A recent engagement: a B2B SaaS landing page plus a small admin dashboard. Fixed price, $4,800.
+
+Old workflow (no agents): ~36 hours across 5 days.
+New workflow:
+
+- Hour 0–1: scope call, write a spec doc (me).
+- Hour 1–3: agent scaffolds Next.js app, shadcn components, Supabase schema, auth, dashboard CRUD. I review and correct two mistakes (wrong RLS policy, missing env var).
+- Hour 3–6: I write the hero copy, pricing section, and case-study layout by hand. Agent fills in the remaining sections from a tone guide I wrote once.
+- Hour 6–8: Playwright agent runs flows, fixes a broken redirect, generates a Lighthouse report.
+- Hour 8–9: deploy to Vercel, write handoff doc, record a 6-minute Loom walkthrough.
+
+Nine hours of my time. Same deliverable, same quality bar, same price. The margin change is the whole point — I am not cheaper, I am faster, and speed is what lets me take on more clients without hiring.
+
+## Pricing: charge for outcomes, not hours
+
+This is the part freelancers get wrong. If you bill hourly, agents destroy
