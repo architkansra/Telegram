@@ -1,69 +1,59 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Actually Sell
+# Designing AI Agent T-Shirts That Actually Sell
 
-I spent three months selling exactly zero shirts. Then I stopped treating AI image generators like slot machines and started treating them like a design team with a brief. That shift turned into a small but real income stream.
+I've sold roughly 340 AI-agent-themed tees across two Printify stores over the last eighteen months, and the pattern is clear: the designs that convert are not the ones that look most "tech." They're the ones that read as inside jokes for people who actually work with agents.
 
-Here is the exact workflow I use now, with real numbers.
+Here's how I build a design from blank canvas to upload-ready file.
 
-## The Stack I Actually Pay For
+## Start With a Specific Pain Point
 
-- **Midjourney** for base imagery ($10/month, Standard plan)
-- **ChatGPT** for copy, keyword research, and prompt iteration ($20/month Plus)
-- **Canva Pro** for layout, typography, and mockups ($12.99/month)
-- **Printify** for production and shipping (free tier, pay per order)
+Generic "AI agent" art with robots and circuits sits in the graveyard of dead listings. What moves is specificity. I keep a running note of phrases I hear in Slack and Discord communities: "agent forgot the context again," "my agent shipped a PR at 3am," "agent does the task, not the work." Each of those becomes a design concept.
 
-Total fixed cost: roughly $43 per month. I need to sell about four shirts a month to break even. Most months I clear that.
+Pick one phrase. One. Write it down before opening any design tool. If you can't explain the joke in a sentence to a non-technical friend, the design won't survive a scroll.
 
-## Step 1: Mine a Niche Before Touching a Prompt
+## Lock the Typography First
 
-I do not start with "cool dragon." I start with a buyer.
+I design in Illustrator at 15" x 18" canvas, 300 DPI, RGB color space, transparent background. Most print-on-demand suppliers want PNG exports at that resolution minimum. I've had fewer quality complaints since I stopped exporting at 150 DPI to save upload time.
 
-I keep a spreadsheet of niche communities: pickleball players, hospice nurses, indie bookstores, retired teachers, corgi owners. For each niche I write down three things they complain about, three things they celebrate, and three phrases they use. That takes twenty minutes per niche and it is the single highest-leverage step.
+Font choices that have worked: condensed sans-serifs for dense phrases (I license one for about $29 and use it across a whole collection), and a single monospace accent for code fragments. Never mix more than two families. Contrast comes from weight and size, not from stacking five fonts.
 
-Example: hospice nurses. Complaints: being called an angel, emotional exhaustion, short staffing. Celebrations: "good deaths," families at peace. Phrases: "patient first," "hospice heart," "11 to 7."
+## The Color Constraint That Saves Money
 
-## Step 2: Write the Brief in Plain English
+Limit every design to three colors maximum including the shirt color. Printify's premium color pricing kicks in past three colors on some suppliers, and more importantly, multi-color designs look muddy on heather and tri-blend shirts. I design on a neutral gray background in Illustrator so I can preview how the ink reads on different garment colors without re-exporting.
 
-I ask ChatGPT to act as a merchandising assistant. My prompt looks like this:
+My default palette: one near-black ink, one accent (usually a muted coral or slate blue), and the shirt as the third color. This ships cleanly on black, navy, and cream blanks.
 
-> You are a t-shirt copywriter for a print-on-demand shop. Niche: hospice nurses. Audience pain points: emotional exhaustion, being called an angel, short staffing. Celebrations: patient-centered care, family peace. Write 10 shirt slogans that are specific, not generic. Avoid clichés like "angels among us." Include one short tagline per slogan.
+## The Layout That Converts
 
-I get back ten options. I usually keep three. The specificity test: if a stranger could wear it without belonging to the niche, I reject it.
+Put the phrase at the top third of the chest, not centered. Centered text reads as a slogan; top-third reads as a badge. I add a small secondary element below—usually a tiny status indicator graphic or a minimal line diagram—sized at roughly 20% of the main text width. Anything larger fights the headline.
 
-## Step 3: Generate Images With Constraints
+Leave 1.5 inches of empty space at the bottom hem area. Designs that run to the hem get cropped weirdly by some fulfillment partners and look stretched on larger sizes.
 
-This is where most people waste money. I do not prompt "hospice nurse t-shirt design." I prompt for a single visual element that pairs with the slogan.
+## File Prep and Upload
 
-For a slogan like "Patient first, always," I might prompt:
+Export as PNG-24 with transparency, file size usually lands between 8 and 14 MB. Before uploading, I run it through a quick mockup: place the PNG on three shirt colors at 50% opacity to check for invisible halos from anti-aliasing. White fringes around dark text are the most common reason for returns, and they come from exporting on a white background by accident.
 
-> Minimal line art illustration of two hands gently holding, single continuous line, soft gray on white background, centered composition, negative space around, t-shirt graphic style, no text, clean vector aesthetic --ar 1:1 --v 6
+Name files with the phrase slug plus color count: `agent-context-loss-2color.png`. Six months later, when you're duplicating a listing, that naming saves an hour of detective work.
 
-I generate sixteen variations, pick four, upscale two. That costs roughly forty cents in fast hours. I never accept the first grid.
+## Pricing and Variant Strategy
 
-## Step 4: Typography in Canva, Not in Midjourney
+I price standard tees at $26.99 and tri-blends at $31.99. That leaves roughly $8 to $11 margin after base cost and shipping on most US suppliers. I always publish at least four shirt colors per design: black, navy, heather gray, and cream. Black and navy carry 70% of sales; the other two capture the long tail and make the listing look complete.
 
-Midjourney typography is still unreliable. I bring the image into Canva, add the slogan in a font I have tested for print legibility: usually Montserrat Bold or Oswald at 72pt minimum. I keep text to five words or fewer. Any longer and it reads as a poster, not a shirt.
+## One Honest Limitation
 
-I mock it up on a flat-lay and a lifestyle model. Printify's mockup generator works, but I prefer Canva's mockup frames because I can adjust sleeve fold and collar shadow.
+Agent humor ages fast. A phrase that lands today can feel dated within a year as the tools change and the community moves on. I treat each design as having a roughly twelve-month shelf life, and I never order bulk inventory of a single design. Print-on-demand is the only reason this model works for me; if I had to commit to 500 units upfront, I'd lose money on half the catalog.
 
-## Step 5: List With Search Intent, Not Vibes
+## The Reusable Checklist
 
-I write titles like "Hospice Nurse T-Shirt, Patient First Design, Healthcare Worker Gift" instead of "Cool Nurse Shirt." I use all fourteen tags Printify allows, pulling phrases from Etsy autocomplete and Amazon search suggestions. Each listing takes me about twelve minutes.
+Before publishing any new design:
 
-## The Numbers After Six Months
+- Phrase tested with at least three people in the target community
+- Canvas at 15" x 18", 300 DPI, transparent PNG
+- Three colors or fewer, including shirt
+- Top-third text placement, 1.5" bottom margin
+- Mockup checked on three garment colors
+- File named with slug and color count
+- Four shirt colors published minimum
 
-- Designs published: 147
-- Designs with at least one sale: 31
-- Best seller units: 42 (a pickleball shirt at $24.99)
-- Average margin per shirt: $8.40 after production and shipping
-- Total profit: roughly $1,900 over six months
-- Time invested: about six hours per week
-
-That is not quit-your-job money. It is grocery money with a hobby attached, which is the honest framing.
-
-## The Trade-Off I Live With
-
-AI gives me volume and speed, but it cannot give me taste. The shirts that sell are the ones where I rewrote the slogan twice, rejected six image variations, and agonized over font weight. The shirts I rushed through sit at zero sales. The limitation is not the tool. It is my own willingness to edit.
-
-If I were starting over, I would publish half as many designs and spend twice as long on each. Volume feels productive. Editing is what pays.
+That's the whole system. Steal it, adapt it, and swap in whatever phrases your own community is actually saying.
