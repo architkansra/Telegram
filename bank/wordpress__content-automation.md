@@ -1,41 +1,85 @@
 # Content automation
 
-# I Automated 80% of My Content Pipeline. Here's the Exact Stack.
+# The Content Automation Stack I Actually Use (And Where It Breaks)
 
-I used to spend about six hours on every long-form post. Roughly ninety minutes went to research, two hours to drafting, forty-five minutes to formatting and uploading, and the rest to scheduling and promotion. Now I spend about ninety minutes total, and almost all of that is editing and judgment. The change wasn't a single tool. It was deciding which parts of "writing" were actually writing and which were just logistics wearing a costume.
+I spent three years manually repurposing every blog post into five formats across four channels, and it consumed roughly 14 hours a week. Then I automated it. The honest truth is that automation saved me about 9 of those hours — not all 14 — and the 5 hours I still spend are the ones that actually matter. Here's the exact setup, the numbers, and where it falls apart.
 
-Here's the pipeline I run now, with the specific tools and where I still refuse to let machines touch the work.
+## What I Automated (And What I Refused To)
 
-## The parts that are logistics
+I drew a hard line: anything that requires judgment, voice, or taste stays manual. Everything else is fair game.
 
-Research, outlining, first-draft scaffolding, formatting, tagging, scheduling, and repurposing are logistics. They follow rules. Rules can be automated. What cannot be automated is taste, positioning, and the one paragraph in every post where the reader finally trusts you. I'll come back to that.
+**Automated:**
+- RSS-to-email newsletter drafts
+- Social media caption generation from blog posts
+- Image resizing and compression for multiple platforms
+- Internal linking suggestions
+- Content calendar population
+- Cross-posting to secondary platforms
 
-## The stack
+**Kept manual:**
+- The original article (always)
+- Final approval on every scheduled post
+- Reply and engagement on social channels
+- Any post mentioning a specific person or brand
 
-1. **Idea capture.** A simple RSS-to-spreadsheet flow. I subscribe to about thirty feeds in Feedly, export unread items weekly via an RSS-to-Google-Sheets connector, and a small script filters out anything below a minimum word count or without a specific keyword set I've defined. What survives lands in a "candidate" sheet. Cost: about $9/month for the connector.
+That last point matters more than people think. Automated mentions of real humans without review is how you get cancellation emails at 2 a.m.
 
-2. **Outline generation.** For each candidate, I pass the title and a two-sentence summary into a prompt template that returns a structured outline: hook, three to five subheads, a "common mistake" section, and a closing. I review and edit every outline by hand. This takes about eight minutes. The machine writes the skeleton; I decide what the piece is actually about.
+## The Stack
 
-3. **First draft.** I feed the approved outline into a drafting prompt that asks for concrete steps, one honest limitation, and a specific number or tool name in every section. I set temperature low. The output is never publishable. It reads like a competent intern who has never met my audience. But it kills the blank page, and it usually gets me 60% of the way to a usable draft.
+I didn't buy into one mega-platform. I wired together four tools, each doing one job:
 
-4. **Human edit.** This is where the ninety minutes live. I rewrite the hook, cut generic sentences, add real numbers from my own experience, and insert the one paragraph that makes the post mine. I also delete anything that sounds like it was assembled from a template.
+1. **Make.com** for orchestration (the glue between everything)
+2. **WordPress** as the single source of truth
+3. **Buffer** for social scheduling
+4. **ConvertKit** for email
 
-5. **Publishing.** A webhook sends the final markdown to WordPress via the REST API, fills in categories and tags based on a mapping I maintain, and saves as a draft. I do a final read in the WordPress preview, hit publish. About four minutes.
+Total cost: about $74/month. Cheaper than one freelance hour.
 
-6. **Repurposing.** The same draft gets chopped into a thread, a short email, and two quote images. This is a separate scenario that runs on a schedule. It takes me zero minutes; I just review the outputs.
+## The Workflow, Step by Step
 
-Total tooling cost runs about $40/month. Time per post dropped from roughly six hours to ninety minutes. Across twelve posts a month, that's about fifty hours returned.
+**Step 1: Publish the anchor post in WordPress.**
 
-## The honest limitation
+Everything downstream triggers from the publish event. I use a webhook fired by a WordPress plugin that sends the full post HTML, title, slug, and featured image URL to Make.
 
-Automation flattens voice. Every automated first draft I receive sounds like every other automated first draft on the internet. The more I lean on the machine for actual sentences, the more my posts start to feel interchangeable. The fix is discipline: I never publish a sentence I didn't personally choose or rewrite. The machine is a research assistant that types fast, not a writer. When I forget that distinction, the posts get worse and the analytics quietly confirm it.
+**Step 2: Make extracts and routes.**
 
-## When not to automate
+In Make, I have a scenario that:
+- Strips HTML tags to get clean text
+- Splits the text into chunks of roughly 280 characters for Twitter, 600 for LinkedIn, 150 for Instagram captions
+- Generates 3 caption variants per platform using a prompt template I wrote myself (not a generic "summarize this" prompt — it includes my tone rules, banned words, and a hard requirement to include a question at the end)
 
-I don't automate anything where a wrong fact costs trust. Statistics, legal claims, medical-adjacent advice, and anything quoting another person. I also don't automate the hook. The hook is the post. Everything else is negotiable.
+**Step 3: Image pipeline.**
 
-## What I'd do differently starting now
+The featured image gets sent to Cloudinary via URL. Make requests three sizes: 1200x630 (Open Graph), 1080x1080 (Instagram), 1600x900 (LinkedIn). These are returned as URLs and attached to the social drafts.
 
-I'd automate less at the beginning. Early on I tried to push the whole pipeline through in one flow, and I spent more time fixing bad drafts than writing fresh ones. The right order is: automate the boring parts first, prove they work, then touch drafting. And I'd keep a "do not automate" list pinned above my desk. Mine has four items on it. It's the most useful document in my whole setup.
+**Step 4: Drafts land in Buffer, not live.**
 
-Automation didn't make me a better writer. It gave me back the hours I needed to actually become one.
+This is the critical decision. Nothing publishes automatically. Drafts sit in Buffer with a suggested schedule based on my best-performing time slots (Tuesday 9 a.m. and Thursday 2 p.m. in my audience's timezone). I approve or reject each one in a 15-minute batch on Sunday mornings.
+
+**Step 5: Newsletter draft in ConvertKit.**
+
+Make creates a broadcast draft in ConvertKit with the post excerpt, a "read more" link, and a single call-to-action. I edit the subject line manually every time. Subject lines are the one thing I will not delegate.
+
+**Step 6: Internal linking sweep.**
+
+A separate Make scenario runs weekly. It pulls all posts published in the last 7 days, searches WordPress for posts containing related keywords, and emails me a list of 5 suggested internal links per new post. I click to approve. This alone added about 22% to my site's average pages-per-session.
+
+## The Numbers After 8 Months
+
+- Time on content distribution: 14 hrs/week → 5 hrs/week
+- Posts published per month: 4 → 9
+- Social engagement rate: roughly unchanged (slight dip on Twitter, up on LinkedIn)
+- Newsletter open rate: 31% → 34% (because I started writing subject lines by hand, ironically)
+- One incident: an automated LinkedIn post went out with a broken image URL because Cloudinary rate-limited me. Caught it in 40 minutes. Still embarrassing.
+
+## The Honest Trade-Off
+
+Automation made my content more consistent but slightly more sterile. The social captions are good. They are not great. They never have the offhand observation or the specific detail that comes from actually sitting with a post for an hour. I can feel the difference in engagement quality — comments got shorter, more generic. "Great post!" instead of a real question.
+
+My fix, which I'm still testing: I manually rewrite one caption per week — the one for my best-performing platform — and let the automated versions handle the rest. It's a 20-minute investment that seems to anchor the rest of the week's tone.
+
+## Where I'd Start If I Were You
+
+Don't build the whole thing at once. Start with Step 4 alone: auto-scheduling drafts (not auto-publishing) from a single source. Get comfortable reviewing before you automate anything else. The biggest mistake I see is people automating publishing before they've proven the drafts are good. You can't quality-check at scale what you haven't quality-checked by hand.
+
+The goal was never zero human touch. It was zero wasted human touch.
