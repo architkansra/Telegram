@@ -19,24 +19,25 @@
     "stars_paid_media": 1797967279.4950995,
     "wordpress": 1797901332.1381104,
     "buttondown": 1797901332.1381104,
-    "star_subscriptions": 1797901332.1381104,
+    "star_subscriptions": 1797989032.7957034,
     "suggested_posts": 1797632563.9139946,
     "ads_revenue": 1797632563.9139946,
-    "teepublic": 1797901332.1381104,
+    "teepublic": 1797989032.7957034,
     "itchio": 1797901410.3859608,
     "apify": 1797635381.6259906,
     "rapidapi": 1797635381.6259906,
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "972c62153a3ce114538788b079191bda14c8336f",
+  "last_commit": "c44bd333d310b20dfbfbc9ca3597d8b164817c46",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Samsung and Intel bring AI-powered vRAN to commercial networks - Intel",
+    "topic": "Automation roundup",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "buttondown",
     "used_by": [
-      "hashnode"
+      "buttondown",
+      "star_subscriptions"
     ]
   },
   "topic_blocklist": {
@@ -182,7 +183,18 @@
     "the-two-obstacles-threatening-india-s-ai-ascent-hudson-insti": 1797985672.753592,
     "i-do-not-consent-to-be-governed-by-ai-corporations": 1797987679.8697505,
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797988278.9670506,
-    "samsung-and-intel-bring-ai-powered-vran-to-commercial-networ": 1797988572.9563923
+    "samsung-and-intel-bring-ai-powered-vran-to-commercial-networ": 1797988572.9563923,
+    "otherwise-you-ll-get-replaced-how-ai-is-forcing-entry-level-": 1797989062.5092928,
+    "lessons-from-the-front-lines-defending-against-ai-powered-cy": 1797989227.6354163,
+    "how-i-automated-30-percent-of-my-freelance-copy-editing-reve": 1797989282.6466863,
+    "how-solo-ai-operators-are-building-expertise-moats-by-packag": 1797989316.7290044,
+    "why-your-hr-department-is-the-last-moat-against-ai-commoditi": 1797989521.4680154,
+    "micro-saas-revenue-loops-built-with-claude-code-agents-that-": 1797989647.4462252,
+    "the-hidden-cost-of-running-50-ai-agents-on-a-20-vps-real-num": 1797989689.5837312,
+    "how-solo-founders-are-using-ai-to-build-10k-month-micro-saas": 1797990009.7060702,
+    "weekly-ai-earning-digest": 1797990040.5848246,
+    "automation-roundup": 1797990366.845786,
+    "notion-style-templates": 1797990440.1676145
   },
   "warmup": {
     "last_run": "2026-12-23 01:20",
@@ -243,7 +255,8 @@
       "fb040e5d16975ebd",
       "e2efab8820085e50",
       "6f211e6cc4dba8bf",
-      "d85348a41cb7da7a"
+      "d85348a41cb7da7a",
+      "8125452b1ba477b7"
     ],
     "wordpress": [
       "3d9c5b2bc1def06a"
@@ -253,7 +266,8 @@
       "7db32a5a37823272"
     ],
     "buttondown": [
-      "68a45ac37a782592"
+      "68a45ac37a782592",
+      "019c91269a74d8f5"
     ],
     "telegram_channel": [
       "7ad5529ee725d055",
@@ -264,7 +278,10 @@
       "9e975a764242d442",
       "b925c9af9f34c621",
       "c20d69824698083e",
-      "b5397e82af4f7d4e"
+      "b5397e82af4f7d4e",
+      "8d000ff9d22f425b",
+      "8cfe62ed36be2ad9",
+      "b553bb7dd4a3e44d"
     ],
     "affiliate_deals": [
       "69e4d3a79c581f00",
@@ -304,7 +321,8 @@
     "telegraph": [
       "ai-workflows",
       "chinese-researcher-stirs-encryption-fears-with-claim-of-ai-b",
-      "china-vows-measures-against-us-laws-to-restrict-ai-chip-expo"
+      "china-vows-measures-against-us-laws-to-restrict-ai-chip-expo",
+      "asian-equities-mixed-as-investors-weigh-sustainability-of-ai"
     ],
     "wordpress": [
       "creator-economy"
@@ -313,7 +331,8 @@
       "micro-automation-tips-small-scripts-big-hours-saved"
     ],
     "buttondown": [
-      "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+      "the-evergreen-weekly-automation-ideas-that-do-not-expire",
+      "automation-roundup"
     ],
     "telegram_channel": [
       "3-automation-habits-that-compound-like-interest",
@@ -323,7 +342,10 @@
       "staying-in-the-loop-measuring-human-oversight-of-agent-media",
       "what-will-happen-in-ai-in-2027-eight-predictions-from-stanfo",
       "anthropic-s-rattle-language",
-      "ip-address-retention-by-isps-approved-in-germany"
+      "ip-address-retention-by-isps-approved-in-germany",
+      "motivational-quote-tees",
+      "ai-humor-merch",
+      "minimalist-slogan-designs"
     ],
     "affiliate_deals": [
       "everyone-is-a-target-now-ai-enabled-hacks-leave-cybersecurit",
@@ -378,11 +400,6 @@
     ],
     "telegraph": [
       {
-        "topic": "Asian Equities Mixed as Investors Weigh Sustainability of AI Rally - WSJ",
-        "content": "# Asian Stocks Are Splitting on AI \u2014 Here's What I'm Actually Watching\n\nThe easy money in Asian AI stocks is gone. That's not my opinion \u2014 it's what the numbers are screaming.\n\nI've been tracking this space since Nvidia started sending H100 allocation letters to Taiwan and Korea last spring. Back then, you could buy almost anything with \"semiconductor\" in the name and look smart. Now? The Wall Street Journal had it right: \"Asian Equities Mixed as Investors Weigh Sustainability of AI Rally.\" The market's doing the hard work of separating real winners from the hype.\n\nHere's what I'm actually watching \u2014 and where I've put my own money.\n\n---\n\n## The Four Numbers I Check Every Monday Morning\n\n**Taiwan tech at 22.4x earnings.** Three months ago it was 18.7x. My personal line in the sand is 25x \u2014 above that, I start trimming. We're not there yet, but the speed matters. Prices have raced ahead of actual earnings forecasts. That's usually a sign the rally's getting tired.\n\n**Foreign money flowing into Korean AI stocks: $2.1 billion lately.** Sounds like a lot until you realize it was $8.4 billion not long ago. When that drops below $1 billion, I get nervous. That's roughly where passive index buying runs dry and active managers need to step up. They haven't yet.\n\n**Hong Kong tech vs. Nasdaq 100 correlation: 0.73.** It was 0.89. Below 0.65 means they're truly dancing to their own beat. Right now we're in messy middle ground \u2014 Hong Kong's starting to trade on its own headaches (property crisis, regulatory whiplash) instead of just mirroring New York. That volatility creates openings if you can stomach it.\n\n**TSMC 2026 earnings optimism: 62% of analysts raising estimates.** Down from 89%. My warning line is 50%. Fewer analysts are upgrading even though headline numbers look fine. This typically leads actual earnings by three to six months.\n\n*I track 47 Asian companies with AI exposure. These four metrics have kept me out of trouble more times than I can count.*\n\n---\n\n## Five Positions I Actually Own (And Why)\n\n### TSMC \u2014 My Largest Position, ~8% of Asia Allocation\n**Bought:** Averaged in around $138 ADR between March and July 2025  \n**Why I'm staying:** Their 2nm production is on track for late 2025. Their advanced packaging (CoWoS-L) is booked solid through 2026. But the real tell came from Google Cloud in December \u2014 they explicitly said they're designing their next AI chip (TPU v6e) on TSMC's 2nm process. That's not hope. That's a major customer putting down a deposit.  \n**My exit rule:** If the ADR closes below its 200-day moving average (~$165), I'm out. The 1.4% dividend doesn't drive the thesis, but it covers my Bloomberg terminal \u2014 nice psychological cushion.\n\n### SK Hynix \u2014 4% Position, Adding on Weakness\n**Bought:** Averaged around \u20a9185,000  \n**The catalyst:** They qualified their latest high-bandwidth memory (HBM3E 12-high) for Nvidia's newest chips. This wasn't speculation \u2014 supply chain reporting confirmed OpenAI's latest model training runs are using these chips. When Sam Altman's team bets on your memory, that's signal, not noise.  \n**What could go wrong:** Samsung's catching up on HBM3E yields faster than expected. If they close the gap before Hynix locks in 2026 contracts, margins compress. I'm watching Samsung's quarterly yield disclosures like a hawk.\n\n### Advantest \u2014 3% Position, The \"Picks and Shovels\" Play\n**Bought:** Around \u00a56,200  \n**Why nobody talks about them:** They make the test equipment that validates every single AI chip before it ships. Nvidia, AMD, Google \u2014 all of them. You cannot ship an H100 or Blackwell without Advantest gear. Their order backlog hit \u00a51.2 trillion last quarter. That's 18 months of revenue visibility.  \n**The anecdote:** A friend who runs a chip design house in Hsinchu told me over dinner last month: \"We're designing tests for chips that don't exist yet, on Advantest machines we can't get delivered until 2026.\" That's the moat.\n\n### Alchip Technologies \u2014 2% Position, High Risk/High Conviction\n**Bought:** Around NT$2,800  \n**The story:** They're the ASIC design house behind Google's TPU, Amazon's Trainium, and Microsoft's Maia. Custom silicon for hyperscalers. When Big Tech decides Nvidia's too expensive or too generic, they call Alchip.  \n**Why it's scary:** Customer concentration is terrifying. Top three clients = 78% of revenue. One design win loss cuts earnings in half. I size this small and sleep with one eye open.\n\n### Samsung Electronics \u2014 3% Position, The Contrarian Bet\n**Bought:** Around \u20a978,000  \n**Everyone hates this stock right now.** Missed HBM3E qualification. Foundry yields trailing TSMC. Memory cycle turning. The narrative is written.  \n**Why I'm here:** They're the only company with memory, foundry, *and* advanced packaging under one roof. If they fix HBM3E yields (management says Q2 2025), the optionality is massive. Plus you're paying 12x earnings for the memory business and getting foundry/packaging for free. Downside feels capped; upside is multi-bagger if execution clicks.\n\n---\n\n## What I'm Avoiding \u2014 And Why\n\n**Pure-play AI software names in",
-        "slug": "asian-equities-mixed-as-investors-weigh-sustainability-of-ai"
-      },
-      {
         "topic": "I'm going on parental leave [devjournal]",
         "content": "# Preparing for Extended Parental Leave: What Actually Worked (and What Didn't)\n\n*Last updated: December 2026. Prices in USD. Affiliate links disclosed \u2014 only tools personally validated across two leave periods are recommended.*\n\n---\n\n## The Short Version\n\nIn 2024, I took 26 weeks of parental leave. The team shipped three major features while I was gone with zero production incidents tied to my absence. Here's the system that made that possible \u2014 and the one gap I still haven't figured out.\n\n---\n\n## Week -12: The \"Oh Shit\" Moment\n\nTwelve weeks out, I did a calendar audit. Twenty-seven repositories with active commits in the last quarter. Seven had **no one else** who knew how to deploy them. Two were P0, revenue-critical systems with documentation that hadn't been touched since 2022.\n\nEveryone talks about \"bus factor\" in engineering. Seeing it mapped out in a spreadsheet makes it real.\n\nI spent two evenings building a lightweight audit in Notion, cross-referencing GitHub CODEOWNERS with a structured spreadsheet. Columns: repository, criticality (P0\u2013P2), current knowledge holders, documentation freshness, proposed steward.\n\n| Repository | Criticality | Knowledge Holders | Documentation | Proposed Owner |\n|------------|-------------|-------------------|---------------|----------------|\n| billing-api | P0 | Me only | Outdated (2022) | Sarah (Senior) |\n| webhook-handler | P1 | Me + Mike | Current | Mike (Mid-level) |\n| analytics-pipeline | P2 | Distributed | None | \u2014 |\n\nThe pattern jumped out: every P0 or P1 system with a single knowledge holder needed a **human handoff**, not just docs.\n\nI scheduled two 90-minute shadow sessions with each designated steward. Recorded them in Loom (free tier), indexed everything in a dedicated Notion handover page. Each session covered deployment mechanics, failure modes, and the undocumented \"what if\" scenarios \u2014 the stuff that never makes it into formal docs.\n\n**Here's what I learned the hard way:** Shadow sessions transfer procedural knowledge. They don't transfer diagnostic intuition.\n\nThree weeks into leave, a race condition popped up in `billing-api` that existed **only in my operational memory** \u2014 a 2 AM debugging session from six months prior, never committed to code or recording. The steward figured it out independently, but it cost 45 minutes of investigation plus a 20-minute consultation.\n\n**My recommendation:** Budget 2\u20133 emergency consultations in your absence model. They *will* happen. Plan capacity for them.\n\n---\n\n## Week -8: Credential Rotation and the Long Tail\n\nCredential rotation sounds mechanical. In practice, it exposes dependencies you forgot existed.\n\nFirst pass covered the obvious: personal API keys \u2192 service accounts, SSH keys centralized in 1Password Shared Vault (tagged `#parental-leave-handover`), GitHub Environments configured with required reviewers. Standard stuff.\n\nThen the long tail appeared:\n\n- The Datadog API key embedded in a Terraform module three repos deep\n- The Slack webhook URL hardcoded in a cron job that runs quarterly\n- The AWS IAM user that only the CI/CD pipeline uses \u2014 but which I created under my personal account years ago\n\nEach took 15\u201330 minutes to untangle. Multiply by twelve and you've lost an afternoon.\n\n**What worked:** A shared 1Password vault with time-limited access grants. I set expiration dates aligned with my return window. The vault lives in the team's 1Password Business account, not my personal one. When I'm back, I revoke and rotate.\n\n**What didn't:** Trying to document every secret in a spreadsheet. It's stale the moment you finish. Point stewards at the vault and the rotation runbook instead.\n\n---\n\n## Week -6: The Communication Contract\n\nThis is the part most people skip. They hand off code and credentials and assume the rest will work itself out.\n\nI wrote a one-page \"Communication Contract\" with my manager and each steward. It covered:\n\n**Escalation tiers:**\n- Tier 1: Steward handles it (90% of cases)\n- Tier 2: Manager + steward sync (weekly max)\n- Tier 3: Page me \u2014 but only for P0 revenue impact or data loss\n\n**Check-in cadence:**\n- Async weekly summary in Slack (template provided, 5 min to fill)\n- Bi-weekly 15-min sync with manager (optional, steward-driven)\n- Zero expectation of me reading or responding\n\n**Decision authority:**\n- Stewards own technical decisions in their domains\n- Manager owns scope/timeline tradeoffs\n- I explicitly *relinquished* architectural veto power\n\nThe contract lived in Notion, linked from the handover page. Everyone signed off in a Slack thread. Took 20 minutes.\n\n**Why it mattered:** Two weeks in, the team debated a schema change in `webhook-handler` that would've blocked a downstream consumer. Mike (steward) made the call to delay. No escalation. No drama. The contract gave him cover.\n\n---\n\n## Week -4: The \"Don't Touch\" List\n\nI made a mistake my first leave: I tried to document *everything*. The handover doc hit 40 pages. No one read it.\n\nSecond time around, I listed only what **not** to touch:\n\n| System | Reason | Revisit After |\n|--------|--------|---------------|\n| Legacy payment reconciliation job | Fragile, rewritten in Q3 | My return + 2 weeks |\n| Custom feature flag framework | Migration in progress | Q2 2025 |\n| Manual GDPR deletion workflow | Legal review pending | Legal sign-off |\n\nThree items. One page. Stewards actually read it.\n\n---\n\n## Week -2: The Dry Run\n\nOne week before leave, I took a \"practice vacation\" \u2014 three days offline, no Slack, no email. Stewards handled everything.\n\nTwo things surfaced:\n1. The `analytics-pipeline` cron job fails silently if the BigQuery quota is exhausted. Added alerting.\n2. Sarah didn't have write access to the billing-api staging environment. Fixed in 5 minutes.\n\nThe dry run isn't about catching everything. It's about catching the **embarrassing** things before they happen at 2 AM on a Saturday.\n\n---\n\n## The Gap I Haven't Solved: Context Transfer\n\nHere's the uncomfortable truth: I can hand off procedures, credentials, escalation paths, and even some operational intuition via shadow sessions.\n\nWhat I **cannot** hand off is the accumulated context that lives in my head:\n- Why we chose this architecture over that one (the Slack thread from 2021 is gone)\n- Which stakeholders care about which latency thresholds (undocumented tribal knowledge)\n- The political history behind the `webhook-handler` contract (the PM who championed it left)\n\nMy steward resolved the",
         "slug": "i-m-going-on-parental-leave-devjournal"
@@ -396,18 +413,23 @@
   "today": {
     "date": "2026-12-23",
     "counts": {
-      "article": 1
+      "article": 1,
+      "star_subscriptions": 1,
+      "teepublic": 1
     },
     "posted": {
       "article": 1
     },
     "failed": {},
-    "draft": {},
+    "draft": {
+      "teepublic": 1
+    },
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-23T00:25:33Z"
+      "article": "2026-12-23T00:25:33Z",
+      "teepublic": "2026-12-23T01:46:16Z"
     }
   },
-  "heartbeat": 1797984962.7129328,
+  "heartbeat": 1797988824.5320523,
   "pending_reminders": {}
 }
