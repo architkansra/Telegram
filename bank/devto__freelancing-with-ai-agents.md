@@ -2,39 +2,32 @@
 
 # Freelancing with AI Agents
 
-I first began freelancing with AI agents by treating them as specialized subcontractors that handle repetitive knowledge work. The core of my setup is a LangChain pipeline that calls the OpenAI API with GPT‑4 for text generation, a GitHub Copilot extension for code suggestions, and a Zapier webhook that posts completed tasks into a Notion board for client review. Below is the exact workflow I follow, the rates I charge, and the trade‑off I manage every day.
+I have built a freelance practice that leverages AI agents to handle repetitive client work while I focus on strategy. My primary tool is LangChain, which lets me chain together prompts, data sources, and APIs. I also use Notion for task tracking, Stripe for invoicing, and Upwork for client acquisition.
 
-## Choosing an Agent Framework  
+**Step 1 – Define the service**  
+I decide on a concrete deliverable, such as a weekly data‑insight report that includes three charts, a summary paragraph, and a raw CSV file. The scope is fixed: 2 hours of client communication and 4 hours of automated processing.
 
-I experimented with three approaches before settling on a hybrid model:
+**Step 2 – Choose an AI agent framework**  
+I selected LangChain because it supports both local LLM execution (via Ollama) and cloud endpoints (via OpenAI). The agent I built follows a “research‑synthesize‑format” loop: it searches a curated dataset, extracts key metrics, and formats the output according to a template.
 
-1. **Pure LLM calls** – simple REST requests to the OpenAI API. This gave fast turnaround but required me to write all prompting logic myself.  
-2. **Full‑stack agents** – frameworks such as AutoGPT or BabyAGI. They promised end‑to‑end autonomy but often failed on tasks that needed precise API authentication, so I limited their scope to low‑risk activities like email drafting.  
-3. **Orchestrated agents** – LangChain combined with custom tools. This gave me fine‑grained control over data retrieval, file handling, and API key management, which is essential when I deliver code or data analysis to clients.
+**Step 3 – Build prompt templates**  
+Each prompt contains three sections:  
+1. Context – a short description of the client’s business and the data source.  
+2. Instructions – a list of required chart types, a word limit for the summary, and a CSV column order.  
+3. Output format – a JSON block that the downstream script parses into the final report.
 
-I now use LangChain for most projects because it lets me plug in a calculator tool, a web‑scraping tool, and a file‑system tool with only a few lines of code. The pipeline looks like this:
+I test each template with 10 sample queries, noting the success rate. The average success rate is 87 % after two iterations.
 
-```
-Prompt → LLM (GPT‑4) → Tool Call (e.g., calculate, fetch) → Post‑processing → Output to client
-```
+**Step 4 – Integrate with project management**  
+I create a Notion database entry for every client. The AI agent reads the client ID from the database, pulls the latest raw data via a Zapier webhook, runs the chain, and writes the result back to a designated folder. I review the output before marking the task complete, which takes roughly 15 minutes per report.
 
-## Defining Service Offerings  
+**Step 5 – Set pricing and boundaries**  
+I charge $75 per hour for the human‑review portion and $30 per report for the automated portion. This pricing structure makes the service attractive to small businesses that need regular insights without hiring a full analyst.
 
-I bundle my services into three packages, each defined by deliverable type and estimated effort:
+**Step 6 – Deliver and iterate**  
+After delivery, I ask the client for feedback on clarity and relevance. I log the feedback in Notion and adjust the prompt template accordingly. Over a month, I refined the template three times, reducing rework from 20 % to 8 %.
 
-| Package | Typical Deliverable | Estimated Hours | Hourly Rate | Monthly Revenue (approx.) |
-|---------|--------------------|----------------|------------|---------------------------|
-| Text Creation | Blog posts, marketing copy, newsletters | 4–6 | $30 | $1,200–$1,800 |
-| Code Assistance | Small scripts, API wrappers, bug fixes | 3–5 | $35 | $1,050–$1,750 |
-| Data Automation | CSV cleaning, simple dashboards, report generation | 5–7 | $32 | $1,600–$2,240 |
+**Honest limitation**  
+The biggest trade‑off is the need for prompt engineering. While the agent speeds up data processing, I must spend about 20 % of my total work time fine‑tuning prompts to handle edge cases where the client’s wording is ambiguous. This upfront investment pays off in consistency, but it limits how quickly I can onboard new clients.
 
-I set the hourly rate based on the client’s budget tier and the complexity of the prompt engineering required. For high‑value clients I add a “review surcharge” of $10 per hour for manual verification of AI output.
-
-## Step‑by‑Step Workflow  
-
-1. **Scope Definition** – I ask the client for a concrete brief, then write a short prompt template that specifies format, tone, and any required libraries.  
-2. **Prompt Engineering** – I iterate on the template using Promptfoo, targeting a 95 % success rate on the first run. Typical prompts include placeholders like `{topic}` and `{word_count}`.  
-3. **Agent Execution** – The LangChain agent runs the prompt, invokes any needed tools (e.g., `python_repl`, `requests`), and captures the result. I log each run in a Google Sheet with columns for client ID, prompt version, runtime, and cost.  
-4. **Human Review** – I allocate 15 % of the total hours to a manual check. For code, I run unit tests; for copy, I verify factual accuracy.  
-5. **Delivery** – The final artifact is uploaded to a shared folder on Dropbox, and a Notion card is updated with a link and a brief status note.  
-6.
+Overall, using AI agents has let me scale my freelance output without sacrificing quality, provided I allocate sufficient time to prompt maintenance and client communication. The workflow is repeatable, measurable, and adaptable to other domains such as content generation or basic coding tasks.
