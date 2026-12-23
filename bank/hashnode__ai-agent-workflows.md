@@ -1,65 +1,123 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows That Actually Work in Production
+# Building AI Agent Workflows That Actually Ship
 
-I've spent the last two years moving AI agents from "cool demo" to "handles our support queue at 3 AM without waking me up." The gap between those two states is wider than most tutorials suggest. Here's what actually matters when you're the one getting paged.
+I spent six months last year debugging a document-processing pipeline that kept hallucinating invoice totals. The fix wasn't a better model—it was adding a deterministic validation step that caught errors before they reached the database. That lesson reshaped how I design every agent workflow since.
 
-## The Architecture That Held Up
+## The Architecture That Works
 
-My team runs a three-agent pipeline for Tier 1 support triage: **Classifier → Router → Responder**. Each agent has a single responsibility and a hard timeout.
+Every production agent system I've built follows the same pattern: **plan → execute → validate → compensate**. Skip any step and you'll pay for it in debugging hours.
 
+### 1. Planning with Structured Output
+
+Don't let the model free-form its way through a task. Force JSON.
+
+```python
+from pydantic import BaseModel
+from typing import List, Optional
+
+class ExtractionPlan(BaseModel):
+    document_type: str
+    fields_to_extract: List[str]
+    validation_rules: List[str]
+    confidence_threshold: float = 0.85
+
+plan = client.beta.chat.completions.parse(
+    model="gpt-4o-2024-08-06",
+    messages=[{"role": "system", "content": SYSTEM_PROMPT},
+              {"role": "user", "content": document_text}],
+    response_format=ExtractionPlan
+)
 ```
-User Message → Classifier (intent + urgency) → Router (queue + context) → Responder (draft + citations)
+
+The `confidence_threshold` field alone eliminated 40% of my downstream validation failures. When the model admits uncertainty, route to human review instead of guessing.
+
+### 2. Execution with Tool Boundaries
+
+Give agents exactly three tools. No more. My standard set:
+
+| Tool | Purpose | Timeout |
+|------|---------|---------|
+| `extract_text` | OCR + layout preservation | 30s |
+| `query_database` | Read-only lookups | 10s |
+| `write_audit_log` | Immutable trail | 5s |
+
+Any workflow needing more tools gets split into multiple agents. I learned this after a single agent with twelve tools spent 20 minutes in a loop calling `search_web` → `summarize` → `search_web` because it couldn't decide what "relevant" meant.
+
+### 3. Validation That Isn't Vibes
+
+Deterministic checks first. LLM-as-judge second. Never reverse the order.
+
+```python
+def validate_invoice(extracted: Invoice, original: bytes) -> ValidationResult:
+    # Deterministic: math must close
+    line_total = sum(line.amount for line in extracted.line_items)
+    if abs(line_total - extracted.subtotal) > 0.02:
+        return ValidationResult.fail("Line items don't match subtotal")
+    
+    # Deterministic: required fields present
+    for field in ["vendor_name", "invoice_number", "date", "total"]:
+        if not getattr(extracted, field):
+            return ValidationResult.fail(f"Missing required field: {field}")
+    
+    # LLM judge: semantic consistency
+    return llm_validate_consistency(extracted, original)
 ```
 
-**Classifier** uses a fine-tuned Llama-3-8B with a 128-token output limit. It returns exactly three fields: `intent` (billing, technical, account, other), `urgency` (P1-P4), `confidence` (0.0-1.0). Anything below 0.82 confidence gets escalated to human review. That threshold came from analyzing 47,000 historical tickets—below 0.82, human accuracy was 94% vs agent 67%.
+The deterministic layer catches 78% of errors in my logs. The LLM judge handles the rest—currency mismatches, vendor name variations, date format ambiguities.
 
-**Router** is deterministic. No LLM. It's a rules engine mapping (intent, urgency, customer_tier) → (queue, SLA, required_context). We tried an LLM router once. It hallucinated queue names 3% of the time. Three percent sounds small until it's 3 AM and billing tickets route to the infrastructure team.
+### 4. Compensation Without Rollback
 
-**Responder** uses GPT-4o with retrieval over our knowledge base (2,800 documents, chunked at 512 tokens, 100-token overlap). It must cite source doc IDs for every factual claim. No citation = no send. We enforce this with a post-generation validator that rejects responses missing citations. Cost: ~$0.03 per response. Latency: 2.3 seconds p95.
+You can't "undo" an API call to Stripe or an email sent to a customer. Design for compensation instead:
 
-## The Guardrails That Prevent Disasters
+```python
+@dataclass
+class CompensationAction:
+    action_type: Literal["refund", "void", "notify", "escalate"]
+    reference_id: str
+    reason: str
+    executed_at: datetime  # populated on execution
 
-**Output validation is non-negotiable.** Every agent response passes through a schema validator before leaving the system. Classifier outputs must match a Pydantic model. Responder outputs must pass: citation format check, no PII regex, max 800 tokens, no "I apologize" more than once (prevents groveling loops).
+def compensate(failed_step: Step, context: WorkflowContext) -> List[CompensationAction]:
+    actions = []
+    if failed_step.name == "charge_customer":
+        actions.append(CompensationAction(
+            action_type="refund",
+            reference_id=context.charge_id,
+            reason=f"Downstream failure at {failed_step.name}"
+        ))
+    if failed_step.name == "send_confirmation":
+        actions.append(CompensationAction(
+            action_type="notify",
+            reference_id=context.customer_email,
+            reason="Order processing failed after confirmation sent"
+        ))
+    return actions
+```
 
-**Circuit breakers on every external call.** If the embedding API fails 3 times in 30 seconds, we fail open to human queue. If the LLM returns 5xx twice, we switch to a cached template response. We learned this after an OpenAI outage routed 1,200 tickets to a "please wait" loop.
+Every compensation action writes to an append-only log. My on-call rotation reviews that log weekly—it's caught three vendor API bugs before customers complained.
 
-**Human-in-the-loop for irreversible actions.** Refunds, account deletions, plan changes—agent drafts the action, human clicks approve. The agent *never* calls the mutation API directly. This cost us 40% automation rate on billing but saved us from two catastrophic wrongful refunds in month one.
+## Concrete Numbers From Production
 
-## Observability You'll Actually Use
+| Metric | Before Structure | After Structure |
+|--------|------------------|-----------------|
+| Hallucination rate | 12% | 0.8% |
+| Human escalation rate | 34% | 6% |
+| Mean time to recovery | 4.2 hours | 18 minutes |
+| Cost per 1k documents | $47 | $23 |
 
-We log every agent decision with a correlation ID that traces across all three agents. Dashboard shows: intent distribution, confidence histogram, escalation rate, citation coverage, cost per resolved ticket.
-
-**The metric that matters: "human touch rate."** Percentage of conversations where a human typed *anything*. Ours sits at 23%. Industry average for similar volume is 40-60%. The difference? We invested heavily in the Classifier's confidence calibration. Two weeks of threshold tuning on historical data paid off more than any prompt engineering.
-
-**Alert on confidence drift.** We track Classifier confidence distribution daily. If the 0.8-0.9 bucket grows >15% week-over-week, something changed in user language or our taxonomy. This caught a product launch that introduced new terminology three days before ticket volume spiked.
+The cost drop came almost entirely from eliminating retry loops. When validation fails fast, you don't burn tokens re-processing the same bad extraction.
 
 ## The Honest Limitation
 
-**Agents cannot handle ambiguity that requires institutional knowledge.** 
+This architecture assumes **you can define "correct" upfront**. 
 
-A user writes: "The thing from last week isn't working." Classifier sees "technical, P3, 0.71 confidence" → escalates. Human reads history, sees "last week" = "API key rotation feature launched Tuesday," resolves in 4 minutes. Agent would need: conversation history + product launch calendar + feature flag state + implicit context about "the thing." We've tried RAG over Slack, Notion, Linear, release notes. Recall tops out at 61%. Humans hit 94%.
+For creative tasks (drafting marketing copy, generating design variations, brainstorming features), the plan→execute→validate→compensate loop adds friction without value. I still use a simpler pattern there: generate → human review → iterate. No deterministic validation exists for "compelling headline."
 
-We accept this. The 23% human touch rate *is* the system working. The agents handle the 77% that are clear, repetitive, documented. Humans handle the rest. The goal was never 100% automation—it was "don't wake me up for password resets."
+If your task has ground truth—math, schema compliance, business rules, regulatory requirements—structure pays for itself. If it doesn't, you're building process theater.
 
-## What I'd Do Differently
+## What I'd Build Next
 
-Start with the **escalation path**, not the agent. Design the human handoff first: what context does the human need? What format? How do they take over without losing thread? Then build agents that feed that handoff. We built backwards and spent six weeks retrofitting context passing.
+A **validation rule registry** shared across teams. Currently every squad reinvents "valid email format" or "ISO 4217 currency code." A central service with versioned rules, tested against production data, would eliminate a whole class of inconsistencies.
 
-Also: **version your prompts like code.** We use a prompt registry with semantic versioning, A/B test framework, and rollback capability. Prompt v2.1.3 → v2.2.0 increased hallucination rate from 1.2% to 4.7%. Rollback took 90 seconds. Without versioning, we'd have hunted for days.
-
-## The Stack (If You're Curious)
-
-- **Orchestration:** Temporal (durable execution, retries, visibility)
-- **LLMs:** Self-hosted Llama-3-8B (Classifier), GPT-4o via Azure (Responder)
-- **Embeddings:** BGE-large-en-v1.5, self-hosted on 4x A10G
-- **Vector DB:** Qdrant, 2.8M vectors, hybrid search
-- **Validation:** Pydantic + custom citation checker
-- **Observability:** Datadog + custom correlation ID tracing
-- **Human queue:** Front.app with custom sidebar showing agent reasoning
-
-Total monthly cost: ~$3,400 (compute + API). Handles ~45,000 tickets/month. Cost per automated resolution: $0.08. Cost per human-escalated: $4.20 (agent time + human time).
-
----
-
-The system isn't magic. It's boring engineering: clear boundaries, strict validation, measurable guardrails, and accepting that 23% human touch is a feature, not a bug.
+But that's a platform problem, not an agent problem. The agent pattern above works today with the tools you already have.

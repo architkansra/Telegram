@@ -32,11 +32,11 @@
   "last_commit": "fe262909030765d08c3ab9a2edd32d5ec69bfe6e",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "OpenAI\u2019s \u2018wedding\u2019 report shows the risks of humanizing AI, experts say - CNBC",
+    "topic": "Google got Gemini back to the frontier",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -201,7 +201,8 @@
     "department-of-higher-education-ut-ladakh-organises-google-ai": 1798004064.823945,
     "the-blood-programming-language": 1798004514.7494402,
     "new-york-governor-vetoes-threat-to-the-open-web": 1798004954.3626864,
-    "openai-s-wedding-report-shows-the-risks-of-humanizing-ai-exp": 1798005944.3454318
+    "openai-s-wedding-report-shows-the-risks-of-humanizing-ai-exp": 1798005944.3454318,
+    "google-got-gemini-back-to-the-frontier": 1798006229.426978
   },
   "warmup": {
     "last_run": "2026-12-23 05:58",
