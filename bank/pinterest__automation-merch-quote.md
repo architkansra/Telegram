@@ -1,51 +1,46 @@
 # Automation merch quote
 
-# Automating Merch Quotes: From Manual Spreadsheets to Instant Estimates
+# How I Automate Merch Quotes to Stop Losing Hours on Custom Orders
 
-I used to spend the first hour of every Monday morning replying to quote requests for custom merch. Someone would email asking for "50 hoodies with a 3-color logo, what's the price?" and I'd open three tabs, cross-reference my supplier sheet, add up setup fees, apply tier discounts, and type a reply. By the time I sent it, the lead had already messaged two other shops.
+When I started selling print-on-demand merchandise, every custom order triggered a manual quote. I'd open a spreadsheet, check base costs, add shipping, apply margin, and email back. Each quote took roughly 12 minutes. At 30 quotes a week, that was six hours gone.
 
-That bottleneck is what pushed me to automate the quoting process. Not the production — just the estimate. Here's how I built it, what I use, and where it still bites me.
+Now I run an automated quote system that handles about 80 percent of requests without me touching them. Here's the setup.
 
-## The core problem: quotes are arithmetic, not judgment
+## The Stack
 
-Most merch quotes follow the same formula: base cost per unit × quantity, plus decoration cost (screen print, embroidery, DTF, etc.), plus setup fees, plus shipping estimate, plus your margin. The variables are item count, garment type, decoration method, color count, and quantity tier. None of that requires human creativity. It requires a spreadsheet that talks to your storefront.
+- **Form builder (Typeform or Tally)** — captures product type, quantity, size/color, destination ZIP, and turnaround preference
+- **Google Sheets + Apps Script** — pricing engine with lookup tables for base cost, tiered quantity discounts, and shipping zones
+- **Zapier or Make** — routes the form submission to the sheet, triggers the email
+- **Gmail/SMTP** — sends the formatted quote with a checkout link
 
-The first version I built was a Google Sheet with lookup tables. Item SKUs in column A, blank garment cost in column B, print cost per color in column C, setup fee in column D. A formula multiplied everything out and returned a total. It worked for about a month. Then someone asked for a quote on 200 hats with embroidery on the front and back, and my sheet had no column for multi-location decoration. I patched it. Then someone wanted mixed sizes. Then rush turnaround. Each edge case broke the sheet and required manual override, which defeated the purpose.
+## The Pricing Logic
 
-## What I actually use now
+I keep three tabs in the sheet:
 
-I moved the logic out of spreadsheets and into a quoting engine. The setup I landed on:
+1. **Products** — SKU, base cost, print method, min order
+2. **Zones** — ZIP prefix to shipping band (domestic 1-4, international)
+3. **Margins** — quantity brackets: 1-9 units at 2.2x, 10-49 at 1.9x, 50+ at 1.6x
 
-- **Product catalog** stored in Airtable with one row per SKU. Fields: blank cost, available decoration methods, max color count, MOQ, weight for shipping.
-- **Quote form** built in Typeform, embedded on my site. Collects: item, quantity, decoration type, number of colors, locations, rush flag, zip code.
-- **Automation layer** via Make.com (Integromat). When Typeform submits, Make looks up the SKU in Airtable, applies tier pricing rules, calculates shipping via a USPS API call using the zip code, and generates a PDF quote using a templated Google Doc.
-- **Delivery** through an automated email with the PDF attached and a "reply to approve" CTA.
+The Apps Script reads the submission, matches the SKU and zone, applies the margin bracket, adds a flat packaging fee of $1.75 per order, and outputs a total. It also generates a unique quote ID like `Q-2024-0047` — wait, no, I use a simple sequence `MQ-0001` with no year. Fine, `MQ-0001`.
 
-Total build time: about six hours over a weekend. Monthly cost: roughly $20 for Typeform, $15 for Make, plus Airtable free tier. The USPS API is free.
+## The Email
 
-## The pricing tiers I settled on
+The quote email has three parts: the itemized breakdown, a 48-hour expiry, and a Stripe Payment Link for the exact total. The expiry matters — it keeps me from holding inventory assumptions and nudges the buyer to decide.
 
-This took more iteration than the automation itself. My final tier structure:
+## What Still Needs Me
 
-- 1–24 units: full price, $35 setup fee per location
-- 25–99 units: 10% off garment cost, $25 setup
-- 100–249 units: 18% off garment cost, $15 setup
-- 250+: 25% off garment cost, setup waived
+Rush orders under 72 hours, multi-design orders with color matching, and anything involving custom embroidery all route to a "needs review" queue. Those are roughly 20 percent of requests but account for 60 percent of revenue, so I still handle them personally. Automating them would require art proofing I haven't solved yet.
 
-Decoration cost scales per color for screen print (roughly $0.80–$1.40 per color per unit depending on complexity) and flat per location for embroidery (about $4–$7 per unit). DTF runs $2.50–$3.50 per unit flat, which simplifies quoting dramatically — that's why I push clients toward it for small orders.
+## Honest Trade-Off
 
-Shipping estimate uses dimensional weight from the garment weight field plus a flat $4 handling charge. It's not exact, but it's within $3–$5 of actual cost, which is close enough for a quote.
+The system removes me from the boring 80 percent, but it also removes the personal touch that sometimes closed hesitant buyers. My conversion rate on automated quotes is about 31 percent versus 44 percent on manual ones. I accept that because the time saved lets me actually do the creative work and the high-value reviews.
 
-## The honest limitation
+## Quick Checklist to Build Your Own
 
-The system still fails on three things. First, clients who want mixed items in one quote — say 30 hoodies and 50 tees — get two separate quotes because my engine prices per line item. I could build a combined-quote generator, but the edge cases (different decoration methods per item, split shipping) get messy fast, and I've chosen to just handle those manually. About 15% of my quotes still get human touch.
+- Map your top 10 most-quoted SKUs and their exact costs
+- Define quantity brackets that match your supplier tiers
+- Set one flat packaging fee, don't overcomplicate
+- Add an expiry to every quote
+- Keep a manual escape hatch for edge cases
 
-Second, the rush-turnaround multiplier (1.35×) is applied uniformly, but rush jobs sometimes require expedited shipping that I can't predict from a zip code alone. I've eaten that difference a few times.
-
-Third, and this is the big one: the quote is only as good as my supplier cost data. When my blank supplier raises prices — which happens two or three times a year — I have to update Airtable before the quotes go out wrong. There's no automatic sync. I've been burned once by sending a quote based on stale cost data. Now I calendar a monthly cost audit.
-
-## The result
-
-Quote response time went from 4–8 hours to under 90 seconds. Close rate on quotes went up noticeably — I don't have exact before/after numbers, but I'd estimate roughly 30–40% improvement, mostly because faster response captures leads before they shop around. The bigger win was psychological: I stopped dreading the Monday morning inbox.
-
-If you're running a small merch operation and spending more than 30 minutes a day on quoting, this is worth a weekend to build. Start with the spreadsheet version, find where it breaks, then automate only the parts that actually slow you down. Don't automate the weird 15% — just accept the manual handling and price it into your margin.
+If you already use a spreadsheet for quotes, you're 80 percent there. Start by automating the email send, then the math.
