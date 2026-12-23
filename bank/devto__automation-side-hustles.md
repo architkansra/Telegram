@@ -1,85 +1,49 @@
 # Automation side hustles
 
-# How I Built a $300/Month Automation Side Hustle in 6 Weeks
+# I Run Three Automation Side Hustles That Net Roughly $1,200 a Month. Here's the Exact Playbook.
 
-I'm not a full-time developer. I have a day job in marketing operations, and six months ago I started automating small, boring tasks for local businesses. It now brings in roughly $300 a month with about four hours of actual work per week. Here's exactly how I did it.
+Most "side hustle" content tells you to start a YouTube channel or flip sneakers. I'd rather build a Zap.
 
-## The Idea: Nobody Wants to Do Data Entry
+I'm a developer by day. Nights and weekends, I sell automation. Not courses about automation. Actual working systems for people who would rather pay than learn Zapier. Over the past year and a half, three of these turned into reliable monthly income. None required a big audience, a personal brand, or venture capital. They required me to be good at boring things: webhooks, cron jobs, retry logic, and explaining to a plumber why his lead form wasn't reaching his inbox.
 
-Every small business has a version of the same problem. Someone fills out a contact form on a website, and then someone else has to copy that information into a spreadsheet, send a welcome email, and create a task in their project tool. It takes five minutes per lead. With twenty leads a week, that's over an hour of tedious work.
+Here's exactly what I sell, what I charge, and where the money actually leaks out.
 
-Most owners don't know this can be automated. They just keep doing it.
+## Hustle 1: Workflow wiring for local service businesses ($400-$900 per build)
 
-I started by offering to automate one process for free for a local accounting firm. Their contact form submissions were being manually logged into a Google Sheet and then entered into their CRM. I built a workflow in Make.com that did all three steps automatically: form submission, sheet append, CRM entry, plus a Slack notification to the person handling new clients.
+A roofer gets a lead through a Facebook form. Someone has to text the homeowner, create a job in the CRM, and notify the office. Usually that someone is the roofer, at 10 PM, from his truck.
 
-It took me about three hours to build and test. After that, I showed the owner what I'd done and asked if they'd pay $75 a month to keep it running. They said yes immediately.
+I build the wire between those tools. A typical build: Facebook Lead Ads → Airtable (or their existing CRM) → automated SMS via Twilio → a Slack ping to the office with the lead's name, zip code, and a "call within 5 minutes" reminder. I charge $400 for a simple three-step flow and $900 when it includes conditional logic (e.g., route commercial leads to a different rep, or send a different SMS if the lead came from a specific campaign).
 
-## The Stack I Actually Use
+Tools: Make (formerly Integromat) for most clients because the visual editor makes handoff easy. n8n self-hosted on a $5 VPS when the client needs data to stay on their own infrastructure. Zapier only when the client already pays for it and refuses to switch.
 
-I keep things deliberately simple. My core tools:
+Time per build: 3 to 6 hours, including one revision round.
 
-- **Make.com** — my primary automation platform. I pay $9/month for the Core plan. The visual builder is intuitive, and I can debug failed runs easily.
-- **n8n** — self-hosted on a $5/month Hetzner VPS. I use this for more complex workflows or when clients need data to stay on their own infrastructure.
-- **Google Sheets / Airtable** — as lightweight databases. Most small businesses already use Sheets, so it's zero friction.
-- **Zapier** — only when a client insists on it. It's more expensive and less flexible, but some clients already have accounts.
+The trick is the discovery call. I never quote from a form. I ask them to screen-share their current process and watch them do it manually once. Half the time they're doing something absurd like copy-pasting from an email into a spreadsheet. That's where the real pain lives, and it's the thing they'll pay to kill.
 
-I don't use any coding framework. I know some JavaScript and Python, but for 90% of what small businesses need, visual automation tools handle it without code.
+## Hustle 2: Scraping and cleaning data ($200-$600 per job)
 
-## How I Find Clients
+Real estate investors want lists of properties with out-of-state owners. Recruiters want lists of companies hiring for specific roles. Agencies want competitor pricing. All of these start as "someone please go collect this."
 
-I started with cold email, but that was exhausting and low-conversion. What actually works is much simpler.
+I write Playwright scripts (Python or Node, doesn't matter much) that hit public pages, extract structured data, and dump it into a clean CSV or Google Sheet with deduplication and basic validation. A typical job: pull 2,000-5,000 rows, dedupe on a composite key, normalize phone numbers, flag rows missing email. $200 for a simple one-page scrape, $600 when it needs pagination, anti-bot handling, or proxy rotation.
 
-I joined three local business Facebook groups and one Slack community for small agency owners. I didn't pitch anything. I just answered questions about tools and processes. After two weeks, someone asked "does anyone know how to automatically send form submissions to a spreadsheet?" I replied with a short explanation and offered to build it for them.
+I charge per deliverable, not per hour. Hourly billing punishes me for being fast, and these jobs are mostly waiting on page loads anyway.
 
-That turned into a $100/month client.
+Honest warning: this is the hustle most likely to break. Sites change layouts. Cloudflare tightens. A script I wrote in November needed three rewrites by February because the target site added a JS challenge. I now include 30 days of free fixes in the price and charge $50 per fix after that. That single change stopped me from working for free.
 
-My current client mix:
-- 1 accounting firm — $75/month (contact form → CRM + sheet)
-- 1 wedding photographer — $100/month (inquiry form → Trello board + auto-reply email with pricing PDF)
-- 1 landscaping company — $50/month (Google Form → scheduling sheet + SMS notification via Twilio)
-- 1 small e-commerce shop — $75/month (Shopify order → inventory sheet + supplier email when stock drops below threshold)
+## Hustle 3: Automated reporting dashboards ($150/month recurring)
 
-Total: $300/month.
+This is the only one that pays me while I sleep, and it's the smallest earner.
 
-## Pricing That Doesn't Scare People
+I connect a client's ad accounts, CRM, and Stripe into a single Looker Studio (or Metabase) dashboard that updates daily. The deliverable isn't the dashboard. It's the morning email that lands in their inbox at 7 AM with three numbers: leads, cost per lead, and revenue. That's it. Three numbers. They don't look at the dashboard 90% of the time.
 
-I price based on value to the client, not hours. A workflow that saves someone three hours a week is worth $75-100/month to them. I never charge hourly. Hourly pricing makes clients anxious and makes me feel like I'm racing a clock.
+I charge $150/month. It costs me about $8/month in tooling (n8n on the same VPS, plus a cheap proxy for one API that needs it). Maintenance is roughly 2 hours a month per client across six clients, mostly fixing broken API tokens.
 
-My standard packages:
-- **Simple (1-2 step automations):** $50/month
-- **Medium (3-5 step with conditions/branching):** $75-100/month
-- **Complex (multi-app with error handling and reporting):** $150+/month
+I currently have six clients on this. It's the income I'd fight hardest to keep because it's the only piece that doesn't require me to be on a call.
 
-I also charge a one-time setup fee of $100-200 for the initial build. This filters out people who aren't serious and compensates me for the upfront work.
+## The actual monthly numbers
 
-## The Part Nobody Talks About: Maintenance
+- Workflow builds: 2-3 per month at ~$600 average = $1,200-$1,800 (lumpy)
+- Scraping jobs: 2-4 per month at ~$350 average = $700-$1,400 (lumpy)
+- Reporting retainers: 6 clients × $150 = $900 (flat)
 
-Here's my honest limitation. Automations break. APIs change, tokens expire, third-party services go down, and clients modify their forms without telling me.
-
-I spend roughly two hours per week fixing broken workflows, updating field mappings, and re-authenticating connections. That's real work, and it's why I include "maintenance and monitoring" in every monthly fee rather than charging per-fix.
-
-I also set up error notifications on every workflow. If a run fails, I get an email immediately. This lets me fix things before the client even notices.
-
-The other thing I do: I document every workflow in a simple Notion page per client. Each doc has the workflow diagram, which apps are connected, where credentials are stored, and step-by-step instructions for common fixes. This has saved me hours when I come back to a workflow I haven't touched in weeks.
-
-## Mistakes I Made Early On
-
-**Not testing with real data.** My first workflow broke because the client's form had a field called "Phone" in one submission and "Phone Number" in another. I now always test with at least five real submissions before going live.
-
-**Overbuilding.** I once created a 14-step workflow with conditional branches, retry logic, and custom formatting. The client didn't need most of it. Now I build the simplest version that solves the problem and add complexity only when asked.
-
-**No error handling.** Early workflows would silently fail and I wouldn't know for days. Now every workflow has an error path that emails me and logs the failure in a Google Sheet.
-
-## What I'd Do Differently Starting Today
-
-If I were starting from zero, I'd skip cold outreach entirely and post in community forums. I'd build two or three demo automations for common use cases (form-to-CRM, invoice-to-spreadsheet, email-to-task) and share them as templates. I'd charge $50/month for the simplest tier and raise prices after the first three clients.
-
-I'd also set up a simple status page from day one. Clients love knowing their automations are being monitored. I use a free UptimeRobot account to ping a webhook on my n8n instance every five minutes. If n8n goes down, I get a text.
-
-## Is It Worth It?
-
-At $300/month for roughly four hours of work per week, that's about $19/hour. That's not life-changing money. But it's recurring revenue that doesn't require me to trade time for dollars in the traditional sense. The workflows run while I sleep. The maintenance is real but bounded.
-
-My goal for the next six months is to reach $1,000/month by adding four more clients and raising prices on existing ones. Whether I hit that depends on consistency more than skill. The technical part is the easy part. Finding and keeping clients is the actual work.
-
-If you're already comfortable with tools like Make or Zapier, you can start this weekend. Pick one local business
+Best month: about $4,1
