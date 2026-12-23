@@ -1,62 +1,63 @@
 # AI agents tee design
 
-# Designing AI Agent T-Shirts That Actually Sell: My Print-on-Demand Workflow
+# AI Agents Tee Design: A Practical Playbook for Print-on-Demand Shirts That Actually Sell
 
-I've been designing and selling print-on-demand tees for about two years now, and the AI agent theme is one of the few niches where I've seen consistent, organic sales without paid ads. The trick is that "AI agent" means something specific to buyers—it's not just "robot" or "AI." It signals autonomy, delegation, and a little bit of sci-fi swagger. This post walks through the exact workflow I use, the tools, the prompts, the file specs, and the one place where I've lost money getting it wrong.
+I've designed roughly 400 t-shirt listings across three print-on-demand shops over the last two years, and the ones built around AI agent themes are consistently in my top twenty percent by conversion. The buyers aren't just developers either — operations managers, agency owners, and automation consultants buy them as team merch, conference swag, and "inside joke" gifts. This guide is the exact process I use to go from a blank canvas to a live listing in about ninety minutes.
 
-## What Makes an "AI Agent" Tee Different From a Generic Robot Tee
+## Why AI Agent Tees Work Right Now
 
-A robot tee usually shows a humanoid machine. An AI agent tee shows something *doing work on your behalf*—a small orb orchestrating tasks, a ghostly figure handling your inbox, a cluster of nodes "thinking." Buyers in the developer and founder crowd respond to the delegation metaphor, not the hardware. I learned this after my first batch of "cool robot" shirts sold zero units in 60 days, while a simple design of a tiny agent figure juggling floating app icons moved 47 units in its first month on a single marketplace.
+Most tech-adjacent apparel fails because it's too literal — a robot head and the word "AI" slapped on a navy shirt. AI agent designs sell when they reference the *experience* of working with agents: loops, tool calls, retries, "almost got it," human-in-the-loop checkpoints. Buyers recognize themselves in the joke. That recognition is what converts a browse into a cart.
 
-## My Design Stack
+The audience is also unusually specific. You're not designing for "everyone who likes AI." You're designing for people who've actually watched an agent fail three times, fix itself on the fourth, and then ask for confirmation before sending an email. That's a narrow tribe with real disposable income and strong identity.
 
-- **Midjourney v6** for concept art (I use the `--stylize 250` flag for print-ready cleanliness)
-- **Canva Pro** for typography and layout
-- **Illustrator** (or free alternative Inkscape) for final vector cleanup
-- **Printful** or **Printify** for fulfillment
-- **Etsy** and a small Shopify storefront for sales
+## The Design Framework I Use
 
-Total tooling cost: roughly $45/month. I keep it lean.
+I organize every AI agent tee into one of four archetypes. Each one maps to a buyer intent.
 
-## Step-by-Step Workflow
+**1. The Loop Joke**
+Text-only or text-dominant. Something like "I'll handle it" with a small retry arrow, or a status badge that says "THINKING... THINKING... THINKING... OK." Works best in monochrome on heavyweight cotton. I sell these at $26–$29.
 
-### 1. Niche the Prompt, Don't Genericize
+**2. The Diagram**
+A simplified flowchart: input → tool → output → human approval → done. Buyers who build automations for a living love these because they look like a badge of honor. I use thin line weights (1.5–2px at 300dpi) and limit to two colors.
 
-Bad prompt: "cool AI robot t-shirt design." Good prompt: "minimalist line-art AI agent, small glowing orb with task nodes orbiting, dark background, single accent color, vector-friendly, no text." The more specific the role the agent plays, the better it converts. I keep a swipe file of 30+ agent archetypes: inbox triage, code review, calendar guard, research scout.
+**3. The Anthropomorphic Agent**
+A small, friendly agent character — not a robot, more like a paperclip-with-legs or a tiny clerk at a desk. This one has the widest appeal but the lowest margin because it competes with general "cute tech" merch. I price at $22–$24 to stay competitive.
 
-### 2. Generate in Batches of 20
+**4. The Status Badge**
+A circular or pill-shaped badge reading things like "HUMAN IN THE LOOP" or "AGENT SUPERVISED." These sell as team uniform pieces. Companies buy 8–15 at a time for offsites. This is my highest average order value archetype.
 
-I run 20 variations per concept, then cull to 3. Midjourney credits are cheap—about $10 for 200 generations on the basic plan—but your time isn't. Culling ruthlessly matters more than generating more.
+## My Tool Stack
 
-### 3. Typography Matters More Than Art
+I don't use a single tool for everything. Mixing tools is what keeps the look from feeling generated.
 
-My bestseller has mediocre illustration but killer type: "I delegated this." in a clean sans-serif, small agent icon underneath. Text-driven designs outsell pure art about 3:1 in my catalog. I use fonts like Inter, Space Grotesk, or JetBrains Mono (mono fonts signal "developer" instantly).
+- **Concept and copy:** A plain notes app. I write ten one-liners before I open any design software. If I can't write the shirt as a sentence, the design isn't ready.
+- **Lettering and layout:** Figma. I build a 15×20 inch artboard at 300dpi and work in vector from the start. No raster until final export.
+- **Illustration elements:** Procreate on an iPad, then vectorized. I sketch the agent character rough, ink it clean, then run it through vectorization. Raster-only files get rejected by half my print providers.
+- **Mockups:** Placeit for lifestyle scenes, but I always recolor the garment in Figma first so the mockup matches the actual product color exactly. Mismatched mockups tank conversion more than bad designs.
+- **Print provider:** I use two — one for standard tees and one for heavyweight. Having a backup matters because stockouts on blank colors happen more than you'd think.
 
-### 4. File Specs That Print Shops Actually Want
+## Step-by-Step: From Idea to Listed Product
 
-- 4500 × 5400 px minimum
-- 300 DPI
-- PNG with transparent background
-- sRGB color profile (not CMYK—marketplaces handle conversion)
-- Keep the design within a 14" × 16" print area
+**Step 1 — Pick one archetype and one buyer.** Don't design for "AI people." Design for "the agency owner who spent Sunday debugging a webhook." Specificity sells.
 
-I've had three designs rejected by Printful for transparent-background issues; always check the preview render before listing.
+**Step 2 — Write the copy first.** Five to ten candidate phrases. Read them out loud. If they sound like a LinkedIn post, throw them out. They need to sound like something someone would say to a coworker.
 
-### 5. Pricing and Margin Math
+**Step 3 — Sketch thumbnails.** Six tiny roughs on paper, two minutes each. Pick one. Don't polish yet.
 
-My standard tee: $24.99 retail, ~$11 production + shipping, ~$3.50 marketplace fees, leaving roughly $10.50 margin. I never price below $22—below that, the margin doesn't justify the listing effort. Hoodies at $44.99 with $18 production cost are actually my better margin play at ~$20 net.
+**Step 4 — Build in Figma.** Set up the artboard, lock your palette to three colors maximum (garment, ink, accent), and lay out type before illustration. Typography carries 70% of these designs.
 
-## The Honest Limitation
+**Step 5 — Illustrate.** Keep line weight consistent. I use 2px for main strokes and 1px for detail. Anything thinner prints poorly on textured cotton.
 
-Here's where I've lost money: trend chasing. When a new agent framework gets hype, I've rushed designs out within days to capture search traffic. Three times out of five, by the time the design was listed and indexed, the moment had passed and I was left with dead inventory (digital, but dead listings cluttering my shop). The evergreen agent metaphors—inbox triage, delegation, focus—outperform trend names consistently. My "Claude agent" themed shirt sold 9 units total and now sits buried. My generic "I delegated this" shirt has sold 200+ over 18 months.
+**Step 6 — Export two files.** A PNG at 300dpi with transparent background for the print provider, and an SVG for your own records. Name them with the design code and date — you'll thank yourself at month thirty.
 
-## Listing Tips That Move the Needle
+**Step 7 — Mockup and list.** Three to five mockups per design: front flat, lifestyle on a model, detail crop, and back if applicable. Write the title with the buyer's search terms, not your clever name for the shirt.
 
-- Title format: `[Role] AI Agent Tee | [Vibe] Shirt | [Niche] Gift`
-- 13 tags on Etsy, all lowercase, mixing broad ("ai shirt") and specific ("inbox triage tee")
-- Mock up on 3 body types and 2 backgrounds; lifestyle mockups convert 2x flat lays
-- First photo: model wearing it. Second: flat lay. Third: design closeup.
+**Step 8 — Price test.** I list at my target price for fourteen days. If it gets views but no carts, I drop $2. If it gets carts but no purchases, I check shipping speed and mockup quality before touching price.
 
-## Starting Out
+## Honest Trade-Off
 
-If you're starting today, pick one agent archetype, generate 20 concepts, ship 3 designs, and wait two full weeks before judging. My first sale took 11 days. Most shops quit at day 7. Don't be most shops.
+The limitation I keep running into: AI agent designs have a shelf life measured in cultural moments, not years. A design referencing a specific model name or a specific framework's quirks will look dated within a season. I've had to retire designs I loved because the joke stopped landing. The fix is to anchor designs in universal agent *behaviors* — retrying, waiting for approval, looping — rather than specific tools or model names. Those age far better, though they're harder to write because the joke has to be sharper to land without a name attached.
+
+## One Last Thing
+
+Track your designs by archetype and buyer persona in a simple spreadsheet. After thirty listings you'll see patterns — which archetype converts for which audience, which colorways move, which copy formulas repeat. That data is worth more than any trend report, and it's yours alone. Keep it, and let it compound.
