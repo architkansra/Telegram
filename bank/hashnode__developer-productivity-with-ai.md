@@ -1,85 +1,56 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (Without Losing Quality)
+# How I Actually Use AI to Ship Code Faster (Without Making It Worse)
 
-I write production code for a living, and AI has changed how I work — but not in the way most demos suggest. The biggest gains didn't come from asking a chatbot to "build me an app." They came from shaving friction off the boring parts of my day: boilerplate, test scaffolding, refactoring, and reading code I didn't write.
+I have used AI coding assistants on real projects for long enough to stop treating them like magic and start treating them like a very fast junior developer who never gets tired but occasionally lies with confidence. This is the workflow that stuck after several abandoned ones.
 
-Here's the workflow I've settled into after months of trial and error.
+## The honest starting point
 
-## Where the Time Actually Goes
+I did not become 10x faster. That number gets thrown around and it is not what happened to me. What happened is more specific and more useful: I cut the *mechanical* parts of my day by roughly 60-70%, and I reinvested that time into the parts that actually need a human brain—architecture, naming, edge cases, and reading other people's code.
 
-Most developers don't spend their day writing novel algorithms. They spend it translating requirements into repetitive structure: routes, serializers, validation, tests, migrations. That's where AI pays off.
+Before AI, a typical feature day looked like: 20% thinking, 60% typing boilerplate and glue, 20% debugging. After, it is closer to 35% thinking, 25% typing, 40% reviewing and correcting AI output. The total hours did not collapse. The *quality* of the hours improved.
 
-In my experience, three tasks consistently eat the most time:
+## What I delegate, specifically
 
-1. **Writing tests for existing code.** Exploring branches, mocking dependencies, asserting edge cases.
-2. **Refactoring across files.** Renaming concepts, splitting modules, updating call sites.
-3. **Understanding unfamiliar code.** Tracing data flow in a service I didn't write.
+**1. Boilerplate and scaffolding.** New Express route with validation, a Prisma schema migration, a React component with loading and error states. I write a one-paragraph spec in a comment above the function signature, generate the body, then read it line by line. This alone saved me about 45 minutes per feature on a recent SaaS backend.
 
-AI helps most with (1) and (3), and surprisingly well with (2) if I supervise it.
+**2. Test first drafts.** I ask for tests *before* implementation. "Write failing tests for a function `calculateProration(originalPrice, startDate, endDate)` that handles partial months and DST transitions." The tests are usually 70% right. I fix the wrong ones. Then I implement against them. This inverts my old habit of writing tests after, which meant I rarely wrote them at all.
 
-## My Daily Workflow
+**3. Refactors with a clear target.** "Convert this class component to a functional component with hooks, preserving prop types." Bounded, verifiable, low risk. I would never ask it to "make this codebase cleaner" without a definition of cleaner.
 
-I keep two modes of interaction open at all times: an inline completion assistant in my editor, and a chat panel for longer reasoning. I switch between them deliberately.
+**4. Explaining unfamiliar code.** Pasting a 200-line module and asking "what are the invariants here, and where could state get out of sync?" is where I get the most value per token. It is faster than reading docs that do not exist.
 
-### Inline completion: the "typing assistant"
+## What I do not delegate
 
-This is where 60% of my gain comes from. I treat it like advanced autocomplete, not an author.
+- **Anything with money, auth, or data deletion.** I write this by hand and review it twice. AI suggestions here get treated as hints, not code.
+- **Performance-critical paths.** It will write a working sort and you will not notice it is O(n²) until production.
+- **Decisions about dependencies.** It happily suggests packages that are unmaintained or have known CVEs. I check npm download counts and last commit dates myself.
 
-- I write the function signature and a docstring describing intent.
-- I let it propose the body.
-- I accept only if I can read it and agree with every line.
+## My review checklist for AI-generated code
 
-A concrete example. I needed a function to normalize phone numbers to E.164 format. I wrote:
+I run through this every time, in order:
 
-```python
-def normalize_phone(raw: str, default_region: str = "US") -> str:
-    """Return E.164 formatted phone number or raise ValueError."""
-```
+1. Does it compile and do the tests pass? (obvious, but skipping this wastes hours)
+2. Are there hardcoded values that should be config?
+3. Does it handle the empty/null/error case, or did it assume happy path?
+4. Did it invent an API method? (Very common. It will call `Array.prototype.foo` with total confidence.)
+5. Is the diff larger than it needs to be? AI loves rewriting working code for style. I reject those hunks.
+6. Would I be comfortable explaining this in a PR review? If not, I rewrite it until I am.
 
-The completion gave me a full implementation using `phonenumbers`. I accepted it, then added two edge cases it missed: stripping whitespace and rejecting empty strings. Net result: about 4 minutes instead of 15.
+Step 4 catches roughly one issue per session. That alone justifies the checklist.
 
-The rule I follow: **never accept code I couldn't have written myself.** If I can't explain a line, I reject it.
+## The trade-off nobody mentions
 
-### Chat: the "thinking partner"
+The honest limitation: **AI makes me faster at producing code I do not fully understand**, which is a dangerous kind of fast. Three months in, I noticed I could ship features but was slower to debug them, because I had not built the mental model that comes from typing the implementation myself.
 
-For anything spanning multiple files, I paste the relevant code and ask targeted questions. Vague prompts waste time. Specific prompts work.
+My fix was deliberately unglamorous: for every AI-generated module I keep, I spend five minutes writing, in my own words, a short note in a `NOTES.md` at the repo root: what it does, the invariant, and the one thing most likely to break. That note has saved me more than once at 2am.
 
-Bad: "Make this faster."
+## A concrete before/after
 
-Good: "This query loops over users and calls get_profile per user. Show me a batched version using a single JOIN, and list the assumptions about null profiles."
+On a recent invoice-generation feature: spec to PR took me 6 hours before AI. With this workflow, 2.5 hours. The difference was not faster typing—it was that I spent the saved time on two things I used to skip: a property-based test for rounding, and a migration plan for the existing data. Both caught real bugs.
 
-I also use chat to generate test cases *before* I write the implementation. I paste the function signature and ask: "List 8 edge cases including boundary values and error paths." Then I write tests for those, and let the implementation follow.
+## If you are starting tomorrow
 
-That ordering — tests first, implementation second — is what keeps AI-assisted code honest.
+Pick one task type—just one—and use AI only for that for two weeks. I suggest boilerplate. Measure the time honestly, including review time. If it does not save you time after two weeks, your prompting or your review bar is wrong, not the tool. Adjust one at a time.
 
-## A Refactoring Workflow That Actually Works
-
-Large refactors used to be risky. Now I do them in small, verified steps:
-
-1. Ask AI to describe the current data flow in plain English. This catches my misunderstandings early.
-2. Ask for a *plan* with file-level changes, not code. Review and adjust.
-3. Execute one file at a time. Run tests after each.
-4. Ask AI to review the diff against the plan. It's surprisingly good at catching missed call sites.
-
-On a recent module split (one 900-line service into four), this cut my time from a full day to about three hours, with zero production regressions.
-
-## The Honest Limitation
-
-Here's the trade-off nobody advertises: **AI makes me faster at producing code, but it also makes it easier to produce code I don't fully understand.** That's dangerous in systems where correctness matters — payment flows, auth, data migrations.
-
-My mitigation is simple but strict: any code touching money, permissions, or schema changes gets written by hand first, then AI is only allowed to suggest tests or documentation. I've broken this rule once. It cost me a weekend debugging a subtle off-by-one in a pagination cursor that looked perfectly reasonable.
-
-The limitation isn't the tool. It's my own tendency to trust plausible-looking output. The fix is process, not better prompting.
-
-## Rules I've Settled On
-
-- **Scope it.** One function or one file per prompt. Big prompts produce big, wrong answers.
-- **Read everything.** Accepting unread code is how bugs compound.
-- **Tests are the contract.** If I can't test it, I don't generate it.
-- **Keep secrets out.** I never paste credentials, customer data, or private keys. For sensitive repositories I run a local model instead of a hosted one.
-- **Blame myself.** If AI-generated code breaks in production, that's my bug. The tool doesn't ship code; I do.
-
-## Closing Thought
-
-AI didn't make me a 10x developer. It made me a 1.5x developer who spends less time on mechanical work and more time on design. That's a smaller claim, but it's real, repeatable, and it compounds. The developers who get the most out of it aren't the ones with the cleverest prompts — they're the ones with the discipline to say "no" to output that almost works.
+The goal is not to use AI everywhere. The goal is to be a better engineer who happens to type less.
