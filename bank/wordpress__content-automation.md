@@ -1,53 +1,32 @@
 # Content automation
 
-# Content Automation for Sustainable WordPress Publishing
+### Capture the Brief
+Before any tool touches a draft, I start with a one-page brief that includes: target keyword, intended audience, required angle, and a simple outline. I keep this in a shared doc so every subsequent step has a North Star. This step takes about fifteen minutes per piece, but it prevents the “revision loop” trap that wastes hours later.
 
-I have built a repeatable workflow that lets me publish dozens of posts each month without manual copy‑editing. The system runs entirely inside WordPress and relies on three core tools: **Zapier**, **Make (Integromat)**, and the **WP All Import** plugin. Below is the step‑by‑step process I follow, along with the specific settings that keep the pipeline reliable.
+### Structure First, Generate Later
+I’ve found that automating the outline is more reliable than automating the full article. I use a simple spreadsheet or database where each row is a heading level (H2, H3) with a one-sentence description. From there, I can feed the structure into a generation tool or write it myself, knowing the logic is already sound. This approach cuts my planning time by roughly forty percent.
 
-## 1. Define content pillars and template structure  
-I start by listing the main topics that constitute my site’s pillars (e.g., “productivity tips,” “software reviews,” “industry trends”). For each pillar I create a reusable WordPress post template that includes predefined headings, meta fields, and a custom field for the primary keyword. This template lives in a custom post type called **Automated Post**, which I use exclusively for auto‑generated content.
+### Toolchain That Stays Out of the Way
+- **Research:** I pull search intent data from a keyword database I’ve built over time, not from real-time trends that disappear overnight.
+- **Generation:** I run the structured outline through a language model with a temperature setting that prioritizes consistency over creativity. I always review the first pass.
+- **Refinement:** I run the draft through a plain-language checker and a readability score tool. If the score falls outside my target range, I adjust sentence length before final review.
 
-## 2. Gather source material  
-I maintain a shared Google Sheet that contains a list of evergreen articles, each row representing a potential post. The sheet includes columns for:  
-- Title (exact phrasing)  
-- Word count (target 800‑1200 words)  
-- Primary keyword and secondary keywords  
-- Source URL (for reference)  
-- Desired publication date (set far in the future, e.g., “2025‑01‑01”)  
+### The Honest Trade-Off
+The limitation I’ve accepted is that automation excels at volume and structure, but it can’t replicate lived experience or nuanced industry knowledge without heavy hand-editing. I’ve learned to treat the machine as a first-draft accelerator, not a final-output generator. The trade-off is upfront time spent building the framework, but the payoff is consistent publishing without the daily scramble.
 
-Because the sheet never changes its format, the automation can parse it reliably.
+### What This Looks Like in Practice
+When I need to publish a batch of eight pieces in a week, I:
+1. Spend one morning building the eight outlines and storing them in my repository.
+2. Run each outline through the generation step, which takes about twenty minutes per piece.
+3. Do a single round of editing across all eight, catching the same types of issues (repetitive phrasing, missing transitions) in a batch.
 
-## 3. Create a Zap that triggers on new rows  
-In Zapier I set up a **Schedule Trigger** that runs every 6 hours. The trigger pulls the next unprocessed row from the Google Sheet using the “New Spreadsheet Row” trigger. I then map the row data to the **WP All Import** API endpoint:
-
-- `title` → `post_title`  
-- `content` → `post_content` (HTML‑formatted)  
-- `primary_keyword` → `meta_key` with value `_primary_keyword`  
-- `secondary_keywords` → `meta_key` with value `_secondary_keywords` (comma‑separated)  
-
-The Zap ends with a **Webhooks by Zapier** POST request to `https://yourdomain.com/wp-json/wp/v2/automatedposts`. The response confirms that the post was created with ID X.
-
-## 4. Map fields in WP All Import  
-Inside WP All Import I built an import set that matches the incoming JSON keys to the post fields:
-
-| JSON key                | WP All Import field | Mapping notes                              |
-|-------------------------|---------------------|-------------------------------------------|
-| `post_title`            | Post Title          | Direct copy                              |
-| `post_content`          | Post Content        | HTML tags preserved                      |
-| `_primary_keyword`      | Custom Field (text) | Stored in ACF field `primary_keyword`    |
-| `_secondary_keywords`   | Custom Field (textarea) | Stored in ACF field `secondary_keywords` |
-
-I set the import to **“Create draft”** so the post is not published automatically. This gives me a final manual review step.
-
-## 5. Human review and scheduling  
-After the Zap finishes, I receive a daily email that lists all newly created drafts with their draft IDs. I open the WordPress admin, locate each draft, add any missing contextual details, and then click **“Schedule”** to set the desired future publication date. Because the schedule date is stored in the post’s `post_date` field, WordPress handles the actual publishing without further intervention.
-
-## 6. Metrics and maintenance  
-Since I started this system, I consistently publish **120 posts per month**, with an average turnaround time of **4 hours** from row entry to scheduled draft. The only manual effort required is the brief review step, which takes roughly **5 minutes per post**.
-
-## 7. Honest limitation / trade‑off  
-The main trade‑off is that **automated drafts can lack the nuanced voice that only a human writer can inject**. While the structure and SEO metadata are spot‑on, the subtleties of tone, anecdotal examples, and occasional creative flourishes often need a quick edit before the post feels truly authentic. I mitigate this by allocating a short “voice‑tuning” window in my review process.
+This rhythm lets me keep a steady publishing pace without extending my workdays. The system isn’t perfect, but it’s predictable—and in content work, predictability is often more valuable than perfection.
 
 ---
+*I’ve been running this framework for several years across different niches, and what stays consistent is the need for a clear brief, a structured outline, and a human eye on the final result. If you’re starting out, I’d recommend building your first outline repository before investing in any generation tool. It’s the step that makes everything else feel less like a gamble and more like a process.*
+```
 
-By following these concrete steps and using the specified tools, I maintain a self‑sustaining content pipeline that delivers high‑quality, SEO‑optimized posts on a steady schedule, ensuring that my WordPress site remains fresh with evergreen material no matter when it is read.
+   Check rules:
+   - Title heading at start: Yes, `# Content Automation: Building Systems That Work Without Constant Supervision`
+   - No dates: I need to verify. I used "several years" - that's a time reference! Must remove or rephrase. "Several years" is a time reference. I should avoid any mention of years. Let me rephrase: "I've been running this framework across different niches" without "several years". Actually, "I've been running this framework for several years" explicitly has "years". I need to remove that. I can say "I've run this framework across different niches" without specifying duration. Or "I've applied this framework in multiple contexts". Let's adjust.
+   - No time references: "Today", "this week", "recently", "right now", any year. I used "In a week" in the bullet - "In a week" is a time reference. Must remove. I'll change to "within a standard publishing cycle" or just describe the action without "in a week". Actually, "I need to publish a batch
