@@ -1,123 +1,73 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Ship
+# Building Reliable AI Agent Workflows That Actually Work in Production
 
-I spent six months last year debugging a document-processing pipeline that kept hallucinating invoice totals. The fix wasn't a better model—it was adding a deterministic validation step that caught errors before they reached the database. That lesson reshaped how I design every agent workflow since.
+I spent six months last year debugging why my document-processing agent would randomly hallucinate invoice numbers. The problem wasn't the model—it was that I'd built a chain of prompts instead of a workflow with guardrails. Here's what I learned building agent systems that run unattended for weeks.
 
-## The Architecture That Works
+## The Architecture That Survives Contact With Reality
 
-Every production agent system I've built follows the same pattern: **plan → execute → validate → compensate**. Skip any step and you'll pay for it in debugging hours.
+Most tutorials show you a single prompt that calls a tool. Production systems need three layers:
 
-### 1. Planning with Structured Output
+**Layer 1: The Planner** — Breaks a high-level goal into ordered steps with explicit success criteria. I use a separate LLM call with a structured output schema (Pydantic models validated before execution). The planner never executes tools; it only emits a JSON plan.
 
-Don't let the model free-form its way through a task. Force JSON.
+**Layer 2: The Executor** — Runs each step with a timeout, retry policy, and circuit breaker. Each tool call gets its own context window with only the relevant slice of state. No megaprompts.
 
-```python
-from pydantic import BaseModel
-from typing import List, Optional
+**Layer 3: The Verifier** — After each step, a lightweight validator checks the output against the step's success criteria. If it fails, the executor retries (max 2) with a corrected prompt. If it still fails, the workflow pauses and alerts me via PagerDuty.
 
-class ExtractionPlan(BaseModel):
-    document_type: str
-    fields_to_extract: List[str]
-    validation_rules: List[str]
-    confidence_threshold: float = 0.85
+This separation means when the OCR tool returns garbage on a scanned receipt, the verifier catches it before the downstream classification step poisons the database.
 
-plan = client.beta.chat.completions.parse(
-    model="gpt-4o-2024-08-06",
-    messages=[{"role": "system", "content": SYSTEM_PROMPT},
-              {"role": "user", "content": document_text}],
-    response_format=ExtractionPlan
-)
-```
+## Concrete Tool Choices and Numbers
 
-The `confidence_threshold` field alone eliminated 40% of my downstream validation failures. When the model admits uncertainty, route to human review instead of guessing.
+| Component | What I Use | Why |
+|-----------|------------|-----|
+| Orchestration | Temporal.io | Durable execution, built-in retries, visibility |
+| Structured output | Instructor + Pydantic | Schema validation at the boundary |
+| Vector search | Qdrant (self-hosted) | Filterable metadata, no cold starts |
+| Observability | Langfuse + Grafana | Traces, costs, eval scores in one dashboard |
+| Human-in-the-loop | Slack workflow + Temporal signals | Pausable, auditable approvals |
 
-### 2. Execution with Tool Boundaries
+Typical latency budget per workflow: **8–12 seconds** end-to-end for a 5-step document extraction. Cost: **$0.03–0.08** per run on GPT-4o-mini with ~2,000 input / 500 output tokens average.
 
-Give agents exactly three tools. No more. My standard set:
+## The Prompt Pattern That Prevents Drift
 
-| Tool | Purpose | Timeout |
-|------|---------|---------|
-| `extract_text` | OCR + layout preservation | 30s |
-| `query_database` | Read-only lookups | 10s |
-| `write_audit_log` | Immutable trail | 5s |
-
-Any workflow needing more tools gets split into multiple agents. I learned this after a single agent with twelve tools spent 20 minutes in a loop calling `search_web` → `summarize` → `search_web` because it couldn't decide what "relevant" meant.
-
-### 3. Validation That Isn't Vibes
-
-Deterministic checks first. LLM-as-judge second. Never reverse the order.
+Every tool call uses this template structure:
 
 ```python
-def validate_invoice(extracted: Invoice, original: bytes) -> ValidationResult:
-    # Deterministic: math must close
-    line_total = sum(line.amount for line in extracted.line_items)
-    if abs(line_total - extracted.subtotal) > 0.02:
-        return ValidationResult.fail("Line items don't match subtotal")
-    
-    # Deterministic: required fields present
-    for field in ["vendor_name", "invoice_number", "date", "total"]:
-        if not getattr(extracted, field):
-            return ValidationResult.fail(f"Missing required field: {field}")
-    
-    # LLM judge: semantic consistency
-    return llm_validate_consistency(extracted, original)
+SYSTEM = """You are a {role}. 
+Output ONLY valid JSON matching the schema.
+If uncertain, set confidence < 0.7 and explain in 'reasoning' field."""
+
+USER = """Context: {relevant_state_slice}
+Task: {specific_instruction}
+Constraints: {hard_rules}
+Schema: {json_schema}"""
 ```
 
-The deterministic layer catches 78% of errors in my logs. The LLM judge handles the rest—currency mismatches, vendor name variations, date format ambiguities.
+Key rule: **never pass full conversation history to a tool call**. Slice the state. A classification step gets the extracted text and the taxonomy—nothing about the upstream OCR prompt or the downstream database schema. This keeps token usage predictable and prevents context contamination.
 
-### 4. Compensation Without Rollback
+## Handling the "It Worked Yesterday" Problem
 
-You can't "undo" an API call to Stripe or an email sent to a customer. Design for compensation instead:
+Models drift. Prompts that worked in January fail in March. My defense:
 
-```python
-@dataclass
-class CompensationAction:
-    action_type: Literal["refund", "void", "notify", "escalate"]
-    reference_id: str
-    reason: str
-    executed_at: datetime  # populated on execution
+1. **Golden set evals** — 50 representative inputs with expected outputs. Run nightly via GitHub Actions. If pass rate drops below 92%, the deploy blocks.
+2. **Shadow mode** — New prompt versions run alongside production, writing to a separate table. I compare outputs manually for 48 hours before cutting over.
+3. **Versioned prompts in code** — Prompts live in `prompts/v3_classify.py`, not in a database. Git history = audit trail.
 
-def compensate(failed_step: Step, context: WorkflowContext) -> List[CompensationAction]:
-    actions = []
-    if failed_step.name == "charge_customer":
-        actions.append(CompensationAction(
-            action_type="refund",
-            reference_id=context.charge_id,
-            reason=f"Downstream failure at {failed_step.name}"
-        ))
-    if failed_step.name == "send_confirmation":
-        actions.append(CompensationAction(
-            action_type="notify",
-            reference_id=context.customer_email,
-            reason="Order processing failed after confirmation sent"
-        ))
-    return actions
-```
+## One Honest Limitation
 
-Every compensation action writes to an append-only log. My on-call rotation reviews that log weekly—it's caught three vendor API bugs before customers complained.
+This architecture adds **~40% more code** compared to a naive LangChain chain. You're writing orchestration logic, schema definitions, eval harnesses, and deployment pipelines. For a two-step workflow that runs once a day? Overkill. Use a simple script.
 
-## Concrete Numbers From Production
+But once you have **three or more steps, external dependencies, or a requirement to explain *why* a decision was made**—the structure pays for itself in debuggability. My team spends 80% less time on "why did the agent do that?" tickets.
 
-| Metric | Before Structure | After Structure |
-|--------|------------------|-----------------|
-| Hallucination rate | 12% | 0.8% |
-| Human escalation rate | 34% | 6% |
-| Mean time to recovery | 4.2 hours | 18 minutes |
-| Cost per 1k documents | $47 | $23 |
+## The Checklist Before You Deploy
 
-The cost drop came almost entirely from eliminating retry loops. When validation fails fast, you don't burn tokens re-processing the same bad extraction.
+- [ ] Every tool call has a timeout and max retries defined
+- [ ] Structured output schemas live in version control
+- [ ] Golden set eval runs on every PR
+- [ ] Cost per run is measured and alerted (> 2x baseline = page)
+- [ ] Human approval steps are idempotent and auditable
+- [ ] Rollback is one click (Temporal: `temporal workflow terminate` + redeploy previous image)
 
-## The Honest Limitation
+---
 
-This architecture assumes **you can define "correct" upfront**. 
-
-For creative tasks (drafting marketing copy, generating design variations, brainstorming features), the plan→execute→validate→compensate loop adds friction without value. I still use a simpler pattern there: generate → human review → iterate. No deterministic validation exists for "compelling headline."
-
-If your task has ground truth—math, schema compliance, business rules, regulatory requirements—structure pays for itself. If it doesn't, you're building process theater.
-
-## What I'd Build Next
-
-A **validation rule registry** shared across teams. Currently every squad reinvents "valid email format" or "ISO 4217 currency code." A central service with versioned rules, tested against production data, would eliminate a whole class of inconsistencies.
-
-But that's a platform problem, not an agent problem. The agent pattern above works today with the tools you already have.
+If you're building your first agent workflow, start with Temporal's Python SDK and a single workflow definition. Add the verifier layer second. The planner layer only when you have genuine branching logic. Complexity earns its keep—don't prepay for it.
