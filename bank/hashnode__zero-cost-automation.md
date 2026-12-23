@@ -1,81 +1,46 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Guide
+# Zero-Cost Automation: How I Wired Up My Entire Workflow for $0
 
-I have built a fully automated workflow that runs without any subscription fees, using only free services and a few lines of code. The system handles repetitive tasks for my small business and can be replicated by anyone with basic technical comfort.
+I run a one-person operation, and for the first two years I paid for automation I never actually used. Zapier's $20/month plan, a Make.com subscription, a scheduling tool — all of it sat half-configured while I did the work by hand anyway. Eventually I cancelled everything and rebuilt the same flows using only free tiers and self-hosted tools. The result handles roughly 90% of what the paid stack did, and the monthly bill is zero.
 
-## 1. Identify the trigger
+Here is exactly how I did it, with the tools, limits, and one trade-off I still live with.
 
-The automation starts when a new row is added to a Google Sheet. I keep the sheet simple: two columns – *Item* and *Status*. Adding a row is the only manual step required.
+## The Stack I Actually Use
 
-## 2. Connect the trigger to a free webhook
+Four tools do almost all the work:
 
-I use **IFTTT** (free tier) to watch the Google Sheet. When a new row appears, IFTTT sends a POST request to a free **Webhook.site** URL. The request payload contains the row data, which I forward to my script.
+- **Google Apps Script** — runs inside my Google Workspace account. Free, no separate login, and it can read and write Sheets, Gmail, Calendar, and Drive. I use it for anything that touches email or spreadsheets.
+- **n8n (self-hosted)** — open-source workflow automation. I run it on a free Oracle Cloud Always Free tier VM (1 OCPU, 1 GB RAM, which is enough for low-volume flows). This replaced Zapier for multi-step logic.
+- **GitHub Actions** — the free tier gives 2,000 minutes per month on Linux runners. I use it for scheduled jobs: scraping, report generation, nightly syncs.
+- **Python + cron** — for anything too custom for the above. Runs on the same Oracle VM.
 
-## 3. Write the processing script
+That's the whole stack. Nothing else.
 
-I wrote a short Python script (Python 3.9) that:
+## Flow 1: Lead Capture (Form → Sheet → Email)
 
-* receives the JSON payload,
-* parses the *Item* and *Status* values,
-* updates a local SQLite database,
-* sends a confirmation message to a Telegram bot.
+A prospect fills out a Tally form. Tally's free tier sends a webhook. n8n receives it, appends a row to a Google Sheet via the Google Sheets node, then sends me a Slack message through a webhook (Slack's free tier allows incoming webhooks). Total time to build: about 45 minutes. Cost: zero.
 
-The script runs in under 2 seconds and processes 150 rows per execution.
+The trick that makes this reliable is idempotency. I include the form submission ID as a column in the sheet and check for duplicates before inserting. Webhooks can fire twice; this has saved me from double entries more than once.
 
-```python
-import requests, sqlite3, telegram
+## Flow 2: Weekly Report (Scheduled)
 
-def main(data):
-    item = data['item']
-    status = data['status']
-    db = sqlite3.connect('automation.db')
-    cur = db.cursor()
-    cur.execute('INSERT INTO logs (item, status) VALUES (?, ?)', (item, status))
-    db.commit()
-    # Send Telegram notification
-    bot = telegram.Bot('YOUR_BOT_TOKEN')
-    bot.send_message(chat_id='YOUR_CHAT_ID', text=f'Processed {item}: {status}')
+Every Monday morning I want a summary of leads, conversions, and revenue in my inbox. I wrote a 60-line Python script that queries the sheet via the Google Sheets API, computes the numbers, and emails me using Gmail's SMTP with an app password. GitHub Actions runs it on a cron schedule: `0 8 * * 1`. The script lives in a private repo. No server to maintain, no container to keep alive.
 
-if __name__ == '__main__':
-    payload = requests.get('https://webhook.site/YOUR_WEBHOOK_URL').json()
-    main(payload)
-```
+The honest limitation here: GitHub Actions cron can be delayed by up to 15 minutes during high load, and occasionally a run is skipped entirely if the queue is full. For a weekly report that is fine. For something time-critical, it would not be.
 
-## 4. Schedule the script with free cron
+## Flow 3: Inbox Triage
 
-I host the script on **GitHub** and enable **GitHub Actions** for a daily run. The workflow is defined in a YAML file:
+I get a lot of repetitive email. I wrote a Google Apps Script that runs every 15 minutes via its built-in trigger system. It scans for messages matching patterns — invoices, client approvals, support requests — and applies labels, moves them to folders, and drafts replies for the ones I answer most often. I review the drafts, tweak, and send. This alone saves me about three hours a week.
 
-```yaml
-name: Run Automation
-on:
-  schedule:
-    - cron: '0 6 * * *'   # runs once per day
-jobs:
-  execute:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.9'
-      - name: Install dependencies
-        run: pip install requests python-telegram-bot
-      - name: Run script
-        run: python automation.py
-```
+## The One Trade-Off
 
-The free tier provides 2,000 minutes of execution time per month, more than enough for my 150‑row batch.
+Free stacks shift cost from money to attention. Paid tools have support teams, uptime SLAs, and polished UIs. My setup has none of that. When n8n breaks at 2 AM, I am the on-call engineer. When Oracle reclaims an idle VM (it happens if CPU stays below 20% for too long), I have to restart it. When GitHub Actions changes its runner image, a script that worked yesterday fails today.
 
-## 5. Monitor and adjust
+I accepted this trade-off because my time is cheaper than the subscription when the flows are simple. If I were running a client-facing product with 99.9% uptime requirements, I would pay for managed tooling. For internal operations, the free stack wins.
 
-I check the GitHub Actions logs each day. If a row fails to parse, the script writes the error to the SQLite database, and I receive a Telegram alert. Adjustments are limited to updating the script or the webhook URL.
+## If You Want to Start Today
 
-## Honest limitation
+Pick one flow. Just one. The mistake I made was automating everything at once and ending up with a fragile mess nobody (including me) could debug. Start with the task you do most often that is purely mechanical — copying data between two places, sending a templated email, filing a document. Build it with Google Apps Script or a single n8n workflow. Run it for two weeks. Only then add the next one.
 
-The free tier of GitHub Actions caps the total runtime at 2,000 minutes per month. If I add heavy processing or extra jobs, I must trim other tasks or accept occasional delays. This trade‑off keeps the system cost‑free but requires careful scaling.
-
----
-
-This guide shows that zero‑cost automation is achievable with publicly available tools, a few lines of code, and disciplined scheduling. The only constraints are the built‑in limits of the free services, which I manage by keeping each run lightweight.
+The goal is not to eliminate work. It is to eliminate the work that does not need a human, and to do it without a bill that arrives every month whether you use the tool or not.
