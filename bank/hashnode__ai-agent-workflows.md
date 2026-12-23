@@ -1,73 +1,113 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows That Actually Work in Production
+# Building AI Agent Workflows That Actually Ship
 
-I spent six months last year debugging why my document-processing agent would randomly hallucinate invoice numbers. The problem wasn't the model—it was that I'd built a chain of prompts instead of a workflow with guardrails. Here's what I learned building agent systems that run unattended for weeks.
+I spent six months last year debugging a customer support agent that kept hallucinating refund policies. The breakthrough wasn't a better prompt—it was restructuring how the agent accessed information. Here's what I learned building production agent workflows across three different products.
 
-## The Architecture That Survives Contact With Reality
+## The Architecture That Works
 
-Most tutorials show you a single prompt that calls a tool. Production systems need three layers:
+**Orchestrator → Specialist Agents → Tools → Memory**
 
-**Layer 1: The Planner** — Breaks a high-level goal into ordered steps with explicit success criteria. I use a separate LLM call with a structured output schema (Pydantic models validated before execution). The planner never executes tools; it only emits a JSON plan.
+Don't build one massive agent. Build a coordinator that routes to focused specialists. My current stack:
 
-**Layer 2: The Executor** — Runs each step with a timeout, retry policy, and circuit breaker. Each tool call gets its own context window with only the relevant slice of state. No megaprompts.
+- **Orchestrator**: LangGraph (state machines beat chains for anything with loops)
+- **Specialists**: Single-purpose agents—one for SQL, one for API calls, one for document retrieval
+- **Tools**: Explicit function definitions with strict schemas, not "figure it out" prompts
+- **Memory**: Redis for short-term (conversation context), PostgreSQL for long-term (user preferences, resolved tickets)
 
-**Layer 3: The Verifier** — After each step, a lightweight validator checks the output against the step's success criteria. If it fails, the executor retries (max 2) with a corrected prompt. If it still fails, the workflow pauses and alerts me via PagerDuty.
+## Concrete Example: Order Status Agent
 
-This separation means when the OCR tool returns garbage on a scanned receipt, the verifier catches it before the downstream classification step poisons the database.
-
-## Concrete Tool Choices and Numbers
-
-| Component | What I Use | Why |
-|-----------|------------|-----|
-| Orchestration | Temporal.io | Durable execution, built-in retries, visibility |
-| Structured output | Instructor + Pydantic | Schema validation at the boundary |
-| Vector search | Qdrant (self-hosted) | Filterable metadata, no cold starts |
-| Observability | Langfuse + Grafana | Traces, costs, eval scores in one dashboard |
-| Human-in-the-loop | Slack workflow + Temporal signals | Pausable, auditable approvals |
-
-Typical latency budget per workflow: **8–12 seconds** end-to-end for a 5-step document extraction. Cost: **$0.03–0.08** per run on GPT-4o-mini with ~2,000 input / 500 output tokens average.
-
-## The Prompt Pattern That Prevents Drift
-
-Every tool call uses this template structure:
-
-```python
-SYSTEM = """You are a {role}. 
-Output ONLY valid JSON matching the schema.
-If uncertain, set confidence < 0.7 and explain in 'reasoning' field."""
-
-USER = """Context: {relevant_state_slice}
-Task: {specific_instruction}
-Constraints: {hard_rules}
-Schema: {json_schema}"""
+```
+User: "Where's my order #84729?"
+         │
+         ▼
+Orchestrator: Classifies intent → "order_status"
+         │
+         ▼
+Specialist: OrderLookupAgent
+         │
+         ├── Tool: query_orders_db(order_id="84729")
+         ├── Tool: query_shipping_api(tracking_number)
+         └── Tool: check_recent_tickets(user_id, order_id)
+         │
+         ▼
+Response Builder: Formats tracking + estimated delivery + any open issues
 ```
 
-Key rule: **never pass full conversation history to a tool call**. Slice the state. A classification step gets the extracted text and the taxonomy—nothing about the upstream OCR prompt or the downstream database schema. This keeps token usage predictable and prevents context contamination.
+Each specialist has a **system prompt under 200 tokens**. The OrderLookupAgent knows: query the database first, then shipping API, then check for tickets. It never decides *whether* to check tickets—that's hardcoded in the workflow.
 
-## Handling the "It Worked Yesterday" Problem
+## The Prompt Pattern That Scales
 
-Models drift. Prompts that worked in January fail in March. My defense:
+Every specialist gets this structure:
 
-1. **Golden set evals** — 50 representative inputs with expected outputs. Run nightly via GitHub Actions. If pass rate drops below 92%, the deploy blocks.
-2. **Shadow mode** — New prompt versions run alongside production, writing to a separate table. I compare outputs manually for 48 hours before cutting over.
-3. **Versioned prompts in code** — Prompts live in `prompts/v3_classify.py`, not in a database. Git history = audit trail.
+```python
+SYSTEM_PROMPT = """You are the OrderLookupAgent.
+Your job: retrieve order status and shipping info.
 
-## One Honest Limitation
+TOOLS AVAILABLE:
+1. query_orders_db(order_id: str) -> Order
+2. query_shipping_api(tracking_number: str) -> ShippingStatus
+3. check_recent_tickets(user_id: str, order_id: str) -> List[Ticket]
 
-This architecture adds **~40% more code** compared to a naive LangChain chain. You're writing orchestration logic, schema definitions, eval harnesses, and deployment pipelines. For a two-step workflow that runs once a day? Overkill. Use a simple script.
+WORKFLOW:
+1. ALWAYS call query_orders_db first
+2. If order has tracking_number, call query_shipping_api
+3. ALWAYS call check_recent_tickets last
+4. Return structured JSON only
 
-But once you have **three or more steps, external dependencies, or a requirement to explain *why* a decision was made**—the structure pays for itself in debuggability. My team spends 80% less time on "why did the agent do that?" tickets.
+NEVER: speculate, apologize, offer refunds, contact other departments."""
+```
 
-## The Checklist Before You Deploy
+The "NEVER" section matters more than the positive instructions. It prevents the agent from freelancing.
 
-- [ ] Every tool call has a timeout and max retries defined
-- [ ] Structured output schemas live in version control
-- [ ] Golden set eval runs on every PR
-- [ ] Cost per run is measured and alerted (> 2x baseline = page)
-- [ ] Human approval steps are idempotent and auditable
-- [ ] Rollback is one click (Temporal: `temporal workflow terminate` + redeploy previous image)
+## Handling the Loop Problem
 
----
+Agents get stuck in loops. LangGraph's `checkpointer` with a step counter solves this:
 
-If you're building your first agent workflow, start with Temporal's Python SDK and a single workflow definition. Add the verifier layer second. The planner layer only when you have genuine branching logic. Complexity earns its keep—don't prepay for it.
+```python
+from langgraph.graph import StateGraph
+from langgraph.checkpoint.sqlite import SqliteSaver
+
+builder = StateGraph(AgentState)
+builder.add_node("order_lookup", order_lookup_node)
+builder.add_node("respond", respond_node)
+
+builder.add_edge("order_lookup", "respond")
+builder.set_entry_point("order_lookup")
+
+# Compile with step limit
+app = builder.compile(
+    checkpointer=SqliteSaver.from_conn_string("sqlite:///checkpoints.db"),
+    interrupt_before=["respond"]  # Human review gate
+)
+
+# In your node:
+def order_lookup_node(state: AgentState):
+    if state["step_count"] > 5:
+        return {"error": "Max steps exceeded", "escalate": True}
+    # ... actual work
+    return {"step_count": state["step_count"] + 1, ...}
+```
+
+Five steps max. Then escalate to human. This eliminated 90% of my infinite loop tickets.
+
+## Evaluation: The Part Everyone Skips
+
+I run a 50-case eval set before every deploy:
+
+| Metric | Target | Current |
+|--------|--------|---------|
+| Correct tool selection | 95% | 94% |
+| Accurate data retrieval | 98% | 97% |
+| No hallucinated policies | 100% | 99.2% |
+| Escalation when appropriate | 90% | 88% |
+
+The 0.8% hallucination rate? Almost all "we offer 30-day returns" when policy is 14 days. Fixed by adding a `get_return_policy` tool the agent *must* call before mentioning returns.
+
+## Honest Limitation
+
+**Debugging multi-agent traces is miserable.** When the orchestrator routes to the wrong specialist, or a specialist calls tools in the wrong order, you're reading JSON logs across five services. I've spent more time in LangSmith traces than writing code. Invest in observability *first*—structured logging, correlation IDs, a dashboard that shows the full decision tree. You'll thank yourself at 2 AM.
+
+## What I'd Do Differently
+
+Start with a deterministic workflow (if/else routing, fixed tool sequences). Add agent reasoning *only* where the deterministic version fails. Most "agent" problems are actually workflow problems wearing a costume.
