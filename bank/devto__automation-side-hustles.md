@@ -1,45 +1,66 @@
 # Automation side hustles
 
-# How I Turned Weekend Automation Scripts Into a Steady Side Income
+# How I Built an Automation Side Hustle That Pays for Itself in Two Weekends
 
-I didn't start an automation side hustle with a grand plan. I got tired of watching a friend manually copy order data between Shopify, Google Sheets, and a fulfillment portal every morning. I wrote a small Python script using the Shopify Admin API and the Sheets API, scheduled it with cron, and charged $300. That single invoice is what convinced me there was real money in boring automation.
+I'm not a founder. I'm a backend engineer with a full-time job and a mortgage. About three years ago I needed a second income stream that didn't eat my evenings, so I stopped looking for "side hustle ideas" and started selling the thing I already did every day: making boring software talk to other boring software.
 
-## What I Actually Sell
+This is the playbook I wish someone had handed me. It's not glamorous. It is repeatable.
 
-Nobody pays me for "AI." They pay me for hours back. The work that converts is unglamorous:
+## What I actually sell
 
-- Moving leads from Facebook Lead Ads into HubSpot and Slack
-- Parsing PDF invoices into accounting software fields
-- Syncing inventory between a Shopify store and a wholesale portal
-- Generating weekly client reports from three ad platforms
-- Routing support emails to the right owner based on keywords
+Small businesses don't want "automation." They want their Monday morning to stop eating their weekend. Concretely, I sell three packages:
 
-One concrete example: a 12-person agency was spending roughly 6 hours per week manually re-entering leads. I built an n8n workflow with a webhook receiver, field mapping, and a Slack notification. Runtime dropped to about 10 minutes. I charged $900 for setup plus $75 per month for monitoring.
+1. **Lead routing** — form submission → dedupe against existing CRM → Slack ping to the right rep → calendar hold. Price: $400–$700 one-time.
+2. **Invoice reconciliation** — Stripe webhook → match to QuickBooks invoice → flag mismatches → daily digest email. Price: $600–$900.
+3. **Reporting glue** — pull from 3-4 APIs, normalize, write to a Google Sheet, email a summary. Price: $300–$500.
 
-## The Stack I Use
+Notice what's missing: anything that requires a custom backend. I refuse those. The moment a client asks for "a small app," I either scope it down to a no-code flow or pass.
 
-I keep the toolset small on purpose:
+## The stack I standardized on
 
-- **n8n**, self-hosted on a $5 per month VPS, for visual workflows clients can later inspect
-- **Make** when a client wants to own and edit the automation themselves
-- **Python** with `requests`, `pandas`, or `playwright` when an API is messy or missing
-- **Stripe** for invoicing and recurring retainers
-- **GitHub** private repos for version control of every script
-- **Loom** for handoff videos
+I tried five tools before settling. Here's what stuck:
 
-n8n is my default because I can self-host it, export workflows as JSON, and hand the file to a client. Make is faster for one-off jobs but locks the client into a subscription they may not want to manage. Python is the escape hatch for anything involving scraping, complex transforms, or rate-limit handling.
+- **Make** (formerly Integromat) as the primary engine. Cheaper than Zapier at volume, better branching, easier to debug with its execution history.
+- **Zapier** only when a client already pays for it and wants me to work inside their account.
+- **Airtable** as the lightweight database when a client has no CRM.
+- **Google Apps Script** for anything Make can't reach (custom parsing, weird auth).
+- **n8n self-hosted** on a $5 VPS for one client who had strict data-residency requirements.
 
-## My Delivery Process
+The discipline: pick one tool per client, not per task. Context switching between platforms is where hours disappear.
 
-I follow the same six steps on every gig:
+## How I find clients (without cold outreach)
 
-1. **Audit (30 minutes).** Screen share, record the session, and ask them to show me the actual clicks. "Show me the clicks" finds edge cases that descriptions hide.
-2. **Map the flow.** I sketch it in Excalidraw and mark failure points: missing fields, null values, rate limits, timezone mismatches.
-3. **Build in staging.** I run the automation against 50 real-ish records and inspect every output before touching production.
-4. **Deploy with logging.** Every run writes a row to a Google Sheet or streams to a logging endpoint. If something fails at 2 a.m., I want a record, not a mystery.
-5. **Handoff doc.** One page: environment variables, restart steps, where logs live, and a 3-minute Loom walking through it.
-6. **30 days of included support.** After that, it moves to the retainer or they self-serve.
+I don't cold email. I tried. Reply rate was under 1%. What worked:
 
-## Pricing
+- **Niche down to one industry.** I picked independent insurance agencies after talking to one at a family gathering. Same pain everywhere: leads from five sources, no single source of truth.
+- **A free 30-minute audit.** I ask for read access to their lead forms and CRM. I record a Loom showing the three places leads fall through the cracks. That video converts at roughly 40%.
+- **One case study with numbers.** "Agency X was losing ~12 leads/week to manual entry. After automation, recovered 9 in the first month." One paragraph. One screenshot. That's the whole landing page.
 
-I price on outcome, not hours. A client saving 6 hours per week at $40 per hour in labor value is worth far more than the 4 hours it
+I charge for the audit now ($99, credited toward the build). Charging filters out tire-kickers without killing conversion.
+
+## Pricing that doesn't punish me
+
+My early mistake: pricing per hour. Clients would ask "why is this taking so long?" and I'd feel guilty billing for debugging.
+
+I switched to **fixed scope, fixed price, with a written list of what's NOT included.** The "not included" list is longer than the "included" list. Examples:
+
+- Not included: fixing their source data quality.
+- Not included: training their staff beyond one 45-minute handoff call.
+- Not included: changes to third-party APIs after delivery (Make bills me per operation; if Zapier adds a task, that's their cost, not mine).
+
+I also charge **$75/month for monitoring** — I get alerted if a scenario fails more than 3 times in 24 hours, and I fix it. Most months that's zero work. One bad month I spent six hours on a broken OAuth refresh. The retainer paid for itself and then some.
+
+## The honest limitation
+
+Here's the trade-off nobody puts in the LinkedIn posts: **you are selling dependency on platforms you don't control.** Make changes pricing. Zapier deprecates a trigger. A client's CRM updates its API and your scenario silently fails for eleven days before anyone notices.
+
+I've lost two clients to platform price hikes I couldn't absorb into a fixed retainer. The mitigation is boring: quarterly "health check" calls where I re-run every scenario manually and review each platform's changelog. It's the least favorite part of the work, and skipping it is how side hustles turn into support tickets at 11pm.
+
+## A realistic timeline
+
+- Weekends 1–2: build your own demo scenario in your own Make account. Use public APIs (weather, GitHub). Learn error handling and retries the hard way.
+- Weekend 3: find one real (even unpaid) client. Build it with them watching. The point is the case study, not the money.
+- Month 2: niche, audit offer, first three paying clients.
+- Month 4–6: retainer base covers the monitoring. You're now selective about new builds.
+
+I'm at roughly 11 active retainers and 2–3 builds per month. It's not passive income. It's a second job with better hours and no commute. If that's what you want, the path is short and the tools are cheap. If you want passive income, this isn't it — and that's the honest part.
