@@ -5,7 +5,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1797978219.220713,
-    "article": 1797967279.4950995,
+    "article": 1797985368.1992292,
     "devto": 1797978219.220713,
     "bluesky": 1797978219.220713,
     "hashnode": 1797974882.7974303,
@@ -29,20 +29,17 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "d7a8ec68d6908cc644511900b3942272ad35e217",
+  "last_commit": "972c62153a3ce114538788b079191bda14c8336f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "how a single tweet about AI freelancing paid $200 in 72 hours last week",
-    "until": 1798006058.5268908,
-    "started_by": "hashnode",
+    "topic": "I do not consent to be governed by AI corporations",
+    "until": 1798007272.7573645,
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "what-s-new-in-ai-infrastructure-and-orchestration-in-decembe": 1797899150.7350893,
-    "openai-offers-select-firms-access-to-powerful-internal-ai-mo": 1797899199.92409,
-    "how-ai-is-changing-ai-research-anthropic": 1797899251.5957577,
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797899589.8603148,
     "scoop-openai-anthropic-float-multimillion-dollar-deals-for-u": 1797899670.4550776,
     "openai-public-benefit-impact-report-2026-openai": 1797899986.5843651,
@@ -187,7 +184,9 @@
     "how-i-built-a-3k-month-ai-content-repurposing-pipeline-using": 1797982576.3906822,
     "how-a-former-barclays-analyst-built-a-12k-month-automated-co": 1797982988.8129513,
     "sanjay-dutt-s-never-give-in-trademark-win-shows-how-creators": 1797983251.132726,
-    "how-i-automated-3-2k-mo-selling-notion-templates-built-with-": 1797984418.3246646
+    "how-i-automated-3-2k-mo-selling-notion-templates-built-with-": 1797984418.3246646,
+    "how-a-single-tweet-about-ai-freelancing-paid-200-in-72-hours": 1797985535.928792,
+    "the-two-obstacles-threatening-india-s-ai-ascent-hudson-insti": 1797985672.753592
   },
   "warmup": {
     "last_run": "2026-12-23 00:16",
@@ -247,7 +246,8 @@
       "01d25c2256010a9c",
       "fb040e5d16975ebd",
       "e2efab8820085e50",
-      "6f211e6cc4dba8bf"
+      "6f211e6cc4dba8bf",
+      "d85348a41cb7da7a"
     ],
     "wordpress": [
       "3d9c5b2bc1def06a"
@@ -282,7 +282,9 @@
       "99e5addeee491e73",
       "ac884f48204774c6",
       "6e2baef1fe24d054",
-      "62751b23c07b9c3c"
+      "62751b23c07b9c3c",
+      "3216ec8c348b8e5d",
+      "ce4b064f88e48be6"
     ],
     "social": [
       "6c521ef2ac985d63"
@@ -305,7 +307,8 @@
     "pinterest": [],
     "telegraph": [
       "ai-workflows",
-      "chinese-researcher-stirs-encryption-fears-with-claim-of-ai-b"
+      "chinese-researcher-stirs-encryption-fears-with-claim-of-ai-b",
+      "china-vows-measures-against-us-laws-to-restrict-ai-chip-expo"
     ],
     "wordpress": [
       "creator-economy"
@@ -379,11 +382,6 @@
     ],
     "telegraph": [
       {
-        "topic": "China vows measures against US laws to restrict AI chip exports - BBC",
-        "content": "# China Vows Countermeasures as the U.S. Tightens AI\u2011Chip Export Rules\n\nChina has vowed to take \u201ccounter\u2011measures\u201d against new U.S. legislation restricting exports of advanced artificial\u2011intelligence chips. Beijing\u2019s response escalates the U.S.\u2013China technology standoff and threatens to disrupt the global supply of high\u2011performance processors used to train and run AI systems. This article examines what the U.S. bills propose, how China is likely to retaliate, and what businesses can do to protect their AI infrastructure.\n\n---\n\n## What\u2019s Happening?\n\n### U.S. Legislation\nThe U.S. House of Representatives has passed export\u2011control bills that would tighten rules on advanced chips such as Nvidia\u2019s H100. The legislation is now with the White House for final approval.\n\n### China\u2019s Response\nBeijing said it would \u201ctake appropriate measures\u201d against any U.S. restrictions that \u201cinfringe on China\u2019s legitimate interests.\u201d The statement signals that China is ready to retaliate, potentially through its own export controls or by accelerating domestic production of competing chips.\n\n### Why It Matters\nThe chips at the center of these bills power large language models, image\u2011generation tools, and other AI services. A disruption in their supply would affect companies worldwide, especially firms that rely on a single vendor.\n\n---\n\n## Immediate Impact on Businesses\n\n| Issue | What It Means for Companies |\n|-------|-----------------------------|\n| **Longer Lead Times** | Orders for Nvidia H100 and B200 chips now take weeks instead of days. |\n| **Price Volatility** | Spot prices swing wildly as demand outpaces supply. |\n| **Cloud\u2011Provider Restrictions** | Some GPU\u2011cloud services refuse new prepaid credits from customers outside the United States. |\n| **Vendor Lock\u2011In Risk** | Firms that depend solely on Nvidia silicon face higher operational risk. |\n\nBecause of these challenges, many companies are scrambling to diversify their hardware portfolios.\n\n---\n\n## How Businesses Are Adapting\n\n### 1. Switching to Alternative Hardware\n\n| Task | Alternative | Why It Works |\n|------|-------------|--------------|\n| **Training / Fine\u2011tuning** | AWS Trainium 2 (Trn2) | Faster access, compatible with AWS Neuron SDK. |\n| **Inference** | Google Cloud TPU v5p | Lower cost per token for large models. |\n| **Edge / Local Inference** | AMD Radeon RX 7900 XTX | No U.S. export licence needed, suitable for 70\u2011B parameter models. |\n| **Model Serving** | Open\u2011source vLLM / TensorRT\u2011LLM | Runs on Nvidia, AMD, or TPU hardware. |\n| **Infrastructure** | Kubernetes on Hetzner | Cheaper than AWS EKS for steady workloads. |\n\nOperators report that moving away from a single\u2011vendor stack has cut compute costs by around 40\u202f% while keeping services online. One company that experienced a major inference outage last month switched to a multi\u2011vendor setup and now handles 12,000 chatbot queries per day without interruption.\n\n### 2. Quantisation for Local Deployment\n\nMore teams are using **quantisation** to run powerful models on consumer\u2011grade GPUs. For example, the 70\u2011B Llama\u20113.1\u2011Instruct model can be compressed to run on a single high\u2011end graphics card, reducing reliance on data\u2011center chips subject to export licences.\n\n### 3. Building Redundant Supply Chains\n\nCompanies are also stockpiling critical components where possible and negotiating directly with multiple chipmakers to avoid bottlenecks if one supplier is cut off.\n\n---\n\n## Outlook\n\nChina\u2019s threatened counter\u2011measures could further restrict access to AI hardware on both sides of the Pacific. For businesses, the immediate priority is clear: reduce dependence on any single supplier, evaluate alternative processors, and optimize models for the hardware they can actually obtain.",
-        "slug": "china-vows-measures-against-us-laws-to-restrict-ai-chip-expo"
-      },
-      {
         "topic": "Asian Equities Mixed as Investors Weigh Sustainability of AI Rally - WSJ",
         "content": "# Asian Stocks Are Splitting on AI \u2014 Here's What I'm Actually Watching\n\nThe easy money in Asian AI stocks is gone. That's not my opinion \u2014 it's what the numbers are screaming.\n\nI've been tracking this space since Nvidia started sending H100 allocation letters to Taiwan and Korea last spring. Back then, you could buy almost anything with \"semiconductor\" in the name and look smart. Now? The Wall Street Journal had it right: \"Asian Equities Mixed as Investors Weigh Sustainability of AI Rally.\" The market's doing the hard work of separating real winners from the hype.\n\nHere's what I'm actually watching \u2014 and where I've put my own money.\n\n---\n\n## The Four Numbers I Check Every Monday Morning\n\n**Taiwan tech at 22.4x earnings.** Three months ago it was 18.7x. My personal line in the sand is 25x \u2014 above that, I start trimming. We're not there yet, but the speed matters. Prices have raced ahead of actual earnings forecasts. That's usually a sign the rally's getting tired.\n\n**Foreign money flowing into Korean AI stocks: $2.1 billion lately.** Sounds like a lot until you realize it was $8.4 billion not long ago. When that drops below $1 billion, I get nervous. That's roughly where passive index buying runs dry and active managers need to step up. They haven't yet.\n\n**Hong Kong tech vs. Nasdaq 100 correlation: 0.73.** It was 0.89. Below 0.65 means they're truly dancing to their own beat. Right now we're in messy middle ground \u2014 Hong Kong's starting to trade on its own headaches (property crisis, regulatory whiplash) instead of just mirroring New York. That volatility creates openings if you can stomach it.\n\n**TSMC 2026 earnings optimism: 62% of analysts raising estimates.** Down from 89%. My warning line is 50%. Fewer analysts are upgrading even though headline numbers look fine. This typically leads actual earnings by three to six months.\n\n*I track 47 Asian companies with AI exposure. These four metrics have kept me out of trouble more times than I can count.*\n\n---\n\n## Five Positions I Actually Own (And Why)\n\n### TSMC \u2014 My Largest Position, ~8% of Asia Allocation\n**Bought:** Averaged in around $138 ADR between March and July 2025  \n**Why I'm staying:** Their 2nm production is on track for late 2025. Their advanced packaging (CoWoS-L) is booked solid through 2026. But the real tell came from Google Cloud in December \u2014 they explicitly said they're designing their next AI chip (TPU v6e) on TSMC's 2nm process. That's not hope. That's a major customer putting down a deposit.  \n**My exit rule:** If the ADR closes below its 200-day moving average (~$165), I'm out. The 1.4% dividend doesn't drive the thesis, but it covers my Bloomberg terminal \u2014 nice psychological cushion.\n\n### SK Hynix \u2014 4% Position, Adding on Weakness\n**Bought:** Averaged around \u20a9185,000  \n**The catalyst:** They qualified their latest high-bandwidth memory (HBM3E 12-high) for Nvidia's newest chips. This wasn't speculation \u2014 supply chain reporting confirmed OpenAI's latest model training runs are using these chips. When Sam Altman's team bets on your memory, that's signal, not noise.  \n**What could go wrong:** Samsung's catching up on HBM3E yields faster than expected. If they close the gap before Hynix locks in 2026 contracts, margins compress. I'm watching Samsung's quarterly yield disclosures like a hawk.\n\n### Advantest \u2014 3% Position, The \"Picks and Shovels\" Play\n**Bought:** Around \u00a56,200  \n**Why nobody talks about them:** They make the test equipment that validates every single AI chip before it ships. Nvidia, AMD, Google \u2014 all of them. You cannot ship an H100 or Blackwell without Advantest gear. Their order backlog hit \u00a51.2 trillion last quarter. That's 18 months of revenue visibility.  \n**The anecdote:** A friend who runs a chip design house in Hsinchu told me over dinner last month: \"We're designing tests for chips that don't exist yet, on Advantest machines we can't get delivered until 2026.\" That's the moat.\n\n### Alchip Technologies \u2014 2% Position, High Risk/High Conviction\n**Bought:** Around NT$2,800  \n**The story:** They're the ASIC design house behind Google's TPU, Amazon's Trainium, and Microsoft's Maia. Custom silicon for hyperscalers. When Big Tech decides Nvidia's too expensive or too generic, they call Alchip.  \n**Why it's scary:** Customer concentration is terrifying. Top three clients = 78% of revenue. One design win loss cuts earnings in half. I size this small and sleep with one eye open.\n\n### Samsung Electronics \u2014 3% Position, The Contrarian Bet\n**Bought:** Around \u20a978,000  \n**Everyone hates this stock right now.** Missed HBM3E qualification. Foundry yields trailing TSMC. Memory cycle turning. The narrative is written.  \n**Why I'm here:** They're the only company with memory, foundry, *and* advanced packaging under one roof. If they fix HBM3E yields (management says Q2 2025), the optionality is massive. Plus you're paying 12x earnings for the memory business and getting foundry/packaging for free. Downside feels capped; upside is multi-bagger if execution clicks.\n\n---\n\n## What I'm Avoiding \u2014 And Why\n\n**Pure-play AI software names in",
         "slug": "asian-equities-mixed-as-investors-weigh-sustainability-of-ai"
@@ -400,44 +398,20 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "counts": {
-      "telegraph": 1,
-      "stars_paid_media": 2,
-      "article": 4,
-      "social": 6,
-      "hashnode": 2,
-      "pinterest": 2,
-      "medium": 2,
-      "telegram_channel": 2,
-      "affiliate_deals": 2,
-      "devto": 1,
-      "bluesky": 1,
-      "mastodon": 1,
-      "nostr": 1
+      "article": 1
     },
     "posted": {
-      "telegraph": 1,
-      "article": 4,
-      "social": 1
+      "article": 1
     },
-    "failed": {
-      "hashnode": 2,
-      "devto": 1
-    },
+    "failed": {},
     "draft": {},
-    "last_link": {
-      "telegraph": "https://telegra.ph/Chinese-Researcher-Stirs-Encryption-Fears-With-Claim-of-AI-Breakthrough---WSJ-12-22",
-      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n5bdsgvgow2q"
-    },
+    "last_link": {},
     "last_result_ts": {
-      "telegraph": "2026-12-22T00:00:21Z",
-      "article": "2026-12-22T19:22:27Z",
-      "social": "2026-12-22T15:15:13Z",
-      "hashnode": "2026-12-22T21:32:02Z",
-      "devto": "2026-12-22T22:27:30Z"
+      "article": "2026-12-23T00:25:33Z"
     }
   },
-  "heartbeat": 1797978168.4885075,
+  "heartbeat": 1797984962.7129328,
   "pending_reminders": {}
 }

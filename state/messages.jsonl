@@ -1,32 +1,3 @@
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: Why my first AI affiliate site got deindexed after 3 weeks: ) - post BLOCK", "ts": "2026-12-22T22:25:03Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Why my first AI affiliate site got deindexed after", "ts": "2026-12-22T22:25:03Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Why my first AI affiliate site got deindexed after", "ts": "2026-12-22T22:25:03Z"}
-{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-22T22:25:03Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-22T22:25:03Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-22T22:25:03Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T22:25:03Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T22:25:03Z"}
-{"type": "brain_topic_gen", "id": "devto", "work": "devto", "detail": "brain ne bilkul naye topics bane: building-gemini-agent-micro-workflows-that-replace", "ts": "2026-12-22T22:25:13Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: building-gemini-agent-micro-workflows-that-replace - 6h window, sab content works isko use karenge", "ts": "2026-12-22T22:25:13Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-22T22:25:55Z"}
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: building-gemini-agent-micro-workflows-that-replace-upwork-gi) - post BLOCK", "ts": "2026-12-22T22:26:05Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: building-gemini-agent-micro-workflows-that-replace", "ts": "2026-12-22T22:26:05Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): building-gemini-agent-micro-workflows-that-replace", "ts": "2026-12-22T22:26:05Z"}
-{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-22T22:26:05Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-22T22:26:05Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-22T22:26:05Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T22:26:05Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T22:26:05Z"}
-{"type": "brain_topic_gen", "id": "devto", "work": "devto", "detail": "brain ne bilkul naye topics bane: How I Built a $3K/Month Micro-SaaS Using Only AI-G", "ts": "2026-12-22T22:26:15Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: How I Built a $3K/Month Micro-SaaS Using Only AI-G - 6h window, sab content works isko use karenge", "ts": "2026-12-22T22:26:15Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-22T22:26:35Z"}
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: How I Built a $3K/Month Micro-SaaS Using Only AI-Generated C) - post BLOCK", "ts": "2026-12-22T22:26:35Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How I Built a $3K/Month Micro-SaaS Using Only AI-G", "ts": "2026-12-22T22:26:35Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How I Built a $3K/Month Micro-SaaS Using Only AI-G", "ts": "2026-12-22T22:26:35Z"}
-{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-22T22:26:35Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-22T22:26:35Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T22:26:35Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T22:26:35Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T22:26:35Z"}
 {"type": "brain_topic_gen", "id": "devto", "work": "devto", "detail": "brain ne bilkul naye topics bane: The $3,200 Month I Lost Chasing 'Fully Automated' ", "ts": "2026-12-22T22:26:42Z"}
 {"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: The $3,200 Month I Lost Chasing 'Fully Automated'  - 6h window, sab content works isko use karenge", "ts": "2026-12-22T22:26:42Z"}
@@ -398,3 +369,32 @@
 {"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-23T00:15:47Z"}
 {"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Generic AI-sounding process description with no concrete, checkable specifics beyond basic setup details (Canva Pro, Bul - usi waqt remake", "ts": "2026-12-23T00:15:55Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 5/30, queue total 8, bank total 1", "ts": "2026-12-23T00:16:00Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 19 bade-budget", "ts": "2026-12-23T00:16:08Z"}
+{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-23T00:16:16Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "18 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 13, 'twitch': 1}, searches=1", "ts": "2026-12-23T00:16:32Z"}
+{"type": "clip_ready", "id": "clip_pipeline", "work": "clip_pipeline", "detail": "❄️ AMERICAN DREAM MALL ❄️ LACY x CLIX ❄️ TAPCAP STORE ❄️ EXC ready (drafts/clips/reach/v2966152181.mp4)", "ts": "2026-12-23T00:22:41Z"}
+{"type": "clip_cycle", "id": "clip_pipeline", "work": "clip_pipeline", "detail": "1 clip bana, targets 10", "ts": "2026-12-23T00:22:42Z"}
+{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-23T00:22:45Z"}
+{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-23T00:22:46Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-23T00:22:48Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-23T00:22:48Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T00:22:48Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T00:22:48Z"}
+{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: Beyond the bottleneck: Rapid AI prototyping with Model Specializer - Google Research", "ts": "2026-12-23T00:25:32Z"}
+{"type": "message", "id": "261223-002533-ebc1", "target": "6168543054", "title": "✅ Posted: Publish article: Beyond the bottleneck: Rapid AI prototyping with Model Specializer - Google Research", "ok": true, "detail": "", "ts": "2026-12-23T00:25:34Z"}
+{"type": "ready_queue_pop", "id": "telegraph", "work": "telegraph", "detail": "pre-gated content instant publish (zero brains wait): China vows measures against US laws to restrict AI", "ts": "2026-12-23T00:25:34Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: how a single tweet about AI freelancing paid $200 ", "ts": "2026-12-23T00:25:34Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T00:25:35Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: how a single tweet about AI freelancing paid $200 in 72 hour) - post BLOCK", "ts": "2026-12-23T00:25:35Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: how a single tweet about AI freelancing paid $200 ", "ts": "2026-12-23T00:25:35Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): how a single tweet about AI freelancing paid $200 ", "ts": "2026-12-23T00:25:35Z"}
+{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-23T00:25:35Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: The Two Obstacles Threatening India’s AI Ascent -  - 6h window, sab content works isko use karenge", "ts": "2026-12-23T00:25:35Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T00:26:49Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: The Two Obstacles Threatening India’s AI Ascent - Hudson Ins) - post BLOCK", "ts": "2026-12-23T00:27:52Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: The Two Obstacles Threatening India’s AI Ascent - ", "ts": "2026-12-23T00:27:52Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): The Two Obstacles Threatening India’s AI Ascent - ", "ts": "2026-12-23T00:27:52Z"}
+{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-23T00:27:52Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: I do not consent to be governed by AI corporations - 6h window, sab content works isko use karenge", "ts": "2026-12-23T00:27:52Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T00:27:54Z"}
+{"type": "runs", "id": "tick budget se kata (420s): telegraph — agli cycle me wahi se continue", "work": "tick budget se kata (420s): telegraph — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-23T00:33:17Z"}
