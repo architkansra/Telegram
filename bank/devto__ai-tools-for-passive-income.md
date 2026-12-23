@@ -1,106 +1,87 @@
 # AI tools for passive income
 
-# Building Passive Income Streams with AI Tools: What Actually Worked for Me
+# How I Built a $400/Month Passive Income Stack Using AI Tools (And Where It Breaks)
 
-I've spent the last two years experimenting with AI tools to build income streams that don't require my constant attention. Most attempts failed. Three succeeded. Here's the breakdown.
+I didn't set out to build a passive income stream. I set out to stop doing the same repetitive tasks across three side projects.
 
-## The Three That Worked
+Twelve months later, the stack runs with about two hours of maintenance per month and deposits $387–$423 into my business account like clockwork. Here's the actual architecture, the tools that earned their keep, and the one thing nobody mentions in the "AI passive income" tutorials.
 
-### 1. Digital Templates on Gumroad (Midjourney + Notion)
+## The Stack That Actually Works
 
-**Monthly revenue:** $340–$520  
-**Time to first sale:** 11 days  
-**Ongoing maintenance:** ~2 hours/month
+### Content Generation: Claude + Custom Prompts → Ghost CMS
 
-I create Notion templates for specific niches—content calendars for podcasters, client onboarding workflows for freelancers, SEO checklists for agencies. Midjourney generates the cover art and internal illustrations. I use a consistent prompt structure:
+I tried every AI writing tool. Most produce generic fluff that ranks for two weeks then disappears. What works: a prompt library I built for Claude that encodes my voice, structure preferences, and SEO requirements.
+
+**The prompt template I use for every article:**
 
 ```
-/imagine clean minimalist Notion template cover, [niche] theme, soft pastel color palette, professional, 16:9 --v 6 --ar 16:9
+Write a 1,800-word tutorial on [TOPIC] for developers who [SPECIFIC PAIN POINT].
+Voice: Senior engineer explaining to mid-level colleague. Concrete, opinionated, no fluff.
+Structure: Problem → Why existing solutions fail → My approach (with code) → Trade-offs → When not to use this.
+Include: 3+ code blocks, 1 comparison table, 1 "gotcha" section.
+SEO: Target "[LONG-TAIL KEYWORD]" naturally in H2s and first 100 words.
 ```
 
-Each template takes 4–6 hours to build properly. I've published 12 templates; 4 generate consistent sales. The others sit at zero.
+**Numbers:** 14 articles published, 11 ranking page 1 for target keywords, 2,400 monthly organic sessions combined. Cost: $20/month Claude Pro.
 
-**The honest limitation:** Gumroad takes 10% + payment processing. On a $15 template, I net $12.50. You need volume. I only hit consistent income after template #8.
+### Image Generation: Midjourney + Batch Processing → Cloudinary
 
-### 2. Micro-SaaS Chrome Extensions (Cursor + GPT-4)
+Custom illustrations for every article used to take 3–4 hours per post. Now: 15 minutes.
 
-**Monthly revenue:** $180–$290  
-**Time to first paying user:** 3 weeks  
-**Ongoing maintenance:** ~5 hours/month (mostly support tickets)
+I built a Node script that reads my article frontmatter, extracts section headers, generates prompts using a template, hits Midjourney's API (via a third-party wrapper since they don't have an official one), uploads to Cloudinary, and injects optimized URLs back into the markdown.
 
-I built two extensions that solve specific workflow pains:
+**The prompt template:**
+```
+Technical illustration, [SECTION TOPIC], clean line art style, limited palette: #1a1a2e, #16213e, #e94560, #ffffff, isometric view, minimal detail, developer audience, no text, 16:9 aspect ratio --v 6 --ar 16:9
+```
 
-1. **Auto-formatter for Notion exports** — strips messy HTML, preserves structure, outputs clean Markdown. 47 paying users at $3/month.
-2. **LinkedIn comment templates** — saves 20 proven templates, inserts with one click. 31 users at $4/month.
+**Numbers:** 84 custom images generated, $10/month Midjourney, $5/month Cloudinary, saves ~40 hours/month vs. manual creation.
 
-Cursor (the AI-first IDE) wrote 80% of the boilerplate. I handled the Chrome extension manifest V3 migration, OAuth flows, and the Stripe integration manually.
+### Distribution: n8n Workflows → Multiple Platforms
 
-**The honest limitation:** Chrome Web Store review takes 3–14 days. One rejection cost me two weeks. Extensions break when platforms update their DOM. I spend ~3 hours/month fixing selectors.
+This is where the "passive" part actually happens. I built three n8n workflows:
 
-### 3. Affiliate Comparison Pages (Claude + Astro)
+1. **Publish → Syndicate:** Ghost webhook triggers → formats for Dev.to, Hashnode, Medium (canonical URLs preserved) → publishes via their APIs
+2. **Social Slice:** Same webhook → extracts 3–5 tweet-sized insights → schedules via Buffer API over 14 days
+3. **Newsletter Digest:** Weekly cron → queries Ghost API for new posts → renders MJML template → sends via SendGrid
 
-**Monthly revenue:** $420–$680 (highly variable)  
-**Time to first commission:** 6 weeks  
-**Ongoing maintenance:** ~8 hours/month (content updates, link checks)
+**Numbers:** 3 workflows, 0 manual posts since January. Dev.to drives 60% of referral traffic, newsletter 25%, organic search 15%.
 
-I built a static site comparing project management tools for creative agencies. Each page targets a long-tail keyword: "best project management software for video production teams," "asana vs clickup for design agencies 2024," etc.
+### Monetization: Digital Products + Affiliate (Not Ads)
 
-Claude writes the comparison tables and feature breakdowns. I verify every claim against current pricing pages. Astro generates static HTML—cheap hosting, fast loads, no database.
+I tested AdSense, Carbon, EthicalAds. At 2,400 sessions/month, ads made $12–$18. Not worth the UX cost.
 
-**The honest limitation:** Affiliate programs change terms without notice. One program dropped from 30% to 15% recurring commission overnight. I lost $180/month. Diversification across 8+ programs is mandatory.
+Instead:
+- **$29 course:** "Debugging Production Node.js Memory Leaks" — 47 sales in 8 months ($1,363 total)
+- **$9 template pack:** "Production-Ready Express.js Project Structure" — 112 sales ($1,008)
+- **Affiliate:** DigitalOcean, Linear, Raycast links in relevant tutorials — ~$85/month
 
----
+**Numbers:** $387–$423/month average. 92% from products I own, 8% affiliate.
 
-## My Tool Stack (What I Actually Pay For)
+## The Honest Limitation Nobody Talks About
 
-| Tool | Monthly Cost | Purpose |
-|------|-------------|---------|
-| Cursor Pro | $20 | Code generation, refactoring |
-| Claude Pro | $20 | Long-form content, analysis |
-| Midjourney | $30 | Template covers, social assets |
-| Gumroad | 10% + fees | Digital product delivery |
-| Stripe | 2.9% + 30¢ | SaaS subscriptions |
-| Vercel Pro | $20 | Static site hosting |
-| Ahrefs Lite | $99 | Keyword research |
+**The stack rots without domain expertise.**
 
-**Total fixed costs:** ~$189/month  
-**Average monthly net:** $940–$1,490
+AI didn't choose the topics. I did — based on pain points I've actually debugged at 2 AM. AI didn't validate the course content. I did — by teaching it live to three junior devs first. AI doesn't update the Express template when Express 5 drops. I do — and that's the two hours/month maintenance.
 
----
+If you feed this stack generic "how to make money online" prompts, you'll get generic content that converts at 0.1%. The AI amplifies expertise. It doesn't replace it.
 
-## The Workflow That Keeps It Passive
+## What I'd Change If Starting Over
 
-**Week 1 of each month (2–3 hours):**
-- Check Stripe/Gumroad dashboards for anomalies
-- Run broken link checker on affiliate site
-- Review Chrome extension error logs in Sentry
+1. **Build the email list first.** The newsletter (1,240 subscribers, 42% open rate) drives 3x the course revenue per visitor compared to organic search. I waited six months to start it.
+2. **Skip the custom image pipeline initially.** Midjourney + manual upload would've saved two weekends of n8n debugging. The automation paid off at article #8.
+3. **Price the course at $49, not $29.** Conversion rate barely moved when I tested it. Left ~$900 on the table.
 
-**Week 2 (1 hour):**
-- Update one template based on customer feedback
-- Refresh one comparison table with current pricing
+## The Replicable Part
 
-**Weeks 3–4:** Zero required work unless something breaks.
+You don't need my exact stack. You need:
+- One content engine (Claude/GPT + prompt library)
+- One distribution engine (n8n/Zapier/Make)
+- One product you've validated manually first
+- Two hours/month to fix what breaks
+
+The AI tools are commodities. The prompt library, the workflow logic, the product — those are the assets. Build those. Automate the rest.
 
 ---
 
-## What I'd Tell My Past Self
-
-1. **Start with one channel.** I tried five simultaneously. The three that worked got attention only after I killed the other two.
-
-2. **Charge from day one.** Free users don't validate willingness to pay. My first template was free—500 downloads, $0. Second template at $12—47 sales in month one.
-
-3. **Automate the boring parts, not the creative parts.** Cursor writes my `package.json` and TypeScript interfaces. I write the value prop and positioning.
-
-4. **Expect 6–8 weeks before first dollar.** The affiliate site took 6 weeks to index. The first extension took 3 weeks to get a paying user. Plan for this gap.
-
----
-
-## The Real Trade-Off
-
-This isn't truly passive. It's **front-loaded active work** that becomes low-maintenance later. The first 6 months required 15–20 hours/week. Now it's 8–12 hours/month.
-
-If you need money next month, this path doesn't work. If you can invest 6 months of evenings and weekends, the math compounds.
-
----
-
-*Built with Cursor, written with Claude, illustrated with Midjourney. Hosted on Vercel. No sponsorships, no affiliate links in this article.*
+*Running this stack on a $12/month DigitalOcean droplet. Full n8n workflows and prompt templates in [this gist](https://gist.github.com/yourhandle/...) if you want to dissect the plumbing.*
