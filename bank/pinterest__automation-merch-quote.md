@@ -1,40 +1,58 @@
 # Automation merch quote
 
-# How I Automate Quote Merch Designs Without Losing the Human Touch
+# How I Automated Merchandise Quote Requests (And Cut My Sourcing Time to Under Four Hours)
 
-I've been running a print-on-demand side hustle for three years now. The first six months, I designed every quote graphic by hand in Canva — hunting fonts, aligning text, exporting PNGs, uploading to five different platforms. It took me 45 minutes per design. At 20 designs a week, that was 15 hours just on production.
+I sell custom merchandise in small batches—t-shirts, tote bags, mugs—and for years the worst part of every new product was the quoting. I'd email fifteen suppliers, wait, compare PDFs with mismatched line items, and still miss the one vendor who could hit my target price. So I rebuilt the whole process around a simple rule: every quote request should be identical, trackable, and auto-organized.
 
-Then I built a system that cut it to 8 minutes per design. Here's exactly how.
+Here is the exact system I use.
 
-## The Stack That Actually Works
+## The stack
 
-**Airtable** — my quote database. Columns: Quote Text, Author, Niche (stoicism, gym, coding, parenting), Tone (gritty, witty, gentle), Status (draft, approved, published), Platform Tags (Etsy, Redbubble, Merch, Teepublic, Spreadshirt). I have 2,400 quotes in there now.
+- **Google Sheets** as the single source of truth for every SKU
+- **Make (Integromat)** for the automation glue
+- **Gmail + a dedicated "quotes@" address** for all inbound supplier replies
+- **Loom** for a 90-second video walkthrough I attach to first-time suppliers
+- **A standard RFQ PDF template** (built in Canva) with fixed fields: quantity tiers, fabric/print method, packaging, ship-to zip, target lead time
 
-**Google Apps Script** — pulls approved quotes from Airtable via API, feeds them into a template.
+## Step 1 — Build one master sheet per campaign
 
-**Canva API** (the unofficial one maintained by the community, not Canva's official enterprise-only API) — applies the quote to one of 12 master templates I built. Each template has locked brand elements: logo placement, font pairings, color palette per niche. The script only swaps the quote text and author line.
+Columns, in this order: `SKU`, `Product`, `Qty Tiers (100 / 500 / 1000)`, `Spec`, `Target Cost`, `Supplier`, `Date Sent`, `Quoted Unit Cost`, `MOQ`, `Lead Time`, `Status`.
 
-**Python + Pillow** — fallback for platforms that need specific dimensions Canva's API chokes on (looking at you, Merch by Amazon's 4500x5400 requirement).
+Every row is one supplier–product pair. If I'm quoting three products across twelve suppliers, that's thirty-six rows. It looks tedious, but it's the only way the automation stays clean.
 
-**Zapier** — pushes finished files to Google Drive, organized by niche/platform/date. Also triggers the listing draft creation on each platform via their APIs where available, or CSV bulk upload where not.
+## Step 2 — One RFQ, three quantity tiers
 
-## The Template Logic
+I never ask for a single price. I ask for 100 / 500 / 1,000 units in the same email, because the price breaks are where suppliers actually compete. My target-cost column is usually set at 40% below retail, which forces me to reject quotes that look "fine" but eat margin.
 
-I don't use one template for everything. Stoicism quotes get serif headers, generous whitespace, muted earth tones. Gym quotes get bold condensed sans-serif, high contrast, diagonal text paths. Coding quotes get monospace, terminal-green accents, subtle syntax highlighting Easter eggs.
+## Step 3 — Automate the send with Make
 
-Each template has three locked text boxes: Quote (max 180 chars), Author (max 40 chars), Hashtag line (auto-generated from niche tags). The script calculates font size dynamically — longest quote in the batch sets the size for that entire run so everything stays consistent.
+My scenario triggers when a row's `Status` column changes to `Ready to Send`. Make then:
 
-## The Numbers
+1. Reads the row (SKU, spec, quantities, ship-to zip)
+2. Generates the RFQ PDF from my Canva template via the Canva API
+3. Sends it from my `quotes@` Gmail with a subject line locked to `RFQ – [SKU] – [Qty] units – [Supplier Name]`
+4. Logs the send timestamp back into the sheet
+5. Creates a Gmail label per supplier so replies auto-sort
 
-- 12 master templates
-- 2,400 quotes in rotation
-- 5 platforms
-- 8 minutes from "approve in Airtable" to "draft listings ready on all platforms"
-- ~$40/month in tool costs (Airtable Pro, Zapier, Canva Pro, server for the Python worker)
-- 3-4 hours/week maintenance (adding quotes, tweaking templates, fixing API breaks)
+Total hands-on time per campaign: about twelve minutes of data entry. The rest is machine work.
 
-## The Honest Trade-off
+## Step 4 — Capture replies without manual copy-paste
 
-The system produces *competent* designs. Not *great* ones. The top 15% of my revenue still comes from the 200 designs I hand-crafted for specific micro-niches — "retired nurse humor," "embedded systems engineer inside jokes," "left-handed guitarist struggles." Automation handles the long tail. The spikes need human fingers.
+I use a Gmail filter: any reply to a thread whose subject contains `RFQ` gets forwarded to a Make webhook. Make parses the email body for numbers following the words "unit" or "per piece," writes them into the `Quoted Unit Cost` column, and flags the row `Needs Review`. I still open every quote myself—parsing isn't reliable on scanned PDFs—but I'm reviewing, not transcribing.
 
-If you're starting today, do 50 by hand first. Learn what sells in your niches. *Then* automate the pattern. Automating garbage just gives you more garbage faster.
+## Step 5 — The comparison view
+
+A second tab groups rows by SKU and sorts by quoted unit cost, then MOQ, then lead time. I highlight the best landed cost (quote + estimated freight, which I calculate at $0.18/unit for domestic ground) and mark one winner per SKU. Decision time for a twelve-supplier, three-SKU campaign: roughly forty minutes instead of two full days.
+
+## The numbers
+
+- 36 RFQs sent in under 15 minutes
+- Reply rate climbs from ~35% (cold, generic email) to ~60% when the RFQ arrives as a clean PDF with my Loom link
+- Average sourcing cycle: 3.5 days, down from 9
+- Cost of the stack: ~$14/month (Make Core + Canva Pro, already owned)
+
+## The honest limitation
+
+Automation buys speed, not negotiation. The system gets me comparable numbers fast, but the real margin is won in the follow-up call where I ask a supplier to drop MOQ by 20% or waive setup fees. No zap does that. I also learned the hard way to never let Make auto-accept a quote: one supplier's "per dozen" price got written into a "per unit" column and I almost ordered 1,000 shirts at 12× the real cost. Every parsed number gets a human eyeball before anything is approved.
+
+If you run more than two merchandise campaigns a quarter, build this once and reuse the sheet forever. The template cost is sunk; the time savings compound.
