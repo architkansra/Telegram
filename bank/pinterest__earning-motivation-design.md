@@ -1,43 +1,85 @@
 # Earning motivation design
 
-# Designing Your Space for Earning Motivation
+# Earning Motivation Design: How I Build Pinterest Pins That Make People Want to Start
 
-The desk where I do my best billable work looks nothing like the desk where I procrastinate. I learned that the hard way after three months of staring at a beautiful minimalist setup that produced zero output. Pretty wasn't the problem. The problem was that nothing in the room reminded me *why* I was there.
+I design Pinterest pins for a living, and the ones that actually perform are never the prettiest. They're the ones that make a stranger feel, in about two seconds, that earning money is possible for them specifically. That's a different design problem than aesthetics, and I spent my first year getting it wrong by chasing pretty.
 
-Earning motivation design is the practice of shaping your physical and digital environment so that the pull toward paid work is stronger than the pull away from it. Not hustle culture. Not vision boards with dollar signs. Just deliberate friction reduction and visual cues placed where your eyes already land.
+## The goal of an earning pin
 
-Here's what actually works for me.
+An earning-motivation pin has one job: move someone from "that's not for me" to "maybe I could try that." Not to teach. Not to sell. Just to lower the perceived barrier. Everything in the design should serve that single shift.
 
-## The Three-Zone Desk
+I measure success by saves, not clicks. A save means the image lived on someone's board long enough to feel relevant to their future self. Clicks come later, after trust.
 
-I split my desk into three zones, left to right.
+## Dimensions and layout I actually use
 
-**Left: input.** Notebook, pen, a single index card with the day's one revenue task. Nothing else. When I sit down, the card is the first thing I see.
+Pinterest recommends 2:3 (1000 x 1500 px), and I stick to it. Tall pins get cropped badly in mobile feeds, and the 4:5 (1080 x 1350) format I tried for a month cut my save rate in half.
 
-**Center: action.** Laptop only. No second monitor, no phone stand, no coffee mug ring collection. The center zone is narrow on purpose. It forces the laptop to be the only object in my field of vision.
+My working canvas in Canva is 1000 x 1500. Inside it I use a three-block vertical structure:
 
-**Right: reward.** A small physical object that represents a completed paid milestone. For me it's a printed receipt from my first freelance invoice, taped to a small card. It's not decorative. It's evidence.
+- Top 20%: hook text, largest element on the pin
+- Middle 55%: supporting image or proof element
+- Bottom 25%: context line plus a small brand mark
 
-The zones matter because decision fatigue is real. When every object on your desk competes for attention, the easiest action wins, and the easiest action is usually checking something that doesn't pay.
+Nothing crosses the 1000px width edge. Pinterest's mobile crop is unforgiving, and I lost too many headlines to the right edge before I started keeping a 60px safe margin on both sides.
 
-## The Digital Layer
+## Typography that doesn't shout
 
-My browser homepage is not a search engine. It's a single HTML file with three links: my invoicing tool, my project tracker, and my calendar. That's it. No news, no bookmarks bar, no suggestion tiles.
+I use two fonts maximum. A heavy sans-serif for the hook (Montserrat ExtraBold or Poppins Black), and a lighter sans for support (Inter or Lato). Size ratio matters more than font choice: the hook sits at 72-84pt, support text at 32-38pt. Anything smaller than 28pt is invisible on a phone.
 
-I use a tool called Cold Turkey to block everything else between 9 and 11 in the morning. Two hours. That's my highest-earning window, and I protect it with software because willpower is unreliable before coffee.
+The mistake I made early was using all caps for everything. It reads as aggressive, which kills motivation. Now I use title case for the hook and sentence case for support. One line of text per block. If I need three lines to explain the value, the idea isn't simple enough yet.
 
-The wallpaper on my laptop is a plain dark grey. Not because dark mode is trendy, but because a busy wallpaper competes with the work. I tried a motivational quote wallpaper once. I read the quote instead of working. Every time.
+## Color and contrast
 
-## The One Honest Limitation
+Earning pins need to feel attainable, not luxurious. I avoid gold, champagne, and anything that reads as "rich person aesthetic." My palette is warm neutrals plus one accent:
 
-Here's the trade-off I keep coming back to. Environment design works beautifully until life gets loud. A sick kid, a broken appliance, a week of poor sleep, and the zones blur. The card gets ignored. The blocker gets overridden. The system doesn't fail, but it stops being the thing that carries you.
+- Background: warm off-white (#F7F3EE) or soft cream
+- Text: near-black (#1F1F1F), never pure black
+- Accent: a single saturated tone, usually terracotta (#C75B39) or muted teal (#2A7F7F)
 
-The fix isn't a better system. It's a smaller one. On bad weeks I shrink the whole setup to a single sticky note on my monitor that says the next paid action and nothing else. One task. No zones, no blockers, no rituals. Just the next move.
+The accent appears exactly twice: once on the hook keyword, once on a small detail like a checkmark or underline. More than that and it stops being a focal point.
 
-That's the part most motivation advice skips. The design has to degrade gracefully. If your system only works at full capacity, it's not a system. It's a performance.
+Contrast check: I paste the finished pin into a grayscale filter. If the hook disappears into the background, I darken the text by 15% and recheck. This single step cut my "looks great but nobody saves it" problem significantly.
 
-## Start With One Change
+## Imagery that signals "you could do this"
 
-If you take nothing else from this, change one thing this week. Move your phone charger to another room. Clear the left side of your desk to a single notecard. Set one two-hour block where distractions are blocked by software, not by hope.
+Stock photos of laptops on beaches kill earning pins. They trigger disbelief. What works:
 
-Don't redesign everything at once. Earning motivation is built the same way income is built: one small, repeatable unit at a time.
+- Close-ups of hands doing a task (typing, packaging, writing)
+- Screenshots of real (anonymized) dashboards or spreadsheets
+- Plain objects: a notebook, a coffee cup, a phone showing a simple app
+- Before/after layouts: messy desk → tidy desk, blank page → filled page
+
+I shoot my own photos now with my phone in natural light. A slightly imperfect photo outperforms a perfect stock image because it reads as real. I edit only for exposure and warmth, never filters.
+
+## The hook formula
+
+The top text does 80% of the work. I keep a running list of hooks that have performed, and they all follow one of three structures:
+
+1. Specific number + achievable action: "How I made $340 in my first 30 days selling templates"
+2. Permission statement: "You don't need an audience to start freelancing"
+3. Reframe: "The boring skill that pays more than design"
+
+Numbers must be modest and believable. "$10,000 in a week" gets scrolled past. "$340 in 30 days" gets saved. Specificity beats magnitude every time.
+
+I write 12-15 hook variations per pin concept and test them across separate pins over a month. Roughly one in five becomes a keeper.
+
+## Proof elements without lying
+
+Earning motivation fails if the viewer doesn't believe the outcome. I include one proof element per pin: a blurred screenshot, a simple number, or a short quote. Rules I follow:
+
+- Never fabricate numbers. If I didn't earn it or measure it, I don't claim it.
+- Blur identifying details: names, emails, exact dates.
+- Keep proof small. It supports; it doesn't dominate.
+
+A tiny receipt screenshot at 40% opacity in the bottom corner outperforms a giant "RESULTS" banner.
+
+## The honest trade-off
+
+Here's the part I don't love admitting: pins that motivate earning attract a mixed audience. Some viewers want the work, some want the shortcut. My designs deliberately filter for the first group by showing process, not outcomes. That means lower click-through rates than a pure hype pin would get, but dramatically higher save rates and far fewer refunds and complaints downstream. I chose the slower, steadier metric. It costs me reach in the short term and buys me an audience that actually shows up to do the thing.
+
+## My weekly production routine
+
+- Monday: brainstorm 10 pin concepts, pick 3
+- Tuesday-Wednesday: design in Canva using saved templates, 45 minutes each
+- Thursday: write hooks, create 12-15 variations per concept
+- Friday: schedule 30 pins
