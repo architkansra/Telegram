@@ -1,16 +1,3 @@
-{"type": "brain_topic_gen", "id": "telegraph", "work": "telegraph", "detail": "brain ne bilkul naye topics bane: A Pabbly Connect workflow that turns Gumroad refun", "ts": "2026-12-23T14:54:19Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: A Pabbly Connect workflow that turns Gumroad refun - 6h window, sab content works isko use karenge", "ts": "2026-12-23T14:54:19Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T14:54:50Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T14:54:50Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: A Pabbly Connect workflow that turns Gumroad refund requests) - post BLOCK", "ts": "2026-12-23T14:54:50Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: A Pabbly Connect workflow that turns Gumroad refun", "ts": "2026-12-23T14:54:50Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): A Pabbly Connect workflow that turns Gumroad refun", "ts": "2026-12-23T14:54:50Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T14:55:32Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-23T14:55:32Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T14:55:44Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-23T14:55:44Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T14:57:24Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-23T14:57:24Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 22/30, queue total 8, bank total 3", "ts": "2026-12-23T14:57:32Z"}
 {"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "21 campaigns live, 0 naye, 17 bade-budget", "ts": "2026-12-23T14:57:41Z"}
 {"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-23T14:57:48Z"}
@@ -398,3 +385,16 @@
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-23T15:44:13Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T15:44:28Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2026-12-23T15:44:28Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-23T15:44:31Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-23T15:44:31Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T15:44:31Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T15:44:31Z"}
+{"type": "topic_refetch", "id": "telegraph", "work": "telegraph", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-23T15:44:32Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: december 23 gold rates india - 6h window, sab content works isko use karenge", "ts": "2026-12-23T15:44:32Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T15:44:44Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T15:44:44Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: december 23 gold rates india) - post BLOCK", "ts": "2026-12-23T15:44:44Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: december 23 gold rates india", "ts": "2026-12-23T15:44:44Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): december 23 gold rates india", "ts": "2026-12-23T15:44:44Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T15:44:54Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-23T15:44:54Z"}

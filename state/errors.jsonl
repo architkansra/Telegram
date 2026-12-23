@@ -1,4 +1,3 @@
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: I automated client onboarding with Zapier and Calendly for $) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T19:25:04Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 22)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T19:27:49Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 23)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T19:28:00Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 24)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T19:28:12Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Gemini agent handoff exporter: turning Google Workspace task) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T15:31:51Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-23T15:35:14Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI solves the Beal conjecture, a difficult generalization of) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T15:37:56Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: december 23 gold rates india) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T15:44:44Z"}
