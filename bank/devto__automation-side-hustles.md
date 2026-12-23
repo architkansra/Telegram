@@ -1,51 +1,64 @@
 # Automation side hustles
 
-# The Automation Side Hustle That Actually Pays: Building Workflows for Small Businesses
+# How I Built a $1,200/Month Side Hustle Automating Other People's Boring Work
 
-I make between $800 and $2,400 a month building automations for small businesses, and I do it in roughly six hours a week. The pitch to clients is simple: I connect the tools they already use so data stops falling through the cracks. The pitch to myself is simpler: I charge for outcomes, not hours, and most of the work is reusable.
+Six months ago I sold my first automation to a real estate agent. It was a 40-line Zapier flow that copied new leads from a Facebook form into her CRM, sent a follow-up email, and created a Slack ping. She paid $150. It took me 90 minutes. That ratio is what got me hooked.
 
-This is not a "passive income" post. There is no passive part. But the ratio of effort to money is genuinely good once you have a small library of templates, and the learning curve is flatter than people assume.
+I'm not a consultant. I'm a developer with a day job who wanted income that didn't require trading hours for dollars forever. Automation side work is the closest thing I've found to that, because the asset you build keeps running after you stop working on it. Here's the actual playbook.
 
-## What the work actually looks like
+## The Service, Defined Precisely
 
-A typical engagement: a real estate agent uses a form on their website, a CRM (usually HubSpot free tier or Pipedrive), Google Calendar, and a Mailchimp list. Every time a lead fills out the form, someone manually copies data into the CRM, sends a welcome email, and books a showing. That is three manual steps per lead, and leads come in at odd hours.
+I don't sell "automation." That word is too vague and clients don't know what it costs. I sell one of three concrete deliverables:
 
-My deliverable is a single workflow: form submission → CRM contact created → tagged welcome email sent → calendar invite created with the agent as organizer → Slack notification to the agent's phone. Built in Make.com, documented in a Loom video, handed off with a one-page SOP.
+1. **Lead capture glue** — new lead somewhere → CRM entry → notification → welcome email. Price: $150–$400 one-time.
+2. **Reporting pipeline** — pull data from 2–3 sources → combine in Google Sheets → email a formatted summary weekly. Price: $300–$800 one-time, plus $30/month hosting.
+3. **Document generation** — form submission → fill a template PDF → email it → log it. Price: $200–$500 one-time.
 
-I charge $450 to $900 for a workflow like that depending on the number of branches and edge cases. The build takes me two to four hours. The client saves an estimated eight to twelve hours a month of admin time. That is a clean trade for everyone.
+Each of these is a weekend project. Each is something the client could theoretically do themselves but won't, because they're running a business, not debugging webhooks.
 
-## The stack I actually use
+## The Toolchain I Actually Use
 
-I have tried most of the platforms. Here is what stayed.
+I tried building everything custom in Python with cron jobs. That was a mistake for the first two months — clients don't want to host your code, and you don't want to be on call for server updates. Now I use:
 
-**Make.com** is my default. The visual canvas maps cleanly to how I think about data flow, the HTTP module means I can connect anything with an API, and the error handling (routers with filters, retry, fallback paths) is good enough that I trust it for client work. Pricing: the free tier gives you 1,000 operations per month, which is enough to prototype. A $9/month Core plan covers most small clients, and I usually bill the client for their own subscription so it is their account, not mine.
+- **Make.com** (formerly Integromat) for 70% of projects. Visual, handles retries, has a built-in scheduler, and clients can be given read-only access to watch their own runs.
+- **n8n** self-hosted on a $6/month VPS for clients who have data privacy concerns or who need something Make's pricing doesn't fit (high-volume runs).
+- **Zapier** only when the client already has an account and specifically asks for it. Their task pricing punishes anything that runs more than a few hundred times a month.
+- **Google Apps Script** for the reporting pipelines that live entirely inside a client's Google Workspace. Zero hosting cost, which means I can charge less and still profit.
 
-**n8n** is my pick when a client wants self-hosting or has compliance concerns. It is open source, runs on a $6/month VPS, and has no per-operation pricing. The trade-off is that you are responsible for uptime, backups, and updates. I only offer this to clients who have someone technical enough to restart a container at 2 a.m., or who are willing to pay me a small monthly retainer to manage it.
+I stopped offering "custom code" as a default. If a job genuinely needs Python, I quote it separately at $80/hour and usually the client decides Make can do 90% of it after all.
 
-**Zapier** I use reluctantly. It is the most expensive per operation and the least flexible for complex branching, but it has the widest integration library and most non-technical clients have heard of it. I will build in Zapier when the client specifically requests it or when an integration only exists there. I do not offer it as a default.
+## Finding Clients (The Part Everyone Gets Wrong)
 
-**Browser automation** is the underused category. Tools like Playwright or Browserless let you automate tasks where no API exists: pulling a daily report from a portal, downloading invoices from a vendor site, scraping a directory. I charge a premium for these because they are brittle. A portal redesign breaks the script. I tell clients this upfront and price accordingly, usually $150 to $300 per month for maintenance on top of the build fee.
+I did not find clients on Upwork. I tried. The race to the bottom on price there made a $400 project take three days of messaging.
 
-## How I find clients
+What worked: I made a list of 40 local service businesses — realtors, accountants, HVAC companies, wedding photographers, small law firms. I went to each website, found one thing that was clearly being done by hand (a "request a quote" form that probably went to an inbox nobody checked, a spreadsheet of appointments emailed weekly), and sent a one-paragraph email:
 
-Three channels, in order of how much they produce.
+> "Hi [name], I noticed your quote request form on the site. I build small automations for local businesses — happy to set up one that sends you a text the moment someone submits it, plus logs it to a spreadsheet, for $200 flat. No monthly fee unless you want me to host it. Want me to send a 60-second video of how it works?"
 
-**Local business networks.** I am not a natural networker, but I joined one industry association (real estate) and one general small-business group. I did not pitch. I showed up, asked what software people used, and mentioned once that I connected tools for a living. Two clients came from that in the first quarter, both through referrals from the first one. Real estate, legal, and accounting practices are good targets because they have repetitive intake and document workflows and they already pay for software.
+Response rate: about 1 in 8. Conversion from response to paid: about 1 in 3. That's a client every 24 emails or so. Not glamorous, but it's predictable, and local businesses pay faster and complain less than SaaS startups.
 
-**Upwork and Contra.** I run a profile with a narrow niche ("Make.com and Zapier integrations for small businesses"). I send maybe five proposals a week, each one referencing a specific detail from the job post. Conversion is low, maybe one in fifteen, but the work is steady enough to fill gaps. I turn down jobs that are really just "fix my broken Zap" for $40. They consume the same diagnostic time as a $400 build.
+## Pricing and the Scope Trap
 
-**Content.** I write short posts on LinkedIn showing a before-and-after workflow diagram. No calls to action beyond "DM me if this sounds familiar." It produces maybe one inbound inquiry a month. Low volume, but inbound leads close at a much higher rate because they have already decided they want help.
+My first three projects I undercharged badly because I didn't define what was *not* included. Now every proposal has a "not included" line:
 
-## Pricing rules I learned the hard way
+- Not included: ongoing monitoring of the third-party services I integrate with.
+- Not included: changes to the source data format after delivery.
+- Not included: training sessions beyond one 30-minute handoff call.
 
-**Charge per workflow, not per hour.** Hourly billing punishes you for getting faster. A build that took me four hours six months ago takes me ninety minutes now. If I bill hourly, my effective rate drops as I improve. I price the outcome.
+The 30-minute handoff is real and important. Clients who don't understand their own automation break it, then blame you. I record a Loom walking through "here's where to look when something stops working" and that single habit cut my support load by maybe 70%.
 
-**Scope in writing, every time.** "Connect form to CRM" is not a scope. "On form submission, create or update contact in HubSpot with fields X, Y, Z; add to list 'New Leads'; send email template A; create calendar event with organizer as agent; notify via Slack channel #leads. Excludes: deduplication logic beyond email match, custom field mapping beyond the three listed." That is a scope. I had one project balloon from $600 to unpaid overtime because "connect form to CRM" apparently included migrating 4,000 historical records.
+## The Honest Limitation
 
-**Maintenance is separate.** I offer a $75 to $150 per month retainer for monitoring, fixing broken connections when APIs change, and small tweaks. About 60 percent of clients take it. The ones who do not call me when something breaks, and I charge a flat $120 "emergency reconnection" fee, which is high enough that the retainer looks cheap in retrospect. That is deliberate.
+Here's the part that took me a year to admit: **automation work is lumpy, and the lumps are not all revenue.** A Make.com module updates its API, a client's Google account gets restructured, a webhook endpoint changes — and suddenly a flow that ran fine for six months silently stops. You get a message on a Tuesday that says "the thing stopped working" and you're debugging someone else's business problem for free, because you built it.
 
-**Do not discount for "exposure."** One client offered to introduce me to their network in exchange for a discount. I gave 15 percent off. The introductions produced zero leads and the client was also the most demanding about revisions. I no longer discount for anything except a multi-workflow bundle, and even then only 10 percent.
+My mitigation: I charge $30/month "care" retainers to a handful of clients where the automation is genuinely critical to their revenue. That converts unpredictable free support into predictable small income, and it's honest about the fact that these systems need a human nearby. I cap myself at five care clients. Beyond that, the retainer income isn't worth the interruption cost to my day job.
 
-## The honest limitation
+The other limitation: this doesn't scale into a big business. It's a one-person service with a ceiling around $2,000–$3,000/month before you start hiring or building a product, and at that point you're running an agency, not a side hustle. I decided to stay small. That decision is the reason it's still fun.
 
-Here is the part most articles skip. Automation work has a shelf life problem. The workflows I build are not permanent assets for the client; they are dependencies on third-party APIs and platforms that change without warning. HubSpot rewrote their API in 2023 and several of my client workflows broke. Stripe changed a webhook payload format and a payment-confirmation flow silently stopped triggering. I spent a week in unpaid repair
+## If You're Starting Tomorrow
+
+1. Pick one niche. I'd suggest real estate agents or accountants — they have repetitive data work and they spend money on tools.
+2. Build one demo automation in Make.com using public data (a weather API to a spreadsheet is fine). Record a 60-second Loom of it.
+3. Email 20 local businesses in that niche with the template above.
+4. Charge $200 for the first one. Undercharge slightly to get a testimonial and a case study. Then raise to $300.
+5. Put every delivered automation in a Notion
