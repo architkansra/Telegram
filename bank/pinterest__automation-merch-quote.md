@@ -1,47 +1,51 @@
 # Automation merch quote
 
-# How I Automated Merch Quotes to Stop Losing Hours to Back-and-Forth
+# Automating Merch Quotes: From Manual Spreadsheets to Instant Estimates
 
-I run a small merch shop that sells custom t-shirts, mugs, and tote bags to local bands, small businesses, and event organizers. For the first two years, every quote was a mini project. Someone would email asking "How much for 50 shirts?" and I'd open a spreadsheet, calculate unit cost at that volume, add decoration cost, factor in shipping, remember whether they wanted poly mailers or boxes, and type it all into a reply. Twenty minutes per quote, sometimes forty if the order had multiple items. Half the time the person never responded, which meant that time was just gone.
+I used to spend the first hour of every Monday morning replying to quote requests for custom merch. Someone would email asking for "50 hoodies with a 3-color logo, what's the price?" and I'd open three tabs, cross-reference my supplier sheet, add up setup fees, apply tier discounts, and type a reply. By the time I sent it, the lead had already messaged two other shops.
 
-I fixed this by building a quote form that does the math for me. Here's the exact setup.
+That bottleneck is what pushed me to automate the quoting process. Not the production — just the estimate. Here's how I built it, what I use, and where it still bites me.
 
-## The Form
+## The core problem: quotes are arithmetic, not judgment
 
-I use a Typeform (Google Forms or Jotform work fine too) with these fields:
+Most merch quotes follow the same formula: base cost per unit × quantity, plus decoration cost (screen print, embroidery, DTF, etc.), plus setup fees, plus shipping estimate, plus your margin. The variables are item count, garment type, decoration method, color count, and quantity tier. None of that requires human creativity. It requires a spreadsheet that talks to your storefront.
 
-1. **Product type** — dropdown: T-shirt, Hoodie, Mug, Tote, Sticker pack
-2. **Quantity** — number field, minimum 1
-3. **Decoration method** — dropdown: Screen print (1 color), Screen print (2+ colors), DTG, Embroidery, Sublimation
-4. **Number of print locations** — dropdown: Front only, Front + back, Front + back + sleeve
-5. **Shipping** — dropdown: Local pickup, Standard shipping, Rush (3-day)
-6. **Email** — for delivery of the quote
+The first version I built was a Google Sheet with lookup tables. Item SKUs in column A, blank garment cost in column B, print cost per color in column C, setup fee in column D. A formula multiplied everything out and returned a total. It worked for about a month. Then someone asked for a quote on 200 hats with embroidery on the front and back, and my sheet had no column for multi-location decoration. I patched it. Then someone wanted mixed sizes. Then rush turnaround. Each edge case broke the sheet and required manual override, which defeated the purpose.
 
-Each field is required. No free-text "tell me about your project" box — that's what ate my time before.
+## What I actually use now
 
-## The Pricing Logic
+I moved the logic out of spreadsheets and into a quoting engine. The setup I landed on:
 
-I keep a Google Sheet with my actual costs. Columns:
+- **Product catalog** stored in Airtable with one row per SKU. Fields: blank cost, available decoration methods, max color count, MOQ, weight for shipping.
+- **Quote form** built in Typeform, embedded on my site. Collects: item, quantity, decoration type, number of colors, locations, rush flag, zip code.
+- **Automation layer** via Make.com (Integromat). When Typeform submits, Make looks up the SKU in Airtable, applies tier pricing rules, calculates shipping via a USPS API call using the zip code, and generates a PDF quote using a templated Google Doc.
+- **Delivery** through an automated email with the PDF attached and a "reply to approve" CTA.
 
-- Product base cost per unit (at quantity breaks: 1-24, 25-49, 50-99, 100+)
-- Decoration cost per unit per color per location
-- Rush surcharge (flat 25% on decoration)
-- Shipping estimate (flat $8 standard, $18 rush, $0 local)
+Total build time: about six hours over a weekend. Monthly cost: roughly $20 for Typeform, $15 for Make, plus Airtable free tier. The USPS API is free.
 
-The form responses flow into the sheet via Zapier. A formula column calculates the total, then a second formula builds a quote email body from a template:
+## The pricing tiers I settled on
 
-> "Hi [Name], thanks for asking. For [quantity] [product] with [decoration] at [locations], your total is $[total] ($[unit price] per piece). Shipping: $[shipping]. Turnaround: [X] business days. Reply to this email to confirm and I'll send an invoice."
+This took more iteration than the automation itself. My final tier structure:
 
-Zapier sends that email automatically. Total time per quote now: zero. I just review the inbox.
+- 1–24 units: full price, $35 setup fee per location
+- 25–99 units: 10% off garment cost, $25 setup
+- 100–249 units: 18% off garment cost, $15 setup
+- 250+: 25% off garment cost, setup waived
 
-## What Changed
+Decoration cost scales per color for screen print (roughly $0.80–$1.40 per color per unit depending on complexity) and flat per location for embroidery (about $4–$7 per unit). DTF runs $2.50–$3.50 per unit flat, which simplifies quoting dramatically — that's why I push clients toward it for small orders.
 
-- **Response time**: from hours (sometimes a day) to under two minutes
-- **Quote-to-order conversion**: went from roughly 18% to 31% — faster quotes catch people while they're still deciding
-- **Time spent quoting**: about 6 hours a week down to roughly 20 minutes of review
+Shipping estimate uses dimensional weight from the garment weight field plus a flat $4 handling charge. It's not exact, but it's within $3–$5 of actual cost, which is close enough for a quote.
 
-## The Honest Trade-Off
+## The honest limitation
 
-Automation works when the inputs are predictable. The moment someone asks for something off-script — a custom dye sublimation panel on a non-standard garment, a rush order that needs a vendor I don't normally use, a 4XL+ sizing run — the form can't handle it and the quote has to be built by hand. I keep a separate intake form for "custom projects" that just collects details and routes to me personally. About 15% of requests go that route, and those are the ones that actually need a human.
+The system still fails on three things. First, clients who want mixed items in one quote — say 30 hoodies and 50 tees — get two separate quotes because my engine prices per line item. I could build a combined-quote generator, but the edge cases (different decoration methods per item, split shipping) get messy fast, and I've chosen to just handle those manually. About 15% of my quotes still get human touch.
 
-If I hadn't split it that way, I'd have either forced weird orders into a rigid template (wrong pricing, angry customers) or spent the same time as before babysitting exceptions. The split is the part that actually made it work.
+Second, the rush-turnaround multiplier (1.35×) is applied uniformly, but rush jobs sometimes require expedited shipping that I can't predict from a zip code alone. I've eaten that difference a few times.
+
+Third, and this is the big one: the quote is only as good as my supplier cost data. When my blank supplier raises prices — which happens two or three times a year — I have to update Airtable before the quotes go out wrong. There's no automatic sync. I've been burned once by sending a quote based on stale cost data. Now I calendar a monthly cost audit.
+
+## The result
+
+Quote response time went from 4–8 hours to under 90 seconds. Close rate on quotes went up noticeably — I don't have exact before/after numbers, but I'd estimate roughly 30–40% improvement, mostly because faster response captures leads before they shop around. The bigger win was psychological: I stopped dreading the Monday morning inbox.
+
+If you're running a small merch operation and spending more than 30 minutes a day on quoting, this is worth a weekend to build. Start with the spreadsheet version, find where it breaks, then automate only the parts that actually slow you down. Don't automate the weird 15% — just accept the manual handling and price it into your margin.
