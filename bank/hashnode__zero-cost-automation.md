@@ -1,28 +1,49 @@
 # Zero-cost automation
 
-# Zero-Cost Automation That Scales Without Subscription Fees
+# The $0 Automation Stack: What Actually Works After Running It for Months
 
-I first discovered the power of zero-cost automation while trying to avoid another monthly SaaS bill. What started as a curiosity about free tiers turned into a reliable set of workflows that handle everything from data sorting to notification pings, all without touching a credit card.
+I used to pay for automation. Zapier at $20/month, a Make.com subscription at $9, plus a couple of smaller tools. It added up to roughly $45/month for workflows that mostly moved data between apps. One quarter I looked at the usage dashboard and realized I was paying for capacity I didn't use. That's when I rebuilt everything on free tiers and open source.
 
-The first tool I reached for was n8n's self-hosted community edition. Because it runs locally or on any VPS that costs less than a coffee a month, there’s no “free tier” ceiling that suddenly drops features when you hit a usage limit. I built a simple workflow that pulls new RSS feeds from niche blogs, filters entries by keyword, and posts the links to a Slack channel. The entire setup took about forty-five minutes: install Docker, run the container, drag nodes onto the canvas, and connect the output. No code was required for the happy path, but the real flexibility showed up when I needed to normalize dates and strip HTML tags—Python scripts tucked into an “Execute Command” node handled that without breaking the visual flow.
+Here's what survived.
 
-Another layer came from using cron and a shell script. Instead of paying for a scheduled task service, I added a single line to a crontab:
+## The Tools
 
-```
-0 8 * * * /home/automation/cleanup_logs.sh >> /home/automation/cron.log 2>&1
-```
+**Google Apps Script** is the workhorse. It's free with any Google account, runs on Google's servers, and handles about 70% of my automations. I use it for syncing form submissions to Sheets, sending reminder emails, and pulling data from APIs. The 6-minute execution limit per run is the main constraint, but for most data-moving tasks that's plenty.
 
-That runs every morning at 8 AM, zips logs older than 30 days, and appends a timestamp to a tracking file. It’s the kind of thing most developers overlook until they’re staring at a $15/month bill for a “simple scheduler.” The script itself is three lines:
+**n8n self-hosted** replaced Make.com. I run it on a $0 Oracle Cloud free tier VM. It's node-based like Make, supports webhooks, and has 400+ integrations. The catch: you maintain it yourself. Updates, backups, uptime. That's the trade-off, and I'll come back to it.
 
-```bash
-#!/bin/bash
-find /var/log/myapp -type f -mtime +30 -delete
-```
+**GitHub Actions** handles anything file-based or cron-based. Free for public repos, and private repos get 2,000 minutes/month free. I use it for scraping, report generation, and anything that needs a full Linux environment.
 
-The trade-off? You own the maintenance. If the server reboots or the disk fills up, it’s your responsibility to notice and fix it. That’s the honest cost of “free”: you swap monthly subscription fees for operational attention.
+**Cron on a $0 VPS** for the odd jobs that don't fit neatly into the above. A basic script that checks an endpoint every 15 minutes and pings me on Telegram if something looks wrong.
 
-A third piece I added was GitHub Actions’ free tier for repository-level automation. Triggering on push events, I have a workflow that runs a linter, formats markdown files, and opens a pull request if anything diverges from the project’s style guide. The YAML is under 50 lines, and as long as the repo stays public or the account stays within the generous free-minute quota, it costs nothing. The caveat is that CI runs are ephemeral—they don’t persist state, so I pair this with a lightweight JSON file stored in the repo for any cumulative data I need to track across commits.
+## Three Workflows That Run Every Day
 
-What ties all of these together is a mindset: look for the free tier, the open-source edition, or the built-in scheduler before reaching for a credit card. The tools are mature enough that the “zero-cost” label no longer means “limited functionality.” It means you’re willing to handle the edges—rate limits, self-hosting overhead, or the need to write a script when the UI falls short.
+**1. Lead capture to CRM sync.** A Google Form collects inbound leads. Apps Script triggers on form submit, writes to a Sheet, then calls a webhook to n8n, which enriches the data (domain age, company size via free API tiers) and creates a record in my Notion database. Zero manual steps. Total build time: about 4 hours.
 
-If you’re starting down this path, pick one routine you perform weekly and ask: “Could this run on a schedule I already control?” More often than not, the answer is yes, and the savings compound faster than you’d expect.
+**2. Weekly report generation.** GitHub Actions runs a Python script every Monday morning. It pulls metrics from three sources (Google Analytics via API, Stripe via API, a custom endpoint), generates a markdown report, commits it to a repo, and sends me the diff. Total runtime: ~3 minutes. Cost: 0.
+
+**3. Invoice follow-up.** Apps Script checks a Sheet of outstanding invoices every weekday. If an invoice is 7 days past due, it drafts a follow-up email in Gmail and leaves it in drafts for my review. It doesn't send automatically because I want a human in the loop for money conversations. This one saves me about 45 minutes per week.
+
+## What I Gave Up
+
+Honest trade-off: reliability ownership. When Zapier breaks, there's a status page and support. When my self-hosted n8n crashes at 2am, I'm the support team. I've had two outages in the past few months. One was a certificate renewal I forgot about. The other was a disk space issue on the VM.
+
+The fix was boring: I set up Uptime Kuma (free, self-hosted) to monitor the endpoints and alert me on Telegram. Not perfect, but it catches issues within 5 minutes instead of days.
+
+## The Real Cost
+
+Time. Building these took roughly 20 hours total over a few weekends. That's the actual cost of $0 automation. If your time is worth more than the subscription, pay for the managed tool. For me, the automation work was also practice, so it doubled as skill building.
+
+## What I'd Recommend Starting With
+
+Don't boil the ocean. Pick one repetitive task that costs you 30+ minutes per week. Automate that single thing with Apps Script or a GitHub Action. Live with it for two weeks. If it holds, expand. If it's fragile, you've only invested an afternoon.
+
+The free tiers are genuinely good now. The gap between paid and free has narrowed to the point where, for most solo operators, the paid tools are paying for convenience, not capability.
+
+## Limitations
+
+- Free API tiers have rate limits. I hit Google Sheets API limits once during a bulk migration. Added exponential backoff and it hasn't recurred.
+- Self-hosted means you're on call. If you don't want that, use n8n Cloud's free tier (limited executions) or Make.com's free plan (1,000 ops/month).
+- Apps Script has a 6-minute execution limit. For long-running tasks, break them into chunks or use GitHub Actions instead.
+
+The honest summary: $0 automation works. It's just not $0 effort.
