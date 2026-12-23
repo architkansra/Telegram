@@ -1,6 +1,3 @@
-{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: How I price AI resume kits for Indian freshers on Gumroad) - post BLOCK", "ts": "2026-12-23T06:57:09Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How I price AI resume kits for Indian freshers on ", "ts": "2026-12-23T06:57:09Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How I price AI resume kits for Indian freshers on ", "ts": "2026-12-23T06:57:09Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T06:57:19Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Content automation", "ts": "2026-12-23T06:57:19Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T06:57:53Z"}
@@ -398,3 +395,6 @@
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-23T08:31:09Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T08:31:25Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-23T08:31:25Z"}
+{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-23T08:31:27Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T08:31:39Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-23T08:31:39Z"}

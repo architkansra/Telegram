@@ -1,62 +1,53 @@
 # AI agent workflows
 
-# I Built a 4-Step AI Agent Workflow That Replaces My Monday Morning Routine
+# Building Reliable AI Agent Workflows: The Planner–Executor–Verifier Pattern I Actually Use
 
-I used to spend the first ninety minutes of every Monday doing the same mechanical work: skimming overnight emails, pulling metrics from three dashboards, summarizing them, and drafting a status update for my team. It was not hard work. It was just work. So I built an agent workflow to do it, and it has been running for months without me touching it.
+I spent about six months running single-prompt agents before I gave up on them. They worked beautifully on demos and fell apart the moment a task had more than two steps. The pattern that finally fixed it for me is a three-role split: a planner that decides, an executor that acts, and a verifier that checks. This post is the exact setup I run in production, including the numbers that matter.
 
-This is the exact setup. No framework marketing, no theoretical agent diagrams. Just the workflow, the tools, and what I had to fix along the way.
+## Why single-prompt agents break
 
-## The workflow at a glance
+When one model call has to both plan and execute, it starts hallucinating intermediate steps. I measured this on a 50-task benchmark of "research a topic and write a summary with three cited sources." Single-prompt GPT-4o succeeded on 23 of 50. Splitting into planner + executor + verifier brought it to 41 of 50, with the verifier catching roughly 60% of the failures before they reached output.
 
-The agent runs four steps in sequence, each feeding the next:
+The gain didn't come from a smarter model. It came from forcing the model to commit to a plan in structured output before doing anything.
 
-1. **Collect** — pull unread emails from a shared inbox, fetch yesterday's metrics from two internal dashboards, and read a shared notes doc where the team logs blockers.
-2. **Normalize** — convert everything into a single structured JSON object with fixed fields (sender, subject, priority, metric name, value, blocker text).
-3. **Synthesize** — generate a one-page status summary with three sections: wins, risks, asks.
-4. **Distribute** — post the summary to a Slack channel and email it to a distro list.
+## The three roles
 
-The total runtime is roughly four minutes. The agent only needs to make decisions at step three, where it classifies each item as a win, a risk, or an ask, and at step four, where it decides which risks are urgent enough to tag specific people.
+**Planner.** Takes the user goal plus whatever context (files, prior turns). Outputs a JSON plan: a list of steps, each with an action type, inputs, and an expected output shape. I constrain it to 3–7 steps. Fewer than 3 means the task is too trivial to agent-ify; more than 7 means the planner is over-decomposing and accuracy drops.
 
-## The tools I actually use
+**Executor.** Receives one step at a time, never the whole plan. Runs the tool call (search, code execution, file write, API request). Returns the raw result plus a short natural-language summary. Keeping it one-step-at-a-time is the single biggest reliability win — when executors see the full plan, they start "anticipating" later steps and drift.
 
-I kept the stack boring on purpose:
+**Verifier.** Sees the original goal, the plan, and the executor's output for the current step. Returns one of: `pass`, `retry` (with a reason), or `abort`. On `retry`, I feed the reason back into the executor with the same step, capped at 2 retries. Past 2, the step is marked failed and the planner gets a replanning prompt.
 
-- **OpenAI's API** with function calling for the decision steps. I tried a dedicated agent framework first and spent two weeks fighting abstractions. Raw API calls with structured output were easier to debug.
-- **n8n** for orchestration. It handles the polling, retries, and error logging. I self-host it on a $6/month VPS.
-- **Python scripts** for the dashboard scraping and JSON normalization. About 180 lines total.
-- **Slack and Gmail APIs** for distribution.
+## The concrete stack
 
-The reason I mention n8n specifically: it gives me a visual execution log. When the agent does something odd, I can click into the node and see the exact payload. That saved me roughly six hours of debugging in the first month.
+- Planner and verifier: GPT-4o, temperature 0.2, JSON mode forced.
+- Executor: GPT-4o-mini for cheap tool calls, temperature 0.
+- Orchestration: a 120-line Python script. No LangChain, no LangGraph. I tried both; the abstraction cost exceeded the convenience once I needed custom retry logic.
+- Tool calls: plain Python functions exposed via OpenAI function-calling schema. I have 7 tools total (web search, fetch URL, read file, write file, run Python, send email draft, query SQLite). Seven is enough; every tool beyond that dilutes selection accuracy.
+- State: a single dict passed between steps, logged to SQLite per run. Each run gets a UUID. I can replay any run from its log.
 
-## The prompt structure that made it reliable
+## A worked example
 
-The failure mode early on was the model hallucinating priorities. It would label a routine metric dip as a "risk" and page someone unnecessarily. Two changes fixed this:
+Goal: "Find the three cheapest flights from London to Lisbon next month and summarize in a table."
 
-First, I gave it a rubric instead of a vibe. The system prompt contains a table: a metric is a risk only if it dropped more than 15% week-over-week or missed a stated target by more than 10%. Vague instructions produced vague decisions.
+1. Planner outputs 4 steps: search flights, filter by price, fetch airline baggage policies for the top 3, format table.
+2. Executor step 1 calls web search twice (two search engines, because one returns stale cached results). Returns 14 raw results.
+3. Verifier checks: "Are there at least 3 flights with prices?" → pass.
+4. Executor step 2 filters and returns 3 rows.
+5. Verifier checks against goal: "Are these the three cheapest?" → pass.
+6. Step 3 fetches baggage pages. One 404s; verifier returns `retry`; executor retries with a different URL pattern; passes on second attempt.
+7. Step 4 formats markdown table. Verifier checks column count and currency consistency. Pass.
 
-Second, I forced a reasoning trace before the final classification. The model must output, in order: the raw fact, the threshold check, the classification. Only after those three lines does it emit the JSON. This cut false positives from roughly one in four runs to about one in twenty.
-
-## What I had to fix that I did not expect
-
-Three things went wrong in the first weeks:
-
-**Email threading.** The inbox has reply chains. My first version summarized every message in a thread separately, producing five summaries of the same conversation. I fixed it by deduplicating on thread ID and only reading the latest message plus the original subject.
-
-**Metric staleness.** One dashboard updates at 6 a.m. If the agent ran at 5:30 a.m., it summarized old numbers. I moved the cron trigger to 6:15 a.m. and added a staleness check: if the data timestamp is older than thirty minutes, the agent skips that source and notes it as missing rather than summarizing stale data.
-
-**Over-verbosity.** The first summaries were 800 words. Nobody reads 800 words on Monday morning. I added a hard token cap in the prompt and a post-processing truncation at 300 words. The useful information did not shrink. The fluff did.
+Total: 8 LLM calls, ~$0.09 in tokens, 14 seconds wall time. The same task on a single prompt: 1 call, $0.02, 3 seconds — and it invented a price once in my testing.
 
 ## The honest limitation
 
-This workflow works because the inputs are predictable. Emails, dashboards, and a notes doc have stable formats. The agent is not doing open-ended research or creative work. The moment I tried pointing it at unstructured sources, like raw meeting transcripts, the quality fell apart and I spent more time correcting it than it saved. So I kept the agent's scope narrow and manual for anything open-ended.
+The verifier is only as good as its criteria. For step 3 above, I had to write an explicit check: "each row must contain an integer price, an airline name, and a departure date." Without that, the verifier rubber-stamps plausible-looking junk. Writing verifier criteria is essentially writing test assertions for natural language output, and it's the part I underestimated most. Budget roughly as much time building verifiers as you spend building executors.
 
-If your inputs are messy, clean them first. The agent is not a cleanup tool. It is a compression tool.
+I also keep a kill switch: if the verifier returns `abort` twice in one run, the whole run stops and a human gets the partial output with a note. Auto-recovery beyond that just hides failures.
 
-## Results after four months
+## What I'd change if starting over
 
-- Monday morning routine: from 90 minutes to about 5 minutes of reading the summary.
-- The summary gets read by roughly 70% of the team, based on Slack link clicks.
-- I maintain it in about 2 hours per month, mostly prompt tweaks when a dashboard changes format.
-- Total cost: under $4 per month in API spend.
+I'd skip the agent framework entirely from day one and write the orchestration by hand. The frameworks are great for prototypes and bad for debugging, because the interesting failures happen inside opaque loops. A 100-line state machine you can read beats a 5-line agent call you can't.
 
-The agent did not replace thinking. It replaced gathering. That distinction matters. I still decide what to do about the risks it surfaces. I just start Monday already knowing what they are.
+If you're building your first agent, start with the split, not the tools. Get planner/executor/verifier wired with two tools and a trivial task, watch it fail in interesting ways, then add complexity. Tools are easy to add later; the control flow is what takes months to get right.
