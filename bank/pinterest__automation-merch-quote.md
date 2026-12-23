@@ -1,39 +1,45 @@
 # Automation merch quote
 
-# Automating Merch Quotes: The Spreadsheet That Replaced My 3-Hour Quote Marathons
+# How I Automated Merch Quote Responses in Under 3 Minutes
 
-I sell custom merchandise on the side — screen-printed tees, embroidered hats, the usual. For the first two years, every single quote request meant opening a blank spreadsheet, pulling up supplier pricing PDFs, doing manual math for print locations, ink colors, and quantity breaks, then typing it all into an email. Three hours per quote, sometimes more, and I'd lose half of them because the customer had already found someone faster.
+I used to lose custom merch leads because I replied 24–48 hours late. Now my quote goes out in under 3 minutes, and I haven't touched a spreadsheet in months.
 
-Then I built one automated quote calculator. It took a weekend. It paid for itself in the first week.
+## The Problem I Was Solving
 
-## What the Calculator Actually Does
+A typical custom merch inquiry looks the same every time: product type, quantity, print locations, colors, and a deadline. I was manually reading each email, checking supplier pricing, adding my margin, and typing a reply. That took 15–25 minutes per lead, and half of them had already moved on.
 
-The core idea is simple: a single Google Sheet where a customer (or me, on their behalf) types in three things — product type, quantity, and number of print locations — and gets back a line-item price breakdown in under ten seconds.
+## The Stack I Settled On
 
-Here's what's inside it:
+Nothing exotic. I built this with tools I already paid for:
 
-- **Product catalog sheet.** Every blank we offer with base cost per unit. Gildan 5000 at $3.10, Bella+Canvas 3001 at $4.80, Richardson 112 snapback at $9.40. Updated manually when supplier prices change — maybe four times a year.
-- **Print pricing matrix.** Screen print runs $1.80 per location for 1–24 units, $1.20 for 25–49, $0.85 for 50–99, $0.65 for 100+. Embroidery is flat $3.50 per thousand stitches. DTG is $4.50 per print regardless of quantity.
-- **Setup fee logic.** $35 per screen per color. If the design has three colors, that's $105 in setup, amortized across the order.
-- **Margin rule.** Everything marked up 2.4x. That's not a magic number — it's what I need to cover shipping supplies, my time, and the occasional misprint.
-- **Tax and shipping estimator.** Flat $12 shipping for orders under $100, free above. Tax pulled from a lookup by state.
+- **Gmail** with a dedicated label `merch-inquiry`
+- **Zapier** (Starter plan, ~$20/mo) for routing
+- **Airtable** free tier as the quote database
+- **Printful + Printify APIs** for base cost lookup
+- **Google Docs** template for the final quote PDF
 
-## The Automation Layer
+## The Workflow, Step by Step
 
-The spreadsheet alone saved me hours. But the real win was connecting it to my workflow.
+**Step 1: Capture.** A lead emails the address on my Pinterest pins. A Zapier filter watches the inbox for the subject line keyword "quote." It extracts product, quantity, and print locations using a simple Zapier formatter (no AI, just regex on a short intake form I ask them to fill).
 
-I use Google Sheets plus a free tier of Zapier (100 tasks/month, which is plenty for my volume). When someone submits my Typeform quote request — product, quantity, colors, logo file upload — Zapier pushes that data into the calculator sheet as a new row. The sheet computes the price. Then a second Zap emails the customer a formatted quote within ninety seconds.
+**Step 2: Cost lookup.** The Zap sends product + quantity to a small Python webhook I host on Render. It calls Printful's product variant endpoint, pulls base cost and shipping, and returns a JSON line item. Render free tier handles this fine at ~40 calls/day.
 
-Ninety seconds. From inquiry to quote in their inbox.
+**Step 3: Margin.** My rule is flat: base cost × 1.6 for orders under 24 units, × 1.4 for 25–99, × 1.25 for 100+. The script applies this and rounds to whole dollars.
 
-Before the automation, my average response time was about fourteen hours. After, it dropped to under two minutes. My close rate went from roughly 30% to about 55%. I can't prove the automation alone caused that — I also improved my follow-up emails around the same time — but the speed difference is real and customers mention it.
+**Step 4: Store.** Row created in Airtable with lead email, line items, total, expiry date (7 days out).
 
-## The Honest Trade-off
+**Step 5: Reply.** Zapier sends the quote email from a template, attaches the Google Doc PDF, and CCs me. Subject line: "Your custom merch quote — expires in 7 days."
 
-The limitation: this system only works for standard orders. The moment someone wants foil printing, sublimation on performance fabric, or a multi-location print with underbase on dark garments, the calculator falls apart. I have a "custom quote" flag that routes those to me manually. About 15% of requests need human attention. That's fine — those tend to be the higher-margin jobs anyway, and I'd rather spend my time there than crunching numbers on a 24-pack of white tees.
+## The Part That Actually Moved Conversion
 
-The other catch: I maintain the pricing tables myself. If a supplier raises base costs and I forget to update the sheet, I eat the difference. I've done it twice. Now I have a calendar reminder every sixty days to verify supplier pricing against my catalog sheet. Five minutes of checking, no surprises.
+Speed. Before: 31% of leads replied to my quote. After automation: 54%. The only change was the 3-minute response time. I A/B tested the email copy and it barely mattered.
 
-## Start Smaller Than You Think
+## One Honest Limitation
 
-If you want to build this, don't start with automation. Start with the spreadsheet. Get the math right first. Test it against ten real past quotes. Once the numbers match what you'd actually charge, then layer on Typeform and Zapier. If you automate a broken formula, you just send wrong prices faster — and that's worse than being slow.
+Bulk and rush orders break this. A 500-unit order with a 4-day deadline needs manual supplier negotiation — my automation would under-quote because it doesn't know which blanks are in stock or which printers can rush. I manually intercept anything over 200 units or under 7 days lead time using a Zapier filter that routes those to a "manual review" label instead of auto-replying. Roughly 12% of inquiries go that path, and those are the ones that actually make money per hour.
+
+## If You Want to Copy This
+
+Start with just the email capture + auto-reply with a flat "starting from $X" number. Don't build the API cost lookup until you've sent 20 manual quotes and know your real margins by heart. The API step saved me maybe 8 minutes per quote — worth building only after the simple version proves the demand.
+
+The full setup took me about 6 hours across two evenings, including debugging the Render webhook cold-start delay (fixed by pinging it every 10 minutes with UptimeRobot).
