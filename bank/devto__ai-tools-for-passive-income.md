@@ -1,84 +1,99 @@
 # AI tools for passive income
 
-# Building Passive Income Streams with AI Tools: What Actually Worked After 18 Months of Testing
+# How I Built a $340/Month Passive Income Stack With AI Tools (And Where It Actually Breaks)
 
-I started experimenting with AI-assisted income streams in early 2023. Most failed. Three stuck. Here's the breakdown.
+I didn't set out to build a passive income empire. I just got tired of doing the same repetitive tasks manually—writing product descriptions, formatting newsletters, resizing images for different platforms—and started automating them one by one.
 
-## The Three That Survived
+Twelve months later, three small automated systems generate about $340/month combined. Not life-changing money. But real money that arrives while I sleep, built with tools that cost me $67/month total.
 
-### 1. Micro-SaaS Templates (Monthly: $340–$890)
-
-I build Notion-to-code templates for indie developers. The stack: Cursor for scaffolding, GPT-4o for boilerplate, manual polish for the last 20%.
-
-**Workflow:**
-- Monday: Pick a painful integration (Stripe webhooks, Supabase RLS, Resend email templates)
-- Tuesday–Wednesday: Build the reference implementation in a weekend project
-- Thursday: Package as a Cursor template + 15-minute Loom walkthrough
-- Friday: List on Gumroad + tweet the problem/solution
-
-**Numbers:** 47 templates sold at $29 each in month 12. Refund rate: 2%. Support load: ~3 emails/week, mostly "where do I put my API key?"
-
-**The catch:** Template fatigue is real. After 60+ templates, differentiation gets harder. I now spend 40% of time on distribution (SEO, cross-promotion with course creators) rather than building.
-
-### 2. Niche Content Sites (Monthly: $180–$520)
-
-Three sites. One reviews specialized dev tools (profilers, local-first databases). One compares hosting for specific frameworks. One documents obscure API quirks I've hit.
-
-**Process:**
-- Keyword research: Ahrefs + manual SERP analysis (AI hallucinates search intent)
-- Outline: I write the structure, Claude expands sections with code examples I verify
-- Publish: 2–3 articles/week per site
-- Monetize: Affiliate links (Vercel, Railway, Neon) + sponsorships ($150–300/article after 5k sessions/month)
-
-**Traffic reality:** Site 1 took 8 months to hit 1k sessions/month. Site 3 hit it in 3. Difference? Site 3 targeted "error message + framework" queries—exact strings developers paste into search.
-
-**Honest limitation:** Google's helpful content updates nuked 40% of traffic on Site 2 in a single week. Recovery took 11 weeks. Diversification isn't optional.
-
-### 3. Automated Code Review Service (Monthly: $620–$1,400)
-
-A GitHub App that reviews PRs for security, performance, and style issues specific to Next.js + Supabase stacks.
-
-**Architecture:**
-- Webhook receives PR diff
-- Chunked by file type (route handlers, server components, DB migrations)
-- Each chunk routed to a fine-tuned model (trained on 2,300 expert-reviewed PRs from my consulting work)
-- Results posted as review comments with line numbers
-- Dashboard shows trends per repo/team
-
-**Pricing:** $49/month per repo, $199/month for org-wide. 14 paying teams, 3 on annual.
-
-**The grind:** False positives kill trust. I maintain a "suppression registry" per team—patterns they've explicitly marked as intentional. Takes 2–3 weeks per new team to calibrate. Churn is near zero once calibrated.
-
-## Tools I Actually Pay For
-
-| Tool | Monthly Cost | Purpose |
-|------|-------------|---------|
-| Cursor Pro | $20 | Primary IDE, template generation |
-| GPT-4o API | ~$45 | Content expansion, code review classification |
-| Claude API | ~$30 | Long-form drafting, complex reasoning |
-| Ahrefs | $129 | Keyword research, competitor gaps |
-| Railway | $15 | Hosting the review service |
-| Supabase Pro | $25 | Auth + DB for the service |
-| Resend | $20 | Transactional emails |
-| Gumroad | 10% + $0.30 | Template sales |
-
-Total overhead: ~$284/month before API usage spikes.
-
-## The Meta-Lesson
-
-AI didn't replace the work. It changed *which* work I do.
-
-- **Before:** 80% implementation, 10% distribution, 10% strategy
-- **After:** 30% implementation, 40% distribution, 30% strategy
-
-The implementation floor dropped. The distribution ceiling rose. Winners are the ones who treat distribution as a engineering problem—trackable, optimizable, automatable.
-
-## One Trade-Off I Won't Sugarcoat
-
-**Quality variance.** My code review service catches 87% of real issues in testing. The 13% miss rate includes subtle race conditions and business-logic errors no static analysis catches. I disclose this upfront. Two enterprise prospects walked because they wanted "100% guarantee." I kept the 14 teams who understood the tool is a force multiplier, not a replacement for senior review.
+Here's exactly what I built, what it costs, and where the whole thing falls apart.
 
 ---
 
-**Want the template pack?** [Gumroad link] — includes the Cursor snippets, Supabase RLS patterns, and the exact email sequence that converts at 3.2%.
+## System 1: Niche Affiliate Content Site ($180/month)
 
-**Questions?** Drop them below. I reply to every comment within 24 hours.
+**The concept:** A 47-page site reviewing budget mechanical keyboards. Each page targets a specific long-tail keyword like "best mechanical keyboard under $50 for programming" or "quiet mechanical keyboard for apartment living."
+
+**Tools I use:**
+- **KoalaWriter** ($9/month for 15,000 words) — generates the initial draft from my outline
+- **Surfer SEO** ($29/month for the basic plan) — tells me exactly which terms to include and where
+- **Canva Pro** ($12.99/month) — comparison tables, spec sheets, featured images
+- **WordPress + GeneratePress** (free) — the site itself
+
+**My actual workflow:**
+1. I spend 30 minutes researching 5-10 keywords in Ahrefs (free trial, then cancel)
+2. I create a detailed outline in Notion with target word count, required sections, specific models to compare
+3. KoalaWriter produces a 2,500-word draft in ~3 minutes
+4. I spend 20-30 minutes editing: adding personal experience, fixing hallucinated specs, inserting affiliate links
+5. Canva for the comparison table (5 minutes using a template)
+6. Publish
+
+**Numbers that matter:**
+- 47 published articles
+- ~2,800 monthly organic sessions (per Search Console)
+- 3.2% click-through rate to Amazon
+- 4.1% conversion rate on clicks
+- Average commission: $12.50 per sale
+- **Monthly revenue: ~$180**
+- **Time investment now: ~2 hours/month** (updating prices, adding new models)
+
+**Where it breaks:** KoalaWriter hallucinates key specifications constantly. Actuation force, polling rate, keycap material—it invents numbers that sound plausible. I have to verify every spec against the manufacturer's site. If I skipped that step, I'd lose credibility and commissions within a month.
+
+---
+
+## System 2: Digital Product Bundle ($110/month)
+
+**The concept:** A $27 Notion template pack for freelance developers: project tracker, client onboarding checklist, invoice generator, rate calculator, and a proposal template. Sold through Gumroad.
+
+**Tools I use:**
+- **ChatGPT Plus** ($20/month) — wrote the copy, generated the FAQ, created email sequences
+- **Notion** (free personal plan) — the product itself
+- **Canva Pro** (shared with System 1) — cover image, preview graphics, social assets
+- **Gumroad** (free, 10% + $0.30 per sale) — payment and delivery
+- **ConvertKit free tier** — 1,000 subscribers, email sequence delivery
+
+**My actual workflow:**
+1. Built the templates in Notion over a weekend (~12 hours total)
+2. ChatGPT wrote the sales page copy from a prompt: "Write a Gumroad sales page for a Notion template pack for freelance developers. Include: headline, subhead, 5 bullet points of what's inside, 3 testimonials (I'll fill in real ones), FAQ with 6 questions, money-back guarantee language. Tone: practical, no hype."
+3. Recorded a 3-minute Loom walkthrough (free)
+4. Set up a 5-email nurture sequence in ConvertKit
+5. Posted on Twitter/LinkedIn once a week for 6 weeks, then monthly
+
+**Numbers that matter:**
+- 34 sales in month 1, now 4-6 sales/month consistently
+- 87% profit margin (only Gumroad fees)
+- Email list: 342 subscribers, 42% open rate on sequence
+- **Monthly revenue: ~$110**
+- **Time investment now: ~30 minutes/month** (answering support emails, occasional updates)
+
+**Where it breaks:** Support requests. People ask "how do I duplicate this template?" or "the formula broke when I added a row." I didn't anticipate how much hand-holding non-Notion-users need. I've started recording 2-minute Loom replies instead of typing—faster for me, clearer for them.
+
+---
+
+## System 3: Print-on-Demand Sticker Shop ($50/month)
+
+**The concept:** Niche programmer humor stickers sold through Redbubble and Etsy (Printful integration). Designs like "It works on my machine," "sudo rm -rf / --no-preserve-root," and "6 months later: 'why did I write it this way?'"
+
+**Tools I use:**
+- **Midjourney** ($30/month) — generates the base illustrations
+- **Canva Pro** (shared) — text layout, sizing for different products, background removal
+- **Printful** (free, they take ~65% of sale price) — fulfillment for Etsy
+- **Redbubble** (free, they set base price, I set margin) — zero-effort marketplace
+- **eRank** (free tier) — Etsy keyword research
+
+**My actual workflow:**
+1. eRank for keyword research: "programmer stickers," "coding humor laptop stickers," "software engineer gifts"
+2. Midjourney prompt: "minimalist vector sticker design, [concept], thick white outline, transparent background, flat design style, trending on redbubble --no shading gradient texture --stylize 250"
+3. Generate 20-30 variations, pick 3-4 best
+4. Canva: add text, size to 2800x2800px for stickers, 4500x5400px for shirts, remove background
+5. Upload to both platforms with titles/tags from eRank
+6. Batch 10-15 designs per session
+
+**Numbers that matter:**
+- 127 active designs across both platforms
+- Redbubble: ~$35/month, zero maintenance after upload
+- Etsy/Printful: ~$15/month, 2-3 orders/month to manage
+- **Monthly revenue: ~$50**
+- **Time investment now: ~1 hour/month** (new designs, checking for policy violations)
+
+**Where it breaks:** Midjourney struggles with text. "It works on my machine" comes out as "It wroks on my machne" every time
