@@ -32,12 +32,11 @@
   "last_commit": "d643da049eabfa5c105736637addbe535f1b2383",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0938\u093e\u0917\u0930 \u0921\u093f\u092b\u0947\u0902\u0938 \u0907\u0902\u091c\u0940\u0928\u093f\u092f\u0930\u093f\u0902\u0917 \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
+    "topic": "\u092a\u094d\u0930\u0927\u093e\u0928\u092e\u0902\u0924\u094d\u0930\u0940 \u0906\u0935\u093e\u0938 \u092f\u094b\u091c\u0928\u093e",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "hashnode",
     "used_by": [
-      "wordpress",
-      "buttondown"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -195,7 +194,8 @@
     "how-a-single-hashnode-post-on-ai-micro-tasks-earned-2-800-in": 1797992063.1889782,
     "oppo-a7-ultra-battery-capacity": 1797993035.8238451,
     "thailand-vs-uzbekistan": 1797993677.6099105,
-    "new-year-apos-s-day-2027": 1797994132.0088496
+    "new-year-apos-s-day-2027": 1797994132.0088496,
+    "warriors-vs-mavericks": 1797995152.2456126
   },
   "warmup": {
     "last_run": "2026-12-23 02:34",
