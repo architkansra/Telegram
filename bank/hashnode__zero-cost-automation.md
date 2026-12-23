@@ -1,36 +1,49 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation  
+# Zero-Cost Automation: The Stack I Actually Run for Free
 
-I built a zero‑cost workflow that moves new content from an RSS feed to a Google Sheet and triggers an email alert. The entire stack runs on free services, requires only a few minutes to configure, and can be replicated with any feed you choose.
+I spent three months paying for Zapier, Make, and a handful of SaaS connectors before I admitted most of my automations were glue code wrapped in a subscription. When I cancelled everything and rebuilt with free tiers plus two open-source tools, my monthly bill dropped to zero and nothing broke. Here is the exact stack and the order I would build it again.
 
-**Step 1 – Set up the trigger**  
-- I opened an IFTTT account (free tier).  
-- Created an applet: **Trigger** = “New feed item” from the RSS channel I selected.  
-- **Action** = “Webhooks” → “Make a request”.  
-- I set the **polling interval** to 15 minutes, which is the smallest interval allowed on the free plan.  
+## Start with the free tier that already exists: GitHub Actions
 
-**Step 2 – Create the receiver**  
-- In Google Cloud Console I deployed a tiny Apps Script project (free quota).  
-- The script contains a `doPost(e)` function that parses the incoming JSON, extracts the title and link, and appends a new row to a Google Sheet using the `SpreadsheetApp` service.  
-- The script runs within the free Apps Script quota (up to 90 seconds execution time per request).  
+Before you install anything, look at the free compute you already own. A GitHub account gives you 2,000 minutes of Actions runtime per month on Linux runners, and that is enough to run a surprising amount of automation if you batch work instead of triggering it constantly.
 
-**Step 3 – Add the email notification**  
-- I added a second applet in IFTTT: **Trigger** = “New row added to Google Sheet”.  
-- **Action** = “Gmail” → “Send me an email”.  
-- The email body includes the title, link, and a short excerpt extracted by the script.  
+My rule: any task that runs on a schedule rather than in response to an event goes into a cron-triggered workflow. A workflow file in `.github/workflows/` with a `schedule` trigger and a Python script is the cheapest durable cron job on the internet. I use it for scraping RSS feeds, checking price pages, generating daily reports, and pinging health checks. Twenty lines of YAML plus a Python file, committed to a private repo, and GitHub hosts and runs it.
 
-**Step 4 – Optional: generate a document**  
-- I enabled the Google Docs API in the same project.  
-- The script uses the `DocumentApp` service to create a new doc for each row, inserting the title as the heading and the link as a clickable URL.  
+The trap is minutes. A workflow that runs every five minutes burns through 2,000 minutes in about two weeks. I moved anything frequent to event-based triggers instead of cron and kept scheduled jobs to once or twice a day.
 
-**Concrete numbers and tools**  
-- **IFTTT**: 3 active applets, free plan, 15‑minute polling interval.  
-- **Google Apps Script**: 1 project, 90 seconds max execution per request, free tier.  
-- **Google Sheet**: unlimited rows within the free storage limit (15 GB).  
-- **Google Docs API**: free quota of 100 documents per day (more than enough for typical personal use).  
+## Glue logic: n8n self-hosted on a free VM
 
-**One honest limitation**  
-The free IFTTT plan caps the number of applets at three and enforces a 15‑minute minimum polling interval. This means I cannot achieve sub‑15‑minute updates, and I must share the limited applet slots with other automations I may add later. The trade‑off is reduced timeliness for the sake of a completely zero‑cost solution.  
+For multi-step flows with branching, webhooks, and retries, I run n8n on a free-tier Oracle Cloud instance. The Always Free tier gives you two Ampere A1 cores and 1 GB of RAM, which is enough for n8n plus a small Postgres database. I followed the official Docker Compose example, pointed a free Cloudflare tunnel at it, and had a webhook endpoint that never sleeps.
 
-Overall, the workflow costs nothing beyond the time spent configuring the services, and it scales as long as the free quotas are not exceeded. It provides a reliable, repeatable process that works whether the article is read tomorrow or months from now.
+n8n is where I put the automations that need state: "if this row changes, do these three things, retry on failure, log to a table." The visual editor is faster than writing glue code for one-off flows, and because it is self-hosted there is no per-execution charge.
+
+The honest cost is your time. You are now the sysadmin. Backups, updates, and the occasional 3 a.m. restart are yours. I snapshot the VM weekly to object storage and accept that I will lose a few hours a quarter to maintenance.
+
+## The spreadsheet as a database
+
+Airtable's free tier is generous but caps rows and API calls. Google Sheets is less glamorous and has no row limit worth caring about for my scale, so I use it as the system of record for small automations. Append-only logs, lookup tables, manual overrides from a phone. The Sheets API is free and the Python client takes ten minutes to set up.
+
+I keep one sheet per automation domain: leads, content queue, expense log. Each has a "status" column that the automation reads and writes. No database migrations, no schema debates, and anyone on the team can edit a row to fix a bad state.
+
+## Connectors and one-off scripts
+
+For things that are too small for n8n and too weird for GitHub Actions, I write Python and run it on the Oracle VM under a systemd timer or a simple cron entry. httpx for requests, BeautifulSoup for parsing, sqlite3 for local state. Everything lives in a git repo and deploys with a `git pull` over SSH.
+
+This is where most of the real work happens. The visual tools handle the obvious flows; the scripts handle the edge cases, the rate-limited APIs, and the parsing jobs that need actual logic.
+
+## Free-tier limits I actually hit
+
+Make gives 1,000 operations per month on the free plan. That sounds like a lot until you count every array item and every polling run as an operation. I burned through it in a week on one feed-processing scenario. If you use Make, design scenarios to batch and run less often.
+
+Zapier's free tier is five single-step Zaps. Treat it as a demo, not infrastructure.
+
+IFTTT is fine for simple device and notification glue and nothing else. Do not put business logic there.
+
+## The honest trade-off
+
+Zero-cost automation is not free. You trade dollars for hours. Every free tool in this stack demands setup, monitoring, and occasional firefighting. The first month felt like I had a second job. The economics only work if you value your time at less than the subscription cost or if you enjoy the tinkering.
+
+My honest recommendation: start with GitHub Actions for scheduled jobs and a single Google Sheet as the datastore. Add n8n only when you have a flow with branching or retries that a script cannot cleanly express. Resist the urge to build a platform. The goal is automations that run quietly, not an infrastructure hobby.
+
+If you want, tell me what your most expensive recurring automation is and I will sketch a zero-cost version of it in the comments.
