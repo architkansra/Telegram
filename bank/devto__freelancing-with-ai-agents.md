@@ -1,63 +1,59 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle the Boring 40% of My Freelance Work
+# I Freelance With AI Agents. Here's What Actually Works.
 
-I used to spend Tuesday mornings reformatting client briefs into project plans. Three hours, every week, turning messy notes into structured tasks with dependencies and timelines. Now an agent does it in four minutes while I drink coffee.
+Six months ago I lost a retainer because my client realized I was spending four hours a day copy-pasting between Notion, Gmail, and a spreadsheet. They didn't fire me for using AI — they fired me for being slow. That stung enough that I rebuilt my whole practice around agents instead of chat windows. This is the playbook I wish someone had handed me then.
 
-Here's the setup that actually works for me.
+## What "freelancing with AI agents" actually means
 
-## The Stack
+It does not mean asking ChatGPT to write your deliverables. That's a party trick, and clients can smell it.
 
-**Primary agent:** Claude with a custom system prompt I've refined over six months. **Orchestration:** Zapier for triggering, Notion for context storage, Linear for task output. **Cost:** About $40/month in API calls, saves me roughly 12 hours weekly.
+It means building small, boring automations that do the mechanical parts of a job — the parts you'd never bill a client for if you were honest — and charging for the judgment on top. An agent is just a loop: trigger, think, act, verify. Freelance work is full of loops. Invoice reminders. Content repurposing. Lead research. Report drafting. Each one is a candidate.
 
-The prompt lives in a Notion page so I can version it. Current iteration is v7.2. Each version solves a specific failure mode from the previous one.
+## The stack I actually use
 
-## What I Actually Delegate
+I'm not going to pretend there's one right tool. There isn't. But here's what's in my daily loop:
 
-**Brief-to-spec conversion.** Clients send voice notes, Slack threads, half-formed emails. The agent extracts: project scope, success criteria, technical constraints, timeline, budget guardrails. Outputs a Linear project with epics, issues, and dependencies. I review in 10 minutes instead of writing for three hours.
+- **Claude** for reasoning-heavy steps (classification, drafting with constraints, extracting structured data from messy text). I use the API, not the chat UI, because I need deterministic-ish outputs with a system prompt I control.
+- **n8n** as the glue. Self-hosted on a $5/month VPS. It's slower to set up than Zapier and roughly ten times cheaper at volume. I tried Make; it's fine, but the debugging story in n8n is better for anything with branches.
+- **Firecrawl** for scraping when I need clean markdown from a client's competitor pages. I used to write BeautifulSoup scripts. I do not miss them.
+- **Notion** as the client-facing deliverable layer. Clients don't want to log into your agent dashboard. They want a doc that updates itself.
 
-**Recurring status reports.** Every Friday, the agent pulls Linear activity, GitHub commits, and Notion updates. Generates a client-facing summary: what shipped, what's blocked, what needs decisions. I add two sentences of context and send. Used to take 45 minutes. Now takes three.
+Total infra cost: about $40/month. That number matters because it's the floor on what I can profitably take on.
 
-**Invoice drafting.** The agent reads my time-tracking exports, matches entries to client projects, applies the right rates, formats to each client's preferred template. I verify totals and send. Eliminates the Sunday night invoice panic.
+## A real workflow with real numbers
 
-**Proposal scaffolding.** New inquiry comes in. Agent pulls the client's industry, company size, tech stack from public sources. Drafts a proposal structure with relevant case studies, suggested approach, timeline options, pricing tiers. I customize the strategy section and pricing. Cuts proposal time from four hours to 90 minutes.
+One client pays me $900/month for "competitive monitoring." Before agents, I spent ~6 hours/week doing it manually and hated every minute. Here's the loop now:
 
-## The Prompt Pattern That Works
+1. **Trigger** — n8n runs every Monday 7am. Pulls a list of 14 competitor URLs from a Google Sheet.
+2. **Scrape** — Firecrawl fetches each page, returns markdown. ~45 seconds total.
+3. **Diff** — a small script compares against last week's snapshot stored in Supabase. Only pages with meaningful change move forward. This step alone cut my LLM costs by ~70%.
+4. **Classify** — Claude API call per changed page: "Is this a pricing change, a product launch, a messaging shift, or noise?" Returns JSON.
+5. **Draft** — for anything classified as meaningful, Claude writes a 3-paragraph brief in the client's house style, stored in Notion under that competitor's page.
+6. **Notify** — Slack message to me with a link. I read it, edit if needed, hit send.
 
-```
-You are a senior project manager at a boutique dev shop.
-Context: [Notion page with client details, rates, templates]
-Task: [specific deliverable]
-Constraints: [format, tone, required sections]
-Output: [Linear-ready JSON / Markdown / HTML]
-Failure mode: If uncertain, flag for human review rather than guess.
-```
+Total runtime: ~3 minutes. My time: ~15 minutes of review. LLM cost: ~$0.80/week.
 
-The "flag for review" instruction is the single most important line. Without it, the agent hallucinates dependencies or invents budget numbers. With it, I get a clean draft plus a "needs clarification" list.
+The client doesn't know it takes 15 minutes. They shouldn't — they're paying for the output and the judgment, not the labor. But I price off value, not hours, and I'm explicit about that in the proposal.
 
-## Where It Falls Apart
+## How I package and price this
 
-**Context drift.** After three or four handoffs between agents (brief → spec → tasks → status), the original client nuance degrades. A joke about "make it pop" becomes a literal UI requirement. I catch this in review, but it means I can't fully step away.
+Three tiers, because clients like choosing between options more than they like haggling over one:
 
-**New client onboarding.** First project with a new client always needs heavy human involvement. The agent doesn't know their communication style, their stakeholders, their unwritten rules. I spend the first two weeks manually managing, then feed those patterns back into the system.
+- **Tier 1: "Done for you, manual"** — $1,500/month. I do the work by hand. Nobody picks this. It exists so Tier 2 looks reasonable.
+- **Tier 2: "Agent-assisted"** — $900/month. The loop above. This is where 80% of clients land.
+- **Tier 3: "I build it, you run it"** — $2,500 one-time + $150/month infra handoff. Only two clients have taken this. Both were technical founders who wanted ownership.
 
-**Scope creep detection.** The agent flags explicit scope changes. It misses implicit ones—client casually mentioning "while you're in there" during a Loom call. That's still on me.
+The decoy tier is not a trick. It's an honest statement of what the work costs without leverage. Tier 2 is cheaper *because* of the agent, and I say so.
 
-## The Numbers
+## The honest limitation
 
-| Task | Before | After | Review Time |
-|------|--------|-------|-------------|
-| Brief → spec | 3 hrs | 4 min | 10 min |
-| Weekly status | 45 min | 3 min | 2 min |
-| Invoice draft | 60 min | 2 min | 5 min |
-| Proposal scaffold | 4 hrs | 90 min | 30 min |
+Here's the part I don't put in proposals. Agents fail on judgment calls that look like judgment calls. A competitor quietly removes a feature from their pricing page and replaces it with a "contact us" — my diff flags it as a pricing change, Claude writes a brief about a price increase, and I send it to the client. Wrong. The feature was sunset, not repriced.
 
-Net weekly savings: ~11.5 hours. That's not "10x productivity." It's reclaiming the administrative tax so I can bill for strategy and code instead.
+I caught it because I read every brief before sending. The day I stop reading them is the day this whole model breaks. The agent is not the product. My review is the product. If you want to freelance this way, budget 20% of the saved time for verification, not 0%. I've seen people automate themselves into a client complaint in a single week by skipping that step.
 
-## What I'd Tell My Past Self
+## Where to start if you're new to this
 
-Start with one workflow. Not "AI agents" plural. One specific handoff that hurts. For me it was brief-to-spec. I built that prompt over three weekends, tested on five past projects, measured the delta. Only then did I add the second workflow.
+Don't build an agent for a client first. Build one for yourself, on a task you currently hate, with a failure mode that costs nothing. Mine was summarizing my own inbox into a daily standup note. It was bad for two weeks. Then it was fine. Then I understood the failure modes well enough to sell the work.
 
-Don't try to build a general-purpose assistant. Build a specialist that does one annoying thing perfectly. Then clone the pattern.
-
-The system prompt is now the most valuable IP in my business. I back it up weekly. If Notion disappears tomorrow, I lose my project history—but I keep the brain.
+Pick the boring task. Wire the loop. Read every output for a month. Then charge for it.
