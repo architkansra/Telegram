@@ -1,60 +1,35 @@
 # Passive income systems
 
-# The Passive Income System I Actually Built (And What It Really Earns)
+# I Built Three Passive Income Streams in Two Years — Here's What Actually Works
 
-I want to be straight with you: most of what gets called "passive income" is just unpaid overtime with a delayed paycheck. I've built five of these systems over the last decade. One of them genuinely pays me while I sleep. The other four were lessons.
+The phrase "passive income" is doing a lot of heavy lifting in the creator economy. Most of what gets sold as passive is just deferred labor with a nicer name. I've spent the last two years building three systems that genuinely run without me touching them daily, and I want to be specific about the mechanics rather than the motivation.
 
-Here's the one that worked, and the mechanics behind it.
+## The three streams I'm running
 
-## The System: A Niche Template Library
+**1. A niche newsletter archive on a paid platform.** I write one long-form piece a month and the rest of the month the archive earns. Currently around 340 paid subscribers at a mid-tier price point. That's roughly $1,900 monthly after platform fees. The work was front-loaded: I spent four months writing the first thirty articles before I charged anyone. The passive part is real, but only because the backlog exists.
 
-I sell digital templates — Notion dashboards, spreadsheet trackers, and Canva document kits — through a storefront I set up on Gumroad. Not a course. Not a membership. Just files people buy once.
+**2. A small digital product — a template pack.** A set of Notion templates I built for my own workflow, packaged and listed on a marketplace. It sells between twelve and thirty copies a month at a low price. No marketing beyond the listing itself. Revenue is modest, around $400 monthly, but the maintenance cost is essentially zero.
 
-The storefront took me about 40 hours to build. The inventory took another 60. After that, I spend roughly three hours a week on maintenance: updating one product, answering maybe four emails, and checking the analytics dashboard.
+**3. Automated affiliate pages on a personal site.** Five comparison pages that rank for low-competition queries. These took about six weeks to research and write, and now generate roughly $600 monthly in affiliate commissions. I refresh them quarterly — about two hours per quarter.
 
-## The Numbers (Because Vague Claims Are Useless)
+## What makes them actually passive
 
-- **Products live:** 23
-- **Average price:** £14
-- **Monthly gross revenue:** £1,200–£1,800
-- **Platform fee:** 10% + payment processing (~3%)
-- **Net monthly:** roughly £1,000
-- **Annual (net):** about £12,000
+The common thread isn't the income type. It's that each one has a defined *maintenance ceiling*. I cap attention at two hours per month per stream. If a system needs more than that, I either automate it or kill it. The newsletter gets one writing day. The templates get zero maintenance. The affiliate pages get one quarterly review.
 
-That's not life-changing money. But it arrives on days I do nothing, and it covered my electricity and broadband for three years running without a single active hour.
+The trap I see most people fall into is treating passive income as a side project rather than a product. A product has a clear customer, a clear price, and a clear delivery mechanism. A side project has none of those and dies when motivation drops.
 
-## The Three Mechanics That Made It Work
+## The honest limitation
 
-### 1. One traffic source, mastered
+The honest trade-off: passive income is slow. My first stream took seven months before it earned anything. The second took four months. The third was six weeks but only because I'd already built an audience through the first two. If you need money in ninety days, these systems won't save you. They reward patience and punish urgency, which is the opposite of how most people approach them.
 
-I tried Twitter, a newsletter, Pinterest, and YouTube simultaneously. All four produced guilt and nothing else. What worked was a single evergreen blog post — a tutorial titled "How I organize client projects in Notion" — that ranks for a long-tail keyword and sends roughly 80 visitors a day to the storefront. One post. One funnel. No daily content treadmill.
+## The setup I'd recommend
 
-### 2. Products that solve a specific, named pain
+If I were starting today with no audience, I'd build in this order:
 
-My worst seller: "Ultimate Productivity Bundle" — vague, broad, £39. My best seller: "Notion Client Onboarding Template for Freelance Designers" — specific, priced £19, solves one identifiable problem for one identifiable person. The lesson cost me £400 in wasted design time.
+1. **One digital product** — something you already made for yourself. Package it. List it. Don't write a sales page longer than three hundred words.
+2. **A content archive** — pick one platform, write ten pieces, then decide whether to monetize. Ten is the minimum to know if you enjoy the work.
+3. **Automation layer** — only after the first two earn something. Automate delivery, not creation. Creation is the part that can't be faked.
 
-### 3. A dead-simple upsell
+The tools I use are unremarkable: a writing app, a payment processor, a simple analytics dashboard. Nothing exotic. The exotic part is consistency, which is also the part no software can sell you.
 
-Every product page has one add-on: "Implementation call — 30 minutes, £45." About 4% of buyers take it. That's £180–£270 a month in active income layered on top of the passive layer. The call itself is enjoyable because the buyers are pre-qualified and motivated.
-
-## The Tool Stack
-
-- **Gumroad** — storefront and payment processing (no monthly fee on the free tier, just transaction cut)
-- **Notion** — product creation and internal project tracking
-- **Canva Pro** — template design (£10.99/month, the only recurring cost)
-- **Plausible** — privacy-friendly analytics, £9/month
-- **ConvertKit** — email capture on the blog post, free tier up to 1,000 subscribers
-
-Total monthly tooling cost: about £20. I didn't need Zapier, a custom website, or a funnel builder. Every tool I added beyond this stack reduced my profit without increasing revenue.
-
-## The Honest Trade-Off
-
-Here's what nobody tells you: passive income systems don't stay passive. My Notion templates break when Notion updates its API or changes a block type. Twice a year I spend a full weekend fixing products that customers haven't even noticed are broken yet. If I stopped maintaining the library, revenue would halve within six months as products became outdated and reviews started mentioning "doesn't work."
-
-The "passive" part is real, but it's *low-maintenance*, not *no-maintenance*. There's a difference, and the difference is a weekend every six months plus the occasional 11pm email from someone whose template won't load.
-
-## If I Were Starting Again
-
-I'd build three products first, not twenty-three. I'd pick the one niche where I have genuine expertise (not enthusiasm — expertise). I'd write one genuinely useful tutorial post and let it compound for six months before judging results. And I'd price at £15, not £40, because the volume math works better at lower prices for template products.
-
-The system isn't glamorous. It won't make you rich. But it does pay the council tax every month without me having to sell anything, and after building it, I understand why that word "passive" is doing so much heavy lifting in the marketing.
+The real secret isn't a system. It's picking one channel and refusing to add a second until the first one pays.
