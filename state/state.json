@@ -32,12 +32,11 @@
   "last_commit": "c44bd333d310b20dfbfbc9ca3597d8b164817c46",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Automation roundup",
+    "topic": "Using Gemini Agent to Automate Real\u2011Time Stock Portfolio Rebalancing for Freelan",
     "until": 0,
-    "started_by": "buttondown",
+    "started_by": "devto",
     "used_by": [
-      "buttondown",
-      "star_subscriptions"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -194,7 +193,8 @@
     "how-solo-founders-are-using-ai-to-build-10k-month-micro-saas": 1797990009.7060702,
     "weekly-ai-earning-digest": 1797990040.5848246,
     "automation-roundup": 1797990366.845786,
-    "notion-style-templates": 1797990440.1676145
+    "notion-style-templates": 1797990440.1676145,
+    "using-gemini-agent-to-automate-real-time-stock-portfolio-reb": 1797990994.8143203
   },
   "warmup": {
     "last_run": "2026-12-23 01:20",
