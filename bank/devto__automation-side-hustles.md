@@ -1,99 +1,84 @@
 # Automation side hustles
 
-# How I Built Three Automation Micro-SaaS Products That Pay My Mortgage
+# How I Built Three Automation Side Hustles That Actually Pay the Bills
 
-I didn't set out to build a portfolio of automation tools. I set out to stop doing the same manual tasks for clients who kept asking for the same things.
+I started my first automation side hustle in a cramped apartment with a $200 laptop and zero clients. Three years later, the combined revenue covers my mortgage. Here's exactly what worked, what didn't, and the numbers behind each.
 
-Three years later, three small products cover my mortgage payment. Here's exactly how each one works, what it earns, and what I'd do differently.
+## The First Hustle: Lead Enrichment for Agencies
 
----
+**What it does:** Takes a CSV of company domains, enriches each with employee count, tech stack, funding history, and verified decision-maker emails, then outputs a scored spreadsheet.
 
-## Product 1: Invoice Parser → Accounting Software Sync
+**Stack:** Python, Clearbit API, Hunter.io API, Google Sheets API, hosted on Railway ($5/month).
 
-**The problem:** A bookkeeping client sent me 40-60 PDF invoices monthly. Their accountant needed them in QuickBooks. I was manually typing line items.
+**Time to first dollar:** 6 weeks. First client paid $300 for a one-time enrichment of 2,000 leads.
 
-**The build:** Python + pdfplumber for extraction, regex for vendor/date/amount/line-items, QuickBooks Online API for push. Hosted on a $5 DigitalOcean droplet with a cron job running 6 AM daily.
+**Pricing model:** $0.15 per enriched lead, minimum $150. Average project: 3,000–8,000 leads ($450–$1,200).
 
-**Revenue:** $480/month from 4 clients at $120/month each. One client pays $200 because they have 200+ invoices/month.
+**Monthly revenue now:** $2,800–$4,200 from 4–6 recurring agency clients.
 
-**Stack details:**
-- `pdfplumber` > PyPDF2 for table extraction accuracy
-- QuickBooks OAuth2 token refresh handled by a 40-line wrapper I wrote
-- SQLite for idempotency keys (prevents duplicate invoices on re-runs)
-- 94% extraction accuracy on first pass; the rest go to a manual review queue
+**The hard part:** Clearbit's rate limits (600 requests/minute) meant I had to build a queue with exponential backoff. First version crashed on lists over 5,000 rows. Rewrote it with Redis Queue and a worker pool—now handles 50,000 rows overnight.
 
-**The trade-off:** PDF formats break extraction. A vendor changes their template and I spend 30 minutes updating regex. I charge enough to absorb this, but it's not passive.
+**Client acquisition:** Cold emailed 200 agency founders using a template that referenced their specific portfolio companies. 12 replies, 4 meetings, 2 signed. Still use the same template.
 
----
+## The Second Hustle: Competitor Price Monitoring for E-commerce Brands
 
-## Product 2: Etsy Order → Printful + Google Sheets Dashboard
+**What it does:** Scrapes 50–200 competitor SKUs daily, detects price changes >3%, alerts via Slack/email, and logs historical trends in a dashboard.
 
-**The problem:** A jewelry seller manually copied 15-25 orders daily from Etsy to Printful, then updated a spreadsheet for their virtual assistant.
+**Stack:** Node.js, Puppeteer (headless Chrome), PostgreSQL on Supabase, frontend in Next.js on Vercel.
 
-**The build:** Etsy webhook → Cloudflare Worker (free tier) → Printful API → Google Sheets API. The worker validates SKU mapping, handles variant mismatches, logs failures to a Discord webhook.
+**Time to first dollar:** 11 weeks. First client was a DTC skincare brand paying $400/month.
 
-**Revenue:** $320/month from 2 sellers at $160/month. One churned after 8 months when they switched to Shopify.
+**Pricing model:** $199/month for up to 100 SKUs, $349/month for up to 500 SKUs, custom above that.
 
-**Stack details:**
-- Cloudflare Workers: 100k requests/day free, sub-50ms latency
-- Printful's rate limit: 100 req/min — I batch with 500ms delays
-- Google Sheets as "database" because the sellers already lived there
-- Idempotency via Etsy receipt ID stored in Workers KV
+**Monthly revenue now:** $3,600 from 9 clients (mix of $199 and $349 plans).
 
-**The limitation:** Etsy's webhook reliability is ~99.2%. Missed orders require a daily reconciliation cron. I built a "replay last 7 days" button in the admin panel for this.
+**The hard part:** Anti-bot protection. Target sites rotate Cloudflare, Akamai, and custom fingerprinting. I burn through ~$200/month in residential proxies (Smartproxy) and still lose 15–20% of SKUs weekly. Maintenance eats 4–6 hours every Sunday.
 
----
+**Client acquisition:** Scraped Shopify stores using BuiltWith, filtered for 50–500 SKUs, found decision-makers on LinkedIn. 300 outreach messages, 18 demos, 9 closed.
 
-## Product 3: Notion Content Calendar → Multi-Platform Publisher
+## The Third Hustle: Invoice Processing for Bookkeepers
 
-**The problem:** A content agency managed 12 clients in Notion. Their team manually copied posts to Buffer, Later, and Meta Business Suite.
+**What it does:** Bookkeepers forward PDF invoices to a dedicated email. System extracts vendor, date, line items, tax, totals, categorizes by chart of accounts, pushes to QuickBooks Online via API.
 
-**The build:** Notion webhook (via Pipedream, $19/mo) → content normalization → platform-specific formatters → respective APIs. Posts schedule at the time specified in Notion's "Publish Date" property.
+**Stack:** Python, AWS Textract (OCR), GPT-4o-mini for line-item parsing, QuickBooks OAuth2, hosted on Fly.io ($15/month).
 
-**Revenue:** $650/month from 3 agencies. Pricing: $150 base + $50/client beyond 3.
+**Time to first dollar:** 14 weeks. First client: a bookkeeping firm with 12 clients, $600/month.
 
-**Stack details:**
-- Pipedream handles Notion's flaky webhooks and retry logic
-- Platform formatters: 200 lines each for character limits, hashtag handling, image aspect ratios
-- Notion relation properties map to client workspaces — one database, multiple outputs
-- Failed publishes create a Notion task assigned to the account manager
+**Pricing model:** $0.85 per invoice processed, volume tiers at 500+/month ($0.65) and 2,000+/month ($0.50).
 
-**Honest constraint:** LinkedIn's API requires organization admin approval per client. Onboarding takes 2-3 days of back-and-forth. I document this upfront now.
+**Monthly revenue now:** $4,100 from 3 bookkeeping firms (combined ~5,800 invoices/month).
 
----
+**The hard part:** OCR accuracy on crumpled receipts and handwritten notes. Textract hits ~94% field accuracy on clean PDFs, drops to ~78% on phone photos. Built a human-in-the-loop review queue—flags low-confidence extractions for the bookkeeper to verify. Adds 2 minutes per flagged invoice but prevents QuickBooks disasters.
 
-## What I'd Tell Someone Starting Today
+**Client acquisition:** Partnered with a QuickBooks ProAdvisor who refers me. She gets 10% revenue share for first year. Zero cold outreach needed.
 
-**Charge monthly, not per-task.** Per-task sounds safer but creates unpredictable revenue and incentivizes you to avoid volume. Monthly aligns you with the client's growth.
+## The Honest Trade-off Nobody Talks About
 
-**Build for one specific person first.** All three products started as internal tools for a single client. I productized only after they'd used it for 60+ days without me touching it.
+**Maintenance debt compounds faster than revenue.**
 
-**Instrument everything.** Every product has:
-- Daily success/failure counts in a private Grafana dashboard
-- Slack alerts on >5% failure rate
-- Monthly revenue per client in a Notion table I review quarterly
+I spend 12–15 hours weekly just keeping these running: rotating proxies, updating selectors when target sites redesign, handling API deprecations (Hunter.io v1→v2 cost me a weekend), renewing SSL certs, debugging failed webhooks.
 
-**The real limitation nobody mentions:** Client churn hurts more than technical debt. Losing one $160/month client means finding a new one *and* rebuilding trust. I now require 3-month minimum contracts with 30-day cancellation notice.
+The "passive income" narrative is a lie. These are small software businesses with real operational burden. If I stop working for three weeks, revenue drops 40% as clients churn from broken enrichments or missed price alerts.
 
----
+**What I'd do differently:** Build one platform with shared infrastructure (auth, billing, monitoring, alerting) instead of three separate codebases. The duplication costs me ~6 hours/week in context switching and repeated fixes.
 
 ## Numbers Summary
 
-| Product | Monthly Revenue | Clients | Infra Cost | My Time/Month |
-|---------|----------------|---------|------------|---------------|
-| Invoice Parser | $480 | 4 | $12 | 2-3 hrs |
-| Etsy→Printful | $320 | 2 | $0 | 1 hr |
-| Notion Publisher | $650 | 3 | $29 | 4-5 hrs |
-| **Total** | **$1,450** | **9** | **$41** | **7-9 hrs** |
+| Hustle | Monthly Revenue | Monthly Costs | Net | Hours/Week Maintenance |
+|--------|----------------|---------------|-----|------------------------|
+| Lead Enrichment | $3,500 avg | $180 | $3,320 | 3–4 |
+| Price Monitoring | $3,600 | $420 | $3,180 | 5–6 |
+| Invoice Processing | $4,100 | $280 | $3,820 | 4–5 |
+| **Total** | **$11,200** | **$880** | **$10,320** | **12–15** |
 
----
+## If You're Starting Today
 
-## The Part That Doesn't Scale
+1. **Pick one painful, repetitive workflow** you've personally done for a client or employer. Not "what could I automate" but "what have I automated manually at least 20 times."
 
-I still handle support personally. When a client's Notion workspace breaks because they renamed a property, I fix it. When Printful changes their API, I patch the worker. This is 90% of the work and why I'll never have 100 clients.
+2. **Charge per unit of value delivered** (per lead, per SKU, per invoice)—not hourly. Clients understand ROI instantly.
 
-But $1,450/month for 9 hours of maintenance? I'll take that trade-off.
+3. **Build the minimum viable automation** that handles the 80% case. Add human review for the 20% edge cases. Don't chase 100% automation.
 
----
+4. **Get one paying customer before writing production code.** Validate with a manual prototype (Zapier + Google Sheets + Loom demo).
 
-*Want the repo templates? I've open-sourced the core patterns at github.com/[username]/automation-starters — MIT licensed, no warranty, use at your own risk.*
+5. **Budget 40% of revenue for maintenance** from day
