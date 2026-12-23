@@ -1,54 +1,33 @@
 # Automation merch quote
 
-# How I Automated Merch Quotes and Cut Turnaround from Hours to Minutes
+# How I Automated Merch Quotes and Stopped Losing an Hour Per Order
 
-I run a small print-on-demand and custom merch operation, and for the first two years, quoting was the part of the job I dreaded most. Every inquiry meant opening a spreadsheet, cross-referencing blank garment costs, decoration method, quantity tiers, shipping weight, and margin — then typing it all into an email. A single quote took me roughly 25 to 40 minutes, and on busy weeks I was doing 15 to 20 of them. That's 10-plus hours a week just answering "how much?"
+I run a small print-on-demand shop that handles about 40 custom orders a month. For two years, every quote was manual: open a spreadsheet, look up blank cost, add print cost, apply markup, check shipping, type it into an email. Each one took 10 to 15 minutes. That is roughly 8 to 10 hours a month spent doing arithmetic I could trust a machine with.
 
-So I built an automated quote system. It's not fancy. It's a Google Sheet with a few formulas, a form front-end, and an email template that pulls values. But it cut my quoting time to under 2 minutes per request, and my response rate to customers went from "within a day" to "within an hour." Here's exactly how I built it, what I used, and where it still falls short.
+The turning point was not a fancy platform. It was a Google Sheet with formulas and a simple intake form. Here is the exact setup.
 
-## The Stack I Actually Use
+## The intake form
 
-Nothing exotic. Everything here is free or already in my workflow:
+I use a Google Form embedded on my order page. Five fields: name, email, quantity, garment type (dropdown: tee, hoodie, tote, hat), and number of print locations (1, 2, or 3). That is it. When someone submits, a row drops into a sheet automatically.
 
-- **Google Forms** as the intake. Customer fills out product type, quantity, decoration method (screen print, DTG, embroidery, sublimation), number of colors, and shipping zip.
-- **Google Sheets** as the pricing engine. The form dumps responses into a sheet. I keep one tab called `blanks` with garment costs from my suppliers (Bella+Canvas, Gildan, Next Level), one tab called `decoration` with per-unit decoration costs by method and quantity tier, and one tab called `quotes` where the form responses land.
-- **Array formulas and VLOOKUP** to pull blank cost and decoration cost based on the customer's selections.
-- **Sheet-to-email via Apps Script** — about 30 lines of JavaScript that triggers on form submit, builds an email from a template, and sends it to the customer with a CC to me.
+## The quote calculator
 
-Total monthly cost: $0. The only paid tool in the chain is my supplier relationship, which I had already.
+In the same sheet, I built a lookup table with four columns: garment type, blank cost, base print cost per location, and minimum order quantity. The quote formula does this in order:
 
-## Step-by-Step: Building the Pricing Engine
+1. Look up blank cost by garment type and quantity tier.
+2. Multiply print locations by base print cost, then apply a volume discount of 8 percent at 24 units and 15 percent at 48 units.
+3. Add a flat $3.50 handling fee.
+4. Multiply the subtotal by 1.45 for a 45 percent markup.
+5. Add shipping based on a lookup table by quantity band (1–5, 6–12, 13–24, 25+).
 
-**1. Standardize the inputs first.** Before any automation, I spent an afternoon writing down every product I quote. I ended up with 14 blank garments across 4 suppliers, 4 decoration methods, and 6 quantity tiers (1–24, 25–49, 50–99, 100–249, 250–499, 500+). If your inputs aren't standardized, the automation will just produce wrong answers faster.
+The whole formula is one cell. A new submission row auto-fills the formula down because I set up an array formula across the full column range. No manual copy-paste.
 
-**2. Build the `blanks` tab.** Columns: supplier, style number, style name, color, size range, cost per unit at each quantity tier, weight (for shipping). I update this tab once a month when suppliers change prices. I keep old versions in a separate archive tab so I can audit any quote later.
+## The output
 
-**3. Build the `decoration` tab.** Columns: method, unit cost at each tier, setup fee (screen print has one, DTG usually doesn't), per-color surcharge. Embroidery is priced by stitch count, so I added a column for "standard logo" vs "complex logo" with a flat upcharge for complex.
+A second sheet tab reads the calculated row and builds a clean quote text using CONCATENATE. I then copy that into an email template. Total time per quote dropped from 12 minutes to about 90 seconds. The only manual step is sending the email, which I have not automated because I want to review each quote before it goes out.
 
-**4. Wire up the `quotes` tab with formulas.** When a form submission lands, I use VLOOKUP to pull blank cost and decoration cost based on the selections. Then:
+## The honest trade-off
 
-- `total decoration = decoration unit cost × quantity + setup fee`
-- `total blank cost = blank unit cost × quantity`
-- `shipping estimate` — I use a flat weight-based lookup table I built from my ShipStation rate history. Not perfect, but within about 8% of actual.
-- `subtotal = blanks + decoration + shipping`
-- `margin = subtotal × 1.4` (my target is 40% gross margin on merch)
-- `quote price = subtotal + margin`, rounded to the nearest $5 for psychological cleanliness
+The limitation is real: the system cannot handle mixed orders. If someone wants 12 tees and 6 hoodies in one request, the formula breaks because it assumes one garment type per row. I handle those by splitting them into two form submissions and combining the totals manually. About 6 orders a month hit this edge case, and it costs me an extra 5 minutes each. For the volume I do, that trade-off is worth the simplicity of a single-formula sheet over a custom app.
 
-**5. Add the Apps Script email.** On form submit, it grabs the row, builds a plain-text email with the itemized breakdown, and sends it. I deliberately send a *text* email, not HTML — it looks more personal and customers reply more often. The script also drops a Slack notification to me so I know a quote went out and can follow up.
-
-## The One Limitation I'll Be Honest About
-
-My shipping estimate is a lookup table based on historical averages, not real-time carrier rates. For standard UPS Ground within the continental US it's accurate enough — usually within a dollar or two. But for oversized items (like a box of 500 hoodies) or for Alaska/Hawaii/Puerto Rico shipments, the estimate can be off by 15 to 25%. I flag those manually. I tried integrating the ShipStation API to get real rates, and it worked, but it added 3 to 4 seconds to every quote and broke twice when their endpoint changed. The simpler lookup table wins for my volume.
-
-## What Changed Afterward
-
-- Quote turnaround: ~30 minutes → ~90 seconds.
-- I started sending quotes the same day instead of "within 24 hours." My close rate on quotes went from roughly 1 in 3 to about 1 in 2.
-- I reclaimed roughly 9 hours a week. I put most of it into design work and client outreach, which is where the actual revenue is.
-- One unexpected benefit: because every quote is now logged in one sheet, I can sort by "highest margin items" and "most requested blanks" and actually make stocking decisions based on data instead of vibes.
-
-## If You Want to Copy This
-
-Start with the form and the pricing sheet *only*. Get one full quote cycle working end to end before you touch the email automation. The most common mistake I see people make is automating the email first and then discovering their pricing formula has a bug — and now they're sending wrong prices to customers automatically, which is worse than slow.
-
-Also: keep a manual override column. I have a column called `manual_adjustment` that lets me add or subtract a dollar amount before the email sends. Sales, rush fees, "this customer is a friend" discounts — all handled there. Automation should speed up the default, not remove your judgment.
+If you are quoting merch by hand, start with the form plus one calculator sheet. You do not need Zapier, Airtable, or a developer. You need a lookup table and the discipline to keep your blank costs updated when suppliers change prices.
