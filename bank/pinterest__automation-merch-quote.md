@@ -1,48 +1,39 @@
 # Automation merch quote
 
-# How I Automated Merch Quotes So I Stopped Losing 40 Minutes Per Inquiry
+# How I Automated Merch Quotes and Stopped Chasing Suppliers
 
-When I started selling custom merchandise, every quote request was a small ritual. I'd open a spreadsheet, find the base cost for the blank, add the print method, factor in quantity tiers, calculate setup fees, then type it all into an email. Forty minutes later, the client sometimes ghosted. I was spending my evenings doing math for people who never replied.
+For two years I ran a small merch shop on the side. Custom t-shirts, hoodies, tote bags for local bands and small businesses. The work itself was fine. The quoting was not. Every order meant emailing three to five suppliers, waiting, comparing spreadsheets, and replying with numbers. A single quote cycle ate two hours, sometimes three if someone didn't answer the first email.
 
-So I built a quoting automator. It's not glamorous, but it changed my business.
+I now run the whole thing in about eight minutes. Here is the exact setup, what it cost, and the one trade-off I still live with.
 
-## The Problem With Manual Quotes
+## The Problem in Numbers
 
-My blanks came from three suppliers with different tier structures. Screen printing had setup fees per color. DTG had no setup but higher per-unit cost. Embroidery priced by stitch count. Mixing these meant I was constantly recalculating, and I made mistakes—twice quoting below cost on large orders. That second error cost me about $340 in margin.
+Average order size sat around $400 to $1,200. I was charging $25 to $60 for design and sourcing time bundled into the price. At two to three hours per quote, my effective hourly rate on sourcing was under minimum wage. Worse, I lost roughly one in four deals simply because my reply took longer than a competitor's. Speed was the entire bottleneck.
 
-## What I Built
+## The Stack I Built
 
-I created a Google Sheet with named ranges and a simple Apps Script that generates a quote PDF. Here's the structure:
+Nothing fancy. Four tools, total monthly cost under $45.
 
-**Input tab:** Client name, product type, quantity, print method, number of colors, design complexity (simple/medium/complex), rush flag.
+**1. A Google Form intake (free).** Clients fill out item type, quantity, color, print method (DTG, screen print, embroidery), and shipping zip. I stopped taking quotes over DM. That alone cut back-and-forth by half.
 
-**Pricing logic:**
-- Base blank cost from a supplier lookup table
-- Print cost per unit from a method table
-- Setup fee = colors × $25 (screen print only)
-- Volume discount: 5% off at 50 units, 10% at 100, 15% at 250
-- Rush multiplier: 1.35× if needed within 7 days
-- Minimum order surcharge: $15 if under 12 units
+**2. A Zapier automation ($19/month).** On form submit it fires three things: an email to my supplier list, a row in Airtable, and a Slack message to me. The email uses a template with the form fields dropped in. My suppliers get a structured request instead of my chaotic handwriting.
 
-The Apps Script takes these inputs, calculates totals, and emails a branded PDF with a "valid for 14 days" note.
+**3. Airtable ($10/month).** This is the brain. Columns: client name, item, quantity, supplier A quote, supplier B quote, supplier C quote, my markup, final quote sent, status. I built a formula column that calculates final price as (lowest supplier cost + shipping estimate) times 1.35. Markup is 35 percent because my niche tolerates it and I include design tweaks in that price.
 
-## The Workflow Now
+**4. A quote PDF generator ($15/month, QuoteRoller-equivalent).** Pulls from Airtable via Zapier, sends a branded PDF to the client. They can accept or decline with a button. Accepted quotes trigger an invoice and move the row to "in production."
 
-1. Lead fills out a Typeform with the same fields as my input tab
-2. Zapier pushes the response into the Google Sheet
-3. Apps Script triggers, generates the PDF quote
-4. Quote lands in the client's inbox within 90 seconds
+## The Supplier Side
 
-I review every quote before it sends—I just don't write them anymore. Review takes me about two minutes. That's the honest trade-off: I saved 38 minutes per quote but added a two-minute review step. I kept the review because the script once misclassified a 6-color design as 4-color and would have undercharged by $60. Automation is only as good as your input validation.
+I narrowed to three suppliers instead of five. One for DTG and blanks, one for screen print at volume (100+ units), one for embroidery. I negotiated net-15 terms with each by promising volume and paying on time for six months straight. Net-15 let me collect from clients before paying suppliers, which fixed my cash flow.
 
-## Numbers That Mattered
+I asked each supplier for a simple price sheet in CSV. I loaded those into Airtable as lookup tables. When a quote comes in, I manually pick the supplier based on method and quantity, then enter their unit price. That part is still manual, and it takes about two minutes.
 
-Before automation: ~12 quotes per week, 8 hours total, conversion rate around 22%.
+## The Honest Trade-Off
 
-After: same 12 quotes, 45 minutes total, conversion rate 31%. I think the faster response time helped more than anything. People impulse-buy merch; waiting a day kills the mood.
+The limitation: the system assumes clients fill the form completely and accurately. Roughly 30 percent of submissions are missing the shipping zip or the print method. When that happens the automation still fires, the supplier email goes out half-baked, and I have to chase the client anyway. I tried adding required fields, but that killed conversion. So I accept the 30 percent and handle them manually. If you have a client base that hates forms, this setup will frustrate you. Mine tolerated it after I made the form mobile-friendly and cut it to seven questions.
 
-## One Limitation
+## What Changed
 
-The system handles standard combinations well. It struggles with "weird" requests—mixed methods on one garment, all-over prints, or specialty blanks I don't carry. For those, I still quote manually. Maybe 2-3 per month.
+Quote turnaround dropped from days to under an hour. Close rate went from roughly 60 percent to 78 percent. I raised prices 15 percent because the quote now looks professional and clients read polish as competence. Sourcing time per order is under ten minutes.
 
-If you're quoting merch by hand right now, start with just the spreadsheet and a PDF template. Automate the delivery last. The math is the real time sink.
+If you do this, start with the form and the Airtable table before touching Zapier. Get your data structure right first. Automating a messy process just makes the mess faster.
