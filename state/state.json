@@ -32,11 +32,11 @@
   "last_commit": "6d00cfd3f8a822da9bb72bdb4da6dd89bd3454a2",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "gill kohli rohit odi rankings",
+    "topic": "a n8n workflow that turns Reddit support threads into a priced Gumroad FAQ pack",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -254,7 +254,8 @@
     "claude-maker-says-sorry-to-its-ai-as-critics-warn-of-a-dange": 1798036182.644261,
     "a-stripe-powered-notion-dashboard-that-automates-client-onbo": 1798036347.3910449,
     "a-make-com-scenario-that-turns-bluesky-quote-posts-into-stri": 1798036510.200388,
-    "gill-kohli-rohit-odi-rankings": 1798037277.6458733
+    "gill-kohli-rohit-odi-rankings": 1798037277.6458733,
+    "a-n8n-workflow-that-turns-reddit-support-threads-into-a-pric": 1798037352.9708555
   },
   "warmup": {
     "last_run": "2026-12-23 14:36",

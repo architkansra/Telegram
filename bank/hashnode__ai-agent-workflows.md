@@ -1,68 +1,93 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Ship: A Practitioner's Notes
+# The AI Agent Workflow That Replaced 6 Hours of Weekly Work (and the One Place It Still Breaks)
 
-I have shipped six agent-based workflows in production over the past two years, and only two of them are still running unchanged. The other four taught me more. This piece is the distilled version of those lessons: what made the survivors work, where I wasted weeks, and the trade-offs I would make again.
+I spent four months building AI agent workflows before one actually stuck. The difference wasn't the model. It was the architecture.
 
-## What I Mean by "Agent Workflow"
+Here's the workflow I now run for every client content pipeline, plus the specific failure mode I still haven't solved.
 
-I am not talking about a chatbot with a system prompt. An agent workflow is a loop: observe input, decide an action, execute a tool, evaluate the result, repeat until a stop condition. The decision step is where everything either holds together or falls apart. If your model is just formatting text, you have a pipeline, not an agent. The distinction matters because agents fail differently than pipelines, and debugging them requires different habits.
+## The Problem With "Just Use an Agent"
 
-## The Architecture That Survived
+Most agent demos show a single prompt that does everything: research, draft, fact-check, format, publish. That works in a demo. In production, it fails silently — you get a polished article with one wrong statistic buried on page three, and you won't catch it unless you read every word.
 
-The two workflows still running share a shape I now default to:
+The fix is decomposition. I stopped asking one agent to do everything and started treating agents like junior employees: each one has a narrow job, a clear output format, and a human checkpoint before anything goes live.
 
-- A router step that classifies the incoming task into one of four buckets: extract, generate, transform, or escalate.
-- A bounded tool set of five to eight tools, never more. Each tool has a single responsibility and a strict input schema.
-- A shared scratchpad (a plain JSON object, not a vector store) that carries state between steps.
-- A hard cap of twelve loop iterations. When hit, the workflow stops and hands off to a human queue.
-- A final validator pass that checks the output against a schema before anything leaves the system.
+## The Four-Stage Pipeline
 
-That is it. No autonomous planning layer. No multi-agent negotiation. Those additions sound impressive in demos and quietly produce nondeterministic failures in production.
+### Stage 1: Research Agent
 
-## Tooling Choices
+Job: gather raw material. Nothing else.
 
-I have used LangChain, LangGraph, CrewAI, and AutoGen in real projects. My current default is LangGraph for anything stateful, plain function calls for anything simple. LangGraph's explicit graph model forces you to name every node and edge, which sounds like overhead until you are debugging a four-hour-old run at midnight and can read the trace like a flowchart.
+I give it a topic and a target audience. It returns a structured JSON object:
 
-CrewAI is genuinely pleasant for prototypes. I built a content research agent in an afternoon with it. But I moved that workflow to LangGraph within two weeks because the implicit role handoffs made retry logic painful. Roles that "decide" to delegate are hard to test deterministically.
-
-AutoGen earned its place for one specific case: two agents arguing through a structured critique loop (draft, critique, revise). That pattern worked well for a code review workflow where the critic had a different model and a different prompt. I have not found a second use case for it.
-
-## The Prompt That Does the Heavy Lifting
-
-The single biggest improvement across all six projects came from one change in the agent prompt. Instead of asking the model to "think step by step," I give it a fixed decision rubric:
-
-```
-Given the current scratchpad and the user goal:
-1. Is the goal already satisfiable from scratchpad? If yes, output FINAL.
-2. Is there a tool whose output would reduce uncertainty? If yes, call it.
-3. Are you uncertain which tool applies? Output ESCALATE with a one-line reason.
-Do not invent tools. Do not call a tool whose result you already have.
+```json
+{
+  "key_claims": ["claim 1", "claim 2"],
+  "sources": [{"url": "...", "quote": "...", "relevance_score": 0.92}],
+  "contradictions": ["source A says X, source B says Y"],
+  "gaps": ["no data found for Z"]
+}
 ```
 
-This sounds obvious. It is not. Before this, models would re-call tools with identical arguments, hallucinate tool names, and emit partial answers with no flag. The rubric cut redundant tool calls by roughly sixty percent in my measurements and made the failure modes legible.
+The `contradictions` and `gaps` fields are the critical part. They force the agent to flag uncertainty instead of smoothing it over. Without them, I got confident-sounding briefs that collapsed on inspection.
 
-## Concrete Example: The Invoice Extraction Agent
+Time spent: 3 minutes to configure, 90 seconds to run.
 
-The simplest workflow that earns its keep in my stack is an invoice extraction agent. It receives a PDF, pulls structured fields, validates against a vendor master list, and routes exceptions.
+### Stage 2: Draft Agent
 
-Steps:
-1. Router classifies input as "extract."
-2. Tool `pdf_to_text` runs OCR and returns raw text plus layout hints.
-3. Agent extracts vendor name, invoice number, date, line items, totals into a JSON schema.
-4. Tool `vendor_lookup` checks the vendor name against the master list and returns a match score.
-5. If match score is below 0.8, the agent calls `fuzzy_search` on the full vendor table.
-6. Validator checks arithmetic: line items must sum to the stated total within a tolerance of 0.01.
-7. If validation passes, output is written. Otherwise, escalate with the specific failing field.
+Job: write the piece from the research brief. It gets the JSON from Stage 1 as context, plus a style guide document (tone, structure, word count, banned phrases).
 
-This runs on roughly 400 invoices a day. Average latency is 4.2 seconds per invoice. Cost is about 0.003 USD per invoice using a mid-tier model for extraction and a cheaper model for classification. The error rate that reaches a human reviewer is under 1.5 percent, and most of those are genuinely ambiguous documents, not agent failures.
+Output: a markdown draft with inline citation markers like `[1]`, `[2]` that map to the sources in the research JSON.
 
-## The Honest Limitation
+I explicitly instruct it: "If a claim in the brief has no supporting source, do not include it. Flag it in a `needs_verification` section at the end." This single instruction cut my fact-checking time by roughly 60%.
 
-Here is the trade-off I cannot remove: agent workflows are terrible at tasks where the correct sequence depends on information you do not have until step four. You can paper over this with retry loops, but you are really just paying tokens to discover structure you could have encoded as rules. In my invoice workflow, I spent three weeks letting the agent "figure out" which validation order to apply. I replaced it with a deterministic validator in an afternoon, and accuracy went up. Agents belong at the fuzzy edges, extraction and classification. Rules belong in the middle. The moment I forget that, I start building something that demos beautifully and breaks at scale.
+### Stage 3: Review Agent
 
-## A Closing Note
+Job: check the draft against three criteria, each as a separate pass:
 
-If you are starting today, build the smallest version that touches a real file and a real database. Skip the framework until you have felt the pain it solves. The frameworks are excellent at removing pain you have actually experienced and mediocre at removing pain you have only imagined.
+1. **Accuracy pass** — does every factual claim have a citation? Are the citations real URLs that resolve?
+2. **Tone pass** — does it match the style guide? (I give it a 5-bullet rubric: no hype words, max 2 sentences per paragraph, etc.)
+3. **Redundancy pass** — flag any paragraph that restates a previous point without adding information.
 
-One last thing: log every tool call with inputs and outputs, untruncated, from day one. The first time you need to replay a production run, you will understand why.
+The review agent outputs a diff-style list of issues, not a rewritten draft. I don't let agents rewrite at this stage. Rewrites introduce new errors. The human (me) makes the actual edits from the issue list.
+
+### Stage 4: Assembly Agent
+
+Job: format the final draft for the target platform. This is pure mechanical work — converting markdown to platform-specific HTML, adding meta tags, generating a social snippet. No judgment required. I could script this, but an agent handles edge cases better, like table formatting that breaks in certain CMS fields.
+
+## The Numbers
+
+For a 1,500-word article:
+
+- Research: 90 seconds
+- Draft: 45 seconds
+- Review: 30 seconds
+- Assembly: 15 seconds
+- Human editing from review issues: 25-40 minutes
+
+Total agent time: ~3 minutes. Total human time: ~35 minutes. Previous manual process: ~4 hours. The savings come mostly from the research compilation and formatting — the writing itself still needs a human pass, which is correct. I'm not trying to eliminate human judgment, just reduce the parts where judgment isn't needed.
+
+## The One Place It Still Breaks
+
+**Cross-referencing across sources.** The research agent can find that Source A says 40% and Source B says 60%. It will flag this as a contradiction. But it cannot determine which figure is correct, or whether the two sources are measuring the same thing with different methodologies. That requires understanding context that the agent doesn't have.
+
+My current mitigation: a `methodology_check` field in the research JSON where the agent notes the sample size and method for each source. Then I spend 5 minutes checking whether the disagreement is real or definitional. It usually is. But that 5 minutes is non-negotiable, and on two occasions I've caught the agent treating two incompatible studies as comparable.
+
+## Tooling Notes
+
+I run this on a mix of models. The research agent uses a model with strong web search integration. The draft and review agents use a model with a large context window — I need to pass the full research JSON plus style guide in a single prompt. The assembly agent can be a smaller, faster model since it's doing format conversion.
+
+I orchestrate with simple Python scripts, not a framework. I tried two agent orchestration frameworks and found both added more complexity than they removed. A 200-line script with clear inputs and outputs is easier to debug than a framework's abstraction layer. Your mileage may vary if you're building for a team rather than solo.
+
+## The Honest Trade-Off
+
+The limitation I haven't solved: **agents don't know what they don't know.** The research agent confidently returns a `gaps` field, but it only flags gaps it can identify. If a relevant study exists that the agent's search didn't surface, the gap goes unflagged. This means the final article might be missing a significant counterpoint that a human researcher would have found.
+
+My mitigation is a manual search step before I accept the research brief: I spend 10 minutes searching for terms the agent might have missed, particularly counter-arguments and negative results. This has caught three significant omissions in the last six months.
+
+The trade-off is this: I've traded 4 hours of execution for 35 minutes of execution plus 15 minutes of verification. The verification is non-negotiable. Skip it and the failure mode isn't a bad article — it's a confident-sounding article with a wrong number that you published under your name.
+
+## What I'd Do Differently Starting Over
+
+1. **Start with the review agent, not the draft agent.** Knowing what your quality criteria are before you build the generation pipeline makes every subsequent stage better.
+2. **Use JSON outputs for every inter-agent handoff.** Free-text handoffs lose information. Structured hand
