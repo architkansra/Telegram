@@ -32,11 +32,11 @@
   "last_commit": "972c62153a3ce114538788b079191bda14c8336f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "India, U.S. and eight other nations sign declaration to safeguard AI supply chains - News On AIR",
+    "topic": "Samsung and Intel bring AI-powered vRAN to commercial networks - Intel",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -181,7 +181,8 @@
     "how-a-single-tweet-about-ai-freelancing-paid-200-in-72-hours": 1797985535.928792,
     "the-two-obstacles-threatening-india-s-ai-ascent-hudson-insti": 1797985672.753592,
     "i-do-not-consent-to-be-governed-by-ai-corporations": 1797987679.8697505,
-    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797988278.9670506
+    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797988278.9670506,
+    "samsung-and-intel-bring-ai-powered-vran-to-commercial-networ": 1797988572.9563923
   },
   "warmup": {
     "last_run": "2026-12-23 01:03",

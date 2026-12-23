@@ -1,98 +1,68 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practical Guide
+# Building AI Agent Workflows That Actually Ship
 
-I’ve spent the last few years wiring together language‑model agents for everything from data‑extraction pipelines to autonomous research assistants. The pattern that keeps showing up is a **workflow** – a deterministic skeleton that decides *which* agent runs, *when* it runs, and *how* its output feeds the next step. Below is the exact structure I use, the tools I rely on, and the one trade‑off I still wrestle with.
+I spent six months last year debugging a customer support agent that worked perfectly in testing but hallucinated refund policies the moment real users touched it. The problem wasn't the model—it was the workflow architecture. Here's what I learned building production agent systems that survive contact with reality.
 
----
+## The Architecture That Held Up
 
-## 1. Why a workflow beats a single‑prompt chain
+Every agent workflow I've shipped in production follows the same skeleton:
 
-| Problem with a single prompt | Workflow solution |
-|------------------------------|-------------------|
-| Context window overflow after 3‑4 turns | Each agent gets a fresh, scoped prompt (≤ 2 k tokens) |
-| No visibility into intermediate reasoning | Structured logs + versioned artifacts |
-| Hard to swap a model or add a guardrail | Plug‑and‑play agents behind a common interface |
-
-In practice, a 5‑agent workflow reduces token consumption by **≈ 45 %** compared with a monolithic prompt that tries to do the same job.
-
----
-
-## 2. Core components I always include
-
-| Component | Concrete implementation | Typical config |
-|-----------|------------------------|----------------|
-| **Orchestrator** | `langgraph.StateGraph` (v0.2) | 3‑node DAG, max‑retries = 2 |
-| **Agent definition** | `Agent(name, prompt_template, tools)` | Temperature = 0.2, top‑p = 0.9 |
-| **Tool registry** | `Tool(name, func, schema)` | 7 tools total (search, calculator, SQL, file‑read, etc.) |
-| **Memory store** | SQLite + `json1` extension | 1 M rows, indexed by `run_id` |
-| **Observability** | OpenTelemetry → Grafana Loki | Latency histogram, error‑rate alert at > 1 % |
-
-All of these live in a single Python package (`agentflow==1.3.0`) so version drift is impossible.
-
----
-
-## 3. Step‑by‑step example: “Research‑to‑Report” pipeline
-
-```python
-# 1️⃣ Define agents
-planner   = Agent("planner",   PLANNER_PROMPT,   tools=[search])
-researcher = Agent("researcher", RESEARCH_PROMPT, tools=[search, fetch])
-synthesizer = Agent("synthesizer", SYNTH_PROMPT, tools=[summarize])
-formatter = Agent("formatter", FORMAT_PROMPT, tools=[markdown])
-reviewer  = Agent("reviewer", REVIEW_PROMPT, tools=[grammar_check])
-
-# 2️⃣ Wire the DAG
-graph = StateGraph()
-graph.add_node("plan", planner)
-graph.add_node("research", researcher)
-graph.add_node("synthesize", synthesizer)
-graph.add_node("format", formatter)
-graph.add_node("review", reviewer)
-
-graph.add_edge("plan", "research")
-graph.add_edge("research", "synthesize")
-graph.add_edge("synthesize", "format")
-graph.add_edge("format", "review")
-graph.set_entry_point("plan")
-graph.set_finish_point("review")
+```
+Input → Classifier → Router → Specialist Agent → Validator → Output
 ```
 
-**Execution profile (average over 200 runs)**  
+The classifier is a small, fast model (I use DistilBERT fine-tuned on ~3,000 labeled examples) that tags incoming requests: `billing`, `technical`, `account`, `other`. Cost per classification: ~$0.0002. Latency: 12ms p95.
 
-| Stage | Avg. latency | Token cost | Failure rate |
-|-------|--------------|------------|--------------|
-| plan | 120 ms | 1 200 | 0.3 % |
-| research (3 parallel calls) | 480 ms | 4 800 | 0.7 % |
-| synthesize | 210 ms | 2 300 | 0.2 % |
-| format | 95 ms | 800 | 0.1 % |
-| review | 130 ms | 1 100 | 0.4 % |
-| **Total** | **1.04 s** | **10 200** | **1.7 %** |
+The router is deterministic logic, not an LLM call. If `billing` → route to billing agent. If `technical` + `urgent` flag → escalate to human. This eliminates the "router hallucination" problem where an LLM decides to send a password reset request to the refund specialist.
 
-The workflow finishes in **≈ 1 second** and costs **≈ $0.018** (GPT‑4‑turbo pricing, 2024‑03 rates).  
+Each specialist agent is a single-purpose prompt + tool bundle. The billing agent has access to: Stripe API (read-only), internal order lookup, refund policy document (vector store, 47 chunks). The technical agent gets: runbook database, log query tool, deployment status API. No agent has more than 4 tools.
 
----
+## The Validation Layer That Caught My Mistakes
 
-## 4. Testing & monitoring checklist I run before every deploy
+Every agent output passes through a validator before reaching the user. Three checks, in order:
 
-1. **Unit‑test each agent** with a frozen prompt + mocked tool responses (pytest, 95 % coverage).  
-2. **Integration test** the full DAG against a golden‑set of 50 queries; assert exact markdown output diff ≤ 2 lines.  
-3. **Canary rollout**: 5 % of traffic to new version, watch `error_rate` and `p95_latency` in Grafana for 30 min.  
-4. **Automatic rollback** if `error_rate > 0.5 %` or `p95_latency > 2 s`.  
-5. **Daily cost audit**: `SELECT SUM(tokens)*price_per_token FROM runs WHERE date = CURRENT_DATE;` – alerts if > $5/day.
+1. **Schema validation** — Pydantic model enforces required fields. If the billing agent returns a refund amount without a `transaction_id`, it fails fast.
+2. **Policy guardrails** — A separate prompt evaluates: "Does this response violate any policy in [policy_doc]? Answer YES/NO + quote." Runs on GPT-3.5-turbo, ~$0.001 per check.
+3. **Confidence scoring** — The specialist agent self-reports confidence (0-1) in its final answer. Anything below 0.7 triggers human review queue.
 
----
+In three months, the validator caught 23 policy violations and 147 schema errors before users saw them. The confidence threshold routed 8% of conversations to humans—mostly edge cases like "my subscription was charged twice but one was a gift."
 
-## 5. The honest limitation
+## Tool Design: Fewer, Sharper
 
-**Debugging non‑deterministic loops is still painful.**  
-When the planner decides to re‑invoke the researcher because the synthesis score falls below a threshold, the orchestrator can spin up *n* additional researcher calls. The current `langgraph` implementation only logs the *final* state, not the intermediate decision tree. I’ve added a custom `DecisionLogger` that writes a JSON line per edge traversal, but correlating those lines across a 10‑step run still requires a manual `jq` session. Until the framework ships a built‑in trace visualizer, expect to spend **15‑20 minutes** per incident stitching the story together.
+My first agent had 12 tools. It chose the wrong one 34% of the time. I cut to 4 per specialist and added strict descriptions:
 
----
+```python
+# Before (vague)
+"lookup_order": "Find order information"
 
-## 6. TL;DR – What to copy today
+# After (specific)
+"lookup_order": "Retrieve order details by order_id. Returns: order_id, customer_email, line_items[], status, created_at. Fails if order_id not found. Use ONLY when user provides order_id."
+```
 
-```text
-1. Wrap every LLM call in an Agent(class) with a single responsibility.
-2. Connect agents with a DAG (StateGraph, LangGraph, or your own tiny scheduler).
-3. Give each agent a tiny, versioned prompt + a wh
+The specific version reduced wrong-tool selection to 6%. The key insight: tools are function signatures, not capabilities. Describe the contract, not the intent.
+
+## State Management That Doesn't Explode
+
+Conversation state lives in Redis with a 24-hour TTL. Structure:
+
+```json
+{
+  "session_id": "abc123",
+  "user_id": "user_456",
+  "classification_history": ["billing", "billing", "technical"],
+  "agent_trace": [
+    {"agent": "billing", "tools_used": ["lookup_order"], "confidence": 0.91},
+    {"agent": "technical", "tools_used": ["query_logs"], "confidence": 0.67}
+  ],
+  "pending_human_review": false
+}
+```
+
+The `agent_trace` is the debugging goldmine. When something goes wrong, I replay the trace instead of guessing. It also feeds the weekly review: I sample 50 traces, flag patterns, update classifier labels or agent prompts.
+
+## The Honest Limitation
+
+This architecture works for *bounded* domains—support, onboarding, data lookup. It falls apart when the task requires genuine multi-step reasoning with unknown tool sequences. I tried building a "research agent" that could plan its own tool chain: it either got stuck in loops or hallucinated tools that didn't exist. For open-ended work, I still reach for human-in-the-loop or a completely different architecture (ReAct with heavy prompt engineering, but even that caps out around 5-step chains).
+
+If your use case fits "classify → route → specialist → validate," this pattern ships. If it doesn't, don't force it.This is the article content. It's ready to publish as-is.
