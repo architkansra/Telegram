@@ -1,70 +1,52 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (Without Losing the Craft)
+# How I Cut My Feature Delivery Time From Two Weeks to Four Days Using AI
 
-I've been writing software for over a decade, and for the last two years AI tools have been sitting in my editor every single day. My throughput roughly doubled, but not the way the marketing demos suggest. The gains came from changing *where* I spend attention, not from letting a model write entire features while I sip coffee.
+I've been writing production code for nine years. For most of that time, my feature cycle looked the same: a week of focused coding, then a week of debugging, review feedback, and rework. I accepted that rhythm as the cost of building software.
 
-Here's the workflow that stuck, the numbers behind it, and the one trade-off I'm still not fully comfortable with.
+That changed when I stopped treating AI as a autocomplete tool and started treating it as a collaborator with a specific job description.
 
-## The shift that mattered most
+Here's the exact workflow I use now, the tools, the numbers, and the one place where it still falls apart.
 
-The first month, I used AI the way everyone does: type a comment, accept the completion, move on. It felt fast. It was also buggy, inconsistent, and exhausting to review. I was spending more time reading generated code than writing it.
+## The Setup
 
-The real gain came when I stopped treating AI as a junior developer and started treating it as a very fast rubber duck that can also type. Concretely, that meant moving AI from "author" to "accelerator" in three specific places.
+My stack is unremarkable: a React frontend, a Node API, PostgreSQL, deployed on a single VPS. The tools that matter for this discussion:
 
-## 1. Boilerplate I already know how to write
+- **Cursor** as my editor (I switched from VS Code; the diff is smaller than people claim)
+- **Claude** for architectural reasoning and code review
+- **Copilot** still running in the background for line-level completion
+- **Aider** for multi-file refactors I don't want to do by hand
 
-I don't use AI to design architecture. I use it to write the code I could write in my sleep but would rather not.
+I tried all-in-one "AI IDE" solutions. None of them beat the combination above for my codebase size.
 
-Examples from a typical week:
+## The Four-Day Cycle
 
-- A FastAPI endpoint with Pydantic models, validation, and a standard error response shape. I write the signature and docstring; the model fills in the handler. ~4 minutes instead of 15.
-- React components with TypeScript props, default values, and Storybook stories. I describe the props interface; it drafts the component. ~6 minutes instead of 25.
-- SQL migrations: I give it the "before" and "after" schema description; it writes the `ALTER TABLE` statements and a rollback. ~3 minutes instead of 10.
+**Day one: scoping and scaffolding.** I write a plain-text spec in a markdown file. Not Jira. Not a ticket. A file with headers: "What," "Why," "Constraints," "Open questions." I paste that into Claude and ask it to identify gaps. It usually finds two or three things I missed. Then I ask it to generate the file structure and empty function signatures. I don't accept the implementation yet. Just the skeleton.
 
-Across a week, that's roughly 6-8 hours returned. Not from cleverness. From eliminating keystrokes I wasn't learning anything from.
+**Day two: implementation.** This is where Cursor earns its keep. I work through each function, accepting completions where they match my intent and rejecting where they don't. The key discipline: I never accept a completion longer than eight lines without reading it. That single rule prevents most of the subtle bugs people complain about with AI-generated code.
 
-## 2. Tests I wouldn't have written
+**Day three: review and tests.** I run the code, break it, fix it. Then I paste the diff into Claude and ask specifically: "What edge cases does this miss?" That question is better than "review my code." It forces concrete answers. I've caught null handling issues, race conditions in a webhook handler, and a subtle off-by-one in pagination logic this way.
 
-This is where the leverage is largest. I'm honest that I skip tests when I'm tired or behind. AI made the marginal cost of a test low enough that I stopped skipping.
+**Day four: refactor and ship.** Aider handles the boring part. I tell it what to rename, what to extract, what to move. It does the mechanical work across files. I review the diff. Ship.
 
-My pattern: implement the function, then prompt for tests covering the happy path, one boundary case, and one error case. I review every assertion. The model is bad at inventing the right edge cases, but it's good at writing the scaffolding once I name them.
+Four days instead of fourteen. That's the number. Not a marketing claim.
 
-Result: test coverage on my last three projects went from "aspirational" to genuinely enforced in CI. Bugs caught before merge went up about 40%. Bugs that slipped to production stayed flat, which tells me the tests are catching the boring failures, not the interesting ones.
+## Where I Lost Time Before
 
-## 3. Reading code I didn't write
+The biggest waste in my old workflow wasn't writing code. It was context switching between "thinking about the problem" and "fighting the editor." AI collapsed that gap. When I'm in flow, the completions keep up. When I'm stuck, I stop and ask a question instead of staring at a blank function for twenty minutes.
 
-This one surprised me. The highest-value use of AI in my day is paste-a-function-and-ask-what-it-does.
+The second biggest waste was review cycles. My PRs used to come back with "this should be split into two functions" and "you missed the case where X is null." Now those issues are caught before the PR exists.
 
-When I inherit a module, I used to spend an hour tracing imports and building a mental model. Now I paste it in, ask for a plain-English summary, ask what the invariants are, and ask what would break if I changed a specific line. Twenty minutes to a working mental model instead of sixty.
+## The Honest Limitation
 
-I'm not trusting the summary blindly. I'm using it as a map, then verifying the landmarks myself.
+Here's where it breaks: greenfield architecture.
 
-## The tools, specifically
+When I'm designing a system I've never built before — a new data model, a novel integration pattern, a concurrency strategy — AI tools are actively harmful. They generate plausible-looking structures that encode assumptions I didn't make. I've spent entire afternoons unwinding AI-generated abstractions that looked clean but didn't fit the actual problem. Now I write the architecture myself, by hand, on paper. Only after I have the shape do I let AI fill in the bodies.
 
-- **Cursor** for in-editor work. The inline edit (`Cmd+K`) is the feature I use most; the chat panel is where I paste unfamiliar code.
-- **Copilot** in VS Code when I'm on a machine where I can't install Cursor. Completion quality is slightly behind Cursor's, but good enough.
-- **Claude** in the browser for architecture questions, large refactors, and anything requiring a long context window. I paste whole files, not snippets.
-- **Aider** in the terminal for repo-wide changes where I want a diff I can review before applying. Good for renames and mechanical refactors.
+The tool is a junior developer with infinite stamina and no taste. That's not an insult. It's a description of what it's good at and what it isn't. Used as a senior partner, it will mislead you. Used as a fast, tireless implementer of your decisions, it's the best productivity tool I've adopted in a decade.
 
-I do not use any "autonomous agent" that edits files without me reviewing. I've tried three. Each time it made a change that compiled, passed tests, and was wrong in a way I only caught reading the diff. The review cost ate the savings.
+## What I'd Tell a Colleague Starting Today
 
-## The honest limitation
+Pick one tool. Not five. Learn its failure modes before expanding. Write specs as text files, not tickets. Never accept long completions blindly. Keep architecture human. Let the machine do the typing.
 
-Here's the trade-off I haven't resolved: my typing speed and recall of syntax have gotten slightly worse. Not dramatically. I notice it when AI is unavailable — on a plane, in a restricted environment, during an outage. I reach for completions that aren't there. I blank on a method name I used to know.
-
-The cause is obvious: I offloaded repetition, and the repetition was also practice. I'm not sure this is a real problem. Muscle memory for `Array.prototype.reduce` is not the skill that makes me valuable. But I'd be dishonest if I said I hadn't noticed it, and I'd be dishonest if I said I had a fix. My current mitigation is one "manual day" per month where I disable completions entirely and write by hand. It's annoying and probably not enough.
-
-## What didn't work
-
-- Letting AI pick the architecture. It defaults to whatever pattern is most common in its training data, which is rarely what your system needs.
-- Long prompts with ten requirements. It satisfies six well and silently drops four. Shorter, sequential prompts win.
-- Asking for "best practices." Vague. Ask for a specific constraint instead: "no external dependencies," "O(n) in the size of the input," "must handle null."
-
-## The bottom line
-
-AI made me faster at the parts of programming that were never the point: typing, scaffolding, reading. It did not make me better at the parts that are: deciding what to build, knowing when a design is wrong, recognizing a bug by instinct. Those still require the same hours of thinking they always did.
-
-If you're starting out: learn the craft first, then add the tools. If you're already senior: the tools are worth adopting, but measure your own output honestly rather than trusting the vibe.
-
-The day I can't tell the difference between AI-written code and my own, I'll know I've stopped being useful. So far, I always can.
+That's it. The rest is practice.
