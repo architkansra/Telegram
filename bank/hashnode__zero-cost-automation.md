@@ -1,52 +1,47 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: What I Actually Run for Free
+# Zero-Cost Automation: How I Run Repetitive Work for Free
 
-I spent three months paying for automation tools I barely used before I forced myself to build the same workflows with free tiers and scripts I already had access to. The result surprised me: roughly 80% of what I was paying for worked at zero cost, and the remaining 20% was either unnecessary or better handled by a single paid tool.
+I run a small stack of automations that move data between apps, send reminders, and update spreadsheets, and the monthly bill is zero. No credit card on file, no trial that quietly converts. This article is the playbook I wish I had when I started: what "zero-cost" actually means, the tools I rely on, one concrete workflow you can copy, and the place where free stops being free.
 
-Here is what I run today for free, how I built it, and where the free approach breaks down.
+## What "Zero-Cost" Actually Means
 
-## The Stack I Actually Use
+There are three honest categories, and confusing them is how people end up surprised by a bill.
 
-I don't use one platform. I use four, each for what it does best:
+1. **Free tiers with hard limits.** Zapier's free plan covers 100 tasks per month. Make covers 1,000 operations per month. IFTTT covers 2 applets. These are real products with real ceilings, and they are fine for personal or low-volume work.
+2. **Open-source, self-hosted.** n8n, Node-RED, and Huginn are free to run. The cost moves from subscription to hardware and attention. A Raspberry Pi 4 or an old laptop handles most personal workloads.
+3. **Built-in scripting.** Google Apps Script gives 90 minutes of execution time per day per user. GitHub Actions gives 2,000 minutes per month on free accounts. These are already paid for by other things you use.
 
-- **Google Apps Script** for anything that lives inside Google Workspace: form responses, sheet updates, email parsing, calendar events. It runs on Google's servers, needs no hosting, and the quotas are generous for solo use.
-- **Make (free tier)** for cross-app glue where I need branching logic and error handling. I keep my scenario count low and watch the monthly operation cap.
-- **IFTTT (free tier)** for dead-simple single triggers: a new RSS item posts to a social account, a weather alert sends a push notification. I only use it when the logic is truly one step.
-- **Cron + Python on a machine I already own** for anything that needs custom logic, file processing, or API calls that free tiers throttle. I run these on a laptop that stays on, or on a cheap always-on box I already had for other reasons.
+The trick is matching the job to the category. High-volume, simple, trigger-based work fits a free tier. Stateful, branching, or sensitive work fits self-hosted. Glue between Google products fits Apps Script.
 
-I stopped using Zapier's free tier for anything beyond single-step zaps because the 100-task monthly cap disappears fast once an automation runs daily.
+## My Stack
 
-## Three Workflows I Run for Zero Cost
+- **n8n** self-hosted on a Raspberry Pi 4 for anything with branches, retries, or secrets.
+- **Google Apps Script** for anything that starts or ends in Sheets, Gmail, or Drive.
+- **Make** (free tier) for quick prototypes I am not sure I will keep.
+- **GitHub Actions** for scheduled jobs and small data pulls.
+- **cron** on the Pi for the boring, predictable stuff.
 
-### 1. Invoice and Payment Reminder
+I keep each tool to one job. Mixing two automation tools for the same workflow is how I created debugging nightmares in the past.
 
-**Tools:** Google Form + Google Sheet + Apps Script
+## A Concrete Workflow: Invoice Reminder
 
-A client fills out a simple form with name, email, amount, and due date. Apps Script triggers on form submit, writes a row to a sheet, and sends a confirmation email. A separate time-driven trigger checks the sheet every morning and emails a reminder three days before and one day after the due date.
+This is the automation that saves me the most time per line of code. It runs entirely on free tiers.
 
-**Time saved:** About 12 minutes per invoice, and I have roughly 15 invoices a month. That's three hours back, with zero missed reminders since I set it up.
+**Goal:** When a row in a Google Sheet is marked "sent" and has no "paid" date after 14 days, send a follow-up email and log it.
 
-**Key detail:** I store the email template in the script as a plain string with placeholders like `{name}` and `{amount}`. I don't use a templating library. Replacing strings with `String.replace()` is enough and keeps the script readable.
+**Step 1 — Trigger in Apps Script.** I use an `onEdit` trigger on the sheet. When the status column changes to "sent", it records the timestamp in a hidden column.
 
-### 2. Content Distribution
+**Step 2 — Daily check.** A time-driven Apps Script function runs once a day. It scans rows where status is "sent", paid date is empty, and sent date is older than 14 days. For each match, it POSTs a small JSON payload to an n8n webhook URL.
 
-**Tools:** RSS feed + Make free tier + three social accounts
+**Step 3 — n8n handles the email.** The webhook receives the payload, formats a reminder using a template node, and sends via Gmail OAuth. A second branch writes "reminder sent" and a timestamp back to the sheet via the Google Sheets node.
 
-When I publish a new post, the RSS feed triggers a Make scenario. It formats the title and link, posts to one account immediately, and schedules the other two with a delay. I added a filter step so only posts with a specific tag in the title get distributed. This prevents drafts and low-priority updates from going out.
+**Step 4 — Failure handling.** If the Gmail send fails, n8n retries twice, then writes "FAILED" to a status column instead of silently dropping it.
 
-**Key detail:** I cap the scenario at 10 operations per run. If a social API fails, Make retries twice and then stops. I get an email on failure, which is enough for me to fix it manually without paying for monitoring.
+Setup time was about 90 minutes the first time, mostly OAuth consent screens. Maintenance since has been near zero.
 
-### 3. Weekly Metrics Summary
+## The Numbers That Matter
 
-**Tools:** Python script + cron + Gmail SMTP
-
-Every Sunday evening, a Python script pulls data from three sources I already use (an analytics API, a payment processor API, and a task tracker API), compiles a short summary, and emails it to me. The script is about 120 lines, uses `requests` and `smtplib`, and runs in under 10 seconds.
-
-**Key detail:** I store API keys in a `.env` file and load them with `python-dotenv`. I don't commit that file. Cron runs the script with `python3 /path/to/script.py >> /path/to/log.txt 2>&1` so I can debug failures after the fact.
-
-## The Honest Limitation
-
-Free automation is not free in time. Every one of these workflows has broken at least once: a Google API changed a method name, a social platform revoked an app permission, a cron job silently failed because my laptop went to sleep. The total time I spend maintaining these automations is about two hours a month. That is far less than the three hours a month I spend on the invoices alone, so the math works. But if I valued my debugging time at a high rate, or if I needed these to run with 99.9% uptime for a client-facing product, I would pay for a managed platform with proper monitoring and support.
-
-Free automation is also fragile around data privacy. Google Apps Script runs inside my account, which is fine for my own data, but I would not use it to process other people's sensitive information without reviewing the terms carefully. And self-hosted scripts on a personal
+- 100 tasks/month is roughly 3 per day. If your workflow fires more than that, Zapier's free tier is not your tool.
+- Make's 1,000 operations/month sounds generous until you learn that a single scenario with 5 modules consumes 5 operations per run.
+- Apps Script's 90 minutes/day is
