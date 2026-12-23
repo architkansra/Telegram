@@ -1,88 +1,99 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Actually Pay the Bills
+# How I Built Three Automation Micro-SaaS Products That Pay My Mortgage
 
-I started automating things because I hated doing the same task twice. Three years later, three different automation streams cover my mortgage. None of them are passive — they all need maintenance — but they're all built on skills I already had as a developer.
+I didn't set out to build a portfolio of automation tools. I set out to stop doing the same manual tasks for clients who kept asking for the same things.
 
-Here's what actually worked, what didn't, and the numbers behind each one.
-
-## Hustle 1: Shopify Store Automations for Merchants
-
-**What it is:** Custom apps and scripts that handle inventory sync, order routing, and customer segmentation for small Shopify stores.
-
-**How I got the first client:** I posted in a niche Facebook group for print-on-demand sellers. Someone complained about manually copying orders from Shopify to their fulfillment spreadsheet every morning. I built a 200-line Node script that pulled orders via the Admin API, formatted them for their fulfillment partner's CSV spec, and emailed the file at 6 AM. Charged $300 setup + $150/month for hosting and monitoring.
-
-**Current state:** 12 clients. Average $400/month each. Total: ~$4,800/month.
-
-**Tech stack:** Node.js, Shopify Admin API (REST and GraphQL), PostgreSQL for logging, hosted on a $20/month DigitalOcean droplet with PM2.
-
-**The hard part:** Shopify's API rate limits. The 2023-01 version changed how `X-Shopify-Shop-Api-Call-Limit` headers work. I spent a weekend rewriting the queue system to use leaky-bucket throttling. Now each client gets their own worker process so one store's burst doesn't stall the others.
-
-**Revenue breakdown per client:**
-- Setup: $300–$800 (one-time)
-- Monthly retainer: $150–$500 depending on order volume
-- Emergency fixes: $100/hour, maybe 2–3 hours/quarter per client
-
-**Time investment now:** 4–6 hours/week. Mostly monitoring logs, handling API version upgrades twice a year, and onboarding new clients.
+Three years later, three small products cover my mortgage payment. Here's exactly how each one works, what it earns, and what I'd do differently.
 
 ---
 
-## Hustle 2: Lead Gen Scraping for Local Service Businesses
+## Product 1: Invoice Parser → Accounting Software Sync
 
-**What it is:** Automated lead collection from public sources (Google Maps, Yelp, Angie's List, county permit databases) delivered as cleaned CSV/Google Sheets to roofers, HVAC companies, and solar installers.
+**The problem:** A bookkeeping client sent me 40-60 PDF invoices monthly. Their accountant needed them in QuickBooks. I was manually typing line items.
 
-**How I got the first client:** Cold emailed 50 roofing companies in my metro area. Subject line: "I found 200 homeowners who pulled roof permits last month — want the list?" Three replied. One paid $500 for a test run. Closed a $1,200/month retainer after the first delivery converted 3 jobs.
+**The build:** Python + pdfplumber for extraction, regex for vendor/date/amount/line-items, QuickBooks Online API for push. Hosted on a $5 DigitalOcean droplet with a cron job running 6 AM daily.
 
-**Current state:** 7 clients. $1,200–$2,500/month each. Total: ~$14,000/month.
+**Revenue:** $480/month from 4 clients at $120/month each. One client pays $200 because they have 200+ invoices/month.
 
-**Tech stack:** Python (Playwright for JS-heavy sites, requests+lxml for static), Redis for deduplication, Postgres for storage, Apache Airflow for scheduling. Deployed on a $40/month Hetzner dedicated server (needed the CPU for parallel browser contexts).
+**Stack details:**
+- `pdfplumber` > PyPDF2 for table extraction accuracy
+- QuickBooks OAuth2 token refresh handled by a 40-line wrapper I wrote
+- SQLite for idempotency keys (prevents duplicate invoices on re-runs)
+- 94% extraction accuracy on first pass; the rest go to a manual review queue
 
-**The hard part:** Site structure changes. Yelp redesigned their search results page last quarter and broke 3 of my 12 scrapers. I now budget 10% of revenue for "selector maintenance" — a quarterly sprint where I verify every selector against live pages and update the Page Object classes.
-
-**Legal/ethical guardrails I actually follow:**
-- Only public data, no login walls
-- Respect `robots.txt` and `Crawl-delay`
-- One request per 2–3 seconds per domain
-- No personal data beyond business name, phone, address
-- Clients sign a data-use addendum
-
-**Revenue breakdown per client:**
-- Setup: $1,000–$2,500 (scraper development + first delivery)
-- Monthly: $1,200–$2,500 (weekly deliveries + schema updates)
-- Ad-hoc: $200 per custom source addition
-
-**Time investment now:** 8–10 hours/week. Scraper maintenance is the bulk. New client onboarding takes ~20 hours over two weeks.
+**The trade-off:** PDF formats break extraction. A vendor changes their template and I spend 30 minutes updating regex. I charge enough to absorb this, but it's not passive.
 
 ---
 
-## Hustle 3: Notion → PDF Report Generator for Agencies
+## Product 2: Etsy Order → Printful + Google Sheets Dashboard
 
-**What it is:** Agencies store client reporting data in Notion databases. My tool pulls the data, applies a branded template, generates a PDF, and emails it to the client on a schedule.
+**The problem:** A jewelry seller manually copied 15-25 orders daily from Etsy to Printful, then updated a spreadsheet for their virtual assistant.
 
-**How I got the first client:** I was *that* agency's contractor. Their account manager spent 3 hours every Friday copying numbers from Notion into InDesign. I built a proof-of-concept in a weekend using Notion's API and `pdfmake`. They paid $2,000 for the v1 and $400/month after.
+**The build:** Etsy webhook → Cloudflare Worker (free tier) → Printful API → Google Sheets API. The worker validates SKU mapping, handles variant mismatches, logs failures to a Discord webhook.
 
-**Current state:** 5 agency clients. $400–$900/month each. Total: ~$3,200/month.
+**Revenue:** $320/month from 2 sellers at $160/month. One churned after 8 months when they switched to Shopify.
 
-**Tech stack:** TypeScript, Notion SDK, `pdfmake` for PDF generation (chose over Puppeteer for speed — 200ms vs 3s per report), SendGrid for email, hosted on Vercel Pro ($20/month).
+**Stack details:**
+- Cloudflare Workers: 100k requests/day free, sub-50ms latency
+- Printful's rate limit: 100 req/min — I batch with 500ms delays
+- Google Sheets as "database" because the sellers already lived there
+- Idempotency via Etsy receipt ID stored in Workers KV
 
-**The hard part:** Notion's API doesn't support webhooks. I poll every 15 minutes using a cron job. The 3 requests/second limit means I stagger clients across different minute offsets. Also, rich text parsing is a nightmare — Notion returns nested block trees. I wrote a recursive transformer that handles 90% of cases; the other 10% I fix manually when clients complain.
-
-**Revenue breakdown per client:**
-- Setup: $1,500–$3,000 (template building + Notion schema mapping)
-- Monthly: $400–$900 (generation + delivery + template tweaks)
-- Template revisions: $150/hour after first 2 hours/month included
-
-**Time investment now:** 2–3 hours/week. Mostly template adjustments when clients rebrand.
+**The limitation:** Etsy's webhook reliability is ~99.2%. Missed orders require a daily reconciliation cron. I built a "replay last 7 days" button in the admin panel for this.
 
 ---
 
-## The Honest Limitation Nobody Talks About
+## Product 3: Notion Content Calendar → Multi-Platform Publisher
 
-**Client concentration risk.** My top 3 clients across all three hustles represent 42% of total revenue. If one roofing company switches to a cheaper offshore scraper, or one agency hires an internal ops person, I lose $2,500–$3,000/month overnight.
+**The problem:** A content agency managed 12 clients in Notion. Their team manually copied posts to Buffer, Later, and Meta Business Suite.
 
-I've tried to mitigate this by:
-- Contract minimums (3-month notice for cancellation)
-- Diversifying across industries (roofing ≠ HVAC ≠ solar)
-- Building "switching cost" into the product (custom templates, proprietary deduplication logic)
+**The build:** Notion webhook (via Pipedream, $19/mo) → content normalization → platform-specific formatters → respective APIs. Posts schedule at the time specified in Notion's "Publish Date" property.
 
-But the risk is real. I keep 6 months of expenses in a separate account
+**Revenue:** $650/month from 3 agencies. Pricing: $150 base + $50/client beyond 3.
+
+**Stack details:**
+- Pipedream handles Notion's flaky webhooks and retry logic
+- Platform formatters: 200 lines each for character limits, hashtag handling, image aspect ratios
+- Notion relation properties map to client workspaces — one database, multiple outputs
+- Failed publishes create a Notion task assigned to the account manager
+
+**Honest constraint:** LinkedIn's API requires organization admin approval per client. Onboarding takes 2-3 days of back-and-forth. I document this upfront now.
+
+---
+
+## What I'd Tell Someone Starting Today
+
+**Charge monthly, not per-task.** Per-task sounds safer but creates unpredictable revenue and incentivizes you to avoid volume. Monthly aligns you with the client's growth.
+
+**Build for one specific person first.** All three products started as internal tools for a single client. I productized only after they'd used it for 60+ days without me touching it.
+
+**Instrument everything.** Every product has:
+- Daily success/failure counts in a private Grafana dashboard
+- Slack alerts on >5% failure rate
+- Monthly revenue per client in a Notion table I review quarterly
+
+**The real limitation nobody mentions:** Client churn hurts more than technical debt. Losing one $160/month client means finding a new one *and* rebuilding trust. I now require 3-month minimum contracts with 30-day cancellation notice.
+
+---
+
+## Numbers Summary
+
+| Product | Monthly Revenue | Clients | Infra Cost | My Time/Month |
+|---------|----------------|---------|------------|---------------|
+| Invoice Parser | $480 | 4 | $12 | 2-3 hrs |
+| Etsy→Printful | $320 | 2 | $0 | 1 hr |
+| Notion Publisher | $650 | 3 | $29 | 4-5 hrs |
+| **Total** | **$1,450** | **9** | **$41** | **7-9 hrs** |
+
+---
+
+## The Part That Doesn't Scale
+
+I still handle support personally. When a client's Notion workspace breaks because they renamed a property, I fix it. When Printful changes their API, I patch the worker. This is 90% of the work and why I'll never have 100 clients.
+
+But $1,450/month for 9 hours of maintenance? I'll take that trade-off.
+
+---
+
+*Want the repo templates? I've open-sourced the core patterns at github.com/[username]/automation-starters — MIT licensed, no warranty, use at your own risk.*
