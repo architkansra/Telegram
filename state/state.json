@@ -32,15 +32,14 @@
   "last_commit": "12538fc17290c2af9478c6a9b2ec34df291f5e0d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How a UK tax accountant built a \u00a33,200/mo AI agent that drafts HMRC appeal lette",
+    "topic": "a-gumroad-workflow-that-turns-chatgpt-meeting-notes-into-sop-packs-for-agencies",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
-    "i-can-t-give-you-that-tokenizer": 1797936723.559716,
     "100-hour-workweeks-job-cuts-inside-oracle-s-263-billion-ai-g": 1797937260.4194274,
     "deepseek-prices-may-be-causing-anthropic-to-influence-govern": 1797937624.513044,
     "claude-won-t-finish-an-xss-audit-on-my-own-website-without-d": 1797938167.1730087,
@@ -232,7 +231,8 @@
     "how-a-solo-developer-turned-a-notion-ai-template-into-4-200-": 1798020178.0624418,
     "a-no-code-micro-saas-that-turns-expired-domain-backlink-data": 1798022485.778214,
     "i-built-a-19-notion-template-that-auto-turns-client-meeting-": 1798022519.1361518,
-    "how-a-uk-tax-accountant-built-a-3-200-mo-ai-agent-that-draft": 1798022818.1623306
+    "how-a-uk-tax-accountant-built-a-3-200-mo-ai-agent-that-draft": 1798022818.1623306,
+    "a-gumroad-workflow-that-turns-chatgpt-meeting-notes-into-sop": 1798023195.6160688
   },
   "warmup": {
     "last_run": "2026-12-23 10:08",
