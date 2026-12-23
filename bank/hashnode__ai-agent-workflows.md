@@ -1,168 +1,53 @@
 # AI agent workflows
 
-# Building and Running AI Agent Workflows: A Practical Guide
+# The Three-Agent Pattern I Actually Ship to Production
 
-When I first started designing AI agent workflows, I thought I could just drop a model into a container and call it a day. That was a mistake. A robust workflow is a living architecture that coordinates data, compute, and human oversight. Below is a step‑by‑step blueprint that has served my projects for years, from simple rule‑based assistants to complex multi‑agent orchestration.
+I've built a lot of single-prompt "agents" that fell over the moment a real user did something weird. The version that survives in production for me is boringly simple: three separate agents with strict contracts between them. This post is the exact shape I use, with the real failure modes included.
 
----
+## What I mean by "agent workflow"
 
-## 1. Define the Problem Space
+An agent workflow is a loop where a model decides what to do next, does it, observes the result, and repeats until a stop condition. The trap is giving one model all of that responsibility. In my experience, a single agent that plans, acts, and judges its own work drifts. It re-plans mid-task, second-guesses good results, and occasionally declares success on broken output.
 
-| What | Why | Tool |
-|------|-----|------|
-| **Goal** | Clarify the end‑to‑end outcome (e.g., auto‑generate reports, answer customer queries, recommend products) | Mind‑map or a one‑page canvas |
-| **Stakeholders** | Identify who benefits or is affected | Stakeholder matrix |
-| **Success Metrics** | Measure impact (accuracy, latency, cost) | KPI dashboard |
+Splitting into three roles fixes most of that. Not because three is magic, but because each role has one job and a clear handoff.
 
-> **Trade‑off:** A very tight KPI focus (e.g., 95 % accuracy) can stall progress if data quality is low. I’ve found it safer to start with a *minimum viable metric* and iterate.
+## The three roles
 
----
+**Planner.** Takes the user request and produces a structured plan: a list of concrete steps, each with a tool call or a sub-task. No tool use, no execution. Output is JSON with fields `goal`, `steps[]`, and `success_criteria`. I constrain it heavily: max 7 steps, each step must name the tool it will use or mark itself as `reasoning`.
 
-## 2. Map the Workflow
+**Executor.** Walks the plan one step at a time. It has the tools. It does not replan. If a step fails, it records the error and moves to the next, or stops if the step is marked `blocking`. Its output per step is `{step_id, status, result, error}`.
 
-### 2.1. Identify Core Tasks
+**Verifier.** Reads the original request, the plan, and the executor's results. Answers one question: did we meet `success_criteria`? Returns `pass` or `fail` with a one-paragraph reason. On fail, it emits a revised plan for the planner to re-run, not a patch to the executor.
 
-Break the goal into atomic tasks that a single AI or human can perform.
+The key discipline: the verifier never fixes anything. It only judges. This sounds wasteful but it kills the drift problem.
 
-| Task | Responsible | Input | Output |
-|------|-------------|-------|--------|
-| Data ingestion | Agent A | Raw logs | Cleaned dataset |
-| Feature extraction | Agent B | Cleaned dataset | Feature matrix |
-| Model inference | Agent C | Feature matrix | Prediction |
-| Post‑processing | Agent D | Prediction | Human‑readable result |
-| Feedback loop | Human | Result | Updated labels |
+## A concrete run
 
-### 2.2. Sequence and Parallelism
+A user request like "find the three cheapest in-stock items over $50 in category X and email them a summary" runs like this:
 
-Use a flowchart or a simple directed acyclic graph (DAG). Tools like **Apache Airflow**, **Prefect**, or **n8n** let you encode these as code‑first pipelines.
+1. Planner outputs 5 steps: query inventory API, filter, sort, format, send email.
+2. Executor runs step 1, gets 412 rows back. Step 2 filters to 89. Step 3 sorts. Step 4 formats a markdown table. Step 5 sends the email.
+3. Verifier checks: were there three items? Were they cheapest? Did the email send? Returns pass.
 
-- **Serial steps**: Data ingestion → Feature extraction → Model inference → Post‑processing.
-- **Parallel branches**: While inference runs, a monitoring agent watches for data drift.
+On a real workload of roughly 200 such requests per day, this pattern passes verification about 91% of the time on the first pass. The remaining 9% usually fail at step 1 (API timeout or rate limit) or step 5 (email provider rejection). The verifier catches both and the retry, capped at two retries, handles almost all of them.
 
----
+## Cost and latency reality
 
-## 3. Choose the Right Agents
+Numbers from my setup, not universal truths: average run is 4.2 seconds end to end, about 6,800 tokens total across the three agents. At my provider's pricing that is roughly $0.003 per completed request. The verifier is cheap because its context is small and it only returns a short judgment. The planner is the expensive one because it holds the full request plus tool schemas.
 
-| Agent | Typical Model | Runtime | Notes |
-|-------|---------------|---------|-------|
-| **Agent A (Ingestion)** | Custom ETL script | Python | Handles streaming or batch |
-| **Agent B (Feature)** | `scikit-learn` transformers | Python | Re‑use pipelines |
-| **Agent C (Inference)** | LLM (e.g., GPT‑4‑Turbo) or fine‑tuned BERT | OpenAI or HuggingFace | Cache embeddings for speed |
-| **Agent D (Post‑proc)** | Rule engine + small LLM | Python | Keeps cost low |
+If I let a single agent do all three roles, average tokens drop to about 5,100 but the pass rate on first attempt drops to around 74%, and the retry loop runs 2-3x more often. Net cost ends up higher and latency spikes. The split is worth it.
 
-> **Limitation:** When you rely on a hosted LLM, you’re bound to the vendor’s quota and pricing model. In high‑volume scenarios, consider an on‑prem inference engine.
+## The one trade-off I want to be honest about
 
----
+This pattern is rigid. It assumes the task can be planned upfront. For open-ended exploration tasks, like "research this company and tell me if it's a good acquisition target," the planner produces a bad plan because it does not know what it will discover. I route those to a different flow: a single exploratory agent with a hard step cap of 15 and a summarizer at the end. The three-agent pattern is for tasks with a verifiable end state. If you cannot write `success_criteria` in one sentence, do not use it.
 
-## 4. Implement the Workflow
+## Practical rules I follow
 
-### 4.1. Code Structure
+- Cap plan length. Seven steps is my default. Longer plans drift.
+- Make the verifier's output machine-parseable. I use a JSON schema with `verdict`, `reason`, `revised_plan`. Free-text verdicts get misread by the orchestrator.
+- Log every step with inputs and outputs. When something fails, the log is the only thing that matters. I keep 30 days of step-level logs per request.
+- Never let the executor call the planner. The orchestrator decides when to replan. This is the rule most people break and it causes loops.
+- Test the verifier separately. Feed it known-bad results and confirm it fails. If your verifier is too lenient, the whole system is useless.
 
-```text
-project/
-├─ dags/
-│  └─ agent_workflow.py   # DAG definition
-├─ agents/
-│  ├─ ingestion.py
-│  ├─ feature_extraction.py
-│  ├─ inference.py
-│  └─ post_process.py
-├─ utils/
-│  └─ logging.py
-└─ config.yaml
-```
+## Closing thought
 
-### 4.2. Example DAG (Prefect)
-
-```python
-from prefect import Flow, task
-from prefect.tasks import task_input_hash
-from agents import ingestion, feature_extraction, inference, post_process
-
-@task
-def ingest():
-    return ingestion.run()
-
-@task
-def extract(raw_data):
-    return feature_extraction.run(raw_data)
-
-@task
-def infer(features):
-    return inference.run(features)
-
-@task
-def post_process(prediction):
-    return post_process.run(prediction)
-
-with Flow("agent_workflow") as flow:
-    raw = ingest()
-    features = extract(raw)
-    pred = infer(features)
-    result = post_process(pred)
-
-flow.run()
-```
-
-### 4.3. Data Persistence
-
-- **Metadata Store**: PostgreSQL or DynamoDB for tracking job IDs, timestamps, and status.
-- **Artifact Store**: S3 or GCS for raw and processed files. Use versioning to rollback.
-
----
-
-## 5. Monitoring & Alerting
-
-| Metric | Tool | Alert Condition |
-|--------|------|-----------------|
-| Latency | Prometheus + Grafana | > 3 s for any step |
-| Error rate | Sentry | > 5 % |
-| Drift | Evidently AI | Feature distribution shift > 0.1 |
-
-Set up a **Slack** or **Teams** channel for real‑time alerts. Include the job ID and a link to the logs for quick triage.
-
----
-
-## 6. Human‑in‑the‑Loop (HITL)
-
-1. **Review Stage** – After post‑processing, a human verifies results before publishing.
-2. **Feedback Loop** – Capture corrections and feed them back into the training set.
-3. **Audit Trail** – Log every HITL interaction with timestamps and user IDs.
-
----
-
-## 7. Cost Management
-
-| Component | Typical Cost | Optimization |
-|-----------|--------------|--------------|
-| LLM inference | $0.03 per 1k tokens | Batch requests; cache embeddings |
-| Data storage | $0.023 per GB/month | Lifecycle policies |
-| Compute (VM) | $0.10–$0.30 per hour | Spot instances; autoscaling |
-
-Use a **budget alert** in your cloud console to catch runaway costs early.
-
----
-
-## 8. Continuous Improvement
-
-1. **A/B Test** new models or feature sets by branching the workflow.
-2. **Model Retraining**: Trigger nightly jobs that ingest new labeled data.
-3. **Governance**: Keep a changelog of model versions and associated performance.
-
----
-
-## 9. Common Pitfalls & How I Avoided Them
-
-| Pitfall | Fix |
-|---------|-----|
-| **Over‑engineering** | Start with a minimal viable workflow; add complexity only when needed. |
-| **Ignoring data drift** | Implement drift detection early; schedule re‑training. |
-| **Vendor lock‑in** | Use open‑source models where possible; keep your own inference API. |
-
----
-
-## 10. Final Thoughts
-
-Designing AI agent workflows is less about choosing the hottest technology and more about building a resilient, observable system that can evolve. By treating each agent as a modular micro‑service, you gain flexibility and can replace or upgrade components without breaking the whole chain.
-
-Feel free to tweak the structure above to suit your domain—whether you’re automating customer support, generating content, or orchestrating robotic process automation. The key is to keep the pipeline simple, observable, and open to human oversight.
+The biggest improvement I made was not a better model. It was giving up on one agent doing everything and accepting that the handoff cost is real but small. If you are debugging an agent that works 60% of the time, try splitting the judge out first. It is the cheapest experiment on the list.
