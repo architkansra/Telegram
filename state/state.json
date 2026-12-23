@@ -32,11 +32,11 @@
   "last_commit": "12538fc17290c2af9478c6a9b2ec34df291f5e0d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "the-47-dollars-i-wasted-on-make-com-before-switching-to-n8n-for-my-etsy-shop",
+    "topic": "How a solo creator used a $12 Make.com scenario to auto-generate weekly Etsy lis",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "medium",
     "used_by": [
-      "bluesky"
+      "medium"
     ]
   },
   "topic_blocklist": {
@@ -233,13 +233,14 @@
     "i-built-a-19-notion-template-that-auto-turns-client-meeting-": 1798022519.1361518,
     "how-a-uk-tax-accountant-built-a-3-200-mo-ai-agent-that-draft": 1798022818.1623306,
     "a-gumroad-workflow-that-turns-chatgpt-meeting-notes-into-sop": 1798023195.6160688,
-    "the-47-dollars-i-wasted-on-make-com-before-switching-to-n8n-": 1798023335.9461553
+    "the-47-dollars-i-wasted-on-make-com-before-switching-to-n8n-": 1798023335.9461553,
+    "how-a-solo-creator-used-a-12-make-com-scenario-to-auto-gener": 1798023435.5134864
   },
   "warmup": {
-    "last_run": "2026-12-23 10:08",
-    "spent": 17,
+    "last_run": "2026-12-23 10:57",
+    "spent": 40,
     "queue_posts": 8,
-    "bank_posts": 1
+    "bank_posts": 11
   },
   "posting_pause": false,
   "initial_fill_done": true,
