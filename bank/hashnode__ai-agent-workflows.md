@@ -1,159 +1,62 @@
 # AI agent workflows
 
-# Building and Running AI Agent Workflows
+# I Built a 4-Step AI Agent Workflow That Replaces My Monday Morning Routine
 
----
+I used to spend the first ninety minutes of every Monday doing the same mechanical work: skimming overnight emails, pulling metrics from three dashboards, summarizing them, and drafting a status update for my team. It was not hard work. It was just work. So I built an agent workflow to do it, and it has been running for months without me touching it.
 
-## 1. Why an AI Agent Workflow?
+This is the exact setup. No framework marketing, no theoretical agent diagrams. Just the workflow, the tools, and what I had to fix along the way.
 
-When you let an AI model do more than answer a single question, you need a system that can:
+## The workflow at a glance
 
-- **Track the state** of the task (which step is next, what data is ready).
-- **Orchestrate multiple calls** to different models or APIs.
-- **Persist data** so you can resume or audit the process.
-- **Handle failures** without losing progress.
+The agent runs four steps in sequence, each feeding the next:
 
-A workflow is the skeleton that turns a collection of model calls into a repeatable, maintainable process.
+1. **Collect** — pull unread emails from a shared inbox, fetch yesterday's metrics from two internal dashboards, and read a shared notes doc where the team logs blockers.
+2. **Normalize** — convert everything into a single structured JSON object with fixed fields (sender, subject, priority, metric name, value, blocker text).
+3. **Synthesize** — generate a one-page status summary with three sections: wins, risks, asks.
+4. **Distribute** — post the summary to a Slack channel and email it to a distro list.
 
----
+The total runtime is roughly four minutes. The agent only needs to make decisions at step three, where it classifies each item as a win, a risk, or an ask, and at step four, where it decides which risks are urgent enough to tag specific people.
 
-## 2. Core Components of a Workflow
+## The tools I actually use
 
-| Component | Purpose | Typical Tool |
-|-----------|---------|--------------|
-| **Trigger** | Starts the workflow (user input, webhook, cron). | Custom web server, Zapier, AWS EventBridge |
-| **State Store** | Holds intermediate data and metadata. | PostgreSQL, SQLite, Redis, Firestore |
-| **Orchestrator** | Decides next step, passes data, handles loops. | Temporal, Airflow, Step Functions, custom script |
-| **Agents** | The AI models that perform work (LLMs, vision, retrieval). | OpenAI GPT‑4, Claude, Gemini, custom fine‑tuned model |
-| **Action Executors** | Convert agent output into real actions (API calls, file writes). | Custom code, HTTP clients, SDKs |
-| **Error Handler** | Retries, fallbacks, alerts. | Same orchestrator or external monitoring (Sentry) |
+I kept the stack boring on purpose:
 
----
+- **OpenAI's API** with function calling for the decision steps. I tried a dedicated agent framework first and spent two weeks fighting abstractions. Raw API calls with structured output were easier to debug.
+- **n8n** for orchestration. It handles the polling, retries, and error logging. I self-host it on a $6/month VPS.
+- **Python scripts** for the dashboard scraping and JSON normalization. About 180 lines total.
+- **Slack and Gmail APIs** for distribution.
 
-## 3. Step‑by‑Step Example: “Generate a Product Description”
+The reason I mention n8n specifically: it gives me a visual execution log. When the agent does something odd, I can click into the node and see the exact payload. That saved me roughly six hours of debugging in the first month.
 
-> **Goal:** Receive a product name, fetch specifications, and produce a compelling description.
+## The prompt structure that made it reliable
 
-### 3.1. Trigger
+The failure mode early on was the model hallucinating priorities. It would label a routine metric dip as a "risk" and page someone unnecessarily. Two changes fixed this:
 
-```python
-# Flask endpoint
-@app.post("/describe")
-def describe():
-    data = request.json
-    product_id = data["product_id"]
-    workflow_id = orchestrator.start("product_description", {"product_id": product_id})
-    return {"workflow_id": workflow_id}
-```
+First, I gave it a rubric instead of a vibe. The system prompt contains a table: a metric is a risk only if it dropped more than 15% week-over-week or missed a stated target by more than 10%. Vague instructions produced vague decisions.
 
-### 3.2. Persist Initial State
+Second, I forced a reasoning trace before the final classification. The model must output, in order: the raw fact, the threshold check, the classification. Only after those three lines does it emit the JSON. This cut false positives from roughly one in four runs to about one in twenty.
 
-```sql
-INSERT INTO workflows (id, name, status, payload)
-VALUES ($1, 'product_description', 'running', '{"product_id": "123"}');
-```
+## What I had to fix that I did not expect
 
-### 3.3. Orchestrator Logic (Pseudo‑Python)
+Three things went wrong in the first weeks:
 
-```python
-def product_description_workflow(state):
-    # Step 1: Retrieve specs
-    specs = api_fetch_specs(state.payload["product_id"])
-    state.update({"specs": specs})
-    persist(state)
+**Email threading.** The inbox has reply chains. My first version summarized every message in a thread separately, producing five summaries of the same conversation. I fixed it by deduplicating on thread ID and only reading the latest message plus the original subject.
 
-    # Step 2: Ask LLM for draft
-    prompt = f"Write a short, engaging product description for: {specs}"
-    draft = llm.generate(prompt)
-    state.update({"draft": draft})
-    persist(state)
+**Metric staleness.** One dashboard updates at 6 a.m. If the agent ran at 5:30 a.m., it summarized old numbers. I moved the cron trigger to 6:15 a.m. and added a staleness check: if the data timestamp is older than thirty minutes, the agent skips that source and notes it as missing rather than summarizing stale data.
 
-    # Step 4: Review & polish
-    polish_prompt = f"Polish the following description:\n\n{draft}"
-    polished = llm.generate(polish_prompt)
-    state.update({"polished": polished, "status": "completed"})
-    persist(state)
-```
+**Over-verbosity.** The first summaries were 800 words. Nobody reads 800 words on Monday morning. I added a hard token cap in the prompt and a post-processing truncation at 300 words. The useful information did not shrink. The fluff did.
 
-### 3.4. Action Executor
+## The honest limitation
 
-```python
-def api_fetch_specs(product_id):
-    resp = requests.get(f"https://api.example.com/products/{product_id}")
-    resp.raise_for_status()
-    return resp.json()
-```
+This workflow works because the inputs are predictable. Emails, dashboards, and a notes doc have stable formats. The agent is not doing open-ended research or creative work. The moment I tried pointing it at unstructured sources, like raw meeting transcripts, the quality fell apart and I spent more time correcting it than it saved. So I kept the agent's scope narrow and manual for anything open-ended.
 
-### 3.5. Error Handling
+If your inputs are messy, clean them first. The agent is not a cleanup tool. It is a compression tool.
 
-```python
-try:
-    result = api_fetch_specs(...)
-except requests.HTTPError as e:
-    if e.response.status_code == 404:
-        state.update({"status": "failed", "error": "Product not found"})
-    else:
-        retry_or_fail(state)
-```
+## Results after four months
 
----
+- Monday morning routine: from 90 minutes to about 5 minutes of reading the summary.
+- The summary gets read by roughly 70% of the team, based on Slack link clicks.
+- I maintain it in about 2 hours per month, mostly prompt tweaks when a dashboard changes format.
+- Total cost: under $4 per month in API spend.
 
-## 4. Tools & Libraries That Make It Easy
-
-| Use‑case | Library / Service | Why |
-|----------|------------------|-----|
-| **Orchestration** | **Temporal** | Fine‑grained retries, stateful workflows, language‑agnostic SDKs. |
-| | **Airflow** | DAG visualisation, scheduling, rich plugin ecosystem. |
-| | **Node‑JS** with **BullMQ** | Simple queue‑based workflows, Redis persistence. |
-| **State Store** | **PostgreSQL** | ACID guarantees, JSONB for flexible schema. |
-| | **Redis** | Fast in‑memory store, useful for short‑lived data. |
-| | **FireStore** | Serverless, auto‑scaling, easy integration with Firebase. |
-| **LLM Integration** | **OpenAI SDK** | Straightforward calls, built‑in token limits. |
-| | **LangChain** | Chain multiple models, prompt templating, memory handling. |
-| **Monitoring** | **Sentry** | Capture unhandled exceptions, performance traces. |
-| | **Grafana** | Visualise workflow metrics from Prometheus. |
-
----
-
-## 5. Trade‑off: Simplicity vs. Reliability
-
-- **Simplicity**: A single script that calls the model and writes the result works fine for prototypes.  
-  *Pros*: Minimal code, quick to iterate.  
-  *Cons*: No retries, no state persistence → data loss on crashes, hard to debug.
-
-- **Reliability**: Using a dedicated orchestrator (Temporal or Airflow) with a durable state store guarantees that even if a worker dies, the workflow can resume.  
-  *Pros*: Resilience, auditability, clear failure handling.  
-  *Cons*: Requires more setup, additional infrastructure cost.
-
-Choose the level of complexity that matches your risk tolerance and scale.
-
----
-
-## 6. Common Pitfalls and How to Avoid Them
-
-1. **Hard‑coding LLM prompts**  
-   *Fix*: Store prompts in a versioned file or database and use templating.
-
-2. **Ignoring token limits**  
-   *Fix*: Trim input, use summarization agents, or split long content into chunks.
-
-3. **No retry policy**  
-   *Fix*: Implement exponential backoff for transient errors (network, rate limits).
-
-4. **Lack of observability**  
-   *Fix*: Log every state transition, expose metrics (running, succeeded, failed).
-
-5. **Security leaks**  
-   *Fix*: Encrypt sensitive data in transit and at rest, restrict IAM roles.
-
----
-
-## 7. Wrap‑Up
-
-An AI agent workflow turns a set of model calls into a dependable business process. By clearly separating triggers, state, orchestration, agents, and action executors, you can build systems that:
-
-- Scale horizontally.
-- Recover gracefully from failures.
-- Provide audit trails for compliance.
-
-Start small, iterate, and layer in orchestration only when the complexity demands it. Happy building!
+The agent did not replace thinking. It replaced gathering. That distinction matters. I still decide what to do about the risks it surfaces. I just start Monday already knowing what they are.
