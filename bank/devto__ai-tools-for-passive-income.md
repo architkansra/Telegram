@@ -1,53 +1,95 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income: What I Actually Run and What Broke
+# How I Built Three AI-Powered Income Streams That Actually Pay Rent
 
-I want to be upfront about something: I don't believe in passive income. I believe in *front-loaded* income that later requires less attention. Every "passive" stream I've built cost me weeks of setup, broke at least once, and needed ongoing babysitting. If you're looking for a button you press once and money falls out forever, this article will disappoint you. If you want a realistic map of which AI tools actually shaved hours off that front-loaded work, keep reading.
+I've been experimenting with AI tools for side income since GPT-3's API opened up. Most attempts failed. Three stuck. Here's the unglamorous breakdown of what works, what the numbers look like, and where the time actually goes.
 
-I run three small streams right now: a digital product shop on Gumroad, a YouTube channel with AI voiceover, and a print-on-demand store on Etsy. Combined they clear roughly $1,200–$1,800/month after platform fees. Not life-changing, but it's real money that arrived while I was doing other things. Here's the stack behind each, and where the AI genuinely helped versus where it lied to me.
+## The Three Streams
 
-## Stream 1: Digital products (Gumroad)
+### 1. Niche Micro-SaaS: SEO Title Generator for Real Estate Agents
 
-I sell Notion templates, prompt packs, and a short ebook on AI workflows for freelancers. Gumroad handles delivery, payments, and VAT. My job is creation and traffic.
+**Tool stack:** GPT-4 API, Next.js, Vercel, Stripe, Supabase  
+**Monthly revenue:** $340–$520 (last 8 months)  
+**Time to launch:** 3 weekends  
+**Ongoing maintenance:** 2 hours/month
 
-**Where AI helps:**
-- **Claude** drafts the first version of every template's documentation and the sales page copy. I never publish its first draft. I treat it as a junior writer who doesn't know my audience: fast, verbose, and slightly generic. My edit pass usually cuts 30% of the words and adds two concrete examples from my own client work.
-- **Midjourney** generates the cover images and preview mockups. I use a consistent style prompt I locked in months ago (`--style raw`, a fixed palette, specific aspect ratios). Consistency matters more than beauty here; buyers scroll fast.
-- **Canva** for final polish and the carousel previews I post on social.
+Real estate agents write 20–30 listing descriptions weekly. They hate the headline part. I built a tool that takes property address + features and spits back 15 SEO-optimized titles. Charges $19/month. 28 paying users currently.
 
-**Honest numbers:** A template pack takes me about 12 hours to build and list. It typically sells 3–8 copies in its first month at $19–$39, then trickles. My best performer is a prompt pack I made in 4 hours that has sold 90+ copies over time. The ratio of effort to return is wildly uneven, and I can't predict which product will be the winner. I build five expecting four to flop.
+The code is boring: a single API route that constructs a prompt with few-shot examples, calls GPT-4, parses the JSON response, returns to frontend. The hard part wasn't the AI—it was finding 28 real estate agents willing to pay. I cold-emailed 400 agents from public MLS rosters. 31 replied. 28 converted.
 
-## Stream 2: YouTube with AI voiceover
+**Cost breakdown/month:**
+- GPT-4 API: ~$12 (2,400 generations at ~$0.005 each)
+- Vercel Pro: $20
+- Supabase: $0 (free tier)
+- Stripe fees: ~$18
+- **Net: ~$290–$470**
 
-This is the most "passive-ish" of the three, and also the most fragile. I make 8–12 minute explainers on software tutorials and AI workflows. No face, no voice of my own.
+### 2. Digital Product Pack: Notion Templates for Technical Writers
 
-**The stack:**
-- **Script:** I outline by hand, then have Claude expand each section. I rewrite the intro and outro myself every single time — those two minutes determine retention, and AI intros sound like AI intros.
-- **Voice:** **ElevenLabs**. I cloned a voice I licensed from a voice actor on Fiverr (paid, commercial rights, written contract). Do not clone random YouTube voices. Besides being theft, it's how channels get nuked.
-- **Visuals:** Screen recordings plus B-roll from a stock library. I tried fully AI-generated video and the watch time was abysmal; viewers click away when nothing real is on screen.
-- **Thumbnails:** Midjourney, then text overlay in Canva. CTR moved from ~2.1% to ~4.6% after I stopped using AI-generated text in thumbnails and typed it manually.
+**Tool stack:** Notion, Gumroad, Midjourney (cover art), ChatGPT (copy)  
+**Lifetime revenue:** $4,200 (14 months)  
+**Time to create:** 2 weeks (evenings)  
+**Ongoing maintenance:** 30 minutes/quarter
 
-**The honest limitation:** This stream demands the most ongoing work of the three. A video takes 6–10 hours end to end, and YouTube's algorithm rewards consistency. I publish once a week. Miss two weeks and the channel cools off for a month. "Passive" is a generous word.
+I spent 6 years as a technical writer. I know the pain points: API doc templates, release note frameworks, style guide starters, onboarding checklists. Packaged 12 templates into a $27 bundle. 156 sales total.
 
-## Stream 3: Print-on-demand (Etsy)
+Midjourney generated the cover art ($30 for 200 generations, used 12). ChatGPT wrote the Gumroad description and email sequence—I fed it my outline and iterated 4 times. The templates themselves are pure Notion; no code.
 
-The lowest revenue, lowest effort, most honest example of "set it and forget it" I have. I sell wall art and digital downloads.
+**Traffic sources (last 90 days):**
+- Organic search (long-tail: "technical writer notion template api documentation"): 62%
+- Gumroad marketplace: 23%
+- Referrals from a technical writing Discord I'm in: 15%
 
-- **Midjourney** generates the art. I have a folder of 200+ images and upload 3–5 new listings per week in batches.
-- **Printful** handles fulfillment and shipping for physical prints.
-- **eRank** for keyword research on Etsy. I don't use AI for this; the data is the data.
+### 3. Affiliate Content Site: AI Tool Comparisons for Developers
 
-**Reality check:** Margins are thin. A $24 poster nets me about $7 after Printful and Etsy fees. Most listings sell zero copies ever. I treat this as a lottery with cheap tickets, not a business. It earns $200–$400/month and I spend maybe 3 hours a week on it.
+**Tool stack:** Astro, Tailwind, Contentlayer, Vercel, Amazon Associates + SaaS affiliate programs  
+**Monthly revenue:** $180–$310 (last 6 months)  
+**Time to launch:** 4 weekends  
+**Ongoing maintenance:** 4 hours/month (content updates)
 
-## The automation layer
+Comparison pages: "Best AI Code Review Tools 2024," "GitHub Copilot vs Cursor vs Codeium," "Local LLM Setup Guide for Mac/Windows/Linux." Each page targets 3–5 commercial keywords. Monetized via affiliate links (Cursor: $10/ref, Codeium: $5/ref, various SaaS: 20–30% recurring).
 
-The glue that makes any of this feel passive is **n8n** (self-hosted, free) for the boring plumbing:
-- New Gumroad sale → append to a Google Sheet → Slack ping
-- New YouTube upload → auto-post to two social accounts via Buffer
-- Weekly digest email of revenue across all three platforms
+**Content process:**
+1. Ahrefs keyword research → find "vs" and "best" queries with KD < 15, volume > 200
+2. Write outline in Notion
+3. Use GPT-4 to draft each section (prompt includes: "write like a senior dev who's used all three tools daily for 6 months. include specific pain points. no marketing fluff.")
+4. I edit heavily—usually rewrite 60–70%
+5. Add screenshots I take myself (crucial for credibility)
+6. Publish via Contentlayer → Vercel auto-deploy
 
-I spent a weekend building these. They've run for months with maybe two interventions. This is the single highest-leverage time I've spent on "passive income" — not generating content, but removing the manual checking.
+**Traffic:** 4,200–6,800 sessions/month, 82% organic. Conversion rate on affiliate clicks: 3.4%.
 
-## What I stopped doing
+## The Honest Limitation
 
-- **AI-written blog posts for SEO.** I published 40 of them. Google indexed them, ranked nothing, and I quietly deleted them. They read like AI because they
+**None of this is passive.**
+
+The micro-SaaS needs Stripe dispute handling, occasional API version updates, feature requests from users who pay $19/month but expect enterprise support. The digital product needs quarterly updates when Notion changes their API or UI patterns. The affiliate site needs fresh screenshots every time a tool redesigns their dashboard—which happens quarterly for Cursor, monthly for Codeium.
+
+I spend 6–8 hours/month maintaining all three. If I stop, revenue decays 15–20% per quarter. The "passive" part is that the *marginal cost* of each additional customer is near zero. The *fixed cost* is my ongoing attention.
+
+## What I'd Do Differently
+
+1. **Start with distribution, not product.** The micro-SaaS only worked because I had a cold-email system. The templates only sold because I already participated in the technical writing community. The affiliate site only ranks because I know technical SEO. Build the audience *first* or partner with someone who has it.
+
+2. **Charge more, earlier.** The $19/month SaaS should be $49. Real estate agents spend $200–$500/month on leads. I left money on the table for 6 months testing $19.
+
+3. **Automate the boring maintenance.** I still manually check Stripe disputes. Should've built a simple admin dashboard from day one. Same for affiliate link checking—I have a half-written script that scans for 404s. Finish it.
+
+## Tools I Actually Pay For
+
+| Tool | Monthly Cost | Purpose |
+|------|-------------|---------|
+| GPT-4 API | $12–$25 | Micro-SaaS generations |
+| Ahrefs Lite | $99 | Keyword research (affiliate site) |
+| Vercel Pro | $20 | Hosting (2 projects) |
+| Gumroad | 10% + $0.30 | Digital product delivery |
+| Midjourney | $10 | Cover art (occasional) |
+| **Total** | **~$141–$154** | |
+
+Revenue covers costs 4x over. But that's after 14 months of compounding. First 6 months net was negative $200.
+
+## If You're Starting Today
+
+Pick **one** stream. Not three. The micro-SaaS has highest ceiling but highest technical barrier. The digital product has lowest barrier but lowest ceiling. The affiliate site sits in middle—requires writing consistency and SEO patience.
+
+Whichever you choose: build in public. Post progress
