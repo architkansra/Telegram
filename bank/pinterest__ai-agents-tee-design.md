@@ -1,53 +1,94 @@
 # AI agents tee design
 
-# Designing AI‑Agent T‑Shirt Graphics That Perform on Pinterest  
+# Designing Tee Graphics with AI Agents: A Practical Workflow  
 
-I’ve been turning AI‑generated concepts into printable tee designs for a few years now, and the workflow that consistently drives clicks on Pinterest looks roughly like this.  
-
-## 1. Define the niche and the visual language  
-* **Target audience** – developers, data‑science students, and hobbyist makers who follow “AI art” boards.  
-* **Core motifs** – stylized neural‑network nodes, circuit‑board silhouettes, minimalist robot heads, and glitch‑style typography.  
-* **Color palette** – 3‑color max per design (e.g., #0A0A0A, #00FFAA, #FF3366) to keep screen‑print costs low and the pin thumbnail readable at 236 px width.  
-
-## 2. Prompt engineering in Midjourney v6 (or Stable Diffusion XL)  
-| Step | Prompt fragment | Reason |
-|------|----------------|--------|
-| Base | `vector illustration, flat design, 3‑color palette, centered composition` | Guarantees clean edges for screen printing. |
-| Subject | `AI agent, abstract neural network, subtle glitch effect` | Keeps the concept recognizable but not overly literal. |
-| Style | `retro‑futurism, 80s synthwave aesthetic, thick outlines` | Aligns with the visual language that Pinterest users repin. |
-| Technical | `--ar 4:5 --v 6 --q 2 --stylize 750` | 4:5 aspect matches the 1080 × 1350 px pin size; quality and stylize settings give a polished look without excess detail. |
-
-I typically generate **12–15 variations** per prompt batch, then cull to the **top 5** that read well at 150 px thumbnail size.  
-
-## 3. Vector cleanup in Adobe Illustrator  
-1. **Image Trace** – `High Fidelity Photo` → `Expand`.  
-2. **Simplify** – `Object > Path > Simplify` at 98 % curve precision to drop unnecessary anchor points.  
-3. **Color separation** – Create three spot‑color swatches (Pantone  Black, 802 C, 1795 C) and assign each shape.  
-4. **Artboard** – Set to **1080 × 1350 px**, 300 dpi, with a 0.125 in bleed on all sides.  
-
-This step usually takes **8–12 minutes** per design.  
-
-## 4. Mock‑up and pin creation in Canva (free tier)  
-* **Template** – “Pinterest Pin – Portrait” (1080 × 1350).  
-* **Place** the vector export (PNG with transparent background) on a plain tee mock‑up (front view, 100 % scale).  
-* **Add** a single line of copy: “Neural‑Net Tee – Limited Run”. Font: **Space Mono**, 48 pt, centered, color #FFFFFF with a 2 px stroke in the accent hue.  
-* **Export** as **PNG, 300 dpi**, file size < 2 MB.  
-
-## 5. Upload to Print‑on‑Demand (Printful) and schedule pins  
-* **Product** – Unisex Staple T‑Shirt, 100 % combed ring‑spun cotton, 4.2 oz.  
-* **Variants** – 3 colors (Black, Heather Navy, White) × 5 sizes (S–2XL).  
-* **Pricing** – Base cost $9.85; retail $24.99 gives a $15.14 margin after platform fees.  
-* **Pinterest** – Create a board “AI Agent Apparel”, pin the mock‑up, add 5‑keyword rich description (e.g., “AI art tee, neural network graphic, coder gift”). Schedule 2 pins per week using Tailwind’s bulk uploader.  
-
-## 6. Track and iterate  
-* **Metrics** – Click‑through rate (CTR) > 1.2 % and repin rate > 0.4 % after 30 days signal a winner.  
-* **A/B test** – Swap the accent color or copy line on the next batch; keep the same vector file to isolate the variable.  
+I’ve been turning AI‑generated concepts into printable tee designs for a few years now. Below is the exact process I follow, the tools I rely on, and the one trade‑off I’ve learned to live with.
 
 ---
 
-### One honest trade‑off  
-AI generators excel at rapid ideation, but they **cannot guarantee clean vector edges** on complex gradients or fine line work. I still spend a non‑trivial amount of time (≈ 10 min per design) manually simplifying paths and converting to spot colors. If you need a fully hands‑off pipeline, you’ll either accept a higher print‑error rate or invest in a dedicated vector‑cleanup script.  
+## 1. Define the brief in a single sentence  
 
----  
+> “Create a bold, retro‑futuristic illustration of a robotic gardener tending neon‑glowing plants, limited to a 4‑color palette for screen printing.”
 
-**Bottom line:** Combine a tight prompt framework, a disciplined vector cleanup routine, and a repeatable pin‑creation template. The result is a small, high‑margin tee line that consistently earns organic traffic on Pinterest without chasing trends.
+Writing the brief this way forces the AI to respect color‑count constraints from the start.
+
+---
+
+## 2. Generate the base artwork  
+
+| Tool | Settings I use | Why |
+|------|----------------|-----|
+| **Midjourney v6** | `--v 6 --ar 3:4 --q 2 --stylize 750 --no text, watermark` | High‑detail, 3:4 aspect matches a standard tee front (12 × 16 in). |
+| **Stable Diffusion XL (local)** | `sampler: DPM++ 2M Karras`, `steps: 50`, `cfg: 7`, `resolution: 3072×4096` | Gives me a full‑resolution PNG I can edit without up‑scaling artifacts. |
+
+I run three to five prompts per concept, then pick the strongest composition. Typical prompt length: 120‑150 characters.
+
+---
+
+## 3. Clean up the raw output  
+
+1. **Background removal** – `remove.bg` (API) or Photoshop’s “Select Subject” + “Refine Edge”.  
+2. **Color reduction** – In Photoshop: `Image → Mode → Indexed Color → 4 colors`, then manually map each index to the exact Pantone values required by the printer (e.g., 185 C, 299 C, 355 C, Black).  
+3. **Vectorize line work** – Export the indexed PNG, open in Illustrator, run `Image Trace → 4 Colors → Expand`. This yields clean, editable paths that scale without loss.
+
+---
+
+## 4. Add typography (if needed)  
+
+AI agents still struggle with legible, print‑ready type. I set all copy in Illustrator using a single licensed font (e.g., **Bebas Neue** at 120 pt, tracked 10). I keep the text on its own layer so the printer can swap it later.
+
+---
+
+## 5. Prepare print‑ready files  
+
+| Specification | Value |
+|---------------|-------|
+| **File format** | PDF/X‑1a (CMYK) + separate PNG (transparent) for DTG |
+| **Resolution** | 300 dpi at final size (12 × 16 in → 3600 × 4800 px) |
+| **Bleed** | 0.125 in on all sides |
+| **Color profile** | US Web Coated (SWOP) v2 |
+| **Layer naming** | `Artwork`, `Type`, `Registration` |
+
+I upload the PDF to the fulfillment partner (Printful, Teemill, or a local screen‑print shop) and keep the PNG as a backup for direct‑to‑garment runs.
+
+---
+
+## 6. Test print & iterate  
+
+I order a single sample (usually a 100 % cotton 180 gsm tee). Checklist on the sample:
+
+- **Color fidelity** – Compare printed swatches to Pantone chips.  
+- **Registration** – No mis‑alignment between color layers.  
+- **Durability** – Wash once (cold, inside‑out) and inspect for cracking.  
+
+If any color shifts > ΔE 2, I adjust the indexed palette in Photoshop and re‑export.
+
+---
+
+## 7. Publish & automate  
+
+Once the sample passes, I add the design to my product catalog via the platform’s API (e.g., Printful’s `POST /sync/products`). I tag the SKU with `ai‑generated:true` so future analytics can separate human‑drawn from AI‑assisted work.
+
+---
+
+## Honest limitation  
+
+**Fine typography and micro‑detail still require a human hand.**  
+Even with the latest diffusion models, letterforms below 12 pt or intricate linework (e.g., filigree) come out jagged or miss‑registered after vectorization. I budget ~15 minutes per design to manually rebuild any text or ultra‑fine elements in Illustrator. If you need a design that’s 90 % type‑heavy, the AI shortcut saves little time.
+
+---
+
+### Quick reference cheat‑sheet  
+
+| Step | Tool | Key command / setting |
+|------|------|-----------------------|
+| Prompt | Midjourney / SDXL | `--ar 3:4 --q 2 --stylize 750` |
+| Upscale | Gigapixel AI (optional) | 2×, “Standard” model |
+| Background removal | remove.bg API | `POST /v1/remove` |
+| Index colors | Photoshop | `Image → Mode → Indexed Color → 4` |
+| Vector trace | Illustrator | `Image Trace → 4 Colors → Expand` |
+| Print file | Illustrator → Export | PDF/X‑1a, 300 dpi, 0.125 in bleed |
+| Sample order | Printful / local shop | 1 pc, 180 gsm cotton |
+| Catalog sync | Printful API | `POST /sync/products` |
+
+Follow the sequence, respect the color‑count constraint early, and you’ll consistently turn AI concepts into sellable tee graphics without surprise re‑prints. Happy designing.
