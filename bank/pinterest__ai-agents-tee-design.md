@@ -1,77 +1,48 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Actually Sell
+# Designing AI Agent T-Shirts That Actually Sell on Print-on-Demand
 
-I started using AI agents for T-shirt design about a year into running my print-on-demand shop, after hitting the wall with manual Illustrator work. The first agent-generated design I listed sold 14 units in its first month. Not because it was better art than my hand-drawn work — but because I could test 40 concepts in the time I used to spend on 3. Here's the workflow I've settled into, including where it still breaks down.
+I started listing AI agent themed tees six months after the first wave of "AI art" shirts flooded every marketplace, and the difference was obvious within a week. The generic robot-and-chip designs stalled at zero sales. The ones built around the *concept* of an agent — autonomy, tools, loops, memory — sold through at 4-7% conversion on Etsy traffic because buyers recognized themselves in the joke.
 
-## The Stack I Actually Use
+Here is the exact workflow I use to go from a blank canvas to a listed tee in under two hours.
 
-Three tools, nothing exotic:
+## Pick a single agent behavior to literalize
 
-- **Midjourney v6** for base image generation. I run it in Discord, not through the web app, because the `--style raw` and `--ar` flags are faster to type than click.
-- **ChatGPT with GPT-4o** as the "art director" agent. It writes prompts, critiques outputs, and generates the text overlays.
-- **Canva Pro** for final layout, typography, and export to print-ready PNGs.
+"AI agent" is too abstract to print. You need one behavior rendered as a prop or situation. The five I rotate through:
 
-Total cost: about $45/month. I tried building everything in one tool and kept hitting walls — Midjourney can't do clean text, ChatGPT can't do reliable image generation at print resolution, and Canva can't generate from scratch. Splitting the labor across agents is the whole point.
+1. **Tool use** — a robot arm holding a browser tab, a wrench, and a calculator at once
+2. **Memory** — a bot with a sticky-note-covered forehead
+3. **Planning** — a flowchart drawn on a whiteboard by a robot
+4. **Looping** — "retry" stamped across a confused character's chest
+5. **Delegation** — a small bot pointing at a bigger bot doing the work
 
-## The Workflow: From Concept to Listing
+Pick one per design. Mixing two makes the shirt read as cluttered at thumbnail size, which is where 90% of buying decisions happen.
 
-### 1. Concept Batching (15 minutes)
+## Tools and specs
 
-I ask ChatGPT to generate 20 T-shirt concepts based on a niche. My prompt is specific:
+- Canvas: 4500 x 5400 px at 300 DPI for Printify/Printful front print
+- Software: Affinity Designer for vector cleanup, Photoshop for mockups
+- Font: Inter Black or Space Grotesk Bold, tracked +40 for punchline lines
+- Color palette: 3 colors max. My default is off-white tee + deep navy ink + one accent (electric blue or amber). Four-color prints push base cost up by roughly $1.80-2.40 per unit on most POD suppliers and rarely raise retail price enough to cover it.
 
-> "Generate 20 T-shirt design concepts for [niche]. Each concept needs: a short punchy phrase (max 6 words), a visual element, and a color palette of 2-3 colors. Avoid overused clichés. Include at least 5 concepts that play on contrast or contradiction."
+## The 40-minute design sequence
 
-I get back 20 concepts. I pick 8. That's the filter — most are mediocre, a few are genuinely surprising. The contrast/concept constraint is what forces ideas beyond "mountain silhouette + inspirational quote."
+Minutes 0-10: Sketch the behavior as a silhouette first. If it does not read at 1 inch tall, the concept is too complex. Throw it out.
 
-### 2. Prompt Engineering for Print (30 minutes)
+Minutes 10-25: Build the final line art. Keep line weight at 4-6 pt minimum — anything thinner cracks in DTG printing after 15-20 washes, and reviewers mention it.
 
-For each selected concept, I have ChatGPT write a Midjourney prompt. This is where most people fail — they describe a T-shirt design instead of a *transferrable graphic*. My prompt template:
+Minutes 25-35: Add the caption. Short beats clever here. My best performers run 3-6 words: "I'll figure it out," "Still planning," "Tool call #47." Position text below the art, never across it.
 
-```
-[subject description], [style], isolated on pure white background, no background elements, clean edges, bold graphic, suitable for apparel printing, high contrast, vector-like, --ar 4:5 --style raw --v 6.0 --no background, scenery, gradients
-```
+Minutes 35-40: Export a transparent PNG plus a mockup on a lifestyle photo. I use one model shot and one flat lay. Two mockups per listing is the floor; five is better for conversion but I rarely have time.
 
-The `--no` flags matter. Without them, Midjourney keeps adding atmospheric backgrounds that make the design unusable on fabric. I learned this after ruining 30 prints with muddy backgrounds that looked fine on screen.
+## Listing copy that converts
 
-I batch all 8 prompts in one Midjourney session. Generation takes about 4 minutes. I use the "U" upscale on the 2 strongest variations per concept, giving me 16 images to choose from.
+Title formula: `[Behavior phrase] AI Agent T-Shirt | [Niche] Gift for Developers`
 
-### 3. Critique Loop (10 minutes)
+Tags: 13 tags, mixing broad ("AI shirt") with long-tail ("autonomous agent gift for programmer"). I front-load the first 3 tags since most POD platforms weight them heavier.
 
-Here's where the agent earns its keep. I screenshot each selected image and paste it into ChatGPT with:
+Price: $24-28 base, $32-36 for premium blanks. My margin target is $9-12 per unit after fees. Below $8 and the ad spend does not justify itself.
 
-> "Act as a print-on-demand art director. Critique this T-shirt design for: (1) readability at 10 feet, (2) printability on dark fabric, (3) visual interest without text. Rate 1-5 and suggest one fix."
+## The honest limitation
 
-ChatGPT is surprisingly good at catching scale problems — text too small, compositions too busy, colors that will muddy on black shirts. It's less good at taste. I override its opinions about 30% of the time, usually when it wants me to simplify something that's intentionally detailed.
-
-### 4. Text Overlay in Canva (20 minutes for 8 designs)
-
-ChatGPT generates the typography suggestions with font pairings. I use Canva's text effects — specifically "Outline" with 2px stroke on dark backgrounds. Export at 4500x5400px (15x18 inches at 300 DPI), PNG with transparent background.
-
-### 5. Mockup and Listing (25 minutes)
-
-Canva's mockup generator, or Placeit if I want lifestyle shots. I list on Etsy and my Shopify store simultaneously. Each design gets 3 mockup variations: on black tee, on white tee, and on a model.
-
-## The Numbers
-
-From my last 90 days of using this workflow:
-
-- **8 designs per batch** (down from 3 when doing manually)
-- **Average time per design: 12 minutes** (down from 45+)
-- **Listing-to-first-sale: 4-9 days** on Etsy, slower on Shopify
-- **Best performer: 31 units** in one month on a "bitter coffee club" design
-- **Worst performer: 0 units**, a design I loved that nobody else did
-
-The 0-sale design is worth talking about. It had a complex illustration that I thought was beautiful. The agent critique said it was "too detailed for apparel." I overrode it. I was wrong. The design is still listed and still hasn't sold. That's the lesson: the agent's taste isn't perfect, but its functional feedback (readability, scale) is usually right.
-
-## Where This Workflow Still Breaks
-
-**Typography is the gap.** AI agents can suggest fonts and layouts, but they can't reliably generate clean, print-ready text. I still hand-place every word in Canva. If someone solves this, I'll cut my workflow in half.
-
-**Niche research is human work.** The agent generates concepts based on what I tell it. It doesn't know that "plant dad" is saturated but "plant widow" (someone who kills houseplants) still has room. I do trend research manually on Etsy and Pinterest before briefing the agent.
-
-**Color accuracy.** What looks good on screen doesn't always translate to fabric. I've learned to desaturate everything by 15% before export — colors that are vibrant on monitor look neon (bad neon) on printed shirts.
-
-## One Honest Limitation
-
-The biggest trade-off: **volume creates sameness.** When you can generate 40 concepts in an afternoon, the temptation is to list all 40. I did this early on and my shop looked like a generic AI design mill. Sales dropped because there was no coherent brand identity.
+Agent humor has a half-life. A joke about "tool calls" lands with developers today and reads as nonsense to a general audience in six months. I retire any design that drops below a 1% click-through rate for 14 straight days, and I only design for audiences who already follow AI content — broad targeting burns budget on people who do not get the reference. If you want evergreen merch, agent tees are a sprint, not a foundation. Plan to refresh the catalog every quarter or accept that a third of your listings will quietly die.
