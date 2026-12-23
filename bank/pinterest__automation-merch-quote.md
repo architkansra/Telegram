@@ -1,36 +1,48 @@
 # Automation merch quote
 
-# Automating Merch Quotes: How I Built a Quote Pipeline That Saves Me 6 Hours a Week
+# How I Automated Merch Quotes That Used to Eat My Evenings
 
-I run a small merch side business selling designs on POD platforms, and the part that drained me most wasn't design—it was chasing quotes. Every new SKU meant emails to three or four suppliers, waiting, comparing, and re-asking the same questions. I automated the quote-gathering step, and it cut roughly six hours a week down to about forty minutes of review.
+I run a small custom apparel side operation, and quoting used to be the part I dreaded most. A customer would message asking for 48 hoodies with a front print and back print, and I'd spend twenty minutes in a spreadsheet hunting down garment costs, print fees, and shipping. Multiply that by fifteen inquiries a week and I was losing entire evenings to math I could have scripted.
 
-## The Problem in Concrete Terms
+Here's the system I built, the tools I used, and the one trade-off that still bites me sometimes.
 
-For a single hoodie variant—say, a heavyweight fleece pullover in four sizes and two colors—I'd send quote requests to four suppliers. Each reply came back in different formats: one in PDF, one in spreadsheet, one buried in an email thread. Comparing landed cost per unit meant manual math every time. Across a catalog refresh of around fifteen SKUs, that was a full day of admin.
+## The Problem With Manual Quoting
 
-## What I Built
+Every quote touched four different places: my supplier's price sheet (a PDF, of course), a shipping zone table, a decoration cost matrix, and my margin rules. I was the integration layer. Copy a garment cost, paste it, look up the print price, add a shipping estimate, apply markup. One wrong cell and I'd quote $11 instead of $19 and eat the loss on a 48-piece order.
 
-I use a simple stack: Google Forms as the intake, Zapier as the router, and Airtable as the comparison database. Suppliers don't need to change anything on their end.
+The fix wasn't a smarter spreadsheet. It was making the spreadsheet talk to itself.
 
-**Step 1: Standardized intake form.** I built one Google Form that I send to every supplier. Fields: product type, material, color, sizes, quantity tiers (50 / 100 / 250 / 500), decoration method (DTG, screen print, embroidery), shipping destination ZIP, and turnaround needed. Every supplier gets the same form. No more back-and-forth clarifying questions.
+## The Stack I Actually Use
 
-**Step 2: Zapier parses replies into Airtable.** When a supplier emails a quote back, a Zapier trigger watches a dedicated Gmail label ("Merch Quotes"). It pulls the attached PDF or spreadsheet, extracts line items using a parser, and drops them into an Airtable base with columns for supplier, SKU, unit cost, setup fee, shipping, and turnaround days. I had to tweak the parser twice because two suppliers format quantities as "50+" instead of "50."
+I kept it deliberately boring. No custom code, no SaaS subscriptions beyond what I already paid for.
 
-**Step 3: Airtable formula calculates landed cost.** A single formula column does: `(unit_cost * quantity) + setup_fee + shipping) / quantity`. I sort by that column descending. The cheapest supplier per quantity tier surfaces automatically.
+- **Google Sheets** as the single source of truth. One tab for garment costs, one for print tiers, one for shipping zones, one for margin rules.
+- **Make.com** (formerly Integromat) as the glue. A free tier handles my volume fine.
+- **A simple form** via Typeform on my site where customers enter quantity, garment type, decoration areas, and zip code.
+- **Gmail** for the outgoing quote email.
 
-**Step 4: Auto-email to myself.** A second Zap sends me a digest every time three or more quotes for the same SKU land in Airtable. That's my trigger to review and place the order.
+Make.com watches the Typeform submissions. When one arrives, it runs a sequence: look up the garment cost by SKU, match the quantity to the correct print tier, pull the shipping zone from the zip code, apply my margin multiplier, and drop a formatted quote into a Gmail draft. I review and hit send. Total automation time: about eight seconds per quote.
 
-## The Numbers
+## The Decoration Matrix Trick
 
-Before: ~6 hours/week across quote requests, follow-ups, and comparison spreadsheets.
-After: ~40 minutes/week reviewing the digest and placing orders.
-Setup time: one weekend, maybe ten hours total including testing.
-Monthly tool cost: Zapier ($19.99) + Airtable ($20) = about $40/month. That pays for itself if I place even two orders a month.
+The hardest part was print pricing because it's tiered and multiplies across locations. Front print only is one price. Front plus back is another. Add a sleeve and it jumps again.
 
-## One Honest Trade-off
+I solved this with a simple lookup table. Each row is a combination key: `HOODIE-2-LOC` means hoodie, two print locations. The column holds the per-unit decoration price. Make.com concatenates the garment type and location count into a key, looks it up, and multiplies by quantity. Ugly but reliable. I spent one Saturday building the table and haven't touched it since.
 
-This works well for standard blanks from established suppliers. It breaks down with custom dye-sub, all-over print, or anything where the supplier needs to see the actual artwork before quoting. For those, I still do manual email. I tried automating that path with a file-upload field and it just created a backlog of unparseable replies. So the rule I follow: automate the repeatable 80%, keep the weird 20% manual.
+## Shipping: The Part I Got Wrong First
 
-## If You're Starting From Scratch
+I originally tried to pull live shipping rates through a carrier API. The quotes came back accurate but the complexity was a nightmare. Rate shopping, residential vs commercial surcharges, dimensional weight. I abandoned it after two weeks.
 
-Start with just the Google Form and Airtable—skip Zapier for the first two weeks. Have suppliers fill the form directly if they'll cooperate, or paste their email replies into a shared sheet yourself. You'll learn which fields actually matter before paying for automation. For me, "decoration method" turned out to be the field that eliminated 90% of clarifying emails, so that's the one I'd make required first.
+Instead I use flat zone-based estimates. I grouped the country into five zones based on historical averages from my last forty orders. Zone 1 is $8.50, Zone 5 is $22.00. I overestimate slightly and refund the difference if the actual cost is lower. Customers rarely complain about a small refund. They complain loudly about a surcharge after the fact.
+
+## The Honest Trade-Off
+
+Here's where I'll be straight with you. The system quotes fast but it quotes blindly. It doesn't know that a particular customer ordered before and got a loyalty discount. It doesn't know that I'm running low on a specific garment color and need to steer them toward black. It doesn't know that the supplier just raised hoodie prices and my cost tab is three days stale.
+
+I catch most of this during my review step before sending. But I've sent two quotes in the last few months that were wrong because I didn't check the cost tab against the supplier's latest email. One cost me $34 on an order. The automation saved me hundreds of hours, but it also removed the friction that used to make me double-check every number.
+
+## What I'd Tell Someone Starting From Scratch
+
+Build the cost table first. Everything else depends on it. Start with one garment type, one print option, one shipping zone. Get one quote flowing end to end before adding complexity. And keep a manual review step. The ten seconds it takes to glance at a draft quote has saved me more money than the automation itself.
+
+If you're already using Make.com or Zapier for anything else, this slots right in. If you're starting fresh, the learning curve is a weekend. The payback is permanent.
