@@ -1,49 +1,62 @@
 # Automation side hustles
 
-# I Run Three Automation Side Hustles That Net Roughly $1,200 a Month. Here's the Exact Playbook.
+# The Boring Automation Side Hustle That Pays Better Than Anything I've Tried
 
-Most "side hustle" content tells you to start a YouTube channel or flip sneakers. I'd rather build a Zap.
+Six months ago I stopped trying to build the next viral SaaS and started selling something deeply unsexy: I automate other people's boring work. Invoices that copy themselves between apps. Leads that route to the right rep without a human touching them. Weekly reports that assemble at 6 a.m. on Monday. Nothing clever. Nothing that would impress a hacker news thread. But it's the steadiest income I've ever had, and it started with one client paying me $300 to save them about four hours a week.
 
-I'm a developer by day. Nights and weekends, I sell automation. Not courses about automation. Actual working systems for people who would rather pay than learn Zapier. Over the past year and a half, three of these turned into reliable monthly income. None required a big audience, a personal brand, or venture capital. They required me to be good at boring things: webhooks, cron jobs, retry logic, and explaining to a plumber why his lead form wasn't reaching his inbox.
+Here's the playbook I wish someone had handed me.
 
-Here's exactly what I sell, what I charge, and where the money actually leaks out.
+## The product isn't code, it's time
 
-## Hustle 1: Workflow wiring for local service businesses ($400-$900 per build)
+The first mental shift: clients don't want automation. They want their Tuesday afternoon back. Every pitch I do now leads with hours, not technology. "This saves your team six hours a week" lands. "I'll build a Zapier integration with a webhook trigger and a conditional branch" gets a blank stare and a polite "we'll think about it."
 
-A roofer gets a lead through a Facebook form. Someone has to text the homeowner, create a job in the CRM, and notify the office. Usually that someone is the roofer, at 10 PM, from his truck.
+So I stopped selling features and started selling time. I ask one question on the first call: "Walk me through the most annoying task you did this week." Nine times out of ten it's a copy-paste job between two tools that don't talk to each other. That's the project.
 
-I build the wire between those tools. A typical build: Facebook Lead Ads → Airtable (or their existing CRM) → automated SMS via Twilio → a Slack ping to the office with the lead's name, zip code, and a "call within 5 minutes" reminder. I charge $400 for a simple three-step flow and $900 when it includes conditional logic (e.g., route commercial leads to a different rep, or send a different SMS if the lead came from a specific campaign).
+## The stack I actually use
 
-Tools: Make (formerly Integromat) for most clients because the visual editor makes handoff easy. n8n self-hosted on a $5 VPS when the client needs data to stay on their own infrastructure. Zapier only when the client already pays for it and refuses to switch.
+I tried to be tool-agnostic and it cost me weeks. Now I have a boring default stack and I deviate only when forced:
 
-Time per build: 3 to 6 hours, including one revision round.
+- **Make.com** for most visual workflows. The scenario builder is the fastest way to sketch something a client can actually see during a demo. I keep every client on their own Make org so credentials stay isolated.
+- **n8n** (self-hosted on a $6/month VPS) for anything with sensitive data or high volume. One client pushes about 40,000 rows a month through a single workflow; Make's pricing would have eaten the margin.
+- **Playwright** for the genuinely ugly stuff. Legacy portals with no API, government sites, old accounting software. I write a small Node script, wrap it in a Docker container, and trigger it from n8n on a cron.
+- **Airtable or Baserow** as the lightweight database when the client has no CRM worth the name.
+- **Slack + email** for the human-in-the-loop steps. Someone has to approve a refund or a high-value quote. I put a button in a Slack message instead of pretending the whole thing can be unattended.
 
-The trick is the discovery call. I never quote from a form. I ask them to screen-share their current process and watch them do it manually once. Half the time they're doing something absurd like copy-pasting from an email into a spreadsheet. That's where the real pain lives, and it's the thing they'll pay to kill.
+Notice what's missing: custom backends. I've built exactly one. It was a mistake I won't repeat until a client's volume actually justifies it.
 
-## Hustle 2: Scraping and cleaning data ($200-$600 per job)
+## Pricing that doesn't punish you
 
-Real estate investors want lists of properties with out-of-state owners. Recruiters want lists of companies hiring for specific roles. Agencies want competitor pricing. All of these start as "someone please go collect this."
+My first three projects were fixed price. Every single one lost money because of scope creep I didn't see coming. Now I price in two layers:
 
-I write Playwright scripts (Python or Node, doesn't matter much) that hit public pages, extract structured data, and dump it into a clean CSV or Google Sheet with deduplication and basic validation. A typical job: pull 2,000-5,000 rows, dedupe on a composite key, normalize phone numbers, flag rows missing email. $200 for a simple one-page scrape, $600 when it needs pagination, anti-bot handling, or proxy rotation.
+1. **Build fee**: $500–$2,500 depending on complexity, billed 50% upfront. This covers design, build, testing, and one revision round.
+2. **Maintenance retainer**: $150–$400/month. This is where the real money is. APIs change. Fields get renamed. A client updates their Shopify theme and the selector breaks. The retainer buys them peace of mind and buys me predictable income. I currently have eleven retainers. That's roughly $2,400/month of revenue that arrives whether or not I sell anything new.
 
-I charge per deliverable, not per hour. Hourly billing punishes me for being fast, and these jobs are mostly waiting on page loads anyway.
+The honest framing I give clients: "The build is a project. The retainer is insurance." They understand insurance.
 
-Honest warning: this is the hustle most likely to break. Sites change layouts. Cloudflare tightens. A script I wrote in November needed three rewrites by February because the target site added a JS challenge. I now include 30 days of free fixes in the price and charge $50 per fix after that. That single change stopped me from working for free.
+## Finding the first five clients
 
-## Hustle 3: Automated reporting dashboards ($150/month recurring)
+I didn't run ads. I didn't cold email 500 people. I did this:
 
-This is the only one that pays me while I sleep, and it's the smallest earner.
+- **LinkedIn posts about specific automations.** Not "I'm an automation consultant." Instead: "Here's how I cut a client's invoice processing from 4 hours to 12 minutes (screenshots)." Three of my first five clients came from those posts. Specificity beats credentials.
+- **A free audit offer.** I posted in two industry Slack communities: "I'll record a 10-minute Loom showing where your manual work is leaking. No pitch unless you ask." About one in four people took it. Of those, roughly half became clients. The Looms took 20 minutes each and doubled as my portfolio.
+- **Referrals from accountants and bookkeepers.** This is the underrated channel. They see the same broken workflows across dozens of clients and they're happy to introduce someone who fixes them. I give them a 10% cut of the first project. It's the best marketing spend I've made.
 
-I connect a client's ad accounts, CRM, and Stripe into a single Looker Studio (or Metabase) dashboard that updates daily. The deliverable isn't the dashboard. It's the morning email that lands in their inbox at 7 AM with three numbers: leads, cost per lead, and revenue. That's it. Three numbers. They don't look at the dashboard 90% of the time.
+## The honest trade-off
 
-I charge $150/month. It costs me about $8/month in tooling (n8n on the same VPS, plus a cheap proxy for one API that needs it). Maintenance is roughly 2 hours a month per client across six clients, mostly fixing broken API tokens.
+Here's the part most "passive income" content skips. This is not passive. Not even close. Every retainer client is a small maintenance relationship, and when three things break in the same week (which happens), my weekend is gone. I've also had to turn down work because I was the bottleneck. The ceiling on this model is roughly your own hours plus whatever you can delegate, and delegation introduces quality risk I haven't fully solved yet.
 
-I currently have six clients on this. It's the income I'd fight hardest to keep because it's the only piece that doesn't require me to be on a call.
+The fix I'm working toward: productizing. Instead of bespoke builds, I'm turning my three most common automations into templated packages with a fixed scope and a fixed price. Same workflow, new client, no redesign. I'm not there yet. When I am, the ceiling rises sharply.
 
-## The actual monthly numbers
+## Where I'd start today
 
-- Workflow builds: 2-3 per month at ~$600 average = $1,200-$1,800 (lumpy)
-- Scraping jobs: 2-4 per month at ~$350 average = $700-$1,400 (lumpy)
-- Reporting retainers: 6 clients × $150 = $900 (flat)
+If I were starting from zero with no portfolio:
 
-Best month: about $4,1
+1. Pick one niche. Dental offices, real estate agents, independent e-commerce stores—anything with repetitive admin and a recognizable pain point.
+2. Build one demo automation for that niche using Make.com. Don't ask permission. Use public data or a dummy account.
+3. Record a 3-minute Loom walking through it.
+4. Post it in a community where that niche hangs out.
+5. Offer the free audit. Let the work speak.
+
+The first client is the hardest. After that, you have a case study, and a case study is worth more than a résumé.
+
+The work isn't glamorous. But it's honest, it's repeatable, and the demand is essentially infinite because software keeps getting more fragmented and humans keep doing the glue work in between. That gap is the business.
