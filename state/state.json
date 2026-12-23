@@ -33,16 +33,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "An n8n workflow that scrapes Reddit r/forhire every hour, writes custom proposal",
-    "until": 1798045792.8702614,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "100-hour-workweeks-job-cuts-inside-oracle-s-263-billion-ai-g": 1797937260.4194274,
-    "deepseek-prices-may-be-causing-anthropic-to-influence-govern": 1797937624.513044,
-    "claude-won-t-finish-an-xss-audit-on-my-own-website-without-d": 1797938167.1730087,
     "exclusive-whatsapp-hit-with-india-antitrust-scrutiny-over-it": 1797940486.3439393,
     "opus-5-6-blocks-any-research-in-number-theory-and-algebraic-": 1797941071.714794,
     "india-women-apos-s-national-cricket-team-vs-south-africa-wom": 1797941460.3594332,
@@ -235,7 +233,8 @@
     "a-gumroad-workflow-that-turns-chatgpt-meeting-notes-into-sop": 1798023195.6160688,
     "the-47-dollars-i-wasted-on-make-com-before-switching-to-n8n-": 1798023335.9461553,
     "how-a-solo-creator-used-a-12-make-com-scenario-to-auto-gener": 1798023435.5134864,
-    "how-i-built-a-387-monthly-mrn-agent-that-monitors-upwork-rfp": 1798023643.4765916
+    "how-i-built-a-387-monthly-mrn-agent-that-monitors-upwork-rfp": 1798023643.4765916,
+    "an-n8n-workflow-that-scrapes-reddit-r-forhire-every-hour-wri": 1798026021.0575793
   },
   "warmup": {
     "last_run": "2026-12-23 11:17",
