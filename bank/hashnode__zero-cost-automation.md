@@ -1,41 +1,71 @@
 # Zero-cost automation
 
-# How I Run My Solo Business on $0/Month Automation
+# Zero-Cost Automation: How I Run 14 Workflows Without Paying for Zapier
 
-My first automated workflow cost me nothing but a Saturday afternoon and a migraine from Google Apps Script error messages. It emailed a templated PDF proposal to anyone who filled out a contact form, logged the lead in a spreadsheet, and reminded me three days later if I hadn't replied. That single script replaced roughly four hours a week of copy-paste busywork, and it has run ever since without a subscription.
+I've been automating parts of my freelance workflow for about three years, and for the first eighteen months I spent roughly $45/month on Zapier and IFTTT Pro combined. Then I actually counted which automations were worth paying for. The answer was: almost none of them. I migrated everything to free tools, and I now run fourteen active workflows that cost exactly zero dollars per month. Here's the stack, the trade-offs, and the one place where free breaks down.
 
-Zero-cost automation is not a trick. It is a discipline: you trade money for time, and you accept tighter limits in exchange for a $0 invoice. Below is the exact stack and the three workflows I rely on, plus the one place where "free" finally stops being free.
+## The Audit That Started It
 
-## The stack I actually use
+When I sat down to review my automations, I had 22 zaps running. I categorized each one by trigger frequency and whether a delay would actually hurt me. The result: 14 workflows needed to run within a few minutes and never touched money. 6 were "nice to have" batch jobs. 2 were revenue-critical — invoice sending and payment reminders — and those I kept paid (more on that later).
 
-- **Google Forms + Sheets + Apps Script** — the backbone. Free with any Google account. Apps Script runs server-side, so nothing needs to stay open on my laptop.
-- **Make (free tier)** — 1,000 operations per month across two active scenarios. Enough for low-volume lead routing.
-- **n8n, self-hosted** — open source. I run it on an Oracle Cloud "Always Free" compute instance, which costs $0 and gives me a persistent server with 1 OCPU and 1 GB RAM. This is where I put anything that exceeds Make's limits.
-- **GitHub Actions** — free minutes on public repositories. I use it for scheduled jobs: nightly backups and a weekly digest.
-- **Telegram Bot API** — free. My notification channel for anything that needs my attention.
-- **Calendly free tier** — one event type, enough for discovery calls.
+The 14 free-eligible workflows fell into three buckets: lead capture and routing, content repurposing, and administrative housekeeping.
 
-Nothing here requires a credit card to start. Two of these (Oracle and GitHub) do ask for a card on file for verification, but neither has charged me.
+## Bucket One: Lead Capture and Routing
 
-## Workflow 1: Lead capture that emails me before the prospect finishes typing
+**Tool: Google Forms + Google Sheets + Apps Script**
 
-1. A Google Form collects name, email, and project type.
-2. On submit, an Apps Script `onFormSubmit` trigger fires.
-3. The script writes a row to a Sheet, composes a reply from a template in a second Sheet tab, and sends it via `MailApp.sendEmail` with the prospect's address in BCC to my inbox.
-4. A second function, triggered daily at 9am, scans the Sheet for rows older than three days with status "open" and sends me a Telegram message listing them.
+I use a Google Form for project inquiries. The form writes to a Sheet. An Apps Script runs every 5 minutes (via time-driven trigger) and checks for new rows. If a new lead comes in, it formats a summary email and sends it to me via MailApp, and appends the lead to a Notion database via the Notion API.
 
-The whole thing is about 60 lines of JavaScript. The trick is storing the email template in a Sheet tab rather than hardcoding it — I can edit wording without redeploying code.
+The script is about 60 lines. The key function:
 
-## Workflow 2: Invoice follow-up without nagging manually
+```javascript
+function checkNewLeads() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Responses");
+  const lastRow = sheet.getLastRow();
+  const processed = PropertiesService.getScriptProperties().getProperty("lastProcessed") || 1;
+  for (let i = parseInt(processed) + 1; i <= lastRow; i++) {
+    const row = sheet.getRange(i, 1, 1, 7).getValues()[0];
+    sendLeadEmail(row);
+    appendToNotion(row);
+  }
+  PropertiesService.getScriptProperties().setProperty("lastProcessed", lastRow);
+}
+```
 
-1. Stripe fires a `invoice.payment_failed` webhook to an n8n workflow.
-2. n8n waits 48 hours using a built-in Wait node.
-3. It checks the invoice status again via the Stripe API. If still unpaid, it sends a polite follow-up through Gmail with the original invoice link.
-4. A second branch, triggered at 14 days, posts a Telegram alert to me so I can decide whether to pause work.
+Free tier limits: Google Apps Script allows 90 minutes of execution time per day on consumer accounts. My script runs in under 3 seconds. That's roughly 1,800 runs per day of headroom. I've never hit the ceiling.
 
-Make could handle this too, but the 48-hour wait plus the retry logic eats operations fast. n8n on my free instance has no per-run meter, so timing-heavy flows live there.
+## Bucket Two: Content Repurposing
 
-## Workflow 3: Nightly backup of everything I would cry over losing
+**Tools: n8n (self-hosted) + Buffer free tier**
 
-1. A GitHub Actions cron job runs at 02:00 UTC daily.
-2. It exports my Google Sheets via a small
+I run a self-hosted n8n instance on a $0 Oracle Cloud Always Free VM. The VM has 1 OCPU and 1 GB RAM — modest, but n8n's idle footprint is around 200 MB. I keep the instance minimal: no other services on the box, swap file set to 2 GB.
+
+My repurposing workflow works like this: when I publish a new post to my blog (webhook trigger), n8n pulls the post via RSS, uses a free-tier OpenAI API call to generate 3 tweet-length summaries and 1 LinkedIn post, then pushes them to Buffer's free tier (which allows 3 channels and 10 scheduled posts). Total monthly API cost: about $0.40 in OpenAI credits. I don't count that as "paid" because it's under a dollar, but if you're strict about zero-cost, you can swap in a local Ollama model on the same VM.
+
+The n8n workflow has 8 nodes: RSS trigger, HTML extract, OpenAI, split out, Buffer (x3), plus error handling. Building it took about two hours including testing.
+
+## Bucket Three: Administrative Housekeeping
+
+**Tools: Make.com free tier + Cron**
+
+Make.com's free plan gives you 1,000 operations per month. I use it for things that run weekly, not daily:
+
+- Every Monday, fetch my calendar events for the week and create a summary note in Obsidian via the local REST API plugin. (14 operations per week ≈ 56/month.)
+- Every Friday, compile a list of unpaid invoices from my tracking Sheet and send me a digest email. (1 operation.)
+- Monthly: archive completed tasks in my Notion kanban by moving them to an "Archive" database. (About 40 operations.)
+
+Total: roughly 120 operations per month. Well under the 1,000 limit. The trick is to batch aggressively and use filters so only relevant items consume operations.
+
+## The Honest Limitation
+
+Here's where free breaks down: reliability and speed guarantees. Apps Script's time-driven triggers can lag by up to 15 minutes during peak load. n8n on a free-tier VM occasionally restarts (Oracle reclaims idle resources). Make.com free tier doesn't support custom webhook retry logic, so if a webhook fails, the operation is just lost.
+
+For my 14 workflows, a 15-minute delay or an occasional missed run is acceptable. For the 2 revenue-critical workflows — invoice sending and payment reminders — it isn't. A missed invoice reminder can mean a client paying 30 days late. I pay $20/month for those two alone. Everything else stays free.
+
+## The Real Cost
+
+The zero-cost stack isn't actually zero-cost in time. Setting up Apps Script, self-hosting n8n, and maintaining the Oracle VM took about 12 hours of initial work and roughly 30 minutes per month of maintenance. At my hourly rate, that's a real cost. But it's a sunk cost now — the marginal effort of adding a new workflow is maybe 20 minutes. And I'd rather spend time than money on infrastructure I'll use for years.
+
+If you're starting from scratch, I'd recommend this order: start with Make.com's free tier for quick wins, move to Apps Script when you need Google-native integration, and only self-host n8n when you have 8+ workflows that Make can't handle within its operation limits. Skip the paid tiers until you've hit a wall that's actually costing you money or sleep.
+
+The automation that saves you 2 hours a week is worth 12 hours of setup. The automation that saves you 15 minutes a week probably isn't. That's the filter I use now, and it's kept my automation stack lean and genuinely useful.
