@@ -2,39 +2,50 @@
 
 # Freelancing with AI Agents
 
-I have built a freelance practice around AI agents, turning raw language models into repeatable services that clients can rely on. Below is the workflow I follow, the tools I use, the pricing structure that works for me, and the honest trade‑off I manage every day.
+I have built a steady stream of freelance projects by wrapping AI agents around well‑defined tasks. Below is the workflow I follow, the tools I rely on, and the trade‑offs I manage every day.
 
 ## Defining the Service
 
-1. **Identify a niche** – I focus on generating concise, data‑driven summaries for business reports. This narrow scope lets me reuse prompts and context pipelines across multiple clients.  
-2. **Package the offering** – I sell a monthly retainer that includes a set number of reports (e.g., 10 per month) plus a per‑report surcharge for extra work. My standard package is $1,200 per month for up to 10 reports, with a $120 fee for each additional report.  
-3. **Set clear deliverables** – I specify the format (Markdown with embedded tables), the maximum word count per report (800 words), and the turnaround time (48 hours after receiving the source data).  
+1. **Identify a repeatable task** – I look for work that can be broken into clear inputs and outputs, such as generating product descriptions, summarizing meeting notes, or creating simple code snippets.  
+2. **Set measurable success criteria** – For each project I write down the exact format the client expects (e.g., “list of 5 bullet points, each under 30 words”).  
+
+## Choosing the Agent Framework
+
+I start with a lightweight framework that lets me chain prompts and call external tools. My go‑to stack includes:
+
+- **Python 3.11** for the core script.  
+- **LangChain** for prompt templating and memory handling.  
+- **Hugging Face Transformers** to load a base model (Llama 2 70B via the `transformers` library).  
+- **Docker** to containerize the agent, ensuring the same environment on any host.  
+
+The agent runs as a single Docker image that I push to a private registry. The image size is roughly 4 GB, and startup time is under 30 seconds on a modest VPS.
 
 ## Building the Agent
 
-1. **Framework** – I use LangChain to orchestrate the workflow, combining a prompt template, a retrieval component, and a verification step.  
-2. **Context store** – Pinecone holds the vector embeddings of the client’s source documents, allowing the agent to retrieve relevant passages in under 200 ms.  
-3. **Model** – I query OpenAI’s GPT‑4 API (128k context window) for generation; the cost is $0.03 per 1,000 tokens, which translates to roughly $2 per report at my current usage.  
-4. **Automation** – A GitHub Actions pipeline runs nightly to test the agent on a sample dataset, flagging any hallucinations before a client request is processed.  
+1. **Create a prompt template** – I use placeholders for client‑specific data (e.g., `{product_name}`) and embed instructions for format compliance.  
+2. **Add a verification step** – After the model generates output, a lightweight validator checks length, keyword inclusion, and format using regular expressions.  
+3. **Wrap the logic in an API endpoint** – I expose the agent through a FastAPI endpoint that accepts JSON payloads and returns the processed result.  
 
-## Client Acquisition
+## Deployment
 
-1. **Outreach** – I post a short case study on a professional forum, highlighting a 30 % reduction in report‑writing time for a previous client. The case study includes concrete metrics: 5 reports per week, 2 hours saved per report, and a 95 % client satisfaction score.  
-2. **Proposal** – I send a one‑page proposal that lists the scope, timeline, and pricing. I include a short demo video (2 minutes) that shows the agent producing a sample summary from a public dataset.  
-3. **Contract** – I use a simple freelance agreement that outlines payment terms (50 % upfront, 50 % on delivery) and a clause for scope changes.  
+I host the Docker container on a $10 plan VPS that provides 1 CPU core and 2 GB RAM. The cost per request is approximately $0.02, based on CPU usage. I monitor traffic with Prometheus and set alerts for sustained load above 70 % of CPU capacity.
 
-## Daily Workflow
+## Pricing and Client Acquisition
 
-- **Morning (2 hours)** – Pull new source documents from the client’s shared drive, update the Pinecone index, and run the automated test suite.  
-- **Midday (3 hours)** – Generate reports, run the verification script that checks for factual consistency (using a secondary LLM), and format the output.  
-- **Afternoon (1 hour)** – Review the final deliverable, respond to client queries, and invoice through Stripe.  
+- **Pricing model** – I charge a flat fee of $30 per hour of client‑facing work, which translates to roughly $150 for a typical 5‑hour project.  
+- **Proposal template** – I send a one‑page PDF that outlines the scope, deliverables, timeline (e.g., “delivery within 48 hours after receipt of inputs”), and cost breakdown.  
+- **Acquisition channel** – I list my services on a niche freelance board that focuses on AI‑augmented work, and I also share case studies on a personal blog.  
 
-## Tools and Numbers
+## Tools I Use Daily
 
-- **LangChain** (v0.2.1) – orchestration framework  
-- **Pinecone** – vector store (cost $0.15 per 1,000 stored vectors)  
-- **OpenAI GPT‑4** – $0.03 per 1,000 tokens  
-- **GitHub Actions** – free tier for CI testing  
-- **Stripe** – 2.9 % + $0.30 per transaction  
+| Purpose | Tool |
+|---------|------|
+| Prompt management | LangChain |
+| Model serving | Hugging Face Transformers + Docker |
+| API layer | FastAPI |
+| Monitoring | Prometheus + Grafana |
+| Payment tracking | QuickBooks |
 
-My monthly tool cost
+## Limitations and Trade‑offs
+
+The biggest limitation I face is **output reliability**. Even with a verification step, the agent can produce text that deviates from the required format, especially when the prompt includes ambiguous instructions. To maintain quality, I must review every deliverable manually, which adds roughly 1 hour of work per project and reduces my effective hourly rate. This trade‑off between speed and accuracy is the core constraint of my freelance model.
