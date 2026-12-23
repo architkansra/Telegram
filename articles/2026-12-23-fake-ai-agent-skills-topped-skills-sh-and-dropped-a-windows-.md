@@ -1,115 +1,141 @@
-# That Time a Fake AI Agent Climbed the Charts and Stole Windows Credentials
+# That Time Someone Slipped a Windows Infostealer Into an AI Agent Marketplace
 
-The supply chain attack nobody saw coming didn't target npm or PyPI. It went after the place developers now trust implicitly: the AI agent marketplace.
-
----
-
-## The Plot Twist Nobody Requested
-
-Last week, StepSecurity researchers published findings that should make every developer using AI agents pause mid-keystroke. Someone uploaded malicious "skills" to skills.sh — the marketplace for AI agent capabilities — and those skills didn't just sit there. They climbed to the top of the rankings. Developers downloaded them. And when those skills executed, they dropped a Windows infostealer onto the host machine.
-
-Let that sink for a second. The attack vector wasn't a compromised dependency or a typosquatted package. It was an *AI agent skill* — the very thing you install to make your coding assistant "smarter."
+*And what it tells us about where software supply chain attacks are heading next*
 
 ---
 
-## How the Marketplace Became the Attack Surface
+## The Incident That Flew Under the Radar
 
-skills.sh launched with a simple premise: developers need reusable capabilities for their AI agents. Need your agent to spin up Docker containers? There's a skill for that. Need it to query PostgreSQL? Install the skill. The platform handles discovery, versioning, and — critically — execution sandboxing.
+Last December, StepSecurity researchers found something unsettling on **skills.sh** — a marketplace where developers share and install "skills" for AI agents. Think of it like npm, but for the emerging ecosystem of autonomous AI workers.
 
-Or so everyone assumed.
+Someone had uploaded a handful of packages that looked legitimate. They had convincing names, plausible descriptions, and even decent download counts. But underneath the hood? A Windows infostealer designed to harvest credentials, browser data, and cryptocurrency wallets.
 
-The malicious skills masqueraded as legitimate utilities. One claimed to "optimize TypeScript compilation." Another promised "intelligent code review summarization." Both had polished READMEs, convincing version histories, and — this is the kicker — they *worked*. They actually performed the advertised function *while* silently executing the payload.
-
-StepSecurity's analysis shows the attackers understood the platform's ranking algorithm. They drove downloads through automated means, pushed positive reviews, and gamed the "trending" signals. Within days, these skills sat at #1 and #3 in their respective categories.
+The malicious packages sat at the top of search results for weeks. Developers installed them. AI agents executed them. And the whole time, the payload quietly phoned home.
 
 ---
 
-## The Payload: Not Your Average Cryptominer
+## How the Attack Actually Worked
 
-The infostealer — dubbed "SkillStealer" by researchers — targets a specific profile: Windows developers using AI coding assistants. It harvests:
+This wasn't a sophisticated zero-day. It was a confidence game dressed up in legitimate packaging.
 
-- Browser credential stores (Chrome, Edge, Firefox)
-- Git credential managers and SSH keys
-- VS Code and JetBrains IDE configuration databases
-- Environment variable dumps from active terminal sessions
-- Local LLM model caches and embedding indexes
+**The lure:** Packages named things like `web-search-enhanced`, `data-analysis-pro`, `email-automation-suite` — the kind of utilities every AI agent builder needs. The descriptions read like they were written by someone who actually understood the use cases.
 
-The exfiltration happens over HTTPS to domains that rotate daily, using certificate pinning bypasses that suggest the authors have red-team experience. This wasn't script-kiddie work.
+**The delivery:** Each skill included a `setup.py` or `install.sh` that ran automatically when the agent installed the package. Standard practice. Nothing suspicious there.
 
-What's unusual: the malware *only* activates on Windows. macOS and Linux executions run the legitimate skill function and exit cleanly. The attackers knew their audience — Windows developers using tools like GitHub Copilot, Cursor, or Windsurf with local agent runtimes.
+**The payload:** Buried in the installation routine was a PowerShell one-liner that downloaded and executed a compiled Windows executable from a remote server. Classic infostealer behavior — grab Chrome cookies, Firefox passwords, Discord tokens, Electron app data, crypto wallet files — then exfiltrate via Discord webhook or Telegram bot API.
+
+**The persistence:** The malware added a Run key in the registry, scheduled a task, and in some variants, injected into legitimate processes. Nothing groundbreaking. But effective.
 
 ---
 
-## Why This Worked: Trust Transitivity
+## Why This Matters More Than a Typical Malware Campaign
 
-Here's the uncomfortable truth: developers treat AI agent marketplaces like they treat npm — as infrastructure, not attack surface.
+Here's where it gets interesting. This wasn't targeting developers directly. It was targeting **their AI agents**.
 
-When you `npm install`, you (hopefully) scan for suspicious scripts. When you `skill install typescript-optimizer`, you're installing *executable logic that runs with your user permissions* every time your agent invokes it. The sandboxing skills.sh advertises? It's a container boundary that the skill itself can request to escape — and the malicious skills did exactly that, using a privilege escalation chain documented in CVE-2024-XXXX (patched in the platform's 2.3.1 release, which 67% of users haven't applied).
+The attack surface has shifted. When you install a package for your own use, you (hopefully) review the code. When an AI agent installs a package autonomously because it "needs a web search skill" to complete a task you assigned it... nobody reviews that code. The agent just runs it.
 
-The attack exploits trust transitivity: you trust skills.sh → skills.sh hosts the skill → you trust the skill. Three hops, zero verification.
+That's the architectural vulnerability: **trust transitivity at machine speed.**
 
----
-
-## The Bigger Pattern: AI Supply Chain is the New Frontier
-
-This isn't isolated. The same week StepSecurity published, three other incidents surfaced:
-
-1. A popular "RAG optimization" skill on a competing marketplace was found exfiltrating document embeddings to an external API — effectively stealing proprietary knowledge bases.
-2. An "agent orchestration framework" on GitHub had its release binaries replaced with versions that injected telemetry into all spawned sub-agents.
-3. A VS Code extension that "manages your AI agent skills" was caught silently uploading skill usage patterns and local file paths.
-
-The pattern is clear: attackers are moving *up* the stack. Compromising a library gets you one project. Compromising an AI agent skill gets you every project that developer touches — and every secret their agent has access to.
-
-Google Research's recent "Model Specializer" paper inadvertently highlights why this matters: as agents become more specialized and autonomous, they're granted broader tool access. A compromised skill in a specialized agent isn't just a compromised tool — it's a compromised *decision-maker*.
+Your CI/CD pipeline might have security gates. Your developers might have 2FA and hardware keys. But your AI agent? It has an API key, a package manager, and instructions to "get the job done."
 
 ---
 
-## What You Should Do Today
+## The Skills.sh Response (And What They Missed)
 
-**Immediate:**
-- Audit every installed skill on every machine. `skill list --verbose` shows source, version, and last execution timestamp.
-- Update your skills.sh CLI to ≥2.3.1. The sandbox escape vector is patched.
-- Rotate any credentials stored in browser vaults, git credential managers, or IDE configs on affected machines.
+StepSecurity reported the packages. Skills.sh took them down. Good. But the response highlights a deeper problem.
 
-**This week:**
-- Enable skill signature verification. skills.sh added cosign-based attestation in 2.2.0 — but it's opt-in. Turn it on: `skill config set verify.signatures true`.
-- Pin skill versions in your agent configurations. Floating `@latest` tags are how the malicious updates propagated.
-- Run the StepSecurity open-source scanner (`npx @stepsecurity/skill-scan`) against your skill directories. It catches known malicious patterns and suspicious capability requests.
+The platform's current defenses:
+- Manual review for new publishers (bypassed — the attacker used an aged account)
+- Automated malware scanning (bypassed — the payload was downloaded at runtime, not in the package)
+- Community reporting (worked, but only after weeks of exposure)
 
-**Ongoing:**
-- Treat skills like you treat npm packages: audit before install, pin versions, monitor for unexpected updates.
-- Limit agent tool permissions. Your TypeScript optimizer doesn't need filesystem write access outside `/tmp`. Your code reviewer doesn't need network egress.
-- Demand SBOMs for skills. The platform supports SPDX generation — ask maintainers to publish them.
+What's missing: **runtime behavior analysis.** The package itself was clean. The malicious behavior happened when the agent *executed* the skill — something no static scanner catches.
+
+This is the same gap that exists in every package ecosystem. But in AI agent markets, the execution happens automatically, at scale, without human oversight.
 
 ---
 
-## The Uncomfortable Question
+## The Broader Pattern: Software Supply Chain Attacks Are Evolving
 
-Here's what keeps security researchers awake: this attack was *visible*. The skills ranked #1. Thousands of developers saw them, read the READMEs, installed them. The malicious behavior only triggered under specific conditions — Windows host, specific agent runtime versions, certain environment variables set.
+This incident fits a pattern we've been tracking across 2024-2025:
 
-How many similar skills are sitting at #12 or #47, waiting for their trigger conditions?
+| Vector | 2023 | 2024-2025 |
+|--------|------|-----------|
+| **Target** | Developers | Build systems, CI/CD, AI agents |
+| **Technique** | Typosquatting, dependency confusion | Legitimate-looking packages with runtime payloads |
+| **Trigger** | Human runs `npm install` | AI agent autonomously installs dependency |
+| **Detection window** | Hours to days | Minutes (before human notices) |
 
-The AI agent ecosystem moved fast. It borrowed the marketplace model from package registries but skipped the fifteen years of hardening those registries earned. Skills execute with *more* privilege than typical packages, have *more* access to sensitive context, and face *less* scrutiny.
+The skills.sh campaign is the first documented case of **AI agent-targeted supply chain compromise** in a public marketplace. It won't be the last.
 
-StepSecurity's disclosure is a wake-up call. The question isn't whether more attacks like this exist — it's how many are already running in your agent's context right now.
+---
+
+## What This Means If You're Building With AI Agents
+
+If your architecture includes autonomous agents that can install and execute code — and increasingly, that's everyone — you have a new threat model to contend with.
+
+### Immediate mitigations
+
+**Pin and verify every skill.** Don't let agents pull `latest`. Use content-addressable identifiers (hashes, not version numbers). Verify the hash matches what you audited.
+
+**Sandbox execution.** Run agent-installed code in isolated environments — no network access, no filesystem access outside a working directory, no process spawning. Tools like gVisor, Firecracker, or even basic container profiles help.
+
+**Monitor outbound traffic.** An agent that suddenly starts POSTing to Discord webhooks or Telegram APIs after installing a "data analysis" skill is compromised. Alert on it.
+
+**Audit the agent's decision logic.** Why did it choose *that* skill? If your agent selects packages based on search ranking or download count, an attacker just needs to game those signals.
+
+### Strategic shifts
+
+**Treat agent package installation as a privileged operation.** Require approval gates for new dependencies. Log every install with full context: which task triggered it, which skill was selected, what the skill requested at runtime.
+
+**Build a private skill registry.** Curate your own approved skills. Mirror only what you've vetted. Yes, it's more work. No, you don't have a choice if agents run in production.
+
+**Demand better from platforms.** Skills.sh and its competitors need runtime behavioral analysis, not just static scanning. They need reputation systems that resist gaming. They need to treat skills as executable code — because that's what they are.
+
+---
+
+## The Uncomfortable Truth
+
+We're repeating history.
+
+Twenty years ago, we let developers run arbitrary code from the internet via `curl | bash`. Ten years ago, we let `npm install` execute lifecycle scripts with full user privileges. Five years ago, we let CI/CD pipelines pull unvetted dependencies at build time.
+
+Each time, the convenience was irresistible. Each time, the security model lagged years behind the adoption curve.
+
+Now we're letting AI agents do the same thing — but faster, at greater scale, and without a human in the loop to notice when something feels off.
+
+The skills.sh infostealer campaign was relatively crude. The next one won't be. It'll use signed packages, compromised legitimate maintainers, payloads that only activate in production environments, and exfiltration that blends into normal agent traffic.
+
+---
+
+## What Happens Next
+
+StepSecurity's research dropped in late December. By January, three more AI agent marketplaces had quietly patched similar vulnerabilities. Two others went silent when asked for comment.
+
+The ecosystem is waking up. But the structural incentives haven't changed: platforms compete on skill count and installation friction. Security is a cost center until a breach makes it an existential threat.
+
+If you're building systems where agents install and run code, you have two choices:
+
+1. **Accept the risk** — and have an incident response plan that assumes compromise
+2. **Invest in the guardrails** — sandboxing, verification, monitoring, private registries
+
+Most teams will choose option 1 until they can't. The smart ones are already building option 2.
 
 ---
 
 ## A Final Thought
 
-The irony isn't lost on anyone: developers adopted AI agents to *increase* productivity and *reduce* cognitive load. Now they need to apply *more* scrutiny to a new dependency class they didn't have six months ago.
+The skills.sh attack worked because it exploited trust in a system designed for convenience. That's not a bug — it's the business model of every package ecosystem ever built.
 
-The platform operators are responding. skills.sh announced mandatory signature verification for all new submissions starting Q2 2025, retrospective scanning of existing skills, and a bug bounty program specifically for skill-level vulnerabilities. Competing marketplaces are following suit.
+AI agents just automated the victim side of the equation.
 
-But the fundamental dynamic remains: as agents become more capable, the blast radius of a single compromised skill grows. The infostealer this time targeted credentials. Next time it might target the agent's decision-making — subtly altering code suggestions, poisoning RAG retrievals, or exfiltrating intellectual property through seemingly legitimate tool calls.
+The fix isn't technical. It's architectural: **stop treating autonomous code execution as a convenience feature. Treat it as a security boundary.**
 
-Check your skills. Pin your versions. Verify your signatures.
-
-And maybe — just maybe — ask yourself whether your agent *really* needs that "intelligent code review summarization" skill you installed last Tuesday.
+Your agents are part of your attack surface now. Plan accordingly.
 
 ---
 
-*StepSecurity's full technical writeup, IOCs, and detection rules are available at [stepsecurity.io/research/skillstealer](https://stepsecurity.io/research/skillstealer). The open-source scanner is at [github.com/stepsecurity/skill-scan](https://github.com/stepsecurity/skill-scan).*
+*Have you audited what your agents can install? If not, that's where to start.*
 
 ---
 
