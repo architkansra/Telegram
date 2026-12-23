@@ -1,80 +1,74 @@
 # Automation side hustles
 
-# How I Built Three Automation Side Hustles That Pay My Mortgage
+# How I Built a $2,400/Month Automation Side Hustle Without Quitting My Day Job
 
-I didn't set out to build a portfolio of automation income streams. I started with a single Python script that saved me four hours of manual data entry every week at my day job. That script became the template for everything that followed.
+The first script I sold was a 47-line Python file that scraped a supplier's inventory page and pushed stock levels to a Google Sheet. The client, a dropshipper in Ohio, paid $300. It took me three hours to write, including the time I spent figuring out their CSS selectors.
 
-## The First Hustle: E-commerce Product Data Enrichment
+That was four years ago. Since then I've built and sold 23 automation projects. Twelve are still running and paying me monthly. The other eleven either got replaced by native features or the clients ghosted. Here's what actually works.
 
-A friend runs a mid-sized Shopify store selling kitchen gadgets. Their supplier sends a CSV with 2,000 SKUs every month — bare bones: title, SKU, cost. No descriptions, no SEO keywords, no images. My friend was paying a VA $18/hour to manually enrich each listing. At 15 minutes per product, that's 500 hours a month.
+## The Market That Exists (And The One That Doesn't)
 
-I wrote a Python pipeline that:
-- Pulls the supplier CSV via SFTP (paramiko)
-- Queries Google Custom Search API for competitor product pages matching each SKU
-- Extracts descriptions, specs, and images using BeautifulSoup + regex patterns I tuned over three months
-- Generates SEO-optimized titles and meta descriptions using a fine-tuned GPT-3.5 model (cost: ~$12/month in API calls)
-- Pushes enriched data back to Shopify via their Admin API
+Most developers chase "SaaS ideas" — build a product, find customers, handle support, churn, billing. That's a business, not a side hustle. The automation market is different: businesses have repetitive manual work *right now* and they'll pay to make it stop.
 
-The pipeline runs on a $5/month DigitalOcean droplet triggered by a cron job. First month processed 2,000 SKUs in 47 minutes. My friend now pays me $800/month — less than half the VA cost — and I spend maybe 30 minutes a month monitoring logs and handling edge cases.
+Three categories consistently pay:
 
-**Tool stack:** Python 3.11, requests, beautifulsoup4, openai, shopify-api-python, cron, loguru for structured logging.
+**Data movement between closed systems** — Shopify to Airtable, HubSpot to Notion, QuickBooks to Google Sheets. No APIs, or APIs that don't talk to each other. I charge $500–$2,000 one-time plus $100–$300/month for maintenance.
 
-## The Second Hustle: Real Estate Lead Scoring for a Local Brokerage
+**Report generation that requires human judgment** — "Every Friday I download 12 CSVs, filter them in Excel, make a pivot table, screenshot the chart, paste it into PowerPoint, email it to leadership." That's a $1,500–$3,000 project.
 
-A brokerage owner I met at a meetup was drowning in Zillow/Realtor.com leads. Their agents were calling every lead equally — 200+ per week — with a 3% conversion rate. They needed prioritization.
+**Browser automation for legacy portals** — Government sites, old ERPs, carrier tracking pages with no API. Selenium/Playwright scripts running on a $5 DigitalOcean droplet. $800–$2,500 one-time.
 
-I built a scoring model using:
-- Public record data from the county assessor API (property value, ownership history, tax delinquency)
-- Lead behavior signals from their CRM webhook (email opens, link clicks, property views, time on site)
-- Demographic enrichment via Clearbit's free tier (company, role, estimated income bracket)
+What doesn't sell: "I'll automate your social media posting" (saturated, low value), "AI content generation" (clients expect $50/month for unlimited), generic "I'll write Python scripts" (no one buys code, they buy outcomes).
 
-The model is a simple XGBoost classifier trained on 18 months of their historical conversion data (1,847 closed deals, 42,000 leads). Features: 23 total. AUC: 0.87 on holdout test set.
+## My Stack (Boring On Purpose)
 
-Deployment: FastAPI endpoint on Railway ($5/month), called via CRM webhook on new lead creation. Returns a score 0-100 and top three reasoning factors. Agents now call only leads scoring 70+. Conversion jumped to 11% on that tier. Brokerage pays $1,200/month.
+```
+Language: Python 3.11
+Browser: Playwright (headless Chromium)
+Scheduling: cron on Ubuntu 22.04 droplet ($6/mo)
+Secrets: .env file, never committed
+Logging: structlog to rotating files + Discord webhook for alerts
+Monitoring: Uptime Kuma (self-hosted) + custom health endpoint
+Deployment: git push → GitHub Action → SSH → systemctl restart
+```
 
-**Honest limitation:** The model drifts. Every quarter I retrain on fresh data. Last quarter the AUC dropped to 0.82 because market conditions shifted — interest rates changed buyer behavior patterns. Retraining took four hours. If I stop maintaining it, the value evaporates in 6-8 months.
+I tried n8n, Zapier, Make, Pipedream. They're great for prototypes. Clients eventually hit a limit — rate limits, missing actions, pricing tiers — and ask me to "just code it." So I start with code.
 
-## The Third Hustle: Automated Newsletter Curation for Niche B2B Newsletters
+**One concrete example:** A client needed daily inventory sync from a NetSuite instance with no public API to their Shopify store. NetSuite has SuiteTalk (SOAP) but their IT department wouldn't enable it. I wrote a Playwright script that logs into the NetSuite UI, navigates to the saved search, exports CSV, parses it, hits Shopify's REST API. Runs at 3 AM. Costs $6/month in hosting. Client pays $200/month. I spend maybe 20 minutes a quarter on it — usually a selector change when NetSuite updates their UI.
 
-Three newsletter operators in the industrial maintenance space each pay $300/month. They need 5-7 relevant links per issue, twice weekly. They were manually scanning 40+ trade publications, RSS feeds, and Twitter lists.
+## Finding Clients Without Cold Email
 
-My system:
-- 87 RSS feeds + 12 Twitter lists (via Twitter API v2, $100/month for elevated access) + 3 Reddit subreddits
-- Article extraction with newspaper3k, filtered by keyword taxonomy (200+ terms I built with each client)
-- Deduplication via MinHash LSH (datasketch library) — catches near-duplicates across sources
-- Relevance scoring with sentence-transformers (all-MiniLM-L6-v2) against each client's "ideal article" embeddings
-- Top 15 candidates delivered to a private Notion database via API, tagged by client
-- Client picks final 5-7, adds commentary, publishes
+I don't do Upwork, Fiverr, or cold outreach. Three channels work:
 
-Runs on a Hetzner CX22 (€4.51/month) with systemd timers. Total API costs: ~$140/month across all three clients. My net: $760/month for ~2 hours of monthly oversight.
+**1. "I automate X" posts in niche communities** — Not "I write automation." Specific: "I automate Shopify ↔ NetSuite inventory sync." Post in r/shopify, r/netsuite, relevant Discords, Slack groups. One post every 6–8 weeks. I've gotten 17 projects this way.
 
-## The Meta Lesson: It's Not the Code, It's the Contract
+**2. Referral flywheel** — Every delivered project ends with: "If you know anyone else drowning in manual spreadsheet work, I'd appreciate an intro." I pay $100 referral bonus (Amazon gift card) for any signed project. Cost me $1,200 total, brought $31,000 in revenue.
 
-All three hustles share one structure: **I own the infrastructure, they own the domain expertise.**
+**3. "Fix my broken Zap" calls** — People post in automation communities: "My Zapier workflow keeps failing on step 4." I reply: "Happy to take a look, no charge for diagnosis." 40% convert to paid rebuilds. I charge $500–$1,500 to replace the Zap with code they own.
 
-- I don't know kitchen gadgets. My friend knows which specs buyers care about.
-- I don't know real estate. The brokerage knows which lead signals actually predict closes.
-- I don't know industrial maintenance. The newsletter editors know what their readers click.
+## Pricing Model That Survives Scope Creep
 
-My job: build the pipe, keep it flowing, fix it when it clogs. Their job: define "clean water," pay for the pipe.
+**Discovery call (free, 30 min)** — I map the manual process: every click, every decision point, every exception. I record it (with permission). This becomes the spec.
 
-## What I'd Do Differently
+**Fixed-price build** — $1,500–$5,000 depending on complexity. Includes: script, deployment, documentation, 30 days warranty. 50% upfront, 50% on delivery.
 
-I undercharged the first client for six months because I impostor-syndrome'd the pricing. The script saved them $9,000/month in VA costs. I charged $800. Should have started at $2,500 and negotiated down.
+**Monthly maintenance retainer** — $100–$300/month. Covers: hosting, monitoring, selector fixes, API version bumps, minor logic changes (< 2 hours/month). Major changes = new quote.
 
-Also: I didn't document the first two systems well. When the Shopify API deprecated the endpoint I used, I spent a Sunday debugging instead of having a runbook. Now every system has a `/docs` folder with: architecture diagram (Mermaid), API credentials inventory, failure modes and runbooks, retraining/retuning procedures.
+**Kill clause** — Either party can cancel maintenance with 30 days notice. I hand over the repo, droplet access, credentials. No lock-in.
 
-## The Numbers Summary
+This model means I never argue about "is this a bug or a feature request." If it takes > 2 hours, it's a new quote. Clients accept this because they've already been burned by hourly billing elsewhere.
 
-| Hustle | Monthly Revenue | Monthly Cost | My Time/Month | Client Since |
-|--------|----------------|--------------|---------------|--------------|
-| E-commerce enrichment | $800 | $17 | 30 min | 14 months |
-| Real estate scoring | $1,200 | $5 | 4 hours (quarterly retrain) | 9 months |
-| Newsletter curation | $900 | $140 | 2 hours | 6 months |
-| **Total** | **$2,900** | **$162** | **~7 hours** | |
+## The Honest Limitation
 
-Net: ~$2,738/month for roughly one work day. Covers my mortgage with $300 left over.
+**You are the bus factor.**
 
-## The Catch
+Every script runs on my infrastructure, monitored by my alerts, maintained by my context. If I get hit by a bus (or burn out, or take a three-month hiking trip), 12 clients have broken automations. I've documented everything — runbooks, credential locations, deployment steps — but documentation rots. The only real mitigation is keeping the client list small enough that I could hand it all to another developer in a weekend.
 
-This isn't passive. The brokerage model drifted. The Shopify API changed. Twitter's API pricing shifted twice. One client paused for three months during budget
+I cap at 15 active maintenance clients. Currently at 12. When I hit 15, I stop taking new maintenance work until someone churns. This caps income but preserves sanity. The trade-off is deliberate: I'd rather make $2,400/month reliably than $5,000/month with pager duty anxiety.
+
+## What a Typical Month Looks Like
+
+- **Week 1:** One new build project (15–20 hours). Two maintenance check-ins (30 min each).
+- **Week 2:** Build delivery, client walkthrough, invoice. One selector fix from monitoring alert (15 min).
+- **Week 3:** Light. Maybe a referral call. Documentation updates.
+- **Week 4:** Quarterly review for 3 longest-running clients — check logs, verify data
