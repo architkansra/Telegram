@@ -32,11 +32,11 @@
   "last_commit": "eff2eefb5b6a9866c2616851b4b47031b13be001",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI earning tips - Dec 2026 edition",
-    "until": 1798039233.4293542,
-    "started_by": "telegram_channel",
+    "topic": "A $9/mo Zapier-to-Sheets bot that flags profitable Etsy digital downloads before",
+    "until": 0,
+    "started_by": "hashnode",
     "used_by": [
-      "telegram_channel"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -225,7 +225,9 @@
     "a-telegram-channel-that-sells-ai-generated-meal-plans-for-19": 1798017599.0775821,
     "selling-ai-generated-notion-templates-for-freelance-bookkeep": 1798017803.5381756,
     "reptclip-got-a-browser-extension-no-more-ctrl-c-ctrl-v-ai": 1798018035.4536808,
-    "cisco-stock-price-heads-for-best-annual-performance-since-20": 1798018085.9150276
+    "cisco-stock-price-heads-for-best-annual-performance-since-20": 1798018085.9150276,
+    "ai-earning-tips-dec-2026-edition": 1798018178.992226,
+    "a-9-mo-zapier-to-sheets-bot-that-flags-profitable-etsy-digit": 1798018209.6650388
   },
   "warmup": {
     "last_run": "2026-12-23 09:12",

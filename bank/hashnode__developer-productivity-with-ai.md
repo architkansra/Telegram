@@ -1,41 +1,38 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (And Where It Slows Me Down)
+# How I Actually Use AI to Ship Code Faster (Without Fooling Myself)
 
-AI assistants now live inside my editor alongside the rest of my tooling, and after a couple of years of daily use I have a pretty honest picture of what they're good for. The short version: they're excellent at removing toil and mediocre at judgement. The rest of this piece is the long version, with the specifics that actually matter.
+I've been writing production code for over a decade, and AI tooling has changed my day-to-day more than any other shift. The honest version: it makes me faster on the parts of the job that were already mechanical, and it is dangerous on the parts that require judgment. This is the workflow I've settled on after burning time on both sides of that line.
 
-## The Setup I Actually Run
+## Where AI Genuinely Saves Me Hours
 
-I keep the stack boring on purpose. Complexity in tooling eats the time AI is supposed to save.
+**Scaffolding and boilerplate.** Generating a DTO, a migration, a repository interface, and matching unit-test skeletons for a 12-field entity used to take me roughly 45 minutes. With inline completion, the same set takes about 8 minutes, and most of that is me reading the diff. Across a feature with five entities, that's a real, measurable chunk of a day returned to me.
 
-- **VS Code with GitHub Copilot** for inline completions while I type. This is where most of the saved keystrokes come from.
-- **Claude in a separate window** for anything that needs reasoning across more than one file: refactors, explaining an unfamiliar module, drafting a design note.
-- **Aider in the terminal** when I want an agent to make a coordinated change across several files and then show me the diff before committing.
+**Explaining code I didn't write.** Pasting a 200-line function and asking for a plain-language summary plus a list of side effects beats stepping through it manually, especially in a legacy module where the original author is gone. I still verify, but I start from a map instead of from scratch.
 
-I deliberately do not run three different agents in parallel. Context switching between them costs more than the marginal speedup.
+**Test generation for pure functions.** Give the model the function signature and three example inputs, ask for edge cases plus tests. I expect roughly 70% of the generated tests to be usable as-is and the remaining 30% to need fixes for bad assertions or hallucinated imports. Even with that rework, it's faster than writing from a blank file.
 
-## Where AI Actually Pays Off
+**Mechanical refactors.** Renaming a concept across 30 files, converting callback-style code to async/await, or migrating a config format. These are high-volume, low-reasoning tasks where the model's speed compounds.
 
-Four use cases, in order of value.
+## My Actual Workflow
 
-**1. Boilerplate and scaffolding.** DTOs, test stubs, migration scripts, config files. Copilot nails roughly eight out of ten of these on the first accept. The remaining two need small corrections. Net effect: a task that used to take an hour takes ten minutes, and the ten minutes is spent reading, not typing.
+I treat the model like a very fast junior developer who has read every tutorial but has never shipped to production.
 
-**2. Exploring unfamiliar APIs.** When I'm dropped into a codebase that uses a library I haven't touched, I paste a snippet of its docs into Claude and ask for a minimal working example against my actual data shape. This beats reading three pages of reference material to find the one relevant paragraph.
+1. **Write the spec first.** Inputs, outputs, error cases, invariants. If I can't state these, I'm not ready to prompt; I'm still thinking.
+2. **Generate a first draft** with Copilot in the editor or Cursor for multi-file edits.
+3. **Run the full test suite and the type checker.** Feed compiler errors and failing test output back into the prompt verbatim.
+4. **Review the diff line by line.** I check for changed behavior, missing error handling, swallowed exceptions, and anything that touches auth, money, or data deletion.
+5. **Commit only what I can explain** to a teammate in under 30 seconds per file.
 
-**3. Mechanical refactors.** Renaming across modules, extracting a function, converting a callback to async/await. AI handles the tedious part; I handle the review. The diff is usually right, and when it isn't, the error is obvious on inspection.
+Roughly 60% of the lines in my merged PRs are AI-drafted. 100% are human-reviewed. That ratio is the whole game.
 
-**4. Test generation.** AI is genuinely good at happy-path and boundary tests *if* I constrain it. I give it the function signature, the invariants, and a list of edge cases I care about. Without that constraint it produces tests that assert the implementation rather than the behavior, which is worse than no tests.
+## Prompts That Actually Work
 
-## Where It Slows Me Down
+Vague prompts produce vague code. These patterns hold up:
 
-Here's the honest part. AI has cost me real time in three situations.
+- "Implement this function. Signature and three example input/output pairs are below. Do not change the signature."
+- "List edge cases for this input validation, grouped by category, then generate tests for each."
+- "Refactor to remove duplication. Preserve the public API exactly. Show a diff."
+- "Explain what this function does, what it assumes, and what could throw."
 
-**Debugging subtle bugs, especially concurrency.** The assistant will confidently produce a fix that looks plausible and is wrong. Race conditions, ordering guarantees, off-by-one errors in async code — these are exactly the cases where the model's pattern matching fails silently. I now treat any AI-suggested fix for a concurrency bug as a hypothesis, not an answer, and verify it with a reproduction case before trusting it.
-
-**Large, unfamiliar monorepos.** The context window is not the codebase. Unless I feed the relevant files in explicitly, the model invents module boundaries and function signatures that don't exist. I've learned to paste the actual files rather than describe them, and to ask "what does this code do" before asking "how do I change it."
-
-**Over-confident wrong code.** The most expensive failure mode is code that compiles, passes the linter, and is subtly wrong. The review burden shifts from "did I make a typo" to "is this actually correct," and that second review is slower because the code looks finished. I've found I need to read AI-generated code more carefully than my own, not less.
-
-## The Trade-Off I've Settled On
-
-The honest limitation of this whole workflow: **speed upstream, verification downstream.** AI moves the bottleneck from writing to reading. That's a good trade for me — I'm faster at reading than writing — but it only holds
+The constraint clauses
