@@ -1,103 +1,33 @@
 # Automation merch quote
 
-# How I Automated Merch Quotes and Cut 4 Hours a Week
+# Automating Merch Quotes: The Workflow That Cut My Quote Time From 30 Minutes to 4
 
-I run a small print-on-demand shop, and the part I hated most wasn't designing—it was chasing quotes. Every new product idea meant emailing three suppliers, waiting two days, and manually typing numbers into a spreadsheet. Last quarter I finally automated that whole loop, and now a quote that used to take 15 minutes happens in under 30 seconds.
+I run a small custom merchandise shop. For the first two years, every quote was manual: open the supplier portal, plug in sizes, quantities, colors, shipping zone, then copy the result into a spreadsheet, then into an email. Thirty minutes per quote, sometimes more when the client wanted three colorways compared. I was losing deals because I couldn't reply fast enough.
 
-Here's the exact setup, with the tools and numbers that mattered.
+Here's the exact automation I built. It's not fancy. It just removes the human middleman between "client asks" and "client gets a number."
 
-## The Old Way (and Why It Broke)
+## The Stack
 
-My old process looked like this:
+- **Typeform** for intake (free tier, 10 questions max, enough for size breakdowns)
+- **Zapier** (core plan, $19.99/mo) connecting Typeform → Google Sheets → email
+- **A Google Sheet** with pre-built price matrices per supplier
+- **Gmail** with a templated reply
 
-1. Sketch or mockup a design
-2. Email Supplier A, B, and C with quantity tiers (50 / 100 / 250 / 500)
-3. Wait 24–72 hours
-4. Copy prices into a Google Sheet with formulas for landed cost + shipping + margin
-5. Pick the winner, save the quote PDF
+Total cost: about $20/month. Time to build: one weekend.
 
-That was fine at 5 products a month. At 40 products a month, I was spending about 4 hours a week just on step 2–4. Worse, quotes expired after 14 days, so half the spreadsheet was stale before I ever used it.
+## The Flow
 
-## The Stack I Built
+1. Client fills the Typeform: product type, quantity, sizes, colors, ship-to zip.
+2. Zapier pushes the row into my master sheet, auto-tagging the supplier column based on product type (tees → Supplier A, hats → Supplier B).
+3. A VLOOKUP against the price matrix returns unit cost, setup fee, and estimated shipping.
+4. Zapier sends me a Slack ping with the computed quote; I review and hit "send" on the Gmail template, which already has the numbers populated.
 
-I didn't buy an enterprise procurement tool. I stitched together four things I already paid for:
+That's it. The quote itself still gets my eyes, but the math is done.
 
-- **Zapier** (free tier + one paid task step) to move data between forms and sheets
-- **Google Sheets** as the quote database and cost calculator
-- **Tally** for a public-facing quote request form embedded on my site
-- **Gmail + a filter** to catch supplier replies and route them to the right row
+## The Honest Trade-off
 
-Total new cost: about $12/month for the Zapier paid step. Everything else was already on free plans.
+This works beautifully for standard items. It breaks the moment a client asks for something off-menu — embroidered patches on a weird placement, custom packaging, rush turnaround. Those still take me 20-30 minutes and I quote them by hand. Automating the edge cases would mean maintaining a matrix so complex it'd be faster to just quote manually. I accepted the 80/20: automate the common 80, keep the human 20.
 
-## Step 1: One Form, One Row
+## One Number That Matters
 
-I built a Tally form with these fields:
-
-- Product type (dropdown: tee, hoodie, mug, tote, sticker sheet)
-- Quantity tier (50 / 100 / 250 / 500 / 1000)
-- Print method (DTG, screen print, sublimation, embroidery)
-- Number of colors
-- Blank color
-- Ship-to ZIP
-
-Every submission creates a new row in Google Sheets via Zapier. The row includes a timestamp and a unique Quote ID like `Q-2024-0047` (I keep the year prefix for my own sorting—easy to drop if you prefer).
-
-## Step 2: Auto-Routing to Suppliers
-
-This is where most of the time savings came from. I keep a second tab in the sheet called **Supplier Matrix** with columns:
-
-- Supplier name
-- Email
-- Product types they handle
-- Minimum order
-- Turnaround days
-- Last verified price date
-
-A second Zap reads the new quote row, looks up which suppliers match the product type AND meet the minimum, and sends each one an email using a Gmail template. The template pulls in the Quote ID, quantity, print method, and colors from the row. Suppliers just reply with a price.
-
-I send to 2–3 suppliers max. More than that and replies get confusing; fewer and I have no leverage.
-
-## Step 3: Capturing Replies Without Typing
-
-When a supplier replies, Gmail auto-labels the email with the Quote ID (I have them put `Q-XXXX` in the subject—it's in the template). A Zap watches for that label and creates a new row in a **Quotes Received** tab with: supplier, price per unit, setup fee, shipping, and turnaround.
-
-I still manually verify the numbers once a week. The Zap gets me 90% there; supplier emails are messy enough that I don't trust full automation on the price field alone.
-
-## Step 4: The Decision Sheet
-
-My main sheet has a formula block that, for each Quote ID, pulls the lowest landed cost per unit (price + setup amortized + shipping / qty) and flags the winner. It also calculates my retail margin at three price points (low/mid/high) so I can see instantly whether a product is worth listing.
-
-Landed cost formula I use:
-
-```
-= (unit_price * qty + setup_fee + shipping) / qty
-```
-
-Then margin:
-
-```
-= (retail_price - landed_cost) / retail_price
-```
-
-Simple. Nothing fancy. But having it auto-populate from the supplier replies cut my "is this worth it?" decision from 10 minutes to about 90 seconds.
-
-## The Honest Limitation
-
-The weak link is supplier reply format. About 30% of suppliers reply with a price embedded in a paragraph ("Hi, for 100 tees in 2 colors DTG we'd be around $8.50 each plus $35 setup…") instead of a clean number. My Zap can't parse those reliably, so I still hand-enter roughly one in three quotes. I tried training a regex parser and gave up—it broke on every supplier who changed their email signature. If you go this route, build the manual fallback in from day one rather than pretending full automation is coming.
-
-## Results After 90 Days
-
-- Quote turnaround: 24–72 hours → under 1 hour (when suppliers reply fast; worst case still 24 hours)
-- My time per quote: ~15 min → ~2 min
-- Products quoted per month: 12 → 40+
-- Stale-quote problem: gone, because every row has a "valid until" date calculated at +14 days
-
-## Quick Start Checklist
-
-1. Pick your form tool (Tally, Typeform, or Google Forms—all work)
-2. Build the Supplier Matrix tab first; it's the brain of the whole thing
-3. Wire up only ONE supplier end-to-end before adding more
-4. Add the manual verification step—don't skip it
-5. Set a 14-day expiry so stale quotes don't mislead you
-
-If you already use Zapier and Google Sheets, you can have a working version of this in a weekend. The hardest part isn't the automation—it's getting suppliers to agree to a consistent reply format. I solved that by sending a one-line request at the bottom of every quote email: *"Please reply with unit price, setup fee, and shipping as separate lines."* Compliance went from ~40% to ~75
+Before: ~30 quotes/week max, ~12 hours. After: ~90 quotes/week, ~3 hours. I didn't hire anyone. I just stopped doing arithmetic a machine could do.
