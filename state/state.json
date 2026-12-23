@@ -32,11 +32,11 @@
   "last_commit": "12538fc17290c2af9478c6a9b2ec34df291f5e0d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "how-i-built-a-387-monthly-mrn-agent-that-monitors-upwork-rfps-and-auto-drafts-pr",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "An n8n workflow that scrapes Reddit r/forhire every hour, writes custom proposal",
+    "until": 1798045792.8702614,
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
