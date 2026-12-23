@@ -1,63 +1,97 @@
 # AI workflows
 
-# How I Built an AI Workflow That Handles 80% of My Content Research
+# Designing AI Workflows That Actually Deliver
 
-## The problem I was actually trying to solve
+When I first started building AI solutions, I imagined a smooth pipeline that would magically turn raw data into insights with minimal fuss. That dream turned into a lesson: an AI workflow is only as good as the clarity of its stages, the repeatability of its steps, and the sanity of its monitoring. Below, I lay out a practical, step‑by‑step guide that has worked for me across a variety of projects—from classification models for healthcare images to recommendation engines for e‑commerce.
 
-Six months ago I was spending three to four hours every Monday morning just gathering sources for the week's articles. Not writing. Not editing. *Gathering*. RSS feeds, newsletters, Twitter threads, academic papers, competitor blogs—all manually copied into Notion, tagged, and summarized.
+---
 
-The breaking point wasn't the time. It was the inconsistency. Some weeks I'd catch everything important. Other weeks I'd miss a major study because it was buried in a substack I hadn't checked yet.
+## 1. Define the Business Problem Clearly
 
-## The workflow that replaced it
+| Element | Why It Matters | How I Do It |
+|---------|----------------|-------------|
+| **Outcome** | AI is a tool, not a goal. | I write a one‑sentence statement: *“Predict the probability that a customer will churn within the next 90 days.”* |
+| **Success Metric** | Determines the model’s evaluation criteria. | I set a threshold: *“A churn prediction model with at least 80 % precision at 70 % recall.”* |
+| **Stakeholder Input** | Keeps the team aligned. | I hold a 30‑minute workshop with product, marketing, and ops to capture constraints (e.g., data privacy, latency). |
 
-```
-RSS/Newsletter sources → n8n → GPT-4o-mini (summarize + tag) → Notion database → Daily digest email
-```
+> **Trade‑off**: Tight deadlines often push teams to skip this step, but a vague problem statement usually leads to a model that solves the wrong thing.
 
-That's the whole thing. Here's what each piece actually does:
+---
 
-**n8n** (self-hosted on a $6/month Hetzner VPS) pulls from 47 RSS feeds and 12 newsletter forwards via a dedicated Gmail address. Runs every four hours. Cost: basically zero after the VPS.
+## 2. Assemble a Robust Data Pipeline
 
-**GPT-4o-mini** processes each new item with a structured prompt: extract the core claim, identify the evidence type (study, anecdote, data release, opinion), assign 1-3 topic tags from my controlled vocabulary, and write a two-sentence summary. Temperature 0.3. Cost: roughly $0.00015 per item, so about $2.30/month at current volume.
+1. **Data Ingestion**  
+   *Tools:* Apache Kafka, AWS Kinesis, or Azure Event Hubs.  
+   *Tip:* Use a schema registry to enforce consistency.  
+2. **Storage**  
+   *Formats:* Parquet for analytical workloads, CSV for quick prototyping.  
+   *Where:* Snowflake or Redshift for structured data; S3 or Blob Storage for raw files.  
+3. **Cleaning & Feature Engineering**  
+   *Libraries:* Pandas, Dask, or Spark for large‑scale transformations.  
+   *Example:* For a churn model, engineer features like *“average session length”* or *“days since last purchase”*.  
+4. **Versioning**  
+   *Tool:* DVC or MLflow Tracking.  
+   *Why:* Keeps a record of feature sets and data snapshots.  
 
-**Notion database** receives the structured output via API. Properties: Source, URL, Core Claim, Evidence Type, Tags, Summary, Date Added, Status (Unread/Queued/Used/Archived). I built a filtered view that shows only Unread items tagged with my active topics.
+---
 
-**Daily digest** is a simple Notion-to-email script (also n8n) that sends me 15-20 items every morning at 7am, grouped by tag, with one-click "Mark Queued" buttons that update the database via webhook.
+## 3. Build the Model with Reproducibility in Mind
 
-## The numbers that matter
+| Step | Tool | Key Configuration |
+|------|------|-------------------|
+| **Experiment Tracking** | MLflow, Weights & Biases | Log hyperparameters, code hashes, and evaluation metrics. |
+| **Modeling** | Scikit‑learn, PyTorch, TensorFlow | Use a consistent random seed (e.g., `np.random.seed(42)`). |
+| **Hyperparameter Search** | Optuna, Ray Tune | Run a bounded grid search (e.g., 50 trials) to avoid over‑fitting on a single run. |
+| **Evaluation** | `sklearn.metrics` | Compute precision, recall, ROC‑AUC, and calibration curves. |
 
-- **Setup time**: ~6 hours over two weekends (including learning n8n's expression syntax)
-- **Ongoing maintenance**: 15 minutes/week adjusting feed list or prompt tweaks
-- **Items processed**: 340-420 per week
-- **False positive rate**: ~8% (items tagged relevant that aren't actually useful)
-- **Miss rate**: ~3% (spot-checked against manual review of sources)
-- **Time saved**: 2.5-3.5 hours/week consistently
+> **Honest Limitation**: Even with strict versioning, the “real world” can drift. A model trained on yesterday’s data may perform poorly when user behavior changes; continuous monitoring is essential.
 
-## The prompt that does the heavy lifting
+---
 
-```
-You are a research analyst for a technology writer. Analyze the following article/content and output ONLY valid JSON with these fields:
-- core_claim: one sentence, the central argument or finding
-- evidence_type: one of [peer_reviewed_study, preprint, industry_report, company_announcement, expert_analysis, data_release, opinion_editorial, case_study, other]
-- tags: array of 1-3 from this exact list: [ai_agents, llm_eval, rag, fine_tuning, prompting, ai_economics, ai_regulation, hardware, open_source, benchmarks, ai_safety, coding_agents, voice_video, other]
-- summary: two sentences max, plain language, no hype words (breakthrough, revolutionary, game-changer, etc.)
-- relevance_score: 1-10 integer, how likely this is useful for technical deep-dives
+## 4. Deploy with Automation
 
-Title: {{ $json.title }}
-Content: {{ $json.contentSnippet }}
-Source: {{ $json.feedTitle }}
-```
+1. **Containerization**  
+   *Tool:* Docker.  
+   *Best Practice:* Keep images lightweight; pin all dependencies to specific versions.  
+2. **Orchestration**  
+   *Tool:* Kubernetes or ECS.  
+   *Why:* Enables horizontal scaling for inference traffic spikes.  
+3. **CI/CD**  
+   *Tools:* GitHub Actions, GitLab CI, or ArgoCD.  
+   *Pipeline:* Lint → Test → Build → Deploy → Smoke Test.  
+4. **Model Serving**  
+   *Framework:* TorchServe, TensorFlow Serving, or FastAPI for custom logic.  
+   *Metrics:* Log latency and error rates; expose Prometheus endpoints.  
 
-The `relevance_score` field lets me filter the digest view to only show items scoring 6+. That single field cut my morning review from 25 minutes to 8.
+---
 
-## Where it fails
+## 5. Monitor, Alert, and Iterate
 
-The system cannot evaluate *credibility* of the source itself. It treats a rigorous benchmarking study from Epoch AI the same as a vendor blog post claiming "99% accuracy" with no methodology. I still have to apply judgment. The workflow surfaces candidates; it doesn't vet them.
+| Metric | Threshold | Action |
+|--------|-----------|--------|
+| **Prediction Drift** | 10 % change in feature distribution | Retrain on recent data |
+| **Latency** | > 200 ms | Scale replicas or optimize model |
+| **Accuracy** | < 78 % precision | Investigate data quality or model overfitting |
 
-Also: paywalled content. The RSS feeds only give abstracts. For full-text analysis I'd need to integrate a browser automation layer (Playwright + 2Captcha for paywalls), which introduces fragility and cost I haven't justified yet.
+- **Dashboards**: Grafana + Prometheus for real‑time visibility.  
+- **Alerts**: Slack or PagerDuty integration for critical thresholds.  
 
-## What I'd build next if I had the time
+---
 
-A second-stage prompt that takes the top 5 items per tag each week and writes a "landscape brief"—synthesizing agreements, contradictions, and gaps across sources. Basically automating the synthesis step I currently do manually on Sunday nights.
+## 6. Documentation & Knowledge Transfer
 
-But the current system pays for itself in time saved every single week. That's the threshold I needed to clear.
+- **Model Card**: Summarize purpose, data sources, performance, and known biases.  
+- **Code Review**: Pair‑programming sessions to embed best practices.  
+- **Runbook**: Step‑by‑step guide for troubleshooting and retraining.
+
+---
+
+## 7. One Honest Caveat
+
+AI workflows thrive on data, but data is rarely perfect. Missing values, label noise, and shifting user behavior can derail even the most carefully engineered pipeline. The key is to build in **continuous learning**: schedule nightly retrains, monitor drift, and iterate quickly. Without this, a workflow becomes a static artifact rather than a living system.
+
+---
+
+### Final Thought
+
+An AI workflow is an ecosystem of people, processes, and technology. When each component is explicitly defined, versioned, and monitored, the system not only delivers reliable predictions but also adapts gracefully to change. By treating the workflow as a living, breathing entity—rather than a one‑off project—you ensure that the value it delivers is sustainable, scalable, and, most importantly, aligned with business goals.
