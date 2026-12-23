@@ -1,11 +1,28 @@
 # Passive income systems
 
-# Building a Passive Income System That Stands the Test of Time
+# The Passive Income System I Actually Use
 
-I have built a multi‑layered passive income system that generates a steady supplemental cash flow without requiring daily attention. First, I allocate a portion of my savings to a high‑yield savings account that offers a 4.5% annual percentage yield; the account is linked to an automatic sweep that transfers any excess balance each month. Next, I invest in a dividend‑focused portfolio using a brokerage that supports fractional shares; I start with $10,000 and select stocks with a history of consistent payouts, such as utilities and consumer staples. I enable the dividend reinvestment plan (DRIP) so each dividend automatically purchases additional shares, compounding the return over time.
+I spent a long stretch chasing shiny tactics before settling on a system that behaves like a small, quiet machine. It is not glamorous. It is one product, one automated delivery path, and one traffic source that compounds on its own. That combination is what finally produced income I did not have to babysit.
 
-To broaden the income streams, I create a small digital product — an e‑book on budgeting basics — using a platform that handles file delivery and payment processing. I price the e‑book at $9.99 and promote it through a niche forum where I have established credibility. The platform deposits earnings directly into my bank account, and I set up a quarterly review to assess sales velocity. In parallel, I rent out a spare room on a peer‑to‑peer platform; I list the space at $85 per night and automate the calendar sync so bookings are confirmed without manual input. The platform also collects a service fee, which I track in a Google Sheet that calculates net cash flow after expenses.
+## The Three Parts
 
-All of these activities are tied together by a simple spreadsheet that records each source’s initial investment, ongoing contributions, and monthly net cash flow. I use the spreadsheet’s built‑in formulas to calculate the weighted average return and to project the breakeven point for each venture. When a new stream is added, I update the sheet and let the formulas recalculate the overall passive income total, which currently sits at roughly $320 per month.
+**1. One product solving one narrow problem.**  
+I sell a 40-page Notion workspace plus a 12-minute video walkthrough for £19 on Gumroad. The topic is not broad. It is a system for tracking freelance client work from first enquiry to final invoice. Narrow beats impressive. A wide topic attracts browsers; a narrow topic attracts buyers.
 
-The main limitation I face is the need for upfront capital and the exposure to market fluctuations; while the dividend portfolio provides steady cash flow, a prolonged downturn in equity prices can reduce both the yield and the value of the holdings, requiring occasional rebalancing. This trade‑off between capital requirement and risk tolerance shapes the overall design of the system.
+**2. One automated delivery path.**  
+Purchase triggers a Gumroad email with the template link and the video. A Zapier step adds the buyer to a ConvertKit segment. A five-email sequence then delivers setup tips, a case study, and one soft upsell to a higher-priced review call. No manual fulfilment. No chasing.
+
+**3. One search-driven traffic source.**  
+I publish vertical pins on Pinterest using Canva templates. Each pin links to a short landing page built in Carrd. The page has one job: collect an email in exchange for a free one-page checklist. Pinterest rewards consistency and keyword clarity more than follower count, so a small account can still pull steady clicks.
+
+## The Numbers That Matter
+
+I track four figures in a Google Sheet: pin impressions, landing page conversion rate, email list growth, and sales per hundred visitors. The first three are diagnostics. The last one is the business. If sales per hundred visitors drops, I do not post more pins. I rewrite the sales page or the product promise. Adding traffic to a leaking page just scales the leak.
+
+## The Honest Trade-Off
+
+This system is not passive at the start. I estimate sixty to eighty hours went into the template, the video, the copy, and the pin designs before the first sale. It is also not passive if I ignore it. Pins need refreshing, email links break, and Gumroad changes its interface. I spend roughly two hours a week keeping it alive. The reward is that the income continues when I am on holiday, ill, or working on something else entirely. That is the real definition of passive income in my book: not zero effort, but effort that is decoupled from the moment of sale.
+
+## What I Would Do Differently
+
+I would start with the email list before the product. I built the product first, then spent months coaxing traffic into a list that should have existed from day one. If I were starting again, I would publish the free checklist, grow the list to a few hundred engaged subscribers, and only then build the paid product around the questions they actually asked. Selling to a list you built in advance is calmer, cheaper, and far more predictable than launching into silence.
