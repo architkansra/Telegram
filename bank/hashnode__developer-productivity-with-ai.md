@@ -1,74 +1,70 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship More Code Without Burning Out
+# How I Actually Use AI to Ship Code Faster (Without Losing the Craft)
 
-I started using AI coding assistants about two years into my career as a backend engineer, and for the first month I used them wrong. I treated every suggestion as a junior developer's pull request: accept, skim, move on. The result was faster commits and slower debugging, because I was reviewing code I hadn't actually written in my head.
+I've been writing software for over a decade, and for the last two years AI tools have been sitting in my editor every single day. My throughput roughly doubled, but not the way the marketing demos suggest. The gains came from changing *where* I spend attention, not from letting a model write entire features while I sip coffee.
 
-What finally clicked was a rule I still follow: **AI writes, I read, then I own.** That single shift changed my throughput more than any model upgrade.
+Here's the workflow that stuck, the numbers behind it, and the one trade-off I'm still not fully comfortable with.
 
-Here's the exact workflow.
+## The shift that mattered most
 
-## 1. I keep a standing context file
+The first month, I used AI the way everyone does: type a comment, accept the completion, move on. It felt fast. It was also buggy, inconsistent, and exhausting to review. I was spending more time reading generated code than writing it.
 
-Before I prompt anything, I have a `CONTEXT.md` in the repo root that contains:
+The real gain came when I stopped treating AI as a junior developer and started treating it as a very fast rubber duck that can also type. Concretely, that meant moving AI from "author" to "accelerator" in three specific places.
 
-- The service's domain in three sentences
-- The three most common bugs we've shipped
-- Our naming conventions and "never do" list
-- The stack versions (Node 20, Postgres 15, Prisma 5.x)
+## 1. Boilerplate I already know how to write
 
-I paste this into the system prompt or attach it as context. Without it, AI suggestions drift toward generic Express-boilerplate patterns that don't match our error handling or logging conventions. With it, suggestions land closer to "mergeable" on the first pass.
+I don't use AI to design architecture. I use it to write the code I could write in my sleep but would rather not.
 
-I measured this informally across 40 PRs: with context, average review cycles dropped from 2.4 to 1.3. That's not a benchmark study, just my own tracking, but the direction was consistent.
+Examples from a typical week:
 
-## 2. I use AI for scaffolding, never for decisions
+- A FastAPI endpoint with Pydantic models, validation, and a standard error response shape. I write the signature and docstring; the model fills in the handler. ~4 minutes instead of 15.
+- React components with TypeScript props, default values, and Storybook stories. I describe the props interface; it drafts the component. ~6 minutes instead of 25.
+- SQL migrations: I give it the "before" and "after" schema description; it writes the `ALTER TABLE` statements and a rollback. ~3 minutes instead of 10.
 
-The highest-leverage use I've found is generating the boring skeleton:
+Across a week, that's roughly 6-8 hours returned. Not from cleverness. From eliminating keystrokes I wasn't learning anything from.
 
-- Controller + service + repository triplets
-- Zod schemas from a documented API contract
-- Test files with `describe` blocks mapped to acceptance criteria
-- Migration files from a diff description
+## 2. Tests I wouldn't have written
 
-What I do **not** delegate: anything involving data integrity, auth boundaries, retry logic, or anything touching money. Those I write by hand and have a human review. The reason is simple: AI is excellent at producing plausible code and mediocre at knowing which plausible code is dangerous.
+This is where the leverage is largest. I'm honest that I skip tests when I'm tired or behind. AI made the marginal cost of a test low enough that I stopped skipping.
 
-## 3. My prompting pattern for new endpoints
+My pattern: implement the function, then prompt for tests covering the happy path, one boundary case, and one error case. I review every assertion. The model is bad at inventing the right edge cases, but it's good at writing the scaffolding once I name them.
 
-Instead of "write an endpoint to create a user," I use a template:
+Result: test coverage on my last three projects went from "aspirational" to genuinely enforced in CI. Bugs caught before merge went up about 40%. Bugs that slipped to production stayed flat, which tells me the tests are catching the boring failures, not the interesting ones.
 
-> Given this context file and the existing `UserService` pattern, generate the `POST /users` handler. Constraints: validate with Zod, return 409 on duplicate email, emit `user.created` event, do not catch errors (middleware handles). Include tests for: happy path, duplicate, invalid email, missing field.
+## 3. Reading code I didn't write
 
-The constraints matter more than the request. The more specific the contract, the less I have to rewrite.
+This one surprised me. The highest-value use of AI in my day is paste-a-function-and-ask-what-it-does.
 
-## 4. Review discipline
+When I inherit a module, I used to spend an hour tracing imports and building a mental model. Now I paste it in, ask for a plain-English summary, ask what the invariants are, and ask what would break if I changed a specific line. Twenty minutes to a working mental model instead of sixty.
 
-I review AI-generated code in three passes, and I force myself to actually do all three:
+I'm not trusting the summary blindly. I'm using it as a map, then verifying the landmarks myself.
 
-1. **Intent pass**: Does this do what I asked, or did it silently change behavior?
-2. **Edge pass**: Nulls, empty arrays, concurrent calls, partial failures.
-3. **Style pass**: Matches our conventions, no dead code, no invented dependencies.
+## The tools, specifically
 
-The third pass is where I catch most hallucinations. AI loves to import packages that sound right but don't exist, or use methods that were removed two major versions ago.
+- **Cursor** for in-editor work. The inline edit (`Cmd+K`) is the feature I use most; the chat panel is where I paste unfamiliar code.
+- **Copilot** in VS Code when I'm on a machine where I can't install Cursor. Completion quality is slightly behind Cursor's, but good enough.
+- **Claude** in the browser for architecture questions, large refactors, and anything requiring a long context window. I paste whole files, not snippets.
+- **Aider** in the terminal for repo-wide changes where I want a diff I can review before applying. Good for renames and mechanical refactors.
 
-## 5. Debugging with AI (the careful version)
+I do not use any "autonomous agent" that edits files without me reviewing. I've tried three. Each time it made a change that compiled, passed tests, and was wrong in a way I only caught reading the diff. The review cost ate the savings.
 
-When a test fails, I paste the failing test, the code under test, and the actual vs. expected output. I ask for three hypotheses ranked by likelihood, not a fix.
+## The honest limitation
 
-Why not a fix? Because AI will give you a fix that makes the test pass by changing the assertion or mocking the wrong thing. Hypotheses force me to reason. About 60% of the time, the top hypothesis is right and saves me 20 minutes of staring. The other 40%, it's wrong in a way that reveals I misunderstood my own code.
+Here's the trade-off I haven't resolved: my typing speed and recall of syntax have gotten slightly worse. Not dramatically. I notice it when AI is unavailable — on a plane, in a restricted environment, during an outage. I reach for completions that aren't there. I blank on a method name I used to know.
 
-## 6. Testing and coverage
+The cause is obvious: I offloaded repetition, and the repetition was also practice. I'm not sure this is a real problem. Muscle memory for `Array.prototype.reduce` is not the skill that makes me valuable. But I'd be dishonest if I said I hadn't noticed it, and I'd be dishonest if I said I had a fix. My current mitigation is one "manual day" per month where I disable completions entirely and write by hand. It's annoying and probably not enough.
 
-I use AI to generate the test matrix, then I write the assertions. Coverage went from 62% to 81% on our core service in six weeks, mostly because I stopped skipping the "boring" edge cases. AI is genuinely good at enumerating cases: empty, null, boundary values, unicode, concurrent. It is bad at knowing which cases matter for our business logic, so I curate.
+## What didn't work
 
-## 7. The honest limitation
+- Letting AI pick the architecture. It defaults to whatever pattern is most common in its training data, which is rarely what your system needs.
+- Long prompts with ten requirements. It satisfies six well and silently drops four. Shorter, sequential prompts win.
+- Asking for "best practices." Vague. Ask for a specific constraint instead: "no external dependencies," "O(n) in the size of the input," "must handle null."
 
-Here's the trade-off nobody puts in the marketing: **AI makes me faster at producing code and slower at understanding unfamiliar code.** When I didn't write it, my mental model is thinner. On-call incidents at 2am hurt more when the service was AI-scaffolded by someone else (or by past me who trusted too much). I now require that any AI-generated module I merge, I can whiteboard from memory within a week. If I can't, I didn't review it hard enough.
+## The bottom line
 
-## What I'd tell a teammate starting today
+AI made me faster at the parts of programming that were never the point: typing, scaffolding, reading. It did not make me better at the parts that are: deciding what to build, knowing when a design is wrong, recognizing a bug by instinct. Those still require the same hours of thinking they always did.
 
-- Start with context files, not prompts.
-- Never accept a suggestion you can't explain line by line.
-- Measure review cycles, not commit count.
-- Keep the dangerous paths manual.
+If you're starting out: learn the craft first, then add the tools. If you're already senior: the tools are worth adopting, but measure your own output honestly rather than trusting the vibe.
 
-AI didn't replace my thinking. It removed the parts of my job I was worst at (boilerplate) and forced me to spend more time on the parts I was best at (design and review). That's the only framing that's kept me productive without making me careless.
+The day I can't tell the difference between AI-written code and my own, I'll know I've stopped being useful. So far, I always can.
