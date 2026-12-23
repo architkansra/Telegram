@@ -1,46 +1,40 @@
 # Creator economy
 
-# Sustaining a Creator Economy Through Consistent Value  
+# How I Stopped Chasing Viral Posts and Built a Creator Income That Pays Monthly
 
-I have built a modest but reliable income stream by treating creator work as a small business. Below is the exact framework I follow, with concrete tools, numbers, and a realistic trade‑off.
+For the first two years I treated the creator economy like a slot machine. I posted short-form videos, refreshed analytics, and hoped a spike would turn into money. A few spikes did happen, and they paid almost nothing. The real shift came when I stopped asking "How do I get more views?" and started asking "What do I own if every platform disappears tomorrow?" That single question reorganized everything.
 
-## 1. Choose a focused niche  
-I target a specific problem that my audience wants solved – in my case, short‑form video editing tutorials for beginners. The niche is narrow enough to stand out, yet broad enough to attract a steady flow of interested viewers.
+## Attention Is Rented, Assets Are Owned
 
-## 2. Pick a platform that supports recurring revenue  
-I use **Patreon** because it lets me create tiered membership levels and automatically collects monthly payments. I also keep a **Substack** newsletter as a complementary channel; subscribers can migrate between the two without extra friction.
+Views are a rental. The algorithm decides who sees your work and can change the rules overnight. I learned this after a month where my reach dropped by roughly sixty percent with no change in quality. The content was the same; the distribution changed. So I rebuilt around assets I control: an email list, a small product catalog, and a set of evergreen articles that rank for specific search phrases. The list is small by influencer standards, about 1,400 subscribers, but it is the only audience I can reach without asking permission.
 
-## 3. Set a clear pricing model  
-- **Tier 1:** $5 per month – access to one video per week and a private Discord channel.  
-- **Tier 2:** $12 per month – two videos per week, a downloadable cheat sheet, and monthly live Q&A.  
+## The Three Streams I Actually Keep
 
-With 1,200 members in Tier 1 and 300 in Tier 2, the gross monthly revenue is:  
+I run three income streams, and I keep them deliberately boring:
 
-- Tier 1: 1,200 × $5 = $6,000  
-- Tier 2: 300 × $12 = $3,600  
+1. **Affiliate commissions.** Two tools I use daily, one writing assistant and one email platform. I recommend them in tutorials and in a dedicated resources page. This produces a steady baseline, not a windfall.
+2. **One digital product.** A short guide plus templates. Priced modestly. It sells in small numbers every week, which smooths out the spikes.
+3. **Sponsorships.** Fewer of these, and only from companies whose tools I already use. I turn down most offers because a mismatched sponsor costs more trust than the fee is worth.
 
-**Total gross:** $9,600 per month.
+Together these are predictable. Not large, but predictable. Predictability matters more to me than the occasional big month.
 
-## 4. Automate content production  
-- **Scripting:** I write a 5‑minute script for each video in **Google Docs**.  
-- **Recording:** A **Canon M50** camera and a **Rode VideoMic** are my core gear.  
-- **Editing:** **DaVinci Resolve** (free version) handles cuts, color correction, and captions.  
-- **Thumbnail creation:** **Canva** templates let me produce a consistent look in under 15 minutes per video.  
+## The Weekly System
 
-I batch‑produce four videos in a single afternoon, then schedule them using **Buffer** for automatic posting on YouTube and TikTok.
+I work in a two-day rhythm:
 
-## 5. Drive membership growth  
-- **Lead magnet:** A free 10‑minute “quick start” guide hosted on **ConvertKit** captures email addresses.  
-- **Conversion funnel:** After the free guide, I send a 3‑email series that highlights the benefits of each tier and includes a clear call‑to‑action button linking to the Patreon page.  
-- **Retention:** I release a new video every Monday, send a short recap email on Tuesday, and post a behind‑the‑scenes story on Discord each Friday.  
+- **Day one: creation.** One long-form piece, usually a written tutorial. I outline, draft, and edit in a single sitting to avoid context switching.
+- **Day two: distribution and maintenance.** I cut the long piece into shorter posts, schedule them, reply to comments, and send one email to the list. I also update one older article with fresh examples.
 
-## 6. Track key metrics  
-- **Subscriber count:** 1,500 total paying members.  
-- **Revenue per member:** $6.40 average (weighted by tier mix).  
-- **Churn rate:** 3% monthly, which I monitor in the Patreon dashboard.  
+I batch everything. Switching between creating and promoting in the same hour used to eat my whole week. Batching cut my working time roughly in half while output stayed the same.
 
-## 7. Honest limitation / trade‑off  
-The primary trade‑off is **platform fees**. Patreon takes a 12% fee on each transaction, and Substack adds a 10% payment processing fee. This reduces my net earnings to roughly $8,500 per month after fees. To offset this, I supplement income with direct product sales on **Gumroad** (e‑books and presets) that bypass platform cuts, but that adds extra workload for product creation and fulfillment.
+## Tools I Actually Use
 
-## 8. Reinvest strategically  
-- 30% of net profit goes toward targeted **Facebook ads** that acquire new members.
+- **Writing and editing:** a plain text editor plus a grammar checker. Fancy setups slowed me down.
+- **Email:** a simple newsletter tool with automations. Welcome sequence first, then weekly broadcast.
+- **Products:** a lightweight storefront that handles delivery and payments. No custom code.
+- **Design:** one template library for thumbnails and covers. Reuse, do not reinvent.
+- **Analytics:** one dashboard tracking email clicks, product sales, and top search queries. I ignore vanity metrics.
+
+## The Honest Trade-Off
+
+This path is slow. The first six months felt like shouting into a closet. There was no viral moment to validate the effort, and my income stayed flat longer than I wanted. The trade-off is this: I gave up the possibility of a sudden breakout in exchange for a system that does not collapse when an algorithm shifts. I still feel the pull toward trend-chasing content. I still occasionally post something reactive. But the reactive posts are side dishes now, not the meal. If you need fast results, this approach will frustrate you. If you want something that still works a year from now, it is worth the patience.
