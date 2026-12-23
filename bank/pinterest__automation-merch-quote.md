@@ -1,44 +1,52 @@
 # Automation merch quote
 
-# How I Automated Merch Quote Responses and Stopped Losing Orders
+# Automating Merchandise Quotes: My Practical Setup
 
-Three months of watching custom merch inquiries die in my inbox pushed me to build a quote automation that now handles 80% of requests without me touching them.
+I run a small custom-merch operation, and quoting used to be the part of the day that quietly ate the most hours. A customer would ask for twenty hoodies in two colors, with left-chest and back prints, shipped to three different zip codes. I would open six tabs, check blanks, calculate print costs, estimate shipping, add margin, and type it all into an email. Multiply that by fifteen requests and the whole afternoon was gone.
 
-The problem was simple: a customer emails "how much for 50 embroidered hoodies," I'm asleep or printing, the thread sits for six hours, and they've already ordered from someone else. I was losing roughly one in four inquiries to response delay alone.
+I stopped doing it by hand. Here is the system I use now, with the exact pieces and the one place it still breaks.
 
-## What I built
+## The intake
 
-The system has four pieces. Total build time was about 14 hours over a weekend, and I'll break down the cost at the end.
+Everything starts in a single Google Form. I stopped accepting quote requests over DMs because half the information was always missing. The form has eight required fields:
 
-**1. Intake form (free)**
-I replaced my "email us" button with a Tally form embedded on the site. Fields: product type, quantity, decoration method (embroidery, screen print, DTF), garment color, deadline, and contact info. Five required fields, one optional notes field. Completion rate is 71% — the old email method converted at maybe 40% because people didn't know what to include.
+1. Item type (tee, hoodie, tote, hat)
+2. Blank brand preference, or "best value"
+3. Quantity per size
+4. Print locations (front, back, sleeve, none)
+5. Print method (screen print, DTG, embroidery, or "recommend")
+6. Number of ink colors per location
+7. Destination zip code
+8. Needed-by date, used only for rush flagging
 
-**2. Quote engine (Make.com + Google Sheets)**
-The form feeds a Make scenario that looks up base cost from a pricing sheet. My sheet has rows for product, decoration type, quantity tier, and unit price. The scenario matches the closest tier at or above the requested quantity — so 47 hoodies quotes at the 50-unit price, which protects margin on small runs.
+The form feeds a Google Sheet. That sheet is the single source of truth; nothing else gets quoted.
 
-**3. Pricing logic**
-I charge a 35% markup over blank + decoration cost. Setup fees are $25 for screen print (per color), $0 for embroidery, $15 for DTF transfers under 24 units. Shipping is calculated at $0.85 per unit with a $12 minimum. Rush fee is 20% if delivery under 7 business days.
+## The cost layer
 
-The scenario multiplies: (unit cost × 1.35) × quantity + setup fees + shipping + rush (if applicable). Output is a PDF via DocuSign template — actually, I use a simpler route: Make generates a Google Doc from a template and exports PDF, then emails it.
+I keep a "Costs" tab with three lookup tables: blank costs by brand and size, print costs by method and color count, and shipping bands by zone and weight. Formulas pull the right numbers based on the intake row. Base cost equals blank plus print plus an average shipping estimate pulled from the shipping table.
 
-**4. Follow-up sequence**
-If no reply in 48 hours, an automated follow-up sends: "Here's your quote again, plus 5% off if ordered by Friday." I tested 5% vs 10% — 5% recovered 22% of stalled quotes, 10% recovered 24%. Not worth the margin hit, so I stayed at 5%.
+My margin is not a guess. I use 38 percent on top of base cost, plus a flat $3 handling fee per order. The handling fee is the only thing I adjust; margin stays fixed so I am not renegotiating my own pricing every week.
 
-## The numbers after 60 days
+## The automation layer
 
-- Quote response time: from ~6 hours to under 4 minutes
-- Inquiry-to-quote conversion: 40% → 71%
-- Quote-to-order conversion: 18% → 26%
-- Time saved: roughly 6 hours per week previously spent typing quotes
+A Zapier zap watches the sheet. When a new row appears and the "cost complete" column is not blank, it does three things:
 
-## The honest limitation
+- Creates a draft quote document in Google Docs from a template with placeholders for item, quantity, price, and shipping note.
+- Sends me a Slack message with the row link and the calculated total, so I can eyeball it.
+- Emails the customer a plain-text quote with a single "reply to confirm" line.
 
-The system breaks on custom artwork. If someone wants a logo digitized for embroidery, or needs a mockup with specific Pantone matching, the quote comes out wrong and I have to manually revise. About 15% of inquiries fall into this category. I handle those by routing them to a separate "complex quote" path that notifies me to call the customer directly.
+The customer-facing email is intentionally boring. No graphics, no buttons, no countdown timers. It states the item, quantity, unit price, total, what is included, and what would change the price. That last line matters: it names the variables up front, so a customer who later wants an extra color knows the quote moves.
 
-Also, the pricing sheet requires monthly maintenance. Blank garment costs fluctuate — I update the supplier price column every first Monday and the scenario pulls fresh numbers automatically. Skipping an update once cost me $340 in underpriced orders.
+## The review step I kept
 
-## What I'd tell someone starting
+I do not let the automation send anything without a human pass. The Zap creates a draft and pings me; I open the doc, scan it, and hit send. That pass takes about ninety seconds per quote, and it is where I catch the rows that look right in the sheet but are wrong in reality.
 
-Don't automate the quoting until you've manually quoted at least 100 orders. You need to know your real costs, your actual time per quote, and where customers get confused. My first attempt automated too early and quoted a 200-unit order at unit pricing that should have been tiered — lost $180 on that single order before I caught the logic error.
+## The numbers
 
-Start with the intake form. Even without automation, it alone raised my conversion rate because customers arrived with complete specs instead of "how much for shirts?"
+Before this system, a batch of ten quotes took me roughly an hour and a half, most of it tab-switching and rechecking. Now the same batch takes about twenty minutes, and fifteen of those minutes are the review pass. The sheet does the math; I do the judgment.
+
+## Where it still breaks
+
+The honest limitation is rush shipping and unusual placements. My shipping table averages zones, but a bulky hoodie order to a remote zip code can be off by more than the entire handling fee. And if a customer wants a print location I have not priced, like a collar tag or a hem hit, the formula returns zero and the quote goes out wrong unless I catch it. I have considered adding a "custom location" flag that routes those rows to a separate manual queue, but I have not built it yet because those requests are rare and the review pass already catches them.
+
+The trade-off I accept is this: the system is fast and consistent, but it is only as good as the lookup tables. Every time a supplier changes a blank price, I have to update one cell, and if I forget, every quote for that item is wrong until I notice. Automation did not remove the work; it moved it from quoting to maintenance. For me that is a good trade, because maintenance happens on my schedule and quoting did not.
