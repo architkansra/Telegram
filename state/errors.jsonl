@@ -1,4 +1,3 @@
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 28)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:11:30Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 29)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:11:39Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 30)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:11:51Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 31)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T20:12:01Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: React ref is null but the element is in the DOM? [react]) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T18:37:24Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: a notion database that auto-populates weekly ai tool reviews) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T18:39:56Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Passive income systems) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T18:44:29Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: n8n-workflow-that-turns-substack-welcome-email-replies-into-) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T18:46:51Z"}
