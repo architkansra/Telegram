@@ -5,15 +5,15 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798033769.5527334,
-    "article": 1798020565.5198016,
-    "devto": 1798014204.7159488,
-    "bluesky": 1798014204.7159488,
-    "hashnode": 1798015934.5066361,
+    "article": 1798037905.2616146,
+    "devto": 1798037905.2616146,
+    "bluesky": 1798037905.2616146,
+    "hashnode": 1798037905.2616146,
     "mastodon": 1798033769.5527334,
-    "nostr": 1798015934.5066361,
-    "pinterest": 1798017247.792756,
-    "medium": 1798017247.792756,
-    "telegram_channel": 1798020565.5198016,
+    "nostr": 1798037905.2616146,
+    "pinterest": 1798037905.2616146,
+    "medium": 1798037905.2616146,
+    "telegram_channel": 1798037905.2616146,
     "affiliate_deals": 1798025345.3309977,
     "telegraph": 1798025345.3309977,
     "stars_paid_media": 1798020565.5198016,
@@ -32,15 +32,14 @@
   "last_commit": "6d00cfd3f8a822da9bb72bdb4da6dd89bd3454a2",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "A Pabbly Connect workflow that turns Gumroad refund requests into upsell email d",
+    "topic": "The Security Updates Meant To Protect You Are Now Helping AI Hackers - Forbes",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "telegram_channel",
     "used_by": [
-      "telegraph"
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
-    "human-error-ai-error-and-accountability-in-the-laboratory-ch": 1797952762.8260093,
     "from-principles-to-practice-building-ai-ethics-capacities-in": 1797953168.816399,
     "i-m-canceling-my-anthropic-max-subscription": 1797953278.072484,
     "ask-hn-any-way-we-could-have-an-additional-non-ai-frontpage": 1797953393.9917343,
@@ -238,7 +237,7 @@
     "mistral-launching-new-max-tier-1-8k-in-vibe-usage": 1798033242.1514196,
     "i-gave-openclaw-a-broken-checkout-and-took-away-its-shell-op": 1798033472.8550029,
     "selling-gemini-agent-handoff-templates-to-indian-freelancers": 1798033895.7903872,
-    "ai-tools-for-passive-income-dec-2026-edition": 1798034285.404684,
+    "ai-tools-for-passive-income-dec-2026-edition": 1798038141.329025,
     "utm-5-brings-snapshots-and-disposable-vms-to-apple-virtualiz": 1798034337.1242375,
     "ai-agents-dec-2026-edition": 1798034426.4201388,
     "revisiting-micropython-building-a-journal-worth-trusting-mic": 1798034600.7095478,
@@ -256,7 +255,31 @@
     "a-make-com-scenario-that-turns-bluesky-quote-posts-into-stri": 1798036510.200388,
     "gill-kohli-rohit-odi-rankings": 1798037277.6458733,
     "a-n8n-workflow-that-turns-reddit-support-threads-into-a-pric": 1798037352.9708555,
-    "a-pabbly-connect-workflow-that-turns-gumroad-refund-requests": 1798037690.1532664
+    "a-pabbly-connect-workflow-that-turns-gumroad-refund-requests": 1798037690.1532664,
+    "how-i-charge-49-to-set-up-a-gemini-at-work-2026-agent-that-t": 1798037952.6358619,
+    "a-hugging-face-model-eval-checklist-that-keeps-ai-generated-": 1798038003.188203,
+    "the-19-loom-transcript-splitter-that-turns-support-calls-int": 1798038052.8181405,
+    "how-a-small-canadian-exporter-automated-fda-compliance-paper": 1798038218.5313067,
+    "a-bluesky-thread-monitor-that-drafts-a-5-paid-prompt-pack-fr": 1798038269.7098773,
+    "a-no-code-bluesky-monitor-that-turns-nvidia-ceo-search-chatt": 1798038339.4555752,
+    "undocumented-hacker-news-features": 1798038350.4420292,
+    "a-bluesky-reply-classifier-that-turns-customer-objections-in": 1798038403.8994133,
+    "bluesky-shipping-update-webhook-that-sells-a-9-changelog-ema": 1798038523.872996,
+    "a-zapier-bot-that-turns-expired-gumroad-discount-codes-into-": 1798038573.755016,
+    "a-make-com-workflow-that-turns-reddit-product-launch-comment": 1798038653.3432887,
+    "a-lightning-invoice-gumroad-alternative-that-delivers-ai-pro": 1798038731.1457045,
+    "a-telegram-bot-that-turns-voice-notes-into-notion-product-ro": 1798038802.181323,
+    "a-nostr-zap-tracker-that-turns-paid-lightning-invoices-into-": 1798038854.1541436,
+    "a-discord-slash-command-bot-that-turns-support-dms-into-a-pa": 1798038919.7653773,
+    "how-i-used-claude-projects-to-turn-14-scattered-notion-datab": 1798038995.1088812,
+    "we-asked-it-to-lend-a-book-it-lent-out-the-kids-presents-a-h": 1798039033.0230036,
+    "trending-tool-mitnc-mit-no-claude-license-mitnc-1-0-mit-styl": 1798039068.7060351,
+    "trending-tool-nomodem-lte-on-a-5-esp32-s3-no-modem-chip-no-s": 1798039103.4286418,
+    "trending-tool-oppo-pad-mini-macos-release-native-macos-27-3-": 1798039130.2615285,
+    "a-shopify-app-that-auto-generates-niche-product-bundles-usin": 1798039199.4563043,
+    "how-i-used-a-notion-stripe-webhook-to-auto-deliver-ai-prompt": 1798039274.8108308,
+    "a-telegram-mini-app-that-delivers-a-12-dollar-ai-prompt-audi": 1798039355.2497983,
+    "the-security-updates-meant-to-protect-you-are-now-helping-ai": 1798039402.0170283
   },
   "warmup": {
     "last_run": "2026-12-23 14:57",
@@ -309,7 +332,8 @@
       "07d7af6539a3a7be",
       "04b141f4c7762fed",
       "3df1a041c2ecabf3",
-      "3feee8ed606c87b7"
+      "3feee8ed606c87b7",
+      "7fc9dba947bb4668"
     ],
     "pinterest": [],
     "telegraph": [
@@ -364,7 +388,9 @@
       "f91d6f4ca06cdb1f",
       "4283ba3380b83605",
       "f613b2949346ebce",
-      "852fb499d46037bc"
+      "852fb499d46037bc",
+      "129b6a5b63f27aee",
+      "3b1222385572ea1f"
     ],
     "social": [
       "6c521ef2ac985d63"
@@ -382,7 +408,8 @@
       "developer-productivity-with-ai",
       "ai-agent-workflows",
       "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia",
-      "anthropic-s-rattle-language"
+      "anthropic-s-rattle-language",
+      "india-u-s-and-eight-other-nations-sign-declaration-to-safegu"
     ],
     "pinterest": [],
     "telegraph": [
@@ -423,11 +450,6 @@
   "ready_queue": {
     "devto": [],
     "hashnode": [
-      {
-        "topic": "India, U.S. and eight other nations sign declaration to safeguard AI supply chains - News On AIR",
-        "content": "# India, the U.S., and 8 Other Countries Just Signed a Declaration to Protect AI Supply Chains\n\nIndia, the U.S., and eight other countries have signed a declaration to tighten security around AI supply chains. The agreement brings ten nations together to protect every stage of the AI lifecycle\u2014from data and models to compute infrastructure and distribution.\n\n## What\u2019s in the Declaration\n\nThe signatories agreed to focus on three main areas:\n\n- **Trusted sourcing** of AI components  \n- **Transparency** about where models come from  \n- **Coordinated response** to AI supply-chain incidents  \n\nIf you work in engineering or procurement, here\u2019s the practical takeaway: governments are starting to treat AI artifacts\u2014like models, weights, and container images\u2014much like critical software dependencies. Expect things like **software bills of materials (SBOMs)** for models, signed model weights, and verifiable build pipelines to show up in vendor security questionnaires and procurement requirements.\n\n## Why It Matters\n\nMost AI supply-chain compromises happen in the surrounding infrastructure, not in the models themselves. Here are the main risks:\n\n- **Tampered pre-trained weights** \u2013 Bad actors can modify base models from public hubs, slipping in backdoors that affect downstream apps.  \n- **Malicious package hijacking** \u2013 Fake versions of popular Python packages can sneak into production pipelines if you\u2019re not verifying hashes.  \n- **Unsigned container images** \u2013 Inference workloads running from images without provenance records are easy targets for anyone with registry access.  \n- **Exposed secrets in model cards** \u2013 API keys or cloud credentials can end up in publicly shared models by accident.  \n\n## What This Means for Your Team\n\nTeams that deploy, fine-tune, or host AI models should prepare for stricter compliance expectations. A few practical steps to consider:\n\n- Keep **SBOMs** for model artifacts and all dependencies.  \n- Use **signed releases** for model weights and container images.  \n- Scan dependencies and transitive packages in inference pipelines.  \n- Audit public model repositories for embedded credentials.  \n\nThe declaration doesn\u2019t mandate specific tools, but it signals that model provenance and dependency security are moving from \u201cnice-to-have\u201d practices to baseline compliance expectations for anyone supplying or using AI.",
-        "slug": "india-u-s-and-eight-other-nations-sign-declaration-to-safegu"
-      },
       {
         "topic": "AI bot phone calls are turning the tables on call centres - BBC",
         "content": "# AI Bot Phone Calls Are Turning the Tables on Call Centres\n\nThe BBC recently reported that AI-powered phone calls are \u201cturning the tables\u201d on call centres, signalling a shift in how businesses manage customer service. For decades, call centres have depended on teams of agents working through scripted responses and rigid phone menus. Today, conversational AI voice agents are answering the phone\u2014and reshaping what those centres look like.\n\n## From phone trees to conversational agents\n\nTraditional interactive voice response (IVR) systems asked callers to press numbers and navigate long menus before reaching a person. Modern AI voice bots use speech recognition and large language models to understand natural speech, so customers can speak in full sentences and get immediate answers. These systems can manage routine tasks\u2014checking balances, tracking deliveries, resetting passwords, or booking appointments\u2014without involving a human agent.\n\nThe effect is a reallocation of human labour. Instead of spending most of their shift on repetitive inquiries, call centre staff can focus on complex issues that require empathy, judgment, or creative problem-solving.\n\n## What the shift means for operations\n\nBusinesses adopting AI voice agents generally point to three practical changes:\n\n* **Routine call volume drops:** AI handles a large share of simple, repetitive questions, reducing pressure on human queues.\n* **24/7 availability:** Voice bots do not work shifts, so customers can get help outside standard business hours.\n* **Agent roles evolve:** Staff move away from script-reading toward troubleshooting, retention, and handling escalated cases.\n\nThat said, the technology is not without friction. Some customers still prefer speaking to a person, especially when emotions are high or the issue is nuanced. Poorly designed bots can frustrate callers with circular responses or repeated misunderstandings. Privacy and data security also remain concerns, particularly when AI systems process sensitive personal information over the phone.\n\n## The human side of automation\n\nThe rise of AI phone agents raises questions about employment in the sector. While some entry-level call centre roles may shrink, new positions are emerging in bot training, conversation design, and AI supervision. Many companies are adopting a hybrid model\u2014AI for the straightforward stuff, humans for everything else\u2014rather than replacing agents outright.\n\nFor workers, this often means retraining. Skills such as de-escalation, complex troubleshooting, and customer relationship management are becoming more valuable than the ability to follow a call script.\n\n## What comes next\n\nAI phone calls are unlikely to eliminate call centres entirely, but they are changing their purpose. The centres of the future may employ fewer people answering routine calls and more specialists managing difficult conversations, supported by AI tools that transcribe calls, suggest responses, and flag customer sentiment in real time.\n\nAs the BBC\u2019s coverage suggests, the technology has moved past experiment and into everyday operations. The challenge for businesses now is not whether to adopt voice AI, but how to implement it without losing the human element that customers still value.",
@@ -475,31 +497,36 @@
   "today": {
     "date": "2026-12-23",
     "counts": {
-      "article": 3,
+      "article": 4,
       "star_subscriptions": 1,
       "teepublic": 1,
       "social": 3,
-      "devto": 1,
-      "bluesky": 1,
-      "pinterest": 1,
-      "medium": 1,
-      "telegram_channel": 1,
+      "devto": 2,
+      "bluesky": 2,
+      "pinterest": 2,
+      "medium": 2,
+      "telegram_channel": 2,
       "stars_paid_media": 1,
-      "mastodon": 1
+      "mastodon": 1,
+      "nostr": 1,
+      "hashnode": 1
     },
     "posted": {
-      "article": 3
+      "article": 4
     },
-    "failed": {},
+    "failed": {
+      "hashnode": 1
+    },
     "draft": {
       "teepublic": 1
     },
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-23T10:32:54Z",
-      "teepublic": "2026-12-23T01:46:16Z"
+      "article": "2026-12-23T15:18:48Z",
+      "teepublic": "2026-12-23T01:46:16Z",
+      "hashnode": "2026-12-23T15:18:42Z"
     }
   },
-  "heartbeat": 1798033699.9076605,
+  "heartbeat": 1798037854.8683267,
   "pending_reminders": {}
 }
