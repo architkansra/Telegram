@@ -1,75 +1,116 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building Production Workflows Without Spending a Dollar
+# Zero‑Cost Automation: How I Run Recurring Tasks Without Spending a Dime
 
-I've spent the last three years automating everything from invoice processing to social media scheduling without paying for a single SaaS subscription. My monthly tool bill is exactly $0. Here's how I do it, where it breaks, and what I'd do differently if I started over.
-
-## The Stack That Costs Nothing
-
-**Core orchestration:** n8n self-hosted on a $5/month DigitalOcean droplet (I count this as infrastructure, not tooling — you likely already have a server somewhere). If you don't, Oracle Cloud Free Tier gives you 4 ARM cores and 24GB RAM permanently free. That runs n8n, PostgreSQL, and Redis with room to spare.
-
-**API layer:** Cloudflare Workers free tier — 100,000 requests/day, no cold starts, global edge. I use this for webhook receivers, rate-limited API proxies, and lightweight transformations.
-
-**Data storage:** 
-- PostgreSQL (on that same droplet) for relational data
-- Redis for queues, caching, rate limiting
-- Google Sheets API as a free, collaborative database for non-technical stakeholders — 500 requests/100 seconds per project, which handles surprising volume if you batch writes
-
-**Monitoring:** Uptime Kuma (self-hosted) + n8n's built-in execution logs. I push critical alerts to a private Discord webhook — free, instant, searchable.
-
-## A Real Workflow: Invoice → Notion → Accounting → Slack
-
-This runs 40-60 times monthly for my consulting business. Zero manual steps after setup.
-
-### Step 1: Email Trigger
-n8n IMAP node watches a dedicated `invoices@` address. Filters: subject contains "Invoice" OR "Receipt", has attachment, from known vendors. Runs every 5 minutes.
-
-### Step 2: PDF Extraction
-Attachment → `pdf-parse` npm package (runs in n8n's Function node) → extracts vendor, date, amount, line items. Accuracy: ~92% on standard formats. I keep a vendor-specific regex map in a JSON config file for the weird ones.
-
-### Step 3: Deduplication
-SHA256 hash of PDF content → Redis SET with 90-day TTL. If exists, stop. Prevents double-processing when vendors resend.
-
-### Step 4: Enrichment
-Vendor name → internal Notion database (via Notion API, free personal plan) → lookup project code, category, tax treatment. Notion API rate limit: 3 requests/second. I batch with 500ms delays.
-
-### Step 5: Dual Write
-- **Notion:** Creates page in "Expenses" database with file attachment, structured properties
-- **Google Sheets:** Appends row to "Accountant Export" sheet — columns: Date, Vendor, Amount, Category, Project, PDF Link (Notion public URL)
-
-### Step 6: Notification
-Slack webhook to #finance channel: "📄 New invoice: Acme Corp — $2,400 — Project: Website Redesign — [View in Notion](link)"
-
-### Step 7: Archive
-Original email → Gmail label "Processed/Invoices" → move from Inbox. n8n Gmail node handles this natively.
-
-**Total runtime:** 15-45 seconds per invoice. **Failure rate:** ~3% (almost always PDF parsing edge cases). Failed executions sit in n8n's error queue — I review weekly, adjust regex, replay.
-
-## The Hidden Costs Nobody Mentions
-
-**Time to first working workflow:** ~20 hours for someone comfortable with APIs and JSON. My first invoice workflow took 6 hours. The fifth took 45 minutes.
-
-**Maintenance tax:** API changes break things. Notion changed their property format once — broke 3 workflows. Google Sheets API deprecated v3 — 2 days of migration. I budget 2-3 hours/month for "it stopped working" investigations.
-
-**Debugging visibility:** n8n's execution log is good but not great. No distributed tracing. When a 5-step workflow fails at step 4, you see the error but not the full context of steps 1-3 without clicking through each. I've started logging structured JSON to a dedicated PostgreSQL table for post-mortems.
-
-**The scaling ceiling:** This stack handles ~500 executions/day comfortably. Beyond that, the single droplet becomes a bottleneck — n8n's queue worker competes with PostgreSQL for RAM. At ~1,000/day, I'd need to separate services or upgrade the droplet. That's the inflection point where $0 tooling starts costing engineering time.
-
-## One Honest Limitation
-
-**You become the vendor.** When Zapier goes down, you tweet. When your n8n instance OOMs at 3 AM because a vendor sent a 50MB PDF, you wake up. There's no support tier, no SLA, no "someone else fixes it."
-
-I mitigate this with: 
-- Automated daily backup of n8n workflows + PostgreSQL to Backblaze B2 (~$0.15/month)
-- Health check workflow that pings every critical endpoint every 15 minutes, alerts Discord on failure
-- Documentation in Notion: every workflow has a "runbook" page with common failures and fixes
-
-But fundamentally, **you own the reliability.** If that trade-off scares you, pay for Zapier/Make/n8n Cloud. The $0 path is only cheaper if your time is cheaper than their pricing — or if you value the control more than the convenience.
-
-## What I'd Build Next
-
-A self-hosted n8n template marketplace. Currently I copy-paste workflow JSON between projects. A private registry with versioning, dependency tracking, and one-click deploy would save me ~4 hours/month. But that's a project, not a tool — and projects cost time, not money.
+I’ve been automating repetitive work for years, and the biggest lesson I’ve learned is that you don’t need a paid SaaS subscription to get real value. Below is the exact stack I use, the steps to get it running, and the one trade‑off I accept every time.
 
 ---
 
-*Running this stack since 2021. Current uptime: 99.7% (excluding planned maintenance). Largest single workflow: 12 steps, 3 external APIs, runs 200x/day. Most fragile part: PDF parsing. Most valuable part: never asking for budget approval to automate something new.*
+## 1. Choose a runtime that lives on hardware you already own
+
+| Option | Why it fits “zero‑cost” | Typical resource use |
+|--------|------------------------|----------------------|
+| **Cron + Bash/Python on a spare laptop** | Runs locally, no network dependency | < 5 % CPU, < 50 MB RAM |
+| **GitHub Actions (free tier)** | 2 000 minutes/month on Ubuntu runners | 1 minute per job average |
+| **Self‑hosted n8n on a Raspberry Pi 4** | Full workflow engine, no per‑execution fee | 0.5 W idle, 2 W under load |
+| **IFTTT / Zapier free plans** | Good for simple “if‑this‑then‑that” links | 100 tasks/month (IFTTT), 100 tasks/month (Zapier) |
+
+I keep a 2015 MacBook Air in a closet running **cron** for the heaviest jobs (daily database dumps, log rotation). For anything that needs a webhook or a quick HTTP call, I push a tiny workflow to **GitHub Actions**—the YAML lives in the same repo as the code it automates.
+
+---
+
+## 2. Write the smallest possible script that does one thing well
+
+```bash
+#!/usr/bin/env bash
+# backup-db.sh – runs at 02:30 via cron
+set -euo pipefail
+
+DB_NAME="prod"
+OUT_DIR="/mnt/backups/db"
+DATE=$(date +%F_%H-%M)
+FILE="${OUT_DIR}/${DB_NAME}_${DATE}.sql.gz"
+
+mkdir -p "$OUT_DIR"
+pg_dump -Fc "$DB_NAME" | gzip -c > "$FILE"
+
+# keep only the last 14 days
+find "$OUT_DIR" -type f -name "${DB_NAME}_*.sql.gz" -mtime +14 -delete
+```
+
+*Lines of code:* 15  
+*Execution time:* ~12 seconds on a 2 GHz Core i5  
+*Cron entry:* `30 2 * * * /home/automation/backup-db.sh >> /home/automation/logs/backup.log 2>&1`
+
+The script does **exactly one thing**—dump, compress, prune. No external libraries, no configuration files, no secrets in the repo (the DB password lives in `~/.pgpass` with `chmod 600`).
+
+---
+
+## 3. Chain tiny jobs together with a free workflow engine
+
+When a job needs a conditional step (e.g., “only push to Slack if the backup size > 50 MB”), I add a **GitHub Actions** workflow:
+
+```yaml
+name: Notify on large backup
+on:
+  schedule:
+    - cron: '35 2 * * *'   # runs 5 min after the backup cron
+jobs:
+  check-size:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find latest backup
+        id: latest
+        run: |
+          FILE=$(ls -t /mnt/backups/db/prod_*.sql.gz | head -1)
+          SIZE=$(stat -c%s "$FILE")
+          echo "file=$FILE" >> $GITHUB_OUTPUT
+          echo "size=$SIZE" >> $GITHUB_OUTPUT
+      - name: Send Slack alert
+        if: ${{ steps.latest.outputs.size > 52428800 }}
+        uses: slackapi/slack-github-action@v1.23.0
+        with:
+          channel-id: ${{ secrets.SLACK_CHANNEL }}
+          slack-message: "⚠️ Backup *${{ steps.latest.outputs.file }}* is ${{ steps.latest.outputs.size }} bytes"
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+```
+
+*Cost:* 0 USD (2 000 min/month free, this workflow uses ~1 min).  
+*Latency:* < 30 seconds from backup finish to Slack message.
+
+---
+
+## 4. Keep secrets out of source control
+
+- **GitHub Actions** → repository *Settings → Secrets* (encrypted at rest).  
+- **Local cron** → `~/.pgpass`, `~/.ssh/config`, or a `.env` file read with `source` (chmod 600).  
+- **n8n** → built‑in credentials store (encrypted with a master key you generate once).
+
+I never hard‑code API keys, DB passwords, or webhook URLs in any script.
+
+---
+
+## 5. Monitor without a paid observability platform
+
+| Tool | What it gives you | Setup time |
+|------|-------------------|------------|
+| **Healthchecks.io (free tier)** | HTTP “ping” endpoint; alerts via email/Telegram if a cron job misses its schedule | 5 min |
+| **Prometheus + Grafana on the same Pi** | Time‑series metrics, dashboards, alert rules | 30 min (Docker compose) |
+| **Simple log tail + `grep`** | Immediate visibility for low‑volume jobs | 0 min |
+
+For the backup script I add a one‑liner at the end:
+
+```bash
+curl -fsS --retry 3 "https://hc-ping.com/<YOUR_UUID>" >/dev/null
+```
+
+If the ping doesn’t arrive within the 6‑hour window I set, Healthchecks emails me. No dashboard, no agents, just a single HTTP request.
+
+---
+
+## 6. The honest limitation
+
+**Reliability hinges on the machine staying powered and online.**  
+My closet laptop once lost Wi‑Fi for three days after a router firmware update, and the backups simply didn’t run. A paid managed service would have spun up a fresh runner automatically. With zero‑cost automation you accept that you are the *sole* operator of the infrastructure—hardware failures, OS updates
