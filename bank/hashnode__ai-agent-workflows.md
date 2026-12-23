@@ -1,68 +1,91 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Ship
+# Building Reliable AI Agent Workflows: What Actually Works in Production
 
-I spent six months last year debugging a customer support agent that worked perfectly in testing but hallucinated refund policies the moment real users touched it. The problem wasn't the model—it was the workflow architecture. Here's what I learned building production agent systems that survive contact with reality.
+I spent six months last year debugging a multi-agent system that processed insurance claims. The architecture looked clean on the whiteboard: a classifier agent routed documents, an extractor pulled structured data, a validator checked completeness, and an approver made the final decision. In practice, the classifier hallucinated document types 12% of the time, the extractor missed fields on rotated PDFs, and the validator couldn't distinguish between "missing" and "zero." The approver inherited every upstream error.
 
-## The Architecture That Held Up
+Here's what I learned building agent workflows that actually hold up under load.
 
-Every agent workflow I've shipped in production follows the same skeleton:
+## The Architecture That Survives Contact With Reality
+
+**Single-responsibility agents with explicit contracts.** Each agent does one thing and returns a structured result or a typed error. No "smart" agents that make decisions and take actions. The classifier only classifies. The extractor only extracts. If an agent needs to make a decision, that's a separate agent with its own contract.
 
 ```
-Input → Classifier → Router → Specialist Agent → Validator → Output
-```
-
-The classifier is a small, fast model (I use DistilBERT fine-tuned on ~3,000 labeled examples) that tags incoming requests: `billing`, `technical`, `account`, `other`. Cost per classification: ~$0.0002. Latency: 12ms p95.
-
-The router is deterministic logic, not an LLM call. If `billing` → route to billing agent. If `technical` + `urgent` flag → escalate to human. This eliminates the "router hallucination" problem where an LLM decides to send a password reset request to the refund specialist.
-
-Each specialist agent is a single-purpose prompt + tool bundle. The billing agent has access to: Stripe API (read-only), internal order lookup, refund policy document (vector store, 47 chunks). The technical agent gets: runbook database, log query tool, deployment status API. No agent has more than 4 tools.
-
-## The Validation Layer That Caught My Mistakes
-
-Every agent output passes through a validator before reaching the user. Three checks, in order:
-
-1. **Schema validation** — Pydantic model enforces required fields. If the billing agent returns a refund amount without a `transaction_id`, it fails fast.
-2. **Policy guardrails** — A separate prompt evaluates: "Does this response violate any policy in [policy_doc]? Answer YES/NO + quote." Runs on GPT-3.5-turbo, ~$0.001 per check.
-3. **Confidence scoring** — The specialist agent self-reports confidence (0-1) in its final answer. Anything below 0.7 triggers human review queue.
-
-In three months, the validator caught 23 policy violations and 147 schema errors before users saw them. The confidence threshold routed 8% of conversations to humans—mostly edge cases like "my subscription was charged twice but one was a gift."
-
-## Tool Design: Fewer, Sharper
-
-My first agent had 12 tools. It chose the wrong one 34% of the time. I cut to 4 per specialist and added strict descriptions:
-
-```python
-# Before (vague)
-"lookup_order": "Find order information"
-
-# After (specific)
-"lookup_order": "Retrieve order details by order_id. Returns: order_id, customer_email, line_items[], status, created_at. Fails if order_id not found. Use ONLY when user provides order_id."
-```
-
-The specific version reduced wrong-tool selection to 6%. The key insight: tools are function signatures, not capabilities. Describe the contract, not the intent.
-
-## State Management That Doesn't Explode
-
-Conversation state lives in Redis with a 24-hour TTL. Structure:
-
-```json
-{
-  "session_id": "abc123",
-  "user_id": "user_456",
-  "classification_history": ["billing", "billing", "technical"],
-  "agent_trace": [
-    {"agent": "billing", "tools_used": ["lookup_order"], "confidence": 0.91},
-    {"agent": "technical", "tools_used": ["query_logs"], "confidence": 0.67}
-  ],
-  "pending_human_review": false
+ClassifierOutput = {
+    document_type: Enum["claim_form", "medical_record", "police_report", "other"],
+    confidence: Float,
+    routing_hint: String  # for downstream debugging
 }
 ```
 
-The `agent_trace` is the debugging goldmine. When something goes wrong, I replay the trace instead of guessing. It also feeds the weekly review: I sample 50 traces, flag patterns, update classifier labels or agent prompts.
+Every agent validates its input against a schema before processing. If validation fails, it returns a structured error with the exact field and reason. This prevents garbage from propagating.
 
-## The Honest Limitation
+**Explicit state machine, not implicit chaining.** I used to wire agents together with function calls. Now I define the workflow as a state machine with explicit transitions:
 
-This architecture works for *bounded* domains—support, onboarding, data lookup. It falls apart when the task requires genuine multi-step reasoning with unknown tool sequences. I tried building a "research agent" that could plan its own tool chain: it either got stuck in loops or hallucinated tools that didn't exist. For open-ended work, I still reach for human-in-the-loop or a completely different architecture (ReAct with heavy prompt engineering, but even that caps out around 5-step chains).
+```python
+WORKFLOW_STATES = [
+    "INGESTED",
+    "CLASSIFIED", 
+    "EXTRACTED",
+    "VALIDATED",
+    "APPROVED",
+    "REJECTED",
+    "ESCALATED",
+    "FAILED"
+]
 
-If your use case fits "classify → route → specialist → validate," this pattern ships. If it doesn't, don't force it.This is the article content. It's ready to publish as-is.
+TRANSITIONS = {
+    "INGESTED": ["CLASSIFIED", "FAILED"],
+    "CLASSIFIED": ["EXTRACTED", "ESCALATED", "FAILED"],
+    "EXTRACTED": ["VALIDATED", "ESCALATED", "FAILED"],
+    "VALIDATED": ["APPROVED", "REJECTED", "ESCALATED", "FAILED"],
+}
+```
+
+Each transition is a separate, auditable step. The orchestrator (a simple loop, not an agent) enforces transitions and handles retries. This makes debugging trivial—you always know exactly where a document is and why.
+
+## Tooling Choices That Paid Off
+
+**Structured output enforcement.** I use `instructor` with Pydantic models for every agent call. The model either returns valid JSON matching the schema or raises a validation error. No parsing, no regex extraction, no "please return JSON" prompting.
+
+```python
+from instructor import patch
+from pydantic import BaseModel, Field
+
+class ExtractionResult(BaseModel):
+    claimant_name: str = Field(min_length=1)
+    claim_amount: float = Field(gt=0)
+    incident_date: date
+    injuries: List[str] = Field(default_factory=list)
+
+client = patch(OpenAI())
+result = client.chat.completions.create(
+    model="gpt-4o",
+    response_model=ExtractionResult,
+    messages=[...]
+)
+```
+
+**Deterministic preprocessing.** Agents fail on bad inputs. I run every document through a deterministic pipeline before any LLM sees it: OCR with Tesseract (configured for tables), PDF rotation detection, page count limits, file type verification. This cut agent errors by roughly 40% in my case.
+
+**Observability built for agents, not requests.** Standard APM tools trace HTTP requests. I needed to trace agent decisions. I log every agent invocation with: input hash, output schema version, latency, token count, confidence score, and the exact prompt template version. When the classifier started misrouting police reports, I could diff the prompt template against the previous version and see exactly what changed.
+
+## The Retry Strategy That Doesn't Make Things Worse
+
+Naive retries amplify errors. If an agent hallucinates, retrying with the same prompt usually produces the same hallucination. My retry policy:
+
+1. **First failure:** Retry once with temperature 0 (deterministic)
+2. **Second failure:** Retry with a stricter prompt template (added examples, explicit negative constraints)
+3. **Third failure:** Escalate to human review queue with full context
+
+I cap total workflow latency at 30 seconds. If retries would exceed that, escalate immediately. This prevents the "retry storm" where a stuck workflow consumes capacity while users wait.
+
+## One Honest Trade-off
+
+**Structured outputs and explicit state machines add latency.** A simple function-call chain might complete in 2-3 seconds. My workflow averages 8-12 seconds with retries and validation. For batch processing, this is fine. For user-facing chat, it's unacceptable. I've had to build separate "fast path" workflows for interactive use cases—single agent, no validation loop, accept lower accuracy. You can't have both reliability and speed in the same pipeline.
+
+## What I'd Do Differently Next Time
+
+Start with the failure modes, not the happy path. List every way each agent can fail (wrong classification, missing fields, low confidence, timeout, schema violation). Design the error handling and escalation for each before writing the success logic. Most workflows I've seen optimize for the 90% case and collapse on the 10%.
+
+Also: version your prompt templates like code. Store them in git, tag releases, and include the template version in every log entry. When behavior drifts, you'll know exactly which change caused it.
