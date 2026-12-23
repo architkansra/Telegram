@@ -32,11 +32,11 @@
   "last_commit": "e817c38c808af134bf245ca8354ea66fb1203f3a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "a-n8n-workflow-that-turns-youtube-community-polls-into-a-micro-saas-feature-road",
-    "until": 0,
-    "started_by": "wordpress",
+    "topic": "AI enters its voice era as OpenAI, Anthropic and Meta vie to win users - CNBC",
+    "until": 1798062546.2235415,
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -283,10 +283,10 @@
     "a-n8n-workflow-that-turns-youtube-community-polls-into-a-mic": 1798040850.8689075
   },
   "warmup": {
-    "last_run": "2026-12-23 14:57",
-    "spent": 22,
-    "queue_posts": 8,
-    "bank_posts": 3
+    "last_run": "2026-12-23 15:49",
+    "spent": 31,
+    "queue_posts": 7,
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,
