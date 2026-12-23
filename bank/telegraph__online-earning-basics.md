@@ -1,78 +1,58 @@
 # Online earning basics
 
-# I Spent Two Years Learning How to Earn Online — Here's What Actually Worked
+# Online Earning Basics: What Actually Works Before You Quit Your Day Job
 
-I started trying to make money online in early 2022 with no skills, no audience, and no budget. I failed at a lot of things. I also made some real money. This is the version of that story I wish someone had given me on day one.
+I made my first pound online in 2018. It was £0.47 from a content mill article about gardening gloves, and I remember staring at the PayPal notification like it was a lottery win. It wasn't. But it was proof that money could move from a stranger's account to mine through a screen, and that single fact changed how I thought about work.
 
-## The Four Paths That Actually Exist
+Since then I've tried most of the routes people talk about — freelancing, digital products, affiliate sites, micro-tasking, flipping. Some paid well. Some wasted months. This is what I wish someone had told me at the start, stripped of the hype.
 
-Every online income method I've tried falls into one of four buckets:
+## The honest map of where the money comes from
 
-1. **Selling your time** — freelancing, consulting, virtual assistance
-2. **Selling products you make** — digital downloads, courses, templates
-3. **Selling products you don't make** — affiliate marketing, dropshipping, print-on-demand
-4. **Selling attention** — YouTube, newsletters, blogging, social media
+Online income generally falls into four buckets. Knowing which bucket you're in matters because each has different speed, ceiling, and skill requirements.
 
-That's it. Every guru course is just a variation of one of these four. The key mistake I made was chasing the fourth category first because it looked passive. It isn't. It's the slowest path.
+**Bucket one: trading time for money online.** Freelance writing, design, coding, virtual assistance, transcription. You find clients, do the work, get paid. This is the fastest route to your first £100 — I landed my first freelance client on Upwork after sending 47 proposals over three weeks. The ceiling is your hourly rate times your available hours, roughly 40-50 hours a week if you're disciplined. Realistic starting rate: £15-25/hour for general admin, £30-50/hour for specialised writing or design.
 
-## Where I'd Tell a Beginner to Start
+**Bucket two: selling digital assets.** Ebooks, templates, Lightroom presets, Notion dashboards, Figma UI kits. You build once, sell many times. The economics are seductive — a £9 template sold 200 times is £1,800 for maybe 15 hours of work. The reality: most digital products sell zero copies. Distribution is the entire game. Etsy, Gumroad, and your own audience all work, but none work automatically.
 
-Start with selling your time. Not because it's glamorous, but because it pays fastest and teaches you what people actually want to buy.
+**Bucket three: audience and advertising.** Blogs, YouTube channels, newsletters with sponsorships. This is where the big numbers live — a mid-sized newsletter can pull £500-£2,000 per sponsored issue — but the timeline is brutal. Expect 6-18 months of consistent output before meaningful revenue. I published 80 articles before my blog crossed £500/month in ad revenue.
 
-I created a profile on Upwork and spent three weeks sending 40 proposals before I landed my first job. It was a $35 data-entry task. I completed it in 45 minutes. That $35 mattered more than any amount I've made since, because it proved the model worked.
+**Bucket four: ecommerce and arbitrage.** Amazon FBA, dropshipping, retail arbitrage. Highest capital requirements, highest failure rate among beginners, highest reward if it clicks. I lost £340 on a failed Amazon FBA test batch before I understood what I was doing.
 
-The trick wasn't skill. It was specificity. My profile said "I will clean and organize your spreadsheet data in Excel or Google Sheets." Not "I am a versatile admin professional." Narrow wins.
+## The first £100 matters more than the first £10,000
 
-## The Numbers You Should Expect
+Everyone obsesses over the big number. Beginners should obsess over the first £100 instead, because it proves the system works end to end — you found a buyer, delivered value, and got paid. Until that happens, every plan is theoretical.
 
-I tracked everything for 18 months. Here's what the curve actually looked like:
+The fastest path to £100 I've seen: offer a specific, narrow service to a specific type of client. "I'll write you three SEO-optimised blog posts for £90" beats "I'm a freelance writer" every time. Niche beats general. Specificity reduces the buyer's risk, and reduced risk increases conversion.
 
-- **Months 1–3:** $0–$200/month. Mostly rejected proposals, a few tiny wins.
-- **Months 4–6:** $400–$900/month. Repeat clients, word-of-mouth referrals.
-- **Months 7–12:** $1,200–$2,500/month. One retainer client paying $800/month for weekly work.
-- **Months 13–18:** $2,000–$4,000/month. Added a second service line (basic SEO audits) and raised rates 40%.
+My own path: I picked "product description writing for Etsy sellers" as a niche. I found 30 Etsy shop owners manually, sent them each a personalised message offering five descriptions for £25. Four replied. Two paid. £50 in a week. Not life-changing, but it was real money from a real skill, and it told me the market existed.
 
-The jump between month 6 and month 7 happened when I stopped competing on price and started competing on speed. I delivered a 2-day turnaround instead of the industry-standard 5 days. Two clients switched from cheaper competitors because of that.
+## Tools that actually matter
 
-## Tools I Actually Use
+You don't need a stack. You need three things.
 
-I'm not sponsored by any of these. These are just what survived:
+**A payment processor.** Stripe or PayPal. Set this up first, before anything else. I've watched people build entire products and then delay launch for two weeks because they hadn't configured payouts. Stripe takes 1.5% + 20p per UK card transaction. PayPal takes 2.9% + 30p. Both are fine. Pick one and move on.
 
-- **Upwork** for freelance work (free to start, 10% fee on earnings)
-- **Stripe** for direct invoicing (2.9% + 30¢ per transaction)
-- **Notion** for client deliverables and project tracking (free tier is enough)
-- **Loom** for video walkthroughs of deliverables (free tier, 25 videos max)
-- **Wave** for accounting and invoicing (free, handles multi-currency)
-- **Google Workspace** — $6/month for a professional email address
+**A way to deliver.** For services: email and a shared Google Drive folder. For digital products: Gumroad (free to start, takes 10% + payment processing fee) or Lemon Squeezy. For content: WordPress or Ghost. Don't overthink this. A £40/year domain on Cloudflare and a free tier of whatever platform fits your bucket.
 
-Total monthly tool cost when I was starting: $6. Not $600. Not $6,000. If someone is charging you $500 for a course before you've made your first dollar, you're looking at the wrong person.
+**A way to find buyers.** This is where 80% of effort should go. Cold outreach on LinkedIn or Twitter for B2B. Etsy search optimisation for digital products. SEO for content. Community participation (Reddit, niche forums, Discord servers) for almost everything else. The tool matters less than the consistency of showing up.
 
-## The Honest Limitation
+## The numbers nobody quotes
 
-Here's the trade-off nobody talks about: selling your time scales linearly. You charge $50/hour, you work 40 hours, you make $2,000. To make $4,000, you either raise rates or work more hours. You cannot hire yourself.
+Here's what a realistic first year looked like for me, month by month in rough terms:
 
-That's why I eventually moved into building digital products — a small Notion template pack and a short email course. But I only did that after I had spent 12 months talking to real clients and knew exactly what they were struggling with. Building a product before you understand the buyer is how you end up with a beautiful template nobody downloads.
+- Months 1-3: £0-£50/month. Mostly learning, pitching, getting rejected.
+- Months 4-6: £200-£400/month. First repeat clients, first small product sale.
+- Months 7-9: £600-£900/month. Referrals start. One digital product gains traction.
+- Months 10-12: £1,200-£1,800/month. Not full-time income, but real.
 
-## My Actual Daily Routine
+Total hours invested in year one: roughly 600. That's £2-3/hour if you divide it honestly. The maths only works because the hours compound — year two is much better, year three better still. But the first year is genuinely bad, and anyone telling you otherwise is selling a course.
 
-When I was earning part-time alongside a day job, I worked online for 90 minutes every evening and 4 hours on Saturday. That's 10.5 hours per week. The 90 minutes broke down like this:
+## One honest trade-off
 
-- 20 minutes: respond to client messages and check deliverables
-- 50 minutes: do the actual paid work
-- 20 minutes: send proposals, update portfolio, or study one new skill
+The trade-off nobody mentions: online earning requires you to be comfortable with ambiguity for long stretches. A traditional job gives you a predictable payslip every month. Online income is lumpy — £0 one month, £800 the next, £150 the month after. Even at £2,000/month average, the variance is stressful if you have fixed expenses. I kept my day job for 14 months after my online income first crossed £1,000/month, specifically to build a six-month emergency fund. That patience is the single most underrated skill in this space.
 
-I kept a simple spreadsheet tracking hours spent and dollars earned per week. After 12 weeks, I could see exactly which activities produced income and which were just busyness. Half of my "work" was not earning anything. I cut it.
+## What I'd do differently
 
-## What I'd Do Differently
+If I started again: I'd pick one bucket, one niche, one platform, and stay there for 90 days before evaluating. I wasted my first three months chasing every shiny tactic — dropshipping, then print-on-demand, then crypto freelancing — and each pivot reset my learning curve to zero. Consistency beats talent in online earning, and consistency is much easier when you're not constantly switching directions.
 
-I would pick one service and one platform and ignore everything else for the first 90 days. I wasted three weeks building a personal website before I had a single paying client. Nobody cares about your website until you've proven you can deliver.
-
-I would also raise my rates sooner. I charged $15/hour for my first three months because I thought I needed to be cheap to compete. The clients who paid $15 were harder to work with than the ones who paid $50. Price filters for behavior.
-
-## The One Thing That Mattered Most
-
-Consistency over intensity. I never had a single breakthrough moment. I had 200 small days where I did the work, sent the message, delivered on time. That compounded.
-
-If you're starting from zero, your only job this week is to send 10 specific, personalized proposals to people who need something you can do. Not a course. Not a website. Not a logo. Ten proposals.
-
-That's the whole game. Everything else is decoration.
+The internet will still be here in 90 days
