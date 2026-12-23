@@ -1,61 +1,50 @@
 # Agent pipelines
 
-# Agent Pipelines: How I Chain AI Workers So Nothing Falls Through the Cracks
+# How I Built an Agent Pipeline That Runs My Content Workflow
 
-I spent two years running AI tasks one at a time — open a chat, paste a prompt, copy the result, paste it into the next tool. It worked, but it cost me about 90 minutes a day in tab-switching and context loss. The fix wasn't a bigger model. It was an agent pipeline: a fixed chain of specialized workers, each with one job, passing structured output to the next.
-
-This is how I build them, with real numbers and the one trade-off I'd warn anyone about.
+I spent three months running a content operation by hand before I admitted the obvious: most of the work was mechanical, and I was the bottleneck. Research, drafting, formatting, scheduling — each step was small, but the handoffs between them ate hours. An agent pipeline fixed that. Not perfectly, but enough that I now spend my time on judgment instead of shuffling text between tabs.
 
 ## What an agent pipeline actually is
 
-An agent pipeline is a sequence of AI workers where the output of step N becomes the input of step N+1, and each worker has a narrow scope. The key word is *narrow*. A single mega-prompt that says "research, outline, draft, edit, and format" fails because the model's attention dilutes across tasks. A pipeline with five focused agents, each doing one thing well, produces more consistent output at lower cost.
+Strip the hype away and an agent pipeline is just a chain of small, specialized steps where each step's output becomes the next step's input. The "agent" part means a step can make a decision — call a tool, retry, branch — instead of blindly passing data forward. That distinction matters. A plain script moves data. An agent decides what to do with it.
 
-My standard content pipeline has four agents:
+The pipeline I run has five stages: intake, research, draft, review, and publish. Each stage is a separate agent with a narrow job and its own prompt. Narrow is the keyword. The moment I gave one agent two jobs, quality dropped and I couldn't tell which job it was failing.
 
-1. **Scout** — given a topic, returns 5 angles, a target reader profile, and 3 source leads. ~400 tokens out.
-2. **Architect** — takes the chosen angle and returns a section outline with word budgets. ~300 tokens out.
-3. **Drafter** — writes section by section, never the whole piece at once. ~1,200 tokens per section.
-4. **Auditor** — checks the draft against a checklist (claim support, banned phrases, reading level, internal link targets). Returns a pass/fail with line references.
+## The shape of mine
 
-Total token cost for a 1,500-word article: roughly 6,000–8,000 tokens. Running the same job as one prompt typically cost me 12,000+ tokens because I'd regenerate entire drafts after one bad paragraph.
+Here is the actual flow, with the tools I use named specifically:
 
-## The handoff format is the real product
+1. **Intake agent** — reads a topic brief from a Google Sheet row, checks it against a blocklist of topics I've already covered, and writes a structured task card (title, angle, target length, internal links to include). I use a simple Python script plus an LLM call; no framework needed here.
+2. **Research agent** — takes the task card, runs three to five web searches, fetches the top results, and writes a short evidence file: claims with source URLs and a note on confidence. I cap it at five sources. More than that and the draft agent gets confused.
+3. **Draft agent** — writes the post from the evidence file and task card. It must include at least two of the provided internal links and hit a word range I set in the task card.
+4. **Review agent** — checks the draft against a checklist: no unsupported claims, links present, length in range, tone matches my style guide. It returns a pass or a list of specific fixes.
+5. **Publish agent** — takes the approved draft, formats it as markdown, and pushes it to WordPress via the REST API as a draft post. Never auto-publishes. A human clicks publish.
 
-The pipeline only works if agents hand off *structured* data, not prose. I use JSON between steps with a fixed schema. Example Scout output:
+Between stages I store state in a single JSON file per task. That file is the source of truth. If a stage crashes, I re-run from that stage instead of starting over. That one decision saved me more debugging time than anything else.
 
-```json
-{
-  "topic": "agent pipelines",
-  "angle": "chaining narrow workers beats one big prompt",
-  "reader": "solo operator automating content",
-  "sources": ["internal playbook v3", "token cost log Q2", "audit checklist v4"]
-}
-```
+## Step-by-step build
 
-The Architect reads only that JSON, never the raw topic. This matters because it prevents drift — the Architect can't accidentally re-interpret the angle. I learned this after three weeks of pipelines that quietly changed topic mid-run because every agent re-read the original brief.
+I built it in this order, and I'd do it again:
 
-## Tools I actually use
+- **Week one: stages as separate scripts.** No orchestration, no shared memory. I ran them manually and copy-pasted outputs. This proved the concept and showed me where the prompts were weak before I automated the glue.
+- **Week two: shared state.** I defined the JSON schema first — task_id, stage, inputs, outputs, status, errors — then rewrote each script to read and write that file. The schema took one afternoon and prevented a month of refactoring.
+- **Week three: retries and branching.** The review agent failing doesn't mean the draft is trash. I added a loop: review fails → send the fix list back to the draft agent → re-review, max three iterations. After three failures, the task goes to a "needs human" queue.
+- **Week four: scheduling and monitoring.** A cron job picks up tasks in "intake ready" state and runs the pipeline. I added a Slack webhook that pings me only on failure or on the "needs human" state. Silence means it's working.
 
-- **Orchestration**: a simple Python script with `asyncio` and the OpenAI-compatible client pointed at whichever model I'm testing. No framework. LangGraph and CrewAI are fine, but for four agents the overhead isn't worth it, and debugging a framework's state machine at 11pm is miserable.
-- **State store**: a SQLite file per run. Each agent writes its JSON output to a row keyed by run_id and step name. If step 3 fails, I replay from step 2 without re-paying for step 1.
-- **Retry logic**: 2 retries per agent with exponential backoff starting at 2 seconds. After that, the run pauses and writes to a `failed_runs` table for manual review. I never auto-skip a failed step — that's how garbage ships.
-- **Cost guard**: a hard cap of $0.40 per run. If cumulative token cost exceeds it, the pipeline halts. This saved me from a $22 runaway loop once when a retry condition was wrong.
+## Where it broke
 
-## The step that most people skip
+Twice, badly.
 
-Validation between agents. I put a small validator (just a JSON schema check plus two business rules) between every handoff. Rule one: the Drafter's section headers must match the Architect's outline. Rule two: the Auditor's "pass" requires zero unresolved flagged lines. These validators cost about 50 tokens each and catch roughly 1 in 7 runs. Skipping them cost me a published article with a fabricated statistic that took three days to find and fix.
+First, the research agent started hallucinating source URLs — plausible-looking links that pointed nowhere. I caught it because the review agent's checklist included "verify every URL resolves." I added a cheap HTTP check in the research stage itself, before the draft ever saw the evidence. The fix cost ten lines of code.
 
-## Numbers from 60 days of running this
+Second, the draft agent drifted in voice. Over a month, posts started sounding generic because the prompt's style examples were too few. I fixed it by adding five real posts of mine to the prompt as few-shot examples and by having the review agent score "sounds like the author" as a pass/fail criterion. That's subjective, but a pass/fail judgment from an LLM is good enough to catch drift.
 
-- Median run time: 4 minutes 12 seconds, down from ~11 minutes of manual tab-hopping.
-- Failure rate requiring human intervention: 8.3% (mostly Auditor rejecting Drafter output, which is the system working as designed).
-- Cost per published article: $0.27–$0.38.
-- Articles I had to fully rewrite by hand: 2 out of 60. Both were topics where I'd given a vague angle. Garbage in, pipeline out.
+## When not to use one
 
-## The honest limitation
+A pipeline is the wrong tool when the work needs a single sustained judgment — like deciding the angle for a flagship essay, or negotiating with a client. I tried automating the intake angle selection once and the results were bland. The intake agent now proposes three angles and I pick. That's a deliberate human checkpoint, and it's the only place I haven't tried to remove myself.
 
-Pipelines amplify bad inputs. A single-prompt workflow fails gracefully — you read the output, sigh, and rewrite. A pipeline fails *confidently*: four agents will each produce polished work in service of a bad premise, and the Auditor only checks against the checklist, not against whether the premise was worth writing about. I now spend more time on the Scout step's angle selection than I ever did, because that's the one human judgment point that can't be delegated. Automate the labor, not the decision.
+## What I'd tell you to do first
 
-## If you're starting tomorrow
+Pick one workflow you do at least twice a week. Map the stages on paper. Build each as a standalone script before you connect anything. Add state files before you add scheduling. And put one human checkpoint where bad output would hurt most — for me that's the final publish click.
 
-Build one pipeline for one repeatable task. Don't abstract it into a framework on day one. Write the Python. Log every run to SQLite. Add the cost cap before anything else. After 20 runs, look at which agent fails most and tighten its prompt — that's where the real gains are, not in adding a fifth agent.
+The pipeline doesn't make me faster at thinking. It makes me faster at everything else, which is most of the job.
