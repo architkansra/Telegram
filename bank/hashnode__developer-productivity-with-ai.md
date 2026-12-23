@@ -1,42 +1,62 @@
 # Developer productivity with AI
 
-# Writing Better Code Faster: A Developer's Approach to AI-Assisted Productivity
+# My AI-Augmented Developer Workflow
 
-I first integrated a local code model into my edit workflow about three years ago, motivated by the same question many developers ask: how much of my day could I reclaim without sacrificing quality? What I found was not a magic bullet, but a predictable pattern of gains and trade-offs that has held up across language switches, project sizes, and model updates.
+I used to spend the first hour of most coding days writing the same boilerplate: database models, API route handlers, and unit test stubs. Then I started treating AI as a pair programmer rather than a search engine. The change did not happen overnight, and it did not remove the need to think. It changed what I spend my thinking time on.
 
-### How I structure the assistance
+## Tools I keep in rotation
 
-I keep the setup deliberately lightweight. A single GPU with 8–12 GB VRAM runs a 7‑billion‑parameter model fine‑tuned on permissively licensed code. I don’t use a cloud API; I run `llama.cpp` with a simple chat template that asks for three things only: a concise function signature, a one‑sentence docstring, and a minimal implementation. No extra fluff.
+I use three tools consistently, regardless of the project or language.
 
-My prompt template looks like this (kept in a text file I swap out rarely):
+- **GitHub Copilot** for inline autocompletion while I type.
+- **Cursor** (or VS Code with a chat extension) for multi-file refactoring and explaining legacy code.
+- **A general LLM** (Claude or ChatGPT) for architecture questions and writing test scenarios from plain English.
+
+I do not switch tools based on what is trending. I switch based on whether the task is writing code, reading code, or deciding what code to write.
+
+## Step 1: Generate scaffolding, not final code
+
+When I start a new feature, I prompt for the skeleton first. For a REST endpoint in Node.js, I might ask:
 
 ```
-You are a senior engineer. Given the following context, write a single function in [language] that solves the problem. 
-Return ONLY the code block. No explanations, no markdown fences, no imports unless absolutely required. 
-If the task requires external crates or modules, state them explicitly at the top as comments.
-
-Context: [brief description of inputs/outputs, any edge cases]
-
-Function name: [name]
+Create an Express route handler for POST /orders. 
+Include input validation with Zod, a Prisma database call, 
+and standardized error responses. Do not implement business logic yet.
 ```
 
-I paste the problem description, hit enter, and copy the returned block into my editor. If the output has even a single import I don’t recognize, I discard it immediately. This “copy‑and‑verify” step is non‑negotiable and keeps the hallucination rate low enough that I spend less time fixing than I would writing the function from scratch.
+The AI returns a file with imports, route definitions, and placeholder functions. I review every line, fill in the actual business rules, and delete anything I do not need. This cuts the time from blank file to compilable draft from roughly 40 minutes to about 8 minutes. The saved time goes into edge-case thinking instead of typing imports.
 
-### Concrete numbers from my setup
+## Step 2: Debug by pasting errors, not guessing
 
-- **Boilerplate reduction:** On average, I off‑load 30–40 % of routine function scaffolding. That’s roughly two to three hours per week on a typical project mix of backend services and CLI tools.
-- **Edit turnaround:** When I need to refactor a 50‑line function, the model suggests a correct diff about 65 % of the time. I apply the diff and review the remaining 35 % manually. The net time saved is about 15 minutes per refactor.
-- **Error catch rate:** The model sometimes proposes APIs that don’t exist in the target framework. I’ve learned to treat every suggestion as a draft, not a delivery. My personal bug‑introduction rate dropped from roughly one per two weeks to one per month, mainly because I’m reading the code more carefully during the review phase.
+When a function throws an exception I do not immediately recognize, I copy the error message, the relevant function, and the input that caused the failure into the chat tool. I ask it to list the three most likely causes and suggest a fix.
 
-### The honest limitation I keep in mind
+I never paste the entire codebase. I paste 30 to 60 lines around the error. This keeps the context tight and prevents the AI from hallucinating dependencies that do not exist. I apply the fix manually, run the test suite, and only then commit.
 
-The model is blind to your project’s specific business logic. It can generate syntactically correct code that ignores a subtle constraint—like a rate‑limit you enforce in a service layer or a database schema quirk. I’ve learned to always pair the suggestion with a quick unit‑test run. If the test fails, I know the model missed something context‑specific, and I rewrite the prompt rather than the code.
+## Step 3: Write tests after the implementation
 
-### One trade‑off I accept
+I write the feature first, then use AI to generate test cases. I provide the implementation and ask for tests covering:
 
-Running the model locally means I miss out on the latest proprietary features that cloud providers roll out weekly. I accept that trade‑off because data privacy, zero per‑token cost after hardware purchase, and the ability to fine‑tune on my own codebase outweigh the convenience of auto‑updates. If a new capability becomes essential, I evaluate it against the same privacy and cost metrics before switching.
+- The happy path
+- Missing required fields
+- Invalid data types
+- Boundary values (zero, negative numbers, empty strings)
+- Concurrency or race conditions if applicable
 
-### The step‑by‑step that works for me
+For a typical payment processing function, the AI might produce 12 to 15 test cases. I keep the ones that make sense, rewrite the ones with awkward assertions, and discard the duplicates. This usually gets me to 80 to 90 percent coverage without writing every test from scratch.
 
-1. **Identify the routine task** – any function, class, or script that follows a predictable pattern.
-2. **Write a minimal prompt** – keep it to signature, docstring, and implementation. No examples, no few
+## Step 4: Refactor with file context
+
+When I need to clean up a module, I open the file in Cursor, highlight the function, and ask:
+
+```
+Extract this function into smaller, single-responsibility pieces. 
+Keep the public API unchanged. Add JSDoc comments.
+```
+
+I review the diff carefully. AI refactoring sometimes inlines constants that were intentionally exported, or renames variables in a way that breaks external imports. I run the linter and the full test suite before accepting the changes.
+
+## The honest limitation
+
+AI writes code that looks correct but can fail under load or with unusual data. It tends to produce average solutions—readable, conventional, and sometimes inefficient for high-traffic paths. I treat AI output as a draft that requires the same review I would give a junior developer's pull request. If I skip that review, I trade short-term speed for long-term technical debt.
+
+## What stays human
