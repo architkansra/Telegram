@@ -1,28 +1,16 @@
 # AI agents
 
-# How I Use AI Agents to Handle Online Earning Tasks
+# How I Run a Simple AI Agent for Lead Sorting
 
-I built my first AI agent because I was spending two hours every day copying the same affiliate links into comment sections and direct messages. Now I let agents handle the repetitive parts while I focus on the offers that actually convert.
+I built an agent that reads my contact form submissions and decides which ones are worth a reply. It runs on a $6 VPS, uses n8n for the workflow, and calls a small language model via API to classify each message.
 
-Here is the setup I run:
+Here is the setup:
 
-**Tools**
-- n8n for workflow automation
-- OpenAI API (GPT-4o mini for cost control) for decision-making
-- Serper API for web search when the agent needs context
-- HTTP request nodes to post to Bluesky and other platforms
+1. A new form submission hits a webhook.
+2. n8n pulls the name, email, and message body.
+3. The agent gets a system prompt: "Classify this as spam, sales, or support. Output only the label."
+4. If the label is support, it creates a ticket in my help desk and emails me. If sales, it adds a row to a Google Sheet. Spam gets deleted.
 
-**The workflow**
-1. The agent watches a search query or RSS feed for people asking about a problem my product solves.
-2. It reads the post, checks if it matches my criteria, and drafts a short reply using a template I wrote.
-3. If the confidence score is above 0.85, it posts automatically. If not, it flags the draft in a Notion database for my review.
-4. A separate agent follows up three days later with a reminder if there was no response.
+I have it processing about 40 submissions a week. Each classification costs roughly $0.003 in API tokens, so the whole thing runs for under a dollar a month. It saved me roughly five hours of manual sorting.
 
-**Numbers**
-- I run three agents across different niches.
-- API costs average $18 per month.
-- The system generates roughly 50 to 70 qualified conversations per month.
-- I spend about 30 minutes per week reviewing flagged drafts and adjusting templates.
-
-**The trade-off**
-Agents occasionally misread tone and post a pitch that sounds too aggressive. Because of that, I never let an agent send direct messages without human approval, and I keep my public-reply confidence threshold high enough to catch most errors before they go live.
+The trade-off: the agent occasionally mislabels a nuanced message, so I still spot-check the spam folder once a day.
