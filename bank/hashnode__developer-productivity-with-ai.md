@@ -1,51 +1,44 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship More Code (Without Losing My Mind)
+# How I Actually Use AI to Ship Code Faster (Without Trusting It Blindly)
 
-I used to spend the first hour of every morning staring at a blank file, trying to name a function. Not writing logic — just naming things and scaffolding. That hour is gone now, but not because I got faster at typing. I changed how I use AI inside my editor, and I stopped treating it like a search engine.
+The first time I let an AI assistant write a full feature end-to-end, I spent two hours debugging code that looked correct but silently dropped edge cases. Since then I stopped treating it as a junior developer and started treating it as a fast, slightly unreliable intern. That shift is what made the productivity gains real.
 
-Here is the setup that stuck after months of trial and error.
+Here is the exact setup that works for me, with the trade-offs included.
 
-## The 80/20 Split That Works for Me
+## The three tasks where it saves real time
 
-I divide AI usage into two buckets: **completion** and **conversation**. Completion is the inline ghost text. Conversation is the chat panel. Mixing them is where most people waste time.
+I measure everything in calendar time, not lines of code. On a typical week, AI assistance saves me roughly four to six hours, and it comes from three places.
 
-- **Completion (Copilot-style inline):** boilerplate, test stubs, repetitive CRUD handlers, regex I would otherwise Google. I accept roughly 60% of suggestions and reject the rest without reading them twice.
-- **Conversation (chat panel):** refactoring plans, "what's wrong with this stack trace," and explaining unfamiliar libraries. I paste the code plus the error, not just the error.
+**1. Scaffolding and boilerplate.** New API route, database migration, or component skeleton. I describe the shape once — routes, validation rules, response codes — and get back a draft I would have typed in twenty minutes. The catch: I still read every line before committing. The time saved is in typing, not thinking.
 
-The split matters because completion is cheap and fast, while conversation is expensive in context. If I ask the chat panel to write a whole feature from scratch, I spend more time correcting it than I saved.
+**2. Test generation against existing code.** I paste a function with its inputs and outputs and ask for unit tests covering happy path, boundary values, and one adversarial case. This is where I get the biggest leverage, because writing tests is the task I procrastinate on. The generated tests are never perfect, but they give me a skeleton I can correct in five minutes instead of inventing from scratch in thirty.
 
-## A Concrete Workflow for a New Endpoint
+**3. Explaining unfamiliar code.** When I inherit a module with no documentation, I paste it and ask for a walkthrough of data flow and side effects. The accuracy is good enough to orient me, and bad enough that I verify anything load-bearing against the actual source.
 
-Say I need a `POST /invoices` endpoint. My steps:
+## Where it consistently hurts
 
-1. Write the route signature and a one-line comment describing the business rule.
-2. Let inline completion fill the handler shell.
-3. Move to the chat panel and paste: the shell + the Zod schema + "add validation for line items, reject negative quantities, return 422 with field errors."
-4. Run the generated tests, fix the one edge case it missed (empty invoice array).
-5. Read the diff line by line before committing.
+Two failure modes show up often enough that I plan around them.
 
-Total time: about 12 minutes. Before AI, the same endpoint took me 45–60 minutes including tests. The gain is not typing speed — it is that I never start from a blank file anymore.
+**Stale or invented APIs.** The assistant confidently references methods that do not exist in the version I have pinned, or returns library calls that were removed releases ago. My rule: any generated code touching an external dependency gets compiled and run before I trust it, never reviewed by eye alone.
 
-## The Rules I Actually Follow
+**Overconfident refactors.** Ask it to "clean up" a function and it will happily rewrite working logic in a way that changes semantics. I only accept refactors where I have a test suite green before and after, and where the diff is small enough that I can reason about each change.
 
-1. **Never accept a suggestion I cannot explain.** If I cannot state why the code is correct, I rewrite it by hand. This single rule has caught three bugs that would have shipped.
-2. **Keep prompts under 400 tokens when possible.** Long prompts dilute focus. I paste the relevant function, not the whole file.
-3. **Use AI for tests, not for assertions I have not thought through.** I write the test name and the expected behavior first; AI fills the arrange/act. If it invents an assertion I did not ask for, I delete it.
-4. **Disable suggestions in security-sensitive files.** Auth middleware, crypto helpers, and anything touching payment tokens. I type those by hand and review twice.
+## My actual workflow
 
-## Where It Still Fails Me
+I keep it to a four-step loop:
 
-AI is bad at stateful logic across multiple files. If a change touches the database schema, the ORM model, and two services, the chat panel will confidently update one file and forget the others. I have learned to treat multi-file changes as manual work with AI only helping per-file.
+1. **Scope narrowly.** One function, one file, one test. Large prompts produce large nonsense.
+2. **Paste context.** Relevant types, interfaces, and the current implementation. Context beats clever prompting every time.
+3. **Ask for options, not answers.** "Give me two approaches with trade-offs" beats "write this." I pick and adapt.
+4. **Run, don't read.** Execute the result, watch failures, paste errors back. The assistant is much better at fixing concrete errors than at preventing them.
 
-It also over-indexes on happy paths. Every generated test suite I have accepted needed at least one added case for "what if this is null" or "what if the network times out." The limitation is real: AI optimizes for plausible code, not for the bug that will page you at 3 a.m.
+A concrete example: I needed to add retry logic with exponential backoff to an HTTP client. I pasted the client interface and asked for two implementations — one recursive, one loop-based — each with a max-attempt parameter and a jittered delay. The loop version was cleaner. I then asked it to add tests for the boundary where the final attempt fails, ran them, found the off-by-one in the attempt counter, and fixed it manually. Total time: twelve minutes. Manual estimate: forty.
 
-## The Honest Trade-off
+## The honest limitation
 
-The trade-off is review load. I ship more code, but I also read more code. My PRs are larger and faster, which means reviewers — including future me — have more to verify. I compensate by keeping AI-generated changes in small commits with descriptive messages, so a bisect is still possible.
+The trade-off is cognitive load in a different shape. I spend less time typing and more time reviewing, and reviewing AI-generated code requires a different kind of attention — I am checking for plausibility, not recalling intent. On days when I am tired, that review degrades faster than my own coding would. So I have a simple rule: no AI-assisted changes to code paths involving money, authentication, or data deletion unless a second human reviews the diff.
 
-## If You Are Starting Today
+## What I would tell a teammate starting out
 
-Start with one file type: test files. Let AI generate the boring scaffolding for a week. Measure whether your coverage actually rises. If it does, expand to boilerplate handlers. If it does not, your bottleneck is not typing — it is design, and AI will not fix that.
-
-That is the part nobody puts in the marketing copy: AI multiplies whatever you already are. If your design is unclear, you will just produce unclear code faster. The productivity gain shows up only after you have a clear picture of what you are building.
+Treat it as a typing accelerator with a 70% correctness rate, not an oracle. Keep prompts small, always run the output, and never merge generated code you could not have written yourself. The productivity gain is real, but it lives in the gap between "draft exists" and "draft is trusted" — and closing that gap is still your job.
