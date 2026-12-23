@@ -1,53 +1,76 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Control
+# How I Actually Use AI to Ship More Code (Without Losing My Mind)
 
-I spent years treating AI coding assistants like autocomplete on steroids — useful for generating boilerplate, dangerous anywhere else. That stance cost me roughly fifteen hours a week in unnecessary manual work. The shift came when I stopped asking AI to write code and started asking it to *argue* about code.
+I've been writing software professionally for over a decade, and for the past couple of years AI has become a permanent fixture in my editor. Not as a magic oracle that writes my apps for me, but as a very fast, very confident junior developer who needs supervision. Used well, it roughly doubles my throughput on routine work. Used badly, it injects subtle bugs that cost more time than they save. Here's the exact setup and the rules I follow.
 
-Here is the workflow that actually works for me, with the rough edges included.
+## The Stack I Settled On
 
-## The core loop: draft, challenge, verify
+I don't chase every new tool. I landed on three, and they cover 95% of my needs.
 
-I use Claude as my primary pair programmer, with Copilot as a secondary inline suggestion engine. The division of labor matters.
+- **Cursor** as my primary editor. The inline autocomplete is genuinely good for boilerplate, and the chat panel is where I do most of the heavier lifting.
+- **Claude** (via API and a small CLI wrapper I wrote) for anything that needs reasoning across multiple files or a long context. I pipe entire modules into it when refactoring.
+- **GitHub Copilot** only as a fallback in VS Code when I'm on a machine that doesn't have Cursor. It's fine, but the autocomplete is less context-aware in my experience.
 
-**Step 1: I write the skeleton by hand.** Function signatures, data shapes, module boundaries. No AI. This takes about ten minutes and prevents the most common failure mode: AI inventing architecture that looks plausible but violates constraints I never stated.
+That's it. I stopped trying new coding assistants after I noticed I was spending more time evaluating tools than writing code.
 
-**Step 2: I hand the skeleton to Claude with a specific prompt structure.** I include the function signatures, a comment describing the invariant I want preserved, and one example input/output pair. The prompt looks like this:
+## What I Actually Delegate
 
-```
-Here are the function signatures for a rate limiter. 
-Implement the body of `checkLimit` such that it returns false 
-if more than `maxRequests` calls occur within `windowMs` milliseconds. 
-Use a sliding window, not a fixed window. 
-Do not add any dependencies.
-```
+The biggest productivity gains didn't come from asking AI to "build a feature." They came from narrowing the task to something mechanical.
 
-Claude gets this right about seventy percent of the time on the first pass. The other thirty percent usually involve off-by-one errors in timestamp comparisons or a subtle mutation bug in the request log array.
+**Tests.** This is the single highest-ROI use. I write the function, then prompt: "Write unit tests for this function covering happy path, null inputs, and boundary values." I get a draft in seconds, fix the one or two assertions that are wrong, and move on. I estimate this saves me 30-45 minutes per module.
 
-**Step 3: The challenge round.** Before I accept any AI-generated function, I paste it back with: "Find three ways this implementation could break. Be specific." This single step catches roughly eighty percent of the bugs that would have reached code review. The AI hallucinates occasionally, but the majority of its critiques are legitimate edge cases — empty arrays, concurrent access, timezone assumptions in date parsing.
+**Boilerplate and plumbing.** Express route handlers, form validation schemas, SQL migrations for simple column additions, Dockerfile tweaks. Anything where the pattern is well-established and the risk is low.
 
-**Step 4: I write the tests.** Not the AI. This is non-negotiable for me. I write tests based on the invariant, then run them against the AI's implementation. If a test fails, I diagnose manually rather than asking the AI to fix it. Asking the AI to fix its own failing tests is where I see developers waste entire afternoons in circular debugging loops.
+**Refactoring with a clear spec.** "Rename this concept across the codebase and update all call sites." I still review the diff line by line, but the tedious find-and-replace work is done.
 
-## Where the real time savings live
+**Documentation drafts.** README sections, JSDoc comments, API endpoint descriptions. I always rewrite the prose, but starting from a draft beats starting from a blank page.
 
-The biggest productivity gains are not in writing code. They are in three places:
+## My Prompting Rules
 
-**1. Reading unfamiliar codebases.** I paste a module I have never seen and ask: "Explain the data flow through this function. What would break if the input were empty?" This turns a two-hour archaeological dig into a twenty-minute guided tour. Accuracy is around sixty percent — good enough to orient, not good enough to trust blindly.
+Vague prompts waste time. I follow four rules:
 
-**2. Generating test data.** I feed Claude a schema and ask for fifty realistic rows with edge cases included. This takes thirty seconds instead of forty-five minutes of manual fixture creation. I spot-check five rows for realism, then use the batch.
+1. **Paste the relevant code.** Never assume the model remembers your codebase. I select the function, the types it depends on, and the test file, then prompt.
+2. **State the constraint.** "Do not change the public signature." "Keep this under 50 lines." "No new dependencies." Constraints prevent drift.
+3. **Ask for a diff, not a rewrite.** "Show me only the changed lines" keeps the output reviewable. A full-file rewrite makes me nervous and usually introduces regressions.
+4. **Request an explanation of trade-offs.** "What are two alternative approaches and their downsides?" This forces the model out of autopilot and surfaces options I might not have considered.
 
-**3. Writing migration scripts.** These are tedious, low-risk, and pattern-heavy. I provide the before and after schema, and Claude writes the transform. I review every line, but the mechanical translation work drops from hours to minutes.
+## The Review Step I Never Skip
 
-## The numbers
+Every AI-generated block goes through the same checklist before I commit:
 
-Across a typical week: I save about twelve hours total. Four hours from test data generation, three from migration scripts, three from codebase orientation, and two from first-draft implementations that I would have written anyway but slower.
+- Does it compile? (Obvious, but you'd be surprised.)
+- Does it handle the null/empty/error case? AI defaults to the happy path.
+- Are there hardcoded values that should be config? Constants, timeouts, magic strings.
+- Does it match the existing code style in this repo? Naming conventions, error handling patterns, logging format.
+- Is there a simpler version? AI loves abstraction. Half the time I delete a wrapper class it generated and inline the logic.
 
-The cost: I spend about two additional hours reviewing AI output carefully. Net gain of ten hours per week, but only because I maintained strict boundaries on what AI is allowed to touch.
+I treat AI output like a pull request from a colleague I trust but don't blindly merge.
 
-## The honest limitation
+## Where It Falls Apart
 
-AI is excellent at the middle of the problem and terrible at the edges. It handles the eightieth percentile case beautifully — standard CRUD, common data transformations, typical API patterns. It systematically fails at the edge cases: concurrency, partial failures, retry logic with idempotency, anything involving timezones or floating-point precision.
+I want to be honest about the failure modes, because they're not rare.
 
-My rule: AI writes the happy path. I write the error handling. This is not a philosophical stance. It is a pattern I have observed across hundreds of generated functions. When I let AI write error handling, I get plausible-looking catch blocks that swallow exceptions, log nothing, and return undefined. When I write it, I know what the caller needs to see.
+**Hallucinated APIs.** The model will confidently call a method that doesn't exist, especially in less popular libraries or older versions of a framework. I've been burned by `lodash` utilities and obscure Node APIs. I now verify any unfamiliar method against the actual docs or a quick test before relying on it.
 
-The trade-off is velocity versus ownership. I ship faster, but I own every line. If a bug ships, I cannot blame the tool. That psychological contract — I am the author, AI is the typist — is what keeps the workflow sustainable long-term.
+**Context rot in long sessions.** After 20+ messages in a chat, the model starts forgetting constraints I set earlier. It will reintroduce a pattern I explicitly told it to avoid. I reset the conversation and re-paste the key constraints every 15-20 messages.
+
+**Over-engineering.** Left unchecked, AI produces more code than necessary. Extra interfaces, extra layers, extra configuration. I've started adding "prefer the simplest solution that works" to my system prompt, which helps but doesn't eliminate it.
+
+**False confidence in tests.** AI-generated tests often assert that the code does what the code does, rather than what it should do. They pass, but they don't catch regressions. I write at least the edge-case tests myself.
+
+## A Concrete Workflow Example
+
+Last week I needed to add pagination to an existing list endpoint. Here's roughly how it went:
+
+1. Selected the route handler and its service function, pasted into Cursor chat.
+2. Prompt: "Add cursor-based pagination. Keep the existing response shape but add `nextCursor` and `hasMore`. Do not change the DB schema. Show diff only."
+3. Got back ~40 lines of changes. Reviewed them. Caught a SQL injection risk in how it interpolated the cursor. Fixed it.
+4. Asked for tests. Got 8 test cases. Two were redundant, one used a non-existent assertion. Kept 5, rewrote 2.
+5. Total time: about 45 minutes. Without AI, this was a 2-3 hour task for me.
+
+That ratio holds for similar-sized tasks. AI doesn't make hard problems easy; it makes the mechanical parts fast so I can spend my brain on the parts that actually need it.
+
+## The Trade-Off I Accept
+
+The honest limitation: I've become slightly slower at writing code from a blank file by hand. Muscle memory for syntax, import paths, and boilerplate has atrophied a bit. If I'm on a flight with no internet, I feel it. I've started doing one "manual" coding session a week
