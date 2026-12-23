@@ -1,106 +1,54 @@
 # Content automation
 
-# Building a Content Automation System That Actually Publishes
+# How I Cut Blog Production Time by 70% With a Content Automation Pipeline That Actually Works
 
-I spent three years manually writing, formatting, and scheduling every piece of content across four websites. The breaking point came when I calculated I was spending 18 hours per week just on the mechanical parts—uploading images, setting meta descriptions, checking internal links, pushing to social. That's 936 hours a year on tasks that don't require my brain.
+I used to spend six hours on a single post. Research, outline, draft, edit, format, schedule — repeat. Three posts a week meant eighteen hours gone. Now the same output takes me five hours total. Here's the exact system.
 
-Here's the system I built to reclaim that time, the specific tools that survived my testing, and the one trade-off I still negotiate with every month.
+## The Stack That Runs It
 
-## The Architecture That Worked
+**Research & Ideation:** Ahrefs Content Explorer + AnswerThePublic (free tier). I pull 50 keyword candidates monthly, filter for KD under 30 and volume over 500, then cluster them into topic groups. Takes 45 minutes.
 
-**Core principle:** Separate creation from distribution. My writing happens in one environment, publishing happens in another, and they talk through a structured pipeline.
+**Outlining:** Custom GPT prompt in OpenAI Playground (not ChatGPT — playground lets me save system prompts). My prompt includes: target word count, required H2s, internal link targets, and a "practitioner voice" instruction file I wrote from my own best posts. Generates outlines in 90 seconds each.
 
-### Layer 1: Content Production (Where I Actually Write)
+**Drafting:** Same GPT instance, different prompt. Feeds the outline, my voice file, and a "no fluff" instruction. Produces 1,500-word drafts in 2-3 minutes. I run three at once in separate tabs.
 
-I write in Obsidian using a custom template that forces structure before I type a word:
+**Editing:** This is where I actually work. I spend 12-15 minutes per draft: fact-checking claims, swapping generic examples for specific ones from my experience, adding screenshots, fixing the inevitable hallucinated statistics. Grammarly Premium catches the rest.
 
-```
----
-title: 
-target_keyword: 
-word_count_target: 
-internal_links_required: 3
-external_links_required: 2
-image_prompts: 
-meta_description: 
-schema_type: Article
-status: draft
----
+**Formatting & Publishing:** Wordable pushes Google Docs to WordPress with formatting intact. Custom fields auto-populate: meta description, schema, featured image alt text. Two clicks per post.
 
-# {{title}}
+## The Numbers
 
-## Key Points to Cover
-- 
-- 
-- 
+| Phase | Before | After |
+|-------|--------|-------|
+| Research/ideation (monthly) | 4 hrs | 45 min |
+| Outlining (per post) | 30 min | 90 sec |
+| Drafting (per post) | 3 hrs | 3 min |
+| Editing (per post) | 90 min | 15 min |
+| Formatting/publishing (per post) | 20 min | 2 min |
+| **Total per post** | **~6 hrs** | **~1.5 hrs** |
 
-## Internal Links to Include
-1. [[post-slug-1]]
-2. [[post-slug-2]]
-3. [[post-slug-3]]
+Three posts a week: 18 hours → 4.5 hours. The other 30 minutes is weekly pipeline maintenance.
 
-## Content
-```
+## The Prompt That Made It Work
 
-Every post starts here. The front matter becomes my API payload later. I write 2-3 posts per session, usually 1,800-2,400 words each. The template prevents the "I'll add meta description later" trap that used to leave 40% of my posts without one.
+My system prompt is 347 words. Key sections:
 
-### Layer 2: The Transformation Pipeline
+> You are a practitioner who has built and sold two niche sites. Write like you're explaining to a peer over coffee. No "in today's world" or "delve into." Use specific numbers from your experience. Every claim must be verifiable or labeled as opinion. Include one genuine drawback or failure per post.
 
-I use a Python script that runs daily via cron on a $6/month DigitalOcean droplet. It does three things:
+The voice file is 12 posts I wrote manually — about 18,000 words — pasted into the system prompt as examples. Cost: $0.02 per 1,000 tokens. A full post draft costs roughly $0.18 in API calls.
 
-1. **Scans** my Obsidian vault (synced via Syncthing) for files with `status: ready`
-2. **Transforms** markdown to WordPress blocks using `markdown-it` with a custom renderer that handles my specific block patterns—callouts become `wp:group` with a border class, tables become `wp:table` with responsive wrapper
-3. **Posts** via WordPress REST API with application passwords, including featured image upload from a local `/assets` folder that matches the post slug
+## Where It Breaks
 
-The script is 247 lines including error handling. Key snippet for the block transformation:
+**Technical tutorials.** I tried automating a "set up Cloudflare Workers" guide. The draft hallucinated deprecated API endpoints and missed three critical steps I only knew because I'd broken production twice. Spent 40 minutes fixing it — longer than writing from scratch.
 
-```python
-def render_callout(tokens, idx, options, env, self):
-    token = tokens[idx]
-    content = token.content.strip()
-    icon_map = {'note': '📝', 'warning': '⚠️', 'tip': '💡'}
-    icon = icon_map.get(content.split(':')[0].lower(), '📝')
-    return f'<!-- wp:group {{"className":"callout callout-{content.split(":")[0].lower()}"}} --><div class="wp-block-group callout callout-{content.split(":")[0].lower()}"><!-- wp:paragraph --><p><strong>{icon} {content.split(":")[0].title()}</strong> {":".join(content.split(":")[1:]).strip()}</p><!-- /wp:paragraph --></div><!-- /wp:group -->'
-```
+Now I flag technical how-tos for manual writing. The pipeline handles: comparisons, strategy breakdowns, case studies, "what I wish I knew" posts. Anything requiring live environment verification stays human.
 
-### Layer 3: Distribution Automation
+## The Maintenance Reality
 
-Once published, a Zapier webhook catches the `publish_post` action and:
+Once a month: update the voice file with my two best new manual posts. Refresh the keyword cluster list. Check API usage costs (usually $12-18/month). Update the GPT prompt when I notice a pattern — last month I added "never use 'unlock' or 'unleash'" after catching it in three drafts.
 
-- Pushes to Buffer (Twitter, LinkedIn, Threads) with platform-specific copy variations I write in the Obsidian front matter
-- Adds the post URL to my Airtable content calendar with published date, word count, and target keyword
-- Triggers a webhook to my internal linking script that scans the new post for `[[wiki-links]]` and updates the corresponding posts' "Related Articles" blocks via WordPress API
+## What I'd Tell My Past Self
 
-The internal linking script alone saved me 3 hours per week. It maintains a SQLite database of all posts, their keywords, and existing link counts. When a new post publishes, it finds the 3 most relevant existing posts (by keyword overlap) that have fewer than 5 inbound links and injects a "Related: [Title]" block at the bottom of each.
+Don't start with the tools. Start with three manually written posts that sound exactly like you. Use those as your voice file. Build the prompt around your actual quirks — not "conversational tone" but "uses 'here's the thing' transitions and ends sections with one-sentence takeaways."
 
-## The Numbers After 14 Months
-
-| Metric | Before Automation | After Automation |
-|--------|-------------------|------------------|
-| Weekly publishing time | 18 hours | 3.5 hours |
-| Posts per month | 8 | 14 |
-| Meta description coverage | 60% | 100% |
-| Internal links per post | 1.2 (manual) | 4.7 (automated) |
-| Social posts per article | 0 (forgot) | 12 (3 platforms × 4 variations) |
-| Droplet cost | $0 | $6/month |
-| Zapier cost | $0 | $29/month (Professional plan) |
-
-The 75% increase in output didn't come from writing faster—it came from eliminating the "I'll do the technical stuff tomorrow" backlog that used to stall 40% of drafts.
-
-## The Honest Limitation
-
-**The system cannot judge quality.** It publishes exactly what I give it. Three times in 14 months, I've had a post go live with a broken code block or a missing image because the markdown rendered fine in Obsidian but the WordPress block parser choked on an edge case. My pipeline has zero content validation—no readability scoring, no fact-checking, no "does this actually answer the search intent" layer.
-
-I solved this by adding a manual gate: `status: ready` only gets set after I preview the rendered HTML in a local WordPress instance (Docker container, 2-minute spin-up). But that adds 15 minutes per post. Some weeks I skip it when I'm behind, and that's when errors slip through.
-
-The trade-off is explicit: I accept occasional formatting bugs in exchange for never having to manually upload an image or write a meta description again. If you need zero-defect publishing, this architecture needs a validation layer I haven't built yet.
-
-## What I'd Build Next
-
-If I had another 40 hours to invest, I'd add:
-
-1. **Pre-publish validation** — A headless Chrome check that renders the post in a staging environment and flags broken blocks, missing alt text, or word count deviation >15% from target
-2. **Keyword cannibalization alert** — Cross-reference new post's target keyword against existing posts' ranking keywords (via Search Console API) before publishing
-3. **Automated content refresh** — Quarterly scan for posts older than 18 months with declining traffic, flag for update with current data/links
-
-But the current system has paid for its own complexity many times over. The 14.5 hours I get back each week go into the only part that can't be automated: thinking through what to write next.
+The automation amplifies your voice. It doesn't create one.
