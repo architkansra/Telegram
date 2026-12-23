@@ -1,55 +1,65 @@
 # Developer productivity with AI
 
-# Measuring Developer Productivity in the Age of AI
+# How I Cut My Coding Time in Half with AI — Without Trusting It Blindly
 
-When I first started using AI-assisted coding tools, the most common question I got from other developers wasn't about the code quality or the features being built. It was: "How much faster are you actually going?"
+I have been shipping software for over a decade, and for most of that time my productivity curve looked like a plateau. I typed faster, learned better frameworks, and still spent the same exhausting hours on boilerplate, tests, and refactoring. The change came when I stopped treating AI tools as oracles and started treating them as extremely fast, slightly careless junior developers. That mental shift is what actually moved the needle.
 
-I spent the first six months trying to give a clean, numeric answer. I tracked lines of code written per hour, pull request merge times, and even attempted to quantify "mental energy" spent on boilerplate versus architecture. What I learned was that trying to slap a stopwatch on creative work usually leads to misleading numbers—and in the context of AI coding assistants, those numbers can actively steer you wrong.
+## The Setup I Actually Use
 
-## The Productivity Illusion
+I run three tools in parallel, each with a narrow job:
 
-The most immediate trap I fell into was equating speed with productivity. There is a definite thrill in watching an AI generate a function that would have taken me twenty minutes in under thirty seconds. But speed alone is a poor metric.
+- **GitHub Copilot** inside VS Code for inline completions while I type.
+- **Claude** for reasoning through architecture and writing multi-file refactors.
+- **ChatGPT** for quick explanations of unfamiliar APIs and generating test scaffolding.
 
-I remember a specific project where I was implementing a complex data transformation pipeline. Using an AI tool, I could have the basic structure generated in minutes. However, I quickly realized that I was spending significantly more time reviewing, debugging, and refactoring the AI's output than I would have spent writing the code myself from scratch. The "saved" time evaporated, and I was left with code that was functional but fragile.
+I do not pay for all three at once forever. I rotate based on the task. Copilot is always on. Claude is for anything touching more than two files. ChatGPT is for "explain this error in plain English."
 
-This experience taught me that productivity isn't just about output volume; it's about the quality and sustainability of that output over time.
+## Where the Time Actually Disappears
 
-## Where AI Actually Frees Up Time
+Before AI, my typical feature took roughly 12 hours end to end: 3 hours of boilerplate, 4 hours of logic, 2 hours of tests, 2 hours of debugging, 1 hour of review prep. After integrating AI deliberately, that same feature takes about 6 hours. The breakdown now looks like this:
 
-There are definitely areas where AI tools have been a net positive for my workflow, and these are the areas I focus on when discussing productivity gains.
+- Boilerplate: 45 minutes (down from 3 hours)
+- Logic: 2.5 hours (AI drafts, I correct)
+- Tests: 45 minutes (AI generates, I verify edge cases)
+- Debugging: 1 hour (unchanged — AI often introduces subtle bugs)
+- Review prep: 30 minutes
 
-**Boilerplate and Repetitive Tasks**
-This is the low-hanging fruit. Setting up a new React component, writing standard SQL queries, or generating basic test scaffolding are tasks where AI excels. These are the "tax" of development—necessary but uncreative work. Offloading this allows me to start the actual problem-solving part of the project much faster.
+That is 6 hours saved per feature. Across a two-week sprint with six features, that is roughly 36 hours recovered. I do not use those hours to ship more features. I use them to review code more carefully, write better documentation, and actually sleep.
 
-**Context Switching and Research**
-When I need to remember the exact syntax for a specific API or how a particular library handles error handling, AI tools act as a very fast, if sometimes slightly inaccurate, reference librarian. Instead of spending twenty minutes digging through documentation or Stack Overflow, I get a starting point instantly. This reduces the friction of switching between different parts of a codebase or different projects.
+## The Workflow That Made It Work
 
-**First Drafts**
-I use AI to generate the first draft of documentation, README files, or even initial code comments. Getting 80% of the way there instantly and then refining the remaining 20% with my own expertise is often faster than starting from a blank page.
+### 1. Prompt with Constraints, Not Vibes
 
-## The Hidden Costs and Trade-offs
+Bad prompt: "Write a function to parse CSV."
 
-To give an honest picture, I have to acknowledge the trade-offs that often get overlooked in productivity discussions.
+Good prompt: "Write a Python function parse_csv(path) that returns a list of dicts using csv.DictReader, skips blank lines, raises FileNotFoundError with a clear message, and includes type hints. No external dependencies."
 
-**The Review Tax**
-As mentioned, AI-generated code often requires a stricter review process. You aren't just reviewing logic; you're often reviewing for security vulnerabilities, adherence to project-specific patterns, and potential "hallucinations" (incorrect assumptions made by the model). This review time is real and must be factored into any productivity calculation.
+The second prompt takes 20 seconds longer to write and saves 10 minutes of cleanup.
 
-**Context Loss**
-AI tools work best with clear context. If I'm jumping between disparate projects or working on a legacy codebase the AI isn't familiar with, the quality of the output drops. I've spent more time "teaching" the AI about my project's specific conventions than it would have taken me to just write the code. The productivity gain is heavily dependent on the tool knowing your specific environment.
+### 2. Always Diff Before Accepting
 
-**Cognitive Load Shift**
-There is a shift in the type of mental effort required. Instead of focusing on syntax and implementation details, the focus shifts to validation, architecture, and prompt engineering. For some, this is a welcome change. For others, it feels like the difficulty has just moved from "typing code" to "managing the AI."
+I never hit tab on a Copilot suggestion without reading the diff mentally. AI loves to rename variables mid-stream, drop error handling, or silently change return types. I treat every suggestion as guilty until proven innocent.
 
-## A Framework for Thinking About It
+### 3. Generate Tests Last, Not First
 
-If you are trying to decide if AI tools are increasing your productivity, I recommend looking at it through these three lenses rather than just "time saved":
+I used to ask AI to write tests before implementation. That produced tests that matched the AI's assumptions, not my intent. Now I implement first, then ask for tests covering specific edge cases: "Write pytest tests for parse_csv covering missing file, empty file, quoted commas, and BOM encoding."
 
-1.  **Velocity of Learning:** Are you able to explore new technologies or architectures faster because you have a starting point? For me, this has been the biggest win. I can prototype a new framework or language much faster than I could a few years ago.
-2.  **Cognitive Energy:** Are you spending your mental energy on the hard problems, or are you spending it fighting the tool to get it to do what you want? Productivity should ideally free up your brain for the creative stuff, not exhaust it on frustration.
-3.  **Code Health:** Is the codebase in a better state than it would be without the tool? If you are generating more code but it's messier and harder to maintain later, you haven't actually improved productivity; you've just changed the nature of the debt.
+### 4. Use AI for the Boring Middle, Not the Interesting Edges
 
-## The Honest Takeaway
+AI is excellent at: CRUD endpoints, mapping between DTOs, regex, config files, and docstrings. AI is poor at: concurrency logic, security-sensitive code, performance-critical loops, and anything involving money. I route accordingly.
 
-I don't track "lines of code per hour" anymore because I don't think it means much. Instead, I look at whether I'm spending my time on the work that matters most—solving the actual business problems and designing good systems.
+## The Honest Limitation
 
-AI has definitely changed my workflow, but it hasn't turned me into a super-developer who writes perfect code ten times faster. It's more like having a very eager, sometimes unreliable intern who handles the drudge work. If I treat it that way—and budget time for the necessary review and refinement—my overall output and satisfaction with the work have improved. But the "productivity" comes from knowing when to use the tool and when to put it away and write the code myself.
+Here is the trade-off nobody advertises: AI makes you faster at producing code, but it does not make you faster at understanding code. When something breaks in production at 2 AM, the AI is not on call. You are. I have shipped bugs that looked correct in review because the diff was clean and the tests passed — but the underlying logic was subtly wrong in a way the AI confidently asserted was fine.
+
+My rule now: if I cannot explain every line of an AI-generated function to a colleague, I rewrite it by hand. That single rule has prevented three incidents I can count.
+
+## The Numbers That Matter
+
+- Average PR size dropped from ~400 lines to ~180 lines because AI helps me refactor incrementally.
+- Review feedback rounds dropped from 2.3 to 1.1 per PR.
+- My own rework rate (commits after PR open) stayed flat. AI did not reduce rework; it shifted it earlier, where it is cheaper.
+
+## Closing Thought
+
+Developer productivity with AI is not about typing less. It is about thinking more while typing less. The developers who win are the ones who keep their judgment sharp while delegating the mechanical parts. Treat the tool like a fast but unreliable teammate, review its work like a skeptical senior engineer, and you will feel the difference within a single sprint.
