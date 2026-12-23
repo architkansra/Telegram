@@ -223,10 +223,10 @@
     "a-former-student-tricked-me-for-a-new-york-times-story-about": 1798065901.251825
   },
   "warmup": {
-    "last_run": "2026-12-23 22:42",
-    "spent": 30,
+    "last_run": "2026-12-23 22:59",
+    "spent": 40,
     "queue_posts": 7,
-    "bank_posts": 3
+    "bank_posts": 11
   },
   "posting_pause": false,
   "initial_fill_done": true,
