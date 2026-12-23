@@ -1,40 +1,49 @@
 # Automation merch quote
 
-# How I Automated My Merch Quote Process (And Cut 6 Hours a Week)
+# How I Build Automation Merch Quote Pins That Actually Get Saved
 
-I sell print-on-demand merch alongside a few physical products, and for the first year I was doing the dumb thing: emailing 4-6 suppliers every time I needed a quote, waiting 2-3 days, then transcribing their numbers into a spreadsheet by hand. It ate about six hours a week, most of it copy-paste work that should never have been done by a human.
+I run a small print-on-demand side that feeds Pinterest pins into a merch pipeline, and the highest-performing category by saves is automation-themed quote designs. Not hustle-culture slogans. Quiet, slightly dry ones about machines doing the boring parts. Think "I automated the tedious part" on a mug, or "Let the script handle it" on a tote. These pins don't go viral in clicks, but they get saved by engineers, ops people, and solo founders who later buy. That saved-to-purchase lag is the whole game, and it's why I treat each pin as a long shelf-life asset rather than a traffic grab.
 
-Here's the system I built to replace it.
+## The Design System I Use Every Time
 
-## The Problem With Manual Merch Quotes
+I keep a Figma file with three locked templates: a square 1000x1000, a tall 1000x1500, and a story 1080x1920. Every automation quote pin is generated from one of these, never from scratch. The template has:
 
-A "merch quote" is just a unit cost at a given quantity, plus setup fees, shipping, and lead time. The reason it's painful is that every supplier formats it differently. One sends a PDF. One sends a Shopify-style cart link. One replies to your email with "yeah around $4.20 each at 500, plus $60 setup." Good luck comparing those in a spreadsheet.
+- A two-color palette: off-white background (#F6F4EF) and near-black text (#1A1A1A), with one accent color per quote category (amber for developer quotes, slate blue for ops quotes, sage for founder quotes).
+- One display font for the quote (I use Space Grotesk Bold) and one mono font for the small "merch available" line (JetBrains Mono).
+- A 40px safe margin on all sides because Pinterest crops aggressively on mobile.
+- A subtle grid or dot pattern at 4% opacity so flat backgrounds don't look like screenshots.
 
-The fix wasn't a single tool. It was a small pipeline.
+I export as PNG at 2x, which lands around 350-500KB per pin. Anything heavier and Pinterest's uploader chokes on batch runs.
 
-## The Pipeline I Actually Use
+## Quote Sourcing and the Rule That Keeps Me Out of Trouble
 
-**Step 1: One intake form.** I built a Google Form with six fields: product type (tee, hoodie, mug, tote, sticker), quantity tier (50, 100, 250, 500, 1000), print method, ink colors, shipping zip, and needed-by date. Every quote request starts here, including ones from clients.
+I maintain a Notion database of quotes. Roughly 60% are original lines I write, 30% are public-domain tech-adjacent sayings, and 10% are licensed short quotes under 15 words. I never pin anything longer than a sentence because long text fails on mobile thumbnail size. My rule: if the quote needs more than two lines at 48pt, it's not a pin, it's a product description.
 
-**Step 2: Form → sheet via Apps Script.** A 30-line Google Apps Script fires on form submit, writes a normalized row to a "Quote Requests" tab, and creates a unique request ID like `QR-2024...` (I just use sequential numbers, honestly). That ID follows the request through every step.
+I tag each quote with a persona (developer, ops, founder, maker) and a mood (dry humor, earnest, slightly sarcastic). That tagging drives which template variant and accent color I assign later.
 
-**Step 3: Supplier routing.** I keep a "Suppliers" tab with columns: supplier name, email, supported products, MOQ, typical turnaround, and a "preferred for" tag (cheapest, fastest, best for small runs). A second script filters suppliers by product type and quantity, then drafts one email per supplier using Gmail's API. I review and hit send manually. I do NOT auto-send — I learned that the hard way when a templated email went to the wrong supplier with the wrong quantity.
+## The Build Pipeline (About 40 Minutes Per Batch of 12)
 
-**Step 4: Reply parsing with a cheap AI call.** This is the part that saved the most time. When replies come in, I paste them into a small form that hits the Anthropic API with a strict prompt: "Extract unit price, setup fee, shipping, lead time in days, and MOQ. Return JSON only." It gets it right about 90% of the time. The 10% it gets wrong are almost always replies where the supplier quoted a range ("$3.80-$4.10 depending on final art") — those I handle by hand.
+1. Pull 12 quotes from the Notion database, filtered to ones not pinned in the last 90 days.
+2. Drop them into a Figma plugin called Batch Studio that swaps text layers per variant. I run all three aspect ratios in one pass.
+3. Auto-export with a naming convention: `quote-slug_aspect_persona.png`. Example: `let-the-script-handle-it_tall_dev.png`.
+4. Run a small Node script that reads the filename and writes a CSV with title, description, link, and tags. The description is templated: quote + one sentence about the merch + a CTA line. I keep descriptions under 200 characters because longer ones get truncated in the feed.
+5. Upload via Pinterest's bulk CSV import with a board destination per persona. I separate boards because mixed boards tank save rates in my experience.
+6. Schedule pins 2-3 days apart using a scheduler at 9:15 AM in the target timezone. I avoid Monday mornings, which underperform for this audience.
 
-**Step 5: Comparison view.** A final sheet tab pulls all parsed quotes for a request ID into a table sorted by total landed cost. I added a "best value" column that flags the lowest total cost and a "fastest" column. Decision takes about two minutes instead of an afternoon.
+## The Merch Link Strategy
 
-## The Numbers
+The pin links to a landing page, not directly to a product page. The landing page shows the quote on 3-4 product mockups (mug, tee, tote, sticker) with one click to checkout. Direct-to-product links convert worse because buyers want to see options. I use a simple page builder and keep load time under 1.2 seconds; slower pages lose the click-to-purchase handoff entirely.
 
-- Setup time: about 8 hours one weekend.
-- Time per quote request now: ~4 minutes (mostly reviewing supplier drafts and pasting replies).
-- Suppliers I can realistically quote in one batch: 6-8.
-- API cost for parsing: roughly $0.02 per quote batch. Negligible.
+## One Honest Limitation
 
-## One Honest Trade-Off
+The whole system assumes the audience actually wants merch with these quotes on it, and that's the part I can't automate. Pins get saved by people who find the quote funny, but saved doesn't mean bought. My conversion from save to sale is low and inconsistent, and I've accepted that. What the pipeline does reliably is keep a steady drip of evergreen pins in front of a niche audience with near-zero marginal effort after setup. If the merch itself doesn't resonate, no amount of pin optimization fixes it. I've had quotes I loved get 400 saves and zero sales, and quotes I thought were throwaway hit 40 sales. The pins are the distribution layer. The product is the product.# Automation Merch Quote Pins: My Evergreen Pinterest System
 
-The pipeline is only as good as your supplier list. If you have 3 suppliers, automation saves you almost nothing — just email them. The system starts paying off at 6+ suppliers and especially when you're quoting across different product categories. Also: the AI parsing fails gracefully but not silently. When it can't extract a number, it returns `null` and I get an email. That's fine for me, but if you're quoting for clients with tight deadlines, a silent parse failure will eventually bite you. Build in a manual review step on anything client-facing.
+I sell print-on-demand merch aimed at people who build and run automations — developers, ops folks, founders, solo consultants. The pins that consistently earn saves and clicks are not lifestyle shots or mockup carousels. They are text-first quote pins: a dry one-liner about automation on a clean background, linking to a product page. This piece is the exact system I use to produce them, batch them, and keep them working months after upload.
 
-## If I Were Starting Over
+## Why Quote Pins and Not Mockups
 
-I'd skip the Google Form and use a Notion database with a webhook — the form UX is clunky on mobile. I'd also add a "last quoted" column to the supplier tab so I know when pricing is stale. Beyond that, the boring version of this — one intake form, one sheet, one script — beats every fancy tool I tried. I tested three quote-management SaaS products in this space. All of them wanted me to move suppliers into their directory. None of my suppliers wanted to be in anyone's directory. That ended the trial.
+Mockup pins look great and convert poorly for cold traffic. A mug on a desk tells the viewer nothing about why they should care. A quote pin tells them everything in 1.5 seconds: this is for people like me. The merch is the reward after the resonance. My rough ratio: for every 100 saves on a quote pin, I see 3 to 6 clicks to the store, and roughly 1 sale per 40-60 clicks depending on product price. Those numbers are modest, but they are stable, and stability is what makes a Pinterest channel worth maintaining.
+
+## The Template Rules I Never Break
+
+I work in Figma with one master file containing three frames: 1000x1000, 1000x150
