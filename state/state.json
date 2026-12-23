@@ -32,11 +32,11 @@
   "last_commit": "55edcdda04c910cc573292b61316cc65ade2c4d8",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "n8n + Stripe + Perplexity: Selling $29 Competitor-Audit PDFs to Shopify Store Ow",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "Inside Anthropic, Humans Struggle to Keep Up With AI Agents - WSJ",
+    "until": 1798067632.288311,
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -271,10 +271,10 @@
     "n8n-stripe-perplexity-selling-29-competitor-audit-pdfs-to-sh": 1798045262.9403086
   },
   "warmup": {
-    "last_run": "2026-12-23 16:52",
-    "spent": 2,
-    "queue_posts": 2,
-    "bank_posts": 0
+    "last_run": "2026-12-23 17:16",
+    "spent": 5,
+    "queue_posts": 7,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
