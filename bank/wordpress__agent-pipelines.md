@@ -1,81 +1,38 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Actually Ship Work
+# How I Built a 6-Stage Agent Pipeline That Actually Ships Content
 
-I spent three weeks last spring wiring together a five-agent content pipeline for a niche affiliate site, and the first version failed in a way that was embarrassing: the research agent would hallucinate a source, the writer agent would confidently cite it, and the editor agent would pass it along because none of them ever checked the other's work. The pipeline looked elegant on a whiteboard. In production it was a rumor machine.
+I spent four months running a single-agent content system before I admitted it wasn't working. One agent, one prompt, one shot at producing a finished post. The output was passable, sometimes, and I spent more time editing than I would have spent writing from scratch. So I broke the work into stages and put a different agent at each one.
 
-This post is what I learned rebuilding it into something that reliably produces publishable drafts.
+This is what the pipeline looks like now. Six stages. Each agent has one job and one output contract. No agent sees the full brief. No agent improvises outside its scope.
 
-## What an agent pipeline actually is
+## The Six Stages
 
-An agent pipeline is a sequence of autonomous steps where each step is handled by an LLM-based agent with a specific role, and the output of one step becomes the input of the next. That sounds like a chain, but the useful kind has three properties that a simple chain doesn't:
+**Stage 1 — Brief Agent.** Takes a topic string and outputs a structured brief: angle, audience, three key points, target word count, one required internal link. Output is a JSON object with fixed keys. If a key is missing, the pipeline stops here.
 
-1. **Each agent has a narrow job.** A research agent finds sources. A writer agent drafts. An editor agent checks claims. A formatter agent produces final markdown. When one agent tries to do two jobs, quality drops.
-2. **There's a state object passed between steps.** Not just the text, but metadata: sources, confidence scores, revision counts, which model ran which step.
-3. **There's a feedback loop.** The editor can send work back to the writer with specific objections. Without this, the pipeline is one-shot and the failure rate is brutal.
+**Stage 2 — Research Agent.** Receives only the brief. Pulls supporting facts from a local knowledge base I built from 18 months of my own notes and archived articles. Returns five bullet points with source tags. No web search. The knowledge base is a simple SQLite file with FTS5 indexing. Fast, deterministic, no API calls.
 
-## The architecture I settled on
+**Stage 3 — Outline Agent.** Gets the brief plus the five research bullets. Produces a heading skeleton with one-line descriptions under each heading. Maximum 8 sections. This is the gatekeeper: if the outline exceeds 8 sections, the agent itself trims to the strongest 8 before passing downstream.
 
-```
-input topic
-  -> researcher (finds 3-5 sources, returns URLs + quotes)
-  -> writer (drafts article using only researcher's sources)
-  -> fact-checker (verifies each claim against sources, flags unsupported)
-  -> editor (structural pass, tone, SEO)
-  -> formatter (final markdown, frontmatter)
-```
+**Stage 4 — Draft Agent.** Writes from the outline. Gets no research bullets directly—only the outline's one-line descriptions. This forces the agent to stay on structure instead of dumping facts. Draft comes back at roughly 1.3x the target word count.
 
-Five agents. Each runs on a different model where it matters. Researcher and fact-checker run on a model with strong instruction-following. Writer runs on a model with better prose. Editor runs on whichever is cheapest but still coherent.
+**Stage 5 — Edit Agent.** Cuts the draft to target length. Fixes transitions. Removes filler phrases. Returns a clean markdown file. This agent has the tightest prompt of all six—only 47 words of instructions. Tighter instructions meant more consistent output.
 
-## The state object
+**Stage 6 — Format Agent.** Adds front matter, heading hierarchy checks, link validation, and a readability score. Outputs the final file ready for the CMS. If the readability score is below 60, it loops back to the Edit Agent with a note. Maximum two loops.
 
-This is the unglamorous part that matters most. I pass a JSON object through every step:
+## What I Use to Run It
 
-```json
-{
-  "topic": "best drip irrigation timers",
-  "sources": [
-    {"url": "...", "quote": "...", "relevance": 0.9}
-  ],
-  "draft": "...",
-  "claims": [
-    {"text": "...", "source_index": 2, "verified": true}
-  ],
-  "revisions": 1,
-  "cost_usd": 0.42
-}
-```
+- **Orchestration:** A simple Python script, 312 lines. No framework. Each stage is a function that calls the API with a temperature of 0.3 for stages 1–3 and 0.7 for stage 4 only. Higher temperature on the draft stage gave me more varied sentence structure. Lower everywhere else kept the structure reliable.
+- **Queue:** I use a flat file queue. Each job is a JSON line in a text file. A cron job picks up the next line every 90 seconds. I chose this over Redis because I can read the queue in any text editor when something breaks.
+- **Storage:** Drafts land in a `/pending` folder. Approved files move to `/ready`. A nightly script pushes everything in `/ready` to the CMS via its REST API.
+- **Cost:** Roughly $0.04 per finished post at current API pricing. I publish 12 posts per week. That's under $2.50 a month in API spend, plus hosting.
 
-The `claims` array is the killer feature. The fact-checker decomposes the draft into atomic claims and checks each one. If a claim has no supporting source, it gets flagged and the draft goes back to the writer with a list of specific sentences to fix. Vague feedback like "improve accuracy" produces nothing. Specific feedback like "the claim 'saves 40% water' has no source" produces a fix.
+## The Trade-Off I Live With
 
-## Guardrails that actually work
+The pipeline is rigid. If a topic doesn't fit the six-stage shape—say it needs a comparison table or a step-by-step tutorial with screenshots—the pipeline produces something usable but not great. I manually handle about 15% of topics outside the pipeline. I've tried adding a seventh "special format" stage and it collapsed into chaos because the branching logic made every other stage's output unpredictable. So I kept it at six and accepted the limitation. The 85% that flows through cleanly is worth the 15% I handle by hand.
 
-A few things that took trial and error:
+## One Thing I Wish I'd Known Earlier
 
-- **Hard cap on revisions: 3.** After three revision cycles, ship whatever exists or kill the piece. Without this, two agents can ping-pong forever on a sentence. I've seen pipelines burn 40 dollars on a single article arguing about a comma.
-- **Cost ceiling per piece: 1.50 USD.** Tracked in the state object. If it hits the ceiling, the pipeline stops and queues the piece for human review. This single guardrail has saved me more money than any optimization.
-- **Source whitelist.** The researcher is only allowed to cite domains I've pre-approved. This is crude but it kills the hallucinated-source problem entirely. Yes, it limits coverage. That's the trade-off.
-- **Idempotent steps.** Every agent call is cached by input hash for 24 hours. If a step fails and I rerun, I don't pay twice. This matters more than you'd think when debugging.
+Stage 2 (Research) was the hardest to get right. My first version let the research agent search the web freely. Output was inconsistent, citations were wrong, and I spent hours fact-checking. Switching to a closed knowledge base eliminated that problem entirely. The limitation is real: I can only write about things I've already documented. But the reliability gain was enormous, and I'd rather have a smaller, accurate knowledge base than a large, noisy one.
 
-## Where the pipeline breaks
-
-The honest limitation: **agent pipelines are bad at judgment calls that require taste.** The editor agent can catch passive voice and overlong sentences. It cannot tell whether a piece is boring. It cannot tell whether an analogy is wrong in a subtle way. Every piece that ships from this pipeline gets a 90-second human read before publishing, and roughly one in four gets rewritten substantially by me. The pipeline turns 3 hours of writing into 20 minutes of editing. That's the real win, not full automation.
-
-The second failure mode is error propagation. If the researcher returns a subtly wrong quote, the writer builds around it, the fact-checker checks against the wrong quote and passes it, and the error ships. The whitelist and quote-extraction step reduce this but don't eliminate it. Cross-checking sources against each other would help, but that doubles cost and I've chosen to keep a human in the loop instead.
-
-## Numbers from real usage
-
-Over the last few months of running this pipeline on a small content site:
-
-- Average cost per published piece: 0.61 USD
-- Human editing time per piece: 15-25 minutes
-- Rejection rate (piece killed entirely): about 12%
-- Pieces needing more than 3 revision cycles before a human killed them: 0, because the cap works
-
-The pieces that get killed are almost always ones where the topic was genuinely thin, not ones where the pipeline broke. That tells me the pipeline is doing its job: it's surfacing bad ideas early rather than hiding them behind good prose.
-
-## If you're starting from scratch
-
-Don't build five agents. Start with two: a writer and an editor that can send work back. Get that loop working and stable. Then add a researcher that feeds the writer. Then add a fact-checker. Add the formatter last, since markdown formatting is the easiest thing to do by hand. Every agent you add multiplies the failure surface, so each one needs to earn its place by fixing a specific, measured problem.
-
-And write your state schema before you write any agent code. The schema is the contract. If you start with prompts, you'll end up rewriting everything.
+If you're building something similar, start with fewer stages than you think you need. I started with three and added stages only when a specific failure pattern repeated at least ten times. Premature complexity in agent pipelines is worse than no pipeline at all.
