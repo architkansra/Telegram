@@ -32,11 +32,11 @@
   "last_commit": "e88395315f4d591e80b5bec235c6059ab9f17ddb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "c-bytes - Fail Fast On Allocation Failure [beginners]",
+    "topic": "HOW MUCH WAS SPENT ON THE AI RACE IN 2026? - Al Jazeera",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -205,7 +205,8 @@
     "google-got-gemini-back-to-the-frontier": 1798006229.426978,
     "jahid-ahmed-hdfc-bank-exit": 1798007006.515714,
     "cloudflare-s-responsible-ai-page-stops-saying-they-don-t-tra": 1798007897.7261438,
-    "c-bytes-fail-fast-on-allocation-failure-beginners": 1798008166.6479173
+    "c-bytes-fail-fast-on-allocation-failure-beginners": 1798008166.6479173,
+    "how-much-was-spent-on-the-ai-race-in-2026-al-jazeera": 1798008607.082122
   },
   "warmup": {
     "last_run": "2026-12-23 06:47",
