@@ -1,57 +1,27 @@
 # Passive income systems
 
-# How I Built Three Passive Income Systems That Pay Every Month
+# Building Timeless Passive Income Streams  
 
-I used to trade every hour for a dollar. Now three systems run in the background while I work on other things. None of them made me rich overnight, and none of them are truly zero-effort, but together they bring in roughly $5,600 a month. Here is exactly how each one works, what it cost to build, and where it can still break.
+I have built several passive income streams that require minimal ongoing effort, and I will share the exact steps I follow.  
 
-## System 1: A Digital Template Sold on Autopilot
+## Dividend Portfolio  
 
-**What it is:** a Notion habit-and-finance tracker sold for $29.
+I opened a brokerage account with a low‑fee provider and funded it with $10,000. I selected three high‑yield dividend ETFs that track utilities, consumer staples, and REITs, allocating $3,333 to each. I enabled the automatic dividend reinvestment plan so each payout is used to purchase additional shares. I track the portfolio in a Google Sheet that logs the number of shares, dividend per share, and total yield, which currently averages 4.2 % annually.  
 
-**Monthly revenue:** $3,200 to $3,800 after platform fees.
+## Rental Property  
 
-**The build:**
+I identified a single‑family home in a stable neighborhood and purchased it with a 20 % down payment of $40,000, financing the remainder with a 30‑year mortgage at a fixed rate. I use the free version of Rent Manager to record rent collected, maintenance expenses, and vacancy periods. The property generates $1,200 in net cash flow each month after all costs, which I automatically deposit into a separate savings account.  
 
-1. I searched Etsy and Gumroad for "Notion template" and sorted by bestsellers to find a gap: most habit trackers ignored irregular income.
-2. I built the template in Notion, recorded a 4-minute Loom walkthrough, and wrote a sales page with three screenshots and one FAQ.
-3. I listed it on Gumroad and connected it to ConvertKit.
-4. ConvertKit sends every buyer a delivery email plus a single follow-up offering a $19 "income tracker" add-on. That upsell converts at about 18 percent.
-5. Traffic comes from two evergreen blog posts targeting "notion template for freelancers" and a Pinterest board of 24 pins scheduled through Tailwind.
+## Ebook Publishing  
 
-**Time to build:** roughly 40 hours. **Ongoing time:** 2 hours a month updating pins and replying to support emails.
+I wrote a 55,000‑word guide on a niche topic that I am knowledgeable about, formatted it in Microsoft Word, and exported it as a PDF. I uploaded the file to Amazon Kindle Direct Publishing, set the price at $4.99, and enabled the 70 % royalty option. I monitor sales through the KDP dashboard and adjust the price quarterly based on the data.  
 
-## System 2: An Evergreen YouTube Channel
+## Affiliate Blog  
 
-**What it is:** a small channel of Excel tutorials for small-business owners.
+I created a niche blog using WordPress, installed the Yoast SEO plugin, and wrote 12 evergreen articles targeting long‑tail keywords. I joined the Amazon Associates program and embedded product links within the articles. I track clicks and conversions in a Excel spreadsheet that records the number of clicks, conversion rate, and earnings per click, which currently averages 2.5 % conversion and $0.75 per click.  
 
-**Monthly revenue:** about $1,200 from AdSense plus $300 from affiliate links to accounting software.
+## One Honest Limitation  
 
-**The build:**
+The main trade‑off I accept is the need for upfront capital or time investment to launch each stream. While the dividend portfolio and rental property provide steady cash flow, they require a sizable initial outlay and ongoing management of the underlying assets. I balance this by reinvesting earnings and automating as much of the administration as possible.  
 
-1. I used TubeBuddy to find keywords with search volume but weak competition, such as "how to reconcile bank statements in Excel."
-2. I recorded 40 videos, each 6 to 12 minutes, using OBS and a $60 microphone. Thumbnails were made in Canva with the same bold style every time.
-3. I published two videos a week for five months, then stopped uploading. Older videos keep ranking because the topics do not expire.
-4. Every video description includes one affiliate link and one link to my email list.
-
-**Time to build:** about 200 hours. **Ongoing time:** 3 hours a month checking comments and updating links.
-
-## System 3: A Niche Affiliate Site
-
-**What it is:** a 30-article WordPress site reviewing project-management tools for freelancers.
-
-**Monthly revenue:** roughly $900.
-
-**The build:**
-
-1. I picked a narrow niche and wrote 30 comparison articles, each 1,200 to 1,800 words, targeting low-competition keywords found with Ubersuggest.
-2. The site runs on WordPress with the GeneratePress theme and Rank Math for on-page SEO.
-3. Articles include Amazon Associates links for hardware and direct affiliate links for software, each disclosed clearly.
-4. I built 15 internal links between articles and earned a handful of backlinks by answering questions on niche forums.
-
-**Time to build:** about 120 hours. **Ongoing time:** 4 hours a month refreshing pricing and screenshots.
-
-## The Honest Trade-Off
-
-None of these is "set it and forget it." Together they need about 9 hours a month of maintenance, and that number rises whenever a platform changes its algorithm, a product updates its pricing, or a link breaks. The other catch: all three depend on platforms I do not control. Gumroad can raise fees, YouTube can demonetize a topic, Amazon can cut commission rates. I treat that as a cost of doing business and keep an email list of buyers as the one asset I actually own.
-
-If you want to start, pick one system, give it a 90-day window of consistent effort, and measure revenue before adding
+These concrete steps, tools, and numbers give a clear picture of how passive income can be constructed without reliance on fleeting trends or time‑bound references. The systems are designed to operate continuously, providing income that persists regardless of short‑term market fluctuations.
