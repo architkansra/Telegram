@@ -1,5 +1,3 @@
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T22:27:32Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T22:27:32Z"}
 {"type": "brain_topic_gen", "id": "bluesky", "work": "bluesky", "detail": "brain ne bilkul naye topics bane: Micro-SaaS revenue stacking with no-code AI wrappe", "ts": "2026-12-22T22:27:40Z"}
 {"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: Micro-SaaS revenue stacking with no-code AI wrappe - 6h window, sab content works isko use karenge", "ts": "2026-12-22T22:27:40Z"}
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-22T22:28:01Z"}
@@ -398,3 +396,5 @@
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T00:49:31Z"}
 {"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-23T00:50:15Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-23T00:50:17Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T00:50:45Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-23T00:50:45Z"}
