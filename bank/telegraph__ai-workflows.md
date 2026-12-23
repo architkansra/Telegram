@@ -1,101 +1,142 @@
 # AI workflows
 
-# Building AI Workflows That Actually Save Time
+# How I Cut My Content Production Time by 70% With AI Workflows (And Where It Still Fails Me)
 
-I spent six months trying to automate my research process with ChatGPT before realising I was approaching it backwards. I kept asking the model to do everything in one prompt — research, synthesis, formatting, fact-checking — and getting mediocre results across the board. The breakthrough came when I stopped treating AI as a replacement for my workflow and started treating it as a component within one.
+I used to spend six hours writing a 2,000-word article. Research, outline, draft, edit, format, publish. Now the same piece takes me ninety minutes on a good day, two hours when I'm distracted.
 
-## The Architecture That Works
+The difference isn't magic. It's a pipeline I built over eighteen months of trial and error. Here's exactly how it works, what tools I use at each stage, and the one place where the whole thing still falls apart.
 
-My current research pipeline runs on three distinct stages, each with a specific model and prompt template. I use Claude 3.5 Sonnet for synthesis, GPT-4o for fact extraction, and a local Llama 3.1 70B instance via Ollama for first-pass summarisation. The local model handles the bulk — processing 200-page PDFs in about four minutes — while the API models handle the reasoning-heavy steps.
+## The Pipeline Overview
 
-Here's the concrete breakdown:
+**Input:** Raw idea or client brief  
+**Output:** Published article, newsletter version, three social posts, one tweet thread  
+**Time:** 90–120 minutes total  
+**Tools:** 7 core tools, 3 supporting tools, zero custom code
 
-**Stage 1 — Ingestion (Local Llama 3.1 70B)**
+---
+
+## Stage 1: Research & Outline (15 minutes)
+
+**Tools:** Perplexity Pro, Notion, my swipe file
+
+I start every piece in Perplexity with a specific prompt template saved in Notion:
+
+> "Research [topic] for a practitioner audience. Give me: 1) 5–7 contrarian or non-obvious insights, 2) specific numbers/studies with citations, 3) common misconceptions, 4) 3 real-world examples with outcomes. Format as bullet points I can paste directly into an outline."
+
+Perplexity returns cited sources. I verify the top three claims manually—that's non-negotiable. Hallucinated stats have burned me twice.
+
+Then I dump everything into a Notion page using my outline template:
+- Hook (one sentence)
+- Thesis (one sentence)
+- 5–7 section headers
+- Key evidence per section
+- Counterargument I'll address
+- CTA
+
+This template lives in Notion's template gallery. Duplicate, fill, done.
+
+---
+
+## Stage 2: First Draft (45 minutes)
+
+**Tools:** Claude 3.5 Sonnet (via API), my prompt library
+
+I don't chat with Claude. I run a structured prompt chain through a simple Python script I wrote (200 lines, no framework). Each stage gets its own system prompt and context window.
+
+**Prompt 1 — Voice setup (runs once per session):**
 ```
-Prompt: "Extract all key claims, statistics, and cited sources from this document. 
-Output as JSON with fields: claim, evidence_quote, page_number, confidence_score."
-```
-Cost: £0.00 (runs on my 48GB Mac Studio). Throughput: ~50 pages/minute.
-
-**Stage 2 — Verification (GPT-4o via API)**
-```
-Prompt: "For each claim in this JSON, search your training data for corroborating 
-or contradicting evidence. Flag claims with confidence < 0.7. Output updated JSON."
-```
-Cost: ~£0.15 per 100 claims. I batch these to stay under rate limits.
-
-**Stage 3 — Synthesis (Claude 3.5 Sonnet)**
-```
-Prompt: "Using only the verified claims in this JSON, write a 2,000-word briefing 
-for a UK policy audience. Structure: executive summary, context, key findings, 
-implications, gaps. Cite claims by ID."
-```
-Cost: ~£0.08 per briefing.
-
-Total cost per research project: £2–4. Time saved versus manual: roughly 12 hours.
-
-## The Prompt Templates I Actually Use
-
-I keep a Notion database of 47 prompt templates. Here are the five that earn their keep:
-
-**1. Contract Review (Claude)**
-```
-"You are a UK commercial solicitor. Review this clause for: 
-a) Unusual liability caps, b) Termination triggers, c) IP assignment scope, 
-d) GDPR compliance gaps. Output as a risk register with severity ratings."
-```
-
-**2. Code Migration (GPT-4o)**
-```
-"Convert this Python 3.8 pandas script to Polars. Preserve all logic. 
-Add type hints. Flag any behavioural differences. Output full file."
-```
-
-**3. Interview Prep (Claude)**
-```
-"Given this person's LinkedIn and last 3 talks, generate 15 questions 
-that haven't been asked in previous interviews. Categorise by theme."
+You are a practitioner who's built and sold three SaaS products. 
+You write like you're explaining something to a smart friend over coffee. 
+No corporate speak. No "in today's world." 
+Use contractions. Start sentences with "And" or "But." 
+One idea per paragraph. Max 3 sentences per paragraph.
 ```
 
-**4. Dataset Cleaning (Local Llama)**
+**Prompt 2 — Section by section:**
 ```
-"Analyse this CSV. Identify: missing value patterns, outliers (>3 sigma), 
-inconsistent categories, date parsing issues. Output cleaning plan as SQL."
-```
-
-**5. Decision Memo (Claude)**
-```
-"Write a 600-word decision memo for [specific stakeholder]. 
-Structure: recommendation, rationale, risks, mitigation, next steps. 
-Tone: direct, no hedging. Use only facts provided."
+Write section [X] of this outline. 
+Context: [previous sections + research notes]
+Constraint: Include at least one specific number, tool name, or personal anecdote.
+Length: 150–250 words.
 ```
 
-## Tooling That Survived Contact With Reality
+**Prompt 3 — Transitions:**
+```
+Read the full draft. Rewrite only the transition sentences between sections. 
+Make them feel inevitable, not formulaic.
+```
 
-After testing two dozen tools, these are the ones still in daily use:
+I review each section as it generates. About 30% gets rewritten immediately. The other 70% is usable with light editing.
 
-**LangGraph** (not LangChain) for orchestration. The stateful graph model maps to how I actually think about workflows — nodes with defined inputs/outputs, explicit branching, checkpointing. I built a 12-node graph for competitive intelligence that runs overnight and delivers a digest by 7am.
+---
 
-**Ollama** for local inference. The Mac Studio with 48GB unified memory runs Llama 3.1 70B at 8-bit quantisation (Q8_0) with zero perceptible quality drop for extraction tasks. I've tested Q4_K_M — it hallucinates more on numerical claims.
+## Stage 3: Edit & Polish (20 minutes)
 
-**PostgreSQL + pgvector** for the knowledge base. Not Pinecone, not Weaviate. Postgres handles my 2.3M embeddings fine, supports hybrid search (keyword + vector), and I already know SQL. The `ivfflat` index with 1,000 lists gives ~50ms query latency.
+**Tools:** Hemingway Editor, Grammarly (free), read-aloud
 
-**Prefect** for scheduling and observability. It replaced my cron + log files mess. I can see exactly which node failed, retry from that point, and get Slack alerts when the nightly run breaks.
+Hemingway catches my worst habits: passive voice, adverb clutter, sentences over 25 words. I aim for Grade 7–8 readability. Not because my audience is unsophisticated—because cognitive load kills retention.
 
-**Cursor** (not Copilot) for writing the workflow code itself. The Composer feature lets me describe a new node in plain English and it writes the LangGraph node, the Pydantic models, and the unit tests. I still review every line.
+Grammarly catches the typos Hemingway misses. I ignore 40% of its style suggestions.
 
-## The Honest Trade-off
+Then I read the whole thing aloud. My mouth catches what my eyes miss: rhythm breaks, repeated words, sentences that sound written instead of spoken. This step is non-negotiable. Skip it once, regret it forever.
 
-Here's what nobody tells you: **local models fail silently on edge cases.**
+---
 
-Last month, my pipeline processed a 340-page regulatory consultation. The local model extracted 1,240 claims. GPT-4o verification flagged 230 as low-confidence. Manual review of a random 50-sample found 12 claims the local model had invented — plausible-sounding statistics attributed to real-sounding organisations that don't exist. The hallucination rate on numerical claims was 4.2% even at Q8_0.
+## Stage 4: Format & Repurpose (15 minutes)
 
-I now run a "sanity check" node: a separate prompt that asks the local model to re-extract only the numerical claims from its own output, then compares the two JSONs. Discrepancies get routed to GPT-4o. It adds £0.03 per document and catches ~80% of the fabrications.
+**Tools:** Notion → Markdown → Ghost/Substack, Typefully, Canva template
 
-The trade-off is latency. That sanity check adds 90 seconds per 100 pages. For overnight batch jobs, irrelevant. For interactive use, it breaks the flow.
+Notion exports clean Markdown. One click publishes to Ghost (my blog) and Substack (newsletter) via their APIs. I use a Zapier webhook—set up once, never touched.
 
-## What I'd Build Next
+For social, I have a Typefully thread template:
+- Tweet 1: Hook + thesis
+- Tweets 2–6: One insight per tweet, numbered
+- Tweet 7: Counterargument
+- Tweet 8: CTA to full article
 
-If I had another month, I'd add a **critic loop**: after synthesis, a separate model instance reviews the output against the verified claims and scores it for faithfulness, completeness, and tone. Anything below 0.85 gets sent back with specific revision instructions. This exists in research papers (Reflexion, Self-RAG) but I haven't productionised it yet.
+Canva template for the LinkedIn carousel: same insights, visual format. Takes four minutes to swap text.
 
-I'd also move the verification stage to a fine-tuned 7B model. The task — "does training data support this claim?" — is narrow enough that a small specialist should beat GPT-4o at 1/50th the cost. But fine-tuning requires labelled data I don't
+---
+
+## The Numbers That Matter
+
+| Metric | Before | After |
+|--------|--------|-------|
+| Time per 2K-word article | 6 hours | 1.5–2 hours |
+| Articles per month | 4 | 12–16 |
+| Revenue per article (avg) | $400 | $380 |
+| Editor revisions requested | 3–4 rounds | 0–1 rounds |
+
+Revenue per article dropped slightly because I take on lower-budget clients now that volume is easy. Total monthly revenue tripled.
+
+---
+
+## Where This Still Fails Me
+
+**The pipeline cannot originate genuine insight.**
+
+It synthesizes, structures, and polishes. But the contrarian angle in Stage 1? I have to provide it. The personal anecdote in Stage 2? I have to supply it. The counterargument that makes the piece worth reading? Mine.
+
+When I feed the pipeline a generic topic—"productivity tips for remote workers"—it produces competent filler. When I feed it "why I deleted my Notion workspace after three years and what I use instead," it produces my best-performing pieces.
+
+The workflow amplifies signal. It doesn't generate signal.
+
+I learned this the hard way: three articles published last quarter that hit every technical mark—readability, structure, SEO, zero typos—and flatlined. No shares, no replies, no leads. They had no *me* in them.
+
+---
+
+## What I'd Build Next If I Had Time
+
+A feedback loop. Currently, performance data (views, dwell time, conversions) lives in four different dashboards. I want one weekly digest that tells me: "Articles with personal anecdotes in the first 200 words get 3.2x more newsletter signups." Then feed that back into the prompt library automatically.
+
+But that's a weekend project that keeps becoming next weekend's project. The pipeline works. The meta-pipeline doesn't exist yet.
+
+---
+
+## Start Small
+
+You don't need seven tools. You need one repeatable process.
+
+Pick your most frequent content type. Document every step you take. Find the step you hate most. Automate or AI-assist *only that step*. Measure. Repeat.
+
+My pipeline started as "use Claude to write outlines." Everything else accreted over eighteen

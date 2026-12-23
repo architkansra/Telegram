@@ -32,11 +32,11 @@
   "last_commit": "12538fc17290c2af9478c6a9b2ec34df291f5e0d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "I built a $19 Notion template that auto-turns client meeting notes into proposal",
+    "topic": "How a UK tax accountant built a \u00a33,200/mo AI agent that drafts HMRC appeal lette",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -231,7 +231,8 @@
     "oicl-ao-recruitment-notification": 1798019998.787141,
     "how-a-solo-developer-turned-a-notion-ai-template-into-4-200-": 1798020178.0624418,
     "a-no-code-micro-saas-that-turns-expired-domain-backlink-data": 1798022485.778214,
-    "i-built-a-19-notion-template-that-auto-turns-client-meeting-": 1798022519.1361518
+    "i-built-a-19-notion-template-that-auto-turns-client-meeting-": 1798022519.1361518,
+    "how-a-uk-tax-accountant-built-a-3-200-mo-ai-agent-that-draft": 1798022818.1623306
   },
   "warmup": {
     "last_run": "2026-12-23 10:08",
