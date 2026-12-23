@@ -1,57 +1,38 @@
 # Automation merch quote
 
-# Automating Merch Quote Generation for Print‑On‑Demand Stores  
+# How I Automate Quote Merch Designs Without Losing My Mind
 
-I run a small print‑on‑demand shop that sells about 120 active designs across three marketplaces. Manually pulling a price quote for every new order used to eat 30‑45 minutes a day, so I built an automation that now handles the whole quote‑creation flow in under two minutes per batch.
+I used to spend three hours hand-placing text on mugs, shirts, and posters. Now the same batch takes forty minutes. Here's the exact system.
 
-## Tools I Use  
+## The Stack That Actually Works
 
-| Tool | Role in the pipeline |
-|------|----------------------|
-| **Airtable** | Master product catalog (SKU, design file, base cost, markup %). |
-| **Make (formerly Integromat)** | Orchestrates the scenario, calls APIs, writes results back to Airtable. |
-| **Printful API** | Returns real‑time production cost, shipping estimate, and tax for each variant. |
-| **Google Sheets** | Temporary staging sheet for the final quote CSV that the fulfillment team downloads. |
-| **Slack webhook** | Sends a one‑line notification when a batch finishes or errors out. |
+**Design layer:** Figma (free tier) with auto-layout frames set to 4500×5400 px for Printful, 3000×3000 px for Redbubble. I keep a master file with twelve artboards—one per product type.
 
-All of these services have free tiers that cover my current volume; the only paid piece is the Printful “Business” plan, which unlocks the bulk‑quote endpoint.
+**Data layer:** Google Sheets. Column A holds the quote. Column B: author. Column C: niche tag (stoicism, gym, coding, parenting). Column D: product SKU. Column E: a checkbox labeled "ready."
 
-## Step‑by‑Step Workflow  
+**Automation layer:** Make (formerly Integromat). The scenario watches Column E. When checked, it pulls the row, sends quote + author to a Figma plugin via HTTP request, exports PNGs to a Google Drive folder named by SKU, then pings Printful's API to create draft products.
 
-1. **Trigger** – A Make scheduler fires every 15 minutes (configurable).  
-2. **Fetch pending orders** – The scenario queries the “Orders” view in Airtable where `Quote Status = "Pending"`. Typically 40‑80 rows per run.  
-3. **Build payload** – For each order I assemble a JSON object containing:  
-   - `variant_id` (Printful SKU)  
-   - `quantity`  
-   - `address` (for shipping calc)  
-   - `currency: "USD"`  
-4. **Call Printful bulk‑quote** – One POST request sends up to 100 line items. The response includes `total_price`, `shipping`, `tax`, and `currency`.  
-5. **Calculate retail price** – I apply my markup formula: `retail = (base_cost + shipping + tax) * (1 + markup_pct)`. Markup percentages live in Airtable per design (usually 1.45 × for tees, 1.60 × for hoodies).  
-6. **Write back** – The scenario updates each Airtable record with `Quote Price`, `Quote Date`, and flips `Quote Status` to `"Ready"`.  
-7. **Export CSV** – A final Make module writes the ready rows to a Google Sheet named “Quotes‑Ready”. The fulfillment team pulls this sheet once a day.  
-8. **Notify** – A Slack message posts: “✅ 62 quotes generated – 0 errors”. If any API call fails, the message includes the error code and the offending SKU.
+**Upload layer:** Printful for fulfillment, Redbubble and TeePublic for marketplace reach. I use a second Make scenario that watches the Drive folder and pushes to each platform's API with niche-specific tags pre-written in the sheet.
 
-## Numbers That Matter  
+## The Figma Plugin Trick
 
-| Metric | Value (steady state) |
-|--------|----------------------|
-| Orders per batch | 40‑80 |
-| API calls per run | 1 (bulk endpoint) |
-| Average scenario run time | 1 min 12 s |
-| Airtable record updates per run | 40‑80 |
-| Monthly quote volume | ~12 k |
-| Cost of Printful Business plan | $49 / month |
-| Time saved vs. manual | ~25 h / month |
+I wrote a tiny private plugin (fifty lines of TypeScript) that receives JSON, swaps the text node content, toggles the author layer visibility if Column B is blank, and exports all twelve artboards. No manual opening of Figma required. The plugin lives in my team library; the Make scenario calls it via Figma's REST API with a personal access token.
 
-## The Trade‑Off  
+## Numbers That Matter
 
-The Printful bulk‑quote endpoint caps at **100 line items per request** and enforces a **60‑requests‑per‑minute** rate limit. During a flash sale I once hit 180 pending orders; the scenario had to split the payload into two calls and wait 2 seconds between them, adding ~30 seconds to the run. If volume ever exceeds ~300 orders per 15‑minute window, I’ll need to either upgrade to a higher‑throughput Printful plan or move the quote step to a background worker that can queue requests.
+- **Setup time:** six hours across two weekends
+- **Cost/month:** $0 (Make free tier handles 1,000 ops; Figma free; Printful no monthly fee)
+- **Throughput:** 200 unique quote products per hour once the sheet is populated
+- **Error rate:** ~2% (usually special characters breaking the Figma text node—fixed with a `replace()` in the scenario)
 
-## Final Tips  
+## The Honest Trade-off
 
-- **Keep the markup table in Airtable** – changing a percentage instantly propagates to every future quote without touching code.  
-- **Version your Make scenario** – duplicate before any structural change; the “Run once” button lets you test on a single record.  
-- **Monitor the Slack error channel** – a single failed SKU can stall the whole batch if you don’t catch it early.  
-- **Backup the Google Sheet weekly** – it’s the single source of truth for the fulfillment crew.
+You lose per-product artistic judgment. Every design shares the same font hierarchy, spacing, and color logic. If a quote *needs* a line break in a specific spot, or a word deserves emphasis, the system won't know. I keep a "manual override" tab in the sheet for the 5% that matter—those I still open in Figma and tweak by hand.
 
-With this setup I’ve turned a repetitive, error‑prone task into a reliable, auditable pipeline that scales with the shop. The only thing I still watch closely is the Printful rate limit; everything else runs hands‑free.
+## Maintenance Rhythm
+
+Every Monday I spend fifteen minutes scanning the "ready" column for fails, re-running the scenario on red rows, and spot-checking three random live listings. That's it. The rest of the week the sheet fills itself via a separate Zapier that pulls from my Notion quote database.
+
+## One Thing I'd Change
+
+I'd build the text-fitting logic inside the plugin instead of relying on Figma's auto-size. Long author names still occasionally push the quote off-canvas on the mug wrap. A `max-width` clamp with ellipsis would save those two weekly manual fixes.
