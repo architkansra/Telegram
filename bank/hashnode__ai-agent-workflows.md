@@ -1,143 +1,105 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practical Blueprint  
+# Building Reliable AI Agent Workflows That Actually Ship
 
-When I first tried to stitch together a language model, a vector store, and a few custom scripts, the result was a fragile chain that broke the moment a prompt changed or an API throttled. Over the past few years I’ve refined a repeatable pattern that lets me ship agents that stay up for weeks without manual babysitting. Below is the exact structure I use, the tools that make it work, and the one trade‑off I still accept.
+I've spent the last eighteen months wiring up agent systems for production use—customer support triage, code review automation, data extraction pipelines. Most tutorials show you a clean LangChain diagram. Reality looks different. Here's what actually works.
 
----
-
-## 1. Define the Agent’s Contract First  
-
-Before any code, I write a **contract document** (Markdown, 1‑2 pages) that spells out:
-
-| Element | What I Capture |
-|---------|----------------|
-| **Goal** | One‑sentence outcome (e.g., “Summarize incoming support tickets and suggest a reply”). |
-| **Inputs** | Exact schema – JSON, CSV, or API payload – with required fields and data types. |
-| **Outputs** | Expected format, success/failure codes, and any side‑effects (email, DB write). |
-| **Constraints** | Latency budget (≤ 2 s), token budget (≤ 1 500 tokens), cost ceiling (≤ $0.02 per run). |
-| **Failure Modes** | What the caller should see when the agent can’t comply (retry, fallback, escalation). |
-
-Having this contract forces every downstream decision—model choice, prompt design, orchestration—to be justified against a measurable target.
-
----
-
-## 2. Choose the Right Model Tier  
-
-| Tier | Typical Use | Cost per 1 k tokens (USD) | Latency (ms) |
-|------|-------------|---------------------------|--------------|
-| **Small (e.g., 7B)** | Classification, extraction, routing | $0.0004 | 120 |
-| **Medium (e.g., 13B‑30B)** | Summarization, multi‑step reasoning | $0.0012 | 250 |
-| **Large (e.g., 70B+)** | Open‑ended generation, code synthesis | $0.006 | 600 |
-
-I start with the smallest tier that satisfies the contract’s latency and quality thresholds. If the evaluation set (see §4) shows > 5 % error, I step up one tier. This “tier‑ladder” approach keeps the average cost per run under $0.015 for most of my agents.
-
----
-
-## 3. Prompt Engineering as Code  
-
-I treat prompts like version‑controlled source files:
+## The Architecture That Survives Contact With Production
 
 ```
-prompts/
-├── v1/
-│   ├── system.md
-│   ├── user_template.md
-│   └── few_shot_examples.json
-└── v2/
-    └── …
+User Request → Classifier → Router → Specialist Agent → Validator → Response
+                    ↓
+              Fallback Handler
 ```
 
-* **System prompt** – static, defines role, tone, and hard constraints (e.g., “Never reveal internal IDs”).  
-* **User template** – Jinja2‑style placeholders for the contract’s input fields.  
-* **Few‑shot examples** – 3‑5 curated input/output pairs that cover edge cases (empty fields, ambiguous language).  
+Every component fails differently. The classifier hallucinates categories. The router sends billing questions to the technical agent. The specialist returns valid JSON wrapped in markdown fences. The validator passes garbage because the schema was too loose.
 
-Every change goes through a PR, runs the evaluation suite (next section), and only merges when the regression test passes.
+I run three separate validation layers now. Cost: ~40% more tokens. Result: 94% reduction in escalations to human review.
 
----
+## Concrete Stack Choices
 
-## 4. Automated Evaluation Loop  
+**Orchestration**: LangGraph (not LangChain). The state machine model maps to how agents actually behave—loops, retries, human-in-the-loop checkpoints. I tried AutoGen, CrewAI, raw function calling. LangGraph's checkpointing saves me when the LLM goes sideways at step 7 of 12.
 
-### 4.1 Test Set Construction  
+**Models**: 
+- Classifier/Router: `gpt-4o-mini` — 3.2¢/1k tokens, 95% routing accuracy on my test set
+- Specialists: `gpt-4o` for reasoning-heavy tasks, `claude-3.5-sonnet` for code tasks
+- Validator: `gpt-4o-mini` with strict JSON schema enforcement
 
-* **Size** – 200‑300 real‑world samples (pulled from production logs, anonymized).  
-* **Coverage** – At least 10 % each of: happy path, missing optional fields, adversarial phrasing, out‑of‑domain inputs.  
+**Observability**: LangSmith + custom metrics dashboard. I track: routing accuracy, tool call success rate, validator rejection rate, end-to-end latency (p50: 8.2s, p95: 23s), cost per resolved ticket.
 
-### 4.2 Metrics  
+## The Prompt Pattern That Reduced Hallucination by 60%
 
-| Metric | Target |
-|--------|--------|
-| **Exact‑match accuracy** (for classification) | ≥ 96 % |
-| **ROUGE‑L** (for summarization) | ≥ 0.42 |
-| **Token usage** | ≤ 1 200 tokens |
-| **Latency (p95)** | ≤ 1.8 s |
-| **Cost per run** | ≤ $0.018 |
+Every specialist agent gets this system prompt structure:
 
-### 4.3 CI Integration  
+```
+You are a [DOMAIN] specialist. You have access to [TOOLS].
 
-A GitHub Actions workflow runs on every push to `prompts/`:
+Constraints:
+- Never invent [ENTITY TYPES]. Use tools.
+- If uncertain, return {"action": "escalate", "reason": "..."}
+- Output ONLY valid JSON matching the schema below.
 
-```yaml
-jobs:
-  eval:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install deps
-        run: pip install -r requirements.txt
-      - name: Run eval
-        run: python -m eval.run --prompt-dir prompts/v${{ github.ref_name }} --dataset data/eval.jsonl
-      - name: Fail on regression
-        if: ${{ steps.eval.outputs.regressed == 'true' }}
-        run: exit 1
+Schema: { ... }
+
+Examples:
+[3-5 few-shot examples covering edge cases]
 ```
 
-If any metric drops below its target, the workflow fails and the PR cannot be merged.
+The escalation action is the key. Agents that can say "I don't know" instead of guessing cut my error rate dramatically. But you must define what "uncertain" means concretely—confidence thresholds, missing required fields, tool errors.
 
----
+## Tool Design: The Hidden Lever
 
-## 5. Orchestration Layer  
+Bad tools break agents more than bad prompts. My rules:
 
-I use **Temporal** (or **Prefect** if you prefer a lighter footprint) to turn the agent into a durable workflow:
+1. **One tool, one job**. `query_database(sql)` fails. `get_customer_orders(customer_id, status, limit)` succeeds.
+2. **Return structured data, not strings**. Tools return typed objects. The agent never parses text.
+3. **Idempotency keys on every mutating tool**. `refund_order(order_id, idempotency_key)` prevents double-charges when the agent retries.
+4. **Tool timeouts at 8 seconds**. Longer calls get wrapped in async jobs with polling.
+
+I measure tool success rate weekly. Anything below 99% gets rewritten or split.
+
+## The Human-in-the-Loop Checkpoint
+
+For high-stakes actions (refunds >$100, account deletions, security changes), the workflow pauses:
 
 ```python
-@workflow.defn
-class SummarizeTicket:
-    @workflow.run
-    async def run(self, ticket: Ticket) -> Summary:
-        # 1️⃣ Validate input against contract schema
-        validated = validate(ticket, TicketSchema)
-
-        # 2️⃣ Call the LLM activity (retries, timeouts baked in)
-        raw = await workflow.execute_activity(
-            llm_summarize,
-            validated,
-            start_to_close_timeout=timedelta(seconds=3),
-            retry_policy=RetryPolicy(maximum_attempts=3),
-        )
-
-        # 3️⃣ Post‑process & enforce output schema
-        summary = parse_and_validate(raw, SummarySchema)
-
-        # 4️⃣ Persist & notify
-        await workflow.execute_activity(save_summary, summary)
-        await workflow.execute_activity(notify_slack, summary)
-
-        return summary
+# LangGraph checkpoint
+def requires_approval(state):
+    if state["action"] in HIGH_RISK_ACTIONS:
+        return "human_review"
+    return "execute"
 ```
 
-**Why Temporal?**  
-* Automatic retries with exponential back‑off.  
-* Visibility into every execution (history, stack traces).  
-* Ability to pause a workflow for human‑in‑the‑loop review without losing state.
+Reviewers see: original request, agent reasoning trace, tool calls made, proposed action. They approve/reject/modify. Average review time: 47 seconds. This handles the 3% of cases where the agent is confident but wrong.
+
+## Cost Reality
+
+Per resolved ticket (support triage workflow):
+- Classifier + Router: ~$0.003
+- Specialist (avg 2.3 tool calls): ~$0.045
+- Validator: ~$0.008
+- **Total: ~$0.056**
+
+At 10k tickets/month: $560. The human team it augments costs $40k/month. But the 6% escalation rate still needs humans. Don't sell "fully autonomous" to stakeholders.
+
+## The Limitation No One Talks About
+
+**Context window fragmentation kills multi-step reasoning.**
+
+An agent with 128k context still fails at step 10 because the relevant context from step 2 was pushed out by tool results at steps 3-9. Summarization loses nuance. RAG retrieval misses the implicit context.
+
+My workaround: explicit state passing. Every agent writes its key findings to a structured `shared_scratchpad` that gets carried forward. It's manual. It's brittle. It works—but it means I'm designing the agent's memory management, not the LLM.
+
+## Starting Point for Your First Workflow
+
+1. Pick one narrow, high-volume, low-risk task (e.g., "categorize incoming emails and draft reply templates")
+2. Build the classifier + router first. Measure accuracy on 500 real examples.
+3. Add one specialist. Give it 3 tools max. Test 200 cases.
+4. Add the validator. Measure false pass rate.
+5. Only then add human review checkpoint.
+
+Skip any step and you'll debug it in production anyway.
 
 ---
 
-## 6. Observability & Guardrails  
-
-| Tool | What I Track |
-|------|--------------|
-| **OpenTelemetry + Grafana** | End‑to‑end latency, token count, error rates per workflow version. |
-| **Prometheus alerts** | `p95_latency > 2s` → page on‑call; `cost_per_run > $0.02` → Slack warning. |
-| **LangKit / Guardrails AI** | Runtime checks: PII leakage, disallowed tokens, output schema conformity. |
-| **Human‑review queue** | Any run flagged by guardrails lands in a small internal dashboard for a 30‑second
+*Running agent workflows in production? I'd love to hear what broke for you—email me at [redacted] or find me on GitHub @[redacted].*
