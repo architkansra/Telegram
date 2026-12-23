@@ -1,41 +1,50 @@
 # Automation merch quote
 
-# How I Automated Merch Quote Requests (And Cut My Turnaround Time in Half)
+# How I Automated My Merch Quote Process (And Cut Hours of Back-and-Forth)
 
-I sell custom merchandise for events and small brands. For years, getting a production quote meant emailing three or four suppliers, waiting two to four days, then comparing PDFs with different line-item formats. Every quote request ate 30 to 45 minutes of my time, and I was doing five or six a week.
+I run a small custom merchandise operation. T-shirts, mugs, tote bags, the usual. For the first year, every single quote was manual: customer emails me an idea, I price out blank cost, printing method, quantity tiers, shipping, and send back a number. The cycle was slow, inconsistent, and honestly exhausting.
 
-I fixed it by turning the whole thing into a one-form process that auto-generates a request packet and routes it to my supplier panel.
+Here's how I automated it and what actually worked.
 
-## The Setup
+## The Problem With Manual Quoting
 
-I use a simple Airtable form as the intake. Fields: item type (tee, hoodie, tote, mug, cap), quantity, print method (screen, DTG, embroidery, sublimation), number of colors, print locations (front, back, sleeve), ship-to zip, and deadline days. That's it. No free-text guessing.
+My average quote took 12-15 minutes to build. Most of that was re-entering the same inputs: blank cost, print method (DTG, screen print, sublimation), number of colors, quantity, packaging, shipping. I was also inconsistent — sometimes I'd forget to add the 15% buffer I charge for rush turnaround, sometimes I'd underprice a low-quantity order because the per-unit blank cost was higher.
 
-Behind the form, an Airtable automation triggers on new submissions. It does three things:
+I was losing money on small orders and losing time on all of them.
 
-1. **Calculates estimated cost bands.** I built a lookup table with my suppliers' published pricing tiers. The automation pulls unit price by item + quantity bracket and multiplies by quantity. It outputs a low/high range, not a single number, because supplier pricing varies.
+## What I Automated First
 
-2. **Generates a quote request PDF.** Using a template in DocuMerge (connected to Airtable), it fills in all specs, attaches a reference image if uploaded, and produces a clean one-page spec sheet. This is what goes to suppliers.
+I started with a Google Sheet. Not fancy, but it worked. Columns for: product type, blank cost (pulled from supplier price list), print method, colors, quantity, setup fee, packaging cost, shipping estimate, buffer percentage. One formula per row calculating total cost, per-unit cost, and suggested retail.
 
-3. **Emails the packet to my panel.** I keep a supplier table with columns for categories they handle, MOQ, lead time, and email. The automation filters suppliers whose categories match the item type and sends the PDF to each, with a reply-by date set to 48 hours out.
+Then I layered in a simple web form using a free form builder that piped responses into the sheet via an integration. Customer fills out: product, quantity, colors, shipping zip. Sheet calculates quote. I review and send.
 
-## The Time Math
+That alone cut my per-quote time from 12 minutes to about 3 minutes — mostly me reading and sending.
 
-Before: 30-45 minutes per quote request, mostly copying specs between emails and chasing suppliers.
+## The Tier Logic That Made It Accurate
 
-After: 6 minutes to fill the form (mostly because I still review specs before submitting), then zero follow-up until replies come in. Replies land in a shared inbox; I log them in Airtable with a one-click "add quote" button.
+The trick was encoding quantity tiers properly. My blanks cost more per unit at low quantities, so I built tiered lookup tables:
 
-Total time per quote request dropped from ~38 minutes to ~12 minutes including logging. Across five requests a week, that's roughly 2.2 hours saved.
+- 1-12 units: blank cost × 1.35 (no bulk discount)
+- 13-49 units: blank cost × 1.15
+- 50-99 units: blank cost × 1.05
+- 100+: blank cost × 1.00
 
-## The Supplier Side
+Then print method costs: DTG is $4.50 flat per print, screen print is $2.50 per print but with a $35 setup fee, sublimation is $3.75 per print with no setup. These numbers are baked into formula columns.
 
-Suppliers actually responded faster to the standardized packet than to my old emails. My guess: the spec sheet removes back-and-forth clarifying questions. I added a "questions?" line in the email template inviting them to call, and almost nobody does. Most just send price and lead time.
+Shipping: I use flat rates by zip zone, estimated from my carrier's published rate table. Not perfect, but close enough that I'm not eating shipping costs.
 
-I keep three suppliers per category minimum so I always have comparison pricing. When one is slow, the others cover.
+## The Buffer Problem
 
-## The Honest Limitation
+I added a buffer column defaulting to 10%. For rush orders (under 5 business days), I manually change it to 15%. That's the one step I didn't automate because rush status isn't something customers reliably self-report accurately — they'll say "not urgent" and then email asking for it faster.
 
-This system works great for repeat item types with standard specs. It breaks down for custom cut-and-sew or anything needing physical samples, because the form can't capture fabric weight, fit notes, or trim details well. For those, I still do manual quoting and usually add 3-5 days to my timeline. I also have to update the pricing lookup table every time a supplier revises their rate card, which is quarterly work I do not enjoy.
+## Honest Limitation
 
-## If You're Starting From Scratch
+The system is only as good as my supplier price list. When blank costs change (and they do, seasonally), I have to update the sheet manually. I've missed updates twice and quoted below cost. The fix I'm considering: a monthly reminder to re-verify supplier pricing, plus a sanity-check column that flags any quote where per-unit cost is below my floor price.
 
-Start with just the form and the email routing. Skip the cost calculator until you have 20+ submissions to calibrate against. The calculator is nice but it's the part that drifts out of date. The form and the standardized spec sheet are where 80% of the time savings live.
+## Results
+
+- Quote turnaround: from 24-hour average to under 10 minutes
+- Consistency: every quote now includes buffer, packaging, and shipping
+- Small orders: no longer losing money because the tiered blank cost catches the margin
+
+If you're quoting merch manually and feeling the drag, start with a spreadsheet and tiered lookups. You don't need software — you need consistent math.
