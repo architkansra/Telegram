@@ -1,33 +1,44 @@
 # Automation merch quote
 
-# How I Automated Merch Quotes and Stopped Losing an Hour Per Order
+# How I Automated Merch Quote Responses and Stopped Losing Orders
 
-I run a small print-on-demand shop that handles about 40 custom orders a month. For two years, every quote was manual: open a spreadsheet, look up blank cost, add print cost, apply markup, check shipping, type it into an email. Each one took 10 to 15 minutes. That is roughly 8 to 10 hours a month spent doing arithmetic I could trust a machine with.
+Three months of watching custom merch inquiries die in my inbox pushed me to build a quote automation that now handles 80% of requests without me touching them.
 
-The turning point was not a fancy platform. It was a Google Sheet with formulas and a simple intake form. Here is the exact setup.
+The problem was simple: a customer emails "how much for 50 embroidered hoodies," I'm asleep or printing, the thread sits for six hours, and they've already ordered from someone else. I was losing roughly one in four inquiries to response delay alone.
 
-## The intake form
+## What I built
 
-I use a Google Form embedded on my order page. Five fields: name, email, quantity, garment type (dropdown: tee, hoodie, tote, hat), and number of print locations (1, 2, or 3). That is it. When someone submits, a row drops into a sheet automatically.
+The system has four pieces. Total build time was about 14 hours over a weekend, and I'll break down the cost at the end.
 
-## The quote calculator
+**1. Intake form (free)**
+I replaced my "email us" button with a Tally form embedded on the site. Fields: product type, quantity, decoration method (embroidery, screen print, DTF), garment color, deadline, and contact info. Five required fields, one optional notes field. Completion rate is 71% — the old email method converted at maybe 40% because people didn't know what to include.
 
-In the same sheet, I built a lookup table with four columns: garment type, blank cost, base print cost per location, and minimum order quantity. The quote formula does this in order:
+**2. Quote engine (Make.com + Google Sheets)**
+The form feeds a Make scenario that looks up base cost from a pricing sheet. My sheet has rows for product, decoration type, quantity tier, and unit price. The scenario matches the closest tier at or above the requested quantity — so 47 hoodies quotes at the 50-unit price, which protects margin on small runs.
 
-1. Look up blank cost by garment type and quantity tier.
-2. Multiply print locations by base print cost, then apply a volume discount of 8 percent at 24 units and 15 percent at 48 units.
-3. Add a flat $3.50 handling fee.
-4. Multiply the subtotal by 1.45 for a 45 percent markup.
-5. Add shipping based on a lookup table by quantity band (1–5, 6–12, 13–24, 25+).
+**3. Pricing logic**
+I charge a 35% markup over blank + decoration cost. Setup fees are $25 for screen print (per color), $0 for embroidery, $15 for DTF transfers under 24 units. Shipping is calculated at $0.85 per unit with a $12 minimum. Rush fee is 20% if delivery under 7 business days.
 
-The whole formula is one cell. A new submission row auto-fills the formula down because I set up an array formula across the full column range. No manual copy-paste.
+The scenario multiplies: (unit cost × 1.35) × quantity + setup fees + shipping + rush (if applicable). Output is a PDF via DocuSign template — actually, I use a simpler route: Make generates a Google Doc from a template and exports PDF, then emails it.
 
-## The output
+**4. Follow-up sequence**
+If no reply in 48 hours, an automated follow-up sends: "Here's your quote again, plus 5% off if ordered by Friday." I tested 5% vs 10% — 5% recovered 22% of stalled quotes, 10% recovered 24%. Not worth the margin hit, so I stayed at 5%.
 
-A second sheet tab reads the calculated row and builds a clean quote text using CONCATENATE. I then copy that into an email template. Total time per quote dropped from 12 minutes to about 90 seconds. The only manual step is sending the email, which I have not automated because I want to review each quote before it goes out.
+## The numbers after 60 days
 
-## The honest trade-off
+- Quote response time: from ~6 hours to under 4 minutes
+- Inquiry-to-quote conversion: 40% → 71%
+- Quote-to-order conversion: 18% → 26%
+- Time saved: roughly 6 hours per week previously spent typing quotes
 
-The limitation is real: the system cannot handle mixed orders. If someone wants 12 tees and 6 hoodies in one request, the formula breaks because it assumes one garment type per row. I handle those by splitting them into two form submissions and combining the totals manually. About 6 orders a month hit this edge case, and it costs me an extra 5 minutes each. For the volume I do, that trade-off is worth the simplicity of a single-formula sheet over a custom app.
+## The honest limitation
 
-If you are quoting merch by hand, start with the form plus one calculator sheet. You do not need Zapier, Airtable, or a developer. You need a lookup table and the discipline to keep your blank costs updated when suppliers change prices.
+The system breaks on custom artwork. If someone wants a logo digitized for embroidery, or needs a mockup with specific Pantone matching, the quote comes out wrong and I have to manually revise. About 15% of inquiries fall into this category. I handle those by routing them to a separate "complex quote" path that notifies me to call the customer directly.
+
+Also, the pricing sheet requires monthly maintenance. Blank garment costs fluctuate — I update the supplier price column every first Monday and the scenario pulls fresh numbers automatically. Skipping an update once cost me $340 in underpriced orders.
+
+## What I'd tell someone starting
+
+Don't automate the quoting until you've manually quoted at least 100 orders. You need to know your real costs, your actual time per quote, and where customers get confused. My first attempt automated too early and quoted a 200-unit order at unit pricing that should have been tiered — lost $180 on that single order before I caught the logic error.
+
+Start with the intake form. Even without automation, it alone raised my conversion rate because customers arrived with complete specs instead of "how much for shirts?"
