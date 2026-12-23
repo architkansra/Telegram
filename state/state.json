@@ -32,15 +32,14 @@
   "last_commit": "904d5f2e3daa655cb81b70390ae21b4504c5333c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u092e\u0941\u0916\u094d\u092f\u092e\u0902\u0924\u094d\u0930\u0940 \u0915\u093f\u0938\u093e\u0928 \u0915\u0932\u094d\u092f\u093e\u0923 \u092f\u094b\u091c\u0928\u093e",
+    "topic": "\u0d38\u0d3f\u0d02\u0d2c\u0d3e\u0d2c\u0d4d\u0d35\u0d46 \u0d26\u0d47\u0d36\u0d40\u0d2f \u0d15\u0d4d\u0d30\u0d3f\u0d15\u0d4d\u0d15\u0d31\u0d4d\u0d31\u0d4d \u0d1f\u0d40\u0d02",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "anthropic-updates-claude-constitution-to-curb-ai-misuse-al-j": 1797928655.0291452,
     "investigate-ai-threats-with-falcon-guardian-and-crowdstrike-": 1797933235.0678532,
     "us-congress-passes-ai-chip-export-restrictions-in-wake-of-nv": 1797934381.4521475,
     "mit-engineers-use-ai-to-reduce-wear-and-tear-in-green-hydrog": 1797934647.094855,
@@ -219,7 +218,8 @@
     "the-recode-data-selling-playbook-for-creators-pricing-anonym": 1798012565.993793,
     "how-to-price-micro-automation-workflows-for-smbs-without-und": 1798012974.425549,
     "how-i-built-a-3-2k-mo-micro-saas-using-gemini-2-5-s-new-comp": 1798013499.9293869,
-    "i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-f": 1798014218.491948
+    "i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-f": 1798014218.491948,
+    "the-further-mis-adventures-of-cliff-booth": 1798016593.6332505
   },
   "warmup": {
     "last_run": "2026-12-23 08:39",

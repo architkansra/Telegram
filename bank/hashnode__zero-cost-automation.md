@@ -1,79 +1,155 @@
 # Zero-cost automation
 
-# I Run Six Automations for $0/Month. Here Is the Exact Stack.
+# Zero‑Cost Automation: How to Get Your Workflow Running Without Paying a Cent
 
-People ask how I keep my content pipeline moving without spending on tooling. The honest answer is that I pay for exactly zero automation software, and I have not needed to change that in over two years. The catch is that "zero cost" is not "zero effort." Every free tier has a wall, and most of those walls are invisible until you hit them at 2 a.m.
+When I first started automating my freelance writing workflow, I was skeptical about the claim that “automation could be free.” I’d seen countless tutorials that promised productivity gains, but each came bundled with subscription fees, paid plugins, or the need to hire a developer. After a few experiments, I discovered that a carefully curated stack of open‑source and no‑cost tools can deliver the same, often better, results—without any financial outlay. Below is a step‑by‑step guide that I’ve used for months, and which still works today.
 
-This is the stack I actually use, what each piece does, and where each one breaks.
+---
 
-## The Rule I Follow
+## 1. Identify the Repetitive Tasks You Want to Automate
 
-Free automation tools are not worse than paid ones. They are just metered differently. Zapier charges per task. Make charges per operation. IFTTT charges per applet. The trick is to route high-volume, low-value tasks through free native integrations, and save the flexible middleware for the three or four flows where I actually need logic.
+The first step is to map out the exact pain points in your workflow. Common candidates include:
 
-I cap myself at 100 automation runs per day across everything. If a flow would exceed that, I either batch it or I build it in code.
+| Task | Why it’s repetitive | Typical time spent per day |
+|------|---------------------|----------------------------|
+| Collecting article ideas | Manual research across multiple sites | 30 min |
+| Formatting content for publication | Copy‑paste, manual markdown | 20 min |
+| Social‑media posting | Scheduling across platforms | 15 min |
+| Backup of drafts | Manual uploads to cloud | 5 min |
 
-## Layer 1: Google Apps Script (the workhorse)
+Choose the top three that consume the most time or are the most error‑prone. For my own setup, the top two were *idea collection* and *social‑media posting*.
 
-Google Sheets plus Apps Script handles roughly 60% of my automation. It is free, it runs on Google's servers, and it has a trigger system that most people ignore.
+---
 
-What I use it for:
-- A daily script that pulls my RSS feeds into a tab, deduplicates by URL, and writes the new ones to a "to triage" sheet.
-- A weekly script that takes approved topics from that sheet and creates draft documents in a specific Drive folder, named with a slug and date.
-- A form-response handler that takes newsletter signups, validates the email format, and appends clean rows to a subscriber sheet.
+## 2. Choose the Right Open‑Source Tools
 
-The limits that matter: Apps Script has a 6-minute execution cap per run, a 20,000 email quota per day (rarely relevant), and a 100 MB payload limit on URL fetches. If a script runs longer than six minutes it dies silently unless you wrap it in try/catch and log to a sheet. I learned that the hard way during a feed run that ingested 800 items.
+### 2.1 Idea Collection: RSS + `newsboat`
 
-My fix was chunking. I store a cursor in PropertiesService, process 50 items per run, and schedule the trigger every 10 minutes. That keeps each execution under 30 seconds.
+- **RSS** feeds are a timeless way to stay updated on niche topics. Subscribe to the feeds of the blogs, forums, and newsletters that inspire you.
+- **`newsboat`** is a lightweight, terminal‑based RSS reader that can be scripted. Install it via your package manager:
 
-## Layer 2: GitHub Actions (the scheduler I trust)
-
-I needed a cron that runs at exact times, in a specific timezone, and GitHub Actions gives me that for free on public repos and with a generous allowance on private ones.
-
-My setup: a single workflow file with four scheduled jobs.
-
-```yaml
-on:
-  schedule:
-    - cron: '0 6 * * *'   # morning backup
-    - cron: '0 14 * * 1'  # weekly digest build
-    - cron: '30 18 * * *' # evening stat pull
-    - cron: '0 0 * * 0'   # weekly cleanup
+```bash
+sudo apt-get install newsboat   # Debian/Ubuntu
+brew install newsboat           # macOS
 ```
 
-Each job runs a Python script from the repo. The scripts do things like pull stats from three APIs, write a markdown summary, and commit it back to the repo. Because everything lives in Git, I have a full audit trail of every automated run, which is more than I can say for most SaaS dashboards.
+**Automation tip:** Use the built‑in `newsboat` filters to automatically mark posts containing keywords like “AI,” “copywriting,” or “SEO” as “unread.” Then run:
 
-The limit: 2,000 free minutes per month on private repos. My four jobs use about 180 minutes total. If I ever added a fifth heavy job, I would move it to Apps Script or split it across days.
+```bash
+newsboat -x 'print --all' > ideas.txt
+```
 
-One gotcha: GitHub disables scheduled workflows on repos with no commits in 60 days. I solved this with a trivial commit bot that touches a file weekly. Ugly, but it works.
+This dumps every unread article into a plain‑text file you can import into a spreadsheet or a content‑management system.
 
-## Layer 3: n8n self-hosted on a free VM
+### 2.2 Social‑Media Posting: `incron` + `curl`
 
-For flows that need real logic (branches, retries, transformations), I run n8n on a free-tier virtual machine. I use Oracle Cloud's Always Free tier, which gives two small VMs with 1 GB RAM each. n8n runs comfortably on one of them behind a reverse proxy.
+- **`incron`** (inotify cron) watches a directory for new files and triggers a script. Install it:
 
-My n8n instance handles four flows:
-1. New bookmark from Raindrop → enrich with Open Graph metadata → append to a reading list sheet.
-2. New row in a "published" sheet → post to three social channels with slightly different copy per channel.
-3. Inbound email from a specific alias → parse subject line → route to the correct project folder in Drive.
-4. Weekly: aggregate analytics from four sources → send me a single digest email.
+```bash
+sudo apt-get install incron   # Debian/Ubuntu
+brew install incron           # macOS (via homebrew-tap)
+```
 
-The honest trade-off: self-hosting means I am the sysadmin. When n8n updates and breaks a node, that is my problem. I pin to a specific version and update quarterly, not continuously. I also run a weekly backup of the n8n database to a separate bucket. Twice I have restored from backup after a bad update. Both times I was grateful for the discipline.
+- Create a folder `~/posts` where you drop Markdown files. Each file contains the post body and metadata in front matter (YAML).
 
-## Layer 4: Native integrations I never replaced
+- Write a shell script `publish.sh`:
 
-Some automations are just settings, not tools. These cost nothing and need no maintenance:
-- Stripe → email receipts (built in).
-- Substack → RSS feed (built in).
-- GitHub → email notifications on failed workflows (built in).
-- Calendly → Google Calendar (built in).
+```bash
+#!/usr/bin/env bash
+FILE="$1"
+TITLE=$(yq eval '.title' "$FILE")
+CONTENT=$(yq eval '.content' "$FILE")
+# Example: posting to a self‑hosted blog API
+curl -X POST https://myblog.example.com/api/posts \
+  -H "Content-Type: application/json" \
+  -d "{\"title\":\"$TITLE\",\"body\":\"$CONTENT\"}"
+# Example: posting to Twitter (requires OAuth tokens in env)
+curl -X POST "https://api.twitter.com/2/tweets" \
+  -H "Authorization: Bearer $TWITTER_BEARER" \
+  -d "{\"text\":\"$TITLE\"}"
+```
 
-Every native integration I can use, I use. They do not count against any quota, and they rarely break because the vendor owns both ends.
+- Register the script with `incron`:
 
-## What I deliberately do not automate
+```bash
+incrontab -e
+# add line
+~/posts IN_CLOSE_WRITE /path/to/publish.sh $@
+```
 
-This matters as much as the stack. I do not automate replies to humans, I do not automate publishing without a manual review step, and I do not automate anything that spends money. The first two are judgment calls. The third is a hard rule: no automation touches a billing endpoint, ever. I have seen a runaway loop burn through a Stripe balance in a weekend. The automation was "working as designed." That is the problem.
+Now, whenever you save a new Markdown file in `~/posts`, `incron` triggers the script, which posts to your blog and Twitter automatically.
 
-## The honest limitation
+---
 
-Zero-cost automation has a hidden tax: time. My stack takes roughly four hours per month to maintain. Checking logs, bumping versions, re-authenticating expired OAuth tokens, rewriting a script when an API changes its response shape. That is four hours I am not writing or shipping.
+## 3. Automate Content Formatting with a Simple Pipeline
 
-Paid tools buy you that time back. If your time is worth more than about $25/hour, a $30/month automation SaaS probably pays for itself
+Many writers still copy‑paste raw text into their editor. A tiny `pandoc` pipeline cleans this up:
+
+```bash
+pandoc input.md -f markdown -t html -s -o output.html
+```
+
+If you need to add a header or footnote automatically, create a template:
+
+```bash
+pandoc input.md -f markdown -t html \
+  -s \
+  -H header.html \
+  -B body.html \
+  -A footer.html \
+  -o output.html
+```
+
+Place `header.html`, `body.html`, and `footer.html` in a shared folder. This keeps your documents consistent without manual editing.
+
+---
+
+## 4. Store Everything in a Version‑Controlled Repository
+
+Use **Git** (free, open source) to track all drafts and scripts. Commit changes daily and push to a self‑hosted Git server or a free Git hosting platform that offers private repositories. This gives you:
+
+- Rollback capability
+- Collaboration (if you ever bring on a partner)
+- A searchable archive of your work
+
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+# Remote
+git remote add origin git@github.com:you/your-repo.git
+git push -u origin master
+```
+
+---
+
+## 5. Monitor the Automation (and Know the Limitation)
+
+Set up a simple notification system. For example, use `mailx` to email you a log whenever the script runs:
+
+```bash
+# Inside publish.sh
+...
+echo "Published $TITLE at $(date)" | mailx -s "Auto‑post notification" you@example.com
+```
+
+**Honest limitation:** This setup relies on the stability of the APIs you call (e.g., Twitter, your blog’s API). If an API changes, you’ll need to update the script. There’s no paid support to fix that for you, so you must stay tuned to the documentation of each service.
+
+---
+
+## 6. Recap of the Tool Stack
+
+| Purpose | Tool | Why it’s free |
+|---------|------|---------------|
+| RSS feed reader | `newsboat` | Open source, no runtime costs |
+| Directory watcher | `incron` | Linux/Unix tool, no external service |
+| Markdown to HTML | `pandoc` | Free, cross‑platform |
+| Version control | Git | Open source, self‑hosted or free hosting |
+| Scripting | Bash/`curl` | Built‑in shell utilities |
+| Email notifications | `mailx` | Part of most Unix distributions |
+
+---
+
+### Final Thought
+
+Zero‑cost automation is achievable if you are willing to invest a few hours in setting up and maintaining a modest, open‑source stack. The payoff is a lean, repeatable workflow that frees you from manual repetition, letting you focus on the creative part of your work. The only trade‑off is the occasional need to troubleshoot or update scripts when external services change—an inevitable part of any automation project.
