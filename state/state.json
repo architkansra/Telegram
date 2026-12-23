@@ -32,11 +32,11 @@
   "last_commit": "e817c38c808af134bf245ca8354ea66fb1203f3a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Gemini agent handoff exporter: turning Google Workspace tasks into billable SOPs",
+    "topic": "AI solves the Beal conjecture, a difficult generalization of Fermat\u2019s last theorem - Scientific American",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -277,7 +277,8 @@
     "how-i-used-a-notion-stripe-webhook-to-auto-deliver-ai-prompt": 1798039274.8108308,
     "a-telegram-mini-app-that-delivers-a-12-dollar-ai-prompt-audi": 1798039355.2497983,
     "the-security-updates-meant-to-protect-you-are-now-helping-ai": 1798039402.0170283,
-    "gemini-agent-handoff-exporter-turning-google-workspace-tasks": 1798039911.5931761
+    "gemini-agent-handoff-exporter-turning-google-workspace-tasks": 1798039911.5931761,
+    "ai-solves-the-beal-conjecture-a-difficult-generalization-of-": 1798040276.4496748
   },
   "warmup": {
     "last_run": "2026-12-23 14:57",
