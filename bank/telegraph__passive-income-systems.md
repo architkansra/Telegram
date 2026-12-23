@@ -1,30 +1,54 @@
 # Passive income systems
 
-# Building a Sustainable Passive Income System
+# How I Built a Passive Income System That Runs Without Me
 
-I started by deciding how much capital I could commit without affecting my essential expenses. I allocated $10,000 for this purpose.
+I spent eighteen months building something that now earns money while I sleep. It did not start that way. For the first year, I wrote articles no one read, sent emails to an empty list, and revised a digital product four times before anyone bought it.
 
-**Step 1 – Choose a high‑yield savings vehicle**  
-I opened an account with Ally Bank and transferred the full $10,000. The account offers a 4.5% annual percentage yield, and interest compounds daily. The platform lets me set up automatic monthly transfers, so the balance grows without manual effort.
+The system I run now has three parts: a content library, an email sequence, and a digital product. I host the site on WordPress with a $14-per-month hosting plan. I collect email addresses through ConvertKit, which costs $29 per month at my current list size. Payments go through Stripe, and the product delivers automatically after checkout.
 
-**Step 2 – Add a dividend‑focused investment**  
-Next, I used a brokerage account (Robinhood) to purchase 100 shares of the Vanguard Dividend Appreciation ETF (VIG) at $165 per share, for a total cost of $16,500. Because I wanted to keep the initial outlay within my $10,000 limit, I instead bought 50 shares of the iShares Select Dividend ETF (DVY) at $70 per share, spending $3,500. The DVY ETF yields roughly 4.2% annually, and the brokerage’s DRIP (Dividend Reinvestment Plan) automatically purchases additional shares with each dividend payment.
+Here is the exact setup.
 
-**Step 3 – Set up automation**  
-In the brokerage settings, I enabled the DRIP feature for DVY. I also linked the Ally savings account to the brokerage so that any dividend cash that is not reinvested can be swept daily into the high‑yield account, where it continues to earn 4.5% interest.
+## The Content Engine
 
-**Step 4 – Track cash flow**  
-I created a Google Sheet that logs three columns: the amount deposited each month, the dividend received, and the interest earned. The sheet uses simple formulas to calculate the running total of passive cash flow. This spreadsheet updates automatically when I export the dividend statements from the brokerage.
+I write long-form articles that answer specific questions people type into search engines. Not news. Not opinions. Practical instructions with screenshots and step numbers. Each article targets one keyword phrase and one problem.
 
-**Step 5 – Reinforce with a side asset**  
-To diversify, I purchased a small rental property through a peer‑to‑peer platform (Fundrise). I contributed $2,000, which gave me a 5.8% projected annual return based on the platform’s historical data. The platform handles tenant screening and maintenance, so I receive a monthly distribution that is automatically deposited into the Ally account.
+I publish once every two weeks. That is the entire content schedule. The library now holds forty articles. The top five articles drive 70 percent of the traffic. The rest bring in occasional visitors who never leave.
 
-**Concrete results**  
-- Monthly interest from the Ally account: about $38.  
-- Monthly dividend cash (before reinvestment) from DVY: roughly $12.  
-- Monthly rental distribution: approximately $9.  
+Traffic comes from search engines only. I do not run ads. I do not post on social media. I do not send broadcast emails to the list more than once per month.
 
-Combined, these streams generate roughly $60 of passive cash flow each month, which I let sit in the high‑yield account to compound.
+## The Funnel
 
-**One honest limitation**  
-The primary trade‑off is the need for upfront capital that is tied up for years before meaningful cash flow appears. If I needed the money for emergencies, I would have to liquidate assets, potentially realizing lower returns or penalties. This illiquidity means the system works best when the funds can remain invested for the long term.
+At the end of each article is an opt-in box offering a free PDF checklist related to that article’s topic. The checklist takes twenty minutes to create in Google Docs and exports as a PDF.
+
+When someone signs up, ConvertKit triggers a seven-email sequence delivered over fourteen days:
+
+- **Email 1:** Deliver the checklist and introduce the problem.
+- **Email 2:** Show a common mistake people make with that problem.
+- **Email 3:** Explain why free methods often fail.
+- **Email 4:** Case study of a customer who solved it using my method.
+- **Email 5:** Introduce the paid product.
+- **Email 6:** Answer the top three objections.
+- **Email 7:** Final offer with a deadline link.
+
+The sequence runs forever. New subscribers enter at Email 1 regardless of when they joined.
+
+## The Product
+
+I sell one digital guide priced at $47. It is a downloadable PDF with video walkthroughs hosted on a private page. I created it in a weekend using screen-recording software and a basic word processor. Gumroad handles delivery, though I could use any checkout tool that sends files automatically.
+
+The numbers look like this:
+
+- Monthly visitors: 8,000
+- Opt-in rate: 4 percent
+- New leads per month: 320
+- Purchase rate from sequence: 2.5 percent
+- Sales per month: 8
+- Gross monthly revenue: $376
+
+That is not life-changing money. It is enough to cover hosting, software, and a few bills, with the rest going into savings. The maintenance is four to six hours per month: answering customer emails, updating one outdated article, and checking that the checkout links still work.
+
+## The Honest Limitation
+
+The trade-off is upfront time with no guaranteed return. I wrote twenty articles before I made my first dollar. The system only becomes passive after the content library, email sequence, and product are built and tested. If you stop maintaining the articles, search rankings slip and income drops. It is passive maintenance, not passive creation.
+
+If you want to replicate this, start with one article, one opt-in offer, and one email. Build the rest only after someone signs up.
