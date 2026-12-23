@@ -32,11 +32,11 @@
   "last_commit": "d643da049eabfa5c105736637addbe535f1b2383",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u092a\u094d\u0930\u0927\u093e\u0928\u092e\u0902\u0924\u094d\u0930\u0940 \u0906\u0935\u093e\u0938 \u092f\u094b\u091c\u0928\u093e",
-    "until": 0,
-    "started_by": "wordpress",
+    "topic": "Why Are We Rewriting Everything in Rust? [rust]",
+    "until": 1798018714.998834,
+    "started_by": "devto",
     "used_by": [
-      "wordpress"
+      "devto"
     ]
   },
   "topic_blocklist": {

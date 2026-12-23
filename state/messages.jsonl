@@ -1,10 +1,3 @@
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T01:29:13Z"}
-{"type": "runs", "id": "tick budget se kata (420s): telegraph — agli cycle me wahi se continue", "work": "tick budget se kata (420s): telegraph — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-23T01:30:52Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-23T01:30:52Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-23T01:30:52Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T01:30:53Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T01:30:53Z"}
-{"type": "brain_topic_gen", "id": "wordpress", "work": "wordpress", "detail": "brain ne bilkul naye topics bane: How I built a $3.2K/mo micro-SaaS using n8n workfl", "ts": "2026-12-23T01:31:02Z"}
 {"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Why your HR department is the last moat against AI", "ts": "2026-12-23T01:31:02Z"}
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T01:31:30Z"}
 {"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: Why your HR department is the last moat against AI commoditi) - post BLOCK", "ts": "2026-12-23T01:32:01Z"}
@@ -398,3 +391,10 @@
 {"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-23-033729-ind", "ts": "2026-12-23T03:37:31Z"}
 {"type": "approval_needed", "id": "hashnode", "work": "hashnode", "detail": "poster: ⚠️ Post FAIL (agle run me retry): Hashnode article: India, U.S. and eight other ", "ts": "2026-12-23T03:37:42Z"}
 {"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 6/6", "ts": "2026-12-23T03:37:42Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-23T03:38:18Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-23T03:38:19Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T03:38:19Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T03:38:19Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Why Are We Rewriting Everything in Rust? [rust] - 6h window, sab content works isko use karenge", "ts": "2026-12-23T03:38:34Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T03:39:05Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-23T03:42:43Z"}
