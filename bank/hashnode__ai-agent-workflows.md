@@ -1,97 +1,56 @@
 # AI agent workflows
 
-# I Built a Reliable AI Agent Workflow in a Week—Here's the Exact Setup
+# How I Build Reliable AI Agent Workflows That Don't Break in Production
 
-I spent about a year treating LLMs like fancy autocomplete: paste a prompt, read the answer, copy the useful part. It worked, but it was slow, and I kept repeating the same scaffolding every time. Eventually I built a small multi-step agent workflow that does the boring parts for me. It's not magic, and it's not autonomous in the sci-fi sense. It's a pipeline of focused steps with guardrails, and it cut my repetitive task time from roughly two hours a day to about twenty minutes.
+I've shipped a handful of AI agent systems over the past year, and the first three all failed the same way: they worked beautifully on a demo prompt, then collapsed the moment a real user handed them a messy, ambiguous request. The models weren't the problem. My architecture was. Here's the workflow pattern I settled on after burning several weekends debugging autonomous agents that couldn't be trusted.
 
-Here's the exact setup, what each piece does, and where it still breaks.
+## The core mistake: one giant agent
 
-## What I mean by "agent workflow"
+My first agent had a single prompt doing everything — parsing the user's goal, deciding which tools to call, executing those calls, formatting the output, and self-correcting. It felt elegant. It was also impossible to debug. When a step silently produced garbage, the next step cheerfully consumed that garbage and produced more garbage, and by the time the final output looked wrong, I had no idea which of the seven things the agent did was the culprit.
 
-I use the term loosely. There's no single brain making decisions. My workflow is a chain of small, specialized LLM calls, each with one job, connected by plain code. The "agent" part is just the loop: take output, decide next step, call the right tool or model, repeat until done.
+The fix was embarrassingly simple: split one agent into several, each with one job.
 
-The three jobs my workflow handles:
-1. Intake: turn messy input (emails, notes, voice transcripts) into structured data.
-2. Action: generate a draft deliverable (reply, summary, task list, code change).
-3. Review: a second model checks the draft against rules before anything ships.
+## The architecture I actually use now
 
-That's it. Three stages. Anything more complex I split into a separate workflow rather than bloating one.
+I run a three-stage pipeline with a router in front. Each stage is a separate LLM call with a narrowly scoped prompt and a strict output schema.
 
-## The stack
+**Stage 1 — Router.** Takes the raw user request and classifies it into one of four intents: informational, transactional, creative, or troubleshooting. It also extracts named entities (dates, product names, user IDs) into a JSON object. It never answers the question. Its only job is to hand the next stage a clean, structured packet. I use a small, fast model here — something in the 8B parameter range — because classification doesn't need a frontier model, and keeping this stage cheap matters when you're processing thousands of requests.
 
-- **Orchestration:** a simple Python script with a `while` loop and a state dict. No framework. I tried a popular agent framework first and spent more time fighting abstractions than building. Plain Python with functions was faster to debug.
-- **LLM calls:** two models. A fast/cheap one for intake and review (classification, extraction, rule-checking). A slower, stronger one for generation (drafting, summarizing, code).
-- **Tools:** four. A search API, a filesystem reader, a calendar API, and a "send draft to Slack" function. Each tool is a plain Python function with a typed signature and a docstring. That's the entire tool schema; the model reads the docstring to decide when to call it.
-- **State store:** a single JSON file per run. Append-only log of every step, input, output, and timestamp. I can replay any run by feeding the log back in.
-- **Human gate:** one approval step. Drafts go to a Slack channel; nothing is sent or committed until I react with a specific emoji.
+**Stage 2 — Planner.** Receives the structured packet from the router and produces a numbered plan of tool calls. Each step specifies the tool name, arguments, and what success looks like. The planner prompt includes the full tool catalog with parameter descriptions, plus three few-shot examples of good plans for each intent type. I found that three examples per category was the minimum that kept the plan quality stable; with one example, the agent would occasionally hallucinate tools that didn't exist.
 
-## Step 1: Intake with strict output shape
+**Stage 3 — Executor.** Takes the plan step by step. For each step, it calls the tool, checks the result against the success criteria the planner defined, and either continues, retries once with a modified argument, or aborts and returns a structured error. It never improvises a new plan mid-execution — that's the planner's job.
 
-The intake prompt asks for JSON only, with a fixed schema. I use a JSON schema validator on the response and, if it fails, I retry once with the validation error appended. That single retry pattern eliminated about 90% of malformed outputs.
+The separation is the whole game. When something fails, I know exactly which stage to inspect.
 
-Example schema I use for email triage:
+## The safety rails that actually matter
 
-```json
-{
-  "sender_type": "customer | vendor | internal | unknown",
-  "intent": "question | complaint | request | info | spam",
-  "urgency": "low | medium | high",
-  "needs_reply": true,
-  "extracted_entities": {
-    "dates": [],
-    "amounts": [],
-    "names": []
-  },
-  "one_line_summary": "string"
-}
-```
+Agents with tool access need guardrails, but the ones I started with were useless. "Be careful and accurate" in a system prompt does nothing. What works is mechanical, not rhetorical.
 
-Two details that matter: I give three concrete examples in the prompt (few-shot), and I set temperature to 0. The few-shot examples did more for accuracy than any prompt engineering trick I tried.
+**Tool allowlists per stage.** The executor can only call tools explicitly listed in its prompt. The planner can only reference tools from the catalog. Neither stage can invent a tool name — if it tries, the call fails at the validation layer before any code runs.
 
-## Step 2: Generation with a narrow job
+**Argument validation.** Every tool call passes through a schema validator (I use JSON Schema) before execution. If the LLM produces a string where a number is expected, or a missing required field, the call is rejected and the executor gets one retry with the validation error message appended to the context. This single change cut my tool-call failure rate from roughly 18% to under 4%.
 
-The generation model receives the structured intake output plus the relevant context (thread history, docs retrieved via search). Its prompt is one paragraph describing the deliverable and a handful of rules. I keep prompts under 400 words. Long prompts made the model drift; short, specific ones stayed on task.
+**Cost caps.** Each request gets a token budget. If the executor exceeds it — usually because it's looping on a failing tool — the request terminates and returns a partial result with a clear "incomplete" flag. Before I added this, a single stuck request could eat through my monthly budget in an afternoon.
 
-For drafting replies, I include a "voice sample"—three past replies I actually wrote. That single addition cut edit time significantly because the tone matched mine instead of generic assistant prose.
+## Memory: keep it boring
 
-## Step 3: Review as a separate model call
+I tried vector databases for agent memory early on. It was overkill for what I needed. For most workflows, a simple append-only log of the conversation and tool results, truncated to the last 6 turns, works better than semantic retrieval. The agent sees recent context clearly, there's no retrieval latency, and I don't have to debug embedding quality.
 
-This is the piece most people skip, and it's the one that made the workflow trustworthy. A separate, cheaper model gets the draft plus a checklist of rules ("no commitments beyond X," "must reference the original question," "no placeholders like [name]"). It returns pass/fail per rule with a reason. On fail, the draft goes back to generation with the review feedback appended, max two retries. After two failures, it escalates to me with the draft and the failure reasons.
+For longer-running tasks — say, a research agent that runs for several minutes — I keep a scratchpad file the agent can append notes to. It's literally a text file. The agent reads it at the start of each step and writes one or two lines per step. This beats any RAG setup I've tried for sequential, stateful tasks because the agent writes exactly what it needs to remember, in its own words, rather than relying on a retrieval system to surface the right chunk.
 
-False positives happen—maybe 1 in 8 drafts gets flagged for something harmless. But false negatives (bad drafts passing review) are rare, and that's the direction I want the error to go.
+## Observability: log the packet, not the prompt
 
-## Tool calling: keep it boring
-
-Each tool has a docstring like this:
-
-```python
-def search_docs(query: str, max_results: int = 5) -> list[dict]:
-    """Search the internal knowledge base. Use when the user references
-    a policy, procedure, or product detail you cannot answer from context.
-    Returns list of {title, snippet, url}."""
-```
-
-The model decides whether to call it based on the docstring. I cap tool calls at 3 per run to prevent runaway loops. I also log every tool call with inputs and outputs; that log is how I debug when something goes wrong.
+I log every router output, every plan, and every tool call with arguments and results. I do not log raw prompts and responses — they're noisy and hard to grep. Structured packets are clean. When a user reports a bad output, I can replay the exact packet through the pipeline and see where it diverged. I built a small replay CLI that takes a logged packet and reruns stages 2 and 3, which is how I iterate on planner and executor prompts without touching live traffic.
 
 ## The honest limitation
 
-Here's where it still fails: multi-step reasoning across tools. If a task needs "search, then read three docs, then compare, then write a decision memo," the workflow degrades. The model either over-calls tools or under-calls them, and the intermediate reasoning gets lossy. For those tasks I still do it manually or break it into separate, simpler workflows with me as the glue between steps. I tried letting the agent run longer loops with more tools and it got worse, not better. My current rule: if a task needs more than three tool calls or more than two retries, it's not a good candidate for automation yet.
+This architecture is slower and more expensive than a single-agent design. A request that takes one LLM call in the naive setup takes three to five in mine, plus tool calls. Latency is typically 4–8 seconds where a single agent might return in 2. For interactive chat, that's noticeable. I've accepted the trade-off because the single-agent version's failure rate made it unusable for anything real, but if you're building a low-stakes assistant where occasional nonsense is fine, the complexity isn't worth it. Start simple. Add stages only when you can point to a specific failure mode that splitting would fix.
 
-## Numbers from my usage
+## Where I'd start if I were doing it again
 
-- Average run: 4 LLM calls (intake, generation, review, maybe one retry).
-- Median end-to-end time: about 8 seconds for a reply draft.
-- Cost per run: roughly a few cents, mostly from the generation call.
-- Time saved: from ~2 hours/day of manual triage and drafting to ~20 minutes of reviewing and approving.
-- Review pass rate on first attempt: around 70%. After one retry, ~92%.
+1. Build the executor first, with one tool, hand-rolled arguments, no planner. Confirm the tool works reliably.
+2. Add the planner once you have more than three tools, because plan quality degrades fast beyond that.
+3. Add the router only when you have genuinely different workflows for different request types.
+4. Add memory only when you hit a concrete context-length wall — and start with a plain text scratchpad before reaching for a vector database.
 
-## What I'd do differently starting over
-
-1. Build the review step first. It's the thing that makes everything else trustworthy.
-2. Start with one workflow, not five. I built three in parallel and two of them were wrong.
-3. Log everything from day one. I added logging after the first week and wished I'd had it for the first week's failures.
-4. Keep prompts short. Every word in a prompt is a chance to confuse the model.
-
-## Getting started this week
-
-If you
+Most agent failures I see in the wild aren't model failures. They're architecture failures — too much responsibility in one prompt, no validation between steps, no way to see what happened. Fix the plumbing first. The model will cooperate.
