@@ -32,11 +32,11 @@
   "last_commit": "12538fc17290c2af9478c6a9b2ec34df291f5e0d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "5 ways to practice a tech talk (or your next standup) before it counts [career]",
+    "topic": "Your AI Gift Agent Trusts the Product Page. That's the Vulnerability. [ai]",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -232,7 +232,8 @@
     "how-i-built-a-387-monthly-mrn-agent-that-monitors-upwork-rfp": 1798023643.4765916,
     "an-n8n-workflow-that-scrapes-reddit-r-forhire-every-hour-wri": 1798026021.0575793,
     "tell-hn-claude-is-stopping-my-everything": 1798028486.0851722,
-    "5-ways-to-practice-a-tech-talk-or-your-next-standup-before-i": 1798028516.9503012
+    "5-ways-to-practice-a-tech-talk-or-your-next-standup-before-i": 1798028516.9503012,
+    "your-ai-gift-agent-trusts-the-product-page-that-s-the-vulner": 1798028896.4528203
   },
   "warmup": {
     "last_run": "2026-12-23 11:59",

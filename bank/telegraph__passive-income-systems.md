@@ -1,143 +1,54 @@
 # Passive income systems
 
-# Building Reliable Passive Income Systems
+# I Built Four Passive Income Streams Over Three Years — Here Is What Actually Paid
 
-I’ve spent the past decade turning a handful of ideas into steady streams of money that work while I sleep, cook, or spend time with family. Below is the practical playbook I use. It’s written in a straightforward, first‑person style so you can see exactly how I do it and adapt it to your own life.  
+Most articles about passive income are written by people who have never built one. They recycle the same list — dividends, rental property, a course, an affiliate blog — and skip the part that matters: how long it takes, what it costs, and which of the four I would not build again.
 
-> **Honest trade‑off:** Every system requires upfront effort and ongoing monitoring. I call it *“time in, money out”*—the more you invest now, the smoother the flow later.
+I am not a guru. I am a software developer who wanted my evenings back. Between 2019 and 2022 I built four separate income streams, one per year, each with a different model. Two still pay me. One broke even. One I abandoned. This is the honest version.
 
----
+## Stream One: Index Funds (The One I Should Have Built First)
 
-## 1. Start with a Clear Goal
+I started in 2019 with a boring dividend-focused index fund. Monthly contribution: £400. Dividend reinvestment turned on. No stock picking, no newsletters, no Discord servers.
 
-| Goal | Why it matters | How to measure |
-|------|----------------|----------------|
-| **Monthly target** | Keeps you focused | $1,200 – $3,000 (typical for a modest passive stream) |
-| **Risk tolerance** | Determines asset mix | Low, medium, or high |
-| **Desired involvement** | Sets the automation level | 0–2 hrs/month |
+What surprised me was the patience tax. For the first eight months the balance barely moved. The fund paid dividends twice a year, and in month one I earned £4.12. I almost quit. I did not, and by the end of year two the dividends alone were paying the fund's own fees with room to spare.
 
-*Tip:* Write down the number, the reason behind it, and the deadline. Treat it as a contract you’ll sign with yourself.
+The honest trade-off: this is the slowest stream. It will not change your life in twelve months. It will change your baseline in ten years. I now treat it as a pension supplement rather than income.
 
----
+## Stream Two: A Niche Software Tool (The One That Worked)
 
-## 2. Choose the Right Asset Class
+In 2020 I built a small SaaS product that formatted CSV files for a specific accounting standard used by independent bookkeepers. Charge: £9 per month. No free tier. I built it in three weekends using Stripe, a basic Postgres database, and a single landing page.
 
-| Asset | Typical ROI | Initial Capital | Maintenance |
-|-------|-------------|-----------------|-------------|
-| **Dividend Stocks** | 3–6% annually | $5,000 | Quarterly review |
-| **REITs** | 5–8% annually | $3,000 | Quarterly review |
-| **Peer‑to‑Peer Lending** | 4–9% annually | $2,000 | Semi‑annual check |
-| **Digital Products** | 50–80% gross margin | $500 | Ongoing marketing |
-| **Affiliate Marketing** | 10–30% commission | $300 | Monthly content push |
-| **High‑Yield Bonds** | 2–4% annually | $10,000 | Annual re‑balance |
+The build cost was roughly £240 in hosting and domain fees for the first six months. The first paying customer arrived in week three, after I posted in two niche Facebook groups. By month six I had 87 subscribers, about £783 per month, and support tickets that took roughly four hours a week.
 
-*How to decide:*  
-- If you want **steady, low‑maintenance cash**, go dividend stocks or REITs.  
-- If you can tolerate **market volatility**, consider P2P lending or digital products.  
-- If you have a niche skill, affiliate marketing or digital products can be highly profitable.
+The reason it worked was not the product. It was the audience. Bookkeepers already had a problem, already had budget, and already hung out in two places I could reach. I have watched friends build "productivity apps for everyone" and earn nothing, because "everyone" is not a customer segment.
 
----
+The honest trade-off: this is not passive for the first year. It is a second job with worse hours than your first one. It only becomes passive once you have stopped building features and accepted that the product will not be perfect.
 
-## 3. Build the Foundations
+## Stream Three: An Online Course (The One That Broke Even)
 
-### 3.1. Open a Brokerage Account
+In 2021 I recorded a six-hour course teaching the CSV tool's underlying skill — data cleaning for bookkeepers — and sold it through a platform that took 30 percent of each sale. Price: £79. Production cost: £1,200 for a decent microphone, lighting, and two days of editing help.
 
-1. **Choose a platform** (e.g., Fidelity, Charles Schwab, Vanguard).  
-2. **Complete identity verification** – usually takes 24–48 hrs.  
-3. **Fund the account** – transfer $5,000 or more for diversification.
+It sold 41 copies in the first month, then dropped to roughly three per month. Lifetime revenue so far: just under £4,000. After platform fees and production costs, I have made about £1,600 of profit. The course is not earning much now, but it is still earning, and it required no ongoing work after the first revision.
 
-### 3.2. Set Up a Tax‑Advantaged Wrapper
+The lesson I took from this: courses decay. Without an email list and a launch plan, a course is a one-time event, not a business. I had neither. The 41 first-month sales came from the same Facebook groups, and once I stopped posting, the sales followed.
 
-- **Roth IRA** or **Traditional IRA** for dividend stocks and REITs.  
-- **SEP‑IRA** if you’re self‑employed.  
-- Use a **Tax‑Free Savings Account (TFSA)** in Canada or **SIPP** in the UK if applicable.
+## Stream Four: A Niche Affiliate Blog (The One I Abandoned)
 
-### 3.3. Automate Contributions
+In 2022 I started a blog reviewing accounting software. I wrote 34 articles over four months. I earned £11.40 in affiliate commission before I stopped.
 
-- **Direct deposit**: Set up a monthly $500 transfer.  
-- **Automatic rebalancing**: Use the brokerage’s “auto‑balance” feature to keep your portfolio at target percentages.
+The problem was not traffic. The problem was that the highest-paying affiliate programmes paid for sign-ups, not for sales, and the visitors who clicked "sign up" rarely became paying customers for the vendor. I was being paid for leads that did not convert, which meant the programme had every incentive to keep paying me peanuts.
 
----
+I shut it down. Not every experiment deserves to be rescued.
 
-## 4. Create a Concrete Investment Plan
+## What I Would Tell Someone Starting Now
 
-### 4.1. Dividend Stock Blueprint
+Pick one stream, not four. The order I would suggest, based only on my own results:
 
-| Step | Tool | Action |
-|------|------|--------|
-| 1 | Morningstar | Identify 10–15 high‑yield, low‑volatility stocks. |
-| 2 | Portfolio Tracker (e.g., Personal Capital) | Allocate $5,000 across the list (≈$300 each). |
-| 3 | Dividend Reinvestment Plan (DRIP) | Enroll to compound dividends automatically. |
-| 4 | Quarterly Review | Rebalance if any stock’s yield drops below 2.5%. |
+1. Index funds, starting with whatever you can afford monthly, reinvesting everything. Treat it as infrastructure, not income.
+2. A small software tool aimed at a specific profession that already spends money on software. Validate by talking to ten of them before writing any code.
+3. A course only after you have an audience and a proven topic. Never the other way around.
+4. Affiliate content only if you control the product or have a genuine reason to recommend it.
 
-### 4.2. REIT Blueprint
+The unglamorous truth is that none of these were passive at the start. Index funds required earned income to fund them. The SaaS tool required evenings and weekends for a year. The course required production. Passive is a destination, not a starting point, and the people selling you "passive income systems" for £499 are usually selling the dream, not the work.
 
-| Step | Tool | Action |
-|------|------|--------|
-| 1 | REIT Screener (e.g., ETF.com) | Pick 3–5 REITs with >7% dividend yield. |
-| 2 | Allocate $3,000 | Split evenly ($1,000 each). |
-| 3 | DRIP | Reinvest dividends to buy fractional shares. |
-| 4 | Semi‑annual Review | Check NAV growth and payout ratio. |
-
-### 4.3. Digital Product Blueprint
-
-| Step | Tool | Action |
-|------|------|--------|
-| 1 | Canva + Google Workspace | Design a 10‑page e‑book on a niche topic. |
-| 2 | Gumroad or Thinkific | Host the product. |
-| 3 | Social Media Automation (Buffer) | Post once a week. |
-| 4 | Email List (ConvertKit) | Offer a free lead magnet, capture 500 contacts. |
-| 5 | Upsell | Create a 30‑minute webinar for $47. |
-
-*Result:* $50–$200 per month in residual sales, with minimal effort after the initial launch.
-
----
-
-## 5. Protect and Grow
-
-### 5.1. Diversify Within Each Class
-
-- **Dividend stocks**: mix sectors (tech, utilities, consumer staples).  
-- **REITs**: include residential, commercial, and infrastructure.  
-- **Digital products**: offer variations (audio, video, print).
-
-### 5.2. Use Stop‑Losses for High‑Risk Assets
-
-Set a 10% stop‑loss on any single position that drops below your entry point. Automate through your broker’s “order” system.
-
-### 5.3. Re‑invest Earnings
-
-- **DRIPs** automatically re‑invest dividends.  
-- **Digital product upsells** funnel profit back into marketing budgets.
-
----
-
-## 6. Monitor, Adjust, and Scale
-
-| Frequency | What to Check | Tool |
-|-----------|---------------|------|
-| Weekly | Portfolio value | Personal Capital |
-| Monthly | Expense ratios, fees | ETF.com |
-| Quarterly | Asset allocation | Excel or Google Sheets |
-| Yearly | Tax implications | TurboTax or local tax software |
-
-When a stream starts generating $1,200/month, consider adding a second stream. I usually **stack**:
-
-1. Dividend + REITs (≈$600/month).  
-2. Digital product (≈$400/month).  
-3. Affiliate marketing (≈$200/month).  
-
-The cumulative effect turns a $10,000 initial investment into a sustainable $2,000/month over 3–5 years.
-
----
-
-## 7. One Honest Limitation
-
-**Time for oversight.**  
-Even the most automated passive income system needs a quarterly review. If you’re busy, set a calendar reminder. Skipping reviews can let a declining asset eat into your returns.
-
----
-
-## Final Thoughts
-
-Passive income isn’t a “set it and forget it” miracle. It’s a disciplined, incremental process that rewards patience and consistency. By following the steps above—defining a clear goal, choosing the right assets, automating contributions, and maintaining regular oversight—you’ll build a system that continues to work for you long after you’ve written these words.
+My total from all four streams in an average month now: roughly £920. Most of that is the SaaS product. It took three years to build, cost me one summer, and I would do it again — but only because I picked a niche I already understood. That, more than any tactic in this article, is the part you should copy.
