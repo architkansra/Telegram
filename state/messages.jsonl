@@ -1,9 +1,3 @@
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T03:38:19Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Why Are We Rewriting Everything in Rust? [rust] - 6h window, sab content works isko use karenge", "ts": "2026-12-23T03:38:34Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T03:39:05Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-23T03:42:43Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-23T03:43:14Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-23T03:43:51Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-23T03:44:22Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-23T03:44:58Z"}
 {"type": "survival_bake_reject", "id": "devto", "work": "devto", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2026-12-23T03:45:28Z"}
@@ -398,3 +392,9 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-23T07:28:31Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-23T07:29:07Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-23T07:30:12Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: overseas citizenship of india - 6h window, sab content works isko use karenge", "ts": "2026-12-23T07:30:16Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T07:30:17Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: overseas citizenship of india) - post BLOCK", "ts": "2026-12-23T07:30:21Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: overseas citizenship of india", "ts": "2026-12-23T07:30:21Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): overseas citizenship of india", "ts": "2026-12-23T07:30:21Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-23T07:30:22Z"}
