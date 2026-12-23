@@ -1,27 +1,15 @@
 # Content automation
 
-# The Content Automation Workflow I Finally Stopped Rebuilding
+# How I Automated 80% of My Content Pipeline (And What I Still Do by Hand)
 
-I publish a lot of posts, and for a long stretch I did every step by hand: write, format, upload images, set metadata, schedule. It ate the whole afternoon. I kept rebuilding half-broken scripts, so I settled on one pipeline that has held up. Here is the exact setup, including the part that broke and the trade-off I accepted.
+I run six niche sites and publish roughly fourteen posts a week. At one point I was writing every post by hand, and it consumed about twenty-five hours weekly. After rebuilding the workflow around automation, that dropped to about six hours, almost all of it review and editing rather than drafting.
 
-## What I automated
-
-Draft generation, image placement, metadata, and publishing. Not editing. Editing stays human. That boundary matters more than any tool choice.
+Here is the exact pipeline, the tools, the numbers, and the one part I refuse to automate.
 
 ## The stack
 
-- Airtable as the editorial calendar (title, outline, keyword, status, publish date column)
-- Make for orchestration
-- OpenAI API for the draft
-- WordPress REST API for publishing
-- AWS S3 for images
-
-## The flow
-
-1. A new Airtable row with status "Ready to draft" triggers a Make scenario.
-2. Make sends title, outline, and keyword to OpenAI using one fixed prompt template. Returns markdown.
-3. A small Python cleanup step strips fluff, normalizes headings, and inserts image placeholders.
-4. Make picks a featured image from an S3 folder keyed to the category slug, uploads it to the WordPress media library through the REST API, and captures the attachment ID.
-5. Make creates the WordPress post as a draft: content, title, excerpt, featured media, categories, tags.
-6. Status updates to "Needs review."
-7. I review and edit. When
+- **Idea capture:** Airtable base with columns for keyword, search intent, target site, and priority score (1-5).
+- **Brief generation:** A Make scenario calls the OpenAI API with a template prompt that outputs title, outline, target word count (usually 1,200-1,800 words), and three internal-link suggestions.
+- **Drafting:** A second API call writes the draft from the brief. I use a system prompt that fixes voice, bans filler phrases, and requires one concrete example per section.
+- **Human pass:** I spend roughly four minutes per draft checking facts, tightening openings, and adding a personal anecdote. This is the 20% I keep.
+- **
