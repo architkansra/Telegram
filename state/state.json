@@ -32,11 +32,11 @@
   "last_commit": "55edcdda04c910cc573292b61316cc65ade2c4d8",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "galatasaray vs mu\u015f 1984 mu\u015fspor",
+    "topic": "a-calendly-to-gumroad-pipeline-that-delivers-ai-coaching-session-recaps",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -263,7 +263,8 @@
     "intel-gpu-d270-software-ready-for-evolving-ai-models-intel": 1798045070.9211614,
     "n8n-stripe-perplexity-selling-29-competitor-audit-pdfs-to-sh": 1798045262.9403086,
     "inside-anthropic-humans-struggle-to-keep-up-with-ai-agents-w": 1798047621.071027,
-    "galatasaray-vs-mu-1984-mu-spor": 1798047800.6475816
+    "galatasaray-vs-mu-1984-mu-spor": 1798047800.6475816,
+    "a-calendly-to-gumroad-pipeline-that-delivers-ai-coaching-ses": 1798048027.0457194
   },
   "warmup": {
     "last_run": "2026-12-23 17:16",
