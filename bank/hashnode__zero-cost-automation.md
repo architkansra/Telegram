@@ -1,44 +1,63 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Actually Run for Free
+# Zero-Cost Automation: How I Chained Free Tools to Run a Weekly Workflow Without Paying a Cent
 
-I automate a lot of my side income pipeline for exactly zero dollars a month, and I want to be honest about what that does and does not mean. Zero-cost does not mean free labor. It means free money, spent in time instead of currency. Here is the actual setup.
+I run a small content-and-leads operation on the side, and for a long time my weekly routine looked like this: every Monday I pulled stats from three places, copied them into a spreadsheet, drafted a short update email, scheduled two social posts, and filed invoices. That took about four hours. I did not want to pay for Zapier, Make, or any premium tier, so I set a hard rule: the whole thing had to cost zero.
 
-## The honest definition of "free"
+Here is the stack I ended up with, what each piece does, and the one trade-off I still live with.
 
-When I say zero-cost, I mean no recurring subscription charges. Every tool I mention has a permanent free tier I stay inside, not a 14-day trial I plan to cancel. I learned the difference the hard way after a "free" tool auto-charged me for two months because I forgot to downgrade. Free-tier means free-tier.
+## The workflow I automated
 
-## The stack
+1. Pull weekly metrics (traffic, signups, revenue) from three dashboards.
+2. Write them into a single Google Sheet row.
+3. Generate a short summary email draft.
+4. Post a teaser on two social accounts.
+5. Archive the raw data to a folder.
 
-**Orchestration: Make.com (free tier, 1,000 operations/month).** I use Make for anything involving three or more apps. Zapier's free tier is 100 tasks/month, which I burned through in three days once. Make gives ten times that. The visual scenario builder is slower to learn than Zapier but the operation budget matters more.
+The goal was not full autonomy. It was removing the copy-paste tax so I could spend the four hours on actual work.
 
-**Scheduling and glue: GitHub Actions on public repos (free) plus Python.** For anything that runs on a cron, I write a short Python script and run it via a GitHub Actions workflow on a schedule. Public repos get unlimited minutes. I have six of these running. They cost nothing and survive reboots because GitHub's infrastructure is the infrastructure.
+## Tool one: Google Sheets as the database
 
-**Data storage: Google Sheets.** Not glamorous. Works. The API is free, the quota is generous for personal scale, and I already have the account. I tried Airtable's free tier and hit the 1,200 record limit in a month on a single lead list. Sheets does not have that ceiling in practice for my volume.
+Everything lives in one Google Sheet. Row per week, columns for date, traffic, signups, revenue, notes. Sheets is free, supports `IMPORTRANGE`, and has a built-in Apps Script runtime I already used for other things. I treated the sheet as the single source of truth instead of spreading data across Notion, Airtable, and a CRM.
 
-**Email delivery: Resend (free tier, 3,000 emails/month) or Gmail SMTP via Google Apps Script.** Resend for transactional mail. Apps Script for anything that can tolerate Gmail's sending limits, which is roughly 100 emails per day per account.
+The key discipline: one tab for raw inputs, one tab for a "summary" view that reads from the raw tab with formulas. If I ever wanted to change a metric, I changed it in one place.
 
-**Monitoring: UptimeRobot (free, 50 monitors) and a Telegram bot.** Every automation posts a heartbeat to a Telegram chat I own. If a heartbeat stops for six hours, UptimeRobot pings me. I have caught three silent failures this way.
+## Tool two: Apps Script for the glue
 
-## A concrete workflow: lead capture to CRM to follow-up
+Google Apps Script is the real engine. It is free, runs on Google's servers, and can do most of what a paid automation tool does if you are willing to write a little JavaScript.
 
-Here is one scenario that runs entirely on free tiers and takes me about four hours per week of maintenance.
+My script has three functions:
 
-1. A form submission hits a webhook on Make.com.
-2. Make parses the payload and appends a row to a Google Sheet, which acts as my CRM.
-3. A Python script on GitHub Actions runs every morning at 7 AM, reads the sheet, and enriches each new lead with a public profile lookup using a free API with a 1,000-request daily limit.
-4. Enriched leads move to a "ready" tab.
-5. A second GitHub Actions script sends a personalized first-touch email via Resend, then writes a follow-up date to the sheet.
-6. Four days later, a third script sends the follow-up if the lead has not replied. It checks a "replied" column that I update manually when I get a response.
+- `pullMetrics()` hits the public export URLs of two dashboards (both offer CSV export links) and writes the values into the raw tab. For the third source, which has no export, I scrape a simple JSON endpoint with `UrlFetchApp`.
+- `summarize()` reads the raw tab and builds a text summary string using template literals.
+- `sendDraft()` creates a Gmail draft (not sends) with the summary, addressed to me, so I review before it goes out.
 
-Total manual touch: I read replies and update one column. Everything else is machine work.
+I trigger this with a time-driven trigger: every Monday at 6 a.m. in my timezone. Setup is one line in the script editor: `ScriptApp.newTrigger('pullMetrics').timeBased().everyWeeks(1).onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(6).create();`
 
-## The honest limitation
+Total code: roughly 120 lines. I wrote it in an afternoon and have changed it maybe three times in a year.
 
-Free tiers have ceilings, and the ceilings are not negotiable. I hit Make.com's 1,000 operations limit twice in one month during a busy launch, and the fix was not to pay, it was to batch. I rewrote two scenarios to process leads in groups of five instead of one at a time, cutting operations by 80 percent. That took an afternoon and felt like a waste until I did the math and realized I had saved a subscription.
+## Tool three: IFTTT for the social posts
 
-The deeper trade-off is maintenance. Paid tools buy you someone else's uptime guarantee and support queue. Free tiers buy you nothing if they break. I spend roughly three hours a month fixing broken things: a GitHub Action that stopped because a dependency version changed, a Google Sheet API quota I did not know existed, a Make module that renamed a field. That time is real. I just prefer paying it in hours rather than dollars, because my hours are the cheaper currency right now.
+For posting teasers, I used IFTTT's free tier. I created an applet: when a new row is added to a specific Google Sheet (the summary tab), post a formatted message to my social accounts. IFTTT's free plan allows a limited number of applets, which was enough because I only needed two.
 
-## When I actually pay
+The post text comes from a column in the sheet, so I control the wording. I keep the templates short and rotate them so it does not look identical every week.
 
-I break the zero-cost rule in exactly two cases. When a tool sits on the critical path of revenue and a failure costs me a customer, I pay. When free-tier rate limits force me to build complex batching logic that costs more in maintenance than the subscription would, I pay. Everything else stays free. That rule has kept my monthly tooling cost at zero for over a year while the automation handles a workload I could not manage manually.
+One caveat: IFTTT's free tier has reliability gaps. Posts sometimes fail silently. I added a second applet that emails me when a post fails, so I am not discovering a missed week a month later.
+
+## Tool four: GitHub Actions for the archive
+
+Raw weekly data goes into a private GitHub repo as CSV files, one per week, committed by a GitHub Actions workflow that runs on a cron schedule. GitHub Actions is free for public repos and gives 2,000 minutes per month on private repos, which is vastly more than this workflow needs. It runs maybe 30 seconds a week.
+
+Why GitHub instead of Google Drive? Version history. If I ever corrupt a sheet, I can reconstruct any past week from git. Drive has versioning too, but git is more deliberate and I already use it daily.
+
+## The honest trade-off
+
+The limitation is failure isolation. When a paid tool breaks, there is usually a status page, support chat, and logs. When my Apps Script breaks, I am the support team. A dashboard changed its CSV URL once and the script silently wrote `undefined` into three columns for two weeks before I noticed. I now have a guard clause that checks for null values and emails me if any metric is missing, but the underlying risk remains: zero-cost means zero SLA.
+
+The second trade-off is maintenance debt. Every few months a free API changes its auth flow or a service tightens its free tier. I budget about two hours per quarter to keep the stack alive. That is still far less than the four hours per week I was spending manually, but it is not zero effort.
+
+## What I would do differently starting today
+
+If I were rebuilding this from scratch, I would add one thing immediately: a single "health check" sheet tab that shows the last successful run timestamp for each step. When something breaks, the first thing I look at is that tab. It took me a year to add it; it should have been day one.
+
+And I would document the stack in a plain text file inside the repo, listing each tool, its purpose, and the URL or trigger name. Future-me is the one who has to fix this, and future-me does not remember what present-me was thinking.
