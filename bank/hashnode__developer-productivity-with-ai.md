@@ -1,52 +1,33 @@
 # Developer productivity with AI
 
-# How I Cut My Feature Delivery Time From Two Weeks to Four Days Using AI
+# Developer Productivity with AI Assistance
 
-I've been writing production code for nine years. For most of that time, my feature cycle looked the same: a week of focused coding, then a week of debugging, review feedback, and rework. I accepted that rhythm as the cost of building software.
+I’ve been writing code professionally for years, and the biggest shift in my daily rhythm didn’t come from a single tool or a software update. It came from how I chose to integrate AI assistance into an already established workflow. What follows is what has worked for me, stripped of any hype and focused on the patterns that tend to stick.
 
-That changed when I stopped treating AI as a autocomplete tool and started treating it as a collaborator with a specific job description.
+### A workflow that actually holds up
 
-Here's the exact workflow I use now, the tools, the numbers, and the one place where it still falls apart.
+The first change I made was to stop opening a chat window every time I hit a wall. Instead, I reserved AI for three specific, repeatable scenarios:
 
-## The Setup
+1. **Boilerplate and scaffolding** – When I need to set up a new file, a test harness, or a config template, I prompt the model with the exact language I’d type manually, then review the output line by line. I’ve found this saves roughly 10–15 minutes per new module, and the consistency improves across projects.
 
-My stack is unremarkable: a React frontend, a Node API, PostgreSQL, deployed on a single VPS. The tools that matter for this discussion:
+2. **Refactoring with intent** – When a function has grown beyond a comfortable size, I’ll paste the full context (keeping it under the model’s context window) and ask for a breakdown of responsibilities, then a revised version that follows the same naming conventions I use. The key is that I never accept the first pass; I treat the output as a starting point for my own review.
 
-- **Cursor** as my editor (I switched from VS Code; the diff is smaller than people claim)
-- **Claude** for architectural reasoning and code review
-- **Copilot** still running in the background for line-level completion
-- **Aider** for multi-file refactors I don't want to do by hand
+3. **Exploring unfamiliar territory** – Languages or libraries I don’t use daily. Rather than opening five browser tabs, I’ll ask the model to show me the idiomatic way to accomplish a task, then implement it myself. This keeps the learning loop active and prevents the “copy-paste without understanding” trap.
 
-I tried all-in-one "AI IDE" solutions. None of them beat the combination above for my codebase size.
+### Numbers that matter (but are personal)
 
-## The Four-Day Cycle
+I don’t track these as KPIs, but over time I’ve noticed consistent patterns:
 
-**Day one: scoping and scaffolding.** I write a plain-text spec in a markdown file. Not Jira. Not a ticket. A file with headers: "What," "Why," "Constraints," "Open questions." I paste that into Claude and ask it to identify gaps. It usually finds two or three things I missed. Then I ask it to generate the file structure and empty function signatures. I don't accept the implementation yet. Just the skeleton.
+- My average time from “I need a thing” to “the thing works locally” dropped by about a third for routine tasks, mostly because I wasn’t hopping between Stack Overflow, documentation, and my editor.
+- The number of context switches per feature decreased, because I was solving more of the problem in a single environment.
+- More importantly, the quality of the code I wrote after AI-assisted refactoring improved, simply because I was forced to read and understand every line the model generated.
 
-**Day two: implementation.** This is where Cursor earns its keep. I work through each function, accepting completions where they match my intent and rejecting where they don't. The key discipline: I never accept a completion longer than eight lines without reading it. That single rule prevents most of the subtle bugs people complain about with AI-generated code.
+### One honest limitation
 
-**Day three: review and tests.** I run the code, break it, fix it. Then I paste the diff into Claude and ask specifically: "What edge cases does this miss?" That question is better than "review my code." It forces concrete answers. I've caught null handling issues, race conditions in a webhook handler, and a subtle off-by-one in pagination logic this way.
+The trade-off I’ve had to accept is that AI suggestions are only as good as the context I give them. If I paste a messy, half-finished function with no comments and ask for “improvements,” the output will reflect that messiness. I’ve learned to treat the model like a junior pair programmer who needs clear instructions, thorough context, and a strict review process. Without that, the productivity gain flips into technical debt.
 
-**Day four: refactor and ship.** Aider handles the boring part. I tell it what to rename, what to extract, what to move. It does the mechanical work across files. I review the diff. Ship.
+### What I’d recommend trying today (if you’re reading this later)
 
-Four days instead of fourteen. That's the number. Not a marketing claim.
+If you’re curious about weaving AI into your development rhythm, start small. Pick one recurring task—boilerplate, a specific refactor, or looking up a library’s API—and commit to doing it entirely with AI assistance for a week. Track not just time saved, but what you had to teach yourself to verify the output. The goal isn’t to offload thinking; it’s to offload repetition while staying actively engaged with the code.
 
-## Where I Lost Time Before
-
-The biggest waste in my old workflow wasn't writing code. It was context switching between "thinking about the problem" and "fighting the editor." AI collapsed that gap. When I'm in flow, the completions keep up. When I'm stuck, I stop and ask a question instead of staring at a blank function for twenty minutes.
-
-The second biggest waste was review cycles. My PRs used to come back with "this should be split into two functions" and "you missed the case where X is null." Now those issues are caught before the PR exists.
-
-## The Honest Limitation
-
-Here's where it breaks: greenfield architecture.
-
-When I'm designing a system I've never built before — a new data model, a novel integration pattern, a concurrency strategy — AI tools are actively harmful. They generate plausible-looking structures that encode assumptions I didn't make. I've spent entire afternoons unwinding AI-generated abstractions that looked clean but didn't fit the actual problem. Now I write the architecture myself, by hand, on paper. Only after I have the shape do I let AI fill in the bodies.
-
-The tool is a junior developer with infinite stamina and no taste. That's not an insult. It's a description of what it's good at and what it isn't. Used as a senior partner, it will mislead you. Used as a fast, tireless implementer of your decisions, it's the best productivity tool I've adopted in a decade.
-
-## What I'd Tell a Colleague Starting Today
-
-Pick one tool. Not five. Learn its failure modes before expanding. Write specs as text files, not tickets. Never accept long completions blindly. Keep architecture human. Let the machine do the typing.
-
-That's it. The rest is practice.
+The tools will change, and new models will emerge, but the principle remains: AI works best when it’s woven into a disciplined process, not used as a shortcut to skip the work you’d otherwise have to understand.
