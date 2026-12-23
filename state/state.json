@@ -32,11 +32,11 @@
   "last_commit": "fe262909030765d08c3ab9a2edd32d5ec69bfe6e",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "jahid ahmed hdfc bank exit",
+    "topic": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "devto",
     "used_by": [
-      "wordpress"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -203,7 +203,8 @@
     "new-york-governor-vetoes-threat-to-the-open-web": 1798004954.3626864,
     "openai-s-wedding-report-shows-the-risks-of-humanizing-ai-exp": 1798005944.3454318,
     "google-got-gemini-back-to-the-frontier": 1798006229.426978,
-    "jahid-ahmed-hdfc-bank-exit": 1798007006.515714
+    "jahid-ahmed-hdfc-bank-exit": 1798007006.515714,
+    "cloudflare-s-responsible-ai-page-stops-saying-they-don-t-tra": 1798007897.7261438
   },
   "warmup": {
     "last_run": "2026-12-23 06:24",

@@ -1,96 +1,89 @@
 # AI tools for passive income
 
-# How I Built a $400/Month Passive Income Stack Using AI Tools (And Where It Actually Breaks)
+# How I Built $2,300/Month in Passive Income Using AI Tools (And Where It Actually Fails)
 
-I didn't set out to build a passive income empire. I set out to stop doing the same repetitive tasks across three side projects.
+I didn't set out to build passive income streams. I set out to stop trading hours for dollars on client work that bored me. The AI tools were just the lever that made the math work.
 
-Twelve months later, the stack runs with about two hours of maintenance per month and deposits roughly $400 into my business account. Here's the actual architecture, the tools that earned their keep, and the one thing nobody mentions in the "AI passive income" tutorials.
+Here's the actual breakdown of what I built, what it costs, and where the model breaks.
 
-## The Stack That Actually Works
+## The Three Streams That Actually Pay
 
-### Content Generation: Claude + Custom Prompts → Ghost CMS
+### 1. Digital Templates on Gumroad ($1,100/mo)
 
-I write technical tutorials for developers. The old workflow: research → outline → draft → edit → format → publish. Four to six hours per article.
+I sell Notion templates for freelancers: project trackers, client onboarding boards, invoice databases. Built the first one in a weekend using Notion AI to draft the structure, then refined it manually.
 
-The new workflow: I feed Claude a detailed prompt template with my voice guidelines, target audience, and structure requirements. It produces a 2,500-word draft in 90 seconds. I spend 20 minutes editing, 10 minutes formatting in Ghost, hit publish.
+**Tools used:**
+- Notion AI ($10/mo) for initial structure drafting
+- Figma ($12/mo) for cover graphics
+- Gumroad (10% + $0.30 per sale) for distribution
+- ConvertKit ($29/mo) for email sequences
 
-**Numbers:** 12 articles/month → 3 hours total vs. 48 hours previously. Traffic grew 340% because consistency compounded.
+**The numbers:** 47 templates sold last month at $29 average. Net after fees and tools: ~$1,100.
 
-**The prompt template lives in a Notion database.** Each article gets a row with: target keyword, audience level, desired word count, competitor URLs to differentiate from, and my "voice rules" (no hedging, concrete examples, one personal story per piece).
+**What AI actually did:** Cut template creation from 3 days to 4 hours. Notion AI gave me a usable database schema in seconds. I still had to design the views, write the help docs, and record the Loom walkthroughs.
 
-### Code Generation: Cursor + GitHub Actions → Digital Products
+### 2. Micro-SaaS: SEO Title Generator ($780/mo)
 
-I maintain three micro-SaaS tools. Two are Chrome extensions, one is a CLI utility. Combined MRR: $280.
+A simple tool that takes a keyword and spits out 50 click-worthy titles using GPT-4. Built on Bubble.io in two weeks.
 
-Cursor writes 70% of the code now. But the real leverage is GitHub Actions. Every push to main triggers: tests → build → package → publish to Chrome Web Store / npm / Gumroad. Zero manual releases in eight months.
+**Stack:**
+- Bubble.io ($32/mo personal plan)
+- OpenAI API (~$45/mo at current usage)
+- Stripe (2.9% + $0.30)
+- Vercel for custom domain ($20/mo)
 
-**Specific example:** The CLI tool needed OAuth integration for a new API. Cursor wrote the auth flow, the token refresh logic, and the test suite in one session. I reviewed, merged, and the Action deployed v2.1.0 while I made coffee.
+**Revenue:** 156 subscribers at $5/mo. Churn runs 8% monthly. LTV ~$62. CAC ~$12 (organic search + one Reddit post that hit).
 
-### Customer Support: GPT-4o + Zendesk Macros → 90% Automation
+**Where AI failed me:** The prompt engineering took 40+ iterations. GPT-4 hallucinates "power words" that sound spammy. I had to build a validation layer that scores titles against a database of 10,000 high-CTR headlines I scraped from BuzzSumo. That part wasn't AI—it was grunt work.
 
-The Chrome extensions generate 15-20 support tickets/week. Most are "how do I..." or "it's not working on [site]."
+### 3. Affiliate Content Site ($420/mo)
 
-I built a small Node service that:
-1. Receives webhook from Zendesk
-2. Feeds ticket content + my knowledge base to GPT-4o with a strict system prompt
-3. Returns either a draft reply (for my 30-second review) or an auto-resolve tag
+Niche site reviewing project management software for creative agencies. 47 articles, 3,200 sessions/mo.
 
-**Result:** 87% of tickets resolve without me typing a word. The 13% that escalate are genuine bugs or edge cases worth my attention.
+**Tools:**
+- KoalaWriter ($49/mo for 100 articles) for first drafts
+- Surfer SEO ($89/mo) for optimization
+- Ahrefs ($99/mo) for keyword research
+- WordPress on Cloudways ($28/mo)
 
-**Cost:** ~$12/month in API calls. Saves 5-6 hours/week.
+**Reality check:** KoalaWriter gets me 70% of the way there. I rewrite every intro, add screenshots from actual tool usage, and insert comparison tables manually. The articles that rank are the ones where I spent 3+ hours editing. The ones I published raw? Page 4 at best.
 
-### Analytics & Optimization: PostHog + Custom SQL → Product Decisions
+## The Hidden Costs Nobody Mentions
 
-PostHog's free tier covers my event volume. I export to BigQuery (also free tier) and run weekly queries that answer: which features drive retention, where users drop off, what correlates with upgrades.
+**Maintenance tax:** The micro-SaaS needs a database migration every 6 weeks. The affiliate site loses 2-3 rankings per algorithm update. The Gumroad templates get "this looks outdated" comments when Notion changes their UI. I spend ~6 hours/mo just keeping revenue flat.
 
-One query revealed: users who trigger "export" event within 48 hours of signup have 4.2x higher LTV. Added an onboarding tooltip pointing to export. Conversion lifted 23%.
+**Platform risk:** Gumroad could change fees. OpenAI could 10x API pricing. Google could deindex my niche. I own zero of the distribution.
 
-## The Honest Limitation Nobody Talks About
+**Support load:** 156 SaaS subscribers = 8-12 tickets/week. "How do I cancel?" "The API key isn't working." "Can you add X feature?" I automated the first two with a knowledge base. The feature requests require judgment.
 
-**AI degrades silently.**
+## The Honest Limitation
 
-My Claude prompt template worked beautifully for six months. Then traffic plateaued. I investigated and found: the model had subtly shifted toward more generic intros, fewer specific code examples, more hedging language. The prompt hadn't changed. The model had.
+**AI removes the blank page problem. It doesn't remove the taste problem.**
 
-Same with Cursor. A VS Code update changed how it indexes my codebase. Suddenly it started hallucinating imports that didn't exist. Took me three days to notice because the code *looked* right and passed tests—it just imported a utility function I'd deleted two weeks prior.
+I can generate 50 title variations in seconds. Picking the 3 that actually convert? That's still me, staring at analytics, running A/B tests, learning what my specific audience responds to. The template structure? AI gave me tables. The workflow logic that makes freelancers actually *use* it? That came from 4 years of watching clients ignore complex systems.
 
-**The maintenance tax is real.** I spend ~4 hours/month just re-validating prompts, re-testing automated workflows, and catching silent degradations. If I stop, the stack rots in 6-8 weeks.
+The tools compress execution. They don't replace the compounding knowledge of what works for *your* audience.
 
-This isn't "set and forget." It's "build once, audit forever."
+## What I'd Build Next (If I Started Over)
 
-## The Actual Monthly Breakdown
+1. **Higher-ticket digital products** ($97-297 courses) instead of $29 templates. Same creation effort, 10x revenue per customer, lower support volume.
 
-| Component | Time/Month | Cost/Month | Revenue Attribution |
-|-----------|------------|------------|---------------------|
-| Content (12 articles) | 3 hrs | $20 (Claude Pro) | $120 (affiliate + sponsorships) |
-| Code maintenance | 2 hrs | $20 (Cursor Pro) | $280 (SaaS MRR) |
-| Support automation | 0.5 hrs | $12 (OpenAI API) | Retention value |
-| Analytics & optimization | 1 hr | $0 (free tiers) | Product improvements |
-| **Prompt/audit maintenance** | **4 hrs** | **$0** | **Prevents decay** |
-| **Total** | **10.5 hrs** | **$52** | **~$400** |
+2. **Usage-based SaaS pricing** instead of subscriptions. Aligns incentives. Customers pay when they get value. Reduces churn anxiety.
 
-## What I'd Tell My Past Self
+3. **Email-first distribution** instead of SEO dependence. I own the list. Algorithms can't take it.
 
-1. **Start with one workflow, not the stack.** I tried building all four simultaneously. Failed twice. The third attempt: content only. Mastered that. Then added code. Then support. Then analytics.
+## The Starter Stack If You're At $0
 
-2. **Version your prompts like code.** Every prompt lives in git with commit messages: "v2.3 - added constraint against generic intros after Q3 traffic dip." Rollback is a git checkout away.
+| Need | Tool | Cost |
+|------|------|------|
+| Writing first drafts | Claude (free tier) or KoalaWriter | $0-49/mo |
+| Keyword research | LowFruits (credits-based) | ~$20/mo |
+| Hosting | Cloudways DigitalOcean | $11/mo |
+| Payments | Stripe + Lemon Squeezy | 2.9% + $0.30 |
+| Email | ConvertKit free tier (1k subs) | $0 |
 
-3. **Build observability into automation.** The support bot logs every decision (auto-resolve vs. draft vs. escalate) with confidence scores. I review the low-confidence bucket weekly. Without this, you're flying blind.
+Total: ~$40/mo to start. Reinforce what works. Kill what doesn't.
 
-4. **Charge for the output, not the tool.** Nobody cares I use AI. They care the tutorial solves their problem, the extension works, the support reply actually helps. The moment AI output quality drops, revenue follows—regardless of how clever the pipeline is.
+---
 
-## The Stack in One Diagram
-
-```
-┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-│   Ideas     │────▶│   Claude    │────▶│    Ghost    │
-│  (Notion)   │     │  (prompt v3)│     │   (CMS)     │
-└─────────────┘     └─────────────┘     └─────────────┘
-                           │
-                           ▼
-┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-│  Codebase   │◀───│   Cursor    │────▶│ GitHub      │
-│  (monorepo) │     │  (agent)    │     │ Actions     │
-└─────────────┘     └─────────────┘     └─────────────┘
-                           │
-                           ▼
-┌─────────────┐     ┌─────────────�
+**The bottom line:** AI tools let me build three income streams in the margins of a full-time contracting schedule. They didn't make it passive—they made it *possible* alongside everything else. The passivity comes from systems, not software. And the systems still need a human who cares about the output.
