@@ -1,7 +1,3 @@
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T08:14:51Z"}
-{"type": "topic_refetch", "id": "hashnode", "work": "hashnode", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-23T08:14:52Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: मुख्यमंत्री किसान कल्याण योजना - 6h window, sab content works isko use karenge", "ts": "2026-12-23T08:14:52Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T08:15:04Z"}
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T08:15:04Z"}
 {"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: मुख्यमंत्री किसान कल्याण योजना) - post BLOCK", "ts": "2026-12-23T08:15:04Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: मुख्यमंत्री किसान कल्याण योजना", "ts": "2026-12-23T08:15:04Z"}
@@ -398,3 +394,7 @@
 {"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2026-12-23T09:30:20Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T09:30:22Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-23T09:30:22Z"}
+{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "qwen2.5:3b cached — offline tank ready", "ts": "2026-12-23T09:30:27Z"}
+{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-23T09:30:37Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T09:30:38Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-23T09:30:38Z"}

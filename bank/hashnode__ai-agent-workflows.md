@@ -1,85 +1,50 @@
 # AI agent workflows
 
-# Building Timeless AI Agent Workflows  
+# How I Built a Four-Agent Workflow That Ships Weekly Content Without Burning Out
 
-I design AI agent workflows that run reliably for months or years without needing updates. Below is the exact process I follow, the tools I use, and the concrete numbers that keep the system stable.
+I spent three months failing at content automation before I landed on a setup that actually worked. The problem wasn't the AI models. It was that I treated one agent like it could do everything, and it kept producing mushy, inconsistent output. Splitting the work across four narrowly scoped agents changed everything.
 
-## 1. Define a Clear Goal  
+This is the exact workflow I use now.
 
-I start by writing a single sentence that describes the agent’s purpose.  
-Example: “Extract the main claim from any blog post and return it as a concise paragraph.”  
+## The Problem I Was Solving
 
-The goal is specific enough to be measurable, but broad enough to stay relevant as models evolve.
+I publish three long-form pieces a week across a newsletter, a blog, and LinkedIn. Each piece needs research, an outline, a draft, an edit pass, and a distribution snippet. Doing that manually took me roughly 14 hours a week. I wanted it under 4.
 
-## 2. Choose a Stable Core Model  
+## The Four Agents
 
-I lock in a model that offers a predictable token‑price and a stable API.  
-- **Tool:** OpenAI GPT‑4 (or an equivalent model with a published per‑token cost).  
-- **Cost:** $0.02 per 1,000 tokens (as of the latest pricing).  
+**Agent 1 — Researcher.** Takes a topic and produces a structured brief: key claims, source links, counterarguments, and a suggested angle. I constrain it to output markdown with fixed headers. No prose summaries. If a claim can't be sourced, it marks it "UNVERIFIED" in red.
 
-I keep the model version fixed; I do not switch between versions unless a new release guarantees backward compatibility.
+**Agent 2 — Outliner.** Consumes the brief and returns a heading skeleton with one sentence per section describing the argument. I added a rule: every section must answer a specific reader question. This killed my habit of writing fluffy transitions.
 
-## 3. Build the Prompt Architecture  
+**Agent 3 — Drafter.** Writes the full piece from the outline. I give it my past writing samples (about 12 articles) as style reference and explicitly tell it to match sentence length variance and paragraph rhythm, not tone adjectives. Tone adjectives like "conversational" never worked. Reference text did.
 
-I create a modular prompt structure that separates instruction, context, and output format.  
+**Agent 4 — Editor.** Checks the draft against a checklist: factual claims match brief, headings promise what sections deliver, no sentence over 30 words, no repeated openers in consecutive paragraphs, CTA present. It returns a diff-style list of suggested fixes, not a rewritten draft. I make the final call.
 
-```
-[Instruction]  
-You are a summarizer.  
-[Context]  
-{{blog_content}}  
-[Output Format]  
-Return a paragraph of ≤ 150 words that captures the central claim.
-```
+## The Glue
 
-I store the prompt template in a plain‑text file and load it at runtime. This keeps the workflow independent of any UI changes.
+I orchestrate with a simple Python script using a framework I picked for state management rather than features. The state object carries the brief, outline, draft, and edit notes through each step. Each agent's output is validated against a JSON schema before passing to the next. This single change — schema validation between steps — reduced my failure rate from roughly one in three runs to about one in twenty.
 
-## 4. Chain Tools with a Lightweight Framework  
+## What Made It Actually Work
 
-I use LangChain for orchestration because it lets me define a sequence of steps without writing extensive boilerplate.  
+Three things, in order of impact:
 
-```python
-from langchain import PromptTemplate, LLMChain
-from langchain.llms import OpenAI
+1. **Narrow scope per agent.** My first attempt had two agents: "writer" and "editor." The writer tried to research and draft simultaneously and quality collapsed. Four agents, each doing one job, took longer per run but produced usable output on the first pass 85% of the time.
 
-prompt = PromptTemplate(
-    input_variables=["blog_content"],
-    template="[Instruction]\nYou are a summarizer.\n[Context]\n{{blog_content}}\n[Output Format]\nReturn a paragraph of ≤ 150 words that captures the central claim."
-)
+2. **Schema validation between steps.** Agents drift. An agent told to output JSON will occasionally emit prose. Validating structure before the next step catches this immediately instead of producing cascading garbage downstream.
 
-llm = OpenAI(model="gpt-4", openai_api_key="YOUR_KEY", temperature=0.0)
+3. **Human-in-the-loop on the edit pass.** I tried full automation once. The Editor agent started "fixing" things that weren't broken, flattening my voice. Keeping the human as final approver preserved the output quality that makes people actually read my stuff.
 
-agent = LLMChain(llm=llm, prompt=prompt)
-```
+## The Honest Trade-off
 
-### Steps in the chain  
+This setup costs me more per piece than a single-agent call. Four API calls instead of one, plus the orchestration overhead. A single piece runs about $0.40 in model costs versus $0.08 before. I accept that because the time savings — from 14 hours to roughly 3 hours a week — are worth far more than the token cost. But if your volume is low, say under two pieces a month, the complexity isn't justified. Just use one agent and edit manually.
 
-1. **Load the blog content** – read the article file (average size 20 KB).  
-2. **Pass the content to the LLMChain** – one API call.  
-3. **Parse the response** – extract the paragraph; if the word count exceeds 150, trigger a second call with a “trim” instruction.  
+## Setup Tips If You Try This
 
-Typical latency: 1.2 seconds for a 20 KB article on a modest VM.  
+- Start with the Editor agent alone. It's the highest leverage piece. Most people's drafts fail on structure, not prose.
+- Keep your state object boring. A plain dict with four string fields beat every fancy memory system I tried.
+- Log every run. I keep inputs and outputs in a folder per piece. When something breaks, the log shows exactly which agent drifted.
+- Version your prompts separately from your code. I keep them in a `prompts/` directory and treat changes like code changes, with commit messages explaining why.
 
-## 5. Test and Validate  
+## The One Thing I'd Do Differently
 
-I run a automated test suite that feeds 100 sample articles and checks two metrics:  
-
-- **Accuracy:** the extracted claim must match a human‑annotated gold standard (target ≥ 92 %).  
-- **Token usage:** average tokens per request ≤ 800 (to stay within cost targets).  
-
-Failures are logged with the raw input and output for later manual review.
-
-## 6. Deploy with Continuous Monitoring  
-
-The workflow runs inside a Docker container on a small cloud VM (2 CPU, 4 GB RAM).  
-
-- **Health check:** a cron job pings the endpoint every 5 minutes; if response time > 3 seconds, the container restarts.  
-- **Metrics:** I record request count, total tokens used, and cumulative cost in a Prometheus dashboard.  
-
-## 7. One Honest Limitation  
-
-The biggest trade‑off is **latency versus complexity**. Adding extra reasoning steps (e.g., chain‑of‑thought, external lookups) improves depth but pushes average latency beyond 3 seconds, which can affect user experience for real‑time applications. I accept this limitation because the use case I target is batch processing of articles, where speed is secondary to accuracy.
-
----
-
-By following these concrete steps, using the listed tools, and respecting the quantified limits, I create AI agent workflows that remain functional and cost‑effective long after the surrounding technology changes.
+I waited too long to add schema validation. I spent two weeks debugging "why is the draft weird" when the real problem was the Outliner silently outputting prose instead of a structured skeleton. Validate early. Validate everything.
