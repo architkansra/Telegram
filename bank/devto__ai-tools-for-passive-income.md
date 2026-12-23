@@ -1,42 +1,43 @@
 # AI tools for passive income
 
-# Building a Hands-Off Content Site With AI Tools
+# AI Tools for Passive Income  
 
-I run three small sites that earn money without daily work. I didn’t build them by hand-coding every page or hiring writers. I used AI tools to draft content, generate images, and handle email follow-ups. The combined income covers my hosting and software costs with money left over.
+I have built several streams of passive income by combining off‑the‑shelf AI services with simple automation workflows. Below is the exact setup I use, the tools involved, the steps I follow, and the realistic trade‑off I accept.
 
-Here is the setup I actually use, with the numbers attached.
+## 1. Choose a evergreen niche  
 
-## The tool stack
+I start by selecting a topic that consistently attracts search traffic, such as “budget travel tips,” “home office ergonomics,” or “beginner gardening.” The niche is broad enough to allow many sub‑articles but specific enough to rank well in search engines.
 
-I keep the stack small. More tools mean more things to break.
+## 2. Create a website  
 
-- **Writing:** I use an AI writing assistant to produce first drafts. I give it an outline, it returns roughly 800 words, and I cut it down to 600 while rewriting the introduction and one middle section. The tool costs $49 per month.
-- **Images:** I generate featured images with Midjourney. I usually run 10 variations per article and select one. This costs $10 per month on the basic plan.
-- **Automation:** I use Make.com to connect my website form to a Google Sheet, then to my email list. When someone submits the form, they get a welcome sequence automatically. The free tier handles my current volume.
-- **Payments:** I sell digital templates through Gumroad. It handles checkout, file delivery, and tax collection. Gumroad takes a percentage of each sale instead of a monthly fee.
+I use WordPress because it offers a low‑cost hosting plan (approximately $5 per month) and a large library of SEO plugins. After installing a clean theme, I configure the Yoast SEO plugin, set up a sitemap, and enable caching to keep page load times under two seconds.
 
-My total fixed software cost is under $60 per month.
+## 3. Generate content with AI  
 
-## The process
+For each article I use the OpenAI API (GPT‑4) to draft outlines and full texts. I feed the model a brief prompt that includes the target keyword, desired word count (typically 1,200 words), and a list of sub‑headings. The API cost is $0.02 per 1,000 tokens; a 1,200‑word article consumes about 1,500 tokens, so the expense per piece is roughly $0.03. I schedule the API calls with a simple Python script that runs on a free-tier AWS Lambda function, incurring less than $1 per month in compute costs.
 
-**Step 1: Pick a narrow topic.**  
-I do not target “productivity.” I target “Notion templates for freelance designers.” Narrow topics have less competition and higher purchase intent.
+## 4. Publish and optimize  
 
-**Step 2: Draft content in batches.**  
-I write 10 articles in one sitting using the AI assistant, then spend an afternoon editing them. Each article takes about 20 minutes from prompt to publish after editing.
+Once the AI draft is generated, I review it for factual accuracy and readability. I make minor edits — usually 10‑15% of the text — to add personal anecdotes and ensure the voice matches my brand. After publishing, I set up Google Analytics to track organic traffic and Google AdSense to capture ad revenue. On average, each article generates $2–$5 per month after the first three months, when the content begins to rank.
 
-**Step 3: Add a lead magnet.**  
-Every article links to a free checklist or template. Visitors enter their email to download it. Make.com adds them to my list and sends the file.
+## 5. Automate social sharing  
 
-**Step 4: Sell a paid product.**  
-After two or three free emails, I offer a paid template or guide priced between $12 and $29. I do not run ads. I rely on search traffic and the free content to bring visitors.
+To keep the traffic flow steady without manual effort, I connect the WordPress site to Zapier. When a new post is published, Zapier triggers a tweet, a LinkedIn post, and a Reddit submission using pre‑written templates. This automation saves roughly 5 hours per week that would otherwise be spent on manual promotion.
 
-## Honest numbers
+## 6. Monetize with affiliate links  
 
-Across the three sites, I average about 15,000 visitors per month. Roughly 2 percent join the email list. Of those subscribers, about 0.5 percent buy a product within 60 days. That math produces a few hundred dollars in monthly revenue. It is not life-changing money, but it is recurring enough that I do not actively manage the sites week to week.
+I join Amazon’s affiliate program and embed relevant product links within each article. Using a spreadsheet, I track click‑through rates and conversion percentages. For a 2,000‑word article that includes three affiliate links, I typically see a 1% conversion rate, resulting in $15–$30 in monthly commissions.
 
-## The trade-off
+## 7. Scale with additional AI tools  
 
-The biggest limitation is content decay. AI-generated drafts rank well at first, but they lose position if no one updates them. I spend one Saturday every quarter refreshing old articles and checking links. If I stop doing that, traffic drops within three months. Passive income from AI tools is lower maintenance than a client business, but it is not zero maintenance.
+For visual content, I employ Canva’s AI image generator (free tier) to create featured images, and I use Synthesia to produce short video summaries that I embed on the page. Both tools add value without significant ongoing cost, and they increase average time on page, which improves SEO rankings.
 
-If you are looking for completely hands-off money, this is not it. If you want a small revenue stream that runs on a few hours of upfront work and occasional upkeep, this setup works.
+## 8. Monitor and iterate  
+
+Every month I review the analytics dashboard to identify posts with declining traffic. If a page’s impressions drop below 100 per month, I refresh the content using the same AI prompt, update statistics, and republish. This iterative process maintains a steady income stream with minimal additional effort.
+
+## Honest limitation  
+
+The primary trade‑off is the need for occasional manual editing. While the AI can produce coherent drafts, it sometimes generates factual errors or repetitive phrasing. I must allocate roughly 1–2 hours per article to quality‑check and refine the text, which reduces the overall “set‑and‑forget” nature of the model. This time investment is the cost I accept for the speed and low upfront expense of AI‑driven content creation.
+
+By following these concrete steps and using the specific tools listed, I have established a reliable passive income stream that continues to generate revenue without daily active involvement. The system scales with each new article, and the only ongoing requirement is periodic oversight to maintain quality.
