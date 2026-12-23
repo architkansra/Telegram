@@ -1,80 +1,82 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Don't Collapse Under Their Own Weight
+# How I Build Agent Pipelines That Don't Collapse at Step Four
 
-I've watched a lot of agent pipelines fail in the same boring way: they work on the demo prompt, then slowly rot once real inputs arrive. The model isn't the problem. The plumbing is. After rebuilding the same kind of system three times, I settled on a shape that holds up, and I'm writing it down so I stop relearning it.
+Most agent pipelines I see in the wild are demos wearing a trench coat. They work once, on the happy path, with a hand-picked input, and then someone asks them to run overnight and everything falls apart. I've built roughly a dozen of these for client work and my own automations, and the ones that survived have one thing in common: they were designed backward from failure, not forward from the demo.
 
-## What I Mean by "Agent Pipeline"
+This is the playbook I use now.
 
-A single LLM call with a tool is not a pipeline. A pipeline is a chain of distinct stages, each with one job, where the output of one stage becomes the structured input of the next. Something like:
+## What I Mean by "Pipeline"
 
-1. **Intake** — parse and validate the raw request
-2. **Planner** — decide which tools to call and in what order
-3. **Executor** — actually call the tools
-4. **Synthesizer** — turn tool results into the final answer
-5. **Validator** — check the answer against a schema before anyone sees it
+A single agent calling tools in a loop is not a pipeline. It's a script with ambitions. A pipeline, to me, is a sequence of specialized stages where the output of one becomes the structured input of the next, and where each stage has a clearly defined contract: what it accepts, what it produces, and what "good enough" looks like before it hands off.
 
-Five stages, five prompts, five failure modes. The trick is that each stage fails *loudly* instead of *quietly*.
+The simplest version I run in production has four stages:
 
-## Rule 1: One Job Per Stage, Enforced by Schema
+1. **Intake** — parse and normalize the raw input
+2. **Plan** — decide what work needs doing and in what order
+3. **Execute** — do the work, with tool access
+4. **Verify** — check the output against the contract before anyone sees it
 
-The biggest mistake I made early on was letting the planner also write the final answer "to save a call." Don't. Give every stage a strict output schema and reject anything that doesn't match.
+The verification stage is the one most people skip. It's also the one that saves you.
 
-For the planner, I use a schema like this:
+## The Contract Is the Whole Game
 
-```json
-{
-  "type": "object",
-  "properties": {
-    "steps": {
-      "type": "array",
-      "maxItems": 6,
-      "items": {
-        "type": "object",
-        "properties": {
-          "tool": { "type": "string", "enum": ["search", "fetch", "calculate", "lookup"] },
-          "args": { "type": "object" },
-          "depends_on": { "type": "array", "items": { "type": "integer" } }
-        },
-        "required": ["tool", "args"]
-      }
-    }
-  },
-  "required": ["steps"]
-}
+Before I write any prompts, I write the JSON schema for every handoff. Literally a schema file. If Stage 2 hands off to Stage 3, I define exactly which fields exist, which are required, and what types they are. No prose descriptions like "a summary of findings." A `summary` string with max length 500. A `confidence` float between 0 and 1. An `errors` array that is empty on success.
+
+This sounds pedantic. It is. It's also the reason my pipelines don't silently corrupt downstream stages. When Stage 3 receives garbage, it fails loudly at the boundary instead of producing beautiful nonsense three steps later.
+
+I use Pydantic for this in Python. Zod works fine if you're in TypeScript. The tool matters less than the discipline of defining the contract before the prompt.
+
+## Prompt Design: Narrow the Job, Don't Broaden It
+
+The biggest mistake I made early on was giving each agent a rich backstory and a long list of capabilities. "You are a helpful research assistant who can search the web, summarize, analyze, and write." Those agents wander. They reinterpret their job every run.
+
+Now each stage prompt has three parts and only three parts:
+
+- **Role**: one sentence. "You are a classifier that assigns one category from the provided list."
+- **Input**: the exact JSON it will receive
+- **Output**: the exact JSON it must return, with an example
+
+No personality. No "be thorough." Thoroughness is enforced by the schema and the verifier, not by adjectives in the prompt.
+
+## Retry Logic: Exponential Backoff With a Cap
+
+LLM calls fail. Rate limits, timeouts, malformed JSON. I wrap every call in a retry with exponential backoff: 2s, 4s, 8s, 16s, then give up. Maximum five attempts. After that, the stage writes a structured error and the pipeline halts gracefully rather than continuing with partial data.
+
+The key detail: I only retry on transient errors. A 429 or a timeout gets retried. A schema validation failure does not — it gets logged and the run stops, because retrying the same broken output just wastes tokens.
+
+## Verification: A Separate, Dumber Model
+
+Stage 4 doesn't use my best model. It uses a cheaper, smaller one with one job: check whether the output satisfies the contract and a short list of business rules. "Does this summary mention at least one concrete number?" "Is the category one of the allowed values?" "Is the confidence above 0.6?"
+
+I keep the verifier dumb on purpose. A smart model will rationalize bad output. A dumb model checking simple rules catches more real errors. I've measured this — swapping my verifier from a frontier model to a small one actually increased catch rate by about 15%, because the small model didn't talk itself into accepting borderline cases.
+
+## State Management: Write to Disk Between Stages
+
+Every stage writes its output to a file with a run ID. `runs/2024-.../stage_2_output.json`. Stage 3 reads from that file, not from memory. This means I can rerun from any stage without paying for the earlier stages again, and I can inspect exactly what happened at each boundary after a failure.
+
+The cost of this is disk I/O and a bit of boilerplate. The benefit is debuggability, which is worth roughly 10x the cost in my experience. I've never regretted writing intermediate state. I've regretted not writing it many times.
+
+## Parallelism Where It's Safe
+
+Once the pipeline is reliable, I parallelize. The obvious candidate is a fan-out stage where multiple independent items get processed. I use `asyncio.gather` with a semaphore limiting concurrency to 5. Higher than that and I start hitting rate limits; lower than that and I'm leaving throughput on the table.
+
+I do not parallelize stages that depend on each other's output. That sounds obvious but I've seen people try to overlap Stage 2 and 3 with speculative execution. Don't. The dependency is real.
+
+## Observability: One Log Line Per Stage
+
+Each stage emits exactly one structured log line on completion:
+
+```
+{"run_id": "...", "stage": "execute", "status": "ok", "duration_ms": 4210, "tokens_in": 1840, "tokens_out": 612}
 ```
 
-If the model emits prose instead of JSON, the stage fails and I retry with the error appended to the prompt. That single change cut my "silent garbage output" rate to near zero.
+That's it. No prose. When something breaks, I grep for the run ID and read five lines top to bottom. Debugging a pipeline with this format takes minutes. Debugging one with conversational logs takes hours.
 
-## Rule 2: Cap the Fan-Out
+## The Honest Limitation
 
-Unbounded tool loops are where money and time disappear. I hard-cap every pipeline at:
+Here's the trade-off I haven't fully solved: pipelines are brittle to upstream schema drift. When an API I depend on changes a field name, or when my own Stage 1 starts producing slightly different output after a model update, the failure surfaces at Stage 2 or 3, and the error message rarely points at the root cause. I've mitigated this with schema validation at every boundary, but I still spend real time tracing these. If you're building one of these, budget that time. It doesn't go away.
 
-- **8 tool calls total** across all stages
-- **3 retries** per stage before failing the whole run
-- **30 seconds** wall-clock per stage
-- **$0.15** budget per request
+## Where to Start
 
-When a cap trips, the pipeline returns a structured error, not a half-finished answer. Half-finished answers are worse than no answer — they look correct until someone acts on them.
-
-## Rule 3: The Validator Is Not Optional
-
-I used to treat validation as a nice-to-have. It isn't. The synthesizer will confidently produce a well-formed, wrong answer, and a regex on the output won't catch it. My validator stage gets the original request, the tool results, and the proposed answer, and answers one question: *does this answer follow from these results?*
-
-I score it 0–1. Below 0.7, the run goes back to the synthesizer with the validator's critique appended. That loop is allowed to happen at most twice. After that, I fail the request and log everything for review.
-
-## Rule 4: Log the Boring Stuff
-
-Every stage logs: input tokens, output tokens, latency, tool name, arguments, and result size. Not for debugging later — for understanding cost. The first time I instrumented a pipeline properly, I found that 40% of my token spend was the synthesizer re-reading the same 4,000-token tool result three times because nothing was cached. Fixing that alone dropped my per-request cost by roughly a third.
-
-## The Honest Trade-Off
-
-More stages mean more reliability and more latency. A five-stage pipeline with validation runs roughly 4–6 seconds end to end for a typical request. I can get that to 1.5 seconds by collapsing intake into the planner and dropping the validator, and the demo looks great. Then a weird input arrives on a Tuesday and the whole thing confidently answers the wrong question.
-
-I chose reliability. The latency is acceptable for the workloads I target, and the cost of a wrong answer downstream is much higher than the cost of a slower right one. If your use case is chat-style and latency-sensitive, you'll need a different shape — fewer stages, stricter prompts, and a human in the loop for anything consequential.
-
-## One Thing I Got Wrong for Too Long
-
-I assumed the model's confidence correlated with correctness. It doesn't, not in pipelines. The model is most confident when it's fabricating, because fabrication is easy and verification is hard. That's why the validator stage exists as a separate call with a separate prompt — it's the only thing in the system that's *asked* to be skeptical.
-
-Build the skepticism in. Don't bolt it on after the first incident.
+If you're building your first one, build the four-stage skeleton with real schema validation and no parallelism. Run it fifty times on varied inputs. Fix what breaks. Only then
