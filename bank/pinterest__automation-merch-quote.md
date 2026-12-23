@@ -1,52 +1,67 @@
 # Automation merch quote
 
-# Automating Merchandise Quotes: My Practical Setup
+# How I Automated My Merch Quote Process (And Got 4 Hours Back Per Week)
 
-I run a small custom-merch operation, and quoting used to be the part of the day that quietly ate the most hours. A customer would ask for twenty hoodies in two colors, with left-chest and back prints, shipped to three different zip codes. I would open six tabs, check blanks, calculate print costs, estimate shipping, add margin, and type it all into an email. Multiply that by fifteen requests and the whole afternoon was gone.
+Quotes were eating my evenings. A client emails asking for 200 custom hoodies with embroidery, I'd open three spreadsheets, look up blank costs from a supplier, calculate print pricing per location, add margin, format a PDF, and email it back. Twenty minutes minimum, often forty if the client wanted revisions. Multiply by 8-12 quotes a week and that's a part-time job I wasn't getting paid for.
 
-I stopped doing it by hand. Here is the system I use now, with the exact pieces and the one place it still breaks.
+Here's the system I built over two weekends that now handles 90% of that automatically.
 
-## The intake
+## What I Automated (And What I Didn't)
 
-Everything starts in a single Google Form. I stopped accepting quote requests over DMs because half the information was always missing. The form has eight required fields:
+The goal was never "no human involved." Merch quotes have too many variables — fabric quality, rush fees, freight, whether the logo actually fits on a sleeve. I targeted the repetitive middle layer: the math and the document generation.
 
-1. Item type (tee, hoodie, tote, hat)
-2. Blank brand preference, or "best value"
-3. Quantity per size
-4. Print locations (front, back, sleeve, none)
-5. Print method (screen print, DTG, embroidery, or "recommend")
-6. Number of ink colors per location
-7. Destination zip code
-8. Needed-by date, used only for rush flagging
+Specifically, I automated:
+- Blank cost lookup (I maintain a CSV of ~180 SKUs from three suppliers, updated monthly by hand)
+- Print/decoration pricing (matrix: quantity tier × locations × method)
+- Margin application (flat 35% for orders under $500, 28% above)
+- PDF generation with my logo, terms, and a "valid for 14 days" line
+- Email delivery with a Calendly link for kickoff calls
 
-The form feeds a Google Sheet. That sheet is the single source of truth; nothing else gets quoted.
+What stays manual: reviewing the final quote, adjusting for weird edge cases (oversized prints, non-standard blanks), and actually talking to the client.
 
-## The cost layer
+## The Stack
 
-I keep a "Costs" tab with three lookup tables: blank costs by brand and size, print costs by method and color count, and shipping bands by zone and weight. Formulas pull the right numbers based on the intake row. Base cost equals blank plus print plus an average shipping estimate pulled from the shipping table.
+Nothing fancy. I tried Zapier first and it worked for about three weeks before I hit task limits at $50/mo. Switched to n8n self-hosted on a $6/mo DigitalOcean droplet and haven't looked back.
 
-My margin is not a guess. I use 38 percent on top of base cost, plus a flat $3 handling fee per order. The handling fee is the only thing I adjust; margin stays fixed so I am not renegotiating my own pricing every week.
+The flow:
+1. **Form trigger** — client fills out a Tally form (product, quantity, decoration type, colors, deadline). Tally is free for my volume.
+2. **n8n webhook** receives the submission
+3. **Code node** — JavaScript that does the pricing math. Pulls blank cost from my CSV (stored in n8n's static data, refreshed when suppliers update), applies the decoration matrix, computes margin, totals.
+4. **PDF generation** — n8n calls Gotenberg (self-hosted, free) with an HTML template. Template uses Handlebars variables for client name, line items, totals.
+5. **Email** — n8n sends via Gmail node with the PDF attached and a Calendly link in the body.
+6. **Logging** — row appended to a Google Sheet for tracking conversion rate.
 
-## The automation layer
+Total setup time: about 12 hours across two weekends. Ongoing maintenance: ~30 minutes a month updating the blank cost CSV.
 
-A Zapier zap watches the sheet. When a new row appears and the "cost complete" column is not blank, it does three things:
+## The Pricing Matrix (The Part That Actually Mattered)
 
-- Creates a draft quote document in Google Docs from a template with placeholders for item, quantity, price, and shipping note.
-- Sends me a Slack message with the row link and the calculated total, so I can eyeball it.
-- Emails the customer a plain-text quote with a single "reply to confirm" line.
+The code node is only ~80 lines, but the matrix is what makes it accurate. My decoration pricing:
 
-The customer-facing email is intentionally boring. No graphics, no buttons, no countdown timers. It states the item, quantity, unit price, total, what is included, and what would change the price. That last line matters: it names the variables up front, so a customer who later wants an extra color knows the quote moves.
+| Method | Setup Fee | Per-Piece (1-49) | Per-Piece (50-99) | Per-Piece (100+) |
+|--------|-----------|------------------|-------------------|------------------|
+| Screen print (1 color) | $45 | $3.20 | $2.40 | $1.80 |
+| Screen print (2 color) | $65 | $4.10 | $3.10 | $2.40 |
+| Embroidery (left chest) | $0 | $4.50 | $3.75 | $3.00 |
+| DTF transfer | $0 | $5.00 | $4.25 | $3.50 |
 
-## The review step I kept
+Left chest embroidery has no setup fee because I pass through the digitizing cost separately as a one-time line item. Screen print setup covers screens. This distinction matters — I learned it the hard way when a client asked why their 50-piece reorder still had a $45 setup fee. Now the matrix is explicit.
 
-I do not let the automation send anything without a human pass. The Zap creates a draft and pings me; I open the doc, scan it, and hit send. That pass takes about ninety seconds per quote, and it is where I catch the rows that look right in the sheet but are wrong in reality.
+Shipping is calculated as a flat estimate based on quantity: under 24 pieces, $18; 25-74, $35; 75+, $55. I eat the difference when actual freight is higher, which happens maybe once a quarter on heavy hoodie orders. I'd rather lose $15 occasionally than quote freight accurately on every quote.
 
-## The numbers
+## The Honest Limitation
 
-Before this system, a batch of ten quotes took me roughly an hour and a half, most of it tab-switching and rechecking. Now the same batch takes about twenty minutes, and fifteen of those minutes are the review pass. The sheet does the math; I do the judgment.
+The system breaks down on about 10% of quotes — anything with mixed decoration (screen print front, embroidery back, DTF sleeve), non-standard blanks, or rush turnaround under 10 business days. For those, I fall back to manual quoting using the same spreadsheets. The n8n flow just... doesn't trigger for them. The Tally form has a "complex order" checkbox that routes those submissions to a different webhook that just emails me a notification.
 
-## Where it still breaks
+I also made the mistake of not versioning my pricing matrix early on. Changed the embroidery rate from $4.50 to $4.75 in the code, forgot to update the comment block, and quoted a client the old rate three weeks later because I'd reverted a branch. Now the matrix lives in a separate JSON file, version-controlled, and the code node reads it at runtime. If you take one thing from this: don't hardcode pricing in logic.
 
-The honest limitation is rush shipping and unusual placements. My shipping table averages zones, but a bulky hoodie order to a remote zip code can be off by more than the entire handling fee. And if a customer wants a print location I have not priced, like a collar tag or a hem hit, the formula returns zero and the quote goes out wrong unless I catch it. I have considered adding a "custom location" flag that routes those rows to a separate manual queue, but I have not built it yet because those requests are rare and the review pass already catches them.
+## Results
 
-The trade-off I accept is this: the system is fast and consistent, but it is only as good as the lookup tables. Every time a supplier changes a blank price, I have to update one cell, and if I forget, every quote for that item is wrong until I notice. Automation did not remove the work; it moved it from quoting to maintenance. For me that is a good trade, because maintenance happens on my schedule and quoting did not.
+Quote turnaround dropped from ~2 days (me batching them every evening) to under 10 minutes. Close rate went from ~22% to ~31% — I attribute this to speed, not the quote itself. Clients who get a quote same-day convert more. The Calendly link in the email also caught 4-5 kickoff calls per month I would've otherwise played email tag to schedule.
+
+The 4 hours/week came back. I spend it on actual design work, which is the part I'm actually good at.
+
+## If You're Building This Yourself
+
+Start with the form and the math. Get that working in a spreadsheet first — validate that your pricing matrix actually produces profitable quotes. Then automate the document generation. PDF templates are finicky; budget 3-4 hours just getting margins, fonts, and page breaks right in Gotenberg.
+
+Don't automate the conversation. The quote is a sales tool, not a checkout. The Calendly link is the real conversion mechanism — the quote just gets them to click it.
