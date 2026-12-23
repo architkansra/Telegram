@@ -1,54 +1,60 @@
 # Passive income systems
 
-# I Built Four Passive Income Streams Over Three Years — Here Is What Actually Paid
+# I Built Five Passive Income Streams in Three Years. Two Still Pay Me.
 
-Most articles about passive income are written by people who have never built one. They recycle the same list — dividends, rental property, a course, an affiliate blog — and skip the part that matters: how long it takes, what it costs, and which of the four I would not build again.
+I started tracking every hour I spent building income that wasn't tied to a paycheck in January of a year I'll never name. The goal was simple: replace one month's salary with money that arrived whether I worked or not. Three years later, I had five streams. Two of them genuinely pay me while I sleep. The other three taught me expensive lessons.
 
-I am not a guru. I am a software developer who wanted my evenings back. Between 2019 and 2022 I built four separate income streams, one per year, each with a different model. Two still pay me. One broke even. One I abandoned. This is the honest version.
+Here's what actually worked, what didn't, and the one trade-off nobody warned me about.
 
-## Stream One: Index Funds (The One I Should Have Built First)
+## The Two That Survived
 
-I started in 2019 with a boring dividend-focused index fund. Monthly contribution: £400. Dividend reinvestment turned on. No stock picking, no newsletters, no Discord servers.
+**1. A niche digital product with a boring audience**
 
-What surprised me was the patience tax. For the first eight months the balance barely moved. The fund paid dividends twice a year, and in month one I earned £4.12. I almost quit. I did not, and by the end of year two the dividends alone were paying the fund's own fees with room to spare.
+I made a 40-page Notion template for freelance bookkeepers. Not designers, not marketers — bookkeepers. The audience is small, professional, and willing to pay $49 for something that saves them two hours a week. I launched it through a single Reddit post and an email to 200 people on a list I'd built for six months.
 
-The honest trade-off: this is the slowest stream. It will not change your life in twelve months. It will change your baseline in ten years. I now treat it as a pension supplement rather than income.
+Revenue in month one: $3,400. Current monthly revenue: $1,100 to $1,800, depending on whether I mention it anywhere. I mention it roughly once a quarter.
 
-## Stream Two: A Niche Software Tool (The One That Worked)
+The reason it works: the problem is specific, the buyers are professionals with budget authority, and the product needs zero updates because accounting workflows barely change.
 
-In 2020 I built a small SaaS product that formatted CSV files for a specific accounting standard used by independent bookkeepers. Charge: £9 per month. No free tier. I built it in three weekends using Stripe, a basic Postgres database, and a single landing page.
+**2. A dividend-focused index fund portfolio**
 
-The build cost was roughly £240 in hosting and domain fees for the first six months. The first paying customer arrived in week three, after I posted in two niche Facebook groups. By month six I had 87 subscribers, about £783 per month, and support tickets that took roughly four hours a week.
+This is the least exciting entry on the list. I auto-invest £400 monthly into a global equity fund and a UK income fund. Dividends reinvest automatically. I check it once a quarter. After three years of contributions, it pays out roughly £180 every three months.
 
-The reason it worked was not the product. It was the audience. Bookkeepers already had a problem, already had budget, and already hung out in two places I could reach. I have watched friends build "productivity apps for everyone" and earn nothing, because "everyone" is not a customer segment.
+No, that's not life-changing. But it's the only stream that requires literally zero maintenance, and it compounds without me touching it.
 
-The honest trade-off: this is not passive for the first year. It is a second job with worse hours than your first one. It only becomes passive once you have stopped building features and accepted that the product will not be perfect.
+## The Three That Failed
 
-## Stream Three: An Online Course (The One That Broke Even)
+**A YouTube channel** took 18 months and 47 videos to reach monetisation. By then, I'd spent 300+ hours and the ad revenue paid £60 in the first month. I kept going for another six months. It never exceeded £200 monthly. The algorithm rewards consistency I couldn't sustain alongside a full-time job.
 
-In 2021 I recorded a six-hour course teaching the CSV tool's underlying skill — data cleaning for bookkeepers — and sold it through a platform that took 30 percent of each sale. Price: £79. Production cost: £1,200 for a decent microphone, lighting, and two days of editing help.
+**An affiliate blog** about home office equipment. I wrote 60 articles, earned $4,200 total over two years, and watched the niche get obliterated by sites with bigger budgets and better SEO teams. Google's updates in the middle of my run wiped out 70% of my traffic overnight.
 
-It sold 41 copies in the first month, then dropped to roughly three per month. Lifetime revenue so far: just under £4,000. After platform fees and production costs, I have made about £1,600 of profit. The course is not earning much now, but it is still earning, and it required no ongoing work after the first revision.
+**A print-on-demand store** selling minimalist wall art. Revenue peaked at $900 in month two. Then competitors copied the best sellers within weeks, and my ad costs ate the margins. I shut it down after eight months.
 
-The lesson I took from this: courses decay. Without an email list and a launch plan, a course is a one-time event, not a business. I had neither. The 41 first-month sales came from the same Facebook groups, and once I stopped posting, the sales followed.
+## What I'd Do Differently
 
-## Stream Four: A Niche Affiliate Blog (The One I Abandoned)
+If I were starting over, I'd build one product for one specific professional audience before touching anything else. The failure rate on content businesses (YouTube, blogs) is enormous for solo operators. The failure rate on a single, well-positioned digital product is much lower, even if the ceiling is smaller.
 
-In 2022 I started a blog reviewing accounting software. I wrote 34 articles over four months. I earned £11.40 in affiliate commission before I stopped.
+The math: my bookkeeping template took 40 hours to build and has returned over £18,000. That's £450 per hour of original work. Nothing else I built came close.
 
-The problem was not traffic. The problem was that the highest-paying affiliate programmes paid for sign-ups, not for sales, and the visitors who clicked "sign up" rarely became paying customers for the vendor. I was being paid for leads that did not convert, which meant the programme had every incentive to keep paying me peanuts.
+## The Honest Trade-Off
 
-I shut it down. Not every experiment deserves to be rescued.
+Here's what nobody told me: passive income is a lie of omission. Every stream I've built requires *some* maintenance — customer support emails, platform updates, tax filings, occasional marketing. The bookkeeping template needs me to answer maybe three emails a week. The portfolio needs quarterly rebalancing decisions. Even "passive" income is really just *deferred* work — you do the work upfront, then you do small amounts forever.
 
-## What I Would Tell Someone Starting Now
+The trade-off is this: the more truly passive you want something to be, the lower the ceiling. My index fund is genuinely passive but earns £180 a quarter. My template earns more but requires my attention. You can't have both maximum passivity and maximum income. You have to pick where on that spectrum you're comfortable sitting.
 
-Pick one stream, not four. The order I would suggest, based only on my own results:
+## The Framework I Actually Use Now
 
-1. Index funds, starting with whatever you can afford monthly, reinvesting everything. Treat it as infrastructure, not income.
-2. A small software tool aimed at a specific profession that already spends money on software. Validate by talking to ten of them before writing any code.
-3. A course only after you have an audience and a proven topic. Never the other way around.
-4. Affiliate content only if you control the product or have a genuine reason to recommend it.
+1. **Pick a niche audience with money and a specific problem.** Not "fitness enthusiasts" — "physiotherapists who need home exercise handouts."
+2. **Build one product.** Template, course, tool. Spend 30–50 hours. Price it at £30–£80.
+3. **Find where that audience already gathers.** One community, one forum, one newsletter. Don't build an audience from scratch.
+4. **Sell directly.** Gumroad, Lemon Squeezy, Stripe. No marketplace fees beyond what's standard.
+5. **Automate delivery and email follow-up.** This is the only part that's genuinely passive after setup.
+6. **Set a maintenance budget.** Two hours a week, max. If it requires more, the product is wrong.
 
-The unglamorous truth is that none of these were passive at the start. Index funds required earned income to fund them. The SaaS tool required evenings and weekends for a year. The course required production. Passive is a destination, not a starting point, and the people selling you "passive income systems" for £499 are usually selling the dream, not the work.
+## The Number That Matters
 
-My total from all four streams in an average month now: roughly £920. Most of that is the SaaS product. It took three years to build, cost me one summer, and I would do it again — but only because I picked a niche I already understood. That, more than any tactic in this article, is the part you should copy.
+Across all five streams over three years, my total investment was roughly 600 hours and £2,400 in tools, ads, and platform fees. Total revenue to date: approximately £31,000. That's about £52 per hour — less than my day job rate.
+
+But here's the thing: £1,400 of it arrives every month without me working for it. And that number grows slowly. That's the actual promise of passive income. Not freedom. Not quitting. Just a slowly growing number that buys you optionality.
+
+If you're starting, start small, start specific, and expect to fail at least twice before something sticks. The failures are tuition. Budget for them.
