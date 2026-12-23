@@ -1,37 +1,80 @@
 # Agent pipelines
 
-# I Built a 4-Agent Pipeline That Writes Drafts While I Sleep
+# Building Agent Pipelines That Don't Collapse Under Their Own Weight
 
-I spent three weeks last quarter rebuilding my content workflow from scratch. Not because I wanted to, but because I was spending eleven hours a week on tasks that felt mechanical: researching topics, outlining, drafting, then editing. The research and outlining parts were the real time sinks. I kept thinking there had to be a way to automate the pipeline without handing everything to a single model and hoping for the best.
+I've watched a lot of agent pipelines fail in the same boring way: they work on the demo prompt, then slowly rot once real inputs arrive. The model isn't the problem. The plumbing is. After rebuilding the same kind of system three times, I settled on a shape that holds up, and I'm writing it down so I stop relearning it.
 
-The problem with single-prompt content generation is that one model doing everything produces flat, generic output. I tried it. The draft would read fine for the first three paragraphs, then drift into vague generalities. No specific numbers, no real structure, no point of view. It was obvious to any reader that a machine wrote it.
+## What I Mean by "Agent Pipeline"
 
-So I split the work into four agents, each with a narrow job and a handoff format. Here is the pipeline I use now.
+A single LLM call with a tool is not a pipeline. A pipeline is a chain of distinct stages, each with one job, where the output of one stage becomes the structured input of the next. Something like:
 
-## The Four Agents
+1. **Intake** — parse and validate the raw request
+2. **Planner** — decide which tools to call and in what order
+3. **Executor** — actually call the tools
+4. **Synthesizer** — turn tool results into the final answer
+5. **Validator** — check the answer against a schema before anyone sees it
 
-**Agent 1: Researcher.** This one takes a topic and a target keyword, then pulls together a structured brief. I give it access to three sources: my own notes folder (about 200 saved articles and past drafts), a search tool, and a competitor scan that checks the top five results for the target keyword. Its output is a single JSON file with five fields: key claims, supporting stats, counterarguments, gaps in competitor coverage, and a list of three angles that none of the competitors are using. That last field is the gold. The whole run takes about forty seconds and costs roughly twelve cents in API tokens.
+Five stages, five prompts, five failure modes. The trick is that each stage fails *loudly* instead of *quietly*.
 
-**Agent 2: Outliner.** This agent receives the JSON brief and produces a detailed outline. Not a vague skeleton with bullet points like "Introduction" and "Conclusion." A real outline with section headers, three to five sub-points per section, suggested word counts, and a notes field indicating which stats or claims from the brief should appear where. I built this as a system prompt with a strict output template. It takes about twenty seconds and costs four cents.
+## Rule 1: One Job Per Stage, Enforced by Schema
 
-**Agent 3: Drafter.** This is the most expensive agent. It takes the outline and writes a full draft in my voice. I had to feed it twelve of my published articles as style examples before it started producing sentences that sounded like me. Even now, it still overuses em dashes and sometimes opens paragraphs with "When it comes to," which I delete in editing. But the structural quality is dramatically better than single-prompt output because it is working from a detailed outline instead of improvising. A typical draft runs 1,200 to 1,800 words and costs between thirty and fifty cents depending on outline complexity.
+The biggest mistake I made early on was letting the planner also write the final answer "to save a call." Don't. Give every stage a strict output schema and reject anything that doesn't match.
 
-**Agent 4: Editor.** This one is different from the others. Instead of generating, it critiques. It receives the draft and runs five checks: factual consistency against the brief, tone match against my style samples, paragraph length variance (I want mix of short and long paragraphs), banned phrase detection (I keep a list of forty-seven phrases I never want in my writing), and a redundancy scan that flags sentences repeating ideas already stated. It outputs a list of specific line-level edits. It does not rewrite. I do the rewrites myself based on its notes.
+For the planner, I use a schema like this:
 
-## How They Connect
+```json
+{
+  "type": "object",
+  "properties": {
+    "steps": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "properties": {
+          "tool": { "type": "string", "enum": ["search", "fetch", "calculate", "lookup"] },
+          "args": { "type": "object" },
+          "depends_on": { "type": "array", "items": { "type": "integer" } }
+        },
+        "required": ["tool", "args"]
+      }
+    }
+  },
+  "required": ["steps"]
+}
+```
 
-I use a simple Python script that chains them together. Agent 1 writes to a file. Agent 2 reads that file and writes to another. Agent 3 reads the outline file. Agent 4 reads the draft. Each step has a retry loop: if the output fails a schema validation check (missing a required field, wrong format), it retries up to three times with a modified prompt that includes the validation error. After three failures, it stops and alerts me.
+If the model emits prose instead of JSON, the stage fails and I retry with the error appended to the prompt. That single change cut my "silent garbage output" rate to near zero.
 
-The total cost per article is under eighty cents in API fees. The total runtime is about ninety seconds. I review and edit for twenty to thirty minutes per piece. My previous manual process took four to five hours per article.
+## Rule 2: Cap the Fan-Out
 
-## The Trade-Off I Accepted
+Unbounded tool loops are where money and time disappear. I hard-cap every pipeline at:
 
-Here is the honest limitation. The pipeline produces strong first drafts, but it cannot produce a first draft I would publish without editing. The Editor agent catches structural problems well, but it misses nuance. It will not tell me that a paragraph feels emotionally flat, or that a transition is technically smooth but logically abrupt. It cannot judge whether a story lands. Those calls still require a human sitting with the text, reading it aloud, feeling the rhythm.
+- **8 tool calls total** across all stages
+- **3 retries** per stage before failing the whole run
+- **30 seconds** wall-clock per stage
+- **$0.15** budget per request
 
-I also noticed that the pipeline struggles with topics outside my established niche. When I tested it on a completely unfamiliar subject, the Researcher agent hallucinated two statistics that sounded plausible but did not exist. I caught them in editing, but it reinforced that the pipeline is a tool for acceleration, not replacement.
+When a cap trips, the pipeline returns a structured error, not a half-finished answer. Half-finished answers are worse than no answer — they look correct until someone acts on them.
 
-## What I Would Change
+## Rule 3: The Validator Is Not Optional
 
-If I were starting over, I would add a fifth agent between Drafter and Editor: a fact-checker that verifies every claim and statistic against a live search. That would add maybe twenty seconds and ten cents per run, but it would eliminate the hallucination risk that still makes me nervous. I have not built it yet because the current pipeline already saves me enough time that the marginal improvement feels small. But I know it is the right next step.
+I used to treat validation as a nice-to-have. It isn't. The synthesizer will confidently produce a well-formed, wrong answer, and a regex on the output won't catch it. My validator stage gets the original request, the tool results, and the proposed answer, and answers one question: *does this answer follow from these results?*
 
-The real takeaway from this is not the specific tools or prompts. It is the principle that narrow agents with strict handoffs outperform one general-purpose agent trying to do everything. Each agent in my pipeline has one job, a defined input format, and a defined output format. That constraint is what makes the output usable. If you are building your own pipeline, start with the handoff contract. Define exactly what each agent receives and what it produces before you write a single prompt. The prompts are the easy part. The contracts are what make the system reliable.
+I score it 0–1. Below 0.7, the run goes back to the synthesizer with the validator's critique appended. That loop is allowed to happen at most twice. After that, I fail the request and log everything for review.
+
+## Rule 4: Log the Boring Stuff
+
+Every stage logs: input tokens, output tokens, latency, tool name, arguments, and result size. Not for debugging later — for understanding cost. The first time I instrumented a pipeline properly, I found that 40% of my token spend was the synthesizer re-reading the same 4,000-token tool result three times because nothing was cached. Fixing that alone dropped my per-request cost by roughly a third.
+
+## The Honest Trade-Off
+
+More stages mean more reliability and more latency. A five-stage pipeline with validation runs roughly 4–6 seconds end to end for a typical request. I can get that to 1.5 seconds by collapsing intake into the planner and dropping the validator, and the demo looks great. Then a weird input arrives on a Tuesday and the whole thing confidently answers the wrong question.
+
+I chose reliability. The latency is acceptable for the workloads I target, and the cost of a wrong answer downstream is much higher than the cost of a slower right one. If your use case is chat-style and latency-sensitive, you'll need a different shape — fewer stages, stricter prompts, and a human in the loop for anything consequential.
+
+## One Thing I Got Wrong for Too Long
+
+I assumed the model's confidence correlated with correctness. It doesn't, not in pipelines. The model is most confident when it's fabricating, because fabrication is easy and verification is hard. That's why the validator stage exists as a separate call with a separate prompt — it's the only thing in the system that's *asked* to be skeptical.
+
+Build the skepticism in. Don't bolt it on after the first incident.
