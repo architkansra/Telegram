@@ -1,15 +1,34 @@
 # AI agents tee design
 
-`{title}` placeholder? Need to output actual title. Let's do:
+# How I Use AI Agents to Design T-Shirts That Sell
 
-# AI Agents + Tee Design: A Repeatable Workflow
+I run a print-on-demand tee shop, and for the last few design cycles I have relied on AI agents to handle the concept phase. My process is repeatable, and it does not depend on what is trending this week.
 
-I start every project by feeding a short brief into an AI agent rather than staring at a blank canvas. The agent returns four visual directions based on color palette, style tag, and target vibe. I keep the brief under 20 words so the output stays focused and avoids the "generic collage" problem I’ve seen with longer prompts.
+## My workflow
 
-From there, I take the strongest output into a vector tool. I trace over the AI raster at 300 DPI, which gives me a clean SVG ready for screen printing or direct-to-garment. I usually run three concept cycles per design, each time adjusting one variable—the font weight, the line thickness, or the color contrast—so the final file has exactly the right separations for the press.
+**1. Pick a narrow niche**  
+I start with a specific audience instead of a broad category. Examples: backyard beekeepers, entry-level Python developers, or people who own greyhounds. Narrow niches convert better because the buyer feels the design was made for them.
 
-The tools I rely on are an image-generation agent for the initial concept, a vector tracing app that supports batch import, and a flat-file organizer I use to keep SKUs and colorways straight. I’ve found that keeping the agent’s temperature low (around 0.2) produces more reproducible results across batches, which matters when I’m designing for multiple SKUs at once.
+**2. Generate base concepts with an AI image agent**  
+I use Midjourney for illustration-style shirts and Ideogram when the design needs legible text. A typical prompt looks like this:
 
-One honest trade-off: the AI handles ideation fast, but it doesn’t know the printer’s technical limits. I still have to manually check line weights and color counts before sending files out, or risk a rejected batch. That manual check is the price of the speed I gain upfront, and I’ve come to treat it as a fixed step rather than a bottleneck.
+> Minimalist vector t-shirt graphic, a single bee holding a dipper, flat colors, thick outline, white background, no shading, --no photorealistic, text, watermark --ar 4:5
 
-The whole loop—brief, generate, trace, tweak, output—takes me under an hour per design once the workflow is set. It’s not magic, but it’s a structure that lets me produce more variants without sacrificing print readiness.
+I run batches of 20 variations per session and keep the three or four that read clearly at thumbnail size.
+
+**3. Prep the file for production**  
+Print-on-demand vendors require raster files at 300 DPI. I upscale the AI output to 4500 x 5400 pixels, then run it through Remove.bg to strip the background. If the design has text, I fix spelling and kerning in Photoshop before saving a transparent PNG.
+
+**4. Upload to a fulfillment partner**  
+I use Printify because it connects directly to my Etsy and Shopify listings. I select a standard unisex cotton tee, set the print area to 11 x 11 inches centered on the chest, and order one physical sample to check color accuracy before I list it publicly.
+
+**5. Build the listing**  
+I write a title that matches how people search, such as "Beekeeper T-Shirt, Minimalist Apiary Gift, Beekeeping Hobby Tee." I use six to nine tags, upload three mockups generated in Canva, and set the price so I keep between $8 and $12 per shirt after the base cost and platform fees.
+
+## The honest limitation
+
+AI agents are fast at concepts, but they still struggle with clean typography and complex anatomy. I spend roughly 15 minutes cleaning up every design before it is upload-ready, and I reject about 75 percent of what the model generates because it will not print well on fabric.
+
+## Why this works
+
+The system separates ideation from execution. The AI agent handles the blank page, and I handle the quality control. That split lets me publish new designs without hiring a freelancer for every idea, while keeping the final product under my own quality standard.
