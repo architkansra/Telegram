@@ -32,14 +32,11 @@
   "last_commit": "972c62153a3ce114538788b079191bda14c8336f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "I do not consent to be governed by AI corporations",
+    "topic": "India, U.S. and eight other nations sign declaration to safeguard AI supply chains - News On AIR",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "devto",
     "used_by": [
-      "telegraph",
-      "devto",
-      "hashnode",
-      "wordpress"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -183,7 +180,8 @@
     "how-i-automated-3-2k-mo-selling-notion-templates-built-with-": 1797984418.3246646,
     "how-a-single-tweet-about-ai-freelancing-paid-200-in-72-hours": 1797985535.928792,
     "the-two-obstacles-threatening-india-s-ai-ascent-hudson-insti": 1797985672.753592,
-    "i-do-not-consent-to-be-governed-by-ai-corporations": 1797987679.8697505
+    "i-do-not-consent-to-be-governed-by-ai-corporations": 1797987679.8697505,
+    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797988278.9670506
   },
   "warmup": {
     "last_run": "2026-12-23 01:03",

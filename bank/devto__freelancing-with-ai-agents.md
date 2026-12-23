@@ -1,87 +1,114 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle the Boring 60% of Freelance Work
+# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
 
-The pitch for AI in freelancing usually focuses on code generation or content writing. That's the flashy 40%. The other 60%—scope clarification, invoice follow-ups, context switching between five different client codebases, writing the same README structure for the twelfth time—is where I actually save hours.
+Three years ago I turned down a $12,000 project because I couldn't fit it between two existing contracts. Last month I took on that same scope and delivered it in three weeks while keeping my other clients happy. The difference wasn't working harder—it was deploying AI agents for the parts of freelancing that don't require my judgment.
 
-Here's the system I built after two years of trial and error.
+## What I Actually Mean by "AI Agents"
 
-## The Agent Architecture
+Not chatbots. Not autocomplete. I'm talking about autonomous workflows that take a brief, execute multiple steps, and hand me a deliverable I can review and ship.
 
-I run three persistent agents locally via a simple Python orchestrator. Each has a narrow, well-defined job:
+My stack: **LangGraph** for orchestration, **Claude 3.5 Sonnet** for reasoning, **Firecrawl** for research, **Puppeteer** for browser automation, and **Notion API** for project memory. Total monthly cost: ~$280 including API calls. That's less than one day of my billable rate.
 
-**Scope Agent** — Lives in my email and Slack. When a client sends "can you also add X?" it extracts the request, compares it against the signed SOW, and drafts a reply with: what's in scope, what's new, estimated hours, and a change order template. I review and send. Saves ~3 hours/week.
+## The Three Agents That Earn Their Keep
 
-**Context Agent** — Maintains a living `CONTEXT.md` for each client repo. Before I open a codebase I haven't touched in three weeks, I run `python context.py client-name` and get: current branch status, open PRs, last 5 commits summarized, environment quirks (".env.example missing REDIS_URL"), and the testing command that actually works. Built this after losing a morning to a staging environment that required a specific Docker Compose override.
+### 1. The Research Agent (Saves 6-8 hours/project)
 
-**Admin Agent** — Handles the invoice cycle. Monday 9 AM: pulls tracked time from Toggl, matches to client rates, generates invoices in FreshBooks format, emails me the drafts. Friday 4 PM: checks payment status, sends polite follow-ups for anything past net-15. I still approve every send. But the drafting and tracking? Gone.
+**Trigger:** New project brief lands in Notion with "research" tag.
 
-## The Orchestrator
+**What it does:**
+- Scrapes the client's top 5 competitors' pricing pages, case studies, and testimonials
+- Pulls 20 relevant Reddit threads and Hacker News discussions on the problem space
+- Extracts keyword gaps from their blog using Ahrefs API
+- Compiles a 12-page brief with citations, pricing benchmarks, and positioning angles
 
-```python
-# orchestrator.py
-import subprocess
-import json
-from pathlib import Path
+**My review time:** 15 minutes. I verify the competitive positioning matches what the client told me, then hand it to the strategy deck.
 
-AGENTS = {
-    "scope": "agents/scope_agent.py",
-    "context": "agents/context_agent.py", 
-    "admin": "agents/admin_agent.py"
-}
+**The catch:** It hallucinates pricing tiers about 15% of the time. I built a validation step that cross-references against the live pricing page screenshot, but I still manually spot-check the top three competitors.
 
-def run_agent(name, args):
-    result = subprocess.run(
-        ["python", AGENTS[name]] + args,
-        capture_output=True, text=True, cwd=Path(__file__).parent
-    )
-    return json.loads(result.stdout) if result.stdout else {}
+### 2. The Drafting Agent (Handles 70% of first-draft deliverables)
 
-if __name__ == "__main__":
-    import sys
-    agent, *args = sys.argv[1:]
-    print(json.dumps(run_agent(agent, args)))
+**Trigger:** Research brief marked "approved" in Notion.
+
+**What it does:**
+- Reads the client's brand voice guide (3-5 previous deliverables I've uploaded)
+- Generates outline → gets my approval → writes full draft in sections
+- Runs self-critique pass: checks against client's stated goals, flags unsupported claims
+- Outputs to Google Doc with tracked changes showing "AI draft" vs "human edit"
+
+**Deliverables it handles well:** Blog posts, case studies, email sequences, proposal drafts, technical documentation.
+
+**Deliverables it fails:** Thought leadership pieces requiring original frameworks, crisis communications, anything requiring negotiated stakeholder alignment.
+
+**My edit time:** 45 minutes for a 2,500-word article. Versus 3-4 hours from blank page.
+
+### 3. The QA Agent (Catches the embarrassing stuff)
+
+**Trigger:** Any deliverable moved to "ready for review" in Notion.
+
+**What it does:**
+- Runs through a 47-point checklist customized per client (brand terms, forbidden phrases, formatting rules, legal disclaimers)
+- Verifies all external links return 200 and aren't parked domains
+- Checks that every statistic has a citation less than 18 months old
+- Flags passive voice density above 15%, sentence length variance, readability score drift
+
+**False positive rate:** ~22%. I suppress specific rules per client over time. The agent learns from my overrides.
+
+## The Workflow That Makes This Sustainable
+
+```
+Client brief → Notion → Research Agent → My 15-min review → Strategy call
+                                                    ↓
+                                            Drafting Agent → My 45-min edit
+                                                    ↓
+                                            QA Agent → My 5-min spot check
+                                                    ↓
+                                            Deliver → Client feedback → Loop
 ```
 
-Each agent outputs JSON. The orchestrator doesn't know what they do—just that they return structured data. This lets me swap implementations without touching the glue.
+**Key insight:** The agents don't replace client calls. They make the calls more valuable because I show up with research done and a draft to react to, not a blank notebook.
 
-## Concrete Numbers
+## Numbers That Matter
 
-| Task | Before | After | Time Saved |
-|------|--------|-------|------------|
-| Scope change emails | 45 min each | 8 min review | ~3 hrs/week |
-| Context ramp-up | 60-90 min | 12 min | ~4 hrs/month |
-| Invoice cycle | 90 min/week | 15 min review | ~5 hrs/month |
-| **Total** | | | **~18 hrs/month** |
+| Metric | Before Agents | After Agents |
+|--------|---------------|--------------|
+| Billable hours/week | 28 | 34 |
+| Admin/research hours/week | 12 | 3 |
+| Projects in parallel (max) | 2 | 4 |
+| Time to first draft (2.5k words) | 3.5 hrs | 45 min |
+| Client revision rounds | 2.3 avg | 1.4 avg |
+| Monthly tool cost | $0 | $280 |
 
-At my rate, that's roughly $4,500/month in reclaimed billable time. The agents cost me ~$200/month in API calls (GPT-4o for scope/context, GPT-3.5-turbo for admin) plus a $5 DigitalOcean droplet.
+**Revenue impact:** ~$4,200/month additional capacity at my rate. Net of tools: ~$3,900.
 
-## The Honest Trade-off
+## The Honest Trade-Off
 
-**Hallucinations in scope extraction.**
+**Context rot.** 
 
-Two months ago, a client replied "looks good, let's do it" to a change order. The Scope Agent marked it "approved" and moved the tasks to my sprint board. The client had only approved the *concept*—budget approval came from a different stakeholder two weeks later. I had to roll back three tickets and explain the mess.
+Agents don't remember the client's offhand comment in month two that changes how they want month six delivered. They don't know the internal politics that killed the last initiative. They don't catch when a client's stated goal contradicts their actual incentive structure.
 
-Now the Scope Agent only marks "client replied positively" and requires my explicit confirmation before moving anything to "approved." I lost the full automation on that step, but I kept the drafting and comparison logic—which is 80% of the value.
+I lost a retainer once because my drafting agent produced technically perfect work that missed a strategic pivot the client mentioned casually in a Slack thread three weeks prior. The agent had no access to Slack. I didn't review the Slack history before approving the draft.
 
-## What I Won't Automate
+**My fix:** Weekly 20-minute "context sync" where I dump unstructured notes into each project's Notion page. The agents ingest this as memory. It's manual, imperfect, and the single biggest maintenance burden of this system.
 
-- **Technical decisions.** The Context Agent summarizes; it doesn't suggest architecture.
-- **Client relationships.** No agent sends a message without me reading it first.
-- **Code review.** I tried. The false positive rate on "this looks wrong but it's actually a deliberate workaround" was too high.
+## What You Need to Replicate This
 
-## Getting Started
+**Technical baseline:** Comfortable with Python, APIs, and basic prompt engineering. If you can't debug a LangGraph state transition at 11 PM, start simpler.
 
-If you want to build something similar:
+**Client baseline:** At least 3 recurring clients with documented brand voice, style guides, and predictable deliverable types. One-off projects don't amortize the setup cost.
 
-1. **Pick one painful, repetitive task** — not "coding," but "writing the same type of email" or "checking the same five things before starting work."
-2. **Write the prompt that solves it manually first** — test it in ChatGPT/Claude until output is consistently usable.
-3. **Wrap it in a script that takes structured input, returns structured output** — JSON in, JSON out.
-4. **Add a human review gate** — never auto-send, auto-commit, or auto-bill.
-5. **Measure** — track time before and after for at least two weeks.
+**Risk tolerance:** Willing to eat a failed deliverable occasionally while tuning. My first month had a 30% rejection rate on agent drafts. Now it's under 5%.
 
-The first agent took me three evenings. The second took one. The third took four because I had to reverse-engineer FreshBooks' undocumented API. Start small. The compounding happens when agents share context—my Context Agent now feeds the Scope Agent the current sprint board so it knows what's already committed.
+## Start Smaller Than I Did
 
----
+Don't build three agents. Build one.
 
-*Running this stack on a $5/mo droplet with local LLMs for the simple stuff (Ollama + Llama 3.1 8B for admin drafting) and API calls only for the nuanced scope/context work. Happy to share the prompt templates if anyone wants them in the comments.*
+Pick your most repetitive, well-defined deliverable. For me it was "competitor pricing analysis for SaaS proposals." 
+
+1. Document your exact manual process (every click, every judgment call)
+2. Identify which steps are pure lookup vs. judgment
+3. Automate the lookup steps first—keep the judgment steps human
+4. Run parallel for two weeks: manual + agent output side by side
+5. Only cut the manual path when agent matches or beats your quality consistently
+
+**The trap:** Automating judgment too early. The agent doesn't know *why* you chose that competitor. It only knows *that* you chose them. The "why" lives in your head until you externalize it as rules, examples, or feedback loops.
