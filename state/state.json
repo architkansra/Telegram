@@ -269,10 +269,10 @@
     "a-notion-database-trigger-that-converts-client-feedback-into": 1798048336.7479532
   },
   "warmup": {
-    "last_run": "2026-12-23 17:16",
-    "spent": 5,
+    "last_run": "2026-12-23 17:53",
+    "spent": 40,
     "queue_posts": 7,
-    "bank_posts": 3
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,
