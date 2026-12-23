@@ -1,47 +1,42 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Actually Motivate People to Earn
+# Earning Motivation Design: The Layout That Keeps Me Working
 
-I've designed pins for the money-making niche for a few years now, and the ones that consistently pull clicks aren't the flashy "make $10k overnight" graphics. They're the quiet, specific ones that make earning feel achievable. Here's how I build them.
+I build a lot of small income streams, and the hardest part was never finding tactics. It was keeping myself doing them on the days when nothing pays out. So I started designing my own motivation the same way I'd design a landing page: with a clear hierarchy, visible feedback, and one honest constraint. This is the system I actually use.
 
-## Start with the outcome, not the income
+## The 3-Block Dashboard
 
-Before I open Canva, I write one sentence: "After reading this, the viewer can do X to earn Y." If I can't fill in X and Y with concrete specifics, the pin isn't ready. "Make money online" fails. "Earn $50 this weekend selling one digital download" passes. The viewer needs a mental picture of the first dollar, not the first million.
+I keep a single Notion page as my "earning dashboard." Three blocks, top to bottom:
 
-I design around that single outcome. Everything on the pin — headline, subtext, image — points back to it. No feature lists, no brand mission statements.
+1. **The Ledger** — a table with columns: Stream, Last Payout, Amount, Next Action. Six rows maximum. If I add a seventh stream, I have to retire one. That cap is deliberate; seven streams means none of them get attention.
+2. **The Weekly Target** — one number. Not revenue, but *actions*. For me that's "5 deliverables shipped." Revenue is lagging; actions are controllable. I set it Monday, never revise it mid-week.
+3. **The Streak** — a simple counter of consecutive weeks I hit the weekly target. Current record is 11 weeks. When I break it, the number resets to zero and I write one sentence about why. No self-punishment, just data.
 
-## The layout I use 90% of the time
+## Visual Hierarchy Matters More Than People Think
 
-Canvas size: 1000 x 1500 pixels (2:3 ratio). This still performs best for vertical feed placement in my testing.
+I tried a spreadsheet first. Numbers on white cells. It worked for two weeks, then I stopped opening it. The problem: nothing *felt* like progress.
 
-- **Top third:** A headline in 48–60pt bold sans-serif, three to six words. Always a number or a concrete noun. Examples I've used: "Sell Your First Template," "3 Ways I Earned $200," "$50 in One Weekend."
-- **Middle third:** One supporting image — a screenshot of a simple dashboard, a notebook with handwritten numbers, or a phone showing a payment notification. Not stock photos of people pointing at laptops.
-- **Bottom third:** A short descriptor line (12–14pt) plus a small arrow or "Read more" cue pointing down. I avoid full sentences here; fragments scan faster.
+What fixed it was treating the dashboard like a product. The weekly target sits at the top in 28pt text, colored green only when complete. The streak sits directly beneath it in monospace. The ledger sits below the fold. The visual order matches my attention order: target first, momentum second, details last.
 
-I keep the palette to two colors plus white. Usually a dark teal or navy background with a single warm accent (coral or mustard) for the number. Three colors maximum, because more than that reads as clutter in a thumbnail.
+For Pinterest specifically, I translated this into pin designs. A "motivation pin" that performs has three zones: a bold claim at top (the target), a proof element in the middle (a streak screenshot or payout screenshot), and a small action prompt at the bottom. Pins with that structure outperform my text-only pins by roughly 4x on saves.
 
-## Typography rules I won't break
+## The Friction Rule
 
-Body text under 16pt becomes unreadable on phones, so nothing important sits below that size. I use one font family in two weights — regular and bold — never three different fonts on one pin. Kerning stays at default; manually tightened titles look fine at 2x zoom but blur on small screens.
+Every earning stream in my dashboard must pass the 10-minute test: I should be able to start working on it within 10 minutes of deciding to. If a stream requires setup, research, or waiting on someone, it doesn't get a row. It goes into a separate "pipeline" page that I review monthly.
 
-Contrast matters more than beauty. I test every pin by squinting at it on my phone from arm's length. If I can't read the headline, it's not done.
+This single rule killed three of my side projects. It also made the remaining three actually profitable.
 
-## The image choice that actually moves people
+## Numbers I Track
 
-Generic success imagery — stacks of cash, yachts, someone smiling at a laptop — underperforms in my experience. What works better: evidence. A blurred screenshot of a first sale notification. A Google Sheet with three rows filled in. A handwritten list of five product ideas. The viewer should think "I could make that," not "I could never afford that lifestyle."
+- **Shipped actions per week:** target 5, average 4.2 over the last quarter
+- **Dashboard open rate:** I log this manually. If I open it fewer than 4 times in a week, that's a red flag that I'm avoiding it
+- **Streak length:** currently 6 weeks
+- **Time from decision to first action:** tracked per stream, anything over 10 minutes gets redesigned
 
-I keep faces mostly out of these pins. When I do use one, it's a tight crop of hands working — writing, typing, packing — never a full portrait. Hands signal action; faces signal aspiration, and aspiration without a path reads as advertising.
+## The Honest Limitation
 
-## Keywording without keyword stuffing
+This system works for me because I'm self-employed and control my schedule. If you're working a full-time job with fixed hours, the "5 deliverables" target will likely break you. In that case I'd suggest dropping to 2 deliverables and measuring *minutes spent* instead of outputs. The dashboard structure stays the same; only the numbers change.
 
-I write the pin title as a sentence a real person would search: "How I sold my first digital planner on Etsy." Description stays under 250 characters and leads with the benefit, not the keyword. I add four to six tags maximum — more dilutes relevance in my experience. Alt text describes the image plainly ("Screenshot of first sale notification on phone screen"), which helps both search and accessibility.
+## One Thing I'd Do Differently
 
-## The honest trade-off
-
-Here's what I won't sugarcoat: highly specific pins convert better but expire faster. A pin titled "How I earned $50 selling stickers in March" has a short shelf life and will look dated within months, even without dates on it. The evergreen version — "How I sold my first sticker pack" — gets fewer immediate clicks but keeps pulling traffic two years later. I now build two variants of every concept: one hyper-specific for a short campaign window, one generalized for long-term storage. It doubles my workload, and I've accepted that as the cost of not having to constantly reinvent.
-
-## A final check before publishing
-
-I run through three questions: Can a stranger understand the offer in two seconds? Is there exactly one clear next action? Would I personally click this if I saw it while tired and scrolling? If any answer is no, I redesign. Most of my failed pins failed question one, and the fix was always subtracting, never adding.
-
-That's the whole system. Simple, repeatable, and boring enough to actually do every week.
+I waited too long to add the "why did I break the streak" sentence. For the first four months I just reset the counter and moved on. The sentence is what turned failures into information. Add it from day one.
