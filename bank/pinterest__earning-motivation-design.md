@@ -1,49 +1,85 @@
 # Earning motivation design
 
-# Earning Motivation Design: How I Build Pins That Make People Want to Start
+# Earning Motivation Design: How I Build Pins That Make Income Feel Reachable
 
-I spent three months making pretty pins that got saved and never clicked. The turning point was realizing I was designing for aesthetics, not for the moment someone decides "I could actually do this." Earning motivation is a specific feeling — it's not inspiration, it's a tiny belief that the gap between where someone is and where they want to be is bridgeable. Here's how I design for that.
+I design Pinterest pins for one job: make earning feel like a next step, not a fantasy. The pin has to show a believable path, a small win, and one action. If any of those three is missing, I treat the design as unfinished.
 
-## The difference between inspiration and motivation
+## The layout I reuse for every income pin
 
-Inspiration says "look what's possible." Motivation says "look what's possible *for me*." The second one requires three things in the design: a believable starting point, a visible first step, and proof the creator isn't special.
+I work on a 1000 x 1500 canvas, the standard 2:3 Pinterest size. My layout has four fixed zones:
 
-I test every pin against this: if I removed the creator's name, would it still feel achievable? If the answer is no, it's inspiration, not motivation.
+1. **Top band, 18% of height:** one headline in 44 pt bold type.
+2. **Middle block, 45%:** one visual proof element, usually a simplified screenshot-style card.
+3. **Bottom band, 22%:** three short benefit lines, each under 38 characters.
+4. **Footer strip, 15%:** one call to action and one small trust cue.
 
-## My 5-part pin structure
+I do not add extra badges, countdowns, or decorative icons. A pin with five strong elements usually outperforms a pin with twelve decorative ones because the eye knows where to land.
 
-**1. The honest starting point (top third).** Not "I made $10K in a month." Something like "I started with $0 budget and 2 hours a week." Specificity is what makes it believable. Round numbers feel invented; odd numbers feel real.
+## The headline rule: name the action, not the dream
 
-**2. The first action (middle).** One step. Not a system. "Write one pin description using this formula." When people see seven steps, they leave. When they see one step, they think "I can do that tonight."
+I avoid headlines like “Make money from home” because they are too broad to act on. I use headlines that name a specific, low-friction action:
 
-**3. The tool or template name.** Always name the actual thing. "Canva template" beats "design software." "ChatGPT prompt" beats "AI tool." Vague tools create friction because people don't know where to start shopping.
+- “Turn one template into three pin versions”
+- “Package your notes into a $9 digital product”
+- “Use one board to test one offer”
 
-**4. The timeframe with a floor, not a ceiling.** "First results in 2-4 weeks" instead of "make money fast." Floors set expectations. Ceilings create disappointment.
+The headline should tell the viewer what to do in the next ten minutes, not what life could become in six months.
 
-**5. The proof element (bottom).** A screenshot crop, a number, or a quote. Not polished. Slightly raw performs better — it reads as evidence, not marketing.
+## The proof card: make the number small and believable
 
-## The color and typography rules I actually follow
+I include one number that feels possible. I prefer a small, specific number over a large, exciting one:
 
-- One accent color, muted. Bright red and green scream "scam" now. I use a dusty terracotta or sage.
-- Headline at 60-70% of the pin height. Bigger than feels comfortable.
-- Body text minimum 24px equivalent. People read on phones. If I can't read it squinting, it's too small.
-- No more than 6 lines of text total. I count them. If it's 7, I cut one.
+- “First sale: $12”
+- “3 saves from one template”
+- “1 board, 9 pin variations”
 
-## The honest trade-off
+Large claims create distance. Small claims create momentum. The proof card is white with a 1 px border, 16 px corner radius, and one accent color. I keep the number at 64 pt and the label at 18 pt so the number carries the visual weight.
 
-This style converts slower at the top of funnel. Inspiration pins get more saves. Motivation pins get more clicks and follows. I chose clicks because my goal is an email list, not a vanity metric. If your goal is reach, you might need a hybrid — inspiration headline with motivation body. I haven't found a single format that does both well, and I stopped trying to.
+## Color and type rules I do not break
 
-## One thing I got wrong for months
+I use a simple palette:
 
-I assumed people wanted to see results. They actually want to see *process*. My highest-performing pin is a screenshot of my ugly first draft next to the final version. People don't believe the destination until they see the messy middle.
+- Background: `#F7F4EE`
+- Primary text: `#1F1F1F`
+- Accent: `#2F6F4E`
+- Muted text: `#5F5A52`
 
-## The checklist I run before publishing
+I use one sans-serif family for headlines and one for body text. Headlines are 44 pt. Body lines are 24 pt. Nothing is smaller than 18 pt. If text needs to be smaller to fit, the copy is too long.
 
-- Does it name a specific first action?
-- Is the tool or resource named exactly?
-- Does the timeframe have a floor?
-- Is there proof that isn't polished?
-- Can I read every word on a phone screen?
-- Would I believe this if I didn't know the creator?
+## The three benefit lines
 
-If I can't answer yes to all six, I don't publish. I've killed about 30% of my drafts this way, and my click-through rate went from 0.4% to 2.1% over four months.
+I write exactly three benefit lines. Each one starts with a verb:
+
+- “Save your best layouts”
+- “Reuse your winning hooks”
+- “Track clicks in one sheet”
+
+This keeps the pin focused on process. Process feels controllable. Controllable goals are easier to act on than income goals.
+
+## My design-to-publish workflow
+
+I keep the workflow boring on purpose:
+
+1. Write the headline and proof number in a notes app.
+2. Sketch the layout on paper with a black pen.
+3. Build the pin in Canva using saved brand colors and fonts.
+4. Export as PNG at 1000 x 1500.
+5. Create three variations by changing only the headline and proof number.
+6. Upload the variations to one relevant board.
+7. Log the pin URL, headline, proof number, and board name in a tracker.
+
+My tracker has six columns: `Idea`, `Draft`, `Scheduled`, `Published`, `Clicks`, `Saves`. I update it after checking Pinterest analytics. I do not judge a pin before it has enough impressions to show a stable pattern.
+
+## The CTA I use most
+
+I use one of three CTA lines:
+
+- “Save this layout”
+- “Try the template”
+- “Read the full steps”
+
+I avoid “Buy now” on a motivation pin. The pin’s job is to reduce friction and earn trust. The product page can do the selling.
+
+## How I test without overcomplicating it
+
+I compare variations
