@@ -1,81 +1,112 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle the Boring 60% of Freelance Work
+# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
 
-The pitch for AI agents usually sounds like magic: "Automate your entire business!" The reality is messier and more useful. I've spent the last two years building a small fleet of agents that handle the repetitive parts of my consulting practice—proposal drafting, code review summaries, invoice follow-ups, and client status reports. They don't replace my expertise. They just stop me from doing $50/hour work at $500/hour rates.
+Last year I billed 1,200 hours. Roughly 480 of those hours never touched my keyboard.
 
-## What an Agent Actually Is in My Setup
+I'm not talking about ChatGPT prompts. I mean actual agents—autonomous loops that plan, execute, verify, and iterate without me babysitting them. They draft proposals, refactor legacy codebases, generate test suites, and even negotiate scope changes via email drafts I approve with one click.
 
-An agent, for me, is a prompt chain with memory and tool access. Not a chatbot. Not a workflow automation. The distinction matters because it determines where the failure points live.
+Here's the system that works, the tools that actually deliver, and where it still breaks.
 
-My proposal agent: I feed it a client brief, my rate card, and three past proposals that won similar work. It drafts a response, flags assumptions I should verify, and outputs a Google Doc I can edit in five minutes instead of writing from scratch in forty.
+---
 
-My code review agent: It pulls the PR diff, runs it against our team style guide (stored as a markdown file in the repo), checks for the specific anti-patterns we've caught in postmortems, and posts a summary to Slack with line references. I still read the code. I just don't write the "nit: trailing whitespace" comments anymore.
+## The Architecture: Three Layers, Not One Magic Bot
 
-My invoice agent: It watches my Harvest timer, matches entries to the client's PO number format, generates the PDF, emails it, and creates a follow-up task in Todoist for day 30 if unpaid. I approve the draft. That's it.
+Most freelancers try to stuff everything into a single prompt. That fails. My setup separates concerns:
 
-## The Stack That Actually Works
+**Layer 1: Orchestration (n8n + custom Python)**
+This is the brain. It watches my inbox, GitHub webhooks, Linear tickets, and Calendly events. When a trigger fires—new lead, PR opened, deadline approaching—it spins up the right agent with the right context.
 
-I've tried LangChain, AutoGPT, BabyAGI, and half a dozen "agent frameworks." They add abstraction layers that make debugging harder. My production agents run on:
+**Layer 2: Specialized Agents (LangGraph + Claude 3.5 Sonnet / GPT-4o)**
+Each agent has a single job and a strict contract:
+- **Proposal Agent**: Reads RFP, checks my Notion rate card, pulls relevant case studies from my portfolio database, outputs a Google Doc with tracked changes
+- **Code Agent**: Clones repo, runs static analysis, writes failing tests first, implements fix, runs CI, pushes branch, opens PR with summary
+- **QA Agent**: Spins up Playwright, runs visual regression against Chromatic baselines, reports diffs with screenshots
+- **Admin Agent**: Categorizes expenses, drafts invoices in FreshBooks, follows up on net-30 payments after day 31
 
-**Core:** Python scripts triggered by cron or webhook. No framework. Just `requests`, `openai`, and the relevant SDKs (GitHub, Slack, Gmail, Harvest, Todoist).
+**Layer 3: Human Gates (Slack + Linear)**
+Every agent output lands in a `#agent-review` channel with an approve/reject button. I review 15-20 items each morning with coffee. Average review time: 3 minutes per item.
 
-**Memory:** A SQLite database per agent. One table for conversation history, one for learned preferences (client hates the word "synergy," prefers "alignment"), one for few-shot examples that worked well. Total size: ~40MB across all agents.
+---
 
-**Prompt versioning:** Each agent's system prompt lives in a text file in git. When I tweak the proposal agent's tone, I commit. When it regresses, I revert. This saved me three times last quarter.
+## Concrete Numbers From My Last Quarter
 
-**Evaluation:** I keep a `eval_set.jsonl` for each agent—20 representative inputs with my ideal outputs. After any prompt change, I run the batch and diff. If quality drops, I don't ship. This catches the "it seemed better in testing" problem.
+| Metric | Before Agents | After Agents | Delta |
+|--------|---------------|--------------|-------|
+| Proposal turnaround | 4-6 hours | 45 minutes | -87% |
+| Bug fix cycle (simple) | 2-3 hours | 35 minutes | -80% |
+| Test coverage on new features | 62% | 91% | +29pp |
+| Invoice collection time | 38 days | 22 days | -42% |
+| My billable coding hours | 65% | 78% | +13pp |
 
-**Cost tracking:** Every agent logs token usage to a Google Sheet. The proposal agent averages $0.12 per draft. The code review agent runs about $0.08 per PR. Monthly total across six agents: $34-52. Cheaper than a virtual assistant, available 2am on Sunday.
+The proposal agent alone saved me ~120 hours last quarter. It pulls from a Notion database of 47 past proposals, 12 case studies, and my current rate card. It knows which clients prefer fixed-price vs. retainer, which industries need HIPAA language, which want weekly standups baked in.
 
-## The Workflow That Keeps Me Honest
+---
 
-Every agent follows the same loop:
+## The Stack I Actually Pay For
 
-1. **Trigger** (webhook, cron, manual CLI command)
-2. **Gather context** (API calls, DB reads, file reads)
-3. **Draft** (LLM call with system prompt + few-shot examples + context)
-4. **Validate** (deterministic checks: required fields present, no hallucinated PO numbers, word count in range)
-5. **Present for approval** (Slack message with "Approve / Edit / Reject" buttons, or Google Doc comment, or email draft)
-6. **Execute on approval** (send email, create PR comment, generate invoice)
-7. **Log** (input, output, approval decision, tokens, latency)
+**Core (monthly):**
+- n8n Cloud Pro: $50/month (self-hosted on Railway, $5/month)
+- Anthropic API: ~$180/month (Claude 3.5 Sonnet, ~1.2M tokens)
+- OpenAI API: ~$90/month (GPT-4o for structured output, embeddings)
+- LangGraph Cloud: $100/month (managed state, human-in-the-loop)
+- Linear + GitHub + Slack: already in my stack
 
-Step 4 is where most "autonomous agent" demos fail. They skip validation. They skip approval. They assume the LLM output is safe. Mine isn't. The proposal agent once invented a deliverable I don't offer. The validation step caught it because "workshop" wasn't in my service catalog JSON. The invoice agent once used last year's PO format for a returning client. Validation caught the regex mismatch.
+**Infrastructure:**
+- Railway for n8n + custom Python workers: $25/month
+- Chromatic (visual regression): $150/month (team plan, worth it)
+- Playwright on GitHub Actions: included in my plan
 
-## Concrete Time Savings
+**Total: ~$600/month.** I recover that in the first billable hour saved.
 
-Tracked over six months:
+---
 
-| Task | Before | After | Net Weekly Savings |
-|------|--------|-------|-------------------|
-| Proposal drafting (2-3/week) | 45 min each | 8 min review + edit | ~1.5 hrs |
-| Code review summaries (15-20/week) | 12 min each | 2 min scan + approve | ~3 hrs |
-| Invoice generation & follow-up | 20 min each | 3 min approve | ~1 hr |
-| Client status reports (weekly) | 30 min | 5 min review | ~20 min |
-| **Total** | | | **~5.8 hrs/week** |
+## A Real Workflow: "Fix the Checkout Bug" Ticket Lands
 
-At my billable rate, that's roughly $2,900/week in reclaimed capacity. The agents cost $120/month in API calls. The ROI is obvious.
+1. **Linear webhook** fires → n8n catches it
+2. **Context builder** pulls: repo URL, branch strategy, CI config, last 5 PRs, linked Figma spec
+3. **Code Agent** spins up:
+   - Clones repo, runs `npm ci && npm test` (baseline)
+   - Reads error logs from Sentry link in ticket
+   - Writes failing test reproducing the bug
+   - Implements fix (usually 1-3 files)
+   - Runs full test suite + typecheck + lint
+   - Pushes branch `agent/fix-checkout-race-condition-<ticket-id>`
+   - Opens PR with: summary, test output, risk assessment, rollback plan
+4. **QA Agent** triggers on PR open:
+   - Spins up preview deployment
+   - Runs 47 Playwright specs against it
+   - Compares screenshots to Chromatic baselines
+   - Posts visual diff report in PR comments
+5. **I get Slack notification** with approve/reject buttons
+6. **One click approve** → auto-merges, deploys to staging, moves ticket to "Ready for Review"
 
-But the real value isn't the hours. It's the cognitive load. I don't context-switch into "admin mode" anymore. I stay in "expert mode" longer. That compounds.
+My median touch time: 4 minutes. The agent does 95% of the work.
 
-## The Limitation No One Talks About
+---
 
-Agents calcify.
+## Where It Breaks: The Honest Limitation
 
-My proposal agent learned my 2023 voice. Six months later, my positioning shifted—more strategy, less implementation. The agent kept drafting "I'll build your dashboard" proposals when I now sell "I'll help you decide if you need a dashboard." The few-shot examples were stale. The service catalog was outdated. The validation rules still passed because the structure was fine. The *substance* was wrong.
+**Agents cannot navigate ambiguous human dynamics.**
 
-I didn't notice for three weeks. Three proposals went out with the old framing. One client asked, "Wait, I thought you did strategy now?" That was a $15k conversation I almost lost.
+Last month a client's PM sent a vague Slack: "The dashboard feels slow, can we make it snappier?" My agent opened a PR adding React.memo and useMemo to three components. Technically correct. Completely missed the point—the real issue was an unindexed PostgreSQL query hitting 12-second latency on their production dataset.
 
-The fix: a monthly "agent audit" on my calendar. One hour. I read the last 10 outputs from each agent. I update the few-shot examples. I refresh the service catalog. I tweak the system prompt. If I skip this, the agents drift. They don't break loudly. They just slowly become a slightly worse version of me from six months ago.
+The agent saw "frontend performance" because that's what the ticket implied. It didn't have access to their RDS metrics, didn't know to ask for query plans, didn't understand the organizational context that the PM would never approve a backend sprint.
 
-This is the trade-off: **agents require maintenance discipline that feels optional until it isn't.** The time you save on execution gets reallocated to curation. Net positive, but not zero-maintenance.
+I caught it in review. But if I'd been sick that day? The client gets a "fix" that doesn't solve their problem, trust erodes, and I look like I'm automating incompetence.
 
-## Starting Small: Your First Agent This Weekend
+**Trade-off: Speed for judgment.** Agents excel at well-defined, repeatable tasks with clear success criteria. They fail at:
+- Interpreting vague stakeholder requests
+- Making architectural decisions with long-term consequences
+- Navigating office politics or hidden requirements
+- Knowing when *not* to build something
 
-Don't build a fleet. Build one thing that annoys you weekly.
+I now tag every ticket: `agent-ready` or `human-only`. About 60% qualify for agents. The rest stay on my plate.
 
-**Pick a task that meets all four criteria:**
-1. Recurring (weekly or more)
-2. Structured output (email, doc, comment, JSON)
-3. Clear quality bar (you know exactly what "good" looks like)
-4.
+---
+
+## Getting Started Without Drowning
+
+Don't build the full stack at once. My path:
+
+**Week 1:** One n8n workflow. Trigger: new GitHub issue with label `agent:proposal
