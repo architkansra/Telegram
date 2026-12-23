@@ -1,4 +1,3 @@
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T01:40:40Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T01:40:40Z"}
 {"type": "evergreen_topic", "id": "buttondown", "work": "buttondown", "detail": "work ke evergreen topics me se naya: Automation roundup", "ts": "2026-12-23T01:40:41Z"}
 {"type": "campaign_start", "id": "buttondown", "work": "buttondown", "detail": "topic: Automation roundup - 6h window, sab content works isko use karenge", "ts": "2026-12-23T01:40:41Z"}
@@ -398,3 +397,4 @@
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-23T04:33:26Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-23T04:33:52Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-23T04:34:27Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-23T04:34:55Z"}
