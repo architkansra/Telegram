@@ -32,15 +32,14 @@
   "last_commit": "708f1a905620afe4856908da19ca0668c7f0c725",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0d15\u0d4d\u0d30\u0d3f\u0d38\u0d4d\u0d31\u0d4d\u0d31\u0d4d\u0d2f\u0d3e\u0d28\u0d4b \u0d31\u0d4a\u0d23\u0d3e\u0d33\u0d4d\u0d21\u0d4b",
+    "topic": "The DEV Gift Exchange is now open! [community]",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
-    "how-a-43-year-old-marathon-runner-s-heart-attack-data-traine": 1797973127.6326942,
     "how-i-built-a-3k-month-micro-saas-using-only-ai-agents-for-c": 1797974325.193484,
     "how-i-built-a-3k-month-ai-agent-that-automates-upwork-propos": 1797974628.5459402,
     "how-i-built-a-3-2k-mo-micro-saas-using-n8n-workflows-that-au": 1797974921.457825,
@@ -259,7 +258,8 @@
     "nostr-post-about-work-that-auto-generates-a-daily-micro-task": 1798054184.6626093,
     "is-kit-reached-300-stars-100-stars-in-just-one-month-typescr": 1798054879.331121,
     "everybody-could-become-a-pi-google-research-chief-on-how-ai-": 1798058927.754642,
-    "beating-optimized-cuda-with-ordinary-rust": 1798059007.8765106
+    "beating-optimized-cuda-with-ordinary-rust": 1798059007.8765106,
+    "the-dev-gift-exchange-is-now-open-community": 1798059602.469641
   },
   "warmup": {
     "last_run": "2026-12-23 20:13",

@@ -1,11 +1,3 @@
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T19:11:38Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T19:11:38Z"}
-{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: AI’s Future May Be Smaller Than You Think - Forbes", "ts": "2026-12-23T19:11:43Z"}
-{"type": "message", "id": "261223-191144-9ad0", "target": "6168543054", "title": "✅ Posted: Publish article: AI’s Future May Be Smaller Than You Think - Forbes", "ok": true, "detail": "", "ts": "2026-12-23T19:11:45Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: avengers doomsday india box office - 6h window, sab content works isko use karenge", "ts": "2026-12-23T19:11:45Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T19:11:46Z"}
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: avengers doomsday india box office) - post BLOCK", "ts": "2026-12-23T19:11:46Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: avengers doomsday india box office", "ts": "2026-12-23T19:11:46Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): avengers doomsday india box office", "ts": "2026-12-23T19:11:46Z"}
 {"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-23T19:11:46Z"}
 {"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: harry potter tv series - 6h window, sab content works isko use karenge", "ts": "2026-12-23T19:11:46Z"}
@@ -398,3 +390,11 @@
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-23T20:58:20Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T20:59:25Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-23T20:59:25Z"}
+{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: The DEV Gift Exchange is now open! [community] - 6h window, sab content works isko use karenge", "ts": "2026-12-23T20:59:28Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T21:00:02Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T21:00:02Z"}
+{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: The DEV Gift Exchange is now open! [community]) - post BLOCK", "ts": "2026-12-23T21:00:02Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: The DEV Gift Exchange is now open! [community]", "ts": "2026-12-23T21:00:02Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): The DEV Gift Exchange is now open! [community]", "ts": "2026-12-23T21:00:02Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T21:00:55Z"}
+{"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Content automation", "ts": "2026-12-23T21:00:55Z"}
