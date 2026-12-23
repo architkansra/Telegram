@@ -1,47 +1,53 @@
 # Freelancing with AI agents
 
-# How I Run a Solo Freelance Practice With AI Agents (And Where It Breaks)
+# Freelancing with AI Agents: What Actually Works for Me
 
-I ship 12-page marketing sites in roughly 9 hours of my own time. Two years back that was a 4-day job. The difference is not that I type faster — it is that I stopped doing the typing myself.
+I freelance as a developer and technical writer, and AI agents are now a normal part of my toolkit. Not a replacement for judgment, and not a magic income multiplier. Just a set of tools that shave hours off repetitive work when I use them with clear boundaries.
 
-Here is what the actual setup looks like, what I delegate, and the one place where the whole thing falls apart.
+## What I Mean by "Agent"
 
-## The stack
+For me, an agent is a language model that can call tools in a loop: search the web, read files, run code, query a database. The loop matters. A plain chatbot answers once. An agent can try, check, and retry. That difference is what makes it useful for freelance work beyond simple text generation.
 
-I run four tools, nothing exotic:
+## Three Tasks I Delegate
 
-- **Claude Code** for scaffolding, refactoring, and writing tests. It reads my repo, runs commands, and iterates on failures.
-- **Cursor** for inline edits while I am inside a file thinking through logic.
-- **n8n** (self-hosted) for the boring glue: form submissions to Slack, lead qualification, invoice reminders, client status pings.
-- **Playwright** driven by an agent for smoke tests before I hand a build to a client.
+### 1. Prospect research
 
-No custom frameworks. No "AI operating system." Just tools that read and write files and run commands.
+I keep a Notion table of leads. For each company I want to pitch, I used to spend about twenty minutes clicking through their site, docs, and job posts. Now I run an agent with a prompt like:
 
-## What I actually delegate
+> Read these three URLs. Return JSON with: company_summary, likely_tech_stack, one_concrete_pain_point, one_idea_for_how_I_can_help, confidence_score.
 
-I split work into three buckets.
+I review the JSON before any outreach. The agent cuts research to roughly two minutes per lead, and the structured output keeps me from skimming past useful details.
 
-**Bucket 1 — Boilerplate and wiring (fully delegated).** Project setup, ESLint/Prettier config, Tailwind setup, auth scaffolding, CRUD routes, form validation, email templates. An agent writes these from a one-line spec. I review the diff and merge. This is where most of the time savings live — roughly 60% of a typical project.
+### 2. First drafts, never finals
 
-**Bucket 2 — Feature logic (delegated, then rewritten).** I describe the feature in a paragraph, let the agent produce a first pass, then rewrite the parts that touch business rules. The agent gets me to a working skeleton in minutes; I spend my hours on the decisions that actually matter to the client.
+For a blog post, I hand the agent a brief: audience, goal, three must-cover points, and a tone note. It returns an outline with headings and bullet evidence. I write the prose myself. The outline saves me about thirty minutes of staring at a blank page.
 
-**Bucket 3 — Never delegated.** Pricing, scope conversations, anything client-facing in copy, and security review of anything auth-related. Agents are confident and wrong about authorization rules more often than you would expect.
+For code, I use an agent to scaffold tests and boilerplate. I still read every line before committing. The agent is faster at typing the boring parts; I am still responsible for correctness.
 
-## A concrete project
+### 3. QA and cleanup
 
-A recent engagement: a B2B SaaS landing page plus a small admin dashboard. Fixed price, $4,800.
+Before I deliver a project, I run an agent over the repo with a checklist: lint errors, missing env examples, obvious security smells, unused dependencies. It is not a substitute for a real review, but it catches the small stuff I forget when tired.
 
-Old workflow (no agents): ~36 hours across 5 days.
-New workflow:
+## The Tools I Actually Use
 
-- Hour 0–1: scope call, write a spec doc (me).
-- Hour 1–3: agent scaffolds Next.js app, shadcn components, Supabase schema, auth, dashboard CRUD. I review and correct two mistakes (wrong RLS policy, missing env var).
-- Hour 3–6: I write the hero copy, pricing section, and case-study layout by hand. Agent fills in the remaining sections from a tone guide I wrote once.
-- Hour 6–8: Playwright agent runs flows, fixes a broken redirect, generates a Lighthouse report.
-- Hour 8–9: deploy to Vercel, write handoff doc, record a 6-minute Loom walkthrough.
+I keep the stack boring on purpose:
 
-Nine hours of my time. Same deliverable, same quality bar, same price. The margin change is the whole point — I am not cheaper, I am faster, and speed is what lets me take on more clients without hiring.
+- **Claude** for reasoning-heavy tasks like outlining and code review prompts.
+- **Cursor** for in-editor code changes and quick refactors.
+- **n8n** for automating the glue between tools, like turning a lead URL into a Notion row with the agent's JSON attached.
 
-## Pricing: charge for outcomes, not hours
+I do not chase every new framework. Switching tools costs me more than any marginal gain.
 
-This is the part freelancers get wrong. If you bill hourly, agents destroy
+## What I Charge For
+
+Clients pay for outcomes, not for how I produced them. I do not advertise "AI-powered" in proposals. I advertise faster turnaround and thoroughness, then deliver. A typical technical blog post that used to take me six hours now takes about three, and I reinvest that time into better research and editing. My rate did not drop; my margin improved.
+
+## The Honest Limitation
+
+Agents hallucinate. Confidently. I once received a beautifully written summary of a company's product that was half wrong because the agent invented features from marketing language. That is the trade-off: speed versus verification. My rule is simple. Nothing leaves my desk for a client without a human pass. If I cannot verify a claim in five minutes, the agent's output goes in the trash, not the deliverable.
+
+There is also a privacy line. I never paste client code, internal docs, or credentials into a hosted agent. For sensitive work, I use local models or redact aggressively. Convenience is not worth a breach.
+
+## If You Want to Start
+
+Pick one repetitive task that eats at least thirty minutes a week. Write a prompt with a strict output format. Run it ten times. Keep a note of every mistake it makes. Adjust the prompt until the mistake rate is tolerable, then add a human review step. That is the whole system. The agents get better, but only if your instructions get better first.
