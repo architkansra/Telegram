@@ -1,45 +1,49 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: The Workflow That Cut My Delivery Time in Half
+# How I Run a Freelance Practice With AI Agents (And What Still Breaks)
 
-Earlier in my freelance career I was the bottleneck on every project. A client would ask for a small CRUD API, I'd estimate five days, and by day three I'd be deep in boilerplate, auth wiring, and migration scripts. I still write the hard parts by hand, but an AI agent does the scaffolding, and I ship the same scope in two days without raising my rates.
+I charge clients $150/hour for architecture work. I deliver about 30 billable hours a week. That number used to require me sitting at a desk 55 hours a week. Now it requires roughly 35. The difference is not hustle. It is a small fleet of AI agents I have wired into my freelance workflow over the past couple of years, each one doing a narrow job I used to do by hand.
 
-Here's the workflow I actually use, with the numbers that matter.
+This post is the honest version of that setup. What works, what does not, and the one trade-off I keep having to explain to clients.
 
-## 1. Scope the job like an agent can't
+## The Five Agents I Actually Use
 
-Agents are good at filling in patterns, terrible at deciding boundaries. Before I touch any tool, I write a one-page spec in plain English: endpoints, request/response shapes, auth model, error format, and the three or four edge cases that would embarrass me if I missed them. That document becomes the contract I hold the agent to.
+I run five agents. Not one "do everything" agent. Five small ones with tight scopes. Each is a separate prompt chain with a defined input, a defined output, and a review step I do myself.
 
-If I can't describe the feature in a page, the scope is too fuzzy for an agent and usually too fuzzy for a fixed-price quote. I split it.
+**1. The scope clarifier.** Client sends a vague brief. I feed it to this agent with my standard intake questionnaire. It returns a structured list of missing requirements, assumptions it flagged, and three questions I should ask before quoting. Input: a paragraph of client text. Output: a markdown document. Time saved: about 40 minutes per new lead.
 
-## 2. Let the agent scaffold, not decide
+**2. The proposal drafter.** Once I have requirements, this agent generates a first-pass proposal using my own template. It fills in scope, deliverables, timeline, and a price anchored to my rate card. I rewrite roughly 30% of it. Time saved: about 90 minutes per proposal.
 
-I keep two tools in rotation: Cursor for interactive work and Claude Code for longer, multi-file tasks. Aider is my fallback when I want a plain terminal loop I can script. The rule is simple: the agent writes the boring 80 percent, I write the 20 percent that carries risk.
+**3. The code scaffolder.** For greenfield projects I give it a data model and a framework choice. It produces a repo skeleton with routing, models, migrations, and a Dockerfile. I have used this on Laravel, Rails, and FastAPI projects. It gets about 80% right. The remaining 20% is where I earn my money.
 
-A typical flow for a new service:
+**4. The test writer.** After I write a feature, I hand it the diff. It writes unit tests for the new code paths. Coverage jumps from my usual 60% to about 85% without me writing another line. I still review every test because it occasionally asserts the wrong behavior.
 
-- I paste the spec into the agent and ask for the project skeleton: router, models, migrations, Dockerfile, and a Makefile.
-- I ask for one endpoint at a time, with the request/response types explicit in the prompt.
-- I never let the agent touch secrets, env loading, or deployment config. Those are five-line files and the blast radius of a mistake is too high.
+**5. The status reporter.** Friday afternoon I paste my commit log and ticket updates into this agent. It produces a client-facing weekly status email in my voice. I edit one or two sentences and send. Time saved: 30 minutes per client per week.
 
-On a recent $1,400 fixed-price API, the scaffold took about ninety minutes of agent time. Doing it by hand used to take a full day.
+## What I Deliberately Do Not Automate
 
-## 3. Tests are the contract
+Three things. I do not let agents talk to clients directly. I do not let agents deploy. I do not let agents quote prices without my review. The first is a trust decision. The second is a risk decision. The third is a money decision.
 
-This is the step most people skip, and it's where agents earn their keep or burn your reputation. I generate tests with the agent, then rewrite the assertions myself.
+The money decision matters most. Early on I let the proposal agent suggest a price and I accepted it twice. Both times it underpriced by about 20% because it did not know the client's industry. I now treat its price suggestion as a floor, not an answer.
 
-My checklist before I call anything done:
+## The Honest Limitation
 
-- Every endpoint has a happy-path test and at least two failure cases.
-- I add one integration test that hits a real database, not mocks, because agents love to mock things into passing.
-- I run the suite three times in a row. Flaky tests from agent-generated async code are common, and I'd rather find them than my client.
+Here is the trade-off I keep explaining to clients. AI agents make me faster at producing work. They do not make the work better. The architecture decisions, the edge cases I catch in review, the judgment calls about what not to build — that is still me. When a client asks "did AI write this," I say "AI drafted it, I designed it, and I take responsibility for it." That sentence has cost me two contracts and won me six. Net positive, but not universal.
 
-The test suite is what lets me trust the code I didn't write. Without it, I'm just shipping a stranger's work with my name on it.
+The other limitation is maintenance. These agents break when the underlying models update. About once a quarter a prompt that worked cleanly starts producing garbage and I spend an afternoon fixing it. I budget roughly one day per quarter for agent maintenance. If you are not willing to do that, do not build the system. A broken agent in your workflow is worse than no agent.
 
-## 4. Review like a maintainer, not an author
+## How to Start If You Want To
 
-When I review my own hand-written code, I skim. When I review agent output, I read every line, and I run `git diff` with no filters. Agents produce plausible code: correct imports, reasonable names, and a subtle bug buried in the middle of a happy path.
+Do not build five agents. Build one. Pick the task you find most tedious and most repeatable. For most freelancers that is proposals or status updates. Write a prompt. Test it on ten real examples. Measure the time saved against the time spent tweaking. If the ratio is worse than 3:1 after two weeks, kill it.
 
-I look specifically for:
+If it works, add a second agent only after the first one has run cleanly for a month. The failure mode I see most often is freelancers building an elaborate multi-agent pipeline before validating that any single step saves time. Pipelines amplify errors. Get one link solid, then chain.
 
-- N+1 queries in any
+## Numbers That Matter
+
+- 30 billable hours per week, 35 total hours worked. That ratio was 30/55 before agents.
+- Proposal turnaround dropped from one day to about two hours.
+- Test coverage went from ~60% to ~85%.
+- Agent maintenance costs me roughly one day per quarter.
+- Two lost contracts from the "did AI write this" conversation. Six won because the delivery speed was visible.
+
+The work did not get easier. It got faster. Those are different things, and clients can tell the difference.
