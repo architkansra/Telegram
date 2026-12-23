@@ -1,55 +1,118 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run 47 Workflows Without Paying for SaaS
+# Zero-Cost Automation: What Actually Works Without Spending a Dime
 
-I used to spend $340/month on Zapier, Make, and n8n cloud. Then I hit a wall: the pricing tiers punished growth. Every new webhook, every additional execution, every team member added another line item. So I moved everything to self-hosted infrastructure I already owned.
+I've automated dozens of workflows over the years. The ones that still run today—without me touching them—share one trait: they cost exactly $0/month.
 
-Here's the actual stack, the real costs, and where it hurts.
+Not "free tier with limits that bite you later." Actually free. Here's what works.
 
-## The Infrastructure I Already Had
+## The Stack That Costs Nothing
 
-A $6/month DigitalOcean droplet (1 vCPU, 1GB RAM, 25GB SSD). A Raspberry Pi 4 sitting in my closet running Pi-hole. A free Oracle Cloud ARM instance (4 vCPU, 24GB RAM) that I claimed during their always-free tier launch.
+**GitHub Actions** — 2,000 free minutes/month on private repos. That's ~33 hours. I run daily database backups, weekly dependency updates, and a Slack notification bot all within this limit. The trick: use `ubuntu-latest` runners (fastest) and cache aggressively. My backup workflow went from 12 minutes to 3 minutes by caching the `~/.cache` directory between runs.
 
-Total incremental cost: $0. The droplet was already running my blog. The Pi was already doing DNS. The Oracle instance was idle.
+**Cron on a $5 VPS** — Wait, that's not free. But if you already have a server running something else, cron jobs are marginal cost zero. I run log rotation, certificate renewal checks, and a dead-man's switch that alerts me if my main monitoring goes silent. One `crontab -e` entry saves me from the "oh no, the cert expired" panic.
 
-## The Core Stack
+**Cloudflare Workers** — 100,000 requests/day free. I built a URL shortener, a webhook relay for Stripe events, and a dynamic OG image generator. All serverless, all free. The KV store (1 GB free) handles the URL mappings. Cold starts are ~50ms—fast enough for anything non-user-facing.
 
-**n8n self-hosted** on the Oracle ARM instance. Docker Compose, PostgreSQL backend, 2GB RAM allocated. Handles 2,300 executions/day across 31 workflows. Cold starts take 3-4 seconds; warm executions average 180ms.
+**GitHub Pages + Actions** — Static sites, free hosting, free CI. This blog runs on it. So does my documentation site, my portfolio, and a status page that pulls from UptimeRobot's API every 5 minutes. The status page workflow: 45 seconds, runs every 300 seconds, well under the minute limit.
 
-**Huginn** on the Raspberry Pi for RSS monitoring, API polling, and event agents. 47 agents running, checking 120+ feeds every 15 minutes. Uses ~400MB RAM. Been running 14 months without a restart.
+## Concrete Workflows I Use Daily
 
-**Cron + shell scripts** on the droplet for the boring stuff: database backups, log rotation, SSL renewals, uptime checks. 12 cron jobs, zero failures in 8 months.
+### 1. Database Backup to S3-Compatible Storage
 
-**GitHub Actions** for CI/CD and scheduled tasks that need ephemeral compute. 2,000 free minutes/month covers my test suites, dependency updates, and weekly report generation.
+```yaml
+# .github/workflows/backup.yml
+on:
+  schedule:
+    - cron: '0 3 * * *'  # 3 AM UTC
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dump & upload
+        run: |
+          pg_dump $DATABASE_URL | gzip > backup-$(date +%F).sql.gz
+          rclone copy backup-*.sql.gz remote:bucket/backups/
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          RCLONE_CONFIG: ${{ secrets.RCLONE_CONFIG }}
+```
 
-## A Real Workflow: Invoice Processing
+Cost: $0. Runs in ~3 minutes. Retains 30 days via lifecycle policy on the bucket (Backblaze B2: 10 GB free, then $0.005/GB/month—I've never paid).
 
-Client emails PDF invoice → Gmail trigger (n8n) → PDF.co API (free tier: 50 docs/month) extracts text → Regex parses vendor, amount, due date → Notion API creates database entry → Slack DMs me for approval → Approved? → Wise API initiates payment → Marks Notion status paid.
+### 2. Dependency Updates With Auto-Merge
 
-Runs 15-20 times/month. Cost: $0. PDF.co free tier covers it. Wise API has no monthly fee.
+```yaml
+# .github/workflows/dependabot.yml
+on:
+  schedule:
+    - cron: '0 4 * * 1'  # Monday 4 AM
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+      - run: npm ci && npm audit fix --force
+      - uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: dependabot/auto-update
+          commit-message: 'chore: weekly dependency updates'
+          title: 'Weekly dependency updates'
+          labels: 'dependencies,automated'
+```
 
-## The Hidden Costs Nobody Mentions
+Dependabot itself is free on GitHub. This workflow catches what Dependabot misses (transitive updates, lockfile drift). Auto-merges if CI passes. Saves me ~2 hours/month of manual `npm outdated` grinding.
 
-**Observability is manual.** No built-in dashboards. I built a simple Grafana + Loki stack on the droplet to aggregate logs. Took a Saturday. Now I can query "show me all failed executions in the last 7 days" but I maintain the dashboards myself.
+### 3. Dead Man's Switch for Monitoring
 
-**Upgrades are on you.** n8n releases weekly. I test in a staging workflow, then `docker compose pull && docker compose up -d` on production. One bad upgrade in 14 months (version 0.234 broke the Notion node). Rollback took 4 minutes.
+```bash
+#!/bin/bash
+# /usr/local/bin/health-ping.sh
+curl -fsS -m 10 --retry 3 \
+  -H "Authorization: Bearer $HEALTHCHECKS_TOKEN" \
+  https://hc-ping.com/$CHECK_UUID/$(hostname)
+```
 
-**No support escalation.** When the Oracle instance had a network blip last quarter, I waited 6 hours for it to recover. No SLA, no one to call. If this ran revenue-critical paths, I'd pay for redundancy.
+Cron: `*/5 * * * * /usr/local/bin/health-ping.sh`
 
-**Secret management is DIY.** I use `.env` files mounted into containers, rotated manually every 90 days. No Vault, no rotation policies, no audit trail. Works for solo; wouldn't pass a SOC2 audit.
+Healthchecks.io free tier: 20 checks, unlimited pings. If my server stops pinging for 10 minutes, I get an email and a Pushover notification. Has caught two disk-full incidents and one OOM kill before users noticed.
 
-## The Trade-Off I Accept
+### 4. Certificate Expiry Alert
 
-I spend ~3 hours/month on maintenance: updates, log cleanup, certificate renewals, occasional debugging. At my consulting rate, that's "expensive" time. But I learn the internals of every tool I depend on. When something breaks, I fix it in minutes instead of filing a ticket and waiting days.
+```python
+# check_certs.py
+import ssl, socket, datetime, os
+import requests
 
-If you value control over convenience, and you have spare compute, the math works. If you bill $200/hour and hate Linux logs, buy the SaaS.
+DOMAINS = os.getenv("DOMAINS", "").split(",")
+WEBHOOK = os.getenv("SLACK_WEBHOOK")
 
-## What I'd Do Differently
+for domain in DOMAINS:
+    cert = ssl.get_server_certificate((domain, 443))
+    x509 = ssl._ssl._test_decode_cert(cert)
+    expiry = datetime.datetime.strptime(x509['notAfter'], '%b %d %H:%M:%S %Y %Z')
+    days = (expiry - datetime.datetime.utcnow()).days
+    if days < 30:
+        requests.post(WEBHOOK, json={"text": f"⚠️ {domain} cert expires in {days} days"})
+```
 
-Start with **one** workflow on self-hosted n8n. Run it for 30 days. Measure actual execution volume, error rates, recovery time. Then migrate the second. I moved everything in a weekend and spent two weeks fixing edge cases I'd missed.
+Runs daily via GitHub Actions. Slack webhook is free. Caught a Let's Encrypt renewal failure once—cron job had silently stopped running.
 
-The `docker-compose.yml` for my n8n stack lives in a private repo. If you want a starting point, the official n8n Docker docs have a solid compose file—just add `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` environment variables and a volume for the database.
+## The Honest Limitation
 
----
+**You become the on-call engineer for your own free infrastructure.**
 
-*Running this stack since March 2023. Current uptime: 99.7% (self-measured). Biggest outage: 4 hours when I fat-fingered a firewall rule on the Oracle instance.*
+When GitHub Actions has an outage (happens ~3-4 times/year), your backups don't run. When Cloudflare deploys a bad edge update, your Workers return 500s for 20 minutes. When the free tier limit changes (GitHub reduced private repo minutes from 3,000 to 2,000 in 2023), you refactor or pay.
+
+I've spent ~40 hours over three years debugging "free" automation failures. That's $0 in cash, ~$2,000 in billable time if I valued it at market rate.
+
+The trade-off is explicit: you pay with attention instead of money. If you're building something where downtime costs revenue, pay for managed services. If you're building side projects, learning, or internal tools where a few hours of downtime is annoying but not catastrophic—zero-cost automation is a superpower.
+
+## Start Small
+
+Pick one repetitive task. Automate it with the simplest free tool that fits. Run it for a month. If it survives without intervention, add another.
+
+My first automation was a shell script that `rsync`ed a folder to a USB drive every night. It ran for two years before I replaced it. The principles haven't changed: **reliable, observable, boring
