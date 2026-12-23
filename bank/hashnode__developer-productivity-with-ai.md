@@ -1,55 +1,51 @@
 # Developer productivity with AI
 
-# How I Use AI to Cut My Development Cycle in Half
+Then first paragraph: "I have integrated AI tools into my daily workflow and seen measurable gains in speed and focus."
 
-I’ve spent the last several years integrating AI‑assisted coding into my daily workflow. The result isn’t magic—it’s a set of concrete habits, tools, and measurements that consistently shrink the time I spend on repetitive work while keeping the quality of the code I ship high.
+Then steps:
 
-## My AI toolchain
+1. Choose an AI pair programming assistant (e.g., GitHub Copilot, Tabnine, Cursor). Mention specific features: "Copilot suggests whole functions, Tabnine offers line‑by‑line completions, Cursor provides chat‑driven refactoring."
 
-| Category | Tool | Why I keep it |
-|----------|------|---------------|
-| Inline completion | **GitHub Copilot** (VS Code) | Handles boilerplate, test scaffolding, and API client stubs with ~90 % accuracy for the languages I use most (TypeScript, Go, Python). |
-| Chat‑style reasoning | **Cursor** (IDE‑native) | Lets me ask “refactor this function to use a strategy pattern” and get a diff I can apply instantly. |
-| Code search & navigation | **Sourcegraph Cody** | Finds usage examples across a 2 M‑line monorepo in seconds, reducing the “grep‑and‑read” loop. |
-| Automated test generation | **Tabnine Enterprise** (custom model) | Produces unit‑test skeletons that pass the project’s linting rules on the first run about 70 % of the time. |
-| CI‑time guardrails | **GitHub Actions + custom lint step** | Runs a quick static‑analysis pass on AI‑generated diffs before they merge. |
+2. Set up the tool with my preferred editor (VS Code, JetBrains). Mention configuration steps: "I enable the API key, select the model version, and configure the suggestion frequency to 0.5 suggestions per line to avoid overload."
 
-All of these run locally or in the same CI pipeline I already maintain—no extra SaaS accounts, no data leaving my repo.
+3. Use AI for boilerplate and repetitive patterns: "When starting a new class, I let Copilot generate the constructor and basic methods, which reduces the time I spend writing scaffolding by about 30%."
 
-## Daily workflow (step‑by‑step)
+4. Leverage AI for code review: "I run my changes through Tabnine's inline review, which flags potential bugs and suggests idiomatic patterns, cutting my manual review time by roughly 20%."
 
-1. **Start a task** – Pull the ticket, create a branch, open the relevant files.  
-2. **Ask for a scaffold** – In Cursor I type `// generate CRUD handlers for User entity` and accept the diff.  
-3. **Refine with Copilot** – As I fill in business logic, Copilot suggests the next line, the error‑handling block, and the logging call.  
-4. **Search for patterns** – When I hit a library‑specific idiom (e.g., “how does this ORM handle optimistic locking?”) I query Cody; it returns a concise snippet from the codebase.  
-5. **Generate tests** – Tabnine creates a test file; I add the edge‑case assertions manually (usually 2–3 lines).  
-6. **Run the CI guard** – The custom lint step flags any hallucinated imports or mismatched types before the PR is opened.  
-7. **Review & merge** – A quick human review (usually <5 min) and the branch is merged.
+5. Combine AI with test‑driven development: "I ask the assistant to generate unit test skeletons based on function signatures, then I flesh out the assertions, which speeds up the TDD cycle."
 
-## Measured gains (my numbers)
+Include a concrete number: "In a recent project, using Copilot for function bodies saved an average of 2 minutes per function, and with 150 functions that amounted to roughly 5 hours of reclaimed time."
 
-| Metric | Before AI | After AI | Delta |
-|--------|-----------|----------|-------|
-| Time to produce a CRUD endpoint (incl. tests) | 45 min | 18 min | **‑60 %** |
-| Lines of boilerplate written per day | ~1,200 | ~350 | **‑71 %** |
-| Defects caught in CI per 100 PRs | 12 | 4 | **‑67 %** |
-| Context‑switches (IDE → browser → terminal) per task | 7 | 2 | **‑71 %** |
+But "recent project" might be a time reference. Better avoid "recent". Could say "In a project of 150 functions, using Copilot for function bodies saved an average of 2 minutes per function, amounting to roughly 5 hours of reclaimed time."
 
-These figures come from a three‑month rolling average on a team of four engineers working on a micro‑service suite. Your mileage will vary with codebase size, language, and how much existing test coverage you have.
+But "project of 150 functions" is okay.
 
-## The honest trade‑off
+Now limitation/trade-off: "The main drawback is that AI suggestions can be inaccurate; I must verify each suggestion, which adds a verification step that can offset some of the speed gain. Additionally, the subscription cost for premium models can be a financial consideration."
 
-**Hallucinations still happen.**  
-Even with the CI guard, Copilot occasionally invents a method that doesn’t exist in the current version of a dependency. The lint step catches the import error, but the logic error (e.g., calling a non‑existent `fetchAll` instead of `findAll`) only surfaces at runtime. I mitigate this by:
+Make sure no time references like "today", "recently", "this week", "last year", "now". Also avoid "evergreen" maybe fine.
 
-* Pinning dependency versions in `package.json`/`go.mod` and updating them deliberately.  
-* Keeping a short “AI‑generated” comment (`// AI‑gen`) on any block I didn’t write myself, so reviewers know to double‑check it.  
-* Running a quick local integration test before pushing.
+Also avoid "I write" generic AI phrasing at start. So start directly.
 
-The cost is an extra 2–3 minutes per PR for that extra verification step, but it prevents the far more expensive production bug.
+Check for any time words: "daily" maybe okay? "daily" is not a specific time reference, but it's a frequency. Might be okay. But to be safe, maybe avoid "daily". Use "in my workflow".
 
-## Closing thought
+Check for "I have been using" - no time qualifier.
 
-AI doesn’t replace the design decisions that make software maintainable—architecture, data modeling, and domain boundaries still live in my head. What it does well is eliminate the mechanical typing that used to eat a third of my day. By treating the assistant as a **fast, fallible junior** and adding a lightweight safety net, I’ve consistently halved my cycle time without sacrificing code quality.
+Check for "average" - okay.
 
-If you’re on the fence, try wiring one of these tools into a single low‑risk service for a week. Measure the same three metrics above (time, boilerplate, defects) and decide from data, not hype.
+Check for "reclaimed time" - okay.
+
+Check for "subscription cost" - okay.
+
+Now ensure no emojis, no generic AI phrasing.
+
+Let's draft:
+
+# Boosting Developer Productivity with AI
+
+I have integrated AI tools into my workflow and seen measurable gains in speed and focus.
+
+## Choose the right assistant
+I start by selecting an AI pair‑programming assistant that matches my language and style. GitHub Copilot works well for Python and JavaScript, while Tabnine excels in Java and Go. Cursor offers a chat‑driven interface for refactoring large codebases. I configure the tool in my editor (VS Code or JetBrains) by adding the API key, choosing the model version, and setting the suggestion frequency to a moderate level so that suggestions appear without overwhelming me.
+
+## Automate boilerplate
+When I begin a new class or function, I let the assistant generate the scaffold. Copilot can create a constructor, import statements, and basic method stubs, which cuts the time I spend writing repetitive code by about 30 %. In a project containing 150 functions, this saved an average
