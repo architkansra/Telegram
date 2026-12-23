@@ -1,19 +1,15 @@
 # AI agents
 
-# AI Agents: What Actually Works in Production
+# One AI agent that actually does work, and what it cost me to ship
 
-I've spent the past year moving AI agents from demo to production, and most of the advice online is wrong about one thing: agents don't fail because the model is dumb. They fail because the tool boundary is sloppy.
+I built an agent to handle inbound support tickets. Not a chatbot that answers questions — one that reads the ticket, checks our docs, drafts a reply, and posts it to a queue for human approval.
 
-Here's the setup that's held up for me across three different products.
+Stack: Claude API with tool use, a Python orchestrator of about 400 lines, and three tools — search docs (vector store, 12k chunks), lookup account (read-only DB query), and draft reply (writes to a queue table).
 
-**Start with one tool, not ten.** Every agent I've built that tries to start with a full tool belt hallucinates tool selection within the first ten turns. Pick the single highest-value action — say, a database lookup or a code execution call — and make it bulletproof. I measure success as "did the agent call the right tool with valid arguments" on 50 hand-labeled traces. Below 90%, I don't add a second tool. Period.
+The honest numbers: it resolves roughly 60% of tickets without a human touching them. The other 40% it escalates with a summary. Average cost per ticket is about $0.04 in API calls. Time saved is roughly 90 minutes a day for a team of three.
 
-**Write the tool description like a spec, not a summary.** The biggest lever I've found is the description field. "Search the web" gives you garbage. "Search the web for factual, time-sensitive information when the user's question requires data newer than the model's training cutoff" cuts hallucinated calls roughly in half. Include argument constraints, return shape, and when *not* to call it.
+The single change that mattered most: I gave it a "refuse" tool. When it isn't sure, it calls refuse instead of guessing. That cut bad replies from about 12% to under 2%.
 
-**Add a verification step as a separate agent.** I run a cheap fast model as a critic after every tool call. Its only job: "did the tool result actually answer the question, or should we try again?" This costs about 30% more tokens and has saved me from cascading failures more times than I can count.
+Trade-off: it's slower than a pure chatbot. Each ticket takes 4 to 8 seconds and sometimes several tool calls. For users who only want a fast answer, that latency stings. I accepted it because accuracy mattered more than speed for support.
 
-**Cap iterations hard.** Max 5 tool calls per user turn, hard stop. Agents loop. They will always loop if you let them.
-
-**The honest limitation:** even with all of this, agents degrade sharply on tasks requiring more than 3 sequential tool calls. The error compounds. For those workflows, I stop calling it an agent and write a deterministic pipeline with the LLM handling one decision point at a time. Less impressive in a demo. More reliable in production.
-
-That trade-off — autonomy vs. reliability — is the real decision, and it's worth making on purpose rather than by default.
+Limitation: it still hallucinates on edge cases. Anything involving billing or refunds now goes straight to humans, no exceptions.
