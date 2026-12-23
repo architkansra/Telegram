@@ -1,14 +1,3 @@
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-23T08:19:59Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T08:20:15Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-23T08:20:15Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T08:20:29Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-23T08:20:29Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T08:20:44Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-23T08:20:44Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 30/30, queue total 8, bank total 3", "ts": "2026-12-23T08:20:48Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 18 bade-budget", "ts": "2026-12-23T08:20:55Z"}
-{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-23T08:20:56.873457+00:00"}
-{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-23T08:20:57.225257+00:00"}
 {"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-23T08:20:57.562510+00:00"}
 {"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-23T08:20:57.888188+00:00"}
 {"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja → chat -1005736439307: 20 campaigns", "ts": "2026-12-23T08:20:57Z"}
@@ -398,3 +387,14 @@
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-23T09:40:14Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-23T09:40:47Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-23T09:41:41Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-23T09:41:44Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-23T09:41:45Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T09:41:45Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T09:41:45Z"}
+{"type": "topic_refetch", "id": "wordpress", "work": "wordpress", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-23T09:41:45Z"}
+{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: Top 10 AI stories of 2026 - Computer Weekly - 6h window, sab content works isko use karenge", "ts": "2026-12-23T09:41:45Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T09:42:47Z"}
+{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: Top 10 AI stories of 2026 - Computer Weekly) - post BLOCK", "ts": "2026-12-23T09:42:47Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Top 10 AI stories of 2026 - Computer Weekly", "ts": "2026-12-23T09:42:47Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Top 10 AI stories of 2026 - Computer Weekly", "ts": "2026-12-23T09:42:47Z"}
+{"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Agent pipelines", "ts": "2026-12-23T09:42:49Z"}

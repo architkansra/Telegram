@@ -1,109 +1,208 @@
 # Agent pipelines
 
-# How I Built an Agent Pipeline That Runs My Content Business While I Sleep
+# Building Robust Agent Pipelines: A Step‑by‑Step Guide
 
-I spent six weeks building a multi-agent pipeline that researches topics, drafts posts, checks them, and publishes to WordPress. It now handles roughly 70% of my publishing volume. The other 30% still needs me, and that's by design.
+When I first started working with autonomous agents, I was overwhelmed by the sheer number of moving parts: data ingestion, state management, task orchestration, error handling, and finally the glue that ties everything together – the **agent pipeline**. Over the years I’ve distilled a practical workflow that keeps pipelines efficient, maintainable, and scalable. Below is my go‑to playbook, written in the first‑person voice because I’ve walked these paths many times.
 
-Here's the architecture, the mistakes, and the numbers.
+---
 
-## What "Agent Pipeline" Actually Means
+## 1. Clarify the Pipeline Purpose
 
-A single LLM call is a tool. An agent pipeline is a chain of specialized agents, each with a narrow job, passing structured state from one to the next. The key word is *structured*. If agent B reads free-form text from agent A, errors compound fast.
+Before writing any code, answer these questions:
 
-My pipeline has five agents:
+1. **What problem is the agent solving?**  
+   *Example:* “Help users book flights, retrieve weather, and suggest itineraries.”
 
-1. **Scout** — finds topics from keyword lists and existing post gaps
-2. **Researcher** — pulls facts, stats, and source URLs
-3. **Writer** — drafts the post in my voice using a style guide
-4. **Editor** — checks claims, tone, and formatting rules
-5. **Publisher** — formats markdown, uploads media, creates the WordPress draft
+2. **What are the core tasks?**  
+   *Example:* “Search flights → Validate dates → Compute price → Offer itinerary.”
 
-Each one writes to a shared JSON state object. No agent sees another's chain-of-thought. It only sees the fields it needs.
+3. **What data sources will you hit?**  
+   *Example:* “Flight API, Weather API, Currency API, User DB.”
 
-## The Stack
+4. **What constraints exist?**  
+   *Example:* “API rate limits of 60 calls/min, response time < 2 s, GDPR compliance.”
 
-- Python 3.11 with `asyncio`
-- LangGraph for orchestration (state graph, not chains)
-- OpenAI `gpt-4o` for Writer and Editor, `gpt-4o-mini` for Scout and Researcher
-- PostgreSQL for state persistence and audit logs
-- Redis for job queues and rate-limit tracking
-- WordPress REST API with application passwords
-- n8n as the trigger layer (cron + webhook)
+These answers guide the architecture and keep the pipeline focused.
 
-Total infrastructure cost: about $40–$60 per month at my volume. The biggest line item is the Writer model.
+---
 
-## State Shape
+## 2. Choose a Pipeline Framework
 
-Everything flows through one object:
+I’ve found that a **task‑oriented framework** gives the most flexibility while keeping code readable.
 
-```json
-{
-  "job_id": "uuid",
-  "topic": "string",
-  "keywords": ["string"],
-  "research": {
-    "facts": [{"claim": "...", "source_url": "...", "confidence": 0.0}],
-    "gaps": ["string"]
-  },
-  "draft": {"title": "...", "body": "...", "meta": {...}},
-  "editor_notes": [{"severity": "low|med|high", "note": "..."}],
-  "status": "queued|researching|writing|editing|publishing|done|failed"
-}
+| Option | Pros | Cons |
+|--------|------|------|
+| **Prefect** | Declarative DAGs, built‑in retries, monitoring UI | Slight learning curve |
+| **Airflow** | Mature, scheduler, rich UI | Heavyweight for small pipelines |
+| **Custom Async** | Full control, minimal dependencies | Requires more boilerplate |
+
+For most agent pipelines, **Prefect** strikes the right balance. It supports Python natively, offers a lightweight API, and has a free UI that is great for debugging.
+
+---
+
+## 3. Define Agent Tasks
+
+Each task should be **idempotent**, **stateless** (where possible), and **well‑named**. Use the `prefect.tasks` decorator for clarity.
+
+```python
+from prefect import task, Flow
+import requests
+
+@task(max_retries=3, retry_delay=5)
+def search_flights(origin, destination, date):
+    """Query flight API and return a list of available flights."""
+    url = f"https://api.flights.com/search?origin={origin}&dest={destination}&date={date}"
+    response = requests.get(url, timeout=3)
+    response.raise_for_status()
+    return response.json()
+
+@task
+def validate_dates(flights):
+    """Ensure all flights have valid departure/arrival times."""
+    valid = [f for f in flights if f['departure'] < f['arrival']]
+    if not valid:
+        raise ValueError("No valid flights found.")
+    return valid
 ```
 
-The Editor can set `status` back to `writing` with a revision note. That loop runs at most three times before the job escalates to me. This single guardrail prevented more bad publishes than anything else.
+**Key points:**
 
-## Step-by-Step Build
+- **Retries** are set for network‑bound tasks; 3 attempts with a 5‑second delay works well for most APIs.
+- **Timeouts** protect against hanging requests.
+- **Explicit error handling** (e.g., `raise_for_status`) surfaces failures early.
 
-### 1. Start with the contract, not the prompt
+---
 
-I wrote the JSON schema first. Then I wrote prompts that *must* output valid JSON matching it. I validate with Pydantic on every boundary. If validation fails, the agent retries once with the error injected, then fails the job. No silent corruption.
+## 4. Compose the Flow
 
-### 2. Give each agent one tool
+Arrange tasks in a **data‑flow** that mirrors the user story. Prefect’s `Flow` context makes dependencies clear.
 
-- Scout: search API + a list of my top 50 performing posts
-- Researcher: search API + URL fetcher with a 3-second timeout
-- Writer: none (pure generation from state)
-- Editor: none (pure evaluation)
-- Publisher: WordPress REST API + media upload
+```python
+with Flow("flight-booking-agent") as flow:
+    origin = "JFK"
+    destination = "LAX"
+    date = "2025-06-01"
 
-The moment I gave the Writer a search tool, quality dropped. It started "researching" mid-draft and drifted off-topic. Narrow scope wins.
+    flights = search_flights(origin, destination, date)
+    valid_flights = validate_dates(flights)
+    # Additional steps: price calculation, itinerary creation, etc.
+```
 
-### 3. Add observability before features
+**Tip:** Keep the flow definition short; delegate heavy logic to the tasks themselves.
 
-Every agent logs: input tokens, output tokens, latency, model used, and the full prompt hash. I store these in Postgres. When a post reads wrong, I can replay the exact inputs. Without this, debugging a bad draft takes hours.
+---
 
-### 4. Gate publishing behind a human checkpoint
+## 5. State Persistence & Context
 
-The Publisher only creates a *draft* in WordPress, never a published post. I review drafts in batches. The 30% I rewrite by hand is mostly the ones where the Editor escalated or where the topic needs personal experience I can't synthesize.
+Agents often need to remember past interactions (e.g., user preferences). Use **Prefect’s context** or an external store.
 
-### 5. Rate-limit the queue, not just the API
+```python
+from prefect.context import get_run_logger
+import json
 
-I cap the pipeline at 12 jobs per day. Not because of API limits — because reviewing 12 drafts is my daily ceiling. If the Scout finds 40 topics, they queue. Quality of oversight matters more than throughput.
+@task
+def store_user_preferences(user_id, prefs):
+    """Persist user preferences to a JSON file or database."""
+    with open(f"/tmp/prefs_{user_id}.json", "w") as f:
+        json.dump(prefs, f)
+    get_run_logger().info(f"Preferences stored for {user_id}")
+```
 
-## Mistakes I Made
+If you anticipate scaling, switch to a lightweight KV store like Redis or a cloud database.
 
-**Skipping the Editor's revision loop.** First version: Writer → Publisher. Output was fast and bad. Roughly one in four drafts had a fabricated statistic. The Researcher had the facts, but nothing forced the Writer to use them.
+---
 
-**Letting agents chat.** I tried a "discussion" mode where Writer and Editor exchanged messages. Token usage tripled, quality didn't improve. Structured state beats conversation every time.
+## 6. Error Handling & Alerts
 
-**No idempotency on publish.** Early on, a retry created duplicate drafts. Fix: `job_id` becomes the WordPress slug prefix. Re-running a job updates the existing draft instead of creating a new one.
+Even the best pipeline will hit unexpected data or API downtime. Add a **catch‑all** task to capture exceptions and notify stakeholders.
 
-## The Honest Trade-off
+```python
+@task
+def notify_failure(context):
+    """Send an email or Slack message when a task fails."""
+    from slack_sdk import WebClient
+    client = WebClient(token="xoxb-...")
+    client.chat_postMessage(
+        channel="#agent-alerts",
+        text=f"Pipeline failed: {context['error']}"
+    )
+```
 
-The pipeline is great at *format*. It's mediocre at *insight*. It will produce a clean, well-structured, factually sound post about almost anything in my niche. It will not produce a post where I say "I tried this for three months and here's what broke." That's the 30% I still write myself.
+Hook this into the flow using `on_failure`:
 
-If your content strategy depends on personal experience and voice, an agent pipeline should be your junior writer, not your replacement. Automate the research scaffolding and the formatting. Keep the judgment.
+```python
+with Flow("flight-booking-agent") as flow:
+    ...
+    flow.register(on_failure=notify_failure)
+```
 
-## Numbers After 90 Days
+---
 
-- Jobs run: ~840
-- Jobs completed without escalation: ~588 (70%)
-- Average cost per published draft: $0.38
-- Average time from queue to WordPress draft: 4 minutes
-- Duplicates or bad publishes: 0 (after the idempotency fix)
-- Hours saved per week: roughly 14
+## 7. Testing the Pipeline
 
-## Getting Started
+Create unit tests for each task and an integration test for the entire flow.
 
-If you want to build this, start smaller than you think. One agent, one narrow task, one validated output. Add the next agent only when the previous one is boring and reliable. Boring is the goal.
+```python
+import unittest
+from unittest.mock import patch
+
+class TestSearchFlights(unittest.TestCase):
+    @patch('requests.get')
+    def test_success(self, mock_get):
+        mock_get.return_value.json.return_value = [{"flight_id": 1}]
+        mock_get.return_value.raise_for_status = lambda: None
+        result = search_flights("JFK", "LAX", "2025-06-01")
+        self.assertEqual(len(result), 1)
+```
+
+Run tests locally before deployment to catch regressions.
+
+---
+
+## 8. Deployment & Scheduling
+
+Prefect Cloud or Prefect Server can run the flow on a schedule or trigger it via an API call.
+
+```yaml
+# prefect.yaml
+schedule:
+  interval: 1h
+tasks:
+  - name: flight-booking-agent
+    flow: flight-booking-agent
+```
+
+If you need instant execution on user request, expose a lightweight FastAPI endpoint that triggers the flow.
+
+```python
+from fastapi import FastAPI, HTTPException
+app = FastAPI()
+
+@app.post("/book-flight")
+def book_flight(origin: str, dest: str, date: str):
+    try:
+        flow.run(parameters={"origin": origin, "destination": dest, "date": date})
+        return {"status": "submitted"}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+```
+
+---
+
+## 9. Monitoring & Observability
+
+- **Prefect UI** shows task status, logs, and retry history.
+- **Prometheus + Grafana** can scrape Prefect metrics for long‑term trends.
+- **SLACK** or **Email** alerts for critical failures.
+
+Set thresholds for alerts (e.g., “More than 5 failures in the last hour”) to avoid noise.
+
+---
+
+## 10. Honest Limitation
+
+**Stateful tasks can become a bottleneck.** When tasks need to read/write large state files or connect to a relational database, the pipeline’s throughput can drop. The trick is to keep state small (e.g., JSON blobs, key‑value pairs) and offload heavy data to a dedicated data store. If you must keep heavy state in memory, consider partitioning the flow into micro‑pipelines that run in parallel.
+
+---
+
+## Final Thoughts
