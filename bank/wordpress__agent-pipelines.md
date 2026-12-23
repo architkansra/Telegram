@@ -1,112 +1,71 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Don't Break at 3 AM
+# Agent Pipelines: How I Chain AI Agents Without Losing the Thread
 
-I've built six production agent pipelines over the last two years. Three failed silently. Two worked until they didn't. One has been running for 14 months with zero manual intervention.
+The first time I built a multi-agent system, I let four agents talk to each other in a loop. It was supposed to research a topic, outline an article, write it, and edit it. Instead, the research agent kept handing the outline agent more and more "context," the outline grew to 40 sections, the writer produced 9,000 words, and the editor approved it because its only instruction was "make it better." Three hours later I had a 9,000-word post nobody wanted and a $47 API bill.
 
-Here's what the successful one looks like, and why the others died.
+That failure taught me the lesson I now build every agent pipeline around: **agents don't need more freedom to collaborate, they need stricter contracts between them.**
 
-## The Architecture That Survived
+## What an agent pipeline actually is
 
-**Core principle: every agent writes to a log, not to the next agent.**
+An agent pipeline is a sequence of specialized AI agents where the output of one becomes the constrained input of the next. Not a chat room. A factory line. Each station has one job, a defined input schema, a defined output schema, and a hard stop when it's done.
 
-My working pipeline has four stages, each a separate process communicating through Redis streams:
+The shape I use most often for content work looks like this:
 
-```
-Ingestion → Classification → Enrichment → Routing
-```
+1. **Researcher** — takes a topic, returns a JSON object with 5-8 facts, each with a source URL
+2. **Strategist** — takes those facts, returns a title, angle, and 4-6 section headers
+3. **Writer** — takes the outline + facts, returns a draft of 900-1,200 words
+4. **Editor** — takes the draft, returns a revised draft plus a list of 3-5 specific changes made
 
-Each stage is a consumer group reading from one stream, writing to the next. No direct HTTP calls between agents. No shared databases. If enrichment crashes, classification keeps filling its stream. When enrichment restarts, it picks up where it left off.
+Four agents. Four schemas. No agent sees the conversation history of the others. No agent can ask another agent a question. If the writer needs something the researcher didn't fetch, the writer flags it in a `missing_facts` array and the pipeline stops for a human decision.
 
-### Stage 1: Ingestion (Python, ~200 lines)
+## The schema is the product
 
-Pulls from three sources: Gmail API, Slack webhook, and a webhook endpoint for manual submissions. Normalizes everything to a single JSON schema:
+I spend more time writing JSON schemas than prompts. A prompt tells an agent what to do. A schema forces it to prove it did it.
+
+My researcher's output schema looks roughly like this:
 
 ```json
 {
-  "id": "msg_abc123",
-  "source": "gmail|slack|webhook",
-  "raw": {...},
-  "text": "extracted plain text",
-  "attachments": ["s3://bucket/key1", "s3://bucket/key2"],
-  "received_at": 1699999999
+  "facts": [
+    {
+      "claim": "string, max 200 chars",
+      "source_url": "string, must start with https://",
+      "confidence": "high | medium | low"
+    }
+  ],
+  "gaps": ["string"]
 }
 ```
 
-Writes to `stream:ingestion`. Acknowledges source only after Redis confirms write. Gmail messages get marked read. Slack gets a reaction emoji. Webhook returns 202.
+The `gaps` field is the trick. Without it, the researcher fabricates plausible facts to fill silence. With it, the researcher has permission to say "I couldn't find X," which is a valid and useful output. Downstream agents check `gaps` and either adjust scope or halt.
 
-**Cost:** $0.003 per 1,000 messages (Lambda + Redis).
+## Handoffs: the part everyone underestimates
 
-### Stage 2: Classification (Python + spaCy, ~400 lines)
+The handoff between agents is where most pipelines break. I use three rules:
 
-Reads from `stream:ingestion`, writes to `stream:classified`.
+**Rule 1 — Pass the artifact, not the conversation.** When the strategist hands off to the writer, I don't pass the strategist's reasoning. I pass the final outline JSON. The writer never learns *how* the strategist decided. This prevents the writer from second-guessing the angle mid-draft.
 
-Uses a fine-tuned spaCy textcat model (3.7MB, loads in 120ms cold). Nine labels: `invoice`, `support_request`, `feature_request`, `bug_report`, `spam`, `newsletter`, `meeting_request`, `reference`, `other`.
+**Rule 2 — Strip everything except what the next agent needs.** My researcher returns 8 facts. The writer needs 4. I filter in code, not in the prompt. If I let the writer see all 8, it will use all 8 and the piece bloats.
 
-Confidence threshold: 0.82. Below that, writes to `stream:needs_review` instead. About 12% of messages land there.
+**Rule 3 — Validate before passing.** I run the output through a Zod schema (or Pydantic, if I'm in Python). If validation fails, I retry the same agent once with the validation error appended to its prompt. If it fails twice, I halt and log. I do not silently pass malformed data forward. Bad data compounds.
 
-Model retrains monthly from the review queue. Last retrain improved F1 from 0.87 to 0.91.
+## Where I run them
 
-### Stage 3: Enrichment (Node.js, ~600 lines)
+I've built this stack three ways:
 
-Reads from `stream:classified`. For each message, runs 3-7 enrichment tasks in parallel with a semaphore (max 4 concurrent):
+- **LangGraph** for anything with branching or retry logic. State graph, checkpointing, easy to resume.
+- **n8n** when a non-developer needs to edit the flow. Visual, good enough for linear pipelines, frustrating for anything with conditionals.
+- **Plain Python with `asyncio.gather`** for simple linear pipelines where I want zero dependencies. About 120 lines of code for a 4-agent pipeline.
 
-- **Entity extraction** (spaCy NER): vendors, amounts, dates, ticket numbers
-- **Thread reconstruction**: fetches Gmail thread history, Slack thread replies
-- **Attachment OCR**: Tesseract on PDFs, Textract on images > 2MB
-- **CRM lookup**: HubSpot API for known contacts/companies
-- **Knowledge base search**: Pinecone vector search for similar past messages
-- **Sentiment**: VADER for support tickets, custom model for sales
-- **Priority scoring**: weighted formula (source weight × sentiment × keyword matches × customer tier)
+The tool matters less than the discipline. I've seen LangGraph pipelines that are spaghetti and n8n pipelines that are clean. The cleanliness comes from the schemas, not the framework.
 
-Writes enriched payload to `stream:enriched`. Failed enrichments get retried 3x with exponential backoff, then dead-lettered to `stream:enrichment_failed`.
+## One honest limitation
 
-**Key detail:** enrichment tasks are pure functions. No external state. Makes retries idempotent and testing trivial.
+Here's the trade-off I haven't solved: **agent pipelines are terrible at tasks that require global judgment.** 
 
-### Stage 4: Routing (Go, ~300 lines)
+When I needed an agent to evaluate whether a finished article matched a brand voice guide across its full length, the per-section agent kept approving sections in isolation. Each section passed. The whole article felt off. No pipeline stage had enough context to see the problem because I'd deliberately stripped context to keep agents focused.
 
-Reads from `stream:enriched`. Routes to destinations based on classification + enrichment:
+The fix I use now is a separate "whole-document review" agent that runs after the pipeline, receives the complete final artifact, and has a different job: not *produce*, but *evaluate cohesion*. It costs more tokens and it's slower. I only run it on pieces that will be published under a byline. For bulk content, I accept the trade-off and ship slightly inconsistent work.
 
-| Classification | Priority | Destination |
-|----------------|----------|-------------|
-| invoice | any | Xero API + Slack #finance |
-| support_request | high | Linear ticket + PagerDuty |
-| support_request | low | Linear ticket only |
-| bug_report | any | Linear + GitHub issue |
-| feature_request | any | Productboard + Slack #product |
-| meeting_request | any | Calendly link reply + Calendar event |
-| spam/newsletter | any | Archive, no notification |
-
-Each route is a separate function with its own error handling. Xero failures retry 5x over 4 hours. Linear failures alert on-call. Slack failures log and continue—never block the pipeline.
-
-## The Monitoring That Catches Things
-
-Three dashboards (Grafana, free tier):
-
-1. **Lag dashboard**: consumer group lag per stream. Alert if > 100 messages or > 5 minutes.
-2. **Dead letter dashboard**: count and sample of messages in each `_failed` stream.
-3. **Cost dashboard**: Lambda invocations, Redis memory, API calls per source.
-
-One PagerDuty rule: "ingestion lag > 10 minutes for 5 minutes." Has fired twice in 14 months. Both times: Gmail API quota exhaustion.
-
-## The Honest Trade-off
-
-**This architecture adds 2-4 seconds of latency per message.**
-
-Ingestion → classification → enrichment → routing averages 3.2 seconds end-to-end. For my use case (async email/Slack processing), that's invisible. If you need sub-second response—like a chatbot or real-time fraud check—this pattern adds too much overhead. You'd need synchronous calls, shared memory, or a completely different design.
-
-I tried building a synchronous version first. It failed because one slow API (HubSpot, 8-second p99) blocked everything upstream. The async stream approach isolates slowness. But you pay in latency and operational complexity: four services to deploy, monitor, and debug instead of one.
-
-## What I'd Change Next Time
-
-- **Structured logging from day one.** I added correlation IDs (trace_id propagated through all stages) six months in. Debugging before that was guessing.
-- **Local development parity.** Running the full stack locally requires Docker Compose with Redis, LocalStack (for AWS mocks), and ngrok for webhooks. It works but takes 15 minutes to spin up. A lighter-weight mock mode for unit tests would save hours.
-- **Schema registry.** Message schemas live as TypeScript interfaces in the routing service and Python dataclasses in ingestion. They've drifted twice. A shared Protobuf or Avro schema would prevent that.
-
-## The Numbers After 14 Months
-
-- **Messages processed:** 2.3 million
-- **Manual interventions:** 0 (dead letters auto-retried after upstream fixes)
-- **Uptime:** 99.97% (two 15-minute outages, both Gmail quota)
-- **Monthly cost:** $34 (Lambda, Redis, Pinecone, Textract)
--
+Pipelines reward narrow scope. They punish holistic taste. Design accordingly — and don't pretend one architecture handles both.
