@@ -1,44 +1,55 @@
 # Earning motivation design
 
-# Designing Earning Motivation That Actually Sticks
+# Earning Motivation Design: The Small System That Keeps My Income Projects Moving
 
-I rebuilt the reward loop for a small creator membership with 340 active members after watching churn sit at 18% month over month. The fix was not a bigger payout. It was making progress visible before any money changed hands.
+I stopped waiting to “feel motivated” before I worked on income projects. Motivation shows up after the first small action, not before it. So I design it like a product feature: one clear trigger, one tiny action, one visible reward, and one honest review.
 
-## Why Payout-First Design Fails
+## The One-Page Tracker I Use
 
-Most earning products show a balance and a withdrawal button. That treats motivation like a transaction. In practice, members disengage around day 9 when the balance still looks small and the next milestone feels far away. I have seen this pattern repeat across three separate projects, so I now design for the gap between effort and reward instead of the reward itself.
+I keep one Notion page per project. It has three columns and nothing fancy:
 
-## The 4-Part Framework I Use
+- **Action:** the smallest task that can move money, attention, or proof forward
+- **Trigger:** the exact moment the task starts
+- **Reward:** what I get immediately after finishing
 
-I call it See, Streak, Split, Celebrate.
+Example row:
 
-**See.** Show a progress bar that fills with actions, not dollars. For the membership, I used a 100-point bar where 1 point equals one completed lesson or one referral. Members saw movement on day one instead of waiting for a $5 threshold.
+| Action | Trigger | Reward |
+|---|---|---|
+| Make 3 pin mockups | After I open my design file | 10 minutes sketch time |
 
-**Streak.** Add a simple streak counter with a 7-day cap. A cap matters. Uncapped streaks create anxiety and quit-on-miss behavior. Capped streaks reset gracefully and feel forgiving.
+The task is small enough to finish in 15 minutes. That matters because a task I can avoid is a task I will avoid.
 
-**Split.** Break one large goal into three named milestones. For that project the milestones were "First Earn" at 25 points, "Consistent" at 60 points, and "Partner" at 100 points. Each milestone unlocked a small perk, not cash. Cash stayed at the final tier.
+## The Income Stack I Keep Simple
 
-**Celebrate.** Send a single in-app message at each milestone. No confetti, no email blast. One line, specific: "You finished 25 lessons. Your payout unlocks at 100."
+I use a small tool stack so setup does not become the project:
 
-## Step-by-Step Implementation
+- **Gumroad** for digital downloads
+- **Stripe** for payment collection
+- **Notion** for the tracker
+- **Trello** for task movement, one card per action
 
-I build this in Figma first, then wire it with three tools.
+I do not add a new tool unless the current one is blocking revenue. A prettier dashboard has never paid me.
 
-1. **Figma.** I prototype the progress bar, streak, and milestone cards on one screen. I test with 5 real users before touching code. If they cannot explain the bar in 10 seconds, I simplify.
-2. **Notion.** I keep a motivation spec doc with the point values, milestone names, and perk list. One page, updated weekly. This prevents scope creep when stakeholders want to add badges.
-3. **Stripe plus Zapier.** Payout triggers fire only at the final milestone. Zapier checks the point total from my database and creates the payout link. Nothing pays out early, which keeps accounting simple.
+## The 5-Step Setup
 
-## Metrics I Track
+1. **Choose one offer with a narrow price.**  
+   I price the first version between $9 and $29. That keeps the buyer’s decision simple and keeps my fear of “not enough value” in check.
 
-I watch four numbers weekly.
+2. **Define the smallest shippable unit.**  
+   For a pin design pack, that might be 5 finished mockups, not 50. For a template, that might be one polished page, not a full bundle.
 
-- Day-1 to day-7 retention
-- Average points earned per active member
-- Milestone completion rate for each of the three tiers
-- Support tickets mentioning "how do I get paid"
+3. **Attach the task to a trigger.**  
+   “After I open the file” works better than “sometime today.” I never rely on free time because free time fills itself.
 
-On the membership project, milestone completion rose from 22% to 41% for the first tier within six weeks, and the payout-question tickets dropped by half.
+4. **Set a visible reward.**  
+   The reward must happen immediately. I use 10 minutes of sketching, a short walk, or a coffee. I do not promise a future purchase as the reward because that turns motivation into spending.
 
-## The Honest Trade-Off
+5. **Review after every five completed actions.**  
+   I look at three numbers only: finished tasks, clicks, and sales. If finished tasks are high but sales are zero, I change the offer page before I change my work ethic.
 
-This system adds friction on purpose. Members wait longer for cash, and some will leave because of that. I accept a small churn increase from payout-first users in exchange for stronger retention among people who value progress. If your audience needs immediate cash, this framework will feel slow and you should shorten the first milestone to 10 points instead of 25. Design for the behavior you actually want, not the behavior that looks generous on a landing page.
+## The Honest Limitation
+
+This system can become a hobby if I am not careful. A beautiful tracker is not income. I cap setup at 45 minutes and limit myself to three actions per day. If I catch myself color-coding cards instead of shipping, I close the tools and finish one ugly but complete task.
+
+The goal is not to feel motivated. The goal is to make starting so small that stopping becomes harder than continuing.
