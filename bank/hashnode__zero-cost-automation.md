@@ -1,87 +1,49 @@
 # Zero-cost automation
 
-# Automate Your Workflows Without Spending a Dime: The Ultimate Guide to Zero-Cost Automation
+# Zero-Cost Automation: The $0 Pipeline I Actually Run
 
-When I first discovered the world of automation, I assumed it was reserved for companies with deep pockets. The tools I encountered all came with hefty price tags that my freelance business couldn't justify. But after months of manual, repetitive work taking hours out of my week, I was determined to find a solution. That's when I stumbled upon the world of zero-cost automation—a treasure trove of free tools and techniques that transformed my productivity without impacting my budget.
+I run a content pipeline that takes a single long-form draft, turns it into a newsletter issue, three social posts, and a task in my project tracker — without paying for a single SaaS subscription. Total monthly cost: $0. Total monthly time spent maintaining it: about 40 minutes. This is the honest breakdown of how it works, what it costs in hidden labor, and where it breaks.
 
-In this guide, I'll share exactly how you can automate your workflows without spending a cent, with concrete examples and step-by-step instructions you can implement immediately.
+## What "Zero-Cost" Actually Means
 
-## What Is Zero-Cost Automation?
+Zero-cost does not mean free in the accounting sense. It means every dollar line item is $0 while something else absorbs the cost — usually my time, sometimes my data, occasionally my patience. The tools I use are free tiers of commercial products, open-source software I self-host, or platforms that monetize something other than me (ads, data, ecosystem lock-in). Before adopting anything, I check three numbers: the free-tier ceiling, the overage price, and the export path. If any of those three is missing, I skip the tool.
 
-Zero-cost automation refers to the strategic use of free tools, existing software features, and open-source solutions to automate repetitive tasks and workflows. It's not about cutting corners or settling for inferior solutions—it's about leveraging the wealth of free resources available to streamline your processes.
+## The Stack
 
-The beauty of zero-cost automation lies in its accessibility. Anyone with an internet connection and a bit of time can implement these solutions, regardless of their technical expertise or budget constraints.
+Here are the specific pieces and their actual limits as I use them:
 
-## Categories of Zero-Cost Automation Tools
+- **GitHub** (free personal account) — stores scripts, configs, and a small SQLite database as a repo. Private repos are free. I commit automation state as JSON so I can roll back any run.
+- **GitHub Actions** — 2,000 minutes/month on free tier. My pipeline uses roughly 340 minutes/month. Each run is a 90-second Python job triggered by a webhook.
+- **n8n (self-hosted)** — running on a free-tier Oracle Cloud VM (Always Free: 1 OCPU, 1 GB RAM, 50 GB block storage). Handles routing, webhooks, and retries. n8n's free self-hosted version is full-featured.
+- **Make.com** — 1,000 operations/month free. I use it only for the one integration n8n handles poorly: posting to a specific social API. I stay under 400 ops/month by batching.
+- **Google Sheets** — my human-readable dashboard and approval queue. Free. The pipeline writes rows; I approve by changing a cell value from "draft" to "approved."
+- **Telegram Bot API** — free, unlimited for personal use. My notification layer. Every pipeline event sends me a message with a approve/reject inline button.
+- **Cloudflare Workers** — 100,000 requests/day free. Hosts a tiny webhook receiver that validates signatures and forwards to n8n.
+- **SMTP via my domain host** — included with hosting I already pay for unrelated to automation. Sending cost is effectively zero marginal.
 
-Before diving into specific examples, it helps to understand the categories of free automation tools available:
+## The Pipeline, Step by Step
 
-1. **Free tiers of paid tools**: Many automation platforms offer generous free tiers that are sufficient for individual users or small businesses.
-2. **Open-source software**: Free, community-developed tools that can be customized to your needs.
-3. **Built-in features**: Existing tools you already use that have automation capabilities you might not be utilizing.
-4. **API integrations**: Free connections between different services to automate data flow between them.
+1. I write a draft in a markdown file and push it to a GitHub repo.
+2. A GitHub Actions workflow triggers on push. It runs a Python script that parses frontmatter, extracts the title, summary, tags, and body.
+3. The script calls my Cloudflare Worker webhook with a signed payload.
+4. The Worker validates the HMAC signature (key stored as a secret, never in code) and forwards to n8n.
+5. n8n writes a row to Google Sheets with status "draft" and sends me a Telegram message.
+6. I review in Sheets. If I set status to "approved," a scheduled n8n poll (every 15 minutes) picks it up.
+7. n8n splits the body: newsletter version (full), social version one (hook + link), social version two (quote card text), social version three (thread starter).
+8. Make.com posts version one to the social platform; n8n emails the newsletter version to my list via SMTP; the task tracker receives a row via its free API.
+9. n8n updates the Sheets row to "published" and logs the timestamp and message IDs.
+10. If any step fails, n8n retries three times with exponential backoff, then sends me a Telegram alert with the error payload and the run ID.
 
-## Practical Zero-Cost Automation Examples
+## The Honest Trade-Off
 
-### 1. Email Automation with Gmail and Zapier
+Here is the limitation I keep coming back to: **free tiers are not contracts, they are goodwill.** Twice in the last year a provider changed its free-tier ceiling with 30 days' notice. Both times I had to restructure a workflow. The second time, a free tier disappeared entirely and I rebuilt that branch on self-hosted n8n in a weekend. That weekend cost me more than a year of the cheapest paid alternative would have.
 
-Email is one of the most time-consuming aspects of any workflow. Here's how I automated my email management without spending money:
+The other hidden cost is observability. Paid tools give you dashboards, logs, and replay. My stack gives me GitHub Actions logs (good for 90 days), n8n execution history (stored locally, I prune weekly), and Telegram messages I scroll through. Debugging a failed run at 11pm means SSH-ing into a VM, reading container logs, and correlating timestamps across three systems. I accept this because my volume is low. If I were processing hundreds of items per day, I would pay for a managed platform immediately — the debugging tax would exceed the subscription cost.
 
-- **Gmail Filters and Labels**: I created filters to automatically categorize incoming emails. For example, all emails from specific clients get labeled and marked as important, while newsletters get archived automatically.
-- **Gmail Canned Responses**: For frequently asked questions, I've saved templated responses that I can insert with a single click.
-- **Zapier's Free Tier**: I use Zapier's free plan to connect Gmail with other tools. For instance, when I receive an email with "invoice" in the subject, it automatically creates a task in my to-do list.
+## What I Would Not Automate for Free
 
-**Steps to set up Gmail automation**:
-1. Open Gmail settings and navigate to "Filters and Blocked Addresses"
-2. Create a new filter with your criteria (sender, subject, keywords, etc.)
-3. Check "Apply label" and "Mark as read" (or other actions you want)
-4. Save the filter
-5. For canned responses, go to "Settings" > "General" > "Templates" to create and save your templates
+Two categories stay manual. First, anything involving money movement or customer data — the liability is not worth the savings. Second, anything where a silent failure costs more than a paid tool's monthly fee. My newsletter send has a fallback: if SMTP fails twice, n8n drafts the email and sends me the body so I can send it manually. The social posts do not get this fallback because a missed post is cheap; a missed newsletter to a paying list is not.
 
-### 2. Data Management with Airtable and Google Sheets
+## If You Are Starting Today
 
-Managing data manually is a recipe for errors and inefficiency. Here's how I automate data collection and organization:
-
-- **Google Forms for Data Collection**: I create forms for various purposes—client feedback, project requirements, content requests. These feed directly into spreadsheets.
-- **Google Apps Script for Automation**: I wrote simple scripts to automatically sort data, generate reports, and send email notifications based on spreadsheet entries.
-- **Airtable's Free Plan**: For more complex data management, Airtable offers a generous free tier that functions as a hybrid spreadsheet-database with powerful automation features.
-
-**Steps to set up automated data collection**:
-1. Create a Google Form with your required fields
-2. Link the form to a Google Sheet
-3. Open the sheet and click "Extensions" > "Apps Script"
-4. Write a simple function to process new entries (example below)
-5. Set a trigger to run the function automatically when new data is added
-
-```javascript
-function processNewEntry() {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Form Responses");
-  var data = sheet.getDataRange().getValues();
-  
-  // Process most recent entry (last row)
-  var latestEntry = data[data.length - 1];
-  var clientName = latestEntry[1]; // Assuming client name is in column 2
-  var email = latestEntry[2]; // Assuming email is in column 3
-  
-  // Send confirmation email
-  MailApp.sendEmail(email, "Thank you for your submission", "Dear " + clientName + ", we've received your submission and will get back to you soon.");
-}
-```
-
-### 3. Social Media Automation with Buffer and IFTTT
-
-Maintaining an active social media presence is crucial for most businesses, but it can be incredibly time-consuming. Here's how I automate my social media strategy:
-
-- **Buffer's Free Plan**: I schedule posts across multiple platforms using Buffer's free tier, which allows me to maintain a consistent posting schedule without manual daily effort.
-- **IFTTT (If This Then That)**: This free automation tool connects different apps and services. I use it to automatically share my new blog posts to multiple social media platforms and save relevant content to my reading list.
-
-**Steps to set up social media automation**:
-1. Create a free Buffer account and connect your social media profiles
-2. Prepare a batch of content in advance (I typically do this monthly)
-3. Use Buffer's scheduling interface to queue your content at optimal times
-4. For IFTTT, create an applet that triggers when you publish a new blog post
-5. Set the action to automatically share to your social media accounts
-
-### 4. Task Management with Todoist and Google Calendar
-
-St
+Start smaller than you think. Pick one repetitive task that happens at least weekly, has a clear input and output, and where a 24-hour delay is acceptable. Build it with GitHub Actions and a spreadsheet before touching n8n or Make. Measure your time spent maintaining it for a month. If maintenance exceeds the time the task itself took manually, the automation is costing you money disguised as savings — abandon it or simplify it. The goal is not zero cost
