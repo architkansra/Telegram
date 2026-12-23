@@ -1,4 +1,3 @@
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: Using Gemini Agent to Automate Real‑Time Stock Portfolio Reb) - post BLOCK", "ts": "2026-12-23T01:56:34Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Using Gemini Agent to Automate Real‑Time Stock Por", "ts": "2026-12-23T01:56:34Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Using Gemini Agent to Automate Real‑Time Stock Por", "ts": "2026-12-23T01:56:34Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-23T01:56:36Z"}
@@ -398,3 +397,4 @@
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): New York governor vetoes threat to the open web", "ts": "2026-12-23T05:49:14Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-23T05:49:44Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-23T05:50:10Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-23T05:50:37Z"}

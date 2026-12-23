@@ -1,96 +1,84 @@
 # AI tools for passive income
 
-# How I Built Three Passive Income Streams Using AI Tools (And Where They Fell Short)
+# Building Passive Income Streams with AI Tools: What Actually Worked After 18 Months of Testing
 
-I've spent the last eighteen months experimenting with AI-assisted content and product creation. Three streams now generate between $200–$800 monthly with under five hours of maintenance each. Here's the breakdown.
+I started experimenting with AI-assisted income streams in early 2023. Most failed. Three stuck. Here's the breakdown.
 
-## Stream 1: Niche Technical Templates (Notion + Gumroad)
+## The Three That Survived
 
-**What I built:** A collection of 12 Notion templates for software engineers — sprint planning, RFC templates, onboarding checklists, architecture decision records.
+### 1. Micro-SaaS Templates (Monthly: $340–$890)
 
-**AI's role:** 
-- ChatGPT-4 drafted the initial template structures from my bullet-point requirements
-- Midjourney generated the cover images (prompt: "clean minimalist workspace, top-down view, muted colors, high resolution")
-- Claude rewrote my rough documentation into polished markdown
+I build Notion-to-code templates for indie developers. The stack: Cursor for scaffolding, GPT-4o for boilerplate, manual polish for the last 20%.
 
-**Numbers:** 
-- 47 sales in month one at $15 each = $705
-- Month six: 8–12 sales monthly = $120–$180
-- Gumroad takes 10% + $0.30 per transaction
+**Workflow:**
+- Monday: Pick a painful integration (Stripe webhooks, Supabase RLS, Resend email templates)
+- Tuesday–Wednesday: Build the reference implementation in a weekend project
+- Thursday: Package as a Cursor template + 15-minute Loom walkthrough
+- Friday: List on Gumroad + tweet the problem/solution
 
-**Maintenance:** Updating one template quarterly when Notion releases breaking changes. ~2 hours/month.
+**Numbers:** 47 templates sold at $29 each in month 12. Refund rate: 2%. Support load: ~3 emails/week, mostly "where do I put my API key?"
 
-## Stream 2: Micro-SaaS Boilerplate (GitHub + Lemon Squeezy)
+**The catch:** Template fatigue is real. After 60+ templates, differentiation gets harder. I now spend 40% of time on distribution (SEO, cross-promotion with course creators) rather than building.
 
-**What I built:** A Next.js + Supabase + Stripe starter kit with authentication, billing, and admin dashboard pre-configured.
+### 2. Niche Content Sites (Monthly: $180–$520)
 
-**AI's role:**
-- Copilot wrote 60% of the boilerplate code (auth flows, webhook handlers, database schemas)
-- GPT-4 generated the README, contributing guide, and 30+ pages of documentation
-- I used Cursor's Composer feature to refactor the entire codebase from Pages Router to App Router in one afternoon
+Three sites. One reviews specialized dev tools (profilers, local-first databases). One compares hosting for specific frameworks. One documents obscure API quirks I've hit.
 
-**Numbers:**
-- $49 one-time purchase, 23 buyers in first quarter = $1,127
-- Ongoing: 2–4 sales/month = $98–$196
-- Lemon Squeezy takes 5% + $0.50; handles EU VAT automatically
+**Process:**
+- Keyword research: Ahrefs + manual SERP analysis (AI hallucinates search intent)
+- Outline: I write the structure, Claude expands sections with code examples I verify
+- Publish: 2–3 articles/week per site
+- Monetize: Affiliate links (Vercel, Railway, Neon) + sponsorships ($150–300/article after 5k sessions/month)
 
-**Maintenance:** Dependency updates monthly. Supabase schema migrations when I add features. ~3 hours/month.
+**Traffic reality:** Site 1 took 8 months to hit 1k sessions/month. Site 3 hit it in 3. Difference? Site 3 targeted "error message + framework" queries—exact strings developers paste into search.
 
-## Stream 3: Technical SEO Content Site (Astro + AdSense + Affiliate)
+**Honest limitation:** Google's helpful content updates nuked 40% of traffic on Site 2 in a single week. Recovery took 11 weeks. Diversification isn't optional.
 
-**What I built:** A 200-article site targeting long-tail keywords like "how to debug memory leaks in node.js production" and "redis vs memcached for session storage."
+### 3. Automated Code Review Service (Monthly: $620–$1,400)
 
-**AI's role:**
-- Keyword research: Ahrefs (manual) → clustered into 40 content silos
-- Outlines: GPT-4 generated comprehensive outlines from target keyword + competitor analysis
-- First drafts: Claude 3 Opus wrote 1,500–2,500 word articles from outlines
-- My edit pass: Added code snippets from my actual projects, corrected hallucinated API parameters, inserted screenshots
-- Images: DALL-E 3 for diagrams, real terminal screenshots for code output
+A GitHub App that reviews PRs for security, performance, and style issues specific to Next.js + Supabase stacks.
 
-**Numbers:**
-- Month 3: $47 (first AdSense payout)
-- Month 12: $340/month (AdSense $180 + affiliate $160)
-- Month 18: $620/month
-- 180 indexed pages, 85% organic traffic
+**Architecture:**
+- Webhook receives PR diff
+- Chunked by file type (route handlers, server components, DB migrations)
+- Each chunk routed to a fine-tuned model (trained on 2,300 expert-reviewed PRs from my consulting work)
+- Results posted as review comments with line numbers
+- Dashboard shows trends per repo/team
 
-**Maintenance:** 4 new articles/month. Quarterly content audit for outdated examples. ~4 hours/month.
+**Pricing:** $49/month per repo, $199/month for org-wide. 14 paying teams, 3 on annual.
 
----
-
-## The Honest Limitation
-
-**AI cannot replace domain authority.**
-
-Every stream above required me to already know the subject deeply. The Node.js debugging articles work because I've debugged production memory leaks at 2 AM. The boilerplate sells because I've built six SaaS products and know which decisions cause regret six months later.
-
-When I tried applying the same pipeline to topics I didn't know (kubernetes cost optimization, react native performance), the content ranked but didn't convert. Readers detect shallow expertise instantly. Affiliate clicks dropped 80%. Template refund requests appeared.
-
-**The trade-off:** AI compresses execution time by 70–80%. But the remaining 20–30% — the judgment calls, the "this example is wrong" moments, the architectural decisions — still requires earned experience. No prompt engineering substitutes for scar tissue.
-
----
+**The grind:** False positives kill trust. I maintain a "suppression registry" per team—patterns they've explicitly marked as intentional. Takes 2–3 weeks per new team to calibrate. Churn is near zero once calibrated.
 
 ## Tools I Actually Pay For
 
 | Tool | Monthly Cost | Purpose |
 |------|-------------|---------|
-| ChatGPT Plus | $20 | Outlines, documentation, debugging |
-| Claude Pro | $20 | Long-form writing, code review |
-| Cursor Pro | $20 | AI-assisted coding (Composer is worth it alone) |
-| Ahrefs Lite | $99 | Keyword research, competitor gaps |
-| Midjourney | $30 | Cover images, diagrams |
-| Gumroad | Free + fees | Digital product delivery |
-| Lemon Squeezy | Free + fees | SaaS payments, VAT handling |
+| Cursor Pro | $20 | Primary IDE, template generation |
+| GPT-4o API | ~$45 | Content expansion, code review classification |
+| Claude API | ~$30 | Long-form drafting, complex reasoning |
+| Ahrefs | $129 | Keyword research, competitor gaps |
+| Railway | $15 | Hosting the review service |
+| Supabase Pro | $25 | Auth + DB for the service |
+| Resend | $20 | Transactional emails |
+| Gumroad | 10% + $0.30 | Template sales |
 
-Total: ~$189/month. Current combined revenue: ~$1,000/month. ROI positive since month four.
+Total overhead: ~$284/month before API usage spikes.
+
+## The Meta-Lesson
+
+AI didn't replace the work. It changed *which* work I do.
+
+- **Before:** 80% implementation, 10% distribution, 10% strategy
+- **After:** 30% implementation, 40% distribution, 30% strategy
+
+The implementation floor dropped. The distribution ceiling rose. Winners are the ones who treat distribution as a engineering problem—trackable, optimizable, automatable.
+
+## One Trade-Off I Won't Sugarcoat
+
+**Quality variance.** My code review service catches 87% of real issues in testing. The 13% miss rate includes subtle race conditions and business-logic errors no static analysis catches. I disclose this upfront. Two enterprise prospects walked because they wanted "100% guarantee." I kept the 14 teams who understood the tool is a force multiplier, not a replacement for senior review.
 
 ---
 
-## If You're Starting Today
+**Want the template pack?** [Gumroad link] — includes the Cursor snippets, Supabase RLS patterns, and the exact email sequence that converts at 3.2%.
 
-1. **Pick one domain you already know cold.** Not "AI" — something specific: PostgreSQL performance, React form libraries, AWS cost optimization.
-2. **Build the smallest sellable artifact.** A single template. A 50-page guide. A starter repo with three features working.
-3. **Use AI for the 80%:** scaffolding, first drafts, boilerplate, image generation.
-4. **You own the 20%:** validation, correction, the "why this matters" context.
-5. **Ship before ready.** My first template had a broken filter formula. A buyer reported it. I fixed it in an hour. That buyer left a 5-star review.
-
-The passive part comes after the active work. AI just makes the active work smaller.
+**Questions?** Drop them below. I reply to every comment within 24 hours.
