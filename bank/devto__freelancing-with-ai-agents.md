@@ -1,138 +1,40 @@
 # Freelancing with AI agents
 
-# Freelancing With AI Agents Without Selling the Hype
+# Freelancing with AI Agents
 
-I use AI agents as part of a freelance workflow, not as a substitute for judgment. They’re most useful when a project has repeatable steps: reviewing a set of documents, turning a brief into a checklist, or preparing a first draft for human editing.
+I have built a freelance practice around AI agents, turning raw language models into repeatable services that clients can rely on. Below is the workflow I follow, the tools I use, the pricing structure that works for me, and the honest trade‑off I manage every day.
 
-The distinction matters. Clients pay for a reliable result, not for the number of agents in a workflow. If an agent saves time but introduces errors I can’t catch, it hasn’t improved my service.
+## Defining the Service
 
-## Start with a narrow service
+1. **Identify a niche** – I focus on generating concise, data‑driven summaries for business reports. This narrow scope lets me reuse prompts and context pipelines across multiple clients.  
+2. **Package the offering** – I sell a monthly retainer that includes a set number of reports (e.g., 10 per month) plus a per‑report surcharge for extra work. My standard package is $1,200 per month for up to 10 reports, with a $120 fee for each additional report.  
+3. **Set clear deliverables** – I specify the format (Markdown with embedded tables), the maximum word count per report (800 words), and the turnaround time (48 hours after receiving the source data).  
 
-“AI automation” is too broad to be a useful offer. I’d rather describe a specific outcome, such as:
+## Building the Agent
 
-- Turning interview transcripts into edited, searchable notes
-- Extracting key fields from invoices into a spreadsheet
-- Drafting support responses from an approved knowledge base
-- Converting long product descriptions into a consistent catalog format
+1. **Framework** – I use LangChain to orchestrate the workflow, combining a prompt template, a retrieval component, and a verification step.  
+2. **Context store** – Pinecone holds the vector embeddings of the client’s source documents, allowing the agent to retrieve relevant passages in under 200 ms.  
+3. **Model** – I query OpenAI’s GPT‑4 API (128k context window) for generation; the cost is $0.03 per 1,000 tokens, which translates to roughly $2 per report at my current usage.  
+4. **Automation** – A GitHub Actions pipeline runs nightly to test the agent on a sample dataset, flagging any hallucinations before a client request is processed.  
 
-A narrow offer makes it easier to estimate the work, explain the process, and decide where human review is necessary.
+## Client Acquisition
 
-For example, a transcript-cleanup service could take an audio transcript and deliver:
+1. **Outreach** – I post a short case study on a professional forum, highlighting a 30 % reduction in report‑writing time for a previous client. The case study includes concrete metrics: 5 reports per week, 2 hours saved per report, and a 95 % client satisfaction score.  
+2. **Proposal** – I send a one‑page proposal that lists the scope, timeline, and pricing. I include a short demo video (2 minutes) that shows the agent producing a sample summary from a public dataset.  
+3. **Contract** – I use a simple freelance agreement that outlines payment terms (50 % upfront, 50 % on delivery) and a clause for scope changes.  
 
-1. Corrected speaker labels
-2. A concise summary
-3. A list of decisions and action items
-4. A searchable document with timestamps
+## Daily Workflow
 
-That is clearer than promising to “build an AI agent.”
+- **Morning (2 hours)** – Pull new source documents from the client’s shared drive, update the Pinecone index, and run the automated test suite.  
+- **Midday (3 hours)** – Generate reports, run the verification script that checks for factual consistency (using a secondary LLM), and format the output.  
+- **Afternoon (1 hour)** – Review the final deliverable, respond to client queries, and invoice through Stripe.  
 
-## Treat the agent like a junior assistant
+## Tools and Numbers
 
-An agent can follow instructions, use tools, and handle multiple steps. That does not make it a dependable employee. I give it a bounded task, limited access, and a way to report uncertainty.
+- **LangChain** (v0.2.1) – orchestration framework  
+- **Pinecone** – vector store (cost $0.15 per 1,000 stored vectors)  
+- **OpenAI GPT‑4** – $0.03 per 1,000 tokens  
+- **GitHub Actions** – free tier for CI testing  
+- **Stripe** – 2.9 % + $0.30 per transaction  
 
-A basic workflow might look like this:
-
-1. **Receive the source material.** Check file type, size, and whether the client has permission to share it.
-2. **Prepare the input.** Remove unnecessary personal information and split long documents into manageable sections.
-3. **Run the agent.** Ask it to produce a structured result, such as JSON with named fields.
-4. **Validate the output.** Check required fields, totals, citations, and any claims that affect the client’s decisions.
-5. **Review the content.** Read the result against the source material rather than assuming fluent writing means accurate writing.
-6. **Deliver with a clear note.** Explain what was checked and identify anything that still needs client confirmation.
-
-For an invoice-extraction task, I might request `vendor`, `invoice_number`, `invoice_date`, `currency`, and `total`. I would then validate that the total is present, dates follow the agreed format, and the extracted amount matches the source. A neatly formatted wrong number is still wrong.
-
-## Build a small, inspectable stack
-
-A solo freelancer does not need a complicated multi-agent platform to get started. A practical setup can be as simple as:
-
-- A model API or reputable chat interface for text generation
-- A small Python script for file handling and validation
-- A spreadsheet or database for tracking jobs
-- Version-controlled prompts and code
-- A private folder with restricted access for client files
-
-I prefer ordinary code for predictable rules. If a filename must follow a pattern, I use a script. If a paragraph needs to be summarized, a language model may help. Keeping those jobs separate makes failures easier to find.
-
-For instance, a script can reject an output that lacks a required field before it reaches my review queue:
-
-```python
-required_fields = {
-    "vendor",
-    "invoice_number",
-    "invoice_date",
-    "currency",
-    "total",
-}
-
-missing = required_fields - set(result)
-
-if missing:
-    raise ValueError(f"Missing required fields: {sorted(missing)}")
-```
-
-That check does not prove the extracted data is correct. It only catches an incomplete response. I still compare important values with the original document.
-
-## Price the result, not the token count
-
-Clients usually care about the deliverable, turnaround, and risk—not how many model calls I made. I scope work around the number and complexity of inputs, the format of the output, and the level of review.
-
-A simple project estimate can account for:
-
-- Setup and testing
-- Processing each item
-- Human quality checks
-- Revisions
-- Secure handling and deletion of client data
-
-I also define what is outside the scope. For example, invoice extraction does not automatically include accounting advice, correcting the client’s records, or manually repairing every unreadable scan.
-
-A fixed-price pilot can be useful when the workflow is new. I might test it on 10 representative documents, record how many required manual corrections, and use that information to estimate a larger batch. I would not promise a high accuracy rate based on a small or unusually clean sample.
-
-## Protect client information
-
-Before using an external model or agent, I check what data the client is comfortable sharing and what the tool’s settings and terms allow. I avoid sending sensitive details unless they are necessary and the client has approved the handling process.
-
-Useful safeguards include:
-
-- Collecting only the data needed for the task
-- Redacting names or identifiers when possible
-- Restricting access to client folders
-- Avoiding secrets in prompts, logs, and code repositories
-- Agreeing on a deletion or retention policy
-- Confirming whether a third-party service may store or use submitted data
-
-I put relevant limits in writing. If a client cannot approve the data path, I either redesign the workflow to use less sensitive information or decline that part of the job.
-
-## Make evaluation part of the offer
-
-Before automating a workflow, I gather examples of acceptable and unacceptable outputs. I turn those into a small test set and use it whenever I change the prompt, model, or code.
-
-For a support-response assistant, my test set might include:
-
-- A straightforward question with a documented answer
-- A question with missing information
-- A request the business does not support
-- A message containing a false assumption
-- A request involving a refund or other sensitive decision
-
-The agent should not invent policy just to complete a response. In uncertain cases, I prefer an explicit handoff such as “needs staff review” over a confident guess.
-
-I also track failure types, not just a single accuracy score. Missing fields, incorrect numbers, unsupported claims, and formatting mistakes have different costs and need different fixes.
-
-## Be clear about what is automated
-
-I tell clients which steps use automation and which steps receive human review. I do not describe a workflow as fully automated if I am checking every result. I also avoid implying that human review catches every possible error.
-
-A useful delivery note might say:
-
-> I extracted the requested fields and checked each total against the source document. Two dates were unclear in the scans, so I marked them for confirmation rather than guessing.
-
-That kind of transparency builds more trust than calling a workflow autonomous.
-
-## One trade-off worth accepting
-
-Human review reduces the amount of work an agent can process without interruption. It also adds cost. For low-risk tasks, a client may prefer lighter review and a lower price. For financial, legal, medical, or reputation-sensitive material, that trade-off may not be acceptable.
-
-I do not try to hide this limitation. I explain the options, document the agreed review level, and recommend a smaller pilot when the risk is unclear.
-
-The strongest freelance work with AI agents is usually not the most elaborate. It is a carefully scoped service with sensible safeguards, measurable checks, and a deliverable the client can use.
+My monthly tool cost

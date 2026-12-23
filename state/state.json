@@ -32,11 +32,11 @@
   "last_commit": "708f1a905620afe4856908da19ca0668c7f0c725",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The DEV Gift Exchange is now open! [community]",
+    "topic": "Show HN: Tracking HN sentiment on AI labs and their models",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "devto",
     "used_by": [
-      "wordpress"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -259,7 +259,8 @@
     "is-kit-reached-300-stars-100-stars-in-just-one-month-typescr": 1798054879.331121,
     "everybody-could-become-a-pi-google-research-chief-on-how-ai-": 1798058927.754642,
     "beating-optimized-cuda-with-ordinary-rust": 1798059007.8765106,
-    "the-dev-gift-exchange-is-now-open-community": 1798059602.469641
+    "the-dev-gift-exchange-is-now-open-community": 1798059602.469641,
+    "show-hn-tracking-hn-sentiment-on-ai-labs-and-their-models": 1798060167.4449854
   },
   "warmup": {
     "last_run": "2026-12-23 21:06",
