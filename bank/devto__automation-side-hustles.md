@@ -1,65 +1,83 @@
 # Automation side hustles
 
-# Automation Side Hustles That Actually Pay: What I Learned Charging Clients $500–$2,000 Per Workflow
+# Automation Side Hustles That Actually Pay: A Practitioner's Field Notes
 
-I spent about three years building automations as a side income before it became my main thing. The first year was embarrassing. I built a Zapier workflow for a local realtor that sent new leads to a Google Sheet, and I charged $50. The second year I figured out pricing. By the third, I had a repeatable service. This is the version I wish someone had handed me at the start.
+I have been running small automation projects on the side for roughly four years now. Some became real income, most died quietly, and a few are still paying me while I sleep. This is not a listicle of "10 ways to make money online." It is the map I wish someone had handed me before I wasted weekends building bots nobody wanted.
 
-## The Core Idea
+## What counts as an automation side hustle
 
-An automation side hustle is simple: you take a boring, repetitive task someone does by hand, and you make it happen automatically. You are not selling software. You are selling back time. The client does not care whether you used Zapier, Make, n8n, or a Python script running on a $5 VPS. They care that 4 hours of weekly data entry now takes zero minutes.
+By my definition: you build a system once that performs work repeatedly, and someone pays for the outcome or the system itself. The work can be scraping, data entry, report generation, inbox triage, lead enrichment, invoice processing, or monitoring. The key is that your ongoing labor is close to zero once it ships.
 
-That framing matters because beginners obsess over tools. Clients obsess over outcomes. Match the tool to the problem, not the reverse.
+If you are still manually doing the task every week, it is freelancing, not automation. That distinction matters because the economics are completely different.
 
-## Three Services That Sell Easily
+## The three models that have worked for me
 
-### 1. Lead Capture and Routing
+**Model 1: Productized scraping as a service.** I charge a flat monthly fee to deliver a cleaned CSV or JSON feed of listings, prices, or contacts from a site that has no API. One project for a real estate analyst pays $400/month. I spend about two hours a month on maintenance. The stack is Playwright, a small Node script, cron on a cheap VPS, and a webhook to Google Sheets. Total infra cost: $6/month.
 
-Every small business with a website has a form. Most of those forms dump into an inbox where leads die. I charge $500–$800 to route each submission into the client's CRM, send a personalized auto-reply within 60 seconds, and ping the owner on Slack or WhatsApp with the lead details.
+**Model 2: Internal tool resale.** I built a Slack bot that summarizes customer support tickets into a weekly digest for my day job. Then I packaged it and sold it to three other small SaaS companies for $150/month each. Same codebase, minor config differences per client. That is $450/month for roughly four hours of setup per client, then nothing.
 
-Stack I usually reach for: Webflow or WordPress form → Zapier or Make → HubSpot or Pipedrive → Slack. Setup time is 2–3 hours once I have credentials. The math is obvious.
+**Model 3: Workflow automation for non-technical clients.** This is the most common request I get. A small business owner pays me $300 to $800 to connect their tools with n8n or Make. Zapier gets expensive fast at volume, and clients hate recurring SaaS bills, so owning the workflow on a VPS saves them money and lets me charge a setup fee plus a small maintenance retainer.
 
-### 2. Invoice and Receipt Processing
+## The honest math
 
-This one is less glamorous but pays better because it saves real money. I take a client's incoming invoices (usually PDFs in an email inbox), extract vendor, amount, date, and line items, then push them into QuickBooks or Xero with the right category. I use a mix of Make and a document parsing API. Pricing lands between $1,000 and $2,000 depending on volume and how messy their chart of accounts is.
+Here is what my last twelve months looked like across all automation income:
 
-### 3. Reporting Dashboards
+- Scraping service: $4,800/year, ~24 hours maintenance
+- Slack digest resale: $5,400/year, ~12 hours maintenance
+- Workflow builds: $3,600 in one-off fees, ~60 hours of build time
+- Total: roughly $13,800 for about 96 hours of work
 
-Weekly reports that someone builds by hand in Excel. I pull from their CRM, ad platform, and billing tool, then generate a clean summary delivered to their inbox every Monday morning. I charge $600–$1,200 and about $75/month to maintain it. Maintenance is where the real recurring income lives.
+That is about $144/hour if you only count hours worked. But that ignores the failed projects, the learning curve, and the months where nothing sold. Realistically, my effective hourly rate across the full four years is closer to $40. Still good, but not magic.
 
-## Finding the First Clients
+## Tools I actually use
 
-I did not run ads. I did three things.
+I have tried almost everything. Here is what survived:
 
-First, I asked people I already knew. My accountant, my dentist, the owner of the gym I went to. I asked one question: "What is something in your business you do by hand every single week?" That question produced four paying clients in two months.
+- **Playwright** over Puppeteer. Better debugging, better selectors, and the trace viewer has saved me countless times when a site changes its markup.
+- **n8n self-hosted** over Zapier for anything beyond five steps. The cost difference at scale is enormous and the logic is more flexible.
+- **PostgreSQL** as the source of truth for any data that matters. SQLite is fine for prototypes. JSON files are a trap.
+- **Hetzner or DigitalOcean** VPS. A $6/month droplet runs most of my projects.
+- **Uptime Kuma** for monitoring. Free, self-hosted, catches broken scrapers before the client notices.
+- **Beekeeper Studio** for quick database inspection.
 
-Second, I offered a free audit. I would spend 45 minutes with a business owner, map their manual processes on a whiteboard, and hand them a one-page document listing what could be automated and roughly what it would cost. About one in three converted to paid work. The document also served as my proposal, so I was not writing spec work for free.
+I stopped using Puppeteer, BeautifulSoup for JS-heavy sites, Zapier for high-volume flows, and Google Sheets as a primary database. Sheets as a delivery format for clients is fine. Sheets as storage is a mistake.
 
-Third, I posted case studies. Not "I'm an automation expert." Specific numbers: "Reduced invoice processing from 6 hours to 20 minutes for a 12-person agency." Specificity attracts the right client and filters out tire-kickers.
+## How to find the first client
 
-## Pricing That Does Not Undersell You
+This is where most people stall. My first three clients came from the same path:
 
-My rule: price at roughly 4–6x what the saved time is worth to the client over a year. If a workflow saves someone 3 hours a week at $50/hour, that is $7,800 a year. Charging $1,500 is a no-brainer for them and fair for you. I used to charge hourly. Stop doing that. Hourly rewards you for being slow and punishes expertise.
+1. I posted in two niche Facebook groups and one Slack community where my target buyers already hung out. Not "freelance gigs" groups. Groups full of operations managers and analysts.
+2. I offered the first build free in exchange for a testimonial and permission to use the result as a case study. That cost me a weekend. It returned three paid referrals.
+3. I stopped pitching "automation" and started pitching outcomes. "I can get you a daily CSV of every new listing in your territory" lands. "I do web scraping and API integration" does not.
 
-Always include 30 days of support and one revision round in the price. After that, offer a monthly retainer for monitoring and tweaks. Retainers at $50–$150/month per client stack quietly.
+Cold outreach with a specific, researched offer converts far better than a portfolio site. I have a portfolio. It has never directly produced a client.
 
-## The Honest Limitation
+## The failure modes nobody warns you about
 
-Here is the part nobody puts in the LinkedIn post. Automations break. APIs change, fields get renamed, a client updates their CRM password and forgets to tell you, and suddenly the workflow is silently failing for two weeks. If you do not have monitoring in place, you will find out from an angry client, not from a dashboard.
+**Sites change.** A selector breaks, the scraper returns empty data, and you do not notice for three days because you had no monitoring. I now alert on row count drops. If yesterday's scrape had 400 rows and today's has 12, something broke.
 
-I learned this the hard way after a lead-routing workflow broke for 11 days and the client lost track of 34 leads. I now build every workflow with error handling: a Slack alert on failure, a fallback email, and a weekly "is everything still running" check. That costs me about 20 extra minutes per build and has saved me more client relationships than anything else.
+**Clients under-specify.** "Just get me the data" means they want 40 fields cleaned, deduplicated, and geocoded. Write a spec. Get them to approve it in writing. Scope creep is the silent killer of automation income.
 
-The other honest truth: this is not passive income. Maintenance is real work. If you want truly passive, sell templates or courses, not custom builds.
+**Rate limits and bans.** Residential proxies cost money. Rotating user agents is not enough. If your scraper gets banned mid-project, your margin evaporates. Budget for proxies on any serious scraping work and factor them into pricing.
 
-## Tools Worth Knowing
+**Legal gray areas.** Scraping public data is generally legal in most jurisdictions, but terms of service violations can still get you sued or banned. I avoid scraping anything behind a login, anything with personal data, and anything where the site operator has clearly signaled they do not want it. When in doubt, I ask the client to confirm they have rights to the data.
 
-- Make (Integromat): best visual builder, great for complex branching logic
-- n8n: self-hostable, good for clients who care about data privacy or high volume
-- Zapier: easiest to hand off to a non-technical client who wants to edit it later
-- Airtable: underrated as a lightweight database and client portal
-- Google Sheets + Apps Script: still the right answer for 30% of jobs, and clients already know how to open it
+## One honest limitation
 
-## Getting Started This Month
+The ceiling on pure automation income is lower than the gurus suggest, and it is lumpy. I had a six-month stretch with zero new clients. Automation is not passive income in the early stages. It is a product business with a sales problem, and the sales part does not automate easily. If you are not willing to do outreach, write specs, and handle client communication, the technical work alone will not sustain it.
 
-Pick one niche. Not "automation." Something like "automation for real estate agents" or "automation for bookkeepers." Build one demo workflow in that niche. Record a 3-minute Loom video walking through it. Send it to 20 businesses in that niche with a one-line message: "Built this for [their industry]. Want me to map yours for free?"
+## Where I would start today
 
-That is the whole playbook. The work is not complicated. The discipline of doing it consistently for 90 days is the hard part.
+If I were beginning now with no clients and no portfolio, I would do this in order:
+
+1. Pick one painful, repetitive task I already do at work or see a friend do.
+2. Build the automation for myself first. Prove it works for a month.
+3. Find five people in a niche community who have the same pain. Offer to build it for them free for a testimonial.
+4. Convert one into a paid retainer. Use that case study to pitch the next ten.
+5. Only after three paying clients would I consider packaging it as a SaaS product.
+
+Skipping step two is the most common mistake. You cannot sell an automation you have not run yourself.
+
+## Final thought
+
+The best automation side hustles are boring. They move data from one
