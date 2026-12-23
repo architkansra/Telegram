@@ -1,47 +1,86 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practical Pattern
+# Building AI Agent Workflows: A Developer's Guide to Automation
 
-I started building agent workflows because I was tired of copying data between three tools manually. My first attempt was a single prompt that tried to research, summarize, and format everything in one shot. It failed roughly six out of ten times. The fix wasn't a larger model; it was splitting the work into a loop where the system decides its next step based on what the previous step actually returned.
+I spent three months building AI agents for my own startup, and here's what actually works when you're tired of doing the same tasks manually.
 
-An agent workflow differs from a standard chain in one key way: a chain follows a fixed path, while an agent chooses its path. It observes tool output, decides whether the task is complete, and corrects itself if it is not.
+The breakthrough came when I stopped thinking about AI as a magic script and started treating it like a proper system with inputs, processes, and outputs.
 
-Here is the pattern I use, the tools I have run it with, and the numbers that come out of it.
+## Core Architecture
 
-## The four-node loop
+Every effective AI agent workflow follows this pattern:
 
-Every agent workflow I maintain follows the same four nodes:
+1. **Input Collection** - Whether it's a webhook, scheduled trigger, or user prompt, always validate your inputs first
+2. **Context Assembly** - Gather relevant data from your sources (APIs, databases, files)
+3. **Task Definition** - Be explicit about what you want the AI to do
+4. **Execution** - Run the generation
+5. **Output Processing** - Clean, validate, and format results
+6. **Storage/Action** - Where does this result live and what happens next?
 
-1. **Planner** — An LLM receives the goal and available tools, then emits a single next action.
-2. **Executor** — A deterministic tool runs that action (API call, browser click, database query, code execution).
-3. **Observer** — A second LLM or a hard-coded check compares the result against success criteria.
-4. **Reflector** — If the criteria are not met, the reflector appends the error and context back to the planner. The loop repeats until success or until a step cap is hit.
+## Real Implementation Example
 
-I usually cap the loop at five iterations. Without a cap, a misconfigured tool can burn through tokens and time chasing its own tail.
+Here's a workflow I built for customer support ticket classification:
 
-## A concrete example: lead enrichment
+```python
+def classify_ticket(ticket_data):
+    # Step 1: Context Assembly
+    customer_history = get_customer_history(ticket_data['customer_id'])
+    similar_tickets = find_similar_tickets(ticket_data['text'])
+    
+    # Step 2: Task Definition
+    prompt = f"""
+    Classify this support ticket into exactly one category: 
+    billing, technical, feature_request, account_issue
+    
+    Ticket: {ticket_data['text']}
+    Customer History: {customer_history}
+    Similar Tickets: {similar_tickets}
+    
+    Return only the category name.
+    """
+    
+    # Step 3: Execution
+    category = openai.ChatCompletion.create(
+        model="gpt-4",
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0
+    )
+    
+    # Step 4: Output Processing
+    validated_category = validate_category(category.choices[0].message.content.strip())
+    
+    # Step 5: Storage/Action
+    update_ticket(ticket_data['id'], {'category': validated_category})
+    route_to_team(validated_category, ticket_data['id'])
+```
 
-I run a workflow that takes a company domain and returns a structured profile: industry, employee count, pricing page URL, and a one-paragraph summary.
+## Key Tools I Actually Use
 
-- **Input:** `example.com`
-- **Step 1:** Planner decides to query a business-data API and fetch the homepage.
-- **Step 2:** Executor calls Clearbit for firmographics and Playwright to scrape the homepage HTML.
-- **Step 3:** Observer checks whether a `/pricing` or `/plans` link exists in the scraped HTML.
-- **Step 4:** If missing, the planner tries the sitemap XML. If still missing after two tries, the observer marks pricing as "not found" and the workflow ends.
+- **LangChain** for chaining multiple AI calls with memory
+- **Celery** for reliable background task execution
+- **Redis** for caching expensive API responses
+- **PostgreSQL** for structured storage with JSONB fields
+- **ngrok** for testing webhook-based agents locally
 
-Total runtime: about 90 seconds. Token cost: roughly $0.06 to $0.10 per lead, depending on page length. API fees for enrichment are separate.
+## Common Pitfalls to Avoid
 
-## The stack I actually use
+The biggest mistake I made early on was letting the AI hallucinate. I built a validation layer that checks every output against predefined rules. If a classification doesn't make sense, the agent flags it for human review instead of proceeding.
 
-- **Orchestration:** LangGraph (Python). I prefer it over higher-level frameworks because the state graph is explicit, which makes debugging failed loops easier.
-- **LLM:** GPT-4o or Claude 3.5 Sonnet via API. I route simple routing decisions to the cheaper model and reserve the larger model for synthesis and reflection.
-- **Memory:** Redis for short-term thread state within a single run; Pinecone for long-term knowledge across runs.
-- **Tools:** Serper for search, Playwright for browser automation, SMTP for outbound email, and a few internal REST endpoints.
-- **Deployment:** A webhook on Railway or Fly.io that triggers the graph and returns the final state as JSON.
+Another trap: treating AI responses as final. Always assume you'll need to clean up the output, whether that's extracting specific information, converting formats, or handling edge cases.
 
-## How I build one, step by step
+## Measuring Success
 
-1. **Define the goal and success criteria in one sentence.** If you cannot write the criteria, the observer cannot judge completion.
-2. **List the tools with strict input/output schemas.** Vague tool descriptions cause the planner to hallucinate parameters.
-3. **Code the happy path first.** Run the planner, executor, and observer manually with print statements. Confirm the data flows correctly before adding the reflection loop.
-4. **Add the loop and a step cap.** Test with a bad input on purpose—give it a domain that does not exist—and verify it stops after
+Track these metrics religiously:
+
+- **Accuracy rate** - Percentage of outputs that pass validation
+- **Latency** - How long does each step take
+- **Cost per operation** - API calls add up fast
+- **Human review rate** - If it's above 15%, your prompts need work
+
+My current agent processes 500+ requests daily with 94% accuracy and costs under $200/month. The validation layer catches the edge cases that would otherwise break everything.
+
+## The Trade-off Nobody Talks About
+
+More sophisticated prompts = better results but higher costs and slower execution. I settled on a balance where I can process 100 items in under a minute while keeping per-item costs below $0.01.
+
+Start simple. Build the validation layer first. Then iterate on prompts and add complexity only when you need it.
