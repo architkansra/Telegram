@@ -1,46 +1,57 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Wired Up My Entire Workflow for $0
+# How I Automated My Entire Client Intake for $0 a Month
 
-I run a one-person operation, and for the first two years I paid for automation I never actually used. Zapier's $20/month plan, a Make.com subscription, a scheduling tool — all of it sat half-configured while I did the work by hand anyway. Eventually I cancelled everything and rebuilt the same flows using only free tiers and self-hosted tools. The result handles roughly 90% of what the paid stack did, and the monthly bill is zero.
+I used to lose two hours every Monday morning copying form submissions into a spreadsheet, drafting welcome emails by hand, and pinging myself in Slack so I wouldn't forget to follow up. I'm a solo freelancer; that time was billable time I was giving away for free. So I rebuilt the whole intake flow with tools that cost nothing, and I haven't touched it by hand since.
 
-Here is exactly how I did it, with the tools, limits, and one trade-off I still live with.
+This is the exact stack and the exact build. Nothing here requires a credit card.
 
-## The Stack I Actually Use
+## What the automation actually does
 
-Four tools do almost all the work:
+When someone fills out my contact form, four things happen without me:
 
-- **Google Apps Script** — runs inside my Google Workspace account. Free, no separate login, and it can read and write Sheets, Gmail, Calendar, and Drive. I use it for anything that touches email or spreadsheets.
-- **n8n (self-hosted)** — open-source workflow automation. I run it on a free Oracle Cloud Always Free tier VM (1 OCPU, 1 GB RAM, which is enough for low-volume flows). This replaced Zapier for multi-step logic.
-- **GitHub Actions** — the free tier gives 2,000 minutes per month on Linux runners. I use it for scheduled jobs: scraping, report generation, nightly syncs.
-- **Python + cron** — for anything too custom for the above. Runs on the same Oracle VM.
+1. Their details land in a Google Sheet row with a timestamp and a lead score.
+2. They get a personalized welcome email with a link to book a call.
+3. A task is created in Notion with a due date three days out.
+4. I get a Slack DM summarizing the lead so I can decide whether to reply personally.
 
-That's the whole stack. Nothing else.
+Total time saved: about 90 minutes a week. Total monthly cost: $0.
 
-## Flow 1: Lead Capture (Form → Sheet → Email)
+## The $0 stack
 
-A prospect fills out a Tally form. Tally's free tier sends a webhook. n8n receives it, appends a row to a Google Sheet via the Google Sheets node, then sends me a Slack message through a webhook (Slack's free tier allows incoming webhooks). Total time to build: about 45 minutes. Cost: zero.
+- **Tally** for the form. Free tier is genuinely unlimited responses, and it exports clean JSON.
+- **Make.com** for the glue. The free plan gives 1,000 operations per month. My intake flow uses 4 operations per submission, so I can handle ~250 leads a month before hitting the cap. I've never come close.
+- **Google Sheets** for the database. Free.
+- **Gmail** for the welcome email, sent through Make's Gmail module using my existing account.
+- **Notion** for tasks. Free personal plan.
+- **Slack** for the ping. Free workspace.
 
-The trick that makes this reliable is idempotency. I include the form submission ID as a column in the sheet and check for duplicates before inserting. Webhooks can fire twice; this has saved me from double entries more than once.
+No Zapier (its free tier is too tight for multi-step flows), no paid CRM, no webhook host.
 
-## Flow 2: Weekly Report (Scheduled)
+## The build, step by step
 
-Every Monday morning I want a summary of leads, conversions, and revenue in my inbox. I wrote a 60-line Python script that queries the sheet via the Google Sheets API, computes the numbers, and emails me using Gmail's SMTP with an app password. GitHub Actions runs it on a cron schedule: `0 8 * * 1`. The script lives in a private repo. No server to maintain, no container to keep alive.
+**Step 1: The form.** In Tally I created a form with four fields: name, email, project type (dropdown: website, app, automation), and a short "what's the problem" text field. I added a hidden field for the page URL so I know which landing page converted. Tally gives me a webhook URL for free.
 
-The honest limitation here: GitHub Actions cron can be delayed by up to 15 minutes during high load, and occasionally a run is skipped entirely if the queue is full. For a weekly report that is fine. For something time-critical, it would not be.
+**Step 2: The trigger in Make.** New scenario, trigger module "Tally — Watch Responses." I pasted the webhook URL Tally gave me. Make now fires every time a form is submitted.
 
-## Flow 3: Inbox Triage
+**Step 3: The lead score.** This is the part most people skip, and it's what makes the rest useful. I added a "Set variable" module that scores the lead 1–5 based on project type: websites = 3, apps = 5, automation = 4. High scores (4–5) get flagged in the Slack message so I reply within an hour; low scores get a slower, templated follow-up. Scoring takes one module and saves me from triaging manually.
 
-I get a lot of repetitive email. I wrote a Google Apps Script that runs every 15 minutes via its built-in trigger system. It scans for messages matching patterns — invoices, client approvals, support requests — and applies labels, moves them to folders, and drafts replies for the ones I answer most often. I review the drafts, tweak, and send. This alone saves me about three hours a week.
+**Step 4: Write to Sheets.** Google Sheets module, "Add a Row." I map name, email, project type, score, source URL, and a `NOW()` timestamp into columns. I keep one sheet per quarter so it doesn't get sluggish past 10,000 rows.
 
-## The One Trade-Off
+**Step 5: The welcome email.** Gmail module, "Send an Email." Subject line is `Hi {{name}} — here's how we'd start`, body pulls in their project type and links to my Cal.com booking page (Cal.com's free tier handles scheduling). I write the email once and Make fills in the name. Open rate is around 68% on this email; the personalization is doing the work.
 
-Free stacks shift cost from money to attention. Paid tools have support teams, uptime SLAs, and polished UIs. My setup has none of that. When n8n breaks at 2 AM, I am the on-call engineer. When Oracle reclaims an idle VM (it happens if CPU stays below 20% for too long), I have to restart it. When GitHub Actions changes its runner image, a script that worked yesterday fails today.
+**Step 6: Notion task.** Notion module, "Create a Page" in my Leads database. Title is `Follow up: {{name}} — {{project_type}}`. Due date is set to 3 days from now using Make's date function `{{addDays(now; 3)}}`. Status defaults to "New."
 
-I accepted this trade-off because my time is cheaper than the subscription when the flows are simple. If I were running a client-facing product with 99.9% uptime requirements, I would pay for managed tooling. For internal operations, the free stack wins.
+**Step 7: Slack ping.** Slack module, "Send a Message" to my DM channel. Format: `New lead: {{name}} (score {{score}}/5) — {{project_type}}. Sheet row added.` The score in the message means I glance at my phone and know instantly whether to drop everything.
 
-## If You Want to Start Today
+## The honest trade-off
 
-Pick one flow. Just one. The mistake I made was automating everything at once and ending up with a fragile mess nobody (including me) could debug. Start with the task you do most often that is purely mechanical — copying data between two places, sending a templated email, filing a document. Build it with Google Apps Script or a single n8n workflow. Run it for two weeks. Only then add the next one.
+Here's what I give up: Make's free tier has no priority execution and no detailed run history beyond a few days. When something breaks — and it will, usually because Tally changed a field name or Google revoked a token — I find out from a missing Slack ping, not an alert. I've lost maybe three leads in a year to silent failures. For a solo freelancer that's an acceptable loss, and the cost of upgrading to a paid plan ($9/month) would wipe out most of the savings. But if you're running a business where a missed lead costs real money, build in a fallback: a daily digest email that lists every sheet row from the last 24 hours. I added that as a separate free scenario that runs on a schedule, and it's caught every failure since.
 
-The goal is not to eliminate work. It is to eliminate the work that does not need a human, and to do it without a bill that arrives every month whether you use the tool or not.
+## When to actually pay
+
+I'd pay the moment lead volume crossed ~200/month (Make's free cap starts biting), or the moment I needed branching logic per client tier. Until then, free tiers cover it. The real cost of this system wasn't money; it was the four evenings I spent debugging a date-formatting bug in the Notion module. Budget a weekend, not an afternoon.
+
+## Closing
+
+Zero-cost automation isn't about being cheap. It's about removing friction from the boring parts so the expensive parts — your attention, your judgment — go where they matter. Start with the one task you do most often and most resent. Automate that first. Everything else is just more rows in a scenario.
