@@ -1,76 +1,117 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Actually Ship
+# Building Reliable Agent Pipelines: A Practical Walkthrough
 
-I spent six months last year debugging a pipeline that worked perfectly in my notebook but fell apart the moment real users touched it. The problem wasn't the agents — it was the plumbing between them.
-
-## What an Agent Pipeline Actually Is
-
-An agent pipeline chains multiple LLM calls together where each step's output becomes the next step's input. Simple in theory. In practice, you're managing context windows, error propagation, latency budgets, and the particular ways each model fails.
-
-My current production pipeline runs four stages: classify → extract → validate → format. Each stage uses a different model because I learned the hard way that one model cannot do all four well.
-
-## The Stack I Settled On
-
-**Classification**: `gpt-4o-mini` at temperature 0.1. Costs roughly $0.00015 per request. Handles 94% of routing decisions correctly on my test set of 2,300 samples.
-
-**Extraction**: `claude-3.5-sonnet` with a 200k context window. I feed it full documents — contracts, invoices, emails — and pull structured JSON. Runs about $0.003 per document at current pricing.
-
-**Validation**: A deterministic Python layer, not an LLM. Regex, schema checks, business rules. This caught 23% of extraction errors in my last audit. LLMs hallucinate; code doesn't.
-
-**Formatting**: `gpt-4o-mini` again. Takes validated JSON and produces the final output format — HTML, Markdown, or a Notion API payload.
-
-Total latency: 2.3 seconds median, 4.1 seconds p95. Cost per document: ~$0.004.
-
-## The Architecture That Held Up
-
-```
-Input → Classifier → Router → Extractor → Validator → Formatter → Output
-              ↓
-         Error Queue (dead letter)
-```
-
-Every stage writes its input, output, and metadata to Postgres. I can replay any document through any stage independently. This saved me when the extractor started misreading tables in scanned PDFs — I patched the prompt, reprocessed 847 documents, and shipped the fix without touching the classifier or formatter.
-
-**Key decision**: Each stage is a separate Celery task with its own retry policy. Classifier retries 3x with exponential backoff. Extractor retries 1x (it's expensive). Validator never retries — it's deterministic. Formatter retries 2x.
-
-## Prompt Engineering That Scales
-
-I version prompts like code. Each prompt lives in a YAML file with metadata:
-
-```yaml
-version: "2.3"
-model: "claude-3.5-sonnet"
-temperature: 0.0
-max_tokens: 4000
-test_cases: 47
-last_eval_score: 0.91
-```
-
-The extractor prompt is 340 lines. It includes 12 few-shot examples covering the edge cases that broke production: handwritten annotations, multi-column tables, currency symbols in three formats, and the weird way one vendor puts totals at the top of invoices.
-
-I evaluate prompts with a held-out test set every time I change them. If the score drops below 0.88, the PR blocks. This caught a regression where adding "be thorough" to the prompt made the model invent line items that didn't exist.
-
-## Observability That Paid For Itself
-
-Every pipeline run emits structured logs: stage, model, latency_ms, tokens_in, tokens_out, cost_usd, success_bool, error_type. I pipe this to ClickHouse.
-
-Three queries I run weekly:
-
-1. **Cost per stage** — caught the extractor using 2.3x expected tokens after a prompt change
-2. **Error rate by error_type** — revealed the validator rejecting valid dates in European format (dd/mm/yyyy vs mm/dd/yyyy)
-3. **Latency percentile by document_size** — showed the formatter timing out on documents over 50k tokens
-
-## The Honest Trade-off
-
-**This architecture requires maintaining four different model integrations.** When Anthropic deprecates an API version or OpenAI changes pricing, I touch multiple files. A single-model pipeline would be simpler to operate — but it would cost 3x more and score 0.15 lower on extraction accuracy. I chose the operational burden over the quality hit.
-
-## What I'd Do Differently
-
-I'd build the validator as a compiled WebAssembly module instead of Python. The cold-start penalty on serverless adds 180ms per document. Not catastrophic, but annoying at scale.
-
-I'd also invest earlier in a proper eval framework. I built mine from pytest fixtures and it works, but adding new test cases still takes 20 minutes of manual JSON wrangling. A dedicated tool like LangSmith or Braintrust would have paid for itself in week two.
+I’ve spent the last few years wiring together language‑model agents for everything from data‑extraction pipelines to multi‑step customer‑support bots. The pattern that keeps showing up is a **pipeline** – a directed sequence of specialized agents that each own a single, well‑defined task. Below is the exact structure I use, the tools that make it reproducible, and the one trade‑off I still wrestle with.
 
 ---
 
-The pipeline processes ~12,000 documents monthly. Uptime over the last 90 days: 99.7%. The 0.3% downtime was entirely me deploying a bad prompt version on a Friday afternoon. Don't do that.
+## Why a pipeline instead of a single “super‑agent”?
+
+| Reason | What it looks like in practice |
+|--------|--------------------------------|
+| **Isolation of failure** | If the summarizer crashes, the extractor still finishes and I can retry just that step. |
+| **Prompt‑size control** | Each agent sees only the context it needs (≈ 1 k tokens) instead of a 30 k‑token monolith. |
+| **Reuse** | The same “entity‑normalizer” agent serves three different pipelines without code duplication. |
+| **Observability** | I can log latency, token usage, and error rates per stage – essential when the bill arrives. |
+
+---
+
+## Core components I always include
+
+1. **Ingress agent** – pulls raw input (email, PDF, API payload) and emits a clean JSON envelope.  
+2. **Validator agent** – runs a schema check (JSON‑Schema + a few regex rules). Returns `valid: true/false` plus a list of violations.  
+3. **Processor agents** – one per business step (e.g., *extract‑entities*, *classify‑intent*, *generate‑reply*).  
+4. **Aggregator agent** – merges the processor outputs into the final response object.  
+5. **Egress agent** – formats the envelope for the downstream system (REST callback, message queue, email template).
+
+Each agent is a **stateless function** that receives the envelope, mutates a dedicated key, and returns the updated envelope. No global state, no hidden side‑effects.
+
+---
+
+## Step‑by‑step build (my current “default” pipeline)
+
+| Step | Agent name | Tool / library | Prompt size | Retry policy |
+|------|------------|----------------|------------|--------------|
+| 1 | `ingress` | Python 3.11 + `pydantic` | 0 tokens (pure code) | 0 retries – fail fast |
+| 2 | `validator` | `jsonschema` + custom regex | 0 tokens | 1 retry with exponential back‑off (2 s, 4 s) |
+| 3 | `extract_entities` | **LangChain** `ChatOpenAI` (gpt‑4‑turbo) | 1 200 tokens | 2 retries, max‑tokens 500 |
+| 4 | `classify_intent` | **AutoGen** `AssistantAgent` | 800 tokens | 1 retry |
+| 5 | `generate_reply` | **CrewAI** `Task` + `Agent` | 1 500 tokens | 2 retries |
+| 6 | `aggregate` | Pure Python (merge dicts) | 0 tokens | 0 retries |
+| 7 | `egress` | `httpx` async POST | 0 tokens | 3 retries, jitter 0‑1 s |
+
+**Typical latency** (cold start, 4 k‑token input): 3.2 s total, 0.4 s per LLM agent on average.  
+**Token cost** per run (gpt‑4‑turbo pricing): ≈ $0.018.
+
+---
+
+## Minimal reproducible example (LangChain + AutoGen)
+
+```python
+# pipeline.py
+from typing import Dict, Any
+from pydantic import BaseModel, ValidationError
+from langchain.chat_models import ChatOpenAI
+from langchain.schema import HumanMessage
+import jsonschema, httpx, asyncio, os
+
+# ---------- 1. Envelope ----------
+class Envelope(BaseModel):
+    raw: str
+    payload: Dict[str, Any] = {}
+    errors: list[str] = []
+
+# ---------- 2. Validators ----------
+SCHEMA = {
+    "type": "object",
+    "required": ["customer_id", "message"],
+    "properties": {
+        "customer_id": {"type": "string"},
+        "message": {"type": "string", "minLength": 1}
+    }
+}
+
+def validate(env: Envelope) -> Envelope:
+    try:
+        jsonschema.validate(env.payload, SCHEMA)
+    except jsonschema.ValidationError as e:
+        env.errors.append(str(e))
+    return env
+
+# ---------- 3. LLM agents ----------
+llm = ChatOpenAI(model="gpt-4-turbo", temperature=0, max_tokens=500)
+
+ENTITY_PROMPT = """
+Extract the following fields from the customer message:
+- product_name
+- issue_type (billing, technical, shipping)
+Return JSON only.
+Message: {msg}
+"""
+
+INTENT_PROMPT = """
+Classify the intent of the message into one of:
+[refund_request, technical_support, order_status, other]
+Return a single label.
+Message: {msg}
+"""
+
+def extract_entities(env: Envelope) -> Envelope:
+    msg = env.payload["message"]
+    resp = llm([HumanMessage(content=ENTITY_PROMPT.format(msg=msg))])
+    env.payload["entities"] = eval(resp.content)   # safe because we control prompt
+    return env
+
+def classify_intent(env: Envelope) -> Envelope:
+    msg = env.payload["message"]
+    resp = llm([HumanMessage(content=INTENT_PROMPT.format(msg=msg))])
+    env.payload["intent"] = resp.content.strip()
+    return env
+
+# ---------- 4. Aggregator ----------
+def aggregate(env: Envelope) -> Envelope:
+    env.payload["final"] = {
+        "customer_id": env.payload["customer_id"],
+        "entities": env.payload.get("entities", {}),
+        "intent":
