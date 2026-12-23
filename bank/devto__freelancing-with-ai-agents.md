@@ -1,47 +1,68 @@
 # Freelancing with AI agents
 
-# How I Run a Solo Freelance Practice With AI Agents (And Where It Still Bites Me)
+# How I Freelance With AI Agents (And Charge For The Output, Not The Hours)
 
-Last month I shipped a client's internal dashboard in nine days. Six months ago that same scope would have taken me three weeks. The difference wasn't a new framework or a lucky week. It was a small stack of AI agents I wired into my workflow, each with one boring, well-defined job.
+I started treating AI agents like junior contractors about a year into my freelance practice, and it changed two numbers that matter: my effective hourly rate went from roughly $45 to $120, and my weekly billable output went from about 25 hours of work to roughly 9 hours of my own attention. The rest is orchestration.
 
-I'm not talking about "ask ChatGPT to write code." I mean actual agents: systems that take a task, use tools, check their own work, and hand back a result I can review. Here's the setup that stuck, the numbers behind it, and the one place it still costs me time.
+This is not a "ChatGPT writes your emails" piece. I'm talking about agents that take a task, break it into steps, use tools, and hand back a finished artifact. The difference matters because clients pay for artifacts, not prompts.
 
-## The three agents that earn their keep
+## What I Mean by "Agent" vs. "Chatbot"
 
-I work mostly in TypeScript and Python for small B2B clients. My stack is deliberately cheap and replaceable.
+A chatbot answers. An agent acts.
 
-**1. The proposal agent.** When a lead comes in, I paste the thread into a Claude project that has my rate card, past proposals, and a checklist of questions I always ask. It drafts a scope document, flags missing requirements, and suggests a price based on my historical hours-per-feature data. I still rewrite the tone, but the skeleton saves me 60-90 minutes per proposal. At my rate, that's real money on a 40% close rate.
+When I say agent, I mean a system that can: receive a goal, plan sub-tasks, call tools (search, code execution, file I/O, APIs), check its own intermediate output, and loop until it hits a defined stopping condition. Claude Code running in my terminal is an agent. A LangChain script with tool use is an agent. Cursor's composer mode is an agent. ChatGPT in a browser tab is not — it's a very good autocomplete.
 
-**2. The codegen agent.** I use Aider in my terminal, pointed at the repo, with a strong system prompt that says "prefer small diffs, never add dependencies without asking, always add a test." It handles the mechanical work: CRUD endpoints, form validation, database migrations, Storybook stories. I review every diff in `git diff` before committing. On a typical feature, it writes about 70% of the lines and I write the other 30% — the glue, the edge cases, the naming.
+The distinction matters commercially. A chatbot makes you faster at typing. An agent replaces the middle of a workflow. My clients don't care which one I used; they care that the deliverable is correct and on time.
 
-**3. The review agent.** A separate pass using Claude Code with a read-only prompt: "find bugs, security issues, missing tests, and anything that contradicts the spec." It runs after I think I'm done. It catches roughly one real issue per feature — usually a missing auth check or an unhandled null. That's the highest ROI agent of the three.
+## My Actual Stack
 
-## The workflow, step by step
+I keep this deliberately boring:
 
-1. Scope the feature in plain English in a `spec.md` file in the repo.
-2. Ask the codegen agent to implement it in a feature branch, one small chunk at a time.
-3. Run the tests. If they fail, paste the failure back to the agent. Repeat until green.
-4. Run the review agent. Fix what it flags.
-5. Write the commit message myself. Deploy. Bill the client.
+- **Claude Code** for code-heavy tasks: refactors, test generation, boilerplate scaffolding, docstring passes.
+- **A custom Python script** (about 180 lines) wrapping the Anthropic API with tool use: web search via Tavily, file reads, and a structured JSON output schema. This handles research and content tasks.
+- **Cursor** for interactive editing when I want a human in the loop per file.
+- **n8n** for the boring glue: when a GitHub PR opens, trigger an agent to write a draft changelog, post it to a Slack channel, log the task in Notion.
+- **Stripe + Lemon Squeezy** for billing, unchanged. The agents don't touch money.
 
-Total time on a mid-size feature: about 4 hours, down from 10-12. I bill the same hourly rate. The client gets faster delivery; I get the margin.
+I rejected AutoGPT-style fully autonomous loops early on. They drift. A scoped agent with a clear deliverable and a human checkpoint beats a "do anything" loop every time in client work.
 
-## What I stopped doing
+## A Concrete Project: The SEO Content Retainer
 
-I stopped using agents for anything client-facing that needs judgment. No agent writes my emails to clients. No agent estimates deadlines. No agent decides scope cuts. Those are the moments where a wrong word costs a relationship, and the agent has no skin in the game.
+One client pays me $2,800/month for 8 long-form articles. Here's the actual division of labor:
 
-I also stopped trying to make one "do everything" agent. A generalist agent with 40 tools is worse than four specialists with 5 tools each. Narrow scope, narrow prompt, narrow tool set. That's the whole game.
+1. I spend 20 minutes per article on a brief: target keyword, audience, angle, internal links, tone reference.
+2. The research agent (my Python script) spends 4 minutes searching, pulling 6-10 sources, extracting quotes, and producing a structured outline with citations.
+3. I review the outline for 5 minutes. I kill or redirect angles here. This checkpoint is the single biggest quality lever.
+4. The drafting agent writes the article in about 90 seconds. I read it once, fix tone, add a personal anecdote (clients can tell), and ship.
 
-## The honest limitation
+Total my time per article: roughly 45 minutes. At $350/article that's an effective $466/hour on that slice of work. Before agents, the same article took 4 hours at $87/hour.
 
-Agents hallucinate confidently, and the failure mode is invisible until it isn't. Three times this year I've merged code that passed tests but did the wrong thing in production — once an off-by-one in a billing calculation that undercharged a client by $340. The tests were green because the agent wrote tests that asserted its own buggy logic. I caught it in a manual review of the diff, which is why I still read every line.
+The client never asked whether I used AI. I disclosed it in the contract because I'd rather have that conversation on my terms than theirs.
 
-My rule now: agent-written tests are a starting point, not proof. I add at least one test myself for any code path that touches money, auth, or data deletion. That single rule has prevented two more incidents.
+## Where I Charge More, Not Less
 
-The other cost is token spend. My monthly bill across providers runs about $180. That's cheap compared to the hours saved, but it's not zero, and it scales with client count. If I doubled my roster without changing the setup, I'd hit $400/month and start noticing.
+This is the part people get wrong. Agents don't mean discounting. They mean margin.
 
-## If you're starting tomorrow
+I stopped selling "hours of writing" and started selling "articles that rank." The price didn't drop; my cost basis did. I also started offering a second tier: a $4,500/month package that includes the 8 articles plus a monthly technical SEO audit agent run across their site, with a human-reviewed report. That tier exists because an agent can crawl 400 pages in 12 minutes while I do the interpretation.
 
-Don't buy a platform. Pick one repetitive task you do weekly — proposal drafting, boilerplate CRUD, PR review notes — and build one agent for it using whatever you already have access to. Measure time saved for two weeks before adding a second. The compounding comes from discipline, not from the number of agents.
+The honest framing with clients: "You're paying for judgment, not keystrokes. The agent handles the keystrokes faster than a human, so I can spend my time on strategy."
 
-The leverage is real. So is the risk. The freelancers who do well with this aren't the ones who automate the most; they're the ones who know exactly which 30% of the work still needs a human, and protect it.
+## The Honest Limitation
+
+Here's the trade-off nobody puts in the headline: **agents multiply your error rate if your spec is vague.**
+
+A human writer with a fuzzy brief will ask clarifying questions. An agent will confidently produce 2,000 words of plausible garbage and you'll ship it if you're not careful. My failure mode in month two was approving agent output too fast and getting a rewrite request that ate the time savings.
+
+The fix was boring: tighter briefs, a mandatory 5-minute outline review before drafting, and a checklist I run on every deliverable (facts verified against source, links tested, claims scoped to what the source actually says, no invented statistics). The checklist added 7 minutes. It saved me a 4-hour rewrite twice in one month.
+
+The second limitation: client confidentiality. I run agents locally or through enterprise-tier APIs with zero-retention settings. I do not paste client code into consumer chatbots. I have lost two prospective clients who wanted me to use their preferred cheap tooling; I passed. Reputation compounds; a leaked codebase doesn't.
+
+## How To Start Without Breaking Your Practice
+
+1. Pick one repeatable deliverable you produce at least weekly. Not your whole business. One.
+2. Write the spec for it as if handing it to a competent stranger: inputs, format, examples of good and bad, stopping condition.
+3. Build or buy one agent for that deliverable. Run it in parallel with your manual process for 4-6 deliveries. Compare.
+4. Only cut the manual process when the agent's output needs less than 20% rework.
+5. Raise your price on the next client, not the current one. Current clients hired you at the old rate; let them keep it while you bank the margin.
+
+The last step is the one people skip and then wonder why agents "didn't change their income." The money isn't in the tool. The money is in repricing the output.
