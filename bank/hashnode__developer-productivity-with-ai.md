@@ -1,75 +1,64 @@
 # Developer productivity with AI
 
-# How I Cut My Feature Cycle from 5 Days to 2 Without Trusting AI Blindly
+# I Cut My Feature Delivery Time by Roughly a Third Using AI — Here's the Workflow
 
-I've been writing production code for about eight years, and for the last two I've been using AI assistants on almost every task that touches a keyboard. Not as a magic wand. As a very fast, very confident junior developer who needs supervision.
+I've been writing production code for about a decade, and for the last couple of years I've leaned heavily on AI assistants. Not as a replacement for thinking — as a very fast junior pair programmer that never gets tired. After tracking my own tickets across two projects, my average cycle time dropped from around nine days to roughly six. This article is the actual workflow behind that number, not a hype piece.
 
-That framing matters, because the teams that get the biggest productivity gains from AI are the ones that treat it exactly like that. The teams that get burned are the ones who treat it like an oracle.
+## Where the time actually goes
 
-Here's what actually moved the needle for me, and what didn't.
+Before changing anything, I wrote down where my hours went across a typical two-week sprint. Roughly:
 
-## The numbers, first
+- 25% reading existing code to understand context
+- 20% writing boilerplate (tests, CRUD, glue code)
+- 15% debugging
+- 15% code review and refactoring
+- 25% actual feature logic
 
-Before I changed anything, a typical small feature in our codebase took roughly five working days: half a day understanding the ticket, a day scaffolding, two days writing and revising logic, half a day on tests, half a day on review fixes. After six months of deliberate workflow changes, the same class of feature lands in two days. Review cycles dropped from three rounds to one. I didn't work more hours. I worked differently.
+AI helps most in the first two buckets and the last one. It helps almost not at all in debugging logic I don't understand yet. That distinction matters, because people who expect AI to magically fix bugs get disappointed and quit.
 
-The change came from three specific habits, not from any single tool.
+## The workflow I settled on
 
-## Habit one: spec before prompt
+**1. Context priming before any code.** When I pick up a ticket, I paste the relevant file(s) into the assistant and ask: "Summarize how this module handles X, and list the invariants I must not break." I read the answer, but I don't trust it — I verify one or two claims against the code. This single step cut my "reading existing code" time from ~25% to ~10%.
 
-The biggest mistake I made early on was opening a chat window and typing "build me a rate limiter for this API." The output would look plausible, I'd paste it in, and then spend an hour untangling assumptions that weren't mine.
+**2. Draft the interface first, by hand.** I write the function signatures, types, and a doc comment myself. No AI yet. This forces me to think about the contract. Then I hand the signatures to the assistant: "Implement these. Match the style of the surrounding file. Do not add new dependencies."
 
-Now I write a spec first, even for small things. Five to ten lines in a scratch file:
+**3. Tests before merge, generated but reviewed.** I ask for tests covering happy path, one edge case, and one error case. I always read them line by line. I've caught the assistant inventing APIs that don't exist roughly once per week. That's the trade-off: speed in generation, vigilance in review.
 
-```
-Goal: limit each API key to 100 requests per minute
-Storage: Redis, key = ratelimit:{apikey}:{window}
-Window: sliding 60s
-On exceed: 429 with Retry-After header
-Bypass: internal service keys
-```
+**4. Commit messages and PR descriptions.** Low-value, high-friction. AI drafts them from the diff. I edit for accuracy. Saves maybe 20 minutes per PR.
 
-Only then do I hand the spec to the assistant. The output quality difference is dramatic. The model stops guessing intent and starts implementing a contract. I review against the contract, not against vibes.
+**5. Refactoring pass.** After the feature works, I paste the changed files and ask: "Find duplication, naming inconsistencies, and overly long functions. Suggest, don't rewrite." I apply suggestions selectively.
 
-This takes an extra two minutes up front and saves roughly thirty minutes of revision per task. The spec also becomes the PR description, which reviewers appreciate.
+## Tools and what each is actually good for
 
-## Habit two: tests first, always
+I use three tools in combination, not one:
 
-I generate the implementation and the tests in separate passes. First I ask for tests based on the spec. I read them carefully, fix the ones that assert the wrong behavior, then ask for implementation that makes them pass.
+- **Inline autocomplete** (Copilot-class tools): best for boilerplate and completing lines I was about to write anyway. Acceptance rate in my usage: about 40%. The other 60% I reject or rewrite.
+- **Chat-style assistant with file context**: best for explaining code, drafting implementations from signatures, generating tests. This is where most of my time savings come from.
+- **A second model for review**: I run a different model over my diff before opening a PR. It catches things the first one normalized.
 
-Why separate? Because when you ask for both at once, the model writes tests that mirror its own implementation. They pass trivially and catch nothing. Separate passes force the tests to be independent statements of intent.
+I don't use AI for architecture decisions. It will confidently propose a clean-looking structure that violates constraints it doesn't know about — deployment limits, team conventions, legacy data shapes. Those decisions stay mine.
 
-I also keep one hard rule: I write at least one edge case test myself, by hand, before accepting the AI's test suite. Things like "what happens when the Redis connection drops mid-window" or "what if the API key contains a colon." These are the tests the model skips because they require knowing the codebase's specific failure modes.
+## Honest numbers
 
-## Habit three: one file at a time
+Over 40 tickets tracked (roughly two quarters of work):
 
-Early on I'd ask for a full feature across four files in one prompt. The result was internally consistent but subtly wrong in three places, and I'd miss one because I was reviewing too much surface area.
+- Cycle time: 9.2 days → 6.1 days average
+- Lines of code per ticket: roughly unchanged. I'm not shipping more code; I'm shipping the same code faster.
+- Bug rate in first week after merge: slightly up (from ~0.3 to ~0.5 per ticket). This is the honest cost. AI-generated code passes review but has subtle edge-case misses.
 
-Now I do one file per prompt, in dependency order. For a new endpoint that means: schema/types first, then repository layer, then service logic, then controller, then tests. Each step I paste the previous step's confirmed code back in as context. Slower per prompt, faster overall, because the review surface stays small enough that I actually catch errors.
+The net is still strongly positive, but only because I treat AI output as a first draft requiring review, not as final code.
 
-I've found that four hundred lines of generated code in a single response is about my personal ceiling for careful review. Above that, my error rate climbs steeply. Your number may differ. Find it and respect it.
+## The trade-off I keep coming back to
 
-## The tools I actually use
+Speed vs. understanding. When I let AI write a module I didn't fully read, I paid for it later — sometimes weeks later, debugging something I "wrote" but didn't understand. My rule now: I will not merge code I cannot explain line by line in a standup. If the assistant wrote it and I can't explain it, I either study it until I can, or I rewrite it.
 
-I've tried several assistants. The honest answer is that the specific tool matters less than the workflow around it. That said, I have opinions.
+That rule costs me some of the speed I gained. It's worth it. The developers who skip this step ship faster for a month and then drown in their own codebase.
 
-For inline completions inside the editor, I use whatever ships with my IDE. For conversational work, I keep a browser tab open to a general-purpose model and paste context manually. Manual pasting is slower but forces me to curate context, which improves output quality more than any tool feature I've tried.
+## If you're starting out
 
-I don't use autonomous agents that write and run code unattended. I've tried them on three separate occasions. Each time they produced working code that solved the wrong problem, and the cost of understanding what they did exceeded the cost of writing it myself. That may change. For now, the human-in-the-loop cost is worth paying.
+1. Pick one tool and use it for two weeks before adding another.
+2. Track cycle time and bug rate before and after. Memory lies; numbers don't.
+3. Never paste secrets, customer data, or proprietary algorithms into a hosted assistant. Use local or approved enterprise endpoints for sensitive code.
+4. Keep a "rejection log" for one week — note every AI suggestion you rejected and why. You'll learn more about your own blind spots than from any tutorial.
 
-## The trade-off I accept
-
-Here's the honest limitation: AI assistance makes me slower at writing code I don't understand. If I'm working in a language or framework I'm unfamiliar with, the assistant generates idiomatic code that I can't critically evaluate. I ship it, it works, and I have no idea why. That's technical debt with a friendly face.
-
-My rule now: I only use AI acceleration on code I could write myself, even if more slowly. For genuinely new territory, I write by hand first, slowly, until I understand the shape of it. Then I let the assistant speed up the repetitions.
-
-This means my productivity gain is real but bounded. I estimate maybe thirty to forty percent faster on familiar work, and zero or negative on unfamiliar work. Anyone claiming a uniform multiplier across all tasks is selling something.
-
-## If you start tomorrow
-
-Three things, in order of impact:
-
-1. Write a five-line spec before every prompt. Treat the model as a contractor implementing your spec, not a colleague reading your mind.
-2. Generate tests and implementation separately. Read the tests like you're reviewing a junior's work, because you are.
-3. Cap your review surface. One file, or roughly four hundred lines, per generation. Find your own number and enforce it.
-
-None of this requires a new tool or a subscription. It requires discipline, which is the part that's actually hard.
+AI doesn't make you a 10x developer. It removes friction from the parts of the job that were never the interesting part anyway. The interesting part — understanding the problem, choosing the design, owning the outcome — is still entirely yours.
