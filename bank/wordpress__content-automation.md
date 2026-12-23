@@ -1,43 +1,37 @@
 # Content automation
 
-# Content Automation: The Workflow I Use to Publish 12 Posts a Month Without Burning Out
+# The Content Automation Stack That Actually Saves Me Hours
 
-I used to stare at a blank WordPress editor every Tuesday and Thursday morning, and most weeks I'd produce one decent post and one filler post I hoped nobody read. That rhythm broke me twice. The second time, I built a content automation pipeline that took my monthly output from 4 posts to 12 without adding hours to my week. This is the exact system, the tools I pay for, and the one place where I deliberately refuse to automate.
+I publish twelve posts a month across two sites, and I have not written a first draft from a blank page in over a year. Not because I outsourced my brain, but because I built a pipeline that turns raw ideas into publish-ready drafts while keeping the parts that matter manual.
 
-## What I Actually Mean by "Automation"
+Here is the exact stack and the order I run it in.
 
-I don't mean pressing a button and getting a finished article. I've tried that, and the output reads like a Wikipedia summary with bullet points. What works for me is automating everything *around* the writing: research aggregation, outline scaffolding, SEO metadata, internal linking suggestions, and distribution. The writing itself stays human, but it becomes a 90-minute task instead of a 6-hour one because the scaffolding is already done.
+## 1. Idea capture in Notion
 
-## The Pipeline, Step by Step
+Every idea lands in a single database with four fields: topic, angle, source link, and status. Status moves from "seed" to "outlined" to "drafted" to "edited." Nothing leaves that database until it has an angle sentence attached. "Angle" is just one line describing who this helps and what they will do differently afterward. If I cannot write that line, the idea is not ready.
 
-**1. Topic and keyword capture (Zapier + a Google Sheet).** I keep a sheet with columns for topic, primary keyword, search intent, and status. A Zapier automation watches my RSS feeds and bookmarking tool (I use Raindrop) and appends any article I tag "research" to a backlog tab. Every Sunday I sort that tab and pick the next week's topics. Ten minutes, no inspiration required.
+I keep a standing filter for ideas older than thirty days with no angle. Those get archived. Roughly one in four ideas survives that filter, which sounds brutal, but it keeps the queue honest.
 
-**2. Outline generation (Claude, with a fixed prompt).** I feed the primary keyword, search intent, and 3 competitor URLs into a prompt I've refined over months. It returns an H2/H3 outline with suggested word counts per section and 5 questions the article should answer. I edit the outline before moving on; about 30% of the time I throw out one section entirely. This step takes 8 minutes per article.
+## 2. Outline before any AI touches it
 
-**3. Drafting (still me, but constrained).** I write against the outline in a Google Doc, not WordPress. The outline gives me a path, so I'm never deciding *what* to write next, only *how*. My drafts run 1,200 to 1,800 words and take 60 to 90 minutes. I've tried dictating drafts and editing later; that cut drafting time to 40 minutes but raised editing time to 3 hours, so net it's worse.
+I write the outline by hand in a Google Doc: H2s, one sentence per section, and the specific example I will use. This takes about ten minutes. The rule is simple: if the outline is fuzzy, the draft will be worse, no matter what tool generates it.
 
-**4. SEO pass (Surfer SEO, $89/month).** I paste the draft into Surfer, check the content score, and adjust: adding terms I missed, trimming sections that pushed me over the recommended length, fixing heading structure. I don't chase a perfect 100; I target 75-80. That's the threshold where I've seen rankings move.
+## 3. First draft via template, not prompt
 
-**5. WordPress staging and internal links (Link Whisper, $77/year).** Link Whisper scans my published posts and suggests internal links for the new draft. I accept roughly 60% of its suggestions and reject the rest, usually because they're forced. This step saves me 20 minutes of manual searching through old posts.
+I use a drafting template with fixed slots: hook, problem, three steps, one failure mode, close. I paste the outline into those slots and let an AI writing assistant fill the connective tissue. I never ask it to "write a post about X." I ask it to expand specific bullets into paragraphs of a target length. That constraint is what keeps the output sounding like me instead of a generic explainer.
 
-**6. Publish and distribute.** A Zapier automation watches for posts moving to "Published" status, then creates a draft in Buffer for LinkedIn and X, and drops a snippet in my email newsletter queue in ConvertKit. I still edit those drafts before they go live.
+## 4. Repurposing pass
 
-## The Honest Trade-Off
+One long post becomes three short pieces: a LinkedIn-style post, an email newsletter blurb, and a short-form video script. I do this with a repurposing prompt that receives the finished draft and outputs each format with a length cap. The caps matter. Without them, every format bloats to the same size.
 
-Here's where I draw the line: I do not automate the actual prose, and I do not automate fact-checking. Surfer will tell you to add a keyword 4 more times; sometimes that makes the sentence read like a robot wrote it, and I'll intentionally leave it at 2 mentions. I also manually verify every statistic and tool price in every post, because my automation once published a piece citing a tool at $49/month when the real price had been $79 for months. One wrong price costs more trust than ten posts can rebuild.
+## 5. Scheduling with a two-day buffer
 
-## What Actually Moved the Needle
+Everything gets scheduled at least two days ahead. I use a scheduler for social and the CMS native scheduler for the site. The two-day buffer is not about perfectionism. It is about catching the one factual error I always find on a second read.
 
-The single biggest gain wasn't any tool. It was moving drafting out of WordPress and into a doc with a pre-built outline. WordPress's block editor is a fine publishing tool and a terrible writing environment; the formatting decisions constantly interrupted my flow. Separating "write" from "format" cut my per-post time from 4 hours to 90 minutes.
+## 6. The manual gate
 
-The second gain was batching. I write all four weekly drafts on Monday morning in one 4-hour block. The consistency of context means post #4 takes 40 minutes, not 90. Automation supports this; it doesn't replace it.
+Before publish, I read the draft out loud once. I cut anything that sounds like a brochure. I add back one specific number or tool name the assistant smoothed over. This step takes about fifteen minutes per post and is the single highest-leverage part of the whole system.
 
-## What I'd Skip If Starting Over
+## The honest limitation
 
-I'd skip the SEO tool for the first 20 posts. Early on, search volume data is noise; you don't yet have a baseline to compare against. I'd also skip Link Whisper until I had at least 50 published posts, since the suggestion pool is thin below that.
-
-If you're building this from scratch, start with the outline prompt and the drafting separation. Add tooling only when a specific step is costing you more than 30 minutes per post. That rule has kept me from buying four tools I didn't need.
-
----
-
-*The author runs a solo content site and has no affiliate relationship with any tool mentioned. Prices listed are the ones paid at time of writing and may have changed.*
+Automation flattens judgment. The pipeline is great at producing competent, structured content at volume, and it is bad at deciding what not to say. Early on I published a post that was technically fine and completely pointless because no part of the flow asked "does this earn its place." I now keep a kill step in the workflow: every Friday I review the next week's queue and delete one item. That one habit has saved more reader trust than any tool in the stack.
