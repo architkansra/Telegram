@@ -1,42 +1,45 @@
 # AI agents tee design
 
-# How I Use an AI Agent to Design T-Shirts That Actually Sell
+# Designing T-Shirts With AI Agents: My Repeatable Workflow
 
-I run a small print-on-demand shop, and for the first two years I designed every shirt by hand in Illustrator. Some weeks I'd spend six hours on a single graphic and sell zero units. Then I started delegating the heavy lifting to an AI agent workflow, and my output went from roughly eight designs a month to about forty. Revenue didn't quadruple, but it roughly doubled, mostly because I could test more ideas faster.
+I run a small print-on-demand shop, and about a third of my catalog now comes from designs I produce with AI agents rather than from scratch in Illustrator. Not because agents are magic, but because they handle the repetitive parts I used to do by hand: generating variation sets, checking dimensions, and naming files consistently. Here is the workflow I actually use, with the numbers and tools that matter.
 
-Here's the exact setup I use.
+## The setup I use
 
-## The Agent Stack
+- **Agent framework:** I use a lightweight task agent that can chain calls to an image model and a file-naming script. Anything that can run sequential prompts with tool access works.
+- **Image model:** A model that accepts detailed prompts and outputs at least 300 DPI at print size. I target 4500 x 5400 px for standard apparel.
+- **Canvas:** 15 x 18 inches at 300 DPI, sRGB, transparent background where the design allows it.
+- **Templates:** Three base mockup PSDs (front, back, sleeve) with smart objects so I can drop art in and export previews without resizing.
 
-I use a single agent loop with three tools wired together:
+## Step-by-step process
 
-- **Text generation** for concept and copy — slogans, taglines, niche phrases.
-- **Image generation** for the art — I use Midjourney for illustrated styles and DALL-E 3 for clean vector-friendly graphics.
-- **A cleanup script** I wrote in Python using `rembg` and Pillow that strips backgrounds, crops to a 4500×5400 px canvas at 300 DPI, and exports PNG.
+**1. Brief the agent with constraints, not vibes.** I give it a short spec: subject, style keywords, color palette limited to 4 hex codes, and the exact canvas dimensions. Vague prompts like "make a cool mountain tee" produce mush. A spec like "line-art pine forest, 3 colors max, #1F3B2F #E8DCC4 #C97B3A, centered composition, 60% canvas coverage" gives usable output.
 
-The agent's job is to chain these: given a niche, it generates ten concepts, picks the three most distinct, renders each, and runs them through cleanup. I review and upload the survivors.
+**2. Generate in batches of 6.** One image at a time wastes time because the agent re-reads context each run. Six at a time lets me compare variations and pick 2-3 keepers. I discard the rest without editing them.
 
-## My Step-by-Step Workflow
+**3. Vectorize or upscale before anything else.** Raster AI art at 1024 px looks fine on screen and prints terribly. I upscale to 4500 x 5400 px with a dedicated upscaler, then run a vector trace for designs that need crisp edges (logos, text, geometric shapes). Soft painterly designs stay raster but must be at full resolution.
 
-1. **Brief the agent.** I give it a niche plus constraints: "retro camping aesthetic, 4-color palette, no text larger than 3 inches wide." Vague briefs produce generic results.
-2. **Generate concepts.** The agent returns ten text descriptions. I usually discard seven immediately — they're either cliché or unprintable.
-3. **Render.** Each surviving concept becomes an image prompt. I render four variations per concept.
-4. **Cleanup.** The Python script removes backgrounds and pads to print-ready dimensions. This step alone saves me about twenty minutes per design.
-5. **Mockup and list.** I drop the PNG into a mockup template in Canva, write a title and tags, and upload.
+**4. Run the agent's QA pass.** I have the agent check three things: resolution meets 300 DPI at the target dimensions, no stray pixels outside the design area, and the background is fully transparent (alpha channel check). This catches about 70% of the errors I used to miss.
 
-## Numbers That Matter
+**5. Export naming convention.** Files get named `designname_colorway_size_px.png`. The agent handles this, and it matters more than it sounds. When you have 40 designs, "final2.png" is how files get lost.
 
-- **Cost per design:** about $0.40 in API/image credits.
-- **Time per design:** roughly twelve minutes end to end, down from forty-five.
-- **Hit rate:** about one in six designs sells at least one unit. That hasn't changed from my hand-drawn days, but I can now test six times as many ideas.
-- **Margin:** I price shirts at $22.99 with a $8.50 base cost. The extra volume more than covers the API spend.
+**6. Mockup and list.** Drop into the PSD templates, export 3 preview images per design, write the listing copy. I do listing copy myself because agents tend to stuff keywords and it reads badly.
 
-## The Honest Limitation
+## What actually saves time
 
-The agent is bad at typography. It will happily render beautiful art with misspelled or awkwardly spaced text, and it doesn't understand safe zones for print — anything within half an inch of the garment edge risks getting cut off during pressing. I now generate all text separately in Illustrator and composite it onto the cleaned art. That's the one step I haven't been able to automate without quality loss, and it's where about a third of my time still goes.
+The agent does not make me faster at designing. It makes me faster at **producing variants**. The creative judgment, picking the good ones, still takes me about the same 10 minutes per design. What dropped from 45 minutes to about 12 minutes is the mechanical work: resizing, format conversion, transparency cleanup, and file naming.
 
-## What I'd Tell Someone Starting Out
+## The honest limitation
 
-Start with one niche, not ten. The agent will tempt you to flood every category at once, and you'll end up with a store full of designs nobody searches for. Pick a niche with proven demand — I use EverBee to check Etsy search volume before committing — and let the agent help you dominate that slice first.
+AI agents are weak at **typography and precise placement**. If your design needs exact kerning, specific brand colors matched to Pantone, or text that reads cleanly at small sizes, plan to finish those by hand in a proper editor. I treat agent output as a starting asset, not a finished file. For text-heavy or brand-strict designs, I still build from scratch.
 
-Also, always order a sample. AI-generated art sometimes has artifacts that only show up on fabric. I've caught at least four designs where the cleanup script left faint halos that looked fine on screen and terrible on cotton.
+## A quick checklist before you print
+
+- Resolution 4500 x 5400 px minimum at 300 DPI
+- Transparent background verified (not white that looks transparent)
+- No stray artifacts outside the design bounds
+- Color count within your printer's limit (mine caps at 8 for DTG)
+- File name matches your catalog system
+- Mockup preview checked on both light and dark garment colors
+
+If you try this, start with one product type and one style. Expanding too fast is how I ended up with 30 designs and no consistent look. Consistency sells better than variety.
