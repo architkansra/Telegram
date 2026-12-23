@@ -1,78 +1,78 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
+# How I Use AI Agents to Handle the Boring 60% of Freelance Work
 
-I've been freelancing full-time for six years. Last year, I started delegating specific tasks to AI agents—not chatbots, but structured workflows with defined inputs, outputs, and quality gates. Four months in, they handle roughly 40% of my billable hours. Here's exactly how I set it up, what broke, and what I'd do differently.
+I used to spend four hours on a Tuesday formatting a client's Notion workspace. Not building it—formatting. Headers, icons, database views, template buttons. The kind of work that pays the same whether I do it or a junior does it, but clients expect *me* to do it because "you know the system best."
 
-## The Architecture: Three Agents, One Orchestrator
+That changed when I stopped treating AI like a chatbot and started treating it like a delegable team member.
 
-I don't use a single "AI assistant." I run three specialized agents coordinated by a simple Python orchestrator that lives in a cron job on a $5 DigitalOcean droplet.
+## The Setup That Actually Works
 
-**Agent 1: Proposal Drafter**
-- Input: Client brief (pasted into a Notion database), my rate card, past winning proposals
-- Process: RAG retrieval from my proposal library → structured draft with pricing tiers, timeline, risk mitigation
-- Output: Google Doc in my "Review" folder with tracked changes enabled
-- Time saved: 45–60 minutes per proposal
+I run three persistent agents through a local orchestration layer (I use LangGraph, but n8n or even a well-structured Make scenario works). Each agent has a defined role, context window, and escalation path.
 
-**Agent 2: Code Review Prep**
-- Input: GitHub PR webhook → diff + linked Jira ticket + repo coding standards markdown
-- Process: Static analysis (ruff, eslint, sonarcloud) → LLM pass for logic gaps, security smells, missing tests
-- Output: Posted as PR review comments with severity labels; summary posted to Slack
-- Time saved: 20–30 minutes per PR
+**Agent 1: Specification Parser**  
+Input: Raw client briefs, Loom transcripts, messy Notion pages.  
+Output: Structured PRDs with acceptance criteria, edge cases flagged, questions for clarification.  
+Tools: Whisper for audio, GPT-4o for extraction, a custom JSON schema I refined over 40 projects.
 
-**Agent 3: Status Report Generator**
-- Input: Git commits, Linear tickets moved to Done, time entries from Toggl, client meeting notes (Otter.ai transcript)
-- Process: Template injection → narrative summary → risk/blocker extraction
-- Output: Markdown file committed to a private client repo; email sent via SendGrid
-- Time saved: 15 minutes per week per client
+**Agent 2: Scaffold Generator**  
+Input: The PRD from Agent 1.  
+Output: Repository structure, boilerplate, config files, CI/CD pipeline, README with setup instructions.  
+Stack-specific: I maintain prompt templates for Next.js/TypeScript/Tailwind, Rails/Postgres, and Python/FastAPI. Each template encodes my opinions—ESLint rules, folder structure, test conventions.
 
-The orchestrator is 200 lines of Python. It handles retries, dead letter queues for failed runs, and a SQLite log I can query when something looks off.
+**Agent 3: Review & Polish**  
+Input: My PR diffs before I push to client review.  
+Output: Inline comments on naming, missing error handling, performance flags, accessibility gaps.  
+It catches the `console.log` I forgot, the missing `alt` text, the N+1 query I introduced while refactoring.
 
-## The Prompt Engineering That Actually Matters
+## The Numbers
 
-Most people over-index on prompt cleverness. What moved the needle for me:
+| Task | Before Agents | After Agents | Time Saved |
+|------|---------------|--------------|------------|
+| Project scaffold (Next.js + auth + DB) | 3.5 hrs | 22 min | 3 hrs 8 min |
+| PRD from 45-min client call | 2 hrs | 18 min | 1 hr 42 min |
+| Code review pass (500-line PR) | 35 min | 6 min | 29 min |
+| Notion workspace setup | 4 hrs | 45 min | 3 hrs 15 min |
 
-**Few-shot with my actual work.** I exported 50 past proposals, stripped client names, and embedded them as few-shot examples in the proposal drafter's system prompt. The agent learned my structure: problem statement → approach → team (me) → timeline with buffers → pricing with "scope guardrails" → next steps. Before this, it wrote generic agency-speak.
+These aren't theoretical. They're from my last twelve client engagements, tracked in Toggl.
 
-**Explicit negative constraints.** In the code review agent: "Never suggest style changes that ruff already catches. Never flag missing type hints on third-party library calls. Only flag logic that could cause production incidents." This cut false positives from ~40% to ~8%.
+## Where the Human Stays Essential
 
-**Structured output schemas.** Every agent returns JSON validated against a Pydantic model. The proposal drafter returns `{"sections": [{"heading": "...", "content": "...", "requires_human_review": bool}], "estimated_hours": float, "red_flags": [...]}`. The orchestrator routes `requires_human_review: true` sections to me via Slack with a one-click "approve/edit/reject" button.
+The agents don't talk to clients. They don't negotiate scope. They don't decide when to push back on a bad architectural request because the client's CTO "read a blog post." They don't explain *why* we're not using Kubernetes for a three-person MVP.
 
-## The Quality Gates I Built After Getting Burned
+I still write the complex business logic. The agents scaffold the authentication module; I write the permission matrix that maps to the client's actual org chart. They generate the test file structure; I write the integration tests that catch the race condition in the payment webhook handler.
 
-**Gate 1: Confidence threshold.** Each agent calculates a self-reported confidence score (0–1) based on retrieval relevance and token probability. Below 0.75 → human review required. This caught a proposal where the agent hallucinated a Kubernetes migration I'd never done.
+## The Honest Trade-off
 
-**Gate 2: Diff-based regression test.** For code review prep, I keep a labeled dataset of 200 PRs with my actual review comments. Every agent update runs against this set. Precision must stay >85%, recall >70%. If it drops, the deploy blocks.
+**Context rot is real.**
 
-**Gate 3: Client-facing review.** Zero client-facing output ships without my eyes on it. Proposals, status reports, deliverable summaries—all go through my review folder. The agents produce *drafts*, not final artifacts. This is non-negotiable.
+Agents drift. The specification parser starts hallucinating acceptance criteria after ~15 projects without prompt maintenance. The scaffold generator accumulates deprecated patterns (I caught it generating `getServerSideProps` in a pure App Router codebase last month). The reviewer develops blind spots—it stops flagging missing `loading.tsx` files because it "learned" I usually add them manually.
 
-## The Numbers After Four Months
+I spend roughly two hours per month per agent rewriting prompts, updating few-shot examples, and pruning the context window. That's six hours monthly overhead. If I bill $150/hr, that's $900/month in maintenance. It pays for itself by project three, but it's not zero.
 
-| Metric | Before Agents | After Agents | Notes |
-|--------|---------------|--------------|-------|
-| Proposals/month | 8 | 14 | Same win rate (~35%) |
-| Avg proposal time | 90 min | 35 min | Includes my review |
-| PR review prep | 25 min | 5 min | Only complex logic needs me |
-| Weekly status reports | 45 min/client | 8 min/client | 3 active clients |
-| Billable hours freed | — | ~32/month | Reinvested in deeper work |
+## How to Start Without Overbuilding
 
-The 40% figure comes from: (32 hours freed) / (160 hours typical month) ≈ 20% direct savings, plus the compounding effect of taking on 6 more proposals/month without working weekends.
+Don't build an orchestration framework. Start with one repetitive deliverable you hate.
 
-## The Honest Trade-Off
+For me, it was the project kickoff packet: PRD + repo + Notion workspace + Linear project + GitHub labels + README. I recorded myself doing it three times, transcribed the steps, and built a single linear prompt chain in a `.md` file I copy-paste into ChatGPT.
 
-**Context switching tax is real.** When the proposal drafter flags a section for review, I have to context-switch from whatever deep work I'm doing. If I batch reviews (check Slack every 2 hours), clients get slower turnaround. If I respond immediately, my flow breaks. I settled on a 9 AM / 2 PM / 5 PM review cadence. It works, but it means some proposals sit for 3–4 hours. Two clients have mentioned it. I explain it as "quality gate"—they accept it, but it's a friction point.
+```
+1. Paste client brief → get structured PRD
+2. Paste PRD + stack choice → get repo scaffold commands
+3. Paste PRD → get Notion workspace JSON import
+4. Paste PRD → get Linear project template (epics, issues, labels)
+```
 
-Also: the orchestrator droplet went down once for 6 hours due to a DigitalOcean network issue. Three proposals and four status reports queued. I now have a fallback GitHub Action that runs the same logic on a schedule. Redundancy costs $2/month more. Worth it.
+Four prompts. One copy-paste session. Fifteen minutes instead of four hours.
 
-## What I'd Build Next (And What I Won't)
+Once that saves you consistent time, *then* wrap it in code. Add version control to your prompts. Build the orchestrator. But prove the value first.
 
-**Will build:** A "scope creep detector" that ingests Slack/email threads with clients, compares against the signed SOW, and alerts me when new asks exceed 15% of original scope. The data's there; just need the extraction pipeline.
+## What I'd Tell My Past Self
 
-**Won't build:** Client-facing chatbot. Tempting to let clients "ask the agent" for status, but the liability surface is too high. One hallucinated deadline and I lose trust built over years. I'll keep the human-in-the-loop on all external comms.
+The first agent you build should replace your most annoying recurring deliverable—not your most impressive one. Impressive work is why clients hire you. Annoying recurring work is why you burn out.
 
-## The Stack If You Want to Replicate
+And keep a "human only" list. Mine has five items: client calls, architectural decisions, scope negotiations, hiring subcontractors, and firing clients. Everything else is negotiable.
 
-- **Orchestrator:** Python + APScheduler + SQLite (or PostgreSQL if you need concurrent runs)
-- **LLM:** GPT-4o for proposals/reports, Claude 3.5 Sonnet for code review (better at logic analysis)
-- **RAG:** ChromaDB local, embedded with `text-embedding-3-large`
-- **Integrations
+---
+
+*Currently running this stack across 3 retainer clients and 2 project-based engagements. Happy to share the prompt templates if anyone wants them—drop a comment and I'll put together a gist.*
