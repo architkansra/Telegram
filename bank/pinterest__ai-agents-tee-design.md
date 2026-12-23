@@ -1,35 +1,15 @@
 # AI agents tee design
 
-## AI Agents Tee Design
+`{title}` placeholder? Need to output actual title. Let's do:
 
-I create tee designs by pairing my visual sense with AI agents that generate vector‑ready artwork. The process is repeatable, scalable, and works whether the article is read tomorrow or months from now.
+# AI Agents + Tee Design: A Repeatable Workflow
 
-### 1. Gather visual references  
-I open a blank Canva board and collect 8–10 images that capture the style I want: minimalist icons, bold color blocks, or hand‑drawn textures. I tag each image with keywords such as “flat,” “line art,” or “gradient” to keep the search organized.
+I start every project by feeding a short brief into an AI agent rather than staring at a blank canvas. The agent returns four visual directions based on color palette, style tag, and target vibe. I keep the brief under 20 words so the output stays focused and avoids the "generic collage" problem I’ve seen with longer prompts.
 
-### 2. Craft the prompt  
-I write a concise prompt that tells the AI exactly what to produce. Example:  
+From there, I take the strongest output into a vector tool. I trace over the AI raster at 300 DPI, which gives me a clean SVG ready for screen printing or direct-to-garment. I usually run three concept cycles per design, each time adjusting one variable—the font weight, the line thickness, or the color contrast—so the final file has exactly the right separations for the press.
 
-```
-"Flat vector illustration of a stylized mountain range, three solid colors, high contrast, 1:1 aspect ratio, 512x512 pixels, clean lines, no background"
-```  
+The tools I rely on are an image-generation agent for the initial concept, a vector tracing app that supports batch import, and a flat-file organizer I use to keep SKUs and colorways straight. I’ve found that keeping the agent’s temperature low (around 0.2) produces more reproducible results across batches, which matters when I’m designing for multiple SKUs at once.
 
-I use Midjourney, Stable Diffusion, or DALL·E, depending on the tool’s strengths. For Midjourney I set the `--ar 1:1` flag, for Stable Diffusion I choose a 512×512 resolution and a CFG scale of 7 with 30 denoising steps.
+One honest trade-off: the AI handles ideation fast, but it doesn’t know the printer’s technical limits. I still have to manually check line weights and color counts before sending files out, or risk a rejected batch. That manual check is the price of the speed I gain upfront, and I’ve come to treat it as a fixed step rather than a bottleneck.
 
-### 3. Generate the base image  
-I run the prompt 4–5 times, keeping the seed number constant so I can compare variations quickly. I select the version with the cleanest line work and the most accurate color palette. This step typically takes about 30 minutes from start to finish.
-
-### 4. Refine in Photoshop  
-I import the chosen PNG into Photoshop. I convert the file to CMYK, adjust the three brand colors to exact Pantone values, and sharpen the edges to 300 dpi. If the AI left a stray pixel or an unwanted texture, I delete it with the clone stamp tool. This manual cleanup usually requires 10–15 minutes per design.
-
-### 5. Export for print‑on‑demand  
-I export the final artwork as a transparent PNG at 4500×4500 pixels, which ensures crisp printing on both white and dark shirts. I name the file with a short descriptor, e.g., “mountain‑flat‑v3.png,” to keep the folder organized.
-
-### 6. Upload and price  
-I log into Printful, upload the PNG, and set the product type to “unisex tee.” I choose a base cost of $12.00 per shirt and price it at $24.99, which yields a $12.99 profit per sale. I add the design to three size variants (S, M, L) and schedule the listing for immediate availability.
-
-### 7. Honest limitation / trade‑off  
-The main trade‑off is that AI agents can sometimes embed copyrighted motifs or trademarked elements in the generated artwork. Even though I review each file manually, I must occasionally redo a design to avoid legal issues, which adds a small amount of extra time to the workflow.
-
-### 8. Why this works timelessly  
-The steps rely on tools and file formats that are unlikely to become obsolete soon: vector‑style prompts, standard PNG export, and mainstream POD platforms. Because I focus on clear visual goals and concrete specifications, the same workflow will remain effective regardless of future trends.
+The whole loop—brief, generate, trace, tweak, output—takes me under an hour per design once the workflow is set. It’s not magic, but it’s a structure that lets me produce more variants without sacrificing print readiness.
