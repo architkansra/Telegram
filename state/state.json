@@ -221,10 +221,10 @@
     "tell-hn-openai-is-nerfing-their-models-too-even-with-daybrea": 1798067943.8346674
   },
   "warmup": {
-    "last_run": "2026-12-23 22:59",
-    "spent": 40,
+    "last_run": "2026-12-23 23:28",
+    "spent": 29,
     "queue_posts": 7,
-    "bank_posts": 11
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
