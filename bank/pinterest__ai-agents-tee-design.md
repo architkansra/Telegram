@@ -1,69 +1,81 @@
 # AI agents tee design
 
-# AI Agents Tee Design: From Concept to Print-Ready in One Afternoon
+# AI Agents Tee Design: My Repeatable Pinterest Pin Workflow
 
-I design niche graphic tees for print-on-demand, and AI-agent-themed shirts have become one of my most consistent sellers. The appeal is simple: developers, founders, and ops people love wearing inside jokes about agents, loops, and tool calls. Here is the exact workflow I use to go from idea to upload-ready file in about three hours.
+I design t-shirts around AI agent characters, and Pinterest is where I test which concepts earn attention before I print a full batch. This is the workflow I use to keep the process fast, consistent, and focused on designs that survive as tiny thumbnails.
 
-## Why This Niche Works
+## 1. Choose one agent archetype per drop
 
-AI agent culture has its own vocabulary: "tool use," "planner," "critic," "memory," "chain of thought," "autonomous." That vocabulary is visual gold. A shirt that says "I AM THE PLANNER" with a tiny robot holding a clipboard reads instantly to the right buyer. The niche is small enough to avoid copyright landmines but big enough to sustain steady search traffic on Etsy and Redbubble.
+I do not start with “AI” in general. I pick one recognizable role and build a small collection around it:
 
-## The Design Stack I Use
+- Research assistant with notebook and headset
+- Sales rep with tablet and coffee cup
+- Coding buddy with hoodie and terminal screen
 
-- **Ideation:** ChatGPT or Claude to brainstorm 20 punchlines in one prompt
-- **Visual generation:** Midjourney v6 for hero art, DALL-E 3 for quick icon variations
-- **Vector cleanup:** Adobe Illustrator or Inkscape (free) to trace and refine
-- **Typography:** DaFont and Google Fonts; I keep a folder of 12 licensed display fonts
-- **Mockups:** Placeit or Printify's built-in mockup generator
-- **File prep:** 300 DPI, 4500 x 5400 px, PNG with transparent background, sRGB
+Three archetypes per month is too many for my catalog, so I limit each drop to one. That keeps the pin titles clear and prevents the niche from feeling scattered.
 
-## Step-by-Step Workflow
+## 2. Use five fixed prompt blocks
 
-### 1. Brainstorm Punchlines (20 minutes)
+I keep a prompt library with five blocks I can swap without rewriting everything:
 
-I prompt with: "Give me 20 short t-shirt slogans about AI agents, mixing humor and pride, under 8 words each, no copyrighted terms." I then cut to 5 that feel original. Examples I've actually used:
+1. **Character**: “minimalist AI research assistant character”
+2. **Outfit**: “oversized hoodie, simple sneakers, small badge”
+3. **Style**: “clean line art, bold black ink, high contrast”
+4. **Print constraint**: “centered graphic, no background, suitable for t-shirt print”
+5. **Format**: “white background, square canvas, large readable shapes”
 
-- "My Agent Has Memory. I Don't."
-- "Tool Call: Coffee"
-- "Planner Mode: Activated"
-- "Human in the Loop (Sometimes)"
-- "I Don't Debug. I Prompt."
+A full prompt looks like this:
 
-### 2. Generate Hero Art (40 minutes)
+> minimalist AI research assistant character, oversized hoodie, simple sneakers, small badge, clean line art, bold black ink, high contrast, centered graphic, no background, suitable for t-shirt print, white background, square canvas, large readable shapes
 
-In Midjourney I use a style anchor prompt to keep a cohesive look across a collection:
+I generate 20 images per archetype. I only keep 4 that still read clearly when shrunk to phone size.
 
-> "Minimalist line art illustration of a small robot with a clipboard, single color, black on white, clean vector style, no shading, --ar 4:5 --style raw --v 6"
+## 3. Prepare the artwork for print
 
-I generate 16 variations, upscale the top 3, and pick one. Consistency matters more than brilliance because buyers often buy two or three from the same collection.
+AI images need cleanup before they become sellable tees. My checklist:
 
-### 3. Typography and Layout (45 minutes)
+- Remove the background completely
+- Convert to black-and-white line art or a limited two-color palette
+- Check edges at 100% zoom
+- Export at 300 dpi as a transparent PNG
+- Keep the graphic inside a 12 x 16 inch print area
+- Leave at least 2 inches of margin from the collar
 
-I bring the PNG into Illustrator, Image Trace at high fidelity, then expand. I pair the art with a bold display font (Bebas Neue, Anton, or Montserrat Black) sized so the design fills roughly 80% of the print area. Rule of thumb: if the design looks good at phone-screen size, it will read on a shirt.
+If the design has tiny details, I simplify them. Small lines disappear on fabric, especially on heather gray shirts.
 
-### 4. Color Strategy (15 minutes)
+## 4. Build mockups in three shirt colors
 
-I ship each design in three colorways: black ink on white tee, white ink on black tee, and one accent (usually a muted teal or rust on heather gray). Three colorways triples listing count without tripling design work.
+I test every design on three colors before making a pin:
 
-### 5. File Prep and Upload (30 minutes)
+- Black
+- White
+- Heather gray
 
-Export 300 DPI PNG, transparent background. Upload to Printify, create 5 mockup variants (front, back, lifestyle male, lifestyle female, flat lay). Write titles with long-tail keywords: "AI Agent T-Shirt Planner Mode Developer Gift."
+For each color, I make one clean front-view mockup with even lighting and no distracting room background. I use the same model pose and same camera angle for every design so the collection looks intentional on Pinterest.
 
-## Pricing and Margins
+## 5. Create the pin as a 2:3 vertical image
 
-On Printify with a Bella+Canvas 3001 base, my cost is roughly $9.50 per shirt. I retail at $24.99, keeping about $15.50 before platform fees. Etsy takes roughly 6.5% plus payment processing, so net per sale lands near $13.80. Break-even on design time happens around 4 sales per design.
+My standard pin canvas is 1000 x 1500 pixels. I place the mockup in the center, add a short text label at the top, and keep the bottom third simple.
 
-## One Honest Trade-off
+Text label examples:
 
-The limitation: AI-generated art can drift off-brand between designs. Midjourney's "same style" is not truly consistent, so a collection can look mismatched after 10 shirts. I solve this by locking one style anchor prompt and reusing it verbatim, then doing manual cleanup in Illustrator. Even so, expect to discard about one in four generated images.
+- “AI Research Assistant Tee”
+- “Coding Buddy Shirt Design”
+- “Sales Rep AI Graphic Tee”
 
-## Quick Checklist Before Publishing
+I avoid long sentences on the image. The pin image should communicate the niche in under two seconds.
 
-- [ ] Design is original enough to not trigger IP flags
-- [ ] Transparent PNG, 300 DPI, correct dimensions
-- [ ] Mockups show fit on multiple body types
-- [ ] Title includes 2-3 long-tail keywords
-- [ ] Tags filled to platform maximum (13 on Etsy)
-- [ ] Priced to clear platform fees with margin intact
+## 6. Write the pin title and description
 
-That is the whole system. The bottleneck is never the design work; it is writing titles and tags that match how buyers actually search. Spend your extra 20 minutes there.
+I use a title that names the audience and the product:
+
+> AI Research Assistant T-Shirt Design for Tech Teams
+
+Then a two-sentence description:
+
+> A clean line-art AI agent graphic made for developers, support teams, and tech gifts. Printed on soft cotton tees with a centered front design.
+
+I include 3 to 5 hashtags such as:
+
+- #AIshirt
+-
