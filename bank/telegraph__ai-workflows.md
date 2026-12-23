@@ -2,72 +2,75 @@
 
 # How I Built an AI Workflow That Actually Saves Me 12 Hours a Week
 
-I spent six months trying to make AI useful for my actual work. Not the demo stuff—summarizing articles, writing poems, coding snake games. The real work: client research, proposal drafting, follow-up emails, content repurposing, invoice tracking.
+I spent six months trying to string together ChatGPT, Zapier, and Notion into something resembling a system. Most of it failed. The breakthrough wasn't a new tool—it was accepting that AI workflows aren't magic. They're plumbing.
 
-Most "AI productivity" advice fails because it treats AI as a magic box. You put garbage in, you get garbage out. The breakthrough came when I stopped asking AI to do my job and started building it a proper assembly line.
+Here's the setup that stuck.
 
-## The Architecture That Works
+## The Core Loop
 
-My workflow runs on three layers. Each layer has a specific job, specific tools, and specific failure modes I've learned to catch.
+Every workflow I run now follows the same three-stage pattern: **Capture → Transform → Route**.
 
-**Layer 1: Capture & Structure**  
-Everything starts in Obsidian. Meeting transcripts from Fathom (free tier, 5 hours/month), voice memos from walks, forwarded emails, screenshots of Slack threads. I use a daily capture note with four sections: Decisions, Action Items, Insights, Waiting On. No formatting preciousness—just raw text. The rule: if it's not in the daily note by 6 PM, it doesn't exist.
+**Capture** means getting raw input into a single inbox without context-switching. I use a dedicated Gmail address (`workflow-inbox@mydomain.com`) and the iOS Shortcuts widget on my phone. Voice memo, photo of a whiteboard, forwarded email, highlighted text from Kindle—all land in that one inbox. No triage at capture time. Just dump.
 
-**Layer 2: Processing Pipeline**  
-This is where the AI lives. I built a set of 12 prompts in a private GitHub repo, each version-controlled. They're not clever. They're rigid.
+**Transform** is where the LLM earns its keep. I run a single n8n workflow (self-hosted on a $6/month Hetzner VPS) that polls the inbox every 15 minutes. Each item gets classified by type: `meeting_notes`, `article_ideas`, `code_snippets`, `action_items`, `reference`. The prompt is 347 tokens, refined over 40 iterations. Key detail: I include a few-shot example for each category because zero-shot classification drifted after about 200 items.
 
-Example: `proposal-draft-v3.md` takes a client brief (pasted into a specific markdown block) and outputs a proposal structure with three pricing tiers, risk mitigations, and a timeline. It doesn't write prose. It writes structure. I write the prose. The prompt is 340 lines including few-shot examples. Took me 40 hours to refine. Now it saves me 3 hours per proposal.
+**Route** pushes structured output to the right destination. Meeting notes → Obsidian daily note with `#meeting` tag. Article ideas → Notion database with status `backlog`. Code snippets → GitHub Gist (private) with language tag. Action items → Todoist with project and label. Reference → Raindrop.io with nested tags.
 
-**Layer 3: Output & Tracking**  
-Processed outputs go to Notion databases. One for proposals (status, value, last touch), one for content pieces (format, channel, due date), one for client context (preferences, blockers, renewal dates). A weekly review script (Python, 80 lines) pulls stale items and emails me a digest every Monday 8 AM.
+Total latency: ~8 seconds per item. Cost: ~$0.003 per item via GPT-4o-mini.
 
-## The Tools That Survived the Purge
+## The Prompt That Made It Work
 
-I've killed 23 tools. These six remain:
+The classification prompt lives in a text file version-controlled in my dotfiles repo. Here's the skeleton:
 
-| Tool | Monthly Cost | Role | Why It Stayed |
-|------|-------------|------|---------------|
-| Obsidian | $0 | Capture & knowledge base | Local files, plugins, no lock-in |
-| Fathom | $0 (free tier) | Meeting transcripts | Accurate speaker diarization |
-| GitHub | $0 (private repos) | Prompt version control | Diff history, branches for experiments |
-| Notion | $10 | Structured databases | Relational views, API access |
-| Make (formerly Integromat) | $9 | Automation glue | 10k ops/month covers everything |
-| GPT-4 API | ~$30 | Heavy lifting | Cheaper than ChatGPT Plus for volume |
+```
+You are a classifier for a personal knowledge workflow. 
+Input: raw text from multiple sources (email, voice, web, Kindle).
+Output: JSON with fields: category, confidence, extracted_entities, suggested_title.
 
-Total: ~$49/month. My billable rate makes that rounding error.
+Categories:
+- meeting_notes: discussions, decisions, action items from calls
+- article_ideas: topics, angles, outlines for future writing
+- code_snippets: reusable functions, config, debugging traces
+- action_items: discrete tasks with owner and deadline
+- reference: documentation, specs, pricing, research
 
-## A Concrete Example: Content Repurposing
+Rules:
+- If uncertain, default to reference
+- Extract people, dates, tools, metrics as entities
+- Suggested_title must be under 60 chars, imperative mood
+```
 
-Every Tuesday I run a 45-minute sequence:
+I store few-shot examples in a separate JSON file (23 examples total) and inject them dynamically. This keeps the prompt maintainable and lets me A/B test by swapping the example set.
 
-1. Pull last week's long-form piece from Notion (status: "Published > 7 days")
-2. Run `content-atomize-v2.py` — splits into 8-12 atomic insights with source paragraphs tagged
-3. Feed each insight to three prompts: `linkedin-post`, `twitter-thread`, `newsletter-blurb`
-4. Review outputs (takes 12 minutes), approve/reject in Notion kanban
-5. Schedule approved pieces via Buffer API (free tier, 10 posts/channel)
+## Where the Time Actually Goes
 
-Output: 18-24 publish-ready assets from one piece. Before this workflow: 3 assets, 3 hours. Now: 20+ assets, 45 minutes.
+The 12-hour savings claim breaks down like this:
 
-The prompt for `linkedin-post` is 180 lines. It enforces: hook in first 150 chars, one concrete number, one personal detail, CTA as question. No hashtags. No emojis unless I add them.
+- **Meeting synthesis**: 3 hrs/week → 45 min. I record via Granola (local-first, no bot in the call), drop the transcript in the inbox, get back structured notes with decisions highlighted and action items pre-populated in Todoist.
+- **Research compilation**: 4 hrs/week → 1 hr. Forward newsletters, save tweets, clip PDFs. The workflow extracts key claims, sources, and contradictions into a Notion page tagged by project.
+- **Content drafting**: 5 hrs/week → 2.5 hrs. Article ideas arrive pre-outlined with angle, target audience, and three reference links. I still write every word, but the blank-page problem is gone.
 
-## The Honest Limitation
+The remaining 2.5 hours? Review. Every Friday I spend 30 minutes auditing the previous week's routing. Misclassifications get corrected and fed back into the few-shot set.
 
-This system breaks when context shifts faster than I update prompts.
+## The Honest Trade-off
 
-Last quarter a major client changed their procurement process. My proposal prompt still referenced the old three-signature workflow. I sent a draft with outdated approval steps. Client caught it. Embarrassing.
+This system is brittle. If I change email providers, rename a Notion database property, or Todoist updates their API, something breaks. I've spent entire Saturdays debugging a webhook signature mismatch because n8n's OAuth token refreshed silently.
 
-Now I have a "context drift" checklist in my weekly review: scan last 5 client emails for process changes, update relevant prompts, tag version. Adds 20 minutes. Worth it.
+I mitigate this with a weekly "smoke test" workflow that sends a known-good test item through the full pipeline and alerts me via Telegram if any stage fails. But the maintenance tax is real: ~2 hours/month minimum. If you're not comfortable reading n8n execution logs and editing JSON in vim, this will frustrate you.
 
-But here's the thing no one tells you: **you cannot automate judgment.** The pipeline produces options. I still choose. I still edit. I still hit send. The AI doesn't know which client hates bullet points, which prospect needs the ROI calculator on page one, which topic will trigger a legal review.
+## Tools I Actually Pay For
 
-That's the work. The workflow just cleared the brush so I can see the path.
+- **n8n Cloud** ($20/mo) — I started self-hosted but migrated after the third VPS kernel panic. Worth it for the managed queue and retry logic.
+- **Granola** ($10/mo) — Local recording, no meeting bot, excellent speaker diarization.
+- **GPT-4o-mini API** (~$3/mo) — Cheap enough to classify everything without thinking about it.
+- **Obsidian Sync** ($4/mo) — Encrypted, works offline, my notes survive platform death.
 
-## What To Build First
+Everything else (Notion, Todoist, Raindrop, GitHub) runs on free tiers.
 
-Don't build my system. Build the piece that hurts most.
+## What I'd Build Next
 
-If proposals eat your Sundays, build the proposal prompt. If content repurposing never happens, build the atomizer. If follow-ups fall through, build the Notion database + weekly digest.
+A feedback loop that learns from my corrections automatically. Right now I manually update the few-shot file. I have a prototype that writes misclassified items to a Google Sheet, I review weekly, and a script regenerates the example set. But the prompt engineering to make the LLM *use* its own correction history reliably? Still unsolved.
 
-One prompt. One database. One automation. Run it for two weeks. Measure: time before, time after, quality delta. Then add the next piece.
+---
 
-The system emerges from the scars, not the architecture diagram.
+**Bottom line**: AI workflows work when you treat them like infrastructure—version-controlled, monitored, and boring. The magic isn't the model. It's the discipline to keep the plumbing clean.
