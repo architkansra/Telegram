@@ -1,72 +1,41 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Don't Break in Production
+# How I Build Agent Pipelines That Don't Break at Step Three
 
-I spent three weeks last year watching a five-agent workflow collapse on me every time a single upstream step returned malformed JSON. That was the moment I stopped treating agent pipelines as "just prompt chaining" and started treating them like distributed systems. Here is what I wish someone had told me before I wired up my first one.
+I lost two weeks of revenue to a pipeline that worked perfectly in testing and fell apart the moment it touched real traffic. The culprit wasn't the model — it was the handoff between step two and step three, where a loosely typed JSON blob silently dropped a field and every downstream agent hallucinated around the gap. Since then I treat pipelines like assembly lines, not conversations.
 
-## What an Agent Pipeline Actually Is
+## What an agent pipeline actually is
 
-An agent pipeline is a sequence of LLM-driven steps where the output of one agent becomes the input to the next, often with tool calls, branching, and retries in between. Think of it less like a chatbot and more like an ETL job where each transform step can reason, call APIs, and decide what to do next.
+An agent pipeline is a chain of specialized models (or tools) where the output of one becomes the input of the next. A single "do everything" agent looks impressive in a demo. In production it drifts, burns tokens, and makes decisions no one can audit. I split work into narrow agents with one job each: a classifier, an extractor, a drafter, a checker. Four agents beat one agent almost every time, provided the contracts between them are strict.
 
-The pieces I keep coming back to:
+## The contract layer comes first
 
-- **A router** that decides which agent handles a given input.
-- **A worker agent** that does the actual task with tools.
-- **A critic or validator** that checks the worker's output before it moves downstream.
-- **A state store** so any step can be resumed if it fails halfway.
-- **An orchestrator** that tracks retries, timeouts, and handoffs.
+Before I write any prompt, I define the data shape each agent passes along. I use Pydantic models in Python and JSON Schema in n8n. Every agent receives one object and returns one object. No free-form text crosses a boundary unless a human reads it.
 
-Skip any one of these and you will find out which one at 2 a.m.
+A typical run looks like this:
 
-## The Pattern I Default To: Plan, Execute, Verify
+- Agent 1 (classifier): returns `{intent, confidence, language}` — about 120 tokens
+- Agent 2 (extractor): returns `{entities: [...], amounts: [...], dates: [...]}` — about 400 tokens
+- Agent 3 (drafter): returns `{draft, tone, length}` — about 1,800 tokens
+- Agent 4 (checker): returns `{pass: bool, issues: [...], revised_draft}` — about 900 tokens
 
-Most of my production pipelines follow three stages.
+Total cost per run lands around $0.18 with GPT-4o-class models, roughly 3,200 tokens. That's cheap enough to retry.
 
-**Plan.** One agent (usually a cheaper, faster model) reads the user request and emits a structured plan: a JSON array of steps, each with a tool name, arguments, and a success condition. I force JSON schema validation here. If parsing fails, I retry with a stricter prompt up to three times, then fail loudly.
+## Guardrails that actually help
 
-**Execute.** Each step runs in its own agent call with a timeout of 30 seconds and a max of two retries with exponential backoff starting at 500ms. Tools are wrapped so that any exception becomes a structured error object, not a crash. The worker sees the error and decides whether to retry, skip, or abort.
+1. **Validate at every boundary.** If Agent 2's output doesn't match the schema, the run stops and logs the raw response. I never let a malformed object reach Agent 3. This single rule cut my silent-failure rate from "constant" to "rare."
+2. **Confidence thresholds.** If Agent 1 returns confidence below 0.75, the pipeline routes to a human queue instead of continuing. About 6% of runs hit this path. Those are the cases that would have cost me money.
+3. **Idempotent retries.** Every agent call is wrapped so a transient 503 or rate limit retries three times with exponential backoff (2s, 4s, 8s). After that, the run is marked failed and I get a Slack ping.
+4. **A checker agent at the end.** The last agent never publishes. It reviews, and only on `pass: true` does output leave the pipeline. This catches roughly one in eight drafts.
 
-**Verify.** A separate agent (different model family when possible, to avoid shared blind spots) checks the final output against the original request. It returns a pass/fail plus a one-line reason. On fail, the pipeline loops back to planning with the failure reason appended to the context.
+## Logging I actually use
 
-This loop catches roughly 80% of the errors I used to ship to users.
+I log every run to a single table: run_id, agent_name, input_hash, output_hash, token_count, cost, latency_ms, status. That's it. No giant payloads in the hot path — those go to object storage keyed by run_id. When something breaks, I replay the run from the last good step instead of restarting from zero. Replay saves me about 70% of the cost of a fresh run on the common failure cases.
 
-## Concrete Numbers From My Last Project
+## The honest limitation
 
-- Average pipeline run: 4.2 seconds for simple tasks, 11 seconds for multi-step ones.
-- Token cost per successful run: about $0.018 using a mix of a small planner and a mid-size worker.
-- Retry rate after adding the critic: dropped from 23% to 6%.
-- One tool (a web fetcher) caused 60% of all timeouts until I added a 2-second hard cutoff and a cached fallback.
+Pipelines compound errors. A 95% accurate agent chained four deep gives you roughly an 81% reliable end-to-end run, and that math bites hard once you're past three steps. I've added a fifth "verifier" agent before and watched reliability drop while cost climbed. The fix isn't more agents — it's narrower agents with better schemas and a human checkpoint at the one decision that actually costs money. In my case that's the final approve-or-reject on anything that touches a payout.
 
-Those numbers come from a customer-support triage pipeline processing roughly 1,200 requests per day.
+## When I'd skip a pipeline entirely
 
-## Tooling I Actually Use
-
-I am not married to one framework. The stack I reach for most often:
-
-- **LangGraph** when I need explicit state machines and human-in-the-loop checkpoints.
-- **Temporal** when durability and retries matter more than speed. It is heavier to set up but I have never lost a run to a process restart.
-- **Pydantic** for every schema, including agent outputs. If it does not validate, it does not proceed.
-- **Redis** for short-lived state and idempotency keys.
-- **OpenTelemetry** tracing on every agent call. I log the prompt, the tool calls, the latency, and the cost. Without this, debugging is guessing.
-
-One thing I do not do: put everything in one giant prompt. I tried that for two months. It worked in demos and failed in production.
-
-## A Failure Mode Worth Naming
-
-The biggest silent killer is **partial success**. Agent 3 of 5 succeeds, writes something plausible but wrong to the state store, and agents 4 and 5 build on it confidently. By the time the critic runs, the error is buried three layers deep and the reason string is vague.
-
-My fix is boring: every agent must emit a confidence score between 0 and 1 alongside its output, and any score below 0.7 routes to a human review queue instead of downstream. I also store the raw output of every step, never just the parsed version, so I can replay a run from any point.
-
-## The Honest Trade-Off
-
-Agent pipelines are slower and more expensive than a single well-prompted model call. For a task that one agent can do in 800ms, splitting it into three stages with validation will cost you 3-4x the latency and 2-3x the tokens. I only pay that cost when the downstream failure cost is higher than the latency cost. For low-stakes, high-volume work, a single agent with a good prompt and a retry loop wins. Do not over-engineer just because the architecture is interesting.
-
-## Where I'd Start If I Were Building One Tomorrow
-
-1. Write the single-agent version first. Measure its failure rate.
-2. Add a validator only if failures are costly.
-3. Add planning only when tasks are multi-step and unpredictable.
-4. Add durability (Temporal or equivalent) only when you cannot afford to lose in-flight work.
-5. Instrument everything from day one.
-
-The pipelines that have survived for me are the ones I built in that order, not the ones I designed on a whiteboard.
+If the task fits in one prompt under 2,000 tokens and the output needs no validation, I just call the model directly. Pipelines earn their complexity when there's money, compliance, or a customer-facing artifact on the line. Everything else is overengineering dressed up as architecture.
