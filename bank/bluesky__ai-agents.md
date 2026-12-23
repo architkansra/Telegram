@@ -1,11 +1,15 @@
 # AI agents
 
-# Building a Research Agent That Doesn't Lie
+# What actually makes an AI agent useful (and what doesn't)
 
-I've been running a document-analysis agent against my consulting notes for months. Stack: GPT-4o through the OpenAI API, LangGraph for orchestration, Chroma as a local vector store. Pipeline is plain: ingest PDF, chunk at 800 tokens with 100 overlap, embed with text-embedding-3-small, retrieve top-5, generate summary with citation spans. End-to-end runs about 9 seconds per 20-page doc at roughly $0.03.
+I've wired up a handful of AI agents for boring recurring tasks — inbox triage, invoice parsing, lead enrichment. The ones that stuck share three traits:
 
-The part that actually saves me time isn't the summary—it's the forced quote spans with page numbers. I click through and verify in about 30 seconds instead of re-reading whole documents.
+1. **A single, narrow job.** "Summarize this thread and draft a reply" beats "handle my communications."
+2. **A hard stop.** Max 3 tool calls, then it hands off to me. Unbounded agents drift.
+3. **A log.** Every run writes what it did and why. When it fails, the log is the only reason I can fix it.
 
-The catch: when the source is ambiguous, the model still writes a confident paragraph. I mitigated it by adding a "no evidence found" fallback and requiring every claim to carry a quote span. That cut the confident-but-wrong outputs sharply, but didn't eliminate them.
+The trade-off: a narrow agent needs real setup. I spent about 4 hours writing eval cases before trusting one for client work. The payoff was fewer than 2 corrections per week after that.
 
-My rule now: the agent drafts, I verify every cited passage, and anything without a clean quote goes straight to the trash. If you're building one, start with the fallback logic, not the model choice.
+What hasn't worked: agents asked to "decide." Judgment tasks need a human in the loop; agents are better at execution than choice.
+
+That's the whole game for me — pick the boring, repeatable stuff, bound it tightly, log everything.
