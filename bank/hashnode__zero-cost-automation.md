@@ -1,91 +1,41 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Use to Run Scripts for Free
+# How I Run My Solo Business on $0/Month Automation
 
-I used to pay $29 a month for a workflow tool that emailed me when a product price dropped. The tool worked, but I was paying for something my laptop could do while idle. I replaced it with a 40-line Python script and a free scheduled job. That was the moment I stopped treating automation as a subscription and started treating it as a skill.
+My first automated workflow cost me nothing but a Saturday afternoon and a migraine from Google Apps Script error messages. It emailed a templated PDF proposal to anyone who filled out a contact form, logged the lead in a spreadsheet, and reminded me three days later if I hadn't replied. That single script replaced roughly four hours a week of copy-paste busywork, and it has run ever since without a subscription.
 
-## The zero-cost stack I actually run
+Zero-cost automation is not a trick. It is a discipline: you trade money for time, and you accept tighter limits in exchange for a $0 invoice. Below is the exact stack and the three workflows I rely on, plus the one place where "free" finally stops being free.
 
-These are the tools I keep installed and configured. None of them require a credit card to start.
+## The stack I actually use
 
-- **Linux or WSL** for the shell environment
-- **Bash and cron** for scheduling on a machine I already own
-- **Python 3** for logic, parsing, and API calls
-- **GitHub Actions** for cloud-based scheduling without maintaining a server
-- **Google Apps Script** for automating Google Sheets, Gmail, and Drive
-- **SQLite** for local storage instead of a paid database
+- **Google Forms + Sheets + Apps Script** — the backbone. Free with any Google account. Apps Script runs server-side, so nothing needs to stay open on my laptop.
+- **Make (free tier)** — 1,000 operations per month across two active scenarios. Enough for low-volume lead routing.
+- **n8n, self-hosted** — open source. I run it on an Oracle Cloud "Always Free" compute instance, which costs $0 and gives me a persistent server with 1 OCPU and 1 GB RAM. This is where I put anything that exceeds Make's limits.
+- **GitHub Actions** — free minutes on public repositories. I use it for scheduled jobs: nightly backups and a weekly digest.
+- **Telegram Bot API** — free. My notification channel for anything that needs my attention.
+- **Calendly free tier** — one event type, enough for discovery calls.
 
-## Concrete example: a price monitor
+Nothing here requires a credit card to start. Two of these (Oracle and GitHub) do ask for a card on file for verification, but neither has charged me.
 
-I built a script that checks a product page, extracts the current price, compares it to the last recorded price, and sends me an email only when the price drops.
+## Workflow 1: Lead capture that emails me before the prospect finishes typing
 
-**Tools:** Python, `requests`, `BeautifulSoup`, `smtplib`, `sqlite3`, and `cron`.
+1. A Google Form collects name, email, and project type.
+2. On submit, an Apps Script `onFormSubmit` trigger fires.
+3. The script writes a row to a Sheet, composes a reply from a template in a second Sheet tab, and sends it via `MailApp.sendEmail` with the prospect's address in BCC to my inbox.
+4. A second function, triggered daily at 9am, scans the Sheet for rows older than three days with status "open" and sends me a Telegram message listing them.
 
-**Numbers:** It checks 12 product URLs, runs every 6 hours, completes in about 8 seconds, and stores 300 price records in a 200 KB SQLite file.
+The whole thing is about 60 lines of JavaScript. The trick is storing the email template in a Sheet tab rather than hardcoding it — I can edit wording without redeploying code.
 
-### Step-by-step setup
+## Workflow 2: Invoice follow-up without nagging manually
 
-1. Install Python 3 and pip if they are not already present.
-2. Create a project folder and a `requirements.txt` file:
-   ```
-   requests
-   beautifulsoup4
-   ```
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Write the monitor script (`monitor.py`). Key components:
-   - Fetch the page with `requests.get()`.
-   - Parse the price element with `BeautifulSoup`.
-   - Read the previous price from `prices.db` using `sqlite3`.
-   - If the new price is lower, send an email through an SMTP server and update the database.
-5. Test it manually:
-   ```bash
-   python3 monitor.py
-   ```
-6. Schedule it with cron. Open your crontab:
-   ```bash
-   crontab -e
-   ```
-   Add this line to run every 6 hours:
-   ```
-   0 */6 * * * /usr/bin/python3 /home/yourname/automation/monitor.py >> /home/yourname/automation/monitor.log 2>&1
-   ```
+1. Stripe fires a `invoice.payment_failed` webhook to an n8n workflow.
+2. n8n waits 48 hours using a built-in Wait node.
+3. It checks the invoice status again via the Stripe API. If still unpaid, it sends a polite follow-up through Gmail with the original invoice link.
+4. A second branch, triggered at 14 days, posts a Telegram alert to me so I can decide whether to pause work.
 
-## Moving to the cloud without paying
+Make could handle this too, but the 48-hour wait plus the retry logic eats operations fast. n8n on my free instance has no per-run meter, so timing-heavy flows live there.
 
-If I do not want to leave a computer running at home, I use GitHub Actions. A free account includes enough monthly build minutes for small scheduled jobs.
+## Workflow 3: Nightly backup of everything I would cry over losing
 
-I create a `.github/workflows/monitor.yml` file:
-
-```yaml
-name: Price Monitor
-on:
-  schedule:
-    - cron: '0 */6 * * *'
-  workflow_dispatch:
-
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.x'
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-      - name: Run monitor
-        env:
-          EMAIL_USER: ${{ secrets.EMAIL_USER }}
-          EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
-        run: python3 monitor.py
-```
-
-Secrets like email credentials live in the repository settings, never in the code itself.
-
-## Google Apps Script for spreadsheet glue
-
-For tasks inside Google Workspace, I write Google Apps Script.
+1. A GitHub Actions cron job runs at 02:00 UTC daily.
+2. It exports my Google Sheets via a small
