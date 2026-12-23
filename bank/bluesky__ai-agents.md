@@ -1,16 +1,15 @@
 # AI agents
 
-# How I Run a Simple AI Agent for Lead Sorting
+# What actually makes an AI agent useful in production
 
-I built an agent that reads my contact form submissions and decides which ones are worth a reply. It runs on a $6 VPS, uses n8n for the workflow, and calls a small language model via API to classify each message.
+I've built and killed a dozen AI agents across multiple projects. Here's the pattern I keep seeing.
 
-Here is the setup:
+Most agents fail because people hand them too much autonomy on day one. The working ones start narrow: one tool, one goal, one clear exit condition.
 
-1. A new form submission hits a webhook.
-2. n8n pulls the name, email, and message body.
-3. The agent gets a system prompt: "Classify this as spam, sales, or support. Output only the label."
-4. If the label is support, it creates a ticket in my help desk and emails me. If sales, it adds a row to a Google Sheet. Spam gets deleted.
+My production agent handles inbound support triage. It reads a ticket, classifies intent, pulls the customer's last 3 interactions from our CRM, and drafts a reply. That's it. No sending, no refunds, no account changes. A human hits send.
 
-I have it processing about 40 submissions a week. Each classification costs roughly $0.003 in API tokens, so the whole thing runs for under a dollar a month. It saved me roughly five hours of manual sorting.
+Stack: OpenAI API with function calling, a Postgres vector store for KB search, and a LangGraph state machine. Total cost ~$0.04 per ticket. Classification error: 3% after sustained prompt iteration.
 
-The trade-off: the agent occasionally mislabels a nuanced message, so I still spot-check the spam folder once a day.
+The trade-off nobody mentions: you will spend more time on evals and edge-case handling than on the happy path. I have 140 test cases in my eval suite. The agent prompt is 900 tokens. The eval harness is 4,000 lines.
+
+Start narrow. Add autonomy only when your eval pass rate clears 95% on real traffic across two full evaluation cycles.
