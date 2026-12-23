@@ -1,123 +1,60 @@
 # Automation side hustles
 
-# Automation Side Hustles: Turning Repetitive Tasks into Passive Income
+# I Built a $4k/Month Automation Side Hustle Using Only Tools I Already Knew
 
-I’ve spent the past several years building a portfolio of side hustles that run on autopilot. The common thread? Every venture relies on automation—whether it’s a script that scrapes data, a Zap that posts on social media, or a bot that manages a dropshipping store. Below is a step‑by‑step guide that you can start using right now to create automated income streams. I’ll keep it concrete, actionable, and honest about the trade‑offs.
+Three years ago I was spending my evenings manually copying rows between spreadsheets for a friend's e-commerce store. Twenty hours a week. Mind-numbing. One night I wired up a Zapier flow that did the same job in forty seconds and then watched his reaction when I showed him the log. He asked what I'd charge to do this for other people. That question turned into a side business that now pays roughly four thousand dollars a month, part-time, on top of my day job.
 
----
+This is how I got there, what actually worked, and where I'd tell a beginner to start.
 
-## 1. Identify a Low‑Maintenance, High‑Demand Niche
+## What I Actually Sell
 
-### How I Picked My Niche
+I don't sell "automation" as a vague service. I sell one specific outcome: moving data from place A to place B without a human touching it, reliably, every time. The buyers are small business owners who hate their own spreadsheets. A realtor who manually types new Zillow leads into a CRM. A bookkeeper who downloads bank CSVs and reformats them. A coach who pastes Calendly bookings into a welcome email sequence by hand.
 
-| Criteria | Why It Matters | Example |
-|----------|----------------|---------|
-| **Market Demand** | If people aren’t looking for it, you’ll never sell. | “Printable planners” – 10‑k searches per month on Etsy. |
-| **Low Competition** | Easier to rank and set up. | “Custom recipe PDFs” – only 150 Etsy listings. |
-| **Repeatability** | The same product can be sold many times. | “Monthly subscription boxes” – recurring revenue. |
-| **Low Up‑front Cost** | Keeps the barrier to entry low. | “Digital download” – $0 inventory cost. |
+My pricing is flat-fee per build, not hourly. A simple two-app sync (say, Typeform to Google Sheets with a filter) runs $250. A multi-step flow with branching logic, error handling, and a Slack alert costs $600 to $900. Maintenance retainers are $50 to $150 per month, and about sixty percent of clients take one. That recurring layer is what made the income predictable instead of lumpy.
 
-**Action:** Use Google Trends, Etsy Rank, or Ahrefs to validate the niche. Pick one that satisfies at least three of the above criteria.
+## The Stack I Use (and Why)
 
----
+I resisted learning to code for the first two years because I didn't need it. The tools that carry ninety percent of my revenue:
 
-## 2. Build a Digital Product or Service
+- **Make (formerly Integromat)** for complex flows with routers, filters, and error paths. I prefer it over Zapier for anything with more than three steps because the scenario canvas lets me see the whole logic at once.
+- **Zapier** for clients who want something simple and familiar, or who already have an account. Faster to build, harder to debug.
+- **n8n** (self-hosted on a $5 DigitalOcean droplet) for clients with privacy concerns or high volume, and for my own internal tools. Free to run, steep learning curve.
+- **Airtable** as a lightweight database when a client doesn't have a real CRM.
+- **Google Apps Script** for the edge cases: custom email formatting, PDF generation, anything that needs actual logic.
 
-### Example: Printable Planner Bundle
+I added Python and the requests library in year two, after losing a contract because a client needed to parse an undocumented API. That took about three weekends of focused study. I'm not a developer. I just know enough to read a JSON response and write a loop.
 
-1. **Create the Design** – Use Canva or Adobe Illustrator.  
-   - 10 planner pages (daily, weekly, monthly).  
-   - Save each page as a high‑resolution PDF.
-2. **Bundle & Price** – Package 5 PDFs together.  
-   - Price: $12.99 (competitive but profitable).
-3. **Upload to a Marketplace** – Etsy, Gumroad, or Shopify.  
-   - Use a bulk upload tool like `Etsy Bulk Upload` for efficiency.
+## Finding Clients (the Part Everyone Skips)
 
-### Automation Tips
+I didn't build a website for the first eight months. My first three clients came from a single Reddit comment in r/smallbusiness where someone complained about manually copying Shopify orders into QuickBooks. I DM'd them, offered to build it for $200, and delivered in two days. They referred two others.
 
-- **File Hosting** – Store PDFs on a CDN (e.g., Cloudflare R2).  
-- **Delivery** – Set up automatic email delivery via SendGrid after purchase.
-- **Upsells** – Use a Shopify Flow to offer a discounted bundle after checkout.
+After that I did two things consistently:
 
----
+1. **Cold outreach with a free audit.** I'd find a business with an obvious manual process (check their job postings for "data entry" or "admin assistant" roles), record a two-minute Loom showing exactly how I'd automate it, and send it. Reply rate was around twelve percent. Not huge, but each close was worth $400+.
+2. **A niche.** I focused on e-commerce sellers using Shopify plus QuickBooks, because the integration is always slightly broken and the clients have money. Being the person who knows that specific bridge is worth more than being a generalist.
 
-## 3. Automate Marketing & Sales
+I stopped doing broad freelance platform bidding after the first month. The race-to-the-bottom pricing there made me miserable.
 
-| Tool | Function | Setup Steps |
-|------|----------|-------------|
-| **Zapier** | Connects apps, triggers actions. | 1. Trigger: New Etsy order. 2. Action: Send PDF via email. 3. Action: Add customer to Mailchimp. |
-| **Mailchimp** | Email campaigns. | 1. Create welcome series. 2. Segment by purchase. 3. Set auto‑send schedule. |
-| **Buffer** | Social media scheduling. | 1. Connect Twitter, Instagram. 2. Upload 30 posts. 3. Schedule 3x per week. |
-| **Google Ads** | Paid traffic. | 1. Set daily budget ($5). 2. Use automated bidding. 3. Monitor CPA. |
+## The Build Process That Keeps Me Sane
 
-**Result:** Once set up, every order triggers the delivery, the customer is added to your email list, and new traffic is automatically generated.
+Every project follows the same shape, and I refuse to deviate because scope creep killed my first six months.
 
----
+1. **Discovery call (15 min).** I ask them to walk me through the exact manual process, screen share required. I record it.
+2. **Written spec.** Two paragraphs: input, output, trigger, error handling. They approve it in writing before I touch anything.
+3. **Build in their accounts, not mine.** This matters. If I build in my own Zapier workspace, I become a permanent dependency and support nightmare.
+4. **Test with real data.** Never dummy data. Dummy data lies.
+5. **Handover Loom + one maintenance month included.** After that, retainer or goodbye.
 
-## 4. Scale with Dropshipping and Print‑on‑Demand
+The spec approval step is the one that saves me. Clients will casually ask for "just one more field" mid-build. With a signed spec, I can say yes, that's $75, and they usually decide they don't need it.
 
-If digital products don’t appeal to you, consider physical goods that require no inventory.
+## The Honest Limitation
 
-| Platform | How It Works | Automation |
-|----------|--------------|------------|
-| **Printful** | Integrates with Shopify. | When a customer orders, Printful prints and ships automatically. |
-| **Spocket** | Dropshipping from US/EU suppliers. | Shopify + Spocket: product sync, order auto‑fulfillment. |
-| **Oberlo** | For WooCommerce sites. | Auto‑import products, auto‑fulfill orders via Shopify. |
+Here's the trade-off nobody advertises: automation work is front-loaded with client education, and some clients are not automatable. About one in five prospects I talk to has a process so chaotic, so full of exceptions and judgment calls, that automating it would cost more than it saves. I've learned to say no early, because a bad-fit project turns into unlimited support emails and a refund threat. My rule: if they can't describe the process in a linear sequence of "if X then Y," I decline. That single filter probably doubled my effective hourly rate.
 
-**Key:** Automate product listing with a CSV import tool, and set up order routing so you never have to touch the supply chain.
+The other reality: tools break. APIs change, auth tokens expire, a vendor updates a field name. I keep a monthly "check" task for each retainer client, which is unglamorous, recurring work that doesn't scale. If I ever want to grow past solo, that maintenance layer is the thing I'd have to hire or productize first.
 
----
+## Where I'd Start Today
 
-## 5. Create a Bot‑Powered Affiliate Site
+If I were beginning again with zero clients: pick one tool (Make, probably), pick one niche (pick something you already understand from your day job), build one automation for yourself or a friend for free, record the whole build as a Loom, and send that Loom to ten businesses in that niche. Don't pitch a service. Pitch a finished thing they can see working. The first paid client almost always comes from proof, not promises.
 
-1. **Choose a Topic** – e.g., “Best Home Gym Equipment.”  
-2. **Scrape Content** – Use Python + BeautifulSoup to pull product details from Amazon.  
-3. **Generate Blog Posts** – A script turns scraped data into Markdown posts.  
-4. **Publish Automatically** – Use WordPress REST API to publish posts on a schedule.  
-5. **Monetize** – Insert affiliate links via Amazon Associates.
-
-**Automation Flow:**  
-- Daily scrape → Content generation → Publish at 10 AM → Social media auto‑share via Buffer → Email newsletter via Mailchimp.
-
----
-
-## 6. Monetize Your Automation Knowledge
-
-### 6.1 Create a Course or E‑Book
-
-- **Topic:** “How I Built 5 Passive Income Streams in 30 Days.”  
-- **Tools:** Teachable or Gumroad.  
-- **Automation:** Auto‑email sequence, drip content, payment confirmation.
-
-### 6.2 Offer Consulting
-
-- **Service:** “Automation Audit for Small Businesses.”  
-- **Process:** Automated intake form → AI‑generated audit report → Scheduled call.  
-- **Tool:** Typeform + Zapier → Google Sheets → PDF generation.
-
----
-
-## 7. One Honest Limitation
-
-**Automation requires upfront time and technical skill.**  
-If you’re a complete beginner, the learning curve for tools like Zapier, Shopify, or Python scripting can take a few weeks. However, the time invested pays dividends in the long run because the systems you build will keep working with minimal intervention.
-
----
-
-## 8. Quick Checklist to Get Started
-
-| Step | Tool | Status |
-|------|------|--------|
-| Define niche | Google Trends | ✔ |
-| Create product | Canva | ✔ |
-| Set up store | Etsy / Shopify | ✔ |
-| Automate delivery | Zapier | ✔ |
-| Automate marketing | Mailchimp, Buffer | ✔ |
-| Automate fulfillment | Printful / Spocket | ✔ |
-| Launch & monitor | Google Analytics | ✔ |
-
----
-
-## Final Thought
-
-Automation side hustles are not a get‑rich‑quick scheme; they are a disciplined investment in systems that work while you sleep. By following the steps above, you can build a portfolio of income streams that require only occasional fine‑tuning. The key is to start small, iterate quickly, and let the tools do the heavy lifting. Happy building!
+Start with the boring problems. The sexy AI stuff is crowded. Nobody is competing for "move my Typeform responses into the right Airtable view," and that job pays fine.
