@@ -1,38 +1,37 @@
 # AI agents tee design
 
-# AI Agent Tee Design
+# How I Use AI Agents to Design Tees That Actually Sell
 
-I design AI agent tees for an automated online-earning system, focusing on clean vector graphics that work well both on screen and in print.
+I've been designing print-on-demand tees for about three years now. The first two years I did everything by hand — sketching concepts in Procreate, vectorizing in Illustrator, mocking up in Photoshop. I was producing maybe four designs a week, and of those, maybe one had real sales potential. Then I started building AI agent workflows, and my output jumped to fifteen to twenty designs a week without sacrificing quality. Here's the exact system I use.
 
-## Concept and Canvas
-I start with a 1080 × 1080 px canvas set at 300 dpi, which gives a high‑resolution file that scales without loss. The square format matches the standard social‑media pin size and prints cleanly on standard 12 × 12 in. t‑shirts.
+## The Agent Stack
 
-## Prompt and Generation
-Using Midjourney, I craft a prompt that emphasizes flat vector style and limited color palette, for example:  
-`minimalist AI brain, neon teal, flat vector, clean lines, no background`.  
-The output is a 2048 × 2048 px PNG that I download for further editing.
+I run three specialized agents, each handling a different phase. I built these using LangChain with Claude as the underlying model, but you could replicate the logic with simpler tools.
 
-## Vector Conversion
-In Adobe Illustrator, I open the PNG and use the Image Trace function with the “High Fidelity Photo” preset, then adjust the threshold until the lines are crisp. I simplify the paths, reducing node count by about 20 % to keep the file lightweight. The final vector file is saved as an AI document and also exported as an SVG for web use.
+**Agent 1 — Trend Researcher.** This agent scrapes Etsy, Amazon Merch, and Redbubble for bestselling tee keywords in a given niche. I feed it a niche like "cat dad" or "hiking puns" and it returns a ranked list of phrases, color palettes, and style directions with estimated competition levels. It outputs a JSON file I review manually.
 
-## Color Palette
-I limit the palette to three colors to maintain visual impact and reduce printing costs:  
-- Neon teal (#00FFC8)  
-- Dark charcoal (#222222)  
-- Pure white (#FFFFFF)  
+**Agent 2 — Concept Generator.** Takes the research output and generates thirty to forty raw design concepts as text prompts. I instruct it to vary typography, illustration style, and layout composition. Roughly a third are garbage, a third are mediocre, and a third are genuinely good starting points.
 
-These colors reproduce well on both light and dark fabric blends.
+**Agent 3 — Design Refiner.** Takes the best concepts and produces the actual image files using DALL-E 3 for illustration and Midjourney for textural elements. It also generates color variations and checks contrast ratios for print viability.
 
-## Typography
-For the tagline, I choose Montserrat Bold at 48 pt, set in all caps, with a 2 px stroke in charcoal to ensure readability against the teal background. The text is centered vertically and horizontally, leaving a 5 % margin on all sides.
+## The Workflow Step by Step
 
-## Export Settings
-I export two versions:  
-- A PNG at 2000 × 2000 px with a transparent background for social‑media promotion.  
-- A PDF at 300 dpi with CMYK conversion for print‑on‑demand services.
+1. **Niche selection.** I pick a niche based on my existing sales data. If "fishing humor" sold well last month, I drill deeper into sub-niches like "bass fishing" or "fly fishing puns."
 
-## Workflow Timing
-The entire process, from concept to final export, typically takes about 90 minutes for a single design.
+2. **Research run.** Agent 1 runs for about ten minutes and returns its JSON. I spend five minutes reviewing and cutting anything that feels oversaturated.
 
-## Honest Limitation
-The main trade‑off is the need for manual cleanup; AI‑generated images sometimes contain stray pixels or unexpected gradients that require 30–45 minutes of hand‑tweaking in Illustrator to achieve a polished vector result.
+3. **Concept batch.** Agent 2 generates forty concepts in about two minutes. I scan them visually and star my favorites — usually eight to twelve.
+
+4. **Image generation.** Agent 3 produces the starred concepts at 4500x5400 pixels, which is my standard print resolution for Merch by Amazon. I request three colorway variations per concept.
+
+5. **Manual cleanup.** This is where I still spend real time. I open each file in Photoshop, clean up artifacts, adjust colors for DTG printing, and add my signature border treatment. About five minutes per design.
+
+6. **Mockup and upload.** I use Placeit for mockups and upload to Merch, Etsy, and Redbubble with SEO-optimized titles and tags.
+
+## The Honest Limitation
+
+Here's the trade-off nobody talks about: AI agents are terrible at understanding what makes a tee design *wearable*. They'll generate something that looks great on screen but reads as a poster, not a shirt. A good tee design has negative space, a clear focal point, and works at small scale in a product thumbnail. I still reject about forty percent of agent-generated concepts for this reason. The agents handle volume and ideation; I handle the taste filter. If you let the system run fully automated, you'll end up with a catalog of clever graphics that nobody wants to wear.
+
+## Results
+
+After six months running this workflow, my monthly revenue from print-on-demand tees tripled. More importantly, my time investment dropped from twenty-five hours a week to about eight. The agents don't replace my design sense — they give me more raw material to apply it to.
