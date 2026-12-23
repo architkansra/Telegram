@@ -32,13 +32,11 @@
   "last_commit": "d643da049eabfa5c105736637addbe535f1b2383",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The Blood programming language",
+    "topic": "New York governor vetoes threat to the open web",
     "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto",
-      "hashnode",
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -201,7 +199,8 @@
     "press-information-bureau": 1797995646.4752433,
     "why-are-we-rewriting-everything-in-rust-rust": 1797998281.0366821,
     "department-of-higher-education-ut-ladakh-organises-google-ai": 1798004064.823945,
-    "the-blood-programming-language": 1798004514.7494402
+    "the-blood-programming-language": 1798004514.7494402,
+    "new-york-governor-vetoes-threat-to-the-open-web": 1798004954.3626864
   },
   "warmup": {
     "last_run": "2026-12-23 05:43",
