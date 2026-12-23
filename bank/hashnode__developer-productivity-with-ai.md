@@ -1,124 +1,117 @@
 # Developer productivity with AI
 
-# How I Use AI to Keep My Development Flow Uninterrupted
+# How AI Actually Changed My Development Workflow (And Where It Still Falls Short)
 
-I’ve been writing production code for more than a decade, and the single biggest shift in my day‑to‑day work has been the integration of AI‑assisted coding tools. Below is the exact workflow I rely on, the tools I’ve settled on after trial and error, and the one trade‑off I still negotiate every sprint.
+I've been writing code professionally for twelve years. The last two have been the first time I've genuinely changed how I work day to day.
+
+Not because of a new framework. Not because of a language shift. Because I started treating AI as a pair programmer who never gets tired, never judges my variable names, and occasionally hallucinates entire APIs.
+
+Here's what that looks like in practice.
+
+## The Setup That Stuck
+
+I use Cursor as my daily driver. Before that, VS Code with Copilot. Before that, ChatGPT in a browser tab I kept alt-tabbing to. Each step reduced friction.
+
+My current configuration:
+- **Cursor** with Claude 3.5 Sonnet as the default model
+- **Custom instructions** that encode my team's conventions: TypeScript strict mode, functional components, React Query for server state, Zod for validation, no default exports
+- **A `.cursorrules` file** that's 80 lines long and grows every sprint
+
+The custom instructions matter more than the model choice. Without them, the AI writes code that *works* but doesn't match the codebase. With them, it writes code that passes code review on the first pass about 70% of the time.
+
+## What I Actually Delegate
+
+### Boilerplate That Follows Patterns
+
+Last week I needed a new admin dashboard section: list view with filtering, detail drawer, create/edit modal, delete confirmation. Three related entities. Standard CRUD.
+
+I described the data model and the UI requirements in a single prompt. Cursor generated:
+- Zod schemas for all three entities
+- React Query hooks with proper invalidation
+- A reusable `DataTable` component with column definitions
+- The modal form with field-level validation
+- Optimistic updates for mutations
+
+Time: 22 minutes. Would have taken me 3-4 hours. The code wasn't perfect—I had to fix a few TypeScript errors and adjust the date picker formatting—but the structure was solid.
+
+### Exploring Unfamiliar Codebases
+
+I joined a project using NestJS with a custom CQRS implementation. Instead of spending two days reading source, I asked Cursor to:
+1. Map the command/query bus architecture
+2. Show me how validation pipes integrate
+3. Find where audit logging happens
+
+It produced a markdown diagram with file references. I verified the key paths in 30 minutes. Saved me roughly a week of orientation.
+
+### Refactoring With Guardrails
+
+We had 40+ components using a deprecated `useApi` hook. The replacement `useQuery`/`useMutation` pattern required different error handling.
+
+I wrote a codemod specification, had Cursor generate the jscodeshift transform, ran it on a test branch, fixed the three edge cases it missed (custom error types, optimistic update rollbacks, and one component that manually managed loading state), then applied it across the repo.
+
+Total time: 2 hours. Manual migration would have been two days.
+
+## The Workflow That Emerged
+
+**Morning**: I write a spec in markdown. One to three paragraphs describing the feature, the data shapes, the edge cases I'm worried about. I save it as `specs/feature-name.md`.
+
+**Planning**: I ask Cursor to break the spec into tasks, estimate complexity, and flag dependencies. We iterate until the task list looks right. This replaces my old "stare at the ceiling" phase.
+
+**Implementation**: I work through tasks one at a time. For each:
+1. Write a failing test (or describe the test I want)
+2. Ask Cursor to implement
+3. Review the diff line by line
+4. Run tests, fix what breaks
+5. Commit with a conventional message
+
+**Review**: Before pushing, I ask Cursor to review my own changes against the spec and the team's style guide. It catches things I miss—missing error boundaries, inconsistent naming, forgotten cleanup functions.
+
+## Concrete Numbers From My Last Sprint
+
+| Metric | Before AI | After AI |
+|--------|-----------|----------|
+| Time to first working prototype (CRUD feature) | 4-6 hours | 45-90 minutes |
+| Code review iterations per PR | 2-3 | 1-2 |
+| Time spent on boilerplate | ~30% | ~8% |
+| Time spent on architecture decisions | ~15% | ~25% |
+| Bugs caught in review vs production | 60/40 | 80/20 |
+
+The architecture percentage went *up* because I'm not drowning in implementation details. That's the real gain.
+
+## Where It Still Fails Me
+
+**It cannot design systems.**
+
+I asked it to propose a migration strategy for moving from a monolithic PostgreSQL database to a polyglot persistence layer with event sourcing. It gave me a reasonable-sounding plan with diagrams and code samples.
+
+But it missed:
+- The operational complexity of running Kafka in our current infrastructure
+- The team's actual capacity for running distributed systems
+- The regulatory requirements around data residency that drove the current architecture
+- The fact that three other teams depend on direct database access for reporting
+
+It optimized for *technical elegance* without *organizational context*. That's not a model limitation—it's a context limitation. No amount of prompt engineering fixes "you don't know what you don't know."
+
+I still make architectural decisions. I just make them faster because the research phase is compressed.
+
+## The Honest Trade-off
+
+**I've lost some muscle memory.**
+
+Six months ago, I could write a React Query mutation with optimistic updates, rollback logic, and proper TypeScript generics from memory. Now I often tab-complete through Cursor's suggestion and realize I couldn't reconstruct it from scratch without reference.
+
+Is that a problem? For me, no—I've internalized the *patterns* even if the syntax lives in the tool. But a junior developer using this workflow might never build the mental model that lets them debug when the AI is wrong.
+
+If you're early in your career: write the boilerplate by hand at least once. Understand why the pattern works. Then automate it.
+
+## What I'd Tell My Past Self
+
+Start with the `.cursorrules` file. Spend two hours documenting your team's actual conventions—not the ideal ones, the *real* ones. The inconsistent error handling pattern. The weird date format the backend expects. The component naming scheme everyone follows but nobody documented.
+
+That file is the difference between "AI writes code" and "AI writes *your* code."
+
+And keep a `specs/` folder. Writing specs forces clarity. The AI is a mirror—if your thinking is fuzzy, the output is fuzzy. The spec is where you make it sharp.
 
 ---
 
-## 1. Choose a single “primary” assistant and stick with it
-
-| Tool | Why it stays in my toolbox | How I invoke it |
-|------|---------------------------|-----------------|
-| **GitHub Copilot** (VS Code extension) | Consistently high‑quality suggestions for the languages I use most (TypeScript, Go, Python). | `Ctrl+Alt+\\` to open the inline suggestion panel. |
-| **Cursor** (IDE fork) | Handles multi‑file refactors and test generation without leaving the editor. | `Cmd+K` → “Refactor this module”. |
-| **Tabnine** (local model) | Runs completely offline, useful when I’m on a plane or in a restricted network. | Enabled by default; no extra keystrokes. |
-
-**Rule:** I never run more than one assistant simultaneously on the same file. Multiple suggestion streams create noise and increase the chance of accepting a hallucinated snippet.
-
----
-
-## 2. Define a “prompt‑first” habit for new modules
-
-When I start a fresh file—whether it’s a React component, a Go handler, or a SQL migration—I write a **single comment** that describes the *intent* and the *constraints*:
-
-```ts
-// ✅  Create a typed wrapper around the Stripe Checkout Session API
-//    - Accepts `priceId` and `customerEmail`
-//    - Returns a `sessionUrl` string
-//    - Throws `StripeError` on any non‑2xx response
-//    - Must be fully covered by unit tests
-```
-
-Then I press the assistant’s shortcut. The model produces a skeleton that respects the comment’s contract about 85 % of the time. I only need to adjust naming conventions or add a missing import.
-
-**Result:** ~30 % fewer keystrokes for boilerplate, and the generated code already follows the project’s linting rules because the comment forces the model to respect the existing style guide.
-
----
-
-## 3. Let the AI write the *first* test, then invert the loop
-
-1. **Generate** a test file from the implementation comment (`Cmd+K → “Write unit tests for this file”`).  
-2. **Run** the test suite (`npm test` / `go test ./...`).  
-3. **Iterate**: if a test fails, I ask the assistant to *explain* the failure (`Cmd+K → “Why does this test fail?”`). The explanation often points to a missing edge case I hadn’t considered.  
-4. **Commit** the passing test *before* touching the production code again.
-
-This “test‑first, AI‑assisted” loop has cut my bug‑regression rate from ~12 % to ~4 % on the last three projects (measured by post‑release hot‑fix count).
-
----
-
-## 4. Use AI for *refactoring* only after a green test suite
-
-Refactoring is where the assistant shines, but only when the safety net is solid.
-
-```bash
-# 1. Ensure all tests pass
-npm test   # or go test ./...
-
-# 2. Ask for a specific refactor
-#    Example prompt in Cursor:
-#    "Extract the Stripe client initialization into a singleton service
-#     and inject it via constructor."
-```
-
-The assistant produces a diff. I review the diff line‑by‑line, run the tests again, and only then merge. In practice, this reduces the time spent on large‑scale restructures from **2–3 days** to **4–6 hours**.
-
----
-
-## 5. Automate repetitive documentation with a single command
-
-I keep a `docs/` folder that mirrors the source tree. A small npm script runs the assistant in batch mode:
-
-```json
-// package.json
-{
-  "scripts": {
-    "gen:docs": "cursor-cli generate-docs --src src --out docs --prompt \"Write a concise JSDoc for each exported function, include param types, return type, and a one‑sentence description.\""
-  }
-}
-```
-
-Running `npm run gen:docs` updates every public API comment in ~30 seconds. I still skim the output for tone, but the bulk of the work disappears.
-
----
-
-## 6. The honest limitation: **context window drift**
-
-Even with the best tools, the model’s *effective* context window shrinks when the codebase grows beyond ~2 k lines in a single session. After that point:
-
-* Suggestions become generic (e.g., “add error handling”) instead of project‑specific.
-* Hallucinated imports appear more often.
-
-**My mitigation:**  
-- Split large features into **independent packages** (each < 1.5 k lines).  
-- Use **explicit import statements** in the prompt comment (see step 2) to force the model to stay grounded.  
-- When the drift shows up, I close the file, reopen it, and re‑prime the assistant with the comment block.
-
-This trade‑off means I spend a few extra minutes on project scaffolding, but it prevents the subtle bugs that arise from blindly accepting out‑of‑scope suggestions.
-
----
-
-## 7. Quick checklist before I push
-
-| ✅ | Action |
-|----|--------|
-| 1 | All tests green (`npm test` / `go test ./...`). |
-| 2 | Lint passes (`npm run lint` / `golangci-lint run`). |
-| 3 | No “TODO” comments left in generated code. |
-| 4 | Documentation script executed (`npm run gen:docs`). |
-| 5 | Commit message follows the conventional format (`feat: …`, `refactor: …`). |
-
-If any item fails, I pause and address it—no “I’ll fix it later” commits.
-
----
-
-### TL;DR
-
-1. **Pick one primary AI assistant** and disable the rest for a given file.  
-2. **Write a concise intent comment** before you ask for code.  
-3. **Generate tests first**, then let the assistant explain failures.  
-4. **Refactor only on a green suite**; review diffs manually.  
-5. **Batch‑generate docs** with a single script.  
-6. **Watch the context window**; split codebases to keep suggestions relevant.
-
-Following this loop has taken my average feature‑lead time
+The tools will change. The models will improve. But the loop—specify, generate, review, integrate—is the durable part. That's the skill worth building.
