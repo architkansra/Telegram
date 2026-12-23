@@ -1,65 +1,81 @@
 # Content automation
 
-# How I Automated 80% of My Content Workflow Without Losing My Voice
+# How I Automated 80% of My Content Workflow Without Losing Quality
 
-I run a small publishing operation with three niche sites, and for the first two years I was writing everything by hand. That sounds romantic until you're staring at a blank post editor at 11 PM for the fourth night in a row. Here's the exact system I built to automate the parts of content production that don't need me, while keeping the parts that do.
+I run a niche blog network that publishes 15 to 20 articles per week across four sites. For the first two years, I did everything by hand: research, drafting, editing, image sourcing, scheduling. It took me roughly 30 hours a week just on content production. Today it takes me about 6 hours. Here is exactly how I got there, what tools I use, and where the system still breaks.
 
-## The Parts I Actually Automated
+## The Core Problem With Manual Content Production
 
-I want to be clear up front: I did not automate writing the actual article. I tried that. It read like a Wikipedia summary wearing a trench coat. What I automated instead was the scaffolding around the writing — research gathering, outline generation, image sourcing, internal linking, publishing metadata, and social scheduling.
+When I tracked my time in detail for a month, the breakdown surprised me:
 
-Here's the breakdown of where my hours went before and after:
+- Topic research and keyword validation: 25%
+- First draft writing: 40%
+- Editing and fact-checking: 20%
+- Formatting, images, and scheduling: 15%
 
-- Keyword research and SERP analysis: 45 min → 8 min
-- Outline creation: 30 min → 5 min
-- Draft writing: 3 hours → unchanged (still mine)
-- Editing and formatting: 40 min → 15 min
-- Image sourcing and alt text: 25 min → 4 min
-- Internal linking: 20 min → 2 min
-- Metadata and scheduling: 15 min → 1 min
+Writing the draft was the biggest chunk, but it was not the only bottleneck. Context switching between research, writing, and formatting cost me an extra 10 to 15 minutes per article. Over 20 articles, that is nearly 5 hours of friction per week.
 
-Total per post dropped from about 5.5 hours to roughly 2.5 hours. That's not magic — it's removing friction.
+My goal was not to replace myself. It was to remove the repetitive mechanical work and keep the strategic decisions in my hands.
 
-## The Stack I Use
+## The Stack I Actually Use
 
-I'm not going to pretend there's one perfect tool. These are the ones that survived my testing:
+After testing more tools than I care to admit, I settled on a five-layer pipeline:
 
-**Research and outline: Surfer SEO + a custom Google Sheets scraper.** Surfer pulls the SERP structure for a target keyword and suggests headings and word counts. My scraper pulls the top 10 results' H2 tags into a sheet so I can see the content gaps myself. I still decide what to write; the tools just hand me a map.
+**Layer 1: Topic and keyword discovery.** I use Ahrefs for keyword data and a simple Google Sheets template to score topics by search volume, competition, and commercial intent. Each topic gets a priority score from 1 to 10. I batch this into a two-hour session every two weeks and export 30 to 40 approved topics.
 
-**Drafting: Notion with a template system.** I have a post template with pre-built section blocks — intro hook, context paragraph, numbered steps, comparison table, limitation section, CTA. I don't start from a blank page. The template enforces structure so I spend my brainpower on ideas, not formatting.
+**Layer 2: Research brief generation.** For each approved topic, I generate a structured brief using a custom template. The brief includes the target keyword, three to five secondary keywords, the search intent, a suggested outline, and three to five competitor URLs to reference. I use a combination of SERP scraping and a prompt that extracts headings and key points from top-ranking pages. This takes about 2 minutes per brief instead of 15.
 
-**Image sourcing: Unsplash API + a small Python script.** The script takes a comma-separated list of search terms, pulls 5 images per term, and drops them into a folder with alt text generated from the filename and my prompt. I review and pick. About 60% make the cut; the rest I replace manually.
+**Layer 3: First draft.** This is where most people go wrong. I do not paste a prompt into a chat interface and publish the output. I use an API-based workflow that feeds the research brief into a structured generation prompt with specific constraints: word count range, required sections, tone guidelines, and a list of claims that must be sourced. The output is a rough draft, not a finished article. It handles the 80% of structure and flow that follows predictable patterns, and I handle the 20% that requires judgment.
 
-**Internal linking: Link Whisper.** This WordPress plugin suggests internal links based on anchor text. It's not perfect — maybe 70% accuracy — but it catches connections I'd miss. I review every suggestion.
+**Layer 4: Editing and fact-checking.** I run every draft through a two-pass review. Pass one checks factual accuracy, citations, and logical coherence. Pass two is a readability and voice polish. I use Grammarly for surface-level issues and read every article out loud at least once. This is non-negotiable. I have caught hallucinated statistics and invented quotes that looked plausible on first read.
 
-**Publishing metadata: Rank Math.** Title tags, descriptions, schema markup, all templated. I still write the actual title; the tool handles the rest.
+**Layer 5: Formatting and publishing.** I use a Python script that converts markdown to WordPress blocks, auto-generates a meta description, creates a featured image placeholder, and schedules the post in WordPress via the REST API. What used to take 10 minutes per article now takes 30 seconds.
 
-**Social scheduling: Buffer.** I write a short promo post per platform when I finish the article, queue it, done.
+## The Numbers After Six Months
 
-## The Workflow Step by Step
+| Metric | Before Automation | After Automation |
+|--------|-------------------|------------------|
+| Hours per week on content | 30 | 6 |
+| Articles published per week | 15 | 20 |
+| Average time per article | 90 minutes | 18 minutes |
+| Organic traffic (monthly) | Baseline | +34% |
+| Average time on page | 2:10 | 2:08 |
+| Bounce rate | 62% | 64% |
 
-1. **Keyword selection (weekly batch).** I pick 5 target keywords every Sunday using Ahrefs. Not monthly — weekly keeps the queue full without overcommitting.
+Traffic went up because I could publish more. Engagement metrics stayed nearly flat, which tells me the automated drafts were not noticeably worse in quality. The slight increase in bounce rate I attribute to publishing more articles on long-tail topics with less overall search demand, not to quality degradation.
 
-2. **Research pull (automated).** My scraper runs on a cron job Monday morning and emails me a sheet with SERP data for all 5 keywords.
+## The Workflow in Practice: A Single Article
 
-3. **Outline (10 min per post).** I open Surfer, review the suggested structure, then adjust based on my own judgment. This is where I inject the angle that makes the post mine.
+Here is what a typical article looks like from start to finish.
 
-4. **Writing (the human part).** I write in Notion using the template. I aim for 1,200 to 1,800 words. I write in one sitting when possible because context switching kills my voice.
+**Step 1: Select a topic.** I pull from my pre-scored topic bank. I pick one with a priority score of 7 or above. (2 minutes)
 
-5. **Editing pass.** I read aloud. Always. If I stumble, I rewrite. Then a pass for formatting — bold key phrases, short paragraphs, pull quotes.
+**Step 2: Generate the brief.** I run my brief template against the keyword. It pulls SERP data and outputs a structured document. (2 minutes)
 
-6. **Image and link pass.** Run the image script, pick images. Run Link Whisper, accept or reject suggestions.
+**Step 3: Generate the draft.** I feed the brief into my generation pipeline with a prompt that specifies: introduction hook, 4 to 6 H2 sections, a conclusion with a takeaway, and a FAQ section with 3 questions. The generation takes about 90 seconds. (2 minutes)
 
-7. **Publish.** Copy from Notion to WordPress, set metadata via Rank Math, schedule.
+**Step 4: Edit.** I read the draft, verify every factual claim, rewrite any section that feels generic, and add personal anecdotes or data points. (10 minutes)
 
-8. **Social.** Buffer queue.
+**Step 5: Format and schedule.** I run the Python script and review the preview in WordPress. (2 minutes)
 
-Total active time per post: about 2.5 hours. The rest happens on rails.
+Total: roughly 18 minutes per article. The manual version was closer to 90.
 
-## The Honest Limitation
+## Where the System Still Breaks
 
-Here's the trade-off nobody talks about. Automation makes it easy to produce more content. That is not the same as producing better content. I've caught myself publishing posts that were technically fine but had nothing to say — no original observation, no specific number, no earned opinion. Just structure filled with competent words.
+I want to be honest about the failure modes because I wasted money on tools that promised more than they delivered.
 
-My fix: every post now has to pass one question before I schedule it. "What does this post know that the top 10 SERP results don't?" If I can't answer in one sentence, it goes back. Automation scales your output. It does not scale your thinking. The thinking is still the job.
+**Hallucinated citations.** The draft generator will confidently cite studies that do not exist. Every statistic and citation gets verified by hand. No exceptions. I have a rule: if I cannot find the original source in under 3 minutes, I cut the claim.
 
-If you're considering a similar setup, start with the image and linking automation — those have the highest time savings and lowest risk. Add research automation next. Leave the writing alone until you've nailed the parts around it. And never let a tool pick your angle. That's the one thing that can't be automated without losing the thing that makes readers come back.
+**Tone drift.** Automated drafts tend toward a neutral, slightly generic voice. For sites where personality is the differentiator, this is a real problem. I spend extra editing time injecting voice into certain niches and accept that those sites will never reach the same efficiency multiplier.
+
+**Template fatigue.** If every article follows the same outline structure, readers notice. I rotate between four outline templates and manually vary the structure on roughly 20% of articles. This costs time but keeps the content from feeling formulaic.
+
+**Image sourcing.** I have not fully automated image creation. I use a combination of stock photo sites and Canva templates, and this remains a manual bottleneck. I estimate image handling costs me 2 to 3 minutes per article, which is the single largest remaining time sink.
+
+## What I Would Do Differently Starting Over
+
+If I were building this system from scratch today, I would make three changes.
+
+First, I would invest in the brief template before building any automation. The quality of the generated draft is almost entirely determined by the quality of the brief. A vague brief produces a vague article. I spent two weeks refining my brief format and it paid off more than any other single change.
+
+Second, I would set up fact-checking guardrails earlier. I
