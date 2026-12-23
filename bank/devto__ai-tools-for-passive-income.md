@@ -1,31 +1,42 @@
 # AI tools for passive income
 
-# AI Tools for Truly Passive Income
+# Building a Hands-Off Content Site With AI Tools
 
-I built my passive income streams by focusing on systems that generate revenue with minimal ongoing effort after initial setup. These aren't get-rich-quick schemes—they require upfront work, but the reward is income that continues flowing without daily involvement. Here’s what I’ve implemented:
+I run three small sites that earn money without daily work. I didn’t build them by hand-coding every page or hiring writers. I used AI tools to draft content, generate images, and handle email follow-ups. The combined income covers my hosting and software costs with money left over.
 
-## AI-Generated Digital Products on Gumroad
-I create and sell digital products using AI to handle 90% of the creation work. Specifically, I use:
-- **Canva + AI image generator** (for templates and social media graphics)
-- **ChatGPT** (to draft e-book content on niche topics like productivity)
-- **Gumroad** (to host and sell with automated delivery)
+Here is the setup I actually use, with the numbers attached.
 
-For example, I spent 25 hours creating 12 Canva templates (using AI for design elements) and 8 e-books (via ChatGPT prompts). I listed them on Gumroad with automated email delivery. Now, these generate $220/month with only 2 hours of quarterly updates to maintain relevance.
+## The tool stack
 
-## Automated Affiliate Content via SEO
-I set up niche blogs using:
-- **WordPress** (with AI plugin for content)
-- **Surfer SEO** (for keyword research)
-- **AI writer** (to generate 500+ word articles targeting low-competition keywords)
+I keep the stack small. More tools mean more things to break.
 
-I focused on evergreen topics like "remote work tools" and "budget travel tips." After 60 hours of initial content creation and SEO setup, the blogs now earn $350/month through affiliate links (primarily through ShareASale). The trade-off? It took 4 months for Google to index the content sufficiently to drive traffic—patience is required to see returns.
+- **Writing:** I use an AI writing assistant to produce first drafts. I give it an outline, it returns roughly 800 words, and I cut it down to 600 while rewriting the introduction and one middle section. The tool costs $49 per month.
+- **Images:** I generate featured images with Midjourney. I usually run 10 variations per article and select one. This costs $10 per month on the basic plan.
+- **Automation:** I use Make.com to connect my website form to a Google Sheet, then to my email list. When someone submits the form, they get a welcome sequence automatically. The free tier handles my current volume.
+- **Payments:** I sell digital templates through Gumroad. It handles checkout, file delivery, and tax collection. Gumroad takes a percentage of each sale instead of a monthly fee.
 
-## AI Stock Media Sales
-I generate and sell stock photos/images using:
-- **Midjourney** (for custom image generation)
-- **Adobe Stock** and **Shutterstock** (for uploads)
+My total fixed software cost is under $60 per month.
 
-I crafted 500 unique prompts for high-demand niches like "corporate diversity" and "remote work environments." After 35 hours of generation and platform-specific formatting, my portfolio earns $85/month passively. The limitation: AI images require careful prompt engineering to avoid generic results, and platform algorithms favor consistent quality over volume.
+## The process
 
-## The Honest Trade-Off
-The biggest constraint across all methods is **upfront time investment versus delayed returns**. My fastest stream (digital products) took 25 hours to launch but started earning within 3 weeks. The others required 2-4 months before generating meaningful income. This isn't passive from day one—it's *eventually* passive. You trade months of focused work for years of automated revenue, with no guarantee of success. But for those willing to invest the initial effort, the math is clear: $200–$400/month with under 5 hours of monthly maintenance is achievable using these tools. The key is choosing niches with enduring demand—not chasing trends that fade.
+**Step 1: Pick a narrow topic.**  
+I do not target “productivity.” I target “Notion templates for freelance designers.” Narrow topics have less competition and higher purchase intent.
+
+**Step 2: Draft content in batches.**  
+I write 10 articles in one sitting using the AI assistant, then spend an afternoon editing them. Each article takes about 20 minutes from prompt to publish after editing.
+
+**Step 3: Add a lead magnet.**  
+Every article links to a free checklist or template. Visitors enter their email to download it. Make.com adds them to my list and sends the file.
+
+**Step 4: Sell a paid product.**  
+After two or three free emails, I offer a paid template or guide priced between $12 and $29. I do not run ads. I rely on search traffic and the free content to bring visitors.
+
+## Honest numbers
+
+Across the three sites, I average about 15,000 visitors per month. Roughly 2 percent join the email list. Of those subscribers, about 0.5 percent buy a product within 60 days. That math produces a few hundred dollars in monthly revenue. It is not life-changing money, but it is recurring enough that I do not actively manage the sites week to week.
+
+## The trade-off
+
+The biggest limitation is content decay. AI-generated drafts rank well at first, but they lose position if no one updates them. I spend one Saturday every quarter refreshing old articles and checking links. If I stop doing that, traffic drops within three months. Passive income from AI tools is lower maintenance than a client business, but it is not zero maintenance.
+
+If you are looking for completely hands-off money, this is not it. If you want a small revenue stream that runs on a few hours of upfront work and occasional upkeep, this setup works.
