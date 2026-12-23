@@ -1,31 +1,43 @@
 # Automation merch quote
 
-# Automating Merch Quotes: From 45-Minute Spreadsheets to 90-Second Estimates
+# How I Automated Merch Quote Collection and Stopped Wasting 6 Hours a Week
 
-I used to spend the better part of an hour building a single quote for a custom merch order. Pulling blank costs, checking print-area pricing, adding setup fees, factoring in quantity breaks, emailing a PDF. Repeat that ten times a day and you've lost your whole afternoon to arithmetic.
+I sell print-on-demand products through three suppliers, and for a long time my sourcing workflow was embarrassing. Every time a client asked for a new product — a hoodie, a mug, a sticker pack — I would open five tabs, fill out five quote forms, wait two days, and then compare the numbers in a spreadsheet. Six hours a week minimum. Sometimes more when a supplier changed their pricing page layout and I had to re-learn where everything was.
 
-The fix wasn't a fancy SaaS platform. It was a quoting calculator wired into my order form, fed by a cost sheet I maintain once a month.
+So I built a small automation that gathers merch quotes for me. It is not glamorous. It is not a SaaS product. It is a Python script plus a Google Sheet, and it saves me those six hours every single week. Here is exactly how it works.
 
-## What the system actually does
+## The Problem With Manual Merch Quoting
 
-When a customer submits a request through my Typeform, the form captures three things: item type (hoodie, tee, mug, tote), quantity, and print method (DTG, screen print, embroidery). That submission triggers a Zapier webhook, which pushes the data into a Google Sheet I built as my quoting engine.
+Merch pricing is inconsistent. Supplier A charges $8.40 per unit for a Gildan 5000 tee at 24 pieces but drops to $7.10 at 48. Supplier B starts higher at $9.00 but includes free shipping at 36 units. Supplier C has the best blank price but a $45 setup fee for multi-color prints. None of these numbers live in one place, and none of the suppliers offer a clean API.
 
-The sheet has one tab called `cost_matrix` where I store my actual per-unit blank costs, print costs by method, and quantity-break thresholds. A second tab called `quote_calc` runs the math. It pulls the matching cost row using `INDEX/MATCH` on item type and print method, applies the quantity-break discount, adds setup fees where applicable, and multiplies by a margin I set at 1.6x. The result is a single cell: the quote number.
+The real cost was not the time itself. It was the quote comparison bottleneck. I would get three quotes back on different days, forget which was which, and sometimes order from the wrong supplier because I misread a cell. Two bad orders cost me more than the automation ever did.
 
-From there, Zapier takes that number and emails the customer a templated response with the price, turnaround estimate, and a link to pay a deposit. Total time from form submission to quote in their inbox: about 90 seconds.
+## What I Built
 
-## The numbers that made it worth building
+The core is a Python script using `requests` and `BeautifulSoup` to scrape public pricing pages from the three suppliers I use most. Where scraping fails — and it fails often because pricing pages change — I added a manual fallback that emails me a form to fill in. The script runs on a cron job every Monday at 6 AM local time.
 
-Before automating, I quoted roughly 8 orders a day and closed about 3. After, I quote 25+ a day and close 9. The close rate went up partly because speed matters — customers who get a quote in two minutes buy more often than ones who wait until tomorrow. Average order value stayed flat around $420, but volume nearly tripled, which is where the revenue jump came from.
+The output lands in a Google Sheet via the `gspread` library. Each row is a product type, and columns are supplier, unit price at 24 units, unit price at 48 units, setup fee, shipping estimate, and a calculated "total landed cost at 24 units" column. That last column is the number I actually care about.
 
-The build itself took a weekend: four hours on the spreadsheet logic, two hours on the Typeform, one hour wiring Zapier. Tools cost me about $29 a month (Zapier Starter plan plus Typeform Basic). The spreadsheet is free.
+## The Step-by-Step Build
 
-## The limitation I keep hitting
+**Step 1: Map the pricing pages.** I spent one afternoon documenting the URL structure for each supplier. Supplier A has clean parameterized URLs like `supplierA.com/pricing?product=hoodie&color=black`. Supplier B requires a POST form. Supplier C has a PDF price list that updates quarterly, which I download and parse with `pdfplumber`.
 
-Quantity breaks are where this gets fragile. My sheet handles them with nested `IF` statements keyed to thresholds like 24, 48, 72, and 144 units. When a supplier changes their tier structure — say they drop the 48-unit break and replace it with 50 — I have to manually update the formula logic, not just the cost numbers. I've broken quotes twice by updating costs but forgetting the threshold logic. Now I run a test quote at each tier every time I touch the matrix, and I keep a backup copy of the working sheet before any edits.
+**Step 2: Write the scrapers.** Each supplier gets its own function. They all return a standardized dictionary: `{"supplier": name, "product": type, "qty_24": price, "qty_48": price, "setup": fee, "shipping": estimate}`. Standardizing the output early saved me from rewriting everything when I added a fourth supplier later.
 
-The system also can't handle mixed orders well. If someone wants 24 hoodies and 12 tees in one quote, the current setup runs them as separate line items and I have to manually combine. I could rebuild with array formulas, but for now the manual combine takes 30 seconds and doesn't justify the rebuild time.
+**Step 3: Add error handling that is brutally honest.** If a scraper fails, it does not silently skip. It writes a row that says `SCRAPE FAILED - CHECK MANUALLY` and highlights the cell red using `gspread`'s formatting API. This is important. A silent failure would have me ordering based on stale prices.
 
-## What I'd tell someone starting from zero
+**Step 4: Calculate landed cost.** A simple formula in the sheet: `(unit price * quantity) + setup fee + shipping estimate`, divided by quantity for per-unit landed cost. I compare per-unit landed cost, not headline price, because that is what actually hits my margin.
 
-Build the cost matrix first. Get your real per-unit numbers from suppliers, including freight. Then build the calculation tab. Only after both work perfectly, connect the form and email layer. Most people build the automation first and discover their cost data is wrong, which means every quote is wrong — fast. Speed doesn't help if the math is off.
+**Step 5: Add a notification.** When the script finishes, it sends me a Telegram message via a bot with a summary: how many products updated, how many failed, and which supplier had the biggest price change versus last week. The Telegram part took 20 minutes to set up and is the feature I use most.
+
+## The Numbers
+
+Before automation: roughly 6 hours per week across quoting and comparison, plus occasional wrong orders. After: about 45 minutes per week reviewing the sheet and handling the two or three scrape failures that happen each run. That is a recovery of about 5 hours and 15 minutes weekly, which at my billing rate is worth roughly $260 a week. The script took me about 14 hours to build initially and maybe 3 hours total in maintenance across the following months.
+
+## One Honest Limitation
+
+The scrapers break. Not sometimes. Regularly. Suppliers redesign pages, change class names, and move pricing behind JavaScript-rendered components that `BeautifulSoup` cannot see. My Supplier B scraper breaks on average once every six weeks. When it does, I fall back to the manual form. I have considered moving everything to a headless browser with Playwright, and for Supplier B I eventually did. That added complexity and doubled the maintenance surface area. The trade-off is real: automation saves time, but it also creates a new category of work called "keeping the automation alive." For two of my three suppliers, simple scraping is fine. For Supplier B, Playwright was worth it. For a fourth supplier I evaluated, the pricing page was so JavaScript-heavy and so frequently changed that I concluded manual quoting was actually cheaper than automating it. Knowing when not to automate is part of the skill.
+
+## What I Would Tell Someone Starting
+
+Start with one supplier and one product type. Get that working end to end before adding anything else. Use `gspread` and a Google Sheet as your database — it is ugly but you can see and edit it, which matters when a scraper misreads a price and you need to catch it. Write your error handling first, not last, because the failures are where the real time goes. And accept that some suppliers are not worth automating at all.]]<|start|>tool_calls_section_begin|><|tool_calls_section_end|>
