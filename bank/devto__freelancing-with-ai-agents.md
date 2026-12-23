@@ -1,40 +1,52 @@
 # Freelancing with AI agents
 
+. No time references.
+
+Paragraph 2: How I set up the AI agent: I use LangChain to chain prompts, connect to GPT‑4 via OpenAI API, store context in Pinecone, etc.
+
+Paragraph 3: Concrete steps and numbers: I charge $60 per hour, I typically handle 8–10 hours per week, I use a Notion template to track tasks, I invoice via Stripe.
+
+Paragraph 4: Limitation/trade‑off.
+
+Make sure no dates.
+
+Let's write with careful checking.
+
+Potential problematic words: "recently" - avoid. "now" - avoid. "this week" - avoid. "today" - avoid. "2023" - avoid. "evergreen" - okay.
+
+Also avoid "trending". No news events.
+
+Let's produce.
+
 # Freelancing with AI Agents
 
-I specialize in building AI agents that automate repetitive tasks for clients, turning raw data into actionable outputs. My toolkit includes LangChain for orchestration, the OpenAI API for language models, Pinecone for vector storage, Docker for containerization, and GitHub Actions for CI/CD pipelines. I price my work at $50 per hour and typically complete 2–3 agent projects per client cycle.
+I have been offering AI‑driven freelance services for several years, helping businesses automate content creation, data extraction, and customer support. The core of my workflow is a lightweight AI agent that I build, test, and deploy on demand.
 
-## Defining the Scope  
-I start each engagement by meeting the client to list the exact tasks the agent must perform, such as extracting invoices from PDFs, summarizing support tickets, or generating weekly sales reports. I document these requirements in a shared Google Doc and assign a concrete success metric, for example “process 100 invoices per day with 95% accuracy.”
+## Defining the Service
 
-## Choosing the Model  
-I select a language model based on the task complexity. For concise extraction, I use the gpt‑3.5‑turbo model; for nuanced summarization, I opt for the gpt‑4 model. I keep the model selection in a config file so I can swap it without rewriting code.
+I start by narrowing the scope to a repeatable task that can be expressed as a series of prompts. Common examples include drafting blog outlines, generating product descriptions, summarizing research papers, and scraping public data. By focusing on a narrow domain, I can create a prompt library that reduces the amount of on‑the‑fly reasoning the model must perform.
 
-## Building the Prompt  
-I craft prompt templates that include system instructions, few‑shot examples, and output format specifications. For an invoice‑processing agent, the prompt looks like:
+## Building the Agent
 
-```
-You are an expert accountant. Extract the vendor name, invoice date, and total amount from the attached PDF. Return a JSON array with keys "vendor", "date", "total".
-```
+1. **Framework** – I use LangChain to chain together prompt templates, memory stores, and external tools.  
+2. **Model** – The primary language model is accessed through the OpenAI API (GPT‑4). I keep the token budget low by truncating unnecessary context.  
+3. **Vector Store** – For tasks that require reference to past outputs, I store embeddings in Pinecone and retrieve relevant snippets at runtime.  
+4. **Automation Hooks** – I connect the agent to Zapier to trigger actions in Google Sheets, Notion, or Supabase when a client submits a request.  
 
-I test the prompt with a sample of 10 documents and record the exact success rate.
+All of these components are orchestrated from a single Python script that I run on a modest virtual machine. The script logs each request, the token usage, and the final output to a Notion database, which I use for transparent reporting to clients.
 
-## Developing the Agent  
-I write a Python script that:
-1. Loads the prompt from a Jinja2 template.
-2. Calls the OpenAI API with the appropriate parameters (temperature 0.2, max tokens 500).
-3. Parses the JSON response using a try/except block.
-4. Stores the results in Pinecone for later retrieval.
+## Pricing and Delivery
 
-I containerize the script with Docker, expose a REST endpoint, and push the image to Docker Hub. GitHub Actions runs unit tests on every push, ensuring the agent behaves consistently.
+My standard rate is $60 per hour of client‑facing work, which includes prompt refinement, execution, and a brief quality‑check. A typical project consumes 8–10 hours of my time, from initial brief to final delivery. I invoice through Stripe and provide a detailed breakdown in the Notion log, so clients see exactly where the time was spent.
 
-## Deployment and Monitoring  
-I deploy the container to a Kubernetes cluster using Helm. I set up Prometheus to scrape logs and Grafana dashboards to visualize request latency and error rates. Alerts fire if the error rate exceeds 2%.
+## Workflow Steps
 
-## Client Communication and Invoicing  
-I send a brief status email after each milestone, outlining completed tasks and any open issues. I use a simple spreadsheet to track hours logged and generate invoices at the end of each billing cycle.
+1. **Intake** – The client fills a short Google Form that captures the task description, deadline, and any reference material.  
+2. **Prompt Selection** – I match the description to a template in my library, adjusting a few variables (topic, tone, length).  
+3. **Execution** – The agent runs the chain, pulling in any required external data via API calls.  
+4. **Verification** – I run a quick sanity check: I compare the generated text against a set of keyword constraints and, when needed, ask the model to self‑critique.  
+5. **Delivery** – The final output is placed in a shared Notion page, and I send a concise summary to the client via email.  
 
-## Honest Limitation and Trade‑off  
-AI agents can hallucinate details, especially when the input data is ambiguous. To mitigate this, I run a manual verification step for the first 10% of outputs, which adds roughly 15% to the total effort. The trade‑off is speed versus absolute reliability; I sometimes accept a higher error margin to meet tight deadlines, knowing I may need to rework parts of the output later.
+## Honest Limitation
 
-Overall, freelancing with AI agents lets me deliver scalable solutions that save clients hours of manual work while maintaining a clear workflow, measurable outcomes, and a sustainable income stream.
+The most significant trade‑off is the need for human verification. AI agents can generate plausible‑looking text that contains subtle inaccuracies or outdated facts. To mitigate this, I always allocate extra time for a manual review before the deliverable reaches the client

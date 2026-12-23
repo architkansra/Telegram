@@ -33,15 +33,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "a-n8n-workflow-that-scrapes-product-hunt-launches-summarizes-with-ollama-and-pos",
-    "until": 1798065054.7639093,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
-      "telegraph"
+      "telegraph",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "the-worst-advice-juniors-get-is-just-build-something-discuss": 1797956355.9218874,
-    "top-7-featured-dev-posts-of-the-week-top7": 1797956798.9678295,
     "identity-and-access-lessons-from-banking-kyc-for-ai-governan": 1797958384.6670344,
     "us-hospitals-are-pushing-ai-nurses-say-it-makes-everything-w": 1797958744.4606812,
     "exclusive-intel-wins-major-china-ai-chip-commitments-as-nvid": 1797959009.9642248,
@@ -268,7 +267,8 @@
     "ai-enters-its-voice-era-as-openai-anthropic-and-meta-vie-to-": 1798041413.718461,
     "cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-mar": 1798042225.4527006,
     "sap-poised-to-add-3bn-ai-pigment-to-palette-computer-weekly": 1798042360.409982,
-    "how-to-stop-proving-the-wrong-bug-theory-discuss": 1798042700.3488176
+    "how-to-stop-proving-the-wrong-bug-theory-discuss": 1798042700.3488176,
+    "a-n8n-workflow-that-scrapes-product-hunt-launches-summarizes": 1798044342.5949147
   },
   "warmup": {
     "last_run": "2026-12-23 16:31",
