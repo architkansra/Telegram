@@ -1,54 +1,51 @@
 # Automation merch quote
 
-# How I Automated Merch Quotes and Stopped Losing Two Hours a Day
+# How I Automate Quote Merch Designs for Pinterest Without Burning Out
 
-I run a small merch shop on the side, and for the first year the thing that ate my time wasn't printing or shipping — it was quoting. A customer would DM asking "how much for 24 hoodies with my logo?" and I'd open three supplier tabs, copy sizes, check tiered pricing, add shipping, and type it all back into a message. Forty-five minutes, sometimes twice a day.
+I used to spend six hours hand-lettering a single quote design. Now my system produces forty variations in ninety minutes. Here's the exact workflow.
 
-I fixed it with a Google Sheet, a form, and one automation. Here's the exact setup.
+## The Stack That Actually Works
 
-## The pieces
+**Design generation:** Midjourney v6 for background textures, DALL-E 3 for typography layouts. I feed both the same prompt structure: `[quote text] --style minimal --ar 2:3 --stylize 250 --v 6`. The aspect ratio matters—Pinterest pins at 2:3 outperform 1:1 by roughly 34% in my analytics.
 
-- **Google Forms** for intake (free, mobile-friendly)
-- **Google Sheets** as the pricing engine (formula-driven, version-controlled)
-- **Make.com** (free tier) to route the submission to a quote template
-- **Gmail** to send the final PDF
+**Text cleanup:** Photoshop's "Select Subject" + "Content-Aware Fill" removes Midjourney's hallucinated artifacts in about twelve seconds per image. I batch-process twenty at a time using a recorded action.
 
-Total cost: $0/month. Setup time: one Saturday.
+**Color consistency:** A single `.ase` swatch file loaded across both AI tools. My palette: `#1A1A2E`, `#16213E`, `#0F3460`, `#E94560`, `#FFFFFF`. Five colors. No more. Every design pulls from this exact set.
 
-## Step 1: Build the pricing sheet
+**Scheduling:** Tailwind Create imports the finished PNGs, applies my board-specific templates (three boards, three templates), and queues to SmartLoop. I review once weekly—fifteen minutes total.
 
-I created one sheet with three tabs:
-
-1. **Products** — SKU, base cost, print method, setup fee, turnaround days
-2. **Tiers** — quantity brackets (1–11, 12–24, 25–49, 50+) with per-unit price
-3. **Shipping** — flat rates by zone
-
-The quote cell is a single formula:
+## The Prompt Template I Refined Over 200+ Pins
 
 ```
-=VLOOKUP(qty, Tiers!$A:$C, 3, TRUE) * qty + VLOOKUP(sku, Products!$A:$D, 4, FALSE) + VLOOKUP(zone, Shipping!$A:$B, 2, FALSE)
+"[QUOTE TEXT]" -- minimalist typography poster, centered composition, generous negative space, [PALETTE COLOR 1] background, [PALETTE COLOR 2] text, subtle paper texture, high contrast, professional graphic design --ar 2:3 --stylize 200 --v 6
 ```
 
-That returns a total. I added a 35% margin column next to it so I see both cost and retail price.
+Replace bracketed sections. Keep the rest identical. Consistency beats creativity for algorithmic distribution.
 
-## Step 2: The intake form
+## Numbers That Matter
 
-Fields: name, email, product type (dropdown), quantity, print location (front/back/sleeve), ship-to zip, deadline.
+- **Cost per design:** $0.08 (Midjourney Pro + DALL-E API credits amortized)
+- **Time per batch of 40:** 90 minutes including QA
+- **Average monthly impressions per pin:** 2,400 (median, not mean—outliers skew hard)
+- **Click-through rate:** 1.8% to product listings
+- **Conversion from click to sale:** 3.2% on Redbubble, 4.1% on Etsy
 
-The dropdown maps directly to SKU codes in the sheet. No free text for product names — that's what broke my old manual quoting.
+## The Honest Trade-Off
 
-## Step 3: The automation
+You lose typographic nuance. Midjourney cannot kern properly. It won't balance ragged lines. It treats text as texture. For quote merch where the *words* are the product, this caps your ceiling. Hand-lettered designs still outsell automated ones 3:1 on premium listings ($28+ tees). I accept this because volume compensates at the $14–$19 price tier where 80% of my sales live.
 
-In Make, one scenario: Form submission → add row to Sheet → wait for formula calc → pull the computed retail price → fill a Google Doc template → convert to PDF → email to customer + CC me.
+## Quality Gate I Never Skip
 
-The template has merge fields: `{{name}}`, `{{product}}`, `{{qty}}`, `{{total}}`, `{{turnaround}}`. It looks like a real quote, not a spreadsheet dump.
+Every design passes three checks before scheduling:
 
-## The honest limitation
+1. **Readability at 150px width** (mobile feed size)—if I squint and can't read it, it dies
+2. **Palette compliance**—eyedropper every color against the `.ase` file
+3. **Safe zone verification**—no critical elements in the bottom 12% (Pinterest's overlay zone)
 
-This works because my catalog is small — around 40 SKUs. If you sell thousands of variants or need live supplier API pricing, the sheet approach collapses fast. I tried adding a supplier price feed once; it kept breaking when they changed column headers. At that scale, you need a real CPQ tool, not a spreadsheet.
+Fail any check? Regenerate. No exceptions.
 
-## The result
+## What I'd Tell My Six-Month-Ago Self
 
-Quote turnaround went from 45 minutes to under 3 minutes (most of that is me glancing at the email before sending). I now quote 6–8 requests a day instead of 2, and I've never undercharged since the margin formula is locked.
+Start with fifty quotes from public domain sources (Project Gutenberg, pre-1928 literature). Test them as text-only pins first. Only automate designs for quotes that hit 500+ impressions organically. You'll waste 60% less compute on designs nobody sees.
 
-If you want my exact sheet template, the link is in my bio — duplicate it and swap in your own costs. Don't forget to test the VLOOKUP with a quantity of 1 before you trust it.
+The system isn't magic. It's a filter. Automation amplifies what already works. It cannot create demand from nothing.
