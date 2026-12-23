@@ -1,51 +1,52 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Actually Run for $0 a Month
+# Zero-Cost Automation: What I Actually Run for Free
 
-I have spent an embarrassing amount of money on automation tools that I used once and forgot about. Zapier bills I didn't notice. Make scenarios that ran up a tab. A $14/month scheduler for a job that took four seconds. At some point I stopped and asked a stupid question: how much of this can I do for literally zero dollars?
+I spent three months paying for automation tools I barely used before I forced myself to build the same workflows with free tiers and scripts I already had access to. The result surprised me: roughly 80% of what I was paying for worked at zero cost, and the remaining 20% was either unnecessary or better handled by a single paid tool.
 
-The answer turned out to be most of it. Not all of it. Most of it. This is the stack I settled on after deleting every paid tool and forcing myself to rebuild from free tiers only.
+Here is what I run today for free, how I built it, and where the free approach breaks down.
 
-## What "Zero-Cost" Actually Means
+## The Stack I Actually Use
 
-Zero-cost is not a marketing term. For me it has a strict definition: the total monthly bill is $0, including hosting, including domain, including the thing that triggers the thing. That rules out "free for 14 days" trials and "free tier with a credit card on file." If a service can shut me down or charge me without me opting in, it does not count.
+I don't use one platform. I use four, each for what it does best:
 
-That definition eliminates about half the tools people recommend in automation tutorials. It is also what makes the remaining half worth knowing.
+- **Google Apps Script** for anything that lives inside Google Workspace: form responses, sheet updates, email parsing, calendar events. It runs on Google's servers, needs no hosting, and the quotas are generous for solo use.
+- **Make (free tier)** for cross-app glue where I need branching logic and error handling. I keep my scenario count low and watch the monthly operation cap.
+- **IFTTT (free tier)** for dead-simple single triggers: a new RSS item posts to a social account, a weather alert sends a push notification. I only use it when the logic is truly one step.
+- **Cron + Python on a machine I already own** for anything that needs custom logic, file processing, or API calls that free tiers throttle. I run these on a laptop that stays on, or on a cheap always-on box I already had for other reasons.
 
-## The Zero-Budget Stack
+I stopped using Zapier's free tier for anything beyond single-step zaps because the 100-task monthly cap disappears fast once an automation runs daily.
 
-These are the pieces I use, with their real limits, not the marketing limits:
+## Three Workflows I Run for Zero Cost
 
-- **Google Apps Script** — triggered by time or sheet edits. Free with any Google account. Hard limits: 6 minutes per execution, 90 minutes of trigger time per day, 20,000 URL fetches per day. More than enough for 90% of my jobs.
-- **Make (free tier)** — 1,000 operations per month, minimum 15-minute scheduling interval. Good for low-frequency glue between apps.
-- **Zapier (free tier)** — 100 tasks per month, single-step Zaps only, 15-minute polling. I keep it for one specific integration nothing else supports.
-- **GitHub Actions** — 2,000 minutes per month on private repos, unlimited on public. I use it for scheduled jobs that need a real runtime or dependencies.
-- **Cloudflare Workers** — 100,000 requests per day free, no credit card required for the free plan. Used as a webhook receiver and a tiny API layer.
-- **Cron-job.org** — free cron service with a web UI and email alerts on failure. I use it to ping endpoints that need a reliable external trigger.
-- **IFTTT** — free tier allows 2 applets. I use exactly 2, and I am honest with myself that this is the ceiling.
+### 1. Invoice and Payment Reminder
 
-## A Concrete Workflow: From Lead to Notion Row for $0
+**Tools:** Google Form + Google Sheet + Apps Script
 
-Here is one pipeline I run end to end with no paid layer, with the actual constraints attached.
+A client fills out a simple form with name, email, amount, and due date. Apps Script triggers on form submit, writes a row to a sheet, and sends a confirmation email. A separate time-driven trigger checks the sheet every morning and emails a reminder three days before and one day after the due date.
 
-**Trigger:** A form submission on a free-tier form builder. The form POSTs a JSON payload to a Cloudflare Worker URL.
+**Time saved:** About 12 minutes per invoice, and I have roughly 15 invoices a month. That's three hours back, with zero missed reminders since I set it up.
 
-**Step 1 — Cloudflare Worker (free).** The Worker validates a shared secret header, then writes the payload to a Google Sheet row using the Sheets API with a service account. Runtime: ~40ms. Cost: $0. If the secret is missing, it returns 401 and logs to a free KV namespace.
+**Key detail:** I store the email template in the script as a plain string with placeholders like `{name}` and `{amount}`. I don't use a templating library. Replacing strings with `String.replace()` is enough and keeps the script readable.
 
-**Step 2 — Google Apps Script (free).** A time-driven trigger runs every 5 minutes, reads new rows in the sheet, formats them, and POSTs to a Notion database via the Notion API. The script respects the 6-minute execution ceiling by batching 50 rows per run and tracking a cursor in a hidden sheet column.
+### 2. Content Distribution
 
-**Step 3 — Notification (free).** When a row meets a condition, the script fires a webhook to a Discord channel using a free webhook URL. Discord webhooks have no rate limit worth worrying about at this volume.
+**Tools:** RSS feed + Make free tier + three social accounts
 
-**Step 4 — Fallback (free).** If the Apps Script fails, Cron-job.org pings a health-check endpoint on the Worker every 15 minutes. The Worker checks the sheet cursor timestamp; if it is older than 20 minutes, it sends a Discord alert. I get paged on my phone for free.
+When I publish a new post, the RSS feed triggers a Make scenario. It formats the title and link, posts to one account immediately, and schedules the other two with a delay. I added a filter step so only posts with a specific tag in the title get distributed. This prevents drafts and low-priority updates from going out.
 
-Total throughput I have observed: roughly 300 leads per day before I start bumping against the Apps Script URL-fetch quota. That is not infinite, but it is more than my actual volume by an order of magnitude.
+**Key detail:** I cap the scenario at 10 operations per run. If a social API fails, Make retries twice and then stops. I get an email on failure, which is enough for me to fix it manually without paying for monitoring.
+
+### 3. Weekly Metrics Summary
+
+**Tools:** Python script + cron + Gmail SMTP
+
+Every Sunday evening, a Python script pulls data from three sources I already use (an analytics API, a payment processor API, and a task tracker API), compiles a short summary, and emails it to me. The script is about 120 lines, uses `requests` and `smtplib`, and runs in under 10 seconds.
+
+**Key detail:** I store API keys in a `.env` file and load them with `python-dotenv`. I don't commit that file. Cron runs the script with `python3 /path/to/script.py >> /path/to/log.txt 2>&1` so I can debug failures after the fact.
 
 ## The Honest Limitation
 
-Here is the trade-off I will not pretend away: zero-cost automation is operationally fragile in ways paid tools are not.
+Free automation is not free in time. Every one of these workflows has broken at least once: a Google API changed a method name, a social platform revoked an app permission, a cron job silently failed because my laptop went to sleep. The total time I spend maintaining these automations is about two hours a month. That is far less than the three hours a month I spend on the invoices alone, so the math works. But if I valued my debugging time at a high rate, or if I needed these to run with 99.9% uptime for a client-facing product, I would pay for a managed platform with proper monitoring and support.
 
-When a paid SaaS breaks, there is a status page, a support chat, and a SLA with a number on it. When my free stack breaks, it is usually me at 11pm reading a Cloudflare error log that says "Error 1015: rate limited" because I miscounted my own requests. Free tiers do not come with support. They come with documentation and a community forum that may or may not have answered your exact question.
-
-The second cost is time. I spent roughly four weekends building and hardening this stack. A paid Zapier plan would have gotten me 80% of the way there in an afternoon. I chose the zero-cost route because I wanted to learn the underlying mechanics and because my margins are thin. If your time is billable at a high rate, the math flips. Zero-cost is not free; it is a transfer of payment from money to attention.
-
-## The Rule I Follow Now
+Free automation is also fragile around data privacy. Google Apps Script runs inside my account, which is fine for my own data, but I would not use it to process other people's sensitive information without reviewing the terms carefully. And self-hosted scripts on a personal
