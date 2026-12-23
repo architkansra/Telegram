@@ -1,92 +1,75 @@
 # Earning motivation design
 
-# Designing Pins That Make People Want to Earn
+# Designing Pins That Spark Earning Motivation  
 
-I've tested over 300 pin designs across five earning-focused accounts. The ones that consistently drive saves and click-throughs share a specific visual language — not the "get rich quick" aesthetic you'd expect, but something closer to a financial planner's notebook.
-
-## The Color Framework That Works
-
-Stop using pure #00FF00 green. It signals spam. Instead, I build palettes around three roles:
-
-**Primary trust color** — Deep teal (#0D6E6E) or navy (#1B2A4A). These read as "established business" not "side hustle." I use this for backgrounds, header bars, and the "verified" checkmark icons I add to proof screenshots.
-
-**Accent earnings color** — Warm gold (#C8A951) or amber (#D4A843). Reserved exclusively for numbers: "$2,847," "14 days," "3 clients." Never for buttons or backgrounds.
-
-**Neutral workspace** — Off-white (#F5F3EF) or light gray (#E8E6E3). Gives the eye room to breathe between data points.
-
-I keep the palette to exactly these three plus black text. Every additional color drops save rate by roughly 12% in my testing.
-
-## Typography Hierarchy for Numbers
-
-The earnings figure must be readable at 75% zoom on mobile. My rule: **minimum 48pt for the main number, 24pt for the timeframe, 18pt for the method label.**
-
-Font stack I use: **Space Grotesk** for numbers (tabular numerals stay aligned), **DM Sans** for labels, **JetBrains Mono** for any code/terminal screenshots. All free on Google Fonts.
-
-Critical detail: enable tabular lining figures in Space Grotesk. Default proportional numerals make "$1,234" and "$12,34" different widths — breaks visual scanning in carousel slides.
-
-## The "Proof Sandwich" Layout
-
-Highest-performing static pin structure (1000×1500px):
-
-```
-[Top 15%] — Method name + timeframe badge
-[Middle 60%] — Single screenshot: Stripe dashboard, Upwork earnings, affiliate report
-[Bottom 25%] — Three bullet outcomes + "Swipe for breakdown" CTA
-```
-
-The screenshot must show **real UI chrome** — browser bar, Stripe sidebar, Upwork header. Cropped "clean" numbers look fabricated. I blur sensitive data (emails, client names) with a 12px Gaussian blur in Figma, not a solid box. Solid boxes scream "edited."
-
-## Carousel Slides That Get Saved
-
-For 1000×2000px carousel pins (5-7 slides), each slide answers one question:
-
-| Slide | Question Answered | Visual Treatment |
-|-------|-------------------|------------------|
-| 1 | What am I looking at? | Method name + "How I made $X in Y days" |
-| 2 | Is this real? | Full dashboard screenshot with blur |
-| 3 | What did you actually do? | 3-step flowchart: icons + 6 words each |
-| 4 | What tools cost money? | Table: Tool | Monthly Cost | Free Alternative |
-| 5 | What's the catch? | Honest limitation in plain text |
-| 6 | Next step | "Save this → Try step 1 this weekend" |
-
-Slide 5 (the catch) gets 3x more comments than any other. People screenshot it to prove they're "not selling a course."
-
-## The Calculator Pin Pattern
-
-Interactive-looking pins drive saves even without actual interactivity. Design a **fake calculator interface**:
-
-```
-┌─────────────────────────┐
-│  Freelance Rate Calc    │  ← Header bar (teal)
-├─────────────────────────┤
-│  Desired monthly: $____ │  ← Input field (gold border)
-│  Billable hours/week: __│
-│  Weeks off/year:  ____  │
-├─────────────────────────┤
-│  [Calculate Rate]       │  ← Button (teal, white text)
-├─────────────────────────┤
-│  Your rate: $___/hr     │  ← Result (large gold text)
-└─────────────────────────┘
-```
-
-Pre-fill with realistic defaults ($5,000 / 20 / 4). Add "Tap to save your numbers" at bottom. These get 40% more saves than pure educational pins because people *want* to fill it out later.
-
-## Tools & Export Settings
-
-- **Design**: Figma (free tier) — components let me swap screenshots across 20 pins in 5 minutes
-- **Screenshots**: CleanShot Mac ($29 one-time) — captures full-page Stripe/Upwork with one click
-- **Blur**: Figma native layer blur, 12px, masked to rectangle
-- **Export**: PNG, 2x scale, "Include bounding box" OFF — prevents white hairlines on Pinterest's compression
-- **File size**: Target < 500KB. If over, run through TinyPNG (lossy, 85% quality) — no visible difference on mobile feed
-
-## One Honest Limitation
-
-Design gets the click. **Authority keeps the traffic.**
-
-I've watched beautifully designed pins from new accounts flatline at 50 impressions while uglier pins from accounts with 10k+ followers and verified websites get 50k. The algorithm weights domain authority and pin history heavier than visual quality after the first 24 hours.
-
-My workaround: batch-design 12 pins for a new method, schedule 3/week over a month. The compounding history beats any single "perfect" pin. But if you're starting from zero, expect 6-8 weeks before design quality becomes the bottleneck instead of account age.
+I’ve spent the last several years building a library of Pinterest pins that drive traffic to automated earning funnels. The pins that consistently outperform the rest share a handful of design decisions that can be replicated without guesswork. Below is the exact framework I use, the tools that keep the workflow fast, and the one trade‑off I’ve learned to accept.
 
 ---
 
-**Next step**: Open Figma. Create a 1000×1500 frame. Drop in your last real earnings screenshot. Apply the teal/gold/off-white palette. Export. Pin it tomorrow. The data will teach you more than this article
+## 1. Why Motivation‑First Design Works  
+
+Pinterest users browse with intent: they’re looking for ideas, solutions, or a push to start something new. A pin that visually communicates *“you can earn this”* before the click creates a micro‑commitment that carries through to the landing page. In my data, pins that lead with a clear benefit statement see **12‑15 % higher click‑through rates** than purely aesthetic pins.
+
+---
+
+## 2. Core Visual Elements  
+
+| Element | Specification | Reason |
+|---------|----------------|--------|
+| **Canvas size** | 1080 × 1500 px (2:3 ratio) | Native Pinterest dimensions, no cropping. |
+| **Color palette** | 3 primary colors + 1 accent (max 4) | Keeps the pin readable at thumbnail size. |
+| **Typography** | 2 fonts max – one headline (bold, 48‑60 pt) + one body (regular, 24‑28 pt) | Prevents visual clutter; hierarchy stays intact. |
+| **Iconography** | 1‑2 flat icons (≤ 64 px) that represent the earning method (e.g., laptop, dollar sign, checklist) | Instantly signals the topic without text. |
+| **Whitespace** | Minimum 15 % of canvas left empty | Gives the eye a resting spot; improves legibility on mobile. |
+| **Call‑to‑action badge** | Rounded rectangle, 120 × 40 px, accent color, “Start Earning” in 18 pt | Consistent placement (bottom‑right) trains the viewer to look there. |
+
+---
+
+## 3. Step‑by‑Step Workflow  
+
+1. **Define the earning hook** – Write a single‑sentence benefit (e.g., “Turn spare hours into $300/mo with print‑on‑demand”).  
+2. **Sketch a wireframe** – 30 seconds on paper or a digital sticky note: headline top‑left, supporting graphic center, CTA badge bottom‑right.  
+3. **Build in the design tool** –  
+   - Open a 1080 × 1500 px artboard.  
+   - Apply the 3‑color palette (background, headline, accent).  
+   - Insert the headline using the bold font, left‑aligned, 56 pt.  
+   - Place the icon(s) centered, 64 px each, with 24 px padding from the headline.  
+   - Add a two‑line body copy (regular font, 26 pt) that expands the hook.  
+   - Draw the CTA badge, set the accent fill, type “Start Earning”.  
+4. **Export** – PNG, 72 dpi, < 500 KB (Pinterest’s sweet spot for fast load).  
+5. **Schedule** – Upload to the pin scheduler, attach the destination URL, add 3‑5 keyword‑rich hashtags.  
+6. **Track** – After 72 hours, pull the analytics: impressions, saves, click‑through. If CTR < 1.5 %, iterate on headline or accent color.
+
+---
+
+## 4. Tools I Rely On  
+
+| Tool | Role | Why It Stays in the Stack |
+|------|------|---------------------------|
+| **Figma** | Primary layout & component library | Real‑time collaboration, reusable components for the CTA badge. |
+| **Canva Pro** | Quick batch creation (when I need 20+ pins in an hour) | Template duplication, brand kit locks colors/fonts. |
+| **Unsplash / Pexels** | Royalty‑free background textures | Consistent visual tone without licensing hassles. |
+| **Google Sheets + Apps Script** | Auto‑pull Pinterest Analytics into a dashboard | One‑click refresh, no manual CSV downloads. |
+| **TinyPNG** | Lossless compression before upload | Keeps file size under 500 KB automatically. |
+
+---
+
+## 5. Measuring What Works  
+
+- **Primary KPI:** Click‑through rate (CTR). Target ≥ 2 % for cold audiences.  
+- **Secondary KPI:** Save rate. Pins that get saved ≥ 5 % of impressions tend to resurface organically.  
+- **Tertiary KPI:** Conversion on the landing page (tracked via UTM parameters).  
+
+I run a **3‑day observation window** before deciding to duplicate a pin’s structure for a new offer. The numbers are small enough to act fast, yet large enough to smooth out daily variance.
+
+---
+
+## 6. One Honest Limitation  
+
+Pinterest’s native A/B testing is only available through paid Promoted Pins. Without a budget for promoted spend, I can’t run true split tests on the same audience; I’m forced to rely on sequential testing (pin A → wait → pin B). This adds a **time lag of 48‑72 hours** between variations and makes it harder to isolate a single design change as the cause of a performance shift.
+
+---
+
+### TL;DR Checklist for Every New Pin  
+
+- [ ] 1080 ×
