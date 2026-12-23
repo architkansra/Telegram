@@ -1,17 +1,3 @@
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T10:28:01Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T10:28:01Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: భారతీయ రిజర్వ్ బ్యాంక్) - post BLOCK", "ts": "2026-12-23T10:28:01Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): భారతీయ రిజర్వ్ బ్యాంక్", "ts": "2026-12-23T10:28:01Z"}
-{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-23T10:28:01Z"}
-{"type": "runs", "id": "tick budget se kata (420s): telegraph — agli cycle me wahi se continue", "work": "tick budget se kata (420s): telegraph — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-23T10:28:52Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T10:29:06Z"}
-{"type": "gate_reject", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "final gate reject (topic: భారతీయ రిజర్వ్ బ్యాంక్) - post BLOCK", "ts": "2026-12-23T10:29:06Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): భారతీయ రిజర్వ్ బ్యాంక్", "ts": "2026-12-23T10:29:06Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T10:31:24Z"}
-{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: Abu Dhabi AI start-up seeks valuation of $3bn - Financial Times", "ts": "2026-12-23T10:32:52Z"}
-{"type": "message", "id": "261223-103254-d5d4", "target": "6168543054", "title": "✅ Posted: Publish article: Abu Dhabi AI start-up seeks valuation of $3bn - Financial Times", "ok": true, "detail": "", "ts": "2026-12-23T10:32:55Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-23T10:40:13Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-23T10:40:13Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T10:40:13Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T10:40:14Z"}
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-23T10:40:26Z"}
@@ -398,3 +384,17 @@
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-23T13:16:33Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T13:18:25Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-23T13:18:25Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-23T13:22:29Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-23T13:22:29Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T13:22:29Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T13:22:29Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T13:22:59Z"}
+{"type": "topic_pool_exhausted", "id": "wordpress", "work": "wordpress", "detail": "charo sources se naya nahi mila - evergreen month-edition last resort (posting nahi rukegi)", "ts": "2026-12-23T13:22:59Z"}
+{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: Content automation - Dec 2026 edition - 6h window, sab content works isko use karenge", "ts": "2026-12-23T13:22:59Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T13:24:30Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T13:24:30Z"}
+{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: Content automation - Dec 2026 edition) - post BLOCK", "ts": "2026-12-23T13:24:30Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Content automation - Dec 2026 edition", "ts": "2026-12-23T13:24:30Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Content automation - Dec 2026 edition", "ts": "2026-12-23T13:24:30Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T13:25:48Z"}
+{"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Content automation", "ts": "2026-12-23T13:25:48Z"}
