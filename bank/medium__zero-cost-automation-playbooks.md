@@ -1,103 +1,53 @@
 # Zero-cost automation playbooks
 
-# Zero-Cost Automation Playbooks: How I Run a Solo Operation Without Paying for a Single Tool
+# Three Zero-Cost Automation Playbooks I Still Run
 
-I run a content pipeline that publishes across three platforms, processes incoming leads, and logs everything to a spreadsheet. My monthly software bill for automation is zero dollars. Not because I found a magic free tier—because I stopped treating automation as a product to buy and started treating it as a set of behaviors to wire together.
+The most useful systems in my stack cost exactly zero dollars to operate. They are not clever. They are boring, reliable, and built entirely from free tiers and native features. Here are three I still run, with the exact tools, steps, and the one limitation each one carries.
 
-Here is what actually works.
+## Playbook 1: Lead Capture to Follow-Up in Under Five Minutes
 
-## The Stack (All Free, All Still Free)
+**Tools:** Google Forms, Google Sheets, Zapier free tier (100 tasks per month), Gmail.
 
-- **Make.com** — free tier gives 1,000 operations per month. Enough for a solo operator if you batch.
-- **Google Sheets** — acts as database, CRM, and log.
-- **Gmail + filters** — triage layer.
-- **Zapier** — only used as backup; 100 free tasks/month. I rarely touch it.
-- **Notion** — free personal plan, holds SOPs and templates.
-- **GitHub Actions** — free for public repos; I use it for scheduled scripts.
+**The flow:** A prospect fills out a Google Form. The response lands in a sheet. A Zap fires on each new row, sends a templated Gmail reply, and writes a "sent" timestamp back into the sheet.
 
-That is the entire stack. Nothing costs money. Nothing has a trial that expires in 14 days.
+**Setup steps:**
 
-## Playbook 1: Content Distribution Loop
+1. Build the form with three fields: name, email, what they need.
+2. Link responses to a new sheet with columns: Timestamp, Name, Email, Need, Followed Up.
+3. In Zapier, create a Zap with trigger "New Spreadsheet Row in Google Sheets."
+4. Action one: "Send Email in Gmail" using a template with merge fields for name and need.
+5. Action two: "Update Spreadsheet Row" to stamp the Followed Up column with the current time.
 
-I write one piece of long-form content. It gets repurposed automatically.
+**Numbers:** Setup took me about 45 minutes the first time. It now saves roughly two hours a week of manual follow-up, and the free Zapier tier covers about 60 leads per month before I hit the cap.
 
-**Trigger:** New row added to a "Content Queue" Google Sheet with columns: Title, Body, Status, PublishDate.
+**The limitation:** The 100-task monthly cap is real. Once a lead count spikes, the Zap pauses silently and leads wait. I check the Zapier task history every Monday as a habit to catch this.
 
-**Make.com scenario:**
-1. Google Sheets "Watch Rows" trigger fires on new row where Status = "Ready."
-2. Text transformation: I use a custom formula column in Sheets to split the body into 3 chunks (intro, middle, conclusion). Make reads these as separate variables.
-3. HTTP module posts to platform A's API (a WordPress REST endpoint on my site). Headers include basic auth token stored in Make's connection vault.
-4. Email module sends formatted version to my newsletter provider's inbound address.
-5. Update row status to "Published" with timestamp.
+## Playbook 2: One Weekly Content Database to Five Scheduled Posts
 
-**Operation count:** ~6 per piece. At 1,000 operations/month, that is roughly 166 pieces before I hit the ceiling. I publish 12-15 pieces per month. I am nowhere near the limit.
+**Tools:** Notion free plan, Make.com free tier (1,000 operations per month), Buffer free plan (three channels).
 
-## Playbook 2: Lead Capture and Routing
+**The flow:** I write five short posts once a week in a Notion database. Make watches that database, formats each row, and pushes them to Buffer as scheduled drafts across three channels.
 
-A form submission on my site triggers a webhook. Make receives it, parses the payload, and:
+**Setup steps:**
 
-1. Appends a row to "Leads" sheet with name, email, source, timestamp.
-2. Sends me a Telegram message via bot API with the lead details. Telegram bots are free. I created mine with BotFather in under two minutes.
-3. If the lead's email domain matches a known client domain (checked against a "Clients" sheet via a Make search module), it routes to a "VIP" tab and sends a different Telegram alert with a 🔔 prefix. Everything else goes to "General."
-4. If no response from me within 48 hours, a scheduled Make scenario (daily at 9 AM) finds stale rows and sends a follow-up reminder email to me.
+1. Create a Notion database with columns: Post Text, Channel, Scheduled Time, Status.
+2. In Make, build a scenario triggered by "Watch Database Items" in Notion.
+3. Add a filter: only process rows where Status equals "Ready."
+4. Map Post Text and Scheduled Time into Buffer's "Create Update" module.
+5. Set the row Status to "Scheduled" after success.
 
-**The trick:** The 48-hour check is a separate scenario that runs on a schedule, not a delay module. Delay modules burn operations while waiting. Scheduled checks do not.
+**Numbers:** The weekly writing session is about 40 minutes. Scheduling by hand used to take another 30. Make's free tier covers my volume with room to spare, roughly 400 operations a month.
 
-## Playbook 3: GitHub Actions for Scheduled Scripts
+**The limitation:** Buffer's free plan supports only three channels. Adding a fourth means either paying or running a second, separate scheduling path. I kept it at three and dropped the least useful channel, which honestly cost me nothing in results.
 
-Some things Make cannot do cheaply—like fetching data from an API that requires OAuth token refresh, or running a Python script that processes a CSV.
+## Playbook 3: Unpaid Invoice Reminders With No Subscription
 
-I have a GitHub repo with a `.github/workflows/daily.yml` file:
+**Tools:** Google Sheets, Google Apps Script (free, built into Sheets).
 
-```yaml
-name: Daily Data Pull
-on:
-  schedule:
-    - cron: '0 6 * * *'
-jobs:
-  pull:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: pip install requests gspread oauth2client
-      - run: python scripts/pull_data.py
-        env:
-          SHEETS_CREDENTIALS: ${{ secrets.SHEETS_CREDENTIALS }}
-```
+**The flow:** A sheet lists invoices with columns: Client, Amount, Due Date, Paid, Last Reminder. A time-based trigger runs a script daily. If an invoice is unpaid and 7 days past due, it sends a reminder. At 14 days, it sends a firmer one. It never sends twice in the same week.
 
-The script pulls metrics from two APIs, writes to Google Sheets via gspread, and exits. GitHub gives 2,000 free minutes per month on private repos and unlimited on public ones. My script runs for about 40 seconds. I use roughly 20 minutes per month.
+**Setup steps:**
 
-**Honest limitation:** GitHub Actions cron jobs on free accounts can be delayed by up to 15 minutes during high load. My 6 AM job sometimes fires at 6:12. If you need exact timing, this will frustrate you. I do not need exact timing, so it does not matter.
-
-## Playbook 4: Email Triage Without an Inbox Manager
-
-I use Gmail filters plus a Make scenario to replace what most people pay $15/month for.
-
-**Filters in Gmail:**
-- Emails from specific senders → label "Action Required" + forward to a dedicated address.
-- Emails containing "invoice" or "payment" → label "Finance" + star.
-- Everything else → skip inbox, label "Bulk."
-
-**Make scenario:** Watches the "Action Required" label. For each email:
-1. Parses sender name and subject.
-2. Creates a task in my Notion database via Notion API (free).
-3. Moves email to "Processed" label so it does not trigger again.
-
-**Why not Zapier?** Zapier's Gmail trigger on free tier checks every 15 minutes. Make's Gmail trigger on free tier also polls every 15 minutes. Identical. I chose Make because its Google Sheets module is more flexible for multi-step lookups.
-
-## The Honest Trade-Off
-
-Here is where I will be direct: free tiers have real ceilings, and the ceilings are not always where you expect.
-
-Make's 1,000 operations per month sounds generous. But if you build a scenario with 8 modules and it runs 50 times a month, that is 400 operations. Add two more scenarios and you are at 900. I have hit the ceiling twice. Both times, I solved it by combining modules—using a single "Text Aggregator" module instead of three separate HTTP calls—and by moving the most frequent, lowest-value automation (a daily summary email) into a GitHub Actions script instead.
-
-The second trade-off is support. When a Make scenario breaks at 2 AM, there is no live chat. There is community forum and documentation. I have spent 45 minutes debugging a scenario that a paid plan's priority support would have resolved in 5. That is the real cost of zero cost: your time becomes the support tier.
-
-## The Rule I Follow
-
-Every automation must justify its existence by saving at least 3 hours per month. If it saves 1 hour but costs 2 hours of maintenance, I delete it. I have deleted 11 automations since I started. I currently run 7. Those 7 save me roughly 18 hours per month combined, and they cost zero dollars.
-
-The constraint of free tiers forced me to build fewer, better automations. I think that is actually
+1. Create the sheet with the columns above and one row per invoice.
+2. Open Extensions, then Apps Script, and paste a script that loops through rows, checks dates, and calls MailApp.sendEmail.
+3. Add a daily time-driven trigger at 8
