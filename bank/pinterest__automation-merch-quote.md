@@ -1,50 +1,39 @@
 # Automation merch quote
 
-# How I Automated My Merch Quote Process (And Cut Hours of Back-and-Forth)
+# Automating Merch Quotes: The Spreadsheet That Replaced My 3-Hour Quote Marathons
 
-I run a small custom merchandise operation. T-shirts, mugs, tote bags, the usual. For the first year, every single quote was manual: customer emails me an idea, I price out blank cost, printing method, quantity tiers, shipping, and send back a number. The cycle was slow, inconsistent, and honestly exhausting.
+I sell custom merchandise on the side — screen-printed tees, embroidered hats, the usual. For the first two years, every single quote request meant opening a blank spreadsheet, pulling up supplier pricing PDFs, doing manual math for print locations, ink colors, and quantity breaks, then typing it all into an email. Three hours per quote, sometimes more, and I'd lose half of them because the customer had already found someone faster.
 
-Here's how I automated it and what actually worked.
+Then I built one automated quote calculator. It took a weekend. It paid for itself in the first week.
 
-## The Problem With Manual Quoting
+## What the Calculator Actually Does
 
-My average quote took 12-15 minutes to build. Most of that was re-entering the same inputs: blank cost, print method (DTG, screen print, sublimation), number of colors, quantity, packaging, shipping. I was also inconsistent — sometimes I'd forget to add the 15% buffer I charge for rush turnaround, sometimes I'd underprice a low-quantity order because the per-unit blank cost was higher.
+The core idea is simple: a single Google Sheet where a customer (or me, on their behalf) types in three things — product type, quantity, and number of print locations — and gets back a line-item price breakdown in under ten seconds.
 
-I was losing money on small orders and losing time on all of them.
+Here's what's inside it:
 
-## What I Automated First
+- **Product catalog sheet.** Every blank we offer with base cost per unit. Gildan 5000 at $3.10, Bella+Canvas 3001 at $4.80, Richardson 112 snapback at $9.40. Updated manually when supplier prices change — maybe four times a year.
+- **Print pricing matrix.** Screen print runs $1.80 per location for 1–24 units, $1.20 for 25–49, $0.85 for 50–99, $0.65 for 100+. Embroidery is flat $3.50 per thousand stitches. DTG is $4.50 per print regardless of quantity.
+- **Setup fee logic.** $35 per screen per color. If the design has three colors, that's $105 in setup, amortized across the order.
+- **Margin rule.** Everything marked up 2.4x. That's not a magic number — it's what I need to cover shipping supplies, my time, and the occasional misprint.
+- **Tax and shipping estimator.** Flat $12 shipping for orders under $100, free above. Tax pulled from a lookup by state.
 
-I started with a Google Sheet. Not fancy, but it worked. Columns for: product type, blank cost (pulled from supplier price list), print method, colors, quantity, setup fee, packaging cost, shipping estimate, buffer percentage. One formula per row calculating total cost, per-unit cost, and suggested retail.
+## The Automation Layer
 
-Then I layered in a simple web form using a free form builder that piped responses into the sheet via an integration. Customer fills out: product, quantity, colors, shipping zip. Sheet calculates quote. I review and send.
+The spreadsheet alone saved me hours. But the real win was connecting it to my workflow.
 
-That alone cut my per-quote time from 12 minutes to about 3 minutes — mostly me reading and sending.
+I use Google Sheets plus a free tier of Zapier (100 tasks/month, which is plenty for my volume). When someone submits my Typeform quote request — product, quantity, colors, logo file upload — Zapier pushes that data into the calculator sheet as a new row. The sheet computes the price. Then a second Zap emails the customer a formatted quote within ninety seconds.
 
-## The Tier Logic That Made It Accurate
+Ninety seconds. From inquiry to quote in their inbox.
 
-The trick was encoding quantity tiers properly. My blanks cost more per unit at low quantities, so I built tiered lookup tables:
+Before the automation, my average response time was about fourteen hours. After, it dropped to under two minutes. My close rate went from roughly 30% to about 55%. I can't prove the automation alone caused that — I also improved my follow-up emails around the same time — but the speed difference is real and customers mention it.
 
-- 1-12 units: blank cost × 1.35 (no bulk discount)
-- 13-49 units: blank cost × 1.15
-- 50-99 units: blank cost × 1.05
-- 100+: blank cost × 1.00
+## The Honest Trade-off
 
-Then print method costs: DTG is $4.50 flat per print, screen print is $2.50 per print but with a $35 setup fee, sublimation is $3.75 per print with no setup. These numbers are baked into formula columns.
+The limitation: this system only works for standard orders. The moment someone wants foil printing, sublimation on performance fabric, or a multi-location print with underbase on dark garments, the calculator falls apart. I have a "custom quote" flag that routes those to me manually. About 15% of requests need human attention. That's fine — those tend to be the higher-margin jobs anyway, and I'd rather spend my time there than crunching numbers on a 24-pack of white tees.
 
-Shipping: I use flat rates by zip zone, estimated from my carrier's published rate table. Not perfect, but close enough that I'm not eating shipping costs.
+The other catch: I maintain the pricing tables myself. If a supplier raises base costs and I forget to update the sheet, I eat the difference. I've done it twice. Now I have a calendar reminder every sixty days to verify supplier pricing against my catalog sheet. Five minutes of checking, no surprises.
 
-## The Buffer Problem
+## Start Smaller Than You Think
 
-I added a buffer column defaulting to 10%. For rush orders (under 5 business days), I manually change it to 15%. That's the one step I didn't automate because rush status isn't something customers reliably self-report accurately — they'll say "not urgent" and then email asking for it faster.
-
-## Honest Limitation
-
-The system is only as good as my supplier price list. When blank costs change (and they do, seasonally), I have to update the sheet manually. I've missed updates twice and quoted below cost. The fix I'm considering: a monthly reminder to re-verify supplier pricing, plus a sanity-check column that flags any quote where per-unit cost is below my floor price.
-
-## Results
-
-- Quote turnaround: from 24-hour average to under 10 minutes
-- Consistency: every quote now includes buffer, packaging, and shipping
-- Small orders: no longer losing money because the tiered blank cost catches the margin
-
-If you're quoting merch manually and feeling the drag, start with a spreadsheet and tiered lookups. You don't need software — you need consistent math.
+If you want to build this, don't start with automation. Start with the spreadsheet. Get the math right first. Test it against ten real past quotes. Once the numbers match what you'd actually charge, then layer on Typeform and Zapier. If you automate a broken formula, you just send wrong prices faster — and that's worse than being slow.
