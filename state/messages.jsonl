@@ -1,5 +1,3 @@
-{"type": "brain_topic_gen", "id": "telegram_channel", "work": "telegram_channel", "detail": "brain ne bilkul naye topics bane: Selling Notion lifeOS templates through Telegram m", "ts": "2026-12-23T09:14:22Z"}
-{"type": "campaign_start", "id": "telegram_channel", "work": "telegram_channel", "detail": "topic: Selling Notion lifeOS templates through Telegram m - 6h window, sab content works isko use karenge", "ts": "2026-12-23T09:14:22Z"}
 {"type": "reserve_bank2_used", "id": "anyapi", "work": "anyapi", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2026-12-23T09:16:48Z"}
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T09:16:48Z"}
 {"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: Selling Notion lifeOS templates through Telegram mini-apps w) - post BLOCK", "ts": "2026-12-23T09:16:48Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-23T10:42:11Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T10:42:28Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-23T10:42:28Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T10:42:44Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-23T10:42:44Z"}
