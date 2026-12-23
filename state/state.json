@@ -32,16 +32,14 @@
   "last_commit": "c44bd333d310b20dfbfbc9ca3597d8b164817c46",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How a single Hashnode post on AI micro-tasks earned $2,800 in 17 days with zero ",
+    "topic": "\u0936\u094d\u0930\u0940\u0932\u0902\u0915\u093e \u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f \u0915\u094d\u0930\u093f\u0915\u0947\u091f \u0938\u0902\u0918",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode",
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "opus-5-6-can-t-write-a-tokenizer": 1797906034.285341,
     "hdfc-bank-q3-financial-results": 1797906661.1120763,
     "anthropic-updates-claude-constitution-to-curb-ai-misuse-al-j": 1797928655.0291452,
     "investigate-ai-threats-with-falcon-guardian-and-crowdstrike-": 1797933235.0678532,
