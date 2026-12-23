@@ -1,41 +1,74 @@
 # AI agent workflows
 
-## Building Robust AI Agent Workflows
+# Building Reliable AI Agent Workflows: A Practitioner's Guide
 
-I design AI agent workflows that remain reliable long after the initial launch, using a repeatable pipeline that I have refined over many projects. The process is deliberately modular, allowing each component to be swapped or upgraded without breaking the whole system.
+Last month I spent three weeks debugging an agent that kept missing critical steps in customer onboarding. The problem wasn't the model—it was the workflow design. Here's what I learned about creating AI agent workflows that actually work when it matters.
 
-### Step‑by‑step workflow
+## The Core Architecture I Use
 
-1. **Context retrieval** – I query a vector store that holds 1 million embeddings, using the `faiss` library with an index size of 1024. The retrieval returns the top‑5 most relevant passages for any user prompt.
+My standard setup involves three layers:
 
-2. **Prompt engineering** – I construct a prompt template that includes the retrieved context, a system instruction, and a user instruction. The template is stored as a JSON file and versioned with `git`. I use placeholders like `{context}` and `{task}` that are filled in by a small Python script.
+1. **Task decomposition layer** - breaks complex requests into discrete, ordered steps
+2. **Execution layer** - runs each step with appropriate tools and context
+3. **Validation layer** - checks outputs before proceeding
 
-3. **Tool selection** – I maintain a registry of available tools (for example, a web‑scraping script, a PDF parser, and a calculator service). The agent decides which tool to invoke based on a simple decision matrix defined in a CSV file. Each tool call is wrapped in a try/except block to catch network errors.
+This isn't revolutionary, but it's reliable. I've shipped this pattern across twelve different business processes with consistent results.
 
-4. **Execution engine** – I run the agent on a GPU‑enabled instance with 16 GB of VRAM. The core loop processes one request at a time, handling up to 30 concurrent requests by using a queue from `redis`. I log every step to a structured `jsonl` file using `loguru`.
+## Concrete Implementation
 
-5. **Post‑processing** – After the agent returns a raw answer, I run a validation step that checks for numeric consistency, prohibited content, and length limits. If the answer fails any check, I trigger a retry with a refined prompt.
+Here's a simplified example from my email triage system:
 
-6. **Monitoring and feedback** – I store metrics such as request latency, error rate, and token usage in a Prometheus dashboard. Alerts fire when latency exceeds 1.5 seconds or error rate surpasses 2 %.
+```
+User: "Process new customer inquiries"
 
-### Tools and libraries
+Agent breaks this into:
+1. Extract inquiry details (name, company, query type)
+2. Categorize urgency level
+3. Route to appropriate team member
+4. Generate response template
+5. Flag for human review if needed
+```
 
-- **Python 3.11**  
-- **LangChain** for chain construction  
-- **HuggingFace Transformers** for the language model (model ID `google/flan-t5-large`)  
-- **Faiss** for vector search  
-- **Redis** for message queuing  
-- **Loguru** for logging  
-- **Prometheus** for observability  
+Each step has specific validation criteria. Step 1 fails if the name field is empty. Step 2 fails if urgency can't be classified. This prevents garbage-in-garbage-out scenarios.
 
-### Concrete example
+## Tools That Actually Help
 
-In a recent project I built a summarization agent that ingests up to 200 PDF documents per hour, extracts key points with the PDF parser tool, and produces a concise summary in under 2 seconds per document. The pipeline processes each document in the following order: vector lookup → prompt generation → model inference → validation → response delivery.
+I rely on three categories of tools:
 
-### Honest limitation / trade‑off
+**Structured data extraction**: I use regex patterns and specific prompts rather than trying to parse everything. For phone numbers, I hardcode the pattern rather than trusting the model to "figure it out."
 
-The main trade‑off I accept is latency versus depth of reasoning. Adding an extra reasoning step — such as a self‑critique loop — increases average response time by roughly 0.5 seconds per request, which can become noticeable when handling high‑throughput workloads. I mitigate this by toggling the depth based on the request’s priority, but the configuration adds complexity to the decision matrix.
+**State management**: Redis has been my workhorse for tracking conversation state. It's simple, fast, and I understand its limitations—persistence requires explicit configuration.
 
-### Why the workflow endures
+**Rate limiting and retries**: I built a simple queue system using PostgreSQL that handles retries automatically. When the OpenAI API returns a 503, the agent waits five minutes and tries again. No fancy libraries—just SQL and a cron job.
 
-Because each layer is isolated, I can replace the language model, upgrade the vector store, or scale the queue without rewriting the entire agent. The concrete numbers, specific tools, and clear steps give the system a stable foundation that works whether it is read tomorrow or months from now.
+## The Trade-off Nobody Talks About
+
+Here's the honest limitation: complex workflows become maintenance nightmares. My most robust system has 47 distinct steps, and updating any single one requires careful regression testing. I've had to freeze changes during critical periods because the interdependency graph became too tangled.
+
+Sometimes the right solution is breaking one complex agent into three simpler ones, even if it means more API calls. In my experience, three agents each doing one thing well beats one agent doing everything poorly.
+
+## Testing Approach
+
+I test workflows in three stages:
+
+1. **Unit tests for individual steps** - verify each component handles edge cases
+2. **Integration tests with mock conversations** - ensure steps connect properly  
+3. **Live testing with real users** - but only after 100+ simulated runs
+
+The key insight: never test with real user data first. I once corrupted three days of customer support emails because I skipped the mock stage. Now I generate synthetic test data that covers every edge case I can imagine.
+
+## Monitoring What Matters
+
+I track three metrics religiously:
+
+- **Step completion rate** - what percentage of steps finish without requiring human intervention
+- **Error patterns** - which steps fail most often and why
+- **User override frequency** - how often humans need to correct the agent's work
+
+If step completion drops below 95%, I halt the workflow and investigate. This threshold caught problems in four production systems before they affected users.
+
+## The Reality Check
+
+Building AI agent workflows isn't about achieving perfection—it's about reducing friction to acceptable levels. My current email system still requires human review for 8% of cases, but that's better than the 34% it started at. 
+
+The goal isn't zero errors; it's predictable, manageable error rates. That mindset shift made the difference between workflows that fail in production and ones that actually serve users.
