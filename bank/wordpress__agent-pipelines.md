@@ -1,38 +1,112 @@
 # Agent pipelines
 
-# How I Built a 6-Stage Agent Pipeline That Actually Ships Content
+# Building Agent Pipelines That Don't Break at 3 AM
 
-I spent four months running a single-agent content system before I admitted it wasn't working. One agent, one prompt, one shot at producing a finished post. The output was passable, sometimes, and I spent more time editing than I would have spent writing from scratch. So I broke the work into stages and put a different agent at each one.
+I've built six production agent pipelines over the last two years. Three failed silently. Two worked until they didn't. One has been running for 14 months with zero manual intervention.
 
-This is what the pipeline looks like now. Six stages. Each agent has one job and one output contract. No agent sees the full brief. No agent improvises outside its scope.
+Here's what the successful one looks like, and why the others died.
 
-## The Six Stages
+## The Architecture That Survived
 
-**Stage 1 — Brief Agent.** Takes a topic string and outputs a structured brief: angle, audience, three key points, target word count, one required internal link. Output is a JSON object with fixed keys. If a key is missing, the pipeline stops here.
+**Core principle: every agent writes to a log, not to the next agent.**
 
-**Stage 2 — Research Agent.** Receives only the brief. Pulls supporting facts from a local knowledge base I built from 18 months of my own notes and archived articles. Returns five bullet points with source tags. No web search. The knowledge base is a simple SQLite file with FTS5 indexing. Fast, deterministic, no API calls.
+My working pipeline has four stages, each a separate process communicating through Redis streams:
 
-**Stage 3 — Outline Agent.** Gets the brief plus the five research bullets. Produces a heading skeleton with one-line descriptions under each heading. Maximum 8 sections. This is the gatekeeper: if the outline exceeds 8 sections, the agent itself trims to the strongest 8 before passing downstream.
+```
+Ingestion → Classification → Enrichment → Routing
+```
 
-**Stage 4 — Draft Agent.** Writes from the outline. Gets no research bullets directly—only the outline's one-line descriptions. This forces the agent to stay on structure instead of dumping facts. Draft comes back at roughly 1.3x the target word count.
+Each stage is a consumer group reading from one stream, writing to the next. No direct HTTP calls between agents. No shared databases. If enrichment crashes, classification keeps filling its stream. When enrichment restarts, it picks up where it left off.
 
-**Stage 5 — Edit Agent.** Cuts the draft to target length. Fixes transitions. Removes filler phrases. Returns a clean markdown file. This agent has the tightest prompt of all six—only 47 words of instructions. Tighter instructions meant more consistent output.
+### Stage 1: Ingestion (Python, ~200 lines)
 
-**Stage 6 — Format Agent.** Adds front matter, heading hierarchy checks, link validation, and a readability score. Outputs the final file ready for the CMS. If the readability score is below 60, it loops back to the Edit Agent with a note. Maximum two loops.
+Pulls from three sources: Gmail API, Slack webhook, and a webhook endpoint for manual submissions. Normalizes everything to a single JSON schema:
 
-## What I Use to Run It
+```json
+{
+  "id": "msg_abc123",
+  "source": "gmail|slack|webhook",
+  "raw": {...},
+  "text": "extracted plain text",
+  "attachments": ["s3://bucket/key1", "s3://bucket/key2"],
+  "received_at": 1699999999
+}
+```
 
-- **Orchestration:** A simple Python script, 312 lines. No framework. Each stage is a function that calls the API with a temperature of 0.3 for stages 1–3 and 0.7 for stage 4 only. Higher temperature on the draft stage gave me more varied sentence structure. Lower everywhere else kept the structure reliable.
-- **Queue:** I use a flat file queue. Each job is a JSON line in a text file. A cron job picks up the next line every 90 seconds. I chose this over Redis because I can read the queue in any text editor when something breaks.
-- **Storage:** Drafts land in a `/pending` folder. Approved files move to `/ready`. A nightly script pushes everything in `/ready` to the CMS via its REST API.
-- **Cost:** Roughly $0.04 per finished post at current API pricing. I publish 12 posts per week. That's under $2.50 a month in API spend, plus hosting.
+Writes to `stream:ingestion`. Acknowledges source only after Redis confirms write. Gmail messages get marked read. Slack gets a reaction emoji. Webhook returns 202.
 
-## The Trade-Off I Live With
+**Cost:** $0.003 per 1,000 messages (Lambda + Redis).
 
-The pipeline is rigid. If a topic doesn't fit the six-stage shape—say it needs a comparison table or a step-by-step tutorial with screenshots—the pipeline produces something usable but not great. I manually handle about 15% of topics outside the pipeline. I've tried adding a seventh "special format" stage and it collapsed into chaos because the branching logic made every other stage's output unpredictable. So I kept it at six and accepted the limitation. The 85% that flows through cleanly is worth the 15% I handle by hand.
+### Stage 2: Classification (Python + spaCy, ~400 lines)
 
-## One Thing I Wish I'd Known Earlier
+Reads from `stream:ingestion`, writes to `stream:classified`.
 
-Stage 2 (Research) was the hardest to get right. My first version let the research agent search the web freely. Output was inconsistent, citations were wrong, and I spent hours fact-checking. Switching to a closed knowledge base eliminated that problem entirely. The limitation is real: I can only write about things I've already documented. But the reliability gain was enormous, and I'd rather have a smaller, accurate knowledge base than a large, noisy one.
+Uses a fine-tuned spaCy textcat model (3.7MB, loads in 120ms cold). Nine labels: `invoice`, `support_request`, `feature_request`, `bug_report`, `spam`, `newsletter`, `meeting_request`, `reference`, `other`.
 
-If you're building something similar, start with fewer stages than you think you need. I started with three and added stages only when a specific failure pattern repeated at least ten times. Premature complexity in agent pipelines is worse than no pipeline at all.
+Confidence threshold: 0.82. Below that, writes to `stream:needs_review` instead. About 12% of messages land there.
+
+Model retrains monthly from the review queue. Last retrain improved F1 from 0.87 to 0.91.
+
+### Stage 3: Enrichment (Node.js, ~600 lines)
+
+Reads from `stream:classified`. For each message, runs 3-7 enrichment tasks in parallel with a semaphore (max 4 concurrent):
+
+- **Entity extraction** (spaCy NER): vendors, amounts, dates, ticket numbers
+- **Thread reconstruction**: fetches Gmail thread history, Slack thread replies
+- **Attachment OCR**: Tesseract on PDFs, Textract on images > 2MB
+- **CRM lookup**: HubSpot API for known contacts/companies
+- **Knowledge base search**: Pinecone vector search for similar past messages
+- **Sentiment**: VADER for support tickets, custom model for sales
+- **Priority scoring**: weighted formula (source weight × sentiment × keyword matches × customer tier)
+
+Writes enriched payload to `stream:enriched`. Failed enrichments get retried 3x with exponential backoff, then dead-lettered to `stream:enrichment_failed`.
+
+**Key detail:** enrichment tasks are pure functions. No external state. Makes retries idempotent and testing trivial.
+
+### Stage 4: Routing (Go, ~300 lines)
+
+Reads from `stream:enriched`. Routes to destinations based on classification + enrichment:
+
+| Classification | Priority | Destination |
+|----------------|----------|-------------|
+| invoice | any | Xero API + Slack #finance |
+| support_request | high | Linear ticket + PagerDuty |
+| support_request | low | Linear ticket only |
+| bug_report | any | Linear + GitHub issue |
+| feature_request | any | Productboard + Slack #product |
+| meeting_request | any | Calendly link reply + Calendar event |
+| spam/newsletter | any | Archive, no notification |
+
+Each route is a separate function with its own error handling. Xero failures retry 5x over 4 hours. Linear failures alert on-call. Slack failures log and continue—never block the pipeline.
+
+## The Monitoring That Catches Things
+
+Three dashboards (Grafana, free tier):
+
+1. **Lag dashboard**: consumer group lag per stream. Alert if > 100 messages or > 5 minutes.
+2. **Dead letter dashboard**: count and sample of messages in each `_failed` stream.
+3. **Cost dashboard**: Lambda invocations, Redis memory, API calls per source.
+
+One PagerDuty rule: "ingestion lag > 10 minutes for 5 minutes." Has fired twice in 14 months. Both times: Gmail API quota exhaustion.
+
+## The Honest Trade-off
+
+**This architecture adds 2-4 seconds of latency per message.**
+
+Ingestion → classification → enrichment → routing averages 3.2 seconds end-to-end. For my use case (async email/Slack processing), that's invisible. If you need sub-second response—like a chatbot or real-time fraud check—this pattern adds too much overhead. You'd need synchronous calls, shared memory, or a completely different design.
+
+I tried building a synchronous version first. It failed because one slow API (HubSpot, 8-second p99) blocked everything upstream. The async stream approach isolates slowness. But you pay in latency and operational complexity: four services to deploy, monitor, and debug instead of one.
+
+## What I'd Change Next Time
+
+- **Structured logging from day one.** I added correlation IDs (trace_id propagated through all stages) six months in. Debugging before that was guessing.
+- **Local development parity.** Running the full stack locally requires Docker Compose with Redis, LocalStack (for AWS mocks), and ngrok for webhooks. It works but takes 15 minutes to spin up. A lighter-weight mock mode for unit tests would save hours.
+- **Schema registry.** Message schemas live as TypeScript interfaces in the routing service and Python dataclasses in ingestion. They've drifted twice. A shared Protobuf or Avro schema would prevent that.
+
+## The Numbers After 14 Months
+
+- **Messages processed:** 2.3 million
+- **Manual interventions:** 0 (dead letters auto-retried after upstream fixes)
+- **Uptime:** 99.97% (two 15-minute outages, both Gmail quota)
+- **Monthly cost:** $34 (Lambda, Redis, Pinecone, Textract)
+-
