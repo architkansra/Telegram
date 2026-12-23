@@ -5,7 +5,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798017247.792756,
-    "article": 1798005670.5743864,
+    "article": 1798020565.5198016,
     "devto": 1798014204.7159488,
     "bluesky": 1798014204.7159488,
     "hashnode": 1798015934.5066361,
@@ -13,10 +13,10 @@
     "nostr": 1798015934.5066361,
     "pinterest": 1798017247.792756,
     "medium": 1798017247.792756,
-    "telegram_channel": 1797999018.2111435,
+    "telegram_channel": 1798020565.5198016,
     "affiliate_deals": 1797999018.2111435,
     "telegraph": 1797997035.1626184,
-    "stars_paid_media": 1797997035.1626184,
+    "stars_paid_media": 1798020565.5198016,
     "wordpress": 1797997035.1626184,
     "buttondown": 1797997035.1626184,
     "star_subscriptions": 1797989032.7957034,
@@ -29,19 +29,17 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "eff2eefb5b6a9866c2616851b4b47031b13be001",
+  "last_commit": "12538fc17290c2af9478c6a9b2ec34df291f5e0d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How a solo developer turned a Notion AI template into $4,200 monthly recurring r",
+    "topic": "\u0c2d\u0c3e\u0c30\u0c24\u0c40\u0c2f \u0c30\u0c3f\u0c1c\u0c30\u0c4d\u0c35\u0c4d \u0c2c\u0c4d\u0c2f\u0c3e\u0c02\u0c15\u0c4d",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegram_channel",
     "used_by": [
-      "hashnode"
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
-    "us-congress-passes-ai-chip-export-restrictions-in-wake-of-nv": 1797934381.4521475,
-    "mit-engineers-use-ai-to-reduce-wear-and-tear-in-green-hydrog": 1797934647.094855,
     "google-gemini-helium-matches-claude-opus-5-5-on-ai-intellige": 1797935819.42262,
     "i-can-t-give-you-that-tokenizer": 1797936723.559716,
     "100-hour-workweeks-job-cuts-inside-oracle-s-263-billion-ai-g": 1797937260.4194274,
@@ -338,7 +336,9 @@
       "3216ec8c348b8e5d",
       "ce4b064f88e48be6",
       "f91d6f4ca06cdb1f",
-      "4283ba3380b83605"
+      "4283ba3380b83605",
+      "f613b2949346ebce",
+      "852fb499d46037bc"
     ],
     "social": [
       "6c521ef2ac985d63"
@@ -449,17 +449,19 @@
   "today": {
     "date": "2026-12-23",
     "counts": {
-      "article": 2,
+      "article": 3,
       "star_subscriptions": 1,
       "teepublic": 1,
       "social": 2,
       "devto": 1,
       "bluesky": 1,
       "pinterest": 1,
-      "medium": 1
+      "medium": 1,
+      "telegram_channel": 1,
+      "stars_paid_media": 1
     },
     "posted": {
-      "article": 2
+      "article": 3
     },
     "failed": {},
     "draft": {
@@ -467,10 +469,10 @@
     },
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-23T06:02:53Z",
+      "article": "2026-12-23T10:32:54Z",
       "teepublic": "2026-12-23T01:46:16Z"
     }
   },
-  "heartbeat": 1798017134.2402763,
+  "heartbeat": 1798020511.98004,
   "pending_reminders": {}
 }

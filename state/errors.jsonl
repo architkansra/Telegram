@@ -1,24 +1,3 @@
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 8)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T16:33:36Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 12)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T16:35:56Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 13)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T16:36:35Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Identity and Access: Lessons from Banking KYC for AI Governa) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T16:53:04Z"}
-{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-22T16:57:43Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: US hospitals are pushing AI. Nurses say it makes everything ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T16:59:04Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 14)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:00:56Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 15)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:01:07Z"}
-{"type": "error", "work": "brain", "detail": "kilo: HTTP 503", "heal": "", "ts": "2026-12-22T17:01:09Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 16)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:01:34Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 17)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:01:47Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: EXCLUSIVE: Intel wins major China AI chip commitments as Nvi) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T17:03:29Z"}
-{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-22T17:05:11Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: bigg boss double trouble winner) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T17:06:32Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 2)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:06:47Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 3)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:07:02Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 4)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:07:17Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 10)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:08:52Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 11)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:09:04Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 12)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:09:17Z"}
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: mufg ipo allotment status) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T17:11:00Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: telegraph bank+1 (spent 18)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:11:13Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: telegraph bank+1 (spent 19)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:11:25Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: telegraph bank+1 (spent 20)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T17:11:37Z"}
@@ -398,3 +377,24 @@
 {"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: Creator economy tools) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T09:44:58Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: oicl ao recruitment notification) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T09:59:58Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: How a solo developer turned a Notion AI template into $4,200) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T10:02:58Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (XlQI78muAbY): hem\nERROR: [youtube] XlQI78muAbY: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:02Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (fwYtle9GlHw): hem\nERROR: [youtube] fwYtle9GlHw: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:05Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (Kec4c5s2mXs): hem\nERROR: [youtube] Kec4c5s2mXs: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:08Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (eRp5bKpha7c): hem\nERROR: [youtube] eRp5bKpha7c: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:14Z"}
+{"type": "error", "work": "posting_schedule", "detail": "slot 15:00 post fail: Clipping Culture — clip ready nahi tha, prep me banega", "heal": "agle slot pe dobara try hoga", "ts": "2026-12-23T10:09:14Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (3J_u-n4QtXU): hem\nERROR: [youtube] 3J_u-n4QtXU: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:19Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (8SPMqiDEw4w): hem\nERROR: [youtube] 8SPMqiDEw4w: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:21Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (kkfEMiR8z6s): hem\nERROR: [youtube] kkfEMiR8z6s: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:23Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (Zeu-5l3QbYo): hem\nERROR: [youtube] Zeu-5l3QbYo: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:24Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (sTvsM0ej4Eg): hem\nERROR: [youtube] sTvsM0ej4Eg: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:24Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (AKug_X57oPA): hem\nERROR: [youtube] AKug_X57oPA: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:30Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (PuYXyI_bM08): hem\nERROR: [youtube] PuYXyI_bM08: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:31Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (7dTQA0t8SH0): hem\nERROR: [youtube] 7dTQA0t8SH0: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:31Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (vlnNPFu4rEQ): hem\nERROR: [youtube] vlnNPFu4rEQ: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:37Z"}
+{"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: భారతీయ రిజర్వ్ బ్యాంక్) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T10:10:56Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-23T10:14:48Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-23T10:14:52Z"}
+{"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: భారతీయ రిజర్వ్ బ్యాంక్) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T10:16:42Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-23T10:17:48Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: భారతీయ రిజర్వ్ బ్యాంక్) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T10:22:45Z"}
+{"type": "error", "work": "stars_paid_media", "detail": "brains ne approve nahi kiya (topic: భారతీయ రిజర్వ్ బ్యాంక్) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T10:29:06Z"}
