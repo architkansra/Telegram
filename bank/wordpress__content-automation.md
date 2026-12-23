@@ -1,79 +1,49 @@
 # Content automation
 
-# How I Automated 60% of My Content Publishing Workflow Without Losing Quality
+# Content Automation: What Actually Works After Two Years of Running It
 
-I run three niche sites that publish roughly 24 posts per month combined. Two years ago, every post went through the same manual pipeline: research, outline, draft, edit, format, schedule, promote. Each one took about 3.5 hours. At 24 posts, that was 84 hours a month just on publishing. Now I'm down to about 34 hours, and the quality score I track in Surfer hasn't dropped.
+I started automating content because I was spending four hours a day moving drafts between tools. Two years later, I have a pipeline that runs without me touching most of it, and a few mistakes I want to spare you.
 
-Here's the exact automation stack and the one place where I still refuse to hand things over.
+Here is the system I actually use, the trade-offs I have accepted, and where I draw the line.
 
-## The Three Bottlenecks I Targeted First
+## The Pipeline I Run
 
-Before automating anything, I logged where my hours actually went for one full month. The breakdown surprised me.
+Every piece of content I publish goes through the same five stages: idea, brief, draft, edit, publish. Automation touches three of them.
 
-- **Research and outlining:** 1.2 hours per post
-- **Drafting:** 1.4 hours per post
-- **Editing and formatting:** 0.9 hours per post
+**Idea capture.** I keep a Notion database with a single tag field: "idea." When I find a topic worth covering, I drop in a one-line prompt and a source link. No more. I used to write detailed outlines at this stage and it killed the habit.
 
-I did not automate drafting. I automated the work around drafting, and that is the distinction that matters.
+**Drafting.** I use a templated prompt that I paste into Claude with the idea and one or two source links. The prompt specifies voice rules: short sentences, no hedging, one concrete example per section, a named limitation at the end. Output is 600 to 900 words. I read every word. I rewrite the intro and the conclusion myself. The middle usually survives with edits.
 
-## Step 1: Research and Outline Automation
+**Publishing.** A Make scenario takes the approved markdown from Notion, converts it to WordPress blocks, sets a featured image from a Unsplash search on a fixed query string, and schedules it. I approve before it goes live. Always.
 
-I built a Zapier workflow that triggers when I add a new topic to a Google Sheet row. The workflow runs three actions in sequence.
+Total active time per post: about 35 minutes. Down from four hours.
 
-First, it calls a Google Docs template that contains my standard outline structure: H2 sections, FAQ block, conclusion slot, and a "sources needed" checklist. Second, it queries a SerpAPI endpoint to pull the top five ranking URLs for the keyword, extracts their H2s, and appends them to the doc as a "competitor coverage" reference list. Third, it creates a task in ClickUp with the doc link, due date, and priority.
+## The Tools and the Costs
 
-The result: my outline is 80% built before I open the document. I still spend about 15 minutes adjusting structure, but I was spending an hour before.
+- Notion: $10 per month for the team plan I already had
+- Make: $9 per month on the Core plan, enough for my volume
+- Claude: $20 per month
+- WordPress hosting: already paid
+- Unsplash: free
 
-## Step 2: Editing and Formatting Automation
+Roughly $39 per month in marginal cost. The pipeline produces eight to ten posts per month. That works out to about $4 per post in tooling, before my time.
 
-This is where I saved the most time. I use a combination of three tools chained together.
+## What I Tried and Abandoned
 
-**Wordable** pulls finished Google Docs into WordPress as clean HTML. I tested it against manual copy-paste for 30 posts and found it preserved heading hierarchy, internal links, and image alt text correctly 27 out of 30 times. The three failures were all table formatting issues, which I now handle with a pre-publish checklist.
+**Full auto-publish with no review.** I did this for three weeks. Two posts went out with hallucinated statistics. One cited a study that does not exist. I now review every post before it schedules. Non-negotiable.
 
-**Rank Math** auto-generates the meta description and slug from the title using a template I configured: `[Primary Keyword] — [Short Benefit Phrase]`. I review every one, but I no longer write them from scratch.
+**AI-generated featured images.** I tested Midjourney for a month. The images looked fine in isolation and inconsistent as a set. I switched back to Unsplash with a fixed search query per category. Less exciting, more coherent.
 
-**Canva bulk create** generates featured images. I have a template with a fixed layout, font stack, and color palette. I upload a CSV with titles and keywords, and it produces 20 images in about four minutes. Previously, each image took 12 minutes in Photoshop.
+**Automated social repurposing.** I built a scenario that turned each post into five tweets. Engagement was fine. The problem: the tweets started sounding like the posts, and the posts started sounding like the tweets. Voice collapse. I now write social manually, using the post as a reference.
 
-Between these three, formatting dropped from 0.9 hours to roughly 12 minutes per post.
+## The Honest Limitation
 
-## Step 3: Scheduling and Promotion Automation
+Automation makes me faster but it also makes me repetitive. The templated prompt produces structurally similar posts: hook, three sections, limitation, close. Readers have not complained, but I notice it. Every tenth post I write entirely by hand to break the pattern. It takes longer and it reads differently, and that difference is the point.
 
-I schedule posts in WordPress at fixed time slots: Tuesday and Thursday at 9 AM in the site's primary timezone. I do not vary this. Consistency matters more than timing optimization for the traffic levels I work at.
+## Where to Start
 
-For promotion, I use **Buffer** with a queue. When a post publishes, a webhook fires and creates a Buffer draft with the title, URL, and a pre-written social template that pulls the first 120 characters of the excerpt. I review and approve these in a batch on Monday mornings. Approval takes about two minutes per post.
+If you are building this from scratch, do not build the whole pipeline. Automate one stage. I recommend starting with idea capture: a single Notion database with a tag. That alone will recover more time than any AI drafting tool, because the bottleneck for most creators is not writing, it is forgetting ideas.
 
-I also have an automated email that goes to my newsletter list. It pulls the title, featured image, and the first two paragraphs of the post using an RSS-to-email flow in **ConvertKit**. I set this up once and have not touched it since.
+Add drafting automation only after your idea system is reliable. Add publishing automation only after your drafting process is consistent. Each layer depends on the one below it being stable.
 
-## What I Deliberately Did Not Automate
-
-I want to be clear about the boundary, because I think it is the most important part of this entire setup.
-
-I do not use AI to write the body of my posts. I tried it. I tested three different tools across 15 posts and measured engagement metrics: time on page, scroll depth, and return visitor rate. Every AI-drafted post underperformed my human-drafted posts by 15 to 25 percent on time on page. The writing was competent but thin. It answered the question without adding anything the reader could not find in the first three search results.
-
-My drafting process is still manual. I write the intro, the body sections, and the conclusion myself. What I automated is everything that happens before and after the writing. That is where the 60% time savings came from, and it is where I think most content operators should look first.
-
-## The Honest Trade-Off
-
-Automation introduces a new failure mode: **silent breakage**. When a Zap breaks or a Wordable sync fails, the post still gets published, just in a degraded state. I have had posts go live without meta descriptions, without featured images, and once without any internal links because a Google Docs formatting step stripped the link markup.
-
-My fix is a 14-point pre-publish checklist that I run through in about six minutes. It covers: title tag, meta description, slug, featured image, alt text, H2 structure, internal links, external links, FAQ block, schema, canonical URL, category, tags, and publish date. I do not skip it. Ever.
-
-The trade-off is this: automation saves me 50 hours a month, but it costs me 6 hours a month in maintenance and checklist discipline. Net gain is still massive, but it is not zero-maintenance. Anyone who tells you their content automation runs itself is either lying or has not checked their published posts in a while.
-
-## My Current Numbers
-
-- Posts per month: 24 across 3 sites
-- Time per post before automation: 3.5 hours
-- Time per post now: 1.4 hours
-- Automation stack cost: $187 per month (Zapier, Wordable, Buffer, Canva Pro, SerpAPI)
-- Quality metric: Surfer content score average of 78 before, 76 now
-
-The two-point drop in Surfer score is real and I monitor it. If it drops below 70 on any post, I investigate. So far, it has not.
-
-## Where to Start If You Are Doing This From Scratch
-
-Pick one bottleneck. Not three. One.
-
-For most people, that is formatting and publishing. It is the most mechanical, the least creative, and the easiest to hand off to a tool without quality loss. Set up Wordable or a similar doc-to-WordPress bridge, configure your SEO plugin templates, and build a pre-publish checklist before you automate anything else.
-
-Then measure for 30 days. Track time per post and one quality metric. If both move
+That is the whole system. Nothing here requires a team, a budget, or a subscription beyond the ones I listed. It does require the discipline to review before publish, which is the step most people skip and the one that matters most.
