@@ -1,47 +1,38 @@
 # AI agent workflows
 
-# A Three-Agent Workflow That Took My Research-to-Draft Time From Four Hours to Under Five Minutes
+# How I Build AI Agent Workflows That Actually Ship Work
 
-I used to block out an entire afternoon to produce one technical article. Research, outline, draft, fact-check, polish. Four hours on a good day, six on a bad one. The single-agent setups I tried first did not fix this — they just moved the bottleneck around. The workflow below did. It is a three-agent pipeline I have been running for long-form technical writing, and it is the first thing I have built with agents that I trust enough to put in front of my own name.
+I watched my agents produce confident nonsense for a long stretch before I figured out the pattern that makes them useful. The trick wasn't a better model. It was smaller scopes and a human gate at the end.
 
-## Why single-agent loops stalled
+An AI agent workflow, as I use the term, is a chain of steps where an LLM can call tools, read the results, and decide what to do next. The difference between a workflow that ships and one that hallucinates is almost always how much freedom each step gets.
 
-My first version was one agent with a long system prompt and a set of tools: search, scrape, write. It worked for short pieces. On anything over 1,500 words it would lose the thread, repeat itself, or confidently invent a citation. The problem was not the model. It was that research, writing, and editing are different cognitive modes, and asking one context window to do all three at once produces the usual failure modes: premature drafting, shallow research, and no real self-critique.
+## The workflow I run for content repurposing
 
-So I split the job.
+Here's a concrete one. I feed it a long-form piece and get back three shorter assets: a summary, a set of social posts, and a newsletter intro. Five steps.
 
-## The three agents
+1. **Extract.** A tool reads the source doc and pulls out headers, key claims, and quoted numbers.
+2. **Plan.** The agent proposes an outline for each of the three assets. No writing yet.
+3. **Draft.** Three parallel calls, one per asset, each with the outline and the extracted facts.
+4. **Verify.** A separate model call checks every number and quote against the source. Anything not found gets flagged.
+5. **Human gate.** I read the drafts and approve or reject. Rejected items go back to step 3 with my notes.
 
-**1. Researcher.** Its only job is to produce a grounded brief. It has access to search, a scraper, and a notes store. Its output is a structured document: key claims, supporting quotes with URLs, open questions, and a suggested outline. It is not allowed to write prose. System prompt rule I added after the third hallucinated statistic: "Every claim must be attached to a source URL or flagged as unverified. No exceptions."
+The verify step is where most of the value lives. Before I added it, roughly one in five drafts contained a fabricated statistic. After, that dropped to near zero, at the cost of one extra model call per asset.
 
-**2. Writer.** It receives only the brief. No tools, no search, no browsing. Its job is to turn the brief into a draft in my voice, following a style guide I keep as a short markdown file. Temperature low. It must flag any place where the brief is thin rather than fill gaps.
+## Tools I use
 
-**3. Editor.** It receives the draft and the brief. It checks three things: factual alignment with the brief, clarity and structure, and voice consistency against the style guide. It returns a revised draft plus a list of changes. It is explicitly told not to add new facts.
+- **LangGraph** for the state machine. I like being able to see the graph.
+- **Claude** for drafting, a smaller model for extraction and verification.
+- **Pydantic** for structured outputs so downstream steps don't parse free text.
+- A simple **SQLite** table as the memory store. Nothing fancy.
 
-## Wiring them together
+## The part that took me longest to learn
 
-I use a small state graph. The state object carries four fields: `brief`, `draft`, `edits`, `status`. Each agent is a node.
+Scope. My first agents had one prompt that said "do the whole task." They failed quietly. Now each node does one thing and passes a typed object to the next. Smaller prompts, smaller failure surface.
 
-```
-state = { brief: None, draft: None, edits: None, status: "start" }
+## The honest trade-off
 
-researcher node  -> fills brief, sets status "researched"
-writer node      -> fills draft, sets status "drafted"
-editor node      -> fills edits + final draft, sets status "done"
-```
+This workflow takes longer to build than a single prompt and costs more per run. A single prompt is cheaper and faster, and for low-stakes tasks I still use one. The agent earns its complexity only when the task has verifiable intermediate artifacts and a real cost to being wrong.
 
-Two details that mattered more than the architecture:
+## Where to start
 
-- **Hard handoffs.** The writer cannot see the researcher's tool calls, only its final brief. The editor sees both brief and draft. This containment is what stopped the writer from going back to search mid-draft.
-- **A retry edge.** If the editor finds more than three factual mismatches, the run routes back to the researcher with a list of gaps instead of publishing. This loop has caught roughly one in four runs.
-
-## What the numbers look like
-
-Across thirty runs on technical topics I had already written by hand:
-
-- Wall-clock time: 3-5 minutes, down from about four hours.
-- Cost per run: roughly $0.15-$0.22, depending on research depth.
-- Usable first drafts: 24 of 30 needed only light editing. The other 6 needed a rewrite of at least one section.
-- Hallucinated facts that reached the final draft: zero that I caught. The brief-flagging rule earned its keep.
-
-The part that surprised me was not speed. It was consistency. The editor pass removes the "I wrote this at 11pm"
+Start with the verify step. Even if you keep everything else as one prompt, adding a separate
