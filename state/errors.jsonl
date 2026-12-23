@@ -1,4 +1,3 @@
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 36)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T15:30:10Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 37)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T15:30:16Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 38)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T15:30:22Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 39)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T15:30:30Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "clip_pipeline", "detail": "clip QA fail (7722383472290975006): Clip duration 8.0s, kam se kam 30s chahiye", "heal": "clip settings/QA fix karo", "ts": "2026-12-23T06:48:06Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-23T06:49:56Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: HOW MUCH WAS SPENT ON THE AI RACE IN 2026? - Al Jazeera) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T06:50:07Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-23T06:50:28Z"}
