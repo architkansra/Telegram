@@ -1,49 +1,67 @@
 # Passive income systems
 
-# The Passive Income Systems That Actually Pay Me
+# The Passive Income System I Actually Use (And the One That Failed)
 
-I spent three years chasing passive income before I understood the difference between a revenue stream and a system. The first is a pipe. The second is a pipe with a pump, a filter, and someone checking the pressure gauge every month. Most people build pipes. Then they wonder why the water stops.
+I spent four years building income streams that were supposed to run themselves. Two of them still do. One of them cost me eleven thousand dollars and taught me more than any book.
 
-Here is what is actually running in my life right now, what it pays, what it costs to maintain, and where I still lose money.
+The one that works: a small library of digital templates sold through a platform I didn't build. The one that failed: a niche membership site that required more active maintenance than my actual job.
 
-## System one: a boring index fund dividend engine
+Here is what I've learned about the difference.
 
-This is the foundation. I keep six months of expenses in cash, then everything above that goes into a low-cost total-market index fund. The dividend yield sits around 1.5 percent annually. On a balance of roughly £180,000 that produces about £2,700 a year, paid quarterly, without me touching anything.
+## What "passive" actually means
 
-The system part is automation. Contributions leave my account on payday. Dividends reinvest automatically. I rebalance once a year, not more often. The trap here is fees. A platform charging 0.45 percent versus 0.15 percent sounds trivial until you compound it across decades. I moved providers twice before settling on one that charges a flat fee rather than a percentage.
+No income is truly passive. The honest framing is "front-loaded effort with delayed, recurring return." Every system I've seen work follows the same shape: months of unpaid building, then revenue that decouples from hours worked.
 
-Honest limitation: the money is not accessible without selling. If I need £10,000 in a hurry, I am selling into whatever the market is doing that week. This is not a cash machine. It is a slow pressure system.
+The decoupling is the point. Not the absence of work.
 
-## System two: one digital product with a self-service checkout
+## System one: template library (still running)
 
-I wrote a 90-page guide on a niche topic I know well. It sells for £19. It is hosted on Gumroad, which handles payment, delivery, and VAT. I wrote it four years ago. It still sells between five and fifteen copies a month, which works out to roughly £100 to £285 monthly with no active work.
+I build Notion templates for freelancers tracking projects and invoices. Twelve templates, priced between seven and twenty-four dollars. They live on a marketplace where the platform handles payments, hosting, and search traffic.
 
-The system part is the funnel. The product page links from three articles on my own site that rank for specific long-tail search terms. No paid ads. No social media campaigns. Just search traffic arriving at a page that converts around four percent of visitors.
+Numbers from my dashboard over a rolling twelve-month period: roughly 1,800 units sold, average order value of eleven dollars, gross revenue around twenty thousand dollars. Platform fees take roughly thirty percent. Net lands near fourteen thousand. Time spent maintaining it: maybe four hours per month updating screenshots and answering buyer emails.
 
-The trade-off: I update the guide once a year. If I did not, the information would rot and reviews would turn. That annual update takes a weekend. Skip it and the product dies in eighteen months.
+The setup cost was about forty hours of design work and fifteen hours of writing documentation and support FAQs.
 
-## System three: a small rental with a managing agent
+What makes it work: the platform already has buyers. I'm not driving traffic. I'm a shelf product in someone else's store.
 
-I own one two-bedroom flat. It generates £1,100 a month in rent. After mortgage, agent fees, insurance, and a maintenance reserve of £100 monthly, I net roughly £380. That is not life-changing, but it is consistent and inflation-linked.
+## System two: the membership site (shut down)
 
-The system part is removing myself entirely. I do not speak to tenants. I do not arrange repairs. The agent handles everything and takes eight percent of rent for the privilege. I review the annual statement, check the reserve balance, and that is it.
+I built a private community for copywriters, charging twenty-nine dollars monthly. I hired a developer for the paywall and member area, spent eight hundred dollars on design, and launched to a small email list.
 
-Honest limitation: void periods destroy the maths. One month empty wipes out three months of profit. I hold six months of mortgage payments in a separate account specifically for this. Without that buffer, a single vacancy becomes a debt spiral.
+Peak: forty-seven members. Monthly recurring revenue: about thirteen hundred dollars. Sounded great on paper.
 
-## System four: a content site with affiliate links
+Reality: members expected weekly content, live calls, job board curation, and direct feedback on their work. I was spending twelve to fifteen hours per week on it. After accounting for my time at a conservative thirty dollars per hour, the site lost money. I shut it down after fourteen months and refunded everyone's final month.
 
-I run a small site in a specific hobby niche. It gets around 12,000 visits a month from search. Affiliate commissions from Amazon and two specialist retailers generate between £300 and £600 monthly depending on season.
+The failure wasn't the idea. It was the gap between promised value and sustainable effort.
 
-The system part is a content calendar. I publish one article every two weeks. Each article targets a keyword with buyer intent. I use a keyword research tool called Ahrefs, though free alternatives like Google Keyword Planner would do the job. Internal linking between articles compounds the traffic over time.
+## The framework I use now
 
-The limitation nobody mentions: affiliate programmes change their commission rates without warning. Amazon cut its rates in my category from eight percent to four percent two years ago. My revenue halved overnight. Diversifying across multiple programmes is the only defence, and even then you are renting your income from someone else's policy.
+Before building anything new, I run it through four filters.
 
-## What I do not do
+**Filter one: can someone else handle distribution?** If I have to drive every customer myself, it's a business, not a system. Search traffic, marketplace algorithms, and affiliate relationships all count. My own social media audience does not, because that requires constant feeding.
 
-I do not do stock trading. I do not flip properties. I do not run an online course with a community and live calls, because that is a job with a nicer name. I do not participate in referral schemes that require me to recruit others.
+**Filter two: does support scale or multiply?** Template buyers ask questions, but the same five questions repeat. I answered them once in a FAQ and now reply with a link. Membership communities generate infinite unique questions. That's the trap.
 
-## The honest summary
+**Filter three: what's the decay rate?** Templates need refreshing when the host platform updates its interface. Maybe twice a year. A course on a fast-changing topic becomes outdated in months. I only build assets with slow decay.
 
-My total passive income runs between £900 and £1,400 a month depending on the season and the stock market. It took four years and roughly £45,000 of reinvested capital to build. The systems require about six hours a month of maintenance. They are not automatic. They are automated, which is different.
+**Filter four: what's the realistic floor, not the ceiling?** I project revenue at one-tenth of my optimistic estimate. If the floor still justifies the build time, I build. This single habit has saved me from three bad projects.
 
-The biggest mistake I made was treating passive income as something you set up once. Every system here degrades. Products go stale. Algorithms change. Tenants leave. Interest rates move. The people who succeed are not the ones who build the best systems. They are the ones who show up to maintain them.
+## Tools that matter
+
+I use Notion for product creation, Gumroad and Lemon Squeezy for direct sales, and a marketplace platform for discovery. I track everything in a simple spreadsheet with columns for unit, price, platform fee, and net. No fancy dashboard. The spreadsheet is enough because the numbers are simple.
+
+For automation, I use Zapier to pipe purchase notifications into an email sequence that delivers download links and asks for reviews. That took about three hours to set up and runs without me.
+
+## The trade-off I won't sugarcoat
+
+Every passive system I've built had a front-loaded phase that felt exactly like a second job. The template library took eight weeks of evenings and weekends. During those weeks I earned nothing. The reward is that I now earn money while sleeping, but the cost was real and concentrated.
+
+If you need income this month, build a service business. If you can afford to work unpaid for two months and want income that compounds, build a system. Both are valid. Confusing them is where people get hurt.
+
+## What I'd tell someone starting
+
+Pick one product. One platform. One audience. Resist the urge to build a course, a community, and a template line simultaneously. I tried that. I finished none of them well.
+
+Ship the smallest version that delivers real value. Add templates based on buyer requests, not your assumptions. The request-based additions in my library account for sixty percent of revenue and took a fraction of the design time, because I already knew people wanted them.
+
+Passive income isn't a shortcut. It's a delayed payment for work done well, in advance, with patience.
