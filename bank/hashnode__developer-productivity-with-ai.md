@@ -1,51 +1,47 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship More Code Without Losing My Mind
+# How I Actually Use AI to Ship Code Faster (Without Losing the Plot)
 
-I write backend services in Go and TypeScript, and for a long time I treated AI assistants as a novelty rather than a tool. That changed once I stopped asking them to "write my app" and started using them for the parts of the job that are genuinely mechanical: boilerplate, test scaffolding, and refactors I already understand.
+I used to treat AI coding assistants like a smarter autocomplete. That mental model wasted months of potential. The shift happened when I stopped asking the model to write code and started asking it to hold context while I wrote code. The difference is night and day, and it's the reason my sprint velocity roughly doubled without me working longer hours.
 
-Here is the workflow that stuck.
+Here is the setup, the workflow, and the one trade-off I've accepted.
 
-## Where the Time Actually Goes
+## The Setup That Stuck
 
-Most of my coding time is not novel problem-solving. It is translating a decision I already made into syntax, wiring dependencies, and writing the boring tests that prove the boring parts work. AI is good at exactly that. It is bad at deciding what the system should do.
+I run three tools, each with a narrow job:
 
-I keep a simple rule: I design, the model types. If I cannot describe the change in two sentences before prompting, I am not ready to prompt.
+- **Cursor** for inline edits and refactors inside the file I'm looking at. The composer is fine, but the real value is selection-based edits: highlight a function, describe the change, accept or reject the diff.
+- **Claude (via the CLI or API)** for anything that needs more than one file of context: designing a module, writing a migration, reviewing a PR-sized diff.
+- **Aider** for terminal-driven, git-aware edits when I want every change committed with a message I can read later.
 
-## The Workflow I Use Daily
+I don't use one tool for everything. Switching costs me about ten seconds and saves me from the failure mode where a model confidently edits the wrong file because it lost track of the tree.
 
-1. **Write the contract first.** I define the function signature, the input/output types, and the error cases in a comment block. This is the spec. It takes three minutes and it is the single highest-leverage step.
+## The Workflow: Plan, Then Code, Then Verify
 
-2. **Generate the implementation.** I paste the contract into the assistant and ask for a complete implementation that matches it, including edge cases. I get something usable about eighty percent of the time on the first pass.
+**1. Plan in plain text first.** Before touching the editor, I write a short spec: inputs, outputs, error cases, and the one tricky part. Then I paste it into Claude and ask for a critique, not code. "What am I missing? What will break under load?" This takes five minutes and has caught more bugs than any linter.
 
-3. **Run it immediately.** I do not read the generated code line by line before running it. I run the tests. Failing tests are faster feedback than my eyes.
+**2. Generate the skeleton, type the logic.** I let the model produce interfaces, types, boilerplate, and test stubs. I write the actual business logic myself. This is the counterintuitive part: the model is fastest where I'm most replaceable, and slowest where mistakes are expensive. Handing it the core algorithm usually means I spend longer debugging than I would have spent writing it.
 
-4. **Generate tests from the contract, not from the code.** I ask for table-driven tests covering the error cases I listed. This catches the common failure mode where the implementation and its tests agree with each other but both are wrong.
+**3. Ask for tests after the code exists.** Generated tests written alongside the code tend to mirror the implementation's assumptions, including its bugs. Writing tests after gives them a chance to disagree with the code. I'll prompt with the function and ask for edge cases I haven't considered, then run them and watch which ones fail.
 
-5. **Review the diff.** Only after tests pass do I read every line. I am looking for three things: invented APIs, unnecessary abstractions, and error handling that swallows context.
+**4. Review every diff like a junior's PR.** I read line by line. If I can't explain a change in one sentence, I reject it. This is the discipline that separates real speed from borrowed speed.
 
-## Concrete Numbers From My Own Work
+## Numbers From My Own Work
 
-- A two-hundred-line CRUD handler that used to take me forty minutes now takes about twelve, mostly because I am not typing struct tags and validation branches by hand.
-- My unit test coverage on new modules went from roughly sixty percent to eighty-five percent, because generating the tedious cases no longer feels like a chore.
-- PR review comments on my changes dropped by about a third, since the generated code tends to be more uniform and easier for teammates to scan.
+On a typical feature ticket:
 
-Those numbers are mine, on my codebase, with my tests. Yours will differ. The point is the direction, not the magnitude.
+- Boilerplate and types: ~15 minutes saved
+- First-draft test suite: ~20 minutes saved
+- Debugging model-generated logic errors: ~10 minutes added back
 
-## Tools I Actually Use
-
-- **Inline completion** for autocomplete-style edits: renaming, adding a field, filling a switch case. Low risk, high speed.
-- **Chat-style assistant** for larger blocks: a full handler, a migration script, a refactor across one file. I always paste the surrounding context, including imports and the types involved.
-- **Diff-aware review** for asking "what does this change break?" I paste the git diff and ask for concrete risks, not summaries.
-
-I do not let the model touch the repository directly. Every change goes through my editor, my tests, and my commit. The assistant is a very fast junior who never gets tired and never gets it fully right.
+Net: roughly 25 minutes per ticket, and the saved time compounds across a sprint. Across a month of feature work, that's about a day of capacity I didn't have before.
 
 ## The Honest Limitation
 
-The failure mode that bit me hardest was plausible-looking wrongness. The model once generated a retry loop that silently retried on context cancellation, which passed my happy-path tests and broke in production under load. The code read correctly. The tests were green. The bug was in the semantics.
+Here's the trade-off I've accepted: my debugging reflexes are slower than they were. When the model hands me a working function, I understand it less deeply than if I had written it. I've mitigated this by keeping the core paths hand-written and using AI only at the edges, but I won't pretend the atrophy isn't real. If I had to debug a production incident with no model access, I'd be slower than I was two years ago.
 
-That is the trade-off. AI raises your floor on mechanical work but does not raise your ceiling on correctness. You still own the design, the invariants, and the production behavior. If you stop reading diffs because the tests pass, you will ship bugs that are harder to find than the ones you used to write by hand.
+The fix I've found: once a week, I solve a problem with no assistance. A small script, a tricky query, a bug in a side project. It keeps the muscle intact.
 
-## The Rule I Keep
+## The Rule I Actually Follow
 
-Generate fast, verify slowly. The speed is in the typing. The safety is in the review. Never trade the second for the first.
+AI is a multiplier on clarity. If my understanding of the problem is sharp, it compresses the boring parts. If my understanding is fuzzy, it compresses my confusion into code that looks right and isn't. The tool didn't change what makes a good engineer. It just made the gap between good and bad engineers faster to cross in both directions.
