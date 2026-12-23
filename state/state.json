@@ -32,19 +32,14 @@
   "last_commit": "708f1a905620afe4856908da19ca0668c7f0c725",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0d15\u0d4d\u0d30\u0d3f\u0d38\u0d4d\u0d31\u0d4d\u0d31\u0d4d\u0d2f\u0d3e\u0d28\u0d4b \u0d31\u0d4a\u0d23\u0d3e\u0d33\u0d4d\u0d21\u0d4b",
+    "topic": "\u2018Everybody could become a PI\u2019: Google research chief on how AI is changing science - Nature",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "earning-online": 1797970284.8372345,
-    "zero-cost-automation-playbooks": 1797970366.2004511,
-    "ai-training-companies-are-buying-ai-agent-platforms-for-thei": 1797971469.946067,
-    "endometriosis-a-cancer-like-phenomenon": 1797972194.7657871,
-    "how-i-built-a-3-200-mo-micro-saas-using-n8n-workflows-that-s": 1797972522.2882175,
     "how-a-43-year-old-marathon-runner-s-heart-attack-data-traine": 1797973127.6326942,
     "how-i-built-a-3k-month-micro-saas-using-only-ai-agents-for-c": 1797974325.193484,
     "how-i-built-a-3k-month-ai-agent-that-automates-upwork-propos": 1797974628.5459402,
@@ -262,7 +257,8 @@
     "a-notion-to-kindle-pipeline-that-turns-weekly-ai-newsletter-": 1798053964.2354562,
     "a-make-scenario-that-researches-new-airtable-clients-and-wri": 1798054072.7061636,
     "nostr-post-about-work-that-auto-generates-a-daily-micro-task": 1798054184.6626093,
-    "is-kit-reached-300-stars-100-stars-in-just-one-month-typescr": 1798054879.331121
+    "is-kit-reached-300-stars-100-stars-in-just-one-month-typescr": 1798054879.331121,
+    "everybody-could-become-a-pi-google-research-chief-on-how-ai-": 1798058927.754642
   },
   "warmup": {
     "last_run": "2026-12-23 20:13",
