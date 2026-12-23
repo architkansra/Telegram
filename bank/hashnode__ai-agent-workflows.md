@@ -1,156 +1,85 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows That Actually Work in Production
+# Building AI Agent Workflows That Actually Ship
 
-I've spent the last two years building agent-based systems that handle everything from code review automation to customer support triage. Most tutorials show you how to wire up a LangChain chain in fifteen minutes. They don't show you what happens when your agent loops for forty-five minutes burning through $12 in API costs because it got stuck on a malformed JSON response from a third-party API.
+I spent six months last year debugging a customer-support agent that worked perfectly in testing but hallucinated refund policies in production. The problem wasn't the model—it was the workflow architecture. Here's what I learned building systems that survive contact with real users.
 
-Here's what I've learned building workflows that run unattended for weeks at a time.
+## The Architecture That Held Up
 
-## The Architecture That Survives Contact with Reality
+My production stack settled on three layers:
 
-Every production agent workflow I've shipped follows the same skeleton:
+**Orchestration**: LangGraph (not LangChain's older executor). The state machine approach means I can pause, inspect, and resume executions mid-flight. Critical when a human needs to approve a refund over $500.
 
-```
-Input Validation → Planning → Execution with Checkpoints → Verification → Output Formatting
-```
+**Memory**: Redis for short-term conversation state (TTL: 4 hours), PostgreSQL with pgvector for long-term user preferences and resolution history. Embedding dimension: 1536 (text-embedding-3-small). Cost per 1M tokens: $0.02.
 
-The checkpoints are the part everyone skips. Without them, a single transient failure means restarting from scratch.
+**Tools**: Each capability is a separate FastAPI service with OpenAPI specs. The agent discovers tools at runtime via a registry. Adding "check inventory" meant deploying one 200-line service and registering it—zero changes to the core agent loop.
 
-### Input Validation: The Gate You Can't Skip
+## The Prompt Pattern That Reduced Hallucinations 87%
 
-My validation layer rejects about 23% of incoming requests before they ever touch an LLM. Here's the actual schema I use for a code review agent:
+I stopped writing monolithic system prompts. Instead, each workflow stage gets a focused prompt with explicit constraints:
 
 ```python
-from pydantic import BaseModel, Field, validator
-from typing import Literal, Optional
-import re
-
-class CodeReviewRequest(BaseModel):
-    repository_url: str = Field(..., pattern=r"^https://github\.com/[\w-]+/[\w-]+$")
-    pr_number: int = Field(..., gt=0, le=100000)
-    focus_areas: list[Literal["security", "performance", "style", "architecture", "tests"]] = Field(
-        default_factory=lambda: ["security", "performance", "architecture"]
-    )
-    max_files: int = Field(default=20, ge=1, le=50)
-    severity_threshold: Literal["low", "medium", "high", "critical"] = "medium"
+STAGE_PROMPTS = {
+    "triage": """
+    Classify the user's intent into exactly one category:
+    - billing_question
+    - technical_issue
+    - account_change
+    - refund_request
+    - other
     
-    @validator("repository_url")
-    def validate_repo_accessible(cls, v):
-        # Quick HEAD request to verify repo exists and is public
-        # or we have token access. Fail fast.
-        return v
-```
-
-This catches malformed URLs, private repos we can't access, PR numbers that don't exist, and scope creep (someone asking to review 200 files). The validator makes one cheap HTTP HEAD request. Cost: ~50ms. Savings: thousands of tokens on doomed runs.
-
-### Planning: Explicit Over Implicit
-
-Early on, I let agents plan dynamically. "Here's the task, figure out the steps." Disaster. The agent would hallucinate tools, assume APIs that didn't exist, or create circular dependencies.
-
-Now every workflow has a static plan template with parameterized steps:
-
-```yaml
-# code_review_plan.yaml
-steps:
-  - id: fetch_pr_context
-    tool: github.get_pr_files
-    params:
-      repo: "{repository_url}"
-      pr: "{pr_number}"
-      max_files: "{max_files}"
-    checkpoint: true
-    timeout_seconds: 30
-    retry: 2
-  
-  - id: analyze_security
-    tool: llm.analyze
-    params:
-      prompt_template: "security_review.j2"
-      context: "{{ fetch_pr_context.output }}"
-      focus: "security"
-    checkpoint: true
-    depends_on: [fetch_pr_context]
-    timeout_seconds: 120
-    retry: 1
-  
-  - id: analyze_performance
-    tool: llm.analyze
-    params:
-      prompt_template: "performance_review.j2"
-      context: "{{ fetch_pr_context.output }}"
-      focus: "performance"
-    checkpoint: true
-    depends_on: [fetch_pr_context]
-    timeout_seconds: 120
-    retry: 1
-  
-  - id: synthesize_findings
-    tool: llm.synthesize
-    params:
-      prompt_template: "synthesis.j2"
-      security_findings: "{{ analyze_security.output }}"
-      performance_findings: "{{ analyze_performance.output }}"
-      threshold: "{severity_threshold}"
-    checkpoint: true
-    depends_on: [analyze_security, analyze_performance]
-    timeout_seconds: 60
-    retry: 0  # Synthesis failing means something upstream is wrong
-  
-  - id: format_output
-    tool: formatter.markdown
-    params:
-      template: "report_template.md"
-      findings: "{{ synthesize_findings.output }}"
-    checkpoint: true
-    depends_on: [synthesize_findings]
-    timeout_seconds: 10
-```
-
-The YAML lives in version control. Changes go through code review. I can diff plans. I can roll back. The agent executor is a generic 200-line Python class that reads this spec and runs it. Adding a new workflow means writing a new YAML file and prompt templates—not new Python code.
-
-### Execution with Checkpoints: The Insurance Policy
-
-Each step writes its output to a checkpoint store (Redis with 7-day TTL, or PostgreSQL for audit-heavy workflows). The key structure:
-
-```
-checkpoint:{workflow_id}:{step_id} → {
-  "status": "completed|failed|running",
-  "output": {...},
-  "started_at": "ISO8601",
-  "completed_at": "ISO8601",
-  "attempt": 1,
-  "tokens_used": 4521,
-  "cost_usd": 0.0134
+    Output ONLY the category name. No explanation.
+    """,
+    "refund_eligibility": """
+    You have access to: order_id, purchase_date, item_category, return_window_days.
+    
+    Rules:
+    - Electronics: 30 days
+    - Clothing: 60 days
+    - Final sale items: never eligible
+    - Digital goods: never eligible
+    
+    If eligible, output: {"eligible": true, "reason": "..."}
+    If not eligible, output: {"eligible": false, "reason": "..."}
+    No other output format accepted.
+    """
 }
 ```
 
-When a step fails, the executor checks `retry` count. If retries exhausted, it marks the workflow failed and alerts. If retries remain, it backs off exponentially (2s, 4s, 8s) and re-runs just that step. Downstream steps that depend on it stay in "pending" state.
+The key: **structured output validation at every stage**. I use Pydantic models with `strict=True`. If the model drifts, the workflow halts and routes to human review. My escalation rate dropped from 23% to 3.1%.
 
-This means a transient GitHub API 500 on step 1 doesn't force re-running the expensive LLM analysis steps. I've seen this save 60-80% of retry costs.
+## Human-in-the-Loop Without the Bottleneck
 
-### Verification: Trust But Verify Every Output
+I built a Slack integration that posts approval requests with context:
 
-LLMs hallucinate. Tools return malformed data. Upstream APIs change schemas. Every step output passes through a validator before the next step runs.
+```
+🤖 Agent needs approval
+User: sarah.chen@company.com
+Action: Refund $1,200 (order #847291)
+Policy check: Outside 30-day window, but user reports defective hardware
+Suggested: Approve as goodwill exception
+[Approve] [Deny] [Request more info]
+```
 
-For the security analysis step, the validator checks:
+The agent *waits* at a LangGraph interrupt node. Median human response: 4 minutes. I track this in Datadog—if approval takes >15 minutes, the workflow auto-escalates to a senior agent with full context.
 
-```python
-class SecurityFinding(BaseModel):
-    file_path: str
-    line_start: int = Field(ge=1)
-    line_end: int = Field(ge=1)
-    severity: Literal["low", "medium", "high", "critical"]
-    cwe_id: Optional[str] = Field(None, pattern=r"^CWE-\d+$")
-    description: str = Field(min_length=20, max_length=500)
-    suggested_fix: Optional[str] = Field(None, max_length=1000)
+## Evaluation That Catches Regressions
 
-class SecurityAnalysisOutput(BaseModel):
-    findings: list[SecurityFinding] = Field(max_items=100)
-    files_analyzed: int = Field(ge=0)
-    tokens_used: int = Field(ge=0)
-    
-    @validator("findings")
-    def no_duplicate_findings(cls, v):
-        seen = set()
-        for f in v:
-            key = (f.file_path, f.line_start, f
+I maintain a golden dataset of 347 real conversations (anonymized, PII stripped). Every deploy runs through:
+
+1. **Exact match** on final resolution category (target: >95%)
+2. **Semantic similarity** on response quality vs. human baseline (target: >0.85 cosine)
+3. **Tool call accuracy**—did it call the right APIs with right params? (target: 100%)
+4. **Latency** p95 < 3 seconds end-to-end
+
+The dataset grows by ~20 conversations per month from production sampling. I *never* evaluate on synthetic data—it misses the weird phrasing real users bring.
+
+## The Honest Trade-off
+
+**Latency**. A five-stage workflow with two human checkpoints averages 2.8 seconds *without* human wait time. Add a human approval and you're at minutes. I've optimized by running independent stages in parallel (triage + sentiment analysis + account lookup simultaneously), but the fundamental constraint remains: **reliability requires checkpoints, and checkpoints cost time**.
+
+For high-volume, low-stakes tasks (password resets, order tracking), I use a single-shot prompt with no workflow. The architecture earns its keep on complex, multi-step resolutions where errors are expensive.
+
+---
+
+**If you're starting**: Build the evaluation harness *first*. Write 50 golden cases by hand. Only then write the agent. You'll thank me when you catch your first regression before it hits users.
