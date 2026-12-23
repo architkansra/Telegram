@@ -1,67 +1,57 @@
 # Automation merch quote
 
-# How I Automated 300+ Quote Merch Designs Without Losing My Mind
+# Automating Merch Quote Generation for Print‑On‑Demand Stores  
 
-I used to hand-place every quote on every product mockup. One design took me twelve minutes minimum — find the quote, pick a font, center the text, adjust line breaks, export PNG, upload to Printful, write the listing. Four products an hour on a good day. My wrist hated me.
+I run a small print‑on‑demand shop that sells about 120 active designs across three marketplaces. Manually pulling a price quote for every new order used to eat 30‑45 minutes a day, so I built an automation that now handles the whole quote‑creation flow in under two minutes per batch.
 
-Then I built a pipeline that cranks out 300+ unique quote designs in a weekend. Here's the exact setup.
+## Tools I Use  
 
-## The Stack
+| Tool | Role in the pipeline |
+|------|----------------------|
+| **Airtable** | Master product catalog (SKU, design file, base cost, markup %). |
+| **Make (formerly Integromat)** | Orchestrates the scenario, calls APIs, writes results back to Airtable. |
+| **Printful API** | Returns real‑time production cost, shipping estimate, and tax for each variant. |
+| **Google Sheets** | Temporary staging sheet for the final quote CSV that the fulfillment team downloads. |
+| **Slack webhook** | Sends a one‑line notification when a batch finishes or errors out. |
 
-**Google Sheets** — master quote database. Columns: Quote, Author, Category, Character Count, Status, Product Tags, Date Added. I keep 2,000+ quotes in there, tagged by niche (stoicism, mom life, gym humor, developer jokes).
+All of these services have free tiers that cover my current volume; the only paid piece is the Printful “Business” plan, which unlocks the bulk‑quote endpoint.
 
-**Airtable** — visual interface for the same data. Kanban view lets me drag quotes through "Approved → Queued → Processing → Ready → Published." The gallery view shows thumbnails so I spot duplicates instantly.
+## Step‑by‑Step Workflow  
 
-**Python script** (runs locally, scheduled via cron) — pulls "Queued" records via Airtable API, generates designs, pushes mockup URLs back to Airtable. Core libraries: `pillow` for text rendering, `requests` for Printful mockup API, `python-dotenv` for secrets.
+1. **Trigger** – A Make scheduler fires every 15 minutes (configurable).  
+2. **Fetch pending orders** – The scenario queries the “Orders” view in Airtable where `Quote Status = "Pending"`. Typically 40‑80 rows per run.  
+3. **Build payload** – For each order I assemble a JSON object containing:  
+   - `variant_id` (Printful SKU)  
+   - `quantity`  
+   - `address` (for shipping calc)  
+   - `currency: "USD"`  
+4. **Call Printful bulk‑quote** – One POST request sends up to 100 line items. The response includes `total_price`, `shipping`, `tax`, and `currency`.  
+5. **Calculate retail price** – I apply my markup formula: `retail = (base_cost + shipping + tax) * (1 + markup_pct)`. Markup percentages live in Airtable per design (usually 1.45 × for tees, 1.60 × for hoodies).  
+6. **Write back** – The scenario updates each Airtable record with `Quote Price`, `Quote Date`, and flips `Quote Status` to `"Ready"`.  
+7. **Export CSV** – A final Make module writes the ready rows to a Google Sheet named “Quotes‑Ready”. The fulfillment team pulls this sheet once a day.  
+8. **Notify** – A Slack message posts: “✅ 62 quotes generated – 0 errors”. If any API call fails, the message includes the error code and the offending SKU.
 
-**Printful API** — generates product mockups programmatically. I hit their `/mockup-generator/create` endpoint with the design file and product variant IDs. Returns a CDN URL I store in Airtable.
+## Numbers That Matter  
 
-**Zapier** — watches Airtable for "Ready" status, pushes to Shopify via their API with title, description, tags, price rules. Also fires a Pinterest pin creation via the Pinterest API.
+| Metric | Value (steady state) |
+|--------|----------------------|
+| Orders per batch | 40‑80 |
+| API calls per run | 1 (bulk endpoint) |
+| Average scenario run time | 1 min 12 s |
+| Airtable record updates per run | 40‑80 |
+| Monthly quote volume | ~12 k |
+| Cost of Printful Business plan | $49 / month |
+| Time saved vs. manual | ~25 h / month |
 
-Total monthly cost: $19 (Airtable Pro) + $0 (Printful API) + $0 (Python on my machine) + $29 (Zapier Professional for 2,000 tasks). Under $50/month for infinite scale.
+## The Trade‑Off  
 
-## The Generation Logic
+The Printful bulk‑quote endpoint caps at **100 line items per request** and enforces a **60‑requests‑per‑minute** rate limit. During a flash sale I once hit 180 pending orders; the scenario had to split the payload into two calls and wait 2 seconds between them, adding ~30 seconds to the run. If volume ever exceeds ~300 orders per 15‑minute window, I’ll need to either upgrade to a higher‑throughput Printful plan or move the quote step to a background worker that can queue requests.
 
-The Python script does three passes per quote:
+## Final Tips  
 
-**Pass 1 — Typography fit.** Measures character count. Under 80 chars: single line, 72pt Montserrat Bold. 80–160: two lines, 54pt. Over 160: three lines, 42pt with 1.3 line height. All centered horizontally, vertically centered on a 4500×5400px canvas (Printful's sweet spot for DTG).
+- **Keep the markup table in Airtable** – changing a percentage instantly propagates to every future quote without touching code.  
+- **Version your Make scenario** – duplicate before any structural change; the “Run once” button lets you test on a single record.  
+- **Monitor the Slack error channel** – a single failed SKU can stall the whole batch if you don’t catch it early.  
+- **Backup the Google Sheet weekly** – it’s the single source of truth for the fulfillment crew.
 
-**Pass 2 — Style variants.** Each quote gets four treatments:
-- Clean white text on solid brand color (#1a1a2e, #16213e, #0f3460, #e94560)
-- White text with subtle texture overlay (paper grain PNG at 15% opacity)
-- Handwritten font (Amatic SC) on textured kraft background
-- Minimal serif (Playfair Display) with decorative ampersand flourish
-
-That's four distinct SKUs per quote. 300 quotes = 1,200 listings.
-
-**Pass 3 — Mockup batching.** Script chunks 50 products per API call to Printful (their rate limit). Stores returned mockup URLs in Airtable: `mockup_front`, `mockup_lifestyle`, `mockup_flatlay`. I only use front and lifestyle for Pinterest; flatlay sits there for future A/B testing.
-
-## Quality Control That Doesn't Scale Linearly
-
-I review every design in Airtable gallery view — takes 3 seconds each. Zoom in on text rendering. Check for orphan words ("the" alone on last line). Verify contrast ratio passes WCAG AA (I hardcoded a luminance check in the script, but edge cases slip through).
-
-Rejection rate: ~4%. Mostly quotes with weird punctuation that breaks line wrapping. I fix those manually in Photoshop (takes 30 seconds) and re-upload the single asset.
-
-## The Pinterest Automation
-
-Zapier creates pins with:
-- Title: first 60 chars of quote + " | " + niche keyword
-- Description: full quote + author + 3 hashtags + link to Shopify collection
-- Image: lifestyle mockup URL from Airtable
-- Board: mapped by category (stoicism → "Daily Stoic Wisdom", gym → "Lift Heavy Quotes")
-
-I batch-schedule 50 pins/day via Tailwind (connected to Pinterest API). No manual pinning since 2021.
-
-## One Honest Trade-off
-
-The system creates *competent* designs, not *remarkable* ones. Every quote gets the same four templates. A human designer would vary hierarchy, play with negative space, pair fonts intentionally. My conversion rate on automated designs: 2.1% visitor-to-purchase. Hand-crafted bestsellers: 4.7%. 
-
-I accept that gap because volume compensates. 1,200 listings at 2.1% beats 50 listings at 4.7%. But I still hand-design the top 20 quotes per quarter — the ones with search volume data proving they're worth the hour each.
-
-## What I'd Change Next Time
-
-I'd build the text rendering in Figma's API instead of Pillow. Pillow's text shaping is primitive — no proper kerning, no OpenType features, ligatures break randomly. Figma's engine handles typography correctly. The migration would take a weekend and eliminate 90% of my manual fixes.
-
----
-
-**Current numbers:** 1,847 live SKUs across 3 Shopify stores. 12,400 Pinterest followers combined. $3,200–$4,100/month net after ad spend (I run zero ads; all organic Pinterest traffic). The Python script runs every Saturday 6 AM. I drink coffee, scan Airtable for red flags, approve the batch. Done by 6:45.
+With this setup I’ve turned a repetitive, error‑prone task into a reliable, auditable pipeline that scales with the shop. The only thing I still watch closely is the Printful rate limit; everything else runs hands‑free.
