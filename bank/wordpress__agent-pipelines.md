@@ -1,117 +1,54 @@
 # Agent pipelines
 
-# Building Reliable Agent Pipelines: A Practical Walkthrough
+# Agent Pipelines: Building Reliable Automation Workflows
 
-I’ve spent the last few years wiring together language‑model agents for everything from data‑extraction pipelines to multi‑step customer‑support bots. The pattern that keeps showing up is a **pipeline** – a directed sequence of specialized agents that each own a single, well‑defined task. Below is the exact structure I use, the tools that make it reproducible, and the one trade‑off I still wrestle with.
+Last month I spent three days debugging an agent pipeline that was supposed to handle customer support tickets automatically. What I thought would be a simple forward-through-the-API setup turned into a cascade of failed intents, misunderstood contexts, and agents talking past each other. The experience taught me that agent pipelines aren't just about connecting components—they're about building reliable handoff points between different stages of decision-making.
 
----
+The core challenge I keep running into is state management. When an agent passes work to another agent, the receiving agent needs enough context to make decisions without having to reconstruct everything from scratch. In my support ticket example, the first agent would extract key information like customer tier, issue category, and urgency level, but then it would truncate that context when forwarding to the resolution agent. The result? The resolution agent would ask the customer the same questions the first agent had already answered.
 
-## Why a pipeline instead of a single “super‑agent”?
+Here's how I structured a more reliable pipeline after the rewrite:
 
-| Reason | What it looks like in practice |
-|--------|--------------------------------|
-| **Isolation of failure** | If the summarizer crashes, the extractor still finishes and I can retry just that step. |
-| **Prompt‑size control** | Each agent sees only the context it needs (≈ 1 k tokens) instead of a 30 k‑token monolith. |
-| **Reuse** | The same “entity‑normalizer” agent serves three different pipelines without code duplication. |
-| **Observability** | I can log latency, token usage, and error rates per stage – essential when the bill arrives. |
+## The Three-Stage Pattern
 
----
+Stage 1: **Information Extraction** - One agent handles everything related to understanding the input. For a customer email, that means parsing sentiment, identifying key entities, mapping to known issue categories, and flagging any explicit priorities. I use a structured JSON output with confidence scores on each field. If the confidence falls below 0.7, the pipeline routes to human review rather than guessing.
 
-## Core components I always include
+Stage 2: **Decision Routing** - This agent takes the structured data from stage one and determines the next action. It's essentially a sophisticated switch statement, but with nuance. A high-confidence extraction of a billing issue from a premium customer might route directly to billing specialists, while a low-confidence extraction of a technical issue goes to general support.
 
-1. **Ingress agent** – pulls raw input (email, PDF, API payload) and emits a clean JSON envelope.  
-2. **Validator agent** – runs a schema check (JSON‑Schema + a few regex rules). Returns `valid: true/false` plus a list of violations.  
-3. **Processor agents** – one per business step (e.g., *extract‑entities*, *classify‑intent*, *generate‑reply*).  
-4. **Aggregator agent** – merges the processor outputs into the final response object.  
-5. **Egress agent** – formats the envelope for the downstream system (REST callback, message queue, email template).
+Stage 3: **Action Execution** - The final agent actually performs the work. This could be making API calls, generating responses, or updating records. Crucially, this agent gets the full history of what came before it, not just the final decision from stage two.
 
-Each agent is a **stateless function** that receives the envelope, mutates a dedicated key, and returns the updated envelope. No global state, no hidden side‑effects.
+## Implementation Details
 
----
+I built this using LangChain's RunnableSequence with custom parsers between each stage. Each agent returns a standardized format:
 
-## Step‑by‑step build (my current “default” pipeline)
-
-| Step | Agent name | Tool / library | Prompt size | Retry policy |
-|------|------------|----------------|------------|--------------|
-| 1 | `ingress` | Python 3.11 + `pydantic` | 0 tokens (pure code) | 0 retries – fail fast |
-| 2 | `validator` | `jsonschema` + custom regex | 0 tokens | 1 retry with exponential back‑off (2 s, 4 s) |
-| 3 | `extract_entities` | **LangChain** `ChatOpenAI` (gpt‑4‑turbo) | 1 200 tokens | 2 retries, max‑tokens 500 |
-| 4 | `classify_intent` | **AutoGen** `AssistantAgent` | 800 tokens | 1 retry |
-| 5 | `generate_reply` | **CrewAI** `Task` + `Agent` | 1 500 tokens | 2 retries |
-| 6 | `aggregate` | Pure Python (merge dicts) | 0 tokens | 0 retries |
-| 7 | `egress` | `httpx` async POST | 0 tokens | 3 retries, jitter 0‑1 s |
-
-**Typical latency** (cold start, 4 k‑token input): 3.2 s total, 0.4 s per LLM agent on average.  
-**Token cost** per run (gpt‑4‑turbo pricing): ≈ $0.018.
-
----
-
-## Minimal reproducible example (LangChain + AutoGen)
-
-```python
-# pipeline.py
-from typing import Dict, Any
-from pydantic import BaseModel, ValidationError
-from langchain.chat_models import ChatOpenAI
-from langchain.schema import HumanMessage
-import jsonschema, httpx, asyncio, os
-
-# ---------- 1. Envelope ----------
-class Envelope(BaseModel):
-    raw: str
-    payload: Dict[str, Any] = {}
-    errors: list[str] = []
-
-# ---------- 2. Validators ----------
-SCHEMA = {
-    "type": "object",
-    "required": ["customer_id", "message"],
-    "properties": {
-        "customer_id": {"type": "string"},
-        "message": {"type": "string", "minLength": 1}
+```json
+{
+  "stage_output": {
+    "primary_task": "extract_entities",
+    "confidence": 0.92,
+    "data": {
+      "entities": ["billing", "refund"],
+      "sentiment": "negative",
+      "urgency": "medium"
+    },
+    "next_stage": "decision_routing",
+    "metadata": {
+      "processing_time_ms": 1247,
+      "model_version": "gpt-4-turbo-2024-04-09"
     }
+  }
 }
+```
 
-def validate(env: Envelope) -> Envelope:
-    try:
-        jsonschema.validate(env.payload, SCHEMA)
-    except jsonschema.ValidationError as e:
-        env.errors.append(str(e))
-    return env
+The pipeline continues until `next_stage` is "complete" or "human_review". I added circuit breakers after every three stages—if any agent takes longer than 30 seconds, the entire pipeline times out and alerts my team.
 
-# ---------- 3. LLM agents ----------
-llm = ChatOpenAI(model="gpt-4-turbo", temperature=0, max_tokens=500)
+## One Hard Limitation
 
-ENTITY_PROMPT = """
-Extract the following fields from the customer message:
-- product_name
-- issue_type (billing, technical, shipping)
-Return JSON only.
-Message: {msg}
-"""
+The biggest constraint I've found is that agent pipelines work best with well-defined, predictable workflows. When I try to use them for truly ambiguous problems where the solution path isn't clear until you get deeper into the process, the pipeline either loops endlessly trying to resolve uncertainty or produces garbage output with high confidence. For those cases, I still fall back to human judgment or simpler rule-based automation.
 
-INTENT_PROMPT = """
-Classify the intent of the message into one of:
-[refund_request, technical_support, order_status, other]
-Return a single label.
-Message: {msg}
-"""
+The pipeline approach shines when you're doing tasks that require different types of intelligence: pattern recognition, decision-making under constraints, and precise execution. Customer service triage, content moderation, and data validation are all good fits. Creative writing, strategic planning, and complex problem-solving are not.
 
-def extract_entities(env: Envelope) -> Envelope:
-    msg = env.payload["message"]
-    resp = llm([HumanMessage(content=ENTITY_PROMPT.format(msg=msg))])
-    env.payload["entities"] = eval(resp.content)   # safe because we control prompt
-    return env
+## Monitoring and Debugging
 
-def classify_intent(env: Envelope) -> Envelope:
-    msg = env.payload["message"]
-    resp = llm([HumanMessage(content=INTENT_PROMPT.format(msg=msg))])
-    env.payload["intent"] = resp.content.strip()
-    return env
+I log every stage transition with full context preservation. When something goes wrong, I can replay the exact sequence of decisions that led to the failure. This has cut my debugging time from hours to minutes, though it means storing more data than I initially thought necessary. My current setup keeps 30 days of detailed logs, which takes about 2GB of storage—worth it for the visibility.
 
-# ---------- 4. Aggregator ----------
-def aggregate(env: Envelope) -> Envelope:
-    env.payload["final"] = {
-        "customer_id": env.payload["customer_id"],
-        "entities": env.payload.get("entities", {}),
-        "intent":
+The key insight from building multiple pipelines is that reliability comes from designing for failure, not preventing it. Every stage should assume the previous stage might have failed, and every output should include enough metadata for debugging when things go sideways.
