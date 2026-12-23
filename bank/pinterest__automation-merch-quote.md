@@ -1,33 +1,25 @@
 # Automation merch quote
 
-# Automating Merch Quotes: The Workflow That Cut My Quote Time From 30 Minutes to 4
+# Automating Merch Quotes: How I Cut Quote Time from Hours to Minutes
 
-I run a small custom merchandise shop. For the first two years, every quote was manual: open the supplier portal, plug in sizes, quantities, colors, shipping zone, then copy the result into a spreadsheet, then into an email. Thirty minutes per quote, sometimes more when the client wanted three colorways compared. I was losing deals because I couldn't reply fast enough.
+Before I automated the process, quoting merchandise for new clients ate most of my mornings. A single request meant opening three supplier portals, copying unit costs into a spreadsheet, adding decoration fees, and emailing a PDF. On busy days that was easily four hours of repetitive work.
 
-Here's the exact automation I built. It's not fancy. It just removes the human middleman between "client asks" and "client gets a number."
+Now I run the same flow in under five minutes.
 
-## The Stack
+## The bottleneck
 
-- **Typeform** for intake (free tier, 10 questions max, enough for size breakdowns)
-- **Zapier** (core plan, $19.99/mo) connecting Typeform → Google Sheets → email
-- **A Google Sheet** with pre-built price matrices per supplier
-- **Gmail** with a templated reply
+The slow part was never the math. It was hunting for blanks, checking minimums, and re-entering the same client details. Every quote needed five pieces of data: product style, quantity, decoration method, shipping zone, and turnaround. I was retyping all five every time.
 
-Total cost: about $20/month. Time to build: one weekend.
+## What I automated
 
-## The Flow
+I built a simple pipeline that turns a form submission into a priced quote without me touching it.
 
-1. Client fills the Typeform: product type, quantity, sizes, colors, ship-to zip.
-2. Zapier pushes the row into my master sheet, auto-tagging the supplier column based on product type (tees → Supplier A, hats → Supplier B).
-3. A VLOOKUP against the price matrix returns unit cost, setup fee, and estimated shipping.
-4. Zapier sends me a Slack ping with the computed quote; I review and hit "send" on the Gmail template, which already has the numbers populated.
+1. **Intake form** — A short Google Form collects the five data points. Clients pick from dropdowns instead of typing free text, which keeps the inputs clean.
+2. **Lookup sheet** — A Google Sheet holds my cost table: blank cost, print cost, embroidery cost, and shipping by zone. Each row is keyed by style number.
+3. **Quote generator** — An Apps Script reads the form response, looks up costs, applies my markup, and writes a formatted quote into a Google Doc template.
+4. **Delivery** — The script emails the PDF to the client and logs the quote in my CRM tab.
 
-That's it. The quote itself still gets my eyes, but the math is done.
+## Tools I used
 
-## The Honest Trade-off
-
-This works beautifully for standard items. It breaks the moment a client asks for something off-menu — embroidered patches on a weird placement, custom packaging, rush turnaround. Those still take me 20-30 minutes and I quote them by hand. Automating the edge cases would mean maintaining a matrix so complex it'd be faster to just quote manually. I accepted the 80/20: automate the common 80, keep the human 20.
-
-## One Number That Matters
-
-Before: ~30 quotes/week max, ~12 hours. After: ~90 quotes/week, ~3 hours. I didn't hire anyone. I just stopped doing arithmetic a machine could do.
+- Google Forms + Sheets + Docs (free)
+- Google Apps Script
