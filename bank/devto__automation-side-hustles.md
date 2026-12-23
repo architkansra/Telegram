@@ -2,89 +2,114 @@
 
 # How I Built Three Automation Side Hustles That Actually Pay the Bills
 
-I've been automating things for other people since 2019. Not the "passive income" fantasy you see on YouTube—real, boring, recurring revenue from scripts that handle tedious work businesses hate doing manually.
+---
 
-Here's what actually works, what doesn't, and the numbers behind each.
+I've been building automation side projects for six years. The first two failed completely. The third pays my mortgage. Here's what actually works, what doesn't, and the specific tools I use.
+
+## The Three That Work
+
+### 1. PDF Processing Pipeline for Real Estate Agents
+
+**Monthly revenue:** $2,400–$3,100  
+**Time investment:** 4 hours/month maintenance  
+**Stack:** Python, pdfplumber, Zapier, Google Sheets API
+
+Real estate agents drown in PDFs—contracts, disclosures, inspection reports. They need specific data extracted into their CRM. I built a pipeline that watches a shared Google Drive folder, extracts structured data from new PDFs, and pushes it to their follow-up system.
+
+**The concrete workflow:**
+1. Agent drops PDF in "Processing" folder
+2. Cloud function triggers on file creation
+3. `pdfplumber` extracts tables and form fields
+4. Regex patterns pull: property address, purchase price, contingency dates, agent commission split
+5. Clean JSON pushes to their CRM via webhook
+6. Original file moves to "Processed" folder
+
+**Pricing model:** $197/month per agent, capped at 500 documents. Most agents process 150–300/month. I have 14 agents on retainer.
+
+**The hard part:** PDFs are chaos. One brokerage uses a custom form builder that positions fields differently per template. I spend 2–3 hours quarterly updating extraction logic for their new forms.
+
+### 2. Etsy Shop Order Automation for Digital Products
+
+**Monthly revenue:** $1,800–$2,200  
+**Time investment:** 1 hour/month  
+**Stack:** Node.js, Etsy API, Printful API, Airtable
+
+A friend sells wedding planner templates. She was manually downloading orders, personalizing PDFs with buyer names/dates, uploading to Google Drive, emailing links. Three hours per order at peak season.
+
+**What I built:**
+- Webhook catches new Etsy orders
+- Checks Airtable for existing customer record
+- Generates personalized PDF using `pdf-lib` with merge fields
+- Uploads to Google Drive, creates shareable link
+- Updates Etsy order with download link via API
+- Logs everything in Airtable for her bookkeeper
+
+**Revenue model:** She pays me 15% of gross sales (averages $1,200/month) plus $200/month maintenance. I own the code; she owns the customer relationship.
+
+**Limitation:** Etsy's API rate limits are brutal during holiday rushes. I've had orders queue for 4+ hours. Built a retry queue with exponential backoff, but it's still a bottleneck I can't fully control.
+
+### 3. LinkedIn Lead Enrichment for B2B Agencies
+
+**Monthly revenue:** $3,500–$4,800  
+**Time investment:** 6 hours/month  
+**Stack:** Python, Selenium (headless), Apollo.io API, PostgreSQL, n8n
+
+Agencies buy lead lists but get garbage data—wrong titles, stale emails, no company size. I enrich their CSV exports with verified data before their SDRs touch them.
+
+**Pipeline:**
+1. Agency uploads CSV to shared folder (or I pull via API)
+2. n8n workflow normalizes columns, deduplicates
+3. For each row: query Apollo for current title, verified email, company headcount, tech stack
+4. Cross-reference with LinkedIn public profile (headless browser, careful rate limiting)
+5. Score leads: 0–100 based on ICP match
+6. Output enriched CSV + summary report
+
+**Pricing:** $0.18 per enriched lead, $500 minimum. Average agency sends 2,000–3,000 leads/month.
+
+**The trade-off:** LinkedIn scraping is a cat-and-mouse game. I've had two IP blocks in three years. Now I rotate residential proxies ($180/month) and limit to 30 profiles/hour per IP. It works, but it's the fragile part of the stack.
 
 ---
 
-## The Three That Stuck
+## Tools I Actually Use (Not Just Recommend)
 
-### 1. Shopify Order → Google Sheets → Email Digest
+| Category | Tool | Why |
+|----------|------|-----|
+| Orchestration | n8n (self-hosted) | Visual workflows, runs on my $6 DigitalOcean droplet, no per-execution fees |
+| Scheduling | cron + systemd timers | Simpler than Celery for my volumes |
+| Monitoring | Uptime Kuma + custom webhook alerts | Free, runs alongside n8n, pings me on Telegram when jobs fail |
+| Secrets | Bitwarden CLI | Injects API keys at runtime, nothing in code |
+| Testing | pytest + vcrpy | Records real API responses, replays offline |
 
-**The problem:** A client running a mid-sized Shopify store (200–400 orders/day) needed daily sales summaries for their warehouse team and accountant. They were manually exporting CSVs every morning at 6 AM.
-
-**The build:** A Node.js script running on a $5 DigitalOcean droplet, triggered by cron at 5:30 AM. Uses the Shopify Admin API (REST, not GraphQL—simpler for this use case), pulls orders with `financial_status:paid` and `fulfillment_status:unfulfilled`, writes to a Google Sheet via the Sheets API v4, then sends a formatted email via SendGrid.
-
-**Time to first dollar:** 3 weeks (2 weeks building, 1 week testing with their data)
-
-**Monthly revenue:** $380/month (retainer for maintenance + $50/month for "priority fixes")
-
-**Stack:** Node 18, `shopify-api-node`, `googleapis`, `sendgrid`, PM2 for process management
-
-**The catch:** Shopify API rate limits (2 calls/second on REST) mean the script takes 12–15 minutes for 400 orders. I built in exponential backoff and a checkpoint system so it resumes if the droplet restarts mid-run. Still, if they hit a flash sale (800+ orders), the digest arrives late. I charge extra for a dedicated worker queue—but they haven't upgraded yet.
+**Hosting costs total:** ~$45/month for everything. Three $6 droplets, one $12 managed Postgres, proxies.
 
 ---
 
-### 2. Real Estate Lead Scraper → Airtable CRM
+## How I Get Clients
 
-**The problem:** A property investor buying off-market deals needed leads from county tax delinquency lists, probate filings, and eviction records. Three different county websites, zero APIs, all behind Cloudflare.
+No cold email. No Upwork. Three channels:
 
-**The build:** Python + Playwright (headless Chromium) running on a Railway hobby plan ($5/month). Three separate scrapers, each handling:
-- Pagination quirks (one site uses POST with hidden form tokens, another uses infinite scroll)
-- CAPTCHA challenges (2Captcha integration, $0.002/solve)
-- Data normalization into a shared schema: `owner_name`, `property_address`, `mailing_address`, `phone`, `email`, `source`, `scraped_at`
-
-**Time to first dollar:** 6 weeks (scrapers are fragile; county sites change markup quarterly)
-
-**Monthly revenue:** $650/month (base) + $150–$400/month in "site broke, fix it now" fees
-
-**Stack:** Python 3.11, Playwright, `airtable-python-wrapper`, 2Captcha, Railway
-
-**The catch:** Maintenance is the real cost. Every 3–4 months, one county redesigns their site and the scraper breaks. I spend 2–6 hours fixing it, usually on a weekend. The client knows this and pays the emergency rate. If I got hit by a bus, they'd be screwed—I've documented the selectors and flow, but Playwright scripts need a human to debug DOM changes. That's the single point of failure.
-
----
-
-### 3. Invoice PDF → QuickBooks Online Line Items
-
-**The problem:** A landscaping company receives 50–80 vendor invoices/month as PDFs. Their bookkeeper was manually typing line items into QBO.
-
-**The build:** A two-step pipeline:
-1. **Extraction:** AWS Textract (async API) pulls tables from PDFs. I wrote a post-processor that handles Textract's tendency to split merged cells and misread handwritten numbers.
-2. **Import:** QuickBooks Online API v3 creates `Bill` objects with line items. Idempotency key = `vendor_name + invoice_number + total_amount` prevents duplicates on re-runs.
-
-**Time to first dollar:** 4 weeks (Textract tuning took longer than the QBO integration)
-
-**Monthly revenue:** $420/month flat retainer
-
-**Stack:** Python, `boto3`, `quickbooks-python`, Redis (for idempotency keys), hosted on Fly.io ($3/month)
-
-**The catch:** Textract accuracy on handwritten fields hovers at 87%. The bookkeeper still reviews every bill before syncing. I built a "confidence score" dashboard so they only spot-check low-confidence extractions, but it's not hands-off. They save ~10 hours/month, not the 20 they hoped for.
-
----
-
-## What I'd Tell My Past Self
-
-**Charge for monitoring, not just code.** Every client asks "what if it breaks?" Build observability in from day one: structured logs (I use `pino` + Loki/Grafana free tier), alerting on failure (PagerDuty free tier → SMS), and a health endpoint the client can bookmark. I charge $50–$100/month for this. It pays for the infrastructure and buys me sleep.
-
-**Spec the escape hatch.** Every contract includes: "Client receives all source code, infrastructure-as-code (Terraform), and a 30-minute walkthrough. If I disappear, you can deploy this yourself or hire someone else." Two clients have taken me up on the walkthrough. Zero have fired me.
-
-**Say no to "just add this one field."** Scope creep kills automation margins. I quote a fixed price for the agreed spec. Changes = new quote, minimum 2-hour block. One client tried to negotiate this away—I walked. They came back three weeks later.
-
-**The platform risk is real.** Two of these three hustles depend on APIs I don't control (Shopify, QuickBooks, Airtable). If any of them deprecate an endpoint or change pricing, I have to rebuild. I keep 20% of revenue in a "rebuild fund" and review API changelogs monthly.
+1. **Referrals from agency owners** I met at a local coworking space in 2019. They introduce me when their ops person quits.
+2. **Niche Facebook groups** for real estate agents and Etsy sellers. I answer automation questions for free. When someone posts "I'm drowning in PDFs," three people tag me.
+3. **One technical blog post per quarter** on my personal site. Not SEO content—case studies with code snippets. The PDF pipeline post brought four agents directly.
 
 ---
 
 ## The Honest Limitation
 
-**This doesn't scale past ~$3k/month without hiring.**
+**I cannot scale past ~$12K/month without hiring.**
 
-Each hustle caps at 1–2 clients because:
-- Custom scrapers can't be productized (every county site is different)
-- API integrations need per-client credential management and data isolation
-- Maintenance burden grows linearly with clients
+Each hustle requires domain knowledge I hold in my head. The real estate PDF parser knows 47 brokerage-specific form quirks. The Etsy automation knows exactly how my friend's template variables map. The LinkedIn enricher knows which Apollo fields lie.
 
-I've tried templating. Built a "Shopify → Sheets" boilerplate. Still takes 8–12 hours to customize per store (webhook config, field mapping, email template, testing). At my rate, that's $1,200–$1,800 setup—too high for most small merchants, too low for agencies.
+Documenting this for a contractor would take 80+ hours per project. Training someone to maintain the LinkedIn scraper without getting banned? Another 40 hours. At current margins, hiring eats all the profit.
 
-The only way past this ceiling is either:
-1. **Product
+So I stay small. I turn down work. I raise prices until demand matches my capacity. It's a lifestyle business, not a startup—and that's exactly what I wanted.
+
+---
+
+## If You're Starting Today
+
+Pick **one** painful, repetitive process in an industry you already understand. Not "automation" broadly. "Automating invoice data entry for HVAC contractors using ServiceTitan."
+
+Build it for one person. Charge them. Make it survive their edge cases. Then find the second person.
+
+The money is in the specificity. The general "I automate things" market doesn't exist.*Want to see the actual n8n workflow for the PDF pipeline? I've open-sourced a sanitized version [on GitHub](https://github.com/yourhandle/pdf-pipeline-template) with the brokerage-specific logic removed.*
