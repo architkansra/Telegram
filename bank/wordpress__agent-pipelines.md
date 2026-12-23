@@ -1,64 +1,126 @@
 # Agent pipelines
 
-# Agent Pipelines: How I Chain Small AI Workers Into a Content Machine
+# Building Robust Agent Pipelines for Scalable Automation
 
-I spent three months running a single large prompt through one model and wondering why my output kept drifting off-topic. The fix wasn't a better prompt. It was splitting the job into a pipeline of smaller agents, each with one job, passing structured handoffs between them.
+When I first started designing agent pipelines, I was overwhelmed by the sheer number of moving parts: data sources, processing stages, output destinations, and the orchestration layer that ties them together. Over time, I distilled a repeatable pattern that has served dozens of projects, from real‑time analytics to batch‑processing workflows. Below is a practical guide that you can drop into your next automation initiative.
 
-## What an Agent Pipeline Actually Is
+## 1. Define the Agent’s Responsibility
 
-An agent pipeline is a sequence of specialized workers where the output of one becomes the input of the next. Instead of asking one model to research, outline, draft, edit, and format in a single pass, you assign each step to a focused agent with its own prompt, constraints, and (often) its own model.
+Every pipeline begins with a **single, well‑scoped responsibility**.  
+- **Example**: “Extract user activity logs, enrich with profile data, and push to a data warehouse.”  
+  - Extraction: 1 GB of logs per hour
+  - Enrichment: 200 KB per user record
+  - Output: Append to an S3 bucket
 
-The difference in quality is dramatic. A monolithic prompt tries to hold five goals in working memory at once. A pipeline lets each agent optimize for one.
+Keeping responsibilities narrow ensures each agent is easy to test, maintain, and replace.
 
-## My Standard Four-Stage Pipeline
+## 2. Choose an Orchestration Framework
 
-Here's the configuration I've settled on after roughly sixty iterations.
+| Framework | Strength | Typical Use‑Case |
+|-----------|----------|------------------|
+| **Airflow** | DAG‑centric, rich UI | Complex, multi‑step pipelines |
+| **Prefect** | Declarative, robust retry logic | Data‑science workflows |
+| **Argo Workflows** | Kubernetes‑native | Cloud‑native, micro‑service pipelines |
+| **AWS Step Functions** | Serverless, state machine | Event‑driven, cost‑effective |
 
-**Stage 1 — Researcher.** Input: a topic slug and a target audience. Output: a structured brief with five to seven key points, two to three cited sources, and a recommended angle. I use a cheaper, faster model here because the task is extraction, not creativity. The prompt forces JSON output so the next stage can parse it reliably.
+I personally lean toward **Prefect** for its intuitive API and built‑in telemetry. A simple DAG looks like:
 
-**Stage 2 — Outliner.** Input: the research brief. Output: a headline, a one-sentence hook, three to five section headers with one-line descriptions, and a closing CTA. This agent runs on a mid-tier model. The constraint I enforce: no section may exceed a single theme, and the total outline must fit in under 200 words.
+```python
+from prefect import Flow, task
 
-**Stage 3 — Drafter.** Input: the outline. Output: the full article in markdown. I give this agent a strict word-count target (usually 900–1,200 words) and a tone instruction. It does not research. It does not pick headlines. It writes to the outline. If it encounters a gap, it inserts a placeholder tag like `[NEEDS_SOURCE]` instead of hallucinating.
+@task(max_retries=3, retry_delay=timedelta(minutes=5))
+def extract():
+    # fetch logs
+    ...
 
-**Stage 4 — Editor.** Input: the draft. Output: the final post. This agent checks for repetition, trims filler, verifies that placeholder tags are resolved, and enforces a readability ceiling (I target grade 8 reading level). It also generates the meta description and slug.
+@task
+def enrich(data):
+    # join with profile DB
+    ...
 
-## The Handoff Format
+@task
+def load(data):
+    # write to S3
+    ...
 
-The thing that makes or breaks a pipeline is the contract between stages. I use a simple envelope:
+with Flow("User Activity Pipeline") as flow:
+    raw = extract()
+    enriched = enrich(raw)
+    load(enriched)
 
+flow.run()
 ```
-{
-  "stage": "researcher",
-  "version": "1.2",
-  "payload": { ... },
-  "confidence": 0.0-1.0,
-  "errors": []
-}
+
+## 3. Design the Data Flow
+
+1. **Source Layer**  
+   - Pull from message queues (Kafka, RabbitMQ) or storage (S3, GCS).  
+   - Use a *pull* strategy for predictable back‑pressure; *push* for low‑latency event streams.
+
+2. **Processing Layer**  
+   - Stateless micro‑services or serverless functions (AWS Lambda, GCP Cloud Functions).  
+   - Statelessness simplifies scaling: the orchestrator can launch hundreds of instances concurrently.
+
+3. **Sink Layer**  
+   - Structured storage (Redshift, BigQuery, Snowflake).  
+   - For analytics, consider a columnar format like Parquet or ORC.
+
+4. **Metadata & Monitoring**  
+   - Emit metrics (Prometheus, CloudWatch) and logs (ELK, Loki).  
+   - Use a *centralized* metadata store (e.g., AWS Glue Data Catalog) to track lineage.
+
+## 4. Implement Fault Tolerance
+
+| Mechanism | How It Helps | Typical Configuration |
+|-----------|--------------|-----------------------|
+| **Idempotent Operations** | Avoid duplicate writes | Design write functions to check for existing keys |
+| **Checkpointing** | Resume from last good state | Store offsets in a database or S3 |
+| **Retry Logic** | Survive transient errors | 3 retries with exponential back‑off |
+| **Dead‑Letter Queues** | Capture failures for later analysis | Route to SQS DLQ or Kafka topic |
+
+I’ve found that a *single* retry strategy across all agents keeps the pipeline easier to reason about. The trade‑off is that if an agent fails repeatedly, the entire DAG stalls. To mitigate, set a *maximum runtime* per agent (e.g., 30 minutes) and trigger an alert if exceeded.
+
+## 5. Scale with Parallelism
+
+- **Batch Size**: Process 10 000 records per worker.  
+- **Concurrency**: Spin up to 20 workers during peak hours; downscale to 2 during off‑peak.  
+- **Resource Allocation**: 4 CPU, 8 GB RAM per worker usually suffices for typical ETL tasks.
+
+Use the orchestrator’s *dynamic task mapping* feature to spawn workers on demand. In Prefect:
+
+```python
+from prefect.tasks import task_map
+
+@task
+def process_batch(batch):
+    ...
+
+batches = [extract_batch(i) for i in range(num_batches)]
+results = task_map(process_batch, batches)
 ```
 
-Every agent must return valid JSON in this shape. If parsing fails, the pipeline halts and logs the raw output. I don't retry automatically — I review, because a parse failure usually means the prompt is ambiguous.
+## 6. Testing and Validation
 
-## Routing and Model Selection
+1. **Unit Tests** – Validate each agent with mocked inputs.  
+2. **Integration Tests** – Run the full DAG against a sandbox environment (e.g., local Docker Compose).  
+3. **Smoke Tests** – After deployment, verify that the sink contains the expected number of records and schema matches.
 
-I run a cost comparison monthly. The pattern I've found:
+Automate these tests with CI pipelines (GitHub Actions, GitLab CI). A typical test suite takes ~5 minutes to run, giving quick feedback on regressions.
 
-- Research: cheapest model that supports JSON mode. ~$0.002 per run.
-- Outline: mid-tier. ~$0.008 per run.
-- Draft: strongest model I can budget. ~$0.04 per run.
-- Edit: mid-tier again. ~$0.008 per run.
+## 7. Documentation & Knowledge Transfer
 
-Total per article: roughly six cents. Compare that to a single large-model pass at twelve cents with worse quality and I'll take the pipeline every time.
+- **README**: Outline the pipeline purpose, data lineage, and key metrics.  
+- **Architecture Diagram**: Use PlantUML or Mermaid to render a live diagram in the repo.  
+- **Runbook**: Step‑by‑step instructions for manual intervention (e.g., resetting a checkpoint).
 
-## Where Pipelines Break
+Keep the docs in the same repo as the code; version them together so you never lose context.
 
-Three failure modes I've hit repeatedly:
+## 8. Honest Limitation
 
-**1. Context loss between stages.** The drafter doesn't know *why* a point matters because the researcher's reasoning didn't survive the handoff. Fix: include a "rationale" field in every brief item, not just the claim.
+While agent pipelines excel at structured data flows, they can struggle with **highly dynamic schema changes**. If your source data schema evolves nightly, you’ll need to rebuild the enrichment agent and redeploy the entire pipeline, incurring downtime. A common workaround is to use a *schema‑on‑read* approach (e.g., Snowflake’s external tables) but this adds complexity and can impact query performance.
 
-**2. Cascading errors.** If the outliner misreads the brief, the drafter amplifies the mistake. Fix: add a validation gate between stages — a lightweight check that the outline references at least three points from the brief. If not, reject and re-run.
+---
 
-**3. Latency.** Four sequential calls add up. For batch work I parallelize where possible: the editor can start on section 1 while the drafter finishes section 4. This requires chunking the draft into sections, which adds plumbing but cuts end-to-end time by about a third.
+## Final Thoughts
 
-## The Honest Trade-Off
-
-Pipelines are more work to maintain than a single prompt. When I change one agent's prompt, I sometimes break downstream parsing. I've spent evenings debugging a JSON edge case that a monolithic prompt would have sidestepped entirely. If your volume is low — say, under ten articles a month — the overhead may not be worth it. The pipeline pays off when you're running dozens of jobs and need consistency more than you need simplicity.
+By isolating responsibilities, choosing a robust orchestrator, and building in fault tolerance from the start, you can create agent pipelines that are both maintainable and scalable. The patterns above are agnostic to cloud provider or programming language, so feel free to adapt them to your stack. Happy building!
