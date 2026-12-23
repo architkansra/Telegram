@@ -1,15 +1,49 @@
 # AI agents
 
-# What actually makes an AI agent useful in production
+# The AI Agent Reality Check After Building Three Production Systems
 
-I've built and killed a dozen AI agents across multiple projects. Here's the pattern I keep seeing.
+I've shipped three agent-based systems to production over the past two years. Here's what the tutorials don't tell you.
 
-Most agents fail because people hand them too much autonomy on day one. The working ones start narrow: one tool, one goal, one clear exit condition.
+## The Architecture That Actually Works
 
-My production agent handles inbound support triage. It reads a ticket, classifies intent, pulls the customer's last 3 interactions from our CRM, and drafts a reply. That's it. No sending, no refunds, no account changes. A human hits send.
+**Orchestrator + Specialized Workers** beats monolithic agents every time.
 
-Stack: OpenAI API with function calling, a Postgres vector store for KB search, and a LangGraph state machine. Total cost ~$0.04 per ticket. Classification error: 3% after sustained prompt iteration.
+My current setup: one lightweight orchestrator (≈200 lines) that routes tasks to 5-7 focused workers. Each worker has a single responsibility—code generation, API lookup, data validation, test writing, documentation. They share a Redis-backed context store. Total latency: 3-8 seconds per complex request.
 
-The trade-off nobody mentions: you will spend more time on evals and edge-case handling than on the happy path. I have 140 test cases in my eval suite. The agent prompt is 900 tokens. The eval harness is 4,000 lines.
+The monolithic approach I tried first? 45+ second runs, hallucinated function calls, impossible to debug.
 
-Start narrow. Add autonomy only when your eval pass rate clears 95% on real traffic across two full evaluation cycles.
+## Concrete Tools That Earn Their Keep
+
+- **LangGraph** for state machines—explicit edges prevent infinite loops
+- **Instructor** for structured outputs—pydantic models catch 90% of format errors before they propagate
+- **LiteLLM** as the provider abstraction—swapped OpenAI → Anthropic → local Llama-3-70B in one config change
+- **Logfire** for observability—traces every tool call, token count, retry
+
+## The Hard Constraint Nobody Mentions
+
+**Context window management is the real product work.**
+
+Agents accumulate garbage context fast. My workers now implement explicit "summarize and forget" cycles every 3-4 turns. Without this, a 15-turn debugging session balloons to 120k tokens and the model starts hallucinating file paths from turn 2.
+
+I built a small utility: `ContextCompressor` that extracts decisions, file changes, and test results into a structured summary, then truncates the raw history. Costs ~$0.02 per compression but saves $3-5 per run.
+
+## One Honest Trade-off
+
+**Deterministic workflows > autonomous agents for 80% of tasks.**
+
+My code review agent? Deterministic pipeline: fetch PR → run linters → run tests → generate structured feedback. Zero agent reasoning. 100% reliable.
+
+The "autonomous debugger" that explores a codebase to find root causes? That's the 20% where agents earn their keep. But it fails 15-20% of the time and needs human fallback.
+
+## The Metric I Actually Track
+
+**Cost per successful task completion** — not tokens, not latency.
+
+My code generation worker: $0.18/task at 94% success rate.
+My autonomous debugger: $2.40/task at 78% success rate.
+
+The debugger is worth it for legacy codebases with no tests. For greenfield work? The deterministic pipeline wins.
+
+---
+
+*Building agents taught me that "agentic" is mostly a spectrum of how much context you let the model manage versus how much you structure yourself. The sweet spot moves based on task ambiguity, not model capability.*

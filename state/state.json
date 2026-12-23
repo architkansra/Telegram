@@ -32,11 +32,11 @@
   "last_commit": "6156ee972893b196221e029d01a4c51874a76c9f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The Recode data-selling playbook for creators: pricing anonymized prompt logs to",
+    "topic": "How to price micro-automation workflows for SMBs without undercharging",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -216,7 +216,8 @@
     "my-19-ai-meeting-notes-template-made-612-before-i-fixed-one-": 1798011888.325065,
     "abu-dhabi-ai-start-up-seeks-valuation-of-3bn-financial-times": 1798012145.9226632,
     "how-i-built-a-400-month-digital-product-using-only-make-com-": 1798012423.220899,
-    "the-recode-data-selling-playbook-for-creators-pricing-anonym": 1798012565.993793
+    "the-recode-data-selling-playbook-for-creators-pricing-anonym": 1798012565.993793,
+    "how-to-price-micro-automation-workflows-for-smbs-without-und": 1798012974.425549
   },
   "warmup": {
     "last_run": "2026-12-23 07:33",
