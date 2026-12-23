@@ -1,44 +1,71 @@
 # Automation side hustles
 
-# Automating a Side Hustle: A Practical Guide
+# How I Turned Other People's Repetitive Tasks Into a Side Hustle
 
-I have turned a handful of repetitive tasks into modest income streams by building lightweight automations that run on a schedule. The core idea is simple: locate a manual process you can do in 15‑30 minutes, replace it with a script or workflow, and let it run while you focus on higher‑value work.
+I didn't start selling automations. I started by automating my own annoying work — moving CSV exports between a CRM and a spreadsheet, forwarding form submissions, renaming files. Once I realized how much time I was saving, the obvious next step was charging other people for the same fix.
 
-## 1. Choose a micro‑task to automate  
-I looked for a task that required me to collect contact information from public directories and paste it into a spreadsheet. The manual effort was about 20 minutes per batch, and I could repeat it several times a week.
+This is the playbook I use to sell automation as a side hustle: what I offer, the stack, how I find clients, what I charge, and the part that still bites me.
 
-**Tools I used**  
-- Python 3.11 with the `requests` and `beautifulsoup4` libraries for HTTP calls and HTML parsing.  
-- `pandas` to write cleaned data directly to a Google Sheet via the Sheets API.  
-- A free-tier AWS Lambda function to host the script, triggered by a CloudWatch event every 6 hours.
+## What I Actually Sell
 
-**Steps**  
-1. Write a function that fetches a page, extracts the relevant rows, and normalizes the data.  
-2. Add error handling for occasional 429 responses; I pause for 30 seconds and retry up to three times.  
-3. Deploy the script to Lambda, set the CloudWatch rule, and grant the function permission to write to the target Sheet.  
-4. Verify the first run, then let it execute automatically.
+Most clients don't want "automation." They want a specific pain to disappear. So I sell outcomes, not tools:
 
-**Result**  
-The script processes roughly 500 rows per hour and costs about $3 per month in compute fees. I save roughly 3 hours each week, which translates into an extra $150 of billable time if I charge $50 per hour for consulting work.
+- "New leads from your website form land in your CRM, get a welcome email, and notify you in Slack — all without copy-paste."
+- "Every Monday, a summary of last week's invoices and overdue payments lands in your inbox as a spreadsheet."
+- "When a customer cancels, a task is created for the account manager and the billing record is updated."
 
-## 2. Create a “set‑and‑forget” revenue generator  
-Another side hustle I built is an automated email outreach system for freelance writers looking for pitches. The workflow runs on Make (formerly Integromat) and uses the Gmail API.
+I scope each project as a single workflow with a clear trigger, a clear output, and a written definition of done. If a client can't describe the trigger and the output in one sentence, I won't build it yet.
 
-**Tools**  
-- Make scenario with a Google Sheet as the data source (new rows represent fresh leads).  
-- Gmail API for sending personalized emails.  
-- A simple Python script that pulls a list of 200 potential email templates and randomizes the greeting.
+## The Stack
 
-**Steps**  
-1. Populate the Google Sheet with lead names, domains, and a column for the template ID.  
-2. In Make, set a watch on the sheet; when a new row appears, the scenario triggers.  
-3. The scenario runs the Python script, fills in the placeholders, and sends the email via Gmail.  
-4. Log each send attempt; if an email bounces, the scenario marks the row as “needs review”.
+I keep the stack boring on purpose. Boring is maintainable.
 
-**Result**  
-Each email costs roughly $0.01 in API usage, and I send about 150 emails per month, keeping the total expense under $2. The response rate is about 8 %, which brings in an extra $300 of freelance contracts each month.
+- **Make.com** (formerly Integromat) for visual workflows. Cheaper per operation than Zapier and easier to debug with its execution history.
+- **Zapier** when the client already pays for it and wants to own the account.
+- **n8n** (self-hosted) for clients with strict data-residency requirements or high volume.
+- **Airtable** as a lightweight database when a client has no real backend.
+- **Google Sheets** when Airtable is overkill and the team already lives there.
+- **Playwright + Python** for the gaps — sites with no API, legacy portals, anything that requires clicking through a UI.
+- **Webhooks and a small VPS** for anything that needs to run on a schedule or receive inbound data.
 
-## 3. Honest limitation  
-The main trade‑off is ongoing maintenance. Scripts that scrape websites or rely on third‑party APIs can break when the source layout changes or when authentication tokens expire. I spend roughly 2–3 hours each month updating selectors or renewing credentials, which eats into the time I save. This upkeep is the price of a truly hands‑off income stream.
+I avoid chaining more than three tools in one flow. Every hop is a failure point I have to support later.
 
-By focusing on low‑complexity tasks, using inexpensive cloud services, and automating the execution schedule, I have turned ordinary chores into repeatable revenue sources. The process is repeatable for anyone willing to invest a few initial hours in building the automation, then let it run
+## Finding Clients
+
+I don't cold-pitch "automation services." I pitch a specific fix to a specific person.
+
+1. I find small businesses with obvious manual processes: real estate agents, bookkeepers, e-commerce shops, agencies, clinics.
+2. I look for public signals — job posts asking for "data entry," "admin support," or "CRM management" are basically automation RFPs.
+3. I send a short message: one observation about their process, one example of what I'd automate, and an offer to build a proof-of-concept on a single workflow for a fixed price.
+4. I run a 30-minute audit call where I map their current process step by step and ask "what happens if this step fails?"
+
+Most deals come from the audit. Once someone watches me trace their process on a whiteboard and spot the failure points, the build sells itself.
+
+## Pricing
+
+I stopped charging hourly early on. Hourly punishes me for getting faster.
+
+- **Single workflow build:** $400–$1,200 depending on number of steps and whether custom code is involved.
+- **Audit + first workflow (bundle):** $600–$900. Good entry offer.
+- **Retainer for monitoring and small changes:** $50–$200/month per active workflow.
+- **Playwright scraping/automation scripts:** $800–$2,500, priced higher because they break more often.
+
+I always quote a fixed price after the audit, with a written scope and a clause that changes to the trigger or output are a new project. That clause has saved me more hours than any tool.
+
+## A Real Example: Lead Routing for a Small Agency
+
+A 12-person marketing agency was copying leads from a Typeform into HubSpot, then posting a Slack message to the account manager. It took one person about 45 minutes a day and leads sometimes sat for hours.
+
+The build:
+
+1. Typeform submission fires a webhook to Make.
+2. Make normalizes the fields (phone formatting, name casing) and creates a HubSpot contact with the right owner based on a routing rule stored in a Google Sheet.
+3. Make posts a Slack message to the assigned owner's channel with a link to the contact.
+4. Make writes a row to a "leads log" sheet with timestamp and owner.
+5. If HubSpot returns an error, Make retries twice, then sends me an email with the payload so I can fix it manually.
+
+Total build time: about 6 hours including testing. The client paid $750 plus a $75/month retainer. The person who used to do the copying got those 45 minutes back every day, and the agency stopped losing leads that sat in an inbox overnight.
+
+## The Honest Limitation
+
+Automations rot

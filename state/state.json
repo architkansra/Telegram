@@ -32,19 +32,14 @@
   "last_commit": "8fd997b336fc79b650da6253bb011d3727964eab",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Build a subdomain\u2011based AI affiliate link rotator that pulls offers from multipl",
+    "topic": "React ref is null but the element is in the DOM? [react]",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "ai-changed-work-in-2026-just-not-how-most-predicted-the-guar": 1797963946.3862052,
-    "fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-": 1797964106.934553,
-    "passive-income-systems": 1797964314.200651,
-    "mc-stan-bigg-boss-season": 1797964418.7182047,
-    "i-rebuilt-a-client-onboarding-email-sequence-with-gemini-at-": 1797964536.7508926,
     "how-to-sell-a-29-notion-template-that-updates-itself-with-za": 1797964893.7681744,
     "ai-s-year-of-uncertain-funding-wsj": 1797965457.9162903,
     "new-iaea-training-applying-ai-to-strengthen-nuclear-security": 1797966705.5747328,
@@ -261,7 +256,8 @@
     "a-zapier-to-telegram-bot-that-turns-stripe-disputes-into-ref": 1798048194.77548,
     "a-notion-database-trigger-that-converts-client-feedback-into": 1798048336.7479532,
     "a-cron-job-that-scrapes-hacker-news-who-is-hiring-threads-ev": 1798049457.0619643,
-    "build-a-subdomain-based-ai-affiliate-link-rotator-that-pulls": 1798049916.7401578
+    "build-a-subdomain-based-ai-affiliate-link-rotator-that-pulls": 1798049916.7401578,
+    "react-ref-is-null-but-the-element-is-in-the-dom-react": 1798051044.769182
   },
   "warmup": {
     "last_run": "2026-12-23 18:19",
