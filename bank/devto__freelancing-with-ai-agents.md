@@ -1,102 +1,125 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practical Guide to Building a Smarter Service Portfolio
+# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
 
-I’ve spent the last few years juggling freelance gigs while experimenting with AI tools. What started as a curiosity about automation soon became a full‑blown strategy to increase productivity, expand my service range, and keep my clients happy. Below, I share the concrete steps I use, the specific tools that have proven useful, and one trade‑off I’ve learned to accept.
+Last year I billed 1,200 hours. Roughly 480 of those hours never touched my keyboard.
 
----
+I'm not talking about Grammarly suggestions or ChatGPT prompts. I mean actual agents—autonomous loops that plan, execute, and iterate on deliverables while I sleep, eat, or work on the high-value parts only I can do.
 
-## 1. Identify the “AI‑Ready” Parts of Your Skill Set
+Here's the system, the tools, the numbers, and the one thing that still bites me.
 
-Not every freelance service can be automated. First, I list all the tasks that are repetitive, data‑driven, or format‑heavy:
+## The Split That Changed Everything
 
-| Task | Why AI Helps |
-|------|--------------|
-| Content generation (blog posts, social media copy) | Large language models can draft outlines and first‑pass prose. |
-| Data cleanup (CSV, database entries) | AI can detect patterns, flag duplicates, and suggest corrections. |
-| Image editing (background removal, resizing) | Image‑generation models can perform basic edits quickly. |
-| Market research (competitor analysis, keyword lists) | AI can scrape and summarize web data faster than manual search. |
+Most freelancers try to shove AI into their existing workflow. That's backwards. I rebuilt my workflow around what agents do well:
 
-If a task involves high‑level strategy, personal judgment, or creative nuance, I keep it manual. AI shines where speed and consistency matter.
+**Agent territory (40% of hours):**
+- Research synthesis from 50+ sources
+- First-draft technical documentation
+- Boilerplate code with tests
+- Competitive analysis reports
+- SEO content outlines and first passes
+- Data cleaning and formatting
+- Client status reports from git logs and tickets
 
----
+**My territory (60%):**
+- Architecture decisions
+- Client strategy calls
+- Code review on agent output
+- Novel problem solving
+- Relationship management
+- Pricing and scope negotiation
 
-## 2. Build a Reusable AI Workflow
+The boundary isn't "creative vs. mechanical." It's "judgment required vs. judgment optional."
 
-Once I’ve mapped out the AI‑ready tasks, I create a repeatable pipeline that any new project can plug into. Here’s a typical workflow for a content‑creation gig:
+## My Agent Stack (Specific Tools, Real Costs)
 
-1. **Prompt Engineering**  
-   - Write a clear, concise prompt.  
-   - Example: “Write a 600‑word blog post on the benefits of remote work for small businesses, using a friendly tone and including three real‑world case studies.”  
-   - Store prompts in a Google Sheet so I can copy/paste quickly.
+**Orchestration:** LangGraph (self-hosted on Railway, $18/month). I tried CrewAI, AutoGen, and plain n8n. LangGraph's state management handles my multi-step research workflows without hallucinating steps.
 
-2. **Generate Draft with GPT‑4‑Turbo**  
-   - Use the OpenAI API or ChatGPT’s “Custom GPT” feature.  
-   - Set temperature to 0.7 for creativity, max tokens to 1200.  
-   - Save the output to a Google Doc.
+**Models:** 
+- Claude 3.5 Sonnet for reasoning-heavy tasks (API, ~$400/month at my volume)
+- GPT-4o-mini for high-volume classification and formatting (~$80/month)
+- Local Llama 3.1 70B via Ollama for sensitive client data (hardware cost amortized: $0.12/hour)
 
-3. **Human Polishing**  
-   - Read the draft, add personal anecdotes, verify facts.  
-   - Use Grammarly or Hemingway Editor for grammar and readability.
+**Memory:** PostgreSQL with pgvector for long-term context. Each client gets a namespace. Agents pull relevant history before starting tasks.
 
-4. **SEO Optimization**  
-   - Feed the text into SurferSEO or Clearscope to get keyword suggestions.  
-   - Incorporate top 3 keywords naturally.
+**Monitoring:** LangSmith ($39/month) for tracing. I catch 94% of agent errors before they reach clients.
 
-5. **Final Delivery**  
-   - Export as PDF or Word, attach to an invoice, and send to the client.
+**Total monthly cost:** ~$650. My rate is $175/hour. Break-even is 3.7 hours saved. I save 40+.
 
-The same skeleton works for other services—swap out the content‑specific prompts, adjust the AI model, and the rest stays the same.
+## Three Workflows That Actually Ship
 
----
+### 1. Technical Discovery → Spec Document (6 hours → 45 minutes)
 
-## 3. Tool Stack
+**Trigger:** New client intake form submitted.
 
-| Category | Tool | Why I Use It |
-|----------|------|--------------|
-| **AI Writing** | GPT‑4‑Turbo (OpenAI API) | Fast, highly accurate, affordable per token. |
-| **AI Image Editing** | Remove.bg + Canva | Automated background removal plus quick design tweaks. |
-| **Data Cleanup** | Zapier + Data Wrangler (Google Sheets) | Automates imports, detects duplicates, auto‑formats. |
-| **Project Management** | Notion | Central hub for prompts, templates, and client briefs. |
-| **File Sharing** | Dropbox or Google Drive | Version control and easy client access. |
-| **Invoicing** | FreshBooks | Integrates with time trackers and auto‑calculates taxes. |
+**Agent loop:**
+1. Research agent scrapes client's public docs, competitors, tech stack mentions (GitHub, StackShare, job postings)
+2. Synthesis agent clusters findings into: constraints, opportunities, risks, unknowns
+3. Spec agent drafts PRD with: user stories, API contracts, data models, acceptance criteria
+4. Review agent checks against my template library for completeness
+5. Output lands in Notion with "AGENT DRAFT" banner. I review, redline, finalize.
 
-I keep all credentials in a password manager (e.g., 1Password) and rotate API keys quarterly to stay secure.
+**Quality gate:** If review agent flags >3 missing sections, loop restarts with broader research scope.
 
----
+**My edit time:** 20-30 minutes. Used to take 4-6 hours of interviews and writing.
 
-## 4. Pricing Strategy
+### 2. Legacy Codebase Documentation (20 hours → 3 hours)
 
-Clients often wonder how AI affects rates. I keep my pricing transparent:
+**Trigger:** Client grants repo access.
 
-| Service | Traditional Rate | AI‑Enhanced Rate | Rationale |
-|---------|------------------|------------------|-----------|
-| 600‑word blog post | $120 | $80 | AI cuts drafting time by ~50%, but I still add 30 minutes of polishing. |
-| Social media graphic | $70 | $50 | Background removal + layout automation saves 20 minutes. |
-| Data cleanup (1,000 rows) | $90 | $60 | AI identifies duplicates in seconds, manual review takes 10 minutes. |
+**Agent loop:**
+1. Mapper agent builds dependency graph, identifies entry points, critical paths
+2. Doc agent traverses graph, generates: architecture overview, module responsibilities, data flows, deployment topology
+3. Gap agent cross-references against README, existing docs, issue tracker—flags drift
+4. Output: Markdown files in `/docs` folder + Confluence sync.
 
-I add a small “AI‑integration fee” to cover the subscription costs (OpenAI, Zapier, etc.) but keep overall value higher than the client’s alternative.
+**Quality gate:** I spot-check 5 random modules. If >1 has material errors, I re-run with tighter prompts.
 
----
+**Trade-off:** Agents miss tribal knowledge. "Why this workaround exists" lives in Slack history, not code. I still need one 30-minute call with the senior dev.
 
-## 5. One Honest Limitation
+### 3. Ongoing Competitive Intelligence (2 hours/week → 15 minutes/week)
 
-**AI can’t replace human judgment in nuanced creative decisions.**  
-For example, a brand’s voice might need a subtle shift for a new campaign. The AI can draft several options, but I still need to choose the one that truly reflects the brand’s identity. If you’re a freelancer who relies heavily on personal touch—storytelling, humor, or brand‑specific nuance—don’t expect AI to fully replace your craft. Use it as a speed‑up, not a substitute.
+**Trigger:** Monday 6 AM cron.
 
----
+**Agent loop:**
+1. Monitor agent checks: competitor blogs, changelogs, pricing pages, HN/Reddit mentions, job postings
+2. Filter agent scores relevance (0-10) against client's strategic keywords
+3. Synthesis agent produces: "This week: Competitor X launched Y, signaling Z. Recommendation: [action]"
+4. Delivered as Notion page + Slack DM.
 
-## 6. Scaling Your Freelance Business
+**My involvement:** I read the summary. Sometimes I ask follow-up: "Deeper on X's pricing change." Agent re-runs with focused scope.
 
-Once you have a solid AI workflow:
+## The Limitation Nobody Talks About
 
-1. **Offer “AI‑Accelerated” Packages** – Highlight faster turnaround and lower cost.
-2. **Create a Portfolio of AI‑Generated Samples** – Show the quality of output so prospects can see the end result.
-3. **Automate Onboarding** – Use a Notion template to capture briefs, then auto‑populate the prompt sheet.
-4. **Upsell Maintenance** – Offer monthly retainer for continuous content or data updates.
+**Context rot.**
 
----
+Agents don't "know" your client. They know the artifacts you've fed them. Three months in, the spec agent references a requirement that changed in a Slack thread last Tuesday. The research agent cites a competitor's old pricing because the pricing page changed but the agent's cached snapshot didn't refresh.
 
-## 7. Final Thoughts
+I've tried:
+- Weekly "context refresh" runs (expensive, incomplete)
+- Webhook triggers on key repos/docs (brittle, misses Slack/email)
+- Asking clients to update a Notion "source of truth" (they won't)
 
-Freelancing with AI agents is not about replacing your skill set; it’s about amplifying it. By automating the repetitive, you free up bandwidth for strategic thinking, creative flair, and client relationships—areas where human freelancers truly shine. Embrace the tools, keep an eye on the trade‑offs, and you’ll find that AI can turn a handful of gigs into a scalable, sustainable business.
+**My current hack:** A "context auditor" agent that runs nightly, diffs current artifacts against agent memory, flags drift > threshold. I review flags Sunday night. Catches ~70% of rot. The other 30% surfaces during client calls when I say something outdated.
+
+No tool fixes this yet. The human-in-the-loop isn't optional—it's the sync mechanism.
+
+## Pricing With Agents In The Mix
+
+I don't discount. I restructure.
+
+**Old model:** $175/hr × estimated hours.
+
+**New model:** 
+- Strategy/architecture: $175/hr (capped at 20 hrs/month retainer)
+- Agent-supervised delivery: $8,000/month flat for defined scope (specs, docs, research, boilerplate)
+- Overage: $175/hr
+
+Clients love predictability. I love the floor. The agent-supervised tier pays for my stack 12x over.
+
+**Risk:** If agent quality drops, I eat the hours fixing it. That's happened twice in 14 months. Both times: model regression on a specific task type. Fixed by pinning model versions and adding regression tests to my eval suite.
+
+## How To Start Without Rebuilding Everything
+
+1. **Pick one repeatable deliverable** you hate doing. For me: competitive intel.
+2. **Write the
