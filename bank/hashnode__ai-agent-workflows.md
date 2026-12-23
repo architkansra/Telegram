@@ -1,47 +1,70 @@
 # AI agent workflows
 
-# I Run a 4-Agent Research Pipeline on $0.04 Per Task — Here's the Workflow
+# How I Actually Build AI Agent Workflows That Don't Break in Production
 
-I build small AI agent systems for a living, and the single most useful thing I've learned is that "agent" is a misleading word. What actually works is a *workflow*: a small number of specialized agents, each with one job, wired together by a deterministic orchestrator that decides who runs next. This post is the exact pipeline I use for research tasks, with real numbers and the one trade-off that keeps biting me.
+The first agent workflow I shipped to production was a customer-support triage agent. It worked beautifully in my local tests, passed every demo, and then quietly started misclassifying tickets about billing as "general inquiries" within the first week. The reason wasn't a bad prompt. It was that I'd built it as a single monolithic chain instead of treating it like a system with boundaries, failure modes, and observability.
 
-## The Shape of the Pipeline
+This is the approach I use now after that mistake.
 
-Four agents, one orchestrator. Nothing fancy.
+## The Architecture I Actually Use
 
-- **Planner** — takes a user question, emits 3 to 5 sub-questions plus a search plan.
-- **Researcher** — runs web searches, fetches the top 5 results per sub-question, extracts snippets, dedups by URL, returns a citation list.
-- **Writer** — drafts an answer with inline citations like `[1][2]`.
-- **Critic** — checks every factual claim against the citation list, flags unsupported statements, requests a rewrite.
+I stopped building agents as one big prompt. Instead, every workflow I build now has four distinct layers:
 
-The orchestrator is a LangGraph state machine. State is just a typed dict: `query`, `sub_questions`, `sources`, `draft`, `critique`, `iterations`. No vector database, no long-term memory. Each task starts clean. That single decision — stateless per task — is what keeps cost and debugging sane.
+1. **Intent classifier** — small, cheap model, single job
+2. **Router** — code, not AI, that decides which tool path to take
+3. **Specialist agents** — one per task domain, each with its own prompt and tool set
+4. **Verifier** — a separate model call that checks the output before it reaches the user
 
-## The Numbers
+The classifier and verifier both run on Claude Haiku or GPT-4o-mini. The specialists run on Sonnet or GPT-4o. This split alone cut my token costs by roughly 60% compared to running everything through the largest model.
 
-Per task, on a typical 800-word research question:
+## A Concrete Example: Invoice Processing
 
-- Tokens consumed: ~11,000 to 14,000 (median 12,400)
-- Cost: ~$0.03 to $0.05 (median $0.04)
-- Latency: median 45 seconds, p95 around 2 minutes
-- Tool calls: 12 to 18 search/fetch calls
+Here's a real workflow I built for a client processing ~400 invoices monthly. Total budget was tight, so latency and cost both mattered.
 
-Model split matters more than people expect. Planner and Critic run on a stronger model (GPT-4o class). Researcher and Writer run on a cheaper, faster model (GPT-4o mini class). The strong models do judgment; the cheap models do volume. Swapping the Researcher to the strong model added $0.11 per task and zero measurable quality. Swapping the Critic to the cheap model doubled the hallucination rate. The split is the whole game.
+**Step 1 — Classifier (Haiku, ~$0.001 per call):**
+Takes OCR text from the invoice PDF and outputs one of: `standard_invoice`, `credit_note`, `purchase_order`, `receipt`, `unknown`.
 
-## Step-by-Step Workflow
+**Step 2 — Router (Python, deterministic):**
+Maps the classification to a specialist. `unknown` routes to a human review queue. No model involved. This single decision point eliminated an entire class of hallucinated routing errors I'd seen before.
 
-### 1. Plan (Planner)
+**Step 3 — Specialist (Sonnet):**
+Extracts vendor name, invoice number, line items, tax, total. Outputs structured JSON matching a Pydantic schema I defined in code. I use LangChain's `with_structured_output()` but honestly, native function calling from OpenAI or Anthropic works just as well and is easier to debug.
 
-Prompt is short and strict: "Given this question, output 3 to 5 sub-questions. Each must be independently searchable. Output JSON only." I parse with a schema validator and reject malformed output. If parsing fails twice, the task aborts with a clear error — no silent retries into infinity.
+**Step 4 — Verifier (Haiku, ~$0.002 per call):**
+Checks the specialist output against rules: does the sum of line items equal the total? Is the vendor name non-empty? Is the invoice date within the last 90 days? If any check fails, the invoice goes to human review.
 
-### 2. Research (Researcher)
+Total cost per invoice: about $0.015. Processing time: 8-12 seconds. Human review rate dropped from 100% (manual) to roughly 12%.
 
-For each sub-question: search, take top 5 results, fetch and extract the main text, truncate to ~1,500 tokens per page. Dedup sources by canonical URL. Final bundle: usually 8 to 14 unique sources, ~6,000 tokens total.
+## The Three Things That Actually Matter
 
-Two guardrails here. First, a domain allow/deny list — I block SEO-farm domains that pollute results. Second, a minimum source count: if fewer than 4 unique sources survive, the Researcher returns a `low_evidence` flag and the pipeline stops rather than drafting from thin air.
+### 1. Structured Output Over Free-Form Generation
 
-### 3. Draft (Writer)
+If your agent outputs free text that you then parse with regex or string matching, you will have a bad time. Force JSON. Use schemas. Validate with Pydantic or Zod. When the model fails to conform, retry with the validation error fed back as context. This retry-with-error pattern catches roughly 80% of format failures on the second attempt.
 
-Writer gets the question, the sub-questions, and the source bundle. Instructions: write 600 to 900 words, cite every factual claim inline, never cite a source you didn't receive. I add a post-processing check: count citations, and if fewer than 4 appear in an 800-word draft, regenerate once.
+### 2. Observability Before Optimization
 
-### 4. Critique (Critic)
+I log every single agent call: input, output, model, tokens, latency, and the routing decision. I use LangSmith for this, but Phoenix by Arize works too and is open source. Without this, when something breaks at 3 AM, you're guessing. With it, you can replay the exact failing case, modify the prompt, and re-test in minutes.
 
-Critic receives the draft and the source bundle. For each claim, it marks `supported`, `partial`, or `unsupported` with a one-line reason. If any `unsupported` exists, it returns a rewrite request listing exactly which sentences to fix. Writer re-drafts. Hard cap: **2 critique loops**. After that, the draft ships with a `needs_review` flag and the unsupported claims are
+### 3. Idempotency in Tool Calls
+
+Any tool that modifies state — sending an email, creating a database record, charging a card — must be idempotent or gated behind a confirmation step. I learned this the hard way when a retry loop in my error handling fired the same "send notification" tool 47 times to the same customer in one night. Now every state-changing tool takes an idempotency key derived from the input hash.
+
+## The Honest Limitation
+
+Here's the trade-off nobody talks about enough: **this architecture is slower to build and harder to debug than a single-prompt agent.** A monolithic chain takes an afternoon to prototype. The layered approach takes a week. You'll write boilerplate routing code, you'll maintain schemas, you'll manage multiple prompt templates.
+
+For a prototype or an internal tool used by 5 people, the single-prompt approach is genuinely the right choice. I still use it for things like meeting summarizers and draft email generators. But the moment the workflow touches money, customer-facing output, or compliance requirements, the layered approach isn't optional — it's the only thing that survives contact with real users.
+
+## My Starter Checklist
+
+When I begin a new agent project now, I go through this before writing any prompt:
+
+- What are the failure modes, and which ones are acceptable?
+- What's the human review rate I'm willing to tolerate?
+- Which steps genuinely need AI, and which are just code pretending to be AI?
+- How will I replay a failed run to debug it?
+- What's the cost ceiling per execution?
+
+If I can't answer the first two questions, I'm not ready to build yet. That discipline alone has saved me more hours than any framework or tool ever has.
+
+The tools will change. The models will get faster and cheaper. But the principle of separating concerns, adding verification steps, and treating AI calls as unreliable network requests rather than deterministic functions — that part stays constant.
