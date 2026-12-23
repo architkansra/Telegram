@@ -2,65 +2,58 @@
 
 # How I Use AI Agents to Design T-Shirts That Actually Sell
 
-I run a small print-on-demand shop, and for the last year my best-selling designs have come from a workflow I never would have predicted: letting three specialized AI agents argue with each other before anything touches a mockup. The agent setup takes about 45 minutes to build once, and after that a single design moves from blank brief to production-ready file in roughly 12 minutes.
+I run a small print-on-demand shop with about 40 live listings, and roughly half of them were designed with the help of AI agents. The ones that convert best aren't the flashiest designs — they're the ones where I let the agent handle the tedious parts and I stayed in charge of taste and niche judgment.
 
-Here is the exact stack and sequence.
+Here's the workflow I've settled on after testing about a dozen approaches.
 
-## The Three Agents
+## The Stack I Actually Use
 
-I use three agents with distinct jobs, each with a narrow system prompt and a temperature set low enough to stay consistent.
+I keep it simple: ChatGPT for prompt expansion and niche brainstorming, Midjourney for the base artwork, and Canva for the final layout, text placement, and export at 4500x5400px at 300 DPI. That resolution is the minimum most POD platforms require for a front-print t-shirt, and going lower guarantees a blurry mockup.
 
-1. Trend Scout — temperature 0.3. Fed a niche and a price point, it returns 10 theme directions with a one-sentence rationale and a rough audience. I do not ask it for designs. Designs from this stage are always vague.
-2. Style Spec Writer — temperature 0.2. Takes one theme and outputs a concrete art brief: palette (hex codes), typography style, composition (centered, left-chest, all-over), print method (DTG, sublimation, embroidery-ready), and a negative list of what to avoid.
-3. Prompt Engineer — temperature 0.4. Turns the brief into 4 distinct image-generation prompts, varying one variable at a time so I can A/B test.
+The "agent" part isn't magic. It's a saved system prompt I reuse that forces the model to behave like a product designer instead of a chatbot. Without it, I got vague answers like "maybe a cat with sunglasses." With it, I get specific direction.
 
-I run them as chained calls in a simple script, but the same thing works in any tool that supports sequential prompts. The key is that no single agent is trusted to produce a final image. Each one only produces a structured handoff to the next.
+## Step 1: Pick the Niche Before Touching Art
 
-## The Numbers That Matter
+I never start with "design a cool shirt." I start with a niche filter. My rule: the niche needs at least 10,000 monthly searches on Etsy and fewer than 500 competing listings with the exact keyword phrase. If it fails either test, I move on.
 
-- 4 prompts per brief, 2 images per prompt = 8 candidates per theme.
-- I kill 6 of them in under a minute. The two survivors go to mockup.
-- Mockup on 3 shirt colors (black, off-white, heather gray) and 2 garment types (tee, hoodie). That is 6 mockups per design, and I batch them in one session.
-- Time from brief to listed product: 12 minutes if nothing needs manual cleanup, 25 if a design needs vector tracing.
-- My hit rate, defined as a design selling at least one unit in 30 days: about 1 in 4. That is up from roughly 1 in 9 when I designed everything by hand.
+My system prompt for the agent includes this instruction:
 
-## The Workflow Step by Step
+> "Act as a POD product researcher. Given a broad theme, return 5 micro-niches, each with a sample slogan under 6 words, a target buyer persona in one sentence, and one color palette of 3 hex codes. Do not suggest designs — only concepts."
 
-First, I give the Trend Scout a niche and a price point. Example input: "niche: trail running, price point: $28 retail, audience: 25-40." It returns themes like "topographic contour lines with a single summit marker" and "minimalist elevation profile as a horizon line." I pick one. I do not overthink this step; the agent is better at pattern-matching what sells than I am.
+That one constraint — "do not suggest designs" — saved me hours. The agent would otherwise drift into describing artwork I'd have to ignore anyway.
 
-Second, the Style Spec Writer converts that theme into something a generator can actually follow. A real spec looks like this:
+## Step 2: Generate the Artwork in Batches
 
-- Palette: #1a1a1a, #f2efe9, #c45a3a (single accent)
-- Typography: condensed sans, uppercase, tracked wide
-- Composition: left-chest, 4 inch wide, 2 inch tall
-- Print method: DTG on dark garments, DTG on light
-- Negative list: no gradients, no photographic elements, no more than 3 colors, no text over 6 words
+Once I have a concept, I move to Midjourney. My prompt template:
 
-That negative list is the most valuable part. Without it, generators drift toward busy, unsellable art.
+```
+[subject], [style], [mood], vector-style graphic, flat colors, 
+isolated on white background, t-shirt design, no text, 
+centered composition --ar 4:5 --v 6 --style raw
+```
 
-Third, the Prompt Engineer produces 4 prompts. Each prompt changes exactly one thing: subject framing, background treatment, texture, or typography weight. Everything else stays identical. This is what makes the A/B test meaningful instead of just noisy.
+I run 4 variations per concept and keep maybe 1. The hit rate is low — roughly 1 in 8 generations is usable — so I budget 15 minutes per design, not 5.
 
-Fourth, I generate images. I use whatever generator I have credits for that month; the model matters less than the spec discipline. I evaluate the 8 outputs against the negative list first. Anything violating a negative gets cut immediately, no debate.
+The white background matters. If the agent generates art with a colored background, I reject it immediately. Compositing on a white base is 10x faster in Canva than masking out a complex background.
 
-Fifth, survivors get mocked up. I keep a locked template file with my 3 shirt colors and 2 garment types, and I drop the design in. I check two things: does the design read at thumbnail size, and does the accent color survive on heather gray. If either fails, I kill it.
+## Step 3: Layout and Text in Canva
 
-Sixth, listing. Title, tags, and description come from a fifth small prompt that takes the spec and writes SEO copy. I edit the tags by hand because the agent over-stuffs them.
+This is where the agent concept actually shines for me. I paste the chosen artwork into Canva, set the canvas to 4500x5400px, and use a saved brand kit with my 3 most-used fonts. The agent's earlier output already gave me the slogan, so placement is mechanical: centered, 180px from the bottom, 240pt font size, letter-spacing at +5.
+
+I also generate a mockup here. Canva's built-in mockup feature works, but I prefer exporting the flat design and dropping it into Printful's mockup generator because the fabric texture looks more realistic.
+
+## Step 4: Listing Copy
+
+The same agent that brainstormed the concept also writes my Etsy listing. I feed it the final design description and ask for a title under 140 characters, 5 tags, and a 150-word description. I edit maybe 30% of it — the agent overuses words like "perfect" and "unique" — but it's a solid first draft.
 
 ## The Honest Limitation
 
-Here is what this workflow does not solve. The agents are excellent at producing competent, on-spec designs, but they do not produce distinctive ones. Every design that has broken into my top 10 percent of sellers came from a manual tweak I made after the agent pipeline finished: a slightly off-center placement, an unexpected color swap, a hand-drawn texture layered over the generated base. The agents get me to a safe baseline cheaply; the differentiation still has to come from a human eye. If you run this workflow and publish exactly what the agents hand you, you will get steady sales and zero standouts. Plan for that.
+AI-generated artwork still struggles with hands, text within images, and anything requiring exact symmetry. I had a design with a wolf howling at a moon, and the moon looked like a potato. I spent 20 minutes in Photoshop fixing it, which erased any time savings from using AI in the first place.
 
-## If You Want to Start Today
+My fix: I now avoid subjects where anatomical accuracy matters. Geometric patterns, bold typography, and abstract nature scenes have the highest success rate. If the design needs a detailed animal face, I either hire a freelancer on Fiverr for $15 or accept a more stylized, flat-art look.
 
-Build the three agents with narrow prompts before you touch any generator. Spend an hour writing the negative lists for your niche. That single hour saved me more failed designs than any tool upgrade I have made. Then run 10 briefs through the chain in one sitting, mock up the survivors, and list everything in a single batch. The batching is what makes the time math work.# How I Use AI Agents to Design T-Shirts That Actually Sell
+## What I'd Tell Someone Starting Today
 
-I run a small print-on-demand shop, and my best-selling designs have come from a workflow I never would have predicted: letting three specialized AI agents argue with each other before anything touches a mockup. The agent setup takes about 45 minutes to build once, and after that a single design moves from blank brief to production-ready file in roughly 12 minutes.
+Don't buy a course. Pick one niche, run 10 designs through this pipeline, list them, and wait 30 days. The data from those 10 listings will teach you more than any tutorial. My first 10 designs sold zero units. My next 10, after adjusting based on search-term data, sold 23 units in the first month. The agent didn't get smarter — I got better at feeding it better inputs.
 
-Here is the exact stack and sequence.
-
-## The Three Agents
-
-I use three agents with distinct jobs, each with a narrow system prompt and a temperature set low enough to stay consistent.
-
-1. Trend Scout — temperature 0.3. Fed a niche and a price point, it returns 10 theme directions with a one-sentence rationale and a rough audience. I do not ask it for designs. Designs from this stage are always vague.
-2. Style Spec Writer
+The AI is a tool. The taste is still yours.
