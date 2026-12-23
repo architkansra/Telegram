@@ -1,71 +1,3 @@
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T00:06:00Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T00:06:00Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-23T00:06:13Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T00:06:13Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T00:06:13Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T00:06:13Z"}
-{"type": "brain_topic_gen", "id": "devto", "work": "devto", "detail": "brain ne bilkul naye topics bane: How I automated $3.2K/mo selling Notion templates ", "ts": "2026-12-23T00:06:25Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: How I automated $3.2K/mo selling Notion templates  - 6h window, sab content works isko use karenge", "ts": "2026-12-23T00:06:25Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T00:06:58Z"}
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: How I automated $3.2K/mo selling Notion templates built with) - post BLOCK", "ts": "2026-12-23T00:06:58Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How I automated $3.2K/mo selling Notion templates ", "ts": "2026-12-23T00:06:58Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How I automated $3.2K/mo selling Notion templates ", "ts": "2026-12-23T00:06:58Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI tools for passive income", "ts": "2026-12-23T00:07:29Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-23T00:07:29Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-23T00:07:29Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T00:07:29Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T00:07:29Z"}
-{"type": "brain_topic_gen", "id": "hashnode", "work": "hashnode", "detail": "brain ne bilkul naye topics bane: how a single tweet about AI freelancing paid $200 ", "ts": "2026-12-23T00:07:38Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: how a single tweet about AI freelancing paid $200  - 6h window, sab content works isko use karenge", "ts": "2026-12-23T00:07:38Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T00:08:12Z"}
-{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-23T00:10:31Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-23T00:10:57Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-23T00:11:21Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-23T00:11:53Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: {\"verdict\": \"reject\", \"issues\": [\"The excerpt cuts off mid-sentence at “silenced the w” — incomplete and unusable for pu - usi waqt remake", "ts": "2026-12-23T00:13:44Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation", "ts": "2026-12-23T00:14:19Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-23T00:15:47Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Generic AI-sounding process description with no concrete, checkable specifics beyond basic setup details (Canva Pro, Bul - usi waqt remake", "ts": "2026-12-23T00:15:55Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 5/30, queue total 8, bank total 1", "ts": "2026-12-23T00:16:00Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 19 bade-budget", "ts": "2026-12-23T00:16:08Z"}
-{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-23T00:16:16Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "18 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 13, 'twitch': 1}, searches=1", "ts": "2026-12-23T00:16:32Z"}
-{"type": "clip_ready", "id": "clip_pipeline", "work": "clip_pipeline", "detail": "❄️ AMERICAN DREAM MALL ❄️ LACY x CLIX ❄️ TAPCAP STORE ❄️ EXC ready (drafts/clips/reach/v2966152181.mp4)", "ts": "2026-12-23T00:22:41Z"}
-{"type": "clip_cycle", "id": "clip_pipeline", "work": "clip_pipeline", "detail": "1 clip bana, targets 10", "ts": "2026-12-23T00:22:42Z"}
-{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-23T00:22:45Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-23T00:22:46Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-23T00:22:48Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-23T00:22:48Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T00:22:48Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T00:22:48Z"}
-{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: Beyond the bottleneck: Rapid AI prototyping with Model Specializer - Google Research", "ts": "2026-12-23T00:25:32Z"}
-{"type": "message", "id": "261223-002533-ebc1", "target": "6168543054", "title": "✅ Posted: Publish article: Beyond the bottleneck: Rapid AI prototyping with Model Specializer - Google Research", "ok": true, "detail": "", "ts": "2026-12-23T00:25:34Z"}
-{"type": "ready_queue_pop", "id": "telegraph", "work": "telegraph", "detail": "pre-gated content instant publish (zero brains wait): China vows measures against US laws to restrict AI", "ts": "2026-12-23T00:25:34Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: how a single tweet about AI freelancing paid $200 ", "ts": "2026-12-23T00:25:34Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T00:25:35Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: how a single tweet about AI freelancing paid $200 in 72 hour) - post BLOCK", "ts": "2026-12-23T00:25:35Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: how a single tweet about AI freelancing paid $200 ", "ts": "2026-12-23T00:25:35Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): how a single tweet about AI freelancing paid $200 ", "ts": "2026-12-23T00:25:35Z"}
-{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-23T00:25:35Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: The Two Obstacles Threatening India’s AI Ascent -  - 6h window, sab content works isko use karenge", "ts": "2026-12-23T00:25:35Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T00:26:49Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: The Two Obstacles Threatening India’s AI Ascent - Hudson Ins) - post BLOCK", "ts": "2026-12-23T00:27:52Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: The Two Obstacles Threatening India’s AI Ascent - ", "ts": "2026-12-23T00:27:52Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): The Two Obstacles Threatening India’s AI Ascent - ", "ts": "2026-12-23T00:27:52Z"}
-{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-23T00:27:52Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: I do not consent to be governed by AI corporations - 6h window, sab content works isko use karenge", "ts": "2026-12-23T00:27:52Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T00:27:54Z"}
-{"type": "runs", "id": "tick budget se kata (420s): telegraph — agli cycle me wahi se continue", "work": "tick budget se kata (420s): telegraph — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-23T00:33:17Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-23T00:43:01Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-23T00:43:01Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T00:43:01Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T00:43:01Z"}
-{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: I do not consent to be governed by AI corporations", "ts": "2026-12-23T00:43:13Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T00:44:31Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-23T00:45:33Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The article claims Mistral AI's Discovery initiative 'proves' open science ecosystems as an alternative, but the excerpt - usi waqt remake", "ts": "2026-12-23T00:46:55Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The preview excerpt contains no concrete, checkable details from the 7 research sources (e.g., no specific Mistral Disco - usi waqt remake", "ts": "2026-12-23T00:48:46Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI tools for passive income", "ts": "2026-12-23T00:49:12Z"}
 {"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: I do not consent to be governed by AI corporations", "ts": "2026-12-23T00:49:12Z"}
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T00:49:31Z"}
 {"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-23T00:50:15Z"}
@@ -398,3 +330,71 @@
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T02:34:25Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-23T02:34:25Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 12/30, queue total 3, bank total 0", "ts": "2026-12-23T02:34:41Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 19 bade-budget", "ts": "2026-12-23T02:34:50Z"}
+{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-23T02:34:57Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "18 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 13, 'twitch': 1}, searches=1", "ts": "2026-12-23T02:35:15Z"}
+{"type": "clip_ready", "id": "clip_pipeline", "work": "clip_pipeline", "detail": "Highlight: ❄️ LACY x CLIX ❄️ THE DUO IS BACK ❄️ IN NEW YORK  ready (drafts/clips/reach/v2965578834.mp4)", "ts": "2026-12-23T02:39:39Z"}
+{"type": "clip_cycle", "id": "clip_pipeline", "work": "clip_pipeline", "detail": "1 clip bana, targets 8", "ts": "2026-12-23T02:39:39Z"}
+{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-23T02:39:47Z"}
+{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-23T02:39:49Z"}
+{"type": "ready_queue_pop", "id": "telegraph", "work": "telegraph", "detail": "pre-gated content instant publish (zero brains wait): I'm going on parental leave [devjournal]", "ts": "2026-12-23T02:39:50Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-23T02:39:50Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-23T02:39:50Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T02:39:50Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-23T02:39:51Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: thailand vs uzbekistan - 6h window, sab content works isko use karenge", "ts": "2026-12-23T02:39:52Z"}
+{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2026-12-23T02:39:53Z"}
+{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "qwen2.5:3b cached — offline tank ready", "ts": "2026-12-23T02:39:53Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T02:41:10Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T02:41:10Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: thailand vs uzbekistan) - post BLOCK", "ts": "2026-12-23T02:41:17Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: thailand vs uzbekistan", "ts": "2026-12-23T02:41:17Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): thailand vs uzbekistan", "ts": "2026-12-23T02:41:17Z"}
+{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-23T02:41:17Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: new year&apos;s day 2027 - 6h window, sab content works isko use karenge", "ts": "2026-12-23T02:41:17Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T02:42:06Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T02:42:06Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T02:46:47Z"}
+{"type": "runs", "id": "tick budget se kata (420s): telegraph — agli cycle me wahi se continue", "work": "tick budget se kata (420s): telegraph — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-23T02:46:50Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: new year&apos;s day 2027", "ts": "2026-12-23T02:46:50Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T02:47:41Z"}
+{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: new year&apos;s day 2027) - post BLOCK", "ts": "2026-12-23T02:48:52Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: new year&apos;s day 2027", "ts": "2026-12-23T02:48:52Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): new year&apos;s day 2027", "ts": "2026-12-23T02:48:52Z"}
+{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-23T02:48:52Z"}
+{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: सागर डिफेंस इंजीनियरिंग लिमिटेड - 6h window, sab content works isko use karenge", "ts": "2026-12-23T02:48:52Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T02:49:40Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T02:49:40Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T02:51:06Z"}
+{"type": "last_brain_guard", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-23T02:51:34Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T02:52:20Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T02:53:15Z"}
+{"type": "runs", "id": "tick budget se kata (420s): wordpress — agli cycle me wahi se continue", "work": "tick budget se kata (420s): wordpress — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-23T02:54:05Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: सागर डिफेंस इंजीनियरिंग लिमिटेड", "ts": "2026-12-23T02:54:05Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T02:54:58Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T02:54:58Z"}
+{"type": "last_brain_guard", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-23T02:55:39Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T02:56:31Z"}
+{"type": "last_brain_guard", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-23T02:57:37Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T02:58:17Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T02:59:44Z"}
+{"type": "runs", "id": "tick budget se kata (420s): buttondown — agli cycle me wahi se continue", "work": "tick budget se kata (420s): buttondown — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-23T03:01:11Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T03:02:04Z"}
+{"type": "gate_reject", "id": "itchio", "work": "itchio", "detail": "final gate reject (topic: सागर डिफेंस इंजीनियरिंग लिमिटेड) - post BLOCK", "ts": "2026-12-23T03:02:20Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: सागर डिफेंस इंजीनियरिंग लिमिटेड", "ts": "2026-12-23T03:02:20Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): सागर डिफेंस इंजीनियरिंग लिमिटेड", "ts": "2026-12-23T03:02:20Z"}
+{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-23T03:02:20Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T03:03:27Z"}
+{"type": "gate_reject", "id": "itchio", "work": "itchio", "detail": "final gate reject (topic: सागर डिफेंस इंजीनियरिंग लिमिटेड) - post BLOCK", "ts": "2026-12-23T03:03:44Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): सागर डिफेंस इंजीनियरिंग लिमिटेड", "ts": "2026-12-23T03:03:44Z"}
+{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-23T03:03:44Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T03:03:49Z"}
+{"type": "gate_reject", "id": "itchio", "work": "itchio", "detail": "final gate reject (topic: सागर डिफेंस इंजीनियरिंग लिमिटेड) - post BLOCK", "ts": "2026-12-23T03:03:49Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): सागर डिफेंस इंजीनियरिंग लिमिटेड", "ts": "2026-12-23T03:03:49Z"}
+{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-23T03:03:49Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T03:03:55Z"}
+{"type": "gate_reject", "id": "itchio", "work": "itchio", "detail": "final gate reject (topic: सागर डिफेंस इंजीनियरिंग लिमिटेड) - post BLOCK", "ts": "2026-12-23T03:03:55Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): सागर डिफेंस इंजीनियरिंग लिमिटेड", "ts": "2026-12-23T03:03:55Z"}
+{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-23T03:03:55Z"}
+{"type": "runs", "id": "tick budget se kata (420s): itchio — agli cycle me wahi se continue", "work": "tick budget se kata (420s): itchio — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-23T03:04:50Z"}
+{"type": "runs", "id": "cycle budget khatam (1500s) — 11 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 11 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-23T03:04:50Z"}

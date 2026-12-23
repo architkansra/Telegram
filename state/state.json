@@ -29,18 +29,18 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "c44bd333d310b20dfbfbc9ca3597d8b164817c46",
+  "last_commit": "d643da049eabfa5c105736637addbe535f1b2383",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "oppo a7 ultra battery capacity",
+    "topic": "\u0938\u093e\u0917\u0930 \u0921\u093f\u092b\u0947\u0902\u0938 \u0907\u0902\u091c\u0940\u0928\u093f\u092f\u0930\u093f\u0902\u0917 \u0932\u093f\u092e\u093f\u091f\u0947\u0921",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "wordpress",
     "used_by": [
-      "hashnode"
+      "wordpress",
+      "buttondown"
     ]
   },
   "topic_blocklist": {
-    "hdfc-bank-q3-financial-results": 1797906661.1120763,
     "anthropic-updates-claude-constitution-to-curb-ai-misuse-al-j": 1797928655.0291452,
     "investigate-ai-threats-with-falcon-guardian-and-crowdstrike-": 1797933235.0678532,
     "us-congress-passes-ai-chip-export-restrictions-in-wake-of-nv": 1797934381.4521475,
@@ -193,7 +193,9 @@
     "notion-style-templates": 1797990440.1676145,
     "using-gemini-agent-to-automate-real-time-stock-portfolio-reb": 1797990994.8143203,
     "how-a-single-hashnode-post-on-ai-micro-tasks-earned-2-800-in": 1797992063.1889782,
-    "oppo-a7-ultra-battery-capacity": 1797993035.8238451
+    "oppo-a7-ultra-battery-capacity": 1797993035.8238451,
+    "thailand-vs-uzbekistan": 1797993677.6099105,
+    "new-year-apos-s-day-2027": 1797994132.0088496
   },
   "warmup": {
     "last_run": "2026-12-23 02:34",
@@ -255,7 +257,8 @@
       "e2efab8820085e50",
       "6f211e6cc4dba8bf",
       "d85348a41cb7da7a",
-      "8125452b1ba477b7"
+      "8125452b1ba477b7",
+      "66a7f8ee4e6d18d6"
     ],
     "wordpress": [
       "3d9c5b2bc1def06a"
@@ -321,7 +324,8 @@
       "ai-workflows",
       "chinese-researcher-stirs-encryption-fears-with-claim-of-ai-b",
       "china-vows-measures-against-us-laws-to-restrict-ai-chip-expo",
-      "asian-equities-mixed-as-investors-weigh-sustainability-of-ai"
+      "asian-equities-mixed-as-investors-weigh-sustainability-of-ai",
+      "i-m-going-on-parental-leave-devjournal"
     ],
     "wordpress": [
       "creator-economy"
@@ -397,13 +401,7 @@
         "slug": "asian-equities-mixed-as-investors-weigh-sustainability-of-ai"
       }
     ],
-    "telegraph": [
-      {
-        "topic": "I'm going on parental leave [devjournal]",
-        "content": "# Preparing for Extended Parental Leave: What Actually Worked (and What Didn't)\n\n*Last updated: December 2026. Prices in USD. Affiliate links disclosed \u2014 only tools personally validated across two leave periods are recommended.*\n\n---\n\n## The Short Version\n\nIn 2024, I took 26 weeks of parental leave. The team shipped three major features while I was gone with zero production incidents tied to my absence. Here's the system that made that possible \u2014 and the one gap I still haven't figured out.\n\n---\n\n## Week -12: The \"Oh Shit\" Moment\n\nTwelve weeks out, I did a calendar audit. Twenty-seven repositories with active commits in the last quarter. Seven had **no one else** who knew how to deploy them. Two were P0, revenue-critical systems with documentation that hadn't been touched since 2022.\n\nEveryone talks about \"bus factor\" in engineering. Seeing it mapped out in a spreadsheet makes it real.\n\nI spent two evenings building a lightweight audit in Notion, cross-referencing GitHub CODEOWNERS with a structured spreadsheet. Columns: repository, criticality (P0\u2013P2), current knowledge holders, documentation freshness, proposed steward.\n\n| Repository | Criticality | Knowledge Holders | Documentation | Proposed Owner |\n|------------|-------------|-------------------|---------------|----------------|\n| billing-api | P0 | Me only | Outdated (2022) | Sarah (Senior) |\n| webhook-handler | P1 | Me + Mike | Current | Mike (Mid-level) |\n| analytics-pipeline | P2 | Distributed | None | \u2014 |\n\nThe pattern jumped out: every P0 or P1 system with a single knowledge holder needed a **human handoff**, not just docs.\n\nI scheduled two 90-minute shadow sessions with each designated steward. Recorded them in Loom (free tier), indexed everything in a dedicated Notion handover page. Each session covered deployment mechanics, failure modes, and the undocumented \"what if\" scenarios \u2014 the stuff that never makes it into formal docs.\n\n**Here's what I learned the hard way:** Shadow sessions transfer procedural knowledge. They don't transfer diagnostic intuition.\n\nThree weeks into leave, a race condition popped up in `billing-api` that existed **only in my operational memory** \u2014 a 2 AM debugging session from six months prior, never committed to code or recording. The steward figured it out independently, but it cost 45 minutes of investigation plus a 20-minute consultation.\n\n**My recommendation:** Budget 2\u20133 emergency consultations in your absence model. They *will* happen. Plan capacity for them.\n\n---\n\n## Week -8: Credential Rotation and the Long Tail\n\nCredential rotation sounds mechanical. In practice, it exposes dependencies you forgot existed.\n\nFirst pass covered the obvious: personal API keys \u2192 service accounts, SSH keys centralized in 1Password Shared Vault (tagged `#parental-leave-handover`), GitHub Environments configured with required reviewers. Standard stuff.\n\nThen the long tail appeared:\n\n- The Datadog API key embedded in a Terraform module three repos deep\n- The Slack webhook URL hardcoded in a cron job that runs quarterly\n- The AWS IAM user that only the CI/CD pipeline uses \u2014 but which I created under my personal account years ago\n\nEach took 15\u201330 minutes to untangle. Multiply by twelve and you've lost an afternoon.\n\n**What worked:** A shared 1Password vault with time-limited access grants. I set expiration dates aligned with my return window. The vault lives in the team's 1Password Business account, not my personal one. When I'm back, I revoke and rotate.\n\n**What didn't:** Trying to document every secret in a spreadsheet. It's stale the moment you finish. Point stewards at the vault and the rotation runbook instead.\n\n---\n\n## Week -6: The Communication Contract\n\nThis is the part most people skip. They hand off code and credentials and assume the rest will work itself out.\n\nI wrote a one-page \"Communication Contract\" with my manager and each steward. It covered:\n\n**Escalation tiers:**\n- Tier 1: Steward handles it (90% of cases)\n- Tier 2: Manager + steward sync (weekly max)\n- Tier 3: Page me \u2014 but only for P0 revenue impact or data loss\n\n**Check-in cadence:**\n- Async weekly summary in Slack (template provided, 5 min to fill)\n- Bi-weekly 15-min sync with manager (optional, steward-driven)\n- Zero expectation of me reading or responding\n\n**Decision authority:**\n- Stewards own technical decisions in their domains\n- Manager owns scope/timeline tradeoffs\n- I explicitly *relinquished* architectural veto power\n\nThe contract lived in Notion, linked from the handover page. Everyone signed off in a Slack thread. Took 20 minutes.\n\n**Why it mattered:** Two weeks in, the team debated a schema change in `webhook-handler` that would've blocked a downstream consumer. Mike (steward) made the call to delay. No escalation. No drama. The contract gave him cover.\n\n---\n\n## Week -4: The \"Don't Touch\" List\n\nI made a mistake my first leave: I tried to document *everything*. The handover doc hit 40 pages. No one read it.\n\nSecond time around, I listed only what **not** to touch:\n\n| System | Reason | Revisit After |\n|--------|--------|---------------|\n| Legacy payment reconciliation job | Fragile, rewritten in Q3 | My return + 2 weeks |\n| Custom feature flag framework | Migration in progress | Q2 2025 |\n| Manual GDPR deletion workflow | Legal review pending | Legal sign-off |\n\nThree items. One page. Stewards actually read it.\n\n---\n\n## Week -2: The Dry Run\n\nOne week before leave, I took a \"practice vacation\" \u2014 three days offline, no Slack, no email. Stewards handled everything.\n\nTwo things surfaced:\n1. The `analytics-pipeline` cron job fails silently if the BigQuery quota is exhausted. Added alerting.\n2. Sarah didn't have write access to the billing-api staging environment. Fixed in 5 minutes.\n\nThe dry run isn't about catching everything. It's about catching the **embarrassing** things before they happen at 2 AM on a Saturday.\n\n---\n\n## The Gap I Haven't Solved: Context Transfer\n\nHere's the uncomfortable truth: I can hand off procedures, credentials, escalation paths, and even some operational intuition via shadow sessions.\n\nWhat I **cannot** hand off is the accumulated context that lives in my head:\n- Why we chose this architecture over that one (the Slack thread from 2021 is gone)\n- Which stakeholders care about which latency thresholds (undocumented tribal knowledge)\n- The political history behind the `webhook-handler` contract (the PM who championed it left)\n\nMy steward resolved the",
-        "slug": "i-m-going-on-parental-leave-devjournal"
-      }
-    ],
+    "telegraph": [],
     "wordpress": [],
     "bluesky": [],
     "buttondown": [],
@@ -429,6 +427,6 @@
       "teepublic": "2026-12-23T01:46:16Z"
     }
   },
-  "heartbeat": 1797988824.5320523,
+  "heartbeat": 1797993284.331438,
   "pending_reminders": {}
 }
