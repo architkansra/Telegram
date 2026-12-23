@@ -1,11 +1,3 @@
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: is-kit Reached 300 Stars ⭐🎉 100+ Stars in Just One Month?! [) - post BLOCK", "ts": "2026-12-23T19:41:19Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: is-kit Reached 300 Stars ⭐🎉 100+ Stars in Just One", "ts": "2026-12-23T19:41:19Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): is-kit Reached 300 Stars ⭐🎉 100+ Stars in Just One", "ts": "2026-12-23T19:41:19Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T19:41:32Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-23T19:41:32Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T19:41:51Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-23T19:41:51Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-23T19:41:56Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-23T19:42:00Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T19:42:19Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-23T19:42:19Z"}
@@ -398,3 +390,11 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-23T22:20:04Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T22:20:59Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-23T22:20:59Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: The new AI hacking tools that are accelerating cyb - 6h window, sab content works isko use karenge", "ts": "2026-12-23T22:21:02Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T22:21:37Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T22:21:37Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: The new AI hacking tools that are accelerating cyber attacks) - post BLOCK", "ts": "2026-12-23T22:21:37Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: The new AI hacking tools that are accelerating cyb", "ts": "2026-12-23T22:21:37Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): The new AI hacking tools that are accelerating cyb", "ts": "2026-12-23T22:21:37Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T22:23:03Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-23T22:23:03Z"}

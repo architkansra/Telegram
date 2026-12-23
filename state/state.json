@@ -32,16 +32,14 @@
   "last_commit": "9eb58529e7de39f8c95b2c07e0cefdf52b7f3384",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Inside Anthropic, AI agents run the show and humans try to catch up - TechCrunch",
+    "topic": "The new AI hacking tools that are accelerating cyber attacks - Financial Times",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "how-i-made-3k-month-selling-notion-templates-built-by-claude": 1797977607.4293268,
-    "the-uncomfortable-truth-about-selling-ai-generated-notion-te": 1797977930.7368412,
     "how-i-built-a-3k-mo-dataset-annotation-pipeline-using-label-": 1797978269.3909338,
     "why-my-first-ai-affiliate-site-got-deindexed-after-3-weeks-t": 1797978303.1776009,
     "building-gemini-agent-micro-workflows-that-replace-upwork-gi": 1797978365.093521,
@@ -241,7 +239,8 @@
     "the-dev-gift-exchange-is-now-open-community": 1798059602.469641,
     "show-hn-tracking-hn-sentiment-on-ai-labs-and-their-models": 1798060167.4449854,
     "i-built-an-agentic-video-editor-without-reading-the-code-ope": 1798061046.4836547,
-    "inside-anthropic-ai-agents-run-the-show-and-humans-try-to-ca": 1798063903.2129602
+    "inside-anthropic-ai-agents-run-the-show-and-humans-try-to-ca": 1798063903.2129602,
+    "the-new-ai-hacking-tools-that-are-accelerating-cyber-attacks": 1798064497.5710003
   },
   "warmup": {
     "last_run": "2026-12-23 21:48",
