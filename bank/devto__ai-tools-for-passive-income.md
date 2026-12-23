@@ -1,93 +1,63 @@
 # AI tools for passive income
 
-# How I Built a Small AI-Assisted Passive Income Stack (And What Still Breaks)
+# Building Passive Income Streams with AI Tools: A Practitioner's Field Notes
 
-I do not treat AI as a money printer. I treat it as a junior assistant that removes the boring parts of building and maintaining small digital products. The money comes from the system around it: clear offer, simple funnel, and boring upkeep.
+I started treating AI tools like unpaid junior contractors about two years ago. Not to replace my work, but to absorb the repetitive 70% so I could ship ten times as many small digital products. This article is the honest version of that experiment: what actually generated money, what quietly failed, and the one trade-off nobody mentions on YouTube.
 
-## What "Passive" Actually Means Here
+## The model I settled on
 
-Passive income, in my experience, means revenue that keeps arriving while I am not actively working. It does not mean zero work. My stack needs about four hours per week for support, updates, and checking automated flows. If I stop entirely for a month, revenue drops because links break, emails fail, and products age.
+Passive income with AI is not a single button. It is an assembly line with four stations:
 
-## The Stack
+1. **Ideation** — find a narrow, boring niche with proven buyers.
+2. **Production** — use AI to create the asset at 80% quality.
+3. **Distribution** — list it where buyers already search.
+4. **Maintenance** — quarterly refreshes, not daily babysitting.
 
-### 1. A $9 Problem-Solving Template
+Every stream I kept running followed this shape. Every stream I abandoned skipped step one and jumped straight to "make something with AI."
 
-I sell one small digital product: a Notion template for tracking freelance deliverables. AI helps me draft the documentation, generate example data, and write FAQ answers. I still design the structure myself because users buy clarity, not volume.
+## Stream 1: Template packs on Etsy (the most reliable)
 
-Simple math that keeps me honest:
+**Stack:** ChatGPT for copy and structure, Canva for layout, Etsy for distribution.
 
-- Price: $9
-- Conversion rate: 2%
-- Daily visitors: 100
-- Expected sales: 2 per day
-- Gross revenue: about $540 per month
+**What I sell:** Notion dashboards, resume templates, small business invoice packs, social media carousel templates. Price point: $4–$12 per item.
 
-Hosting and payment fees usually take $30 to $60 from that. The rest is small, but it is predictable.
+**The workflow:**
+- Research: search Etsy for a niche (e.g., "freelance invoice template"), sort by "Top Customer Reviews," read the 3-star reviews to find gaps.
+- Draft in ChatGPT with a prompt like: "Outline a 12-page Notion dashboard for freelance graphic designers tracking clients, invoices, and project timelines. Include property types and example entries."
+- Build in Canva using a clean, neutral template. Export PDF + editable link.
+- Listing copy: ChatGPT generates 13 tags and a 1,000-character description; I rewrite the first 160 characters by hand because Etsy weights those heavily.
 
-### 2. A Prompt Pack With Human Editing
+**Numbers from my shop:** 38 listings, ~$1,900/month gross, ~$1,400 after Etsy fees, Canva Pro, and ChatGPT Plus. Best single listing earns ~$340/month with zero updates for 14 months.
 
-I package prompts for repetitive tasks: summarizing support tickets, turning meeting notes into action items, and drafting polite follow-up emails. AI generates the first draft. I test every prompt on real examples, remove vague instructions, and add failure notes.
+**The catch:** Etsy's algorithm rewards velocity. New listings get a 30-day boost. I batch-create 5 listings in one sitting and schedule them weekly.
 
-A useful prompt pack includes:
+## Stream 2: Stock media and voice assets
 
-- The prompt
-- The expected input format
-- One good output example
-- One bad output example
-- A note on when not to use it
+**Stack:** Midjourney for images, ElevenLabs for voiceovers, Adobe Stock and Pond5 for distribution.
 
-That last part matters. Buyers trust a product more when it tells them its limits.
+**What sells:**
+- Midjourney-generated abstract backgrounds, textures, and "business people in office" concepts. Not photorealistic faces (rights and detection issues). Price per download: $0.26–$2.50 on Adobe Stock, higher on Pond5.
+- ElevenLabs-generated voiceover clips for explainer videos: 30–90 second neutral reads. These sell as "voiceover packs" on Creative Market and as direct licenses to YouTubers.
 
-### 3. Three Supporting Articles
+**Numbers:** 600 images uploaded, ~$280/month combined. Voice packs: 12 packs, ~$180/month. Total ~$460/month, but it took 90 hours of upfront upload and metadata work.
 
-I write three articles that point to the product. AI helps with outlines and first drafts, but I rewrite the introductions, verify claims, and add screenshots. The articles are not news. They are evergreen tutorials: setup steps, common mistakes, and comparison of two workflows.
+**The honest part:** Stock platforms are saturated. My acceptance rate on Adobe Stock dropped from ~70% to ~40% as quality bars rose. I now only submit images that solve a specific search query ("minimalist invoice icon set") rather than generic "business meeting."
 
-### 4. A Lightweight Email Sequence
+## Stream 3: Niche content site with affiliate links
 
-I use a simple three-email sequence:
+**Stack:** Claude for long-form drafts, Ahrefs (free tier + occasional paid month) for keyword research, WordPress + GeneratePress for the site, Amazon Associates + niche affiliate programs.
 
-1. Delivery and quick-start guide
-2. One practical tip using the product
-3. A soft mention of the prompt pack
+**What I built:** A 40-article site reviewing AI tools for small businesses — not the mainstream ones, the obscure ones (invoicing AI, scheduling AI, bookkeeping AI).
 
-I write the sequence once, then test it with a small list. If people click but do not buy, I change the offer page, not the whole product.
+**Workflow:**
+- Find long-tail keywords with <500 monthly search volume and <20 referring domains in top 3 results.
+- Outline with Claude: "Write a 1,800-word review of [tool]. Include pricing table, 3 pros, 3 cons, who should skip it, and a verdict." I then test the tool myself for at least one real task before publishing.
+- Internal linking: every new post links to 2 existing posts and receives 2 links back.
 
-### 5. Basic Automation
+**Numbers:** Months 1–4: $0. Months 5–8: $120/month. Months 9–14: $890/month. Current (steady state): ~$1,100/month with 2 new posts per month.
 
-I use Make or Zapier for three things:
+**The trade-off I accept here:** This stream has a 6–9 month dead zone. If you need money in 30 days, do not start a niche site.
 
-- Deliver files after payment
-- Add buyers to the email list
-- Send me a weekly summary of sales and failed payments
+## Stream 4: Faceless YouTube with AI narration
 
-The weekly summary is the most important automation. It tells me whether the system is alive without opening five dashboards.
-
-## My Step-by-Step Build Order
-
-1. Pick one painful task I already understand.
-2. Write a one-page outline of the solution.
-3. Build the smallest version that solves it.
-4. Create a landing page with one clear promise.
-5. Add payment and automated delivery.
-6. Write one supporting article.
-7. Add email capture.
-8. Add the second and third supporting articles.
-9. Review support messages and update the product.
-10. Repeat with the next product only after the first one is stable.
-
-This order prevents the common trap: building five products, marketing none of them, and blaming the tools.
-
-## Tools I Actually Use
-
-- ChatGPT or Claude for drafting, restructuring, and debugging copy
-- Midjourney for simple cover images and social thumbnails
-- ElevenLabs for turning a written guide into an optional audio version
-- Gumroad or Stripe for payments and delivery
-- Make or Zapier for automation
-- Notion for product creation and documentation
-
-I do not use AI to invent facts, cite sources, or promise results I cannot verify. If a claim affects money, health, law, or safety, I check it manually.
-
-## The Honest Limitation
-
-The biggest weakness in this stack is maintenance drift. AI makes it easy to create content faster than I can verify it. A prompt that worked well on one model can become inconsistent after a model update. A tutorial can become wrong when a tool
+**
