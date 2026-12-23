@@ -32,11 +32,11 @@
   "last_commit": "12538fc17290c2af9478c6a9b2ec34df291f5e0d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How a solo creator used a $12 Make.com scenario to auto-generate weekly Etsy lis",
+    "topic": "how-i-built-a-387-monthly-mrn-agent-that-monitors-upwork-rfps-and-auto-drafts-pr",
     "until": 0,
-    "started_by": "medium",
+    "started_by": "devto",
     "used_by": [
-      "medium"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -234,7 +234,8 @@
     "how-a-uk-tax-accountant-built-a-3-200-mo-ai-agent-that-draft": 1798022818.1623306,
     "a-gumroad-workflow-that-turns-chatgpt-meeting-notes-into-sop": 1798023195.6160688,
     "the-47-dollars-i-wasted-on-make-com-before-switching-to-n8n-": 1798023335.9461553,
-    "how-a-solo-creator-used-a-12-make-com-scenario-to-auto-gener": 1798023435.5134864
+    "how-a-solo-creator-used-a-12-make-com-scenario-to-auto-gener": 1798023435.5134864,
+    "how-i-built-a-387-monthly-mrn-agent-that-monitors-upwork-rfp": 1798023643.4765916
   },
   "warmup": {
     "last_run": "2026-12-23 10:57",
