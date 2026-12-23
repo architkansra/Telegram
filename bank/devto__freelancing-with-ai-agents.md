@@ -1,132 +1,60 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
+# How I Use AI Agents to Handle the Parts of Freelancing I Hate
 
-Last year I billed 1,200 hours. Roughly 480 of those hours never touched my keyboard.
+I've been freelancing for seven years. The first five were me doing everything: prospecting, proposals, project management, invoicing, chasing payments, writing code, writing docs, writing emails. The last two have been different.
 
-I'm not talking about Grammarly or Copilot autocomplete. I mean actual agents—autonomous loops that plan, execute, and iterate on deliverables while I sleep or work on higher-leverage tasks. The shift didn't happen overnight. It took six months of failed experiments, one furious client email, and a complete rewrite of how I scope projects.
+I didn't hire a virtual assistant. I built a small fleet of AI agents that handle the administrative drag. Here's what that actually looks like, what it costs, and where it still falls short.
 
-Here's the system that actually works.
+## The Stack I Actually Use
 
-## The Agent Stack I Actually Use
+**Prospecting agent** — A Python script that scrapes Upwork, Toptal, and a few niche job boards every morning at 6 AM. It filters for: budget > $3k, timeline > 4 weeks, tech stack matching my profile (React, Node, Postgres, AWS). It scores each lead 1–10 based on description clarity, client history, and keyword matches. Anything above 7 gets dropped into a Notion database with a draft cover letter. I review 15–20 leads in ten minutes over coffee instead of spending an hour scrolling.
 
-**Primary: Claude Code (via API) + custom orchestration layer**
-- Cost: ~$0.08 per 1K tokens, averaging $12-18 per project day
-- Handles: scaffolding, test generation, refactoring, documentation, PR descriptions
+Cost: ~$12/month in API calls (GPT-4o-mini for scoring, GPT-4o for cover letters). Runs on a $5 DigitalOcean droplet.
 
-**Secondary: GPT-4o for client-facing comms**
-- Cost: ~$0.03 per 1K tokens
-- Handles: status updates, scope clarification emails, meeting summaries
+**Proposal generator** — Not a template. A multi-step agent: it reads the job post, pulls my relevant case studies from a local JSON file, checks the client's public repo or website if linked, then writes a proposal that references their specific constraints. I still edit every one — usually changing 20–30% — but the blank-page problem is gone.
 
-**Local: Ollama + Llama 3.1 70B for sensitive codebases**
-- Cost: hardware only (I run on a Mac Studio M2 Ultra, 192GB RAM)
-- Handles: anything under NDA or with proprietary logic
+Time saved: ~45 minutes per proposal. Win rate went from 18% to 31% over six months. Could be correlation, but the proposals are objectively more specific.
 
-Total monthly agent spend: $180-320. My rate: $175/hr. The math works if agents save me just two hours a week.
+**Project manager** — This one surprised me. I fed it my Notion project template (milestones, deliverables, check-in cadence). When a contract starts, it creates the workspace, sets up recurring tasks, drafts the kickoff agenda, and schedules the first three check-ins on my Calendly. It also watches the repo: if a PR sits unmerged for 48 hours, it pings me in Slack with context (author, files changed, linked issue).
 
-## Where Agents Earn Their Keep
+Limitation: it can't negotiate scope creep. I tried. It hallucinates compromise language that sounds reasonable but commits me to work I didn't quote. I have to handle those conversations myself.
 
-### 1. Scaffold-to-Spec (Saves ~6 hrs/project)
+**Invoice chaser** — Simple but effective. Connects to Stripe and my bank via Plaid (read-only). If an invoice hits net-15 unpaid, it sends a polite nudge from my email alias. Net-30: firmer tone, CCs the contract PDF. Net-45: drafts a formal demand letter I review before sending. Has collected ~$47k I would've forgotten to follow up on.
 
-Client sends a Figma link and a Notion spec. I feed both to an agent with this prompt:
+Cost: ~$8/month in API + $0.50 per Plaid verification.
 
-```
-You are a senior React/TypeScript engineer. 
-Read the Figma JSON (attached) and Notion spec (attached).
-Generate:
-1. File structure with component hierarchy
-2. TypeScript interfaces matching the data models
-3. React Query hooks for each API endpoint
-4. Storybook stories for each component
-5. Vitest unit tests with 80%+ coverage targets
-6. A README with setup instructions
-
-Output as a single diff-ready patch file.
-```
-
-The agent produces a 2,000-4,000 line patch in 3-4 minutes. I review, apply, fix the inevitable 15-20% hallucination rate (wrong prop names, missing imports, over-engineered abstractions), and commit. What used to take a full day now takes 90 minutes.
-
-### 2. Test Generation for Legacy Codebases (Saves ~4 hrs/project)
-
-Most freelance work is "add feature X to this 8-year-old Rails monolith." Writing tests for untested code is soul-crushing. My agent loop:
-
-```
-1. Clone repo locally
-2. Run `bundle exec rspec --dry-run` to map existing test patterns
-3. Identify untested models/controllers/services (simplecov --format json)
-4. For each untested unit:
-   - Read the source + 3 related files for context
-   - Generate RSpec following project conventions
-   - Run the single test; if it fails, iterate up to 3 times
-5. Output summary: files tested, coverage delta, failures requiring human review
-```
-
-This runs overnight. I wake up to 200+ passing tests and a list of 12-15 files the agent couldn't crack (usually complex service objects with heavy external dependencies). I handle those manually.
-
-### 3. Documentation That Doesn't Rot (Saves ~2 hrs/project)
-
-I hate writing docs. Clients hate paying for them. Agent compromise:
-
-```
-Post-merge hook triggers on main branch:
-1. Detect changed files (git diff --name-only HEAD~1)
-2. For each changed public interface:
-   - Read old + new version
-   - Generate/update JSDoc/TSDoc/YARD comments
-   - Update README sections referencing changed APIs
-   - Generate CHANGELOG entry (conventional commits format)
-3. Open PR with title "chore(docs): sync documentation for [scope]"
-```
-
-Review takes 5 minutes. The docs actually stay current because they're coupled to the merge event, not my memory.
-
-### 4. Client Comms Without Context Switching (Saves ~3 hrs/week)
-
-Every Friday, a cron job runs:
-
-```
-1. Pull all GitHub activity (commits, PRs, reviews, issues closed) for client repos
-2. Pull Linear/Jira tickets moved to Done
-3. Generate: "Weekly Summary for [Client] - Week of [date]"
-   - Shipped: [features with links]
-   - In Progress: [tickets with status]
-   - Blockers: [items needing client input]
-   - Next Week: [priorities]
-4. Send via Gmail API (threaded reply to last status email)
-```
-
-Clients think I write these Friday afternoon. I haven't typed a status update in 14 months.
-
-## The Orchestration Layer (The Part Nobody Talks About)
-
-Agents fail without guardrails. My orchestration is a 400-line TypeScript file that handles:
-
-**Context Window Management**
-- Chunks large codebases by dependency graph (not line count)
-- Maintains a "project memory" JSON: key decisions, naming conventions, gotchas
-- Injects relevant memory slices per task (reduces hallucination from ~30% to ~15%)
-
-**Quality Gates**
-- Every agent output passes through: typecheck → lint → test → build
-- Failures trigger up to 2 retry loops with error context
-- After 2 failures, task escalates to my review queue (Slack + Notion)
-
-**Cost Controls**
-- Daily token budget: $25 (hard stop via API key rotation)
-- Per-task token caps: scaffold=150K, tests=80K, docs=40K, comms=10K
-- Monthly report auto-generated; if spend > $300, I audit which task types are bloating
-
-**Human-in-the-Loop Triggers**
-- Any file matching `*secret*`, `*key*`, `*token*`, `.env*` → immediate pause
-- Database migrations → pause
-- Public API contract changes → pause
-- Security-related code (auth, payments, PII) → pause
+**Documentation writer** — After I merge a feature branch, this agent reads the diff, the linked Linear ticket, and the existing docs in `/docs`. It drafts a changelog entry and updates the relevant API reference pages. I accept ~60% of its edits outright. The other 40% need me to add "why" context it can't infer from code alone.
 
 ## The Honest Trade-off
 
-**Agents make me faster at execution but slower at judgment.**
+**Context switching is the real cost.**
 
-When I write code myself, I build mental models of the system. I know why the payment service uses idempotency keys, why the cache invalidation strategy is fragile, why the client's API design will cause N+1 queries at scale. When an agent writes 3,000 lines while I review PRs, I lose that implicit knowledge.
+Each agent needs maintenance. The prospecting agent broke when Upwork changed their HTML structure. The proposal generator started hallucinating tech stacks I don't use after a model update. The invoice chaser double-sent nudges because of a webhook retry bug. I spend 3–4 hours a month debugging and prompt-tuning.
 
-Twice in the past year, this bit me:
-1. An agent-generated migration worked locally but deadlocked in production because I didn't
+If you bill $150/hr, that's $450–600/month in unbillable time. The agents save me ~25 hours/month. Net positive, but not "set and forget."
+
+Also: clients notice when proposals feel *too* polished. One prospect replied, "This reads like AI wrote it — are you actually going to do the work?" I now intentionally leave one rough sentence or a minor typo in the first paragraph. Feels dishonest, but it works.
+
+## What I Won't Automate
+
+- Initial discovery calls. The nuance of "what they asked for" vs "what they need" pays my rate.
+- Architecture decisions. Agents suggest patterns; I own the consequences.
+- Firing clients. Tried once. The agent's termination email was legally sound but relationally tone-deaf. Burned a referral source.
+
+## Starting Point If You Want This
+
+Don't build all five. Pick **one** pain point that:
+- Happens weekly or more
+- Follows a pattern you can describe in steps
+- Has clear success/failure criteria
+
+For me it was proposals. I built that agent first, used it for three months, then added the next.
+
+The prospecting agent is just a cron job + CSS selectors + a scoring prompt. The proposal generator is a 200-line LangChain chain with a few-shot prompt. Nothing here requires LangGraph or AutoGen or any "agent framework" — those add abstraction layers that make debugging harder.
+
+Plain Python, structured prompts, and a place to store state (I use SQLite, then Notion for human review). That's the whole stack.
+
+---
+
+**One number to anchor expectations:** My effective hourly rate (billable revenue / total hours including agent maintenance) went from $142 to $187 in the first year. Not life-changing. But I took three weeks off last summer and the agents kept the pipeline full. That part matters.
