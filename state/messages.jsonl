@@ -1,5 +1,3 @@
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): భారతీయ రిజర్వ్ బ్యాంక్", "ts": "2026-12-23T10:26:07Z"}
-{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-23T10:26:07Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T10:28:01Z"}
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-23T10:28:01Z"}
 {"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: భారతీయ రిజర్వ్ బ్యాంక్) - post BLOCK", "ts": "2026-12-23T10:28:01Z"}
@@ -398,3 +396,5 @@
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): I run four agents from four files. Here is every l", "ts": "2026-12-23T13:15:31Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T13:16:33Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-23T13:16:33Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-23T13:18:25Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-23T13:18:25Z"}
