@@ -1,71 +1,65 @@
 # Automation side hustles
 
-# How I Turned Other People's Repetitive Tasks Into a Side Hustle
+# Automation Side Hustles That Actually Pay: What I Learned Charging Clients $500–$2,000 Per Workflow
 
-I didn't start selling automations. I started by automating my own annoying work — moving CSV exports between a CRM and a spreadsheet, forwarding form submissions, renaming files. Once I realized how much time I was saving, the obvious next step was charging other people for the same fix.
+I spent about three years building automations as a side income before it became my main thing. The first year was embarrassing. I built a Zapier workflow for a local realtor that sent new leads to a Google Sheet, and I charged $50. The second year I figured out pricing. By the third, I had a repeatable service. This is the version I wish someone had handed me at the start.
 
-This is the playbook I use to sell automation as a side hustle: what I offer, the stack, how I find clients, what I charge, and the part that still bites me.
+## The Core Idea
 
-## What I Actually Sell
+An automation side hustle is simple: you take a boring, repetitive task someone does by hand, and you make it happen automatically. You are not selling software. You are selling back time. The client does not care whether you used Zapier, Make, n8n, or a Python script running on a $5 VPS. They care that 4 hours of weekly data entry now takes zero minutes.
 
-Most clients don't want "automation." They want a specific pain to disappear. So I sell outcomes, not tools:
+That framing matters because beginners obsess over tools. Clients obsess over outcomes. Match the tool to the problem, not the reverse.
 
-- "New leads from your website form land in your CRM, get a welcome email, and notify you in Slack — all without copy-paste."
-- "Every Monday, a summary of last week's invoices and overdue payments lands in your inbox as a spreadsheet."
-- "When a customer cancels, a task is created for the account manager and the billing record is updated."
+## Three Services That Sell Easily
 
-I scope each project as a single workflow with a clear trigger, a clear output, and a written definition of done. If a client can't describe the trigger and the output in one sentence, I won't build it yet.
+### 1. Lead Capture and Routing
 
-## The Stack
+Every small business with a website has a form. Most of those forms dump into an inbox where leads die. I charge $500–$800 to route each submission into the client's CRM, send a personalized auto-reply within 60 seconds, and ping the owner on Slack or WhatsApp with the lead details.
 
-I keep the stack boring on purpose. Boring is maintainable.
+Stack I usually reach for: Webflow or WordPress form → Zapier or Make → HubSpot or Pipedrive → Slack. Setup time is 2–3 hours once I have credentials. The math is obvious.
 
-- **Make.com** (formerly Integromat) for visual workflows. Cheaper per operation than Zapier and easier to debug with its execution history.
-- **Zapier** when the client already pays for it and wants to own the account.
-- **n8n** (self-hosted) for clients with strict data-residency requirements or high volume.
-- **Airtable** as a lightweight database when a client has no real backend.
-- **Google Sheets** when Airtable is overkill and the team already lives there.
-- **Playwright + Python** for the gaps — sites with no API, legacy portals, anything that requires clicking through a UI.
-- **Webhooks and a small VPS** for anything that needs to run on a schedule or receive inbound data.
+### 2. Invoice and Receipt Processing
 
-I avoid chaining more than three tools in one flow. Every hop is a failure point I have to support later.
+This one is less glamorous but pays better because it saves real money. I take a client's incoming invoices (usually PDFs in an email inbox), extract vendor, amount, date, and line items, then push them into QuickBooks or Xero with the right category. I use a mix of Make and a document parsing API. Pricing lands between $1,000 and $2,000 depending on volume and how messy their chart of accounts is.
 
-## Finding Clients
+### 3. Reporting Dashboards
 
-I don't cold-pitch "automation services." I pitch a specific fix to a specific person.
+Weekly reports that someone builds by hand in Excel. I pull from their CRM, ad platform, and billing tool, then generate a clean summary delivered to their inbox every Monday morning. I charge $600–$1,200 and about $75/month to maintain it. Maintenance is where the real recurring income lives.
 
-1. I find small businesses with obvious manual processes: real estate agents, bookkeepers, e-commerce shops, agencies, clinics.
-2. I look for public signals — job posts asking for "data entry," "admin support," or "CRM management" are basically automation RFPs.
-3. I send a short message: one observation about their process, one example of what I'd automate, and an offer to build a proof-of-concept on a single workflow for a fixed price.
-4. I run a 30-minute audit call where I map their current process step by step and ask "what happens if this step fails?"
+## Finding the First Clients
 
-Most deals come from the audit. Once someone watches me trace their process on a whiteboard and spot the failure points, the build sells itself.
+I did not run ads. I did three things.
 
-## Pricing
+First, I asked people I already knew. My accountant, my dentist, the owner of the gym I went to. I asked one question: "What is something in your business you do by hand every single week?" That question produced four paying clients in two months.
 
-I stopped charging hourly early on. Hourly punishes me for getting faster.
+Second, I offered a free audit. I would spend 45 minutes with a business owner, map their manual processes on a whiteboard, and hand them a one-page document listing what could be automated and roughly what it would cost. About one in three converted to paid work. The document also served as my proposal, so I was not writing spec work for free.
 
-- **Single workflow build:** $400–$1,200 depending on number of steps and whether custom code is involved.
-- **Audit + first workflow (bundle):** $600–$900. Good entry offer.
-- **Retainer for monitoring and small changes:** $50–$200/month per active workflow.
-- **Playwright scraping/automation scripts:** $800–$2,500, priced higher because they break more often.
+Third, I posted case studies. Not "I'm an automation expert." Specific numbers: "Reduced invoice processing from 6 hours to 20 minutes for a 12-person agency." Specificity attracts the right client and filters out tire-kickers.
 
-I always quote a fixed price after the audit, with a written scope and a clause that changes to the trigger or output are a new project. That clause has saved me more hours than any tool.
+## Pricing That Does Not Undersell You
 
-## A Real Example: Lead Routing for a Small Agency
+My rule: price at roughly 4–6x what the saved time is worth to the client over a year. If a workflow saves someone 3 hours a week at $50/hour, that is $7,800 a year. Charging $1,500 is a no-brainer for them and fair for you. I used to charge hourly. Stop doing that. Hourly rewards you for being slow and punishes expertise.
 
-A 12-person marketing agency was copying leads from a Typeform into HubSpot, then posting a Slack message to the account manager. It took one person about 45 minutes a day and leads sometimes sat for hours.
-
-The build:
-
-1. Typeform submission fires a webhook to Make.
-2. Make normalizes the fields (phone formatting, name casing) and creates a HubSpot contact with the right owner based on a routing rule stored in a Google Sheet.
-3. Make posts a Slack message to the assigned owner's channel with a link to the contact.
-4. Make writes a row to a "leads log" sheet with timestamp and owner.
-5. If HubSpot returns an error, Make retries twice, then sends me an email with the payload so I can fix it manually.
-
-Total build time: about 6 hours including testing. The client paid $750 plus a $75/month retainer. The person who used to do the copying got those 45 minutes back every day, and the agency stopped losing leads that sat in an inbox overnight.
+Always include 30 days of support and one revision round in the price. After that, offer a monthly retainer for monitoring and tweaks. Retainers at $50–$150/month per client stack quietly.
 
 ## The Honest Limitation
 
-Automations rot
+Here is the part nobody puts in the LinkedIn post. Automations break. APIs change, fields get renamed, a client updates their CRM password and forgets to tell you, and suddenly the workflow is silently failing for two weeks. If you do not have monitoring in place, you will find out from an angry client, not from a dashboard.
+
+I learned this the hard way after a lead-routing workflow broke for 11 days and the client lost track of 34 leads. I now build every workflow with error handling: a Slack alert on failure, a fallback email, and a weekly "is everything still running" check. That costs me about 20 extra minutes per build and has saved me more client relationships than anything else.
+
+The other honest truth: this is not passive income. Maintenance is real work. If you want truly passive, sell templates or courses, not custom builds.
+
+## Tools Worth Knowing
+
+- Make (Integromat): best visual builder, great for complex branching logic
+- n8n: self-hostable, good for clients who care about data privacy or high volume
+- Zapier: easiest to hand off to a non-technical client who wants to edit it later
+- Airtable: underrated as a lightweight database and client portal
+- Google Sheets + Apps Script: still the right answer for 30% of jobs, and clients already know how to open it
+
+## Getting Started This Month
+
+Pick one niche. Not "automation." Something like "automation for real estate agents" or "automation for bookkeepers." Build one demo workflow in that niche. Record a 3-minute Loom video walking through it. Send it to 20 businesses in that niche with a one-line message: "Built this for [their industry]. Want me to map yours for free?"
+
+That is the whole playbook. The work is not complicated. The discipline of doing it consistently for 90 days is the hard part.
