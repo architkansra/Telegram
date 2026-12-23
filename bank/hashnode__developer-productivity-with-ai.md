@@ -1,63 +1,57 @@
 # Developer productivity with AI
 
-# How I Actually Ship Faster With AI: A Pragmatic Workflow
+# How I Actually Use AI to Ship More Code (And Where It Breaks)
 
-I have been writing production code for over a decade, and I was skeptical of AI assistants until I stopped treating them as autocomplete and started treating them as a junior pair programmer with a very fast typing speed. The shift that mattered was not the tool. It was the workflow around the tool.
+I've been pairing with AI tools for about two years now, and the honeymoon phase is long over. What's left is a boring, repeatable workflow that genuinely saves me time — plus a few failure modes I've learned to respect. This isn't a hype piece. It's what survives after the novelty wears off.
 
-Here is the exact process I use on most feature branches, with the numbers I track.
+## The honest baseline
 
-## The 4-step loop I run on every task
+Before AI, I shipped roughly 400 lines of production code per day on a good day, across a TypeScript monorepo with React on the front and a Node API behind it. After settling into my current workflow, that number sits closer to 650. Not 10x. Not even 2x. About 1.6x, and only on days where the work is well-defined. I think that's the real number for most developers, and anyone promising more is selling something.
 
-I time-boxed this after noticing I was spending more time reviewing AI output than I saved. The loop takes me about 25 minutes for a medium-sized change (roughly 200-400 lines touched).
+The gain isn't from generating more code. It's from generating less *wasted* code — fewer wrong turns, less staring at blank files.
 
-**1. Write the spec in plain English first (3-5 minutes).**  
-Before touching the editor, I write a short note: inputs, outputs, edge cases, and what "done" looks like. If I cannot describe the change in five sentences, I do not yet understand it well enough to delegate.
+## My actual stack
 
-**2. Let the assistant draft, but constrain the surface area (5-8 minutes).**  
-I open the relevant files, select the function or module I want changed, and ask for a diff-scoped edit rather than a full-file rewrite. I explicitly say "only modify this function, keep the signature, do not add new dependencies." This single constraint cut my review time roughly in half. Full-file rewrites look impressive and create regressions you will not catch.
+I use three tools, each with a distinct job:
 
-**3. Run the tests immediately, before reading the diff (2-3 minutes).**  
-I run the existing suite first. If it was green before and is red now, the assistant broke something obvious and I can ask it to fix the specific failure. If tests are green, I then read the diff line by line. Green tests are necessary, not sufficient.
+- **Cursor** (with Claude Sonnet as the model) for in-editor edits and multi-file refactors
+- **Claude** in the browser for architecture discussions and rubber-ducking
+- **GitHub Copilot** inline for boilerplate and repetitive patterns
 
-**4. One refactor pass by hand (5-10 minutes).**  
-I rename variables, flatten nested conditionals, and delete anything I do not understand. If I cannot explain a line to a colleague, it does not ship. This pass is where most of the real quality lives.
+I don't use one tool for everything. Each has a sweet spot, and mixing them is half the productivity gain.
 
-## Where AI genuinely saves me time
+## The workflow that stuck
 
-The honest wins are boring:
+**1. Plan before typing.** I spend the first 10 minutes writing a plain-text spec in a scratch file: inputs, outputs, edge cases, done criteria. This is the single highest-ROI habit. When I skip it, AI amplifies my confusion instead of reducing it.
 
-- **Boilerplate and glue code.** Migration scripts, DTO mapping, route registration. I used to spend 20 minutes on these; now it is 3.
-- **Test scaffolding.** I ask for the first draft of unit tests covering happy path and two edge cases, then I edit them. I never ship AI-generated tests without reading them, because they tend to assert implementation details rather than behavior.
-- **Debugging a stack trace.** Pasting an error with the relevant file and asking "what are the three most likely causes" is faster than grep-and-pray. I treat the answer as a hypothesis list, not a diagnosis.
+**2. Scaffold with Copilot, not Cursor.** For new files — a route handler, a Zod schema, a React component shell — I type the signature and let inline completion fill the obvious body. It's fast, it's local, and it doesn't interrupt flow.
 
-On a typical week this is roughly 6-8 hours back, mostly from the first two categories.
+**3. Complex refactors go to Cursor.** Renaming a concept across 15 files, migrating from one ORM to another, extracting a shared hook — these are where Cursor's multi-file edits earn their keep. I review the diff file by file. I never "accept all."
 
-## Where it slows me down
+**4. Browser Claude for the unknowns.** When I'm choosing between two approaches (say, server-side vs. client-side pagination for a dataset that could hit 50k rows), I paste both options with constraints and ask for trade-offs. I don't ask it to write the code. I ask it to stress-test my reasoning.
 
-This is the part most posts skip. AI makes me slower on three kinds of work:
+## Concrete numbers from last quarter
 
-**Novel architecture.** When I am designing a new module boundary or choosing a concurrency model, the assistant confidently suggests patterns that compile but do not fit. I have spent 45 minutes undoing an AI-proposed abstraction that looked clean and was wrong. For design work I close the chat panel entirely.
+- Refactoring a 2,400-line API module into feature folders: estimated 3 days solo, done in 1.5 days with Cursor
+- Writing integration tests for 12 endpoints: ~6 hours with Copilot generating test scaffolds, ~14 hours without
+- One full day lost to an AI-suggested dependency that turned out to be abandoned on npm — I didn't check the last commit date. Lesson learned.
 
-**Anything touching money, auth, or data deletion.** The cost of a subtle bug is too high. I write these by hand and use AI only for review, never for generation.
+## Where it breaks
 
-**Large refactors across many files.** The context window fills up, the assistant forgets constraints from file one by file eight, and the diff becomes unreviewable. I split these into single-file changes and review each.
+**Hallucinated APIs.** This is the big one. AI confidently suggests methods that don't exist, especially on newer libraries or recent versions. My rule: if I haven't seen the method in docs or my own code, I verify before committing. Every time.
 
-## The review checklist I actually use
+**Context drift in long sessions.** After 30+ minutes of back-and-forth in one chat, the model starts contradicting earlier decisions. I start a fresh thread with a summary of agreed decisions. Costs 2 minutes, saves 30.
 
-Before committing AI-touched code I check five things:
+**Over-confident large diffs.** AI will happily rewrite 400 lines when you asked for a 10-line fix. I've started asking explicitly: "Make the smallest possible change. Do not refactor surrounding code." That sentence alone cut my review time in half.
 
-1. Did it introduce a new dependency? If yes, justify it.
-2. Does every function still have a clear single responsibility?
-3. Are there hardcoded values that should be config?
-4. Did it remove or weaken an existing test?
-5. Can I explain the diff to someone in two minutes?
+**Security blind spots.** AI suggests `eval`, unsafe SQL interpolation, and disabled CORS more often than it should. I run every AI-touched file through the same lint rules as human code, plus a dependency audit.
 
-If any answer is no, I rewrite that section myself.
+## The limitation I live with
 
-## The one trade-off I have accepted
+AI is great at *implementing* decisions and terrible at *making* them. It can write the pagination code beautifully but won't tell you that your data model makes pagination a performance nightmare. The bottleneck in my work was never typing speed — it was knowing what to build and why. AI doesn't move that bottleneck. It just makes the implementation part faster, which means the decision part becomes the dominant constraint. That's a strange feeling: you ship more, but you also feel the weight of judgment more.
 
-The trade-off is review overhead versus generation speed. AI makes writing code cheap and reviewing code expensive. My overall throughput improved because I am strict about the review step. When I get lazy and accept diffs I do not fully understand, my bug rate climbs within a week and I lose the gains. The tool rewards discipline and punishes it when discipline slips.
+## If you're starting today
 
-## Closing thought
+Don't adopt everything at once. Pick one task type that's repetitive and low-risk — writing tests, generating types from a schema, boilerplate components. Get good at prompting for that one thing. Measure before and after. Then expand. The developers I've seen burn out on AI are the ones who tried to replace their whole workflow in a weekend.
 
-The developers I see getting the most from AI are not the ones with the fanciest prompts. They are the ones who already had a tight feedback loop: small commits, fast tests, clear specs. AI amplifies whatever process you feed it. If your process is loose, it amplifies the mess. Fix the process first, then add the tool.
+The tooling will keep changing. The skill underneath it — being precise about what you want, verifying what you get, and knowing when to stop — won't.
