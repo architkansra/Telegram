@@ -1,41 +1,47 @@
 # AI workflows
 
-# How I Cut My Content Production Time by 70% With a Three-Stage AI Workflow
+# How I Built AI Workflows That Actually Save Me Time
 
-I used to spend six hours writing a 2,000-word article. Now it takes me ninety minutes. The difference isn't better prompting—it's a workflow that treats AI like a junior colleague instead of a magic wand.
+I spent six months trying to automate my content pipeline with AI. The first three months produced garbage—generic blog posts, hallucinated facts, and formatting that broke every time I touched it. The breakthrough wasn't a better prompt. It was stopping to treat AI like a magic box and starting to treat it like a junior employee who needs clear SOPs.
 
-## The Three Stages
+Here's the system that now handles 80% of my first-draft work.
 
-**Stage 1: Research and Outline (15 minutes)**
+## The Architecture: Three Layers, Not One Prompt
 
-I feed my topic into Perplexity with a specific prompt: "Give me 10 surprising statistics about [topic] with source links, plus 5 common misconceptions experts disagree on." I copy the output into a Notion page, delete the fluff, and rearrange into a logical flow. This replaces two hours of manual research.
+Most people write one massive prompt and wonder why it fails. I split every workflow into three distinct layers:
 
-**Stage 2: Drafting in Sections (45 minutes)**
+**Layer 1: Context Pack** — A markdown file the model reads before every task. Mine includes: brand voice guidelines (200 words), audience profile (150 words), forbidden phrases list (47 items), and 5–10 few-shot examples of good vs. bad output. This file lives in my project root and gets version-controlled like code.
 
-I don't ask for a full article. I prompt section by section: "Write the introduction for an article about [topic]. Tone: practitioner sharing hard-won lessons. 150 words. No corporate speak." Then: "Write the 'Common Mistakes' section. Include a specific example from a freelance copywriter. 300 words." Each section gets its own chat thread. This prevents the model from losing context or repeating itself.
+**Layer 2: Atomic Tasks** — Each step does exactly one thing. "Research stats on email open rates" is one task. "Draft intro paragraph" is another. "Add H2s every 300 words" is a third. I chain them with a simple Python script that passes output from step N to step N+1. Total script: 84 lines including error handling.
 
-**Stage 3: Human Polish (30 minutes)**
+**Layer 3: Quality Gates** — Automated checks between steps. Word count thresholds. Forbidden phrase detection. Citation format validation. If a gate fails, the workflow stops and flags the specific step. I review failures once a week; they've dropped from 40% to under 3%.
 
-I read the assembled draft in Obsidian. I cut the hedging language ("it's important to note," "delve into," "tapestry"). I add my actual numbers: "My client's open rate dropped from 34% to 19% after we switched subject line strategies." I insert the screenshots, the failed test results, the specific tool names. This is the only stage AI cannot do.
+## A Concrete Example: Newsletter Production
 
-## The Tools That Stay Open
+Every Tuesday I run this pipeline for my 12,000-subscriber list:
 
-- **Perplexity Pro** ($20/month) for cited research
-- **Claude 3.5 Sonnet** via API for drafting—better at voice than GPT-4
-- **Notion** for outline assembly
-- **Obsidian** for final edit (offline, no distractions)
-- **TextExpander** snippets for my standard prompts
+1. **Ingest** — RSS feeds from 14 sources feed into a SQLite DB. A scheduled job runs at 6 AM, pulls last 7 days, deduplicates by title similarity (Levenshtein distance > 0.85).
+2. **Score** — Each item gets scored 1–10 on relevance using a fine-tuned classifier I trained on 2,000 manually labeled examples. Threshold: ≥7 moves forward.
+3. **Summarize** — Top 5 items get 60-word summaries via GPT-4o with temperature 0.3. Prompt includes: "Write like you're telling a smart friend what matters. No marketing speak."
+4. **Assemble** — Jinja2 template builds the HTML. Adds subject line (A/B tested variants), preheader, footer with unsubscribe link.
+5. **Review** — Sends test email to me. I spend 8 minutes scanning, tweaking 2–3 sentences, hitting send.
 
-Total monthly cost: roughly $45 including API usage.
+Total hands-on time: 12 minutes. Before this workflow: 90 minutes.
 
-## The Trade-Off
+## Tools That Earned Their Keep
 
-This workflow fails on deeply reported pieces. When I wrote about a client's migration from Mailchimp to ConvertKit—the specific API errors, the segment logic that broke, the three-week debug—I couldn't outsource the knowledge. AI hallucinates technical detail. I spent four hours writing that one. The workflow only works when I already know the territory.
+- **LangChain** — Only for the orchestration layer. I ripped out their prompt templates and use raw f-strings. Less abstraction, fewer surprises.
+- **Pydantic** — Every task output validates against a schema. Catches missing fields before they cascade.
+- **SQLite + pandas** — Zero-config storage for the content DB. Handles my volume (500 items/week) without a server.
+- **GitHub Actions** — Runs the pipeline on schedule. Logs to a private repo. Free tier covers it.
+- **PromptLayer** — Logs every prompt/response pair with metadata. Essential for debugging why step 3 suddenly started outputting bullet points instead of paragraphs.
 
-## My Rule of Thumb
+## The Honest Trade-off
 
-If I can explain the topic to a smart friend in five minutes, the workflow applies. If I'd need a whiteboard and an hour, I write it myself.
+This system is brittle when the underlying model changes. When GPT-4o dropped, my summarization step started adding em dashes everywhere—my few-shot examples used them, but the new model over-indexed. Took me two days to retrain the classifier and adjust the few-shots. If you can't afford 48 hours of downtime every 6–12 months, keep a human fallback ready.
 
-The ninety-minute articles pay the rent. The four-hour articles build the portfolio. Both matter.---
+## What I'd Build Next
 
-*Published as emergency backup content. No publication date assigned.*
+If I started over, I'd invest earlier in evaluation harnesses. I have unit tests for code but relied on "vibes" for AI output quality for too long. Now I'm building a test set of 100 representative inputs with gold-standard outputs, scored by an LLM judge (calibrated against my own ratings). Aiming for 95% agreement before I consider a workflow "done."
+
+The workflows aren't magic. They're just software engineering applied to prompt chains. Version control your prompts. Test your outputs. Monitor your failure rates. The AI part is the easiest component to swap.
