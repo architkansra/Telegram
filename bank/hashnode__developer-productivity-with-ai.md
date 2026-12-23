@@ -1,73 +1,42 @@
 # Developer productivity with AI
 
-# How I Cut My Development Cycle Time in Half Using AI Tools (Without Shipping More Bugs)
+# How I Ship 30% More Code With AI Without Losing My Edge
 
-I've been writing code professionally for about eight years now, and for most of that time, my workflow looked like this: read a ticket, stare at the screen, Google error messages, copy-paste from Stack Overflow, debug for an hour, commit, repeat. It worked. It was slow, but it worked.
+I write backend services for a living, and for the last two years my throughput has gone up roughly a third without working longer hours. The change wasn't a new framework or a better editor. It was learning where AI actually helps and, more importantly, where it quietly makes me worse.
 
-About a year ago, I started using AI coding assistants seriously — not as a novelty, but as actual tools integrated into my daily workflow. The results were measurable and surprising. My average cycle time for a feature — from ticket pickup to merge — dropped from roughly six days to about three. And my bug rate, measured by post-merge defects caught in QA or production, actually went down, not up.
+Here is the system I settled on after burning through a few bad habits.
 
-Here's exactly what changed, what didn't, and where I think most developers get this wrong.
+## Where AI Earns Its Keep
 
-## The Setup: What I Actually Use
+**Boilerplate and scaffolding.** Generating a CRUD endpoint, a migration, a test fixture, or a DTO from a schema is pure toil. I feed the existing pattern to the model and ask for the next instance. With Cursor or Copilot, this turns a 20-minute typing task into a 30-second review. The key word is *review*: I read every generated line before committing.
 
-I use three tools in combination. Not ten. Three.
+**Test generation.** I write the implementation, then ask the model to propose edge cases I might have missed. I throw away half of them, keep the two or three that are genuinely surprising, and write the assertions myself. This single habit has caught more off-by-one errors than any linter.
 
-**Cursor** as my primary IDE. I switched from VS Code, which took about a week to get comfortable with. The inline chat and the codebase-aware context are the features that matter most to me. Tab-completion is nice; asking "where is this function called and what does it return" without leaving the file is what actually saves time.
+**Refactoring with a safety net.** Renaming across a module, extracting a helper, or converting a callback chain to async/await are mechanical and error-prone. AI handles the mechanical part; my tests handle the correctness. I never let it touch logic I cannot easily verify.
 
-**Claude Code** for terminal-heavy tasks. When I need to refactor across multiple files, generate migrations, or reason about a complex dependency chain, I use the CLI agent. It can see the whole repo and make coordinated changes. I review every diff before committing.
+**Documentation drafts.** I write the docstring skeleton and let the model fill in parameter descriptions and examples. I then cut anything that sounds vague. A two-paragraph README section becomes a 90-second task instead of a 10-minute chore.
 
-**A code review bot** (I use CodeRabbit) integrated into GitHub PRs. This catches the small stuff — unused imports, missing null checks, inconsistent naming — so I can focus human review time on architecture and logic.
+## Where It Quietly Hurts
 
-That's it. I deliberately don't use AI for everything. More on that below.
+The dangerous case is novel design. When I let a model propose an architecture I do not already understand, I ship code I cannot debug. I have done this twice. Both times the system worked in tests and failed under load in ways I could not trace, because I had not built the mental model myself.
 
-## Where I Actually Save Time
+My rule: AI may type, but it may not decide. Design, data model, and failure modes are mine. If I cannot explain the solution on a whiteboard, I do not merge it.
 
-Let me be specific about the numbers, because vague claims like "I'm way more productive" are useless.
+## My Daily Workflow
 
-### 1. Boilerplate and scaffolding: 70% time reduction
+1. **Start with the interface.** I write the function signatures and types by hand. This is the contract; it forces me to think.
+2. **Ask for the obvious implementation.** I prompt with the signatures and a short example. I accept it as a draft, never as final.
+3. **Run the tests.** If they pass on the first try, I am suspicious. I add a property-based or fuzz test before trusting it.
+4. **Ask for edge cases.** "What inputs would break this?" I cherry-pick the good ones.
+5. **Refactor for clarity.** I ask the model to simplify, then I rewrite half of it myself because simplification often means deleting the wrong thing.
+6. **Commit in small chunks.** Small diffs keep me honest. A 600-line AI-assisted PR is a PR I did not review.
 
-Creating a new API endpoint in my stack (Express, TypeScript, Prisma) used to take about 45 minutes. That includes the route, controller, service, validation schema, error handling, and tests. Now I describe the endpoint in a prompt, review the generated code, adjust the parts that don't match our patterns, and I'm done in about 12 minutes.
+## Concrete Numbers
 
-The trick is that I have a well-defined pattern. AI is terrible at inventing architecture from scratch but excellent at replicating a pattern you show it. I keep a "golden path" example file — a reference implementation of a complete endpoint — and paste it into context every time. The model matches the pattern almost perfectly.
+On a recent feature (a webhook retry queue with exponential backoff and dead-letter handling), the pure coding time dropped from about eight hours to three. The review and testing time stayed the same at roughly two hours. Net: about five hours saved, but only because the design was already settled in my head. When I tried the same approach on a feature I had not designed, I spent the saved hours debugging instead.
 
-### 2. Debugging: 50% time reduction
+## The Honest Trade-off
 
-This one surprised me. I expected AI to help with writing code, not finding bugs. But the biggest time sink in debugging was never the fix — it was reproducing and understanding the problem. AI is genuinely good at reading a stack trace, looking at the relevant code, and saying "this null check is missing because the user object isn't populated until after the async call." That's the kind of reasoning that takes me 20 minutes of manual tracing and takes the model about 10 seconds.
+AI makes me faster at typing and slower at thinking if I let it. The limitation I accept: I deliberately turn the assistant off for the first 30 minutes of any new problem, while I sketch the approach. Losing that half hour costs me almost nothing; gaining it back as unearned speed costs me trust in my own code.
 
-I still verify the diagnosis. The model is wrong maybe 15% of the time, usually by pointing at a plausible-but-incorrect cause. But even being wrong is useful — it narrows the search space.
-
-### 3. Tests: 60% time reduction
-
-I'll be honest: I used to write tests reluctantly. Not because I don't value them, but because writing the 50th test for "does this endpoint return 404 when the resource doesn't exist" is mind-numbing work.
-
-Now I generate tests from the implementation, then review them for correctness. The generated tests are surprisingly thorough — they often catch edge cases I wouldn't have thought of, like malformed UUIDs in query parameters or empty arrays in bulk operations. I do have to fix about one in five tests that assert incorrect behavior, but even with that overhead, it's dramatically faster.
-
-### 4. Code review: 40% time reduction
-
-The review bot catches mechanical issues before I even look at the PR. By the time I review, I'm only looking at logic, naming, and architecture. This doesn't make me faster at reading code — it makes the review more focused, which indirectly speeds up the whole team.
-
-## Where I Do NOT Use AI
-
-This is the part most productivity articles skip, and it's the most important.
-
-**System design and architecture decisions.** I tried letting AI propose a data model for a multi-tenant SaaS feature. It gave me a standard, reasonable, completely generic answer. It didn't account for our specific constraints: the way our billing system integrates, the fact that our largest customer has 50,000 users, or the regulatory requirement that data must be region-isolated. Architecture requires understanding constraints that aren't in the codebase.
-
-**Security-sensitive code.** Authentication flows, authorization checks, cryptographic operations. I write these by hand, carefully, and then have a human security review. AI models are trained on code that contains security vulnerabilities, and they will confidently generate code with the same patterns. I've seen generated JWT validation that looked correct but didn't check the algorithm header — a classic vulnerability.
-
-**Anything I can't verify.** If I don't understand the code well enough to review it, I can't use AI to write it. This sounds obvious, but it's easy to slide into a pattern where you accept generated code because it "looks right" and move on. That's how you accumulate technical debt fast.
-
-## The Honest Limitation
-
-Here's the trade-off nobody talks about: AI-assisted development makes you faster at producing code, which means your bottleneck shifts to review and deployment. My PRs got bigger because I could generate more code per session. Bigger PRs are harder to review, which meant my teammates became the bottleneck.
-
-The fix wasn't more AI — it was discipline. I started limiting myself to one logical change per PR, even if the AI could generate five. I started writing the PR description by hand, explaining not just what changed but why, because the AI's auto-generated descriptions were technically accurate but lacked the context that makes review possible.
-
-Speed without discipline just moves the bottleneck downstream.
-
-## What I'd Tell a Developer Starting Today
-
-Start with one tool, not three. Pick the one that fits your workflow — if you live in the IDE, start with Cursor or Copilot. If you do a lot of terminal work, try Claude Code. Use it for two weeks on real tasks, not toy projects, before deciding it doesn't work.
-
-Keep a reference file. The biggest unlock for me was having a "golden path" implementation that the AI could pattern-match against. Without it, you get generic code. With it, you get code that looks like yours.
-
-And measure. Before I started, I tracked cycle time for two weeks. After, I tracked again. Without numbers, "I feel more productive" is just a feeling, and feelings are wrong about productivity more often
+The practitioners who get the most out of these tools are not the ones prompting hardest. They are the ones who already know what good code looks like and use AI to get there faster.
