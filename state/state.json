@@ -32,11 +32,11 @@
   "last_commit": "6156ee972893b196221e029d01a4c51874a76c9f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Abu Dhabi AI start-up seeks valuation of $3bn - Financial Times",
+    "topic": "How I built a $400/month digital product using only Make.com and GPT-4o",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -214,7 +214,8 @@
     "mckinsey-curbs-mindless-ai-spending-by-consultants-as-costs-": 1798010692.227615,
     "overseas-citizenship-of-india": 1798011021.241459,
     "my-19-ai-meeting-notes-template-made-612-before-i-fixed-one-": 1798011888.325065,
-    "abu-dhabi-ai-start-up-seeks-valuation-of-3bn-financial-times": 1798012145.9226632
+    "abu-dhabi-ai-start-up-seeks-valuation-of-3bn-financial-times": 1798012145.9226632,
+    "how-i-built-a-400-month-digital-product-using-only-make-com-": 1798012423.220899
   },
   "warmup": {
     "last_run": "2026-12-23 07:33",
