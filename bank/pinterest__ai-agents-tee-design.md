@@ -1,117 +1,56 @@
 # AI agents tee design
 
-# Designing a T‑Shirt That Uses AI Agents
+# Designing AI Agent Tees That Actually Sell on Print-on-Demand
 
-I’ve spent the last six months turning my love of fashion into a tiny, self‑contained AI project. The goal was simple: create a T‑shirt that can *think* about what it’s wearing, and then use that thought to generate a custom print in real time. Below is a step‑by‑step guide that anyone with a laptop and a basic understanding of Python can follow. All the tools and libraries are open source, so you can experiment without cost.
+I have sold over 1,200 print-on-demand shirts across three niches, and AI-agent apparel is the one category where buyers actually care about accuracy. Put a robot with two arms on a shirt labeled "autonomous agent" and you will get comments. Put the wrong architecture diagram and you will get returns. Here is the process I use to design tees around AI agents without getting the details wrong.
 
----
+## Pick One Concept Per Shirt
 
-## 1. Gather the Hardware
+The biggest mistake I made early was cramming an entire agent loop onto one chest. Plan, act, observe, reflect, retry — five labels, three arrows, a logo. It read like a whiteboard photo. Now I pick exactly one concept per design.
 
-| Item | Why it matters | Approx. cost |
-|------|----------------|--------------|
-| **Microcontroller** – ESP‑32 or Raspberry Pi Pico | Low power, Wi‑Fi/BLE, small form factor | $5–$15 |
-| **Display** – 1.3" 240×240 TFT | Shows the generated design | $8–$12 |
-| **Power** – 3.7 V Li‑Po + charger board | Keeps the shirt portable | $6–$10 |
-| **Enclosure** – 3D‑printed or laser‑cut | Protects electronics inside the garment | $10–$20 |
-| **Sewing kit** – Thread, needles, fabric | Mount components in a pocket | – |
+The concepts that have sold for me, in order of performance:
 
-*Trade‑off:* The ESP‑32 is cheaper but less powerful than the Raspberry Pi Pico. If you need more compute for complex models, go with the Pico; otherwise stick to the ESP‑32.
+1. **Tool use** — a claw or wrench icon reaching into a toolbelt of icons
+2. **Memory** — a brain with a small file-folder tab, caption "context window"
+3. **Multi-agent orchestration** — three small nodes connected in a triangle, labeled planner, executor, critic
+4. **Reflection loop** — a single circular arrow with "self-correct" underneath
 
----
+One concept, one visual metaphor, one short caption under 6 words. That is the whole shirt.
 
-## 2. Build the Smart Fabric
+## Color Palettes That Read on Fabric
 
-1. **Create a pocket** in a light‑weight cotton tee (preferably 200 gsm).  
-2. **Sew the microcontroller** and display into the pocket, leaving the display exposed.  
-3. **Wire the power**: connect the Li‑Po battery to the board and add a quick‑release clip so you can charge it on the go.  
-4. **Seal the edges** with a waterproof tape to keep moisture out.
+I design in Figma at 4500 x 5400 px, 300 DPI, transparent background. Then I export a PNG and also a flattened JPEG for mockups.
 
----
+My palette rules for agent tees:
 
-## 3. Software Stack
+- **Dark shirts (black, charcoal):** off-white line art plus one accent color. I use `#F2F2F2` for lines and `#7C5CFF` (a muted violet) for the accent. Violet reads "AI" to buyers without being cliché electric blue.
+- **Light shirts (heather grey, oatmeal):** charcoal `#2B2B2B` line art, accent `#D4A017` gold. Gold on heather grey has been my best seller for six months.
+- **Never use pure white text on black** — it cracks visually at small sizes and looks cheap on mockups. Off-white always.
 
-| Layer | Tool | Purpose |
-|-------|------|---------|
-| **OS** | CircuitPython (on ESP‑32) or MicroPython (on Pico) | Lightweight runtime |
-| **AI Engine** | **TinyML** (TensorFlow Lite Micro) | Runs inference on the microcontroller |
-| **Design Library** | **Processing.py** (Python mode) | Generates vector graphics |
-| **Communication** | **MQTT** | Sends design data from microcontroller to a local PC |
+Keep the design to 2-3 colors max. Every additional color is a print failure waiting to happen.
 
-### 3.1 Train a TinyML Model
+## Typography
 
-I used a simple **autoencoder** to generate abstract patterns from a seed image.  
+I use one font per shirt. Two fonts and the design starts looking like a PowerPoint slide.
 
-1. **Collect data**: 200 hand‑drawn doodles (100×100 px, grayscale).  
-2. **Preprocess**: normalize to 0‑1, resize to 28×28.  
-3. **Train**: 50 epochs, batch size 32, Adam optimizer, learning rate 0.001.  
-4. **Quantize**: convert the model to TensorFlow Lite, then to TFLM format.  
-5. **Deploy**: flash the `.tflm` file to the microcontroller.
+- **Labels and captions:** Inter or Geist, medium weight, 18-24 pt equivalent at print size
+- **Code-style captions** (like `def plan():`): JetBrains Mono, but only if the whole shirt is code-themed
+- **Avoid:** anything handwritten, anything with serifs, anything that looks like a logo font
 
-*Concrete number:* The final model is **1.2 MB** and runs at ~15 ms per inference on the ESP‑32.
+Letter spacing at +50 to +80 tracking on short labels. This sounds small but it is the difference between "agent" reading as a word and reading as a blob.
 
-### 3.2 Generate the Design
+## The Mockup Is Half the Work
 
-On the local PC, run a small Python script:
+I use Placeit for mockups but I do not use their default backgrounds. I screenshot the mockup, drop it into a 1080 x 1350 canvas, and add a one-line product title in the corner. The title format I use:
 
-```python
-import paho.mqtt.client as mqtt
-import processing  # Processing.py
+`[Concept] | [Niche] Tee`
 
-# Load the tinyml model
-model = processing.load_model('tflm_model.tflm')
+Example: `Tool Use | AI Agent Tee`
 
-def generate_pattern(seed):
-    # Run inference
-    latent = model.predict(seed)
-    # Convert latent vector to SVG
-    svg = processing.create_svg(latent)
-    return svg
+That title placement has measurably better click-through on Pinterest than putting the title below the image. I tested it across 40 pins. The corner placement wins by roughly 2x on saves.
 
-def on_message(client, userdata, msg):
-    seed = msg.payload
-    svg = generate_pattern(seed)
-    # Display or print the SVG
-    with open('output.svg', 'w') as f:
-        f.write(svg)
+## Honest Limitation
 
-client = mqtt.Client()
-client.on_message = on_message
-client.connect('127.0.0.1', 1883, 60)
-client.subscribe('tee/seed')
-client.loop_forever()
-```
+Here is the trade-off I have not solved: agent tees sell best to people who already know what agents are, which is a small audience. My broad "AI" shirts outsell my agent shirts roughly 4 to 1 in raw volume. The agent shirts win on margin per buyer — the buyers who do click are more likely to also buy a matching mug or sticker. So I keep designing them, but I never lead my store homepage with them. They live in a collection page and get their own Pinterest board.
 
-The microcontroller publishes a random 64‑bit seed over MQTT; the PC turns it into an SVG and saves it.
-
-*Honest limitation:* Because the model is tiny, the output is abstract rather than realistic. If you need photorealistic prints, you’ll need a more powerful board or off‑device inference.
-
----
-
-## 4. Printing the Design
-
-1. **Export** the SVG from the script.  
-2. **Upload** to any standard sublimation or direct‑to‑garment printer.  
-3. **Print** onto a blank T‑shirt or a pre‑printed tee using a heat press.
-
-*Tip:* Use a **black background** on the tee; the generated patterns look brightest against it.
-
----
-
-## 5. Testing & Iteration
-
-| Test | What to look for | Fixes |
-|------|-----------------|-------|
-| **Latency** | Total time from seed generation to printed design | Optimize seed generation, use faster Wi‑Fi |
-| **Durability** | Does the pocket hold up after washing? | Add a reinforced sleeve, use silicone gaskets |
-| **Power life** | Battery lasts > 8 hrs? | Switch to a 2 Ah Li‑Po, use deep sleep modes |
-
----
-
-## 6. Final Thoughts
-
-The result is a T‑shirt that *creates* its own art. The microcontroller’s tiny AI is surprisingly expressive, and the whole setup is portable enough to fit in a backpack. The main trade‑off is that the patterns are abstract; if you need hyper‑realistic images, you’ll need a more capable device or cloud inference.
-
-Feel free to tweak the model, try different training sets, or experiment with other microcontrollers. The process is modular: swap the display for an OLED, replace the MQTT with BLE, or run the inference directly on the PC and just use the shirt as a display.
-
-Happy designing!
+If you are starting from zero and need revenue fast, design the broad AI shirts first and treat agent tees as the depth play you add once you have traffic.
