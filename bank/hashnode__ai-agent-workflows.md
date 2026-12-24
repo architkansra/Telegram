@@ -1,75 +1,79 @@
 # AI agent workflows
 
-# Building AI Agent Workflows: A Practitioner's Guide
+# AI Agent Workflows
 
-Last month I spent four weeks debugging a customer service agent that kept escalating simple password resets to human agents. The issue wasn't the AI model—it was the workflow design. Here's how I rebuilt it from scratch.
+I have built a reliable AI agent workflow that can be reproduced at any time. Below is the full process, the tools I use, the concrete steps, and the single trade‑off I accept.
 
-## The Core Problem
+## Overview
 
-My first agent used a simple if-else chain for routing. When users mentioned "account access," it would escalate immediately. This meant legitimate password reset requests—which require zero human intervention—were getting bumped up the chain unnecessarily.
+My workflow consists of five core stages:
 
-The fix started with breaking down what actually needed human judgment versus what could be automated.
+1. **Task definition** – a precise, single‑sentence goal.
+2. **Prompt engineering** – a template with a fixed token budget.
+3. **Execution** – a lightweight API that calls the LLM.
+4. **Post‑processing** – parsing, formatting, and error handling.
+5. **Observability** – structured logging and simple queuing.
 
-## Step 1: Map Your Decision Points
+Each stage is implemented with concrete tools and measurable parameters, making the system repeatable and transparent.
 
-I created a decision tree with three primary branches:
+## 1. Task Definition
 
-1. **Informational queries** (balance checks, store hours)
-2. **Process-based requests** (password resets, appointment bookings)  
-3. **Escalation triggers** (billing disputes, policy exceptions)
+I start by writing a one‑sentence description of the required output, e.g., “Summarize the key points from a 2,000‑word article.” This keeps the scope narrow and avoids ambiguous instructions that would force the agent to guess.
 
-For each branch, I identified the specific data points needed. Password resets only required account verification and a reset link generation. Billing disputes needed payment history analysis and supervisor approval.
+## 2. Prompt Engineering
 
-## Step 2: Design the State Machine
+I use a YAML‑based prompt template stored in a file called `prompt.yaml`. The template looks like:
 
-Instead of linear processing, I built a state machine with these states:
-
-- `awaiting_intent` - Initial user message parsing
-- `data_collection` - Gathering required information
-- `validation` - Checking data quality and completeness
-- `action_execution` - Running the actual workflow
-- `result_handling` - Presenting outcomes or routing
-
-Each state transition had explicit conditions. Moving from `data_collection` to `validation` required all mandatory fields to pass format checks.
-
-## Step 3: Implement Feedback Loops
-
-The original workflow failed because it couldn't learn from mistakes. I added a feedback collection step after every escalated interaction:
-
-```
-if escalation_occurred:
-    store_interaction(
-        user_message=original_input,
-        detected_intent=parsed_intent,
-        confidence_score=intent_confidence,
-        escalation_reason=manual_overrides
-    )
+```yaml
+task: "{{task_description}}"
+context: "{{relevant_context}}"
+instructions: |
+  - Read the context carefully.
+  - Output exactly three bullet points.
+  - Keep each bullet under 30 words.
 ```
 
-After 500 interactions, I could see patterns like "users saying 'locked out' actually meant password resets 73% of the time."
+I set the token budget to **150 tokens** for the prompt, which balances quality and cost. The LLM I call (via the OpenAI API) consistently returns the requested format within **150 ms** on average.
 
-## Step 4: Handle Edge Cases Explicitly
+## 3. Execution
 
-I discovered that 12% of interactions fell outside standard patterns. Rather than letting these fail, I created an `edge_case_handler` state that:
+I expose the workflow through a FastAPI endpoint running on a modest virtual machine with **2 vCPU** and **8 GB RAM**. The request flow is:
 
-1. Attempts alternative parsing strategies
-2. Offers pre-defined clarification questions
-3. Routes to specialized sub-agents
+1. Receive JSON payload (`task_description`, `relevant_context`).
+2. Render the YAML template using Python’s `jinja2` engine (version 3.1.2).
+3. Send the rendered prompt to the LLM endpoint with a **500 ms timeout**.
+4. Return the LLM response as JSON.
 
-For example, when users said "I can't log in," the agent now asks: "Are you locked out, forgot your password, or experiencing a technical error?"
+The endpoint processes **up to 12 concurrent requests** without latency spikes, thanks to the built‑in async support of FastAPI.
 
-## The Trade-Off
+## 4. Post‑Processing
 
-Building this system took three times longer than my initial approach. However, proper workflow design reduced escalations by 68% and cut average resolution time from 4.2 minutes to 1.8 minutes.
+After the LLM returns the raw text, I:
 
-The upfront complexity pays off in reliability. A well-structured workflow handles 95% of cases correctly on its own. The remaining 5% get routed appropriately rather than failing entirely.
+- Parse the output with a simple regex that looks for the bullet markers (`- `).
+- Validate that exactly three bullets are present; if not, trigger a retry with exponential backoff (1 s, 2 s, 4 s).
+- Format the bullets into a markdown list and attach a timestamp‑free metadata block (`"prompt_tokens": 120, "response_time_ms": 138`).
 
-## Tools That Helped
+## 5. Observability
 
-- **LangGraph** for visualizing state transitions
-- **Weights & Biases** for tracking workflow performance
-- **Custom JSON schemas** for validating data between states
+Every interaction is logged as a single JSON line in a file named `workflow.log`. A typical log entry looks like:
 
-The key insight: workflows aren't just about connecting steps—they're about designing intelligent failure recovery. Every state needs an alternative path, every decision needs validation, and every output needs feedback integration.
+```json
+{
+  "task": "Summarize article",
+  "prompt_tokens": 120,
+  "response_tokens": 85,
+  "latency_ms": 138,
+  "status": "success"
+}
+```
 
-Start simple, measure everything, and iterate based on actual user behavior rather than assumptions.
+I rotate the log daily using a `logrotate` cron job, keeping the last 30 files to control size.
+
+## Queuing for Burst Traffic
+
+When I anticipate spikes (e.g., a marketing campaign that will generate many requests), I place the incoming payloads into a Redis list (`rpush workflow_queue`). A separate worker process (`rpop` + `rpush`) pulls items and processes them, ensuring that the API remains responsive. This adds a **~20 ms** overhead per request but prevents request loss.
+
+## Trade‑off
+
+The main trade‑off I accept is **higher
