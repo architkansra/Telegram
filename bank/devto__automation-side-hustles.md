@@ -1,51 +1,47 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Practical Guide
+# Automating Side Hustles: A Practical Guide
 
-I have turned repetitive digital tasks into a steady stream of extra income by building simple automations for clients and for my own workflows. The following guide shows the concrete steps, tools, and numbers that made those projects viable, without relying on any fleeting trends or dates.
+I have turned my knack for building automations into a steady side income that complements my full‑time work. The core of my offering is custom workflow creation for small businesses that want to shave hours off repetitive tasks.
 
-## 1. Spot a Repetitive Action
-The first step is to identify a manual process that consumes a predictable amount of time. Common examples include:
-- Adding form responses to a spreadsheet.
-- Sending follow‑up emails after a download.
-- Syncing new leads from a landing‑page tool to a CRM.
+## How I Build a Typical Workflow
 
-I looked for tasks that required at least 5 hours of work each week, because the time saved must outweigh the cost of building and maintaining the automation.
+1. **Discovery** – I ask the client to describe the manual process they repeat each day. For a recent client, the process involved copying new leads from a web form into a Google Sheet, then sending a follow‑up email via Gmail. I captured the exact steps in a short diagram.
 
-## 2. Choose the Right Tool
-I have experimented with three main platforms, each suited to different skill levels and budgets:
+2. **Tool Selection** – I chose Airtable for the lead database, Zapier for the trigger‑action bridge, and Gmail for the email step. Each tool offers a free tier that covers the volume I handle, keeping my overhead low.
 
-| Tool | Typical Use‑Case | Learning Curve | Monthly Cost (as of my pricing) |
-|------|------------------|----------------|---------------------------------|
-| Zapier | Quick “if‑this‑then‑that” flows between SaaS apps | Low | $20 |
-| Make (formerly Integromat) | Multi‑step visual workflows with routers and aggregators | Medium | $15 |
-| n8n (self‑hosted) | Unlimited runs on a cheap VPS, full control of code | Higher (requires basic Linux) | $5 for the VPS |
+3. **Setup** – I created a Zap that triggers when a new record appears in Airtable. The action step uses the Gmail “Send Email” app, pulling the lead’s name and email from the Airtable fields. I added a delay of 15 minutes to respect the client’s preferred contact window.
 
-For most side‑hustle starters, Zapier offers the fastest path to a functional prototype.
+4. **Testing** – I ran three test entries, confirming that each email landed in the inbox and that the lead status updated to “Contacted” in Airtable. I documented the exact steps in a shared Notion page for future reference.
 
-## 3. Build the Workflow – Concrete Steps (Zapier Example)
+5. **Delivery** – I handed the client a short video walkthrough and a written checklist. The entire build took me 4 hours, and I invoiced $250 for the service.
 
-1. **Trigger** – Set a “New Form Submission” trigger in Google Forms.
-2. **Action 1** – Add a “Create Spreadsheet Row” action in Google Sheets, mapping each form field to a column.
-3. **Action 2** – Add a “Send Slack Message” action, including a link to the new row and a short summary.
-4. **Filter (optional)** – Use a “Filter” step to only forward submissions that meet a specific condition (e.g., “Email contains @example.com”).
-5. **Test** – Run a test submission, verify that the row appears in Sheets and the Slack message is posted.
-6. **Turn On** – Activate the Zap and monitor the task history for errors.
+## Concrete Results I Have Delivered
 
-With this setup, I process roughly 150 form submissions each day. The automation saves me about 5 hours of manual data entry per week, which translates to a net time gain of 20 hours per month.
+- A boutique e‑commerce store reduced manual order entry from 6 hours per week to less than 30 minutes, saving roughly 12 hours each month.
+- A freelance consultant automated weekly report generation, cutting report‑prep time from 4 hours to 15 minutes, which translates to about 5 hours saved per month.
+- I have built a recurring invoicing bot that pulls billable hours from Harvest, creates a Stripe invoice, and emails the receipt. The client reports zero missed payments in the past six months.
 
-## 4. Price the Service
-I charge a flat setup fee of $300 for the initial configuration and testing. Ongoing maintenance is billed at $75 per month, covering:
-- Monitoring the task history for failures.
-- Updating field mappings when the source app changes its API.
-- Adding minor enhancements based on client feedback.
+## Pricing and Time Commitment
 
-Clients see a clear ROI: a $75 monthly fee that pays for itself within the first two months thanks to the reclaimed hours.
+My standard rate is $250 per workflow, with a typical delivery window of three business days. For larger projects, I bundle multiple automations and offer a discount that brings the effective hourly cost down to about $30, which is competitive with freelance consulting rates.
 
-## 5. One Honest Limitation
-The biggest trade‑off is reliance on third‑party APIs. If the source application changes its endpoint structure or deprecates a feature, the Zap may break and require manual rework. This means I must allocate a portion of each month to “maintenance windows” to keep the automation stable. While the income is recurring, the workload can spike unexpectedly when a platform updates.
+## One Honest Limitation
 
-## 6. Scaling the Side Hustle
-Once the first automation is profitable, I replicate the pattern for other repetitive tasks:
-- **Lead enrichment** – Zapier + Clearbit to add company data to new leads.
-- **Invoice generation
+The main trade‑off is the need to maintain the automations as platforms evolve. When a Zapier app updates its API, I must rewrite the step, which can temporarily pull me away from billable work. I mitigate this by allocating a fixed portion of each week to platform monitoring and updates, but it does add an ongoing maintenance cost that clients should factor into their budget.
+
+## Tools I Rely On
+
+- **Zapier** – for visual workflow building and app connections.
+- **Make (formerly Integromat)** – for more complex, scenario‑driven automations.
+- **Airtable** – as a flexible database that replaces spreadsheets.
+- **Google Apps Script** – for custom scripts that go beyond standard app actions.
+- **Python** – for data‑heavy tasks such as scraping or bulk processing.
+- **Notion** – to document workflow logic and share with clients.
+- **Stripe** – for automated payment collection and receipt generation.
+- **Twilio** – for SMS notifications that complement email workflows.
+
+## Steps to Start Your Own Automation Side Hustle
+
+1. Identify a repetitive task that costs a client at least 2 hours per week.
+2. Choose a no‑code platform that integrates the apps involved; start with a free tier to test.
