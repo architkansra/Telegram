@@ -1,57 +1,40 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# Freelancing With AI Agents: My Setup and Pricing
 
-The first client project I delivered using an AI agent was a competitor research workflow. I charged $1,200 for it. The client paid for a weekly briefing that tracked pricing changes, feature launches, and hiring moves across three rival companies. I did not write the briefing myself each week. An agent did.
+The first client I billed for an AI agent paid me $1,200 for a system that reads incoming support emails, categorizes them by urgency, and drafts replies for my review. It took me two weekends to build. I now run a freelance practice where I sell agent-based automation to small businesses, and most of my projects follow the same pattern: I identify a repetitive knowledge task, build an agent that handles the first draft, and charge for the outcome rather than the hours.
 
-Here is how I run my freelance business with agents, the tools I use, and the one trade-off I accept.
+## What I Sell
 
-## What I mean by an agent
+I do not market myself as an "AI freelancer." Clients do not want to buy agents; they want fewer manual hours and fewer missed follow-ups. I package my work as three specific services:
 
-To me, an agent is not just a chatbot. It is a large language model connected to tools, given a goal, and allowed to loop through steps until the task is done. It can search the web, read a PDF, update a spreadsheet, draft an email, or post to Slack without me clicking every button.
+1. **Lead qualification agent** – scrapes a form submission, researches the company domain, scores the lead, and adds it to a CRM with a recommended outreach message.
+2. **Content repurposing agent** – takes a long-form article or transcript, generates a newsletter summary, three LinkedIn posts, and a Twitter thread, then saves them to a folder for approval.
+3. **Invoice and receipt parser** – extracts vendor, amount, date, and line items from uploaded PDFs, flags anomalies, and exports a CSV to accounting software.
 
-I build agents for three types of freelance work:
-- Research and reporting
-- Lead qualification and outreach
-- Content repurposing across platforms
+Each service has a fixed build fee and a monthly maintenance retainer. My typical build fee ranges from $1,500 to $3,500 depending on the number of integrations. Retainers are usually $250 to $600 per month, covering monitoring, prompt tuning, and API error handling.
 
-## My stack
+## My Stack
 
-I keep the stack boring and replaceable. If a tool shuts down, I can swap it without rewriting the whole system.
+I keep the stack boring and replaceable. If a client wants to take the system in-house, they should be able to hire a developer and understand it within a day.
 
-- **Orchestration:** CrewAI or LangChain, depending on whether I need sequential tasks or a more open-ended loop
-- **Web search:** Serper.dev
-- **Browser automation:** Browserless or Playwright
-- **Memory/database:** Supabase
-- **Notifications:** Slack API and SendGrid
-- **Code environment:** Python in a Docker container, deployed on Railway or Fly.io
+- **Language:** Python
+- **Agent framework:** LangGraph or CrewAI, depending on whether I need strict sequential steps or collaborative role-playing
+- **LLM provider:** Anthropic API for writing-heavy tasks, OpenAI API for structured JSON extraction
+- **Storage:** PostgreSQL for state and memory, Airtable when the client needs a visual admin panel
+- **Integrations:** Slack API, Gmail API, SendGrid, and webhooks via n8n or Make
+- **Hosting:** Railway or Render, with Docker containers costing roughly $20 to $40 per month
 
-I do not use low-code no-code platforms for the core agent logic. I write Python so I own the execution and can debug failures at 2 a.m.
+A single agent run usually costs me between $0.04 and $0.18 in API tokens, depending on document length. I bake that cost into the retainer so the client never sees a per-token invoice.
 
-## A concrete workflow: weekly market brief
+## The Build Process
 
-This is the exact flow I sold to that first client.
+Step 1: Record the manual process. I sit with the client while they do the task once and I write down every decision point. If they cannot explain why they chose one option over another, the agent cannot replicate it yet.
 
-1. **Trigger:** Every Monday at 08:00, a cron job starts the agent.
-2. **Search:** The agent queries Serper for the competitors' names plus keywords like "pricing," "launch," and "hiring."
-3. **Scrape:** It pulls the top eight results and reads the full page text using Browserless.
-4. **Summarize:** It sends each article to an LLM with a prompt that extracts: what changed, when it happened, and why it matters to my client.
-5. **Synthesize:** A second LLM pass merges the summaries into one Markdown report with a "so what" section for the client's product team.
-6. **Deliver:** The agent writes the report to Supabase, generates a PDF, and posts a link to the client's Slack channel.
+Step 2: Map inputs and outputs. For a lead qualification agent, the input is a webhook payload from a form. The output is a CRM record, a Slack notification, and a draft email. I draw this on paper before opening a code editor.
 
-I used to spend six hours manually compiling this brief. The agent completes it in about eighteen minutes. I bill $150 per delivery. Over fifty-two deliveries in a year, that is $7,800 in revenue for roughly fifteen hours of setup and maintenance.
+Step 3: Write the system prompt. I treat the prompt like a job description. It includes the role, the constraints, the tone, and examples of good and bad outputs. I test it with ten historical records before connecting any live data.
 
-## How I price agent work
+Step 4: Add a human-in-the-loop gate. The agent drafts; a human approves. I never let an agent send email or publish content automatically in the first version. This protects the client relationship and catches hallucinations early.
 
-I stopped billing hourly for anything an agent produces. Hourly billing punishes efficiency. If I build an agent that cuts a ten-hour task down to twenty minutes, I earn less under an hourly model.
-
-Instead, I charge per outcome:
-- Per report delivered
-- Per qualified lead generated
-- Per campaign executed
-
-I still charge a setup fee for building the agent, usually between $800 and $2,500 depending on complexity. After that, the client pays a monthly retainer for monitoring and maintenance, typically $300 to $700.
-
-## Onboarding a client
-
-I do not sell "AI." I sell a deliverable. During the sales call, I show a screen recording of a previous agent output, not the code behind it. The client cares that the brief arrives in their Slack every Monday. They do not care whether it was generated by CrewAI, Lang
+Step 5: Deploy and document. I write a one-page runbook that explains where the API keys live, what to do if the agent stops responding, and how to retrain it on new examples.
