@@ -1,39 +1,19 @@
 # Automation side hustles
 
-# How I Run a Solo Automation Side Hustle
+# Selling Automation Workflows as a Side Hustle
 
-I sell small automations to solo founders and small teams. Not full-scale digital transformation. Just one painful manual task at a time—usually something involving copying data between a form, a spreadsheet, and an email inbox.
+I started this side hustle after I built a workflow that copied new website form submissions into a Google Sheet and pinged a Slack channel. A friend paid me $250 to set it up for his landscaping business, and it took me about four hours. That was the first time I realized people will pay for the removal of manual copy-paste work.
 
-My stack is boring on purpose. Make.com for orchestration, Airtable as a lightweight database, Gmail and Slack for notifications, and occasionally a Python script with BeautifulSoup when I need to scrape a site that doesn't have an API. I charge between $300 and $900 per build depending on complexity, plus $75 an hour for maintenance. Most builds take me four to twelve hours.
+I sell small automations to solo operators and very small teams. The most common requests are lead capture from Typeform or Gravity Forms into Airtable or HubSpot, invoice reminder sequences from Stripe to email, and product data syncing between Shopify and Google Sheets. None of these require custom software development. They require knowing how to connect two apps without a human typing in the middle.
 
-Here is the process I use for every client.
+My stack is deliberately boring. I use Make.com for most multi-step scenarios because the visual builder makes it easy to show a client exactly where data moves. For simpler two-app connections I use Zapier. Airtable acts as the lightweight database for clients who outgrow spreadsheets. When a client needs something the no-code tools cannot do, I write a small Python script and host it on a $5-per-month VPS, triggered by webhooks.
 
-**Step 1: Find the manual task**
+One project that illustrates the model: a local bookkeeper wanted new QuickBooks Online invoices copied into a client onboarding board in Trello, with a Slack notification if the invoice was over $5,000. I built it in Make using the QuickBooks and Trello modules plus a filter step. I charged $400 for the build and $90 per month for monitoring and fixes. The build took six hours spread across two days. The monthly retainer usually takes under thirty minutes unless something breaks.
 
-I start with a screen-share call and ask the client to show me the task they hate most. The best candidates have three traits: they happen weekly or daily, they move data between two apps, and they follow a rule-based pattern. A recent client manually copied new Typeform entries into Airtable, then sent a personalized welcome email from Gmail. That took them twenty minutes every morning.
+Pricing follows a simple pattern I learned by undercharging early on. I charge a one-time setup fee plus a monthly maintenance retainer. Setup fees range from $250 to $800 depending on how many apps are involved and whether I need to write custom code. Retainers are usually $75 to $150 per month. I frame the retainer as "break-fix and minor changes," not unlimited support. If a client wants a new workflow built, that is a new project with a new setup fee.
 
-**Step 2: Map the data flow**
+Finding clients has worked best through accountants, bookkeepers, and virtual assistants. These people already have small business clients and hear complaints about manual data entry. I offer them a referral fee or a white-label arrangement where they resell the automation under their own brand. I have also picked up work from local business Facebook groups by answering "How do I..." questions with a short Loom video showing a possible fix, then offering to implement it.
 
-I draw the flow on paper before touching any tool. Trigger (new form submission), action one (create record in Airtable), action two (send Gmail using data from step one), action three (ping Slack channel). I name every field exactly as it appears in the source app so I do not have to guess later.
+The honest limitation is maintenance. APIs change, clients rename fields in their CRM, and a workflow that ran perfectly for six months can suddenly start duplicating records. I spend roughly one day every two weeks fixing automations I already built, and that time comes out of the retainer margin. A side hustle built on break-fix revenue can feel like treading water if you do not keep selling new builds to offset the support load.
 
-**Step 3: Build the scenario in Make**
-
-I use Make because the visual scenario editor makes it easy to show a client exactly where data is moving. I connect the Typeform module, add an Airtable module to create a record, then add a Gmail module to send the email. I use Make’s built-in functions to format dates and capitalize names automatically. For clients without Make experience, I build the scenario in a free Make account first, then transfer ownership once they pay.
-
-**Step 4: Test with dummy data**
-
-I submit three fake entries through the form. I check that the Airtable record appears with all fields correct, that the email sends to the right address, and that the Slack notification fires. I watch for edge cases: missing phone numbers, duplicate submissions, special characters in names. I fix anything that breaks before the client sees it.
-
-**Step 5: Handoff and documentation**
-
-I record a five-minute Loom video walking through the scenario, explaining what each module does, and showing how to turn it off if something goes wrong. I also write a one-page doc with login credentials, the scenario URL, and a list of apps connected. I do not leave a client with a black box they cannot understand.
-
-**Pricing**
-
-I quote a flat project fee upfront. A simple two-app automation with one conditional branch usually lands around $400. A multi-step build with error handling and custom formatting runs closer to $800. I offer a thirty-day window where I fix bugs caused by my build, but I do not include ongoing monitoring unless the client pays for a maintenance retainer.
-
-**The trade-off**
-
-The hardest part is not the technical build. It is the handoff. Clients often change their source app or add a new field without telling me, which breaks the automation. They expect me to fix it immediately because they assume it is my responsibility forever. I have learned to set firm boundaries: I fix build errors for thirty days, but anything caused by changes on their end is billable at my hourly rate.
-
-Automation side hustles work because the value is obvious to the buyer. They see a task that used to take twenty minutes now happen in two seconds. The risk is becoming the unpaid IT department for someone who does not respect the boundary between a product and a service.
+If you want to start, pick one tool—Make or Zapier—and build one free automation for a friend or a local business. Document exactly what it does and how long it saved them. Charge for the second one. The hardest part is not the technology; it is convincing someone that paying $400 to save two hours a week is a good trade. Once you have one client who says yes, the rest gets easier.
