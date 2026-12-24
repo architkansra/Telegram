@@ -1,66 +1,13 @@
 # Automation side hustles
 
-# My $3,000/Month Automation Side Hustle: Turning Scripts Into Passive Income
+# I Sell Small Automations as a Side Hustle
 
-Last spring, I was drowning in spreadsheet work at my day job when I stumbled across a forum post about someone earning hundreds from simple automation scripts. That click led to a six-month experiment that now brings in consistent side income while I sleep.
+I run a side business where I build small automations for solo founders and small teams. I do not build enterprise workflows. I fix one repetitive task at a time: moving form submissions into a spreadsheet, sending Slack alerts when a payment fails, or copying comments from social posts into a CRM.
 
-## The Core Model: SaaS Tools for Niche Problems
+My stack is boring on purpose. I use Make for visual workflows, Airtable as a lightweight database, and Gmail for triggers. When a client needs something Make cannot handle, I write a Python script and run it on a $5 DigitalOcean droplet. I keep the stack limited so I can support everything myself without hiring help.
 
-I built three micro-SaaS tools, each solving a specific pain point I've experienced myself:
+Here is one example I repeat often. A client collects intake requests through a Typeform. They were manually copying each response into a Google Sheet, then emailing their team. I built a Make scenario that watches the Typeform, adds a row to the sheet, and sends a formatted Slack message to a channel. It takes about two hours to build and test. I charge $400 for the setup and $50 a month for monitoring. If the API breaks, I fix it.
 
-**InvoiceFlow** ($49/month tier): Automates invoice generation for freelance photographers. I noticed photographers waste 3-4 hours monthly on invoicing. My tool integrates with their existing photo management software and sends automatic reminders. Currently 42 subscribers.
+I find clients through cold email and one freelance marketplace. My outreach is short: I name a specific task I saw them doing manually, link to a two-minute Loom video showing the automation, and propose a flat fee. Most of my revenue comes from three to five retainers at a time. That lands somewhere between $800 and $1,500 a month, depending on how many one-off builds I finish.
 
-**SocialQueue Pro** ($29/month): Batch-posts to multiple platforms for Etsy sellers. Rather than building another generic scheduler, I focused specifically on Etsy product photos and SEO optimization. 67 active users.
-
-**ClientIntake Hub** ($19/month): Streamlines onboarding paperwork for consultants. It generates contracts, collects deposits, and organizes client communications in one interface. 38 subscribers.
-
-## The Actual Build Process
-
-Each tool took roughly 80-120 hours to build using:
-
-- **Frontend**: React + Tailwind CSS
-- **Backend**: Node.js with Express
-- **Database**: Supabase (PostgreSQL with built-in auth)
-- **Hosting**: Vercel for frontend, Railway for backend
-- **Payments**: Stripe integration
-- **Deployment**: GitHub Actions for CI/CD
-
-The pattern I repeated:
-1. Spend 2 weeks talking to potential users in relevant Facebook groups/Reddit communities
-2. Build an MVP in 2-3 weeks focusing on the core feature only
-3. Launch with 10-15 beta users at 50% discount
-4. Iterate based on their exact feedback
-5. Raise prices gradually as features added
-
-## Marketing Without Spending Money
-
-Organic growth became my secret weapon. Here's what actually moved the needle:
-
-**Reddit Deep Dives**: I'd find subreddits like r/freelancephotography, r/etsy, r/consulting, and post detailed breakdowns of automation workflows. Each post linked to a relevant tool. One post about invoice automation got 2,000 upvotes and 89 signups.
-
-**YouTube Tutorials**: I created 10-minute videos showing "how to automate [specific task]" which naturally featured my tools. "Automate Etsy Social Media Posting in 2024" earned 15,000 views and 40 new subscribers.
-
-**Twitter Threads**: Breaking down technical processes into accessible threads. "Building a $10k/month SaaS with just 200 users" resonated with bootstrappers.
-
-**Email Sequences**: Simple 5-part sequences sent to beta users who then referred colleagues. Word-of-mouth conversion rate: 67%.
-
-## The Numbers After 18 Months
-
-Total monthly recurring revenue: $3,421
-- InvoiceFlow: $2,058 (42 × $49)
-- SocialQueue Pro: $1,953 (67 × $29)  
-- ClientIntake Hub: $722 (38 × $19)
-
-Average customer acquisition cost: $12
-Average customer lifetime value: $187
-Churn rate: 4.3% monthly
-
-## One Honest Limitation
-
-Automation tools attract price-sensitive customers. My lowest-tier offering ($19/month) faces constant competition from free alternatives and spreadsheet solutions. I've had to implement usage limits and add premium features to justify pricing. The trade-off is spending more time on product development than marketing, which goes against my original automation-first mindset.
-
-## Getting Started This Week
-
-Pick one repetitive task you do monthly. Can you solve it for 10 people? Build that first. Use the exact stack I mentioned—it's well-documented and free to start. Talk to those 10 potential users before writing code. Launch with price, not after perfection.
-
-The automation side hustle space rewards solving real problems over building fancy features. Start small, iterate fast, and let user feedback guide your next tool.
+The honest limitation is maintenance. APIs change. A client renames a column in their spreadsheet and the scenario breaks. I spend roughly one hour a week fixing small breaks, and I bake that support into the monthly fee so I am not working for free when something stops moving.
