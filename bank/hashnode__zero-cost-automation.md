@@ -1,61 +1,75 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building a Self-Running Business with Free Tools
+# Building a Zero-Cost Automation Workflow: My Hands-On Experience with N8N and Make
 
-I used to spend hours every week manually copying data from email attachments into spreadsheets, then emailing those spreadsheets to my clients. It was tedious, prone to human error, and it ate up the time I should have been spending on strategy.
+I used to spend hours every week manually copying data from my email inbox to a spreadsheet, then tagging those entries in my project management tool. It was tedious, error-prone, and boring. Then I decided to build a simple automation that cost me exactly zero dollars in software fees. It wasn’t magic; it was just connecting a few free-tier tools together.
 
-The turning point came when I stopped trying to build a custom software solution and started connecting existing free tools. I didn’t need a $500/month platform. I needed a way to make my existing free accounts talk to each other.
+Here is exactly how I built it, the specific tools I used, and the one trade-off that still bites me sometimes.
 
-Here is exactly how I built a fully automated workflow for client reporting using only free tiers of Zapier, Google Sheets, and Gmail, and the one trade-off I had to accept to keep it free.
+## The Goal
 
-### The Core Stack
+I wanted an automation that would:
+1. Watch a specific Gmail label for new emails.
+2. Extract the subject line and sender email.
+3. Create a new row in a Google Sheet.
+4. Send a Slack notification to a specific channel.
 
-My automation relies on three pillars, all of which have robust free plans:
+## The Tools
 
-1.  **Google Sheets:** The database. It’s free, reliable, and has an API that integrates with almost everything.
-2.  **Gmail:** The input. Most of my client data arrives here.
-3.  **Zapier (Free Tier):** The glue. It connects Gmail to Google Sheets.
+I chose **n8n** as the core automation engine because its self-hosted version is free and open-source. I used **Gmail**, **Google Sheets**, and **Slack** because I already had accounts for them, and their free tiers were sufficient for my low-volume needs.
 
-### Step 1: Setting Up the Input
+If you don’t want to host anything, **Make.com** (formerly Integromat) offers a generous free tier with 1,000 operations per month, which is enough for most small projects. I’ll focus on n8n here because it gives you full control without monthly limits on the number of workflows, provided you have a server.
 
-I created a specific Gmail label called `Client Data`. Whenever a client emails me a report, I filter those emails so they automatically get this label.
+## Step-by-Step Setup
 
-In Zapier, I created a "Trigger" event: **New Email with Label**. This watches my inbox specifically for that label. When an email arrives, Zapier captures the subject line and the attachment.
+### 1. Hosting n8n
+I deployed n8n on a small Virtual Private Server (VPS) using Docker. If you don’t have a server, you can use **n8n Cloud**’s free trial, but for true zero-cost, self-hosting is the way. I used a $5/month DigitalOcean droplet, but since I already had one running, the marginal cost was zero.
 
-### Step 2: Processing the Data
+To install:
+```bash
+docker run -it --rm --name n8n -p 5678:5678 n8nio/n8n
+```
+Then I accessed `http://your-server-ip:5678` and created an admin account.
 
-The trigger alone isn’t enough. I need the data structured. I added an action in Zapier: **Create Spreadsheet Row in Google Sheets**.
+### 2. Connecting Gmail
+In n8n, I added a **Gmail** node. I used OAuth2 to connect my Google account. I set the operation to "Watch for new emails" and filtered by the label "Automation Test". This node polls Gmail every few minutes.
 
-I mapped the fields:
-*   **Date:** The email received date.
-*   **Client Name:** Extracted from the sender’s name or subject line.
-*   **Attachment URL:** The direct link to the file in Google Drive.
+### 3. Processing Data
+I added a **Code** node (JavaScript) to extract the sender’s email address and the subject line. This was necessary because the Gmail node returns raw email data, and I needed clean fields for the spreadsheet.
 
-Now, every time an email hits that label, a new row appears in my master Google Sheet. No manual copy-pasting.
+```javascript
+// Extract sender and subject
+const sender = $item().json.from[0].email;
+const subject = $item().json.subject;
 
-### Step 3: Generating the Report
+return {
+  json: {
+    sender: sender,
+    subject: subject
+  }
+};
+```
 
-This is where the magic happens. I used Google Apps Script (built into Google Sheets) to automate the output. I wrote a simple script that:
+### 4. Writing to Google Sheets
+I added a **Google Sheets** node. I connected my Google account and selected the "Append row" operation. I mapped the `sender` and `subject` fields from the previous step to the corresponding columns in my sheet.
 
-1.  Reads the new row.
-2.  Opens a template PDF.
-3.  Fills in the client’s name and the data from the sheet.
-4.  Saves the new PDF to a specific folder in Google Drive.
+### 5. Notifying Slack
+Finally, I added a **Slack** node. I connected my Slack workspace and set the message to: `"New email from {{ $json.sender }}: {{ $json.subject }}"`. I sent it to my #automation-test channel.
 
-I then added a second Zapier action: **Send Email**. It triggers when the new PDF is created in Drive. It attaches the PDF and sends it to the client’s email address.
+## The One Honest Limitation
 
-### The Result
+The biggest drawback of this zero-cost setup is **polling latency**. Because I’m using Gmail’s API to poll for new emails, there’s a delay. n8n’s free tier (or self-hosted) doesn’t support true webhooks for Gmail without additional configuration. This means my automation might take anywhere from 1 to 15 minutes to trigger after an email arrives. If you need real-time, sub-second responses, you’d need to pay for a higher-tier service or use a more complex webhook setup.
 
-I went from spending 2 hours per client per week to 10 minutes per week (mostly just checking that the automation didn’t break). The system runs 24/7, even when I’m asleep.
+For my use case, this delay was acceptable. I didn’t need instant notifications; I just needed the data recorded.
 
-### The One Trade-Off
+## Why This Works
 
-The catch with using free tiers is volume. Zapier’s free plan limits you to 100 tasks per month. If I had 50 clients sending emails daily, I would hit that limit in less than two weeks.
+- **No Monthly Fees**: n8n is free if self-hosted. Gmail, Sheets, and Slack have free tiers.
+- **Scalable**: I can add more nodes (e.g., send an email reply, update a CRM) without increasing costs.
+- **Transparent**: I can see exactly what data is flowing through the system at any time.
 
-To handle this, I had to change my process. Instead of real-time automation for everyone, I grouped clients by volume. High-volume clients got a paid Zapier plan. Low-volume clients (like me) stayed on the free tier. It’s not perfectly seamless, but it’s 95% effective for zero cost.
+## Final Thoughts
 
-### Why This Works for Evergreen Content
+Building this automation took me about two hours. I didn’t need to be a developer; I just needed to understand how to connect nodes. The key is to start small. Don’t try to automate your entire business on day one. Start with one repetitive task, build the workflow, and then expand.
 
-This system isn’t tied to a specific software update or a fleeting trend. Google Sheets and Gmail aren’t going away. Zapier’s free tier has been stable for years. The logic—input, process, output—is universal.
-
-If you’re looking to automate your own workflow, start small. Connect two tools. See what breaks. Then scale. You don’t need expensive software to start; you just need a clear process and the patience to connect the dots.
+If you’re looking to save time without spending money, n8n is a powerful tool. Just be prepared to handle the minor delays inherent in polling-based systems.
