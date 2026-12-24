@@ -1,53 +1,51 @@
 # AI tools for passive income
 
-# Building a Small Passive Income Stream With AI Tools
+# Building Passive Income with AI Tools: My Setup
 
-I wanted to see if AI could actually earn money while I slept, so I built a small niche content site using mostly AI-generated drafts. It is not a get-rich-quick machine. It is a low-maintenance site that makes a few hundred dollars a month from affiliate links and display ads, and it runs on a repeatable workflow I can explain without hype.
+I run several passive income streams built largely with AI tools. The setup took months of testing before it produced reliable revenue, and it still requires maintenance. Here is how I use specific tools, what I charge, and where the system breaks down.
 
-Here is exactly what I used, what I did, and what I would change if I started over.
+## 1. Niche Content Sites
 
-## The Stack I Actually Use
+I publish informational articles on narrow topics—specific home repairs, pet care, and software tutorials. I use an AI writing assistant to draft the first version of each article. My process is:
 
-I keep the tool list short. More tools mean more subscriptions and more things to break.
+- Find a keyword with search volume using a paid SEO tool.
+- Generate an outline with the AI writer.
+- Write the draft myself by expanding the outline, then run it through the AI tool to tighten phrasing.
+- Add original photos or screenshots that I take myself.
+- Publish on WordPress with display ads and affiliate links.
 
-- **AI writing:** An AI writing assistant for drafting long-form articles. I give it an outline and a target word count, then I rewrite the introduction and every conclusion myself.
-- **AI images:** An image generator for featured images and in-post illustrations. I use the same visual style across the site so it does not look like a stock-photo collage.
-- **Website:** WordPress on a shared hosting plan. It costs about five dollars a month and I own the files.
-- **Monetization:** Amazon Associates and one display ad network. I do not sell courses or coaching.
-- **Keyword research:** A basic SEO tool to check search volume and competition before I write anything.
+I pay $29 per month for the writing assistant and $99 per month for the SEO research tool. A single article costs me about two hours of editing and publishing time. Once an article ranks, it earns between $15 and $60 per month from ads and affiliate commissions. My best-performing site brings in roughly $800 per month across forty articles.
 
-Total monthly cost: roughly sixty-five dollars.
+## 2. Digital Products
 
-## The Workflow
+I create short PDF guides and Notion templates that solve one specific problem, such as a freelance invoice tracker or a meal-prep checklist for shift workers. I use AI to:
 
-I follow the same process for every new article.
+- Brainstorm product ideas based on common search questions.
+- Draft the written content inside the PDF.
+- Generate placeholder images for the cover and interior pages.
 
-**Step 1: Pick a micro-topic.**  
-I target long-tail questions with under 500 monthly searches and low domain authority in the top results. Example: "best grow lights for apartment basil" instead of "gardening tips."
+I sell through Gumroad and deliver files automatically after purchase. I spend about fifteen hours building each product, then almost zero time fulfilling orders. My most consistent product earns around $300 per month at a $12 price point. The AI writes the first draft, but I rewrite every section to make sure the steps actually work in real life.
 
-**Step 2: Generate the draft.**  
-I paste my outline into the AI writer and ask for 1,000 to 1,500 words. I tell it to avoid fluff phrases like "in today's digital world" and "it is important to note." The first draft is usually 60 percent usable.
+## 3. Faceless Video Channels
 
-**Step 3: Edit for voice and accuracy.**  
-I read the draft aloud and cut anything that sounds generic. I add one specific detail the AI would not know, such as a brand I tested or a measurement from my own setup. I also fact-check every product claim, because AI will invent features and prices.
+I operate one YouTube channel that uses stock footage, AI-generated voiceovers, and AI-written scripts. The topic is personal finance explainers. My workflow:
 
-**Step 4: Create images.**  
-I generate one featured image and two in-post illustrations. I keep the aspect ratio consistent and add alt text that describes the image, not just the keyword.
+- Write a script outline manually.
+- Use an AI scriptwriter to expand it into a full voiceover script.
+- Generate the voiceover with an AI text-to-speech tool.
+- Edit the video using stock clips and auto-captions.
+- Publish on a schedule of one video per week.
 
-**Step 5: Publish and link.**  
-I add affiliate links to products I have actually used or can verify exist. I link internally to two other articles on the site. I schedule the post for Tuesday morning.
+The voiceover tool costs $30 per month. Stock footage runs another $25 per month. Each video takes me roughly four hours to produce. Ad revenue and sponsorships average $450 per month across thirty uploads. The platform takes a cut, and algorithm changes can drop traffic without warning.
 
-**Step 6: Repeat.**  
-I publish one article per week. After three months, I have a library of twelve articles. After six months, I have twenty-four.
+## 4. Print-on-Demand Designs
 
-## What the Numbers Look Like
+I upload AI-generated artwork to print-on-demand marketplaces for t-shirts, mugs, and wall art. I use an image generator to create the base design, then clean it up in vector software before uploading. I do not hold inventory. The marketplace handles printing, shipping, and customer service.
 
-After six months of publishing one article per week, my site earned roughly $320 in a single month. Half came from affiliate commissions and half from display ads. The traffic is mostly search-driven, so I am not posting on social media every day.
-
-The time investment drops after the first month. The first four articles took me about three hours each because I was learning the tools. By article twelve, I was down to ninety minutes per post, including image generation and formatting.
+I pay $15 per month for the image generator. Each design takes about one hour to prepare. Royalty payments range from $3 to $8 per sale. My top three designs account for most of the $200 per month this stream generates. The downside is high competition; new designs often sell nothing for weeks.
 
 ## The Honest Limitation
 
-The biggest trade-off is that AI-written content tends to sound average unless you heavily edit it. If you publish raw AI drafts, your bounce rate will be high and Google will eventually stop sending traffic. I spend as much time editing as I do generating, which means this is not passive income in the beginning. It is front-loaded work that becomes more passive over time.
+AI tools reduce production time, but they do not remove the need for judgment. I have published AI-assisted articles that contained incorrect information, and I have lost revenue when a platform changed its commission structure. Passive income from AI is more accurately described as "front-loaded active income with ongoing maintenance." I still spend five to ten hours per week checking analytics, updating old content, and responding to customer messages.
 
-If you
+## My
