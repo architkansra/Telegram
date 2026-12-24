@@ -1,8 +1,3 @@
-{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: How to price micro-automation workflows for SMBs without und) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T08:02:54Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: How I built a $3.2K/mo micro-SaaS using Gemini 2.5's new com) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T08:11:39Z"}
-{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-23T08:14:10Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: मुख्यमंत्री किसान कल्याण योजना) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T08:15:04Z"}
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: मुख्यमंत्री किसान कल्याण योजना) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T08:19:15Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: I gave an AI agent delete rights in my AWS account. It went ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T08:23:38Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: मुख्यमंत्री किसान कल्याण योजना) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T08:23:48Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: मुख्यमंत्री किसान कल्याण योजना) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T08:24:53Z"}
@@ -398,3 +393,8 @@
 {"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-24T11:08:32Z"}
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-24T11:10:02Z"}
 {"type": "error", "work": "brain", "detail": "apillmfree: ReadTimeout", "heal": "", "ts": "2026-12-24T11:11:38Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (y6iUjQFvLzE): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-24T11:15:08Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (30SyloHNYB8): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-24T11:15:13Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (wrPeVgvgveU): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-24T11:15:13Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (GyAnhemC-nw): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-24T11:15:15Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (tmPBsWQ3He0): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-24T11:15:16Z"}
