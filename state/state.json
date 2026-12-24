@@ -33,10 +33,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "BJP MP Baijayant Panda introduces Bills on AI deepfakes, children\u2019s online safety - The Hindu",
-    "until": 1798170982.4135711,
+    "until": 0,
     "started_by": "wordpress",
     "used_by": [
-      "wordpress"
+      "wordpress",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -171,7 +172,8 @@
     "tetris-and-pong-could-slow-down-ai-cyberattacks-researchers-": 1798146832.120064,
     "fear-among-doctors-after-ai-found-to-abandon-medical-advice-": 1798148239.80085,
     "new-technology-can-diagnose-four-deadly-diseases-in-an-hour-": 1798148752.9922805,
-    "google-ai-lead-resigns-calls-for-development-slowdown-to-sto": 1798149358.9408042
+    "google-ai-lead-resigns-calls-for-development-slowdown-to-sto": 1798149358.9408042,
+    "bjp-mp-baijayant-panda-introduces-bills-on-ai-deepfakes-chil": 1798149640.7843313
   },
   "warmup": {
     "last_run": "2026-12-24 21:56",
