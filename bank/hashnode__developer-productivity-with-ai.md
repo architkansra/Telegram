@@ -1,56 +1,88 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (Without Losing Control)
+# How I Use AI to Ship Developer Work Faster Without Losing Control
 
-I have been writing production software for about eight years. For the last two, AI assistants have sat open in a tab next to my editor every single working day. My velocity went up. My stress went down. But not in the way the demos suggest, and not without a few ugly mistakes I had to clean up. This is the honest version of what changed, what stayed the same, and where I still do not trust the machine.
+I build small web apps, internal automations, and client utilities. My bottleneck was never typing speed. It was context switching: reading docs, translating a vague idea into a concrete interface, writing boilerplate, and then catching the small mistakes that slip through when I am tired.
 
-## What AI Is Actually Good For
+AI helped most when I stopped treating it like an oracle and started treating it like a fast junior pair programmer with no memory of my codebase. Here is the workflow I actually use.
 
-The biggest productivity win was never the headline feature. It was not "write my app for me." It was the death of the blank file.
+## Start with a task small enough to review in one sitting
 
-Before AI, I lost fifteen to thirty minutes per task just getting to the first line of meaningful code. Boilerplate. Imports. Test scaffolding. A quick regex to parse a log line. The kind of work that is not hard, just tedious, and that quietly drains the energy I need for the actual problem.
+I break work into chunks that take roughly 30 to 60 minutes to implement and 10 minutes to review. If a change touches more than 250 lines, I split it. That number is not magic; it is the largest diff I can review carefully on a laptop screen without scrolling fatigue.
 
-Now I describe the shape of what I want in one or two sentences and get a starting point I can edit. My honest estimate is that this saves me roughly forty minutes per day on a normal workday. That is not a doubling of output. It is a real, compounding reduction in friction.
+For each chunk, I write three lines before opening an AI tool:
 
-The second win is reading code I did not write. When I inherit a legacy module with no documentation, I paste the function into an assistant and ask: "What does this do, what are the edge cases, and what would break if I changed line 42?" I still verify everything. But the first pass takes minutes instead of an hour.
+- What should this do?
+- What are the inputs and outputs?
+- What would make it obviously wrong?
 
-## The Workflow That Stuck
+That last line matters. If I cannot state a failure mode, I do not understand the task well enough to delegate it.
 
-I tried several setups and settled on one that fits how I think. I use a code-aware editor with inline completion enabled, plus a chat panel on the side. Two tools, not five. Every additional tool I added became context-switching overhead that ate the time it was supposed to save.
+## Ask for the interface before the implementation
 
-My actual loop looks like this:
+My first prompt is almost always about shape, not code:
 
-1. I write a one-paragraph spec in a comment at the top of the file. Inputs, outputs, constraints, what must not happen. This takes two minutes and is the single highest-leverage thing I do.
-2. I ask the assistant to generate the function signature and skeleton. I review the signature carefully because a wrong type propagates everywhere.
-3. I fill in the logic myself or accept small generated blocks, never large ones. My rule: I never accept a generation longer than about twenty lines without reading it line by line. If I cannot explain it to a junior developer, I rewrite it.
-4. I write the tests myself. This is non-negotiable. The assistant can draft test cases, but I decide what "correct" means. AI writes tests that pass the generated code, which defeats the purpose.
-5. I run the full suite locally before any pull request. Every time. No exceptions.
+> I need a function that takes a list of invoice objects with amount, currency, and dueDate, and returns a grouped summary by currency. Suggest a TypeScript interface and edge cases. Do not implement yet.
 
-## Where It Breaks Down
+I want the AI to surface assumptions: null amounts, unknown currencies, empty arrays, timezone handling. Once the interface is agreed, implementation becomes much less surprising.
 
-Hallucinated APIs are the most dangerous failure mode. The assistant confidently suggests a method on a library that does not exist, or a flag that was removed three versions ago. I have been burned twice by this in production code. Now I verify every external call against the actual documentation, even when it looks right.
+Then I follow with:
 
-Security is the second risk. I caught an assistant suggesting I store an API key in a client-side environment variable that was exposed in the browser bundle. It was not malicious. It was just wrong, and it was wrong in a way that would have leaked credentials. I now treat any security-adjacent generation with the same suspicion I would treat code from a stranger.
+> Implement that interface. Keep it dependency-free. Add comments only where the logic is non-obvious.
 
-The third limitation is taste. AI is excellent at the average solution and mediocre at the right one. It will suggest a generic retry loop when what I need is a circuit breaker. It will write a god function when what I need is three small ones with clear boundaries. The code it produces usually works. It rarely composes well with the rest of my system. That is the part I still do myself.
+## Use different tools for different jobs
 
-## Numbers From My Last Quarter
+I do not use one tool for everything.
 
-I track this loosely, not with a spreadsheet. But roughly:
+- Inline completion is for boilerplate: imports, test setup, repetitive mapping, and obvious refactors.
+- A chat model is for design discussion, error explanation, and generating a first draft of a module.
+- My own terminal and test runner are the authority. I run the code before I trust it.
 
-- Time from ticket to first working branch: down about 35 percent.
-- Time spent on boilerplate and scaffolding: down about 70 percent.
-- Time spent on debugging: roughly unchanged. AI helps me read stack traces faster, but it also introduces bugs I would not have written myself, so it nets out.
-- Pull request review comments from my teammates: slightly up. They catch things I glossed over. That is a healthy signal, not a failure.
+A useful split: if the task is "write this exact thing," inline completion is faster. If the task is "figure out why this behaves strangely," chat is better because I can paste the failing test and the surrounding code.
 
-## The Honest Trade-Off
+## Keep the prompt anchored to real code
 
-The real cost is cognitive. When I lean on generation too heavily, my typing slows down not because my fingers are slower but because my thinking is. I stop holding the whole system in my head. I have had days where I shipped more lines than ever and understood the system less than ever. That is a bad deal.
+Vague prompts produce vague code. I paste the relevant function, the failing test, or the schema. I also state constraints explicitly:
 
-So my rule now is simple: AI accelerates the parts of my work that are not the thinking. It does not do the thinking. The moment I notice myself accepting code I have not fully read, I close the chat panel and write the next fifty lines by hand. That reset takes ten minutes and saves hours of confusion later.
+- "Do not change the public API."
+- "Use the existing logger, not console.log."
+- "Assume Node 20 is available."
+- "Return null instead of throwing for missing records."
 
-## If You Are Starting Today
+Those constraints remove a surprising amount of cleanup.
 
-Pick one tool and learn it deeply instead of chasing every new release. Write the spec comment before you generate anything. Keep AI output small and reviewable. Write your own tests. Verify every external API call against real documentation. And protect the parts of your work that build understanding, because that understanding is the actual asset. The code is replaceable. The mental model is not.
+## Treat generated code as a draft, not a dependency
 
-If you do those things, the productivity gains are real and they compound. If you skip them, you ship faster for about a month, and then you spend the next three fixing things you do not understand. I have done both. The first path is the one worth staying on.
+My review checklist is short:
+
+1. Does it compile?
+2. Do the tests pass, including edge cases I did not ask for?
+3. Are there hidden network calls, file writes, or global state changes?
+4. Is error handling explicit, or did it swallow failures?
+5. Can I explain every branch?
+
+If the answer to the last question is no, I either rewrite the section or ask the AI to explain its reasoning. Explanation is cheap; debugging a misunderstood abstraction is not.
+
+## Measure one concrete thing
+
+For a month, I tracked two numbers for small feature work: time from task start to first passing test, and number of review comments I left on my own diff before opening a pull request.
+
+With AI in the loop, first passing test time dropped from roughly two hours to roughly forty-five minutes on boilerplate-heavy tasks. Review comments stayed about the same. That was the important result: the speed gain did not come from skipping review. It came from spending less time on scaffolding.
+
+For algorithmic or unfamiliar-domain work, the gain was smaller. Sometimes it was zero. AI is good at producing plausible code in familiar territory; it is much less reliable when the problem requires a model of a system I have not internalized.
+
+## The honest limitation
+
+The biggest risk is false confidence. Generated code often looks finished. It has reasonable variable names, plausible comments, and a shape that passes a quick skim. That is exactly why it can waste time: I may accept an implementation that is 90 percent right and spend the remaining 10 percent hunting a subtle issue in production.
+
+My mitigation is boring: small diffs, tests written before or alongside the change, and a rule that I never merge code I cannot debug. If I cannot reproduce the expected behavior locally, the AI output does not count as progress.
+
+## A trade-off worth naming
+
+AI can make me faster at producing code and slower at learning a codebase. When I generate a module I would have written by hand, I skip the friction that usually forces me to understand it. For long-term ownership, that is a bad trade.
+
+So I use a simple rule: for code I expect to maintain for more than a month, I either write the first version myself or I rewrite the AI draft in my own style. For throwaway scripts, migrations, and test fixtures, I let it generate more freely.
+
+## Where to start
+
+Pick one repetitive task this week: converting API responses into types, writing test cases for a pure function, or generating a migration script. Use AI for that one task, keep the diff under 25
