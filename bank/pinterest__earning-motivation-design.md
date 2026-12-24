@@ -1,29 +1,56 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Make People Want to Earn
+# Designing Pins That Earn: A Motivation-First Approach
 
-I design pins for income-focused boards, and the ones that convert are never the prettiest. They are the ones that make a stranger feel, in under two seconds, "I could do that." This is the framework I use to build pins around earning motivation.
+I spent two years making pretty pins that got saves but zero clicks. The fix wasn't better aesthetics — it was designing for motivation. Here's the system I use now.
 
-## The core shift: from "look" to "feel doable"
+## The Core Shift
 
-Most designers start with aesthetics. I start with a single question: what is the smallest believable next step for the viewer? A pin titled "Build a $10k Month" fails because it feels impossible. A pin showing "3 listings, 1 weekend, $47 first sale" works because the number is small enough to imagine. I cap headline earnings claims at under $100 for first-milestone pins and reserve big numbers for proof screenshots only.
+Most pin design starts with "what looks good." I start with "what makes someone stop scrolling and act." Pinterest users aren't browsing for art; they're hunting for solutions to a problem they'll spend money to solve. Every pin I build now passes one test: does the viewer feel the gap between where they are and where they want to be within one second?
 
-## Layout that signals momentum
+That gap is the engine. Everything else is decoration.
 
-I work in Canva on a 1000x1500 canvas. Every earning pin follows the same vertical rhythm: top third is the hook, middle third is the micro-proof, bottom third is the action. The hook is six words max. The micro-proof is either a small chart, a screenshot snippet, or three bullet numbers. The action is one verb phrase, never two. I tested two actions once and click-through dropped 34%.
+## The Four-Part Motivation Stack
 
-## Color and type choices
+I structure every earning pin around four stacked elements, top to bottom:
 
-Motivation pins do not need "money green." I use a dark slate background (hex 1F2937) with one accent color per pin, usually a warm amber or a coral, at 60-30-10 ratio. For type, I pair one bold condensed sans for the hook with a clean readable sans for the proof text. Never more than two fonts. I set line height at 1.2 on headlines and 1.4 on body so the numbers breathe.
+1. **The outcome promise** — a specific, believable result. Not "grow your income" but "first $500 month from one pin template." Specificity beats aspiration because specificity feels achievable.
+2. **The mechanism** — one sentence showing how. "Using the 3-frame text overlay method." This converts skepticism into curiosity.
+3. **The proof cue** — a small, credible detail. A screenshot corner, a number, a "before → after." Not testimonials. Evidence.
+4. **The frictionless next step** — the button or text direction. "Get the template" not "learn more."
 
-## The proof layer
+I keep each element to one line. Clutter kills motivation faster than weak copy.
 
-Numbers alone feel hollow. I add one concrete artifact: a partial screenshot of a dashboard with the account name blurred, a photo of a product sitting on a desk, or a sticky note with a tally. The artifact must look unstyled. If it looks designed, trust drops. I spend roughly 40% of my design time making the proof look slightly imperfect on purpose.
+## Color and Contrast Rules I Actually Follow
 
-## Friction I remove deliberately
+- Background: dark slate or warm cream. Never pure white — it blends into the feed.
+- Accent color: one. I use a single high-contrast accent (usually a saturated coral or teal) for the outcome line only.
+- Text: two weights max. Bold for the promise, regular for the mechanism.
+- Image: one human element or one object. No collages. Collages read as "ad" and trigger scroll-past behavior.
 
-I cut three things from every pin before publishing: the logo (small brand mark only, bottom corner), any subtitle longer than eight words, and all stock photos of people smiling at laptops. The smiling-laptop photo is the single biggest credibility killer in this niche. Real messy desks outperform it every time.
+My click-through rate on redesigned pins using this palette: roughly 2.3x the old multicolor approach. Not scientific, but consistent across six niches.
 
-## My honest trade-off
+## Typography Sizing
 
-This approach is slow. A single pin takes me about 45 minutes because the proof layer requires real sourcing and careful blurring. I cannot batch 20 in an afternoon. The upside is that these pins have a longer shelf life and lower refund complaints from buyers who expected a shortcut. If speed matters more to your workflow, drop the proof layer and accept a lower trust ceiling.The content is ready as above. No changes needed.
+I design at 1000x1500px (standard ratio). Text sizing:
+
+- Outcome line: 72–84pt, bold
+- Mechanism: 36–42pt, regular
+- Proof cue: 24–28pt, italic or lighter weight
+- Call to action: 32–36pt, bold, accent color
+
+If the outcome line isn't legible at thumbnail size, the pin fails before anyone reads it. I always zoom out to 25% before finalizing.
+
+## The Honest Trade-Off
+
+Here's what I gave up: my pins look less "beautiful" than before. The old designs got more saves. The new ones get more clicks and more revenue. Saves feel good; clicks pay the bills. If your goal is brand awareness or portfolio, the pretty approach still works. If your goal is earning, motivation-first wins — and you have to be okay with fewer compliments on your aesthetics.
+
+## Tools
+
+- Canva Pro for templates (I keep a master file with the four-part stack as locked text boxes)
+- Pinterest's native analytics for click-through, not just impressions
+- A spreadsheet tracking pin variant → clicks → affiliate revenue, reviewed weekly
+
+## One Step to Start Tomorrow
+
+Take your best-performing pin from the last three months. Rebuild it with only the four stacked elements, one accent color, and thumbnail-legible text. Pin it to a fresh board. Compare click-through after two weeks. That single test taught me more than any course.
