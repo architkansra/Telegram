@@ -32,11 +32,11 @@
   "last_commit": "88a5c3f59e83122a2c5330fc1e6ca86234060adb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "First photos of the AI wedding are here: OpenAI shares pictures of the lakeside marriage ceremony its age - The Times of India",
+    "topic": "AI Model Improves Testicular Torsion Diagnosis on Ultrasound - EMJ",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -182,7 +182,8 @@
     "online-earning-basics": 1798108770.6029181,
     "content-automation": 1798108934.302586,
     "india-vs-sri-lanka-dec-24-2026-international-cricket-council": 1798108966.336406,
-    "first-photos-of-the-ai-wedding-are-here-openai-shares-pictur": 1798111731.4040842
+    "first-photos-of-the-ai-wedding-are-here-openai-shares-pictur": 1798111731.4040842,
+    "ai-model-improves-testicular-torsion-diagnosis-on-ultrasound": 1798112205.7225287
   },
   "warmup": {
     "last_run": "2026-12-24 11:14",
