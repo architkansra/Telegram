@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 from datetime import datetime, timezone
+from urllib.parse import quote
 
 import httpx
 
@@ -87,6 +88,17 @@ def _working_token() -> str:
             return long_lived
         return short
     return long_lived or short
+
+
+def _public_video_url(clip: dict) -> str:
+    if clip.get("raw_url"):
+        return str(clip["raw_url"])
+    out = str(clip.get("out") or "").replace(os.sep, "/").lstrip("/")
+    repo = config.GITHUB_REPO
+    if out and repo and "/" in repo and os.path.exists(out):
+        owner, name = repo.split("/", 1)
+        return f"https://{owner}.github.io/{name}/{quote(out, safe='/')}"
+    return str(clip.get("url") or "")
 
 
 def dry_run() -> bool:
@@ -172,13 +184,17 @@ async def verify() -> dict:
         result["error"] = f"publish permission missing: {result.get('missing_perms')}"
     if result.get("ok", False) or (not result.get("error") and result.get("has_publish")):
         result["ok"] = True
+        cache = _load_cached()
+        cache["ig_user_id"] = ig_id
+        cache["ig_username"] = ig.get("username", "")
         fresh = await exchange_long_lived()
         if fresh:
-            cache = _load_cached()
             cache["long_lived"] = fresh
             cache["short_sha256"] = _token_fingerprint(_short_token())
             cache["refreshed"] = datetime.now(timezone.utc).isoformat()
-            result["token_source"] = "long-lived-60d" if _save_cached(cache) else "long-lived (cache save fail)"
+        saved = _save_cached(cache)
+        if fresh:
+            result["token_source"] = "long-lived-60d" if saved else "long-lived (cache save fail)"
         _report(result)
     else:
         _report(result)
@@ -247,8 +263,7 @@ async def post_reel(clip: dict) -> bool:
             heal="campaign rules follow — sirf allowed platforms pe post",
         )
         return False
-    ig_id = _load_cached().get("ig_user_id") or ""
-    video_url = clip.get("raw_url") or clip.get("url") or ""
+    video_url = _public_video_url(clip)
     caption = open(clip["caption"], encoding="utf-8").read() if clip.get("caption") and os.path.exists(clip["caption"]) else ""
     caption_errors = campaign_compliance.validate_caption(clip, caption)
     if caption_errors:
@@ -258,8 +273,15 @@ async def post_reel(clip: dict) -> bool:
             heal="campaign rules/caption fix karo",
         )
         return False
-    if not (ig_id and video_url):
-        errorbox.record_error("ig_poster", "post skip: ig_user_id ya raw_url missing", heal="pehle verify chalao")
+    if not video_url:
+        errorbox.record_error("ig_poster", "post skip: public video URL missing", heal="clip file ya source URL check karo")
+        return False
+    ig_id = _load_cached().get("ig_user_id") or ""
+    if not ig_id:
+        verification = await verify()
+        ig_id = verification.get("ig_user_id", "") if verification.get("ok") else ""
+    if not ig_id:
+        errorbox.record_error("ig_poster", "post skip: ig_user_id missing", heal="IG token/pages verify karke dobara try karo")
         return False
     try:
         async with httpx.AsyncClient(timeout=60) as client:

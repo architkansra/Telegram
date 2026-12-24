@@ -245,15 +245,99 @@ class PostingScheduleTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(state["posted_today"][camp["id"]]["platforms"], "instagram+youtube")
         self.assertIsNone(state["pending_yt"])
 
+    async def test_youtube_fallback_keeps_instagram_retry(self):
+        camp = campaign()
+        video = clip(camp)
+        video["last_link"] = "https://youtube.com/shorts/video-1"
+        state = self.base_state()
+        with (
+            patch("ig_poster.post_reel", new=AsyncMock(return_value=False)),
+            patch("yt_poster.post_video", new=AsyncMock(return_value=True)),
+        ):
+            result = await posting_schedule._publish_clip(video, state, camp)
+        self.assertTrue(result["posted"])
+        self.assertEqual(result["platforms"], "youtube")
+        pending = state["pending_ig"]
+        self.assertTrue(pending["approved"])
+        self.assertEqual(pending["campaign_key"], camp["id"])
+        self.assertEqual(pending["at"], (NOW + timedelta(minutes=90)).isoformat())
+
+    async def test_youtube_only_fallback_does_not_queue_instagram(self):
+        camp = campaign()
+        video = clip(camp)
+        video["platforms"] = ["youtube"]
+        video["last_link"] = "https://youtube.com/shorts/video-1"
+        state = self.base_state()
+        with (
+            patch("ig_poster.post_reel", new=AsyncMock(return_value=False)),
+            patch("yt_poster.post_video", new=AsyncMock(return_value=True)),
+        ):
+            result = await posting_schedule._publish_clip(video, state, camp)
+        self.assertTrue(result["posted"])
+        self.assertIsNone(state.get("pending_ig"))
+
+    async def test_pending_instagram_retry_marks_both_platforms(self):
+        camp = campaign()
+        video = clip(camp)
+        video["last_link"] = "https://instagram.com/p/video-1"
+        state = self.base_state()
+        state["posted_today"] = {
+            camp["id"]: {
+                "brand": camp["brand"],
+                "platforms": "youtube",
+                "links": {"youtube": "https://youtube.com/shorts/video-1"},
+                "posted": True,
+            }
+        }
+        state["last_post_at"] = (NOW - timedelta(minutes=90)).isoformat()
+        state["pending_ig"] = {
+            "approved": True,
+            "at": NOW.isoformat(),
+            "brand": camp["brand"],
+            "campaign_key": camp["id"],
+            "campaign_data": camp,
+            "clip": video,
+            "retries": 0,
+        }
+        with patch("ig_poster.post_reel", new=AsyncMock(return_value=True)):
+            changed = await posting_schedule._flush_pending_ig(state, Mock())
+        self.assertTrue(changed)
+        self.assertIsNone(state["pending_ig"])
+        record = state["posted_today"][camp["id"]]
+        self.assertEqual(record["platforms"], "instagram+youtube")
+        self.assertEqual(record["links"]["instagram"], "https://instagram.com/p/video-1")
+
+    async def test_failed_instagram_retry_stays_pending_for_retry(self):
+        camp = campaign()
+        state = self.base_state()
+        state["last_post_at"] = (NOW - timedelta(minutes=90)).isoformat()
+        state["pending_ig"] = {
+            "approved": True,
+            "at": NOW.isoformat(),
+            "brand": camp["brand"],
+            "campaign_key": camp["id"],
+            "campaign_data": camp,
+            "clip": clip(camp),
+            "retries": 0,
+        }
+        with patch("ig_poster.post_reel", new=AsyncMock(return_value=False)):
+            changed = await posting_schedule._flush_pending_ig(state, Mock())
+        self.assertTrue(changed)
+        self.assertIsNotNone(state["pending_ig"])
+        self.assertEqual(state["pending_ig"]["retries"], 1)
+        self.assertEqual(state["pending_ig"]["at"], (NOW + timedelta(minutes=10)).isoformat())
+
     def test_new_day_drops_pending_post_but_preserves_gap(self):
         state = self.base_state()
         state["day"] = "2026-12-23"
         state["last_post_at"] = (NOW - timedelta(minutes=10)).isoformat()
         state["pending_approval"] = {"id": "old"}
         state["pending_yt"] = {"approved": True}
+        state["pending_ig"] = {"approved": True}
         posting_schedule._new_day(state, [campaign()])
         self.assertIsNone(state["pending_approval"])
         self.assertIsNone(state["pending_yt"])
+        self.assertIsNone(state["pending_ig"])
         self.assertEqual(state["last_post_at"], (NOW - timedelta(minutes=10)).isoformat())
 
     async def test_half_ready_round_continues_with_failed_campaign_isolated(self):
