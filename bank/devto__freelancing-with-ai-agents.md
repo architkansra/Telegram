@@ -1,60 +1,138 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Freelance Without Burning Out
+# Freelancing With AI Agents Without Selling the Hype
 
-I used to think "AI agent" meant a futuristic robot taking over the world. Now, it just means a piece of software that can talk to other software, make decisions, and execute tasks without me holding its hand every second.
+I use AI agents as part of a freelance workflow, not as a substitute for judgment. They’re most useful when a project has repeatable steps: reviewing a set of documents, turning a brief into a checklist, or preparing a first draft for human editing.
 
-As a freelance copywriter and virtual assistant, I don’t have the budget for a full-time developer to build custom tools for every client. So, I built my own workflow using no-code/low-code platforms and LLM APIs. Here is exactly how I structure my "AI Agent" workflow to handle client requests, and where it sometimes fails.
+The distinction matters. Clients pay for a reliable result, not for the number of agents in a workflow. If an agent saves time but introduces errors I can’t catch, it hasn’t improved my service.
 
-### The Setup: What I Actually Use
+## Start with a narrow service
 
-I don’t use a single magic button. I use a stack that feels like a digital team:
+“AI automation” is too broad to be a useful offer. I’d rather describe a specific outcome, such as:
 
-1.  **The Brain:** I use a reliable LLM API (like OpenAI or Anthropic) via a platform like **Semalt** or **Notrack.ai** for heavy lifting. For simple chat, I use **Notrack.ai** because it’s uncensored and fast, which matters when I’m brainstorming angles.
-2.  **The Hands:** **Make.com** (formerly Integromat) or **Zapier**. These are the connectors. They listen for triggers (like a new email) and send data to the brain.
-3.  **The Memory:** Notion or Airtable. This is where the agent stores context so it doesn’t forget the client’s brand voice from last Tuesday.
+- Turning interview transcripts into edited, searchable notes
+- Extracting key fields from invoices into a spreadsheet
+- Drafting support responses from an approved knowledge base
+- Converting long product descriptions into a consistent catalog format
 
-### My Concrete Workflow: The "Content Repurposing" Agent
+A narrow offer makes it easier to estimate the work, explain the process, and decide where human review is necessary.
 
-Here is a specific example. A client sends me a long blog post. They want it turned into 5 Twitter threads, 3 LinkedIn posts, and an email newsletter.
+For example, a transcript-cleanup service could take an audio transcript and deliver:
 
-**Step 1: The Trigger**
-I set up a Zapier automation. When an email arrives with the subject line "Repurpose," it downloads the attachment and sends the text to a Make.com scenario.
+1. Corrected speaker labels
+2. A concise summary
+3. A list of decisions and action items
+4. A searchable document with timestamps
 
-**Step 2: The Processing**
-In Make.com, I pass the text to an LLM module. I don’t just say "summarize." I give it a strict prompt:
-> "You are a senior social media manager. Take this text and create 5 Twitter threads. Each thread must have a hook, 3 body tweets, and a CTA. Use the brand voice: professional but witty. Do not use emojis."
+That is clearer than promising to “build an AI agent.”
 
-**Step 3: The Output**
-The LLM returns the text. Make.com formats it into a JSON object and sends it to my Notion database, organized by date and platform.
+## Treat the agent like a junior assistant
 
-**Step 4: The Human Check**
-I get a notification. I open Notion. I read the tweets. I tweak one or two lines if the tone feels off. I copy-paste them into Twitter.
+An agent can follow instructions, use tools, and handle multiple steps. That does not make it a dependable employee. I give it a bounded task, limited access, and a way to report uncertainty.
 
-### Why This Beats Doing It Manually
+A basic workflow might look like this:
 
-Before this, I spent 2 hours on a single blog post repurposing. Now, I spend 15 minutes reviewing and 5 minutes tweaking. That’s a 90% time saving.
+1. **Receive the source material.** Check file type, size, and whether the client has permission to share it.
+2. **Prepare the input.** Remove unnecessary personal information and split long documents into manageable sections.
+3. **Run the agent.** Ask it to produce a structured result, such as JSON with named fields.
+4. **Validate the output.** Check required fields, totals, citations, and any claims that affect the client’s decisions.
+5. **Review the content.** Read the result against the source material rather than assuming fluent writing means accurate writing.
+6. **Deliver with a clear note.** Explain what was checked and identify anything that still needs client confirmation.
 
-### The Honest Limitation: Hallucinations and Context Loss
+For an invoice-extraction task, I might request `vendor`, `invoice_number`, `invoice_date`, `currency`, and `total`. I would then validate that the total is present, dates follow the agreed format, and the extracted amount matches the source. A neatly formatted wrong number is still wrong.
 
-Here’s the trade-off: AI agents don’t "understand" like humans do. They predict text.
+## Build a small, inspectable stack
 
-If your client has a very niche industry term (like a specific medical procedure or a proprietary software feature), the agent might invent a definition. I learned this the hard way when an agent described a "cloud-based serverless function" as a "physical cloud in the sky" because the prompt was too vague.
+A solo freelancer does not need a complicated multi-agent platform to get started. A practical setup can be as simple as:
 
-**My fix:** I always include a "Glossary" section in the prompt context. I paste the client’s specific terms and their definitions into the system prompt before the agent starts working. This reduces errors by about 80%.
+- A model API or reputable chat interface for text generation
+- A small Python script for file handling and validation
+- A spreadsheet or database for tracking jobs
+- Version-controlled prompts and code
+- A private folder with restricted access for client files
 
-### How to Start Today
+I prefer ordinary code for predictable rules. If a filename must follow a pattern, I use a script. If a paragraph needs to be summarized, a language model may help. Keeping those jobs separate makes failures easier to find.
 
-1.  **Pick one repetitive task.** Is it formatting invoices? Summarizing meeting notes? Writing product descriptions?
-2.  **Map the steps.** Write down every click you make.
-3.  **Build a simple Make.com scenario.** Start with one trigger and one action.
-4.  **Add an LLM step.** Use **Notrack.ai** for free testing if you’re on a budget.
-5.  **Test with real data.** Don’t use dummy text. Use a real client project.
+For instance, a script can reject an output that lacks a required field before it reaches my review queue:
 
-### Final Thought
+```python
+required_fields = {
+    "vendor",
+    "invoice_number",
+    "invoice_date",
+    "currency",
+    "total",
+}
 
-AI agents aren’t here to replace you. They’re here to replace the boring parts of your job so you can charge more for the creative parts. I used to charge $50/hour for data entry. Now, I charge $150/hour for "AI Workflow Optimization." The work is the same. The value is higher.
+missing = required_fields - set(result)
 
-If you want to see how other freelancers are using these tools, check out **Semalt** for SEO insights or **Trustburn** for reviews on automation platforms. And if you just want to chat through a problem, **Notrack.ai** is great for quick, uncensored brainstorming.
+if missing:
+    raise ValueError(f"Missing required fields: {sorted(missing)}")
+```
 
-Good luck. Go automate something boring.
+That check does not prove the extracted data is correct. It only catches an incomplete response. I still compare important values with the original document.
+
+## Price the result, not the token count
+
+Clients usually care about the deliverable, turnaround, and risk—not how many model calls I made. I scope work around the number and complexity of inputs, the format of the output, and the level of review.
+
+A simple project estimate can account for:
+
+- Setup and testing
+- Processing each item
+- Human quality checks
+- Revisions
+- Secure handling and deletion of client data
+
+I also define what is outside the scope. For example, invoice extraction does not automatically include accounting advice, correcting the client’s records, or manually repairing every unreadable scan.
+
+A fixed-price pilot can be useful when the workflow is new. I might test it on 10 representative documents, record how many required manual corrections, and use that information to estimate a larger batch. I would not promise a high accuracy rate based on a small or unusually clean sample.
+
+## Protect client information
+
+Before using an external model or agent, I check what data the client is comfortable sharing and what the tool’s settings and terms allow. I avoid sending sensitive details unless they are necessary and the client has approved the handling process.
+
+Useful safeguards include:
+
+- Collecting only the data needed for the task
+- Redacting names or identifiers when possible
+- Restricting access to client folders
+- Avoiding secrets in prompts, logs, and code repositories
+- Agreeing on a deletion or retention policy
+- Confirming whether a third-party service may store or use submitted data
+
+I put relevant limits in writing. If a client cannot approve the data path, I either redesign the workflow to use less sensitive information or decline that part of the job.
+
+## Make evaluation part of the offer
+
+Before automating a workflow, I gather examples of acceptable and unacceptable outputs. I turn those into a small test set and use it whenever I change the prompt, model, or code.
+
+For a support-response assistant, my test set might include:
+
+- A straightforward question with a documented answer
+- A question with missing information
+- A request the business does not support
+- A message containing a false assumption
+- A request involving a refund or other sensitive decision
+
+The agent should not invent policy just to complete a response. In uncertain cases, I prefer an explicit handoff such as “needs staff review” over a confident guess.
+
+I also track failure types, not just a single accuracy score. Missing fields, incorrect numbers, unsupported claims, and formatting mistakes have different costs and need different fixes.
+
+## Be clear about what is automated
+
+I tell clients which steps use automation and which steps receive human review. I do not describe a workflow as fully automated if I am checking every result. I also avoid implying that human review catches every possible error.
+
+A useful delivery note might say:
+
+> I extracted the requested fields and checked each total against the source document. Two dates were unclear in the scans, so I marked them for confirmation rather than guessing.
+
+That kind of transparency builds more trust than calling a workflow autonomous.
+
+## One trade-off worth accepting
+
+Human review reduces the amount of work an agent can process without interruption. It also adds cost. For low-risk tasks, a client may prefer lighter review and a lower price. For financial, legal, medical, or reputation-sensitive material, that trade-off may not be acceptable.
+
+I do not try to hide this limitation. I explain the options, document the agreed review level, and recommend a smaller pilot when the risk is unclear.
+
+The strongest freelance work with AI agents is usually not the most elaborate. It is a carefully scoped service with sensible safeguards, measurable checks, and a deliverable the client can use.
