@@ -32,16 +32,15 @@
   "last_commit": "013b50e2ee01c6d7063cd8a16716646be334a22a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "IT Ministry puts out AI regulation consultation paper - The Hindu",
+    "topic": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
     "ai-tools-for-passive-income-dec-2026-edition": 1798053217.7850714,
-    "react-ref-is-null-but-the-element-is-in-the-dom-react": 1798051044.769182,
     "a-notion-database-that-auto-populates-weekly-ai-tool-reviews": 1798051196.3306847,
     "passive-income-systems": 1798051469.003877,
     "n8n-workflow-that-turns-substack-welcome-email-replies-into-": 1798051611.2085664,
@@ -149,7 +148,8 @@
     "dutch-court-orders-meta-to-halt-sales-of-smart-glasses-in-th": 1798136547.3410378,
     "a-mastodon-paywall-that-sells-notion-templates-through-activ": 1798136591.9217062,
     "a-shopify-abandoned-cart-agent-for-digital-template-stores-t": 1798136815.6311076,
-    "it-ministry-puts-out-ai-regulation-consultation-paper-the-hi": 1798137025.8814795
+    "it-ministry-puts-out-ai-regulation-consultation-paper-the-hi": 1798137025.8814795,
+    "an-arm-hackintosh-with-a-metal-driver-for-amd-rdna3-gpus": 1798137483.6217155
   },
   "warmup": {
     "last_run": "2026-12-24 17:59",
