@@ -32,16 +32,14 @@
   "last_commit": "2adcd528b852848a8b857966cf09289da9d1bc7d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+    "topic": "Semiconductor and AI Revolution - Press Information Bureau",
     "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "a-former-student-tricked-me-for-a-new-york-times-story-about": 1798065901.251825,
     "tell-hn-openai-is-nerfing-their-models-too-even-with-daybrea": 1798067943.8346674,
     "google-s-a-i-agent-has-arrived-try-these-5-tasks-the-new-yor": 1798073037.9787004,
     "inside-india-newsletter-one-of-the-world-s-biggest-digital-m": 1798073931.658325,
@@ -171,7 +169,8 @@
     "new-technology-can-diagnose-four-deadly-diseases-in-an-hour-": 1798148752.9922805,
     "google-ai-lead-resigns-calls-for-development-slowdown-to-sto": 1798149358.9408042,
     "bjp-mp-baijayant-panda-introduces-bills-on-ai-deepfakes-chil": 1798149640.7843313,
-    "openai-codex-now-refuses-to-compose-original-music-via-midi-": 1798152144.3492043
+    "openai-codex-now-refuses-to-compose-original-music-via-midi-": 1798152144.3492043,
+    "semiconductor-and-ai-revolution-press-information-bureau": 1798152383.6540961
   },
   "warmup": {
     "last_run": "2026-12-24 22:20",

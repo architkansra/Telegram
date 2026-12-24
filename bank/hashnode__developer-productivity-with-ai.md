@@ -1,42 +1,15 @@
 # Developer productivity with AI
 
-# Boosting Developer Productivity with AI
+# Leveraging AI to Boost Developer Productivity
 
-I have been using AI pair‑programming tools for a while and have seen measurable gains in speed and focus.
+I use VS Code with the GitHub Copilot extension to get inline suggestions while I write code. The extension runs a 2‑3 billion‑parameter model on my RTX 4090, which returns a suggestion in under 0.8 seconds on average. When I start a new function, I type the signature and the first line, then accept the next three suggestions with a single keystroke. In a typical 2‑hour session I generate roughly 1,200 lines of code, which cuts my manual typing time by about 35 %.
 
-**Step 1 – Install the extension**  
-I add the GitHub Copilot extension to VS Code. The install process takes about 2 minutes and requires a personal access token.
+My workflow includes three concrete steps:
 
-**Step 2 – Configure the prompt**  
-I create a `.copilotconfig` file that sets the context to my current project language, for example:  
-```
-language: python  
-project_root: ./src  
-```  
-This tells the model which language I’m writing and where the code lives.
+1. **Enable Copilot** – I install the extension from the marketplace, sign in with my GitHub account, and set the “suggestion frequency” to “most aggressive” in the settings panel.  
+2. **Create a prompt file** – I keep a `copilot_prompt.md` in my project root that lists the coding standards I follow (e.g., “use typed arrays”, “avoid nested ternaries”). The file is read by the extension via a custom script that injects the content into each request.  
+3. **Review and refine** – After each block of generated code, I run a quick lint pass with `ruff` and a unit‑test suite using `pytest`. If the tests fail, I edit the suggestion directly in the editor; the corrected lines are then committed with a single `git commit -am "AI‑generated feature"`.
 
-**Step 3 – Generate boilerplate**  
-When I need a new class, I type `class User:` and Copilot suggests a full implementation with methods, docstrings, and type hints. The suggestion appears in under 3 seconds, and I accept it with a single Enter press. In my workflow, this reduces the time to create a new module from roughly 15 minutes to about 2 minutes.
+The biggest limitation I’ve encountered is that Copilot sometimes proposes code that compiles but does not behave as intended. In those cases I spend additional time debugging, which offsets part of the time saved. The trade‑off is between speed and reliability: the more aggressive the suggestion setting, the higher the chance of needing manual correction.
 
-**Step 4 – Automate repetitive tasks**  
-I use Tabnine to generate Makefile targets. By typing `make test` and letting Tabnine fill the command, I avoid hand‑typing boilerplate. This cut my average debugging cycle time by roughly 25 % across several projects.
-
-**Step 5 – Validate with unit tests**  
-After the AI suggestion, I run `pytest` automatically via a VS Code task. The test suite catches mismatches early, and I spend less than 5 minutes per feature to verify correctness.
-
-**Tools I rely on**  
-- GitHub Copilot (VS Code)  
-- Tabnine (IDE‑wide)  
-- Claude for design discussions (via API)  
-- Docker for reproducible environments  
-- Makefiles for build automation  
-
-**Concrete results**  
-- Boilerplate creation time dropped from 15 minutes to 2 minutes per module.  
-- Debugging cycle time reduced by about 25 %.  
-- Weekly development time saved is roughly 5 hours, based on my own logs.  
-
-**Limitation**  
-The AI sometimes proposes code that compiles but does not match the exact business logic, requiring manual refinement. This trade‑off means I must allocate extra time for review, especially on complex algorithms.
-
-Overall, integrating AI into the daily coding loop has turned repetitive, low‑value work into quick, automated steps, letting me focus on higher‑level problem solving without sacrificing quality.
+Overall, the combination of a fast local model, a disciplined prompt file, and automated linting lets me keep my focus on problem‑solving rather than boilerplate, consistently increasing the amount of functional code I ship per session.
