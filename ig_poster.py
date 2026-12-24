@@ -248,7 +248,7 @@ async def post_reel(clip: dict) -> bool:
         )
         return False
     ig_id = _load_cached().get("ig_user_id") or ""
-    video_url = clip.get("raw_url", "")
+    video_url = clip.get("raw_url") or clip.get("url") or ""
     caption = open(clip["caption"], encoding="utf-8").read() if clip.get("caption") and os.path.exists(clip["caption"]) else ""
     caption_errors = campaign_compliance.validate_caption(clip, caption)
     if caption_errors:
@@ -293,6 +293,7 @@ async def post_reel(clip: dict) -> bool:
                 meta = await _g(client, post_id, fields="permalink")
                 permalink = meta.get("permalink", "")
         link = permalink or "https://instagram.com/reelbazaar.clips"
+        clip["last_link"] = link
         clip_pipeline.mark_posted(clip.get("campaign", ""), clip.get("video_id", ""))
         errorbox.record_event("posted", "ig_poster", f"Reel post: {clip.get('title', '')[:60]}")
         import campaign_alarm
@@ -300,6 +301,7 @@ async def post_reel(clip: dict) -> bool:
         campaign_alarm.posted_alarm(
             clip.get("campaign", ""), "instagram", link,
             title=clip.get("title", ""), join_url=clip.get("join_url", ""),
+            quality_check_url=clip.get("ppsy_url") or clip.get("quality_check_url") or "",
         )
         return True
     except Exception as exc:

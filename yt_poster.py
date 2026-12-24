@@ -200,6 +200,7 @@ async def post_video(clip: dict) -> bool:
             if put.status_code not in (200, 201) or vdata.get("error"):
                 raise RuntimeError(vdata.get("error", {}).get("message", f"upload fail {put.status_code}")[:160])
             video_id = vdata.get("id", "")
+        clip["last_link"] = f"https://youtube.com/shorts/{video_id}"
         clip_pipeline.mark_posted(clip.get("campaign", ""), clip.get("video_id", ""))
         errorbox.record_event("posted", "yt_poster", f"Short posted: {title[:60]}")
         import campaign_alarm
@@ -207,6 +208,7 @@ async def post_video(clip: dict) -> bool:
         campaign_alarm.posted_alarm(
             clip.get("campaign", ""), "youtube", f"https://youtube.com/shorts/{video_id}",
             title=title, join_url=clip.get("join_url", ""),
+            quality_check_url=clip.get("ppsy_url") or clip.get("quality_check_url") or "",
         )
         return True
     except Exception as exc:

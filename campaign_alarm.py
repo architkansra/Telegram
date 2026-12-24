@@ -15,13 +15,16 @@ import config
 LEDGER_PATH = os.path.join(config.STATE_DIR, "campaign_updates.jsonl")
 
 
-def record_update(campaign: str, platform: str, link: str, title: str = "", join_url: str = "") -> dict:
+def record_update(campaign: str, platform: str, link: str, title: str = "", join_url: str = "", quality_check_url: str = "") -> dict:
+    quality_url = quality_check_url or join_url
     entry = {
         "campaign": campaign,
         "title": title[:120],
         "platform": platform,
         "link": link,
         "join_url": join_url,
+        "quality_check_url": quality_url,
+        "availability": "pending_quality_check" if quality_url else "n/a",
         "cr_status": "pending" if join_url else "n/a",
         "ts": datetime.now(timezone.utc).isoformat(),
     }
@@ -39,16 +42,17 @@ def pending_submits() -> list[dict]:
         return []
     pending = []
     try:
-        for line in open(LEDGER_PATH, encoding="utf-8"):
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                item = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if item.get("cr_status") == "pending":
-                pending.append(item)
+        with open(LEDGER_PATH, encoding="utf-8") as handle:
+            for line in handle:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    item = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if item.get("cr_status") == "pending":
+                    pending.append(item)
     except OSError:
         return []
     return pending
@@ -60,19 +64,21 @@ def mark_submitted(campaign: str, link: str) -> bool:
     entries = []
     changed = False
     try:
-        for line in open(LEDGER_PATH, encoding="utf-8"):
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                item = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if item.get("campaign") == campaign and item.get("link") == link and item.get("cr_status") == "pending":
-                item["cr_status"] = "submitted"
-                item["submitted_ts"] = datetime.now(timezone.utc).isoformat()
-                changed = True
-            entries.append(item)
+        with open(LEDGER_PATH, encoding="utf-8") as handle:
+            for line in handle:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    item = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if item.get("campaign") == campaign and item.get("link") == link and item.get("cr_status") == "pending":
+                    item["cr_status"] = "submitted"
+                    item["availability"] = "submitted"
+                    item["submitted_ts"] = datetime.now(timezone.utc).isoformat()
+                    changed = True
+                entries.append(item)
         if changed:
             with open(LEDGER_PATH, "w", encoding="utf-8") as handle:
                 for item in entries:
@@ -82,10 +88,10 @@ def mark_submitted(campaign: str, link: str) -> bool:
     return changed
 
 
-def posted_alarm(campaign: str, platform: str, link: str, title: str = "", join_url: str = "") -> None:
+def posted_alarm(campaign: str, platform: str, link: str, title: str = "", join_url: str = "", quality_check_url: str = "") -> None:
     import router
 
-    entry = record_update(campaign, platform, link, title, join_url)
+    entry = record_update(campaign, platform, link, title, join_url, quality_check_url)
     plat_icon = "📣" if platform == "instagram" else "📺"
     text = (
         f"🚨 POST ALARM — {plat_icon} {platform.upper()} pe LIVE\n"
@@ -105,6 +111,7 @@ def posted_alarm(campaign: str, platform: str, link: str, title: str = "", join_
             f"🎬 {title[:50] or campaign} ({campaign}) {platform} pe live\n"
             f"🔗 Post: {link}\n"
             f"🔗 Submit: {join_url}\n"
+            f"🔗 PPSY / quality check: {entry['quality_check_url']}\n"
             "⚠️ CR dashboard me link daal ke submit karo — window miss = payout zero\n"
             f"{rules_block}"
         )

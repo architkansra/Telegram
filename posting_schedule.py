@@ -1,19 +1,17 @@
-"""POSTING SCHEDULE (R277) — 3-7 PM IST daily, 4 hourly slots, round-robin campaigns.
+"""POSTING SCHEDULE — owner-approved clips with unlimited daily posts.
 
-Rules (user-defined):
-  - Posting window: 15:00-19:00 IST, 4 slots (15,16,17,18 baje)
-  - Har slot me agle batch ke campaign ka 1 video post (IG pehle, YT 30 min staggered — same-minute duplicate flag se bachav)
-  - Har campaign ko din me max 1 video
-  - Day 1: campaigns 1-4, Day 2: 5-8 ... sab cover → pointer restart (naye joined aage jude rehte hain)
-  - 7 PM ke baad: posting OFF — sirf NEXT-DAY PREP (clips ready rakho)
-  - Missed slot (bot down) → agli slot me wo campaign pehle
-
-State: state/posting_schedule.json
-Ticker: poster micro-run (10 min) + main bot cycle.
+Rules:
+  - No daily post-count limit.
+  - One successful post per campaign per day.
+  - Campaigns are visited round-robin; failures are isolated and listed.
+  - Every publish requires a persistent owner Yes/No approval.
+  - Successful posts are at least 90 minutes apart.
+  - Rejection deletes the clip and queues an improved glitch-check remake.
 """
 
 import json
 import os
+import uuid
 from datetime import datetime, timedelta, timezone
 
 import config
@@ -22,8 +20,11 @@ SCHEDULE_PATH = os.path.join(config.STATE_DIR, "posting_schedule.json")
 SLOTS_IST = (15, 16, 17, 18)
 WINDOW_END = 19
 BATCH_SIZE = 4
-YT_STAGGER_MIN = 30
 YT_RETRY_MAX = 3
+MIN_POST_GAP_MIN = 90
+YT_STAGGER_MIN = MIN_POST_GAP_MIN
+ROUND_READY_THRESHOLD = 0.5
+DAILY_POST_LIMIT = None
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -64,7 +65,6 @@ async def instant_commit() -> bool:
 
 
 def _queue() -> list[dict]:
-    """Joined campaigns join-order me (naye last me)."""
     try:
         import campaign_radar
 
@@ -77,20 +77,40 @@ def _today_key() -> str:
     return _now_ist().strftime("%Y-%m-%d")
 
 
+def _brand(campaign: dict) -> str:
+    return str(campaign.get("brand") or "?")
+
+
+def _key(campaign: dict) -> str:
+    return str(campaign.get("id") or _brand(campaign)).lower()
+
+
+def _available(campaign: dict) -> bool:
+    value = str(campaign.get("availability") or campaign.get("status") or "available").lower()
+    return value not in {"paused", "unavailable", "inactive", "disabled", "rejected"}
+
+
 def _new_day(state: dict, queue: list[dict]) -> None:
-    pointer = state.get("pointer", 0) % max(len(queue), 1)
-    batch = [queue[(pointer + i) % len(queue)] for i in range(min(BATCH_SIZE, len(queue)))]
+    try:
+        pointer = int(state.get("pointer", 0) or 0) % max(len(queue), 1)
+    except (TypeError, ValueError):
+        pointer = 0
     state["day"] = _today_key()
-    state["batch"] = [c.get("brand", "?") for c in batch]
+    state["batch"] = []
     state["slots_posted"] = 0
     state["posted_today"] = {}
-    state["pointer"] = (pointer + len(batch)) % max(len(queue), 1)
+    state["failed_campaigns"] = {}
+    state["attempted_today"] = []
+    state["pointer"] = pointer
     state["queue_len"] = len(queue)
+    state["pending_approval"] = None
+    state["pending_yt"] = None
 
 
 def current_status() -> dict:
     state = _load()
     now = _now_ist()
+    pending = state.get("pending_approval") or {}
     return {
         "day": state.get("day"),
         "batch": state.get("batch", []),
@@ -99,77 +119,627 @@ def current_status() -> dict:
         "pointer": state.get("pointer", 0),
         "queue_len": state.get("queue_len", 0),
         "now_ist": now.strftime("%H:%M"),
-        "window": f"{SLOTS_IST[0]}:00-{WINDOW_END}:00 IST",
-        "in_window": SLOTS_IST[0] <= now.hour < WINDOW_END,
-        "prep_mode": now.hour >= WINDOW_END or now.hour < SLOTS_IST[0],
+        "window": "unlimited daily posts | 90 min gap",
+        "in_window": True,
+        "prep_mode": False,
         "next_day_batch": state.get("next_day_batch", []),
         "prep_ready": state.get("prep_ready", []),
+        "daily_limit": "unlimited",
+        "posts_per_campaign_per_day": 1,
+        "min_gap_minutes": MIN_POST_GAP_MIN,
+        "pending_approval": (
+            {
+                "id": pending.get("id"),
+                "campaign": pending.get("campaign"),
+                "created_at": pending.get("created_at"),
+                "approved": bool(pending.get("approved")),
+            }
+            if pending
+            else None
+        ),
+        "failed_campaigns": state.get("failed_campaigns", {}),
+        "last_post_at": state.get("last_post_at"),
     }
 
 
-async def tick(bot=None) -> dict:
-    """Har ticker call pe: slot due → post; window ke bahar → prep."""
-    import errorbox
+def _already_posted(state: dict, campaign: dict) -> bool:
+    posted = {str(key).lower() for key in (state.get("posted_today") or {})}
+    return _key(campaign) in posted or _brand(campaign).lower() in posted
 
-    queue = _queue()
+
+def _failed(state: dict, campaign: dict) -> bool:
+    failed = {str(key).lower() for key in (state.get("failed_campaigns") or {})}
+    return _key(campaign) in failed or _brand(campaign).lower() in failed
+
+
+def _next_campaign(state: dict, queue: list[dict]) -> dict | None:
+    candidates = [
+        campaign
+        for campaign in queue
+        if not _already_posted(state, campaign) and not _failed(state, campaign)
+    ]
+    if not candidates:
+        return None
+    try:
+        start = int(state.get("pointer", 0) or 0) % len(queue)
+    except (TypeError, ValueError):
+        start = 0
+    ordered = queue[start:] + queue[:start]
+    for campaign in ordered:
+        if campaign in candidates:
+            state["pointer"] = (queue.index(campaign) + 1) % len(queue)
+            return campaign
+    return candidates[0]
+
+
+def _record_failure(state: dict, campaign: dict, reason: str) -> None:
+    key = _key(campaign)
+    state.setdefault("failed_campaigns", {})[key] = {
+        "brand": _brand(campaign),
+        "reason": str(reason)[:300],
+        "ts": _now_ist().isoformat(),
+    }
+    attempted = state.setdefault("attempted_today", [])
+    if key not in attempted:
+        attempted.append(key)
+
+
+def _record_success(state: dict, campaign: dict, result: dict) -> dict:
+    key = _key(campaign)
+    saved = dict(result)
+    saved["campaign_key"] = key
+    saved["brand"] = _brand(campaign)
+    state.setdefault("posted_today", {})[key] = saved
+    state.setdefault("failed_campaigns", {}).pop(key, None)
+    attempted = state.setdefault("attempted_today", [])
+    if key not in attempted:
+        attempted.append(key)
+    state["last_post_at"] = _now_ist().isoformat()
+    return saved
+
+
+def _gap_elapsed(state: dict, now=None) -> bool:
+    last = state.get("last_post_at")
+    if not last:
+        return True
+    try:
+        previous = datetime.fromisoformat(str(last).replace("Z", "+00:00"))
+        if previous.tzinfo is None:
+            previous = previous.replace(tzinfo=IST)
+        current = now or _now_ist()
+        return current >= previous + timedelta(minutes=MIN_POST_GAP_MIN)
+    except (TypeError, ValueError):
+        return True
+
+
+def _gap_reason(state: dict) -> str:
+    last = state.get("last_post_at")
+    if not last:
+        return ""
+    try:
+        previous = datetime.fromisoformat(str(last).replace("Z", "+00:00"))
+        if previous.tzinfo is None:
+            previous = previous.replace(tzinfo=IST)
+        remaining = previous + timedelta(minutes=MIN_POST_GAP_MIN) - _now_ist()
+        minutes = max(0, int(remaining.total_seconds() // 60) + 1)
+        return f"agla post {minutes} min baad hoga (minimum 90 min gap)"
+    except (TypeError, ValueError):
+        return ""
+
+
+def _ready_clip_for_campaign(campaign: dict) -> dict | None:
+    import clip_pipeline
+
+    brand = _brand(campaign).lower()
+    join_url = str(campaign.get("join_url") or "")
+    matches = []
+    for clip in clip_pipeline.ready_clips(limit=None):
+        if str(clip.get("campaign") or "").lower() != brand:
+            continue
+        if join_url and str(clip.get("join_url") or "") != join_url:
+            continue
+        matches.append(clip)
+    return matches[-1] if matches else None
+
+
+def _clip_still_ready(clip: dict) -> bool:
+    import clip_pipeline
+
+    return any(
+        entry.get("campaign") == clip.get("campaign")
+        and entry.get("video_id") == clip.get("video_id")
+        and entry.get("status") == "ready_to_post"
+        for entry in clip_pipeline._load_manifest()
+    )
+
+
+def _round_ready_ratio(queue: list[dict]) -> float:
     if not queue:
-        return {"action": "idle", "reason": "koi campaign joined nahi"}
-    state = _load()
-    now = _now_ist()
-    if state.get("day") != _today_key():
-        _new_day(state, queue)
-        _save(state)
-        await instant_commit()
+        return 0.0
+    ready = sum(1 for campaign in queue if _ready_clip_for_campaign(campaign))
+    return ready / len(queue)
 
-    if state.get("pending_yt"):
-        await _flush_pending_yt(state, errorbox)
-        _save(state)
-        await instant_commit()
 
-    if now.hour >= WINDOW_END or now.hour < SLOTS_IST[0]:
-        await _prep_next_day(state, queue, errorbox)
-        return {"action": "prep", "slots_posted": state.get("slots_posted", 0)}
-
-    slot_index = now.hour - SLOTS_IST[0]
-    slots_posted = state.get("slots_posted", 0)
-    if slot_index < slots_posted:
-        return {"action": "idle", "reason": "is slot ka post ho chuka"}
-
-    batch = state.get("batch", [])
-    if slots_posted >= len(batch):
-        return {"action": "idle", "reason": "aaj ke batch ke saare slots done"}
-
-    campaign_brand = batch[slots_posted]
-    result = await _post_campaign_clip(campaign_brand, state, bot)
-    if result.get("posted"):
-        state["slots_posted"] = slots_posted + 1
-        state.setdefault("posted_today", {})[campaign_brand] = result
-        errorbox.record_event(
-            "schedule_post", "posting_schedule",
-            f"slot {SLOTS_IST[slots_posted]}:00 → {campaign_brand} ({result.get('platforms', '')})",
-        )
+def _owner_chat_id():
+    candidates = [getattr(config, "CHAT_ID", "")]
+    for path in (
+        os.path.join(config.STATE_DIR, "chat_id"),
+        os.path.join(config.STATE_DIR, "state.json"),
+    ):
         try:
-            import router as router_mod
+            if path.endswith(".json"):
+                with open(path, encoding="utf-8") as handle:
+                    candidates.append(json.load(handle).get("chat_id", ""))
+            else:
+                with open(path, encoding="utf-8") as handle:
+                    candidates.append(handle.read().strip())
+        except (OSError, ValueError, TypeError):
+            continue
+    for value in candidates:
+        try:
+            if value not in (None, ""):
+                return int(value)
+        except (TypeError, ValueError):
+            continue
+    return None
 
-            router_mod.send_lane("clips", f"🚀 SLOT {SLOTS_IST[slots_posted]}:00 POSTED — {campaign_brand} ({result.get('platforms', '')})", fallback_chat=os.environ.get("CHAT_ID", ""))
+
+def _approval_text(approval: dict) -> str:
+    clip = approval.get("clip") or {}
+    campaign = approval.get("campaign_data") or {}
+    quality_url = (
+        clip.get("ppsy_url")
+        or clip.get("quality_check_url")
+        or campaign.get("join_url")
+        or ""
+    )
+    lines = [
+        "🎬 POST APPROVAL REQUIRED",
+        f"🏷️ Campaign: {approval.get('campaign', '?')}",
+        f"🎬 Video: {clip.get('title') or clip.get('video_id') or '?'}",
+        "✅ Yes = post allowed | ❌ No = reason + improved remake",
+        "Post owner approval ke bina kabhi nahi hoga.",
+    ]
+    if quality_url:
+        lines.append(f"🔗 Campaign / PPSY quality check: {quality_url}")
+    return "\n".join(lines)
+
+
+def _approval_keyboard(approval: dict):
+    from telegram import InlineKeyboardButton, InlineKeyboardMarkup
+
+    return InlineKeyboardMarkup(
+        [[
+            InlineKeyboardButton("✅ Yes", callback_data=f"clipapprove:{approval['id']}"),
+            InlineKeyboardButton("❌ No", callback_data=f"clipreject:{approval['id']}"),
+        ]]
+    )
+
+
+async def _send_approval_card(bot, approval: dict) -> bool:
+    if approval.get("card_sent"):
+        return True
+    chat_id = _owner_chat_id()
+    if not chat_id:
+        return False
+    text = _approval_text(approval)
+    if bot is not None:
+        try:
+            await bot.send_message(
+                chat_id=chat_id,
+                text=text,
+                reply_markup=_approval_keyboard(approval),
+            )
+            return True
+        except Exception:
+            pass
+    try:
+        import httpx
+
+        token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+        if not token:
+            return False
+        keyboard = {
+            "inline_keyboard": [[
+                {"text": "✅ Yes", "callback_data": f"clipapprove:{approval['id']}"},
+                {"text": "❌ No", "callback_data": f"clipreject:{approval['id']}"},
+            ]]
+        }
+        async with httpx.AsyncClient(timeout=30) as client:
+            response = await client.post(
+                f"https://api.telegram.org/bot{token}/sendMessage",
+                json={
+                    "chat_id": chat_id,
+                    "text": text,
+                    "reply_markup": keyboard,
+                },
+            )
+        return response.status_code == 200
+    except Exception:
+        return False
+
+
+async def _send_text(bot, text: str, chat_id=None) -> bool:
+    chat_id = chat_id or _owner_chat_id()
+    if bot is not None and chat_id:
+        try:
+            await bot.send_message(chat_id=chat_id, text=text)
+            return True
+        except Exception:
+            pass
+    if chat_id:
+        try:
+            import router
+
+            return router.send_lane("clips", text, fallback_chat=str(chat_id))
+        except Exception:
+            pass
+    return False
+
+
+async def _callback_reply(query, bot, text: str) -> None:
+    if query is None:
+        await _send_text(bot, text)
+        return
+    try:
+        await query.answer()
+    except Exception:
+        pass
+    message = getattr(query, "message", None)
+    chat_id = getattr(message, "chat_id", None)
+    if bot is not None and chat_id:
+        try:
+            await bot.send_message(chat_id=chat_id, text=text)
+            return
+        except Exception:
+            pass
+    if message is not None:
+        try:
+            await message.reply_text(text)
         except Exception:
             pass
 
+
+def _new_approval(campaign: dict, clip: dict) -> dict:
+    return {
+        "id": f"clip-{uuid.uuid4().hex[:10]}",
+        "campaign_key": _key(campaign),
+        "campaign": _brand(campaign),
+        "campaign_data": dict(campaign),
+        "clip": dict(clip),
+        "created_at": _now_ist().isoformat(),
+        "card_sent": False,
+        "approved": False,
+    }
+
+
+def _can_post(state: dict, campaign: dict) -> tuple[bool, str]:
+    if not _available(campaign):
+        return False, "campaign unavailable"
+    if _already_posted(state, campaign):
+        return False, "campaign already posted today"
+    if not _gap_elapsed(state):
+        return False, "gap"
+    return True, ""
+
+
+def _post_result(clip: dict, platforms: str, links: dict) -> dict:
+    return {
+        "posted": True,
+        "platforms": platforms,
+        "links": links,
+        "join_url": clip.get("join_url", ""),
+        "quality_check_url": clip.get("ppsy_url") or clip.get("quality_check_url") or clip.get("join_url", ""),
+    }
+
+
+async def _publish_clip(clip: dict, state: dict, campaign_data: dict | None = None) -> dict:
+    campaign_data = campaign_data or {"brand": clip.get("campaign", "?"), "id": clip.get("campaign", "")}
+    posted_ig = False
+    try:
+        import ig_poster
+
+        posted_ig = await ig_poster.post_reel(clip)
+    except Exception:
+        posted_ig = False
+    if posted_ig:
+        state["pending_yt"] = {
+            "brand": _brand(campaign_data),
+            "campaign_key": _key(campaign_data),
+            "campaign_data": dict(campaign_data),
+            "clip": dict(clip),
+            "at": (_now_ist() + timedelta(minutes=YT_STAGGER_MIN)).isoformat(),
+            "retries": 0,
+            "approved": True,
+        }
+        return _post_result(clip, "instagram", {"instagram": clip.get("last_link", "")})
+    try:
+        import yt_poster
+
+        if await yt_poster.post_video(clip):
+            return _post_result(clip, "youtube", {"youtube": clip.get("last_link", "")})
+    except Exception:
+        pass
+    return {"posted": False, "reason": "dono platform dry-run/fail (DRY_RUN flags check karo)"}
+
+
+async def _post_campaign_clip(
+    brand: str,
+    state: dict,
+    bot=None,
+    clip: dict | None = None,
+    approved: bool = False,
+    campaign_data: dict | None = None,
+) -> dict:
+    if not approved:
+        return {"posted": False, "reason": "owner Yes/No approval required"}
+    campaign_data = campaign_data or {"brand": brand, "id": brand}
+    if clip is None:
+        clip = _ready_clip_for_campaign(campaign_data)
+    if not clip:
+        return {"posted": False, "reason": "clip ready nahi tha"}
+    if not _clip_still_ready(clip):
+        return {"posted": False, "reason": "clip already posted ya remove ho chuka"}
+    return await _publish_clip(clip, state, campaign_data)
+
+
+async def _execute_approved(state: dict, pending: dict, bot=None) -> dict:
+    campaign = pending.get("campaign_data") or {
+        "id": pending.get("campaign_key"),
+        "brand": pending.get("campaign"),
+    }
+    if state.get("pending_yt"):
+        return {"posted": False, "wait": True, "reason": "pehle staggered YouTube post complete hone do"}
+    allowed, reason = _can_post(state, campaign)
+    if not allowed:
+        if reason == "gap":
+            return {"posted": False, "wait": True, "reason": _gap_reason(state)}
+        state["pending_approval"] = None
+        _record_failure(state, campaign, reason)
+        return {"posted": False, "reason": reason}
+    try:
+        result = await _post_campaign_clip(
+            pending.get("campaign", _brand(campaign)),
+            state,
+            bot,
+            clip=pending.get("clip"),
+            approved=True,
+            campaign_data=campaign,
+        )
+    except Exception as exc:
+        result = {"posted": False, "reason": f"{type(exc).__name__}: {str(exc)[:160]}"}
+    if result.get("posted"):
+        result = _record_success(state, campaign, result)
     else:
+        _record_failure(state, campaign, result.get("reason", "post fail"))
+    state["pending_approval"] = None
+    return result
+
+
+async def _flush_pending_yt(state: dict, errorbox) -> bool:
+    pending = state.get("pending_yt")
+    if not pending:
+        return False
+    if not pending.get("approved"):
+        state["pending_yt"] = None
         errorbox.record_error(
             "posting_schedule",
-            f"slot {SLOTS_IST[slots_posted]}:00 post fail: {campaign_brand} — {str(result.get('reason', '?'))[:80]}",
-            heal="agle slot pe dobara try hoga",
+            "unapproved staggered YT post drop kiya",
+            heal="naya owner approval card bhejo",
         )
+        return True
+    now = _now_ist()
+    try:
+        due = datetime.fromisoformat(pending["at"])
+        if due.tzinfo is None:
+            due = due.replace(tzinfo=IST)
+    except (KeyError, TypeError, ValueError):
+        state["pending_yt"] = None
+        return True
+    if now < due or not _gap_elapsed(state, now):
+        return False
+    brand = pending.get("brand", "?")
+    clip = pending.get("clip") or {}
+    posted = False
+    try:
+        import yt_poster
+
+        posted = await yt_poster.post_video(clip)
+    except Exception:
+        posted = False
+    if posted:
+        key = pending.get("campaign_key") or _key({"brand": brand})
+        record = state.setdefault("posted_today", {}).setdefault(
+            key, {"brand": brand, "platforms": "", "links": {}, "posted": True}
+        )
+        platforms = {p for p in str(record.get("platforms", "")).split("+") if p}
+        platforms.add("youtube")
+        record["platforms"] = "+".join(sorted(platforms))
+        links = record.get("links") or {}
+        links["youtube"] = clip.get("last_link", "")
+        record["links"] = links
+        record["quality_check_url"] = clip.get("ppsy_url") or clip.get("quality_check_url") or clip.get("join_url", "")
+        state["last_post_at"] = now.isoformat()
+        state["pending_yt"] = None
+        errorbox.record_event(
+            "schedule_stagger", "posting_schedule",
+            f"YT staggered post done: {brand} (IG ke {YT_STAGGER_MIN} min baad)",
+        )
+        return True
+    retries = int(pending.get("retries", 0)) + 1
+    if retries >= YT_RETRY_MAX:
+        errorbox.record_error(
+            "posting_schedule",
+            f"staggered YT drop: {brand} — {YT_RETRY_MAX} retries fail",
+            heal="agle approved post ka fresh try hoga",
+        )
+        state["pending_yt"] = None
+        return True
+    pending["retries"] = retries
+    pending["at"] = (now + timedelta(minutes=10)).isoformat()
+    return True
+
+
+def _reject_approval(state: dict, pending: dict) -> dict:
+    import clip_pipeline
+
+    campaign = pending.get("campaign_data") or {
+        "id": pending.get("campaign_key"),
+        "brand": pending.get("campaign"),
+    }
+    clip = pending.get("clip") or {}
+    reason = "Owner ne post approval deny kiya"
+    options = [
+        "1. Remake with improved quality — frame/glitch check + re-encode",
+        "2. Delete old clip and auto-start remake",
+    ]
+    deleted = clip_pipeline.reject_clip(
+        pending.get("campaign", _brand(campaign)),
+        clip.get("video_id", ""),
+        reason,
+    )
+    key = _key(campaign)
+    state.setdefault("remake_queue", []).append({
+        "campaign_key": key,
+        "brand": _brand(campaign),
+        "campaign_data": dict(campaign),
+        "video_id": clip.get("video_id", ""),
+        "reason": reason,
+        "options": options,
+        "improved": True,
+        "attempts": 0,
+        "not_before": _now_ist().isoformat(),
+    })
+    state.setdefault("failed_campaigns", {})[key] = {
+        "brand": _brand(campaign),
+        "reason": reason,
+        "options": options,
+        "ts": _now_ist().isoformat(),
+    }
+    state.setdefault("approval_history", []).append({
+        "id": pending.get("id"),
+        "campaign_key": key,
+        "decision": "rejected",
+        "reason": reason,
+        "ts": _now_ist().isoformat(),
+    })
+    state["pending_approval"] = None
+    message = (
+        f"❌ POST REJECTED — {_brand(campaign)}\n"
+        f"Reason: {reason}\n"
+        f"Options:\n" + "\n".join(options) + "\n"
+        + ("Old clip delete ho gaya; auto-remake queue me hai." if deleted else "Old clip already missing; auto-remake queue me hai.")
+    )
+    return {
+        "handled": True,
+        "rejected": True,
+        "reason": reason,
+        "options": options,
+        "deleted": deleted,
+        "remake_queued": True,
+        "message": message,
+    }
+
+
+async def _process_remake_queue(state: dict, errorbox) -> bool:
+    queue = state.get("remake_queue") or []
+    if not queue:
+        return False
+    item = queue[0]
+    now = _now_ist()
+    try:
+        if now < datetime.fromisoformat(item.get("not_before", now.isoformat())):
+            return False
+    except (TypeError, ValueError):
+        pass
+    import clip_pipeline
+
+    try:
+        result = clip_pipeline.run_once(
+            max_clips=1,
+            preferred_brand=item.get("brand", ""),
+            improved=True,
+        )
+    except Exception as exc:
+        result = {"made": 0, "reason": f"{type(exc).__name__}: {str(exc)[:160]}"}
+        campaign = item.get("campaign_data") or {"brand": item.get("brand", "?")}
+        _record_failure(state, campaign, result["reason"])
+    item["attempts"] = int(item.get("attempts", 0) or 0) + 1
+    if result.get("made"):
+        queue.pop(0)
+        state.setdefault("failed_campaigns", {}).pop(item.get("campaign_key", ""), None)
+        errorbox.record_event(
+            "schedule_remake", "posting_schedule",
+            f"improved clip ready: {item.get('brand', '?')}",
+        )
+        return True
+    item["not_before"] = (now + timedelta(minutes=10)).isoformat()
+    if item["attempts"] >= 3:
+        queue.pop(0)
+        campaign = item.get("campaign_data") or {"brand": item.get("brand", "?")}
+        _record_failure(state, campaign, "improved remake 3 attempts me fail")
+    return True
+
+
+async def handle_callback(
+    action: str,
+    approval_id: str,
+    query=None,
+    bot=None,
+    owner_verified: bool = False,
+) -> dict:
+    if not owner_verified:
+        await _callback_reply(query, bot, "🔒 Sirf owner approval kar sakta hai")
+        return {"handled": False, "reason": "owner verification required"}
+    state = _load()
+    pending = state.get("pending_approval") or {}
+    if not pending or pending.get("id") != approval_id:
+        await _callback_reply(query, bot, "❌ Ye approval expired ya already handle ho chuka")
+        return {"handled": False, "reason": "approval not found"}
+    if action == "clipreject":
+        result = _reject_approval(state, pending)
+        _save(state)
+        await instant_commit()
+        await _callback_reply(query, bot, result["message"])
+        return result
+    if action != "clipapprove":
+        await _callback_reply(query, bot, "❌ Unknown approval action")
+        return {"handled": False, "reason": "unknown action"}
+    pending["approved"] = True
+    pending["approved_at"] = _now_ist().isoformat()
+    _save(state)
+    result = await _execute_approved(state, pending, bot)
     _save(state)
     await instant_commit()
-    return {"action": "post", "campaign": campaign_brand, **result}
+    if result.get("wait"):
+        message = f"✅ Approval save ho gaya. {result.get('reason') or _gap_reason(state)}; phir auto-post hoga."
+    elif result.get("posted"):
+        message = _post_success_text(result)
+        await _send_text(bot, message)
+    else:
+        message = f"❌ Post fail: {result.get('reason', '?')}\nFailed list me campaign add ho gaya."
+    await _callback_reply(query, bot, message)
+    return {"handled": True, **result}
+
+
+def _post_success_text(result: dict) -> str:
+    lines = [
+        "✅ APPROVED POST LIVE",
+        f"🏷️ Campaign: {result.get('brand', '?')}",
+        f"📱 Platforms: {result.get('platforms', '?')}",
+    ]
+    for platform, link in (result.get("links") or {}).items():
+        if link:
+            lines.append(f"🔗 {platform.upper()} post: {link}")
+    quality_url = result.get("quality_check_url") or result.get("join_url") or ""
+    if quality_url:
+        lines.append(f"🔗 PPSY / quality check + campaign availability: {quality_url}")
+    availability = "pending_quality_check" if quality_url else "n/a"
+    lines.append(f"📊 Campaign availability: {availability} (ledger update)")
+    return "\n".join(lines)
 
 
 async def _prep_next_day(state: dict, queue: list[dict], errorbox) -> None:
-    """7 PM ke baad → agle din 2:30 PM tak: kal ke batch ke campaigns ke clips
-    READY rakho. Har tick pe SAB missing campaigns ke liye try (max 2 clips/tick,
-    heavy-load guard). Kal 3PM pehla slot — content pehle se ready, sirf post."""
     try:
         import clip_pipeline
 
@@ -178,40 +748,18 @@ async def _prep_next_day(state: dict, queue: list[dict], errorbox) -> None:
         ready = {m.get("campaign", "").lower() for m in clip_pipeline.ready_clips(limit=50)}
         made = 0
         for camp in next_batch:
-            brand = camp.get("brand", "")
+            brand = _brand(camp)
             if brand.lower() in ready:
                 continue
             result = clip_pipeline.run_once(max_clips=1, preferred_brand=brand)
             if result.get("made"):
                 made += 1
                 ready.add(brand.lower())
-                errorbox.record_event(
-                    "schedule_prep", "posting_schedule",
-                    f"kal ke liye clip ready: {brand}",
-                )
-                try:
-                    import router as router_mod
-
-                    router_mod.send_lane("clips", f"🌙 PREP — kal ke liye clip ready: {brand}", fallback_chat=os.environ.get("CHAT_ID", ""))
-                except Exception:
-                    pass
-                await instant_commit()
+                errorbox.record_event("schedule_prep", "posting_schedule", f"kal ke liye clip ready: {brand}")
             if made >= 2:
                 break
-        state["next_day_batch"] = [c.get("brand", "?") for c in next_batch]
+        state["next_day_batch"] = [_brand(c) for c in next_batch]
         state["prep_ready"] = sorted(ready)
-        if made:
-            errorbox.record_event(
-                "schedule_prep_status", "posting_schedule",
-                f"kal ka batch: {', '.join(state['next_day_batch'])} — ready {len([b for b in state['next_day_batch'] if b.lower() in ready])}/{len(next_batch)}",
-            )
-            try:
-                import router as router_mod
-
-                router_mod.send_lane("clips", f"🌙 KAL KA PLAN: {', '.join(state['next_day_batch'])} (ready {len([b for b in state['next_day_batch'] if b.lower() in ready])}/{len(next_batch)})", fallback_chat=os.environ.get("CHAT_ID", ""))
-            except Exception:
-                pass
-
     except Exception as exc:
         try:
             errorbox.record_error(
@@ -223,100 +771,93 @@ async def _prep_next_day(state: dict, queue: list[dict], errorbox) -> None:
             pass
 
 
-async def _post_campaign_clip(brand: str, state: dict, bot=None) -> dict:
-    """Batch campaign ka ready clip post karo — IG pehle, YT 30 min staggered.
+async def tick(bot=None) -> dict:
+    import errorbox
 
-    Platform guard posters me hai (DRY_RUN/DANGER). IG fail → YT turant (fallback);
-    IG pass → YT pending_yt me 30 min ke liye schedule, agli ticks pe flush.
-    """
-    import clip_pipeline
-
-    clips = [c for c in clip_pipeline.ready_clips(limit=50) if c.get("campaign", "").lower() == brand.lower()]
-    if not clips:
-        made = clip_pipeline.run_once(max_clips=1, preferred_brand=brand)
-        if not made.get("made"):
-            return {"posted": False, "reason": "clip ready nahi tha, prep me banega"}
-        clips = [c for c in clip_pipeline.ready_clips(limit=50) if c.get("campaign", "").lower() == brand.lower()]
-        if not clips:
-            return {"posted": False, "reason": "clip bana par manifest me nahi mila"}
-    clip = clips[-1]
-    slim_clip = {k: clip[k] for k in ("campaign", "out", "last_link", "title", "description", "hashtags") if clip.get(k) is not None}
-    posted_ig = False
-    try:
-        import ig_poster
-
-        posted_ig = await ig_poster.post_reel(clip)
-    except Exception:
-        posted_ig = False
-    if posted_ig:
-        state["pending_yt"] = {
-            "brand": brand,
-            "clip": slim_clip,
-            "at": (_now_ist() + timedelta(minutes=YT_STAGGER_MIN)).isoformat(),
-            "retries": 0,
-        }
+    queue = _queue()
+    state = _load()
+    if state.get("day") != _today_key():
+        _new_day(state, queue)
+        _save(state)
+        await instant_commit()
+    changed = False
+    if state.get("pending_yt"):
+        changed = await _flush_pending_yt(state, errorbox) or changed
+        if changed:
+            _save(state)
+            await instant_commit()
+        if state.get("pending_yt"):
+            return {"action": "wait", "reason": "staggered YouTube post pending"}
+    if await _process_remake_queue(state, errorbox):
+        changed = True
+    if changed:
+        _save(state)
+        await instant_commit()
+    pending = state.get("pending_approval")
+    if pending:
+        if pending.get("approved"):
+            result = await _execute_approved(state, pending, bot)
+            _save(state)
+            await instant_commit()
+            if result.get("wait"):
+                return {"action": "wait", "reason": result.get("reason", _gap_reason(state))}
+            if result.get("posted"):
+                await _send_text(bot, _post_success_text(result))
+            return {"action": "post" if result.get("posted") else "post_fail", **result}
+        if not pending.get("card_sent"):
+            pending["card_sent"] = await _send_approval_card(bot, pending)
+            _save(state)
+            await instant_commit()
         return {
-            "posted": True,
-            "platforms": "instagram",
-            "links": {"instagram": clip.get("last_link", "")},
-            "staggered_yt": YT_STAGGER_MIN,
+            "action": "approval_pending",
+            "campaign": pending.get("campaign"),
+            "approval_id": pending.get("id"),
         }
+    if not queue:
+        return {"action": "idle", "reason": "koi campaign joined nahi"}
+    if not _gap_elapsed(state):
+        return {"action": "wait", "reason": _gap_reason(state)}
+    campaign = _next_campaign(state, queue)
+    if not campaign:
+        return {"action": "idle", "reason": "aaj ke saare campaigns post ya failed list me hain"}
+    if not _available(campaign):
+        _record_failure(state, campaign, "campaign unavailable")
+        _save(state)
+        await instant_commit()
+        return {"action": "failed", "campaign": _brand(campaign), "reason": "campaign unavailable"}
     try:
-        import yt_poster
+        clip = _ready_clip_for_campaign(campaign)
+        if not clip:
+            import clip_pipeline
 
-        if await yt_poster.post_video(clip):
-            return {"posted": True, "platforms": "youtube", "links": {"youtube": clip.get("last_link", "")}}
-    except Exception:
-        pass
-    return {"posted": False, "reason": "dono platform dry-run/fail (DRY_RUN flags check karo)"}
-
-
-async def _flush_pending_yt(state: dict, errorbox) -> None:
-    """Staggered YT post: due hone par post, fail → 10 min baad retry (max 3)."""
-    pending = state.get("pending_yt")
-    if not pending:
-        return
-    try:
-        due = datetime.fromisoformat(pending["at"])
-    except Exception:
-        state["pending_yt"] = None
-        return
-    if _now_ist() < due:
-        return
-    brand = pending.get("brand", "?")
-    clip = pending.get("clip") or {}
-    posted = False
-    try:
-        import yt_poster
-
-        posted = await yt_poster.post_video(clip)
-    except Exception:
-        posted = False
-    if posted:
-        rec = state.setdefault("posted_today", {}).setdefault(brand, {})
-        rec["platforms"] = "+".join(sorted(set(rec.get("platforms", "instagram").split("+")) | {"youtube"}))
-        rec.setdefault("links", {})["youtube"] = clip.get("last_link", "")
-        errorbox.record_event(
-            "schedule_stagger", "posting_schedule",
-            f"YT staggered post done: {brand} (IG ke {YT_STAGGER_MIN} min baad)",
-        )
-        try:
-            import router as router_mod
-
-            router_mod.send_lane("clips", f"▶️ YT staggered post done: {brand} (IG ke 30 min baad)", fallback_chat=os.environ.get("CHAT_ID", ""))
-        except Exception:
-            pass
-
-        state["pending_yt"] = None
-        return
-    retries = int(pending.get("retries", 0)) + 1
-    if retries >= YT_RETRY_MAX:
-        errorbox.record_error(
-            "posting_schedule",
-            f"staggered YT drop: {brand} — {YT_RETRY_MAX} retries fail",
-            heal="agle slot ka fresh try hoga",
-        )
-        state["pending_yt"] = None
-        return
-    pending["retries"] = retries
-    pending["at"] = (_now_ist() + timedelta(minutes=10)).isoformat()
+            made = clip_pipeline.run_once(max_clips=1, preferred_brand=_brand(campaign))
+            if not made.get("made"):
+                _record_failure(state, campaign, "clip ready nahi tha")
+                _save(state)
+                await instant_commit()
+                return {"action": "failed", "campaign": _brand(campaign), "reason": "clip ready nahi tha"}
+            clip = _ready_clip_for_campaign(campaign)
+            if not clip:
+                _record_failure(state, campaign, "clip bana par manifest me nahi mila")
+                _save(state)
+                await instant_commit()
+                return {"action": "failed", "campaign": _brand(campaign), "reason": "manifest clip nahi mila"}
+    except Exception as exc:
+        reason = f"{type(exc).__name__}: {str(exc)[:160]}"
+        _record_failure(state, campaign, reason)
+        _save(state)
+        await instant_commit()
+        return {"action": "failed", "campaign": _brand(campaign), "reason": reason}
+    approval = _new_approval(campaign, clip)
+    state["pending_approval"] = approval
+    _save(state)
+    await instant_commit()
+    approval["card_sent"] = await _send_approval_card(bot, approval)
+    _save(state)
+    await instant_commit()
+    return {
+        "action": "approval_requested" if approval["card_sent"] else "approval_pending",
+        "campaign": _brand(campaign),
+        "approval_id": approval["id"],
+        "ready_ratio": _round_ready_ratio(queue),
+    }
