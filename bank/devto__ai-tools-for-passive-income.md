@@ -1,59 +1,49 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# How I Use AI Tools to Build Passive Income Assets
 
-I’ve built several streams of passive income by pairing AI services with simple automation workflows. Below is the exact setup I use, the tools involved, the steps I follow, and the one trade‑off I’ve learned to live with.
+I started using AI tools to build passive income because I was tired of trading hours for dollars. The specific shift happened when I stopped treating AI as a chatbot and started treating it as a production line. I now run three small income streams that require maintenance but not daily labor.
 
-## 1. Automated Blog Posts
+Here is the exact workflow I use, the tools I rely on, and the numbers behind each stream.
 
-**Tool:** OpenAI GPT‑3.5 API (via the “gpt‑3‑5‑turbo” endpoint)  
-**Cost:** Approximately $0.0008 per 1,000 tokens; a typical 800‑word post costs about $0.06.  
-**Steps:**  
-1. I create a short prompt template that asks for a 600‑word article on a evergreen topic (e.g., “how to organize a home office”).  
-2. Using a Python script, I send the prompt to the API and receive the generated text.  
-3. The script runs a basic plagiarism check with Copyscape’s free API and formats the output in Markdown.  
-4. A Zapier workflow publishes the Markdown to a WordPress site, adds the scheduled SEO meta data, and notifies my email.
+## 1. Digital products from AI-generated text
 
-**Result:** One article generates roughly $5‑$15 per month from ad revenue and affiliate clicks, while the ongoing cost stays under $1 per post.
+I write short, niche guides and sell them as PDF downloads. The topic has to be narrow enough that a human would not want to spend a weekend researching it, but broad enough that people will pay to avoid doing the work themselves.
 
-## 2. Print‑On‑Demand Merchandise
+My process:
 
-**Tool:** Stable Diffusion XL (hosted on a $400 GPU instance) + Printful API  
-**Cost:** GPU instance $15/month; Printful base product cost $8 per shirt.  
-**Steps:**  
-1. I feed the model a description (“retro mountain landscape”) and generate 10 unique images.  
-2. I select the best‑selling design, upload it to Printful, and set a markup price.  
-3. A simple Shopify store (configured once) pulls the product via the Printful API, and orders are fulfilled automatically.
+1. Pick a niche. Examples from my catalog: "Notion setup for freelance designers" and "SOP templates for small e-commerce shops."
+2. Use a writing assistant to generate a detailed outline. I prompt it to include sections I would forget, such as a pricing calculator or a client onboarding checklist.
+3. Draft each section separately. I never paste a full outline and ask for a finished ebook. The output is too generic. I write section by section, then heavily edit for voice and accuracy.
+4. Design the layout in Canva using a reusable template. I spend about 90 minutes on design per product.
+5. List it on Gumroad. I handle delivery automatically through the platform.
 
-**Result:** Each shirt yields about $12 profit after Printful fees; with 5 shirts per month the net passive earnings are around $60.
+Numbers from one product: I wrote a 42-page guide in roughly 8 hours total. It sells for $19. I have sold 140 copies, which comes to $2,660 gross. The only ongoing work is answering occasional customer emails and updating links when a tool changes its interface.
 
-## 3. Digital Course Creation
+## 2. Voice and audio assets
 
-**Tool:** Jasper AI (Boss Mode) + Teachable platform  
-**Cost:** Jasper $50/month; Teachable free tier (transaction fees only).  
-**Steps:**  
-1. I outline a 4‑week curriculum on “building a personal brand.”  
-2. Jasper writes each lesson’s script and accompanying slides, which I review and edit.  
-3. I record short video segments (10‑15 minutes each) using a smartphone and upload them to Teachable.  
-4. The platform handles enrollment, payment processing, and drip‑release of content.
+I use text-to-speech tools to create audiobooks and faceless video narration. This works best for nonfiction content where clarity matters more than personality.
 
-**Result:** The course sells for $49; after 10 sales per month the gross revenue is $490, offset by the $50 Jasper fee, leaving a net passive income of roughly $440.
+My process:
 
-## 4. Affiliate‑Driven Newsletter
+1. Take an existing article or guide I already own the rights to.
+2. Break the script into chunks under 1,000 characters. Most TTS tools have strict character limits per generation.
+3. Generate the audio, then listen at 1.5x speed to catch mispronunciations. I fix errors by regenerating only the bad sentences, not the whole chapter.
+4. Edit the final audio in Audacity. I normalize volume, remove long pauses, and add a 3-second silence at the start and end.
+5. Publish to an audiobook distributor or upload as a video with a static background image.
 
-**Tool:** ConvertKit + AI‑generated summaries (Copy.ai)  
-**Cost:** ConvertKit $29/month; Copy.ai $15/month.  
-**Steps:**  
-1. I compile a list of 2,000 niche‑interested subscribers.  
-2. Using Copy.ai, I generate a 300‑word summary of a recent industry report (the content is evergreen, so no date references needed).  
-3. ConvertKit schedules the newsletter, inserts affiliate links, and tracks clicks automatically.
+One audiobook took me about 6 hours to produce from script to upload. It generates recurring royalties. My best-performing title brings in a few hundred dollars per payout cycle. The trade-off is that audio platforms take a significant cut of each sale, so I only use this channel for content I have already written.
 
-**Result:** Average click‑through rate is 4%; with a $0.50 commission per sale, the newsletter brings in about $200 per month after tool costs.
+## 3. Simple code assets
 
-## The Trade‑Off
+I do not build complex software. I build small browser extensions, spreadsheet scripts, and Notion automations that solve one annoying problem.
 
-The primary limitation I’ve encountered is **ongoing compute and API expense**. While the revenue streams are passive, they rely on consistent spending for AI usage and hosting. If the cost per piece of content rises or a service changes its pricing, the profit margin can shrink quickly. I mitigate this by monitoring usage weekly and pausing low‑performing prompts.
+My process:
 
-## Final Thoughts
+1. Identify a repetitive task. For me, it was renaming batches of downloaded files according to a client naming convention.
+2. Ask a coding assistant to write a Python script or a Chrome extension manifest. I specify the exact input and output format so I do not have to debug vague code.
+3. Test the script on dummy data. I never run AI-written code on live client files without a backup.
+4. Package it as a downloadable zip file with a one-page PDF instruction sheet.
+5. Sell it on Gumroad for $9 to $29.
 
-By selecting AI tools that integrate cleanly with existing platforms (WordPress, Shopify, Teachable, ConvertKit) and automating the publishing and fulfillment steps, I’ve created multiple income channels that require minimal day‑to‑day attention. The key is to choose tools with transparent pricing, set up robust automation once, and keep an eye on the cost‑to‑revenue ratio. This approach works whether the article is read tomorrow or months from now.
+One file-renaming utility took me two hours to specify, test, and document. It sells for $14 and has sold 87 copies. The maintenance is minimal unless an operating system update

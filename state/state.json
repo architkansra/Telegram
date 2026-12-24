@@ -32,15 +32,14 @@
   "last_commit": "2adcd528b852848a8b857966cf09289da9d1bc7d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Tetris and Pong could slow down AI cyberattacks, researchers say - Mashable",
+    "topic": "Fear among doctors after AI found to abandon medical advice as patients push back - The Guardian",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "i-built-an-agentic-video-editor-without-reading-the-code-ope": 1798061046.4836547,
     "inside-anthropic-ai-agents-run-the-show-and-humans-try-to-ca": 1798063903.2129602,
     "the-new-ai-hacking-tools-that-are-accelerating-cyber-attacks": 1798064497.5710003,
     "ai-is-killing-jobs-just-not-in-the-way-we-expected-wsj": 1798065256.4863508,
@@ -169,7 +168,8 @@
     "a-shopify-app-that-writes-regret-minimization-email-sequence": 1798144891.0184875,
     "love-letters-nicknames-openai-reveals-new-details-about-ai-a": 1798145781.70399,
     "getting-started-with-open-models": 1798146047.1522048,
-    "tetris-and-pong-could-slow-down-ai-cyberattacks-researchers-": 1798146832.120064
+    "tetris-and-pong-could-slow-down-ai-cyberattacks-researchers-": 1798146832.120064,
+    "fear-among-doctors-after-ai-found-to-abandon-medical-advice-": 1798148239.80085
   },
   "warmup": {
     "last_run": "2026-12-24 21:15",
