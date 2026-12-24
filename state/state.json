@@ -5,17 +5,17 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798131020.5455468,
-    "article": 1798118642.7152638,
+    "article": 1798139452.4403777,
     "devto": 1798131020.5455468,
-    "bluesky": 1798115270.8179286,
-    "hashnode": 1798115270.8179286,
+    "bluesky": 1798139452.4403777,
+    "hashnode": 1798139452.4403777,
     "mastodon": 1798115270.8179286,
     "nostr": 1798128261.904587,
-    "pinterest": 1798115270.8179286,
-    "medium": 1798117579.9863675,
+    "pinterest": 1798139452.4403777,
+    "medium": 1798139452.4403777,
     "telegram_channel": 1798117579.9863675,
     "affiliate_deals": 1798117579.9863675,
-    "telegraph": 1798099822.936785,
+    "telegraph": 1798139452.4403777,
     "stars_paid_media": 1798115270.8179286,
     "wordpress": 1798084970.1572416,
     "buttondown": 1798084970.1572416,
@@ -29,31 +29,17 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "013b50e2ee01c6d7063cd8a16716646be334a22a",
+  "last_commit": "6195ad71d81da42d08cc84aa1fd8200525442ee3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Personalized AI speeches temporarily reduce deep-rooted negative thinking patterns - News-Medical",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "AI earning tips",
+    "until": 1798162497.1305563,
+    "started_by": "telegram_channel",
     "used_by": [
-      "devto",
-      "hashnode"
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
-    "ai-tools-for-passive-income-dec-2026-edition": 1798053217.7850714,
-    "avengers-doomsday-india-box-office": 1798053106.8684423,
-    "harry-potter-tv-series": 1798053108.6938415,
-    "an-n8n-workflow-that-pulls-stripe-dispute-emails-for-digital": 1798053335.8119774,
-    "show-hn-inferrax-rust-and-metal-4-1-llm-engine-running-95b-m": 1798053453.64139,
-    "microsoft-s-1-4b-buildings": 1798053562.0754411,
-    "29-99-mo-ai-generated-linkedin-hook-tool-for-freelancers": 1798053637.352631,
-    "air-force-shoots-down-probable-drone-suspected-of-violating-": 1798053670.1263022,
-    "a-telegram-bot-that-auto-generates-affiliate-review-posts-us": 1798053770.3499799,
-    "a-notion-database-automation-that-routes-high-ticket-affilia": 1798053854.16381,
-    "a-notion-to-kindle-pipeline-that-turns-weekly-ai-newsletter-": 1798053964.2354562,
-    "a-make-scenario-that-researches-new-airtable-clients-and-wri": 1798054072.7061636,
-    "nostr-post-about-work-that-auto-generates-a-daily-micro-task": 1798054184.6626093,
     "is-kit-reached-300-stars-100-stars-in-just-one-month-typescr": 1798054879.331121,
     "everybody-could-become-a-pi-google-research-chief-on-how-ai-": 1798058927.754642,
     "beating-optimized-cuda-with-ordinary-rust": 1798059007.8765106,
@@ -146,7 +132,24 @@
     "it-ministry-puts-out-ai-regulation-consultation-paper-the-hi": 1798137025.8814795,
     "an-arm-hackintosh-with-a-metal-driver-for-amd-rdna3-gpus": 1798137483.6217155,
     "new-inkling-interaction-model": 1798138114.6126838,
-    "personalized-ai-speeches-temporarily-reduce-deep-rooted-nega": 1798139294.6643565
+    "personalized-ai-speeches-temporarily-reduce-deep-rooted-nega": 1798139294.6643565,
+    "my-account-got-suspended-because-of-my-own-tool-productivity": 1798139507.8133118,
+    "passive-income-systems": 1798139562.7150502,
+    "create-a-15-month-micro-saas-that-pulls-hourly-earnings-data": 1798139625.664775,
+    "a-shopify-watchdog-agent-that-detects-sudden-etsy-and-tiktok": 1798139661.9575565,
+    "a-shopify-webhook-that-flags-jellycat-restocks-in-real-time-": 1798139706.0708823,
+    "ai-agents": 1798139766.443932,
+    "open-source-ai-backers-are-organizing-for-a-washington-fight": 1798139790.1277757,
+    "trending-tool-mitnc-mit-no-claude-license-mitnc-1-0-mit-styl": 1798139811.5708616,
+    "trending-tool-nomodem-lte-on-a-5-esp32-s3-no-modem-chip-no-s": 1798139835.1432354,
+    "trending-tool-open-ui-a-curated-collection-of-real-world-ui-": 1798139863.3950894,
+    "a-n8n-workflow-that-monitors-idle-aws-lambda-executions-and-": 1798140476.3890653,
+    "how-i-built-a-self-hosted-n8n-workflow-that-scans-client-gma": 1798140520.775194,
+    "a-tiktok-monetization-script-that-automates-affiliate-link-i": 1798140569.2346213,
+    "stripe-failure-recovery-agent-that-mails-customers-a-persona": 1798140607.387758,
+    "centre-proposes-risk-based-approach-to-ai-regulation-busines": 1798140631.5285974,
+    "uptodate-expert-ai-clinical-ai-for-medical-professionals-wol": 1798140840.2159321,
+    "vrushakarma-ott-release": 1798140893.083871
   },
   "warmup": {
     "last_run": "2026-12-24 19:10",
@@ -201,7 +204,8 @@
       "04b141f4c7762fed",
       "3df1a041c2ecabf3",
       "3feee8ed606c87b7",
-      "7fc9dba947bb4668"
+      "7fc9dba947bb4668",
+      "5fe8b26aa3234016"
     ],
     "pinterest": [],
     "telegraph": [
@@ -244,8 +248,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "99e5addeee491e73",
-      "ac884f48204774c6",
       "6e2baef1fe24d054",
       "62751b23c07b9c3c",
       "3216ec8c348b8e5d",
@@ -263,7 +265,9 @@
       "64489e836b043b0c",
       "62363db0b5b4fe20",
       "56e55462e8e98b89",
-      "78e952d58458b36f"
+      "78e952d58458b36f",
+      "a39cfbf903e582a2",
+      "c13a5bc42f9da940"
     ],
     "social": [
       "6c521ef2ac985d63"
@@ -286,7 +290,8 @@
       "ai-agent-workflows",
       "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia",
       "anthropic-s-rattle-language",
-      "india-u-s-and-eight-other-nations-sign-declaration-to-safegu"
+      "india-u-s-and-eight-other-nations-sign-declaration-to-safegu",
+      "ai-bot-phone-calls-are-turning-the-tables-on-call-centres-bb"
     ],
     "pinterest": [],
     "telegraph": [
@@ -331,11 +336,6 @@
   "ready_queue": {
     "devto": [],
     "hashnode": [
-      {
-        "topic": "AI bot phone calls are turning the tables on call centres - BBC",
-        "content": "# AI Bot Phone Calls Are Turning the Tables on Call Centres\n\nThe BBC recently reported that AI-powered phone calls are \u201cturning the tables\u201d on call centres, signalling a shift in how businesses manage customer service. For decades, call centres have depended on teams of agents working through scripted responses and rigid phone menus. Today, conversational AI voice agents are answering the phone\u2014and reshaping what those centres look like.\n\n## From phone trees to conversational agents\n\nTraditional interactive voice response (IVR) systems asked callers to press numbers and navigate long menus before reaching a person. Modern AI voice bots use speech recognition and large language models to understand natural speech, so customers can speak in full sentences and get immediate answers. These systems can manage routine tasks\u2014checking balances, tracking deliveries, resetting passwords, or booking appointments\u2014without involving a human agent.\n\nThe effect is a reallocation of human labour. Instead of spending most of their shift on repetitive inquiries, call centre staff can focus on complex issues that require empathy, judgment, or creative problem-solving.\n\n## What the shift means for operations\n\nBusinesses adopting AI voice agents generally point to three practical changes:\n\n* **Routine call volume drops:** AI handles a large share of simple, repetitive questions, reducing pressure on human queues.\n* **24/7 availability:** Voice bots do not work shifts, so customers can get help outside standard business hours.\n* **Agent roles evolve:** Staff move away from script-reading toward troubleshooting, retention, and handling escalated cases.\n\nThat said, the technology is not without friction. Some customers still prefer speaking to a person, especially when emotions are high or the issue is nuanced. Poorly designed bots can frustrate callers with circular responses or repeated misunderstandings. Privacy and data security also remain concerns, particularly when AI systems process sensitive personal information over the phone.\n\n## The human side of automation\n\nThe rise of AI phone agents raises questions about employment in the sector. While some entry-level call centre roles may shrink, new positions are emerging in bot training, conversation design, and AI supervision. Many companies are adopting a hybrid model\u2014AI for the straightforward stuff, humans for everything else\u2014rather than replacing agents outright.\n\nFor workers, this often means retraining. Skills such as de-escalation, complex troubleshooting, and customer relationship management are becoming more valuable than the ability to follow a call script.\n\n## What comes next\n\nAI phone calls are unlikely to eliminate call centres entirely, but they are changing their purpose. The centres of the future may employ fewer people answering routine calls and more specialists managing difficult conversations, supported by AI tools that transcribe calls, suggest responses, and flag customer sentiment in real time.\n\nAs the BBC\u2019s coverage suggests, the technology has moved past experiment and into everyday operations. The challenge for businesses now is not whether to adopt voice AI, but how to implement it without losing the human element that customers still value.",
-        "slug": "ai-bot-phone-calls-are-turning-the-tables-on-call-centres-bb"
-      },
       {
         "topic": "UN chief urges talks on global AI safety framework, warns of historic shift in power - Welcome to the United Nations",
         "content": "# The UN Just Called for Global AI Safety Talks\u2014What It Actually Means for Developers\n\nUN Secretary-General Ant\u00f3nio Guterres recently warned that artificial intelligence is driving a \u201chistoric shift in power\u201d and called for formal negotiations on a global AI safety framework. If you build, fine-tune, or deploy AI systems, this isn\u2019t just another diplomatic statement. It\u2019s a signal that the era of voluntary AI ethics is ending, and governments are preparing to treat advanced AI more like nuclear or biological technology\u2014something that needs international rules, not just corporate promises.\n\n## From principles to binding talks\n\nThe Secretary-General isn\u2019t asking for more AI principles. He wants actual negotiations on a safety framework. That distinction matters. For years, AI governance has meant ethics checklists and voluntary pledges. Guterres is pushing for something closer to arms-control governance. For teams shipping models, that means compliance is shifting from a marketing talking point to a legal requirement across more jurisdictions.\n\n## A coalition is already moving on AI supply chains\n\nIndia, the United States, and eight other countries signed a declaration to safeguard AI supply chains. This isn\u2019t a UN resolution\u2014it\u2019s a concrete coalition acting on hardware, data pipelines, and model distribution. If your infrastructure relies on specific GPU vendors or training data from particular regions, expect export-style scrutiny to increase.\n\n## Safety concerns are causing talent friction inside top labs\n\nA prominent Google AI researcher recently resigned, publicly warning of an \u201cAI Chernobyl\u201d and calling for a slowdown in frontier development. What makes this notable isn\u2019t just the warning\u2014it\u2019s that it came from inside a leading lab. It shows that safety concerns are now creating real friction at the companies building the models many developers integrate.\n\n## AI engineering salaries stay high even as hiring cools\n\nAI engineers are still commanding salary premiums while overall tech hiring slows. For developers, this means demand for AI-specific skills remains concentrated and expensive, but the number of open roles isn\u2019t growing at the same pace. Specializing in safety, alignment, or governance-compliant deployment could keep you on the right side of that split.\n\n## Companies are drawing red lines in real time\n\nAnthropic and other frontier labs are beginning to publicly define what",
@@ -384,23 +384,30 @@
     "date": "2026-12-24",
     "counts": {
       "social": 4,
-      "article": 2,
+      "article": 3,
       "nostr": 2,
-      "devto": 1
+      "devto": 1,
+      "telegraph": 1,
+      "bluesky": 1,
+      "hashnode": 1,
+      "pinterest": 1,
+      "medium": 1
     },
     "posted": {
-      "article": 2
+      "article": 3
     },
     "failed": {
-      "devto": 1
+      "devto": 1,
+      "hashnode": 1
     },
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-24T13:30:52Z",
-      "devto": "2026-12-24T17:03:06Z"
+      "article": "2026-12-24T19:33:36Z",
+      "devto": "2026-12-24T17:03:06Z",
+      "hashnode": "2026-12-24T19:30:52Z"
     }
   },
-  "heartbeat": 1798135178.9090579,
+  "heartbeat": 1798139403.3894708,
   "pending_reminders": {}
 }
