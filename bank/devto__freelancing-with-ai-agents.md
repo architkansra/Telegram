@@ -1,56 +1,41 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# I Let AI Agents Handle My Freelance Admin—Here’s My Setup
 
-I charge clients for outcomes, not hours. My workflow relies on AI agents that research, draft, and review work before I ever open a document. This is how I structure the business, the tools I use, and where the system breaks down.
+I used to spend Friday afternoons copying client emails into a spreadsheet, drafting proposals, and chasing invoices. It was billable time I wasn’t billing. I built a small system of AI agents to take over the repetitive parts of my freelance business, and I now run client work through them before I ever open my code editor.
 
-## What I mean by an agent
+By “agent,” I mean a script that uses a language model to make decisions and call tools on its own, not just a chat window where I type prompts. My agents can read an inbox, query a database, write a file, and send a message without me clicking through every step.
 
-A chatbot answers one question. An agent takes a goal, decides which steps to take, uses external tools, checks its own output, and repeats until the task is done. I treat agents like junior subcontractors: they handle the repetitive legwork, and I handle strategy, client communication, and final quality control.
+## The stack I use
 
-## My current stack
+I keep the stack boring so it does not break while I am asleep. The pieces are:
 
-- **Orchestration:** n8n for workflow automation, with custom code nodes where needed
-- **Reasoning models:** OpenAI API and Anthropic Claude, selected by task type
-- **Web research:** Serper.dev for search results, Perplexity for sourced answers
-- **Multi-agent coordination:** CrewAI, with one agent assigned to research, one to writing, and one to review
-- **Version control:** GitHub repositories for prompt templates and workflow JSON exports
-- **Delivery:** Notion client portals and Google Docs for final handoffs
+- A local LLM API running on a small VPS, so client data does not leave my machine.
+- A Python orchestrator that chains model calls together.
+- A vector database that stores past project briefs, client style guides, and contract templates.
+- Read/write access to my Gmail via IMAP/SMTP and my invoicing app via its API.
+- A task queue so agents retry if an API call fails.
 
-Everything runs on APIs I pay for directly. I do not resell subscriptions; I bill for project delivery.
+The total monthly cost is under twenty dollars, mostly for the VPS and API tokens.
 
-## A typical project walkthrough
+## How a client project flows through the agents
 
-A client recently needed 200 qualified SaaS companies showing hiring signals, plus a personalized first-touch email for each.
+### 1. Intake
+When a new inquiry hits my inbox, an agent reads the thread, extracts the client’s budget, timeline, and technical requirements, and writes a summary into my CRM. It then drafts a reply asking for any missing details. I review the draft and hit send. This cut my intake time from about ninety minutes to under ten minutes per client.
 
-**Step 1: Define the agent team.** I configured three agents in CrewAI.
-- Researcher: identifies companies on job boards and technology directories, verifies they use specific software stacks, and checks for open engineering roles.
-- Writer: drafts a 100-word outreach email referencing the company’s tech stack and hiring page.
-- Reviewer: flags hallucinated URLs, checks tone against the client’s brand voice, and verifies that each company meets the minimum employee count.
+### 2. Scoping and proposals
+Once the client confirms, a second agent pulls relevant past proposals from the vector database, matches the tone of previous emails with that client, and generates a first draft of the scope of work. It includes line items, deliverables, and a payment schedule. I edit the numbers and send it. What used to take half a day now takes twenty minutes of my review time.
 
-**Step 2: Run the pipeline.** I feed the agents a seed list of domains and a set of exclusion rules. The workflow runs overnight. Total API cost was roughly $12.
+### 3. Delivery support
+During the build phase, I use an agent to write boilerplate code, generate unit tests, and review pull requests for obvious security issues. It does not ship production code. It flags things like hardcoded API keys or missing error handling, and I fix or dismiss the findings. I estimate it catches about forty percent of the basic mistakes I would otherwise find in manual code review.
 
-**Step 3: Human review.** I open the exported CSV, spot-check 20 rows, and fix formatting issues. This takes about 45 minutes.
-
-**Step 4: Delivery.** I upload the list and email drafts to the client’s Notion workspace. The client imports them into their CRM.
-
-I quoted $1,800 flat for this project. My active involvement was under six hours spread across setup and review. The client received the list in three days instead of the two weeks a manual research assistant would typically need.
-
-## How I price this work
-
-I use flat project fees based on the value to the client, not my time. If an agent reduces a two-week task to three days, the client still pays for the business outcome.
-
-Typical ranges I quote:
-- Lead research and outreach list: $1,200 to $3,000 depending on volume and data depth
-- Content brief generation with competitor analysis: $800 to $1,500 per brief
-- Agent workflow setup and maintenance retainer: $2,000 to $5,000 per month
-
-I include one round of revisions in the base price. Additional agent retraining or prompt engineering is billed separately.
+### 4. Invoicing and follow-up
+When a project is marked complete, an agent drafts the invoice in my accounting app, attaches the final deliverables, and sends it. If payment is not received within seven days, the agent sends a polite reminder. It does not escalate beyond the second reminder; that is my job.
 
 ## The honest limitation
 
-Agents fail silently. A research agent can invent a funding round or misread a job board, and the output looks confident. I have sent deliverables with subtle errors because I trusted the reviewer agent too much. Now I always spot-check a sample of rows before delivery, and I build a manual verification step into every workflow. The time saved is real, but it is not zero-touch.
+Agents are bad at nuance. They will use the wrong client name, misread a tone, or invent a deadline that was never discussed. I never let an agent send a final message without my review. The trade-off is that I spend as much time auditing agent output as I save in drafting it. The net gain is still positive, but it is not fully autonomous, and I do not expect it to be.
 
 ## Getting started
 
-1. Pick
+Pick one repetitive task that costs you more than an hour a week. Connect a language model to that one tool—email, calendar, or invoicing—and let it draft, not act. Add write access only after you have reviewed fifty outputs and trust the pattern. Freelancing with agents works best when they handle the structure and you handle the judgment.
