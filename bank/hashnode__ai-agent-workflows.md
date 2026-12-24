@@ -1,54 +1,45 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Execute Without Me
+# How I Run AI Agent Workflows Without Babysitting Them
 
-I stopped copying data between apps manually after I built a system where AI agents handle the handoffs. Instead of me triggering each step, a workflow now receives an input, decides what to do, calls the right tools, and ships the output—without me watching.
+I used to spend Thursday mornings copying rows from a vendor dashboard into a spreadsheet, matching them against purchase orders, and emailing discrepancies to our finance contact. It took about ninety minutes every week. I replaced that routine with an AI agent workflow that runs on a schedule and only interrupts me when something breaks.
 
-An AI agent workflow is a sequence where a language model doesn’t just generate text; it chooses actions. It can query a database, send an email, update a spreadsheet, or hand off to another agent based on the result. I run mine as a mix of autonomous steps and human checkpoints, depending on how much risk is involved.
+Here is how I built it, the specific numbers I use, and the trade-off I accept.
 
-## My stack
+## What I mean by an agent workflow
 
-I use four main pieces, and I have not needed to change them in months:
+A single prompt that returns an answer is not an agent workflow. An agent workflow is a loop: the model proposes an action, a tool executes it, the result comes back, and the model decides what to do next based on that result. It repeats until a condition is met or a hard limit is hit.
 
-- **n8n**: orchestrates the workflow and connects the apps.
-- **OpenAI GPT-4**: does the reasoning and decides which tool to call next.
-- **Pinecone**: stores long-term memory so agents remember context across runs.
-- **Google Sheets**: acts as the simple database for records and status tracking.
+In my case, the agent monitors an inbox, parses attached invoices, compares line items to a database, and drafts an email when it finds a mismatch. If everything matches, it files the invoice and sends no message at all.
 
-I also use Slack for notifications and an email API for outbound messages. The exact brands matter less than the pattern: an orchestrator, a reasoning model, a memory layer, and a system of record.
+## The stack I actually use
 
-## A concrete workflow: inbound lead qualification
+- Python 3.11 as the orchestration layer
+- A large language model accessed through an API (I keep the provider abstracted because I rotate them based on cost and latency)
+- SQLite for persistent state and short-term memory
+- Three exposed tools: `read_inbox`, `parse_pdf`, and `send_draft_email`
+- A cron trigger that fires once per business morning
 
-Here is the exact flow I use when a new lead submits a form on my site.
+I do not use a heavy orchestration framework. I wrote the loop myself in about 200 lines of Python because I needed full visibility into every tool call and every model response.
 
-**Step 1: Capture.**  
-A webhook in n8n receives the form payload: name, email, company, and message. It creates a row in Google Sheets with the status “pending.”
+## The loop, step by step
 
-**Step 2: Research agent.**  
-An agent takes the company domain, searches for public firmographic data, and writes a one-paragraph summary into the sheet. It also checks whether the domain exists and whether the email format is valid.
+1. **Initialize state.** Load the last run ID from SQLite. Set iteration counter to zero. Set maximum iterations to five.
+2. **Fetch input.** Call `read_inbox` for unread messages with attachments from the vendor domain.
+3. **Parse.** For each attachment, call `parse_pdf` to extract line items, totals, and dates.
+4. **Compare.** The model reads the extracted text and queries the purchase-order table in SQLite. It returns either `match` or `mismatch` with a confidence score.
+5. **Act.** If `mismatch` and confidence is above 0.85, call `send_draft_email` with the discrepancy details and wait for my approval before sending. If confidence is below 0.85, flag the item for manual review.
+6. **Record.** Write the result to SQLite, mark the email as read, increment the iteration counter, and return to step 2 if more items remain.
+7. **Halt.** Stop after five iterations or after sixty seconds of total runtime, whichever comes first.
 
-**Step 3: Scoring agent.**  
-A second agent reads the research summary and assigns a score from 1 to 100. I gave it explicit rules: company size over 50 employees adds points; a generic Gmail address subtracts points; mention of budget in the message adds points.
+I set the model temperature to 0.1 for this workflow. Determinism matters more than creativity here.
 
-**Step 4: Routing agent.**  
-Based on the score, the workflow branches:
-- Score 80 or higher: post to a high-priority Slack channel and create a task in my project board.
-- Score 50 to 79: add to a weekly nurture email sequence.
-- Below 50: mark as “low priority” in the sheet and take no further action.
+## Memory and state
 
-**Step 5: Human checkpoint.**  
-If the research agent flags missing data or an invalid domain, the workflow pauses and sends me a Slack message. I approve or correct the record, then resume.
+The agent does not remember everything forever. I keep the last ten turns in the context window and summarize older turns into a SQLite table called `workflow_memory`. Before each run, the agent loads the summary of the previous run so it knows which invoices were already processed. This prevents duplicate emails if the cron fires twice by accident.
 
-The whole process takes about three minutes from form submission to routing. I no longer open the sheet to triage leads by hand.
+## Error handling that keeps me asleep
 
-## What this costs
+The most important rule I coded is the repetition guard. If the agent calls the same tool with the same arguments twice in a row without making progress, it halts and writes an alert to a log file. Without this, an agent can get stuck in a loop—retrying a failed API call, for example—and burn through tokens and time while I am in another meeting.
 
-For a typical month of volume, my API and orchestration costs stay under fifty dollars. Most of that is the reasoning model calls. The research agent is the most expensive step because it makes multiple lookups per lead. I keep costs down by caching company summaries in Pinecone, so if the same domain appears again, the workflow skips the research step entirely.
-
-## The honest limitation
-
-Agents can hallucinate tool parameters or get stuck in a loop if the output does not match what the next step expects. I once had a scoring agent return “high” instead of a number, which broke the routing logic. Because of that, I never let an agent write directly to a customer-facing system or process a payment without a human approval step. The trade-off is speed versus safety: fully autonomous execution is faster, but I keep humans in the loop for anything involving money or personal data.
-
-## How to start
-
-Pick one
+I also enforce a thirty-second timeout on any individual tool call. If `parse_pdf` hangs on a malformed file, the workflow moves on and flags that file for manual inspection instead of freezing the whole run.
