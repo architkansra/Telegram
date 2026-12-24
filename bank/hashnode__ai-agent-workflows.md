@@ -1,60 +1,54 @@
 # AI agent workflows
 
-# AI Agent Workflows  
+# Building AI Agent Workflows That Execute Without Me
 
-I build AI agent workflows that turn repetitive digital tasks into self‑sustaining pipelines. The process is language‑agnostic, but I rely on a consistent stack that lets me plug new services without rewriting large sections of code.  
+I stopped copying data between apps manually after I built a system where AI agents handle the handoffs. Instead of me triggering each step, a workflow now receives an input, decides what to do, calls the right tools, and ships the output—without me watching.
 
-## Define the trigger  
+An AI agent workflow is a sequence where a language model doesn’t just generate text; it chooses actions. It can query a database, send an email, update a spreadsheet, or hand off to another agent based on the result. I run mine as a mix of autonomous steps and human checkpoints, depending on how much risk is involved.
 
-The first step is a clear trigger that tells the agent when to start. I use a simple HTTP endpoint hosted on a serverless platform; when an external system posts a JSON payload, the endpoint fires a webhook. The payload contains three fields: `task_id`, `source_url`, and `output_format`. The webhook includes a unique identifier, so the same task can be retried without duplication.  
+## My stack
 
-## Orchestrate with a framework  
+I use four main pieces, and I have not needed to change them in months:
 
-I chain the steps in a Python script that uses LangChain as the orchestrator. The script loads the task definition from a JSON file, creates a `PromptTemplate` for the LLM, and then builds a `SequentialChain` that calls the LLM, parses the response with a regex, and finally writes the result to the requested output location.  
+- **n8n**: orchestrates the workflow and connects the apps.
+- **OpenAI GPT-4**: does the reasoning and decides which tool to call next.
+- **Pinecone**: stores long-term memory so agents remember context across runs.
+- **Google Sheets**: acts as the simple database for records and status tracking.
 
-```python
-from langchain import LLMChain, PromptTemplate, SequentialChain
-import requests, json, re, csv
+I also use Slack for notifications and an email API for outbound messages. The exact brands matter less than the pattern: an orchestrator, a reasoning model, a memory layer, and a system of record.
 
-# Load task config
-with open("task_config.json") as f:
-    config = json.load(f)
+## A concrete workflow: inbound lead qualification
 
-# Prompt template
-prompt = PromptTemplate(
-    input_variables=["text"],
-    template="Summarize the following article in {output_format}:\n{text}"
-)
+Here is the exact flow I use when a new lead submits a form on my site.
 
-# LLM connection (GPT‑3.5‑turbo)
-llm = OpenAI(model="gpt-3.5-turbo", temperature=0.2)
+**Step 1: Capture.**  
+A webhook in n8n receives the form payload: name, email, company, and message. It creates a row in Google Sheets with the status “pending.”
 
-# Build chain
-summarize_chain = LLMChain(llm=llm, prompt=prompt)
-final_chain = SequentialChain(
-    first=summarize_chain,
-    downhill=None,
-    output_key="summary",
-    input_variables=["text"]
-)
+**Step 2: Research agent.**  
+An agent takes the company domain, searches for public firmographic data, and writes a one-paragraph summary into the sheet. It also checks whether the domain exists and whether the email format is valid.
 
-# Call the LLM
-response = final_chain.run(text=config["source_text"])
-summary = re.search(r"^(.*?)$", response["summary"], re.DOTALL).group(1)
-```  
+**Step 3: Scoring agent.**  
+A second agent reads the research summary and assigns a score from 1 to 100. I gave it explicit rules: company size over 50 employees adds points; a generic Gmail address subtracts points; mention of budget in the message adds points.
 
-## Persist results  
+**Step 4: Routing agent.**  
+Based on the score, the workflow branches:
+- Score 80 or higher: post to a high-priority Slack channel and create a task in my project board.
+- Score 50 to 79: add to a weekly nurture email sequence.
+- Below 50: mark as “low priority” in the sheet and take no further action.
 
-After the LLM returns the summary, I write it to three destinations simultaneously: a Google Sheet, a Notion page, and a CSV file stored in a private S3 bucket. The Google Sheet is accessed via the `gspread` library; each row contains `task_id`, `timestamp`, `source_url`, and `summary`. The Notion page is updated through the official API, and the CSV file is appended with a single `append` operation.  
+**Step 5: Human checkpoint.**  
+If the research agent flags missing data or an invalid domain, the workflow pauses and sends me a Slack message. I approve or correct the record, then resume.
 
-I log 150 summaries per day in the sheet, which translates to roughly 4,500 rows per month. The CSV file grows by about 30 KB each day, so I rotate the bucket prefix every 10 days to keep storage costs predictable.  
+The whole process takes about three minutes from form submission to routing. I no longer open the sheet to triage leads by hand.
 
-## Monitoring and error handling  
+## What this costs
 
-The workflow runs inside a Docker container that I deploy on a managed Kubernetes cluster. A sidecar container watches the logs and writes any error messages to a Slack webhook. If the LLM returns a non‑JSON response, the sidecar triggers a retry after a 30‑second back‑off.  
+For a typical month of volume, my API and orchestration costs stay under fifty dollars. Most of that is the reasoning model calls. The research agent is the most expensive step because it makes multiple lookups per lead. I keep costs down by caching company summaries in Pinecone, so if the same domain appears again, the workflow skips the research step entirely.
 
-I set up a GitHub Action that rebuilds the Docker image whenever the `requirements.txt` file changes, ensuring that security patches are applied automatically. The action runs on a schedule that matches the task frequency, so the pipeline stays in sync with the underlying workload.  
+## The honest limitation
 
-## One honest limitation  
+Agents can hallucinate tool parameters or get stuck in a loop if the output does not match what the next step expects. I once had a scoring agent return “high” instead of a number, which broke the routing logic. Because of that, I never let an agent write directly to a customer-facing system or process a payment without a human approval step. The trade-off is speed versus safety: fully autonomous execution is faster, but I keep humans in the loop for anything involving money or personal data.
 
-The biggest trade‑off I face is cost versus flexibility. Each LLM call costs a few cents, and a single task may require three to five calls (prompt, response parsing, verification). When the volume
+## How to start
+
+Pick one
