@@ -1,60 +1,38 @@
 # Freelancing with AI agents
 
-# I Replaced 60% of My Freelance Workflow with AI Agents — Here's the Exact Stack
+# How I Run a One-Person Freelance Business With AI Agents
 
-I've been freelancing for four years. Roughly eighteen months ago I started handing routine work to AI agents instead of doing it myself. My billable hours went up, my hours-worked stayed flat, and my client complaints stayed at zero — but only after I got ruthless about where I let the agent touch the deliverable and where I kept my hands on it.
+I started treating AI agents like junior contractors about two years into freelancing full-time. Not chatbots I prompt once and copy-paste from — actual multi-step agents that take a task, break it down, execute, and come back with something I can review. The shift in my weekly hours was concrete: I went from billing roughly 25 hours of client work while spending another 15 on admin and research, to billing around 35 hours with admin down to about 4.
 
-This is the actual setup, with numbers.
+Here is the setup that actually stuck.
 
-## What I Automated vs. What I Didn't
+## What I mean by an agent (not a chatbot)
 
-I split every project into three buckets.
+A chatbot answers one question at a time. An agent loops: it plans, acts, checks its own output, and retries when something fails. In practice, that means I hand it a goal ("produce a competitive analysis of these five SaaS pricing pages") rather than a prompt ("summarize this page"). The agent decides which pages to fetch, extracts the relevant fields, cross-references them, and writes a structured draft. I review. I do not baby-sit each step.
 
-**Bucket 1 — Agent does it, I review.** First drafts of blog posts, code scaffolding, test generation, SEO meta descriptions, email sequences, meeting summaries, invoice line-item descriptions. This is about 60% of my total output hours.
+## The three agents I actually run
 
-**Bucket 2 — Agent assists, I write.** Architecture decisions, client-facing strategy docs, pricing proposals, anything that requires knowing the client's unstated priorities. The agent drafts, I rewrite 70%+.
+1. **Research agent.** Built on Claude with MCP servers for web fetch and file system access. Input: a client brief plus a list of questions. Output: a markdown dossier with sources, quotes, and a "what's uncertain" section. This is where I save the most time — roughly 6 hours a week of manual tab-hopping.
 
-**Bucket 3 — Hands only.** Final client calls, contract negotiation, debugging production incidents at 2am, anything where being wrong costs more than being slow.
+2. **Delivery agent.** Runs inside Cursor with the OpenAI Agents SDK orchestrating steps. Input: a spec. Output: a working code scaffold plus a test list. I still write the hard parts (auth, payments, edge cases), but boilerplate and scaffolding are no longer my problem.
 
-The mistake I made early on was letting agents into Bucket 3. I let an agent draft a revision to a client's pricing model. It was internally consistent and mathematically correct. It was also tone-deaf to the fact that this particular client had already rejected a similar structure twice. I had to eat two hours of awkward repair conversation.
+3. **Ops agent.** An n8n workflow triggered by a form submission. It drafts the invoice, updates my project tracker, and creates a follow-up reminder. Glue work that used to eat Friday afternoons.
 
-## The Stack
+## A concrete workflow: a client deliverable end to end
 
-**Claude Code** for anything in a terminal. I use it for scaffolding new projects, writing tests, refactoring. I keep a `CLAUDE.md` file in every repo with project-specific rules — "always use Tailwind, never inline styles, prefer Server Components." Without that file, output quality drops noticeably. With it, I accept roughly 80% of generated code unchanged.
+Take a typical content engagement — a 2,000-word SEO article for a B2B client at $95/hour.
 
-**Cursor** for editing. I use it as a smart autocomplete more than a chat interface. The tab-completion is where the time savings live; the chat is where I get into trouble if I'm not careful.
+- **Step 1 — Brief intake (5 min).** I paste the client brief into a shared doc with a fixed template: audience, angle, keywords, must-include facts, must-avoid claims.
+- **Step 2 — Research agent (15 min, mostly waiting).** It pulls the top-ranking pages for the target keyword, extracts headings and data points, and returns a dossier. I skim it for 5 minutes and flag anything that looks off.
+- **Step 3 — Outline (10 min).** I write the outline myself. I never fully delegate structure; this is where my judgment earns the rate.
+- **Step 4 — Draft agent (20 min).** Given the outline and dossier, it writes section by section, citing sources inline. Output is a rough draft, not publishable.
+- **Step 5 — My edit pass (45 min).** I rewrite the intro, fix tone, cut filler, verify every statistic against the original source.
+- **Step 6 — Ops agent (2 min).** Invoice, tracker update, follow-up scheduled.
 
-**n8n** for glue. I self-host it on a $6/month VPS. Workflows: new Stripe payment → create Notion project page → send welcome email → schedule first call. Another one: client uploads file to a shared Dropbox folder → agent summarizes it → summary lands in Slack. These two workflows alone save me about four hours a week.
+Total hands-on time: about 75 minutes for a piece that used to take me three hours. Billable stays the same; the freed time goes to a second client or a walk.
 
-**A custom agent built on the Anthropic API** for content drafting. It's a Python script — about 400 lines — that takes a brief, pulls context from a vector store of my past writing, and produces a first draft. It is not magic. It is a well-prompted API call with retrieval. I spent three weeks tuning the prompt. The retrieval piece matters more than the model choice.
+## The honest limitation
 
-## Pricing
+Agents are confident about things they should not be confident about. My research agent once quoted a fabricated statistic with a plausible-looking source URL. I caught it because I verify every number before it reaches a client — but the failure mode is real, and it is not rare. So I added a hard rule: nothing the agent writes gets sent externally without my read-through, and any claim with a number needs a primary source I personally opened.
 
-I did not lower my rates. This is important.
-
-Clients are not paying for keystrokes. They are paying for judgment, accountability, and someone who answers the phone. My rates went *up* 15% after I had six months of agent-assisted work to show as portfolio. Faster delivery + same quality = premium positioning, not discount.
-
-I do not tell clients which parts were agent-drafted. I tell them I use AI tools as part of my workflow, the same way I use linters and test runners. Nobody has ever asked for a line-by-line breakdown. If they did, I would provide it.
-
-## The Honest Limitation
-
-Agents are bad at *taste*.
-
-They will produce something that is correct, complete, and competent. They will not produce something that is *distinctive*. Every blog post an agent drafts reads like every other blog post an agent drafted. Every code scaffold has the same shape. This is fine for 60% of my work. It is disqualifying for the other 40%.
-
-The trade-off: I spend the time I save on Bucket 1 work doing more Bucket 2 and Bucket 3 work at higher quality. If I instead used the time to take on more Bucket 1 volume, I would be competing on price with people who are just running agents with no review. That is a race to the bottom and I will not run it.
-
-## Numbers, If You Want Them
-
-- Roughly 35 hours/week total work, of which ~21 are agent-assisted
-- ~$8,400/month revenue at current rates
-- Tool costs: ~$45/month (API usage, n8n hosting, Cursor subscription)
-- Time saved vs. pre-agent baseline: ~12 hours/week, reinvested into client strategy work and one personal project
-
-## If You're Starting
-
-Do not build a custom agent first. Use Claude Code or Cursor for two weeks on real client work. Notice which tasks you keep correcting the same way. *Those* corrections become your prompt instructions. Then automate. The agents are only as good as the rules you write for them, and you cannot write good rules until you've felt the failure modes yourself.
-
-Start with one workflow. n8n is overkill at first — Zapier or Make works fine for a single chain. Add complexity only when a workflow breaks in a way that costs you money.
-
-And keep a kill switch. Every automated workflow I run has a manual override I can hit in under thirty seconds. I have used it twice. Both times it saved a client relationship.
+There is also a cost floor. Between API spend and the n8n hosting, I pay roughly $60–$90 a month. That is cheap against
