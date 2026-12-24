@@ -32,22 +32,14 @@
   "last_commit": "a9746e373c12a63c98879475de088993328c5520",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "ca final nov 2026 result date",
-    "until": 0,
+    "topic": "A sonnet for another machine",
+    "until": 1798117219.4413552,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "telegraph",
-      "devto",
-      "wordpress"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "cloudflare-s-responsible-ai-page-stops-saying-they-don-t-tra": 1798007897.7261438,
-    "c-bytes-fail-fast-on-allocation-failure-beginners": 1798008166.6479173,
-    "how-much-was-spent-on-the-ai-race-in-2026-al-jazeera": 1798008607.082122,
-    "christmas-eve-cold-supermoon": 1798008698.851421,
-    "how-a-three-step-ai-agent-stack-turns-one-paid-newsletter-is": 1798008886.8800642,
     "how-i-price-ai-resume-kits-for-indian-freshers-on-gumroad": 1798009029.149104,
     "how-a-3-person-agency-replaced-its-lead-gen-with-a-bluesky-n": 1798009198.6706378,
     "mckinsey-curbs-mindless-ai-spending-by-consultants-as-costs-": 1798010692.227615,
@@ -195,7 +187,8 @@
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798075412.559193,
     "sam-altman-proposes-a-new-federal-agency-says-ai-safety-requ": 1798076414.5031328,
     "a-sonnet-for-another-machine-openai": 1798093977.2231598,
-    "ca-final-nov-2026-result-date": 1798094054.0721273
+    "ca-final-nov-2026-result-date": 1798094054.0721273,
+    "opus-5-6-passes-opus-5-5-as-most-condescending-model": 1798095379.3332202
   },
   "warmup": {
     "last_run": "2026-12-24 06:34",
