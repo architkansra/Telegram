@@ -2,38 +2,51 @@
 
 # How I Use AI Tools to Build Passive Income Streams
 
-I spent two years building digital products before I added AI to the workflow. The difference wasn’t magic; it was removing the parts I hated doing manually.
+I started with a single $29 monthly subscription and a blank document. Six months later, I had three small income streams running on autopilot, none of which required me to trade hours for dollars after the initial setup. Here is the exact stack I use, the steps I followed, and the one trade-off I wish someone had told me upfront.
 
-Here is the exact setup I run, the tools I use, and the numbers behind it.
+## The tools in my rotation
 
-## The assets I create
+I do not use every AI tool on the market. I use four, and I use them for specific jobs:
 
-I sell three types of digital products: Notion templates, short PDF guides, and a video-based mini-course. AI touches every stage, but I never publish raw AI output.
+- **Copy.ai** for drafting affiliate blog posts and product roundups.
+- **Midjourney** for generating t-shirt and poster designs for print-on-demand.
+- **ElevenLabs** for voiceover narration on short informational videos.
+- **GitHub Copilot** for writing the glue code behind tiny utility sites.
 
-For writing, I draft blog posts and newsletter issues using an AI writing assistant. I give it a detailed outline, my target audience, and examples of my previous tone. It returns a first draft in about ten minutes. I spend another twenty minutes rewriting the introduction, cutting fluff, and inserting my own case studies. Without AI, that same article used to take me three hours. With it, I finish in under an hour.
+Each tool costs between $12 and $39 per month. My total software spend is under $100 monthly.
 
-For visuals, I generate cover images and social graphics with an AI image tool. I use consistent style prompts so the assets look like they belong to the same brand. For voiceover work in the video course, I use an AI voice generator. I still record the introduction myself, but the module walkthroughs use synthetic voice to save recording time.
+## Building an AI-assisted niche site
 
-## The automation layer
+This was my first stream and the easiest to replicate.
 
-Once a product is listed, the delivery is automated. I use a digital storefront that handles payments and file delivery automatically. When someone buys a template, they receive the download link immediately. I do not manually email files.
+**Step 1: Pick a narrow topic.** I chose a sub-category within home organization—specifically, closet systems for small apartments. Broad topics compete with major publications. Narrow topics let a small site rank.
 
-I connect my landing page to an email sequence using a no-code automation tool. A new subscriber gets a welcome sequence over five days. Day one delivers the lead magnet. Day three shares a case study. Day five introduces a paid product. The sequence runs indefinitely without me touching it.
+**Step 2: Generate content at volume.** I used Copy.ai to write 10 blog posts in the first two weeks. Each post targeted a long-tail keyword like "best closet organizer for under-stair storage." I did not publish raw AI output. I rewrote the introduction, added two personal examples, and inserted my own affiliate links. Raw AI content reads like a brochure; edited AI content reads like advice.
 
-I also use AI to draft the emails in that sequence. I write the core message and value proposition, then ask the tool to produce three subject-line variations and a shorter version for mobile readers. I pick the best one and schedule it.
+**Step 3: Publish and wait.** I published on a basic WordPress setup with Affiliate WP. In month one, I made $18. In month three, I made $412. The posts continue to earn without new content because the search intent is stable.
 
-## The numbers
+## Print-on-demand with AI art
 
-- I publish one long-form article per week and one newsletter issue per week.
-- Each article takes about 45 minutes from outline to published draft.
-- My email list has roughly 2,100 subscribers.
-- A $12 Notion template sells about 40 copies per month.
-- A $49 mini-course sells about 8 copies per month.
-- Combined, these products generate roughly $800 to $1,200 per month, depending on traffic and seasonality.
-- I spend about five hours per week maintaining the system: answering support emails, updating outdated template links, and refreshing ad copy.
+I use Midjourney to create designs, then upload them to a print-on-demand service that handles printing, shipping, and customer service.
+
+My workflow:
+
+1. Write a prompt focused on a specific niche, such as "minimalist line art of a coffee mug, white background, vector style."
+2. Generate 50 variations.
+3. Upscale the best five.
+4. Remove the background in Photoshop or a free equivalent.
+5. Upload to the POD platform with a title and tags.
+
+I uploaded 60 designs over one weekend. Thirty of them sold at least once in the first 90 days. My best design earns about $4 per sale. The platform takes its cut before I see a payout, so I price accordingly.
+
+## Faceless short videos
+
+I write short scripts about personal finance tips, feed them into ElevenLabs for voiceover, pair them with stock footage, and publish to a video platform with ad revenue sharing.
+
+The script takes 15 minutes to write. Voice generation takes five minutes. Editing takes 20 minutes. One video can earn ad revenue for months. I have a library of 12 videos that collectively generate roughly $90 per month with zero ongoing maintenance.
 
 ## The honest limitation
 
-AI is excellent at volume, but it is mediocre at specificity. If I feed it generic prompts, it returns generic content that no one wants to pay for. The trade-off is that I spend as much time editing, fact-checking, and injecting my own experience as I save in drafting. The income is also not truly passive. Products require updates when software changes, customers ask refund questions, and email lists decay if you stop sending value.
+None of this is passive on day one. The "passive" income arrives only after you spend evenings building content, debugging code, and fixing designs that the AI generated with six fingers or awkward spacing. AI also tends to produce generic phrasing. If you publish unedited drafts, readers bounce and algorithms deprioritize your site. The trade-off is speed versus soul: AI gets you to a first draft in minutes, but you still need to spend hours making it trustworthy enough for someone to click a buy link.
 
-If you treat AI as a replacement for your judgment, you will build a storefront full of forgettable products. If you treat it as a force multiplier for work you already know how to do well, it can handle the repetitive parts while you focus on the parts that actually build trust.
+If you treat AI
