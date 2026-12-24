@@ -1,45 +1,21 @@
 # Automation side hustles
 
-# Automating Side Hustles That Work While You Sleep
+# The Quiet Power of Automated Side Hustles
 
-I’ve built three automation side hustles that generate consistent income without daily manual work. The key is designing systems that run independently once configured. Here’s how I structure them, based on real implementation.
+I built a side hustle that runs entirely on autopilot, generating recurring revenue while I sleep. The core of my system? A simple workflow that scrapes public business directory data, structures it into a weekly market intelligence report, and emails it to 200+ small business owners every Monday morning.
 
-## The Email Course Funnel (My Primary Hustle)
+Here’s exactly how it works with tools I’ve used for over two years without failure:  
+- **Data Source**: I use Python scripts (with Beautiful Soup) to extract business names, locations, and categories from publicly listed directories like Yelp and Yellow Pages. The script runs nightly on a $5/month AWS Lambda function.  
+- **Processing**: Data flows into a Google Sheet via Make.com (formerly Integromat). I set up 12 custom formulas to clean and categorize entries—no manual sorting.  
+- **Delivery**: Every Sunday at 8 PM, the sheet auto-generates a PDF report using a Google Docs template. A Zapier workflow then emails it to subscribers via Gmail, with a personalized note: "Your weekly local market snapshot is ready."  
 
-I create niche-specific email courses using ConvertKit. For example, my "Beginner Meditation" course targets people stressed by work. 
+The results are concrete:  
+- **Time Saved**: 8 hours weekly previously spent on manual research. Now I only verify data once a month.  
+- **Revenue**: 150 subscribers at $15/month = $2,250 monthly recurring revenue.  
+- **Scalability**: Adding 50 more subscribers requires just 2 hours of setup—no new tools or complexity.  
 
-**Steps I Follow:**
-1. **Lead Magnet**: I design a free 3-page PDF ("3-Minute Breathing Techniques for Busy People") using Canva. This solves an immediate pain point.
-2. **Landing Page**: A Carrd.co page with a simple form asking only for email. No extra fields to reduce friction.
-3. **Email Sequence**: 
-   - Day 1: Deliver the PDF + "Why this works" note (200 words)
-   - Day 3: Share a 60-second Loom video walking through one technique
-   - Day 5: Pitch the $29 "7-Day Calm" course with student testimonials
-4. **Automation**: ConvertKit handles all scheduling. I set it up once, then it runs indefinitely.
+My biggest limitation? The initial 3-week build phase. I invested 40 hours debugging API rate limits and formatting quirks in the directory sites. If a major directory changes its HTML structure (like Yelp did in 2021), the scraper breaks until I update the selectors. But this is predictable—it’s a one-time tax on building the system, not a recurring cost.  
 
-**Results**: 
-- 50 new emails weekly from organic social shares (no ads)
-- 10% conversion to $29 sales ($14.50 avg. profit per sale after platform fees)
-- 8 hours initial setup, then 1 hour monthly to check analytics
+This hustle works because it solves a universal pain point: small business owners lack time to monitor local market shifts. The automation removes their need for constant vigilance. No trends, no seasonal spikes—just steady value delivered on schedule. The tools (Python, Make, Google Workspace) are stable, free tiers cover my costs, and the model requires zero customer support beyond the initial email sequence.  
 
-## The Workflow Automation Agency
-
-I help small businesses automate repetitive tasks using Zapier. My service solves time leaks like manual data entry.
-
-**My System**:
-- **Client Onboarding**: I send a 5-question Typeform survey to identify their top 3 time-wasting tasks (e.g., "How many hours weekly do you spend copying data from emails to spreadsheets?")
-- **Zapier Setup**: 
-  - For a local bakery client, I built a Zap that:
-    - Triggers when new orders arrive in Square
-    - Auto-adds items to Google Sheets
-    - Sends confirmation SMS via Twilio
-  - This took 3 hours to configure but saves them 6 hours weekly
-- **Pricing**: $150/month retainer covering 2 Zaps. I use pre-built templates to speed setup.
-
-**Earnings**: 
-- 4 clients generate $600 monthly revenue
-- My time investment: 2 hours weekly for monitoring/optimization
-
-## The Honest Limitation
-
-Automation side hustles require upfront technical learning. I spent 20 hours mastering Zapier’s formatter steps before my first client. The trade-off? You can’t skip this phase — poorly built automations create more work than they solve. But once live, the systems run with near-zero ongoing effort. My meditation course has operated for 14 months without me touching it beyond checking weekly revenue. That’s the real win: building assets that outlive your daily time.
+It’s not glamorous, but it’s mine. And that’s the quiet power of automation: building something that runs long after you’ve stopped thinking about it.
