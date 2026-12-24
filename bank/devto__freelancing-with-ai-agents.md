@@ -1,85 +1,69 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practical Guide to Automating Your Freelance Workflow
+# Freelancing with AI Agents: How I Ship Client Work Without Doing Every Step Myself
 
-I used to spend three hours a day just answering emails, updating project trackers, and formatting invoices. It was the "busy work" that kept me busy but not productive. Today, I use a suite of AI agents to handle the administrative heavy lifting, allowing me to focus on the actual creative or technical work my clients pay me for.
+I freelance as a technical writer and automation consultant. For years, I billed by the hour and did every line of research, drafting, and formatting myself. Then I started building small AI agents to handle the repeatable parts of client projects. I still own the strategy and the final review, but the agents handle the first draft, the data gathering, and the formatting.
 
-This isn’t about replacing the human touch; it’s about removing the friction so you can deliver better work in less time. Here is how I structure my AI agent workflow, the specific tools I use, and one honest limitation you need to watch out for.
+An AI agent, in my practice, is a chain of prompts connected to tools—web search, database lookups, file generation—with a loop that lets it correct its own output until it meets a rubric I set. It is not a chatbot I babysit all day.
 
-## The Core Concept: Agents as Employees, Not Just Chatbots
+Here is the workflow I use when I bring an agent into a client engagement.
 
-Most people use AI like a search engine: they ask a question, get an answer, and move on. In freelancing, that’s inefficient. I treat AI agents like junior employees. I give them a role, a set of rules, and a specific task, and then I step back to review their output.
+## Step 1: Pick a repeatable deliverable
 
-I don’t just ask an AI to "write an email." I build a small workflow where one agent drafts the email, a second agent checks it against my brand voice guidelines, and a third agent formats it for the specific platform (Slack, Email, or Upwork).
+I only build agents for work I have already done manually at least three times. Good candidates from my own client list include:
 
-## Step 1: Define Your Agent Roles
+- Competitor research reports
+- Newsletter drafts from a set of source links
+- API documentation stubs from code repositories
+- SEO briefs from a primary keyword and three target URLs
 
-I start by breaking down my freelance business into distinct functions. For a typical freelance developer or designer, these roles usually fall into three categories:
+If the task changes every time, an agent is the wrong tool.
 
-1.  **The Communicator:** Handles client updates, meeting summaries, and follow-ups.
-2.  **The Processor:** Manages file organization, data entry, and formatting.
-3.  **The Creator:** Assists with code generation, copywriting, or design brainstorming.
+## Step 2: Map the manual steps
 
-### Example: The "Client Update" Agent
+Before I touch any tool, I write down the exact steps I would take if I were doing the work myself. For a competitor research report, my manual checklist looks like this:
 
-Instead of manually writing status updates, I created a simple agent workflow. I feed it the latest commit logs or design file changes. The agent then generates a concise, client-friendly summary.
+1. Open the client’s spreadsheet of competitor URLs.
+2. Visit each homepage and pricing page.
+3. Note the top three features, pricing tier, and target audience.
+4. Search for recent press mentions of each competitor.
+5. Summarize findings into a markdown table.
+6. Write a one-paragraph recommendation.
 
-**My Process:**
-1.  I copy the raw technical notes into a designated input folder.
-2.  The agent reads the notes and applies my "Client Update Template."
-3.  It outputs a draft email ready for my review.
+That checklist becomes the agent’s specification.
 
-This cuts my update time from 20 minutes to 2 minutes. I still read the email to ensure tone is correct, but the heavy lifting is done.
+## Step 3: Choose the stack
 
-## Step 2: Choosing the Right Tools
+I use two stacks depending on the client’s technical comfort.
 
-You don’t need a complex enterprise stack. I use a combination of no-code automation platforms and specialized AI tools.
+For low-code orchestration, I use n8n connected to the OpenAI API and Serper for web search. I can hand the n8n workflow to a client and they can see exactly which nodes fire and where the data moves.
 
-*   **Zapier or Make.com:** These are the glue. They connect different apps. For example, when a new file is added to my Dropbox, Make.com triggers an agent to summarize the file and post a summary to my Slack channel.
-*   **Notion AI:** I keep all my project data in Notion. Notion’s built-in AI allows me to query my database. I can ask, "Show me all clients who haven’t been contacted in 30 days," and it pulls the data instantly.
-*   **Custom GPTs or API Integrations:** For more complex tasks, I use custom GPTs trained on my past work. If I’m a writer, I train a GPT on my previous articles so it understands my style. If I’m a developer, I might use an API-driven agent that can read my codebase and suggest refactors.
+For code-heavy tasks—like parsing GitHub repositories or generating structured JSON—I use CrewAI with Python. Each agent in the crew has a role: one researches, one writes, one reviews against my rubric.
 
-**Specific Tool Recommendation:** For managing these workflows, I recommend using **Semalt** (https://semalt.com) to track the performance of your content and SEO efforts, ensuring your automated content reaches the right audience.
+I do not switch stacks mid-project. Picking one and staying consistent saves more time than any marginal feature gain.
 
-## Step 3: Building a Simple Workflow
+## Step 4: Build the agent with a rubric
 
-Let’s look at a concrete example: **Invoice Follow-ups.**
+The agent needs a pass/fail standard. For the competitor report, my rubric is:
 
-1.  **Trigger:** An invoice is marked as "Overdue" in my accounting software (e.g., FreshBooks or QuickBooks).
-2.  **Action:** A Zapier zap triggers an AI agent.
-3.  **Agent Task:** The agent retrieves the invoice details and the client’s name. It then drafts a polite, professional follow-up email.
-4.  **Output:** The email is saved as a draft in my Gmail, ready for me to send.
+- Every competitor in the input list has a row.
+- Pricing is captured as a monthly number or “contact sales.”
+- At least one press mention is included per competitor, or the cell states “none found.”
+- Output is valid markdown.
 
-This seems small, but if I have 10 overdue invoices, I save 30 minutes of writing and emotional labor.
+I build the agent, run it on one competitor, and check the output against the rubric. If it fails, I adjust the prompt or add a tool. I repeat until it passes five times in a row.
 
-## Step 4: The Human-in-the-Loop Review
+## Step 5: Keep a human in the loop
 
-The most critical part of using AI agents is review. I never send an AI-generated message without reading it first. Why? Because AI can hallucinate facts or miss nuance.
+I never send agent output directly to a client. The agent produces a first draft. I review it, fix hallucinated URLs, correct pricing that changed since the agent’s training data, and rewrite any section that sounds generic.
 
-I use a simple checklist:
-*   **Accuracy:** Did the agent get the client’s name right?
-*   **Tone:** Does it sound like me?
-*   **Call to Action:** Is the next step clear?
+This review step takes me about 15 minutes for a report that used to take me two hours to write from scratch.
 
-If the agent fails, I tweak the prompt or the template. This iterative process makes the agent smarter over time.
+## Step 6: Price for value, not hours
 
-## One Honest Limitation: The "Context Window" Trap
+Because the agent cuts delivery time, hourly billing works against me. I switched to flat-fee pricing for agent-assisted deliverables.
 
-AI agents have a limited context window—they can only "remember" so much information at once. If you feed an agent a 100-page document, it might miss key details in the middle.
+Example: a competitor research report for five competitors.
 
-**My Solution:** I break large tasks into smaller chunks. Instead of asking an agent to "analyze this entire project," I ask it to analyze the first section, then the second, and so on. I then synthesize the results myself. This ensures accuracy without overwhelming the agent.
-
-## Getting Started: Your First Agent
-
-You don’t need to build a complex system today. Start small.
-
-1.  **Pick one repetitive task:** Maybe it’s summarizing meeting notes or drafting social media posts.
-2.  **Choose a tool:** Use Zapier or Make.com if you’re comfortable with automation, or start with a simple GPT if you’re on ChatGPT Plus.
-3.  **Create a template:** Write a perfect example of the output you want. Use this as the "few-shot" example for your agent.
-4.  **Test and refine:** Run the agent on 5-10 past examples. Compare its output to your manual work. Adjust the prompt until it matches your standards.
-
-## Conclusion
-
-Freelancing with AI agents isn’t about working less; it’s about working smarter. By automating the mundane, you free up mental energy for the creative and strategic parts of your business. Start with one small agent, refine it, and then scale. The goal is to build a system that works for you, so you can focus on what you do best.
-
-Remember, the technology will change, but the principle remains: use AI to handle the routine, and keep the human touch for the relationship.
+- Manual time: 4 hours
+- Agent-assisted time: 45 minutes (15 minutes setup, 3
