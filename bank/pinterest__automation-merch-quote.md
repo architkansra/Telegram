@@ -1,21 +1,69 @@
 # Automation merch quote
 
-# Automation Merch Quote
+# Automating Your Merch Quote for Pinterest Design Pins
 
-I create the quote for my automation merch designs by following a repeatable workflow that balances visual impact with clear cost accounting. First, I pull the brand’s logo and color palette into a dedicated folder in Google Drive, ensuring every asset is the latest version. Next, I open Adobe Photoshop and set a new document to 12 × 12 inches at 300 dpi, which gives a crisp 3600 × 3600 pixel canvas suitable for both print and digital use.
+I’ve built a repeatable workflow that turns a simple quote into a ready‑to‑publish Pinterest pin and a sellable product on Printful. Below is the exact process I follow, with the tools, numbers, and steps that keep the system running without manual tweaks.
 
-I then import the logo, resize it to occupy roughly 30 % of the canvas width, and apply the primary brand color as the background fill. For typography, I choose two complementary fonts from the brand’s approved list: a bold sans‑serif for the headline and a lighter serif for the supporting text. I set the headline size to 120 pt and the supporting text to 48 pt, which maintains readability at typical Pinterest thumbnail dimensions.
+## 1. Pick a Niche Product  
+I start with a single product type to keep the automation focused. My most reliable choice is a 12 oz ceramic mug because Printful’s API supports it natively and the profit margin stays consistent.
 
-After positioning the elements, I add a price line that reads “Retail: $24.95”. I calculate the material cost at $8.50 per unit and allocate a $5.00 profit margin, which yields a net profit of $11.45 per sale. To verify the layout, I export a PNG at 1080 × 1080 pixels and run it through a quick test print on a local printer; the colors match the digital preview within a 2 % variance.
+## 2. Create a Canva Pro Template  
+- **Canvas size:** 1080 × 1080 px (optimal for Pinterest).  
+- **Brand kit:** I use Canva’s Brand Kit to lock in fonts (Montserrat Bold for the quote, Montserrat Regular for the subtitle) and colors (hex #2C3E50 for background, #E74C3C for accent).  
+- **Saves:** The template file is stored in a folder named “Mug Quotes” and takes about 5 minutes to duplicate for each new design.
 
-**Key steps I follow**
+## 3. Set Up a Google Sheet Data Source  
+The sheet contains three columns:  
 
-1. **Gather assets** – logo, color codes, approved fonts (all stored in a shared Drive folder).  
-2. **Set canvas** – 12 × 12 in, 300 dpi, 3600 × 3600 px.  
-3. **Layout** – place logo, apply background color, add headline (120 pt) and supporting text (48 pt).  
-4. **Pricing** – insert “Retail: $24.95”, note material cost ($8.50) and profit margin ($5.00).  
-5. **Export** – PNG at 1080 × 1080 px for Pinterest, PDF at 300 dpi for print‑on‑demand services.
+| SKU | Quote Text | Image URL |
+|-----|------------|-----------|
+| MUG001 | “Coffee fuels ideas” | https://mybucket.s3.amazonaws.com/mug‑coffee.jpg |
 
-**Honest limitation / trade‑off**
+I keep the sheet in the root of my Google Drive and share read‑only access with Zapier.
 
-The main trade‑off I face is balancing a higher profit margin with order volume. When I increase the retail price above $24.95 to boost per‑unit profit, the conversion rate drops noticeably, often by 15‑20 %. Conversely, lowering the price to stay competitive reduces the margin, making it harder to cover platform fees and advertising spend. I manage this by testing price points in small batches and using the conversion data to settle on a price that maintains a sustainable profit without sacrificing sales velocity.
+## 4. Automate Design Generation with Zapier  
+- **Trigger:** “New Row” in Google Sheets.  
+- **Action 1:** “Find Template” in Canva (uses the folder ID).  
+- **Action 2:** “Create Design” in Canva, mapping the Quote Text to the text box and the Image URL to the background layer.  
+- **Action 3:** “Export PNG” – the file is saved to a Dropbox folder named “Canva‑Exports”.  
+
+This chain runs in under a minute per row, freeing me from opening Canva manually.
+
+## 5. Auto‑Upload to Printful via API  
+I use Printful’s REST API (Python script run by a scheduled AWS Lambda). The script:  
+
+1. Reads the PNG from Dropbox.  
+2. Calls `POST /api/xxx/printful/v1/mockups` to create a mockup for SKU MUG001.  
+3. Retrieves the product ID and automatically sets the retail price:  
+
+```
+cost = 8.50
+target_margin = 0.60
+price = round(cost / (1 - target_margin), 2)   # → 19.99
+```
+
+The script then pushes the mockup to the “Mugs” catalog, making the product live on Printful without any manual clicks.
+
+## 6. Write SEO‑Optimized Pin Copy  
+I keep a short template in the same Google Sheet:
+
+```
+Title: {Quote Text} – Minimalist {Product Type}
+Description: {Quote Text}. Perfect for {target audience}. Available on {Platform}. #minimalist #coffee #giftideas
+```
+
+For “Coffee fuels ideas”, the description becomes:
+
+> Coffee fuels ideas. Perfect for remote workers. Available on Printful. #minimalist #coffee #giftideas
+
+The copy includes three high‑volume keywords and stays under 500 characters, which Pinterest favors.
+
+## 7. Schedule the Pin with Tailwind  
+- **Tool:** Tailwind’s queue feature.  
+- **Frequency:** 5 pins per week, spaced evenly across Monday, Wednesday, Friday, Saturday, and Sunday.  
+- **Timing:** I set the queue to publish at 9 AM in the viewer’s local time zone (Tailwind handles the conversion).  
+
+The scheduler pulls the PNG from Dropbox, uses the SEO copy, and adds the product URL (Printful’s direct link to the mug). No manual upload required.
+
+## 8. Monitor Performance  
+I check Pinterest analytics weekly and
