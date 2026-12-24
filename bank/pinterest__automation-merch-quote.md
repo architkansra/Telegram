@@ -1,51 +1,44 @@
 # Automation merch quote
 
-# Automating Merch Quotes: My Repeatable Setup for Custom Apparel
+# Automation Merch Quote Pin: A Clean, Print-Ready Design Brief
 
-I used to spend most of a quoting afternoon re-entering the same numbers for tees, hoodies, and tote bags. The client changed quantity, colors, or shipping destination, and I rebuilt the quote from scratch. My fix was not a fancy app. It was one standardized intake form, one calculation sheet, and one quote template that only changes when the inputs change.
+I treat this pin like a tiny storefront: one clear quote, one product mockup, and one obvious next step. The quote I use is:
 
-## The Inputs I Standardize First
+**“Automate the boring parts. Keep the craft.”**
 
-I do not automate a messy process. I lock down the variables before anything else:
+It works on shirts, mugs, and laptop stickers because it is short, readable at thumbnail size, and speaks to people who already understand workflow automation.
 
-- Product family: tee, hoodie, tote, hat, or hard good
-- Quantity tier: 24-47, 48-95, 96-287, or 288+
-- Blank cost from my vendor price list
-- Decoration method: screen print, embroidery, or heat transfer
-- Decoration complexity: color count or stitch count
-- Packaging: polybag, fold, or retail pack
-- Shipping zone: contiguous US, Alaska/Hawaii, or Canada
-- Margin target: 42% on apparel, 35% on hard goods
+## Design Specifications
 
-The intake form has seven required fields. If a field is missing, the quote does not generate. That single rule removed most of my back-and-forth emails.
+- **Canvas:** 1000 x 1500 px for the Pinterest pin
+- **Print master:** 2400 x 3600 px at 300 DPI
+- **Safe margins:** 120 px on all sides
+- **Background:** Off-white `#F7F5F2`
+- **Primary text:** Charcoal `#1F1F1F`
+- **Accent:** Warm amber `#D97706`
+- **Headline font:** Space Grotesk Bold, 78 pt, tracked at -1%
+- **Supporting font:** Inter Regular, 26 pt
+- **Mockup width:** 62% of canvas width, centered vertically
 
-## The Tool Stack I Actually Use
+## Layout Structure
 
-My stack is deliberately boring:
+1. Place the quote in the top third with a maximum of 7 words per line.
+2. Add one product mockup in the center: a black crewneck shirt or ceramic mug.
+3. Put one short CTA at the bottom: **“Get the design”** or **“Shop the quote”**.
+4. Keep all important text inside the safe margin so nothing crops in Pinterest previews.
+5. Use one accent color only. Extra colors make the quote feel like an ad instead of merch.
 
-1. **Airtable form** collects the request.
-2. **Zapier** creates a new row in **Google Sheets**.
-3. **Google Sheets** runs the cost and margin formulas.
-4. **Google Docs** merges the approved numbers into a quote template.
-5. **Apps Script** exports the merged doc as a PDF and saves it to a shared folder.
+## Production Steps
 
-No custom database. No developer hours. The whole setup took me about six hours to build and one weekend to test with fake orders.
+1. Create the quote in Canva or Adobe Express using the exact canvas size above.
+2. Export the print master as a 300 DPI PNG with transparent background if the product platform supports it.
+3. Generate the Pinterest version as a compressed JPEG under 2 MB.
+4. Name files consistently: `automation-merch-quote-pin.jpg` and `automation-merch-quote-print.png`.
+5. Write the pin title as: **Automation Merch Quote for Workflow Builders**
+6. Write the pin description around buyer intent, not decoration:
+   - “Short automation quote for shirts, mugs, and stickers. Clean printable design for makers, developers, and operations teams.”
+7. Add 5 to 8 tags such as: `automation quote`, `developer merch`, `productivity shirt`, `workflow gift`, `minimalist mug design`.
 
-## The Cost Formula
+## Honest Limitation
 
-My sheet calculates like this:
-
-`unit cost = blank + decoration + packaging + freight estimate`
-
-Then:
-
-`quoted unit price = unit cost / (1 - margin target)`
-
-Then:
-
-`quote total = quoted unit price x quantity + setup fee`
-
-Concrete example for 72 hoodies with a two-color screen print:
-
-- Blank hoodie: $11.40
-- Two-color
+This style depends heavily on typography. If the quote gets longer than 8 words, it stops reading cleanly on mobile and the mockup competes with the text. I keep a second version with a shorter quote for small products like stickers and phone cases.
