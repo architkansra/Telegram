@@ -1,37 +1,56 @@
 # Passive income systems
 
-**Building a Life of Freedom: The Allure of Passive Income Systems**
+# How I Built Passive Income Systems That Run Without Me
 
-As I sit here, reflecting on my own journey towards financial independence, I am reminded of the power of passive income systems. For years, I was trapped in the cycle of 9-to-5, struggling to make ends meet and dreaming of a life where I could work on my own terms. But it wasn't until I discovered the world of passive income that I began to break free.
+I spent three years trading hours for dollars before I realized the math would never work. My first passive income system made $12 in its first month. It cost me $89 to build. That small check proved the concept: income can arrive when you are asleep, but only if you build a machine that runs without your constant attention.
 
-There's something alluring about the idea of earning money without actively working for it. It's a tantalizing prospect that has captivated me and many others, and has led to a quest for understanding and implementation.
+Here is how I did it, the specific tools I use, and the trade-off no one likes to mention.
 
-So, what are passive income systems? Simply put, they are methods of generating revenue without requiring your direct involvement. Whether through investments, royalties, or other means, passive income systems offer the potential for financial freedom and a better quality of life.
+## What Passive Income Actually Means
 
-Let's dive into the world of passive income systems and explore some of the most popular options.
+Passive does not mean effortless. It means decoupled from your time. If I have to answer emails, record videos, or fulfill orders every day, that is a job with better hours. A system is something that accepts input on one end—traffic, leads, or customers—and delivers value on the other end while I am doing something else.
 
-**Option 1: Dividend Investing**
+I run three systems. Together they cover my baseline expenses, but none of them started making money immediately.
 
-One of the most tried-and-tested passive income systems is dividend investing. By investing in established companies with a history of paying consistent dividends, you can earn a steady stream of income without having to lift a finger.
+## System 1: Digital Templates
 
-For example, I invested in a portfolio of dividend-paying stocks, including Coca-Cola and Procter & Gamble. With an initial investment of just £1,000, I was able to earn a monthly dividend of £25. It may not seem like a lot, but over time, this can add up to a significant amount.
+I sell spreadsheet templates and document checklists for freelancers. The product is a zip file hosted on Gumroad. I wrote the content once in Google Docs, converted it to PDF, and uploaded it. Gumroad handles delivery, taxes, and file hosting.
 
-**Option 2: Peer-to-Peer Lending**
+- Price point: $27
+- Landing page: A single Carrd page with a headline, three bullet points, and a buy button
+- Traffic source: Organic search and Pinterest pins I created once and reshare quarterly
+- Conversion rate: Roughly 2 percent of page visitors buy
 
-Another popular passive income system is peer-to-peer lending. This involves lending money to individuals or businesses through an online platform, earning interest on your investment.
+I spend about two hours a month on this system—mostly answering one or two customer questions. Everything else is automated.
 
-I've had the opportunity to try out peer-to-peer lending through platforms like Zopa and Funding Circle. With an initial investment of just £500, I was able to earn an average interest rate of 5% per annum. While it's not a high return, it's a relatively low-risk option that can provide a steady stream of income.
+## System 2: Newsletter with Affiliate Recommendations
 
-**Option 3: Creating and Selling Online Courses**
+I run a weekly newsletter using ConvertKit. I write evergreen issues about tools I actually use, and I include affiliate links where appropriate. Once a subscriber joins, they enter a five-email welcome sequence that introduces my most recommended products.
 
-If you're skilled in a particular area, creating and selling online courses can be a lucrative passive income system. By investing time upfront to create high-quality content, you can earn passive income through sales and royalties.
+- Email platform: ConvertKit (free tier until 1,000 subscribers, then paid)
+- Affiliate network: Impact and ShareASale
+- Average earnings per subscriber per month: $1.50 to $3.00, depending on the niche
+- Maintenance: One new email every two weeks; the welcome sequence runs indefinitely
 
-I've created a few online courses on platforms like Udemy and Teachable, and have been impressed by the potential for passive income. With an initial investment of just £100, I've been able to earn a monthly income of £50.
+The key is writing about tools that do not change often. If I review software with a monthly interface overhaul, I create work for myself. I stick to stable categories: project management, banking, and hosting.
 
-**Limitation and Trade-Off**
+## System 3: Evergreen Content with Display Ads
 
-While passive income systems offer a lot of potential, there are always limitations and trade-offs to consider. One of the biggest challenges is the upfront investment required to get started. Whether it's money, time, or expertise, there's always some kind of cost involved.
+I maintain a niche website with how-to articles that answer questions people search for year-round. I use self-hosted WordPress with a lightweight theme. Once an article ranks and gets traffic, display ads generate revenue without any additional effort from me.
 
-However, for me, the benefits of passive income systems far outweigh the costs. The freedom and flexibility they offer is priceless, and I'm confident that they can help you achieve your financial goals.
+- Hosting: SiteGround (StartUp plan)
+- Ad network: Ezoic (requires 10,000 monthly pageviews to join)
+- Revenue per thousand visitors (RPM): $12 to $18
+- Top-performing articles: Written between 18 and 36 months ago; still earning
 
-In conclusion, passive income systems are a powerful way to build wealth and achieve financial freedom. Whether through dividend investing, peer-to-peer lending, or creating and selling online courses, there are many options available. By understanding the potential benefits and limitations, you can start building your own passive income system and take the first step
+I publish one article every three weeks and update old articles once per quarter. The rest of the income is passive.
+
+## My Exact Stack
+
+If I were starting over today, I would not buy a course. I would use this stack:
+
+1. **Website:** WordPress on a shared host ($5–$15 per month)
+2. **Email list:** ConvertKit or MailerLite (free to start)
+3. **Payments:** Stripe and PayPal connected to Gumroad or Lemon Squeezy
+4. **Landing pages:** Carrd for simple one-page offers
+5. **Analytics:** Google Analytics 4 and UTM parameters to track
