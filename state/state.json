@@ -32,11 +32,11 @@
   "last_commit": "7fa7be19f2a68879a417fb600b0574fb21c9e555",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "ex-hr warns microsoft buyout rejection",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "Meta Glasses Banned in the Netherlands",
+    "until": 1798149210.689718,
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
