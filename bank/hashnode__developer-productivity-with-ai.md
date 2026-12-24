@@ -1,15 +1,60 @@
 # Developer productivity with AI
 
-# Leveraging AI to Boost Developer Productivity
+# AI in My Daily Development Workflow
 
-I use VS Code with the GitHub Copilot extension to get inline suggestions while I write code. The extension runs a 2‑3 billion‑parameter model on my RTX 4090, which returns a suggestion in under 0.8 seconds on average. When I start a new function, I type the signature and the first line, then accept the next three suggestions with a single keystroke. In a typical 2‑hour session I generate roughly 1,200 lines of code, which cuts my manual typing time by about 35 %.
+The first time I asked an AI to write a database migration, it invented a column type that doesn't exist in PostgreSQL. I caught it during review, but the mistake cost me twenty minutes. That taught me the rule I still follow: AI writes the draft, I write the contract.
 
-My workflow includes three concrete steps:
+Here is how I use AI in my actual development work, with the tools, steps, and numbers I rely on.
 
-1. **Enable Copilot** – I install the extension from the marketplace, sign in with my GitHub account, and set the “suggestion frequency” to “most aggressive” in the settings panel.  
-2. **Create a prompt file** – I keep a `copilot_prompt.md` in my project root that lists the coding standards I follow (e.g., “use typed arrays”, “avoid nested ternaries”). The file is read by the extension via a custom script that injects the content into each request.  
-3. **Review and refine** – After each block of generated code, I run a quick lint pass with `ruff` and a unit‑test suite using `pytest`. If the tests fail, I edit the suggestion directly in the editor; the corrected lines are then committed with a single `git commit -am "AI‑generated feature"`.
+## 1. Boilerplate and scaffolding
 
-The biggest limitation I’ve encountered is that Copilot sometimes proposes code that compiles but does not behave as intended. In those cases I spend additional time debugging, which offsets part of the time saved. The trade‑off is between speed and reliability: the more aggressive the suggestion setting, the higher the chance of needing manual correction.
+I do not start new files from a blank editor. When I need a React component, an Express route, or a SQL schema, I write a comment describing the interface first, then let the AI suggest an implementation.
 
-Overall, the combination of a fast local model, a disciplined prompt file, and automated linting lets me keep my focus on problem‑solving rather than boilerplate, consistently increasing the amount of functional code I ship per session.
+Example comment I use:
+
+```ts
+// Create a React component called UserTable.
+// Props: users: User[], onDelete: (id: string) => void.
+// Requirements: sortable columns, loading state, empty state, TypeScript strict mode.
+```
+
+I accept the suggestion, then delete anything I do not need. A standard CRUD endpoint that used to take me forty minutes now takes ten, including review. I keep a personal snippets file of prompts that worked well so I do not rewrite them from memory.
+
+## 2. Debugging stack traces
+
+When an error appears, I copy the stack trace and the surrounding function into a chat window. I never paste API keys, database credentials, or customer data. I ask for the three most likely causes and a fix for each.
+
+I usually get a useful hint within two prompts. The AI often spots a null reference or a mismatched type that I glossed over because I had been looking at the same screen for an hour. I treat the answer as a lead, not a solution. I verify the fix in a local test before I merge anything.
+
+## 3. Explaining legacy code
+
+I inherit codebases with functions that have no comments and no tests. I paste a single function into the AI and ask:
+
+- What does this function do?
+- What are the edge cases?
+- Where is the likely bug?
+
+This gives me a map to explore. I write unit tests based on the AI's description of edge cases, then run them against the real code. If the tests fail, I know the AI's explanation was wrong or incomplete. That verification step is non-negotiable.
+
+## 4. Refactoring without breaking things
+
+Before I refactor, I ask the AI to generate unit tests for the existing code. I run those tests to establish a baseline. Then I ask for a refactored version and run the same tests again. If the tests pass, I have confidence the behavior did not change.
+
+I do not let the AI refactor across multiple files at once. I do one function or one module at a time, review the diff, and commit before moving on. This keeps the changes small enough to reason about.
+
+## 5. Commit messages and pull requests
+
+I write the code changes first, then ask the AI to draft a commit message and a PR description based on the diff. I edit the draft heavily. The AI tends to be vague ("fixes various issues"), so I replace that language with specific details about what changed and why.
+
+A good PR description from this process includes:
+
+- What the change does
+- How to test it
+- Any breaking changes
+- Links to related issues
+
+This takes me about two minutes instead of fifteen, and the result is clearer because I am not staring at a blank text box.
+
+## The honest limitation
+
+AI writes plausible code, not correct code. It will suggest a library function that does not exist, an API parameter that was deprecated two versions ago, or a security pattern that looks right but leaks data. I review every AI suggestion line by line, and I never merge AI-generated code without running the existing test suite. The time I save on drafting is spent on verification.
