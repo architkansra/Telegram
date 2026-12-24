@@ -32,12 +32,11 @@
   "last_commit": "6195ad71d81da42d08cc84aa1fd8200525442ee3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI earning tips",
+    "topic": "merry christmas wishes 2026",
     "until": 0,
-    "started_by": "telegram_channel",
+    "started_by": "hashnode",
     "used_by": [
-      "telegram_channel",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -150,7 +149,8 @@
     "centre-proposes-risk-based-approach-to-ai-regulation-busines": 1798140631.5285974,
     "uptodate-expert-ai-clinical-ai-for-medical-professionals-wol": 1798140840.2159321,
     "vrushakarma-ott-release": 1798140893.083871,
-    "ai-earning-tips": 1798141363.4108672
+    "ai-earning-tips": 1798141363.4108672,
+    "merry-christmas-wishes-2026": 1798141862.5861042
   },
   "warmup": {
     "last_run": "2026-12-24 19:10",
