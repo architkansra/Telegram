@@ -1,101 +1,68 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practical Guide for the Modern Independent Contractor
+# How I Use AI Agents in My Freelance Work (Without Letting Them Replace Me)
 
-I’ve spent the last few years building a steady freelance career across design, content writing, and web development. One of the biggest shifts in that journey has been the rise of AI agents—software tools that can draft, edit, research, and even manage projects with minimal human oversight. In this post, I’ll walk you through the exact ways I’ve integrated AI agents into my workflow, the concrete benefits I’ve seen, and the trade‑off that comes with relying on automation. Think of this as a playbook you can pick up and run, no matter when you read it.
+I've been freelancing full-time for about three years, and for the last year I've treated AI agents as junior coworkers rather than magic. That framing matters. When I started, I let an agent draft entire client deliverables and shipped them with light edits. Two projects came back with corrections that cost me roughly four hours of unpaid revision time. After that, I rebuilt my process so the agents do the scaffolding and I do the judgment.
 
----
+Here's the current setup, what actually earns money, and where it still breaks.
 
-## 1. Why AI Agents Matter for Freelancers
+## The stack I actually use
 
-- **Speed**: An AI agent can produce a first‑draft blog post in 15 minutes versus an hour of manual research.
-- **Scalability**: You can take on more clients without proportionally increasing billable hours.
-- **Consistency**: AI helps maintain a uniform tone and style across multiple projects.
-- **Cost‑Efficiency**: Lower hourly rates become feasible, attracting a broader client base.
+I keep it deliberately small. Three agents, each with one job:
 
----
+- A coding agent (I use Cursor with Claude 3.5 Sonnet) for boilerplate, refactors, and test generation.
+- A research agent (Perplexity Pro) for competitor teardowns, API docs, and market sizing.
+- A writing agent (Claude via API, temperature 0.3) for first drafts of proposals, status updates, and documentation.
 
-## 2. Setting Up Your AI Toolbox
+I don't use an "autonomous" agent that books meetings or sends emails on my behalf. In my experience those create more cleanup than they save, because they can't read tone the way a client relationship requires.
 
-Below is a step‑by‑step list of tools that have become staples in my own freelancing stack. Each one is free or offers a generous free tier, so you can start without an upfront investment.
+## The workflow that changed my margins
 
-| Tool | Primary Function | Typical Use Case |
-|------|------------------|------------------|
-| **ChatGPT / GPT‑4** | Conversational AI, drafting | Generate outlines, quick copy edits |
-| **DALL·E 3** | Image generation | Create custom graphics for posts |
-| **Copy.ai** | Content ideation | Brainstorm headlines, meta descriptions |
-| **Grammarly** | Proofreading | Final polish before client delivery |
-| **Zapier** | Automation workflows | Connect AI outputs to project boards |
-| **Notion** | Project management | Store AI‑generated drafts and client feedback |
-| **Calendly** | Scheduling | Automate client calls with AI‑generated agendas |
+The biggest shift was moving agents to the middle of the pipeline instead of the start or end.
 
-> **Tip:** Keep an “AI‑Ready Folder” on your computer or cloud storage. Every time a client asks for a revision, drop the new draft into this folder so the AI can “learn” from your edits over time.
+Old flow: client brief → I write spec → I build → I write docs → I invoice.
 
----
+New flow:
 
-## 3. Workflow Example: From Brief to Delivery
+1. Client brief → research agent produces a structured competitive landscape and a list of open questions (15 minutes of my review).
+2. I write a one-page scope with explicit acceptance criteria. This is the part agents are bad at; clients pay for the judgment.
+3. Coding agent generates the scaffold, tests, and CI config. I review every diff. On a typical CRUD-heavy project this cuts build time from about 30 hours to 11.
+4. I record a 5-minute Loom walking through the code. Clients rarely read docs, but they watch the video, and it reduces "how does this work" follow-ups by maybe 60%.
+5. Writing agent drafts the handoff doc from my code comments. I spend 20 minutes fixing tone and specifics.
 
-Below is a typical process I use for a 1,200‑word blog post client brief. Feel free to adapt the steps to fit your niche.
+My effective hourly rate moved from roughly $75 to about $140 on fixed-price web projects, not because I charge more per hour but because I complete more projects per month.
 
-### Step 1 – Intake & Prompt Crafting
-1. **Collect the brief** (topic, tone, target audience, desired keywords).
-2. **Write a prompt** that includes all constraints.  
-   Example:  
-   ```
-   Write a 1,200‑word blog post titled “The Future of Remote Work,” targeting mid‑career professionals. Include 3 data‑driven subheads, cite sources, and keep a friendly yet authoritative tone. Use Markdown formatting.
-   ```
+## What I still do by hand
 
-### Step 2 – Draft Generation
-1. **Paste the prompt into ChatGPT** and let it produce the first draft.
-2. **Review the output** for factual accuracy and stylistic consistency.
+Anything that carries liability or relationship weight.
 
-### Step 3 – Visual Asset Creation
-1. Use **DALL·E 3** to generate an eye‑catching header image based on the article’s theme.
-2. Download and embed the image into your draft.
+- Pricing and scope negotiations. Agents optimize for the literal question; clients often want a different framing.
+- Security review of anything touching auth, payments, or PII.
+- Final copy on landing pages. The agent's prose is competent and invisible, which is exactly the problem.
+- Saying no. Clients pay freelancers to push back, and an agent will cheerfully agree to scope creep.
 
-### Step 4 – Proofreading & Polish
-1. Run the draft through **Grammarly** for grammar and tone checks.
-2. Manually adjust any sections that feel too generic or lack depth.
+## The one honest limitation
 
-### Step 5 – Client Review
-1. Upload the polished draft to **Notion** and share the link.
-2. Ask the client for feedback and capture any revision requests.
+Agent quality degrades sharply on codebases with inconsistent conventions. In a greenfield Next.js project, my coding agent is genuinely useful. Dropped into a five-year-old Rails app with three generations of patterns and a half-finished migration, it confidently produces code that compiles but violates local style, and I spend longer reviewing than writing. I've learned to quote "legacy codebase" projects at a higher rate and to lead with a paid audit week before committing to a build. That audit is also where I decide whether the agent helps or hinders.
 
-### Step 6 – Revision Loop
-1. Feed the client’s comments back into ChatGPT with a new prompt that includes the feedback.  
-   Example:  
-   ```
-   Rewrite the paragraph on “AI in HR” to add a recent statistic: “According to a 2024 survey, 68% of HR managers…” 
-   ```
-2. Repeat Steps 3–5 until the client is satisfied.
+## Pricing and client communication
 
-### Step 7 – Final Delivery
-1. Export the final draft as PDF or HTML, depending on client preference.
-2. Send via **Calendly**‑scheduled email with a brief recap and next‑step suggestions.
+I'm transparent with clients that I use AI tooling, but I don't lead with it. My line: "I use modern development tooling including AI assistants, the same way I'd use a framework or linter. You're paying for my judgment and the outcome." No one has objected. Two clients have asked for a discount "since AI does the work," and I declined with a breakdown showing hours saved versus hours of review and liability I still carry. Both stayed.
 
----
+The discount request is actually a useful filter. Clients who want a discount because AI is involved usually also want fixed-price everything, unlimited revisions, and same-day turnaround. I pass on those.
 
-## 4. Quantifiable Gains
+## Concrete numbers from last quarter
 
-| Metric | Before AI | After AI | Improvement |
-|--------|-----------|----------|-------------|
-| Draft time per 1,200‑word article | 3 hours | 45 minutes | 85% faster |
-| Number of clients handled per month | 3 | 6 | 100% increase |
-| Average hourly rate | $75 | $60 | 20% reduction, still profitable |
-| Client satisfaction score | 4.2/5 | 4.7/5 | 12% rise |
+- Average project size: $4,200
+- Projects completed: 6 (versus 3-4 before agents)
+- Time spent per project: ~18 hours (versus 32-40)
+- Unpaid revision time: under 1 hour per project (versus 4-6)
+- Tooling cost: about $95/month for Cursor, Perplexity, Claude API, and a transcription tool
 
-These numbers come from my own freelancing ledger over the past 12 months. They illustrate how AI can help you keep growing while maintaining, or even improving, quality.
+The math is roughly $95/month against an extra $6,000-8,000/month in capacity. Even if those numbers halve, the tools pay for themselves.
 
----
+## What I'd tell someone starting
 
-## 5. One Honest Limitation
+Pick one agent and one repeated task. Automate that fully, including the review step. Measure whether your output quality holds. Only then add a second. The freelancers I know who got burned tried to automate the whole pipeline in a weekend, shipped mediocre work, and lost a referral relationship worth more than a year of tool subscriptions.
 
-**Creative nuance is still a human touch.** AI can mimic styles and generate fresh ideas, but it often falls short when you need a truly original perspective or a deeply personal narrative voice. If your niche relies heavily on storytelling or brand personality, reserve AI for the heavy lifting (research, outlines) and let your creative instincts steer the final polish.
-
----
-
-## 6. Closing Thoughts
-
-Adopting AI agents as part of your freelance toolkit is less about replacing yourself and more about amplifying what you already do well. By automating repetitive tasks—drafting, editing, image creation—you free up time to focus on strategy, client relationships, and skill development. The key is to experiment, iterate on your prompts, and keep a feedback loop with your clients. With the right setup, AI agents can become your most reliable co‑worker, regardless of the industry or the client’s needs.
-
-Happy freelancing!
+The agents are good at the boring middle. The edges, the parts clients remember, are still the job.
