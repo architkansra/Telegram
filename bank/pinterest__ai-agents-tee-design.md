@@ -1,56 +1,61 @@
 # AI agents tee design
 
-# Designing AI Agent Tees That Actually Sell on Print-on-Demand
+# The Low-Maintenance Tee System: How to Run an AI Agent-Driven Design Workflow That Sells
 
-I have sold over 1,200 print-on-demand shirts across three niches, and AI-agent apparel is the one category where buyers actually care about accuracy. Put a robot with two arms on a shirt labeled "autonomous agent" and you will get comments. Put the wrong architecture diagram and you will get returns. Here is the process I use to design tees around AI agents without getting the details wrong.
+I spent years staring at blank Photoshop canvases, trying to force trends that died before I finished the first draft. About 18 months ago, I built an AI agent workflow that now generates roughly 12 to 18 sellable designs per week with about 90 minutes of my time total. This isn't magic; it's a specific process I use to bridge the gap between automated generation and actual market demand.
 
-## Pick One Concept Per Shirt
+## The Setup: What I Use
 
-The biggest mistake I made early was cramming an entire agent loop onto one chest. Plan, act, observe, reflect, retry — five labels, three arrows, a logo. It read like a whiteboard photo. Now I pick exactly one concept per design.
+I run everything through a combination of three tools that talk to each other via API:
 
-The concepts that have sold for me, in order of performance:
+*   **ChatGPT (4o or Claude Sonnet 3.5)** for the heavy lifting—concept generation and code output.
+*   **Midjourney** for the initial image assets (I use the `--v 6.0` model for better text handling and texture).
+*   **Canva** (the free version is fine) for the final assembly and export.
 
-1. **Tool use** — a claw or wrench icon reaching into a toolbelt of icons
-2. **Memory** — a brain with a small file-folder tab, caption "context window"
-3. **Multi-agent orchestration** — three small nodes connected in a triangle, labeled planner, executor, critic
-4. **Reflection loop** — a single circular arrow with "self-correct" underneath
+I don't use expensive design software. I use tools that have a low learning curve so the automation stays sustainable.
 
-One concept, one visual metaphor, one short caption under 6 words. That is the whole shirt.
+## The Workflow: Step by Step
 
-## Color Palettes That Read on Fabric
+### 1. The Niche Brainstorm
+I start with a list of evergreen categories: hobbies, personality traits, retro aesthetics, and "dad joke" styles. I avoid anything date-specific. My current rotation includes:
+*   "Mildly Inconvenient Facts"
+*   Vintage travel destinations
+*   Personality archetypes (e.g., "I'm not arguing, I'm just explaining why I'm right")
 
-I design in Figma at 4500 x 5400 px, 300 DPI, transparent background. Then I export a PNG and also a flattened JPEG for mockups.
+I keep a running text file of about 50 prompts. I never write these from scratch each time; I edit the file.
 
-My palette rules for agent tees:
+### 2. The Prompt Structure
+I feed a structured prompt to the AI. Here is a template I use, slightly modified for each run:
 
-- **Dark shirts (black, charcoal):** off-white line art plus one accent color. I use `#F2F2F2` for lines and `#7C5CFF` (a muted violet) for the accent. Violet reads "AI" to buyers without being cliché electric blue.
-- **Light shirts (heather grey, oatmeal):** charcoal `#2B2B2B` line art, accent `#D4A017` gold. Gold on heather grey has been my best seller for six months.
-- **Never use pure white text on black** — it cracks visually at small sizes and looks cheap on mockups. Off-white always.
+> "Act as a textile designer. Create a single, square, vector-style illustration for a t-shirt. The theme is [INSERT THEME]. The style is minimal line art with flat color blocking. No shading. The design should be centered, suitable for a 12x12 inch print area. Output the description in this exact format: [IMAGE PROMPT] | [HEX CODE 1] | [HEX CODE 2] | [HEX CODE 3]. Do not include any text or slogans in the image itself."
 
-Keep the design to 2-3 colors max. Every additional color is a print failure waiting to happen.
+I run this prompt three times per session to get three distinct directions.
 
-## Typography
+### 3. Image Generation
+I take the `[IMAGE PROMPT]` output and put it into Midjourney. I use the `/blend` command occasionally if I like elements from two different runs, but usually, I just upscale the one I like best.
 
-I use one font per shirt. Two fonts and the design starts looking like a PowerPoint slide.
+**The trade-off:** AI-generated art can sometimes have wonky proportions or text that looks like gibberish. I accept that I will have to clean up about 20% of the outputs in Canva. I don't fight it; I just budget that 20% into my time expectation.
 
-- **Labels and captions:** Inter or Geist, medium weight, 18-24 pt equivalent at print size
-- **Code-style captions** (like `def plan():`): JetBrains Mono, but only if the whole shirt is code-themed
-- **Avoid:** anything handwritten, anything with serifs, anything that looks like a logo font
+### 4. Assembly in Canva
+Once I have the PNG or SVG from Midjourney, I drop it into a Canva template. I have a set of about five templates saved: one for a centered graphic, one for a pocket placement, one for an all-over repeat, etc.
 
-Letter spacing at +50 to +80 tracking on short labels. This sounds small but it is the difference between "agent" reading as a word and reading as a blob.
+I add a simple tagline if the design calls for it, using a font like "Montserrat" or "Nunito." I keep the typography sans-serif and large. Readability on a t-shirt is non-negotiable.
 
-## The Mockup Is Half the Work
+### 5. Export and Upload
+I export the final design as a high-quality PNG with a transparent background. Then I upload it to my print-on-demand account (I use Printful integrated with Etsy). I write the tags and description last, using keywords that describe the *visual* rather than the trend. For example: "minimalist line art cat," "vintage travel map illustration," "simple geometric face."
 
-I use Placeit for mockups but I do not use their default backgrounds. I screenshot the mockup, drop it into a 1080 x 1350 canvas, and add a one-line product title in the corner. The title format I use:
+## The Numbers Game
 
-`[Concept] | [Niche] Tee`
+This system works because I treat it like a numbers game, not an art competition.
 
-Example: `Tool Use | AI Agent Tee`
+*   **Time investment:** 90 minutes per week. That's roughly 15 minutes a day, or one longer session on a weekend.
+*   **Output:** Roughly 12–18 finished, upload-ready designs per week.
+*   **Sell-through rate:** This varies by niche, but I've found that evergreen styles (simple line art, wordplay, retro maps) have a longer shelf life than "trendy" styles that peak and vanish in two weeks.
 
-That title placement has measurably better click-through on Pinterest than putting the title below the image. I tested it across 40 pins. The corner placement wins by roughly 2x on saves.
+I don't expect every design to be a bestseller. I expect the volume to even out the odds. If I upload 520 designs in a year, and 50 of them take off, that's a meaningful side income without me burning out.
 
-## Honest Limitation
+## One Honest Limitation
 
-Here is the trade-off I have not solved: agent tees sell best to people who already know what agents are, which is a small audience. My broad "AI" shirts outsell my agent shirts roughly 4 to 1 in raw volume. The agent shirts win on margin per buyer — the buyers who do click are more likely to also buy a matching mug or sticker. So I keep designing them, but I never lead my store homepage with them. They live in a collection page and get their own Pinterest board.
+The system requires a tolerance for "good enough." The AI will not produce museum-quality art. It will produce serviceable, sellable graphics. If you are a trained designer looking to automate your high-end portfolio, this workflow will likely frustrate you. It is built for the market demand of simple, graphic tees, not fine art.
 
-If you are starting from zero and need revenue fast, design the broad AI shirts first and treat agent tees as the depth play you add once you have traffic.
+I check my shop once a month to see what's selling and adjust the prompt file accordingly. Maybe I notice "travel maps" are getting more clicks than "personality archetypes," so I shift the prompt ratio. That's the only active management the system requires.
