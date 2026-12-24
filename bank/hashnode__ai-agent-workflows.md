@@ -1,71 +1,62 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows That Don't Fall Apart at Step Four
+# How I Build AI Agent Workflows That Actually Ship
 
-Most agent demos I've seen look like magic until you ask them to do a second task in a row. Then the model forgets the first result, misreads a tool output, or confidently calls a function with arguments that don't exist. I spent about three months rebuilding the same three workflows before I stopped treating "agent" as a buzzword and started treating it as a fragile pipeline with rules.
+I've lost count of how many agent demos I've seen that look magical on a laptop and collapse the moment real users touch them. The gap isn't the model. It's the plumbing. After running agent workflows in production for a couple of years, I've settled on a small set of patterns that keep things reliable without drowning in orchestration frameworks.
 
-Here's what actually works.
+Here's what I actually do.
 
-## The Shape That Survived
+## Start with a Single Agent Before Touching "Multi-Agent"
 
-I stopped building single "do everything" agents. Instead, each workflow is a chain of small, single-purpose steps with explicit handoffs. A typical research-then-write pipeline looks like this:
+The biggest mistake I see is reaching for a multi-agent architecture on day one. Every handoff between agents is a place where context gets lost, prompts drift, and debugging becomes archaeological.
 
-1. **Planner step** — takes the goal, outputs a JSON plan with named sub-tasks
-2. **Retrieval step** — fetches sources, returns structured excerpts with URLs
-3. **Draft step** — writes from excerpts only, never from its own memory
-4. **Verifier step** — checks every claim in the draft against the excerpts
-5. **Publisher step** — formats and posts
+My rule: a single agent with good tools beats three agents talking to each other, every time, until the single agent's context window or tool set becomes genuinely unmanageable. For me that threshold tends to be around 12-15 tools or a system prompt that exceeds roughly 4,000 tokens. Below that, one agent. Above it, I start splitting.
 
-Each step is a separate LLM call with its own system prompt, temperature, and output schema. Five calls instead of one. My token cost roughly tripled compared to a naive single agent. My success rate on end-to-end runs went from about 35% to 88%. That trade-off is the whole story.
+When I do split, I don't do it by "role." I split by *data ownership*. One agent owns the database tools. Another owns external API calls. A router decides who gets the task. That keeps boundaries clean.
 
-## The Rules That Made the Difference
+## The Three-Layer Stack I Use
 
-**Rule 1: JSON in, JSON out.** Every step receives structured input and must return structured output validated against a schema. I use `pydantic` models in Python and reject anything that doesn't parse. If a step returns prose when I asked for a list, the orchestrator re-prompts once, then fails loudly. Silent coercion is where bugs hide.
+Every workflow I ship has the same three layers:
 
-**Rule 2: Tools are dumb; agents are dumber.** When an agent has access to a web search tool, it will call it seventeen times if you let it. I cap tool calls per step at three. I also write the tool to return a fixed-width excerpt — never the full page — because the model will otherwise paste entire documents into the context and drown the next step.
+**1. The planner.** A single LLM call that produces a structured plan. I use a JSON schema with fields for `goal`, `steps` (array of objects with `action`, `tool`, `inputs`), `success_criteria`, and `fallback`. Temperature at 0.2. No tools at this layer — just thinking.
 
-**Rule 3: Pass artifacts, not vibes.** Between steps I pass files or JSON objects, never a summary the previous agent wrote about its own work. Summaries drift. If step 2 found three sources, step 3 receives the three excerpts, not "I found some good sources about X."
+**2. The executor.** A dumb loop that walks the plan. Each step calls a tool, feeds the result back to a fresh LLM call for interpretation, and either continues or marks the step failed. The executor has no opinions. It's a state machine.
 
-**Rule 4: A verifier that can say no.** The verifier step has one job: for every factual claim in the draft, find a supporting excerpt or mark it unsupported. Unsupported claims get stripped before publishing. This single step cut my hallucination rate more than anything else I tried.
+**3. The verifier.** A separate model call (often a cheaper one) that checks the final output against `success_criteria`. I run this on roughly 80% of tasks. On the remaining 20% — tasks under a few seconds or with trivial output — I skip it for cost reasons.
 
-## A Concrete Example
+This separation is the single biggest reliability win I've found. When something breaks, I can tell you whether the plan was wrong, the execution failed, or the output was bad. That triage used to take hours.
 
-Here's a stripped-down orchestrator sketch:
+## Tool Design: Smaller Than You Think
 
-```python
-from pydantic import BaseModel
-import json
+I've found that tools with 3-5 parameters work best. Beyond 6 parameters, error rates climb noticeably — the model hallucinates arguments or omits required ones. When I need more inputs, I split into two tools or make a parameter optional with a sensible default.
 
-class Plan(BaseModel):
-    subtasks: list[str]
+Every tool returns a structured object: `{status, data, error_message}`. Never raw strings. The `error_message` field is critical — when a tool fails, the model needs to know *why* to decide whether to retry, ask for help, or abort. Raw errors like "404" give the model nothing to work with.
 
-class Excerpt(BaseModel):
-    url: str
-    text: str
+I also cap tool output at 2,000 tokens. Anything larger gets summarized by a quick intermediate call before reaching the main agent. Unbounded tool output is the #1 cause of context bloat I've encountered.
 
-def run_step(client, system, payload, schema):
-    resp = client.messages.create(
-        model="claude-sonnet-4-5",
-        max_tokens=2000,
-        system=system,
-        messages=[{"role": "user", "content": json.dumps(payload)}],
-    )
-    return schema.model_validate_json(resp.content[0].text)
+## Memory: Two Tiers, Not One
 
-plan = run_step(client, PLANNER_PROMPT, {"goal": goal}, Plan)
-excerpts = []
-for task in plan.subtasks[:3]:
-    excerpts.append(run_step(client, RETRIEVER_PROMPT, {"task": task}, Excerpt))
-draft = run_step(client, DRAFTER_PROMPT, {"excerpts": excerpts}, Draft)
-verified = run_step(client, VERIFIER_PROMPT, {"draft": draft, "excerpts": excerpts}, VerifiedDraft)
-```
+I use two memory layers:
 
-Notice the `[:3]` slice. I never let the planner's ambition decide my cost. Three sub-tasks is usually enough; if the plan wants more, that's a sign the goal is vague and I should fix the prompt upstream.
+- **Working memory:** the current conversation + plan state, held in context. Cleared per task.
+- **Persistent memory:** a key-value store with embeddings, queried at task start. I store only *decisions and outcomes*, not transcripts. "User prefers reports in tabular format." "API X requires auth header Y." Small, durable facts.
 
-## The Limitation I Keep Hitting
+I tried storing full conversation history as memory once. Retrieval got worse the more I added. The signal-to-noise ratio collapsed within about three weeks of real usage.
 
-The verifier step is expensive and still imperfect. It catches obvious fabrications well — invented quotes, wrong numbers, sources that don't contain what the draft claims. But it struggles with *omissions*: a draft that accurately reports three facts but skips a fourth crucial one. Verifying completeness is much harder than verifying accuracy, and I haven't found a clean way to automate it. I currently handle it with a human-in-the-loop review on anything that ships externally. If your workflow can't tolerate that, design for narrow outputs where completeness is easy to check — a list of prices, a yes/no classification, a count.
+## The Retry Policy That Saved My Sanity
 
-## What I'd Tell You to Start With
+Three retries per tool call, with exponential backoff starting at 1 second, then 3, then 9. After that, the step is marked failed and the planner's fallback kicks in. I used to retry five times. The marginal success rate between attempt 3 and attempt 5 was under 2% — not worth the latency or cost.
 
-Don't build five steps on day one. Start with two: a producer and a verifier. Get that loop stable, measure your failure modes, then split. The architecture I described above took me three rewrites to arrive at, and the first version was worse than a single prompt. The value isn't in the number of agents. It's in the boundaries between them being explicit, testable, and cheap to retry.
+For the model itself, I retry on 5xx errors and timeouts, but never on 4xx. A 400 means my request is malformed and retrying won't help.
+
+## One Honest Limitation
+
+Here's the trade-off I still wrestle with: this architecture is verbose. A simple task that a human would handle in two minutes can take 8-12 LLM calls and 15-30 seconds of wall time. For latency-sensitive user-facing features, that's often unacceptable. I've had to build a separate "fast path" — direct function calls with no agent loop — for the 60% of tasks that are predictable enough to handle deterministically. The agent only kicks in for the messy 40%.
+
+That dual-track system is more code to maintain, and the boundary between "predictable enough" and "needs an agent" shifts as the product evolves. It's a real cost. But shipping a slow agent to every user was worse.
+
+## Where to Start
+
+If you're building your first agent workflow: one agent, three tools, a structured plan, and a verifier. Get that running end-to-end on one real task before adding anything. Most of the complexity I see in agent codebases exists to solve problems that a simpler setup wouldn't have created in the first place.
+
+The tools will get better. The fundamentals won't change.
