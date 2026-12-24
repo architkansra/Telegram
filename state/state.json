@@ -32,11 +32,11 @@
   "last_commit": "1a9ce13bbd40c86296806a9c90d4221b559bcaeb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Empowering Higher Education Faculty Through Generative AI: A CDLTR Initiative | - UoH Herald",
+    "topic": "AI agents behind virtual wedding showed independent behaviour beyond user prompts, OpenAI finds - ET Enterprise AI",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -174,7 +174,8 @@
     "where-is-ai-heading-in-2027-the-trends-that-may-shape-the-ye": 1798102959.1264098,
     "ai-infrastructure-deals-set-to-accelerate-in-2027-despite-hi": 1798104330.4757166,
     "before-you-trust-ai-with-your-money-advice-check-these-thing": 1798105089.9519985,
-    "empowering-higher-education-faculty-through-generative-ai-a-": 1798105847.3988097
+    "empowering-higher-education-faculty-through-generative-ai-a-": 1798105847.3988097,
+    "ai-agents-behind-virtual-wedding-showed-independent-behaviou": 1798106003.3088336
   },
   "warmup": {
     "last_run": "2026-12-24 09:43",
