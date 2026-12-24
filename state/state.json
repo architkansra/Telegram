@@ -32,20 +32,15 @@
   "last_commit": "88a5c3f59e83122a2c5330fc1e6ca86234060adb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI Model Improves Testicular Torsion Diagnosis on Ultrasound - EMJ",
+    "topic": "Capability, Institutions, and Gendered AI Transitions in India - orfonline.org",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
+      "devto",
       "hashnode"
     ]
   },
   "topic_blocklist": {
-    "an-n8n-workflow-that-scrapes-reddit-r-forhire-every-hour-wri": 1798026021.0575793,
-    "tell-hn-claude-is-stopping-my-everything": 1798028486.0851722,
-    "5-ways-to-practice-a-tech-talk-or-your-next-standup-before-i": 1798028516.9503012,
-    "your-ai-gift-agent-trusts-the-product-page-that-s-the-vulner": 1798028896.4528203,
-    "how-i-used-make-com-to-auto-reply-to-etsy-reviews-and-lift-r": 1798029113.0848992,
-    "how-jeff-bezos-nvidia-board-advice-reframes-ai-leadership-fo": 1798029316.9704425,
     "ethbench-how-well-does-ai-understand-ethereum-ethereum-org": 1798031419.9766684,
     "madhuri-dixit-personality-rights-lawsuit": 1798031547.9927883,
     "i-run-four-agents-from-four-files-here-is-every-line-of-the-": 1798031731.3625615,
@@ -183,7 +178,8 @@
     "content-automation": 1798108934.302586,
     "india-vs-sri-lanka-dec-24-2026-international-cricket-council": 1798108966.336406,
     "first-photos-of-the-ai-wedding-are-here-openai-shares-pictur": 1798111731.4040842,
-    "ai-model-improves-testicular-torsion-diagnosis-on-ultrasound": 1798112205.7225287
+    "ai-model-improves-testicular-torsion-diagnosis-on-ultrasound": 1798112205.7225287,
+    "capability-institutions-and-gendered-ai-transitions-in-india": 1798116233.6494977
   },
   "warmup": {
     "last_run": "2026-12-24 11:48",
