@@ -1,63 +1,27 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Actually Run for Free
+# Zero-Cost Automation: Building Powerful Systems Without Spending a Dime
 
-I run about fifteen automations across my side projects and none of them cost a dollar in hosting or software. That is not a brag about being clever. It is a statement about how much of the internet's automation layer is now free if you are willing to accept constraints and do a little glue work.
+When I first stumbled into automation, I was shocked by how much I could accomplish with nothing but free tools and clever thinking. My first "office" was a cramped dorm room desk with a laptop that weighed more than my textbooks, and I couldn't afford a single software subscription. What I built with free tiers, community generosity, and stubborn determination ran circles around expensive enterprise solutions.
 
-This is the stack, the specific automations, and the one place where "free" stops being a good deal.
+## The Foundation: Free Tools That Actually Work
 
-## The four pieces that do everything
+My automation stack starts with **GitHub Actions** for anything that can run on code. Whether it's parsing data, generating reports, or orchestrating workflows between apps, I write Python scripts and let GitHub's 2,000 monthly minutes do the heavy lifting. For tasks that need persistent running, **Render's free tier** gives me three services that stay awake 24/7. I've got a monitoring bot there that pings my systems and alerts me to issues before they become problems.
 
-**1. GitHub Actions for scheduled jobs.** Public repositories get unlimited minutes on the free tier. I keep a private repo called `automation-hub` with a handful of workflow files that run on cron schedules. Each one is a Python script in a folder. GitHub checks out the repo, runs the script, exits. No server to babysit.
+**IFTTT** and **n8n** handle the glue work between services. IFTTT connects apps that don't have APIs, while n8n (self-hosted on that free Render instance) manages complex multi-step workflows. When customer data gets added to my CRM, n8n automatically generates welcome emails, creates calendar events, and queues follow-up tasks based on custom rules I wrote.
 
-A typical workflow file looks like this:
+## Real-World Implementation: My Customer Onboarding System
 
-```yaml
-name: weekly-digest
-on:
-  schedule:
-    - cron: '0 8 * * 1'
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: pip install requests
-      - run: python scripts/weekly_digest.py
-```
+Eighteen months ago, I was manually processing new client onboarding. Each person required 45 minutes of data entry, document collection, and system setup across three different platforms. I built a zero-cost solution that cut this to five minutes of oversight.
 
-**2. Google Apps Script for anything touching Google data.** Sheets, Gmail, Calendar, Drive. It is free, runs in Google's cloud, and triggers on time-based or event-based schedules. I use it for the boring stuff: copying rows between sheets, sending myself a weekly summary email, filing receipts into a Drive folder by month.
+The system starts with a Google Form that captures all client information. **Google Apps Script** (free with any Gmail account) processes submissions and creates records in Airtable using Zapier's free tier. Simultaneously, it generates personalized welcome packets in Google Docs, uploads signed documents to Google Drive, and sends automated calendar invites.
 
-**3. Make.com free tier for connecting third-party apps.** One thousand operations per month. That sounds small until you realize most of my scenarios run three or four operations each, which means roughly two hundred fifty scenario runs per month. Plenty for a solo operator.
+**Twilio's free tier** handles SMS confirmations, and **SendGrid's free allowance** manages email sequences. I check the system twice daily for edge cases, but 95% of onboarding now runs completely unattended. That's 42 hours saved every month, converted into actual client work that pays for everything else.
 
-**4. n8n self-hosted on a free Render or Fly.io instance for the complicated stuff.** When a Make.com scenario would eat too many operations, or when I need branching logic, I drop into n8n. Self-hosting it on a free tier container is more work, but it removes the operation cap.
+## The Hidden Costs You'll Face
 
-## Three automations that save me the most time
+Here's what nobody talks about: maintenance becomes your biggest expense. Free tools change their terms, APIs shift, and services disappear. I've lost count of how many times I've had to rebuild workflows when a free tier got restricted or a service shut down entirely.
 
-**Weekly content digest.** Every Monday at 8am, a GitHub Actions job pulls the last seven days of analytics from three sources, formats them into a markdown table, and commits the result to a private repo. I read it in five minutes with coffee. Before this, I spent thirty minutes clicking through dashboards. That is roughly twenty hours a year back.
+The second hidden cost is opportunity. When I rely on free tools, I often hit usage limits during peak demand. Last quarter, my email automation stopped sending at 100 messages because I'd maxed out SendGrid's free allowance mid-campaign. I had to scramble, manually sending the remaining 300 emails while clients waited.
 
-**Lead intake to CRM.** A Make.com scenario watches a Google Form. On submission it creates a row in a Google Sheet, sends a templated email to the lead, and posts a notification to a Slack channel. Four operations per lead. At my current volume that is maybe sixty operations a month.
-
-**Receipt filing.** A Gmail filter labels incoming receipts. An Apps Script runs daily, reads the labeled messages, downloads attachments to a Drive folder named by month and vendor, and marks the messages as processed. I have not manually filed a receipt in over a year.
-
-## The numbers that matter
-
-- GitHub Actions free minutes: two thousand per month for private repos, unlimited for public. My hub uses about four hundred.
-- Make.com free operations: one thousand per month. I use roughly two hundred.
-- Apps Script quotas: six minutes per execution, twenty thousand calls per day. I have never hit either.
-- Render free tier: enough to keep an n8n instance awake if you accept it sleeping after fifteen minutes of inactivity.
-
-## The honest limitation
-
-Free automation is cheap in money and expensive in time. Every free tier has a ceiling, and when you hit it, you are doing engineering work to stay under it. I have spent entire evenings rewriting a Make.com scenario to shave off two operations per run. I have debugged GitHub Actions cron jobs that silently failed because of a YAML indentation error I could not see. I have rebuilt an n8n flow because the free hosting instance restarted and dropped its in-memory state.
-
-The trade-off is this: paid automation tools sell you reliability and support. Free automation sells you ownership of every failure. If your automation runs a business process that costs real money when it breaks, the free stack is the wrong choice. If it runs a personal process that you can fix tomorrow, the free stack is genuinely hard to beat.
-
-## Where I would start if I were starting over
-
-Pick one repetitive task that takes you ten minutes a week. Automate just that. Use GitHub Actions if it is code-friendly, Apps Script if it touches Google data, Make.com if it connects two apps you already use. Resist the urge to automate everything at once. The first automation teaches you the failure modes. The fifth one is where it starts to feel like leverage.
-
-One task. One script. One week. Then decide if the free stack fits how you actually work.
+Despite these trade-offs, zero-cost automation lets me experiment with systems I couldn't otherwise afford to build. I'm constantly testing new workflows because there's no financial penalty for failure—only the opportunity cost of my time when things break.

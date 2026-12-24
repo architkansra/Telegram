@@ -32,13 +32,11 @@
   "last_commit": "bdecf6dc9133e756e36323de1af9d3d16ccf0673",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Google\u2019s A.I. Agent Has Arrived. Try These 5 Tasks. - The New York Times",
+    "topic": "QCon AI NY 2026: From One Agent to a Software Factory: Scaling AI Coding Agents Across Your Org - infoq.com",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto",
-      "hashnode",
-      "telegraph"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -214,7 +212,9 @@
     "ai-is-killing-jobs-just-not-in-the-way-we-expected-wsj": 1798065256.4863508,
     "a-former-student-tricked-me-for-a-new-york-times-story-about": 1798065901.251825,
     "tell-hn-openai-is-nerfing-their-models-too-even-with-daybrea": 1798067943.8346674,
-    "google-s-a-i-agent-has-arrived-try-these-5-tasks-the-new-yor": 1798073037.9787004
+    "google-s-a-i-agent-has-arrived-try-these-5-tasks-the-new-yor": 1798073037.9787004,
+    "inside-india-newsletter-one-of-the-world-s-biggest-digital-m": 1798073931.658325,
+    "qcon-ai-ny-2026-from-one-agent-to-a-software-factory-scaling": 1798074055.998683
   },
   "warmup": {
     "last_run": "2026-12-24 00:46",
