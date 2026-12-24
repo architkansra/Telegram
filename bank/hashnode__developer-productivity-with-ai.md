@@ -1,29 +1,59 @@
 # Developer productivity with AI
 
-**Unlocking Developer Productivity with AI: A Harmonious Balance of Automation and Human Touch**
+# How I Use AI to Ship Code Faster Without Losing Control
 
-As a developer, I've spent countless hours staring at lines of code, debugging issues, and trying to optimize my workflow. However, I've recently discovered the power of AI in boosting my productivity, and I'm excited to share my experiences with you.
+I used to spend entire mornings writing the same boilerplate: API route handlers, form validation schemas, and repetitive test cases. The code was simple, but it swallowed hours that I needed for harder problems. I started integrating AI into my editor, and the shift changed how I ship features.
 
-**The Problem: Developer Burnout**
+Here is the workflow I use, the tools I rely on, and the one trade-off I watch closely.
 
-I've been in the trenches of software development for years, and I've seen colleagues struggle with the same issues that I face. Long coding hours, constant bug fixes, and an overwhelming amount of tasks can lead to burnout. It's easy to get caught up in the never-ending cycle of development, testing, and deployment.
+## 1. I start with a spec, not a blank prompt
 
-**Introducing AI: A Game-Changer for Developer Productivity**
+Before I open the chat panel, I write a short comment block or paste an OpenAPI snippet describing exactly what the function needs to do. I include the input shape, the output shape, and one error case.
 
-I started exploring the potential of AI in my development workflow, and I was blown away by its capabilities. AI-powered tools can automate tedious tasks, provide expert advice, and even help with code completion. One of my favorite tools is a code completion assistant that uses machine learning algorithms to suggest relevant code snippets.
+Example:
 
-**Implementing AI-Powered Tools**
+```ts
+// POST /users
+// Body: { email: string, password: string }
+// Returns: { id: string, created_at: string }
+// Error: 409 if email already exists
+```
 
-I've implemented a few AI-powered tools in my workflow, and I've seen a significant increase in productivity. For example, I use a tool that analyzes my code and suggests improvements. It's been a huge help in catching errors and optimizing my code. I've also started using a bug tracking tool that uses AI to identify and prioritize issues.
+I feed that into GitHub Copilot Chat in VS Code and ask it to generate the route handler. Because the boundaries are defined, the AI spends less time guessing and more time writing code that fits the existing patterns in my repository.
 
-**The Balance Between Automation and Human Touch**
+## 2. I use inline edits for refactoring, not just generation
 
-While AI-powered tools have been a huge help, I've also come to realize the importance of human touch. AI is great at automating tasks, but it's not yet capable of replacing the creativity and problem-solving skills of a human developer. I make sure to take breaks and collaborate with colleagues to ensure that I'm not losing sight of the bigger picture.
+When I have a working but messy function, I select the block and ask the AI to:
 
-**Limitation and Trade-Off: The Cost of Over-Automating**
+- Add error handling and structured logging
+- Convert callbacks to async/await
+- Extract a repeated block into a utility function
+- Add TypeScript types to a JavaScript file
 
-One of the limitations of AI-powered tools is that they can sometimes oversimplify complex problems. I've found that relying too heavily on AI can lead to a lack of critical thinking and problem-solving skills. To mitigate this, I make sure to take a step back and evaluate each situation before relying on AI. This trade-off may seem counterintuitive, but it's essential to maintaining the human touch in my development workflow.
+I use Cursor for multi-file refactors because it can track changes across related files. For a single file, Copilot’s inline edit is faster. I review every suggestion line by line before accepting.
 
-**Conclusion**
+## 3. I let AI write the tests I would otherwise skip
 
-AI has the potential to revolutionize the way we develop software, but it's not a magic bullet. By implementing AI-powered tools and striking a balance between automation and human touch, I've been able to boost my productivity and stay ahead of the curve. I encourage all developers to explore the potential of AI and find the right balance for their workflow.
+I used to skip edge-case tests because they felt tedious. Now I prompt the AI to generate Jest or Pytest cases for:
+
+- Empty input
+- Null values
+- Maximum string length
+- Invalid types
+- Concurrent requests
+
+I still write the happy-path tests myself, but having the AI draft the edge cases means my test coverage goes up without adding an hour to my day.
+
+## 4. I run local models when code cannot leave the machine
+
+For proprietary codebases, I use Ollama with a local code model so nothing is sent to a cloud API. The local model is slower and less accurate than the cloud alternatives, but it keeps sensitive logic on my machine. I use it for internal API design and database schema reviews.
+
+## The numbers I actually see
+
+A standard CRUD endpoint that used to take me 45 minutes now takes about 12 minutes, including review. I estimate that AI handles roughly 60 percent of my boilerplate tokens. The time I save goes into architecture decisions and performance tuning instead of typing.
+
+## One honest limitation
+
+The code looks correct, but it can import outdated dependencies or hallucinate a library function that does not exist. I now spend more time reviewing imports and security boundaries than I used to, which means I type less but think harder about every line the AI suggests. I never merge AI-generated code without running the test suite and checking the package versions manually.
+
+If you adopt this workflow, treat the AI as a fast junior developer who needs a senior engineer to review the pull request. The speed gain is real, but the review responsibility stays with you.
