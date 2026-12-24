@@ -1,67 +1,57 @@
 # Automation merch quote
 
-# I Stopped Quoting Merch Manually and Cut My Response Time to Under Two Minutes
+# Automating Merch Quotes: How I Stopped Manually Pricing Every Order
 
-Last quarter I realized I was spending roughly ninety minutes a day answering the same question: "How much for 50 shirts with a two-color front and back print?" I run a small print-on-demand shop that handles custom apparel, mugs, and tote bags for local businesses and online sellers. Quoting was the bottleneck, not production.
+I run a small custom merchandise shop. For the first eighteen months, every quote went through me personally. A customer would email asking for 200 embroidered hoodies in three colors, and I'd open three tabs, check supplier pricing, add embroidery cost, calculate shipping, and type out a reply. That took about twelve minutes per quote. On a busy day with fifteen quote requests, that's three hours of pure administrative work, and I was still losing track of who I'd replied to.
 
-I automated the quote process. Here is exactly how I did it, what it costs, and the one trade-off I still live with.
+I knew the math was simple. The problem was repetition. So I built an automation that now handles roughly seventy percent of my inbound quote requests without me touching them.
 
-## The Problem With Manual Quoting
+## What the Automation Actually Does
 
-Every quote used to require the same checklist:
+The system has four stages: intake, pricing, formatting, and delivery. Here's how each one works.
 
-- Ask for garment style, color, and quantity
-- Ask for print locations and color count
-- Calculate blank cost plus print cost plus markup
-- Add shipping estimate
-- Email back a PDF or reply in DMs
+**Intake.** Every quote request comes through a single form on my site built with Typeform. The form collects: product type, quantity, number of colors for print or embroidery, sizes needed, and shipping destination zip code. Typeform pushes each submission as JSON to a webhook I set up in Make (formerly Integromat). That webhook is the entry point for everything.
 
-At 4-6 quotes a day, that was over an hour of typing the same math. Worse, half the quotes came in while I was away from my desk, so replies sat for hours and buyers went elsewhere.
+**Pricing.** Inside Make, I run a series of modules. First, a lookup module checks a Google Sheet where I maintain supplier pricing tables. The sheet has columns for product SKU, base price at quantity tiers (50, 100, 250, 500, 1000), print method surcharges, and color count multipliers. The module finds the matching row by SKU and returns the relevant price columns. Then a math module applies my margin (I use 38% markup across the board), adds per-unit embroidery or screen print cost from a second sheet tab, and calculates estimated shipping based on zip code zone mapping I built from a USPS rate chart.
 
-## The Stack I Landed On
+**Formatting.** The calculated numbers pass to a template engine inside Make that generates a clean HTML email. It includes line-item breakdown, total per unit, total order cost, estimated turnaround time, and a link to accept and pay a deposit.
 
-I did not build this from scratch. I stitched together tools I already paid for:
+**Delivery.** The email sends automatically through Gmail. A copy logs to my CRM (I use HubSpot's free tier) as a deal with the quote attached. I get a Slack notification so I can review the quote within an hour if I want to adjust anything.
 
-- **Google Forms** for the intake (free, mobile-friendly)
-- **Google Sheets** as the rate card and quote log (free)
-- **Make (formerly Integromat)** as the connector (about $9/month on the Core plan)
-- **PandaDoc** for the actual quote PDF with e-signature ($19/month)
-- **Stripe** for deposits (2.9% + 30¢ per transaction)
+## The Numbers That Matter
 
-Total fixed cost: roughly $28/month plus per-transaction fees. That replaced a virtual assistant I was paying $250/month for part-time quoting help.
+Before automation: 12 minutes per quote, 15 quotes per day peak, roughly 3 hours daily.
 
-## How the Flow Works
+After automation: 45 seconds to review each auto-generated quote. I still review every single one because I don't fully trust the system with custom or edge-case orders. But 45 seconds versus 12 minutes is a meaningful difference. On a 15-quote day I spend about 11 minutes reviewing instead of 3 hours.
 
-1. A buyer fills out the Google Form: garment, quantity, print locations, colors, ship-to ZIP.
-2. Make watches the form responses. On a new row, it matches the garment to my supplier rate card in Sheets and pulls unit cost.
-3. Make calculates: blank cost × quantity, plus print surcharge per location and color, plus a 40% margin, plus shipping via a USPS rate lookup.
-4. Make sends the total and buyer email to PandaDoc, which generates a branded quote PDF with a "Pay deposit" button.
-5. The buyer clicks, pays 50% via Stripe, and Make emails me a Slack ping with the order details and a production checklist.
+The system handles about 70% of requests fully automatically. The remaining 30% require manual pricing because the request involves something my sheets don't cover: custom dye colors, specialty fabrics, or quantities below my 50-unit minimum.
 
-From form submit to quote in inbox: under two minutes. I have timed it repeatedly.
+## Building It: The Actual Steps
 
-## Three Details That Made It Actually Work
+Here's the build sequence if you want to replicate this.
 
-**Quantity breaks are explicit.** My sheet has columns for 1-24, 25-49, 50-99, 100-249, 250+. Make uses a lookup with the quantity as the key. No more mental math on whether 48 shirts rounds down to the 25 tier.
+1. **Audit your last 50 quotes.** Write down every variable that affected price. For me it was product, quantity, print method, color count, and destination zone. If you can't express a price variable as a column in a spreadsheet, your automation won't handle it.
 
-**Print location fees are stacked, not multiplied.** A two-location, two-color print is not 2×2. It is front (base) + back (add-on) + second color (add-on). I wrote the formula once and locked the cells. This single fix eliminated the most common error I used to make by hand.
+2. **Build the pricing sheet.** One tab per product category. Columns for SKU, base price at each quantity tier, surcharge columns, and shipping zone costs. Keep it flat. No nested formulas that reference other sheets. Make reads it better that way.
 
-**The form asks for a deadline.** If the buyer needs rush, Make adds a 25% rush surcharge and flags the row red in my production sheet. I stopped forgetting rush jobs the week after I added this.
+3. **Set up the form.** Typeform works well because it handles conditional logic. If someone selects "embroidery," the form asks for stitch count range. If they select "screen print," it asks for color count. This keeps the data clean.
+
+4. **Build the Make scenario.** Start with the webhook trigger. Add the Google Sheets lookup module. Add math modules for each calculation step. Test with a dummy submission before connecting the email module. I made the mistake of sending test emails to real customers during my first build. Use a dummy address.
+
+5. **Create the email template.** Keep it plain. Bullet points, bold totals, clear call to action. Over-designed quote emails get ignored. Mine looks like a structured text message, not a brochure.
+
+6. **Add logging.** The HubSpot deal creation step means I have a searchable record of every quote. If a customer replies two weeks later asking "what was the price again," I can find it in seconds.
+
+7. **Set up alerts.** The Slack notification includes the customer name, product, and total. If something looks wrong, I can pause the scenario in Make before the next quote sends.
 
 ## The Honest Limitation
 
-This system quotes standard orders well. It breaks on three things, and I handle them manually:
+The system breaks when a customer submits incomplete or ambiguous information. Someone types "about 100 shirts" in a quantity field, or selects "screen print" but leaves color count blank. Make doesn't know what to do with that. My scenario has a router module that checks for missing required fields and routes those submissions to a manual review queue instead of auto-pricing. That queue still takes my time.
 
-- **Mixed garments in one order** (say 24 hoodies and 30 tees). The form assumes one garment type. I have a "complex order" checkbox that routes to me instead of auto-quoting. About 15% of orders hit this path.
-- **Custom placements** like sleeve prints or neck tags. My rate card covers front, back, and pocket only. Anything else, I quote by hand.
-- **International shipping**. My USPS lookup is domestic. Anything outside the US, I quote manually and usually add two business days.
+The other limitation is supplier price drift. My Google Sheet is only as current as I keep it. When a supplier raises prices mid-season, every quote the system generates for the next week is wrong until I update the sheet. I now set a calendar reminder to review supplier pricing every two weeks. It takes twenty minutes and prevents the embarrassing situation of quoting below cost.
 
-I also still personally review every quote over $500 before it goes out. That takes about two minutes and has caught two pricing errors in the last six months where a supplier had raised blank costs and I had not updated my sheet yet.
+## What I'd Do Differently
 
-## What Changed
+I'd start with a smaller scope. My first version tried to handle every product category and every print method. It took three weeks to build and had bugs everywhere. I should have automated just hoodie quotes first, proven it worked for a month, then expanded. The modular approach would have saved me debugging time and given me confidence earlier.
 
-Before: roughly 90 minutes/day quoting, 24-hour average reply time, about 60% of quotes converted.
-
-After: about 10 minutes/day on the complex orders, under two-minute reply time, conversion up to roughly 78%. I attribute most of that jump to speed, not price. Buyers who get a quote while they are still in buying mode actually read it.
-
-If you want to copy this, start with the form and the sheet. Do not buy PandaDoc or Make until you have quoted at least twenty orders manually and know your real rate tiers. The automation only works as well as the pricing logic underneath it.
+If you're pricing merch manually right now and losing hours to it, the build is worth the weekend. Start with your highest-volume product. Get that one automated. Then expand.
