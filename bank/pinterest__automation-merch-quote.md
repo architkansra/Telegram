@@ -1,138 +1,34 @@
 # Automation merch quote
 
-# Automating Your Merchandise Quotation Process: A Step‑by‑Step Guide
+# The "Done-For-You" Quote Business: How I Built an Automated Merch System
 
-When I first started selling custom apparel, the quoting phase was a nightmare. Every time a client sent an email with a design, I had to manually calculate fabric costs, print fees, labor, and shipping, then draft a price in a spreadsheet, reply, and hope I didn’t miss a detail. It was time‑consuming, error‑prone, and left me feeling like a part of the process was lost in the shuffle. 
+I first encountered the idea of automated merchandise while scrolling through a design forum late one night. The concept was simple: create a system that could generate, list, and manage products without constant manual input. I had dabbled in print-on-demand before, but the idea of true automation—where the machine handles the repetitive grind while I focus on strategy—was irresistible.
 
-I decided to automate the entire quoting workflow. Below is the exact roadmap I used to turn a chaotic, manual system into a streamlined, repeatable process that delivers accurate quotes in minutes. Follow these steps and you’ll free up hours each week while giving your clients a professional, instant response.
+## The Workflow I Built
 
----
+My setup rests on three core pillars: design generation, listing automation, and order fulfillment.
 
-## 1. Gather Your Cost Data
+**Design Generation**
+I use a combination of vector graphic software and a script that pulls random motivational phrases from a curated database. The script formats the text into a few standard sizes—typically 11x17 inches for posters and smaller formats for apparel. I’ve found that sticking to a limited set of fonts and color palettes keeps the output cohesive, even when the phrases change. The script outputs SVG files, which I can then upload directly to my production platforms.
 
-| Item | Typical Cost | Notes |
-|------|--------------|-------|
-| Fabric per yard | $12 | Depends on material; use average if you have many suppliers |
-| Printing per shirt | $5 | Includes ink, setup, and operator time |
-| Labor per hour | $20 | Estimate based on staff wage plus benefits |
-| Shipping per unit | $3 | Use flat rate or calculate via carrier API |
+**Listing Automation**
+Once the designs are ready, I use a scheduling tool that interfaces with my storefront APIs. I set up templates for titles, tags, and descriptions. The tool pulls the design file, applies my pre-written copy blocks, and pushes the product live. I can queue up a month’s worth of designs in a single afternoon. The system handles the SEO metadata, though I still review the tags occasionally to ensure they align with current search trends—though “current” is a relative term here; I aim for evergreen phrases that won’t feel dated in six months.
 
-*Tip:* Store these figures in a single Google Sheet or Airtable base. Use a dedicated column for “Unit Cost” and another for “Markup %.” That way you can adjust one number, and everything updates automatically.
+**Fulfillment**
+The beauty of the print-on-demand model is that I never touch the inventory. When a customer orders a hoodie or a mug, the provider prints and ships it. My role is to monitor the dashboard for any fulfillment errors and to engage with customers if a question arises. It’s a hands-off approach, but it isn’t zero-maintenance.
 
----
+## The Honest Trade-Off
 
-## 2. Build a Simple Quote Form
+There is a limitation I’ve learned to live with: the lack of true creative control in the moment of generation. Because the designs are algorithmic, I can’t spontaneously capitalize on a cultural moment or a sudden surge of interest in a specific style. The system is great for consistent output, but it can’t “feel” the zeitgeist. I’ve had to accept that some quarters will underperform simply because the algorithm didn’t guess right, and I’ve learned to buffer those dips with evergreen content that performs steadily over time.
 
-### Tool: Google Forms + Sheet Integration
+## Getting Started
 
-1. **Create a form** that asks for:
-   - Customer name and contact
-   - Quantity (e.g., 10, 20, 50)
-   - Product type (t‑shirt, hoodie, tote)
-   - Print details (color, location, number of colors)
-   - Shipping destination (city, ZIP)
+If you’re looking to set something similar up, here’s the skeleton I’d recommend:
 
-2. **Link the form to a Google Sheet** where each submission populates a new row.
+1.  **Database:** Create a spreadsheet of 50 to 100 phrases. Keep them positive, short, and versatile.
+2.  **Template:** Design one master template in your graphic tool of choice. Leave placeholders for the text and maybe a small graphic element.
+3.  **Script:** Learn the basics of a scripting language (Python or even advanced Excel macros can work) to swap the text into the template automatically.
+4.  **Platform:** Choose a print-on-demand service that offers an API or easy upload process.
+5.  **Scheduler:** Set up a simple automation (Zapier or a custom cron job) to push the finished files to your store.
 
-3. **Add hidden columns** that will store calculated fields (see next section).
-
----
-
-## 3. Automate the Calculation
-
-### Tool: Google Sheets formulas + Apps Script
-
-1. **Calculate Base Cost**  
-   ```excel
-   =Quantity * (FabricCost + PrintCost + LaborCost)
-   ```
-
-2. **Add Shipping**  
-   ```excel
-   =BaseCost + Quantity * ShippingPerUnit
-   ```
-
-3. **Apply Markup**  
-   ```excel
-   =ShippingCost * (1 + MarkupPercent)
-   ```
-
-4. **Round to Two Decimals**  
-   ```excel
-   =ROUND(Formula, 2)
-   ```
-
-5. **Generate Quote Summary**  
-   ```excel
-   ="Quote for "&Quantity&" "&Product&": $"&TotalCost
-   ```
-
-6. **Trigger Email** – Use Apps Script to send an email automatically:
-
-   ```javascript
-   function sendQuote(e) {
-     var email = e.namedValues['Email'][0];
-     var subject = 'Your Custom Merchandise Quote';
-     var body = 'Hi '+e.namedValues['Name'][0]+',\n\n' + e.namedValues['QuoteSummary'][0] + '\n\nThank you!';
-     MailApp.sendEmail(email, subject, body);
-   }
-   ```
-
-   Attach the script to the form’s “On form submit” trigger.
-
----
-
-## 4. Test with a Sample Order
-
-| Quantity | Product | Print Details | Shipping | Base Cost | Markup (15%) | Final Quote |
-|----------|---------|---------------|----------|-----------|--------------|-------------|
-| 25 | T‑shirt | Front, 2 colors | 100 mi | $425 | $63.75 | **$488.75** |
-
-Run through several scenarios (different products, high quantity, international shipping) to confirm that the formulas hold up.
-
----
-
-## 5. Add a Quick‑Reply Template
-
-Keep the email copy consistent:
-
-```
-Subject: Your Custom Merchandise Quote
-
-Hi {{Name}},
-
-Thanks for your interest! Here’s the quote for your {{Quantity}} {{Product}} order:
-
-- Fabric: ${{FabricCost}}
-- Print: ${{PrintCost}}
-- Labor: ${{LaborCost}}
-- Shipping: ${{ShippingCost}}
-- **Total: ${{TotalCost}}**
-
-Let me know if you’d like to proceed or have any questions.
-
-Best,
-{{YourName}}
-```
-
-Use merge tags ({{…}}) in the script to insert the calculated values.
-
----
-
-## 6. Monitor and Refine
-
-1. **Track response times** – Set a goal of delivering quotes within 5 minutes of form submission.
-2. **Collect feedback** – Ask clients if the quote met their expectations. Adjust markup or cost assumptions accordingly.
-3. **Update cost sheet quarterly** – Material prices fluctuate; keep the cost base current.
-
----
-
-## Honest Limitation
-
-The biggest trade‑off is **initial setup time**. Building the form, sheet, and script can take 3–5 hours, especially if you’re new to Apps Script. However, once the system is live, it handles all subsequent quotes automatically, saving at least 30 minutes per order. If you have a very niche product line with fluctuating custom costs, you may need to tweak the formulas regularly, but that’s a small price for the automation benefits.
-
----
-
-## Bottom Line
-
-By consolidating cost data, creating a responsive form, automating calculations with Google Sheets, and sending instant email replies, you transform a tedious, manual quoting process into a fast, error‑free workflow. The time you save can be redirected to design, marketing, or scaling your business—exactly what you want from automation.
+It takes a weekend to get the first cycle running, and then the maintenance is mostly checking analytics and refreshing the phrase list every few months. It won’t make you rich overnight, but it’s a reliable way to generate passive income streams that don’t require you to be glued to a computer screen every day.
