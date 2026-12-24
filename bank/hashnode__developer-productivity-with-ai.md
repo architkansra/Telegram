@@ -1,69 +1,61 @@
 # Developer productivity with AI
 
-# AI in My Developer Workflow: What Actually Saves Time
+# Shipping Code Faster: My AI-Assisted Developer Workflow
 
-I used to spend hours writing the same boilerplate for every new feature: interface definitions, error-handling wrappers, test stubs. It was necessary work, but it rarely required real thinking. I started handing that layer to AI, and my output changed.
+I used to spend afternoons writing the same boilerplate: CRUD endpoints, repetitive unit tests, and SQL queries that only differed by table names. It was necessary work, but it left little energy for the parts of coding that actually require deep focus.
 
-Here is how I use AI in daily development, the specific steps I follow, and where I draw the line.
+I treat AI as a pair programmer who never gets tired of writing scaffold code. Here is the workflow I use, the tools I reach for, and where I draw the line.
 
-## 1. Generate scaffolding, not architecture
+## Tools I keep open
 
-When I start a new service, I prompt the AI for the skeleton only. I never ask it to design the system.
+I run three tools side by side depending on the task:
 
-Example prompt I reuse:
+* **GitHub Copilot** inside my editor for inline completions as I type.
+* **Cursor** or a similar AI-enabled editor when I need to refactor across multiple files.
+* **ChatGPT or Claude** in a browser tab for architecture questions, regex, and writing test cases from scratch.
 
-> Create a Go service with a POST /users endpoint. Use the standard library net/http. Include a User struct with ID, email, and created_at fields. Return JSON. Add basic input validation for email format. Do not include external frameworks.
+I do not pay for every new release. I pick one tool per category and stick with it until the context window or completion quality forces a change.
 
-What comes back is usually 60 to 80 lines. I paste it into a scratch file, review it line by line, then move the pieces I need into the real project. This cuts the time from "empty folder to first compile" from roughly 30 minutes down to about 5 minutes.
+## Step 1: Generate the skeleton, not the logic
 
-I do not let AI choose my folder structure, database schema, or auth strategy. Those decisions still live in my head because they affect how the code evolves six months later.
+When I start a new endpoint, I write the route signature and the database model first. Then I prompt the AI:
 
-## 2. Use inline autocomplete for repetitive patterns
+> "Write a Python FastAPI route for creating a user. Include input validation, a database commit, and a 201 response. Use SQLAlchemy 2.0 style."
 
-I keep an AI pair-programmer active in my editor while I write. It works best when I am repeating a pattern I already know.
+The output gives me about 70% of the file. I spend the remaining time adjusting error handling and naming conventions to match the rest of the codebase. I never paste AI-generated code directly into a feature branch without reading it line by line.
 
-For example, if I am writing a React component and need a useEffect that fetches data:
+## Step 2: Write tests before I write implementation
 
-```tsx
-useEffect(() => {
-  let cancelled = false;
+I find AI strongest when it writes tests against code I have already written. I paste a 100-line service function into the chat and ask:
 
-  const fetchData = async () => {
-    try {
-      const res = await fetch(`/api/items?id=${itemId}`);
-      if (!res.ok) throw new Error('Failed to fetch');
-      const json = await res.json();
-      if (!cancelled) setData(json);
-    } catch (err) {
-      if (!cancelled) setError(err.message);
-    }
-  };
+> "Write five pytest cases for this function. Cover the happy path, a missing required field, a duplicate database entry, a timeout, and an unexpected exception."
 
-  fetchData();
-  return () => { cancelled = true; };
-}, [itemId]);
-```
+This takes under two minutes. I review the assertions, add any edge cases the AI missed, and run the suite. If the tests pass, I know the function behaves as intended before I refine the implementation.
 
-I write the first line, accept the suggestion, then modify the endpoint and state names. The AI handles the cleanup function and the loading/error state boilerplate. I still write the business logic inside the try block myself.
+## Step 3: Explain legacy code in plain English
 
-I treat every suggestion as a draft. If the code compiles but I do not understand why it works, I delete it and write it out longhand.
+When I inherit a module with no documentation, I copy a single function into the chat and ask for a plain-language summary:
 
-## 3. Debug stack traces with context, not guesses
+> "Explain what this function does, what it returns, and what side effects it has."
 
-When an error appears in production logs, I copy the full stack trace and the surrounding function into a chat window with this framing:
+The AI usually identifies the input, output, and side effects correctly. I treat its explanation as a hypothesis, not documentation. I verify by tracing one execution path through the debugger.
 
-> Here is a stack trace from a Node.js service. The error is `TypeError: Cannot read property 'map' of undefined`. The function receives `res` from an external API. Suggest three defensive checks to add before the map call, and explain which one prevents this exact crash.
+## Step 4: Automate the boring queries
 
-The AI usually suggests optional chaining, a default empty array, and an early return with a 400 status. I pick the one that matches the API contract I already defined.
+For SQL, I ask the AI to convert a natural-language requirement into a query:
 
-This step saves time because I do not have to reproduce the bug locally to see the shape of the failure. But I never paste secrets, user data, or internal endpoints into the chat window.
+> "Write a PostgreSQL query that returns the top ten customers by total spend in the last six months, excluding cancelled orders."
 
-## 4. Refactor legacy code in small slices
+I run the query against a staging database first, check the execution plan, and only then promote it to production. I keep a text file of prompts that worked well so I can reuse them for similar tables.
 
-I have a rule: AI refactors one function at a time, never an entire file.
+## Numbers that matter
 
-If I find a 200-line function that handles validation, transformation, and database insertion, I copy just that function and ask:
+In practice, this workflow saves me roughly 20 to 40 minutes per feature on boilerplate and tests. A standard CRUD endpoint that used to take an hour now takes twenty minutes, including review. The time I reclaim goes toward debugging integration issues and writing documentation.
 
-> Split this into three functions: validateInput, transformPayload, and insertRecord. Keep error handling explicit. Do not change behavior.
+## The honest limitation
 
-I review the output, run
+AI writes plausible code, not correct code. It invents library functions, confuses argument order, and misses security context. I treat every suggestion as untrusted input. The trade-off is speed versus vigilance: I move faster, but I must spend more time reviewing than I would if I wrote every line myself. If I skip the review step, I ship bugs faster.
+
+## How I start
+
+If you want to adopt
