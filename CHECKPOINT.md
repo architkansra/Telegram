@@ -5520,3 +5520,7 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Ladder ab:** qwen2.5:1.7b → gemma3:1b → smollm2:360m → tinyllama → qwen2.5:0.5b — 5 public models, zero account. Cache me ~2.5GB (10GB limit ke andar). Env `OLLAMA_LOCAL_MODEL` se override.
 
 **Bache hue offline options (future, jab quality ki zaroorat):** llama.cpp + GGUF quants (HF public models, no account), HF transformers + SmolLM2-135M (pure python), ONNX runtime (fastest CPU), template/n-gram brain (repo ke apne drafts se — zero model, instant, garbage quality par kabhi fail nahi).
+
+## R304 — PIPED COOKIE-LESS DOWNLOAD FALLBACK
+
+**Clip pipeline ab Piped API se bhi download kar sakta hai (cookies ke bina).** yt-dlp fail hone par `_piped_download()` Piped public instances se stream URL nikaalkar full video download karta hai; ffmpeg cut mein `-ss <clip_start>` seek add hota hai. Instances `PIPED_INSTANCES` env se override ho sakte hain (default: ducks.party, kavin.rocks, adminforge.de, leptons.xyz, noseblock.net). YouTube cookie expiry/datacenter block ke against backup. Live proof: pipedapi.ducks.party se bina cookies ke MP4 chunk download verified. 72 tests OK (3 naye).
