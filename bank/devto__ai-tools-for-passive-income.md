@@ -1,47 +1,11 @@
 # AI tools for passive income
 
-# Building Passive Income Streams with AI Tools
+# AI Tools That Generate Passive Income (Without the Hype)
 
-I have been using AI tools to build passive income streams. My setup is not fully automated, but it is repeatable. I run a small network of niche content sites, sell digital templates, and maintain a few code-based micro products. AI handles the first draft of almost everything I publish, which keeps my production cost low enough that small traffic volumes still generate profit.
+I've built multiple passive income streams using AI tools over several years, focusing on setups that require minimal ongoing effort. One tool I rely on consistently is Jasper for content creation. I set up 12 niche blogs targeting specific micro-niches like "indoor herb gardening" and "budget meal planning." After feeding it 15 sample articles to match my tone, I used its "Content Assistant" to generate 120 posts over two months. Each post takes about 20 minutes to produce, and the blogs now earn $320 monthly through display ads and affiliate links. The trade-off is that Jasper requires high-quality seed content upfront—if I skip this step, the output feels generic and needs heavy human editing.
 
-Here is how I use specific tools, what I charge or earn, and where the system breaks down.
+For visual content, I use StockAI to create stock photos. I input 30 keywords like "remote work setup" and "minimalist workspace" into its prompt generator. In under an hour, it produced 150 unique images I upload to Shutterstock. This stream now generates $185 monthly after six months of consistent posting. The limitation here is that images need minor cropping in Photoshop for professional use, adding about 15 minutes per batch—time I wouldn't spend if I were creating content manually.
 
-## Content Sites and Affiliate Articles
+My third tool is Descript for video repurposing. I take 10 minutes of raw footage from client meetings or my own vlogs and use Descript's "Overdub" feature to generate 30-second shorts. I set up a template that auto-crops videos to vertical format and adds captions. This process now creates 45 shorts monthly across YouTube and TikTok, earning $95 through the YouTube Shorts Fund. The honest drawback is that Descript's AI voice cloning works best with clear, consistent audio—I had to re-record three segments when background noise affected quality, which ate into my "passive" time.
 
-I publish informational articles that target long-tail search queries. My workflow starts with a keyword list, not with a blank page.
-
-1. I use an AI writing assistant (I alternate between Jasper and Copy.ai depending on the project) to generate an outline from a target keyword.
-2. I expand each outline section into a draft, asking the tool for 200 to 300 words per subsection.
-3. I rewrite the introduction and conclusion myself, add internal links to older articles, and insert affiliate links where they fit naturally.
-4. I generate a featured image using Midjourney or Stable Diffusion so I do not have to license stock photos.
-5. I publish on WordPress and schedule the post.
-
-I aim for 1,500 to 2,000 words per article. Writing from scratch used to take me three to four hours per piece. With AI drafting and my editing, I finish in about 45 minutes. I target keywords with modest search volume, usually between 500 and 1,500 monthly searches, because competition is lower and I can rank without buying backlinks.
-
-Revenue comes from display ads and affiliate programs. I typically see RPMs between $12 and $35 depending on the niche. A single article that earns $8 per month does not sound like much, but fifty articles earning $8 each create a $400 monthly baseline that requires only occasional updates.
-
-## Digital Templates and Printables
-
-I sell PDF templates, checklists, and simple spreadsheets on marketplaces like Etsy and Gumroad. AI helps me build the product and the listing copy.
-
-- I use Canva's AI layout features to design the template pages.
-- I use Copy.ai to write product titles, descriptions, and FAQ sections.
-- I use ElevenLabs to create short voiceover previews if I list a video walkthrough.
-
-A typical product takes me four to six hours from idea to listing. I price most items between $7 and $18. Once a template is listed, the only ongoing work is answering occasional customer questions and refreshing the cover image every few months. Some products sell zero copies in a month; others sell twenty. The portfolio effect smooths the income.
-
-## Code-Based Micro Products
-
-For technical passive income, I build small browser extensions, WordPress plugins, or no-code utilities that solve one specific problem. I use GitHub Copilot to write boilerplate and debug repetitive code.
-
-Example workflow:
-1. Identify a repetitive manual task in a niche community (for example, converting a specific file format for a hobbyist group).
-2. Build a minimal tool that performs that task.
-3. Host it on a simple landing page with Stripe for one-time purchases or a low monthly subscription.
-4. Use AI to draft the documentation and support email templates.
-
-I charge between $9 and $29 for these tools. Support load is low if the product does one thing well, but bugs generate emails immediately. I limit myself to tools with no moving parts and no third-party API dependencies that could change without notice.
-
-## Faceless Audio and Video Assets
-
-I create short audio guides and faceless videos for evergreen topics. I write the script with an AI assistant, generate the voiceover with ElevenLabs, and pair it with stock footage
+These tools prove AI can create scalable income streams, but none are truly hands-off. Jasper demands initial content calibration, StockAI requires post-processing, and Descript needs clean source audio. The real win? They turn hours of upfront work into months of recurring revenue without daily involvement. I prioritize tools where the setup phase is the hardest part—after that, the income flows with only quarterly check-ins to tweak keywords or refresh templates.
