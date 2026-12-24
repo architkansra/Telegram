@@ -32,11 +32,11 @@
   "last_commit": "6195ad71d81da42d08cc84aa1fd8200525442ee3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "merry christmas wishes 2026",
+    "topic": "a-n8n-workflow-that-scrapes-uk-companies-house-for-dissolved-ltds-and-lists-thei",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -150,7 +150,8 @@
     "uptodate-expert-ai-clinical-ai-for-medical-professionals-wol": 1798140840.2159321,
     "vrushakarma-ott-release": 1798140893.083871,
     "ai-earning-tips": 1798141363.4108672,
-    "merry-christmas-wishes-2026": 1798141862.5861042
+    "merry-christmas-wishes-2026": 1798141862.5861042,
+    "a-n8n-workflow-that-scrapes-uk-companies-house-for-dissolved": 1798142318.1753032
   },
   "warmup": {
     "last_run": "2026-12-24 19:10",
