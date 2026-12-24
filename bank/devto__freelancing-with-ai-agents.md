@@ -1,43 +1,62 @@
 # Freelancing with AI agents
 
-**The AI Freelancer's Dilemma: Weighing Creativity and Efficiency**
-===========
+# Freelancing With AI Agents: My Actual Workflow
 
-As a seasoned freelancer, I've had the privilege of working with various tools and technologies to streamline my workflow and boost productivity. Recently, I've been exploring the realm of AI-powered freelancing, and I must say, it's been a game-changer. In this article, I'll share my experiences with AI agents, the benefits and limitations of working with them, and what it takes to get the most out of these innovative tools.
+I started using AI agents to handle the repetitive parts of client work. Not to replace my judgment, but to take over the tasks that used to eat my afternoons: scraping competitor pages, summarizing research, drafting first-pass outlines, and formatting deliverables. Here is how I run it, what I charge, and where it still breaks.
 
-**What are AI Freelance Agents?**
------------------------------
+## What I mean by an agent
 
-AI freelance agents are software programs designed to assist freelancers in various tasks, such as content creation, data entry, research, and even client communication. These agents use natural language processing (NLP) and machine learning algorithms to analyze data, generate text, and make decisions at an incredible speed and accuracy.
+To me, an agent is not just a chatbot. It is a large language model connected to tools, given a specific goal, and allowed to loop until the task is done. If the first output is wrong, the agent can call a tool, read the result, and try again without me clicking "regenerate" every five minutes.
 
-**Benefits of Working with AI Freelance Agents**
---------------------------------------------
+## My stack
 
-I've found that AI freelance agents can be an invaluable asset to my business. Here are a few benefits that I've experienced firsthand:
+I run a small stack on my laptop and a cheap VPS:
 
-*   **Increased productivity**: With AI agents handling routine tasks, I can focus on high-level work, such as strategy, creativity, and client relationships.
-*   **Improved accuracy**: AI agents can process vast amounts of data and generate text with precision, reducing errors and saving me time.
-*   **Enhanced efficiency**: By automating tasks, I can deliver high-quality work faster, allowing me to take on more clients and projects.
+- **Orchestration:** CrewAI
+- **Language models:** A mix of a local model through Ollama and a cloud API for complex reasoning
+- **Browser automation:** Playwright
+- **Vector storage:** ChromaDB
+- **Client delivery:** GitHub, Google Docs, and email
 
-**Limitations and Challenges**
------------------------------
+The stack costs me under fifty dollars a month in API tokens and hosting. That is cheaper than hiring a virtual assistant for a single project.
 
-While AI freelance agents have revolutionized my workflow, there are some limitations and challenges to consider:
+## A typical project flow
 
-*   **Initial investment**: Setting up and integrating AI agents requires an initial investment of time and money, which can be a barrier for new freelancers.
-*   **Lack of creativity**: Relying too heavily on AI agents can lead to a lack of creativity and originality in my work, which is essential for standing out in a competitive market.
-*   **Dependence on data quality**: The accuracy and quality of AI-generated content rely heavily on the data used to train the agent. If the data is poor or biased, the output may be subpar.
+A client hires me to produce a market analysis report on a specific software category. Without agents, this used to take me three full days. With agents, it takes me about six hours of human time spread across two days.
 
-**Best Practices for Working with AI Freelance Agents**
-----
+**Step 1: Define the crew**
 
-To get the most out of AI freelance agents, here are some best practices to keep in mind:
+I create three agents:
 
-*   **Start small**: Begin with simple tasks and gradually increase complexity as you become more comfortable with the agent's capabilities.
-*   **Monitor and adjust**: Regularly review the output and make adjustments to the agent's parameters to optimize its performance.
-*   **Use AI as a tool, not a replacement**: AI agents should augment my skills, not replace them. By using AI as a tool, I can focus on the creative aspects of my work and deliver high-quality results.
+1. **Research agent** – searches the web, reads documentation, and saves findings to a shared memory.
+2. **Writing agent** – drafts the report sections based on the research notes.
+3. **Review agent** – checks the draft against the client's brief and flags missing data or unsupported claims.
 
-**Conclusion**
-----------
+**Step 2: Feed the brief**
 
-Working with AI freelance agents has opened up new possibilities for me as a freelancer. While there are limitations and challenges to consider, the benefits of increased productivity, improved accuracy, and enhanced efficiency make it an essential tool in my workflow. By understanding the strengths and weaknesses of AI agents, I can harness their potential and deliver exceptional results to my clients.
+I paste the client's requirements into a task file and include constraints like word count, tone, and required sections. I also paste any existing materials the client provided.
+
+**Step 3: Run the research pass**
+
+The research agent uses Playwright to visit competitor websites, pricing pages, and public changelogs. It dumps raw text into ChromaDB. I spot-check three or four URLs to make sure it is not hallucinating features that do not exist.
+
+**Step 4: Draft and review**
+
+The writing agent pulls from the vector store and produces a first draft. The review agent compares the draft to the brief and returns a list of fixes. I usually accept about 70 percent of the review agent's suggestions and rewrite the rest myself.
+
+**Step 5: Delivery**
+
+I export the final document to Google Docs, add a short cover note, and send it to the client. I never send agent output directly to a client without reading it first.
+
+## Numbers that matter
+
+- **Time saved:** Roughly 60 percent on research-heavy projects.
+- **Projects per month:** I went from four to six concurrent clients without increasing my weekly hours.
+- **Hourly effective rate:** Because I bill per project, the agent work effectively raises my rate by about 40 percent on research-intensive deliverables.
+- **Error rate:** I still find factual mistakes in about one out of every five agent drafts. That is why human review is non-negotiable.
+
+## The honest limitation
+
+Agents are confident liars. They will invent a competitor's pricing tier, misquote a documentation page, or cite a feature that was deprecated two years ago. The trade-off is speed versus trust. I gain time, but I must spend that time verifying everything the agent produces. If you are not willing to read every output carefully, you will deliver garbage to clients and lose repeat business.
+
+## What I would not
