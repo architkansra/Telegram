@@ -1,65 +1,39 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income: My 6-Month Experiment
+# How I Use AI Tools to Build Passive Income Streams
 
-When I first heard about AI generating ebook covers, I thought it was hype. After spending $200 on a single cover that looked like it was designed by someone who'd never seen a font, I was skeptical. But three months later, I had a system that consistently generates income with just 20 minutes of weekly maintenance.
+I spent two years building digital products before I added AI to the workflow. The difference wasn’t magic; it was removing the parts I hated doing manually.
 
-## The Setup That Actually Works
+Here is the exact setup I run, the tools I use, and the numbers behind it.
 
-I started with four AI tools that don't require constant babysitting:
+## The assets I create
 
-**Jasper for Content Creation**
-I use Jasper to write weekly blog posts about niche topics like "Vintage Camera Repair for Beginners." Each post takes 15 minutes to generate and edit. The catch? You still need to manually optimize for SEO and add personal anecdotes. The AI writes the structure, you add the soul.
+I sell three types of digital products: Notion templates, short PDF guides, and a video-based mini-course. AI touches every stage, but I never publish raw AI output.
 
-**Canva Pro + Magic Tools**
-Canva's AI features handle my social media graphics and ebook covers. I created a template system for "Beginner's Guide to Retro Tech" books. Once the templates are set, swapping content takes under 5 minutes per book. I've published 23 books this way.
+For writing, I draft blog posts and newsletter issues using an AI writing assistant. I give it a detailed outline, my target audience, and examples of my previous tone. It returns a first draft in about ten minutes. I spend another twenty minutes rewriting the introduction, cutting fluff, and inserting my own case studies. Without AI, that same article used to take me three hours. With it, I finish in under an hour.
 
-**Ubersuggest for Keyword Research**
-This $29/month tool finds low-competition keywords better than free alternatives. I target phrases like "how to service old radios" instead of "radio repair." Lower competition, higher conversion rates.
+For visuals, I generate cover images and social graphics with an AI image tool. I use consistent style prompts so the assets look like they belong to the same brand. For voiceover work in the video course, I use an AI voice generator. I still record the introduction myself, but the module walkthroughs use synthetic voice to save recording time.
 
-**Zapier Automation**
-My biggest time-saver. When I publish a new blog post, Zapier automatically shares it to Twitter, LinkedIn, and creates a newsletter draft. It also sends the content to Jasper for a repurposed version as a Medium article.
+## The automation layer
 
-## The Income Stream I Didn't Expect
+Once a product is listed, the delivery is automated. I use a digital storefront that handles payments and file delivery automatically. When someone buys a template, they receive the download link immediately. I do not manually email files.
 
-My initial goal was ebook royalties. Reality hit harder than expected—Amazon KDP takes 60-90 days to approve new accounts, and the competition in popular niches is brutal.
+I connect my landing page to an email sequence using a no-code automation tool. A new subscriber gets a welcome sequence over five days. Day one delivers the lead magnet. Day three shares a case study. Day five introduces a paid product. The sequence runs indefinitely without me touching it.
 
-The real winner? Affiliate marketing through my blog content. Each post includes 2-3 relevant product recommendations. I earn commissions when readers buy vintage camera lenses from B&H or subscribe to Skillshare through my link.
+I also use AI to draft the emails in that sequence. I write the core message and value proposition, then ask the tool to produce three subject-line variations and a shorter version for mobile readers. I pick the best one and schedule it.
 
-Month-over-month growth looks like this:
-- Month 1: $47 (mostly from old Amazon affiliate links)
-- Month 3: $234 (first ebook sales, better keyword targeting)
-- Month 6: $892 (consistent blog traffic, multiple income streams)
+## The numbers
 
-## What I'm Not Telling You (The Trade-Offs)
+- I publish one long-form article per week and one newsletter issue per week.
+- Each article takes about 45 minutes from outline to published draft.
+- My email list has roughly 2,100 subscribers.
+- A $12 Notion template sells about 40 copies per month.
+- A $49 mini-course sells about 8 copies per month.
+- Combined, these products generate roughly $800 to $1,200 per month, depending on traffic and seasonality.
+- I spend about five hours per week maintaining the system: answering support emails, updating outdated template links, and refreshing ad copy.
 
-Here's what worked against me initially:
+## The honest limitation
 
-**Quality Control Takes Human Touch**
-AI-generated content needs extensive editing. My first 10 blog posts had formatting errors, awkward phrasing, and missing personal experience. I now spend 25% of my time editing, which killed my early motivation.
+AI is excellent at volume, but it is mediocre at specificity. If I feed it generic prompts, it returns generic content that no one wants to pay for. The trade-off is that I spend as much time editing, fact-checking, and injecting my own experience as I save in drafting. The income is also not truly passive. Products require updates when software changes, customers ask refund questions, and email lists decay if you stop sending value.
 
-**Platform Dependencies Are Risky**
-Amazon changed their KDP terms last year, delaying payments for accounts in certain categories. Google's helpful content update penalized thin affiliate posts. I maintain backup income sources specifically because platform changes can eliminate 40% of your revenue overnight.
-
-**The Learning Curve Was Steeper Than Expected**
-I assumed AI tools would make this easy. Instead, I spent 10 hours learning prompt engineering, SEO optimization, and platform algorithms. If you're looking for a weekend project, this isn't it.
-
-## My Current Workflow (20 Minutes/Day)
-
-**Monday:** Write 3 new blog posts in Jasper (45 minutes)
-**Tuesday:** Edit and schedule posts (30 minutes)  
-**Wednesday:** Create social graphics in Canva (20 minutes)
-**Thursday:** Research new keywords in Ubersuggest (15 minutes)
-**Friday:** Review analytics and plan next week (10 minutes)
-
-The magic happens in the gaps—content publishes automatically, affiliate links generate commissions, and ebook sales trickle in without daily attention.
-
-## The Boring Part That Beats Excitement
-
-Six months in, I've learned that boring consistency beats clever shortcuts. I publish exactly 3 blog posts per week, no matter what. Some weeks I hate every word. Some weeks I get 500 views. Some weeks I make $150.
-
-The compound effect works even when individual results feel mediocre.
-
-If you want to try this yourself, start with one niche topic and one AI tool. Don't build the whole system at once. My biggest mistake was trying to automate everything simultaneously—none of it worked properly until I focused on one piece at a time.
-
-The tools work. The platforms pay. But you still need to show up consistently, even when the numbers are small.
+If you treat AI as a replacement for your judgment, you will build a storefront full of forgettable products. If you treat it as a force multiplier for work you already know how to do well, it can handle the repetitive parts while you focus on the parts that actually build trust.
