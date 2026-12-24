@@ -1,107 +1,81 @@
 # Zero-cost automation
 
-# The Sustainable Automation Framework: Running Systems Without Monthly Subscriptions
+# Zero-Cost Automation: The Stack I Actually Run for Free
 
-I first encountered the "zero-cost automation" rabbit hole about four years ago, driven by a simple question: what happens when the SaaS bill arrives and there's no budget to pay it?
+I automate the boring parts of my work with a budget of exactly zero dollars. Not "freemium until it hurts" zero — genuinely zero, month after month. The trick is not finding one magical free tool. It is stacking small, boring pieces that each cost nothing and only break occasionally.
 
-At the time, I was managing three different workflow automation tools for a small client base. Each platform cost between $15 and $50 per month. The combined monthly burn was nearly $200—money that could have gone toward ads, software licenses, or simply sitting in a savings account earning interest.
+This is what I actually run.
 
-What followed was months of trial, error, and eventually, a restructured approach that eliminated recurring costs entirely. Here's what actually works, without the marketing fluff.
+## What "Zero-Cost" Really Means
 
-## The Philosophy Shift
+Let me be honest up front: zero-cost automation is never free. You pay in time, in maintenance, and in the occasional 2 a.m. "why did this stop working" debugging session. The money bill is zero. The attention bill is real.
 
-Most automation discussions start with "choose a platform." I started with "identify the constraint."
+If your time is worth more than the task saves, this is the wrong approach. I only automate things I would otherwise do at least once a week, for at least five minutes each time. Anything less frequent is not worth the upkeep.
 
-The constraint isn't usually technical capability; it's financial sustainability. Every automation tool on the market today operates on a subscription model. They need recurring revenue to fund development, hosting, and support. If you're building a system meant to run indefinitely, relying on a tool that requires monthly payments creates a ticking time bomb.
+## The Four Layers I Use
 
-Zero-cost automation isn't about finding free tiers—those almost always have limits that trigger upgrades. It's about building infrastructure that doesn't require ongoing financial input.
+I think of every automation as four layers. Each layer has a free option I trust.
 
-## The Stack I Actually Use
+**1. Triggers — how something starts**
 
-### 1. Triggers: Native Platform Features
+- `cron` on any machine I already own. Five fields, runs forever.
+- RSS feeds for "new content appeared" triggers. Almost every site still publishes one.
+- Webhooks from services that support them (many free tiers include outbound webhooks).
+- Email filters that forward matching messages to a parser.
 
-Every major platform has built-in automation triggers that cost nothing extra.
+**2. Logic — what happens next**
 
-*   **Zapier's free tier** allows up to 100 tasks per month. That's not enough for heavy use, but it's perfect for critical, low-volume triggers.
-*   **IFTTT** offers similar free functionality, though the interface is less polished.
-*   **Native integrations**—the "if this then that" features built directly into WordPress, Gmail, Twitter, and most CRM systems—require no third-party tool at all.
+- **n8n**, self-hosted. The community edition is free and open source. I run it in a single Docker container on a box I already pay for (shared with other projects). Node-based, visual, easy to debug.
+- **Node-RED** when I want something lighter and more IoT-flavored.
+- Plain **Python with `schedule` or system cron** when the flow is under thirty lines. Sometimes a script is just simpler than a canvas.
 
-I use native triggers for the non-negotiable stuff: new form submissions, specific email arrivals, and scheduled posts. These run without any monthly cost.
+**3. Storage — where state lives**
 
-### 2. Processing: Open-Source Self-Hosting
+- **SQLite** for anything structured. One file, no server, no credentials to leak.
+- **Google Sheets** as a human-readable log. Free, and non-technical teammates can read it.
+- Flat JSON files for configuration and small caches.
 
-This is where most people overspend. They pay for a platform to process data when they could host the processing logic themselves.
+**4. Delivery — how I find out**
 
-*   **n8n** is an open-source workflow automation tool. I self-host it on a DigitalOcean droplet costing $6/month. That's not zero, but it's a one-time infrastructure cost rather than a per-task subscription. The source code is free, and I control the updates.
-*   **Make (formerly Integromat)** has a free tier, but it limits operations per month. For consistent workflows, the paid tiers start at $9/month.
-*   **Python scripts** running on a cheap VPS can handle complex logic with zero per-task costs. I have a simple Python script running on a $4/month Linode instance that processes incoming form data, validates it, and pushes it to a database. It's been running for eighteen months without intervention.
+- **Telegram bot** via the Bot API. Free, instant, and I already have the app open.
+- **Discord webhooks** for team-facing alerts.
+- **Email via SMTP** from a free provider's transactional endpoint.
 
-The trade-off with self-hosting is maintenance. You're responsible for updates, security patches, and uptime. If your server goes down, your automation stops. If a SaaS platform goes down, you're affected too, but you don't have to fix it.
+## A Concrete Flow: Invoice Reminder
 
-### 3. Storage: Free Tiers with Exit Strategies
+Here is one I actually use, described as steps you could rebuild in an afternoon.
 
-Data has to go somewhere. Cloud storage costs add up quickly.
+1. A cron job fires every weekday at 09:00.
+2. A Python script reads a Google Sheet listing invoices: columns for client, amount, due date, paid flag.
+3. For each row where `paid = false` and `due date <= today + 3 days`, it builds a reminder message.
+4. The script POSTs the message to a Telegram bot chat.
+5. It also writes a log line to a local SQLite file: timestamp, client, amount.
+6. Once a month, a second cron job emails me a summary of the SQLite log.
 
-*   **Google Drive** offers 15GB free. That covers a surprising amount of automated file transfers.
-*   **GitHub** provides free repositories for code-based automations.
-*   **AWS S3** has a free tier of 5GB, which is enough for light document automation.
+Total cost: zero. Total runtime: about four seconds. Maintenance in the last year: one bug fix when a client name contained a comma that broke my CSV parser. I switched to reading the Sheet via the API instead of exporting CSV. Fixed in twenty minutes.
 
-I store processed outputs in Google Drive's free tier. When I hit the limit, I export older files to local storage and delete them. The system forces periodic review, which is actually a benefit—it prevents data hoarding.
+## The Hidden Tax
 
-## Three Zero-Cost Patterns That Actually Scale
+Three things will eat your time if you are not careful:
 
-### Pattern 1: The Scheduled Email Drip
+**Rate limits.** Free APIs throttle. I hit this with a weather check that polled every minute and got banned for an hour. Fix: poll every fifteen minutes and cache the result. Most "real-time" needs are actually "every few minutes" needs.
 
-Instead of paying for an email marketing automation platform, I set up a cron job (a scheduled task) that sends emails at predefined intervals.
+**Credential rotation.** Free tiers expire tokens. I keep all credentials in one `.env` file per project and a checklist of which ones expire. When something breaks, I check the checklist first. It is boring and it works.
 
-The setup:
-1.  Create a CSV file with recipient emails and send dates.
-2.  Write a simple Python script using the `smtplib` library.
-3.  Schedule the script to run daily via the system's cron scheduler.
+**Silent failures.** A cron job that fails quietly is worse than no automation. Every flow I keep has at least one notification on failure: a Telegram message, a nonzero exit code logged, something. If I cannot tell it broke, I cannot trust it.
 
-Cost: Zero. The only limitation is that I can't track opens or clicks without paid services. I accept that trade-off. I know the emails are sent; whether they're read is secondary to the communication goal.
+## When I Actually Pay
 
-### Pattern 2: Social Media Cross-Posting
+I have one rule: I pay when the free version costs me more than two hours of maintenance per month. That has happened exactly twice.
 
-Many people pay Buffer, Hootsuite, or similar tools to cross-post content across platforms.
+Once for a hosted database when SQLite on a shared box kept getting locked by concurrent writes. Once for a managed queue when I needed guaranteed delivery and retries. Both times the bill was small and the relief was immediate.
 
-I use the native scheduling features of each platform:
-
-*   WordPress has a built-in scheduler for Twitter/X and LinkedIn.
-*   Medium's publication system auto-syndicates to Twitter.
-*   Substack handles its own distribution.
-
-I maintain a simple spreadsheet with publishing dates and platform URLs. A bash script runs on my schedule and pushes content to each platform's API. It takes about ten minutes to set up and requires no ongoing payment.
-
-The limitation: I can't customize posting times per platform or analyze performance analytics. I schedule posts for optimal times on each platform manually, based on general best practices, and move on.
-
-### Pattern 3: Data Validation and Cleaning
-
-Automated systems often break because data quality degrades over time.
-
-I use free validation APIs for critical inputs:
-
-*   **Email verification**—I use a free tier of an email validation service that checks 100 addresses per month. Enough for my needs.
-*   **URL validation**—A simple Python script checks if links are active before processing them.
-
-When the free monthly quota resets, I process the next batch. For high-volume scenarios, I'd need a paid plan, but my current volume doesn't trigger that.
+Everything else stays on the free stack.
 
 ## The Honest Limitation
 
-Here's the thing they don't tell you about zero-cost automation: **it requires technical literacy.**
+Here it is, plainly: this approach scales with *my* attention, not with load. If a flow needs to run for someone else, with uptime guarantees and support, the free stack is the wrong foundation. It is a personal toolchain, not a product backend. I treat it like a workshop, not a factory.
 
-You can't simply subscribe to a tool and click "connect." You need to understand:
+If you are a solo practitioner or a small team with more time than budget, this works. If you are selling reliability to customers, pay for the boring parts and spend your attention where it matters.
 
-*   How APIs work (even the basic concept of endpoints and requests).
-*   How to write or modify simple scripts.
-*   How to troubleshoot when things break at 2 AM.
-
-If you're not comfortable opening a terminal, editing configuration files, or reading documentation, zero-cost automation will feel like a nightmare. The "free" tools require you to do the work that paid tools abstract away.
-
-I've seen people spend twenty hours setting up a "free" automation that a $20/month tool would have configured in twenty minutes. Calculate your hourly rate against the subscription cost. Sometimes, the paid tool is the cheaper option when you factor in your time.
-
-## When to Upgrade
-
-I'm not opposed to paid tools. I use them when the ROI justifies it.
-
-I upgraded to a paid n8n plan when my self-hosted instance started requiring too much maintenance during a server migration. I pay for Make when a workflow processes more than the free tier's monthly operation
+Start with one flow. Pick the task you dread most this week. Automate just that. Get it running for a month without touching it. Then add the next one. That is how the zero-cost stack actually gets built — one small, boring, reliable piece at a time.

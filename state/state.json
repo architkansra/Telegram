@@ -32,11 +32,11 @@
   "last_commit": "fe84be4f5119625cee159158513f23b7f4fc8d18",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "CloudWatch now speaks OpenTelemetry. You might not need that Collector [aws]",
+    "topic": "trending tool: rattle \u2014 None",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -184,7 +184,8 @@
     "earning-online": 1798108032.075208,
     "a-telegram-bot-that-turns-notion-databases-into-10-micro-saa": 1798108077.8375447,
     "a-stripe-to-rss-private-podcast-pipeline-that-charges-listen": 1798108148.7967608,
-    "cloudwatch-now-speaks-opentelemetry-you-might-not-need-that-": 1798108289.6939921
+    "cloudwatch-now-speaks-opentelemetry-you-might-not-need-that-": 1798108289.6939921,
+    "trending-tool-rattle-none": 1798108464.1976445
   },
   "warmup": {
     "last_run": "2026-12-24 10:25",
