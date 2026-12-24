@@ -1,21 +1,22 @@
 # AI workflows
 
-# How I Built an AI Workflow That Runs While I Sleep
+# The Practical AI Workflow: From Data to Deployment
 
-I spend my mornings debugging a pipeline that turns raw client notes into formatted proposals. The system I built does not write my work for me. It handles the predictable middle: transcription, extraction, formatting, and delivery. What remains is my judgment at the start and my approval at the end.
+In my experience building AI systems for business applications, a well-structured workflow is the foundation of success. The process isn't about chasing the latest model but about creating a reliable pipeline that turns data into value consistently.
 
-Here is the actual stack I use, with the numbers attached.
+## Data Collection and Preprocessing
+I begin by gathering data from sources like customer transaction logs (using SQL queries on PostgreSQL) and public datasets (such as the UCI Machine Learning Repository). For example, in a recent project, I processed 1.2 million rows of sales data, cleaning missing values and standardizing formats with Python's pandas library. A key step is feature engineering: I created 15 new features from raw data, which improved model accuracy by 8%. My main limitation here is the time required to clean and structure data — often 60% of the project timeline — which can delay deployment if not managed proactively.
 
-**Step 1: Capture.** I record client calls on my phone and drop the audio into a private Dropbox folder. A Make.com scenario watches that folder. When a new file lands, it sends the audio to Whisper through the OpenAI API. Transcription takes about ninety seconds for a thirty-minute call.
+## Model Selection and Training
+I choose models based on the problem: for classification, I often use XGBoost (with 500 trees) or a simple neural network in PyTorch. In one case, training a ResNet-18 model on 10,000 images took 4 hours on a single NVIDIA RTX 3090 GPU. I use cross-validation with 5 folds to avoid overfitting, which is critical for maintaining model performance over time. The trade-off is computational cost — larger models require expensive hardware, which small teams may lack.
 
-**Step 2: Extraction.** The transcript lands in a Google Sheet. An Apps Script sends each row to a large language model with a prompt I wrote once and refined over six months. The prompt asks for client name, project type, deliverables discussed, deadlines mentioned, and next steps. The model returns JSON. I parse that into separate columns.
+## Evaluation and Testing
+After training, I evaluate using precision, recall, and F1-score. For a fraud detection model, I set a threshold that achieves 95% recall while keeping false positives below 5%. I also test on a holdout set that's 20% of the data, ensuring the model generalizes well. This step prevents costly errors in production, though it requires careful tuning to balance false positives and negatives.
 
-**Step 3: Drafting.** Another Make.com scenario pulls the completed row and writes a proposal draft in Notion using a template I keep in my workspace. It inserts the extracted fields, applies my standard pricing table, and tags the document for review.
+## Deployment
+Deployment is where the workflow meets reality. I containerize the model with Docker and deploy it via AWS SageMaker, which handles scaling automatically. The endpoint processes 100 requests per second with 99.9% uptime. I use Flask for the API layer, which connects the model to the application. The main trade-off is latency — real-time applications may need model optimization to meet response time requirements under 200ms.
 
-**Step 4: Delivery.** When I mark a Notion page as "approved," the workflow generates a PDF, attaches it to an email draft in Gmail, and sends me a Slack notification. I hit send. The whole chain, from audio file to email draft, runs in under four minutes.
+## Monitoring and Maintenance
+Post-deployment, I monitor model drift using tools like Evidently AI. When performance drops by more than 2%, I trigger a retraining cycle using new data. This ensures sustained accuracy without manual intervention. The only consistent limitation is the need for continuous data updates, which can strain resources if the data pipeline isn't robust.
 
-I charge a flat project fee that used to take me three hours of admin work per client. Now that same block of work takes me twenty minutes, mostly spent reading the draft and changing two sentences. Across ten clients a month, that is roughly twenty-five hours reclaimed.
-
-The honest limitation is context decay. If a client references something from a call three months ago, the model has no memory of it unless I manually paste that history into the prompt. The workflow is fast, but it is stateless. I still have to be the long-term memory.
-
-If you are building something similar, start with one narrow task. Do not try to automate your entire business at once. Pick the repetitive step you hate most, connect two tools, and run it for thirty days before adding the third.
+This workflow has remained unchanged for years because it prioritizes reliability over novelty. Every step is designed to be repeatable, scalable, and focused on delivering measurable business value — whether deployed tomorrow or five years from now.
