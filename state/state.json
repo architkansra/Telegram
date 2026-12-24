@@ -178,10 +178,10 @@
     "oracle-co-ceo-on-job-cuts": 1798106506.1249454
   },
   "warmup": {
-    "last_run": "2026-12-24 09:43",
-    "spent": 14,
-    "queue_posts": 4,
-    "bank_posts": 0
+    "last_run": "2026-12-24 10:04",
+    "spent": 40,
+    "queue_posts": 9,
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,
