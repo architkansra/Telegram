@@ -1,4 +1,3 @@
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (kkfEMiR8z6s): hem\nERROR: [youtube] kkfEMiR8z6s: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:23Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (Zeu-5l3QbYo): hem\nERROR: [youtube] Zeu-5l3QbYo: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:24Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (sTvsM0ej4Eg): hem\nERROR: [youtube] sTvsM0ej4Eg: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:24Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (AKug_X57oPA): hem\nERROR: [youtube] AKug_X57oPA: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T10:09:30Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-24T14:17:53Z"}
 {"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-24T14:17:54Z"}
 {"type": "error", "work": "brain", "detail": "moondream: HTTP 401", "heal": "", "ts": "2026-12-24T14:17:54Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Testing AI Systems: Same Techniques on a Different Landscape) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T14:25:04Z"}

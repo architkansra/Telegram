@@ -33,7 +33,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Testing AI Systems: Same Techniques on a Different Landscape - infoq.com",
-    "until": 1798139599.495643,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -42,22 +42,7 @@
     ]
   },
   "topic_blocklist": {
-    "mistral-launching-new-max-tier-1-8k-in-vibe-usage": 1798033242.1514196,
-    "i-gave-openclaw-a-broken-checkout-and-took-away-its-shell-op": 1798033472.8550029,
-    "selling-gemini-agent-handoff-templates-to-indian-freelancers": 1798033895.7903872,
     "ai-tools-for-passive-income-dec-2026-edition": 1798053217.7850714,
-    "utm-5-brings-snapshots-and-disposable-vms-to-apple-virtualiz": 1798034337.1242375,
-    "ai-agents-dec-2026-edition": 1798034426.4201388,
-    "revisiting-micropython-building-a-journal-worth-trusting-mic": 1798034600.7095478,
-    "tata-building-cyber-defense-platform-as-ai-threats-increase-": 1798034695.0155172,
-    "a-mastodon-hashtag-monitor-that-drafts-notion-product-ideas-": 1798034786.2495277,
-    "at-neurips-2026-intel-demonstrates-scalable-physical-ai-with": 1798034815.0947018,
-    "mastodon-auto-boosts-posts-from-accounts-monetizing-via-cryp": 1798034913.0353162,
-    "a-shopify-flow-and-whisper-bot-that-turns-voicemails-into-re": 1798035028.9323804,
-    "how-to-set-up-an-automated-ai-content-generation-funnel-that": 1798035093.929266,
-    "a-slack-bot-that-parse-hr-emails-and-automates-performance-r": 1798035240.501049,
-    "ask-hn-will-ai-safety-and-guardrails-ultimately-lead-us-to-a": 1798035864.7576156,
-    "building-a-recovery-app-with-ai-carefully-ai": 1798035890.4946713,
     "claude-maker-says-sorry-to-its-ai-as-critics-warn-of-a-dange": 1798036182.644261,
     "a-stripe-powered-notion-dashboard-that-automates-client-onbo": 1798036347.3910449,
     "a-make-com-scenario-that-turns-bluesky-quote-posts-into-stri": 1798036510.200388,
@@ -176,7 +161,8 @@
     "first-photos-of-the-ai-wedding-are-here-openai-shares-pictur": 1798111731.4040842,
     "ai-model-improves-testicular-torsion-diagnosis-on-ultrasound": 1798112205.7225287,
     "capability-institutions-and-gendered-ai-transitions-in-india": 1798116233.6494977,
-    "is-ai-moving-beyond-the-transformer-ieee-spectrum": 1798119554.4501913
+    "is-ai-moving-beyond-the-transformer-ieee-spectrum": 1798119554.4501913,
+    "testing-ai-systems-same-techniques-on-a-different-landscape-": 1798122304.023666
   },
   "warmup": {
     "last_run": "2026-12-24 14:15",
