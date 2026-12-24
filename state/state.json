@@ -175,10 +175,10 @@
     "0-99-per-bluesky-mention-auto-converted-to-gumroad-product-l": 1798153711.0541072
   },
   "warmup": {
-    "last_run": "2026-12-24 23:01",
-    "spent": 27,
-    "queue_posts": 7,
-    "bank_posts": 3
+    "last_run": "2026-12-24 23:17",
+    "spent": 10,
+    "queue_posts": 2,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
