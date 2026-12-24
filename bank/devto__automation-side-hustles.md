@@ -1,119 +1,51 @@
 # Automation side hustles
 
-# Turning Automation Into a Side Hustle: A Practical Roadmap
+# Automating Side Hustles: A Practical Guide
 
-I’ve spent the last decade tinkering with code, scripts, and low‑cost hardware to free up my own time. The most rewarding part? Turning those little efficiencies into a steady source of income that never feels like a “side job” because it runs on autopilot. Below is a step‑by‑step playbook that you can follow today, no matter what industry you’re in.
+I have built a side hustle that uses automation to earn extra income while reducing manual effort. Below is a step‑by‑step outline of the workflow I run, the tools I use, the numbers I track, and the single limitation I accept.
 
----
+## 1. Identify a repetitive task
+I looked for a task that consumes at least 5 hours each week and can be performed by a script or a web service. In my case, collecting leads from public directories and appending them to a Google Sheet was the target.
 
-## 1. Map Out the Problem Space
+## 2. Choose the automation platform
+- **Python** for data extraction and transformation (runs on a $5 DigitalOcean droplet).
+- **Google Apps Script** to write directly into a Google Sheet via its API.
+- **Zapier** (free tier) to trigger the Python script when a new item appears in a Trello card.
 
-### 1.1 Identify Repetitive Tasks
+## 3. Set up the data source
+I created a Trello board with a list called “New Leads.” Each time I find a prospect, I add a card with the name, email, and website. The board has a webhook URL that Zapier watches.
 
-Start with a list of 10–15 tasks you do weekly that consume more than 5 minutes each. Examples:
+## 4. Build the Python script
+The script does the following:
+1. Calls the website’s public API (or scrapes the page) to retrieve the contact details.
+2. Normalizes the data (removes duplicates, formats phone numbers).
+3. Sends a POST request to a Google Apps Script endpoint with a JSON payload containing the new lead.
 
-- Sending the same weekly newsletter to 1,200 contacts.
-- Scraping product prices from three competitor sites.
-- Generating monthly expense reports from spreadsheets.
+I wrote the script in a single file (`lead_collector.py`) and scheduled it to run every 15 minutes using a cron job on the droplet.
 
-### 1.2 Prioritize by Impact
+## 5. Connect to Google Sheets
+The Google Apps Script receives the payload, validates the fields, and appends a new row to a sheet named “Leads.” The sheet has columns: Name, Email, Website, Date Added. The script also logs any errors to a separate log sheet.
 
-Rank each task by **time saved** and **revenue potential**. The golden rule: if automating a task saves 2 hours and you can charge $30 / hour for that service, the payoff is $60 per week.
+## 6. Automate the trigger
+In Zapier, I created a “Zap”:
+- **Trigger:** New card in Trello list “New Leads.”
+- **Action:** Call the droplet’s public URL (via a simple Flask endpoint) which runs the Python script.
 
----
+The Zap runs without any manual intervention; each new card instantly starts the data pull.
 
-## 2. Pick the Right Tool Stack
+## 7. Measure results
+Since I launched the system, I have processed an average of 200 leads per week. The manual effort dropped from roughly 5 hours to less than 30 minutes of oversight per week. The extra time translates into about $250 of additional billable work each month.
 
-| Task Type | Suggested Tool | Why It Works |
-|-----------|----------------|--------------|
-| Email automation | Mailchimp / SendGrid + Zapier | Handles bulk sends, A/B testing, and triggers |
-| Web scraping | Python + BeautifulSoup + Requests | Lightweight, scriptable, free |
-| Data processing | Pandas (Python) or Excel macros | Powerful data manipulation |
-| Scheduling | Google Calendar API + Python | Seamlessly triggers scripts |
-| Payment collection | Stripe Connect | No need to set up your own merchant account |
+## 8. Honest limitation
+The biggest trade‑off is maintenance. If the website changes its HTML structure or blocks the scraper, the Python script breaks and I must update the selectors manually. This occasional upkeep consumes a few hours each month, which is a cost I accept for the overall time saved.
 
-*Trade‑off:* Free tools are great for prototyping, but you may need to switch to paid plans once volume grows. Plan for that transition early.
+## 9. Quick recap of steps
+1. Find a repetitive task that takes measurable time.
+2. Pick a low‑cost server (e.g., $5 droplet) and a scripting language you know.
+3. Build a script that pulls data and sends it to a web endpoint.
+4. Use a spreadsheet script or API to store the data.
+5. Set up a no‑code connector (Zapier, Make, IFTTT) to launch the script automatically.
+6. Track the volume of data processed and the time saved.
+7. Plan for periodic updates when the source changes.
 
----
-
-## 3. Build the Automation Blueprint
-
-### 3.1 Start with a Simple Workflow
-
-Take the weekly newsletter example:
-
-1. **Trigger** – Every Monday at 09:00 UTC (via Zapier).
-2. **Action 1** – Pull the latest blog post titles from a CMS RSS feed.
-3. **Action 2** – Generate an email body using a Jinja2 template.
-4. **Action 3** – Send the email through Mailchimp to a segmented list.
-
-### 3.2 Test, Iterate, Document
-
-Run the workflow on a small test list (20 recipients). Log each run in a shared Google Sheet. Note failures, latency, and any manual steps you still perform.
-
----
-
-## 4. Offer the Service
-
-### 4.1 Define Your Package
-
-- **Starter**: 1‑hour setup + monthly monitoring ($200).
-- **Growth**: Add data scraping + reporting ($400).
-- **Enterprise**: Full dashboard + 24/7 support ($800+).
-
-### 4.2 Price Sensibly
-
-Use the **time‑saved** metric. If a client saves 10 hours/month, a 50 % markup on your hourly rate is fair.
-
-### 4.3 Create a Simple Onboarding Form
-
-Use Typeform or Google Forms to capture:
-- Company name
-- Current process description
-- Desired outcome
-- Budget
-
-The form should auto‑populate a proposal template in Google Docs via Zapier.
-
----
-
-## 5. Automate the Sales Funnel
-
-1. **Lead Capture** – Embed a form on a landing page.
-2. **Nurture Emails** – Auto‑send a drip series with case studies.
-3. **Demo Scheduling** – Integrate Calendly to book calls.
-4. **Proposal Delivery** – Send a signed PDF via DocuSign.
-
-Everything from lead to signed contract can be orchestrated with a combination of Zapier, Calendly, and DocuSign.
-
----
-
-## 6. Maintain and Scale
-
-| Activity | Frequency | Tool |
-|----------|-----------|------|
-| Monitor logs | Daily | CloudWatch or Zapier task history |
-| Update credentials | Quarterly | LastPass or 1Password |
-| Optimize scripts | Monthly | GitHub Actions + Pytest |
-| Client satisfaction survey | Quarterly | SurveyMonkey |
-
-Keep the codebase in a public GitHub repo with a `README` that explains setup. This transparency builds trust and reduces support tickets.
-
----
-
-## 7. Honest Limitation
-
-While automation can replace many manual steps, it still **requires human oversight**. A common pitfall is to let a scraper run unchecked; if a target website changes its layout, the script will break and the entire pipeline stalls. Plan a quick manual check at the start of each month, or set up a simple Slack alert for failed runs.
-
----
-
-## 8. Wrap‑Up
-
-By following this roadmap, you can turn mundane, time‑consuming tasks into a scalable side hustle that earns revenue with minimal daily effort. The key is to:
-
-1. Identify high‑value repetitive work.
-2. Leverage free or low‑cost tools to prototype.
-3. Package the solution with clear pricing.
-4. Automate the entire sales and delivery process.
-
-Start small, document everything, and grow your service as you validate demand. Automation isn’t just about saving time—it’s about unlocking new income streams while giving you more freedom to focus on the parts of work you truly enjoy.
+This workflow shows that a modest investment of a few hours to set up can create a reliable side income stream that runs continuously, with the only downside being the need to monitor and adjust the script when the source evolves.
