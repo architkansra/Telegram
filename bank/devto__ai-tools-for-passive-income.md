@@ -1,29 +1,50 @@
 # AI tools for passive income
 
-# Building a Hands-Off Content System with AI Tools
+# Building Passive Income with AI Tools: My Setup
 
-I started with a single niche site and a $20 monthly budget for AI subscriptions. The goal was not to replace a salary overnight; it was to build something that earns while I sleep.
+I sell three digital products that I did not write from scratch. The oldest one has earned roughly $1,400 over the last twelve months with almost no weekly maintenance. I did not build this by prompting an AI once and hitting publish. I built it by treating AI as a production assistant, not a replacement for judgment.
 
-## The pipeline
+Here is the actual stack and workflow I use, including the one trade-off that keeps me from scaling faster.
 
-I use a large language model to draft outlines and full articles. I feed it a keyword, a target audience, and a word-count target. For this system, I aim for 800 to 1,200 words per piece and publish three times a week. The model writes the draft, and I spend about twenty minutes editing for tone and factual accuracy before it goes live.
+## 1. The product: narrow digital guides
 
-For visuals, I generate images using an image synthesis tool. I set a fixed aspect ratio and a consistent style prompt so every article looks like it belongs to the same publication. I also run top-performing articles through a voice synthesis tool to create short audio versions, which I embed at the top of the page.
+I create short PDF guides—usually 15 to 30 pages—on very specific problems. Examples: a setup checklist for freelance bookkeeping, a template pack for Notion project boards, and a reference guide for async remote meetings. Narrow topics convert better than broad ones because buyers know exactly what they are getting.
 
-To keep the process hands-off, I connect a Google Sheet to my CMS through an automation platform. When I add a new topic to the sheet, the automation triggers the draft, pulls in the generated image, and schedules the post. I do not touch the publish button for routine content.
+My process:
 
-## Monetization layer
+1. **Topic selection.** I pick a problem I have solved personally at least three times. If I have not lived it, I cannot edit the AI output for accuracy.
+2. **Outline with AI.** I paste my rough notes into an AI writing tool and ask for a chapter outline. I delete half the suggestions and reorder the rest based on what actually worked for me.
+3. **Draft section by section.** I prompt for one section at a time, giving it my own examples and data. I never paste a full-book prompt and hope for the best.
+4. **Heavy edit.** I rewrite every introduction and conclusion. AI tends to be generic there, and generic openings kill trust.
+5. **Design.** I lay out the PDF in Canva using a simple two-column template. I generate cover art with Midjourney, then refine it in Canva so the text is readable at thumbnail size.
+6. **Listing.** I upload the PDF to Gumroad, set the price at $19, and write the sales page myself. I include a table of contents and a refund policy.
 
-Every article contains at least one affiliate link. I use Amazon Associates for physical products and direct software affiliate programs for digital tools. I disclose the relationships in a short line at the end of each post.
+## 2. The traffic: evergreen content, not social churn
 
-Once a section of the site reaches about 10,000 monthly pageviews, I add display ads through a standard ad network. I also package the best-performing articles into a $9 PDF checklist. The checkout page is hosted on a digital product platform, and the delivery link is sent automatically after purchase.
+I do not rely on daily posting. I write two or three long-form articles per year that answer the same search questions my buyers ask. I link to the product inside the article and in a pinned resource box.
 
-## Maintenance loop
+I also maintain a simple email sequence. When someone downloads a free checklist, they get four automated emails over two weeks. The last email offers the paid guide. I built the sequence in MailerLite and connected Gumroad to it with Zapier so a purchase automatically tags the customer and stops the sales emails.
 
-I review Google Search Console once a month. I prune pages with zero impressions after ninety days and refresh the ones that are slipping in position. I check affiliate links quarterly to make sure prices and product names still match. The total upkeep is about five hours per month.
+## 3. The audio/video layer: faceless content assets
 
-## One honest limitation
+For one product, I recorded a companion video course. I did not appear on camera. My workflow:
 
-The system does not run itself forever. Search algorithms change, affiliate programs adjust commission rates, and AI-generated content can drift into repetition if you do not edit it. You still need to monitor performance and intervene when a page stops earning.
+- Write the script in the same AI tool, then cut it by 30 percent.
+- Generate voiceover with ElevenLabs using a voice I tested for clarity.
+- Assemble stock footage and screen recordings in Descript.
+- Export and upload to Gumroad as a bundled download.
 
-If you treat AI as the writer and yourself as the editor and operator, the math works. If you expect the tools to build and guard the business without oversight, the income stops the moment something breaks.
+The entire course took about six hours to produce and is priced at $49. It sells less frequently than the PDF, but the average order value is higher.
+
+## 4. The numbers I track
+
+- **Time to first sale:** usually three to six weeks after listing.
+- **Monthly maintenance:** under two hours, mostly answering customer emails.
+- **Platform fees:** Gumroad takes 10 percent plus payment processing; MailerLite is free up to 1,000 subscribers.
+- **Refund rate:** under 5 percent across all products.
+
+I reinvest most earnings into the next product rather than ads.
+
+## The honest trade-off
+
+AI makes drafting fast, but it does not make the product trustworthy. Buyers can tell when a guide feels assembled rather than authored. I spend roughly as much time editing AI output as I would writing from scratch, and I
