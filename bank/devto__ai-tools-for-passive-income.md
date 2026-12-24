@@ -1,54 +1,53 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# Building a Small Passive Income Stream With AI Tools
 
-I have built several streams that generate money without daily hands‑on work. Below are the tools I use, the concrete steps I follow, and the numbers that show how they pay off.
+I wanted to see if AI could actually earn money while I slept, so I built a small niche content site using mostly AI-generated drafts. It is not a get-rich-quick machine. It is a low-maintenance site that makes a few hundred dollars a month from affiliate links and display ads, and it runs on a repeatable workflow I can explain without hype.
 
-## Automated Content Generation
+Here is exactly what I used, what I did, and what I would change if I started over.
 
-**Tools**: OpenAI API, Ghost publishing platform, Google AdSense  
-**Steps**:
-1. Write a prompt that asks the model to produce a 1,200‑word article on a high‑traffic niche keyword.  
-2. Use a Python script to send the prompt, receive the text, and format it with the Ghost API.  
-3. Schedule the article to publish automatically on a Ghost blog that is connected to AdSense.  
+## The Stack I Actually Use
 
-**Numbers**:  
-- API cost: $200 per month for about 10,000 tokens.  
-- Output: 10 articles per week.  
-- Average AdSense earnings per article: $5.  
-- Weekly revenue: roughly $200, which covers the API cost and leaves a small surplus.
+I keep the tool list short. More tools mean more subscriptions and more things to break.
 
-## Digital Products with AI‑Assisted Writing
+- **AI writing:** An AI writing assistant for drafting long-form articles. I give it an outline and a target word count, then I rewrite the introduction and every conclusion myself.
+- **AI images:** An image generator for featured images and in-post illustrations. I use the same visual style across the site so it does not look like a stock-photo collage.
+- **Website:** WordPress on a shared hosting plan. It costs about five dollars a month and I own the files.
+- **Monetization:** Amazon Associates and one display ad network. I do not sell courses or coaching.
+- **Keyword research:** A basic SEO tool to check search volume and competition before I write anything.
 
-**Tools**: Notion, GPT‑4, Gumroad  
-**Steps**:
-1. Create a template in Notion that outlines the structure of a 30‑page ebook (intro, 5 chapters, conclusion, resources).  
-2. Use GPT‑4 to flesh out each chapter, then copy the text into the Notion template.  
-3. Export the finished manuscript as a PDF, upload it to Gumroad, set the price at $9.99.  
+Total monthly cost: roughly sixty-five dollars.
 
-**Numbers**:  
-- Time to produce one ebook: about 12 hours of prompt engineering and editing.  
-- Monthly sales: 100 units.  
-- Gross revenue: $999, after Gumroad fees (~5 %).  
+## The Workflow
 
-## No‑Code Micro‑SaaS
+I follow the same process for every new article.
 
-**Tools**: Bubble, Zapier, Stripe  
-**Steps**:
-1. Build a simple web app in Bubble that lets freelancers generate invoices from a spreadsheet.  
-2. Connect the app to Zapier, which watches a Google Sheet for new rows and automatically creates an invoice in Stripe.  
-3. Set a monthly subscription price of $15.  
+**Step 1: Pick a micro-topic.**  
+I target long-tail questions with under 500 monthly searches and low domain authority in the top results. Example: "best grow lights for apartment basil" instead of "gardening tips."
 
-**Numbers**:  
-- Monthly Bubble cost: $25.  
-- Zapier free tier covers the automation for up to 100 tasks per month.  
-- After three months of steady traffic, I have 20 paying users.  
-- Monthly recurring revenue: $300, which more than offsets the $25 platform fee.
+**Step 2: Generate the draft.**  
+I paste my outline into the AI writer and ask for 1,000 to 1,500 words. I tell it to avoid fluff phrases like "in today's digital world" and "it is important to note." The first draft is usually 60 percent usable.
 
-## Honest Limitation
+**Step 3: Edit for voice and accuracy.**  
+I read the draft aloud and cut anything that sounds generic. I add one specific detail the AI would not know, such as a brand I tested or a measurement from my own setup. I also fact-check every product claim, because AI will invent features and prices.
 
-The biggest trade‑off is the upfront time investment. Each of these systems requires weeks of configuration, testing, and fine‑tuning before it begins to produce reliable income. While the long‑term cash flow can be attractive, the early months may show little or no profit, and the initial cash outlay for tools can be a burden.
+**Step 4: Create images.**  
+I generate one featured image and two in-post illustrations. I keep the aspect ratio consistent and add alt text that describes the image, not just the keyword.
 
-## Bottom Line
+**Step 5: Publish and link.**  
+I add affiliate links to products I have actually used or can verify exist. I link internally to two other articles on the site. I schedule the post for Tuesday morning.
 
-By combining AI‑driven content creation, digital product sales, and no‑code automation, I have turned a few hours of weekly maintenance into a steady stream of passive earnings. The key is to pick a toolset that matches your skill set, automate the repetitive steps, and be patient while the system matures.
+**Step 6: Repeat.**  
+I publish one article per week. After three months, I have a library of twelve articles. After six months, I have twenty-four.
+
+## What the Numbers Look Like
+
+After six months of publishing one article per week, my site earned roughly $320 in a single month. Half came from affiliate commissions and half from display ads. The traffic is mostly search-driven, so I am not posting on social media every day.
+
+The time investment drops after the first month. The first four articles took me about three hours each because I was learning the tools. By article twelve, I was down to ninety minutes per post, including image generation and formatting.
+
+## The Honest Limitation
+
+The biggest trade-off is that AI-written content tends to sound average unless you heavily edit it. If you publish raw AI drafts, your bounce rate will be high and Google will eventually stop sending traffic. I spend as much time editing as I do generating, which means this is not passive income in the beginning. It is front-loaded work that becomes more passive over time.
+
+If you
