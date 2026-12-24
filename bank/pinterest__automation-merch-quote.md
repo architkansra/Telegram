@@ -1,34 +1,40 @@
 # Automation merch quote
 
-# The "Done-For-You" Quote Business: How I Built an Automated Merch System
+# Automating Quote Merch Designs for Pinterest
 
-I first encountered the idea of automated merchandise while scrolling through a design forum late one night. The concept was simple: create a system that could generate, list, and manage products without constant manual input. I had dabbled in print-on-demand before, but the idea of true automation—where the machine handles the repetitive grind while I focus on strategy—was irresistible.
+I batch-generate quote merch designs in a spreadsheet before they ever touch a design canvas. My setup treats each quote as a data row and each design as an output variable, which lets me produce dozens of Pinterest-ready images in one run instead of drawing them one by one.
 
-## The Workflow I Built
+Here is the system I use, with the exact tools and steps I follow.
 
-My setup rests on three core pillars: design generation, listing automation, and order fulfillment.
+## The tool stack
 
-**Design Generation**
-I use a combination of vector graphic software and a script that pulls random motivational phrases from a curated database. The script formats the text into a few standard sizes—typically 11x17 inches for posters and smaller formats for apparel. I’ve found that sticking to a limited set of fonts and color palettes keeps the output cohesive, even when the phrases change. The script outputs SVG files, which I can then upload directly to my production platforms.
+- **Google Sheets:** Holds the quote database, author attribution, category tags, and background color hex codes.
+- **Canva:** Houses the master design template with locked brand elements and a single placeholder text box for the quote.
+- **Make.com:** Pulls rows from the sheet, merges them into the Canva template via the Canva API, and exports finished images.
+- **Printful or Printify:** Receives the final image files for apparel, mugs, or posters.
+- **Tailwind or Pinterest’s native scheduler:** Queues the pins to product pages.
 
-**Listing Automation**
-Once the designs are ready, I use a scheduling tool that interfaces with my storefront APIs. I set up templates for titles, tags, and descriptions. The tool pulls the design file, applies my pre-written copy blocks, and pushes the product live. I can queue up a month’s worth of designs in a single afternoon. The system handles the SEO metadata, though I still review the tags occasionally to ensure they align with current search trends—though “current” is a relative term here; I aim for evergreen phrases that won’t feel dated in six months.
+## The workflow
 
-**Fulfillment**
-The beauty of the print-on-demand model is that I never touch the inventory. When a customer orders a hoodie or a mug, the provider prints and ships it. My role is to monitor the dashboard for any fulfillment errors and to engage with customers if a question arises. It’s a hands-off approach, but it isn’t zero-maintenance.
+**Step 1: Build the quote sheet**  
+I keep a running list of 200 to 400 quotes. Each row includes the quote text, source, and a category tag such as fitness, writing, or minimalism. I also add two columns for background color and text color so the automation can alternate palettes without manual design work.
 
-## The Honest Trade-Off
+**Step 2: Create one master template**  
+I design a single Pinterest vertical pin at 1000 × 1500 pixels. The quote text box is the only editable element. I lock the logo placement, margins, and font pairings so every automated output looks consistent.
 
-There is a limitation I’ve learned to live with: the lack of true creative control in the moment of generation. Because the designs are algorithmic, I can’t spontaneously capitalize on a cultural moment or a sudden surge of interest in a specific style. The system is great for consistent output, but it can’t “feel” the zeitgeist. I’ve had to accept that some quarters will underperform simply because the algorithm didn’t guess right, and I’ve learned to buffer those dips with evergreen content that performs steadily over time.
+**Step 3: Connect the sheet to the template**  
+In Make.com, I set up a scenario that watches the Google Sheet for new rows. When a row is added, it sends the quote text and color values to Canva, generates the image, and saves the exported PNG to a designated folder. I run this in batches of 50 designs per session.
 
-## Getting Started
+**Step 4: Upload to print-on-demand**  
+I upload the exported images to Printful or Printify, assign them to products, and set retail prices. I typically mark up base costs by 2.5x to 3x to cover ad spend and platform fees.
 
-If you’re looking to set something similar up, here’s the skeleton I’d recommend:
+**Step 5: Create and schedule pins**  
+Each product gets three pin variations: a close-up of the product, a lifestyle mockup, and a quote-only graphic. I schedule them at staggered intervals—usually one pin per day per design across a two-week cycle—so the same product does not appear back-to-back in followers’ feeds.
 
-1.  **Database:** Create a spreadsheet of 50 to 100 phrases. Keep them positive, short, and versatile.
-2.  **Template:** Design one master template in your graphic tool of choice. Leave placeholders for the text and maybe a small graphic element.
-3.  **Script:** Learn the basics of a scripting language (Python or even advanced Excel macros can work) to swap the text into the template automatically.
-4.  **Platform:** Choose a print-on-demand service that offers an API or easy upload process.
-5.  **Scheduler:** Set up a simple automation (Zapier or a custom cron job) to push the finished files to your store.
+## Numbers I track
 
-It takes a weekend to get the first cycle running, and then the maintenance is mostly checking analytics and refreshing the phrase list every few months. It won’t make you rich overnight, but it’s a reliable way to generate passive income streams that don’t require you to be glued to a computer screen every day.
+I measure output by volume and click-through. A typical batch produces 50 images in under 20 minutes. Once live, I expect a click-through rate between 0.5% and 2% depending on the niche. If a design does not generate clicks after 30 to 45 pins, I retire it and replace the quote.
+
+## The honest limitation
+
+Automation multiplies output, but it does not multiply judgment. If the quote is weak or the font pairing is off, the system simply produces hundreds of mediocre pins faster. I still review every quote and spot-check every fifth image before it goes to Pinterest; otherwise the volume becomes noise.
