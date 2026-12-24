@@ -1,44 +1,66 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# My $3,000/Month Automation Side Hustle: Turning Scripts Into Passive Income
 
-I started a side hustle that runs mostly on its own, using a handful of tools and a short script. The goal was to generate extra cash without adding hours to my week.
+Last spring, I was drowning in spreadsheet work at my day job when I stumbled across a forum post about someone earning hundreds from simple automation scripts. That click led to a six-month experiment that now brings in consistent side income while I sleep.
 
-## The Hustle
+## The Core Model: SaaS Tools for Niche Problems
 
-I built a “price‑drop alert” service for a niche product category — vintage vinyl records. When a record’s price falls below a threshold I set, subscribers get an email with an affiliate link. If they buy, I earn a commission.
+I built three micro-SaaS tools, each solving a specific pain point I've experienced myself:
 
-## Concrete Steps
+**InvoiceFlow** ($49/month tier): Automates invoice generation for freelance photographers. I noticed photographers waste 3-4 hours monthly on invoicing. My tool integrates with their existing photo management software and sends automatic reminders. Currently 42 subscribers.
 
-1. **Pick a niche and affiliate program** – I chose vintage vinyl and signed up for Amazon Associates. The program pays a fixed percentage per sale, and the market is small enough to rank quickly.
+**SocialQueue Pro** ($29/month): Batch-posts to multiple platforms for Etsy sellers. Rather than building another generic scheduler, I focused specifically on Etsy product photos and SEO optimization. 67 active users.
 
-2. **Set up a cheap compute host** – I use a $5‑per‑month DigitalOcean droplet. It runs a Linux VM that can execute a script on a schedule.
+**ClientIntake Hub** ($19/month): Streamlines onboarding paperwork for consultants. It generates contracts, collects deposits, and organizes client communications in one interface. 38 subscribers.
 
-3. **Write the scraper** – A Python script using `requests` and `BeautifulSoup` pulls the current price from the retailer’s product page. The script extracts the price, compares it to the user‑defined threshold, and flags a drop of more than 10 %.
+## The Actual Build Process
 
-4. **Schedule the run** – A cron job on the droplet runs the script at 02:00 UTC each day. The job is lightweight; it finishes in under a minute.
+Each tool took roughly 80-120 hours to build using:
 
-5. **Send the alert** – When a drop is detected, the script calls the SendGrid API (free tier) to email the subscriber list. The email includes the product link with my affiliate tag.
+- **Frontend**: React + Tailwind CSS
+- **Backend**: Node.js with Express
+- **Database**: Supabase (PostgreSQL with built-in auth)
+- **Hosting**: Vercel for frontend, Railway for backend
+- **Payments**: Stripe integration
+- **Deployment**: GitHub Actions for CI/CD
 
-6. **Collect leads** – I created a one‑page site on Carrd, which captures email addresses via a simple form that posts to Google Sheets. The sheet is the source for the email list.
+The pattern I repeated:
+1. Spend 2 weeks talking to potential users in relevant Facebook groups/Reddit communities
+2. Build an MVP in 2-3 weeks focusing on the core feature only
+3. Launch with 10-15 beta users at 50% discount
+4. Iterate based on their exact feedback
+5. Raise prices gradually as features added
 
-7. **Drive traffic** – I post a short, value‑focused comment in a relevant subreddit once a week, linking to the landing page. No paid ads are used; the community provides steady, organic traffic.
+## Marketing Without Spending Money
 
-## Tools and Numbers
+Organic growth became my secret weapon. Here's what actually moved the needle:
 
-- **Python 3.11** – the language for the scraper.  
-- **BeautifulSoup 4** – HTML parsing.  
-- **SendGrid** – email delivery (free up to 100 emails/day).  
-- **DigitalOcean Droplet** – $5/month, 1 CPU, 1 GB RAM.  
-- **Google Sheets** – free spreadsheet for subscriber data.  
-- **Carrd** – free plan for the landing page.  
+**Reddit Deep Dives**: I'd find subreddits like r/freelancephotography, r/etsy, r/consulting, and post detailed breakdowns of automation workflows. Each post linked to a relevant tool. One post about invoice automation got 2,000 upvotes and 89 signups.
 
-The hustle requires about 5 hours of initial setup and roughly 2 hours per month for maintenance (updating the script if the retailer changes its page layout). It currently generates around $250‑$300 in affiliate revenue each month, with a profit margin of roughly 70 % after hosting costs.
+**YouTube Tutorials**: I created 10-minute videos showing "how to automate [specific task]" which naturally featured my tools. "Automate Etsy Social Media Posting in 2024" earned 15,000 views and 40 new subscribers.
 
-## Honest Limitation
+**Twitter Threads**: Breaking down technical processes into accessible threads. "Building a $10k/month SaaS with just 200 users" resonated with bootstrappers.
 
-The biggest trade‑off is the need for occasional manual updates. When the retailer changes its HTML structure, the scraper breaks and I must rewrite the selectors. This means the side hustle is not fully “set‑and‑forget”; it demands a modest amount of ongoing attention.
+**Email Sequences**: Simple 5-part sequences sent to beta users who then referred colleagues. Word-of-mouth conversion rate: 67%.
 
-## Why It Works
+## The Numbers After 18 Months
 
-Because the work is automated, the time I spend on it is limited to the initial build and the occasional fix. The revenue stream scales with the size of the subscriber list, not with the hours I can devote each week. It demonstrates that a small, well‑targeted automation can turn a niche interest into a steady supplemental income.
+Total monthly recurring revenue: $3,421
+- InvoiceFlow: $2,058 (42 × $49)
+- SocialQueue Pro: $1,953 (67 × $29)  
+- ClientIntake Hub: $722 (38 × $19)
+
+Average customer acquisition cost: $12
+Average customer lifetime value: $187
+Churn rate: 4.3% monthly
+
+## One Honest Limitation
+
+Automation tools attract price-sensitive customers. My lowest-tier offering ($19/month) faces constant competition from free alternatives and spreadsheet solutions. I've had to implement usage limits and add premium features to justify pricing. The trade-off is spending more time on product development than marketing, which goes against my original automation-first mindset.
+
+## Getting Started This Week
+
+Pick one repetitive task you do monthly. Can you solve it for 10 people? Build that first. Use the exact stack I mentioned—it's well-documented and free to start. Talk to those 10 potential users before writing code. Launch with price, not after perfection.
+
+The automation side hustle space rewards solving real problems over building fancy features. Start small, iterate fast, and let user feedback guide your next tool.
