@@ -32,11 +32,11 @@
   "last_commit": "013b50e2ee01c6d7063cd8a16716646be334a22a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "A Shopify abandoned-cart agent for digital template stores that escalates discou",
+    "topic": "IT Ministry puts out AI regulation consultation paper - The Hindu",
     "until": 0,
-    "started_by": "mastodon",
+    "started_by": "devto",
     "used_by": [
-      "mastodon"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -148,7 +148,8 @@
     "india-national-cricket-team-vs-sri-lanka-national-cricket-te": 1798136525.37947,
     "dutch-court-orders-meta-to-halt-sales-of-smart-glasses-in-th": 1798136547.3410378,
     "a-mastodon-paywall-that-sells-notion-templates-through-activ": 1798136591.9217062,
-    "a-shopify-abandoned-cart-agent-for-digital-template-stores-t": 1798136815.6311076
+    "a-shopify-abandoned-cart-agent-for-digital-template-stores-t": 1798136815.6311076,
+    "it-ministry-puts-out-ai-regulation-consultation-paper-the-hi": 1798137025.8814795
   },
   "warmup": {
     "last_run": "2026-12-24 17:59",
