@@ -1,34 +1,116 @@
 # Automation merch quote
 
-# The "Done-For-You" Quote Business: How I Built an Automated Merch System
+# Automating Your Merch Quote Process: A Practical Guide
 
-I first encountered the idea of automated merchandise while scrolling through a design forum late one night. The concept was simple: create a system that could generate, list, and manage products without constant manual input. I had dabbled in print-on-demand before, but the idea of true automation—where the machine handles the repetitive grind while I focus on strategy—was irresistible.
+When I first started selling custom apparel, every order felt like a mini project. I’d sketch a design, choose a print method, calculate material costs, and then draft a quote for the customer—all in my head and a spreadsheet. That chaos taught me one hard lesson: if you don’t automate the quoting workflow, you’ll spend more time on admin than on growing your brand. Below is the exact system I built, which reduces manual steps from 12 to 2 and cuts quote turnaround time from hours to minutes.
 
-## The Workflow I Built
+---
 
-My setup rests on three core pillars: design generation, listing automation, and order fulfillment.
+## 1. Map Your Quote Variables
 
-**Design Generation**
-I use a combination of vector graphic software and a script that pulls random motivational phrases from a curated database. The script formats the text into a few standard sizes—typically 11x17 inches for posters and smaller formats for apparel. I’ve found that sticking to a limited set of fonts and color palettes keeps the output cohesive, even when the phrases change. The script outputs SVG files, which I can then upload directly to my production platforms.
+Before you can automate, you need to know what data changes per order. Typical variables for merch quotes are:
 
-**Listing Automation**
-Once the designs are ready, I use a scheduling tool that interfaces with my storefront APIs. I set up templates for titles, tags, and descriptions. The tool pulls the design file, applies my pre-written copy blocks, and pushes the product live. I can queue up a month’s worth of designs in a single afternoon. The system handles the SEO metadata, though I still review the tags occasionally to ensure they align with current search trends—though “current” is a relative term here; I aim for evergreen phrases that won’t feel dated in six months.
+| Variable | Example | Why it matters |
+|----------|---------|----------------|
+| Item type | T‑shirt, hoodie, mug | Different sizes, materials, and printing methods |
+| Print area | Front, back, sleeve | Affects ink usage and cost |
+| Color | White, black, pastel | Some colors cost more due to dye or base material |
+| Quantity | 1, 10, 50, 100+ | Bulk discounts change per‑unit cost |
+| Print method | DTG, screen, sublimation | Different equipment and setup fees |
+| Shipping destination | Domestic, international | Variable shipping rates |
 
-**Fulfillment**
-The beauty of the print-on-demand model is that I never touch the inventory. When a customer orders a hoodie or a mug, the provider prints and ships it. My role is to monitor the dashboard for any fulfillment errors and to engage with customers if a question arises. It’s a hands-off approach, but it isn’t zero-maintenance.
+Write each variable on a sticky note and place it on a whiteboard. This visual map will guide the automation logic.
 
-## The Honest Trade-Off
+---
 
-There is a limitation I’ve learned to live with: the lack of true creative control in the moment of generation. Because the designs are algorithmic, I can’t spontaneously capitalize on a cultural moment or a sudden surge of interest in a specific style. The system is great for consistent output, but it can’t “feel” the zeitgeist. I’ve had to accept that some quarters will underperform simply because the algorithm didn’t guess right, and I’ve learned to buffer those dips with evergreen content that performs steadily over time.
+## 2. Build a Master Quote Sheet
 
-## Getting Started
+I use Google Sheets because of its built‑in scripting and easy sharing. The sheet has three key tabs:
 
-If you’re looking to set something similar up, here’s the skeleton I’d recommend:
+1. **`Pricing Engine`** – holds the raw cost data and formulas.
+2. **`Quote Template`** – a pre‑formatted PDF layout.
+3. **`Orders`** – the live feed of incoming requests.
 
-1.  **Database:** Create a spreadsheet of 50 to 100 phrases. Keep them positive, short, and versatile.
-2.  **Template:** Design one master template in your graphic tool of choice. Leave placeholders for the text and maybe a small graphic element.
-3.  **Script:** Learn the basics of a scripting language (Python or even advanced Excel macros can work) to swap the text into the template automatically.
-4.  **Platform:** Choose a print-on-demand service that offers an API or easy upload process.
-5.  **Scheduler:** Set up a simple automation (Zapier or a custom cron job) to push the finished files to your store.
+### 2.1 Pricing Engine
 
-It takes a weekend to get the first cycle running, and then the maintenance is mostly checking analytics and refreshing the phrase list every few months. It won’t make you rich overnight, but it’s a reliable way to generate passive income streams that don’t require you to be glued to a computer screen every day.
+| Item | Base Cost (USD) | Print Cost (USD) | Bulk Discount % |
+|------|-----------------|------------------|-----------------|
+| T‑shirt | 5.00 | 1.50 | 10 |
+| Hoodie | 8.00 | 2.00 | 12 |
+| Mug | 3.50 | 0.80 | 8 |
+
+Add a column for shipping cost per destination, then use a nested `IF` formula to apply bulk discounts:
+
+```excel
+=IF(B2>=50, B2*(1-0.12), B2)
+```
+
+### 2.2 Quote Template
+
+Using Google Docs’ “Template Builder” add placeholders (e.g., `{{CustomerName}}`, `{{TotalPrice}}`). Convert the final doc to PDF via the built‑in “Download as PDF” command.
+
+### 2.3 Orders Tab
+
+Columns:
+- Order ID
+- Customer Email
+- Item
+- Print Area
+- Color
+- Quantity
+- Destination
+- Status (Pending, Sent, Approved)
+
+When a new row appears, it triggers the automation.
+
+---
+
+## 3. Automate With Zapier
+
+Zapier acts as the middleman between the Orders tab, the Pricing Engine, and your email system. Create a Zap with the following steps:
+
+1. **Trigger**: *New Spreadsheet Row* in Google Sheets (Orders tab).
+2. **Action**: *Lookup Spreadsheet Row* in Pricing Engine to fetch base and print costs.
+3. **Action**: *Formatter* → *Numbers* to calculate total cost:
+   ```text
+   Total = (Base + Print) * Quantity * (1 - BulkDiscount)
+   ```
+4. **Action**: *Google Docs* → *Create Document from Template* (Quote Template). Map placeholders to the corresponding order fields.
+5. **Action**: *Google Drive* → *Upload File* to store the PDF in a folder named by Order ID.
+6. **Action**: *Gmail* → *Send Email* to the customer with the PDF attached and a friendly message.
+
+With this setup, a new order pops into the sheet, and within seconds a polished quote lands in the customer’s inbox.
+
+---
+
+## 4. Test and Iterate
+
+- **Dry Run**: Input a handful of test orders with varying quantities and destinations. Verify that the PDF displays correct prices and that the email opens correctly.
+- **Error Handling**: Add a Zap “Filter” step that checks for missing data (e.g., no Quantity). If any required field is blank, the Zap stops and sends you a notification.
+- **Review**: Every week, audit the last 10 quotes to confirm pricing accuracy. Adjust the bulk discount percentages if you notice margin drift.
+
+---
+
+## 5. One Honest Limitation
+
+Automation can’t replace human judgment for unusual requests—like custom artwork or special packaging. If a customer needs a non‑standard print area or a gift wrap option, you’ll still need to manually intervene. The best practice is to flag these orders in the spreadsheet and set a reminder to follow up personally.
+
+---
+
+## 6. Quick‑Start Checklist
+
+| ✅ | Task | Tool |
+|---|------|------|
+| 1 | List all quote variables | Whiteboard |
+| 2 | Create Pricing Engine | Google Sheets |
+| 3 | Design Quote Template | Google Docs |
+| 4 | Build Zapier workflow | Zapier |
+| 5 | Test with sample orders | All tools |
+| 6 | Set up weekly audit | Google Sheets |
+| 7 | Train team on flagging special orders | Internal SOP |
+
+---
+
+### Final Thought
+
+By turning a handful of manual calculations into a seamless, automated flow, I freed up three hours each week to focus on design and customer engagement. The key is to start small—automate the most repetitive part of the process—and then expand. Once you have the foundation, adding new product lines or shipping options is just a matter of updating the Pricing Engine and tweaking a few Zap steps. Happy automating!
