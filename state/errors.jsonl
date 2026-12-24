@@ -1,5 +1,3 @@
-{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-23-085232-india-u-s-and-eight-other-nations-sign-declaration-to-safegu.md", "heal": "", "ts": "2026-12-23T08:52:33Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: the further mis-adventures of cliff booth) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T09:03:13Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: സിംബാബ്വെ ദേശീയ ക്രിക്കറ്റ് ടീം) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T09:04:39Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-23T09:05:44Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-23T09:16:23Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-24T11:30:21Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-24T11:33:24Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI Model Improves Testicular Torsion Diagnosis on Ultrasound) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T11:36:45Z"}
+{"type": "error", "work": "devto", "detail": "dev.to fail: HTTPStatusError: Client error '401 Unauthorized' for url 'https://dev.to/api/articles'\nFor more information check: https://developer.mozi", "heal": "agle run me auto-retry", "ts": "2026-12-24T12:27:57Z"}
+{"type": "error", "work": "devto", "detail": "dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-24-122814-bring-third-party-guardrails-to-your-ai-agents-in-amazon-bed.md", "heal": "", "ts": "2026-12-24T12:28:16Z"}
