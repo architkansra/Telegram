@@ -32,15 +32,14 @@
   "last_commit": "2adcd528b852848a8b857966cf09289da9d1bc7d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Getting Started with Open Models",
+    "topic": "Tetris and Pong could slow down AI cyberattacks, researchers say - Mashable",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "show-hn-tracking-hn-sentiment-on-ai-labs-and-their-models": 1798060167.4449854,
     "i-built-an-agentic-video-editor-without-reading-the-code-ope": 1798061046.4836547,
     "inside-anthropic-ai-agents-run-the-show-and-humans-try-to-ca": 1798063903.2129602,
     "the-new-ai-hacking-tools-that-are-accelerating-cyber-attacks": 1798064497.5710003,
@@ -169,7 +168,8 @@
     "an-n8n-workflow-that-scrapes-new-chrome-web-store-extensions": 1798144826.8139021,
     "a-shopify-app-that-writes-regret-minimization-email-sequence": 1798144891.0184875,
     "love-letters-nicknames-openai-reveals-new-details-about-ai-a": 1798145781.70399,
-    "getting-started-with-open-models": 1798146047.1522048
+    "getting-started-with-open-models": 1798146047.1522048,
+    "tetris-and-pong-could-slow-down-ai-cyberattacks-researchers-": 1798146832.120064
   },
   "warmup": {
     "last_run": "2026-12-24 20:19",
