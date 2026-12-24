@@ -1,33 +1,74 @@
 # AI agent workflows
 
-# How I Built a 4-Agent Workflow That Actually Ships Work (and Where It Breaks)
+# How I Chain Four AI Agents Into a Content Pipeline That Actually Ships
 
-I spent three weeks wiring agents together before I stopped treating them like chatbots and started treating them like a small engineering team. The difference shows up in the output. A single agent with a long prompt will happily produce a confident, well-formatted answer that is wrong in a way you only notice two days later. A pipeline of four agents, each with a narrow job and a hard contract, catches most of those failures before they reach me.
+I spent three months running a single-agent setup that kept stalling halfway through long articles, and the failure mode was always the same: the model would confidently produce a beautifully formatted draft that quietly dropped three of the ten points I asked for. The fix was not a bigger model. It was splitting the job into four small agents with strict contracts between them, and forcing each one to hand off structured data instead of prose.
 
-Here is the workflow I run today, what each piece does, and the one trade-off I have not solved.
+Here is the exact pipeline I run now, the tools I use, and the one place it still bites me.
 
-## The Four Agents
+## The four agents and what each owns
 
-**1. Planner.** Input: a one-sentence task. Output: a JSON list of subtasks with dependencies and a "done condition" for each. It does not do the work. It only decomposes. I cap it at six subtasks; beyond that the plan drifts.
+1. **Research agent** — takes a topic and returns a JSON list of claims, each with a source URL and a one-line evidence quote.
+2. **Outline agent** — takes the claim list and returns a numbered outline where every section maps to at least one claim.
+3. **Draft agent** — takes one outline section at a time and returns markdown for just that section, never the whole article.
+4. **Editor agent** — takes the assembled draft and returns a diff-style list of cuts, merges, and rewordings.
 
-**2. Researcher.** Input: one subtask plus a list of allowed sources. Output: a short brief with cited facts. No opinions, no synthesis. If it cannot find a source for a claim, it must say so.
+Each agent is a single function call with a Pydantic schema. No agent is allowed to see the full article except the editor. That constraint is what killed the "drop points halfway" problem.
 
-**3. Executor.** Input: a subtask plus the researcher's brief. Output: the artifact — code, copy, a draft, a config. This is the only agent allowed to write to disk or call external APIs, and only inside a sandbox.
+## The stack
 
-**4. Reviewer.** Input: the artifact plus the original done condition. Output: pass, fail, or fail-with-reason. On fail, the task loops back to the Executor with the reason attached. Three strikes and it escalates to me.
+- **Python 3.11** with `pydantic` v2 for schemas
+- **OpenAI chat completions** with function calling, `gpt-4o` for research and editor, `gpt-4o-mini` for outline and draft
+- **Redis** as the queue between stages, with a 90-second visibility timeout
+- **n8n** only as the trigger layer; the logic lives in Python, not in no-code nodes
 
-## The Contracts Matter More Than the Models
+I tried building the whole thing in n8n first. It worked for a demo and collapsed the moment I needed retries with backoff. Python plus a queue is boring and that is the point.
 
-The thing that made this work was not a better model. It was making every handoff a typed object instead of free text. Planner outputs a list of `{id, task, depends_on, done_when}`. Researcher outputs `{claims: [{text, source}], gaps: []}`. Executor outputs `{artifact, assumptions}`. Reviewer outputs `{verdict, reason, next_action}`.
+## The contracts
 
-When I let agents pass prose to each other, they paraphrased, dropped constraints, and invented requirements. With typed handoffs, the downstream agent has nothing to misread. The cost was real: I had to write validators and reject malformed outputs, which added about 40 lines of glue code per agent. It was the best 160 lines I have written.
+The research agent's schema is the most important one, because everything downstream trusts it:
 
-## The Numbers
+```python
+from pydantic import BaseModel, HttpUrl, Field
 
-On a typical content task — research a topic, write a 900-word post, review it — the pipeline runs in about 90 seconds and makes roughly 12 model calls. Cost lands near $0.08 per finished piece. Before this, I was doing the same job in about 40 minutes of my own time. The agents are not faster in wall-clock terms than a focused human, but they run while I am doing something else, and they do not skip the research step, which is the part I used to skip.
+class Claim(BaseModel):
+    statement: str = Field(min_length=20)
+    source: HttpUrl
+    evidence: str = Field(min_length=10, max_length=400)
 
-## The One Thing I Have Not Fixed
+class ResearchOutput(BaseModel):
+    claims: list[Claim] = Field(min_length=5, max_length=15)
+```
 
-Compounding error. Each agent's output becomes the next agent's input, and a small hallucination early — say, the Researcher fabricates a statistic that looks plausible — can survive the Reviewer if the Reviewer only checks against the done condition and not against reality. I have mitigated this by forcing the Researcher to include a source URL for every claim and having the Reviewer reject any artifact that cites a claim without a URL. It does not eliminate the problem. It moves the failure from "confident wrong answer" to "refused to finish," which is a better place for a failure to land but still a failure.
+Two details matter more than they look. The `evidence` field is capped at 400 characters, which forces the model to quote instead of paraphrasing. The `min_length=5` on `claims` means a thin topic fails loudly instead of producing a hollow article.
 
-The honest trade-off: this pipeline is slower to set up than a single prompt, costs more per task than a single call, and still needs me to read the Reviewer's escalations. It earns its keep on tasks I would otherwise procrastinate on, not on tasks I could do in five minutes. I keep a one-shot prompt around for those.
+The outline agent receives only the claim list and returns:
+
+```python
+class Section(BaseModel):
+    heading: str
+    claim_indices: list[int]  # references into the claim list
+
+class Outline(BaseModel):
+    sections: list[Section] = Field(min_length=4, max_length=8)
+```
+
+The `claim_indices` field is the glue. The draft agent, when it writes section three, gets only the claims whose indices appear in section three. It cannot accidentally invent a statistic for another section because it never sees the other claims.
+
+## The retry and cost logic
+
+Each stage has three retries with exponential backoff: 2s, 8s, 32s. If a stage fails three times, the job lands in a dead-letter list in Redis with the full payload, and I get a Slack ping. In practice, retries fire about 6% of the time, almost always on the research agent when a source URL 404s.
+
+Cost per finished article averages $0.11. Breakdown on the last hundred runs: research $0.06, outline $0.01, draft $0.03 across four to six section calls, editor $0.01. Runtime is roughly four minutes end to end, mostly waiting on the model.
+
+## The editor agent and why it is not optional
+
+The draft agent is told to be thorough and tends to overwrite. The editor agent receives the full draft and a checklist: cut any sentence that does not trace to a claim, merge sections under 150 words, flag any heading that has no supporting claim. It returns a list of edits, not a rewritten article. A small Python function applies the edits. Keeping the editor's output as a diff rather than a full rewrite is what keeps the voice consistent across sections.
+
+## Where it still breaks
+
+Here is the honest part. The pipeline assumes the research agent finds real sources. When the topic is narrow or recent, it will sometimes return a URL that exists but does not say what the evidence quote claims. My schema cannot catch that, because the quote is grammatically fine. I catch roughly one in five of these by spot-checking, and I have not found a clean automated fix. Adding a verification agent that fetches each URL and checks the quote exists on the page would work, but it would double runtime and add about $0.04 per article. I have not decided whether that trade is worth it.
+
+So the limitation is simple: the pipeline is fast and cheap because it trusts its first source. On broad topics that trust is earned. On niche topics it is a gamble, and I still read every finished article before it ships.
+
+## If you want to build this
