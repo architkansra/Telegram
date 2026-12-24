@@ -1,6 +1,4 @@
 {"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (5 campaigns)", "ts": "2026-12-24T20:19:46Z"}
-{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-24T20:19:46.902035+00:00"}
-{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (5 campaigns)", "ts": "2026-12-24T20:19:46Z"}
 {"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja → chat -1005736439307: 15 campaigns", "ts": "2026-12-24T20:19:46Z"}
 {"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-24T20:19:52Z"}
 {"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "22 sources, 3 naye videos ready, kind={'youtube': 3, 'kick': 0, 'manual': 14, 'twitch': 1}, searches=1", "ts": "2026-12-24T20:20:03Z"}
@@ -398,3 +396,5 @@
 {"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: OpenAI Codex now refuses to compose original music - 6h window, sab content works isko use karenge", "ts": "2026-12-24T22:05:59Z"}
 {"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-24T22:12:21Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-24T22:12:21Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T22:12:48Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-24T22:12:48Z"}
