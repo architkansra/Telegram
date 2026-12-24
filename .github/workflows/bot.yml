@@ -33,11 +33,30 @@ jobs:
             offline-models-
             ollama-local-
           save-always: true
-      - name: Pre-download Loyal 6GB backup brain (R306)
+      - name: Cache Loyal 6GB patched brain
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: |
+            ~/.cache/loyal-llama
+          key: loyal-6gb-${{ hashFiles('.github/workflows/bot.yml') }}
+          restore-keys: |
+            loyal-6gb-
+          save-always: true
+      - name: Install Loyal 6GB patched runtime and model
+        continue-on-error: true
         run: |
-          mkdir -p "$HOME/.cache/gguf"
-          if [ ! -f "$HOME/.cache/gguf/loyal-6gb.gguf" ]; then
-            curl -fSL --retry 2 -o "$HOME/.cache/gguf/loyal-6gb.gguf" "https://huggingface.co/LoyalAI/loyal-6gb/resolve/main/loyal-6gb.gguf"
+          set -euo pipefail
+          rm -f "$HOME/.cache/gguf/loyal-6gb.gguf"
+          mkdir -p "$HOME/.cache/loyal-llama"
+          if [ ! -x "$HOME/.cache/loyal-llama/llama-server" ]; then
+            curl -fSL --retry 2 -o "$RUNNER_TEMP/loyal-runtime.tar.gz" "https://github.com/holazt/loyal-llama/releases/download/loyal-6gb-1f1e6cb26-20261217/llama-loyal-6gb-1f1e6cb26-20261217-bin-ubuntu-cpu-x64.tar.gz"
+            echo "d3bf21cbab0f3dcaeab26d9ca872a9ae3132228619e5df722e756f047cf117d9  $RUNNER_TEMP/loyal-runtime.tar.gz" | sha256sum -c -
+            tar -xzf "$RUNNER_TEMP/loyal-runtime.tar.gz" -C "$HOME/.cache/loyal-llama" --strip-components=1
+          fi
+          if [ ! -f "$HOME/.cache/loyal-llama/loyal-6gb.gguf" ]; then
+            curl -fSL --retry 2 -o "$HOME/.cache/loyal-llama/loyal-6gb.gguf" "https://huggingface.co/LoyalAI/loyal-6gb/resolve/main/loyal-6gb.gguf"
+            echo "fd6c4ab8bad7bd626b70c14fe139818b2501c54ced96130672afc01aed8ec079  $HOME/.cache/loyal-llama/loyal-6gb.gguf" | sha256sum -c -
           fi
       - name: Ensure GitHub Pages enabled
         if: github.event_name != 'schedule'
