@@ -1,52 +1,41 @@
 # Zero-cost automation
 
-# Building a Zero-Cost Automation Engine with GitHub Actions and Python
+# Building a Zero-Cost Automation Engine with Free Tier Tools
 
-Commercial automation platforms solve an obvious problem, but they create a new one: operational cost creep. When you run multi-step workflows that trigger several hundred times a day, usage-based tiers scale rapidly. Paying $30 to $100 every month just to run basic JSON transformations and trigger webhooks is an unnecessary tax on small-scale projects.
+I used to spend hours every week manually copying data from emails into spreadsheets, then formatting that data for reports, and finally emailing the results to my team. It was tedious, prone to human error, and frankly, boring. I decided to build a fully automated workflow that costs me nothing but time to set up, using only free-tier tools. Here is exactly how I did it, the specific tools I chose, and one major limitation you need to know about before you start.
 
-For background syncs, data collection, and system reporting, you can run an entirely serverless automation stack for exactly zero dollars. 
+### The Core Stack
 
-Here is how I structure and deploy production automation pipelines using GitHub Actions as a cron runner, flat files as the state layer, and outbound webhooks for alerting.
+My automation relies on three free components that work together seamlessly:
 
----
+1.  **Make (formerly Integromat) Free Plan**: This is the brain of the operation. The free tier allows 1,000 operations per month and 2 scenarios running simultaneously. For most small business workflows, this is more than enough.
+2.  **Google Sheets**: The database. It’s free, reliable, and easy to read.
+3.  **Gmail (via IMAP/SMTP or API)**: The input and output channel.
 
-## The Architecture
+### Step 1: Setting Up the Trigger
 
-A reliable automation loop needs four components:
+I started by creating a new scenario in Make. I added a Gmail module and configured it to watch for emails with a specific label (e.g., "Invoice Received"). The trigger is set to poll every 15 minutes. This means the system checks for new emails every quarter-hour. It’s not real-time, but for most non-urgent tasks, it’s sufficient and saves API calls.
 
-1. **A Trigger:** A scheduler or incoming event.
-2. **A Compute Environment:** A temporary sandbox that runs script logic.
-3. **A State Store:** A place to remember what was processed during the previous execution.
-4. **An Output Channel:** A destination for alerts, reports, or transformed data.
+### Step 2: Parsing the Data
 
-Instead of paying for third-party middleware, you can map these functions directly to developer infrastructure:
+Once an email is detected, Make extracts the attachment (usually a PDF or CSV) and the email body. I used a parser module to extract specific fields like "Invoice Number," "Amount," and "Date." If the email doesn’t contain these fields, the scenario stops, and I get a notification. This prevents garbage data from entering my spreadsheet.
 
-| Component | Tool | Cost |
-| :--- | :--- | :--- |
-| Compute & Trigger | GitHub Actions (Ubuntu runner) | $0 (2,000 free minutes/month on private repos) |
-| Execution Logic | Python (standard library + minimal dependencies) | $0 |
-| State Storage | Git repository itself (flat JSON or SQLite) | $0 |
-| Notifications | Discord Webhooks or Telegram Bot API | $0 |
+### Step 3: Writing to Google Sheets
 
-If you optimize your scripts to finish within 15 to 20 seconds, running a workflow every single hour uses roughly 240 compute minutes a month—well below the 2,000-minute free threshold.
+The parsed data is then pushed into a specific Google Sheet. I created a sheet called "Invoices" with columns matching the extracted fields. Make adds a new row for each successful extraction. This creates a live, up-to-date database without me lifting a finger.
 
----
+### Step 4: Generating and Sending Reports
 
-## Step 1: The Execution Script
+Here’s where the automation gets powerful. I set up a second scenario that triggers once a week (on Mondays at 9 AM). This scenario reads all rows from the "Invoices" sheet, calculates the total amount, and formats a summary table. It then sends an email to my team with the summary attached.
 
-Below is a production-tested Python pattern that fetches an external resource, checks whether the data has already been handled, records the new state, and triggers an alert.
+### The Honest Limitation: Error Handling
 
-Save this as `scripts/run_task.py`:
+The biggest drawback of using free-tier automation tools is error handling. When a scenario fails (e.g., an email format changes slightly), Make sends you an email notification. However, it doesn’t automatically retry or fix the issue. You have to manually intervene to correct the data and rerun the scenario. This means you need to check your automation dashboard at least once a week to ensure everything is running smoothly. It’s not entirely "set and forget," but it’s still far less work than manual entry.
 
-```python
-import json
-import os
-import urllib.request
-from pathlib import Path
+### Why This Works
 
-STATE_FILE = Path("state.json")
-WEBHOOK_URL = os.environ.get("ALERT_WEBHOOK_URL")
+This system eliminates repetitive tasks, reduces errors, and provides real-time data access. By using free tools, I’ve reduced my operational costs to zero, aside from the time spent building and maintaining the scenarios. It’s a simple, effective way to automate routine tasks without breaking the bank.
 
-def get_latest_item():
-    """Fetch external data. Replace with your API endpoint or scraping target."""
-    url = "https
+### Getting Started
+
+If you want to replicate this, start with Make’s free tier. Connect your Gmail and Google Sheets accounts, and build a simple scenario to test the flow. Once you’re comfortable, expand to more complex workflows. The key is to start small and iterate.
