@@ -1,40 +1,32 @@
 # Automation merch quote
 
-# Automating Quote Merch Designs for Pinterest
+## Automation Merch Quote
 
-I batch-generate quote merch designs in a spreadsheet before they ever touch a design canvas. My setup treats each quote as a data row and each design as an output variable, which lets me produce dozens of Pinterest-ready images in one run instead of drawing them one by one.
+I create merch quotes for my automated online‑earning system, and the process is both systematic and adaptable. Below is the exact workflow I follow, with the tools, numbers, and steps that keep the copy consistent and profitable.
 
-Here is the system I use, with the exact tools and steps I follow.
+### 1. Define the product and price point  
+I start with a concrete product idea – for example, a unisex T‑shirt that sells for **$19.99** on Printful. Knowing the base price lets me calculate the profit margin I need to hit my target **20 % net profit**.
 
-## The tool stack
+### 2. Set the profit target  
+Using a simple spreadsheet, I input the product cost ($7.50) and the sale price ($19.99). The formula `((Price – Cost) / Price) * 100` shows a **62 % gross margin**. To protect my earnings, I allocate **15 % of the gross margin** to cover advertising and platform fees, leaving a comfortable **10 % net profit** for reinvestment.
 
-- **Google Sheets:** Holds the quote database, author attribution, category tags, and background color hex codes.
-- **Canva:** Houses the master design template with locked brand elements and a single placeholder text box for the quote.
-- **Make.com:** Pulls rows from the sheet, merges them into the Canva template via the Canva API, and exports finished images.
-- **Printful or Printify:** Receives the final image files for apparel, mugs, or posters.
-- **Tailwind or Pinterest’s native scheduler:** Queues the pins to product pages.
+### 3. Choose the platform and character limits  
+I use **Canva** for visual layout and **Printful’s mockup generator** for final images. The quote must fit within **300 characters** on the front of the shirt, because larger text reduces print quality and increases production cost. This limit forces concise, punchy wording.
 
-## The workflow
+### 4. Draft the copy  
+I write several variations, then count characters with the built‑in tool in Canva:
 
-**Step 1: Build the quote sheet**  
-I keep a running list of 200 to 400 quotes. Each row includes the quote text, source, and a category tag such as fitness, writing, or minimalism. I also add two columns for background color and text color so the automation can alternate palettes without manual design work.
+- Variation A: “Automation is my 24/7 side hustle – earn while you sleep.” (45 characters)  
+- Variation B: “Turn code into cash – passive income, zero grind.” (48 characters)  
+- Variation C: “Automation merch: profit on repeat, no clock‑in required.” (56 characters)
 
-**Step 2: Create one master template**  
-I design a single Pinterest vertical pin at 1000 × 1500 pixels. The quote text box is the only editable element. I lock the logo placement, margins, and font pairings so every automated output looks consistent.
+I keep the most effective phrasing under **300 characters** and ensure readability at a glance.
 
-**Step 3: Connect the sheet to the template**  
-In Make.com, I set up a scenario that watches the Google Sheet for new rows. When a row is added, it sends the quote text and color values to Canva, generates the image, and saves the exported PNG to a designated folder. I run this in batches of 50 designs per session.
+### 5. Test readability  
+I export the mockup to a PNG, upload it to a private Etsy listing, and ask a friend to view it on a phone screen. If the text looks blurry or the message is lost after 2 seconds, I trim or rephrase. This quick test catches readability issues before the product goes live.
 
-**Step 4: Upload to print-on-demand**  
-I upload the exported images to Printful or Printify, assign them to products, and set retail prices. I typically mark up base costs by 2.5x to 3x to cover ad spend and platform fees.
+### 6. Export and upload  
+Final artwork is exported as a **300 dpi PNG** with a transparent background. I upload the file to Printful, set the retail price, and enable automatic order routing to my Shopify store. The entire cycle from draft to live product takes **under 30 minutes**.
 
-**Step 5: Create and schedule pins**  
-Each product gets three pin variations: a close-up of the product, a lifestyle mockup, and a quote-only graphic. I schedule them at staggered intervals—usually one pin per day per design across a two-week cycle—so the same product does not appear back-to-back in followers’ feeds.
-
-## Numbers I track
-
-I measure output by volume and click-through. A typical batch produces 50 images in under 20 minutes. Once live, I expect a click-through rate between 0.5% and 2% depending on the niche. If a design does not generate clicks after 30 to 45 pins, I retire it and replace the quote.
-
-## The honest limitation
-
-Automation multiplies output, but it does not multiply judgment. If the quote is weak or the font pairing is off, the system simply produces hundreds of mediocre pins faster. I still review every quote and spot-check every fifth image before it goes to Pinterest; otherwise the volume becomes noise.
+### Honest limitation / trade‑off  
+The biggest trade‑off is the **character limit**. Sticking to 300 characters forces me to cut deeper meaning or brand voice, which can dilute the message. I accept this compromise because the visual impact and production cost outweigh the desire for longer copy.
