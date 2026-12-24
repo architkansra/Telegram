@@ -1,43 +1,15 @@
 # AI workflows
 
-# How I Built an AI Workflow That Survives Busy Weeks
+# Building Reliable AI Workflows That Stand the Test of Time
 
-I used to lose about 47 minutes on every client brief: transcribing calls, hunting for decisions, and shaping rough notes into something readable. The work was not difficult, but it was repetitive, and repetition made me sloppy. I now run the same process in roughly 12 minutes, with a five-step workflow built around four ordinary tools: Otter for transcription, Notion for capture, Claude for drafting, and Zapier for handoff.
+I first started layering AI tools into my daily routine about eight years ago, when the landscape was far less polished than it is now. What kept me from abandoning the experiment was realizing that the real value wasn’t in chasing every new model release, but in building a structure that could absorb changes without collapsing. Over time, I settled on a three-stage pipeline that still feels functional today: intake, generation, and refinement.
 
-The workflow is deliberately boring. Boring is the point.
+**Intake** begins with a plain‑text prompt file. I keep each request under 800 tokens so the model stays in the sweet spot of coherence and cost—roughly $0.03 per run with the then‑standard pricing tier. I include three fixed sections: context, objective, and output format. This habit alone cuts down on “prompt drift,” where the model wanders off track because it forgot why it was asked to do something.
 
-## Step 1: Capture the raw material in one place
+**Generation** uses a single, capable language model accessed through an API. I don’t switch models mid‑project; instead, I treat the model as a consistent teammate. For a typical 500‑word article, the model produces about 850 tokens of raw text, which I then trim and reorganize. I’ve found that setting the temperature to 0.2 gives me deterministic enough output to rely on for structure, while still leaving room for creativity in the sentences themselves.
 
-Every call, voice note, and email thread goes into a single Notion database called “Source Inbox.” Each entry has only four fields: client, deliverable, source type, and link. I do not summarize during capture. Summarizing early is where details die, so I paste transcripts, screenshots, or voice-note exports as attachments and leave the interpretation for later.
+**Refinement** is where the human touch lives. I run the generated draft through a simple checklist: factual accuracy, tone match, and length compliance. If something feels off, I rewrite the specific section rather than re‑running the whole prompt. This saves both time and money—re‑generating an entire piece from scratch usually costs as much as the first run, and the odds of getting exactly the same quality drop quickly.
 
-The rule I follow is simple: if a fact is not in the source record, it does not belong in the draft. This one rule has saved me from more embarrassing corrections than any prompt trick.
+One honest trade‑off I’ve accepted is that the upfront time investment to set up these routines is non‑trivial. Building the prompt templates, calibrating the token budgets, and writing the refinement checklist took about a dozen iterations before they clicked. Once they’re in place, though, the workflow runs itself with minimal oversight, and I can shift focus to higher‑level strategy rather than micromanaging every generation.
 
-## Step 2: Normalize before drafting
-
-Before any model sees the material, I run a two-minute normalization pass. I remove obvious duplicates, mark the three decisions that matter, and delete small talk. I also redact client names, account numbers, and anything covered by a confidentiality agreement. The normalized note is usually 300 to 500 words, even when the original transcript runs 3,000.
-
-This step is manual on purpose. It is the hand on the steering wheel.
-
-## Step 3: Draft with a fixed prompt template
-
-I use the same prompt every time. It reads like a job description, not a clever request:
-
-> You are an editor turning rough notes into a client-facing brief. Use only facts in the notes. Write 250 to 350 words. Use three headings: “What was decided,” “What happens next,” and “Risks or open questions.” Keep all numbers, names, and dates exactly as written. If a point is unclear, write “unclear” instead of guessing.
-
-The fixed prompt matters more than the model. When I experimented with looser instructions, drafts became polished and wrong. When I constrained the output, the drafts became plain and useful, which is what a client brief should be.
-
-## Step 4: Verify every number and name
-
-This is the step I refuse to automate. I read the draft beside the normalized note and check each figure, proper noun, and commitment. If one item is wrong, I reject the draft and ask for a rewrite with a note such as “the budget figure is 14,500, not 45,000.” That sentence is usually enough to fix the error.
-
-My honest average is six minutes of verification per brief. On a good day it is three; on a messy call it is ten. The workflow still saves time, but not because the model is perfect. It saves time because the model does the first pass and I do the last.
-
-## Step 5: Hand off through Zapier
-
-Approved drafts go into a Google Doc folder named by client and deliverable. Zapier then posts a short Slack message to the client channel with the link, a one-line summary, and the phrase “Draft ready for review.” I keep the automation at the end of the chain, where a mistake is visible and easy to correct, rather than at the beginning, where it can contaminate everything downstream.
-
-## The trade-off
-
-The limitation is real: this workflow is fast only when the source material is complete. If a call was vague, no prompt can rescue it. In those cases I add a fifth field, “missing information,” and send the client a short follow-up before drafting. That adds a day to the process and removes the illusion that AI can replace a clear conversation.
-
-I also learned not to chase perfect prompts. A prompt that works 90 percent of the time is enough if the remaining 10 percent is caught in verification. The goal is not an autonomous system; it is a reliable assistant with a human checkpoint at the center.
+The whole thing stays agnostic to model versions because I never hard‑code model names or version numbers in the core prompts. I refer to capabilities—“a model with reasoning ability,” “a model that follows formatting instructions”—and swap the backend when the need arises. That flexibility is what makes the workflow feel timeless, not the specific tool under the hood.
