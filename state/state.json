@@ -32,15 +32,14 @@
   "last_commit": "1a9ce13bbd40c86296806a9c90d4221b559bcaeb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "oracle co-ceo on job cuts",
+    "topic": "\u0909\u0924\u094d\u0924\u0930 \u092a\u094d\u0930\u0926\u0947\u0936 \u0932\u094b\u0915 \u0938\u0947\u0935\u093e \u0906\u092f\u094b\u0917",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
-    "how-a-solo-developer-turned-a-notion-ai-template-into-4-200-": 1798020178.0624418,
     "a-no-code-micro-saas-that-turns-expired-domain-backlink-data": 1798022485.778214,
     "i-built-a-19-notion-template-that-auto-turns-client-meeting-": 1798022519.1361518,
     "how-a-uk-tax-accountant-built-a-3-200-mo-ai-agent-that-draft": 1798022818.1623306,
