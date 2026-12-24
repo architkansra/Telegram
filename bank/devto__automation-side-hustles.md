@@ -1,67 +1,71 @@
 # Automation side hustles
 
-# The Automation Side Hustle That Actually Pays: Building Small Workflows for Small Businesses
+# Building an Automation Side Hustle That Actually Pays
 
-I make roughly $1,800 to $2,400 a month on the side selling tiny automation setups to businesses that still do things by hand. Not enterprise RPA. Not AI agents. Just small, boring workflows: "when a new row appears in this Google Sheet, send a Slack message and create a contact in HubSpot." Ten to twenty minutes of work per client, charged as a one-time build plus a monthly maintenance retainer.
+I started building automations for clients about three years ago, starting with a single Make.com workflow that scraped a spreadsheet and sent Slack alerts. That one project earned me $200. Since then, I've built a small practice around it — nothing revolutionary, but it now covers my rent most months. Here's what I've learned about turning automation skills into actual income.
 
-This post is the playbook I wish I had when I started.
+## The Work That Clients Actually Pay For
 
-## The market you're actually selling to
+Most people think automation side hustles mean building complex bots or AI agents. In reality, the work that pays reliably is boring. Clients pay for:
 
-Every small business has a person whose job is to copy data between systems. The receptionist who types web form leads into a spreadsheet. The bookkeeper who downloads a CSV from Stripe and re-uploads it into QuickBooks. The ops manager who sends a follow-up email manually 24 hours after a quote goes out.
+- **Lead routing**: A form submission that creates a CRM contact, sends a Slack message, and adds a row to a tracking sheet. I charge $300–$600 for this and it takes about two hours.
+- **Reporting pipelines**: Pulling data from three sources (usually Stripe, a marketing tool, and Google Analytics), formatting it, and emailing a weekly summary. $500–$1,200 depending on sources.
+- **Invoice follow-ups**: When a payment is overdue, automatically send a polite reminder, then escalate. $250–$400.
+- **Onboarding sequences**: New client signs a contract → welcome email → task creation in Asana → calendar invite. $400–$800.
 
-That person costs $20–$40 an hour. A workflow that removes two hours of their week pays for itself in days. You are not selling "automation." You are selling back someone's Tuesday afternoon.
+Notice the pattern. None of these are clever. They're all "when X happens, do Y, Z, W." The value isn't technical sophistication — it's that the client doesn't have to do it manually anymore.
 
-The mistake I made early on was pitching the technology. Nobody cares about n8n or webhooks. I now lead with the time saved and the error rate eliminated. "You'll stop losing leads because someone forgot to check the inbox." That lands.
+## My Actual Stack
 
-## The stack I actually use
+I've tried to keep the toolset small:
 
-I standardized on three tools and stopped chasing new ones:
+- **Make.com** for orchestration. It's visual, clients can read the scenarios, and the pricing is reasonable ($10.59/month for the Core plan handles most side-hustle volume).
+- **Zapier** when the client already has it. I don't force migrations.
+- **n8n** self-hosted on a $5/month VPS for clients with data privacy concerns or high volume. The learning curve is steeper but it's free and flexible.
+- **Google Sheets and Airtable** as the "database" layer for most small clients. They understand spreadsheets. They don't understand Postgres.
+- **A simple Node.js script** hosted on Railway ($5/month) when I need custom logic that no-code tools can't handle cleanly.
 
-- **n8n** (self-hosted on a $6/month VPS) for anything with branching logic, loops, or data transformation. It's open source, so I can hand the client the workflow JSON if they ever want to self-host.
-- **Make** (Integromat) for clients who want a hosted, visual editor they can poke at without calling me. I bill the Make subscription through my own account and mark it up 30%.
-- **Zapier** only when a client already has a Zapier account and refuses to migrate. The per-task pricing gets expensive fast, so I use it as a last resort.
+I used to offer Airtable builds as standalone projects. I stopped. Clients would hire me to build an Airtable base, then never maintain it, then blame me when it broke. Now I only build Airtable as part of a full automation — and I include a 30-minute Loom video walking through maintenance.
 
-For scraping or anything the no-code tools can't do, I drop into a small Python script on the same VPS, scheduled with cron, pushing results to a webhook that n8n picks up.
+## Pricing: What I Actually Charge
 
-## Finding the first five clients
+My current rate structure:
 
-I did not run ads. I did three things:
+- **Small single-flow automation**: $250–$500, 1–3 hours of work
+- **Multi-step workflow with error handling**: $600–$1,500, 4–8 hours
+- **Full system build** (3–5 connected workflows): $2,000–$5,000, spread over 2–3 weeks
+- **Monthly maintenance retainer**: $150–$400/month for monitoring and small fixes
 
-1. **Audited my own network.** I messaged fifteen former coworkers and small business owners I knew and asked one question: "What's the most annoying copy-paste task in your week?" Four of them had an answer worth building. Two became paying clients.
-2. **Offered a free audit.** I'd sit with a business owner for thirty minutes, watch them work, and write down every manual handoff I saw. Then I'd quote fixing the top one for a flat price. Conversion rate on the audit was about one in three.
-3. **Cold outreach to operations managers**, not founders. Founders are busy and skeptical. Ops managers are evaluated on efficiency and have budget authority for small tools. I sent short messages referencing a specific process I noticed on their public job postings or website. Roughly one reply per twenty messages, one client per ten replies.
+I charge a 50% deposit upfront and 50% on delivery. I learned this after two projects where clients disappeared after receiving the first version. The deposit isn't about trust — it's about ensuring they're serious before I block my calendar.
 
-## Pricing that doesn't make you broke
+## Finding Clients
 
-I price in three tiers now, learned the hard way:
+This is the part people skip. I get work three ways:
 
-- **Single workflow build:** $300–$600 depending on complexity. Fixed price, scoped tightly. "When X happens, do Y and Z." Anything beyond that is a new quote.
-- **Monthly retainer:** $75–$200/month per client for monitoring, small tweaks, and hosting. This is where the actual recurring money is. Eight clients on retainers is a car payment plus some.
-- **Hourly overflow:** $95/hour for work that doesn't fit a fixed scope. I rarely use this; clients hate uncertainty and I hate tracking hours.
+1. **Upwork**, specifically the "Automation" category filtered to $500+ budgets. Response rate is low (~10%), but the clients who respond are usually legitimate. I send a short proposal with one specific suggestion based on their posting, not a template.
 
-The rule I broke for too long: never do the first build for free. A free build sets the anchor at zero. Even $150 establishes that this is paid work. I now charge a "pilot price" of $150 for the first workflow with a new client, credited toward a full build if they continue. That single change cut my flaky-client rate in half.
+2. **Cold outreach to agencies**. Marketing agencies, bookkeeping firms, and real estate teams all have repetitive processes. I send a two-paragraph email: "I noticed [specific thing]. I build automations that handle this. Here's a 60-second Loom showing one I built for a similar firm." Open rates around 15%, reply rate around 3%. But one client is worth months of Upwork grinding.
 
-## A concrete example with real numbers
+3. **Referrals from past clients**. This took about a year to kick in. Now roughly 40% of my work comes from referrals, usually with the phrase "they automated our X."
 
-A local insurance broker had two staff members manually entering quote requests from a web form into their CRM, then sending a templated acknowledgment email. About ninety minutes a day across both of them, plus occasional lost leads when nobody checked the inbox over lunch.
+## The Honest Limitation
 
-I built one n8n workflow: form submission triggers a webhook, deduplicates by email address against the CRM, creates the contact, tags it by product line, and sends a personalized acknowledgment with the assigned agent's name. If the form is incomplete, it routes to a "needs review" Slack channel instead of silently failing.
+Here's the trade-off nobody talks about: **maintenance burden grows faster than revenue.**
 
-Build time: four hours, including testing edge cases. Price: $450. Retainer: $100/month for monitoring and tweaks. The client saved roughly thirty hours of staff time in the first month and stopped losing leads. They've since referred two other brokers.
+Every automation I build is a liability. APIs change. Passwords expire. A client updates their CRM and the field names shift. Make.com throws an error at 2 AM because Stripe changed a webhook payload. I've been woken up by "your automation stopped working" emails more times than I'd like.
 
-## The limitation I have to be honest about
+I now build in error handling and monitoring from day one — Slack alerts when a flow fails, retry logic, and a weekly "health check" scenario that pings all critical flows. Even with that, I spend roughly 20% of my automation time on maintenance of old builds, not new revenue. If I stopped selling tomorrow, I'd still be working 8–10 hours a month keeping existing systems alive.
 
-The unglamorous truth: **you are the on-call engineer for every workflow you ship.** APIs change, auth tokens expire, a SaaS vendor restructures their webhook payload, and suddenly a client's "automatic" process stops working silently. No-code tools do not tell anyone when something breaks; they just stop.
+That's the real ceiling of this side hustle. You can automate a lot, but you can't fully automate the automations. Plan for that before you promise a client "set it and forget it."
 
-I handle this with three habits, and it's still the worst part of the job:
+## Getting Started If You're New
 
-- A daily n8n execution log review. Ten minutes, every morning. Failures are visible there before the client notices.
-- Error branches on every workflow that send me a message when anything fails, not just the happy path.
-- A written handoff document per client so that if I'm sick or busy, someone else can read it and restart the thing.
+If you have no automation experience, don't start with client work. Build three things for yourself:
 
-Even with all three, I've had a client's lead flow break for two days because HubSpot changed an endpoint and I missed the alert. I refunded the month and fixed it in an hour. That's the trade-off: the money is genuinely passive-ish, but the failure modes are yours personally. If you want zero maintenance, this is the wrong side hustle. If you don't mind being the person whose phone buzzes when a Zap breaks at 6pm, the income is steady and the work is genuinely satisfying.
+1. A workflow that pulls your bank transactions into a spreadsheet and categorizes them.
+2. An automation that drafts (not sends) a reply to emails from a specific sender.
+3. A daily digest that summarizes three RSS feeds or newsletters into one email.
 
-## Where to start this weekend
+These teach you the patterns: triggers, filters, data transformation, and error handling. Then find one small business owner — a friend, a local service provider — and offer to automate one painful task for free in exchange for a testimonial. That testimonial is worth more than the $300 you'd have charged.
 
-Pick one tool. Build three workflows for your own life: one that saves you time, one that you could sell, one that's slightly too ambitious. The third one teaches you the edges. Then
+After that, the market decides. If people keep asking for more, you have a business. If they don't, you have a useful skill and maybe 10 hours a week back. Both outcomes are fine.
