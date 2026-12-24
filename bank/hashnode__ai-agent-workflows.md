@@ -1,50 +1,50 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Run Unattended
+# AI Agent Workflows: A Practical Build Log
 
-I stopped building single-prompt bots and started building agent workflows when I realized a chatbot could answer questions but could not update a spreadsheet, send a Slack message, or follow up three days later. A workflow changes that. It strings together multiple model calls, tools, and decision points so the system can complete a multi-step job without a person watching every turn.
+I once let an agent run unattended overnight and woke up to a $19 API bill and a Slack channel full of duplicate summaries. The agent had decided that "summarize these three pages" meant it needed to browse, rewrite, re-browse, and rewrite again until I manually killed the process. That mistake taught me what most agent tutorials leave out: a workflow is not just an LLM with a tool list. It is a bounded loop with explicit exit conditions, cost caps, and state management.
 
-Here is how I build them, what I use, and where they break.
+Here is how I build agent workflows that run without babysitting.
 
 ## What I mean by an agent workflow
 
-A single agent takes an input and returns an output. A workflow gives that agent memory, tools, and a graph of possible paths. In practice, that looks like a directed graph: node A parses an email, node B decides if it needs research, node C writes a draft, and node D sends it only if a confidence score clears a threshold.
+To me, an agent workflow is a deterministic shell around a non-deterministic model. The shell handles scheduling, tool permissions, memory, and error recovery. The model handles reasoning and tool selection. If you remove the shell, you have a chatbot. If you remove the model, you have a cron job. The value is in the combination.
 
-I treat the large language model as the reasoning engine, not the entire application. The model decides what to do; code handles the side effects.
+A minimal workflow needs four parts:
 
-## The stack I actually use
+1. **An orchestrator** – decides which step runs next.
+2. **Tools** – functions the model can call (web search, database read, email send).
+3. **Memory** – a place to store previous outputs so the agent does not repeat work.
+4. **A hard stop** – a maximum number of iterations or a dollar limit after which the workflow halts.
 
-I do not chase every new framework. I stick to a small set of tools I can debug at 2 a.m.
+## A concrete example: competitor price monitor
 
-- **Orchestration:** LangGraph or CrewAI, depending on whether I need fine-grained state control (LangGraph) or role-based agent collaboration (CrewAI).
-- **Models:** GPT-4o-mini for classification and routing, Claude 3 Sonnet for writing and synthesis. I route cheap tasks to the cheap model.
-- **Triggers and glue:** n8n for webhook ingestion and HTTP calls to external APIs.
-- **State:** PostgreSQL with JSONB columns. I save every step’s input and output so I can replay a failed run.
-- **Notifications:** Slack webhooks for exceptions; email for final deliverables.
+I built a workflow that monitors competitor pricing pages and alerts me when something changes. It runs on a schedule, but I will describe it as a single execution so the logic is clear.
 
-## A concrete workflow: inbound lead qualification
+**Stack I used:**
+- Python with LangGraph for orchestration
+- OpenAI API for reasoning
+- Serper API for web search
+- Airtable for storing previous snapshots
+- Slack webhook for notifications
 
-This is a workflow I run in production. It processes form submissions from a website and decides whether a salesperson should get involved.
+**The workflow steps:**
 
-**Step 1 — Intake.**  
-A form submission hits an n8n webhook. The payload contains name, email, company, and a free-text message. I write the raw payload to PostgreSQL with a `status` of `pending`.
+1. **Ingest input.** Read a list of URLs from an Airtable view. I limit this to ten URLs per run to keep token usage predictable.
+2. **Fetch and extract.** For each URL, the agent calls a fetch tool, then an extraction tool that pulls out pricing tables and product names. I cap the extraction at 2,000 tokens per page.
+3. **Compare against history.** The agent looks up the previous snapshot for that URL in Airtable. If the price changed by more than 5 percent, it flags the item.
+4. **Draft a message.** It writes a short Slack message: product, old price, new price, URL.
+5. **Publish conditionally.** It only posts to Slack if at least one flagged item exists. Otherwise it writes "No changes" to a log and ends.
 
-**Step 2 — Classification.**  
-A classifier agent reads the message and assigns one of four labels: `sales`, `support`, `partnership`, or `spam`. It also extracts a budget range if mentioned. I use GPT-4o-mini here. Cost is roughly $0.001 per run. Latency is about two seconds.
+**Numbers that keep it safe:**
+- Maximum 5 reasoning loops per URL. If the agent cannot extract a price after five tries, it marks the URL as failed and moves on.
+- 30-second timeout per tool call. Slow websites do not block the whole run.
+- $0.50 hard ceiling per execution. I check the accumulated cost before the Slack step and abort if the limit is reached.
 
-**Step 3 — Enrichment.**  
-If the label is not `spam`, a second agent queries the company domain through a public API to estimate employee count and industry. It appends this to the database row. This step costs about $0.002 and takes three seconds.
+## The honest limitation
 
-**Step 4 — Routing decision.**  
-A routing agent compares the lead score against hardcoded rules: budget over $10,000 and company size over 50 employees goes to `high_priority`. Everything else goes to `nurture`.
+Agents are non-deterministic. Give the same input twice, and the model may choose different tools or phrase the output differently. That makes regression testing difficult. I cannot guarantee that a workflow that worked last month will produce identical results next month, even if nothing in my code changed. The trade-off is autonomy versus predictability: the more freedom I give the agent to choose tools and order steps, the harder it is to audit and repeat.
 
-**Step 5 — Action.**  
-- `high_priority`: Draft a personalized email via Claude, save it as a draft in the CRM, and post a Slack alert to the sales channel.
-- `nurture`: Add the contact to a drip campaign list and mark the row as `queued`.
-- `spam`: Mark the row as `closed` and notify no one.
+## How I start a new workflow
 
-Total cost per lead: about $0.004. Total wall-clock time: roughly twelve seconds. I have processed thousands of leads this way with a human touching fewer than five percent.
-
-## Error handling and retries
-
-Agents fail
+I never begin by prompting an LLM. I begin by drawing the workflow on paper as a flowchart with boxes and arrows. Each box is either a human decision, a tool call, or a model call.
