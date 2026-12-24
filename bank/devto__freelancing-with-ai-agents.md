@@ -1,77 +1,65 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: What Actually Works After 8 Months of Trying
+# How I Run a Freelance Practice With AI Agents (Without Losing the Human Part)
 
-I started using AI agents in my freelance workflow the way most people do: skeptically, in small doses, and mostly to avoid the parts of client work I dislike. Eight months later, they're embedded in roughly 60% of my billable hours. Not in the way most Twitter threads promise. In a much messier, more specific way that I think is actually useful to talk about.
+I treat AI agents as junior collaborators, not replacements. That distinction is the entire job.
 
-Here's what I learned.
+The clients who hire me are not paying for keystrokes. They pay for judgment, taste, and someone who picks up the phone when production breaks. Agents make me faster at the mechanical parts, but the accountability stays with me. Here is what that actually looks like day to day.
 
-## What I Mean by "AI Agent"
+## What I delegate
 
-Before anything else, let me define the term, because half the confusion in this space comes from people using it to mean different things.
+I hand off work that is well-specified and easy to verify:
 
-When I say "AI agent," I mean a system that can take a multi-step task, plan sub-tasks, execute them using tools (file system, browser, APIs, code execution), and iterate on results without me holding its hand at every step. A chatbot that answers questions is not an agent. A coding assistant that autocompletes lines is not an agent. An agent is something I can hand a spec and come back to in 20 minutes with a draft.
+- First drafts of copy, emails, and documentation
+- Component scaffolding in React, Vue, or plain HTML/CSS
+- Boilerplate API routes and CRUD handlers
+- Unit and integration test drafts
+- Research summaries across docs and changelogs
+- Data transforms and one-off scripts
 
-The ones I've used seriously: Claude Code, Cursor's agent mode, OpenAI's Codex CLI, and a custom LangGraph pipeline I built for research tasks. I'll reference these specifically rather than generically.
+I keep by hand:
 
-## Where Agents Actually Earn Money
+- Architecture and data modeling decisions
+- Anything touching auth, payments, or migrations
+- Client communication and scope negotiation
+- Final review, QA, and deployment
 
-Let me be concrete about revenue, because vague claims are useless.
+The rule I use: if I cannot verify the output in under two minutes, I either do not delegate it or I break it into smaller pieces.
 
-**1. First-draft code for known frameworks**
+## The tools
 
-My typical deliverable is a web app feature: Next.js front-end, Supabase back-end, Stripe integration. I used to quote 3-4 days for a feature like "add subscription management with upgrade/downgrade flows." With an agent scaffolding the boilerplate, writing the Supabase RLS policies, and generating the Stripe webhook handlers, I'm down to 1-1.5 days. I charge the same. The client doesn't care how I produced it; they care that it works and ships on time.
+I use three layers, and each has a job.
 
-The agent doesn't write all of it. It writes maybe 70% of the first pass. I still review every line, test edge cases, and handle the integration points. But the blank-page phase — which used to eat 40% of my time — is essentially gone.
+1. **An IDE assistant** (Cursor or GitHub Copilot) for inline completions while I type. Fast, low-friction, easy to reject.
+2. **A terminal-based coding agent** (Claude Code or similar) for multi-file edits, refactors, and running commands. This is where most of the speed comes from.
+3. **A general-purpose chat model** for brief intake, spec writing, and rubber-ducking.
 
-**2. Data cleaning and transformation**
+I do not chase every new tool. I switch only when a tool demonstrably removes a step I currently do by hand. Churn in tooling is its own cost.
 
-This is the sleeper use case. Clients constantly have messy CSVs, broken APIs, inconsistent schemas. I built an agent workflow that takes a raw data dump, infers the schema, proposes a transformation, and executes it in Python with pandas. A task that used to take me 6 hours now takes 90 minutes, including review. I charge a flat rate per file, so the margin improvement is significant.
+## A concrete workflow
 
-**3. Documentation and test generation**
+A recent client wanted a marketing site with a contact form, CMS integration, and a small admin view.
 
-Not glamorous, but clients pay for it. "We need tests for this module" is a common request. An agent can generate a reasonable test suite from the source code. I review, prune the useless tests (there are always some), add edge cases the agent missed, and ship. What used to be a full day is now 3 hours.
+1. **Intake.** I paste the client brief into a chat model and ask for a spec: routes, data shapes, edge cases, open questions. I get a draft in minutes.
+2. **Spec review.** I read it, cut two features that were scope creep, add three questions for the client. This is the real work.
+3. **Scaffolding.** The terminal agent generates the project skeleton, component stubs, and Tailwind config. I read every file before committing.
+4. **Implementation.** I wire the CMS client, the form handler, and the admin view by hand. The agent writes the unit tests; I review and add edge cases it missed (empty states, malformed input, rate limits).
+5. **Review.** Lint, typecheck, test run, manual click-through. Then deploy.
 
-**4. Research synthesis**
+Boilerplate dropped from roughly a day to a couple of hours. The thinking parts did not shrink at all, and that is the point.
 
-I do a lot of market research for clients — "what are the top 5 competitors doing with their pricing pages" type work. An agent with browser access can crawl, screenshot, extract pricing tiers, and produce a comparison table. I add analysis and recommendations. This is maybe 30% faster, not transformative, but meaningful.
+## Pricing
 
-## Where Agents Don't Help (And Where They Hurt)
+I do not charge less because I use agents. I charge the same, deliver more depth, or turn around faster. Clients are paying for the outcome and the accountability, not the hours.
 
-I want to be honest about the other side.
+For well-defined work I quote fixed price. For exploration I bill hourly with a cap and a written scope. I never bill agent time as if it were my time; the savings are mine to keep or reinvest.
 
-**Architecture decisions.** Agents are bad at this. They'll confidently propose a microservices split for a CRUD app. They'll suggest Redis caching where a Postgres index would do. Every architectural recommendation I've gotten from an agent has needed significant revision. I stopped asking for architecture input and now make those calls myself.
+## The honest limitation
 
-**Client communication.** Zero help here, and I don't think agents will be useful for this soon. Clients want to feel heard. They want someone who understands their business context. An agent can draft an email, but the judgment about what to say, when to push back, when to say "that's out of scope" — that's the actual freelance skill. I've tried using agents for status updates. Clients noticed. Not in a good way.
+Agents hallucinate. They invent package APIs, reference functions that do not exist, and confidently use deprecated options. They also miss context that lives in private repos, Slack threads, or a client's head.
 
-**Debugging production issues.** Surprisingly weak. Agents are good at generating code but poor at diagnosing why a specific deployment is failing at 2am. They'll suggest checking logs (obvious), then propose restarting the service (obvious), then start guessing. Real debugging requires understanding the system's history, recent changes, and implicit assumptions. I still do this manually.
+The concrete cost: I spend real time verifying imports, running tests, and cross-checking docs. On a recent integration I lost an hour chasing a method an agent swore existed. It did not.
 
-**Anything requiring taste.** UI polish, copywriting, naming things. Agents produce functional but generic output. A client once said my AI-generated copy "felt like a template." She was right. I rewrote it.
+Two other trade-offs I have made peace with:
 
-## My Actual Workflow
-
-Here's the concrete setup. I'm not special — anyone can replicate this.
-
-1. **Task intake.** Client request comes in. I write a spec in a markdown file: what's being built, acceptance criteria, constraints, tech stack. This takes 15-30 minutes and is the most important step. Vague specs produce bad agent output.
-
-2. **Agent kickoff.** I paste the spec into Claude Code with the repo open. I give it the first sub-task (usually "scaffold the database schema and migrations"). I watch it work for 5 minutes to make sure it's on track, then I go do something else.
-
-3. **Review checkpoint.** I come back, review the diff, run tests, fix issues. Usually 20-30 minutes of manual work per checkpoint.
-
-4. **Iterate.** Move to next sub-task. Repeat.
-
-5. **Final pass.** Full manual review. Integration testing. Client-specific edge cases. This is where I earn my rate.
-
-The key discipline: **I never merge agent output I haven't read.** I've seen agents introduce SQL injection vulnerabilities, use deprecated APIs, and silently drop error handling. Reading the diff is non-negotiable.
-
-## Pricing and the Ethics Question
-
-I charge the same rates as before. Some freelancers charge less because they're faster. I think that's a mistake — you're selling outcomes, not hours. If you deliver the same quality faster, that's your efficiency to capture.
-
-The ethics question: should I tell clients I use AI? My answer is yes, when asked directly. I don't lead with it, but I don't hide it either. Most clients don't care. One client asked me to not use AI on their codebase; I respected that and priced the project higher. Another asked for a discount because "the AI is doing the work." I declined and they found someone cheaper. That's fine — we weren't a good fit.
-
-## The Honest Limitation
-
-Here's the trade-off nobody talks about: **using agents well requires more discipline, not less.**
-
-When
+- **Skill erosion is real.** If I let agents write all the
