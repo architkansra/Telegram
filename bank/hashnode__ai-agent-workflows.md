@@ -1,44 +1,59 @@
 # AI agent workflows
 
-# My 3-Agent Workflow That Cuts Client Research From 6 Hours to 45 Minutes
+# How I Build AI Agent Workflows That Run Unattended
 
-I used to bill clients for a full day of research before writing a single word. The work was real—reading forums, skimming docs, pulling quotes—but most of it was mechanical. So I broke the job into three agents and kept the one part I actually enjoy: deciding what matters.
+I stopped treating AI agents like chatbots and started treating them like cron jobs. A chatbot waits for input; an agent workflow needs to start, act, fail, retry, and finish without me watching the screen. After building a few of these, I settled on a repeatable structure that keeps runs bounded, observable, and cheap.
 
-Here is the exact setup I run on client projects. It is not flashy. It is a pipeline I can explain to a client in two sentences, which matters more than the tech stack.
+## The loop I use
 
-## The three agents
+Every agent I deploy follows the same four-step cycle:
 
-**Agent 1 — Researcher.** Given a niche and a target audience, it searches 12–15 sources: docs, changelogs, Reddit threads, and one or two competitor landing pages. It returns raw excerpts with URLs, not summaries. I want the receipts, not opinions.
+1. **Plan** – The model decides what to do next based on the current state.
+2. **Act** – It calls one tool from a fixed registry.
+3. **Observe** – The tool result gets appended to the state.
+4. **Reflect** – It decides whether the goal is met or if another step is needed.
 
-**Agent 2 — Extractor.** It takes those excerpts and pulls structured facts: pricing tiers, feature limits, common complaints, repeated phrases users actually say. Output is a JSON object with five keys: `pricing`, `limits`, `complaints`, `language`, `gaps`.
+I cap this loop at five steps per run. Without a hard ceiling, an agent can spiral into recursive tool calls and burn through tokens before you notice.
 
-**Agent 3 — Drafter.** It reads the JSON and writes a one-page brief: problem statement, three positioning angles, and five headline options. It never writes the final article. Final copy is mine.
+## Tools in my stack
 
-## Tools and cost
+I write these in Python because the ecosystem is the most mature. My standard stack looks like this:
 
-- Orchestration: n8n (self-hosted, one workflow, 22 nodes)
-- Research calls: SerpAPI + a headless fetch of the top results
-- LLM calls: Claude Sonnet for extraction, GPT-4o for drafting the brief
-- Typical run: ~1,800 tokens in, ~900 out, about $0.04 in API cost per brief
+- **Language model**: OpenAI API via the `openai` Python SDK
+- **Schema validation**: Pydantic models for every tool input and output
+- **State store**: SQLite file on disk, one row per agent run
+- **Retries**: `tenacity` with exponential backoff, max three attempts
+- **Timeout**: 30 seconds per LLM call
 
-The whole run takes 6–9 minutes of agent time. I spend the next 30–40 minutes reading the brief, checking two or three claims against the original sources, and writing.
+I keep the model temperature low—usually 0.1—for extraction and routing steps, and bump it to 0.7 only when the agent needs to generate creative copy or summarize unstructured text.
 
-## The step-by-step I actually follow
+## A concrete example
 
-1. Fill a form with: niche, audience, one competitor URL, and a "must avoid" list (usually two or three overused buzzwords).
-2. Researcher runs. I glance at the URL list before letting it proceed—if three results are junk, I kill the run and tighten the query.
-3. Extractor runs. I scan the JSON for anything that looks invented. Prices and limits get a second look.
-4. Drafter runs. I read the brief like a client would.
-5. I write the final deliverable from the brief, not from the raw research. The brief is the filter.
+The first agent I put on a schedule was a lead-enrichment workflow. Given a company domain, it had to return company size, tech stack, and a likely contact email.
 
-## The honest trade-off
+The tool registry contained exactly three functions:
 
-Agents hallucinate citations confidently. The Researcher once returned a "quote" from a forum thread that did not contain those words. It was close enough that I almost used it. Now I verify the top three claims in every brief against the original URLs—adds about 8 minutes, but it is the difference between a useful assistant and a liability.
+- `dns_lookup(domain)` – returns MX and TXT records
+- `scrape_homepage(url)` – returns the first 4,000 characters of visible text
+- `extract_entities(text, schema)` – returns structured JSON matching a Pydantic model
 
-The other cost is taste. The Drafter's headline options are competent and forgettable. I treat them as a starting list, not a menu. If I ship them unchanged, the work sounds like everyone else's.
+A typical run cost about $0.12 and finished in under 90 seconds. If the scraper returned a 404 or the LLM produced invalid JSON, the retry handler caught it, logged the failure to SQLite, and tried once with a simpler prompt. After three failures, the run marked itself `failed` and queued a Slack notification.
 
-## When I would not use this
+## State management
 
-For a topic where the source material is thin—new products with under 50 reviews, or niche B2B tools with no public docs—the Researcher returns noise, and the Extractor amplifies it. In those cases I go back to reading primary sources by hand. The 6-hour method still wins when the internet has not caught up to the product.
+I write the full conversation history and tool outputs to SQLite after every single step. If the process crashes mid-run, I can restart from the last committed state instead of replaying from scratch. I also store a hash of the input parameters so identical jobs don't run twice within a 24-hour window.
 
-If you build something like this, keep the agents boring. Give each one a narrow job, make the handoff explicit, and never let the last agent publish. The value is not automation; it is that I stop paying attention to steps that do not need my judgment.
+## The honest limitation
+
+Agents are non-deterministic. Give the same input to the same workflow twice, and it may choose a different tool order or produce a slightly different summary. I never let an agent write directly to a production database or send outbound email without a human approval step. The trade-off is speed versus safety: fully autonomous agents move faster, but audited agents sleep better at night.
+
+## What I check before deploying
+
+Before I put any agent workflow on a schedule, I verify four things:
+
+1. Every tool has a strict Pydantic schema, not a free-text description.
+2. There is a maximum step count enforced in code, not just in the prompt.
+3. Failed runs leave enough logs in SQLite to debug without re-running the agent.
+4. Destructive actions require a separate confirmation table or API endpoint.
+
+If you start with those guardrails, the agent becomes a background worker rather than a experiment you have to babysit.
