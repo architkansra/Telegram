@@ -212,10 +212,10 @@
     "sam-altman-proposes-a-new-federal-agency-says-ai-safety-requ": 1798076414.5031328
   },
   "warmup": {
-    "last_run": "2026-12-24 03:48",
-    "spent": 9,
-    "queue_posts": 3,
-    "bank_posts": 0
+    "last_run": "2026-12-24 04:30",
+    "spent": 8,
+    "queue_posts": 8,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
