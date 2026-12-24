@@ -1,62 +1,56 @@
 # Freelancing with AI agents
 
-# Freelancing With AI Agents: My Actual Workflow
+# How I Freelance Using AI Agents
 
-I started using AI agents to handle the repetitive parts of client work. Not to replace my judgment, but to take over the tasks that used to eat my afternoons: scraping competitor pages, summarizing research, drafting first-pass outlines, and formatting deliverables. Here is how I run it, what I charge, and where it still breaks.
+I charge clients for outcomes, not hours. My workflow relies on AI agents that research, draft, and review work before I ever open a document. This is how I structure the business, the tools I use, and where the system breaks down.
 
 ## What I mean by an agent
 
-To me, an agent is not just a chatbot. It is a large language model connected to tools, given a specific goal, and allowed to loop until the task is done. If the first output is wrong, the agent can call a tool, read the result, and try again without me clicking "regenerate" every five minutes.
+A chatbot answers one question. An agent takes a goal, decides which steps to take, uses external tools, checks its own output, and repeats until the task is done. I treat agents like junior subcontractors: they handle the repetitive legwork, and I handle strategy, client communication, and final quality control.
 
-## My stack
+## My current stack
 
-I run a small stack on my laptop and a cheap VPS:
+- **Orchestration:** n8n for workflow automation, with custom code nodes where needed
+- **Reasoning models:** OpenAI API and Anthropic Claude, selected by task type
+- **Web research:** Serper.dev for search results, Perplexity for sourced answers
+- **Multi-agent coordination:** CrewAI, with one agent assigned to research, one to writing, and one to review
+- **Version control:** GitHub repositories for prompt templates and workflow JSON exports
+- **Delivery:** Notion client portals and Google Docs for final handoffs
 
-- **Orchestration:** CrewAI
-- **Language models:** A mix of a local model through Ollama and a cloud API for complex reasoning
-- **Browser automation:** Playwright
-- **Vector storage:** ChromaDB
-- **Client delivery:** GitHub, Google Docs, and email
+Everything runs on APIs I pay for directly. I do not resell subscriptions; I bill for project delivery.
 
-The stack costs me under fifty dollars a month in API tokens and hosting. That is cheaper than hiring a virtual assistant for a single project.
+## A typical project walkthrough
 
-## A typical project flow
+A client recently needed 200 qualified SaaS companies showing hiring signals, plus a personalized first-touch email for each.
 
-A client hires me to produce a market analysis report on a specific software category. Without agents, this used to take me three full days. With agents, it takes me about six hours of human time spread across two days.
+**Step 1: Define the agent team.** I configured three agents in CrewAI.
+- Researcher: identifies companies on job boards and technology directories, verifies they use specific software stacks, and checks for open engineering roles.
+- Writer: drafts a 100-word outreach email referencing the company’s tech stack and hiring page.
+- Reviewer: flags hallucinated URLs, checks tone against the client’s brand voice, and verifies that each company meets the minimum employee count.
 
-**Step 1: Define the crew**
+**Step 2: Run the pipeline.** I feed the agents a seed list of domains and a set of exclusion rules. The workflow runs overnight. Total API cost was roughly $12.
 
-I create three agents:
+**Step 3: Human review.** I open the exported CSV, spot-check 20 rows, and fix formatting issues. This takes about 45 minutes.
 
-1. **Research agent** – searches the web, reads documentation, and saves findings to a shared memory.
-2. **Writing agent** – drafts the report sections based on the research notes.
-3. **Review agent** – checks the draft against the client's brief and flags missing data or unsupported claims.
+**Step 4: Delivery.** I upload the list and email drafts to the client’s Notion workspace. The client imports them into their CRM.
 
-**Step 2: Feed the brief**
+I quoted $1,800 flat for this project. My active involvement was under six hours spread across setup and review. The client received the list in three days instead of the two weeks a manual research assistant would typically need.
 
-I paste the client's requirements into a task file and include constraints like word count, tone, and required sections. I also paste any existing materials the client provided.
+## How I price this work
 
-**Step 3: Run the research pass**
+I use flat project fees based on the value to the client, not my time. If an agent reduces a two-week task to three days, the client still pays for the business outcome.
 
-The research agent uses Playwright to visit competitor websites, pricing pages, and public changelogs. It dumps raw text into ChromaDB. I spot-check three or four URLs to make sure it is not hallucinating features that do not exist.
+Typical ranges I quote:
+- Lead research and outreach list: $1,200 to $3,000 depending on volume and data depth
+- Content brief generation with competitor analysis: $800 to $1,500 per brief
+- Agent workflow setup and maintenance retainer: $2,000 to $5,000 per month
 
-**Step 4: Draft and review**
-
-The writing agent pulls from the vector store and produces a first draft. The review agent compares the draft to the brief and returns a list of fixes. I usually accept about 70 percent of the review agent's suggestions and rewrite the rest myself.
-
-**Step 5: Delivery**
-
-I export the final document to Google Docs, add a short cover note, and send it to the client. I never send agent output directly to a client without reading it first.
-
-## Numbers that matter
-
-- **Time saved:** Roughly 60 percent on research-heavy projects.
-- **Projects per month:** I went from four to six concurrent clients without increasing my weekly hours.
-- **Hourly effective rate:** Because I bill per project, the agent work effectively raises my rate by about 40 percent on research-intensive deliverables.
-- **Error rate:** I still find factual mistakes in about one out of every five agent drafts. That is why human review is non-negotiable.
+I include one round of revisions in the base price. Additional agent retraining or prompt engineering is billed separately.
 
 ## The honest limitation
 
-Agents are confident liars. They will invent a competitor's pricing tier, misquote a documentation page, or cite a feature that was deprecated two years ago. The trade-off is speed versus trust. I gain time, but I must spend that time verifying everything the agent produces. If you are not willing to read every output carefully, you will deliver garbage to clients and lose repeat business.
+Agents fail silently. A research agent can invent a funding round or misread a job board, and the output looks confident. I have sent deliverables with subtle errors because I trusted the reviewer agent too much. Now I always spot-check a sample of rows before delivery, and I build a manual verification step into every workflow. The time saved is real, but it is not zero-touch.
 
-## What I would not
+## Getting started
+
+1. Pick
