@@ -1,60 +1,35 @@
 # Zero-cost automation
 
-# How I Built a Zero-Cost Automation Stack for a One-Person Business
+# Zero-Cost Automation: The Stack I Use Before Paying for Software
 
-I run a solo consulting practice. For the first two years, I did everything by hand: lead capture, follow-up emails, invoice reminders, and social scheduling. When I finally sat down to automate, I set one constraint: spend zero dollars per month. The stack below is what I still use.
+I treat automation as a cost-control tool, not a hobby. Before I pay for a SaaS workflow, I try to build the same result with tools I already have access to at no new monthly cost. The goal is simple: remove repetitive manual steps without adding a bill.
 
-## The Problem I Started With
+Zero-cost does not mean zero effort. It usually means trading money for setup time, monitoring time, and occasional repairs. That trade is worth it only when the workflow is stable and the manual version is genuinely annoying.
 
-My week had four recurring time sinks:
+## My decision filter
 
-- Copying form submissions into a spreadsheet
-- Sending a “got your message” email to new leads
-- Creating a task in my project tracker for each new client
-- Posting the same weekly update to two social channels
+I automate a task only when all four conditions are true:
 
-None of it was hard. It was just constant, and it interrupted deep work.
+1. The input is predictable.
+2. The output is easy to verify.
+3. A failure is annoying, not catastrophic.
+4. The manual task repeats often enough to justify setup.
 
-## The Tool Stack (All Free Tiers)
+A good candidate is "save each invoice PDF to a client folder and add one row to a tracking sheet." A bad candidate is "automatically email every customer about account changes," because the blast radius is too large and the tone may need human judgment.
 
-I did not buy a single subscription. These are the pieces:
+I keep a short backlog in a notes file with four columns:
 
-- **Google Forms + Google Sheets** — free with a personal Google account. Forms feed directly into Sheets.
-- **Google Apps Script** — free, runs on Google’s servers, sends email through Gmail and can manipulate Sheets rows.
-- **Make** — free tier includes 1,000 operations per month. Enough for a solo operator with low volume.
-- **Zapier** — free tier includes 100 tasks per month, single-step Zaps only. I use it for the one integration Make handles poorly.
-- **Notion** — free personal plan. Holds my client database and content calendar.
-- **IFTTT** — free plan allows 2 applets. I use both for social cross-posting.
-- **Slack** — free tier. Receives notifications only; I never pay for message history.
+- Task name
+- Trigger
+- Manual minutes per run
+- Risk if wrong
 
-Total monthly cost: $0.
+If a task scores high on minutes and low on risk, it moves to the build queue.
 
-## A Real Workflow: Lead Capture to First Reply
+## The free stack I actually use
 
-This is the automation that saved me the most time. It runs in under ten seconds per lead.
+I prefer boring tools over impressive demos.
 
-1. A prospect fills out a Google Form on my site.
-2. The response lands in a Google Sheet automatically.
-3. An Apps Script trigger fires on form submit and sends a templated reply email from my Gmail. The script also stamps the row with “Replied: Yes.”
-4. Make watches the same Sheet. When a new row appears with “Replied: Yes,” it creates a page in my Notion client database with the lead’s name, email, and source.
-5. Make sends a single Slack message to my #leads channel: name + source + link to the Notion page.
+**Google Apps Script** is my first choice when the data already lives in Google Workspace. It can read emails, create Drive folders, append rows to Sheets, and send notifications. It is not glamorous, but it removes a lot of glue work.
 
-Five steps. Zero manual copying. The only human step is me reading the lead and deciding whether to book a call.
-
-## What I Automate vs. What I Keep Manual
-
-I automate anything that is deterministic and low-stakes: data entry, status stamps, reminders, cross-posting. I keep manual anything that requires judgment: pricing quotes, proposal writing, and any client-facing message beyond the first auto-reply.
-
-This split matters. Automating judgment-heavy tasks is where solo operators burn reputation.
-
-## The Honest Trade-off
-
-Free tiers cap your volume, and the caps are real. Make’s 1,000 operations per month sounds generous until a scenario runs six steps per lead; at that rate, 167 leads exhausts the month. Zapier’s single-step limit means multi-step logic has to live in Make or in code. IFTTT’s two-applet ceiling means I cannot cross-post to more than two channels without paying.
-
-The other cost is maintenance. Free tools change limits, rename features, and deprecate endpoints without warning. I spend roughly two hours per month fixing broken scenarios. That is the price of zero dollars.
-
-## Getting Started Checklist
-
-1. List every task you repeat weekly. Circle the ones with no judgment involved.
-2. Build one automation end to end before adding a second. Verify it runs for a week.
-3. Add a monthly review: check operation counts, fix what broke, delete what
+**n8n**, self-hosted, is my fallback when I need visual branching, webhooks, or integrations outside Google. It is open source, and I run it on infrastructure I already pay for or on
