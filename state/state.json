@@ -32,12 +32,11 @@
   "last_commit": "276d30e00451a0ca54b62f03e7345d86e865a659",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "a-notion-template-that-auto-invoices-freelance-clients-via-zapier-and-stripe",
+    "topic": "\u2018King\u2019 Review: Bollywood\u2019s Emperor Shah Rukh Khan Has No Clothes in A.I. Action Slog - Variety",
     "until": 0,
-    "started_by": "mastodon",
+    "started_by": "hashnode",
     "used_by": [
-      "mastodon",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -148,7 +147,8 @@
     "bluesky-digest-agent-that-turns-weekly-engagement-into-paid-": 1798132272.589924,
     "a-flip-bot-that-scans-local-classifieds-for-underpriced-elec": 1798132403.8027916,
     "an-n8n-workflow-that-watches-etsy-digital-inventory-writes-a": 1798132483.4711335,
-    "a-notion-template-that-auto-invoices-freelance-clients-via-z": 1798132698.1374197
+    "a-notion-template-that-auto-invoices-freelance-clients-via-z": 1798132698.1374197,
+    "king-review-bollywood-s-emperor-shah-rukh-khan-has-no-clothe": 1798133446.450961
   },
   "warmup": {
     "last_run": "2026-12-24 16:49",
