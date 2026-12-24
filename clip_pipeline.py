@@ -20,6 +20,7 @@ from datetime import datetime, timedelta, timezone
 
 import config
 import httpx
+from collections import Counter
 
 import errorbox
 import campaign_compliance
@@ -83,6 +84,10 @@ def _recent_failures() -> set[str]:
         video_id = entry.get("video_id")
         if not video_id:
             continue
+        reason = (entry.get("reason") or "").lower()
+        if "cookie" in reason or "exporting-youtube-cookies" in reason:
+            # Cookie errors transient hain — Piped cookie-less fallback inhe retry karega, block mat karo
+            continue
         try:
             ts = datetime.fromisoformat(str(entry.get("ts", "")).replace("Z", "+00:00"))
             if ts >= cutoff:
@@ -125,6 +130,19 @@ def _record_failure(video_id: str, reason: str, source: str = "") -> None:
                 "source": source,
                 "ts": datetime.now(timezone.utc).isoformat(),
             }) + "\n")
+    except OSError:
+        pass
+
+
+def _purge_failures(video_id: str) -> None:
+    entries = _load_failures()
+    kept = [entry for entry in entries if entry.get("video_id") != video_id]
+    if len(kept) == len(entries):
+        return
+    try:
+        with open(_failures_path(), "w", encoding="utf-8") as handle:
+            for entry in kept:
+                handle.write(json.dumps(entry) + "\n")
     except OSError:
         pass
 
@@ -521,6 +539,7 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
             heal="clip settings/QA fix karo",
         )
         return None
+    _purge_failures(vid)
     return {"out": out_path, "caption": caption_path, "cached": False, "warnings": warnings}
 
 
@@ -557,6 +576,10 @@ def run_once(max_clips: int = 1, preferred_brand: str = "", max_attempts: int = 
     if preferred_brand:
         preferred = [t for t in tg if t["campaign"].get("brand", "").lower() == preferred_brand.lower()]
         tg = preferred if preferred else []
+    clip_counts = Counter(
+        m.get("campaign") for m in _load_manifest() if m.get("status") in ("ready_to_post", "posted")
+    )
+    tg.sort(key=lambda t: clip_counts.get(t["campaign"].get("brand", ""), 0))
     made = 0
     attempts = 0
     details = []
