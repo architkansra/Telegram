@@ -32,13 +32,11 @@
   "last_commit": "a9746e373c12a63c98879475de088993328c5520",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Sam Altman proposes a new federal agency, says AI safety 'requires the attention of the federal government' - TechCrunch",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "ca final nov 2026 result date",
+    "until": 1798098358.8384514,
+    "started_by": "hashnode",
     "used_by": [
-      "telegraph",
-      "nostr",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {

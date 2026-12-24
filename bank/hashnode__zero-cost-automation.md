@@ -1,27 +1,60 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building Powerful Systems Without Spending a Dime
+# How I Built a Zero-Cost Automation Stack for a One-Person Business
 
-When I first stumbled into automation, I was shocked by how much I could accomplish with nothing but free tools and clever thinking. My first "office" was a cramped dorm room desk with a laptop that weighed more than my textbooks, and I couldn't afford a single software subscription. What I built with free tiers, community generosity, and stubborn determination ran circles around expensive enterprise solutions.
+I run a solo consulting practice. For the first two years, I did everything by hand: lead capture, follow-up emails, invoice reminders, and social scheduling. When I finally sat down to automate, I set one constraint: spend zero dollars per month. The stack below is what I still use.
 
-## The Foundation: Free Tools That Actually Work
+## The Problem I Started With
 
-My automation stack starts with **GitHub Actions** for anything that can run on code. Whether it's parsing data, generating reports, or orchestrating workflows between apps, I write Python scripts and let GitHub's 2,000 monthly minutes do the heavy lifting. For tasks that need persistent running, **Render's free tier** gives me three services that stay awake 24/7. I've got a monitoring bot there that pings my systems and alerts me to issues before they become problems.
+My week had four recurring time sinks:
 
-**IFTTT** and **n8n** handle the glue work between services. IFTTT connects apps that don't have APIs, while n8n (self-hosted on that free Render instance) manages complex multi-step workflows. When customer data gets added to my CRM, n8n automatically generates welcome emails, creates calendar events, and queues follow-up tasks based on custom rules I wrote.
+- Copying form submissions into a spreadsheet
+- Sending a “got your message” email to new leads
+- Creating a task in my project tracker for each new client
+- Posting the same weekly update to two social channels
 
-## Real-World Implementation: My Customer Onboarding System
+None of it was hard. It was just constant, and it interrupted deep work.
 
-Eighteen months ago, I was manually processing new client onboarding. Each person required 45 minutes of data entry, document collection, and system setup across three different platforms. I built a zero-cost solution that cut this to five minutes of oversight.
+## The Tool Stack (All Free Tiers)
 
-The system starts with a Google Form that captures all client information. **Google Apps Script** (free with any Gmail account) processes submissions and creates records in Airtable using Zapier's free tier. Simultaneously, it generates personalized welcome packets in Google Docs, uploads signed documents to Google Drive, and sends automated calendar invites.
+I did not buy a single subscription. These are the pieces:
 
-**Twilio's free tier** handles SMS confirmations, and **SendGrid's free allowance** manages email sequences. I check the system twice daily for edge cases, but 95% of onboarding now runs completely unattended. That's 42 hours saved every month, converted into actual client work that pays for everything else.
+- **Google Forms + Google Sheets** — free with a personal Google account. Forms feed directly into Sheets.
+- **Google Apps Script** — free, runs on Google’s servers, sends email through Gmail and can manipulate Sheets rows.
+- **Make** — free tier includes 1,000 operations per month. Enough for a solo operator with low volume.
+- **Zapier** — free tier includes 100 tasks per month, single-step Zaps only. I use it for the one integration Make handles poorly.
+- **Notion** — free personal plan. Holds my client database and content calendar.
+- **IFTTT** — free plan allows 2 applets. I use both for social cross-posting.
+- **Slack** — free tier. Receives notifications only; I never pay for message history.
 
-## The Hidden Costs You'll Face
+Total monthly cost: $0.
 
-Here's what nobody talks about: maintenance becomes your biggest expense. Free tools change their terms, APIs shift, and services disappear. I've lost count of how many times I've had to rebuild workflows when a free tier got restricted or a service shut down entirely.
+## A Real Workflow: Lead Capture to First Reply
 
-The second hidden cost is opportunity. When I rely on free tools, I often hit usage limits during peak demand. Last quarter, my email automation stopped sending at 100 messages because I'd maxed out SendGrid's free allowance mid-campaign. I had to scramble, manually sending the remaining 300 emails while clients waited.
+This is the automation that saved me the most time. It runs in under ten seconds per lead.
 
-Despite these trade-offs, zero-cost automation lets me experiment with systems I couldn't otherwise afford to build. I'm constantly testing new workflows because there's no financial penalty for failure—only the opportunity cost of my time when things break.
+1. A prospect fills out a Google Form on my site.
+2. The response lands in a Google Sheet automatically.
+3. An Apps Script trigger fires on form submit and sends a templated reply email from my Gmail. The script also stamps the row with “Replied: Yes.”
+4. Make watches the same Sheet. When a new row appears with “Replied: Yes,” it creates a page in my Notion client database with the lead’s name, email, and source.
+5. Make sends a single Slack message to my #leads channel: name + source + link to the Notion page.
+
+Five steps. Zero manual copying. The only human step is me reading the lead and deciding whether to book a call.
+
+## What I Automate vs. What I Keep Manual
+
+I automate anything that is deterministic and low-stakes: data entry, status stamps, reminders, cross-posting. I keep manual anything that requires judgment: pricing quotes, proposal writing, and any client-facing message beyond the first auto-reply.
+
+This split matters. Automating judgment-heavy tasks is where solo operators burn reputation.
+
+## The Honest Trade-off
+
+Free tiers cap your volume, and the caps are real. Make’s 1,000 operations per month sounds generous until a scenario runs six steps per lead; at that rate, 167 leads exhausts the month. Zapier’s single-step limit means multi-step logic has to live in Make or in code. IFTTT’s two-applet ceiling means I cannot cross-post to more than two channels without paying.
+
+The other cost is maintenance. Free tools change limits, rename features, and deprecate endpoints without warning. I spend roughly two hours per month fixing broken scenarios. That is the price of zero dollars.
+
+## Getting Started Checklist
+
+1. List every task you repeat weekly. Circle the ones with no judgment involved.
+2. Build one automation end to end before adding a second. Verify it runs for a week.
+3. Add a monthly review: check operation counts, fix what broke, delete what
