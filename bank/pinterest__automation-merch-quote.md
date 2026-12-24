@@ -1,52 +1,67 @@
 # Automation merch quote
 
-# How I Automated Merch Quote Generation (And Cut Turnaround From 48 Hours to 4 Minutes)
+# I Stopped Quoting Merch Manually and Cut My Response Time to Under Two Minutes
 
-I run a small print-on-demand shop. For two years, every quote request meant opening a spreadsheet, pulling unit costs from three different supplier tabs, adding decoration fees, shipping, and margin, then typing it back into an email. Each quote took 15-20 minutes. With 30-40 requests a week, that was a full day lost.
+Last quarter I realized I was spending roughly ninety minutes a day answering the same question: "How much for 50 shirts with a two-color front and back print?" I run a small print-on-demand shop that handles custom apparel, mugs, and tote bags for local businesses and online sellers. Quoting was the bottleneck, not production.
 
-Now quotes go out in under 4 minutes. Here's the system.
+I automated the quote process. Here is exactly how I did it, what it costs, and the one trade-off I still live with.
 
-## What I Actually Automated
+## The Problem With Manual Quoting
 
-Not the entire sales process. Just the math and the formatting. A customer sends me a request like "50 shirts, 2 colors, front and back print, shipping to Austin." I paste that into a form. The system returns a branded PDF quote with line-item pricing, turnaround estimate, and a payment link.
+Every quote used to require the same checklist:
 
-## The Stack
+- Ask for garment style, color, and quantity
+- Ask for print locations and color count
+- Calculate blank cost plus print cost plus markup
+- Add shipping estimate
+- Email back a PDF or reply in DMs
 
-- **Tally** (free) — intake form. Fields: item type, quantity, print locations, colors, destination zip.
-- **Make.com** — connects everything. I use the free tier (1,000 ops/month; I run about 340).
-- **Google Sheets** — pricing matrix. One tab per supplier, rows for quantity breaks, columns for decoration type.
-- **DocuSign or PandaDoc alternative:** I use **CraftMyPDF** ($9/mo) to generate the PDF from a template.
-- **Stripe** — payment link generated automatically, embedded in the quote.
+At 4-6 quotes a day, that was over an hour of typing the same math. Worse, half the quotes came in while I was away from my desk, so replies sat for hours and buyers went elsewhere.
 
-## The Logic (The Part That Matters)
+## The Stack I Landed On
 
-The Make.com scenario does five things in sequence:
+I did not build this from scratch. I stitched together tools I already paid for:
 
-1. **Parse the intake** — quantity, item, locations, zip code.
-2. **Look up base cost** — VLOOKUP against the pricing matrix by quantity break. Shirts at 50 units pull from the "25-74" tier.
-3. **Calculate decoration** — front print = $2.50/unit, back = $2.00, sleeve = $1.50. These are flat fees I negotiated with my printer, stored in a lookup table.
-4. **Add shipping** — zip code prefix maps to a zone (1-6), which maps to a flat rate. I keep a 200-row zip-to-zone table.
-5. **Apply margin** — cost × 1.4 (my 40% markup). Then round up to the nearest $5 for clean pricing.
+- **Google Forms** for the intake (free, mobile-friendly)
+- **Google Sheets** as the rate card and quote log (free)
+- **Make (formerly Integromat)** as the connector (about $9/month on the Core plan)
+- **PandaDoc** for the actual quote PDF with e-signature ($19/month)
+- **Stripe** for deposits (2.9% + 30¢ per transaction)
 
-The whole calculation takes about 1.2 seconds. CraftMyPDF renders the PDF in another 2 seconds. Stripe link generation is instant.
+Total fixed cost: roughly $28/month plus per-transaction fees. That replaced a virtual assistant I was paying $250/month for part-time quoting help.
 
-## What I Did Not Automate (And Why)
+## How the Flow Works
 
-**Artwork proofing.** Every quote includes "design pending" language. I still review files manually because automated preflight (checking DPI, bleed, color mode) missed a 72 DPI logo once that cost me $180 in reprint fees. Not worth the risk.
+1. A buyer fills out the Google Form: garment, quantity, print locations, colors, ship-to ZIP.
+2. Make watches the form responses. On a new row, it matches the garment to my supplier rate card in Sheets and pulls unit cost.
+3. Make calculates: blank cost × quantity, plus print surcharge per location and color, plus a 40% margin, plus shipping via a USPS rate lookup.
+4. Make sends the total and buyer email to PandaDoc, which generates a branded quote PDF with a "Pay deposit" button.
+5. The buyer clicks, pays 50% via Stripe, and Make emails me a Slack ping with the order details and a production checklist.
 
-**Custom items outside the matrix.** Hoodies with embroidery, specialty fabrics, anything with 3+ print locations. These get flagged to my inbox for manual quoting. About 15% of requests fall here.
+From form submit to quote in inbox: under two minutes. I have timed it repeatedly.
 
-## Honest Limitation
+## Three Details That Made It Actually Work
 
-The system breaks when suppliers change pricing. My matrix is a Google Sheet I update manually. Last quarter, my main printer raised base shirt costs by $0.40/unit and I didn't catch it for 11 days. I underquoted 23 orders during that window. Lost roughly $340 in margin. Now I calendar a weekly 10-minute pricing audit every Monday morning. It's not glamorous but it's the fix.
+**Quantity breaks are explicit.** My sheet has columns for 1-24, 25-49, 50-99, 100-249, 250+. Make uses a lookup with the quantity as the key. No more mental math on whether 48 shirts rounds down to the 25 tier.
 
-## Results After 6 Months
+**Print location fees are stacked, not multiplied.** A two-location, two-color print is not 2×2. It is front (base) + back (add-on) + second color (add-on). I wrote the formula once and locked the cells. This single fix eliminated the most common error I used to make by hand.
 
-- Average quote turnaround: 18 minutes → 4 minutes
-- Quotes sent per week: 30 → 52 (same hours, more output)
-- Close rate: 38% → 51% (faster quotes win more jobs)
-- Cost of tools: $9/month
+**The form asks for a deadline.** If the buyer needs rush, Make adds a 25% rush surcharge and flags the row red in my production sheet. I stopped forgetting rush jobs the week after I added this.
 
-The biggest win wasn't time. It was consistency. Every quote now has the same professional layout, same payment terms, same turnaround language. No more "I forgot to mention shipping on that one."
+## The Honest Limitation
 
-If you're quoting merch manually, start with the pricing matrix. That spreadsheet is the engine. Automate the math second. Automate the PDF third. Everything else is optional.
+This system quotes standard orders well. It breaks on three things, and I handle them manually:
+
+- **Mixed garments in one order** (say 24 hoodies and 30 tees). The form assumes one garment type. I have a "complex order" checkbox that routes to me instead of auto-quoting. About 15% of orders hit this path.
+- **Custom placements** like sleeve prints or neck tags. My rate card covers front, back, and pocket only. Anything else, I quote by hand.
+- **International shipping**. My USPS lookup is domestic. Anything outside the US, I quote manually and usually add two business days.
+
+I also still personally review every quote over $500 before it goes out. That takes about two minutes and has caught two pricing errors in the last six months where a supplier had raised blank costs and I had not updated my sheet yet.
+
+## What Changed
+
+Before: roughly 90 minutes/day quoting, 24-hour average reply time, about 60% of quotes converted.
+
+After: about 10 minutes/day on the complex orders, under two-minute reply time, conversion up to roughly 78%. I attribute most of that jump to speed, not price. Buyers who get a quote while they are still in buying mode actually read it.
+
+If you want to copy this, start with the form and the sheet. Do not buy PandaDoc or Make until you have quoted at least twenty orders manually and know your real rate tiers. The automation only works as well as the pricing logic underneath it.
