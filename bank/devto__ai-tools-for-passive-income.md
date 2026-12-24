@@ -1,55 +1,50 @@
 # AI tools for passive income
 
-# Building Small Passive Income Streams with AI Tools
+# Building a Small Portfolio of AI-Assisted Digital Products
 
-I spent three weekends generating AI articles for a niche website before I made my first dollar. The mistake wasn’t the technology. It was assuming that publishing more content automatically equals passive income. After a few cycles of building, breaking, and rebuilding small digital assets, I settled on a repeatable process that uses AI to handle the production work while I handle the strategy and editing.
+I sell four digital products on Gumroad: a Notion project tracker, a PDF guide for freelance writers, a browser extension that extracts links from pages, and a set of Canva templates for newsletters. None of them required a large team. I built each one using a mix of AI coding assistants, image generators, and writing tools, then listed them for $12 to $25.
 
-Here is the exact workflow I use, with the tools and numbers I actually track.
+Here is the exact workflow I use.
 
-## 1. Start with a narrow product, not a broad topic
+## 1. Pick a narrow product, not a platform
 
-Passive income from AI works best when you sell a specific digital asset rather than hoping for ad traffic. I focus on three formats:
+I do not try to build "an AI business." I build one tool that solves one problem. The Notion tracker helps people manage client work. The link extractor saves SEO auditors five minutes per page. Narrow products are easier to describe in a single sentence, which makes them easier to sell without advertising.
 
-- Short guides and checklists sold as PDFs
-- Notion templates and spreadsheets
-- Simple printable art and planners
+Before I write any code or design anything, I check three things:
 
-The key is narrowing the audience. Instead of “productivity,” I target “onboarding checklists for freelance graphic designers.” Instead of “fitness,” I target “meal prep templates for shift workers.” A narrow audience is easier to reach and more likely to buy.
+- Can I explain the value in ten words?
+- Is there a free or cheap way to deliver it (Gumroad, Lemon Squeezy, a GitHub release)?
+- Can I build a working version in under fifteen hours?
 
-## 2. Use AI for the first draft, not the final product
+If the answer to any is no, I move on.
 
-My writing process looks like this:
+## 2. Use AI for the parts I am slow at
 
-1. I pick a keyword or problem people search for.
-2. I use an AI writing tool to generate an outline and a rough first draft.
-3. I rewrite every section in my own voice, add personal examples, and cut the generic filler.
-4. I format the document in Google Docs or Canva.
-5. I export it as a PDF and list it on Gumroad or Etsy.
+I write the product copy and structure myself, but I use AI for the drafts I would otherwise procrastinate on.
 
-Raw AI output rarely converts. It reads like a textbook written by committee. The money is in the editing. I typically spend two hours editing for every one hour the AI spends drafting.
+For the PDF guide, I prompted Claude with a detailed outline and asked it to write the first draft of each section. I then rewrote every paragraph so the voice sounds like mine, not like a model. The final file is about 22 pages. I designed the cover in Midjourney using a prompt for "minimalist editorial layout, cream background, single serif title, no people," then refined it in Canva.
 
-## 3. Automate the visual layer without hiring a designer
+For the browser extension, I used Cursor to generate the manifest file, background script, and popup HTML. I gave it the exact behavior I wanted: "When the user clicks the icon, grab all anchor tags from the current tab and download them as a text file." Cursor produced the code in seconds. I spent two hours testing it across Chrome and Firefox, fixing a permissions error in the manifest, and zipping it for distribution.
 
-For covers and internal graphics, I use an AI image generator to create base illustrations, then I clean them up in Canva. I keep a consistent brand kit—two fonts, three colors—so every product looks like it came from the same shop.
+I do not let AI publish anything unedited. If the code has a security issue or the writing sounds generic, customers refund the product and never come back.
 
-For audio-based products, such as short guided meditations or voiceover templates, I use an AI voiceover tool. I still listen to the full output and fix mispronunciations, but it cuts production time from days to minutes.
+## 3. Set up the storefront once
 
-## 4. List it and set up the delivery once
+I list everything on Gumroad because it handles VAT, file delivery, and affiliate links without me setting up a server. Each product page has:
 
-I list each product on a digital marketplace that handles file delivery automatically. After the listing is live, my weekly maintenance is:
+- A headline that states the outcome, not the features.
+- One screenshot or demo GIF.
+- A price between $12 and $25.
+- A short FAQ with two questions: "Do I need a Notion paid plan?" and "How do I install the extension?"
 
-- Answering customer questions (usually under 15 minutes per week)
-- Checking analytics to see which keywords brought buyers
-- Updating the product description if conversion is low
+I connect Gumroad to a simple email sequence. When someone buys, they get a welcome message with a download link and a request for feedback. I do not automate a seven-course email funnel. One message is enough.
 
-I price most PDF guides between $9 and $19. Templates range from $14 to $29. At those prices, I only need a handful of sales per month to cover the cost of my AI subscriptions and domain hosting.
+## 4. Drive traffic with pages, not ads
 
-## 5. Drive evergreen traffic, not viral traffic
+I write one blog post per product and publish it on my own site. The post explains the problem and shows the product as the solution. I do not target high-volume keywords. I target phrases like "Notion template for freelance client tracking" or "Chrome extension extract all links from webpage." These get fewer searches, but the people searching are closer to buying.
 
-I avoid chasing trends. Instead, I create one piece of search-friendly content per product—a Pinterest pin, a short blog post, or a Reddit answer—and let it accumulate traffic over months. I do not post daily. I do not rewrite content to chase algorithm changes.
-
-One guide I published continues to sell two to four copies per month with zero promotion after the first month. That is the closest I have come to actual passive income, and it only happened because the content solves a problem that does not change quickly.
+I update each post once or twice a year if the product changes. I do not post daily. I do not chase trends.
 
 ## The honest limitation
 
-None of this is passive at the start. The first product takes at least 10 to 15 hours to research, draft, design, and list. AI speeds up production, but it does not remove the need for judgment. If you publish unedited AI content and expect sales, you will likely make nothing. The income becomes passive
+Passive income from digital products is not passive at the start. I spend ten to twenty hours building each product before I make a single dollar. After launch, maintenance is low but not
