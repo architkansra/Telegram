@@ -1,63 +1,51 @@
 # Developer productivity with AI
 
-# How I Ship Code Faster With AI Coding Assistants
+# How I Use AI to Ship Code Faster Without Breaking Things
 
-I used to spend my mornings writing the same boilerplate: controller methods, repository interfaces, and the accompanying unit tests that check happy paths and nothing else. It was honest work, but it was slow. I now use AI coding assistants to handle the repetitive parts so I can spend more time on architecture and edge cases. Here is the workflow I actually run.
+I once spent an afternoon writing the same CRUD boilerplate for three different API endpoints. The pattern never changed: validate input, query the database, map the result to a DTO, return a JSON response. By the third endpoint I was copy-pasting and renaming variables, which is exactly when mistakes happen.
 
-## The tools I use
+Now I start by writing a comment that describes what the function should do, then let the autocomplete suggest the implementation. I use GitHub Copilot in VS Code for public repositories, and for private code I run a local model through Ollama connected to Continue.dev so nothing leaves my machine. The setup took about twenty minutes to configure, and I have been using it daily ever since.
 
-- **GitHub Copilot** for inline autocomplete inside my IDE. It suggests the next line, the next block, and sometimes the whole function as I type.
-- **Cursor** for multi-file refactoring. I can highlight a folder, describe the change I want, and watch it apply edits across ten files at once.
-- **Claude** for architecture discussions and writing complex test cases. I paste a module and ask it to find missing edge cases or suggest a better interface.
+Here is the workflow that actually works for me.
 
-I pay for all three because they solve different problems. Copilot is for speed while typing. Cursor is for structural changes. Claude is for thinking through design before I write code.
+## 1. Write the intent, not the syntax
 
-## My daily setup
+Instead of typing `async function fetchUser(id)` and filling in the body by hand, I write:
 
-Before I start a feature, I drop a short context file into the repository root. I call it `AI_CONTEXT.md`, and it contains:
+```ts
+// Fetch a user by ID from the database. Throw NotFoundError if missing.
+```
 
-- The tech stack and versions
-- Naming conventions for components and utilities
-- Where tests live and what naming pattern they follow
-- A link to the database schema or API contract I am implementing
+The AI usually suggests the full function body, including the try/catch block and the error class instantiation. I accept roughly 40 percent of inline suggestions. The rest I reject because they import a library I do not use or catch errors too broadly.
 
-When I open a chat with the assistant, I paste that context first. Without it, the suggestions are generic. With it, the code matches the project style enough that I spend less time reformatting.
+## 2. Generate tests first, then the implementation
 
-## Step 1: Generate the boring parts
+For a payment reducer I was maintaining, I asked the AI to write Jest tests for every edge case: missing amount, negative amount, currency mismatch, and concurrent updates. It produced about sixty lines of test code in under a minute. I ran them, they failed because the reducer did not exist yet, then I asked the AI to implement the reducer until the tests passed.
 
-When I need a new API endpoint, I describe it in one paragraph to Copilot:
+Writing the tests manually would have taken me about two hours. With the AI generating the cases and me verifying the assertions, the whole cycle took twenty minutes. The catch is that I still read every test assertion. If I do not understand why a test expects a specific value, I do not merge it.
 
-> Create a POST /invoices endpoint. Validate that the customer ID exists, calculate line-item totals, apply a 10 percent discount if the coupon code is valid, and return the invoice ID. Use the existing repository pattern.
+## 3. Refactor with a specific target
 
-The assistant generates the controller, the service method, and the repository call. I review it, adjust the validation logic, and move on. What used to take me about 40 minutes now takes roughly 12 minutes, including review.
+I do not ask the AI to "make this code better." That produces vague, generic changes. Instead I give it a narrow instruction:
 
-## Step 2: Write tests I would otherwise skip
+> Extract the validation logic from `processCheckout` into a pure function called `validateLineItems`. It should return an array of error strings.
 
-I write the implementation first, then ask the assistant to generate tests for edge cases:
+The AI returned three functions and one type error. I fixed the type error, ran the linter, and confirmed the behavior matched the original function by running the existing test suite. The refactor removed about eighty lines from a single file, but I only committed it after the full CI pipeline passed.
 
-- Empty input arrays
-- Null foreign keys
-- Concurrent updates to the same record
-- Rate-limit headers from an external API
+## 4. Debug by pasting the stack trace, not the whole file
 
-It catches three or four scenarios I would have forgotten. My test coverage on new modules usually lands between 80 and 90 percent without me manually writing every case.
+When a production error shows up in Sentry, I copy the stack trace and the relevant error message into the chat window. I ask: "What is the most likely cause of this null pointer exception in this middleware?" The AI often points to a missing null check or an unhandled promise rejection. I verify the hypothesis in the actual source code before applying any fix.
 
-## Step 3: Refactor legacy functions
+Pasting an entire source file usually confuses the model and gives me hallucinated line numbers. A stack trace plus ten lines of context works better.
 
-I take a 200-line function that handles report generation, highlight it in Cursor, and ask:
+## 5. Let it write commit messages and documentation
 
-> Split this into three functions with clear responsibilities. Add TypeScript types. Keep the public API unchanged.
+After a feature branch is complete, I run `git diff` and paste it into the chat with this prompt:
 
-It produces the refactor in seconds. I run the existing test suite to verify nothing broke, then clean up variable names. A refactor that used to consume an afternoon now takes about 25 minutes.
+> Write a conventional commit message and a three-sentence summary of changes for this diff.
 
-## Step 4: Understand unfamiliar code
-
-When I inherit a module I did not write, I paste 50 to 100 lines into Claude and ask for a plain-language summary of what it does, what it imports, and where it might fail. This saves me from opening five other files just to trace a single data flow.
-
-## The numbers
-
-Across a typical two-week sprint, I estimate I save six to eight hours on boilerplate, test scaffolding, and mechanical refactoring. That time goes into reviewing pull requests, optimizing database queries, and talking with product about requirements.
+It drafts the message, and I edit the tone to match my team's style. For documentation, I ask it to document a function's parameters and return value based on the implementation. I always check the docs against the actual code because AI occasionally documents parameters that were renamed during refactoring.
 
 ## The honest limitation
 
-AI assistants are confident about wrong code. They will invent method names, import packages
+AI writes code that looks correct but sometimes calls methods that

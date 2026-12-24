@@ -33,17 +33,15 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Personalized AI speeches temporarily reduce deep-rooted negative thinking patterns - News-Medical",
-    "until": 1798160410.6826112,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
     "ai-tools-for-passive-income-dec-2026-edition": 1798053217.7850714,
-    "ai-agents": 1798051728.138305,
-    "a-make-com-scenario-that-watches-shopify-abandoned-carts-ove": 1798052380.0918882,
-    "ai-s-future-may-be-smaller-than-you-think-forbes": 1798052858.3073401,
     "avengers-doomsday-india-box-office": 1798053106.8684423,
     "harry-potter-tv-series": 1798053108.6938415,
     "an-n8n-workflow-that-pulls-stripe-dispute-emails-for-digital": 1798053335.8119774,
@@ -147,7 +145,8 @@
     "a-shopify-abandoned-cart-agent-for-digital-template-stores-t": 1798136815.6311076,
     "it-ministry-puts-out-ai-regulation-consultation-paper-the-hi": 1798137025.8814795,
     "an-arm-hackintosh-with-a-metal-driver-for-amd-rdna3-gpus": 1798137483.6217155,
-    "new-inkling-interaction-model": 1798138114.6126838
+    "new-inkling-interaction-model": 1798138114.6126838,
+    "personalized-ai-speeches-temporarily-reduce-deep-rooted-nega": 1798139294.6643565
   },
   "warmup": {
     "last_run": "2026-12-24 18:49",
