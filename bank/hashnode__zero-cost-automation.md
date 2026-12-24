@@ -1,57 +1,52 @@
 # Zero-cost automation
 
-# How I Built a Reliable Automation Pipeline for Exactly $0
+# Building a Zero-Cost Automation Engine with GitHub Actions and Python
 
-Every time an automated project starts bringing in its first small earnings, SaaS subscription costs threaten to eat the margins immediately. A standard no-code stack—an automation platform, a managed database, an email webhook runner, and a scheduler—can easily run $60 to $120 a month before processing a single customer transaction.
+Commercial automation platforms solve an obvious problem, but they create a new one: operational cost creep. When you run multi-step workflows that trigger several hundred times a day, usage-based tiers scale rapidly. Paying $30 to $100 every month just to run basic JSON transformations and trigger webhooks is an unnecessary tax on small-scale projects.
 
-For lean operations, paying fixed overhead on unproven ideas makes no sense.
+For background syncs, data collection, and system reporting, you can run an entirely serverless automation stack for exactly zero dollars. 
 
-Over the past several builds, I consolidated a backend automation pipeline that costs $0.00, requires zero credit-card entry to run, and handles high-volume tasks indefinitely. Here is the exact stack, the architecture, and the actual trade-offs involved.
-
----
-
-## The Core Philosophy: Free Tiers That Do Not Expire
-
-Most "free trials" expire in 14 days. A true zero-cost stack relies only on services with permanent, mathematically generous free tiers designed for developers:
-
-1. **Execution Engine:** GitHub Actions (2,000 free Linux build minutes per month on private repositories; unlimited on public repositories).
-2. **Data Storage:** A private GitHub repository acting as a flat-file database (storing JSON or SQLite files directly via Git commits) or Cloudflare D1 (5 million read requests/day on the free tier).
-3. **Endpoint Routing:** Cloudflare Workers (100,000 free requests per day).
-4. **Alerting & Notifications:** Telegram Bot API (entirely free with no message caps for personal operational channels).
-
-This combination provides cron scheduling, backend compute, persistence, and real-time monitoring without spending a single cent.
+Here is how I structure and deploy production automation pipelines using GitHub Actions as a cron runner, flat files as the state layer, and outbound webhooks for alerting.
 
 ---
 
-## Architecture: The Event-to-Output Flow
+## The Architecture
 
-Here is how a standard data-processing or lead-routing pipeline operates on this stack:
+A reliable automation loop needs four components:
 
-```
-[Trigger: External Webhook / Cron] 
-       │
-       ▼
-[Cloudflare Worker] ───(Instant payload validation & filtering)
-       │
-       ▼
-[GitHub Actions via repository_dispatch] ───(Heavy processing / Script execution)
-       │
-       ├───> Writes output to flat JSON / Git commit
-       └───> Sends status alert via Telegram Bot API
-```
+1. **A Trigger:** A scheduler or incoming event.
+2. **A Compute Environment:** A temporary sandbox that runs script logic.
+3. **A State Store:** A place to remember what was processed during the previous execution.
+4. **An Output Channel:** A destination for alerts, reports, or transformed data.
 
-If the job only needs to run periodically (e.g., checking feeds, generating reports, scraping price changes), you can eliminate the Cloudflare Worker entirely and let GitHub's native cron scheduler handle the trigger.
+Instead of paying for third-party middleware, you can map these functions directly to developer infrastructure:
+
+| Component | Tool | Cost |
+| :--- | :--- | :--- |
+| Compute & Trigger | GitHub Actions (Ubuntu runner) | $0 (2,000 free minutes/month on private repos) |
+| Execution Logic | Python (standard library + minimal dependencies) | $0 |
+| State Storage | Git repository itself (flat JSON or SQLite) | $0 |
+| Notifications | Discord Webhooks or Telegram Bot API | $0 |
+
+If you optimize your scripts to finish within 15 to 20 seconds, running a workflow every single hour uses roughly 240 compute minutes a month—well below the 2,000-minute free threshold.
 
 ---
 
-## Implementation Walkthrough
+## Step 1: The Execution Script
 
-### 1. Calculate Compute Usage
+Below is a production-tested Python pattern that fetches an external resource, checks whether the data has already been handled, records the new state, and triggers an alert.
 
-Before running automated scripts, verify the math to guarantee you stay within limits.
+Save this as `scripts/run_task.py`:
 
-A Python script that scrapes an endpoint, formats content, and writes to storage usually takes 35 to 50 seconds to complete on a GitHub Actions runner.
+```python
+import json
+import os
+import urllib.request
+from pathlib import Path
 
-- **Runs per day:** 4 (every 6 hours)
-- **Runs per month:** 120
--
+STATE_FILE = Path("state.json")
+WEBHOOK_URL = os.environ.get("ALERT_WEBHOOK_URL")
+
+def get_latest_item():
+    """Fetch external data. Replace with your API endpoint or scraping target."""
+    url = "https
