@@ -33,10 +33,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "a-notion-template-that-auto-invoices-freelance-clients-via-zapier-and-stripe",
-    "until": 1798154104.3222406,
+    "until": 0,
     "started_by": "mastodon",
     "used_by": [
-      "mastodon"
+      "mastodon",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -146,7 +147,8 @@
     "a-bluesky-starter-pack-generator-that-scrapes-your-gumroad-l": 1798132166.9859498,
     "bluesky-digest-agent-that-turns-weekly-engagement-into-paid-": 1798132272.589924,
     "a-flip-bot-that-scans-local-classifieds-for-underpriced-elec": 1798132403.8027916,
-    "an-n8n-workflow-that-watches-etsy-digital-inventory-writes-a": 1798132483.4711335
+    "an-n8n-workflow-that-watches-etsy-digital-inventory-writes-a": 1798132483.4711335,
+    "a-notion-template-that-auto-invoices-freelance-clients-via-z": 1798132698.1374197
   },
   "warmup": {
     "last_run": "2026-12-24 16:49",
