@@ -1,37 +1,58 @@
 # AI tools for passive income
 
-# Building a Small Passive Income Stream With AI Tools
+# AI Tools That Actually Pay Me While I Sleep (And the Ones That Don't)
 
-I don't believe in passive income that requires zero work. I believe in front-loading work so a digital asset can sell while I sleep. I have used AI tools to build exactly that kind of asset, and I have also learned where the limits are.
+I've spent the last year and a half testing AI side projects the way most people test productivity apps — badly, inconsistently, and with too much optimism. Most of it earned nothing. Three things survived. They're small. They're boring. They work.
 
-Here is the system I actually run.
+Here's what's actually running right now.
 
-## 1. Pick a narrow problem people search for
+## Stream 1: Prompt Packs on Gumroad — ~$340/month
 
-I start with keyword research. I look for specific, low-competition questions rather than broad topics. "How to track freelance expenses in Google Sheets" is a better target than "make money online." The narrower the problem, the easier it is to rank and the more likely someone is to pay for a ready-made solution.
+I sell bundles of prompts and workflow templates for specific jobs: "Notion client onboarding system," "cold email sequences for B2B freelancers," "YouTube script outlines for finance channels." Each pack is 15–40 prompts plus a short guide.
 
-I write down 10 to 15 of these questions before I build anything. If I cannot find at least five search results for a question, I assume there is no audience. If there are already paid products solving it, I assume there is a market.
+**Tools:** ChatGPT and Claude for drafting, Notion for the template, Canva for covers, Gumroad for delivery.
 
-## 2. Draft the asset with AI
+**The actual workflow:**
 
-I write the first draft in Claude or ChatGPT. I prompt the model to act as a specific expert—for example, "You are a freelance accountant who writes for non-accountants." I generate an outline first, then draft section by section. I never paste raw AI output into a product.
+1. Pick a niche where people already pay for templates (I check Gumroad search and Reddit complaints).
+2. Generate a first draft of 30 prompts, then rewrite every single one by hand. The AI version is a starting skeleton, not a product.
+3. Package in Notion, export as PDF + duplicate link.
+4. Post one short demo on Twitter/X and LinkedIn. That's it. No ads.
 
-My editing rule is simple: every example gets rewritten, every screenshot is mine, and every generic paragraph gets cut. A 30-page guide takes me about 6 to 10 hours total, not 60. The AI handles structure and phrasing; I handle accuracy and voice.
+**Numbers:** 11 packs live. Average price $19. Conversion rate roughly 1.2% on listing views. Best seller does ~$90/month; worst does $4.
 
-## 3. Design and package it
+**Honest part:** The "passive" label is generous. I refresh packs every 6–8 weeks when models change and prompts break. Two packs died completely when ChatGPT updated and my instructions stopped working.
 
-I lay out the PDF in Canva. I use their AI image generator for cover graphics and their template library for interior pages. I export the final file as a PDF. I also record a 10- to 15-minute Loom video showing the actual spreadsheet, template, or workflow in use. Buyers pay for proof that it works, not just for text.
+## Stream 2: Print-on-Demand Designs — ~$180/month
 
-## 4. List it on a marketplace
+AI art plus SEO titles on Etsy. I generate 4 designs per week, upload through Printful, and let Etsy handle traffic.
 
-I upload the PDF and video to Gumroad or Lemon Squeezy. I write a simple sales page with four sections: the problem, what is inside, who it is for, and the price. I price most guides between $12 and $29. At that price, the purchase is an impulse decision, which means I do not need complex funnels or webinars.
+**Tools:** Midjourney for art, Canva for text overlays, Printful for fulfillment, eRank for keyword research.
 
-## 5. Automate the delivery and marketing
+**What works:** Niche, specific phrases. "Retired electrician gift" beats "cool t-shirt" by 10x. I target 3-word phrases with under 500 competing listings.
 
-Once a customer buys, the platform delivers the file automatically. I connect the marketplace to an email sequence using Zapier or Make. A buyer gets a welcome message, a short tutorial, and a follow-up a week later asking for feedback. I also write one search-optimized blog post per product and publish it on Ghost or WordPress. That post brings in traffic long after I finish writing it.
+**What doesn't:** Trending memes. By the time you upload, it's dead.
 
-## The honest limitation
+**Numbers:** ~220 listings. 6–9 sales per week across all of them. Margin per shirt is $4–$7. Returns are nearly zero because Printful handles sizing complaints.
 
-This is not passive on day one. The first product takes a full weekend to build, and some products make zero sales for months. AI reduces the production time, but it does not remove the need for marketing, customer support, or occasional updates when a tool changes its interface. I treat each product as a small asset that requires maintenance, not a set-it-and-forget-it machine.
+**Limitation:** Etsy's algorithm changes constantly and I can't predict which listings pop. One design I thought was garbage sold 40 units. My "best" design sold two.
 
-If you want to start, pick one problem you have already solved for yourself, build the guide you wish you had, and list it for $19. The rest is repetition.
+## Stream 3: A Tiny Curated Newsletter — ~$90/month
+
+A weekly email for indie hackers listing 5 AI tools worth trying, with one-line honest reviews. 1,400 subscribers. Sponsored by a small SaaS tool at $75/issue, plus occasional affiliate clicks.
+
+**Tools:** Feedly + Make.com to collect links, Claude to draft summaries, Beehiiv to send.
+
+**The catch:** I tried to automate the whole thing. It read like a robot wrote it, because a robot did. Open rates tanked from 41% to 22%. I went back to writing the intro and reviews myself, using AI only for link collection and first-draft summaries. Open rates recovered to 38%.
+
+## What I stopped doing
+
+- **AI faceless YouTube channels.** The market is flooded, CPMs are low for generic content, and I hated making it.
+- **AI-written SEO blogs.** Google's helpful content updates wiped out two sites I'd built. Not worth the rebuild.
+- **Reselling AI outputs as "consulting."** Clients can tell. I couldn't charge enough to justify the awkwardness.
+
+## The honest trade-off
+
+The thing nobody says: passive income from AI tools is mostly *active income with a long tail*. The AI lowers production cost, but you still need taste, editing, distribution, and maintenance. My total time is about 6 hours a week. If I stopped entirely, revenue would decay to zero within 3–4 months as listings age and prompts break.
+
+If you want to start, pick one stream. Build 10 real products before judging it. The first 9 will teach you what the 10th should be.
