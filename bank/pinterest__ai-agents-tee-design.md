@@ -1,61 +1,49 @@
 # AI agents tee design
 
-# The Low-Maintenance Tee System: How to Run an AI Agent-Driven Design Workflow That Sells
+# How I Use AI Agents to Design T-Shirts (Workflow, Tools, and Real Costs)
 
-I spent years staring at blank Photoshop canvases, trying to force trends that died before I finished the first draft. About 18 months ago, I built an AI agent workflow that now generates roughly 12 to 18 sellable designs per week with about 90 minutes of my time total. This isn't magic; it's a specific process I use to bridge the gap between automated generation and actual market demand.
+I design and sell printed tees on demand, and about eight months ago I stopped treating image generators as single-shot magic boxes. The shift that actually changed my output was moving to agents — pipelines where one model plans, another generates, and a third checks. This post walks through the exact setup I run, what it costs me per design, and where it still breaks.
 
-## The Setup: What I Use
+## What an "Agent" Means Here (Not Just a Prompt)
 
-I run everything through a combination of three tools that talk to each other via API:
+A plain prompt to an image model gives you one result and hopes for the best. An agent setup chains steps: a language model writes the brief, an image model produces variants, a vision model critiques them against the brief, and the loop repeats until something passes. The difference in quality isn't subtle. My rejection rate dropped from roughly seven out of ten designs to about two out of ten.
 
-*   **ChatGPT (4o or Claude Sonnet 3.5)** for the heavy lifting—concept generation and code output.
-*   **Midjourney** for the initial image assets (I use the `--v 6.0` model for better text handling and texture).
-*   **Canva** (the free version is fine) for the final assembly and export.
+## My Stack
 
-I don't use expensive design software. I use tools that have a low learning curve so the automation stays sustainable.
+- **Brief writer:** Claude (Sonnet) — I feed it a niche, audience, and mood, and it returns a structured spec: subject, composition, palette, typography, and constraints.
+- **Image generation:** Midjourney v6 for illustrated/graphic tees, DALL·E 3 for text-heavy designs where I need legible lettering.
+- **Critique loop:** GPT-4o Vision with a scoring rubric I wrote myself (printability, contrast, originality, trend-fit on a 1–5 scale).
+- **Upscaling:** Topaz Gigapixel for anything going to a print-on-demand supplier at 4500×5400 px.
+- **Automation glue:** n8n running locally on a Mac mini. Total orchestration cost: about $14/month for API calls at my volume.
 
-## The Workflow: Step by Step
+## The Workflow Step by Step
 
-### 1. The Niche Brainstorm
-I start with a list of evergreen categories: hobbies, personality traits, retro aesthetics, and "dad joke" styles. I avoid anything date-specific. My current rotation includes:
-*   "Mildly Inconvenient Facts"
-*   Vintage travel destinations
-*   Personality archetypes (e.g., "I'm not arguing, I'm just explaining why I'm right")
+**1. Brief generation.** I prompt Claude with something like: *"Audience: women 25–40 who hike. Niche: trail culture. Mood: calm, earthy. Give me 5 tee concepts with subject, composition, palette (hex codes), and typography style."* It returns five specs. I pick two.
 
-I keep a running text file of about 50 prompts. I never write these from scratch each time; I edit the file.
+**2. Generation.** I paste each spec into Midjourney with the `--ar 4:5` flag (tee canvas ratio) and `--style raw` to reduce over-stylization. I generate 8 variants per concept.
 
-### 2. The Prompt Structure
-I feed a structured prompt to the AI. Here is a template I use, slightly modified for each run:
+**3. Critique.** I send all 16 images plus the original spec to GPT-4o Vision with my rubric. It returns scores and one-sentence notes. Anything averaging below 3.5 gets discarded automatically by n8n.
 
-> "Act as a textile designer. Create a single, square, vector-style illustration for a t-shirt. The theme is [INSERT THEME]. The style is minimal line art with flat color blocking. No shading. The design should be centered, suitable for a 12x12 inch print area. Output the description in this exact format: [IMAGE PROMPT] | [HEX CODE 1] | [HEX CODE 2] | [HEX CODE 3]. Do not include any text or slogans in the image itself."
+**4. Regeneration on failures.** For the survivors that scored 3.5–4.0, the agent rewrites the prompt incorporating the critique notes and regenerates 4 more variants. This is where the magic is — the critique is specific ("subject too small, needs 30% more negative space, palette too saturated for print").
 
-I run this prompt three times per session to get three distinct directions.
+**5. Human gate.** I review the final set. This takes me about 12 minutes per batch of two concepts. I pick the winner, upscale, and upload to my supplier.
 
-### 3. Image Generation
-I take the `[IMAGE PROMPT]` output and put it into Midjourney. I use the `/blend` command occasionally if I like elements from two different runs, but usually, I just upscale the one I like best.
+## Real Numbers
 
-**The trade-off:** AI-generated art can sometimes have wonky proportions or text that looks like gibberish. I accept that I will have to clean up about 20% of the outputs in Canva. I don't fight it; I just budget that 20% into my time expectation.
+- Time per finished design: ~45 minutes, down from ~2.5 hours.
+- Cost per finished design: ~$0.90 in API calls (Midjourney subscription amortized, plus OpenAI and Anthropic usage).
+- Sell-through: my agent-assisted designs convert roughly 1.6× better than my old manual ones, though I'll be honest that my sample is small and the comparison isn't perfectly controlled.
 
-### 4. Assembly in Canva
-Once I have the PNG or SVG from Midjourney, I drop it into a Canva template. I have a set of about five templates saved: one for a centered graphic, one for a pocket placement, one for an all-over repeat, etc.
+## The Honest Limitation
 
-I add a simple tagline if the design calls for it, using a font like "Montserrat" or "Nunito." I keep the typography sans-serif and large. Readability on a t-shirt is non-negotiable.
+Here's the trade-off nobody mentions: agents optimize for what you measure. My rubric rewards printability and contrast, so my designs trend toward safe, high-contrast compositions. The weird, risky, memorable tees — the ones that sometimes go viral — don't score well on my rubric, so the agent kills them. I now keep a "wildcard" slot where I skip the critique loop entirely and just ship one raw Midjourney favorite per week. That single change brought back the personality my catalog was losing.
 
-### 5. Export and Upload
-I export the final design as a high-quality PNG with a transparent background. Then I upload it to my print-on-demand account (I use Printful integrated with Etsy). I write the tags and description last, using keywords that describe the *visual* rather than the trend. For example: "minimalist line art cat," "vintage travel map illustration," "simple geometric face."
+## Three Tips If You Try This
 
-## The Numbers Game
+1. **Write your rubric before you generate anything.** Vague critique prompts produce vague feedback. Score on concrete axes.
+2. **Keep the human gate.** Agents are great at iteration, terrible at taste. Never let one auto-publish to a store.
+3. **Version your prompts.** I store every brief and prompt in Notion. When a design sells well, I trace back exactly what produced it.
 
-This system works because I treat it like a numbers game, not an art competition.
+## Closing
 
-*   **Time investment:** 90 minutes per week. That's roughly 15 minutes a day, or one longer session on a weekend.
-*   **Output:** Roughly 12–18 finished, upload-ready designs per week.
-*   **Sell-through rate:** This varies by niche, but I've found that evergreen styles (simple line art, wordplay, retro maps) have a longer shelf life than "trendy" styles that peak and vanish in two weeks.
-
-I don't expect every design to be a bestseller. I expect the volume to even out the odds. If I upload 520 designs in a year, and 50 of them take off, that's a meaningful side income without me burning out.
-
-## One Honest Limitation
-
-The system requires a tolerance for "good enough." The AI will not produce museum-quality art. It will produce serviceable, sellable graphics. If you are a trained designer looking to automate your high-end portfolio, this workflow will likely frustrate you. It is built for the market demand of simple, graphic tees, not fine art.
-
-I check my shop once a month to see what's selling and adjust the prompt file accordingly. Maybe I notice "travel maps" are getting more clicks than "personality archetypes," so I shift the prompt ratio. That's the only active management the system requires.
+The agent isn't a designer. It's a tireless junior with strong pattern-matching and no aesthetic judgment. Treat it that way — give it specs, let it iterate, and keep the final call for yourself — and it'll pay for itself in the first week.
