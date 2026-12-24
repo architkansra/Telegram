@@ -32,12 +32,11 @@
   "last_commit": "a9746e373c12a63c98879475de088993328c5520",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "A sonnet for another machine",
-    "until": 0,
+    "topic": "Altman says AI 'models now smarter than people in important ways,' calls for regulation - Mashable",
+    "until": 1798119828.8122137,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
