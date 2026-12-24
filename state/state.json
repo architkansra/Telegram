@@ -33,14 +33,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "AI earning tips",
-    "until": 1798162497.1305563,
+    "until": 0,
     "started_by": "telegram_channel",
     "used_by": [
-      "telegram_channel"
+      "telegram_channel",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "is-kit-reached-300-stars-100-stars-in-just-one-month-typescr": 1798054879.331121,
     "everybody-could-become-a-pi-google-research-chief-on-how-ai-": 1798058927.754642,
     "beating-optimized-cuda-with-ordinary-rust": 1798059007.8765106,
     "the-dev-gift-exchange-is-now-open-community": 1798059602.469641,
@@ -149,7 +149,8 @@
     "stripe-failure-recovery-agent-that-mails-customers-a-persona": 1798140607.387758,
     "centre-proposes-risk-based-approach-to-ai-regulation-busines": 1798140631.5285974,
     "uptodate-expert-ai-clinical-ai-for-medical-professionals-wol": 1798140840.2159321,
-    "vrushakarma-ott-release": 1798140893.083871
+    "vrushakarma-ott-release": 1798140893.083871,
+    "ai-earning-tips": 1798141363.4108672
   },
   "warmup": {
     "last_run": "2026-12-24 19:10",

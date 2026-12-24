@@ -1,5 +1,3 @@
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: december 23 gold rates india) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T15:44:44Z"}
-{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: a-n8n-workflow-that-turns-youtube-community-polls-into-a-mic) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T15:47:30Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-23T15:49:06Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: AI enters its voice era as OpenAI, Anthropic and Meta vie to) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T15:56:53Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-23T16:01:48Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-24T19:32:22Z"}
 {"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: UpToDate Expert AI: Clinical AI for medical professionals - ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T19:34:00Z"}
 {"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: vrushakarma ott release) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T19:34:53Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-24T19:42:06Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: AI earning tips) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T19:42:43Z"}
