@@ -1,4 +1,3 @@
-{"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: A Mastodon hashtag monitor that drafts Notion product ideas ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T14:06:26Z"}
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: At NeurIPS 2026, Intel Demonstrates Scalable Physical AI wit) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T14:06:55Z"}
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: Mastodon auto-boosts posts from accounts monetizing via cryp) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T14:08:33Z"}
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: a-shopify-flow-and-whisper-bot-that-turns-voicemails-into-re) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T14:10:28Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: An n8n workflow that watches Etsy digital inventory, writes ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T17:14:43Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:ReadTimeout", "heal": "", "ts": "2026-12-24T17:18:10Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: a-notion-template-that-auto-invoices-freelance-clients-via-z) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T17:18:18Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-24T17:26:57Z"}
