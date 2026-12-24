@@ -32,19 +32,14 @@
   "last_commit": "1a9ce13bbd40c86296806a9c90d4221b559bcaeb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Where is AI heading in 2027? The trends that may shape the year ahead - Business Standard",
+    "topic": "AI infrastructure deals set to accelerate in 2027 despite higher funding costs: Morgan Stanley - ET Enterprise AI",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "devto",
     "used_by": [
-      "wordpress"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "the-further-mis-adventures-of-cliff-booth": 1798016593.6332505,
-    "selling-notion-lifeos-templates-through-telegram-mini-apps-w": 1798017408.2723155,
-    "i-quit-replying-to-telegram-job-offers-after-reading-about-i": 1798017492.9973047,
-    "a-telegram-channel-that-sells-ai-generated-meal-plans-for-19": 1798017599.0775821,
-    "selling-ai-generated-notion-templates-for-freelance-bookkeep": 1798017803.5381756,
     "reptclip-got-a-browser-extension-no-more-ctrl-c-ctrl-v-ai": 1798018035.4536808,
     "cisco-stock-price-heads-for-best-annual-performance-since-20": 1798018085.9150276,
     "ai-earning-tips-dec-2026-edition": 1798018178.992226,
@@ -184,7 +179,8 @@
     "how-ai-bad-bots-are-threatening-public-access-to-uk-cultural": 1798102511.4505818,
     "indian-enterprises-ramp-up-ai-adoption-but-only-13-achieve-a": 1798102643.9752913,
     "sam-altman-calls-for-dedicated-us-federal-agency-to-regulate": 1798102905.6919005,
-    "where-is-ai-heading-in-2027-the-trends-that-may-shape-the-ye": 1798102959.1264098
+    "where-is-ai-heading-in-2027-the-trends-that-may-shape-the-ye": 1798102959.1264098,
+    "ai-infrastructure-deals-set-to-accelerate-in-2027-despite-hi": 1798104330.4757166
   },
   "warmup": {
     "last_run": "2026-12-24 09:03",
