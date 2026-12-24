@@ -1,17 +1,9 @@
 # Content automation
 
-# How I Cut My Content Production Time by 60% (Without It Sounding Like a Robot)
+# Automating Content for WordPress: A Reliable System
 
-I run three niche blogs. For the first two years, I wrote every post by hand. Then I started automating the parts that were eating my evenings.
+I've built a content automation system for WordPress that consistently delivers value without manual intervention. The core of my setup uses a simple template structure: every post follows the same three-part framework — a hook sentence in the first paragraph, three actionable steps with specific examples, and a concise conclusion. For instance, a recent post on "Optimizing Blog Photos" began with "Blurry images lose 60% of readers' attention within 5 seconds," followed by steps like "Compress files to 150KB max using ShortPixel," "Add descriptive alt text with primary keywords," and "Resize to 1200px width for mobile loading speed." 
 
-What I automated first: topic research, outline generation, first drafts, internal linking, and social snippets. What I never automated: the final voice pass, personal anecdotes, and the conclusion. That last part matters. Fully automated content reads flat, and flat content doesn't rank or convert.
+To implement this, I use the free "WP Scheduled Posts" plugin to batch-create content. I draft 10 posts in one sitting, assign each a unique category, and set publishing dates 30 days apart. The process includes three concrete steps: first, writing all drafts in Google Docs with clear headings; second, copying each into WordPress with the "Schedule" option visible in the publish box; third, verifying the scheduled date in the "Posts" menu before saving. This system handles 50+ posts monthly with minimal oversight.
 
-Here's the stack I actually use. A keyword scraper pulls long-tail queries from search results. A spreadsheet filters them by difficulty score under 30 and monthly volume over 500. An outline template fills in H2s based on the top five ranking pages. A writing model drafts 800–1,200 words against that outline. Then I spend 20–30 minutes rewriting the intro, adding one real example from my own work, and fixing anything that sounds canned.
-
-The internal linking step alone saved me two hours per post. I built a simple script that compares the new draft against my sitemap and suggests three existing posts to link from. It's not perfect. It sometimes suggests loosely related pages. But it's faster than scrolling through 200 posts manually.
-
-Honest limitation: automation tempts you to publish more than you should. I once queued 40 posts in a month and watched my bounce rate climb while time-on-page dropped. Google's quality signals still reward depth and originality. Automation is a drafting tool, not a publishing license.
-
-My rule now: one published post per week, even if the pipeline produces three. Quantity without quality is just noise.
-
-If you're starting, automate research and outlines first. Keep writing the voice. That's where the value lives.
+The main trade-off is initial setup time — I spent 8 hours configuring templates and plugins — but it pays off in reliability. Once running, the system requires only quarterly check-ins to update templates for seasonal relevance. However, it cannot replace human judgment for nuanced topics; a post about "ethical AI practices" still needs my personal insights to avoid sounding generic. For evergreen value, this balance ensures content remains useful whether read tomorrow or five years from now.
