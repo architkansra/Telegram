@@ -1,29 +1,31 @@
 # AI workflows
 
-# The AI Workflows That Actually Earn Their Keep
+# The AI Workflow That Actually Saves Me Twelve Hours a Week
 
-I've lost count of the AI tools I've tried and abandoned. Most of them promise to transform how I work; most of them end up as browser tabs I close after a week. The ones that survived share a common trait: they slot into work I was already doing rather than demanding I adopt a new way of working.
+I used to treat AI like a vending machine: type a prompt, get an answer, paste it somewhere, repeat. It felt fast and was quietly exhausting. The real unlock came when I stopped asking one tool to do everything and started building a small assembly line where each step has one job.
 
-Here are the four workflows that have stayed in rotation long enough to justify their cost.
+Here is the workflow I run for any piece of long-form writing, research, or client deliverable. It takes about forty minutes end to end and has replaced roughly twelve hours of scattered work.
 
-## 1. The meeting-to-notes pipeline
+## The four stations
 
-I record calls with a small lapel mic and feed the audio through Whisper running locally. A 45-minute recording transcribes in roughly four minutes on my machine. I then paste the transcript into Claude with a prompt I've refined over months: it extracts decisions, action items with owners, and open questions, each in a separate section. What used to take 30 minutes of post-meeting typing now takes about four minutes of review. The trade-off is that I still read every line; the model occasionally misattributes who said what, particularly when speakers talk over each other.
+**1. Capture (5 minutes, Perplexity or Claude with search).** I dump a messy brain dump of the topic, audience, and goal, then ask for a structured research brief: key angles, counterarguments, and three questions I have not considered. I explicitly ask it to flag anything uncertain. The output is not final content; it is a map.
 
-## 2. First-draft research briefs
+**2. Outline (8 minutes, plain Claude or ChatGPT).** I feed the brief in and ask for three possible structures, each with section headers and a one-line purpose per section. I pick one and edit it manually. This is the step most people skip, and it is why their output sounds like a list of paragraphs wearing a trench coat.
 
-When I need to understand a new topic quickly, I use Perplexity to generate an initial brief with citations, then verify the top three claims against primary sources. The whole exercise takes around 20 minutes instead of the 90 minutes I used to spend in search results. The honest limitation: Perplexity's citations sometimes point to pages that don't say what the summary claims. I've learned to open at least the first citation every time.
+**3. Drafting (15 minutes, Claude for prose, ChatGPT for lists and tables).** I work section by section, never the whole thing at once. Each prompt includes: the outline section, the audience, the tone, and a constraint like "no more than 120 words, one concrete example." I write the transitions myself. AI transitions are where the robot smell lives.
 
-## 3. Email triage with rules, not vibes
+**4. Polish (12 minutes, my own eyes, plus Grammarly for mechanics).** Read aloud once. Cut 20 percent. Check every factual claim against the research brief. If a stat came from the model and not a source, it gets deleted or verified.
 
-I route incoming mail through a simple Gmail filter that labels messages by sender category, then run a weekly script that drafts short replies to anything tagged "low-stakes." The drafts land in a folder I review in batches. I send perhaps 60% of them unedited and rewrite the rest. The gain is not speed so much as reduced context-switching: I handle email in two 15-minute blocks rather than reacting throughout the day.
+## The glue
 
-## 4. A second pair of eyes on spreadsheets
+The whole thing lives in Notion. I keep a template page with the four stations as checkboxes and a "prompt bank" of my refined prompts, versioned by date. When a prompt stops working well, I rewrite it rather than abandoning the system. A Make automation copies the final draft into my CMS and creates a task for image sourcing. Nothing fancy; the point is that the handoffs are frictionless enough that I actually use them.
 
-For any spreadsheet with more than 50 rows, I describe what the model should check — duplicate entries, inconsistent date formats, figures that don't reconcile — and paste the data in CSV form. I caught a duplicated invoice line worth £4,200 this way last month, which alone justified the year's subscription. The catch: the model is confidently wrong about roughly one in ten checks, so I never let it make edits directly. It flags; I fix.
+## The numbers
 
-## What I stopped doing
+Before this system: roughly fourteen hours per long piece, spread across four days, with rework. After: forty to fifty minutes of focused work plus a half day of calendar distance before final polish. That distance matters more than any model choice. I catch things on day two that I am blind to on day one.
 
-I no longer use AI for anything where the cost of being wrong is high and verification is slow. Long-form writing that carries my name, financial projections, anything legal. The maths of these tools is simple: they're worth using when checking their output is faster than doing the task yourself. When checking takes longer than doing, the tool is a liability dressed as a shortcut.
+## One honest limitation
 
-The honest summary is that none of these workflows are clever. They're boring, repeatable, and slightly embarrassing to describe at a dinner party. That, I've come to think, is the test. The AI workflows worth keeping are the ones you forget you're using.
+This workflow is built for solo, thinking-heavy work. The moment I try to run it inside a team with approvals and handoffs, the Notion template becomes a bottleneck and people bypass it. I have not solved the collaborative version. My current answer is to keep the personal system untouched and let team work live in a simpler shared doc with no automation. Two systems, one person. It is not elegant, but it keeps the thing that works actually working.
+
+If you build this, start with just stations one and two for a week. Adding automation before the manual version feels natural is how good systems die.
