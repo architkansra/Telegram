@@ -42,23 +42,6 @@
     ]
   },
   "topic_blocklist": {
-    "weekly-ai-earning-digest": 1797990040.5848246,
-    "automation-roundup": 1797990366.845786,
-    "notion-style-templates": 1797990440.1676145,
-    "using-gemini-agent-to-automate-real-time-stock-portfolio-reb": 1797990994.8143203,
-    "how-a-single-hashnode-post-on-ai-micro-tasks-earned-2-800-in": 1797992063.1889782,
-    "oppo-a7-ultra-battery-capacity": 1797993035.8238451,
-    "thailand-vs-uzbekistan": 1797993677.6099105,
-    "new-year-apos-s-day-2027": 1797994132.0088496,
-    "warriors-vs-mavericks": 1797995152.2456126,
-    "press-information-bureau": 1797995646.4752433,
-    "why-are-we-rewriting-everything-in-rust-rust": 1797998281.0366821,
-    "department-of-higher-education-ut-ladakh-organises-google-ai": 1798004064.823945,
-    "the-blood-programming-language": 1798004514.7494402,
-    "new-york-governor-vetoes-threat-to-the-open-web": 1798004954.3626864,
-    "openai-s-wedding-report-shows-the-risks-of-humanizing-ai-exp": 1798005944.3454318,
-    "google-got-gemini-back-to-the-frontier": 1798006229.426978,
-    "jahid-ahmed-hdfc-bank-exit": 1798007006.515714,
     "cloudflare-s-responsible-ai-page-stops-saying-they-don-t-tra": 1798007897.7261438,
     "c-bytes-fail-fast-on-allocation-failure-beginners": 1798008166.6479173,
     "how-much-was-spent-on-the-ai-race-in-2026-al-jazeera": 1798008607.082122,
@@ -209,7 +192,8 @@
     "we-are-entering-the-software-singularity": 1798074618.88685,
     "a-gift-skill-tried-to-take-12-family-secrets-i-gave-my-agent": 1798074758.141856,
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798075412.559193,
-    "sam-altman-proposes-a-new-federal-agency-says-ai-safety-requ": 1798076414.5031328
+    "sam-altman-proposes-a-new-federal-agency-says-ai-safety-requ": 1798076414.5031328,
+    "a-sonnet-for-another-machine-openai": 1798093977.2231598
   },
   "warmup": {
     "last_run": "2026-12-24 05:52",
