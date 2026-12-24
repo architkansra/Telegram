@@ -332,6 +332,10 @@ _GGUF_POOL = (
     ("qwen2.5-0.5b", "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"),
     ("qwen2.5-coder-0.5b", "https://huggingface.co/bartowski/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-0.5B-Instruct-Q4_K_M.gguf"),
     ("tinyllama", "https://huggingface.co/bartowski/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/TinyLlama-1.1B-Chat-v1.0-Q4_K_M.gguf"),
+    # R306: Loyal 6GB (27B ternary, 6.16GB, 262K ctx) — ULTIMATE last-resort backup brain.
+    # Pool ke END mein: chhote models pehle try hon, ye sirf jab sab fail ho tab try hoga
+    # (7GB Actions runner par OOM risk hai, isliye last mein rakhna safe hai).
+    ("loyal-6gb", "https://huggingface.co/LoyalAI/loyal-6gb/resolve/main/loyal-6gb.gguf"),
 )
 _GGUF_DIR = os.path.join(os.getenv("HOME", "/tmp"), ".cache", "gguf")
 
