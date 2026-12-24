@@ -4,7 +4,7 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798060938.53793,
+    "social": 1798074583.924906,
     "article": 1798068571.2299721,
     "devto": 1798067530.7833319,
     "bluesky": 1798067530.7833319,
@@ -29,20 +29,18 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "bdecf6dc9133e756e36323de1af9d3d16ccf0673",
+  "last_commit": "a9746e373c12a63c98879475de088993328c5520",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Sam Altman proposes a new federal agency, says AI safety 'requires the attention of the federal government' - TechCrunch",
     "until": 1798096003.8478854,
     "started_by": "telegraph",
     "used_by": [
-      "telegraph"
+      "telegraph",
+      "nostr"
     ]
   },
   "topic_blocklist": {
-    "i-do-not-consent-to-be-governed-by-ai-corporations": 1797987679.8697505,
-    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797988278.9670506,
-    "samsung-and-intel-bring-ai-powered-vran-to-commercial-networ": 1797988572.9563923,
     "otherwise-you-ll-get-replaced-how-ai-is-forcing-entry-level-": 1797989062.5092928,
     "lessons-from-the-front-lines-defending-against-ai-powered-cy": 1797989227.6354163,
     "how-i-automated-30-percent-of-my-freelance-copy-editing-reve": 1797989282.6466863,
@@ -214,7 +212,10 @@
     "tell-hn-openai-is-nerfing-their-models-too-even-with-daybrea": 1798067943.8346674,
     "google-s-a-i-agent-has-arrived-try-these-5-tasks-the-new-yor": 1798073037.9787004,
     "inside-india-newsletter-one-of-the-world-s-biggest-digital-m": 1798073931.658325,
-    "qcon-ai-ny-2026-from-one-agent-to-a-software-factory-scaling": 1798074055.998683
+    "qcon-ai-ny-2026-from-one-agent-to-a-software-factory-scaling": 1798074055.998683,
+    "we-are-entering-the-software-singularity": 1798074618.88685,
+    "a-gift-skill-tried-to-take-12-family-secrets-i-gave-my-agent": 1798074758.141856,
+    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798075412.559193
   },
   "warmup": {
     "last_run": "2026-12-24 01:08",
@@ -278,7 +279,8 @@
       "6f211e6cc4dba8bf",
       "d85348a41cb7da7a",
       "8125452b1ba477b7",
-      "66a7f8ee4e6d18d6"
+      "66a7f8ee4e6d18d6",
+      "f6d777070d9feb34"
     ],
     "wordpress": [
       "3d9c5b2bc1def06a"
@@ -333,6 +335,9 @@
     ],
     "social": [
       "6c521ef2ac985d63"
+    ],
+    "nostr": [
+      "264b1ea4ad8672a0"
     ]
   },
   "posted_slugs": {
@@ -356,7 +361,8 @@
       "chinese-researcher-stirs-encryption-fears-with-claim-of-ai-b",
       "china-vows-measures-against-us-laws-to-restrict-ai-chip-expo",
       "asian-equities-mixed-as-investors-weigh-sustainability-of-ai",
-      "i-m-going-on-parental-leave-devjournal"
+      "i-m-going-on-parental-leave-devjournal",
+      "india-u-s-and-eight-other-nations-sign-declaration-to-safegu"
     ],
     "wordpress": [
       "creator-economy"
@@ -384,6 +390,9 @@
     "affiliate_deals": [
       "everyone-is-a-target-now-ai-enabled-hacks-leave-cybersecurit",
       "what-s-new-in-ai-infrastructure-and-orchestration-in-decembe"
+    ],
+    "nostr": [
+      "sam-altman-proposes-a-new-federal-agency-says-ai-safety-requ"
     ]
   },
   "ready_queue": {
@@ -434,39 +443,15 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "counts": {
-      "article": 6,
-      "star_subscriptions": 1,
-      "teepublic": 1,
-      "social": 5,
-      "devto": 3,
-      "bluesky": 3,
-      "pinterest": 2,
-      "medium": 2,
-      "telegram_channel": 2,
-      "stars_paid_media": 3,
-      "mastodon": 2,
-      "nostr": 1,
-      "hashnode": 1,
-      "affiliate_deals": 1
+      "social": 1
     },
-    "posted": {
-      "article": 6
-    },
-    "failed": {
-      "hashnode": 1
-    },
-    "draft": {
-      "teepublic": 1
-    },
-    "last_link": {},
-    "last_result_ts": {
-      "article": "2026-12-23T23:30:37Z",
-      "teepublic": "2026-12-23T01:46:16Z",
-      "hashnode": "2026-12-23T15:18:42Z"
-    }
+    "posted": {},
+    "failed": {},
+    "draft": {},
+    "last_link": {}
   },
-  "heartbeat": 1798068515.6772988,
+  "heartbeat": 1798074520.0622735,
   "pending_reminders": {}
 }
