@@ -755,12 +755,12 @@ async def run_once() -> dict:
     return state
 
 
-def ready_videos(limit: int = 5) -> list[dict]:
+def ready_videos(limit: int | None = 5) -> list[dict]:
     out = []
     for entry in reversed(_load_jsonl(VIDEOS_PATH)):
         if entry.get("status") == "ready" and (entry.get("video_id") or entry.get("url")):
             out.append(entry)
-            if len(out) >= limit:
+            if limit is not None and len(out) >= limit:
                 break
     return out
 
