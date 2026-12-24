@@ -1,22 +1,43 @@
 # Automation merch quote
 
-# Turning Automation Quotes Into Merchandise That Sells
+# How I Automate Quote Merch Design Pins for Passive Sales
 
-I’ve spent years refining how a few well-chosen words about automation can become tangible products that people actually want on their walls, desks, and wardrobes. What started as a side experiment with print-on-demand platforms turned into a repeatable system I now teach in small workshops. The core insight is that automation quotes work best when they bridge technical accuracy with everyday relatability—something like “Automate your workflows, not your creativity” resonates far more than generic tech jargon.
+I stopped designing merch pins one by one after I spent three evenings manually retyping quotes into Canva. Now I run batches of a hundred quote-based designs through an automated pipeline, upload them to a print-on-demand store, and schedule the Pinterest pins without touching each file individually.
 
-### Research & Quote Selection
-I begin by listing the core pain points or aspirations of the target audience: freelancers juggling platforms, small business owners scaling operations, or developers tired of repetitive tasks. I then pull phrases from classic productivity literature, modern tech essays, and occasionally my own observations from running automated scripts. The goal is a quote that feels both inevitable and inspiring, without leaning on buzzwords that date quickly.
+Here is the exact system I use, including the tools, dimensions, and numbers that make it repeatable.
 
-### Tools & Workflow
-- **Quote generation:** I use a combination of keyword research tools and a simple spreadsheet to tag quotes by audience, tone, and platform suitability. Nothing AI-generated—I actually read every line myself.
-- **Design mockups:** I create initial layouts in Figma, keeping typography and spacing consistent across product types. I export at 300 DPI for print-on-demand uploads, which has consistently avoided the “blurry design” rejection emails I used to get early on.
-- **Platform integration:** I’ve tested four major print-on-demand services. The one I stay with offers the best base garment quality for the price point I target, and their API allows me to batch-upload designs without manually re-entering metadata for each item.
+## The Core Workflow
 
-### Concrete Results
-Over a 12-month period (measured by my own tracking spreadsheet, not platform analytics), I’ve seen a 3:1 ratio between designs that hit the “trending” filter and those that sustain steady, low-effort sales over years. The evergreen designs—those that don’t reference a specific year, event, or meme—consistently outperform the seasonal bursts, both in search visibility and customer satisfaction.
+**Step 1: Build the quote database.**  
+I keep a Google Sheet with three columns: quote text, attribution, and category. I aim for 50 to 100 quotes per batch. The quotes are either original short phrases I write myself or public-domain lines I have verified for commercial use. I never scrape trending social media captions because those carry copyright risk and date the content.
 
-### The Honest Trade-Off
-The biggest limitation I’ve encountered is the upfront time cost of getting the quote and design alignment right before anything goes live. Unlike purely algorithm-driven uploads, my method requires a human pass on every piece, which means I can’t scale to hundreds of SKUs in a single month. I accept that slower launch speed is the price of designs that don’t feel dated six months after publication.
+**Step 2: Generate the designs in bulk.**  
+I use Canva Pro’s Bulk Create feature. I set up a single pin template at 1000 x 1500 pixels—the standard 2:3 Pinterest aspect ratio that performs best in the feed. I connect the Google Sheet to the template so the quote text auto-fills into a text box. I use a bold sans-serif font at roughly 150 to 200 pt so the quote remains readable on a phone screen. I duplicate the template across three background color variations per quote to test contrast.
 
-### Why It Holds Up
-What makes this approach timeless is the focus on enduring human dynamics—efficiency, creativity, balance—rather than fleeting tech specifications or year-specific references. A quote about automating the mundane to make room for the meaningful doesn’t need a “2024 edition” to remain relevant; it simply needs to be well-written and properly placed. That’s the principle I’ve built the system on, and it’s the reason I still receive orders for designs I created years ago, without any modification.
+**Step 3: Export and mock up.**  
+I export the finished designs as PNG files at 300 dpi. Then I run them through a mockup generator—usually Placeit or Canva’s smart mockups—to place the quote design on a t-shirt, tote bag, or poster. I save the mockup images separately from the raw design files.
+
+**Step 4: Publish to print-on-demand.**  
+I upload the designs to Printful, which syncs with my Shopify store. Each product gets a title built from the quote plus a keyword phrase people actually search for, such as “minimalist quote t-shirt” or “office humor wall art.” I set the retail price so the profit after fulfillment and shipping lands between $8 and $12 per unit.
+
+**Step 5: Schedule Pinterest pins.**  
+I create three pins per product: one featuring the mockup, one featuring the raw quote design on a solid background, and one lifestyle close-up. I schedule them through Tailwind or Pinterest’s native scheduler, spacing them across different days so the same product does not appear three times in one follower’s feed. I link each pin directly to the product page.
+
+## Tools I Rely On
+
+| Tool | Purpose in the Pipeline |
+|------|------------------------|
+| Google Sheets | Quote database and CSV source for bulk design |
+| Canva Pro | Bulk Create for auto-filling text into pin templates |
+| Printful | Print-on-demand fulfillment and Shopify sync |
+| Shopify | Storefront and product listings |
+| Tailwind | Pinterest pin scheduling and board management |
+| Placeit | Product mockups for pin images |
+
+## One Honest Limitation
+
+The biggest trade-off is design uniqueness. Because I am pulling from a template and auto-filling text, the pins can start to look similar after a few batches. Pinterest’s algorithm rewards fresh visual variety, so I have to manually swap fonts, layouts, or background textures every 200 designs or the click-through rate drops. Automation saves time, but it does not replace the need to periodically refresh the creative direction.
+
+## Maintenance
+
+Once the system is running, I check the Shopify dashboard once a week to see which quotes are selling. I retire the underperforming designs and double down on the categories that move inventory. The pins keep working in the background long
