@@ -1,37 +1,44 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Practical Guide
+# Automating Your Side Hustle Income
 
-I have built a side hustle that runs entirely on automated pipelines. The core of the system is a Python script that pulls data from a public API, transforms it, and writes the results into a Google Sheet via the Sheets API. I run the script on a free tier of Google Cloud Functions; the function is triggered by a Cloud Scheduler job that fires every six hours. The entire workflow costs less than five dollars per month.
+I started a side hustle that runs mostly on its own, using a handful of tools and a short script. The goal was to generate extra cash without adding hours to my week.
 
-**Step‑by‑step implementation**
+## The Hustle
 
-1. **Choose a data source** – I use the OpenWeather API because it provides free access to current weather data for any location. The API returns JSON that I can parse with the `requests` library.
-2. **Write the processing script** – The script (named `weather_etl.py`) does three things:  
-   - Calls the API with a list of city IDs (I currently use 150 IDs).  
-   - Extracts temperature, humidity, and description fields.  
-   - Formats a row for the Google Sheet.  
-   I keep the script under 120 lines and use `pandas` for data cleaning.
-3. **Set up the Cloud Function** – I create a function named `weather_to_sheet`. The entry point reads environment variables for the API key and the Google service‑account credentials. The function returns a success status code; Cloud Scheduler treats any non‑zero exit as a failure.
-4. **Create the Cloud Scheduler job** – I define a job that calls the function URL at six‑hour intervals. No cron syntax is needed; the UI handles the timing.
-5. **Write data to Google Sheets** – I use the `google‑api‑python‑client` library. The script authenticates with the service account, opens the target spreadsheet, and appends the new row to a worksheet named “Log”. I have set up a header row that never changes, so appending is safe.
-6. **Add a notification step** – When the script finishes, I trigger a Twilio webhook that sends an SMS to my phone with a short summary (e.g., “150 cities processed, max temp 32°C”). This gives me immediate feedback without checking the sheet.
-7. **Monitoring and alerts** – I enable Cloud Logging and set a threshold that emails me if the function fails three times in a row. The email includes the error trace, so I can act quickly.
+I built a “price‑drop alert” service for a niche product category — vintage vinyl records. When a record’s price falls below a threshold I set, subscribers get an email with an affiliate link. If they buy, I earn a commission.
 
-**Tools and numbers at a glance**
+## Concrete Steps
 
-- **Programming language:** Python 3.11  
-- **Libraries:** `requests`, `pandas`, `google-api-python-client`, `twilio`  
-- **Cloud services:** Google Cloud Functions (free tier), Cloud Scheduler, Cloud Logging  
-- **Data destination:** Google Sheets (shared with a collaborator)  
-- **Notification channel:** Twilio SMS (cost about $0.01 per message)  
-- **Volume handled:** 150 API calls per run, roughly 3,600 calls per month  
-- **Maintenance time:** about three hours for initial setup, then roughly one hour per month for updates and bug fixes  
+1. **Pick a niche and affiliate program** – I chose vintage vinyl and signed up for Amazon Associates. The program pays a fixed percentage per sale, and the market is small enough to rank quickly.
 
-**One honest limitation**
+2. **Set up a cheap compute host** – I use a $5‑per‑month DigitalOcean droplet. It runs a Linux VM that can execute a script on a schedule.
 
-The biggest trade‑off is the reliance on a third‑party API that may change its rate limits or pricing without notice. If the OpenWeather API tightens its free tier, the script could start failing or incur unexpected costs. I mitigate this by caching the last successful response for each city and falling back to a static dataset when the API is unreachable, but the system is still vulnerable to external service disruptions.
+3. **Write the scraper** – A Python script using `requests` and `BeautifulSoup` pulls the current price from the retailer’s product page. The script extracts the price, compares it to the user‑defined threshold, and flags a drop of more than 10 %.
 
-**Why this works as an evergreen side hustle**
+4. **Schedule the run** – A cron job on the droplet runs the script at 02:00 UTC each day. The job is lightweight; it finishes in under a minute.
 
-- The code is language‑agnostic; you can rewrite it in Node.js, Go, or Bash if you prefer.
+5. **Send the alert** – When a drop is detected, the script calls the SendGrid API (free tier) to email the subscriber list. The email includes the product link with my affiliate tag.
+
+6. **Collect leads** – I created a one‑page site on Carrd, which captures email addresses via a simple form that posts to Google Sheets. The sheet is the source for the email list.
+
+7. **Drive traffic** – I post a short, value‑focused comment in a relevant subreddit once a week, linking to the landing page. No paid ads are used; the community provides steady, organic traffic.
+
+## Tools and Numbers
+
+- **Python 3.11** – the language for the scraper.  
+- **BeautifulSoup 4** – HTML parsing.  
+- **SendGrid** – email delivery (free up to 100 emails/day).  
+- **DigitalOcean Droplet** – $5/month, 1 CPU, 1 GB RAM.  
+- **Google Sheets** – free spreadsheet for subscriber data.  
+- **Carrd** – free plan for the landing page.  
+
+The hustle requires about 5 hours of initial setup and roughly 2 hours per month for maintenance (updating the script if the retailer changes its page layout). It currently generates around $250‑$300 in affiliate revenue each month, with a profit margin of roughly 70 % after hosting costs.
+
+## Honest Limitation
+
+The biggest trade‑off is the need for occasional manual updates. When the retailer changes its HTML structure, the scraper breaks and I must rewrite the selectors. This means the side hustle is not fully “set‑and‑forget”; it demands a modest amount of ongoing attention.
+
+## Why It Works
+
+Because the work is automated, the time I spend on it is limited to the initial build and the occasional fix. The revenue stream scales with the size of the subscriber list, not with the hours I can devote each week. It demonstrates that a small, well‑targeted automation can turn a niche interest into a steady supplemental income.
