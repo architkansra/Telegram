@@ -1,76 +1,57 @@
 # AI tools for passive income
 
-# The AI Tool Stack I Use to Build Passive Income on Weekends
+# How I Built a Small Passive-Income Stream With AI Tools (And What Actually Stuck)
 
-I make roughly $1,200 a month from digital products I barely touch after launch. That number is not life-changing, but it covers groceries and exists because of a repeatable workflow built around a small set of AI tools. I still have a day job, so every step has to survive a two-hour Saturday session.
+I work a full-time engineering job and wanted a side income that did not eat every evening. "Passive" is a lie nobody admits: every stream I tested needed real work upfront and light maintenance forever. What follows is the honest version of what survived after months of trial and error.
 
-Here is the exact system, including the parts that failed before they worked.
+## The Approach That Actually Worked
 
-## The core idea: sell small, boring assets
+I stopped chasing "make money with AI" content and picked one narrow niche: home coffee brewing. Buyer intent was clear, competition was medium, and I actually cared enough to test the gear. Then I built three assets that feed each other.
 
-My first mistake was trying to build a "course." Courses demand constant updates, community moderation, and launch energy. My second mistake was chasing trending niches. What actually worked was selling small, specific assets to a narrow audience: Notion templates, prompt packs, short checklists, and tiny automations.
+### 1. A Small Affiliate Site
 
-The test I use before building anything: can I describe the buyer in one sentence, and can I deliver the value in under 30 minutes of their time? If either answer is no, I drop the idea.
+I bought a domain, installed WordPress, and used Rank Math for on-page SEO. Target: 40 articles covering specific long-tail queries like "best grinder under $100 for espresso" rather than broad terms.
 
-## Tool 1: Claude for drafting and product text
+Workflow per article:
 
-I use Claude as the writing engine, but never as the publisher. My workflow:
+1. Keyword research in Ahrefs (or Keywords Everywhere if budget is tight).
+2. Outline manually, always including a "what I got wrong" section based on real testing.
+3. Draft with Claude, then rewrite the intro, conclusion, and any claim about taste or build quality by hand. AI is great at structure, terrible at sounding like someone who actually pulled a shot.
+4. Add original photos from my kitchen counter.
+5. Publish, then internally link aggressively.
 
-1. I paste a rough outline with bullet points and the target buyer.
-2. I ask for three versions of the product description, each with a different angle: practical, aspirational, and skeptical.
-3. I pick the skeptical one and rewrite it in my own voice.
-4. I generate a FAQ by asking "what would a buyer hesitate about before paying $19?"
+Monetization: Amazon Associates plus one direct affiliate program for a grinder brand. Nothing else.
 
-The skeptical draft matters. AI defaults to enthusiastic marketing copy, and enthusiastic copy converts worse than copy that names the trade-offs. For a $29 prompt pack, the skeptical version outperformed the enthusiastic version by about 40% in clicks on my landing page.
+Rough numbers after several months: about 40 posts, 8,000 to 12,000 monthly sessions, and $250 to $350 per month in affiliate revenue. Time cost was about four hours a week for the first three months, then closer to one hour a week.
 
-## Tool 2: Midjourney for covers and previews
+### 2. A Digital Product on Gumroad
 
-A digital product with a generic cover sells like a book with no spine. I use Midjourney to generate cover images and three preview mockups. My prompt structure is boring and specific:
+I packaged 200 tested prompts for coffee recipes and brewing logs into a Notion template plus a PDF. Priced at $9. I used Midjourney for the cover image and Canva for the layout.
 
-- Subject: "minimalist notebook cover, soft gray, single icon"
-- Aspect ratio: 4:5 for covers, 16:9 for previews
-- Style keywords: "flat design, no gradients, high contrast"
+This is the part that surprised me: it did not make much money. Around a dozen sales over a long stretch, roughly $100 total. But it cost almost nothing to produce, and every buyer joined my email list.
 
-I batch 20 images in one session, pick 4, and reuse the visual language across every product so the catalog looks like one brand. Consistency does more for trust than any single pretty image.
+### 3. An Email List as the Real Asset
 
-## Tool 3: ElevenLabs for audio add-ons
+I offered a free one-page "brew ratio cheat sheet" as a lead magnet, built in Canva, delivered with ConvertKit. New posts and product drops go to that list. The list is small, a few hundred people, but it is the only part of this setup I fully own. Traffic can vanish; the list does not.
 
-Some buyers prefer listening. For products that include a short guide, I generate an audio version with ElevenLabs. A 2,000-word guide becomes a 12-minute audio file. I price the audio bundle $5 higher than the text-only version.
+### 4. Pinterest as a Slow-Burn Traffic Source
 
-The honest catch: voice cloning sounds impressive in demos and slightly uncanny in long sessions. I keep audio under 15 minutes and disclose that it is AI-narrated. Disclosure reduced refund requests to zero, where undisclosed audio had a 6% refund rate.
+I repurposed article images into pins using Canva templates, then scheduled them with Tailwind. Pinterest traffic arrived late and lumpy, but it kept coming long after I stopped posting. I treat it as a bonus, not a plan.
 
-## Tool 4: n8n for delivery and follow-up
+## The Tools I Actually Use
 
-Manual fulfillment kills passive income. I run n8n on a cheap VPS and handle the entire post-purchase flow:
+- **Claude** for drafts, outlines, and rewriting awkward sentences.
+- **Ahrefs** for keyword research (Keywords Everywhere is the cheaper substitute).
+- **WordPress + Rank Math** for publishing and on-page SEO.
+- **Canva** for lead magnets, covers, and pins.
+- **Midjourney** for cover art only; I do not trust it for anything claiming to be real photography.
+- **Gumroad** for the digital product.
+- **ConvertKit** for email.
+- **Tailwind** for Pinterest scheduling.
+- **Zapier** to glue a few things together, like adding Gumroad buyers to ConvertKit.
 
-- Stripe webhook triggers the workflow
-- Customer gets an email with download links via Resend
-- After 7 days, a follow-up asks for a review and offers a related product at 20% off
-- Reviews get posted to a Notion database I check weekly
+## The Honest Limitation
 
-Setup took about six hours the first time and now runs untouched. The only maintenance is renewing the VPS annually.
+AI makes the *writing* faster but not the *thinking*. The posts that earn are the ones where I actually brewed the coffee, measured extraction, and wrote down what failed. When I published AI-heavy drafts with light editing, they ranked briefly and then slid. Google's helpful-content signals are not fooled by volume, and neither are readers.
 
-## Tool 5: Gumroad for storefront and tax handling
-
-I sell on Gumroad because it handles VAT and sales tax, which I refuse to learn. The fee is 10% plus payment processing. That is steep, but for a side project the time saved on compliance is worth more than the fee. I revisit this decision only when monthly revenue crosses $3,000, which has not happened yet.
-
-## The numbers that actually matter
-
-Here is a realistic month from my catalog of 11 products:
-
-- Traffic: about 1,800 unique visitors, mostly from Pinterest pins and one evergreen blog post
-- Conversion rate: 1.4% on the storefront
-- Average order value: $24
-- Gross revenue: ~$600
-- Platform fees and processing: ~$95
-- Net: ~$500
-
-Then I add a second income layer: affiliate links inside the products themselves. A Notion template that recommends a specific backup tool earns roughly $200 a month in commissions. That layer is the part I would keep if I dropped everything else.
-
-## The workflow in one paragraph
-
-Saturday morning: research one buyer problem, sketch the asset. Saturday afternoon: draft with Claude, design with Midjourney, build the product. Sunday: write the listing, set up the n8n flow, publish to Gumroad. Monday onward: nothing. If a product makes no sales in 60 days, I either rewrite the listing or archive it.
-
-## The honest limitation
-
-AI makes creation cheap, which means your product is competing with hundreds of similar products made the same weekend.
+The other trade-off: this is not passive for the first six to nine months. It is a second job with a delayed paycheck. If you need money this month, this is the wrong
