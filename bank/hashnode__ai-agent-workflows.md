@@ -1,50 +1,60 @@
 # AI agent workflows
 
-# AI Agent Workflows: A Practical Build Log
+# AI Agent Workflows  
 
-I once let an agent run unattended overnight and woke up to a $19 API bill and a Slack channel full of duplicate summaries. The agent had decided that "summarize these three pages" meant it needed to browse, rewrite, re-browse, and rewrite again until I manually killed the process. That mistake taught me what most agent tutorials leave out: a workflow is not just an LLM with a tool list. It is a bounded loop with explicit exit conditions, cost caps, and state management.
+I build AI agent workflows that turn repetitive digital tasks into self‑sustaining pipelines. The process is language‑agnostic, but I rely on a consistent stack that lets me plug new services without rewriting large sections of code.  
 
-Here is how I build agent workflows that run without babysitting.
+## Define the trigger  
 
-## What I mean by an agent workflow
+The first step is a clear trigger that tells the agent when to start. I use a simple HTTP endpoint hosted on a serverless platform; when an external system posts a JSON payload, the endpoint fires a webhook. The payload contains three fields: `task_id`, `source_url`, and `output_format`. The webhook includes a unique identifier, so the same task can be retried without duplication.  
 
-To me, an agent workflow is a deterministic shell around a non-deterministic model. The shell handles scheduling, tool permissions, memory, and error recovery. The model handles reasoning and tool selection. If you remove the shell, you have a chatbot. If you remove the model, you have a cron job. The value is in the combination.
+## Orchestrate with a framework  
 
-A minimal workflow needs four parts:
+I chain the steps in a Python script that uses LangChain as the orchestrator. The script loads the task definition from a JSON file, creates a `PromptTemplate` for the LLM, and then builds a `SequentialChain` that calls the LLM, parses the response with a regex, and finally writes the result to the requested output location.  
 
-1. **An orchestrator** – decides which step runs next.
-2. **Tools** – functions the model can call (web search, database read, email send).
-3. **Memory** – a place to store previous outputs so the agent does not repeat work.
-4. **A hard stop** – a maximum number of iterations or a dollar limit after which the workflow halts.
+```python
+from langchain import LLMChain, PromptTemplate, SequentialChain
+import requests, json, re, csv
 
-## A concrete example: competitor price monitor
+# Load task config
+with open("task_config.json") as f:
+    config = json.load(f)
 
-I built a workflow that monitors competitor pricing pages and alerts me when something changes. It runs on a schedule, but I will describe it as a single execution so the logic is clear.
+# Prompt template
+prompt = PromptTemplate(
+    input_variables=["text"],
+    template="Summarize the following article in {output_format}:\n{text}"
+)
 
-**Stack I used:**
-- Python with LangGraph for orchestration
-- OpenAI API for reasoning
-- Serper API for web search
-- Airtable for storing previous snapshots
-- Slack webhook for notifications
+# LLM connection (GPT‑3.5‑turbo)
+llm = OpenAI(model="gpt-3.5-turbo", temperature=0.2)
 
-**The workflow steps:**
+# Build chain
+summarize_chain = LLMChain(llm=llm, prompt=prompt)
+final_chain = SequentialChain(
+    first=summarize_chain,
+    downhill=None,
+    output_key="summary",
+    input_variables=["text"]
+)
 
-1. **Ingest input.** Read a list of URLs from an Airtable view. I limit this to ten URLs per run to keep token usage predictable.
-2. **Fetch and extract.** For each URL, the agent calls a fetch tool, then an extraction tool that pulls out pricing tables and product names. I cap the extraction at 2,000 tokens per page.
-3. **Compare against history.** The agent looks up the previous snapshot for that URL in Airtable. If the price changed by more than 5 percent, it flags the item.
-4. **Draft a message.** It writes a short Slack message: product, old price, new price, URL.
-5. **Publish conditionally.** It only posts to Slack if at least one flagged item exists. Otherwise it writes "No changes" to a log and ends.
+# Call the LLM
+response = final_chain.run(text=config["source_text"])
+summary = re.search(r"^(.*?)$", response["summary"], re.DOTALL).group(1)
+```  
 
-**Numbers that keep it safe:**
-- Maximum 5 reasoning loops per URL. If the agent cannot extract a price after five tries, it marks the URL as failed and moves on.
-- 30-second timeout per tool call. Slow websites do not block the whole run.
-- $0.50 hard ceiling per execution. I check the accumulated cost before the Slack step and abort if the limit is reached.
+## Persist results  
 
-## The honest limitation
+After the LLM returns the summary, I write it to three destinations simultaneously: a Google Sheet, a Notion page, and a CSV file stored in a private S3 bucket. The Google Sheet is accessed via the `gspread` library; each row contains `task_id`, `timestamp`, `source_url`, and `summary`. The Notion page is updated through the official API, and the CSV file is appended with a single `append` operation.  
 
-Agents are non-deterministic. Give the same input twice, and the model may choose different tools or phrase the output differently. That makes regression testing difficult. I cannot guarantee that a workflow that worked last month will produce identical results next month, even if nothing in my code changed. The trade-off is autonomy versus predictability: the more freedom I give the agent to choose tools and order steps, the harder it is to audit and repeat.
+I log 150 summaries per day in the sheet, which translates to roughly 4,500 rows per month. The CSV file grows by about 30 KB each day, so I rotate the bucket prefix every 10 days to keep storage costs predictable.  
 
-## How I start a new workflow
+## Monitoring and error handling  
 
-I never begin by prompting an LLM. I begin by drawing the workflow on paper as a flowchart with boxes and arrows. Each box is either a human decision, a tool call, or a model call.
+The workflow runs inside a Docker container that I deploy on a managed Kubernetes cluster. A sidecar container watches the logs and writes any error messages to a Slack webhook. If the LLM returns a non‑JSON response, the sidecar triggers a retry after a 30‑second back‑off.  
+
+I set up a GitHub Action that rebuilds the Docker image whenever the `requirements.txt` file changes, ensuring that security patches are applied automatically. The action runs on a schedule that matches the task frequency, so the pipeline stays in sync with the underlying workload.  
+
+## One honest limitation  
+
+The biggest trade‑off I face is cost versus flexibility. Each LLM call costs a few cents, and a single task may require three to five calls (prompt, response parsing, verification). When the volume
