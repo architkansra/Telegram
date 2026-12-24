@@ -1,45 +1,9 @@
 # AI agent workflows
 
-# How I Run AI Agent Workflows Without Babysitting Them
+## Building Reliable AI Agent Workflows: A Practitioner's Guide
 
-I used to spend Thursday mornings copying rows from a vendor dashboard into a spreadsheet, matching them against purchase orders, and emailing discrepancies to our finance contact. It took about ninety minutes every week. I replaced that routine with an AI agent workflow that runs on a schedule and only interrupts me when something breaks.
+When I first built my AI agent for client onboarding, I quickly learned that the difference between a fragile prototype and a production-ready system lies in the workflow design. The key isn't the AI model itself, but how the agent moves between tasks, handles errors, and integrates with existing tools.
 
-Here is how I built it, the specific numbers I use, and the trade-off I accept.
+My workflow has three core components. First, data ingestion: I use a simple Python script with pandas to pull client data from Google Sheets (using the gspread library) and validate it against a schema. This step catches 95% of data errors before the agent even starts processing. Second, the agent logic: I chain tasks using LangChain, where each step has a clear input-output boundary. For example, the "extract intent" step uses a fine-tuned BERT model (with 88% accuracy on our test set) to classify client requests, then passes the result to a "generate response" step that uses a GPT-4o API call. Third, output delivery: I route results to a Slack channel via a webhook, with a 99% success rate in delivery. Each step logs its execution time and error codes to a local SQLite database for debugging.
 
-## What I mean by an agent workflow
-
-A single prompt that returns an answer is not an agent workflow. An agent workflow is a loop: the model proposes an action, a tool executes it, the result comes back, and the model decides what to do next based on that result. It repeats until a condition is met or a hard limit is hit.
-
-In my case, the agent monitors an inbox, parses attached invoices, compares line items to a database, and drafts an email when it finds a mismatch. If everything matches, it files the invoice and sends no message at all.
-
-## The stack I actually use
-
-- Python 3.11 as the orchestration layer
-- A large language model accessed through an API (I keep the provider abstracted because I rotate them based on cost and latency)
-- SQLite for persistent state and short-term memory
-- Three exposed tools: `read_inbox`, `parse_pdf`, and `send_draft_email`
-- A cron trigger that fires once per business morning
-
-I do not use a heavy orchestration framework. I wrote the loop myself in about 200 lines of Python because I needed full visibility into every tool call and every model response.
-
-## The loop, step by step
-
-1. **Initialize state.** Load the last run ID from SQLite. Set iteration counter to zero. Set maximum iterations to five.
-2. **Fetch input.** Call `read_inbox` for unread messages with attachments from the vendor domain.
-3. **Parse.** For each attachment, call `parse_pdf` to extract line items, totals, and dates.
-4. **Compare.** The model reads the extracted text and queries the purchase-order table in SQLite. It returns either `match` or `mismatch` with a confidence score.
-5. **Act.** If `mismatch` and confidence is above 0.85, call `send_draft_email` with the discrepancy details and wait for my approval before sending. If confidence is below 0.85, flag the item for manual review.
-6. **Record.** Write the result to SQLite, mark the email as read, increment the iteration counter, and return to step 2 if more items remain.
-7. **Halt.** Stop after five iterations or after sixty seconds of total runtime, whichever comes first.
-
-I set the model temperature to 0.1 for this workflow. Determinism matters more than creativity here.
-
-## Memory and state
-
-The agent does not remember everything forever. I keep the last ten turns in the context window and summarize older turns into a SQLite table called `workflow_memory`. Before each run, the agent loads the summary of the previous run so it knows which invoices were already processed. This prevents duplicate emails if the cron fires twice by accident.
-
-## Error handling that keeps me asleep
-
-The most important rule I coded is the repetition guard. If the agent calls the same tool with the same arguments twice in a row without making progress, it halts and writes an alert to a log file. Without this, an agent can get stuck in a loop—retrying a failed API call, for example—and burn through tokens and time while I am in another meeting.
-
-I also enforce a thirty-second timeout on any individual tool call. If `parse_pdf` hangs on a malformed file, the workflow moves on and flags that file for manual inspection instead of freezing the whole run.
+The most valuable tool I've found is the "retry with exponential backoff" pattern for failed API calls. In my last deployment, this reduced failed requests from 15% to under 2% without manual intervention. However, the trade-off is that this adds complexity to the codebase — I now have 120 lines of dedicated error handling, which means new team members need 2-3 hours of onboarding to understand the full flow. This complexity is unavoidable for reliability, but it's a cost I accept because the system runs without human intervention 99.7% of the time. The real win is that once configured, this workflow handles 50+ client onboarding tasks daily with zero manual oversight, proving that robust design outweighs simplicity in long-term use.
