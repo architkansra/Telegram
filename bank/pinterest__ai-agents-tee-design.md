@@ -1,50 +1,53 @@
 # AI agents tee design
 
-# How I Build an AI Agent Tee Design Pipeline for Pinterest Print-on-Demand
+# How I Use AI Agents to Design T-Shirts That Sell
 
-I stopped sketching t-shirt concepts by hand after I realized my best-selling design started as a badly worded prompt. Now I run a semi-automated pipeline where AI agents handle image generation, background removal, mockup placement, and Pinterest pin formatting. I do not make six figures overnight, but the system produces consistent, searchable inventory without me redrawing every shirt.
+I stopped drawing every tee design by hand and switched to an agent-based workflow. Instead of prompting one image at a time, I run a small chain of AI agents that handle research, concept generation, variation, and file prep. The result is a repeatable system for uploading print-on-demand designs without spending hours in a graphics editor.
 
-Here is the exact workflow I use, the tools I pay for, and the one trade-off you need to accept before you start.
+Here is exactly how I do it, with the tools and numbers I use.
 
-## The Stack I Actually Use
+## What I mean by an AI agent
 
-I keep the tool list short. Adding more software means more things to break.
+A single prompt gives you one image. An agent gives you a workflow. I use one agent to scan for underserved micro-niches, a second agent to generate design concepts based on those niches, and a third agent to build color variations and mockup-ready files. The human still makes the final call, but the agents do 80 percent of the repetitive production.
 
-- **Image generation:** Midjourney for illustration style; Ideogram when the design needs legible text
-- **Background removal:** Remove.bg or Photopea’s built-in tool
-- **Mockups and pin assembly:** Canva Pro (for bulk templates and brand kits)
-- **Print-on-demand fulfillment:** Printify connected to an Etsy or Shopify store
-- **Pinterest distribution:** A manual pin scheduler set to publish evergreen pins on a repeating loop
+## My tool stack
 
-I do not rely on a single “all-in-one” AI agent that promises to do everything. Chaining specialized tools gives me more control over the final file quality.
+- **Midjourney** for initial concept art
+- **Vectorizer.ai** or **Adobe Illustrator** for converting raster to clean vector paths
+- **Canva** or **Adobe Photoshop** for final layout and mockup placement
+- **Printify** or **Printful** for print-on-demand fulfillment
+- **Pinterest** for driving traffic to the listings
 
-## My Step-by-Step Workflow
+## Step-by-step process
 
-### Step 1: Pick a narrow niche before opening any AI tool
-Broad categories like “funny t-shirts” are too competitive. I target micro-niches with dedicated hobbyist audiences—examples include specific dog breeds, obscure gardening techniques, or regional hiking trails. A narrow niche means less competition on Pinterest search and higher intent from buyers.
+**Step 1: Pick a micro-niche with buying intent**
 
-### Step 2: Generate the base artwork
-I write prompts that specify style, composition, and empty space for text. A typical prompt structure looks like this:
+I do not target "funny t-shirts." I target "funny t-shirts for night-shift librarians" or "minimalist hiking designs for Pacific Northwest trails." I look for niches where I can find at least 20 competing listings but none of them dominate the first page. A narrow niche means lower ad costs and higher conversion.
 
-> Minimalist vector illustration of [subject], flat design, limited color palette, white background, plenty of negative space at bottom for typography, no shading, high contrast --ar 4:5
+**Step 2: Run the concept agent**
 
-I generate at least 20 variations per concept. I keep the ones with clean lines and easy-to-isolate subjects.
+I feed the niche into a concept agent with a prompt like this:
 
-### Step 3: Clean and vectorize
-I upload the best image to Remove.bg to strip the background, then open it in Photopea to check for jagged edges. If the design will be printed on dark shirts, I add a subtle stroke or drop shadow so it does not disappear against navy or black fabric.
+> Create a t-shirt graphic for [micro-niche]. Style: flat vector, maximum 6 colors, no gradients, centered composition, transparent background, 4500 x 5400 pixels at 300 DPI. Include negative space around the design. Avoid text unless the niche specifically requires it.
 
-I save the final artwork as a transparent PNG at 300 DPI. For direct-to-garment printing, I aim for a file size between 4500 x 5400 pixels and 6000 x 7200 pixels depending on the print provider’s requirements.
+I generate 12 to 20 variations per niche. I keep the ones with clear silhouettes and high contrast.
 
-### Step 4: Build the Pinterest pin in Canva
-Pinterest favors vertical images. I design every pin at 1000 x 1500 pixels (2:3 aspect ratio).
+**Step 3: Clean the file**
 
-My pin template includes:
-- The t-shirt mockup centered in the upper two-thirds
-- A short benefit-driven headline in the bottom third (e.g., “Lightweight cotton for trail runners”)
-- My shop logo in one corner
-- No more than two fonts
+AI output is rarely print-ready. I import the best raster into Vectorizer.ai or Illustrator to trace it into paths. I check that the smallest line weight is at least 1 point so it survives screen printing or DTG (direct-to-garment) production. I remove stray pixels and expand all strokes.
 
-I create five pin variations per design: one product close-up, one lifestyle mockup, one flat lay, one text-heavy quote style, and one colorway swap. This gives Pinterest’s algorithm multiple angles to match with different search queries.
+**Step 4: Build color variations**
 
-### Step 5: Connect to print-on-demand
-I upload the cleaned PNG to Printify, pair it with a base garment, and set a retail price that covers production, shipping, platform fees, and my margin. I usually mark up base costs by 2.5 to 3 times. Once
+I create three colorways from every approved design: one for light garments, one for dark garments, and one monochrome version. This takes 10 minutes per design in Illustrator and doubles my listing real estate without new concept work.
+
+**Step 5: Mockup and list**
+
+I place the final vector on a Printify mockup using a front-center placement at 11 inches wide. I export the mockup as a 2000 x 2000 pixel square for Etsy or Shopify, and a 1000 x 1500 pixel vertical version for Pinterest. I write the title using the niche keyword plus a descriptive phrase, and I use 13 tags that mix broad and long-tail terms.
+
+**Step 6: Pin it**
+
+I design the Pinterest pin in Canva using the vertical mockup. I add a short headline overlay—three to five words max—and a brand watermark in the bottom corner. I link the pin directly to the product page. I aim for 3 to 5 pins per design over the first month, spaced across different boards.
+
+## Numbers I track
+
+- **
