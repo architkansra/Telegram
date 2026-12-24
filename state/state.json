@@ -32,11 +32,11 @@
   "last_commit": "bdecf6dc9133e756e36323de1af9d3d16ccf0673",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "QCon AI NY 2026: From One Agent to a Software Factory: Scaling AI Coding Agents Across Your Org - infoq.com",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "Sam Altman proposes a new federal agency, says AI safety 'requires the attention of the federal government' - TechCrunch",
+    "until": 1798096003.8478854,
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -217,8 +217,8 @@
     "qcon-ai-ny-2026-from-one-agent-to-a-software-factory-scaling": 1798074055.998683
   },
   "warmup": {
-    "last_run": "2026-12-24 00:46",
-    "spent": 15,
+    "last_run": "2026-12-24 01:08",
+    "spent": 3,
     "queue_posts": 7,
     "bank_posts": 3
   },
