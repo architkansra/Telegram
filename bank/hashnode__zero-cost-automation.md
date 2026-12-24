@@ -1,81 +1,62 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Actually Run for Free
+# Zero-Cost Automation: What I Actually Run for Free
 
-I automate the boring parts of my work with a budget of exactly zero dollars. Not "freemium until it hurts" zero — genuinely zero, month after month. The trick is not finding one magical free tool. It is stacking small, boring pieces that each cost nothing and only break occasionally.
+I run about a dozen small automations and I have never paid a subscription for any of them. The trick is not finding the one magic free tool. It is stacking free tiers, self-hosting where it is cheap, and being honest about what each tier will and will not do.
 
-This is what I actually run.
+This is the exact setup I use for a one-person operation that publishes content, syncs data between apps, and monitors a few things while I sleep.
 
-## What "Zero-Cost" Really Means
+## The constraint I set
 
-Let me be honest up front: zero-cost automation is never free. You pay in time, in maintenance, and in the occasional 2 a.m. "why did this stop working" debugging session. The money bill is zero. The attention bill is real.
+I gave myself a hard rule: no automation may cost money to run. If a task genuinely needs a paid service, I either do it manually or skip it. That rule sounds annoying but it forced me to learn which automations actually matter. Most of the ones I thought I needed turned out to be nice-to-haves.
 
-If your time is worth more than the task saves, this is the wrong approach. I only automate things I would otherwise do at least once a week, for at least five minutes each time. Anything less frequent is not worth the upkeep.
+The honest answer to "what does free automation cost" is: your time, once, to set it up, plus occasional maintenance when a free tier changes its limits.
 
-## The Four Layers I Use
+## The stack
 
-I think of every automation as four layers. Each layer has a free option I trust.
+- **n8n** self-hosted on a small VPS I already pay for (so marginal cost is zero). n8n itself is free and open source. This is the brain. It replaces Zapier for 90% of my flows.
+- **GitHub Actions** for scheduled jobs. Free for public repos, and the free minutes on private repos cover my needs easily. I use this for cron-style tasks: fetch a feed, check a price, run a script.
+- **Cloudflare Workers** free tier for tiny HTTP endpoints and webhooks. 100,000 requests per day is more than enough for my use.
+- **Google Sheets** as a poor man's database. Free, and every tool on earth can write to it.
+- **Telegram bot** for notifications. Free, and the API is simple.
+- **Make.com** free tier as backup when I need a quick integration n8n does not have built in. 1,000 operations per month.
 
-**1. Triggers — how something starts**
+## Flow 1: Content syndication
 
-- `cron` on any machine I already own. Five fields, runs forever.
-- RSS feeds for "new content appeared" triggers. Almost every site still publishes one.
-- Webhooks from services that support them (many free tiers include outbound webhooks).
-- Email filters that forward matching messages to a parser.
+When I publish a post, I want it pushed to two secondary platforms and a notification sent to a Telegram channel.
 
-**2. Logic — what happens next**
+1. The publish action fires a webhook to an n8n workflow.
+2. n8n formats the payload and POSTs to platform A's API.
+3. A second branch POSTs to platform B's API.
+4. A third branch sends a Telegram message with the title and link.
 
-- **n8n**, self-hosted. The community edition is free and open source. I run it in a single Docker container on a box I already pay for (shared with other projects). Node-based, visual, easy to debug.
-- **Node-RED** when I want something lighter and more IoT-flavored.
-- Plain **Python with `schedule` or system cron** when the flow is under thirty lines. Sometimes a script is just simpler than a canvas.
+Total code: one n8n workflow with three HTTP request nodes. Setup time: about 40 minutes, most of it reading each platform's API docs. Running cost: zero.
 
-**3. Storage — where state lives**
+## Flow 2: Price and availability monitor
 
-- **SQLite** for anything structured. One file, no server, no credentials to leak.
-- **Google Sheets** as a human-readable log. Free, and non-technical teammates can read it.
-- Flat JSON files for configuration and small caches.
+I monitor a handful of product pages and get alerted when something changes.
 
-**4. Delivery — how I find out**
+1. A GitHub Actions workflow runs every morning via cron.
+2. It fetches each URL, extracts a CSS selector with a small Python script using BeautifulSoup.
+3. It compares the result to the previous value stored in a JSON file committed to the repo.
+4. If anything changed, it sends a Telegram message and opens a GitHub issue as a log.
 
-- **Telegram bot** via the Bot API. Free, instant, and I already have the app open.
-- **Discord webhooks** for team-facing alerts.
-- **Email via SMTP** from a free provider's transactional endpoint.
+No database needed. The git history is the database. Setup time: about two hours because I wrote the selector logic carefully. Running cost: zero.
 
-## A Concrete Flow: Invoice Reminder
+## Flow 3: Lead capture to sheet
 
-Here is one I actually use, described as steps you could rebuild in an afternoon.
+A simple landing page form submits to a Cloudflare Worker, which appends a row to Google Sheets via the Sheets API, then sends me a Telegram ping.
 
-1. A cron job fires every weekday at 09:00.
-2. A Python script reads a Google Sheet listing invoices: columns for client, amount, due date, paid flag.
-3. For each row where `paid = false` and `due date <= today + 3 days`, it builds a reminder message.
-4. The script POSTs the message to a Telegram bot chat.
-5. It also writes a log line to a local SQLite file: timestamp, client, amount.
-6. Once a month, a second cron job emails me a summary of the SQLite log.
+The worker is maybe 40 lines of JavaScript. The whole thing runs well inside the free tier. I never touch it.
 
-Total cost: zero. Total runtime: about four seconds. Maintenance in the last year: one bug fix when a client name contained a comma that broke my CSV parser. I switched to reading the Sheet via the API instead of exporting CSV. Fixed in twenty minutes.
+## The honest limitation
 
-## The Hidden Tax
+Free tiers break. Not often, but they break. Make.com changes operation counting. GitHub Actions adjusts minute limits. n8n self-hosted needs me to update it and occasionally restart it when a node hangs. Cloudflare Workers have CPU time limits per request that bite if you do heavy work inside them.
 
-Three things will eat your time if you are not careful:
+The trade-off is this: I save money and I pay in attention. Every few weeks something needs a small fix. I accepted that deal because my time spent fixing is still far less than a paid subscription would cost, and I learn the systems deeply enough that I can debug them fast.
 
-**Rate limits.** Free APIs throttle. I hit this with a weather check that polled every minute and got banned for an hour. Fix: poll every fifteen minutes and cache the result. Most "real-time" needs are actually "every few minutes" needs.
+If you are running a business where an hour of downtime costs real money, this stack is the wrong choice. Pay for managed automation and sleep. If you are a solo operator with patience and curiosity, free automation is genuinely viable, and the skills you build transfer directly into paid work later.
 
-**Credential rotation.** Free tiers expire tokens. I keep all credentials in one `.env` file per project and a checklist of which ones expire. When something breaks, I check the checklist first. It is boring and it works.
+## Where to start
 
-**Silent failures.** A cron job that fails quietly is worse than no automation. Every flow I keep has at least one notification on failure: a Telegram message, a nonzero exit code logged, something. If I cannot tell it broke, I cannot trust it.
-
-## When I Actually Pay
-
-I have one rule: I pay when the free version costs me more than two hours of maintenance per month. That has happened exactly twice.
-
-Once for a hosted database when SQLite on a shared box kept getting locked by concurrent writes. Once for a managed queue when I needed guaranteed delivery and retries. Both times the bill was small and the relief was immediate.
-
-Everything else stays on the free stack.
-
-## The Honest Limitation
-
-Here it is, plainly: this approach scales with *my* attention, not with load. If a flow needs to run for someone else, with uptime guarantees and support, the free stack is the wrong foundation. It is a personal toolchain, not a product backend. I treat it like a workshop, not a factory.
-
-If you are a solo practitioner or a small team with more time than budget, this works. If you are selling reliability to customers, pay for the boring parts and spend your attention where it matters.
-
-Start with one flow. Pick the task you dread most this week. Automate just that. Get it running for a month without touching it. Then add the next one. That is how the zero-cost stack actually gets built — one small, boring, reliable piece at a time.
+Pick one manual task you do every week. Automate only that. Do not build the whole stack on day one. One working flow teaches you more than ten tutorials. Once it runs reliably for a month, add the next one. That is how the dozen I run actually happened.
