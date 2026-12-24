@@ -1,23 +1,68 @@
 # Passive income systems
 
-# The Passive Income System I Actually Run
+# The Passive Income System That Took Me Eighteen Months to Build
 
-I make roughly $2,100 a month from a single digital product funnel that takes about four hours a month to maintain. It did not start that way. The first three attempts earned almost nothing and taught me what not to build. What finally worked is narrow, boring, and repeatable.
+Most people think passive income means money arriving while they sleep. That's the marketing version. The real version is a machine you spend months assembling, that then runs with occasional oil changes.
 
-## The product
+I've built three of these systems over the years. One failed. One produces roughly £400 a month. One produces around £2,100 a month. Here's what actually worked, what didn't, and the unglamorous details nobody mentions.
 
-A Notion template bundle for freelance designers: a project pricing calculator, a client tracker, and an invoice log. Price: $29. Delivery through Gumroad, which handles payments, VAT, and file hosting.
+## What I Mean by a System
 
-The reason it sells is specificity. It solves one annoying job — quoting and tracking projects without a spreadsheet mess — for one audience I already understood. Broad products like "productivity templates" sat on the shelf. This one gets bought because the buyer recognizes their own problem in the headline.
+A passive income system has three parts: a traffic source, a conversion mechanism, and a delivery method that requires no per-sale effort. Affiliate links sending traffic to a landing page with an automated email sequence qualifies. A blog post with a Patreon link does not — that's a tip jar.
 
-## Traffic
+The distinction matters because most "passive income" advice conflates having a product with having a system. A product sitting on a shelf is inventory. A system moves it without you.
 
-No social media, no ads. Fourteen short articles targeting long-tail search queries such as "how to price freelance web design" and "freelance project tracking template." Each article runs 400 to 900 words, answers the query directly, and ends with a link to a free lead magnet.
+## System One: The Digital Template Shop
 
-Search traffic compounds slowly and unpredictably, which is the point. I track target keywords and estimated search volume in a simple spreadsheet. I refresh the best-performing articles twice a year with updated examples.
+I sell Notion templates on Gumroad. Setup took about six weeks. I built templates for project management, client onboarding, and a weekly review dashboard. Pricing sits at £7, £12, and £19.
 
-## Capture
+Traffic comes from two places: Pinterest pins linking to landing pages, and a YouTube video walking through one template. The email automation is handled by a ConvertKit sequence — five emails over ten days, then a monthly "new template" broadcast.
 
-Every article offers a one-page pricing cheat sheet in exchange for an email address. I use ConvertKit with double opt-in. The list sits around 1,400 subscribers.
+Current monthly revenue: £380-£420. Pinterest drives roughly 60% of traffic. YouTube drives 30%. The remaining 10% comes from Gumroad's own discovery feature.
 
-New subscribers receive a five-email welcome sequence spaced a couple of days apart. The first email delivers the cheat sheet. The next two share short, practical pricing tips. The last two introduce the template
+The honest limitation: template quality degrades in perceived value over time. I refresh the flagship template every four months, which takes about a weekend. If I stop, revenue drops roughly 15% within two months as the listing ages in search rankings.
+
+## System Two: The Niche Affiliate Site
+
+This one took fourteen months before it produced meaningful income. It's a comparison site in the standing-desk and home-office niche. Twenty-three articles. Monetised through Amazon Associates and three direct affiliate programmes paying 8-12% commission.
+
+I used Ahrefs for keyword research, targeting terms with 500-2,000 monthly searches and low competition. WordPress with a lightweight theme. Hosting costs £8 a month. Total build cost including tools and content: about £600.
+
+It now produces £1,900-£2,300 monthly. The article that drives the most revenue is a comparison of two mid-range standing desks — a 2,400-word piece with a comparison table and three embedded videos. It ranks for eight related keywords.
+
+The trade-off here is brutal: I still spend roughly six hours a month updating prices, checking broken links, and refreshing outdated specs. Standing desk manufacturers change models every eighteen months. If I let this slide, affiliate links break silently and revenue leaks away without obvious symptoms.
+
+## System Three: The Failed One
+
+A course platform. I spent £1,400 on course hosting, editing software, and ads. The course taught email marketing for freelancers. It sold nine copies. I shut it down after four months.
+
+The failure wasn't the product — it was the traffic. I had no audience, no email list, and no SEO presence. I was paying for ads to a cold audience with a high-ticket product. The maths never worked. Cost per acquisition was £38; the course was £47. After refunds, I lost money on every sale.
+
+The lesson: passive income systems need organic traffic before paid traffic makes sense. Paid ads amplify what already works. They don't create demand from nothing.
+
+## The Parts Nobody Tells You
+
+**Tax and admin.** Each income stream creates a record-keeping obligation. I use a separate business bank account and log expenses monthly in a spreadsheet. Total admin time: about three hours a month across all systems. Not passive.
+
+**Platform risk.** Gumroad changed its pricing structure once. Amazon slashed affiliate commissions in several categories. One of my direct affiliate programmes shut down entirely with two weeks' notice. Diversification across platforms and traffic sources isn't optional — it's survival.
+
+**The first six months are always a loss.** Both working systems lost money for the first four to six months. Template shop: £180 in tool costs before first sale. Affiliate site: £600 in costs before first £50 month. If you need income next month, this isn't the route.
+
+## A Practical Starting Sequence
+
+If I were starting again today, knowing what I know:
+
+1. Pick one niche you can write about competently for a year.
+2. Build a simple WordPress site with ten comparison or "best X for Y" articles.
+3. Apply to two affiliate programmes relevant to that niche.
+4. Set up an email capture with a single lead magnet — a checklist or short guide.
+5. Create one automated email sequence of four emails.
+6. Add Pinterest or YouTube as a second traffic source once organic search shows signs of life.
+
+Total first-year cost: £200-£400. Realistic first-year revenue: £0-£200 per month by month twelve.
+
+## The Honest Summary
+
+Passive income systems are real. They're also just businesses with delayed gratification and lower marginal effort after setup. The "passive" part arrives around month eight, not day one. If you're willing to build for a year before seeing meaningful returns, the maths works. If you need money now, freelancing pays faster and requires less upfront investment.
+
+The template shop and affiliate site together now produce roughly £2,300-£2,700 a month with about ten hours of monthly maintenance. That's not retirement money. It's a solid second income that doesn't require me to trade time for each pound earned. For me, that's enough.
