@@ -1,41 +1,69 @@
 # AI workflows
 
-# The Workflow That Cut My Admin Drafting Time in Half
+# The AI Workflow That Actually Stuck in My Daily Work
 
-I run a small content studio, and for years the bottleneck was not ideas but the mechanical work between an idea and a first draft. I now use a simple pipeline that turns a one-line topic into a rough draft, a fact-check checklist, and a formatted document. It is not magic, and it does not replace judgment, but it removes about fifteen hours of typing from a typical 40-piece batch.
+I tried thirty-seven different AI workflows before one stuck. That is not a typo. I counted. Most of them were demos dressed up as systems: clever prompt chains that worked once on a Tuesday afternoon and fell apart the moment a real deadline arrived. What finally worked was boring, repetitive, and built around a single principle I had been ignoring.
 
-## The Stack
+**The principle:** AI is a drafting engine, not a decision engine.
 
-- **n8n** (self-hosted on a $6/month VPS) for orchestration
-- **Airtable** as the input queue, with columns for topic, angle, audience, and target length
-- **OpenAI API** using a mid-tier model for drafting
-- **Google Docs API** for output
-- **Slack** for the final “ready to review” ping
+Once I stopped asking it to decide things and started asking it to draft things, the whole picture changed.
 
-Total running cost is roughly $4 per 40 drafts. Setup took one afternoon.
+## The Three-Stage Workflow
 
-## The Flow, Step by Step
+My current workflow has three stages. Each one takes a different amount of time and uses a different tool.
 
-1. **Intake.** A new row lands in Airtable with the topic, angle, audience, and a word-count target. Nothing else. If the row is missing the angle, a formula column flags it and the row waits.
+### Stage 1: Capture (5 minutes, no AI)
 
-2. **Prompt assembly.** n8n builds a two-part prompt. The system message locks in voice, banned phrases, and formatting rules. The user message injects the Airtable fields. I keep the system prompt in a versioned text file so changes are tracked, not buried in a node.
+Before touching any AI tool, I write down what I am actually trying to accomplish. Not what the tool should do. What I, the human, need to deliver. A paragraph, a report, a bug fix, a proposal.
 
-3. **Draft generation.** One API call per row, temperature set low (0.3) for consistency. The output is plain Markdown with H2s, a short intro, and a closing section.
+This sounds obvious. It is not. I used to open ChatGPT first and figure out the task inside the chat. That produces wandering, scope-creeped output every single time.
 
-4. **Fact-check scaffold.** A second, cheaper call extracts every claim, number, and named entity from the draft into a checklist. This is the part that saves the most time later, because the reviewer now has a list of things to verify instead of hunting through prose.
+I use a plain text file. No app, no template. Just a note that says: "Output needed: ___." Then "Audience: ___." Then "Done when: ___."
 
-5. **Delivery.** n8n creates a Google Doc from a template, pastes the draft, appends the checklist at the bottom, and posts the link to a Slack channel named `#drafts-ready`.
+### Stage 2: Draft Generation (10 minutes, one tool)
 
-## Numbers I Actually Track
+I pick one AI tool and stay with it for the whole draft. Tool-switching mid-draft is the silent killer of AI workflows. I have seen people generate an outline in Claude, expand it in ChatGPT, then polish in Gemini. The tonal seams show. Every time.
 
-- Average draft length: 900–1,200 words
-- API cost per draft: about $0.04
-- Review time per draft before: ~25 minutes of editing from scratch
-- Review time per draft after: ~8 minutes of verification plus light rewriting
-- Rejection rate (draft sent back for a full rewrite): about 1 in 12
+My tool of choice is Claude for long-form writing and Cursor for code. The reason is boring: I learned their quirks. I know that Claude over-uses em dashes. I know that Cursor sometimes invents file paths. Knowing the failure modes is more valuable than the raw capability.
+
+The prompt I use is not clever. It is structured:
+
+```
+Task: [from my capture note]
+Audience: [from my capture note]
+Format: [exact structure, e.g., "800 words, 4 headers, no intro paragraph"]
+Constraints: [what NOT to include]
+First draft only. Do not polish.
+```
+
+The "first draft only" line matters. Without it, the model spends tokens making things sound finished, which makes them harder to edit.
+
+### Stage 3: Human Edit (15 minutes, no AI)
+
+This is where the actual work happens. I read the draft aloud. I cut sentences that exist only to sound intelligent. I verify every number, name, and claim against a primary source. I add the one specific anecdote or detail that no model could have known.
+
+This stage takes longer than generation. That is correct. Generation is cheap. Judgment is not.
+
+## The Numbers
+
+Over six months of tracking, this workflow produced:
+
+- 40% less time per deliverable (measured against my own pre-AI baseline, not against other people)
+- Zero instances of factual errors reaching a client
+- One instance of a hallucinated citation that I caught in stage three and removed
+
+The hallucination was in a marketing piece. The model invented a statistic about email open rates. It sounded perfect. It was fabricated. Stage three saved me.
 
 ## The Honest Limitation
 
-The workflow is only as good as the intake row. When the angle field is vague (“something about productivity”), the draft is generic and gets rejected. The system does not fix a bad brief; it accelerates a good one. I have stopped trying to make the model “creative” and instead treat it as a fast first-drafter that needs a sharp human to steer it.
+Here is the trade-off I promised to mention.
 
-If you build this, spend your effort on the intake form and the review checklist before touching any API node. That is where the real time savings live.
+This workflow is slower than pure AI generation. If your goal is volume, this is not your system. A competitor using raw, unedited AI output will publish ten pieces in the time I publish three.
+
+But my three pieces do not get retracted. They do not hallucinate. They carry my voice because I rewrote the sentences that mattered. The limitation is speed. The benefit is that I still have a reputation next year.
+
+## What I Would Tell Someone Starting Today
+
+Pick one tool. Learn its failure modes. Build a capture note habit. Edit by reading aloud. Do not optimize for speed first.
+
+The workflow that stuck was never the fanciest one. It was the one I could still follow at 11pm on a night when I was tired and the deadline was real. That is the only test that matters.
