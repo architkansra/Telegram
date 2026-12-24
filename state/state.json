@@ -32,17 +32,14 @@
   "last_commit": "1a9ce13bbd40c86296806a9c90d4221b559bcaeb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Before you trust AI with your money advice, check these things - Livemint",
+    "topic": "Empowering Higher Education Faculty Through Generative AI: A CDLTR Initiative | - UoH Herald",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "top-10-ai-stories-of-2026-computer-weekly": 1798018967.6859567,
-    "bluesky-notification-router-that-sells-priority-alerts": 1798019001.9822407,
-    "creator-economy-tools": 1798019098.6487615,
     "oicl-ao-recruitment-notification": 1798019998.787141,
     "how-a-solo-developer-turned-a-notion-ai-template-into-4-200-": 1798020178.0624418,
     "a-no-code-micro-saas-that-turns-expired-domain-backlink-data": 1798022485.778214,
@@ -176,7 +173,8 @@
     "sam-altman-calls-for-dedicated-us-federal-agency-to-regulate": 1798102905.6919005,
     "where-is-ai-heading-in-2027-the-trends-that-may-shape-the-ye": 1798102959.1264098,
     "ai-infrastructure-deals-set-to-accelerate-in-2027-despite-hi": 1798104330.4757166,
-    "before-you-trust-ai-with-your-money-advice-check-these-thing": 1798105089.9519985
+    "before-you-trust-ai-with-your-money-advice-check-these-thing": 1798105089.9519985,
+    "empowering-higher-education-faculty-through-generative-ai-a-": 1798105847.3988097
   },
   "warmup": {
     "last_run": "2026-12-24 09:43",
