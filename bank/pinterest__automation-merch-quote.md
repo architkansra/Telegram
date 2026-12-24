@@ -1,34 +1,29 @@
 # Automation merch quote
 
-# The "Done-For-You" Quote Business: How I Built an Automated Merch System
+# Automation Merch Quote
 
-I first encountered the idea of automated merchandise while scrolling through a design forum late one night. The concept was simple: create a system that could generate, list, and manage products without constant manual input. I had dabbled in print-on-demand before, but the idea of true automation—where the machine handles the repetitive grind while I focus on strategy—was irresistible.
+I design the pin using a square 1080 × 1080 pixel canvas in Canva Pro. I set a 100‑pixel safe zone around the edges and place the quote centered within that zone. The quote reads: “Automation is the silent partner that scales your online income.” I choose Montserrat ExtraBold, sized at 64 pt, with letter spacing set to 2 px. The background is a solid #0A1F44 navy blue, and I add a subtle white underline that extends 150 px beyond the text. I export the final file as a PNG at 2× resolution for crispness on Pinterest.
 
-## The Workflow I Built
+**Step‑by‑step workflow**
 
-My setup rests on three core pillars: design generation, listing automation, and order fulfillment.
+1. Open Canva Pro and create a new design with dimensions 1080 × 1080 px.  
+2. Enable the “Show margins” option and set the margin to 100 px; this defines the safe zone.  
+3. Add a rectangle shape covering the entire canvas, fill it with #0A1F44, and lock the layer.  
+4. Insert a text box, type the quote, select Montserrat ExtraBold, set the font size to 64 pt, and adjust line spacing to 72 pt.  
+5. Center the text box both horizontally and vertically within the safe zone.  
+6. Draw a line shape beneath the text, set its stroke to 2 px white, and extend it 150 px beyond the text on each side.  
+7. Align the line with the bottom of the text box, then group the text and line layers.  
+8. Click “Share → Download,” choose PNG, set the size to 2× (2160 × 2160 px), and download.
 
-**Design Generation**
-I use a combination of vector graphic software and a script that pulls random motivational phrases from a curated database. The script formats the text into a few standard sizes—typically 11x17 inches for posters and smaller formats for apparel. I’ve found that sticking to a limited set of fonts and color palettes keeps the output cohesive, even when the phrases change. The script outputs SVG files, which I can then upload directly to my production platforms.
+**Concrete tools and numbers**
 
-**Listing Automation**
-Once the designs are ready, I use a scheduling tool that interfaces with my storefront APIs. I set up templates for titles, tags, and descriptions. The tool pulls the design file, applies my pre-written copy blocks, and pushes the product live. I can queue up a month’s worth of designs in a single afternoon. The system handles the SEO metadata, though I still review the tags occasionally to ensure they align with current search trends—though “current” is a relative term here; I aim for evergreen phrases that won’t feel dated in six months.
+- Canvas: 1080 × 1080 px (standard Pinterest pin size).  
+- Safe zone: 100 px margin.  
+- Font: Montserrat ExtraBold, 64 pt, letter spacing 2 px.  
+- Background color: #0A1F44.  
+- Underline stroke: 2 px white, length 150 px beyond text.  
+- Export resolution: 2× PNG (2160 × 2160 px).
 
-**Fulfillment**
-The beauty of the print-on-demand model is that I never touch the inventory. When a customer orders a hoodie or a mug, the provider prints and ships it. My role is to monitor the dashboard for any fulfillment errors and to engage with customers if a question arises. It’s a hands-off approach, but it isn’t zero-maintenance.
+**Limitation / trade‑off**
 
-## The Honest Trade-Off
-
-There is a limitation I’ve learned to live with: the lack of true creative control in the moment of generation. Because the designs are algorithmic, I can’t spontaneously capitalize on a cultural moment or a sudden surge of interest in a specific style. The system is great for consistent output, but it can’t “feel” the zeitgeist. I’ve had to accept that some quarters will underperform simply because the algorithm didn’t guess right, and I’ve learned to buffer those dips with evergreen content that performs steadily over time.
-
-## Getting Started
-
-If you’re looking to set something similar up, here’s the skeleton I’d recommend:
-
-1.  **Database:** Create a spreadsheet of 50 to 100 phrases. Keep them positive, short, and versatile.
-2.  **Template:** Design one master template in your graphic tool of choice. Leave placeholders for the text and maybe a small graphic element.
-3.  **Script:** Learn the basics of a scripting language (Python or even advanced Excel macros can work) to swap the text into the template automatically.
-4.  **Platform:** Choose a print-on-demand service that offers an API or easy upload process.
-5.  **Scheduler:** Set up a simple automation (Zapier or a custom cron job) to push the finished files to your store.
-
-It takes a weekend to get the first cycle running, and then the maintenance is mostly checking analytics and refreshing the phrase list every few months. It won’t make you rich overnight, but it’s a reliable way to generate passive income streams that don’t require you to be glued to a computer screen every day.
+The high‑contrast navy background creates a striking look, but it can reduce readability on small mobile screens unless the image is viewed at full size. This trade‑off means the pin may need to be displayed larger to maintain legibility.
