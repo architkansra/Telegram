@@ -1,44 +1,39 @@
 # Automation merch quote
 
-# Automation Merch Quote Pin: A Clean, Print-Ready Design Brief
+# Automating Merch Quotes: How I Stopped Losing Money on Custom Orders
 
-I treat this pin like a tiny storefront: one clear quote, one product mockup, and one obvious next step. The quote I use is:
+I run a small merch side business — t-shirts, mugs, tote bags, the usual. For the first year I quoted everything by hand in a Google Sheet. I'd copy the base cost, multiply by quantity, add print cost, guess at a profit margin, and send a number. Half the time I forgot to add shipping. Once I quoted a 50-shirt order at $8.50 each and forgot the screen setup fee entirely — ate $75 on that job.
 
-**“Automate the boring parts. Keep the craft.”**
+So I built an automated quote system. Nothing fancy. It's a single Airtable base with three tables, two formulas, and a Zapier trigger that emails me when a quote form gets submitted. Here's the exact setup.
 
-It works on shirts, mugs, and laptop stickers because it is short, readable at thumbnail size, and speaks to people who already understand workflow automation.
+## The three tables
 
-## Design Specifications
+**Products.** One row per SKU. Columns: item name, supplier base cost, print method (screen, DTG, embroidery), print cost per unit, minimum quantity, and a "setup fee" field that's only filled for screen print orders. I keep about 40 rows.
 
-- **Canvas:** 1000 x 1500 px for the Pinterest pin
-- **Print master:** 2400 x 3600 px at 300 DPI
-- **Safe margins:** 120 px on all sides
-- **Background:** Off-white `#F7F5F2`
-- **Primary text:** Charcoal `#1F1F1F`
-- **Accent:** Warm amber `#D97706`
-- **Headline font:** Space Grotesk Bold, 78 pt, tracked at -1%
-- **Supporting font:** Inter Regular, 26 pt
-- **Mockup width:** 62% of canvas width, centered vertically
+**Quote requests.** This is the intake table. A public Airtable form on my site collects: client name, email, item (linked to Products), quantity, number of print locations (front, back, sleeve), and rush flag (yes/no). Airtable creates a row when someone submits.
 
-## Layout Structure
+**Quotes.** The output table. Each row links to a quote request. Formulas calculate:
 
-1. Place the quote in the top third with a maximum of 7 words per line.
-2. Add one product mockup in the center: a black crewneck shirt or ceramic mug.
-3. Put one short CTA at the bottom: **“Get the design”** or **“Shop the quote”**.
-4. Keep all important text inside the safe margin so nothing crops in Pinterest previews.
-5. Use one accent color only. Extra colors make the quote feel like an ad instead of merch.
+- Unit cost = base cost + (print cost × number of locations)
+- If rush = yes: unit cost × 1.25
+- Setup fee added once if screen print
+- Subtotal = unit cost × quantity
+- Shipping estimate = quantity × 1.15 (I round up, always)
+- Margin = subtotal × 1.4 (my 40% markup, built in)
+- Total = margin + shipping + setup fee
 
-## Production Steps
+## The automation
 
-1. Create the quote in Canva or Adobe Express using the exact canvas size above.
-2. Export the print master as a 300 DPI PNG with transparent background if the product platform supports it.
-3. Generate the Pinterest version as a compressed JPEG under 2 MB.
-4. Name files consistently: `automation-merch-quote-pin.jpg` and `automation-merch-quote-print.png`.
-5. Write the pin title as: **Automation Merch Quote for Workflow Builders**
-6. Write the pin description around buyer intent, not decoration:
-   - “Short automation quote for shirts, mugs, and stickers. Clean printable design for makers, developers, and operations teams.”
-7. Add 5 to 8 tags such as: `automation quote`, `developer merch`, `productivity shirt`, `workflow gift`, `minimalist mug design`.
+One Zapier zap. Trigger: new record in "Quote requests." Action: create record in "Quotes" table using the linked product data. Then a second action emails me with the total and the client's email so I can review and send it manually.
 
-## Honest Limitation
+I don't auto-send quotes to clients. I eyeball every one before it goes out. That's the trade-off I deliberately kept — automation handles the math, I handle the judgment. Took me two bad auto-sent quotes to learn that. One had a quantity typo (400 instead of 40) and I quoted a $4,200 order at $420. Never again.
 
-This style depends heavily on typography. If the quote gets longer than 8 words, it stops reading cleanly on mobile and the mockup competes with the text. I keep a second version with a shorter quote for small products like stickers and phone cases.
+## What it actually saved
+
+Before: 15–20 minutes per quote, and I'd do 6–8 a day, so 2+ hours daily. After: 2–3 minutes to review and send. I also stopped underpricing. My margins went from "somewhere around 30%" to a measured 38–42% because the formula doesn't forget setup fees or rush premiums.
+
+## The honest limitation
+
+Airtable's formula fields can't conditionally format by product type without nested IF statements, and my screen print setup fee logic is genuinely ugly — a nested IF with four branches. It works, but if I add a fifth print method it'll break. I've been meaning to move the pricing logic into a small Python script that writes back to Airtable via API, but it hasn't been worth the 3 hours yet.
+
+If you're quoting more than 10 orders a day, build this. Below that, a well-formatted spreadsheet template with locked formula cells is probably enough.
