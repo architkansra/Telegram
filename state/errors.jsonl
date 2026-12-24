@@ -1,6 +1,3 @@
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: SAP poised to add €3bn AI Pigment to palette - Computer Week) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T16:12:40Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:ReadTimeout", "heal": "", "ts": "2026-12-23T16:15:48Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: How to Stop Proving the Wrong Bug Theory [discuss]) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T16:18:20Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: a-n8n-workflow-that-scrapes-product-hunt-launches-summarizes) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T16:45:42Z"}
 {"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-23T16:49:18Z"}
 {"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-23T16:49:19Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: a-n8n-workflow-that-scrapes-uk-companies-house-for-dissolved) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T19:58:38Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: AI Chatbots Abandon Safe Medical Advice When Patients Resist) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T20:10:13Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Public warning needed as vulnerable people turn to AI chatbo) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T20:14:32Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-24T20:17:54Z"}
+{"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-24T20:17:54Z"}
+{"type": "error", "work": "brain", "detail": "moondream: HTTP 401", "heal": "", "ts": "2026-12-24T20:17:55Z"}

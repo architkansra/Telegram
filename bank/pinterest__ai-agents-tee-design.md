@@ -1,33 +1,50 @@
 # AI agents tee design
 
-# How I Use AI Design Agents to Build a T-Shirt Earning System on Pinterest
+# How I Build an AI Agent Tee Design Pipeline for Pinterest Print-on-Demand
 
-I stopped sketching tee concepts on paper after I found that one well-written prompt could produce a full shirt collection in the time it used to take me to ink a single outline. I run the whole thing as an automated online-earning loop: AI generates the design, a print-on-demand partner handles fulfillment, and Pinterest drives the traffic.
+I stopped sketching t-shirt concepts by hand after I realized my best-selling design started as a badly worded prompt. Now I run a semi-automated pipeline where AI agents handle image generation, background removal, mockup placement, and Pinterest pin formatting. I do not make six figures overnight, but the system produces consistent, searchable inventory without me redrawing every shirt.
 
-Here is the exact workflow I use.
+Here is the exact workflow I use, the tools I pay for, and the one trade-off you need to accept before you start.
 
-**Step 1: Generate the design with an AI image agent**
+## The Stack I Actually Use
 
-I use Midjourney or DALL-E depending on the style. For streetwear tees, I prompt for vector-style graphics with flat colors and no background. I set the aspect ratio to 4:5 and generate twenty variations per theme. I keep only the designs with clean lines and high contrast, since muddy details disappear on fabric.
+I keep the tool list short. Adding more software means more things to break.
 
-**Step 2: Clean and size the file**
+- **Image generation:** Midjourney for illustration style; Ideogram when the design needs legible text
+- **Background removal:** Remove.bg or Photopea’s built-in tool
+- **Mockups and pin assembly:** Canva Pro (for bulk templates and brand kits)
+- **Print-on-demand fulfillment:** Printify connected to an Etsy or Shopify store
+- **Pinterest distribution:** A manual pin scheduler set to publish evergreen pins on a repeating loop
 
-I run the chosen image through Remove.bg to strip any remaining background, then open it in Canva or Photoshop. I set the canvas to 4500 by 5400 pixels at 300 DPI, which is the standard print file size most POD platforms require. I save the final file as a transparent PNG.
+I do not rely on a single “all-in-one” AI agent that promises to do everything. Chaining specialized tools gives me more control over the final file quality.
 
-**Step 3: Build the product listing**
+## My Step-by-Step Workflow
 
-I upload the PNG to Printful or Printify, attach it to a unisex cotton tee, and set the retail price. I typically price the shirt at twenty-four dollars, which leaves a roughly eight-dollar margin after the base cost and platform fees. I write the product title and description using search-friendly phrases that match the design niche.
+### Step 1: Pick a narrow niche before opening any AI tool
+Broad categories like “funny t-shirts” are too competitive. I target micro-niches with dedicated hobbyist audiences—examples include specific dog breeds, obscure gardening techniques, or regional hiking trails. A narrow niche means less competition on Pinterest search and higher intent from buyers.
 
-**Step 4: Create the Pinterest design pin**
+### Step 2: Generate the base artwork
+I write prompts that specify style, composition, and empty space for text. A typical prompt structure looks like this:
 
-I design a vertical pin at 1000 by 1500 pixels. The top third shows the tee mockup, the middle third carries a short benefit line in bold type, and the bottom third includes a clear call to action. I export the pin as a JPEG under two megabytes so it loads quickly.
+> Minimalist vector illustration of [subject], flat design, limited color palette, white background, plenty of negative space at bottom for typography, no shading, high contrast --ar 4:5
 
-**Step 5: Publish and link**
+I generate at least 20 variations per concept. I keep the ones with clean lines and easy-to-isolate subjects.
 
-I upload the pin to Pinterest, select the appropriate board, and set the destination link to the product page. I schedule the pin to publish during peak browsing hours for the target niche. Once the pin is live, the system runs without daily input: a shopper clicks the pin, orders the tee, and the POD partner prints and ships it.
+### Step 3: Clean and vectorize
+I upload the best image to Remove.bg to strip the background, then open it in Photopea to check for jagged edges. If the design will be printed on dark shirts, I add a subtle stroke or drop shadow so it does not disappear against navy or black fabric.
 
-**The trade-off**
+I save the final artwork as a transparent PNG at 300 DPI. For direct-to-garment printing, I aim for a file size between 4500 x 5400 pixels and 6000 x 7200 pixels depending on the print provider’s requirements.
 
-AI image agents still struggle with legible text inside a design. If the tee includes a slogan, I usually have to add the typography myself in Canva rather than trusting the AI to spell it correctly.
+### Step 4: Build the Pinterest pin in Canva
+Pinterest favors vertical images. I design every pin at 1000 x 1500 pixels (2:3 aspect ratio).
 
-If you want to start, pick one narrow niche, run ten design variations, and publish three pins per week. The system compounds as your board library grows.
+My pin template includes:
+- The t-shirt mockup centered in the upper two-thirds
+- A short benefit-driven headline in the bottom third (e.g., “Lightweight cotton for trail runners”)
+- My shop logo in one corner
+- No more than two fonts
+
+I create five pin variations per design: one product close-up, one lifestyle mockup, one flat lay, one text-heavy quote style, and one colorway swap. This gives Pinterest’s algorithm multiple angles to match with different search queries.
+
+### Step 5: Connect to print-on-demand
+I upload the cleaned PNG to Printify, pair it with a base garment, and set a retail price that covers production, shipping, platform fees, and my margin. I usually mark up base costs by 2.5 to 3 times. Once
