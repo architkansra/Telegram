@@ -1,4 +1,3 @@
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Neon vs. Opus: we measured what benchmarks can't t - 6h window, sab content works isko use karenge", "ts": "2026-12-24T09:57:28Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T09:58:19Z"}
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T09:58:19Z"}
 {"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Neon vs. Opus: we measured what benchmarks can't tell you) - post BLOCK", "ts": "2026-12-24T09:58:36Z"}
@@ -398,3 +397,4 @@
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2026-12-24T11:45:58Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T11:46:48Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2026-12-24T11:46:48Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 19/40, queue total 9, bank total 1", "ts": "2026-12-24T11:48:02Z"}
