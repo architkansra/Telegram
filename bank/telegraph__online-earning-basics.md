@@ -1,50 +1,46 @@
 # Online earning basics
 
-# How I Earn Money Online: A Practical Breakdown
+# How I Earn Money Online: A Practical Setup That Works
 
-I remember my first online payment. It was $17.40 for a 600-word article about garden irrigation. I had spent three hours writing it at my kitchen table, and seeing that deposit hit my PayPal account proved something to me: people will pay for work delivered through a screen, even when you are sitting in sweatpants.
+I earn part of my income through online work. I do not rely on it as my only income, and I do not promise it will replace a salary overnight. What follows is the exact system I use, including the tools, rates, and steps I repeat every month.
 
-Over time, I built that single payment into a reliable income stream. Here is how the basics actually work, based on what I have done myself.
+## The methods I actually use
 
-## 1. Choose one model and stick to it
+I stick to three models. Everything else is noise.
 
-There are four common ways to earn online, and trying to do all of them at once is how most people burn out.
+**Freelance services.** I sell writing and editing on Upwork and Fiverr. I charge $45 per hour for most projects, with a minimum one-hour commitment. New clients usually start with a $75 fixed-price article.
 
-- **Freelancing:** You sell a skill—writing, design, programming, bookkeeping—by the hour or by the project.
-- **Digital products:** You create something once (a template, a course, a spreadsheet) and sell it repeatedly.
-- **Affiliate marketing:** You recommend tools or products you already use and earn a commission when someone buys through your link.
-- **Service arbitrage:** You find clients who need work done, then hire subcontractors to do it at a lower rate, keeping the difference.
+**Digital products.** I sell templates and short guides on Gumroad. Each product costs $12 to $25. I create them once and they sell repeatedly without additional work.
 
-I started with freelancing because it required the least upfront investment. I already had a skill, so I only needed a way to get paid.
+**Platform writing.** I publish on Medium and Substack. Medium pays based on member reading time; Substack lets me charge $5 per month for a paid newsletter. Neither makes me rich alone, but together they add a few hundred dollars to my monthly total.
 
-## 2. Set up the plumbing before you look for clients
+## The tools in my stack
 
-You do not need a fancy website. You need three things:
+I keep the stack small so I spend time working, not configuring software.
 
-- A payment processor. I use PayPal for smaller clients and Stripe for invoices over $500. Stripe charges about 2.9% plus 30 cents per transaction; PayPal is similar depending on the country.
-- A way to track time. I use Toggl. If you bill by the hour, clients want to see where the time went.
-- A place to store deliverables. I use Google Drive and Notion. Nothing complex—just folders labeled by client and project date.
+- **Google Docs:** Drafts and client deliverables. Free.
+- **Grammarly:** Basic grammar checks. Free tier works fine.
+- **Canva:** Thumbnails and simple PDF covers. Free tier is enough.
+- **Stripe:** Client invoices and product payouts. They take 2.9% plus 30 cents per transaction.
+- **PayPal:** Backup for clients who refuse Stripe.
+- **Notion:** Client tracker and income log. Free for personal use.
+- **A separate bank account:** I move every online payment here immediately so I do not spend business money on groceries.
 
-That is it. Everything else can wait.
+## How I got my first paying client
 
-## 3. Find your first three paying clients
+1. **Pick one skill.** Do not offer "general virtual assistant" work. Offer one thing: blog writing, logo design, data entry, or voice-over recording.
+2. **Make three samples.** If you have no clients, write three 500-word articles on topics you know. Design three logos. Record three 30-second voice clips. These samples are your portfolio.
+3. **Open one platform account.** I started with Upwork. Fill out the profile completely. Upload your three samples. Set your rate at the low end of the market to get your first review.
+4. **Send five proposals per day.** Do not send fifty. Five personalized proposals beat fifty copy-paste messages. Mention one specific detail from the client's job post.
+5. **Deliver early and ask for a review.** When the job ends, ask the client to leave public feedback. One good review makes the next proposal easier.
+6. **Invoice and save.** I send invoices through Stripe the same day I deliver. I move 30% of every payment into a tax folder immediately.
 
-Friends and family are not your target market. They often expect discounts or free work. Instead:
+## The honest limitation
 
-- Make a list of ten businesses or individuals who clearly need your skill. For me, it was local landscaping companies that needed blog content.
-- Send a short, specific message. Not "I can help you," but "I noticed your website does not have a page about winter lawn care. I can write one for $150."
-- Ask for a testimonial immediately after the job is done. Your first three testimonials are worth more than your first three payments.
+Online income is lumpy. Some months I make $2,000; other months I make $400. I do not get paid vacation, sick leave, or employer-sponsored insurance. If I stop working, the money stops. I treat it as a supplement to stable income, not a replacement for it.
 
-I found my first clients on Upwork and Fiverr, but I moved off those platforms as soon as I could. They take 10% to 20% of every invoice. Direct clients pay more.
+## What I would do if I started over
 
-## 4. Price like a business, not a hobby
+I would pick one platform, one skill, and one product. I would not try to build a YouTube channel, a blog, a course, and a freelance business at the same time. I would send proposals until I had one paying client, then I would repeat the process until I had three. After that, I would build a digital product so I could earn without trading hours for dollars.
 
-When I started, I charged $25 per hour. That was too low. I was working late nights and making less than minimum wage once I accounted for revisions and emails.
-
-Now I use flat project rates. A standard article costs me $200. A four-page website audit costs $450. If a client wants hourly work, I start at $60 per hour and track every minute.
-
-The rule is simple: raise your rates after every three completed projects. If no one pushes back, you are too cheap.
-
-## 5. Build something that sells while you sleep
-
-Freelancing trades time for money, which has a ceiling. After about a year, I created a simple spreadsheet for tracking freelance invoices. I listed it on Gumroad for $12. It took me four hours to build, and it still sells a few copies every month
+If you want to start, pick one item from this list and do it this week. Everything else can wait.
