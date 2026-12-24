@@ -1,43 +1,84 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows That Run Without Supervision
+# Building AI Agent Workflows That Run Without Supervision
 
-The first agent workflow I built cost me $47 in API credits and produced a 12-page report about the wrong company. I had given it a search tool, a web scraper, and a single instruction: "Research this competitor and summarize their pricing." It searched, scraped a pricing page from a company with a similar name, and kept refining the wrong answer for six iterations because I never gave it a stop condition.
+I spend most of my engineering time moving work out of chat windows and into repeatable loops. An AI agent workflow is not a prompt. It is a program that calls a model, inspects the output, decides whether to call another tool, and repeats until a condition is met. If you only ever chat with a model, you are not running a workflow. You are running a conversation.
 
-That taught me what an agent workflow actually is. It is not a chatbot. It is not a single prompt with a lot of context. An agent workflow is a loop where a model decides which tool to call, interprets the result, and decides whether to call another tool or finish. The model is the runtime; the tools are its hands; the workflow is the skeleton that keeps it from flailing.
+Here is how I build them, the stack I use, and the one trade-off I accept every time.
 
-Here is how I build them now, and where they break.
+## What an agent workflow actually is
 
-## The anatomy of a workflow I trust
+I think of it as four parts:
 
-I run unattended workflows for lead enrichment and content repurposing. The structure is always the same:
+1. **Model** – the reasoning engine. I use it to choose the next action, not to write the final answer directly.
+2. **Tools** – functions the model can call: search, database queries, email sends, file writes, calculations.
+3. **State** – a structured record of what has happened so far. Without state, every step starts from zero.
+4. **Controller** – the loop that decides: finish now, call a tool, or stop because something went wrong.
 
-1. **Input validation** – A strict schema checks that the input exists and is not empty. If the input is missing, the workflow stops before any model call.
-2. **Planner step** – The model receives the goal and returns a JSON list of steps, not prose. I set temperature to 0.1 here so it does not get creative.
-3. **Tool execution layer** – Each step maps to one tool. I use Python for calculations, Serper.dev for web search, and the Anthropic or OpenAI API for summarization. The tool output goes back into the context as raw text, never as a summary written by the model.
-4. **Router** – After each tool result, a small classifier (often just a few-shot prompt) decides: continue, retry with different parameters, or stop. I cap this at five loops.
-5. **Formatter** – A final template converts the accumulated observations into the output format I actually need: a CSV row, a Slack message, or a draft email.
+The difference between a script and an agent workflow is that the script follows a fixed path, while the workflow lets the model decide the path within guardrails I set.
 
-I log every tool call with its input, output, latency, and token count. Without that log, debugging an agent is like debugging a distributed system with no traces.
+## My default stack
 
-## A concrete example: competitor price monitoring
+I keep the stack boring so I can debug it at 2 a.m.
 
-I built a workflow that monitors three competitor URLs for pricing changes. Here is the actual sequence:
+- **Language:** Python 3.11
+- **Framework:** LangGraph for state machines and conditional edges
+- **Model API:** OpenAI or Anthropic, depending on which model is cheaper for the task
+- **Temperature:** 0.2 for tool-selection steps, 0.7 only when I need creative synthesis
+- **State store:** Postgres via Supabase, one row per workflow run
+- **Retry queue:** Redis, with a maximum of 3 retries per failed tool call
+- **Limits:** maximum 8 reasoning steps per run, 60-second timeout on any tool call, hard stop at $2.00 in API cost per run
 
-- Step 1: Fetch HTML from the URL using a headless scraper tool.
-- Step 2: Extract elements matching a CSS selector I hardcoded for that site (`.price-block`, `.plan-card`, etc.).
-- Step 3: Send the extracted text to a model with the prompt: "Extract the monthly price and plan name. Return JSON only. If no price is found, return null."
-- Step 4: Compare the result to the previous run stored in a SQLite database.
-- Step 5: If the price changed, draft a Slack message and send it.
+## The loop I write
 
-The whole thing runs on a schedule through n8n. Each execution takes about 90 seconds and costs roughly $0.03 in API credits. I have it running for ten URLs, so my monthly spend stays under $10.
+This is the shape of every agent workflow I deploy:
 
-## My tool stack
+```python
+from typing import TypedDict, Annotated
+from langgraph.graph import StateGraph, END
 
-I do not chase new frameworks. I use:
+class AgentState(TypedDict):
+    input: str
+    plan: list[str]
+    step: int
+    result: str | None
+    error: str | None
 
-- **Orchestration:** n8n or a simple Python script with `asyncio`
-- **Models:** GPT-4o or Claude 3.5 Sonnet, accessed via API with temperature between 0.1 and 0.4 depending on the step
-- **Search:** Serper.dev or Tavily
-- **Scraping:** Playwright or BeautifulSoup, depending on whether the site is JavaScript-heavy
-- **Storage:** SQLite for local runs, PostgreSQL for anything that runs more than once a
+def planner(state: AgentState):
+    # Ask the model to break the goal into tool calls
+    ...
+
+def executor(state: AgentState):
+    # Call the next tool in the plan
+    ...
+
+def router(state: AgentState):
+    if state["error"]:
+        return "retry"
+    if state["step"] > 8:
+        return END
+    if state["result"]:
+        return END
+    return "executor"
+
+workflow = StateGraph(AgentState)
+workflow.add_node("planner", planner)
+workflow.add_node("executor", executor)
+workflow.add_edge("planner", "executor")
+workflow.add_conditional_edges("executor", router)
+workflow.set_entry_point("planner")
+app = workflow.compile()
+```
+
+The `router` function is the most important piece. It enforces the stop conditions. Without it, the model can call tools forever, burn through tokens, and never return an answer.
+
+## A concrete example
+
+I recently built a workflow that takes a company domain, finds public pricing pages, extracts the pricing tiers, and writes a summary to a spreadsheet.
+
+The steps look like this:
+
+1. **Search** – use a search tool with the query `{domain} pricing`.
+2. **Fetch** – download the top three result URLs.
+3. **Extract** – ask the model to read the HTML and return a JSON list of plans and prices.
+4. **
