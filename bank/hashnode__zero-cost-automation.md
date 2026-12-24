@@ -1,35 +1,102 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Use Before Paying for Software
+# Zero-Cost Automation: My Setup
 
-I treat automation as a cost-control tool, not a hobby. Before I pay for a SaaS workflow, I try to build the same result with tools I already have access to at no new monthly cost. The goal is simple: remove repetitive manual steps without adding a bill.
+I stopped paying for automation tools. My personal stack runs entirely on free tiers, self-hosted scripts, and built-in platform quotas. It handles daily checks, sends notifications, and moves data between services without a monthly bill.
 
-Zero-cost does not mean zero effort. It usually means trading money for setup time, monitoring time, and occasional repairs. That trade is worth it only when the workflow is stable and the manual version is genuinely annoying.
+Here is how I built it, the exact tools I use, and where it breaks down.
 
-## My decision filter
+## The core tools
 
-I automate a task only when all four conditions are true:
+I use three tools that cost nothing for personal volume:
 
-1. The input is predictable.
-2. The output is easy to verify.
-3. A failure is annoying, not catastrophic.
-4. The manual task repeats often enough to justify setup.
+- **GitHub Actions**: 2,000 free minutes per month for private repositories, unlimited for public ones. Each workflow job can run for up to six hours.
+- **Python 3**: Runs inside the GitHub Actions Ubuntu runner. No server to maintain.
+- **Telegram Bot API**: Free to send messages to private chats. No webhook server required if you use polling or simple HTTP requests.
 
-A good candidate is "save each invoice PDF to a client folder and add one row to a tracking sheet." A bad candidate is "automatically email every customer about account changes," because the blast radius is too large and the tone may need human judgment.
+These three cover scheduling, execution, and delivery. I do not pay for a VPS, a cron service, or a messaging platform.
 
-I keep a short backlog in a notes file with four columns:
+## A concrete example: page-change monitor
 
-- Task name
-- Trigger
-- Manual minutes per run
-- Risk if wrong
+I built a script that checks a specific webpage for updates and messages me on Telegram when the content changes. It runs once a day.
 
-If a task scores high on minutes and low on risk, it moves to the build queue.
+### Step 1: Create the Telegram bot
 
-## The free stack I actually use
+1. Open Telegram and search for @BotFather.
+2. Send `/newbot` and follow the prompts to name your bot.
+3. Copy the API token BotFather gives you.
+4. Start a chat with your new bot and send it any message.
+5. Visit `https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates` in a browser.
+6. Find the `"id"` inside the `"chat"` object. That is your chat ID.
 
-I prefer boring tools over impressive demos.
+Store both values. You will need them in the next step.
 
-**Google Apps Script** is my first choice when the data already lives in Google Workspace. It can read emails, create Drive folders, append rows to Sheets, and send notifications. It is not glamorous, but it removes a lot of glue work.
+### Step 2: Write the Python script
 
-**n8n**, self-hosted, is my fallback when I need visual branching, webhooks, or integrations outside Google. It is open source, and I run it on infrastructure I already pay for or on
+Save this as `check_page.py` in your project folder:
+
+```python
+import os
+import hashlib
+import requests
+
+URL = os.environ.get("TARGET_URL")
+BOT_TOKEN = os.environ.get("TELEGRAM_TOKEN")
+CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
+STATE_FILE = "last_hash.txt"
+
+def fetch_hash():
+    response = requests.get(URL, timeout=30)
+    response.raise_for_status()
+    return hashlib.sha256(response.content).hexdigest()
+
+def load_last_hash():
+    if not os.path.exists(STATE_FILE):
+        return None
+    with open(STATE_FILE, "r") as f:
+        return f.read().strip()
+
+def save_hash(current_hash):
+    with open(STATE_FILE, "w") as f:
+        f.write(current_hash)
+
+def send_telegram(message):
+    api_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+    payload = {
+        "chat_id": CHAT_ID,
+        "text": message,
+        "disable_web_page_preview": True
+    }
+    requests.post(api_url, json=payload, timeout=30)
+
+def main():
+    current_hash = fetch_hash()
+    last_hash = load_last_hash()
+
+    if last_hash is None:
+        save_hash(current_hash)
+        send_telegram(f"Monitoring started for {URL}")
+        return
+
+    if current_hash != last_hash:
+        save_hash(current_hash)
+        send_telegram(f"Change detected: {URL}")
+    else:
+        print("No change detected.")
+
+if __name__ == "__main__":
+    main()
+```
+
+The script stores a SHA-256 hash of the page in a small text file. If the hash differs from the previous run, it sends a Telegram alert.
+
+### Step 3: Add the GitHub Actions workflow
+
+Create `.github/workflows/monitor.yml`:
+
+```yaml
+name: Daily Page Monitor
+
+on:
+  schedule:
+    - cron: '0 9 * *
