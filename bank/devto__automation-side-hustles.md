@@ -1,53 +1,48 @@
 # Automation side hustles
 
-# I Sell Small Automations to Local Businesses for $300 to $800 Each
+# How I Run Automation Side Hustles Without Trading Hours for Dollars
 
-The first automation I sold was a $300 setup that moved Typeform submissions into Airtable and sent a customized Gmail confirmation to each lead. It took me four hours to build and two weeks to find the buyer. I now run a side hustle where I build these kinds of repeatable workflows for service businesses, and it brings in roughly $1,000 to $1,500 per month with about five hours of active work per week.
+I built my first paid automation because I was tired of manually copying form submissions into a spreadsheet. A client paid me $450 to connect their website contact form to a Google Sheet, send a Slack alert, and fire off a confirmation email. That single workflow took me about six hours to build and test. It still runs without me touching it.
 
-Here is how I do it, what I charge, and where it falls short.
+Since then, I have run a small portfolio of automation side hustles. I do not build apps. I connect tools that already exist so small businesses stop doing repetitive manual work.
 
-## The Stack I Actually Use
+## What I actually automate
 
-I do not code custom software from scratch. I glue together tools my clients already pay for.
+Most of my revenue comes from three repeatable patterns:
 
-- **Make.com** (formerly Integromat) for the workflow logic
-- **Airtable** as the lightweight database
-- **Gmail** and **Google Sheets** for notifications and records
-- **Stripe** or **PayPal** for payment triggers
-- **Slack** for internal alerts
+**Lead intake and routing**
+A prospect fills out a Typeform or Tally. The automation creates a record in Airtable, assigns a lead owner based on territory, sends a Slack message to the sales channel, and emails the prospect a Calendly link. I charge between $500 and $900 to build it, plus a monthly retainer of $75 to $150 to keep it running.
 
-This stack is enough to handle 90 percent of the requests I get. The remaining 10 percent usually requires a short Python script, which I write and host on a $5-per-month virtual private server.
+**Ecommerce order sync**
+Orders from Shopify or WooCommerce get pushed into a Google Sheet, then into a simple accounting tool. The automation flags low inventory and sends a Slack message when a high-value order comes in. Setup fees here run from $800 to $1,200.
 
-## A Typical Project: Client Onboarding
+**Content repurposing**
+An RSS feed or Notion database triggers a Make scenario that formats the text, shortens the link, and drafts posts for LinkedIn and X. The client reviews the drafts in a Google Doc before anything publishes. I charge $600 to $1,000 for the build and $100 per month for monitoring.
 
-A common request is automating client onboarding for a freelancer or agency. The workflow looks like this:
+## The stack I use
 
-1. A new client fills out a Typeform.
-2. Make.com watches for that submission.
-3. Make creates a record in Airtable with the client’s name, email, project type, and start date.
-4. Make sends a Gmail welcome email using a template stored in Google Sheets.
-5. Make creates a folder in Google Drive named after the client.
-6. Make posts a message to a private Slack channel so the owner knows a new client arrived.
+I do not chase new tools. I stick to a small set of platforms that have stable APIs and good error logging.
 
-I charge $450 to build this exact flow. If the client wants ongoing maintenance—handling broken connections, updating email copy, or adding a new step—I charge $60 per month.
+- **Make.com** for the bulk of multi-step workflows. It handles branching logic and API connections better than Zapier for complex scenarios, and the operations pricing scales predictably.
+- **Zapier** only for simple two-step triggers when a client already has an account and wants to maintain it themselves.
+- **Airtable** as a lightweight database when the client needs a visual interface they can edit without breaking the automation.
+- **Google Sheets** when the client already lives in spreadsheets and just wants rows added automatically.
+- **Gmail API** and **Slack API** for notifications and outreach.
+- **Puppeteer** or **Playwright** for the occasional scrape when no official integration exists. I keep these scripts minimal because they break the most often.
 
-## How I Find Work
+## A sample workflow, step by step
 
-I do not use freelance marketplaces anymore. The race-to-the-bottom pricing there makes it impossible to charge for the actual value of the automation.
+Here is one automation I maintain for a consulting client:
 
-Instead, I look for businesses that already use several disconnected tools. A local bookkeeping firm using Gmail, Excel, and a PDF invoicing tool is a better target than a startup with a custom tech stack. I send a short email pointing out one specific manual task they do every week and offer to record a five-minute Loom video showing how it could run automatically.
+1. A new row appears in a Google Sheet labeled "New Leads."
+2. Make checks if an email address already exists in Airtable to prevent duplicates.
+3. If it is new, Make creates a contact in Airtable and assigns a status of "New."
+4. The automation sends a templated but personalized email through the Gmail API.
+5. It posts a message to a private Slack channel with the lead name, source, and a link to the Airtable record.
+6. It updates the Google Sheet row with the status "Contacted" and a timestamp.
 
-When a client replies, I do a free 15-minute call, map the workflow on a whiteboard, and send a fixed-price quote. I take 50 percent upfront and 50 percent after delivery.
+The whole thing runs in under ten seconds. The client used to do this by hand for twenty minutes every morning.
 
-## Pricing and Numbers
+## Real numbers
 
-- Simple one-step automation (form to spreadsheet): $150 to $250
-- Multi-step onboarding or invoicing flow: $400 to $800
-- Monthly maintenance retainer: $50 to $100
-- Custom Python script for scraping or API work: $300 to $600 plus $30 per month hosting
-
-At this rate, three projects per month covers my side-hustle goal. I keep a running list of workflow templates so I do not rebuild common patterns from scratch every time.
-
-## The Honest Limitation
-
-Automations break. A client changes a column name in Airtable, Google updates its API, or a payment webhook stops firing, and suddenly the workflow is silent. I am the on-call support person for every system I build. If a Saturday night failure stops a client’s lead intake, they expect a fix, not an explanation that it is the weekend
+I currently manage twelve active automations across six clients. Monthly retainers range from $75 to $400 per client, depending on how many operations run and how much monitoring I provide. Setup fees range from $400 to $1,200. I spend roughly eight hours a week on maintenance and new builds. One of my longest-running clients has not
