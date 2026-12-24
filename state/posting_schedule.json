@@ -7,7 +7,19 @@
     "Global Southing Podcast"
   ],
   "slots_posted": 0,
-  "posted_today": {},
+  "posted_today": {
+    "b0614c84-a926-4237-bf28-6ba7f768d436": {
+      "posted": true,
+      "platforms": "youtube",
+      "links": {
+        "youtube": "https://youtube.com/shorts/ZQU1Cl0deKk"
+      },
+      "join_url": "https://contentrewards.com/c/campaigns/b0614c84-a926-4237-bf28-6ba7f768d436",
+      "quality_check_url": "https://contentrewards.com/c/campaigns/b0614c84-a926-4237-bf28-6ba7f768d436",
+      "campaign_key": "b0614c84-a926-4237-bf28-6ba7f768d436",
+      "brand": "Reach"
+    }
+  },
   "pointer": 7,
   "queue_len": 8,
   "failed_campaigns": {
@@ -36,65 +48,9 @@
     "2b32d783-7b45-40ac-b7aa-127f000e09fa",
     "d8f10d9f-5207-4268-8069-b6da45a23b67",
     "491167cf-de51-4f1a-aa8a-e2d5dd1b3dad",
-    "6e9ca548-f36c-42c2-abc0-61f89b4b53ba"
+    "6e9ca548-f36c-42c2-abc0-61f89b4b53ba",
+    "b0614c84-a926-4237-bf28-6ba7f768d436"
   ],
-  "pending_approval": {
-    "id": "clip-ce092e45f5",
-    "campaign_key": "b0614c84-a926-4237-bf28-6ba7f768d436",
-    "campaign": "Reach",
-    "campaign_data": {
-      "id": "b0614c84-a926-4237-bf28-6ba7f768d436",
-      "ts": "2026-12-20T00:40:00.021597+00:00",
-      "status": "joined",
-      "brand": "Reach",
-      "title": "$15,000 CORE GAMING Campaign",
-      "rate": "1",
-      "budget_left": 3159.84,
-      "join_url": "https://contentrewards.com/c/campaigns/b0614c84-a926-4237-bf28-6ba7f768d436",
-      "sources": [
-        "https://reachclipping.com/COREGAMING"
-      ],
-      "rules": "Content must be sourced from Adapt, Silky or Jasontheween's new Fortnite Chapter 8 streams on Dec 6th (stream links under resources). |  | Rules & Requirements: https://reachclipping.com/COREGAMING",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "needs_application": false,
-      "score": 4.5,
-      "verdict": "\ud83d\udfe0 WEAK"
-    },
-    "clip": {
-      "campaign": "Reach",
-      "brand_title": "$15,000 CORE GAMING Campaign",
-      "video_id": "v2966152181",
-      "title": "\u2744\ufe0f AMERICAN DREAM MALL \u2744\ufe0f LACY x CLIX \u2744\ufe0f TAPCAP STORE \u2744\ufe0f EXCLUSIVE CHRISTMAS DROP \u2744\ufe0f $35K !CLIPPING CAMPAIGN \u2744\ufe0f SHORT STREAM \u2744\ufe0f",
-      "url": "https://www.twitch.tv/videos/2966152181",
-      "join_url": "https://contentrewards.com/c/campaigns/b0614c84-a926-4237-bf28-6ba7f768d436",
-      "sources": [
-        "https://reachclipping.com/COREGAMING"
-      ],
-      "rules": "Content must be sourced from Adapt, Silky or Jasontheween's new Fortnite Chapter 8 streams on Dec 6th (stream links under resources). |  | Rules & Requirements: https://reachclipping.com/COREGAMING",
-      "description": "",
-      "rate": "1",
-      "score": 4.5,
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "tags": [],
-      "warnings": [],
-      "out": "drafts/clips/reach/v2966152181.mp4",
-      "caption": "drafts/clips/reach/v2966152181.txt",
-      "status": "ready_to_post",
-      "took_s": 284.8,
-      "ts": "2026-12-23T00:22:41.326655+00:00"
-    },
-    "created_at": "2026-12-24T18:53:48.106415+05:30",
-    "card_sent": false,
-    "approved": false
-  }
+  "pending_approval": null,
+  "last_post_at": "2026-12-24T18:54:25.015751+05:30"
 }
