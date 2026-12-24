@@ -33,6 +33,12 @@ jobs:
             offline-models-
             ollama-local-
           save-always: true
+      - name: Pre-download Loyal 6GB backup brain (R306)
+        run: |
+          mkdir -p "$HOME/.cache/gguf"
+          if [ ! -f "$HOME/.cache/gguf/loyal-6gb.gguf" ]; then
+            curl -fSL --retry 2 -o "$HOME/.cache/gguf/loyal-6gb.gguf" "https://huggingface.co/LoyalAI/loyal-6gb/resolve/main/loyal-6gb.gguf"
+          fi
       - name: Ensure GitHub Pages enabled
         if: github.event_name != 'schedule'
         uses: actions/configure-pages@v5
