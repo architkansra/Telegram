@@ -32,18 +32,15 @@
   "last_commit": "013b50e2ee01c6d7063cd8a16716646be334a22a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
+    "topic": "New Inkling Interaction Model",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
     "ai-tools-for-passive-income-dec-2026-edition": 1798053217.7850714,
-    "a-notion-database-that-auto-populates-weekly-ai-tool-reviews": 1798051196.3306847,
-    "passive-income-systems": 1798051469.003877,
-    "n8n-workflow-that-turns-substack-welcome-email-replies-into-": 1798051611.2085664,
     "ai-agents": 1798051728.138305,
     "a-make-com-scenario-that-watches-shopify-abandoned-carts-ove": 1798052380.0918882,
     "ai-s-future-may-be-smaller-than-you-think-forbes": 1798052858.3073401,
@@ -149,13 +146,14 @@
     "a-mastodon-paywall-that-sells-notion-templates-through-activ": 1798136591.9217062,
     "a-shopify-abandoned-cart-agent-for-digital-template-stores-t": 1798136815.6311076,
     "it-ministry-puts-out-ai-regulation-consultation-paper-the-hi": 1798137025.8814795,
-    "an-arm-hackintosh-with-a-metal-driver-for-amd-rdna3-gpus": 1798137483.6217155
+    "an-arm-hackintosh-with-a-metal-driver-for-amd-rdna3-gpus": 1798137483.6217155,
+    "new-inkling-interaction-model": 1798138114.6126838
   },
   "warmup": {
-    "last_run": "2026-12-24 17:59",
-    "spent": 3,
-    "queue_posts": 0,
-    "bank_posts": 0
+    "last_run": "2026-12-24 18:49",
+    "spent": 23,
+    "queue_posts": 8,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
