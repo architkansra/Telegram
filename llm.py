@@ -1,4 +1,5 @@
 import asyncio
+import atexit
 import json
 import random
 import logging
@@ -332,12 +333,125 @@ _GGUF_POOL = (
     ("qwen2.5-0.5b", "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"),
     ("qwen2.5-coder-0.5b", "https://huggingface.co/bartowski/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-0.5B-Instruct-Q4_K_M.gguf"),
     ("tinyllama", "https://huggingface.co/bartowski/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/TinyLlama-1.1B-Chat-v1.0-Q4_K_M.gguf"),
-    # R306: Loyal 6GB (27B ternary, 6.16GB, 262K ctx) — ULTIMATE last-resort backup brain.
-    # Pool ke END mein: chhote models pehle try hon, ye sirf jab sab fail ho tab try hoga
-    # (7GB Actions runner par OOM risk hai, isliye last mein rakhna safe hai).
-    ("loyal-6gb", "https://huggingface.co/LoyalAI/loyal-6gb/resolve/main/loyal-6gb.gguf"),
 )
 _GGUF_DIR = os.path.join(os.getenv("HOME", "/tmp"), ".cache", "gguf")
+_LOYAL_HOME = os.getenv("LOYAL_HOME", os.path.join(os.getenv("HOME", "/tmp"), ".cache", "loyal-llama"))
+_LOYAL_MODEL = os.getenv("LOYAL_MODEL", os.path.join(_LOYAL_HOME, "loyal-6gb.gguf"))
+_LOYAL_PORT = int(os.getenv("LOYAL_PORT", "8080"))
+_LOYAL_PROCESS = None
+_LOYAL_API_KEY = ""
+
+
+def _loyal_server_command(api_key: str) -> list:
+    return [
+        os.path.join(_LOYAL_HOME, "llama-server"),
+        "--model", _LOYAL_MODEL,
+        "--alias", "loyal",
+        "--ctx-size", os.getenv("LOYAL_CTX_SIZE", "4096"),
+        "--threads", os.getenv("LOYAL_THREADS", "2"),
+        "--gpu-layers", "0",
+        "--jinja",
+        "--reasoning", "off",
+        "--host", "127.0.0.1",
+        "--port", str(_LOYAL_PORT),
+        "--no-webui",
+        "--no-warmup",
+        "--cache-ram", "0",
+        "--fit", "off",
+        "--api-key", api_key,
+    ]
+
+
+def _stop_loyal_server() -> None:
+    global _LOYAL_PROCESS
+    if _LOYAL_PROCESS is not None:
+        try:
+            _LOYAL_PROCESS.terminate()
+        except Exception:
+            pass
+        _LOYAL_PROCESS = None
+
+
+async def _loyal_models_ready() -> bool:
+    try:
+        async with httpx.AsyncClient(timeout=2) as client:
+            response = await client.get(
+                f"http://127.0.0.1:{_LOYAL_PORT}/v1/models",
+                headers={"Authorization": f"Bearer {_LOYAL_API_KEY}"},
+            )
+        return response.status_code == 200
+    except Exception:
+        return False
+
+
+async def _loyal_ready() -> bool:
+    global _LOYAL_PROCESS, _LOYAL_API_KEY
+    if not os.path.exists(os.path.join(_LOYAL_HOME, "llama-server")) or not os.path.exists(_LOYAL_MODEL):
+        return False
+    if _LOYAL_PROCESS is not None and _LOYAL_PROCESS.returncode is not None:
+        _stop_loyal_server()
+    if _LOYAL_PROCESS is None:
+        import secrets
+
+        _LOYAL_API_KEY = secrets.token_urlsafe(18)
+        try:
+            _LOYAL_PROCESS = await asyncio.create_subprocess_exec(
+                *_loyal_server_command(_LOYAL_API_KEY),
+                stdout=asyncio.subprocess.DEVNULL,
+                stderr=asyncio.subprocess.DEVNULL,
+            )
+        except Exception:
+            _LOYAL_PROCESS = None
+            return False
+    deadline = time.time() + float(os.getenv("LOYAL_START_TIMEOUT", "180"))
+    while time.time() < deadline:
+        if _LOYAL_PROCESS.returncode is not None:
+            break
+        if await _loyal_models_ready():
+            return True
+        await asyncio.sleep(2)
+    _stop_loyal_server()
+    return False
+
+
+async def _loyal_local(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
+    """Loyal 6GB patched offline brain — priority fallback with authenticated loopback only."""
+    if not _cooldown_ok("loyal_6gb"):
+        return ""
+    if not await _loyal_ready():
+        _BRAIN_COOLDOWN["loyal_6gb"] = time.time() + 1800
+        _save_cooldowns()
+        return ""
+    try:
+        async with httpx.AsyncClient(timeout=float(os.getenv("LOYAL_REQUEST_TIMEOUT", "300"))) as client:
+            response = await client.post(
+                f"http://127.0.0.1:{_LOYAL_PORT}/v1/chat/completions",
+                headers={"Authorization": f"Bearer {_LOYAL_API_KEY}"},
+                json={
+                    "model": "loyal",
+                    "messages": messages,
+                    "max_tokens": min(max_tokens, 700),
+                    "temperature": temperature,
+                    "top_p": 0.95,
+                    "top_k": 20,
+                    "min_p": 0,
+                    "presence_penalty": 1.5,
+                    "chat_template_kwargs": {"enable_thinking": False},
+                },
+            )
+        response.raise_for_status()
+        data = response.json()
+        text = ((data.get("choices") or [{}])[0].get("message") or {}).get("content", "") or ""
+        if text.strip():
+            return text.strip()
+    except Exception:
+        pass
+    _BRAIN_COOLDOWN["loyal_6gb"] = time.time() + 1800
+    _save_cooldowns()
+    return ""
+
+
+atexit.register(_stop_loyal_server)
 
 
 async def _llama_cpp_local(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
@@ -2047,7 +2161,7 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
         # R284+R287: offline layer-2/3/4 — llama.cpp GGUF pool, HF pool, ONNX
         import errorbox
 
-        for offline_name, offline_fn in (("llama_cpp", _llama_cpp_local), ("hf_local", _hf_local), ("onnx_local", _onnx_local)):
+        for offline_name, offline_fn in (("loyal_6gb", _loyal_local), ("llama_cpp", _llama_cpp_local), ("hf_local", _hf_local), ("onnx_local", _onnx_local)):
             try:
                 text = final_text(await offline_fn(messages, 0.8, max_tok, force=True))
                 if text:
