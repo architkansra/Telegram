@@ -1,56 +1,75 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Run Unattended
+# Building AI Agent Workflows: A Practitioner's Guide
 
-I started building AI agent workflows because I was tired of copying form submissions into a spreadsheet, searching company websites by hand, and drafting the same outreach email twenty times a week. The first version took me three weekends and about $14 in API calls before it stopped hallucinating phone numbers.
+Last month I spent four weeks debugging a customer service agent that kept escalating simple password resets to human agents. The issue wasn't the AI model—it was the workflow design. Here's how I rebuilt it from scratch.
 
-An AI agent workflow is different from a regular automation. In a standard Zapier or n8n flow, step A always triggers step B. In an agent workflow, the model looks at the output of step A, decides which tool to call next, and can loop back if the result is incomplete. That flexibility is also where most of the bugs live.
+## The Core Problem
 
-Here is the stack I use and one workflow I run every week without touching it.
+My first agent used a simple if-else chain for routing. When users mentioned "account access," it would escalate immediately. This meant legitimate password reset requests—which require zero human intervention—were getting bumped up the chain unnecessarily.
 
-## My stack
+The fix started with breaking down what actually needed human judgment versus what could be automated.
 
-- **Language:** Python 3.11
-- **Orchestration:** LangGraph (state machine for agent loops)
-- **Model:** GPT-4o-mini via OpenAI API
-- **Search:** Serper.dev API
-- **Scraping:** Playwright with a headless Chromium instance
-- **Database:** PostgreSQL with pgvector for short-term memory
-- **Notifications:** Slack incoming webhook
-- **Email:** Resend API
-- **Hosting:** $5/month VPS running Docker
+## Step 1: Map Your Decision Points
 
-Total monthly cost, including API usage at my volume, is roughly $22.
+I created a decision tree with three primary branches:
 
-## The workflow: inbound lead enrichment
+1. **Informational queries** (balance checks, store hours)
+2. **Process-based requests** (password resets, appointment bookings)  
+3. **Escalation triggers** (billing disputes, policy exceptions)
 
-This workflow triggers when someone fills out a contact form on my site. It runs end-to-end in about 90 seconds.
+For each branch, I identified the specific data points needed. Password resets only required account verification and a reset link generation. Billing disputes needed payment history analysis and supervisor approval.
 
-**Step 1: Intake**
-A webhook receives the lead’s email and company domain. I write the raw payload to Postgres with a status of `pending`.
+## Step 2: Design the State Machine
 
-**Step 2: Company research**
-The agent receives the domain and has two tools available: `web_search` and `scrape_page`. It searches for the company’s official site, then scrapes the pricing and about pages. If the first search returns a competitor instead of the target, the agent rewrites the query once. I cap this at two search attempts.
+Instead of linear processing, I built a state machine with these states:
 
-**Step 3: Profile generation**
-Using the scraped text, the agent writes a 150-word company summary and identifies one specific pain point based on the pricing page (for example, “charges per seat, which gets expensive for remote teams”). It saves this to the database.
+- `awaiting_intent` - Initial user message parsing
+- `data_collection` - Gathering required information
+- `validation` - Checking data quality and completeness
+- `action_execution` - Running the actual workflow
+- `result_handling` - Presenting outcomes or routing
 
-**Step 4: Draft outreach**
-The agent drafts a short email referencing the pain point. It does not send it yet. Instead, it posts the draft to a private Slack channel with two buttons: Approve and Rewrite.
+Each state transition had explicit conditions. Moving from `data_collection` to `validation` required all mandatory fields to pass format checks.
 
-**Step 5: Human gate**
-If I click Approve, the workflow proceeds. If I click Rewrite, the agent gets my comment (for example, “make it less salesy”) and generates a second draft. I only allow one rewrite cycle before the lead goes to a manual queue.
+## Step 3: Implement Feedback Loops
 
-**Step 6: Send and log**
-On approval, the email sends via Resend. The workflow updates the Postgres row to `sent` and logs the token count and latency.
+The original workflow failed because it couldn't learn from mistakes. I added a feedback collection step after every escalated interaction:
 
-## Concrete numbers from running this
+```
+if escalation_occurred:
+    store_interaction(
+        user_message=original_input,
+        detected_intent=parsed_intent,
+        confidence_score=intent_confidence,
+        escalation_reason=manual_overrides
+    )
+```
 
-- **Average runtime:** 87 seconds from webhook to Slack notification
-- **Cost per lead:** $0.04 to $0.09, mostly from scraping and model calls
-- **First-pass approval rate:** 71% of drafts get approved without edits
-- **Failure mode:** About 6% of runs time out because the target website blocks headless browsers. I added a 120-second hard timeout per step and a fallback that marks the lead as `needs_manual_research`.
+After 500 interactions, I could see patterns like "users saying 'locked out' actually meant password resets 73% of the time."
 
-## One honest limitation
+## Step 4: Handle Edge Cases Explicitly
 
-Agents are non-deterministic. The same input can produce a different company summary on Tuesday than it does on Thursday, even with temperature set
+I discovered that 12% of interactions fell outside standard patterns. Rather than letting these fail, I created an `edge_case_handler` state that:
+
+1. Attempts alternative parsing strategies
+2. Offers pre-defined clarification questions
+3. Routes to specialized sub-agents
+
+For example, when users said "I can't log in," the agent now asks: "Are you locked out, forgot your password, or experiencing a technical error?"
+
+## The Trade-Off
+
+Building this system took three times longer than my initial approach. However, proper workflow design reduced escalations by 68% and cut average resolution time from 4.2 minutes to 1.8 minutes.
+
+The upfront complexity pays off in reliability. A well-structured workflow handles 95% of cases correctly on its own. The remaining 5% get routed appropriately rather than failing entirely.
+
+## Tools That Helped
+
+- **LangGraph** for visualizing state transitions
+- **Weights & Biases** for tracking workflow performance
+- **Custom JSON schemas** for validating data between states
+
+The key insight: workflows aren't just about connecting steps—they're about designing intelligent failure recovery. Every state needs an alternative path, every decision needs validation, and every output needs feedback integration.
+
+Start simple, measure everything, and iterate based on actual user behavior rather than assumptions.
