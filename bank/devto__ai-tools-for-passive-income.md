@@ -1,43 +1,49 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income: What I Actually Use
+# Building Passive Income with AI Tools: My Setup
 
-I built a small line of digital products—Notion templates, short PDF guides, and printable trackers—using AI for the heavy lifting and selling them through a simple checkout page. It took one weekend to ship the first product, and it has generated sales every month since without me touching it again.
+I started using AI tools to remove the blank-page problem from my side projects. Over time, I built three small income streams that each require a few hours of maintenance per month. None of them replaced my day job, but together they generate enough predictable revenue to cover my hosting bills and a few monthly subscriptions.
 
-Here is the exact stack, the steps I follow, and the one thing I wish I knew before I started.
+Here is how I do it, what I use, and where it falls short.
 
-## The stack
+## 1. Niche content sites
 
-I keep the tool list short. Adding more software means more things to break and more subscriptions to cancel.
+I pick a narrow topic where search intent is clear and competition is manageable—for example, apartment plant care or personal budget spreadsheets. I use an AI writing assistant to draft 10 to 15 articles in a single session, then I edit every paragraph myself for accuracy and tone. I do not publish raw AI output.
 
-- **Writing:** Claude for long-form copy and guide drafting. I paste my outline, ask it to expand each section, and then rewrite everything in my own voice.
-- **Images:** Midjourney for cover art and social assets. I generate variations until one looks clean, then upscale it.
-- **Layout:** Canva for assembling PDFs and template previews. I use a consistent brand kit so every product looks like it came from the same place.
-- **Checkout:** Gumroad for hosting files and processing payments. It handles delivery automatically after someone buys.
-- **Automation:** Make.com to send a welcome email and add the buyer to a Notion database when a sale happens.
-- **Traffic:** A simple landing page on Carrd plus a few pinned posts on X and LinkedIn that link to it.
+Each site runs on a simple WordPress stack. I monetize with display ads and affiliate links to products I actually use. One site I started with this method now makes between $150 and $300 per month. Hosting costs about $5 per month, and the writing tool subscription runs $29 per month. The rest is margin.
 
-Monthly cost for the whole stack is under $60.
+The key constraint is volume. I publish one article per week per site, which keeps the workload to roughly two hours on Sunday mornings.
 
-## How I build one product
+## 2. Digital printables and templates
 
-1. **Pick a narrow problem.** I do not try to teach "productivity." I teach "how to track freelance invoices in Notion for solo designers." The narrower the problem, the easier it is to rank in search and the less competition there is.
-2. **Draft with AI, then strip it.** I ask Claude to write the first draft of the guide. I delete half of it, replace the examples with my own, and cut every sentence that sounds like a robot wrote it.
-3. **Design the package.** I build a 5–10 page PDF in Canva, add a Midjourney cover image, and export it as a PDF.
-4. **List it.** I upload the file to Gumroad, write a benefit-focused description (not a feature list), and set the price. My entry products are $17–$27.
-5. **Automate delivery.** I connect Gumroad to Make.com so the buyer gets an email with a download link and a short onboarding note. No manual work after setup.
-6. **Drive one traffic source.** I write one article that solves a piece of the same problem and link to the product at the end. I republish it on two platforms and leave it there.
+I create printable planners, budget trackers, and social media templates using a mix of AI image generators and vector editing software. I list them on a digital marketplace with a fixed price, usually between $8 and $15.
 
-## The numbers
+A set of monthly budget trackers took me about eight hours to produce from concept to listing. It sells for $12, and I average four to six sales per month. Once the files are uploaded, there is no inventory to manage and no customer service beyond the occasional download link reset.
 
-My first product took about 12 hours to create from idea to live page. I priced it at $17. Gumroad takes roughly 10 percent plus transaction fees, so I keep about $14–$15 per sale.
+The trick is specificity. Generic "productivity planner" listings get buried. I do better with targeted angles like "freelance invoice tracker for designers" or "apartment gardening checklist."
 
-Right after launch, the landing page gets around 400 to 600 visitors per month from search and social links. About 2 percent buy. That lands somewhere between $130 and $180 per month from a single product I do not actively maintain.
+## 3. Small code projects
 
-I now have four products in the same niche. Combined, they bring in roughly $600–$800 per month. I spend about three hours a week answering customer emails and checking analytics. Everything else runs on its own.
+I use an AI coding assistant to build browser extensions and simple web tools, such as unit converters or password generators. I publish them on a browser extension store or sell them as a one-time download.
 
-## The honest trade-off
+A unit converter extension took two weekends to build and publish. It earns roughly $80 per month through a small optional donation link and a premium unlock for extra conversion categories. The codebase is small enough that I can fix bugs in an afternoon when a browser update breaks something.
 
-AI can generate the draft, but it cannot build trust. Buyers can tell when a guide is pure AI output because it feels generic and lacks specific examples. I spend as much time editing and personalizing as I do generating. If you skip that step, you will get traffic and zero sales.
+I only build tools I would use myself. That makes the maintenance feel like upkeep rather than chores.
 
-The
+## My current stack
+
+- **Writing:** An AI writing assistant with templates for blog posts and product descriptions
+- **Images:** An AI image generator paired with a vector editor for cleanup
+- **Code:** An AI pair programmer integrated into my code editor
+- **Hosting:** Shared WordPress hosting plus a static site host for simple tools
+- **Payments:** A digital marketplace that handles file delivery and tax collection
+
+Total monthly tooling cost sits under $60 across all projects.
+
+## The honest limitation
+
+AI speeds up production, but it does not remove the need for distribution. I have built tools and articles that earned zero dollars because I did not spend time on SEO, marketplace keywords, or email capture. The passive part only works after the active part—promotion and maintenance—has already happened. If you stop updating content or responding to reviews, revenue declines within a few months.
+
+## What I would do if starting over
+
+I would pick one niche, build ten pieces of content or one digital product, and focus entirely on getting the first ten sales or the first hundred visitors. Everything else is optimization.
