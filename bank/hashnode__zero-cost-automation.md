@@ -1,53 +1,47 @@
 # Zero-cost automation
 
-# Zero-Cost Automation for Online Earnings: My Free-Tool Stack
+# Zero-Cost Automation: My $0 Monthly Stack
 
-I once paid $49 a month for a workflow platform before I mapped out exactly which tasks actually needed paid features. The answer was almost none. I rebuilt the entire system using free tiers, open-source tools, and a few scripts, and it has run for months without a single invoice.
+I used to pay monthly fees for automation until I rebuilt my workflows on free tiers and self-hosted tools. My automation stack now costs zero dollars per month.
 
-Here is how I set up zero-cost automation, the specific tools I use, and where the trade-offs show up.
+The core of my setup is a Raspberry Pi 4 running Debian, though any always-on computer works. On it, I run n8n using Docker Compose. n8n is a workflow automation tool similar to Zapier or Make, but the self-hosted version is free. I expose it locally through Tailscale so I can reach it from outside my network without opening ports on my router.
 
-## The Core Stack
+Here is how I build a typical automation in this stack, step by step.
 
-I rely on four free layers:
+### Step 1: Pick a free trigger
 
-1. **Google Apps Script** — free with a Google account. It reads and writes Google Sheets, sends Gmail, and triggers on time or form submissions.
-2. **GitHub Actions** — 2,000 free minutes per month for private repositories, unlimited for public ones. It runs scheduled jobs and can call APIs.
-3. **Make.com** — free tier allows 1,000 operations per month. It connects apps without writing glue code.
-4. **Telegram Bot API** — completely free. I use it for instant alerts when automation events happen.
+I start with an event that costs nothing to monitor. One example I use regularly watches a public webpage for price changes. The trigger is a cron node in n8n set to run every six hours. Cron scheduling is built in and free.
 
-For storage and logic, I use a Google Sheet as the database and a Notion free workspace as a lightweight CRM. Hosting for any small webhooks or landing pages goes on GitHub Pages or Netlify’s free tier.
+If you do not have a server, GitHub Actions offers free minutes for public repositories, and Google Apps Script provides time-driven triggers at no cost. Both are valid starting points depending on what you are comfortable maintaining.
 
-## A Concrete Workflow Example
+### Step 2: Process data without paid connectors
 
-I automate lead follow-up for a niche affiliate site. The process runs end to end at zero cost:
+When the cron fires, an HTTP Request node fetches the target page. I parse the result with a Code node using JavaScript. For example, I extract a price string, convert it to a number, and compare it against the last recorded value stored in a simple JSON file on disk.
 
-**Step 1: Capture**  
-A Google Form collects visitor emails and interests. Responses land in a linked Google Sheet.
+No paid middleware. No enterprise connector. Just JavaScript running in the n8n sandbox.
 
-**Step 2: Instant alert**  
-An Apps Script bound to the sheet triggers on every new form submission. It formats the lead details and sends a message to my private Telegram bot. I get notified within seconds without checking email.
+### Step 3: Send the alert through free channels
 
-**Step 3: Enrichment and scheduling**  
-A GitHub Action runs once per day. It pulls new rows from the sheet via the Google Sheets API, checks a public directory for matching merchant programs, and writes the best-fit offer URL into a second sheet column. The action uses a personal access token and finishes in under two minutes.
+If the price drops, I send a message through a Telegram bot. Creating a bot via BotFather is free, and the Telegram Bot API has no subscription fee. I store the bot token and chat ID as n8n credentials so they are not hard-coded in the workflow.
 
-**Step 4: Follow-up sequence**  
-A Make scenario watches the enriched sheet. If a lead has not been emailed and three days have passed since capture, Make sends a Gmail draft through the Gmail module. The scenario marks the row as “contacted” so it does not run again.
+For email, I use a free SendGrid account capped at 100 emails per day. For personal automation, that limit has never been a problem. Discord webhooks are another free option if your team lives in Discord.
 
-Total monthly cost: $0. Total operations: roughly 400 form submissions, 300 Make operations, and 60 GitHub Action minutes. All comfortably inside free limits.
+### Step 4: Log everything locally
 
-## Specific Numbers I Track
+Every run writes to a CSV file on the Raspberry Pi using the Append node. I also push the same log to a private Git repository as a backup. This gives me an audit trail without paying for a logging service.
 
-- **Form submissions per month:** ~400  
-- **Make operations used:** ~300 of 1,000  
-- **GitHub Actions minutes used:** ~60 of 2,000  
-- **Telegram alerts sent:** one per lead, zero cost  
-- **Time to build the first version:** one afternoon, plus one evening to debug the API auth
+### Concrete numbers from my setup
 
-## The Honest Limitation
+- n8n Docker image: roughly 250 MB RAM idle
+- Cron check interval: 6 hours
+- Telegram messages per month: under 50
+- GitHub private repo storage: well under the free limit
+- Monthly cost: $0
 
-Free tiers have hard ceilings, and they are silent until you hit them. If a month brings more than 1,000 Make operations, the scenario pauses until the next cycle. Leads captured during the pause sit untouched unless I manually intervene. I accept that trade-off because the cost is zero, but I do not rely on this system for time-critical campaigns where a missed follow-up means lost revenue.
+### The honest limitation
 
-## How to Start Without Spending Money
+Free tiers and self-hosting shift the burden from your wallet to your time. If the Raspberry Pi loses power, the automations stop. If n8n crashes, no one restarts it except me. There is no support ticket to file, and no uptime guarantee. I trade monthly fees for occasional debugging and manual restarts.
 
-1. Create a Google Form and connect it to a new Google Sheet.  
-2. Open Apps Script from the sheet (Extensions > Apps Script), write a simple `onFormSubmit` function, and connect it to a Telegram bot token
+If you need mission-critical reliability with zero downtime, that trade-off may not be worth it. For personal scripts, price monitoring, and internal notifications, it works well.
+
+To start, install Docker on any spare computer, pull the n8n image, and build one workflow that sends yourself a Telegram message every morning. From there, add more nodes until your manual tasks disappear.
