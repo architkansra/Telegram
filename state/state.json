@@ -182,10 +182,10 @@
     "capability-institutions-and-gendered-ai-transitions-in-india": 1798116233.6494977
   },
   "warmup": {
-    "last_run": "2026-12-24 11:48",
-    "spent": 19,
-    "queue_posts": 9,
-    "bank_posts": 1
+    "last_run": "2026-12-24 12:53",
+    "spent": 6,
+    "queue_posts": 4,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
