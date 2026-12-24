@@ -32,11 +32,11 @@
   "last_commit": "a9746e373c12a63c98879475de088993328c5520",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Indian enterprises ramp up AI adoption, but only 13% achieve advanced maturity: PwC - ET Enterprise AI",
+    "topic": "Where is AI heading in 2027? The trends that may shape the year ahead - Business Standard",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "wordpress",
     "used_by": [
-      "hashnode"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -182,7 +182,9 @@
     "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798100429.2485304,
     "ai-is-accelerating-cyberattacks-experts-warn-of-even-more-da": 1798100747.5662043,
     "how-ai-bad-bots-are-threatening-public-access-to-uk-cultural": 1798102511.4505818,
-    "indian-enterprises-ramp-up-ai-adoption-but-only-13-achieve-a": 1798102643.9752913
+    "indian-enterprises-ramp-up-ai-adoption-but-only-13-achieve-a": 1798102643.9752913,
+    "sam-altman-calls-for-dedicated-us-federal-agency-to-regulate": 1798102905.6919005,
+    "where-is-ai-heading-in-2027-the-trends-that-may-shape-the-ye": 1798102959.1264098
   },
   "warmup": {
     "last_run": "2026-12-24 08:39",
