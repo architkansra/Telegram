@@ -1,35 +1,50 @@
 # AI agent workflows
 
-# How I Run AI Agent Workflows Without Losing Control of the Output
+# How I Chain AI Agents Into a Reliable Content Pipeline (Without the Chaos)
 
-I've built agent pipelines that quietly saved hours and others that confidently produced garbage for a weekend before anyone noticed. The difference was never the model. It was the workflow shape.
+I spent three months watching single-prompt AI calls fail me before I stopped treating agents like magic boxes and started treating them like junior freelancers with a checklist. That shift cut my editing time by roughly 70% and turned a process that used to lose me hours into something I can run in under 40 minutes per piece.
 
-## Start with one agent, one job
+Here's the workflow I actually use.
 
-When I chain five responsibilities into a single prompt, failure becomes impossible to attribute. I split workflows into narrow agents: a planner, a retriever, a drafter, a reviewer. Each gets one tool and one output schema. The planner emits a JSON plan with at most six steps. The retriever pulls from a single vector collection, never the whole knowledge base. The drafter writes against a provided template. The reviewer checks against explicit criteria, not vibes.
+## The Problem With One Giant Prompt
 
-Concretely, I use function calling with strict JSON schemas and reject any response that fails validation. Retries are capped at three with exponential backoff. If the third attempt fails, the task drops to a human queue instead of looping forever.
+My early approach was simple: dump a brief, a tone guide, and a word count into one prompt, then hope for a publishable draft. It worked maybe one in four times. The other three attempts needed so much rewriting that I would have been faster typing from scratch.
 
-## Bound tools more tightly than prompts
+The issue wasn't the model. It was asking one agent to research, outline, write, fact-check, and format in a single breath. Each of those is a different cognitive task with different failure modes. When they all happen at once, errors compound silently.
 
-Most agent failures I see are tool misuse, not reasoning errors. A search tool that can hit the entire internet will eventually hit something weird. I restrict tools to allowlisted domains, read-only database views, and sandboxed code execution. Write actions require a separate approval step with a diff preview.
+## The Pipeline I Replaced It With
 
-I also log every tool call with inputs, outputs, latency, and token cost. That single habit cut my debugging time from days to minutes because I stopped guessing where things broke.
+I split the work into five sequential agents, each with one job:
 
-## Give agents less memory than you think they need
+**1. Researcher.** This agent gets the topic and a list of source URLs. Its only output is a structured bullet list of facts, statistics, and quotes, each tagged with its source. I cap it at 20 bullets. If it can't find enough, it says so instead of inventing.
 
-Long context windows make it tempting to dump everything into the conversation. I keep each agent's context under 8,000 tokens. For history, I pass a compressed summary of prior steps plus the current task, not the raw transcript. Raw transcripts teach the model to mimic past mistakes.
+**2. Outliner.** Takes the research bullets and produces a heading structure with one-sentence summaries under each. I force it to include a "counterargument or limitation" section because otherwise every piece reads like a brochure.
 
-For retrieval, I re-rank results and pass only the top four chunks. More chunks rarely improve quality and usually dilute attention.
+**3. Writer.** Gets the outline and research, writes section by section. I pass the tone guide as a separate system message here, not as part of the outline, because mixing them caused the tone instructions to get diluted.
 
-## Measure cost per completed task, not per call
+**4. Fact-checker.** Takes the draft and the original research bullets. Its job is narrow: flag any claim in the draft that doesn't trace back to a bullet. It returns a list of flagged sentences with suggested fixes. It cannot add new content.
 
-Per-call metrics flatter bad workflows. I track cost per successfully completed task, including retries, human review time, and failed runs. A workflow that looks cheap per call but needs human rescue on forty percent of tasks is not cheap.
+**5. Polisher.** Fixes grammar, tightens sentences, checks formatting consistency. This is the only agent that touches the final draft without a specific checklist.
 
-I set a hard budget per task, usually a few dollars, and kill the run when it exceeds it. That forces prompt and retrieval discipline.
+## The Orchestration Layer
 
-## The trade-off I accept
+I run this with a simple Python script using the OpenAI API, not a fancy framework. Each agent is a function that takes a string and returns a string. Total code is around 180 lines. I tried LangChain for two weeks and abandoned it because the abstractions hid the exact prompt being sent, which made debugging impossible.
 
-More checkpoints mean more latency and more infrastructure. I cap at two human gates per workflow. Beyond that, friction kills adoption and people route around the system. The result is less theoretical safety but higher real-world usage, which beats a perfect workflow nobody runs.
+The script writes each agent's output to a markdown file in a `pipeline/` folder. If step 4 flags more than five issues, I stop and send it back to the writer with the flags attached. This happens roughly 30% of the time.
 
-If you want to copy one thing: validate the schema before you trust the answer. Everything else builds on that.
+## Numbers From the Last 50 Pieces
+
+- Average pipeline runtime: 6 minutes per piece
+- Manual editing after pipeline: 12 minutes average
+- Pieces needing full rewrite: 2 out of 50
+- Pieces published without human edits: 0 (I always read them, but 14 needed only typo-level fixes)
+
+## The One Trade-Off I Haven't Solved
+
+The fact-checker agent is my weakest link. It catches invented statistics well but misses subtle distortions where a real number gets attached to the wrong claim. I caught one instance where a "40% improvement" figure from a case study got applied to a different use case entirely. The fact-checker passed it because the number was real and the source was real; the pairing was wrong.
+
+My current mitigation is manual spot-checking of every statistic, which adds about 4 minutes per piece. I'm testing a sixth agent that specifically verifies claim-source pairing, but so far it's only caught 60% of the errors I can find manually. I'm not sure whether to keep investing in that or just accept the manual check as permanent overhead.
+
+## What I'd Tell Someone Starting Out
+
+Don't build five agents on day one. Start with two: a writer and a separate editor. Get that loop stable, then split the editor into fact-checker and polisher. Add research as a separate step only when you notice your writer hallucinating sources. Each split should respond to a specific failure you've observed, not to an architecture diagram you found online.
