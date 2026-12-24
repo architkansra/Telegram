@@ -32,16 +32,14 @@
   "last_commit": "2adcd528b852848a8b857966cf09289da9d1bc7d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "A Shopify app that writes regret-minimization email sequences for cart abandoner",
+    "topic": "Love letters, nicknames: OpenAI reveals new details about AI agents' wedding, 'daughter' - ABC News - Breaking News, Latest News and Videos",
     "until": 0,
-    "started_by": "nostr",
+    "started_by": "devto",
     "used_by": [
-      "nostr"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "everybody-could-become-a-pi-google-research-chief-on-how-ai-": 1798058927.754642,
-    "beating-optimized-cuda-with-ordinary-rust": 1798059007.8765106,
     "the-dev-gift-exchange-is-now-open-community": 1798059602.469641,
     "show-hn-tracking-hn-sentiment-on-ai-labs-and-their-models": 1798060167.4449854,
     "i-built-an-agentic-video-editor-without-reading-the-code-ope": 1798061046.4836547,
@@ -170,7 +168,8 @@
     "an-n8n-workflow-that-pulls-your-etsy-shop-stats-via-api-flag": 1798144754.3741252,
     "a-nostr-bot-that-scrapes-nostr-feed-for-mentions-of-upcoming": 1798144787.1648483,
     "an-n8n-workflow-that-scrapes-new-chrome-web-store-extensions": 1798144826.8139021,
-    "a-shopify-app-that-writes-regret-minimization-email-sequence": 1798144891.0184875
+    "a-shopify-app-that-writes-regret-minimization-email-sequence": 1798144891.0184875,
+    "love-letters-nicknames-openai-reveals-new-details-about-ai-a": 1798145781.70399
   },
   "warmup": {
     "last_run": "2026-12-24 20:19",

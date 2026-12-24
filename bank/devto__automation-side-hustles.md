@@ -1,63 +1,38 @@
 # Automation side hustles
 
-# How I Built a Side Hustle Selling Small Automations
+# Building Small Automation Side Hustles That Run While You Sleep
 
-I stopped trading hours for freelance writing when I realized the same client was paying me $50 every Monday to copy-paste leads from a Typeform into a Google Sheet. It took me fifteen minutes. I built a two-step connection between Typeform and Google Sheets in Make, charged them $300 to set it up, and never copied another lead by hand. That was the first automation I sold. Since then, I have sold more than twenty small automations to e-commerce owners, real estate agents, and newsletter operators. Most took under ten hours to build.
+I built my first automation side hustle with a $19 Zapier plan, a Google Sheet, and a local plumbing business that needed someone to move new website leads into their calendar. The workflow took two hours to build. It charged $250 upfront and $60 a month to keep running. Three years later, I still receive that $60 every month, and I have never met the client in person.
 
-Here is how the work actually looks, what I charge, and where it breaks down.
+That is the core of an automation side hustle: you find a repetitive digital task, connect the tools that already handle it, and charge for the setup and the upkeep. You do not need to be a software engineer. You need to recognize where manual copy-pasting happens and replace it with a workflow.
 
-## What counts as an automation side hustle
+## What these side hustles actually look like
 
-An automation side hustle is finding a task a business does manually every day or week, then building a system that does it without them. You are not building a SaaS platform. You are connecting tools they already use so information moves between them without human hands.
+The most reliable automation services I have sold fall into three patterns.
 
-The stack I use most often:
+**Lead intake**
+A business collects inquiries through Typeform or Tally. Instead of manually copying names and emails into a spreadsheet or CRM, an automation sends each submission to Google Sheets, pings a Slack channel, and sends a confirmation email through Gmail. Tools: Typeform, Zapier or Make, Google Sheets, Slack, Gmail. Typical charge: $300 to $500 setup, $50 to $100 per month maintenance.
 
-- **Make** for visual workflows between apps
-- **Zapier** when the client needs something dead simple and is willing to pay a higher monthly fee
-- **Airtable** or **Google Sheets** as a lightweight database
-- **Python** with BeautifulSoup or Selenium for scraping when no native integration exists
-- **Gmail API** and **Slack API** for notifications
+**Content cross-posting**
+A creator publishes to one platform and wants the same post mirrored elsewhere without logging into five accounts. An automation watches an RSS feed or a Notion database and pushes updates to Twitter, LinkedIn, and a Telegram channel. Tools: Make, RSS, Notion, Twitter API, LinkedIn API. Typical charge: $250 to $400 setup, $40 to $80 per month.
 
-## Three automations I actually sold
+**Invoice follow-up**
+A freelancer uses Stripe or PayPal and forgets to email clients when payments are late. An automation watches for failed or overdue payments and sends a reminder sequence through Gmail after three, seven, and fourteen days. Tools: Stripe, Gmail, Zapier. Typical charge: $200 to $350 setup, $30 to $60 per month.
 
-### Lead capture to CRM
-A boutique marketing agency was manually moving new intake form submissions into Airtable and then pinging the account manager in Slack.
+## How to start
 
-Build: Typeform → Make → Airtable → Slack  
-Time to build: 4 hours  
-Price: $350 flat  
-Monthly maintenance: $0
+Pick one boring task. Not a complex business process. A boring task. Something someone does every Tuesday morning that involves opening two apps and moving data between them.
 
-### Invoice follow-up
-A freelance designer wanted an email sent three days after an invoice went unpaid, and another email seven days after.
+Map the steps on paper. Write down exactly what clicks happen, what fields get copied, and what triggers the work. If you cannot describe it in six steps, it is too complex for a first client.
 
-Build: Stripe → Make → Gmail  
-Time to build: 3 hours  
-Price: $200 flat, plus $50 per month for monitoring  
-Monthly maintenance: 15 minutes
+Choose a no-code automation tool. Zapier is the most beginner-friendly because it connects to thousands of apps and the interface explains itself. Make is cheaper and more powerful for multi-step logic, but the learning curve is steeper. Both offer free tiers to test with.
 
-### Comment scraper to email list
-A creator wanted everyone who commented on a specific Instagram post added to a Mailchimp audience.
+Build the workflow for yourself first. Use your own email, your own spreadsheet, your own social media account. Run it five times. Fix the errors. If it breaks when a field is empty, add a filter. If it creates duplicate rows, add a lookup step.
 
-Build: Python script → Mailchimp API  
-Time to build: 8 hours  
-Price: $800 flat  
-Monthly maintenance: $100 per month because Instagram changes its endpoints and the script breaks
+Find one client. Local service businesses, freelancers, and niche creators are easier to reach than large companies. Look for people who already pay for software but complain about spending time on data entry. Offer to build one workflow for a fixed fee, not an hourly rate.
 
-## How I price it
+Price for value, not time. If your automation saves a client five hours a month, charging $50 a month is cheap. Charge a setup fee that covers your build time, then a monthly maintenance fee that covers monitoring and fixes when an app changes its connection.
 
-I charge two ways: a flat build fee and an optional monthly retainer.
+## One honest limitation
 
-- **Build fee:** $250 to $800, depending on how many apps are involved and whether custom code is required.
-- **Retainer:** $50 to $200 per month. This covers fixing broken connections when an app updates its API, adding new steps, and basic support.
-
-If a client refuses a retainer, I write a handover document and record a Loom video showing them how to turn the scenario off and on. I still get emergency emails, but far fewer.
-
-## Finding clients without running ads
-
-I do not run Facebook ads. I look for people already complaining about manual work.
-
-1. Search niche subreddits and Facebook groups for phrases like "copy paste," "every Monday," "manually export," and "how do I move data from."
-2. Reply with a specific observation, not a pitch. Example: "I built something similar for a real estate agent that moved Zillow leads into a Google Sheet automatically. Happy to share the setup if it would save you time."
-3. Offer a 15-minute screen share where you watch them do the task once. If it is repetitive and rule-based, you can automate it.
-4. Quote a
+You become responsible for someone else’s pipeline. When an API token expires, a spreadsheet column gets renamed, or a platform changes its integration, the automation stops. The client will message you expecting
