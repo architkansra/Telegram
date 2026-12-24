@@ -675,15 +675,19 @@ async def resolve_and_reply(query, action: str, proposal_id: str, bot) -> None:
         )
 
 
-def _campaign_markup_after_press(markup, callback_data: str):
+def _campaign_markup_after_press(markup, callback_data: str, retry_ids=None):
     if markup is None:
         return None
-    rows = [
-        row
-        for row in markup.inline_keyboard
-        if not any(button.callback_data == callback_data for button in row)
-    ]
-    return InlineKeyboardMarkup(rows) if rows else None
+    if callback_data.startswith("crskip:"):
+        rows = [
+            row
+            for row in markup.inline_keyboard
+            if not any(button.callback_data == callback_data for button in row)
+        ]
+        markup = InlineKeyboardMarkup(rows) if rows else None
+    import campaign_radar
+
+    return campaign_radar.refresh_keyboard(markup, retry_ids=retry_ids)
 
 
 async def _clip_approval_callback(query, bot) -> None:
@@ -724,19 +728,21 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         import campaign_radar as campaign_radar_mod
 
         try:
-            reply = campaign_radar_mod.handle_button(target_id, action == "crjoin")
-            if action == "crjoin":
-                try:
-                    await campaign_radar_mod.instant_commit()
-                except Exception:
-                    pass
+            reply, join_committed = await campaign_radar_mod.handle_button_with_commit(
+                target_id, action == "crjoin"
+            )
+            join_commit_failed = not join_committed
             try:
                 await query.answer()
             except Exception:
                 pass
             if query.message is not None:
                 try:
-                    remaining = _campaign_markup_after_press(query.message.reply_markup, query.data)
+                    remaining = _campaign_markup_after_press(
+                        query.message.reply_markup,
+                        query.data,
+                        retry_ids={target_id} if join_commit_failed else None,
+                    )
                     await query.edit_message_reply_markup(reply_markup=remaining)
                 except Exception:
                     pass
