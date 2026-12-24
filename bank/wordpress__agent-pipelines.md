@@ -1,19 +1,55 @@
 # Agent pipelines
 
-# Agent Pipelines for Automated Online‑Earning Systems  
+# Building Agent Pipelines That Run Without Me
 
-I design agent pipelines that move data from raw ingestion to model serving while keeping the system reliable for months‑long storage.  
+I started with a single Python script that scraped affiliate prices and emailed me when something dropped below a threshold. It worked for two days, then broke when the merchant changed their checkout page. I learned that scripts are fragile, but agent pipelines are not.
 
-**Ingestion** – I pull daily CSV exports from the S3 bucket using the boto3 client and store them in a PostgreSQL table. Each file contains roughly 150 000 rows, and I verify row counts before proceeding.  
+An agent pipeline is a chain of autonomous steps where each step handles a specific job and passes context to the next. I run mine to monitor product deals, draft comparison content, and push it to my WordPress sites. The whole thing costs me about $70 per month in API and tool fees, and it generates enough affiliate revenue to cover that cost ten times over.
 
-**Pre‑processing** – In a Docker container I run a Python script that uses pandas to clean missing values, cast types, and create feature columns. I encode categorical variables with category_encoders and scale numeric features using StandardScaler. The cleaned dataset is written back to a Parquet file in the lakehouse layer.  
+Here is how I built it.
 
-**Training** – I launch a TensorFlow training job on a 4‑GPU node. The script reads the Parquet file, splits the data 80/20 into train and validation sets, and trains a gradient‑boosted tree model with XGBoost. I log hyperparameters and metrics to MLflow and keep the best model version in the model_registry.  
+## The stack I use
 
-**Evaluation** – After training, I compute root‑mean‑square error on the validation set. A target RMSE of 0.08 is required for the earnings forecast to stay within acceptable bounds.  
+- **n8n** for workflow orchestration (self-hosted on a $10 VPS)
+- **OpenAI API** for reasoning and drafting (GPT-4o mini for classification, GPT-4o for writing)
+- **SerpAPI** for search results
+- **Google Sheets** as the state database and approval log
+- **WordPress REST API** for publishing drafts
 
-**Registration & Deployment** – I promote the selected model version to the production stage in MLflow, then export it as a SavedModel. A FastAPI service, containerized with Docker, serves predictions through a Kubernetes Deployment. The service scales horizontally to handle up to 200 requests per second.  
+Total monthly spend: roughly $70, not including hosting.
 
-**Monitoring & Feedback** – I expose Prometheus metrics for latency, error rate, and request volume. A nightly Airflow DAG checks that the model’s prediction distribution stays within a 0.02 KL‑divergence threshold; if it exceeds, I trigger a retraining pipeline.  
+## The pipeline, step by step
 
-**Limitation** – The trade‑off is that the full‑pipeline automation adds a 5‑10 second latency per request, which can reduce the immediacy of earnings calculations. I mitigate this by caching recent predictions in a Redis store, accepting a slight increase in stale data risk for faster response times.
+**Step 1: Trigger**
+I run the pipeline on a schedule every six hours. It starts by reading a row from a Google Sheet that contains a product category, a target commission rate, and a maximum price.
+
+**Step 2: Research agent**
+The first agent takes the category keyword, queries SerpAPI, and returns the top ten listings. It extracts title, URL, price, and affiliate program name. I prompt it to ignore results from domains I have blacklisted.
+
+**Step 3: Filter agent**
+The second agent compares each listing against the rules in the Sheet. If commission is under 15 percent or price is over $200, it discards the result. It outputs a shortlist of three products.
+
+**Step 4: Draft agent**
+The third agent writes a 400-word comparison post. It includes an introduction, a table with the three products, pros and cons for each, and affiliate links. It saves the draft as a WordPress post with the status set to "pending."
+
+**Step 5: Human gate**
+Before anything publishes, the pipeline pauses and sends me a Slack message with the draft title and a link to the Sheet. I click "approve" or "reject." If I do nothing for twelve hours, the draft auto-deletes so I never forget a stale post.
+
+**Step 6: Publish and log**
+On approval, n8n calls the WordPress REST API to set the post to "publish." It then writes the post ID, URL, and timestamp back to Google Sheets so I can track performance later.
+
+## Numbers that matter
+
+- Pipeline runtime: about 90 seconds per run
+- LLM tokens per run: roughly 4,000
+- Cost per run: approximately $0.04
+- Posts generated per month: around 120
+- Conversion rate from pipeline traffic: between 1.2 and 2.1 percent, depending on the niche
+
+## The honest limitation
+
+The biggest trade-off is hallucination at scale. If the research agent pulls a wrong price or the draft agent invents a feature, the pipeline does not know it is wrong unless I catch it at the approval gate. I once had a pipeline publish a post recommending a product that had been discontinued six months earlier. Now I limit each pipeline to three agents maximum and always keep a human approval step before anything goes live. More agents means more latency, more cost, and more places for a single bad data point to corrupt the whole output.
+
+## Maintenance checklist
+
+I review the pipeline once a month. I check the Sheet for failed runs, prune black
