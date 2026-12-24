@@ -1,78 +1,45 @@
 # Passive income systems
 
-# Passive Income Systems: How I Build Assets That Pay Without Daily Work
+# The Passive Income Systems I Actually Run (And What Each One Costs Me)
 
-I do not treat passive income as a shortcut. I treat it as a delayed-return machine: I concentrate the hard work into one build phase, then run a small operating rhythm that keeps the asset useful, visible, and paid.
+Everyone talks about passive income as if it's a switch you flip. It isn't. In my experience it's closer to building a small factory: you pour in labour and cash for months, then the machine either runs quietly in the background or it quietly dies. I've had both outcomes. Here are the four systems I currently run, what each one costs me per month, and the one I'd start with if I had to begin again tomorrow.
 
-## What I Mean by a System
+## System 1: A Niche Content Site With Display Ads
 
-A passive income system is not a product sitting on a shelf. It is four connected parts:
+This is the oldest system I run. I bought a domain in a narrow hobby niche, wrote roughly sixty articles over about a year, and now it earns through display advertising placed by an ad network. The traffic is modest — around 18,000 page views per month — but the income is predictable enough to cover my hosting and software bills with room to spare.
 
-1. **Offer** — one clear result for one specific person.
-2. **Delivery** — files, access, or automation that works without me.
-3. **Distribution** — a repeatable path from stranger to buyer.
-4. **Maintenance** — light checks that prevent decay.
+The tools: WordPress with a lightweight theme, a caching plugin, an SEO plugin, and an ad network that pays per thousand impressions. My monthly costs are about £12 for hosting and £8 for the SEO tooling. Writing time was front-loaded; now I spend roughly three hours a month updating old posts and adding one new one.
 
-If any part depends on my daily attention, the system is not passive yet. It is a job with a nice logo.
+The honest trade-off: this system is slow to start. For the first eight months it earned almost nothing, and I considered abandoning it twice. If you need money within the next quarter, this is the wrong place to begin.
 
-## The Build Order I Use
+## System 2: A Small Digital Product on a Marketplace
 
-I build in this order because each step tests the next one.
+I wrote a short guide — roughly 9,000 words — on a topic I already knew well, formatted it cleanly, and listed it on a marketplace that handles payments and delivery. Price is £14. I sell between three and seven copies a month with no promotion whatsoever. That is not life-changing money, but it is money I do not work for.
 
-### 1. Write the promise in one sentence
+The cost side is low. The marketplace takes a percentage of each sale, and I spent about £40 on a cover design. Total ongoing cost to me: zero, beyond the time to answer the occasional customer question.
 
-Bad: "A productivity bundle for creators."
-Better: "A Notion client onboarding template that reduces missed intake details for freelance designers."
+The trade-off here is volume. A single £14 product will not replace an income. To make this serious you need either a higher price point or a small catalogue. I am currently testing a second product at £29 to see whether the conversion rate holds.
 
-The second sentence gives me a buyer, a pain, and a measurable outcome. It also tells me what not to build.
+## System 3: An Email Sequence Selling an Affiliate Offer
 
-### 2. Price for the result, not the file
+This is the system I am most proud of, because it is the closest to genuinely passive. I wrote a seven-email sequence that teaches a specific skill over two weeks, then recommends a tool I use myself. The sequence is triggered automatically when someone downloads a free checklist from my site. I built it in a free-tier email tool and the automation has run unattended since.
 
-For a template, I usually start at $29 to $79. For a course, I start at $99 to $249. I avoid $9 products because support and payment fees eat the margin. At $49, one refund or one support thread can erase the profit from several sales.
+Revenue fluctuates between £60 and £220 a month depending on how much traffic the checklist page gets. When traffic dips, income dips — there is no avoiding that. But the system itself never breaks, never needs me, and never asks for my time unless I choose to write a new email.
 
-### 3. Deliver through one clean path
+The catch: this only works if the free lead magnet genuinely solves a problem. A generic checklist nobody wants produces an empty list, and an empty list produces nothing. I rewrote my lead magnet three times before it started converting.
 
-I use Gumroad or Stripe for checkout, then route buyers to a private Notion page, Google Drive folder, or member area. I add one welcome email with:
+## System 4: A Stock Photo and Template Library
 
-- download or access link
-- setup steps
-- refund policy
-- support email
+I upload a handful of photos and design templates to a stock platform each month. Earnings are small — typically £15 to £40 — and come in drips. I treat this as a lottery ticket that occasionally buys me a meal, not as a system I depend on.
 
-No maze. No "check your spam, then join the community, then watch this video." Friction kills completion, and incomplete buyers ask for refunds.
+The reason I keep doing it: the marginal cost of uploading one more file is about ten minutes, and the files keep selling for years. Cumulatively the library has earned back far more than the time I put in. But if I stopped uploading entirely, earnings would decay slowly as older files get buried.
 
-### 4. Add a small email sequence
+## What I Would Start With
 
-I use ConvertKit or MailerLite with five emails:
+If I were beginning again with no audience and limited time, I would build System 3 first. It requires the least capital, teaches you the most about what people actually want, and gives you a list you own — which is the only asset in this list that no platform can take away.
 
-1. Delivery and quick win
-2. Common mistake
-3. Setup walkthrough
-4. Case-style example
-5. Related offer or upgrade
+Start with a genuinely useful free resource. Write the seven emails. Point a small amount of traffic at it. Measure for a month before adding anything else. Resist the urge to build four systems at once; I tried that and ended up with four half-finished projects and zero income.
 
-The sequence does not need to be clever. It needs to reduce confusion and make the buyer feel guided.
+## The Honest Limitation
 
-### 5. Automate the boring edges
-
-I connect forms, payments, and email with Zapier or Make. Examples:
-
-- New buyer tag added in email tool
-- Purchase notification sent to a private Slack or Discord channel
-- Spreadsheet row created for revenue tracking
-- Refund request routed to a support inbox
-
-Automation should remove repeated clicks, not hide problems. I keep every important event visible.
-
-## A Concrete Example
-
-Say I sell a $49 client onboarding template.
-
-- 1,000 visitors land on the sales page
-- 1.5% convert
-- 15 buyers
-- $735 in revenue
-
-If I improve the page and reach 3,000 visitors at the same conversion rate:
-
-- 45 buyers
+Every one of these systems required me to spend time I could have spent earning hourly. That is the cost nobody mentions. Passive income is not free money; it is deferred money, paid in advance with labour, in exchange for income that arrives later and more slowly. If your rent is due next week, none of these systems will save you. They are worth building anyway — but only if you can afford to build them slowly, honestly, and one at a time.
