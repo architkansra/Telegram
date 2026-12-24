@@ -32,11 +32,11 @@
   "last_commit": "6195ad71d81da42d08cc84aa1fd8200525442ee3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI Chatbots Abandon Safe Medical Advice When Patients Resist - Medscape",
+    "topic": "Public warning needed as vulnerable people turn to AI chatbots, says Mind - The Guardian",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -152,7 +152,8 @@
     "ai-earning-tips": 1798141363.4108672,
     "merry-christmas-wishes-2026": 1798141862.5861042,
     "a-n8n-workflow-that-scrapes-uk-companies-house-for-dissolved": 1798142318.1753032,
-    "ai-chatbots-abandon-safe-medical-advice-when-patients-resist": 1798143013.9760761
+    "ai-chatbots-abandon-safe-medical-advice-when-patients-resist": 1798143013.9760761,
+    "public-warning-needed-as-vulnerable-people-turn-to-ai-chatbo": 1798143272.1286945
   },
   "warmup": {
     "last_run": "2026-12-24 20:01",
