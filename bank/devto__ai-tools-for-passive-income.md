@@ -1,58 +1,61 @@
 # AI tools for passive income
 
-# AI Tools That Actually Pay Me While I Sleep (And the Ones That Don't)
+# How I Built a Small Passive Income Stream With AI Tools (And the Part That Wasn't Passive)
 
-I've spent the last year and a half testing AI side projects the way most people test productivity apps — badly, inconsistently, and with too much optimism. Most of it earned nothing. Three things survived. They're small. They're boring. They work.
+I run a one-person content business on the side of a full-time job, and for a long time the bottleneck was simple: I could think faster than I could produce. AI tools didn't change what I know. They changed how much of what I know I could package and ship.
 
-Here's what's actually running right now.
+The honest summary up front: the income is real but small, and "passive" is the wrong word for at least half of the work. Here's the exact setup, numbers included, and where it nearly fell apart.
 
-## Stream 1: Prompt Packs on Gumroad — ~$340/month
+## What I Actually Sell
 
-I sell bundles of prompts and workflow templates for specific jobs: "Notion client onboarding system," "cold email sequences for B2B freelancers," "YouTube script outlines for finance channels." Each pack is 15–40 prompts plus a short guide.
+I sell two things, both digital, both evergreen:
 
-**Tools:** ChatGPT and Claude for drafting, Notion for the template, Canva for covers, Gumroad for delivery.
+1. A $19 Notion template bundle for content planning (research, drafting, repurposing).
+2. A $39 short guide on building a repeatable writing workflow, sold as a PDF plus a private resource page.
 
-**The actual workflow:**
+No courses, no coaching, no community. The reason is boring but important: courses create obligations (live sessions, updates, support tickets). Digital downloads create none. The goal was assets that keep selling after I stop touching them.
 
-1. Pick a niche where people already pay for templates (I check Gumroad search and Reddit complaints).
-2. Generate a first draft of 30 prompts, then rewrite every single one by hand. The AI version is a starting skeleton, not a product.
-3. Package in Notion, export as PDF + duplicate link.
-4. Post one short demo on Twitter/X and LinkedIn. That's it. No ads.
+## The Stack
 
-**Numbers:** 11 packs live. Average price $19. Conversion rate roughly 1.2% on listing views. Best seller does ~$90/month; worst does $4.
+I'm specific about tools because vague "use AI" advice is useless:
 
-**Honest part:** The "passive" label is generous. I refresh packs every 6–8 weeks when models change and prompts break. Two packs died completely when ChatGPT updated and my instructions stopped working.
+- **Claude** for long-form drafting, outlining, and rewriting. I write the outline and thesis myself; the model fills in the connective tissue and first draft. I then edit heavily. Editing is where my voice comes back.
+- **Midjourney** for cover images and template screenshots. One prompt template, reused. About $10/month.
+- **Notion** as the product itself and as my production workspace.
+- **Gumroad** for payments and delivery. 10% + payment processing fee. I accepted the fee because I wanted zero DevOps.
+- **MailerLite** for the email list. Free tier covers me.
+- **Zapier** for two automations: Gumroad sale → MailerLite subscriber tag, and new subscriber → welcome sequence. About $20/month at my tier.
 
-## Stream 2: Print-on-Demand Designs — ~$180/month
+Total fixed cost: roughly $40/month. That number matters because it sets the breakeven floor before profit.
 
-AI art plus SEO titles on Etsy. I generate 4 designs per week, upload through Printful, and let Etsy handle traffic.
+## The Workflow That Made It Sustainable
 
-**Tools:** Midjourney for art, Canva for text overlays, Printful for fulfillment, eRank for keyword research.
+The thing that actually moved revenue wasn't the AI. It was the pipeline around it.
 
-**What works:** Niche, specific phrases. "Retired electrician gift" beats "cool t-shirt" by 10x. I target 3-word phrases with under 500 competing listings.
+1. **Idea capture.** Every idea goes into one Notion database with a single field: "who is this for and what do they get." No idea ships without that sentence.
+2. **Outline by hand.** 15 minutes. Headings only. This is the part I refuse to delegate, because it's where the product's point of view lives.
+3. **First draft with AI.** I paste the outline plus a style sample (an older piece of mine) and ask for a full draft. I read it once, then rewrite the parts that sound like a robot.
+4. **Asset creation.** Screenshots, cover, a short demo GIF. Midjourney for the cover, manual screenshots otherwise. Manual, because accurate screenshots sell and AI-generated ones don't.
+5. **Listing.** Gumroad page with three things: what's inside (specific), who it's for (specific), what it does NOT do (specific). The third line is the one that reduced refunds.
+6. **Distribution.** One launch thread, one email to the list, then repurposed excerpts as short posts. No ads.
 
-**What doesn't:** Trending memes. By the time you upload, it's dead.
+The whole cycle for a new small product is about a weekend. That's the metric I care about: can one person ship a sellable asset in two days? Yes, if the scope is ruthless.
 
-**Numbers:** ~220 listings. 6–9 sales per week across all of them. Margin per shirt is $4–$7. Returns are nearly zero because Printful handles sizing complaints.
+## The Numbers
 
-**Limitation:** Etsy's algorithm changes constantly and I can't predict which listings pop. One design I thought was garbage sold 40 units. My "best" design sold two.
+I'm sharing these because "passive income" content without numbers is marketing.
 
-## Stream 3: A Tiny Curated Newsletter — ~$90/month
+- Product 1 ($19 template bundle): 14 units in the launch window, then a steady trickle of 3–6 per month.
+- Product 2 ($39 guide): 9 units at launch, then 1–3 per month.
+- Combined: roughly $300–$500/month in revenue, against ~$40/month in tools and ~$30/month in Gumroad fees.
+- Time spent after launch: about 2 hours per month (email replies, one small update, repurposing one excerpt).
 
-A weekly email for indie hackers listing 5 AI tools worth trying, with one-line honest reviews. 1,400 subscribers. Sponsored by a small SaaS tool at $75/issue, plus occasional affiliate clicks.
+So yes, it's income. And yes, it's largely passive after launch. But "largely" is doing a lot of work in that sentence.
 
-**Tools:** Feedly + Make.com to collect links, Claude to draft summaries, Beehiiv to send.
+## Where It Almost Failed
 
-**The catch:** I tried to automate the whole thing. It read like a robot wrote it, because a robot did. Open rates tanked from 41% to 22%. I went back to writing the intro and reviews myself, using AI only for link collection and first-draft summaries. Open rates recovered to 38%.
+Two things, and both are the honest limitation part.
 
-## What I stopped doing
+**1. The content factory trap.** My first instinct was to use AI to produce volume: ten products, a blog, three newsletters, all automated. Output went up. Quality went down. Search rankings and conversion rates dropped. I cut back to one product at a time and one email per week. Revenue went up. Volume is a vanity metric in digital products; conversion is the real one.
 
-- **AI faceless YouTube channels.** The market is flooded, CPMs are low for generic content, and I hated making it.
-- **AI-written SEO blogs.** Google's helpful content updates wiped out two sites I'd built. Not worth the rebuild.
-- **Reselling AI outputs as "consulting."** Clients can tell. I couldn't charge enough to justify the awkwardness.
-
-## The honest trade-off
-
-The thing nobody says: passive income from AI tools is mostly *active income with a long tail*. The AI lowers production cost, but you still need taste, editing, distribution, and maintenance. My total time is about 6 hours a week. If I stopped entirely, revenue would decay to zero within 3–4 months as listings age and prompts break.
-
-If you want to start, pick one stream. Build 10 real products before judging it. The first 9 will teach you what the 10th should be.
+**2. The "passive" lie in support.** AI-generated products attract a specific buyer: people who want the AI to do their work for them, and who are confused when the product is a template, not a robot. I got refund requests from buyers who thought the Notion template would "auto-write" their
