@@ -32,11 +32,11 @@
   "last_commit": "276d30e00451a0ca54b62f03e7345d86e865a659",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u2018King\u2019 Review: Bollywood\u2019s Emperor Shah Rukh Khan Has No Clothes in A.I. Action Slog - Variety",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "An AI bot that scrapes local gig boards, auto-generates proposal templates, and ",
+    "until": 1798156198.7343504,
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
