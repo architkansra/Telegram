@@ -1,59 +1,49 @@
 # Earning motivation design
 
-# Earning Motivation Design: Create Pinterest Pins That Turn Goals Into Action
+# Earning Motivation Design: Pins That Make People Want to Start
 
-A strong earning-motivation pin does more than say “work harder.” It gives someone a clear idea to try, a reason to save the pin, and a practical next step they can take.
+I design Pinterest pins for creators who sell courses, templates, and digital downloads. The category that outperforms everything else for me is earning motivation — pins built around the idea that the viewer can make money, save money, or build a side income. Not because the topic is magical, but because the design job is specific and repeatable once you understand what actually makes someone stop scrolling.
 
-When I design these pins, I focus on one promise per graphic: start a small side-income project, organize a first-week plan, or track progress toward a savings goal. Keeping the message specific makes the design easier to understand at a glance.
+## The 3-Second Test
 
-## Choose One Clear Message
+Every pin gets about three seconds on a phone screen. My working rule: if a stranger can't tell what the pin is about and what they get from it in that window, the design failed. For earning pins, that means two elements must be legible at thumbnail size — the outcome and the number.
 
-Before opening a design tool, I write the pin’s main idea in one sentence. For example:
+"Make $500/month from your phone" beats "side hustle ideas" because the number gives the eye an anchor. Vague pins get saves; specific pins get clicks. I aim for one concrete figure per pin, even if it's a modest one. $200/month is more believable than $10,000/month, and believable numbers convert better at every funnel stage.
 
-- “Plan your first five freelance pitches”
-- “Track three income streams in one simple sheet”
-- “Set a weekly savings target you can stick with”
+## My Base Layout
 
-If the sentence tries to cover motivation, budgeting, investing, and business ideas all at once, I narrow it down. A pin has limited space, so one useful takeaway beats a collection of vague promises.
+I use a 1000x1500 canvas in Canva. Every earning motivation pin has the same skeleton:
 
-I also avoid guaranteed-income claims. Results depend on someone’s skills, effort, expenses, and circumstances. A realistic message earns more trust than a promise of quick or effortless money.
+- Top third: a short hook, 4-7 words, large type (60-72pt minimum)
+- Middle third: one supporting detail or a small graphic element
+- Bottom third: a clear destination cue — "Read the post" or "Get the free checklist"
 
-## Build a Pin Around a Simple Visual Hierarchy
+I keep the middle third quiet. The biggest mistake I see is cramming three benefit bullets into that space. One detail, or nothing at all.
 
-In Canva, I start with a vertical canvas, such as 1000 × 1500 pixels. Then I arrange the design in this order:
+Color discipline matters more than color choice. I pick two colors plus white and never deviate within a pin. My top performer for a long stretch was a deep navy background, cream text, and a single mustard accent on the number. High contrast, zero clutter.
 
-1. **Headline:** A short, readable promise
-2. **Supporting detail:** A few steps, a checklist, or a concrete example
-3. **Action cue:** “Save this plan” or “Try the first step”
-4. **Brand marker:** A small logo or consistent account name
+## Typography Rules I Actually Follow
 
-I use one bold display font for the headline and a clean, easy-to-read font for supporting text. I keep the color palette to two or three main colors, then reserve a contrasting shade for the action cue. Before publishing, I zoom out to check that the headline remains legible at a small size.
+Serif headlines and sans-serif supporting text read as more trustworthy on earning content. All-caps headlines feel scammy in this niche. I use sentence case for headlines and reserve all-caps for a small label like "FREE GUIDE."
 
-For a pin about organizing freelance income, the design might show three labeled boxes—“Pitch,” “Deliver,” and “Track”—with a simple arrow between them. That visual communicates a process without making the graphic feel crowded.
+Line length: no more than 8 words per line in the headline. If it wraps to three lines, I rewrite the copy instead of shrinking the font. Shrinking the font is how pins die on mobile.
 
-## Make Motivation Practical
+## Image Choices
 
-Motivational language works best when it connects to a doable action. Instead of “Your financial future starts now,” I might write, “List one skill you can offer and one person who might need it.”
+Stock photos of people counting money or posing with laptops perform poorly. They signal "ad" and get scrolled past. What works: flat lays of a planner, a laptop corner, a coffee cup, or a notebook with a handwritten note. Real-looking over polished. I also use text-only pins with strong typography — about 40% of my earning pin templates have no photo at all, just color and type.
 
-I aim for a next step that takes less than 20 minutes. That could be drafting a service description, reviewing one expense category, or writing a short outreach message. Small actions make an earning goal feel more approachable and give the pin a reason to be saved.
+One practical tip: if you use a photo, darken it 15-20% and add a subtle overlay so white text stays legible. I never place text on the original photo without an overlay layer.
 
-## Use Pinterest Search With Intent
+## The Honest Limitation
 
-I look for phrases people might use when searching for practical help, such as “side income planner,” “freelance pitch template,” or “monthly savings tracker.” I include the most relevant phrase naturally in the pin title and description rather than repeating several keywords awkwardly.
+Here is the trade-off nobody mentions: highly specific earning pins attract people who want the exact result you promised, not the adjacent ones. A pin that says "$500/month" will underperform for a course that teaches $2,000/month strategies, because the buyer self-selects out. I now build pin sets with a range of numbers — $100, $500, $1,000 — pointing to the same landing page, and let the page do the upselling. It means more pins to design, but conversion rates on the landing page rose noticeably once I stopped over-promising in the pin copy.
 
-A clear title could be: **A Simple Freelance Income Tracker for Beginners**. The description can explain what the pin offers, who it is for, and how to use it. I make sure the linked page delivers what the pin promises.
+## Quick Checklist Before Export
 
-## A Quick Design Checklist
+- Thumbnail test: view at 200x300px and confirm the number and outcome are readable
+- Text contrast passes a quick accessibility check (I use the WebAIM contrast checker)
+- One accent color only
+- File name includes the hook keyword, not "pin1"
+- Alt text written for the image
 
-Before publishing, I check that:
-
-- The pin communicates one main idea.
-- The headline is readable on a phone.
-- The earning claim is realistic and specific.
-- The supporting detail offers a useful action.
-- The design includes enough contrast and breathing room.
-- The title, description, and destination page match.
-
-One limitation of motivational pins is that attractive design cannot make an unrealistic plan sustainable. I treat the graphic as an invitation to take a first step—not as a guarantee of income.
-
-The most useful earning-motivation pin combines encouragement with a small, concrete task. Give people a clear action, make the design easy to scan, and let the promised value match what they will find after they click.
+Designing for motivation is really designing for clarity. The motivation is already in the viewer — the pin just needs to get out of the way.
