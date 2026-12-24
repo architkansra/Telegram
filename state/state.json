@@ -41,11 +41,6 @@
     ]
   },
   "topic_blocklist": {
-    "ethbench-how-well-does-ai-understand-ethereum-ethereum-org": 1798031419.9766684,
-    "madhuri-dixit-personality-rights-lawsuit": 1798031547.9927883,
-    "i-run-four-agents-from-four-files-here-is-every-line-of-the-": 1798031731.3625615,
-    "content-automation-dec-2026-edition": 1798032270.0280817,
-    "europe-bets-on-factory-know-how-in-ai-robot-race-against-us-": 1798033130.6497257,
     "mistral-launching-new-max-tier-1-8k-in-vibe-usage": 1798033242.1514196,
     "i-gave-openclaw-a-broken-checkout-and-took-away-its-shell-op": 1798033472.8550029,
     "selling-gemini-agent-handoff-templates-to-indian-freelancers": 1798033895.7903872,
@@ -179,7 +174,8 @@
     "india-vs-sri-lanka-dec-24-2026-international-cricket-council": 1798108966.336406,
     "first-photos-of-the-ai-wedding-are-here-openai-shares-pictur": 1798111731.4040842,
     "ai-model-improves-testicular-torsion-diagnosis-on-ultrasound": 1798112205.7225287,
-    "capability-institutions-and-gendered-ai-transitions-in-india": 1798116233.6494977
+    "capability-institutions-and-gendered-ai-transitions-in-india": 1798116233.6494977,
+    "is-ai-moving-beyond-the-transformer-ieee-spectrum": 1798119554.4501913
   },
   "warmup": {
     "last_run": "2026-12-24 13:23",
