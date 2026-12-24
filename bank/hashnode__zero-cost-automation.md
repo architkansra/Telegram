@@ -1,41 +1,108 @@
 # Zero-cost automation
 
-# Building a Zero-Cost Automation Engine with Free Tier Tools
+# Zero-Cost Automation: Building a Lean Machine Without Spending a Dime
 
-I used to spend hours every week manually copying data from emails into spreadsheets, then formatting that data for reports, and finally emailing the results to my team. It was tedious, prone to human error, and frankly, boring. I decided to build a fully automated workflow that costs me nothing but time to set up, using only free-tier tools. Here is exactly how I did it, the specific tools I chose, and one major limitation you need to know about before you start.
+I used to think that automation required a monthly subscription to Zapier or a pricey enterprise CRM. I was wrong. Over the last few years, I’ve built a fully automated workflow for my content pipeline that costs exactly $0 a month. It doesn’t look as polished as the enterprise tools, but it gets the job done, and more importantly, it scales without eating into my margins.
+
+Here is exactly how I set it up, the specific tools I use, and the one trade-off you need to accept to keep it free.
 
 ### The Core Stack
 
-My automation relies on three free components that work together seamlessly:
+My automation relies on three free-tier components that talk to each other via webhooks and simple scripts.
 
-1.  **Make (formerly Integromat) Free Plan**: This is the brain of the operation. The free tier allows 1,000 operations per month and 2 scenarios running simultaneously. For most small business workflows, this is more than enough.
-2.  **Google Sheets**: The database. It’s free, reliable, and easy to read.
-3.  **Gmail (via IMAP/SMTP or API)**: The input and output channel.
+1.  **Trigger:** I use **GitHub Actions** (free for public repositories) or **n8n** (self-hosted or free cloud tier) to trigger events. For my specific use case, I set up a GitHub repository where I push new draft posts.
+2.  **Processing:** I use **Python** with the `requests` library to handle the logic. Python is free, lightweight, and runs anywhere.
+3.  **Output:** I push the processed content to **Hashnode** using their free API.
 
-### Step 1: Setting Up the Trigger
+### Step-by-Step Implementation
 
-I started by creating a new scenario in Make. I added a Gmail module and configured it to watch for emails with a specific label (e.g., "Invoice Received"). The trigger is set to poll every 15 minutes. This means the system checks for new emails every quarter-hour. It’s not real-time, but for most non-urgent tasks, it’s sufficient and saves API calls.
+#### 1. Set Up the Trigger
+I created a simple GitHub repository for my drafts. Every time I push a file named `draft.md`, GitHub Actions triggers a workflow. This is free because I’m using a public repo, and even private repos get 500 minutes of CI/CD usage per month, which is plenty for a solo creator.
 
-### Step 2: Parsing the Data
+The `.github/workflows/publish.yml` file looks like this:
 
-Once an email is detected, Make extracts the attachment (usually a PDF or CSV) and the email body. I used a parser module to extract specific fields like "Invoice Number," "Amount," and "Date." If the email doesn’t contain these fields, the scenario stops, and I get a notification. This prevents garbage data from entering my spreadsheet.
+```yaml
+name: Publish Draft
 
-### Step 3: Writing to Google Sheets
+on:
+  push:
+    paths:
+      - 'draft.md'
 
-The parsed data is then pushed into a specific Google Sheet. I created a sheet called "Invoices" with columns matching the extracted fields. Make adds a new row for each successful extraction. This creates a live, up-to-date database without me lifting a finger.
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run Publish Script
+        run: python publish.py
+        env:
+          HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
+          HASHNODE_SPACE_ID: ${{ secrets.HASHNODE_SPACE_ID }}
+```
 
-### Step 4: Generating and Sending Reports
+#### 2. Write the Python Script
+The `publish.py` script reads the markdown file, extracts the title and body, and sends a POST request to Hashnode’s API.
 
-Here’s where the automation gets powerful. I set up a second scenario that triggers once a week (on Mondays at 9 AM). This scenario reads all rows from the "Invoices" sheet, calculates the total amount, and formats a summary table. It then sends an email to my team with the summary attached.
+```python
+import os
+import requests
+import markdown
 
-### The Honest Limitation: Error Handling
+# Get environment variables
+token = os.getenv('HASHNODE_TOKEN')
+space_id = os.getenv('HASHNODE_SPACE_ID')
 
-The biggest drawback of using free-tier automation tools is error handling. When a scenario fails (e.g., an email format changes slightly), Make sends you an email notification. However, it doesn’t automatically retry or fix the issue. You have to manually intervene to correct the data and rerun the scenario. This means you need to check your automation dashboard at least once a week to ensure everything is running smoothly. It’s not entirely "set and forget," but it’s still far less work than manual entry.
+# Read the draft
+with open('draft.md', 'r') as f:
+    content = f.read()
 
-### Why This Works
+# Simple parsing (in production, you'd use a proper parser)
+title = content.split('\n')[0].replace('# ', '')
+body = content.replace(title, '').strip()
 
-This system eliminates repetitive tasks, reduces errors, and provides real-time data access. By using free tools, I’ve reduced my operational costs to zero, aside from the time spent building and maintaining the scenarios. It’s a simple, effective way to automate routine tasks without breaking the bank.
+# Prepare payload
+payload = {
+    "title": title,
+    "content": markdown.markdown(body),
+    "publishAs": "user",
+    "spaceId": space_id
+}
 
-### Getting Started
+headers = {
+    "Authorization": f"Bearer {token}",
+    "Content-Type": "application/json"
+}
 
-If you want to replicate this, start with Make’s free tier. Connect your Gmail and Google Sheets accounts, and build a simple scenario to test the flow. Once you’re comfortable, expand to more complex workflows. The key is to start small and iterate.
+# Send to Hashnode
+response = requests.post("https://hashnode.com/api/v1/posts", json=payload, headers=headers)
+
+if response.status_code == 200:
+    print("Published successfully!")
+else:
+    print(f"Error: {response.text}")
+```
+
+#### 3. Handle Errors and Retries
+Since this is free, you don’t get priority support. If Hashnode’s API is down, your script fails. I added a simple retry mechanism using the `tenacity` library to retry up to 3 times with exponential backoff.
+
+```python
+from tenacity import retry, stop_after_attempt, wait_exponential
+
+@retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=2, max=10))
+def publish_post():
+    # ... same code as above ...
+    pass
+```
+
+### The One Trade-Off
+
+The biggest limitation of zero-cost automation is **maintenance**. When Hashnode updates their API, your script breaks. You don’t have a dedicated account manager to call; you have to read the changelog and update your Python code. This takes time, but it’s a fair trade for saving $50–$100 a month.
+
+### Why This Works for Evergreen Content
+
+This system is perfect for evergreen articles because the content doesn’t change. Once the script is working, you can push new drafts without touching the automation logic. The content is stored in GitHub, which acts as a reliable backup. If Hashnode goes down, you still have your content in version control.
+
+### Final Thoughts
+
+Zero-cost automation isn’t about perfection; it’s about efficiency. By using free tools and accepting the responsibility of maintenance, I’ve built a system that scales with my output without scaling my costs. Start small, test your scripts locally, and then deploy to GitHub. You’ll be surprised how much you can automate for free.
