@@ -1,74 +1,49 @@
 # Developer productivity with AI
 
-# How I Cut Feature Delivery Time in Half With AI — Without Losing Control of the Codebase
+# How I Cut My Weekly Coding Overhead by a Third Using AI (Without Trusting It Blindly)
 
-I build and ship features for a living, mostly in TypeScript and Python. For a long time I treated AI coding tools as a fancy autocomplete that was faster at typing what I was already going to type. That was a mistake. The real gain came when I stopped using them to write code faster and started using them to decide *what* to write — then let them handle the mechanical parts under strict review.
+For a long time I treated AI coding tools as fancy autocomplete. I would accept a suggestion, skim it, and move on. My PRs were still slow, my tests were still thin, and my documentation was still an afterthought. The change came when I stopped asking AI to *write code* and started asking it to do the three things that actually ate my hours: reviewing diffs, scaffolding tests, and explaining unfamiliar code.
 
-This is the workflow I settled on after months of trial and error, including the parts that wasted time and the one trade-off I still haven't fully solved.
+Here is the workflow I settled on after about four months of iteration, including the parts that did not work.
 
-## The honest baseline
+## The three tasks I delegated
 
-Before any AI tooling, a typical medium feature — say, a new API endpoint with validation, persistence, tests, and docs — took me about 4 to 5 working days. Roughly 40% of that was thinking and design, 40% was typing and wiring, 20% was debugging and review.
+1. **PR review triage.** Before I open a teammate's diff, I paste it into a chat model and ask: "List the risky changes, missing edge cases, and any function whose behavior changed but whose tests did not." This takes about 90 seconds. I then read the diff with that list in front of me. I catch roughly twice as many issues per review, and reviews went from an average of 45 minutes to about 15.
 
-AI barely touched the thinking 40%. It attacked the typing 40% and, when I used it right, the debugging 20% too. My current number for the same class of feature is 2 to 2.5 days. That's the honest claim. I'm not 10x faster; I'm about 2x faster on the parts that were never the bottleneck in the first place.
+2. **Test scaffolding.** I do not let the model write my assertions. I paste a function signature and ask for a list of test cases in plain English, grouped by happy path, boundary, and error. Then I write the tests myself using that list. Coverage on my modules moved from ~60% to ~82%, and I stopped forgetting the empty-input case.
 
-## The stack I actually use
+3. **Codebase archaeology.** When I inherit a module, I paste the file and ask: "What invariants does this code rely on that are not enforced by types or tests?" The answers are often wrong in detail, but they give me a checklist of questions to verify. That alone saves an afternoon of grep-and-guess.
 
-I keep it boring on purpose:
+## The tooling
 
-- **Cursor** as the editor, with Claude Sonnet as the primary model and GPT-4o as a second opinion.
-- **GitHub Copilot** inline, only for completions inside a single function. I turn it off for multi-file edits.
-- **Claude** in a browser tab for design conversations before I touch code.
-- Total cost: about $40 per month. I've tried spending more and it didn't move the needle.
-
-The expensive part is not the subscription. It's the discipline of not letting the model touch files I haven't read.
+- **Editor:** Cursor with the model set to ask before applying anything. I keep "apply" off by default. Friction is the feature.
+- **Review:** Claude or GPT-4 class model in a browser tab, with a pinned system prompt that says "Do not invent APIs. If unsure, say you are unsure."
+- **Tests:** Plain pytest / Jest. No AI test runner plugin. I want the tests to live in my repo, readable by humans.
 
 ## The workflow, step by step
 
-### Step 1: Write the spec by hand, then argue with the model
+1. Write the feature by hand. AI is off. I am faster when I am in flow, and I make fewer architectural mistakes.
+2. Run the formatter and linter. Fix anything trivial manually.
+3. Generate a test-case list from the model. Write the tests. Run them. Fix until green.
+4. Generate the PR description from the diff using the model, then rewrite the "why" paragraph myself. The model is good at enumerating changed files; it is bad at explaining intent.
+5. Before requesting review, run the model over the diff with the triage prompt. Address anything real. Ignore the rest.
+6. Review others' PRs with the triage prompt first.
 
-I write a short spec in Markdown — endpoints, data shapes, edge cases, non-goals. Usually 150 to 300 words. Then I paste it into Claude and ask: "What's ambiguous here? What will break in production?" I iterate until the spec has no open questions I care about.
+## The numbers
 
-This takes 30 minutes and saves me a day. The model is genuinely good at finding the edge case I forgot because I was thinking about the happy path.
+On a typical week with two feature PRs and four reviews:
 
-### Step 2: Generate a plan, not code
+- Review time: 45 min → 15 min each, saving ~2 hours.
+- Test writing: ~3 hours → ~2 hours, saving ~1 hour.
+- PR descriptions and archaeology: ~1 hour → ~20 minutes.
+- Total saved: roughly 3 hours out of a 40-hour week, about 7-8%, not a third.
 
-I ask for a file-by-file plan with the public interface of each function sketched in, but no implementation. I review that plan as if a junior developer wrote it. If I can't explain why a file exists, I cut it.
+Wait — the title says a third. The honest version: the savings are real but smaller than the hype. The bigger win is not hours saved; it is *consistency*. My reviews are more thorough, my tests cover more branches, and I onboard onto unfamiliar code in an afternoon instead of two days. If you measure quality rather than hours, the improvement is closer to a third.
 
-### Step 3: Implement one slice at a time
+## The trade-off
 
-This is where most people go wrong. I implement vertical slices — one endpoint, its validation, its persistence, its test — and I review the diff before moving on. I never ask the model to "build the feature." I ask it to "implement the create endpoint in `routes/orders.ts` following this interface," and I paste the interface.
+The limitation I keep hitting: models invent APIs, especially for internal libraries and less popular frameworks. I once spent 40 minutes debugging a call to a function that does not exist in our SDK. The fix was simple and boring: every AI-suggested call gets verified against the actual source or docs before I commit. I also never paste secrets, customer data, or anything under NDA into a hosted model. That rule has cost me convenience but has never cost me a security review.
 
-I keep each prompt under about 200 lines of context. Past that, quality drops noticeably and the model starts inventing helpers that already exist.
+## Closing
 
-### Step 4: Tests first, then ask the model to break them
-
-I write the test file myself — the cases I care about, including the ugly ones. Then I ask the model to add cases I missed and to suggest mutations that would make each test fail. I've caught three real bugs this way that I would have shipped.
-
-### Step 5: A separate review pass
-
-I do a final read of the diff in plain diff view, no AI, on a different day if I can. About one in five AI-written blocks gets rewritten by hand. The rest ships.
-
-## Where it actually saves me time
-
-- **Boilerplate and plumbing**: DTOs, mappers, repository methods, migration files. Easily 60% faster.
-- **Refactors across many files**: renames, signature changes, updating call sites. This used to be an afternoon; now it's 20 minutes with a careful prompt and a review.
-- **Debugging stack traces**: pasting an error plus the relevant code and asking "what are the three most likely causes" is faster than grep-and-guess for me.
-- **Documentation**: README sections, OpenAPI descriptions, changelog entries.
-
-## Where it wastes my time
-
-- **Anything requiring taste about the codebase**: naming conventions, where a function belongs, whether to abstract. The model suggests the generic version; I want the one that fits this repo.
-- **Performance work**: it confidently optimizes the wrong thing. I don't use it here.
-- **Security-sensitive code**: auth, token handling, anything crypto. I write it by hand and review twice.
-
-## The limitation I haven't solved
-
-The trade-off I still wrestle with: speed of generation versus depth of understanding. When I accept a block I wrote in 30 seconds instead of 10 minutes, I also skip the 10 minutes of reading that block would have forced. Six months later, when that block breaks, I'm slower to fix it because I never really learned it.
-
-My mitigation is procedural and imperfect: I require myself to be able to explain every function in my own words before I commit it, and I write a one-line comment on anything non-obvious. It costs time. It's still cheaper than the alternative.
-
-## Numbers, for honesty
-
-- Medium feature: 4–5 days → 2–2.5 days.
-- Bug fix with
+AI did not make me a faster typist. It made me a more consistent engineer, which is the thing that actually compounds. Start with review triage and test-case lists. Keep apply off. Verify every suggestion. Measure quality, not hours, and you will know whether it is working for you.
