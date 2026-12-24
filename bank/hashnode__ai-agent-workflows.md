@@ -1,81 +1,159 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows Without Turning Them Into Chaos
+# Building Reliable AI Agent Workflows Without Turning Everything Into an Agent
 
-The first time I let an AI agent book a meeting, it booked three. Same person, same slot, three calendar invites. That failure taught me more about agent workflows than any demo ever did.
+An AI agent is useful when a task requires a model to choose what to do next, use tools, and adjust based on the results. It is not automatically better than a script or a single model call.
 
-The problem wasn’t the model. The problem was that I gave it a vague goal, too many tools, and no proof that it had actually done the right thing. After that mess, I started treating agent workflows like small production systems instead of clever prompts. The difference shows up in the details.
+I use agents for bounded workflows where the input can vary but the outcome is clear: triaging a support request, gathering information from approved sources, or preparing a draft for human review. For predictable tasks, I prefer ordinary code. A rule-based script is easier to test, cheaper to run, and less likely to improvise.
 
-## Start With a Task That Has a Clear Finish Line
+Here is the workflow structure I reach for when an agent is justified.
 
-I no longer build agents around goals like “research competitors” or “handle customer support.” Those phrases hide ten different decisions. Instead, I write a one-sentence completion condition before touching code:
+## 1. Define the job and its stopping point
 
-> “Given a company name, produce a JSON object with five fields: industry, estimated employee count, primary product, pricing model, and one source URL. If any field cannot be found, set it to null.”
+Start with a narrow job description. “Handle customer support” is too broad. “Classify a support message, retrieve the matching help article, and draft a response without sending it” is testable.
 
-That single sentence fixes the output shape, the fallback behavior, and the stopping point. The agent knows when it is done because I defined “done” before it started.
+I write down four things before choosing a model:
 
-## Cap the Toolset Per Step
+- **Input:** What does the agent receive?
+- **Allowed actions:** Which tools may it call?
+- **Output:** What must it return?
+- **Stop condition:** When is the task complete, or when must it ask for help?
 
-I used to connect every available tool to every agent and hope the model would choose wisely. It didn’t. In one audit, an agent with twelve tools chose the wrong one four times in a row because three of them did roughly the same thing.
+For example, a ticket-triage agent might receive a message and a customer ID. It can search a read-only knowledge base and label the ticket. It returns a category, a short rationale, and either a draft reply or an escalation reason. It cannot change billing details or send a message.
 
-Now I use a simple rule: no step gets more than three tools. If a task needs more, I split it into stages. A research stage might have “search web,” “fetch page,” and “extract pricing.” A writing stage might have “load template,” “insert citations,” and “render Markdown.” The model becomes much more reliable when the choice space is small enough to fit in working memory.
+The stop condition matters. Without one, an agent may keep searching, repeat tool calls, or produce an answer even when it lacks enough information.
 
-## Give the Agent a Scratchpad, Not Just a Chat History
+## 2. Keep the workflow small
 
-Long agent runs fail in a predictable way: the model forgets what it already did and repeats work. I fix this by requiring a structured scratchpad after every tool call. A simple Pydantic model works:
+A useful starting workflow has three parts:
+
+1. A model interprets the input and proposes an action.
+2. Application code validates and runs the action.
+3. A model or deterministic formatter turns the result into the required output.
+
+The model should not directly control the whole application. I keep permissions, retries, logging, and business rules in code, where they can be inspected and tested.
+
+A simple tool loop looks like this:
 
 ```python
-class StepResult(BaseModel):
-    tool_name: str
-    observation: str
-    confidence: float  # 0.0 to 1.0
-    next_action: str
+MAX_STEPS = 5
+
+for step in range(MAX_STEPS):
+    response = model.respond(
+        messages=messages,
+        tools=available_tools,
+    )
+
+    if response.tool_call is None:
+        return validate_final_answer(response.text)
+
+    tool_call = validate_tool_call(response.tool_call)
+    result = run_allowed_tool(tool_call)
+
+    messages.append(response.as_message())
+    messages.append(tool_result_message(tool_call.id, result))
+
+raise WorkflowLimitExceeded("Agent did not finish within five steps")
 ```
 
-The agent must fill this in before choosing the next step. It costs extra tokens, but it prevents loops. In one internal test, a five-step workflow dropped from an average of 9 tool calls to 5 after adding the scratchpad. Fewer calls meant lower cost and fewer chances to wander.
+The important details are not the loop itself. They are the boundaries around it:
 
-## Add a Verifier That Cannot Do the Work
+- `validate_tool_call` checks the tool name and arguments.
+- `run_allowed_tool` enforces permissions and applies timeouts.
+- `validate_final_answer` checks that the result matches the expected schema.
+- The step limit prevents an unbounded loop.
 
-The most useful pattern I adopted is separating the worker from the checker. The worker agent gathers information and proposes an answer. The verifier agent only sees the final answer and the raw evidence, never the worker’s reasoning. Its job is to ask three questions:
+I also set limits on input size, output size, and tool execution time. A workflow that cannot finish within its budget should fail clearly rather than consume resources indefinitely.
 
-1. Does the answer match the requested schema?
-2. Is every factual claim supported by the evidence?
-3. Are there contradictions between sources?
+## 3. Give tools narrow, explicit interfaces
 
-If the verifier fails any check, the workflow returns to the worker with a short repair prompt. I cap this loop at two retries. After two failures, the item goes to a human queue. That cap matters. Without it, agents can argue with themselves indefinitely while quietly burning tokens.
+Tool design has a large effect on agent reliability. A tool called `do_anything` gives the model too much room to act. A tool called `search_help_articles(query, limit)` is easier to reason about.
 
-## Put a Human Gate Before Anything Expensive or Public
+I prefer tools that:
 
-I keep one human approval point in every workflow that sends email, publishes content, spends money, or touches customer data. Not because the agent is always wrong, but because the cost of one wrong action is usually higher than the cost of one person clicking “approve.”
+- Have one purpose.
+- Accept typed, validated arguments.
+- Return structured results.
+- Expose only the permissions needed for the task.
+- Fail with clear errors the workflow can handle.
 
-My rule is simple: if an action is hard to undo, it gets a gate. The gate shows the proposed action, the evidence, and a one-line risk note. Review takes about fifteen seconds per item once the interface is clean.
+For example, a search tool could return:
 
-## Test With Boring Edge Cases, Not Happy Paths
+```json
+{
+  "results": [
+    {
+      "article_id": "refund-policy",
+      "title": "Refund eligibility",
+      "excerpt": "Refunds are available for qualifying purchases..."
+    }
+  ]
+}
+```
 
-My test set for an agent workflow contains twelve cases. Only two are normal. The rest include:
+It should not return an unfiltered dump of the entire database. Smaller, relevant results reduce noise and make the agent’s next decision easier to inspect.
 
-- A company with no public pricing
-- A page that loads JavaScript but has no readable text
-- Conflicting employee counts from two sources
-- A source URL that returns a 404
-- A name that matches three different companies
+For any action that changes external state—sending a message, issuing a refund, deleting a record—I add a separate approval step. In many workflows, the best agent is one that prepares an action for a person rather than carrying it out.
 
-I run these before changing prompts, tools, or models. If a new model scores higher on the happy paths but fails the edge cases, I don’t switch. Agent reliability is mostly edge-case behavior.
+## 4. Treat model output as untrusted input
 
-## The Trade-Off I Accept
+A model can return malformed JSON, invent a tool name, omit a required field, or provide arguments that do not match the task. I validate every response before using it.
 
-This approach makes workflows slower to build. A simple agent that “just works” in a demo can take a weekend to harden into something I trust. It also costs more per run because of verification, structured outputs, and retries. I accept that trade because the alternative is shipping something that occasionally produces confident nonsense at scale.
+For a structured response, define a schema such as:
 
-## A Minimal Workflow I Actually Use
+```json
+{
+  "category": "billing",
+  "confidence": 0.82,
+  "evidence": ["Customer asks about a duplicate charge"],
+  "next_action": "draft_reply"
+}
+```
 
-For a bounded research task, my final shape looks like this:
+Then check that:
 
-1. Receive input and validate it against a schema.
-2. Run research with no more than three tools.
-3. Write a structured scratchpad after each tool call.
-4. Produce a final answer in strict JSON.
-5. Run a separate verifier against evidence.
-6. Retry twice if needed, then escalate to a human.
-7. Log every step, including failures, for replay.
+- `category` belongs to an allowed set.
+- `confidence` is a number in the range from 0 to 1.
+- `evidence` contains text from the input or retrieved material.
+- `next_action` is permitted for this workflow.
 
-That is not glamorous. It is a small pipeline with clear boundaries. But after watching agents hallucinate three calendar invites, I have more faith in boring pipelines than clever autonomy.
+A schema check does not prove that an answer is correct. It catches structural problems and blocks some unsafe actions. I still need content-level checks, such as verifying that cited article IDs came from the search tool.
+
+## 5. Separate retrieval from reasoning
+
+When an agent needs internal information, I retrieve relevant material through an explicit search tool rather than asking the model to rely on memory. The search results become part of the workflow state and can be logged or inspected.
+
+For a small knowledge base, a basic sequence is:
+
+1. Normalize the user’s query.
+2. Search for a limited number of relevant records.
+3. Pass the records, with their IDs, to the model.
+4. Ask the model to answer only from those records.
+5. Check that any references in the response match retrieved IDs.
+
+This does not eliminate errors. The search can miss a useful document, and the model can misread a result. It does make the information path clearer: I can inspect what the agent actually saw.
+
+## 6. Add retries only for recoverable failures
+
+Retries are useful when a tool fails temporarily. They are not a general cure for a bad workflow.
+
+I distinguish between:
+
+- **Transient errors:** network timeouts or temporary service failures. A limited retry may help.
+- **Invalid requests:** malformed arguments or unsupported actions. Retrying the same request usually will not help.
+- **Insufficient information:** the agent should ask a question or escalate.
+- **Model uncertainty:** the workflow may request human review instead of producing a confident-sounding guess.
+
+For a network call, I might allow two retries with exponential backoff and a total timeout. For an invalid tool call, I return a clear error to the agent once and then stop if it repeats the mistake.
+
+I also make state-changing tools idempotent where possible. If a retry occurs after a timeout, an idempotency key can help prevent duplicate actions.
+
+## 7. Log enough to diagnose failures
+
+A useful trace records the workflow’s inputs and decisions without collecting more personal data than necessary. For each run, I want to know:
+
+- Which workflow version ran.
+- Which model and settings were used.
+- Which tools were called and with what validated arguments.
+- How long each step took.
+- Whether the run completed, failed, or
