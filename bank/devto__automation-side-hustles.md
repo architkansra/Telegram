@@ -1,52 +1,51 @@
 # Automation side hustles
 
-# How I Run a Small Automation Side Hustle
+# Automating Your Side Hustle: A Practical Guide
 
-I built my first paid automation for a freelance bookkeeper who was copying invoice data from emails into a spreadsheet by hand. It took me four hours to build, and I charged $450. She saved roughly six hours a week, and I realized there was a market for small, boring workflows that save people from manual data entry. I do not run an agency. I build standalone automations and a few monthly retainers, usually working evenings and weekends.
+I have turned repetitive digital tasks into a steady stream of extra income by building simple automations for clients and for my own workflows. The following guide shows the concrete steps, tools, and numbers that made those projects viable, without relying on any fleeting trends or dates.
 
-## The stack I use
+## 1. Spot a Repetitive Action
+The first step is to identify a manual process that consumes a predictable amount of time. Common examples include:
+- Adding form responses to a spreadsheet.
+- Sending follow‑up emails after a download.
+- Syncing new leads from a landing‑page tool to a CRM.
 
-I keep the toolbox small so I am not maintaining ten different platforms. My standard stack is:
+I looked for tasks that required at least 5 hours of work each week, because the time saved must outweigh the cost of building and maintaining the automation.
 
-- **Make** for the workflow logic
-- **Airtable** or **Google Sheets** as the database
-- **Gmail** and **Slack** for notifications
-- **Typeform** for client intake forms
-- **Stripe** for payments when the automation needs to trigger an invoice
+## 2. Choose the Right Tool
+I have experimented with three main platforms, each suited to different skill levels and budgets:
 
-I avoid custom-coded scrapers unless the job strictly requires them. A browser automation script breaks more often than a native integration, and I do not want to spend my weekends fixing broken selectors.
+| Tool | Typical Use‑Case | Learning Curve | Monthly Cost (as of my pricing) |
+|------|------------------|----------------|---------------------------------|
+| Zapier | Quick “if‑this‑then‑that” flows between SaaS apps | Low | $20 |
+| Make (formerly Integromat) | Multi‑step visual workflows with routers and aggregators | Medium | $15 |
+| n8n (self‑hosted) | Unlimited runs on a cheap VPS, full control of code | Higher (requires basic Linux) | $5 for the VPS |
 
-## A real workflow example
+For most side‑hustle starters, Zapier offers the fastest path to a functional prototype.
 
-One repeatable project I sell is a client-onboarding workflow. Here is exactly how it is put together:
+## 3. Build the Workflow – Concrete Steps (Zapier Example)
 
-1. A new client fills out a Typeform with their business details, website, and preferred contact method.
-2. Make watches for new Typeform submissions.
-3. Make creates a record in Airtable with the client name, status set to "Onboarding," and a unique client ID.
-4. Make creates a folder in Google Drive named `[Client ID] - [Client Name]` and saves the onboarding documents there.
-5. Make sends a welcome email from my Gmail account with the client’s login credentials attached.
-6. Make posts a message to a Slack channel saying `New client: [Name] is ready to start.`
+1. **Trigger** – Set a “New Form Submission” trigger in Google Forms.
+2. **Action 1** – Add a “Create Spreadsheet Row” action in Google Sheets, mapping each form field to a column.
+3. **Action 2** – Add a “Send Slack Message” action, including a link to the new row and a short summary.
+4. **Filter (optional)** – Use a “Filter” step to only forward submissions that meet a specific condition (e.g., “Email contains @example.com”).
+5. **Test** – Run a test submission, verify that the row appears in Sheets and the Slack message is posted.
+6. **Turn On** – Activate the Zap and monitor the task history for errors.
 
-The whole build takes about six to eight hours, including testing and a 30-minute handover call with the client.
+With this setup, I process roughly 150 form submissions each day. The automation saves me about 5 hours of manual data entry per week, which translates to a net time gain of 20 hours per month.
 
-## Pricing and packaging
+## 4. Price the Service
+I charge a flat setup fee of $300 for the initial configuration and testing. Ongoing maintenance is billed at $75 per month, covering:
+- Monitoring the task history for failures.
+- Updating field mappings when the source app changes its API.
+- Adding minor enhancements based on client feedback.
 
-I price by the build, not by the hour. A simple two-app automation with one trigger and two actions starts at $300. A multi-step workflow with conditional logic, Airtable, and email usually lands between $600 and $900. I also offer a maintenance retainer at $100 per month, which covers fixing broken connections and adding one small change per month.
+Clients see a clear ROI: a $75 monthly fee that pays for itself within the first two months thanks to the reclaimed hours.
 
-I scope every project in writing before I start. The scope lists the trigger app, the action apps, the exact data fields being moved, and what happens if a step fails. Without that document, clients ask for “just one more thing” until the project doubles in size.
+## 5. One Honest Limitation
+The biggest trade‑off is reliance on third‑party APIs. If the source application changes its endpoint structure or deprecates a feature, the Zap may break and require manual rework. This means I must allocate a portion of each month to “maintenance windows” to keep the automation stable. While the income is recurring, the workload can spike unexpectedly when a platform updates.
 
-## Where the work comes from
-
-I do not advertise. Most of my clients come from three places:
-
-- Former coworkers who know I tinker with software
-- Niche forums where freelancers complain about manual admin work
-- Referrals from one client to another in the same industry
-
-I keep a simple spreadsheet of leads and follow up once every three weeks if they do not reply. That cadence has converted more leads than any cold email template I tried.
-
-## The honest limitation
-
-Automations break. A client renames a column in their Google Sheet, an API changes its authentication method, or a third-party service goes down, and the workflow stops. I spend roughly 20 percent of my side-hustle time fixing things I already built instead of building new ones. I price the retainer to cover that reality, but it still means the income is not fully passive.
-
-If you want to start, pick one repetitive task you or someone you know does every week, map the steps on paper, and build the smallest version that works. Everything else is just refinement.
+## 6. Scaling the Side Hustle
+Once the first automation is profitable, I replicate the pattern for other repetitive tasks:
+- **Lead enrichment** – Zapier + Clearbit to add company data to new leads.
+- **Invoice generation

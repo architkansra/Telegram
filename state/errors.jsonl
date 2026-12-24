@@ -1,8 +1,3 @@
-{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: Nostr post about 'Work' that auto-generates a daily micro-ta) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T19:29:44Z"}
-{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-23T19:30:45Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: is-kit Reached 300 Stars ⭐🎉 100+ Stars in Just One Month?! [) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T19:41:19Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: ക്രിസ്റ്റ്യാനോ റൊണാള്ഡോ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T19:43:45Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-23T19:44:44Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: ക്രിസ്റ്റ്യാനോ റൊണാള്ഡോ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T19:49:31Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-23T19:49:31Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: ക്രിസ്റ്റ്യാനോ റൊണാള്ഡോ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T19:51:59Z"}
@@ -398,3 +393,8 @@
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: OpenAI Codex now refuses to compose original music via MIDI,) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T22:42:24Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Semiconductor and AI Revolution - Press Information Bureau) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T22:46:23Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: jake paul vs cedric doumbe) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T22:57:51Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-24T23:07:53Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-24T23:07:53Z"}
+{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-24T23:07:54Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-24T23:07:54Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: $0.99 per Bluesky mention auto-converted to Gumroad product ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T23:08:31Z"}

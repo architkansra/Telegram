@@ -32,11 +32,11 @@
   "last_commit": "2adcd528b852848a8b857966cf09289da9d1bc7d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "jake paul vs cedric doumbe",
+    "topic": "$0.99 per Bluesky mention auto-converted to Gumroad product links via Gemini",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -171,7 +171,8 @@
     "bjp-mp-baijayant-panda-introduces-bills-on-ai-deepfakes-chil": 1798149640.7843313,
     "openai-codex-now-refuses-to-compose-original-music-via-midi-": 1798152144.3492043,
     "semiconductor-and-ai-revolution-press-information-bureau": 1798152383.6540961,
-    "jake-paul-vs-cedric-doumbe": 1798153071.16694
+    "jake-paul-vs-cedric-doumbe": 1798153071.16694,
+    "0-99-per-bluesky-mention-auto-converted-to-gumroad-product-l": 1798153711.0541072
   },
   "warmup": {
     "last_run": "2026-12-24 23:01",
