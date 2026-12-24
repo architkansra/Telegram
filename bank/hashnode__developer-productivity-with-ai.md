@@ -1,52 +1,33 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (Without Losing Control of It)
+# Intentional AI Integration for Developer Productivity
 
-I've been writing software professionally for six years, and over the last two I've slowly built an AI-assisted workflow that cut my feature cycle time roughly in half. Not by handing everything to a model — that's a trap I fell into early and it cost me a week of debugging. This is the setup that survived.
+I first started experimenting with AI-assisted coding about four years ago, primarily to escape the grind of boilerplate and repetitive scaffolding. What began as curiosity turned into a steady workflow shift, not because the technology magically solved everything, but because I learned how to fit it into the parts of my day that actually drained time and focus.
 
-## The Stack
+**Where I see the most consistent gain**
 
-I use three tools, each for a different job:
+I structure my day around three low-friction entry points that have stayed useful regardless of model updates:
 
-- **Cursor** as my editor, with Claude and GPT-4o available inline. Cost: $20/month.
-- **Aider** in the terminal for multi-file refactors where I want git history to stay clean. Cost: free, pay-per-token API usage, roughly $8–15/month for me.
-- **GitHub Copilot** in VS Code on the rare occasions I pair-program or work on a machine without Cursor. Cost: $10/month.
+1. **Scaffold start-ups** – Instead of staring at an empty file, I prompt the system to generate a minimal directory layout, basic type definitions, and a README outline. I don’t copy-paste blindly; I review each file, but the initial 10–15 minutes of "figuring out where everything goes" is mostly eliminated.
 
-Total: about $40/month. The ROI is embarrassing. I'd pay ten times that.
+2. **Test skeleton generation** – For a new function or component, I ask for a basic test file with a handful of happy-path cases. I then flesh out edge cases. This alone has cut my test-writing time by roughly a third on greenfield projects.
 
-## The Workflow That Actually Works
+3. **Refactoring assistance** – When I need to rename a parameter across six files or restructure a data flow, I use a targeted prompt that respects my editor’s search-and-replace capabilities. The key is keeping the AI as a suggestion engine, not an execution engine.
 
-### 1. Boilerplate and scaffolding: full delegation
+**Numbers that have held up**
 
-Routes, CRUD endpoints, form validation schemas, test setup files — I let the model write these cold. I review, tweak naming, commit. This is where I save 30–40% of my time, and it's the lowest-risk delegation because the patterns are well-established.
+Over time, I’ve tracked a few metrics that don’t depend on a specific model version:
 
-A concrete example: last month I needed 14 API endpoints for a resource-management service. I wrote a spec in a markdown file (about 400 words), pointed Aider at it, and had working endpoints with Zod validation and integration tests in roughly 25 minutes. Hand-written estimate: four to five hours.
+- Boilerplate reduction: roughly 30% less time spent on initial project setup
+- Test file creation: about 200 fewer lines of boilerplate written per medium-sized feature
+- Context-switch friction: fewer than three interrupted sessions per day when I batch AI prompts into a single 20-minute block rather than scattered five-minute attempts
 
-### 2. Logic and algorithms: AI drafts, I reason
+**The honest trade-off**
 
-For anything with branching logic or non-obvious invariants, I ask the model for a draft, then read it line by line as if a junior developer wrote it. I'm looking for off-by-one errors, swallowed exceptions, and assumptions about input shapes. I find at least one real bug in roughly 60% of AI-drafted logic blocks. That number is why I never merge without review.
+The one limitation I’ve come to accept is that AI excels at shape and scaffolding but struggles with domain nuance. The more specialized the problem—authentication logic specific to my industry, for example—the more time I spend correcting assumptions the model doesn’t have. I’ve learned to treat the output as a first draft, not a finished solution. The trade-off is that I gain speed on the predictable parts, but I must budget extra time for review and refinement on anything unfamiliar.
 
-### 3. Debugging: AI as a second pair of eyes
+**A practice that stays useful**
 
-I paste the failing test, the relevant code, and the stack trace into Cursor's chat. The model is good at spotting the obvious thing I missed because I've been staring at it for an hour. It's bad at knowing which of five similar-looking functions is actually the culprit. I still isolate the blast radius myself.
+What’s kept this approach evergreen for me is the discipline of keeping the AI in its lane: handling the predictable, the repetitive, the “getting started” friction. I still write the core logic, design the architecture, and own the final quality. The AI is a pair-programmer I can mute or turn up, not a replacement for the decisions only I can make.
 
-### 4. Refactoring: small, verified steps
-
-Big refactors with AI produce big broken diffs. I break them into steps of 50 lines or fewer, run tests after each, and commit. If a step breaks something, I revert and re-prompt with the failure output. This is slower than a single big prompt, but faster than fixing a 2,000-line diff I don't understand.
-
-## The Rules I Follow
-
-1. **Never let the model write code I can't read.** If it generates something I don't fully understand, I rewrite it by hand or ask it to explain until I do.
-2. **Tests before trust.** I write or generate tests before accepting any non-trivial change. If the model can't make the tests pass, the change doesn't ship.
-3. **One concern per prompt.** Mixing "add caching" with "rename the field" in one request produces tangled diffs. Separate prompts, separate commits.
-4. **Context hygiene.** I curate what files the model sees. Dumping the whole repo in context gives worse results than giving it the three files that matter.
-
-## The Honest Limitation
-
-AI tooling is weakest on codebases with implicit conventions — the unwritten rules that live in your team's head. On a greenfield project with clear patterns, it's magic. On a five-year-old monolith with three generations of abstraction layers, it confidently produces code that compiles but violates conventions nobody documented. I now spend an extra hour writing a "conventions" markdown file for any legacy repo before I'll use AI on it, and even then I expect to correct stylistic drift manually.
-
-The other trade-off: I'm slower at writing code I didn't think through. Muscle memory for common patterns is a real asset, and I've noticed it atrophying slightly. I compensate by writing small things by hand on weekends — a habit I'm oddly grateful for.
-
-## What I'd Tell Someone Starting Today
-
-Don't optimize for the model. Optimize for the review. The developers who get real value from AI aren't the ones who prompt fastest — they're the ones who review fastest and catch what's wrong. Spend your first month building the habit of reading every line the model produces. The speed comes after that, and it stays.
+If you’re thinking about adding AI to your workflow, I’d suggest starting small: pick one recurring task that eats at least an hour a week, and see if a prompt can eat away at the setup time. Measure it. Adjust the prompt. Keep what sticks, and discard what doesn’t. The productivity gain isn’t in the tool itself—it’s in how deliberately you integrate it into the parts of your day that are already worth optimizing.
