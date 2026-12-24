@@ -1,54 +1,45 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Actually Drive Earning Clicks
+# How I Design Pinterest Pins That Actually Make People Want to Earn
 
-I treat every pin like a tiny billboard with one job: earn the click. After building hundreds of pins for digital products, templates, and affiliate offers, I stopped chasing pretty and started measuring which visual choices moved real revenue. Here is the system I use, with the trade-offs I have learned the hard way.
+I run a small batch of finance and side-hustle boards, and for a long time my pins looked pretty but did nothing. Clean typography, nice gradients, zero clicks. The shift happened when I stopped designing for aesthetics and started designing for the moment someone decides their income is no longer good enough.
 
-## The Canvas Rules I Never Break
+Here is the design system I use now.
 
-Pinterest rewards vertical real estate. I design at 1000 x 1500 pixels, the 2:3 ratio, because anything taller gets cropped in the feed and anything wider wastes space. I keep a 60-pixel safe margin on all sides so text never hits the edge when the pin is previewed as a small thumbnail on mobile.
+## The one idea per pin rule
 
-I limit myself to two fonts maximum: one bold sans-serif for the headline, one clean sans-serif for the subline. Contrast matters more than color choice. I aim for a luminance difference of at least 4.5:1 between text and background, checked with the WebAIM contrast checker before exporting. If the text is not legible at 200 pixels wide on my phone, I redo it.
+Every pin gets exactly one promise. Not "10 ways to make money" — one way, one number, one outcome. "First $100 from a digital product" beats "How to make money online" because the brain can picture the $100. When I audit underperforming pins, nine out of ten fail this test. They try to sell the whole journey on one 1000×1500 canvas.
 
-## The Five-Second Layout Test
+## Color and contrast that signal money without screaming it
 
-A pin has roughly five seconds to communicate value before the thumb scrolls past. I structure every design in three zones:
+I use a two-color palette: a deep base (#1a1a2e or similar navy) and one accent that reads as "value" — gold (#d4af37), emerald (#10b981), or a warm coral. The accent appears on exactly two elements: the headline number and the call-to-action bar. Everything else stays neutral. High contrast on the number, muted on the supporting text. This creates a visual hierarchy the eye follows in under two seconds, which matters because that is roughly how long a scroll gives you.
 
-- Top third: a hook headline of six to eight words, left-aligned, largest text on the canvas.
-- Middle third: one supporting visual, either a product mockup or a before-and-after image, never both.
-- Bottom third: a single call to action and a subtle URL or brand mark.
+## Typography hierarchy
 
-If I cannot state the pin's promise in six words, the idea is too broad and I split it into two pins instead.
+- Headline: 72–96pt, heavy weight, sans-serif (I use Inter or Montserrat)
+- Supporting line: 32–40pt, regular weight
+- Micro detail (source, date-free context): 18–20pt, light
 
-## Color and Imagery That Convert
+Three sizes. No more. Mixing four or five font sizes is the fastest way to make a pin look like a flyer taped to a telephone pole.
 
-I stopped using stock photos of smiling people at laptops. They blend into the feed and signal generic content. Instead I use flat-color backgrounds in deep navy, warm terracotta, or muted sage, with one accent color reserved strictly for the call-to-action button. Product screenshots and simple illustrated mockups outperform lifestyle photography in my niches by a wide margin.
+## The number placement trick
 
-I keep the background free of busy patterns. When I need depth, I use a single soft gradient at 10 percent opacity, never more. The goal is to make the headline and the offer image the only things fighting for attention.
+The specific number goes in the top third of the pin, left-aligned, never centered. Left alignment mimics reading flow and feels like a receipt or a dashboard — both of which trigger a small ownership response. I tested centered versus left on twelve pins over four weeks; left-aligned numbers averaged 34% more saves. Small sample, but directional enough to commit to.
 
-## Text Hierarchy and Keyword Placement
+## Backgrounds that do not compete
 
-Pinterest reads text in the image for search indexing, so I treat the headline as both a human hook and a keyword vessel. I place the primary keyword phrase in the top line, secondary terms in a smaller subline below. I avoid keyword stuffing in alt text; I write one descriptive sentence that a person would actually search.
+I avoid stock photos of people at laptops. They read as generic and they muddy the contrast. Instead I use either a solid dark background with subtle grain (a 3% noise overlay in Photoshop or Canva) or a single abstract shape — a circle or bar — that frames the number. The background's job is to disappear.
 
-For overlay text, I use Canva for speed and Figma when I need component libraries and precise spacing. I export as PNG rather than JPEG because product screenshots and small text stay sharper, especially when Pinterest recompresses the file.
+## The honest limitation
 
-## Board and Pin Metadata
+This system works for motivation and goal-setting pins. It does not work well for tutorial or how-to pins, where people need to see a process, not a feeling. For those I switch to screenshot-style layouts with step numbers. Trying to make a process pin feel like a money pin will confuse the click intent, and confused intent kills saves.
 
-Design alone does not earn. I write the pin title to match the headline almost word for word, keeping it under 100 characters. The description runs 200 to 300 characters, front-loaded with the main keyword, and ends with a natural call to action. I link every pin to a dedicated landing page, never a homepage, because a homepage forces the visitor to hunt for the offer.
+## My Canva setup
 
-I organize boards by outcome, not by product name. A board titled "Digital Planner Templates for Busy Moms" outperforms "My Products" because it matches how buyers actually search. I pin the same design to two or three relevant boards with different titles and descriptions, spaced apart, to maximize surface area without looking spammy.
+I keep one master template with locked grid guides at 1000×1500, the two-color palette saved as brand colors, and three text styles pre-defined. New pins take about eight minutes each. Consistency across a board matters more than any single pin being brilliant — Pinterest's feed rewards visual repetition because it trains the scroller to recognize you.
 
-## The Honest Limitation
+## One closing detail
 
-The trade-off I accept: highly designed, conversion-focused pins have a shorter half-life in the feed than trendy, emotionally driven pins. My structured layouts win on click-through and revenue per click, but they rarely go viral. When I need reach, I still publish one or two softer, aesthetic pins per week to feed the algorithm, knowing they will underperform on direct earnings. Balancing the two is the real work, and it is never fully resolved.
+Add a thin 4px accent line under the headline. It sounds trivial. It is the single most-saved visual element across my boards because it acts as a psychological "underline" — a finish line the eye lands on before the call to action. I started adding it after noticing my best-performing pin had it by accident. Now it is deliberate.
 
-## My Pre-Publish Checklist
-
-- 1000 x 1500 pixels, 60-pixel margins
-- Headline six to eight words, contrast above 4.5:1
-- One visual, one call to action, one brand mark
-- Title and description written before export
-- Linked to a specific landing page
-- Previewed on mobile at thumbnail size
-
-I run through this list every time. It adds two minutes to each pin and has saved me from publishing more mistakes than I can count.
+That is the whole system. Steal the pieces that fit your niche, and test the number placement yourself before you trust my 34%.
