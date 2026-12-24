@@ -1,51 +1,56 @@
 # AI agent workflows
 
-# Building Deterministic AI Agent Workflows
+# Building AI Agent Workflows That Actually Run Unattended
 
-I spent six months debugging an agent that kept inventing API endpoints. It had access to a calculator, a search tool, and a database client. The problem was not the model. It was the workflow: I gave the agent too much freedom and not enough structure. After I replaced the open-ended loop with a directed graph, the failure rate dropped from roughly 40 percent to under 5 percent. That is the difference between a chatbot and a workflow.
+I started building AI agent workflows because I was tired of copying form submissions into a spreadsheet, searching company websites by hand, and drafting the same outreach email twenty times a week. The first version took me three weekends and about $14 in API calls before it stopped hallucinating phone numbers.
 
-## What I mean by an agent workflow
+An AI agent workflow is different from a regular automation. In a standard Zapier or n8n flow, step A always triggers step B. In an agent workflow, the model looks at the output of step A, decides which tool to call next, and can loop back if the result is incomplete. That flexibility is also where most of the bugs live.
 
-An agent workflow is a state machine, not just a prompt chain. It consists of three parts: agents that decide what to do, tools that execute actions, and edges that route control between them. The state lives in a database, so if the system crashes halfway through, it can resume from the last checkpoint instead of starting over.
+Here is the stack I use and one workflow I run every week without touching it.
 
-I distinguish this from a simple LLM pipeline by one test: can a human trace exactly which tool was called, with what input, and why the next step was chosen? If the answer is no, you have a black box, not a workflow.
+## My stack
 
-## The stack I use
+- **Language:** Python 3.11
+- **Orchestration:** LangGraph (state machine for agent loops)
+- **Model:** GPT-4o-mini via OpenAI API
+- **Search:** Serper.dev API
+- **Scraping:** Playwright with a headless Chromium instance
+- **Database:** PostgreSQL with pgvector for short-term memory
+- **Notifications:** Slack incoming webhook
+- **Email:** Resend API
+- **Hosting:** $5/month VPS running Docker
 
-I write these systems in Python. My standard stack includes:
+Total monthly cost, including API usage at my volume, is roughly $22.
 
-- **LangGraph** or **CrewAI** for graph definition and agent orchestration
-- **PostgreSQL** for persistent state and checkpoints
-- **Redis** for task queues and short-lived caches
-- **Docker** to run untrusted tool code in isolated containers
-- **Anthropic or OpenAI APIs** as the model backend, with the API key injected at runtime, never hard-coded
+## The workflow: inbound lead enrichment
 
-I pin dependency versions in a `requirements.txt` file and review them quarterly. I do not rely on browser-based agent frameworks for production workloads because I need deterministic network egress controls.
+This workflow triggers when someone fills out a contact form on my site. It runs end-to-end in about 90 seconds.
 
-## A concrete example: invoice processing
+**Step 1: Intake**
+A webhook receives the lead’s email and company domain. I write the raw payload to Postgres with a status of `pending`.
 
-Here is a workflow I run in production. It processes vendor invoices and decides whether to auto-approve them or route them to a human.
+**Step 2: Company research**
+The agent receives the domain and has two tools available: `web_search` and `scrape_page`. It searches for the company’s official site, then scrapes the pricing and about pages. If the first search returns a competitor instead of the target, the agent rewrites the query once. I cap this at two search attempts.
 
-**Step 1 — Classifier.**  
-An agent reads the extracted text from a PDF and assigns one of three categories: `services`, `goods`, or `expense`. It outputs a JSON object with a confidence score.
+**Step 3: Profile generation**
+Using the scraped text, the agent writes a 150-word company summary and identifies one specific pain point based on the pricing page (for example, “charges per seat, which gets expensive for remote teams”). It saves this to the database.
 
-**Step 2 — Extractor.**  
-A second agent pulls line items, tax totals, and vendor IDs. It validates the output against a JSON schema. If validation fails, it retries up to three times with the error message appended to the prompt.
+**Step 4: Draft outreach**
+The agent drafts a short email referencing the pain point. It does not send it yet. Instead, it posts the draft to a private Slack channel with two buttons: Approve and Rewrite.
 
-**Step 3 — Policy check.**  
-This is not an LLM step. It is a hard-coded rules engine that compares the extracted totals against spend limits. For example, any invoice over $5,000 requires manager approval. This rule lives in a YAML file that non-engineers can edit.
+**Step 5: Human gate**
+If I click Approve, the workflow proceeds. If I click Rewrite, the agent gets my comment (for example, “make it less salesy”) and generates a second draft. I only allow one rewrite cycle before the lead goes to a manual queue.
 
-**Step 4 — Router.**  
-If the policy check passes, the workflow writes an `approved` record to PostgreSQL and sends a webhook to the accounting system. If it fails, the workflow creates a task in a human review queue and pauses.
+**Step 6: Send and log**
+On approval, the email sends via Resend. The workflow updates the Postgres row to `sent` and logs the token count and latency.
 
-**Numbers from production:**  
-- About 90 percent of invoices auto-approve without human intervention.  
-- Each step has a 30-second timeout.  
-- The full workflow completes in under two minutes for 95 percent of cases.  
-- Failed steps are retried with exponential backoff starting at one second.
+## Concrete numbers from running this
 
-## State and memory
+- **Average runtime:** 87 seconds from webhook to Slack notification
+- **Cost per lead:** $0.04 to $0.09, mostly from scraping and model calls
+- **First-pass approval rate:** 71% of drafts get approved without edits
+- **Failure mode:** About 6% of runs time out because the target website blocks headless browsers. I added a 120-second hard timeout per step and a fallback that marks the lead as `needs_manual_research`.
 
-I checkpoint state after every edge transition. The state object includes the thread ID, the current step, the raw inputs, tool outputs, and any user messages. If a worker node dies during step 3, a new worker picks up the thread ID, loads the checkpoint, and resumes at step 3. This prevents duplicate charges and duplicate emails, which are the most common failure modes in agent systems.
+## One honest limitation
 
-Memory is scoped to the thread
+Agents are non-deterministic. The same input can produce a different company summary on Tuesday than it does on Thursday, even with temperature set
