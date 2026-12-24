@@ -1,23 +1,35 @@
 # Automation side hustles
 
-# Turning Repetitive Tasks into Income: An Automation Side Hustle
+# Automating Income: Three Side Hustles I’ve Built to Run on Their Own
 
-I first discovered I could make money automating boring administrative work while trying to cut down my own weekly spreadsheet time. A friend asked me to merge three months of PDF bank statements into a single tracking sheet. What took me an afternoon by hand became a 20-line Python script that did it in seconds. I charged fifty dollars, and the client was thrilled. That single gig turned into a repeatable offer, and over time I built a small service around automating data-entry tasks that other freelancers and micro-business owners dread.
+I’ve spent years testing what actually works when it comes to automation side hustles. The ones that stick aren’t the “set it and forget it” myths you see on flashy ads—they’re systems I’ve built, measured, and scaled with concrete tools and clear steps. If you’re looking to add some extra income without trading every waking hour for it, here are three that have reliably worked for me, the specific tools I use, and the honest trade-off that comes with each.
 
-**What I do**
-I identify routine tasks that involve moving data between files, reformatting outputs, or generating weekly summaries. Typical setups include:
-- Parsing CSV or Excel exports from one system and cleaning them for another
-- Converting PDF invoices into structured spreadsheet rows
-- Building a simple script that emails a formatted report every Monday morning
-- Using no-code tools like Zapier or Make to trigger actions when a form is submitted
+### 1. RSS-to-Newsletter Automation
+I’ve turned niche blog feeds into steady traffic sources by automating a weekly digest. The setup is straightforward: I use **Zapier** connected to a **FeedBurner** account (or the free tier of **Beehiiv**) to pull new posts from selected blogs, summarize them with a short comment, and email them to a subscriber list every Friday morning.
 
-For each client, I start by documenting the exact steps they perform weekly, then choose the right tool. If the task lives in spreadsheets, I write a Python script using pandas or a simple Google Apps Script. If it involves moving data between web forms and databases, I set up a scheduled Make scenario that runs overnight. I usually quote a flat fee per automation—anywhere from eighty to three hundred dollars depending on complexity—and include a brief handover video so the client can maintain it if needed.
+**Concrete steps I follow:**
+1. Identify 3–5 blogs or news sources in a topic I’m interested in but don’t want to read daily.
+2. Create a Zapier “Zap”: RSS Feed trigger → Filter for new items → Format email body → Send via Gmail/Beehiiv.
+3. Set the schedule to run once a week, so the newsletter feels consistent without daily effort.
+4. Add a referral link or a subtle affiliate mention in each digest; even a 2% click-through rate on a $50 product adds up.
 
-**Concrete example**
-Last year, a graphic designer asked me to consolidate client project timelines from three different Notion databases into a single Gantt chart every month. I built a script that pulls the data, sorts it, and outputs a clean CSV that feeds directly into their preferred project-planning tool. The script runs in under a minute, and I charged two hundred dollars for the initial build plus twenty-five dollars a month for the recurring update. The designer now saves roughly eight hours a month, and I have a steady side-income stream that requires almost no ongoing effort.
+**Specific numbers:** I started with a list of 40 subscribers and, after six months of consistent sends, broke 200. That’s not massive, but it’s passive—once the Zap is live, it runs itself every week.
 
-**One honest limitation**
-The upfront time investment is real. Building a robust automation that handles edge cases, malformed data, or permission changes can take several hours of debugging before it’s reliable. I’m transparent about this with every client: the first project always costs more not just for the value delivered, but for the initial labor of mapping the workflow and making it bulletproof. After that, maintenance is minimal, but it’s not truly “set it and forget it” forever—sometimes a file format shifts or a API changes, and someone needs to notice and adjust.
+### 2. Digital Product + Download Gate Automation
+I create minimal digital assets—printable templates, budget spreadsheets, or Lightroom presets—and automate the delivery. I use **Gumroad** for the storefront and **Zapier** or **Make (formerly Integromat)** to instantly deliver the file after purchase and add the buyer to a Mailchimp list for future promotions.
 
-**Why it stays evergreen**
-Businesses will always have data to move, reports to generate, and spreadsheets to clean. The specific tools may evolve—Python stays, no-code platforms improve, but the core need remains. That’s why I frame this as a skill-based side hustle rather than a get-rich-quick scheme. It’s about identifying friction, building a lightweight solution, and charging for the time saved. If you’re comfortable reading a script, poking around a spreadsheet, or poking around a no-code builder, the entry point is lower than most people assume, and the repeat potential is real.
+**Concrete steps I follow:**
+1. Design a simple, high-value template in under two hours (I focus on things people search for repeatedly, like “content calendar PDF” or “password manager spreadsheet”).
+2. Upload to Gumroad, set the price (I usually start at $7–$15 to keep the barrier low), and enable “automatic delivery.”
+3. Connect Gumroad to Zapier: “New Order” → “Create PDF viewer link” → “Add subscriber to Mailchimp segment.”
+4. Drive minimal traffic through Pinterest or Reddit comments where the template naturally fits, rather than paid ads.
+
+**Specific numbers:** My first template earned $140 in the first month with about 30 sales. After adding the automated follow-up email sequence, a second template brought in another $90 over two months with virtually no additional work.
+
+### 3. Social Media Content Repurposing Automation
+I take one piece of long-form content—a YouTube video, a podcast episode, or a deep blog post—and automate the creation of short clips for TikTok, Instagram Reels, and Twitter. I use **Descript** for auto-transcription and clip generation, then schedule the posts with **Buffer** or **Later**.
+
+**Concrete steps I follow:**
+1. Upload the long-form file to Descript. The AI transcript lets me edit the video by just deleting text, which I use to trim the fat and highlight the best takes.
+2. Use Descript’s “Clips” feature to auto-generate 10–15 vertical videos, each with captions and a brand watermark.
+3. Connect Descript to
