@@ -1,6 +1,3 @@
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: nothing phone 4c specs", "ts": "2026-12-24T10:16:04Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): nothing phone 4c specs", "ts": "2026-12-24T10:16:04Z"}
-{"type": "reserve_brain_used", "id": "pollinations", "work": "pollinations", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T10:17:43Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-24T10:17:43Z"}
 {"type": "reserve_brain_used", "id": "pollinations", "work": "pollinations", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T10:17:55Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-24T10:17:55Z"}
@@ -398,3 +395,6 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-24T13:18:11Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-24T13:18:51Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-24T13:19:25Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Testing AI Systems: Same Techniques on a Different", "ts": "2026-12-24T13:19:56Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T13:20:38Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 6/30, queue total 4, bank total 0", "ts": "2026-12-24T13:23:11Z"}

@@ -36,7 +36,8 @@
     "until": 1798139599.495643,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -181,7 +182,7 @@
     "capability-institutions-and-gendered-ai-transitions-in-india": 1798116233.6494977
   },
   "warmup": {
-    "last_run": "2026-12-24 12:53",
+    "last_run": "2026-12-24 13:23",
     "spent": 6,
     "queue_posts": 4,
     "bank_posts": 0
