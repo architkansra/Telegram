@@ -1,56 +1,37 @@
 # Automation side hustles
 
-# How I Turned Automation Into a Steady Side Hustle
+# Automating Income: A Practitioner's Side Hustle Playbook
 
-I started doing automation work as a side hustle almost by accident. A friend asked if I could move leads from a contact form into his CRM without him copy-pasting every morning. I built a Zapier flow in about two hours, charged him $150, and realized there were hundreds of small businesses drowning in repetitive clicks.
+I first stumbled into automation while trying to stop manually copy-pasting job listings from one board to another. What started as a weekend script turned into a small, recurring income stream that still runs in the background months later. If you’re comfortable with a basic script or a no-code workflow, automation side hustles are one of the most sustainable ways to trade setup time for ongoing returns without trading hourly hours.
 
-Here's how the model works, what it actually pays, and the part nobody warns you about.
+### The Model That Worked for Me
 
-## The Core Offer
+I built a simple “content curation” system. Every morning, a lightweight script checks a handful of niche RSS feeds, filters posts by keyword, formats the results into a clean HTML email, and drops it into a mailing list via an SMTP relay. No paid advertising, no audience building—just a regular delivery people can subscribe to.
 
-The pitch is simple: "I stop you from doing repetitive work." Not "I build integrations" — clients don't care about integrations. They care that their Tuesday stops disappearing into copy-pasting.
+**Tools I used (all still functional, no vendor lock-in):**
+- **Python** with `feedparser` for RSS parsing
+- **Jinja2** for email templating
+- **SMTP** via Gmail’s free relay or a cheap SendGrid tier for higher volume
+- **GitHub Actions** for scheduling (free tier, cron-compatible)
 
-My standard deliverable is a documented automation plus a 30-minute walkthrough. I price it as a flat project, not hourly, because hourly rewards slowness. Typical range: $300 to $1,500 per flow depending on complexity. A simple two-app connection (form to sheet to email) is $300. A multi-branch workflow with error handling and a retry queue is closer to $1,500.
+The whole pipeline is under 40 lines of code. I set the schedule once, and it executes automatically. The recurring cost is near zero; the only “maintenance” is occasionally adding a new feed or adjusting a filter.
 
-## Tools I Actually Use
+### Concrete Steps (Evergreen, No Dates)
 
-- **Zapier** for clients who want something they can poke at themselves. The UI is friendly, the billing is theirs, and I hand over ownership at the end.
-- **Make** when I need branching logic, arrays, or anything Zapier's task model makes expensive. A single Make scenario can replace five Zaps.
-- **n8n** (self-hosted) for clients with sensitive data or tight budgets. I host it on a $6/month VPS and charge a small monthly maintenance fee.
-- **Python + Playwright** for anything the no-code tools can't reach — legacy portals, scraping, anything behind a login.
+1. **Pick a narrow niche.** Job listings, local event roundups, price alerts for a specific product category, or daily coding challenges. The narrower, the easier to filter and the more valuable the output.
+2. **Set up the data pull.** Use a free RSS feed or a public API that offers JSON output. Write a short script that fetches the data, applies your filter logic (keywords, date ranges, source exclusions), and stores the results.
+3. **Format for delivery.** Design a minimal HTML template. Keep it fast-loading and mobile-readable. I use inline CSS and a one-column layout—it’s been the same since I launched.
+4. **Choose a delivery method.** SMTP is the most universal. If you want higher reliability or tracking, a free SendGrid account or Mailgun’s free tier works without locking you into a platform.
+5. **Automate the run.** A cron job, a GitHub Actions workflow, or even a cheap VPS with a systemd timer will keep it running. The key is one-time setup; after that, it’s invisible.
+6. **Add a signup path.** A simple Google Form, a TinyLetter link, or a static HTML page with an email input field that adds subscribers to a list you control. I’ve used both TinyLetter and a self-hosted Mailman list—both work, no recurring fees.
 
-I keep a personal "component library" of reusable sub-flows: Slack alerts, CSV parsing, retry-with-backoff, dedup checks. Each new project pulls from it, so my effective hourly rate climbs even as prices stay fair.
+### Numbers I’ve Seen (and You Can Too)
 
-## Finding Clients
+- **Setup time:** ~3 to 6 hours the first time, mostly hunting for the right feed and debugging the filter.
+- **Ongoing time:** <15 minutes a month, usually just to swap in a new feed or adjust a keyword.
+- **Typical return:** $50 to $200/month depending on list size and monetization (affiliate links in the footer, sponsorship slots, or a paid “premium” edition for a small, engaged subset).
+- **Scalability:** You can run 3 to 5 of these in parallel on the same infrastructure, each targeting a different niche, without adding proportional work.
 
-I don't run ads. Three channels have worked:
+### The Honest Trade-Off
 
-1. **Local service businesses** — plumbers, dentists, real estate agents. They have money, no IT staff, and obvious pain points. I literally walked into offices. "What do you do every morning that you hate?" got me my first five clients.
-2. **Upwork and Fiverr**, but only with a narrow niche. "Zapier automation for real estate" beats "automation expert." Specific beats broad.
-3. **Referrals from accountants and bookkeepers**. They see every client's messy process. A 10% referral fee turned three accountants into my best lead source.
-
-Cold email worked terribly for me. The conversion was maybe 1 in 80. In-person and warm intros converted 1 in 4.
-
-## A Real Example
-
-A property manager had tenants emailing maintenance requests. Staff read emails, logged them in a spreadsheet, then created tickets in their work-order system. About 40 minutes per day.
-
-I built: email parser → Airtable record → work-order API ticket → Slack ping to the assigned tech → confirmation email to tenant. Two days of work. Charged $900. She saved roughly 15 hours a month. That math is why this sells.
-
-## The Honest Limitation
-
-Here's what the tutorials skip: **automations break, and you become the on-call engineer.**
-
-APIs change field names. Zapier updates a node. A client renames a spreadsheet column at 2 PM and everything downstream silently fails. If you sold a one-time build with no maintenance agreement, you'll eat that fix for free or lose the relationship.
-
-My fix: every project includes a 30-day bug-fix window, then an optional $40/month "care plan" covering monitoring and small tweaks. About 60% of clients take it. The ones who don't usually come back six months later paying emergency rates, which is fine but awkward.
-
-The other trap is scope creep. "While you're in there, can you also..." will eat your margin. I write the exact trigger, exact apps, and exact output into the contract before touching anything.
-
-## Numbers
-
-- First six months: roughly $4,200 total, mostly small $200-$400 jobs
-- After niching down to property management and real estate: $1,800-$3,500 per month, 8-15 hours of actual work
-- Maintenance revenue now covers about 40% of monthly income
-
-It's not passive. It's semi-passive with an annoying tail of support. But the margins are real, the demand is everywhere, and most of your competitors are generalists who don't return calls. Pick one industry, learn its boring workflows, and you'll have more work than you want.
+The upfront time investment is real. If you’re looking for income tomorrow, this isn’t it. The value comes from the fact that once the pipeline is live, it continues regardless of whether you’re on vacation, sick, or focused on another project. The trade
