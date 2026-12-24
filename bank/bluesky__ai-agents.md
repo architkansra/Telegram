@@ -1,15 +1,13 @@
 # AI agents
 
-# What actually makes an AI agent useful (and what doesn't)
+# What Actually Worked When I Built My First AI Agent
 
-I've wired up a handful of AI agents for boring recurring tasks — inbox triage, invoice parsing, lead enrichment. The ones that stuck share three traits:
+I spent about two weeks building an agent that reads my RSS feeds and sends me a summary email. Here's what actually mattered.
 
-1. **A single, narrow job.** "Summarize this thread and draft a reply" beats "handle my communications."
-2. **A hard stop.** Max 3 tool calls, then it hands off to me. Unbounded agents drift.
-3. **A log.** Every run writes what it did and why. When it fails, the log is the only reason I can fix it.
+The model choice mattered less than I expected. I used Claude and got reasonable results, but the real work was in the tool definitions — giving the agent clean, narrow functions like `fetch_feed(url)` and `send_email(to, subject, body)` instead of one big "do stuff" tool. When I collapsed three tools into one, the agent started hallucinating parameters about 40% of the time.
 
-The trade-off: a narrow agent needs real setup. I spent about 4 hours writing eval cases before trusting one for client work. The payoff was fewer than 2 corrections per week after that.
+The other thing: I capped it at 8 tool calls per run. Without that cap, it would loop — fetch, summarize, re-fetch, re-summarize. The cap forced it to commit.
 
-What hasn't worked: agents asked to "decide." Judgment tasks need a human in the loop; agents are better at execution than choice.
+Honest limitation: it still misses nuance. An article about funding cuts to a research program got summarized as "progress in the field" because the agent over-weighted the opening paragraph. I now spot-check roughly one in five outputs by hand.
 
-That's the whole game for me — pick the boring, repeatable stuff, bound it tightly, log everything.
+Still worth it. Saved me around 45 minutes a day of manual skimming.

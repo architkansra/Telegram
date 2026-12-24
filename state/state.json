@@ -32,16 +32,14 @@
   "last_commit": "fe84be4f5119625cee159158513f23b7f4fc8d18",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Online earning basics",
+    "topic": "india vs sri lanka (dec 24, 2026) international cricket council pre match breakdown and analysis",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "bluesky",
     "used_by": [
-      "telegraph"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
-    "a-no-code-micro-saas-that-turns-expired-domain-backlink-data": 1798022485.778214,
-    "i-built-a-19-notion-template-that-auto-turns-client-meeting-": 1798022519.1361518,
     "how-a-uk-tax-accountant-built-a-3-200-mo-ai-agent-that-draft": 1798022818.1623306,
     "a-gumroad-workflow-that-turns-chatgpt-meeting-notes-into-sop": 1798023195.6160688,
     "the-47-dollars-i-wasted-on-make-com-before-switching-to-n8n-": 1798023335.9461553,
@@ -186,7 +184,9 @@
     "a-stripe-to-rss-private-podcast-pipeline-that-charges-listen": 1798108148.7967608,
     "cloudwatch-now-speaks-opentelemetry-you-might-not-need-that-": 1798108289.6939921,
     "trending-tool-rattle-none": 1798108464.1976445,
-    "online-earning-basics": 1798108770.6029181
+    "online-earning-basics": 1798108770.6029181,
+    "content-automation": 1798108934.302586,
+    "india-vs-sri-lanka-dec-24-2026-international-cricket-council": 1798108966.336406
   },
   "warmup": {
     "last_run": "2026-12-24 10:25",
