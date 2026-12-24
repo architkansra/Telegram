@@ -1,5 +1,5 @@
 # Earning online
 
-# A $120/mo freelance writing floor
+# Earning Online
 
-I pitch 5 local service businesses each week with a 3-email sequence in Gmail. Tools: Google Sheets tracker, Calendly, PayPal. Rate: $0.10/word for 1,200-word service pages. Four pages equals $480. Trade-off: churn is real, so I keep two monthly retainers to smooth income.
+I earn online by selling a simple Notion template for $9. It cleared 47 sales after I posted one useful screenshot a day for 14 days. Tools: Notion, Gumroad, Canva. Honest trade-off: it only works if you already have a small audience; cold starts take months.
