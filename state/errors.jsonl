@@ -1,4 +1,3 @@
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: The Two Obstacles Threatening India’s AI Ascent - Hudson Ins) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T00:27:52Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Generic structure and recycled phrasing (e.g., 'solve one tiny problem perfectly', 'true passive work') without concrete, checkable details from the 7 - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T00:49:12Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-23T00:50:15Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-23T00:50:21Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-24T02:54:53Z"}
 {"type": "error", "work": "devto", "detail": "dev.to fail: HTTPStatusError: Client error '401 Unauthorized' for url 'https://dev.to/api/articles'\nFor more information check: https://developer.mozi", "heal": "agle run me auto-retry", "ts": "2026-12-24T03:19:36Z"}
 {"type": "error", "work": "devto", "detail": "dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-24-031954-bring-third-party-guardrails-to-your-ai-agents-in-amazon-bed.md", "heal": "", "ts": "2026-12-24T03:19:55Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:ReadTimeout;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkli", "heal": "", "ts": "2026-12-24T03:34:51Z"}
