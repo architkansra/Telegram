@@ -32,16 +32,15 @@
   "last_commit": "9e9a963dd593cbfdee975251ff3d05ed0ed8b932",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How I used a simple Python script to automate my daily news digest and save 5 ho",
+    "topic": "How to build a $50/mo passive income stream using an AI agent that automatically",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
     "ai-tools-for-passive-income-dec-2026-edition": 1798053217.7850714,
-    "how-to-stop-proving-the-wrong-bug-theory-discuss": 1798042700.3488176,
     "a-n8n-workflow-that-scrapes-product-hunt-launches-summarizes": 1798044342.5949147,
     "claude-5-6-kills-guaranteed-json-outputs-and-bills-you-when-": 1798044668.358955,
     "intel-gpu-d270-software-ready-for-evolving-ai-models-intel": 1798045070.9211614,
@@ -136,7 +135,8 @@
     "robert-downey-jr-avengers-doomsday": 1798128808.113278,
     "10-ai-trends-that-defined-2026-and-reshaped-the-tech-industr": 1798128845.9113383,
     "trabzonspor-vs-sebat-gen-likspor": 1798128868.6059477,
-    "how-i-used-a-simple-python-script-to-automate-my-daily-news-": 1798128966.02423
+    "how-i-used-a-simple-python-script-to-automate-my-daily-news-": 1798128966.02423,
+    "how-to-build-a-50-mo-passive-income-stream-using-an-ai-agent": 1798129241.0954833
   },
   "warmup": {
     "last_run": "2026-12-24 16:03",
