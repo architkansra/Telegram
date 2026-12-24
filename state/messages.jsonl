@@ -1,5 +1,3 @@
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T01:53:52Z"}
-{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2026-12-24T01:53:52Z"}
 {"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: ca final nov 2026 result date", "ts": "2026-12-24T01:53:55Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T01:54:05Z"}
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T01:54:05Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-24T08:30:39Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T08:32:29Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2026-12-24T08:32:29Z"}
+{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "ollama local bhi fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-24T08:35:19Z"}
+{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2026-12-24T08:35:19Z"}
