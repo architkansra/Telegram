@@ -1,69 +1,51 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (Without Losing My Grip on It)
+# How I Use AI to Ship Code Faster Without Losing Control of It
 
-I spent the first six months of using AI coding assistants either fighting them or blindly trusting them. Both modes failed. The fighting wasted time; the trusting introduced bugs I found at 2 a.m. What finally worked was treating AI like a very fast junior developer who never sleeps, never gets bored, and never once understands my business context unless I hand it over explicitly.
+I've been writing production code for over a decade, and the biggest shift in my workflow didn't come from a new language or framework. It came from learning where AI assistants actually help and, more importantly, where they quietly waste my time.
 
-Here's the system I landed on.
+## Where AI Genuinely Saves Me Hours
 
-## The 30-Minute Rule for First Drafts
+The honest answer is that AI is terrible at architecture and excellent at typing. Once I accepted that split, my productivity jumped.
 
-When I start a feature, I give myself 30 minutes to write the scaffolding by hand — types, interfaces, the public function signatures, the test file with empty test cases. Only then do I bring in AI to fill bodies. This single habit cut my "I don't know what I wrote" moments to near zero.
+These are the tasks where I reliably get a speedup of two to three times:
 
-The reason: if I let AI generate the whole thing, I can't tell which parts are load-bearing. If I define the contract first, AI is just implementing an interface I already understand. I can review the diff against my own mental model instead of reverse-engineering someone else's.
+- **Boilerplate and glue code.** Repository interfaces, DTO mappings, CRUD handlers, migration scripts. I describe the shape once and let the assistant fill in the predictable parts.
+- **Writing tests after the fact.** I paste a function and ask for edge cases: null inputs, boundary values, concurrency. I still review every assertion, but drafting the skeleton is instant.
+- **Explaining unfamiliar code.** When I inherit a module, I ask the assistant to summarize the data flow in plain language. It's wrong sometimes, but it gives me a starting map in minutes instead of hours.
+- **Refactoring renames and mechanical transforms.** "Convert this callback-style function to async/await" is a task AI does well because the rules are strict.
 
-## Context Is the Actual Lever
+Across a typical week of work, I estimate I save roughly six to eight hours on these mechanical tasks. That's not a marketing number; it's what I measured by tracking task time before and after I settled into a routine.
 
-Most people think prompt quality determines output quality. In my experience, context quality does. A mediocre prompt with full context beats a clever prompt with none.
+## The Workflow I Actually Use
 
-My context pack for any non-trivial task includes:
+I don't use one tool for everything. I split by strength.
 
-- The file I'm editing, plus its immediate imports
-- The test file, even if empty
-- One example of an existing similar function in the codebase (I paste it verbatim)
-- A two-sentence description of the business rule: "Users can only edit drafts they own. Published items are read-only."
-- The constraint list: "No new dependencies. Must stay under 50ms. TypeScript strict."
+**1. Inline completion for typing speed.** I use GitHub Copilot inside my editor. I treat it as autocomplete on steroids: short completions, one line to a few lines at most. The moment it suggests a whole function, I stop and read it carefully, because that's where subtle bugs hide.
 
-I keep this in a markdown file called `CONTEXT.md` at the repo root and paste it into every session. Updating it takes 90 seconds. The payoff is that the AI stops hallucinating APIs that don't exist in my codebase.
+**2. Chat for reasoning.** For debugging, I paste the stack trace and the relevant code into Claude or ChatGPT and ask: "What are the three most likely causes, ranked by probability?" I never ask it to "fix my code." I ask for hypotheses. Then I test them myself.
 
-## Where AI Earns Its Keep
+**3. A separate review pass.** Before any AI-assisted change ships, I read the diff twice. Once for correctness, once for style and naming. This step is non-negotiable. It costs me maybe fifteen minutes per pull request and has caught more bad suggestions than I can count.
 
-**Boilerplate and glue.** Data transformations, DTO mapping, CRUD endpoints, validation schemas. I give it the type and ask for the mapper. I review for null-safety and edge cases, then ship. This is maybe 40% of my typing time saved.
+**4. Tests as the safety net.** If I used AI to generate or modify logic, I add or update tests before merging. No tests, no merge. That single rule has saved me from at least a dozen regressions.
 
-**Test generation, with a twist.** I don't ask "write tests for this function." I ask "write tests that would catch a bug where the discount is applied twice." Specific failure modes produce specific tests. Generic requests produce generic tests that pass against broken code.
+## Prompting Habits That Actually Work
 
-**Refactoring with a safety net.** I rename, extract, or inline with AI, but only inside a file that has passing tests I wrote. The AI suggests; my test suite decides. If I can't verify the refactor with a test, I do it by hand.
+Vague prompts produce vague code. These patterns have consistently given me better results:
 
-**Explaining legacy code.** Pasting a 200-line function and asking "what invariants does this maintain?" has saved me hours of archaeology. The answers aren't always right, but they give me hypotheses to verify.
+- **Give constraints, not wishes.** Instead of "write a fast function," I say "write a function that runs in O(n) time, uses no extra allocations beyond the output array, and handles empty input."
+- **Paste the surrounding context.** AI performs much better when it sees the types, the caller, and the error handling style already in use.
+- **Ask for multiple options.** "Give me two approaches and the tradeoff between them" produces more honest answers than "give me the best approach."
+- **Force it to flag uncertainty.** I end prompts with: "If you're unsure about any API or behavior, say so explicitly." This single line cuts down on confident hallucinations.
 
-## Where I Stopped Using It
+## The Honest Limitation
 
-**Architecture decisions.** AI will confidently propose a microservice boundary that looks clean on a whiteboard and painful in production. I still whiteboard these with humans.
+Here's the tradeoff nobody puts in the launch post: AI makes me faster at producing code and slightly worse at understanding it.
 
-**Security-sensitive paths.** Auth flows, permission checks, anything touching PII. I write these by hand and have a second human review. AI here is a liability wearing a helpful face.
+When I accept a suggestion without reading it deeply, I accumulate code I didn't really write. Three months later, debugging that code takes longer because I have no mental model of it. I've started measuring this by asking myself, "Could I explain this function to a junior developer right now?" If the answer is no, I slow down and rewrite it by hand.
 
-**Performance-critical hot paths.** It writes code that works and is slow. "Works" is not the bar when you're inside a tight loop over a million rows.
+The speed gain is real, but it's borrowed against future comprehension. My rule of thumb: use AI to accelerate the parts of the job I already understand deeply, and never let it substitute for understanding the parts I don't.
 
-## The Review Habit That Matters
+## Closing Thought
 
-I stopped reviewing AI output the way I review a colleague's PR. Colleagues have judgment; AI has pattern-matching. So my review checklist changed:
-
-1. Does it handle the empty case?
-2. Does it handle the null case?
-3. Are there magic numbers or strings I didn't ask for?
-4. Did it silently change a function signature I didn't ask it to touch?
-5. Does it actually compile, or did it invent an import?
-
-That last one catches more than you'd expect. AI will confidently import `validateEmail` from a package that exports `isEmail`. The diff looks plausible. The build fails.
-
-## The Honest Trade-off
-
-The limitation I hit hardest: **AI makes me faster at writing code and slower at understanding it.** There's a real risk that six months from now I can ship features I can't fully explain, because I never built the mental model — the AI did.
-
-My countermeasure is boring: one day a week, no AI. I write a small feature or fix entirely by hand, including the tests. It keeps the muscle memory alive and reminds me what friction actually feels like, which in turn makes me a better judge of when AI's output is genuinely good versus merely plausible.
-
-## A Starting Point If You Haven't Adopted This Yet
-
-Pick one boring, well-tested module in your codebase. Use AI to refactor it. Run the tests. If they pass and you can explain every line of the diff, you've found the right scope. Expand from there. If the tests fail or you can't explain something, shrink the scope until you can.
-
-Speed without understanding is just technical debt with a faster delivery date. The goal isn't to write less code — it's to write the right code, and to still be the person who knows why it's right.
+AI didn't make me a better engineer. It made me a faster typist with a very well-read intern. The engineering judgment still has to come from me. Keep that division clear, keep the review pass sacred, and the productivity gains compound. Drop the review pass, and the debt compounds instead.
