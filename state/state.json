@@ -33,12 +33,13 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "ca final nov 2026 result date",
-    "until": 1798098358.8384514,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
       "telegraph",
-      "devto"
+      "devto",
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -193,13 +194,14 @@
     "a-gift-skill-tried-to-take-12-family-secrets-i-gave-my-agent": 1798074758.141856,
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798075412.559193,
     "sam-altman-proposes-a-new-federal-agency-says-ai-safety-requ": 1798076414.5031328,
-    "a-sonnet-for-another-machine-openai": 1798093977.2231598
+    "a-sonnet-for-another-machine-openai": 1798093977.2231598,
+    "ca-final-nov-2026-result-date": 1798094054.0721273
   },
   "warmup": {
-    "last_run": "2026-12-24 05:52",
-    "spent": 9,
-    "queue_posts": 3,
-    "bank_posts": 0
+    "last_run": "2026-12-24 06:34",
+    "spent": 27,
+    "queue_posts": 9,
+    "bank_posts": 4
   },
   "posting_pause": false,
   "initial_fill_done": true,
