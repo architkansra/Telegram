@@ -1,61 +1,23 @@
 # Online earning basics
 
-# The Basics of Earning Money Online: What I Wish I'd Known Before My First Dollar
+# What I Wish Someone Had Told Me Before I Earned My First £500 Online
 
-I made my first dollar online in 2019 selling a $7 Notion template to a stranger in Germany. It took me eleven months to get there, and most of that time was wasted on the wrong things. This piece is the version of that story I wish someone had handed me on day one.
+I started earning online the boring way: one small task at a time, tracked in a spreadsheet, with no audience and no brand. Most of what I see written about online income is either a sales pitch or a motivational poster, so here is the unglamorous version from someone who has actually done it.
 
-## The Four Real Categories
+The first thing to understand is that "online earning" is not one thing. It is a bundle of different models, and each one pays on a different schedule. Freelance services pay per hour or per project, often within days. Digital products pay per sale, sometimes months after creation. Affiliate income pays on a delay. Content monetisation pays on volume. If you treat them all the same, you will quit before any of them mature.
 
-Every legitimate online income method I have ever seen falls into one of four buckets. Memorise them and you will stop chasing shiny objects.
+Start with services if you need money soon. The reason is simple: a service is the only model where you can wake up on Monday with no audience and invoice a client by Friday. Pick one skill you already have — writing, design, data entry, video editing, research, translation, bookkeeping — and offer it to a specific type of buyer. Not "anyone who needs help." A specific buyer. I began by offering research summaries to consultants who billed clients by the hour. Consultants hate spending three hours reading reports. I charged £40 for a two-page summary with sources. Ten clients meant £400 a week, and I kept the turnaround under 24 hours.
 
-1. **Selling your time** — freelancing, consulting, virtual assistance. Money in, time out. Fastest to start, lowest ceiling per hour.
-2. **Selling a thing once** — digital products, templates, courses, ebooks. Build once, sell many. Slow to build, compounds later.
-3. **Selling attention** — blogging, YouTube, a newsletter. You are paid for eyeballs via ads, affiliates, or sponsors.
-4. **Arbitrage** — buying low and selling high, dropshipping, flipping domains or accounts. Requires capital and appetite for risk.
+The tools matter less than people think, but you do need a stack. I used a free email account, a simple invoice template in a word processor, a shared folder for deliverables, and a spreadsheet for tracking hours and invoices. That is it. No website for the first six months. No branding. No logo. The website came later, once I had a portfolio of real work to put on it. Buying tools before you have income is how people turn a side project into an expensive hobby.
 
-Most beginners fail because they mix categories without realising it. They try to build an audience (category 3) while also running an Etsy shop (category 2) and doing Fiverr gigs (category 1). Pick one for your first ninety days. I picked category 1 and I still think that is the right call.
+Pricing is where most beginners lose money. They charge by the hour and then work slowly to protect the fee, which trains them to be inefficient. Charge by the deliverable instead. A two-page research summary is £40 whether it takes you 90 minutes or three hours. Over time your speed improves, so your effective hourly rate rises without you raising prices. I also added a rush fee of 50 percent for same-day delivery, which roughly a third of clients took. That single line on my rate card added more than the base work itself.
 
-## Category 1: Freelancing (Start Here)
+The second model I added was digital products, and this is where patience is required. I turned my best research summaries into templates and sold them for £12 each. The first month I made £24. The reason is that nobody knew they existed. Products do not have a sales team. You are the sales team, and your distribution is either an audience you already have, search traffic you earn slowly, or a marketplace with existing buyers. I listed on a marketplace where buyers were already searching, and that is what produced the first trickle. By month four it was £400 a month without new work, which is the entire point of the model: you trade time up front for income later.
 
-The honest truth: freelancing is the only online income method where you can realistically earn your first $100 within two weeks if you already have a marketable skill.
+The third model, content, I would not recommend starting with unless you already enjoy writing or filming and treat it as a long game. Content monetisation rewards consistency over years, not months. I post once a week. That is it. Not daily, not three times a day. Once a week, every week, for a long time. The algorithm does not reward effort; it rewards predictability. If you cannot commit to a cadence you can keep for a year, do not start a channel. Start a newsletter instead — same consistency, smaller audience, higher conversion.
 
-Platforms I have actually used and trust:
-- **Upwork** — best for writing, design, dev, marketing. Fees: 10% flat on new contracts now (used to be tiered). Apply to 5-10 jobs per day for the first fortnight.
-- **Fiverr** — better for packaged, repeatable gigs ("I will edit your podcast for $30"). Takes 20% commission. Slow burn for the first 30 days, then search ranking kicks in.
-- **Contra** — zero commission, smaller pool, good for designers and developers.
-- **Toptal** — only if you are genuinely senior. Screening takes 3-4 weeks.
+Here is the honest limitation I promised. Every model above has a ceiling set by you. Freelance services cap at your available hours. Digital products cap at your distribution. Content caps at attention. You cannot scale a solo service business past roughly 40 billable hours a week without hiring, and hiring turns you into a manager, which is a different job. I hit that ceiling in month nine and had to choose: stay a well-paid freelancer, or build a small agency and learn payroll. I stayed a freelancer and raised prices instead. That is a valid choice, but it is a choice, not an accident, and you should make it deliberately.
 
-Specific numbers from my own ledger: my first Upwork job paid $40 for 500 words. I did four more at similar rates, then raised to $0.12 per word by month three, $0.20 by month six. The jump came from one change: I stopped applying to "entry level" jobs and applied only to jobs posted by clients with payment-verified status and a spend history over $1,000.
+One practical thing before you start: separate your money from day one. A separate bank account, even a free one, and a simple rule — 30 percent of every payment set aside for tax. I did not do this for the first four months and spent an unpleasant January sorting it out. The spreadsheet I use has three columns: date, amount, set-aside. That is the whole system.
 
-The trap: competing on price. If your profile says "cheap and fast," you will attract cheap and fast clients forever. State a rate, hold it, lose the lowballers.
-
-## Category 2: Digital Products
-
-This is where the real leverage lives, but it is the slowest to pay. I sell Notion templates and short guides. Numbers from last year: 340 sales across two products, average price $12, gross about $4,080, platform fees (Gumroad) around 8%, so net roughly $3,750. Not life-changing. But it arrives while I sleep, which category 1 never does.
-
-Tools I use:
-- **Gumroad** for checkout and delivery. 10% + $0.50 per sale on the free plan, lower on paid. Dead simple.
-- **Notion** or **Canva** for the product itself.
-- **Lemon Squeezy** as an alternative with better EU VAT handling if you sell to Europe.
-
-The honest part: my first three digital products sold zero copies. The fourth sold because I had built a small audience on Twitter (category 3) who trusted me. Products without distribution are files on a hard drive.
-
-## Category 3: Content and Attention
-
-I run a small newsletter and a YouTube channel. Combined, they earn about $600/month through affiliates (Notion, tools I actually use) and one sponsor. It took eighteen months to reach that. The math is brutal: roughly 1,000 hours of work for $600/month recurring.
-
-If you want this category, the rule I learned the hard way: pick one platform, one format, one topic, and publish on a schedule you can keep for a year. I chose a weekly newsletter because I hate being on camera. A friend chose YouTube shorts and burned out in four months. Neither choice was wrong; one was sustainable for the person making it.
-
-Affiliate programmes worth joining once you have traffic: Amazon Associates (low rates, high trust), Impact.com (mid-tier, good brands), and direct partner programmes (best rates, hardest to get).
-
-## Category 4: Arbitrage
-
-I have dabbled. I bought a domain for $12 and sold it for $400 after six months. I also lost $200 on a dropshipping experiment I will not repeat. Arbitrage rewards people who understand a specific market deeply and punishes generalists. I am a generalist, so I stay out. If you are not, the tools are Flippa, Empire Flippers, and Shopify for stores.
-
-## A Concrete 30-Day Starter Plan
-
-Week 1: Choose one category. If you have a skill people pay for (writing, design, code, video editing, bookkeeping), choose category 1. If you do not, choose category 2 and spend the week learning one tool deeply.
-
-Week 2: Build the minimum viable presence. For freelancing: a one-page portfolio with three samples (make them up if you have to — label them "sample work"). For products: one finished product, one sales page, one checkout link.
-
-Week 3: Outreach. Send 50 personalised messages. Not spam — specific, referencing the recipient's actual work
+If you want a starting point, here is mine. Week one: list ten skills you have and ten problems a buyer with money would pay to have solved. Find the overlap. Week two: message twenty people in that buyer group directly, not through a platform, and offer a discounted first job in exchange for a testimonial. Week three: deliver well, ask for the testimonial, ask for referrals. Week four: raise your price by 20 percent for new clients. Repeat. Nothing in that plan requires talent, funding, or an audience. It requires showing up and being reliable, which is rarer than it sounds.
