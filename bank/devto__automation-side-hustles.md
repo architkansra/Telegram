@@ -1,38 +1,60 @@
 # Automation side hustles
 
-# Automation Side Hustles: A Practical Guide
+# How I Run a $1,200/Month Automation Side Hustle Without Quitting My Job
 
-I run a side hustle that creates custom automated workflows for small businesses. The work is entirely digital, and once a workflow is live it runs without my constant attention.
+I sell automated price monitors to small online sellers. The product is simple: a script that checks a list of competitor URLs once a day, extracts the current price and stock status, and delivers the results to a Google Sheet or an email inbox. I charge $150 per client per month for tracking up to 50 products. With eight clients, that is $1,200 in monthly recurring revenue for roughly six hours of maintenance work per month.
 
-## Choosing a Niche
+Here is exactly how I built it, what I charge, and where it breaks.
 
-I focus on repetitive tasks that cost business owners time but are simple to automate: invoice generation, lead capture, social media posting, and data syncing. I look for industries where the owner handles these tasks manually and where a small fee can cover the setup cost. For example, I target boutique e‑commerce shops that need a smoother order‑to‑shipping process.
+## The Stack
 
-## Setting Up the Workflow
+I use a boring, stable stack that I can fix at 11 p.m. without searching for a tutorial.
 
-1. **Identify the trigger** – I use a new form submission in Google Forms as the trigger for a lead‑capture workflow.  
-2. **Connect the apps** – With Make.com (formerly Integromat) I link Google Forms, Airtable, and Gmail.  
-3. **Create the action** – When a new row appears in Airtable, Make.com adds a row to a Google Sheet and sends a personalized welcome email via Gmail.  
-4. **Test and iterate** – I run a test submission, verify that each step fires correctly, then adjust field mappings.  
+- **Language:** Python 3
+- **HTTP requests:** `requests` with rotating user-agent headers
+- **Parsing:** `BeautifulSoup4`
+- **Scheduling:** `cron` on a Linux VPS
+- **Delivery:** `smtplib` for email, `gspread` for Google Sheets
+- **Hosting:** a $6/month virtual private server with 1 GB of RAM
+- **Secrets:** environment variables for email passwords and API keys
 
-The entire setup takes about three hours for a basic workflow. I charge a flat fee of $75 for the initial configuration.
+Total monthly infrastructure cost: $6. I do not use no-code platforms for the core scraper because I need full control over request headers and retry logic. No-code tools are fine for simple workflows, but they break when a target site adds a JavaScript challenge or changes its HTML structure.
 
-## Tools I Use
+## Finding Clients
 
-- **Make.com** – visual automation builder with drag‑and‑drop modules.  
-- **Google Workspace** – Forms, Sheets, Docs, and Gmail provide free, reliable building blocks.  
-- **Zapier** – I use it for simpler triggers, such as new Stripe payments, to trigger a Slack notification.  
-- **Airtable** – serves as a lightweight database that can be queried by Make.com.  
-- **Calendly** – I embed a scheduling link in the welcome email, allowing clients to book a follow‑up call without manual back‑and‑forth.
+I do not advertise on freelance marketplaces. The clients who post there want a one-time script for $50 and then disappear. I look for small e-commerce stores selling physical goods in narrow niches—think specialty coffee, pet supplements, or replacement auto parts. These businesses usually have one person handling operations, and they manually check three or four competitors every morning.
 
-## Scaling the Side Hustle
+My outreach is a short email with a subject line like "Competitor pricing for [store name]" and a body that says:
 
-I duplicate successful workflows for similar clients, adjusting only the trigger and the data fields. Because the core modules are reusable, each additional client adds roughly 30 minutes of configuration time. My effective hourly rate rises as the number of active workflows grows.
+> I built a small tracker that pulls [Competitor A] and [Competitor B] pricing into a Google Sheet every morning. It costs $150/month and saves about five hours of manual checking per week. I can run a free sample for one week if you want to see the output.
 
-## Honest Limitation
+I attach a screenshot of a sample sheet with three columns: product name, competitor price, and my client’s price. The sample uses public data from their own site and one competitor so there is no privacy issue.
 
-The biggest trade‑off is the initial time investment versus ongoing maintenance. Building a robust workflow can require several hours of troubleshooting, especially when APIs change. Once live, the system runs autonomously, but any API deprecation forces me to update the modules, which can interrupt the “set‑and‑forget” promise.
+If they reply, I ask for a list of URLs and a preferred delivery time. I build the scraper, test it for two days, and send an invoice for the first month plus a $100 setup fee. The setup fee covers the initial selector writing and server configuration.
 
-## Why It Works
+## Building the Scraper
 
-Automation removes the need for manual data entry, reduces errors, and frees the client’s time for higher‑value activities. My clients see measurable results: a 40% reduction in invoice processing time and a 30% increase in lead response speed. The value delivered justifies the setup fee and encourages repeat business.
+The script itself is under 100 lines. A simplified version looks like this:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+import smtplib
+from email.message import EmailMessage
+
+URLS = [
+    "https://competitor-example.com/product-a",
+    "https://competitor-example.com/product-b",
+]
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                  "AppleWebKit/537.36 (KHTML, like Gecko) "
+                  "Chrome/120.0.0.0 Safari/537.36"
+}
+
+def fetch_price(url):
+    response = requests.get(url, headers=HEADERS, timeout=15)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    # Adjust this selector to
