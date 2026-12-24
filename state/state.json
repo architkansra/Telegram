@@ -32,19 +32,14 @@
   "last_commit": "1a9ce13bbd40c86296806a9c90d4221b559bcaeb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI infrastructure deals set to accelerate in 2027 despite higher funding costs: Morgan Stanley - ET Enterprise AI",
+    "topic": "Before you trust AI with your money advice, check these things - Livemint",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "reptclip-got-a-browser-extension-no-more-ctrl-c-ctrl-v-ai": 1798018035.4536808,
-    "cisco-stock-price-heads-for-best-annual-performance-since-20": 1798018085.9150276,
-    "ai-earning-tips-dec-2026-edition": 1798018178.992226,
-    "a-9-mo-zapier-to-sheets-bot-that-flags-profitable-etsy-digit": 1798018209.6650388,
-    "nvidia-s-70-billion-investment-spree-in-2026-deepens-ai-comp": 1798018562.322062,
     "top-10-ai-stories-of-2026-computer-weekly": 1798018967.6859567,
     "bluesky-notification-router-that-sells-priority-alerts": 1798019001.9822407,
     "creator-economy-tools": 1798019098.6487615,
@@ -180,7 +175,8 @@
     "indian-enterprises-ramp-up-ai-adoption-but-only-13-achieve-a": 1798102643.9752913,
     "sam-altman-calls-for-dedicated-us-federal-agency-to-regulate": 1798102905.6919005,
     "where-is-ai-heading-in-2027-the-trends-that-may-shape-the-ye": 1798102959.1264098,
-    "ai-infrastructure-deals-set-to-accelerate-in-2027-despite-hi": 1798104330.4757166
+    "ai-infrastructure-deals-set-to-accelerate-in-2027-despite-hi": 1798104330.4757166,
+    "before-you-trust-ai-with-your-money-advice-check-these-thing": 1798105089.9519985
   },
   "warmup": {
     "last_run": "2026-12-24 09:03",
