@@ -8,16 +8,22 @@
   ],
   "slots_posted": 0,
   "posted_today": {},
-  "pointer": 1,
+  "pointer": 3,
   "queue_len": 8,
   "failed_campaigns": {
     "2b32d783-7b45-40ac-b7aa-127f000e09fa": {
       "brand": "Clipping Culture",
       "reason": "clip ready nahi tha",
       "ts": "2026-12-24T17:32:08.556649+05:30"
+    },
+    "d8f10d9f-5207-4268-8069-b6da45a23b67": {
+      "brand": "Irubyanaclips",
+      "reason": "clip ready nahi tha",
+      "ts": "2026-12-24T17:59:05.007596+05:30"
     }
   },
   "attempted_today": [
-    "2b32d783-7b45-40ac-b7aa-127f000e09fa"
+    "2b32d783-7b45-40ac-b7aa-127f000e09fa",
+    "d8f10d9f-5207-4268-8069-b6da45a23b67"
   ]
 }
