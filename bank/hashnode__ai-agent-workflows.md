@@ -1,52 +1,56 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows That Run Unattended
+# How I Build AI Agent Workflows That Actually Finish
 
-The first agent I deployed to production sent 47 identical emails to one customer before I caught it. It had parsed a support ticket, decided the issue was unresolved, and looped its retry logic forever. That mistake taught me the difference between an LLM chatbot and an agent workflow.
+I stopped treating LLMs as oracles and started treating them as interns. That single shift changed how I automate work. An agent workflow is not a long prompt. It is a loop where a model calls tools, inspects the result, and tries again until a specific condition is met. Without that loop, you just have a chatbot that guesses.
 
-A chatbot answers a question and stops. An agent workflow takes a goal, chooses which tools to use, executes them in sequence, checks the results, and decides whether to continue or stop. I have been running these in production for internal operations and client reporting. Below is the exact skeleton I use, a concrete example, and the trade-off I accept every time I ship one.
+Here is the pattern I use, the tools I actually reach for, and where it breaks down.
 
-## What separates a workflow from a prompt chain
+## The four-node loop
 
-Most people start by chaining prompts: ask the model to draft something, ask it to critique it, ask it to finalize. That is linear and fragile. An agent workflow is non-linear. It has a planner that decides the next step based on what just happened, not what was hardcoded in step two.
+Every agent workflow I ship follows the same skeleton. I name the nodes by what they do, not by the technology behind them.
 
-The workflows I build always include five parts:
+**1. Planner**
+Receives the goal and writes a numbered task list. I keep the temperature low, around 0.2, so it does not get creative with the order. Output example:
+1. Fetch support tickets from March.
+2. Categorize each ticket by issue type.
+3. Calculate the percentage of billing-related tickets.
+4. Draft a 200-word summary for the product team.
 
-1. **Trigger**: An event that starts the run (webhook, cron job, or new row in a database).
-2. **Planner**: A model call that reads the current state and emits the next action.
-3. **Tool layer**: Discrete functions the agent can call—searching a database, sending an email, querying an API, reading a PDF.
-4. **Memory/state**: A store (usually Postgres or Redis) that keeps track of what has already been done so the agent does not repeat itself.
-5. **Validator**: A hard rule or second model call that checks whether the output meets the success criteria before the workflow ends.
+**2. Executor**
+Picks one open task, selects a tool, and runs it. Tools I use include a SQL query runner, a web search function, and a PDF text extractor. The executor returns raw data only. It does not write prose.
 
-Without the validator, the agent keeps "improving" forever. Without memory, it repeats actions. Without tools, it is just a long prompt.
+**3. Critic**
+Reviews the executor's output against the original task. If the SQL query returned zero rows because of a bad date filter, the critic flags it and sends the task back with a correction note. If the output is sufficient, it marks the task complete.
 
-## A real example: processing vendor invoices
+**4. Aggregator**
+Collects all completed task results and assembles the final deliverable. This is usually a separate LLM call with a strict formatting instruction, such as "Return valid JSON only" or "Use Markdown headers, no introductory paragraph."
 
-I built a workflow that ingests vendor invoices, extracts line items, matches them against purchase orders, and flags exceptions for human review. Here is the stack I used:
+## Hard limits I set before deployment
 
-- **Orchestration**: Python with an agent framework (LangChain or LlamaIndex; both work)
-- **Model**: A frontier LLM accessed via API
-- **Document parsing**: A local PDF text extractor
-- **Matching logic**: SQL queries against a purchase-order table
-- **Notifications**: Slack webhook and email
-- **State**: PostgreSQL
+Agents can run forever if you let them. I enforce three limits on every workflow:
 
-Typical run metrics from my logs:
+- **Maximum iterations:** 6 loops total. If the goal is not met by then, the workflow halts and returns the best partial result.
+- **Cost cap:** $0.50 per run. I track token usage in a simple table and kill the process if it approaches the threshold.
+- **Tool timeout:** 30 seconds per external call. A hung API should not block the entire workflow.
 
-- **Average runtime**: 14 seconds per invoice
-- **Token usage**: roughly 6,000–9,000 tokens per run
-- **Cost**: about $0.12–$0.18 per invoice at the rates I was charged
-- **Auto-resolution rate**: 78% matched and filed without human intervention
-- **Exception rate**: 22% routed to a human queue
+## Tools in my stack
 
-The workflow does not simply extract text. It reads the invoice, queries the PO number, compares line-item totals within a 2% tolerance, and if the numbers do not match, it drafts a message to the vendor and pauses for approval.
+I do not chase new frameworks. I use tools that let me inspect every step and retry failed calls.
 
-## How I build one, step by step
+- **Orchestration:** LangChain when I need fine-grained control over prompts and state; CrewAI when I want to spin up a multi-agent setup quickly with less boilerplate.
+- **Memory/state:** pgvector, because I already run Postgres and do not want to manage a separate vector database just to store conversation history.
+- **LLM providers:** OpenAI API and Anthropic API. I keep both configured so a single-vendor outage does not stop critical workflows.
+- **Triggers and scheduling:** n8n, self-hosted. It handles the cron job, webhook intake, and error alerts without me writing glue code.
 
-### Step 1: Define the exit condition before writing any agent logic
+## A concrete example: support ticket triage
 
-I start by writing down what "done" looks like. For the invoice workflow, done means either a successful match logged to the database or a clear exception reason written to a review queue. If I cannot define the exit condition, I do not build the agent. I write a deterministic script instead.
+I built a workflow that processes incoming support tickets and drafts responses for the team to review.
 
-### Step 2: Map tools to strict function signatures
+1. A new ticket arrives via webhook in n8n.
+2. The planner agent breaks it into tasks: identify customer tier, check for duplicate tickets, search the knowledge base, draft response.
+3. The executor queries the customer database, runs a similarity search against the knowledge base, and checks the ticket log for repeats.
+4. The critic verifies that the knowledge base article actually addresses the customer's specific error message, not just a related topic.
+5. The aggregator writes the draft response and attaches the relevant article links.
 
-Every tool the agent can call gets a rigid schema: name, description, required parameters, and return type. I do not let the agent invent parameters
+Cost per run
