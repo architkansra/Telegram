@@ -1,124 +1,53 @@
 # AI agent workflows
 
-# A Practical AI Agent Workflow I Actually Trust
+# I Replaced Half My Manual Work With AI Agents: Here's What Actually Worked
 
-I build agent systems for repetitive knowledge work, and the pattern that survived real use is not the cleverest one. It is the one with strict boundaries. My most reliable workflow turns a single content brief into a reviewed outline, and it does that by treating the agent like an unreliable employee with a very clear job description.
+Six months ago I spent roughly 14 hours per week on repetitive tasks that felt impossible to delegate: triaging support emails, pulling data from three different dashboards, drafting follow-up messages, and formatting weekly reports. I tried hiring a virtual assistant. The handoff overhead ate any time I saved. Then I built a small fleet of AI agents and got most of that time back.
 
-## The Core Problem I Kept Hitting
+This is what I learned building workflows that actually run in production, not demos.
 
-My early agents failed in boring ways. They would call tools in the wrong order, repeat the same search, invent a fact, then confidently write a final answer around it. The model was not the main problem. The workflow was.
+## What an AI Agent Workflow Actually Is
 
-I fixed most of that by adding four constraints:
+An agent is not a chatbot. A chatbot answers questions. An agent takes an action, observes the result, decides the next action, and repeats until it hits a goal or a stopping condition. The workflow part is chaining multiple agents together with defined inputs, outputs, and handoff rules.
 
-- One outcome per run
-- A fixed tool list
-- A written state object
-- A human approval gate before anything is published
+My simplest working example: a support triage agent. It reads an incoming email, classifies it into one of six categories, checks our internal docs for a relevant answer, drafts a response, and either sends it or routes it to me with a summary. That single workflow saves me about 4 hours a week.
 
-## The Workflow I Use
+## The Architecture I Settled On
 
-Here is the exact shape of a run for a research-and-outline agent.
+After burning three weekends on over-engineered setups, I landed on something boring and reliable.
 
-### 1. Define one outcome
+**Orchestration layer:** I use a lightweight Python script with LangGraph for state management. LangGraph beat my earlier Airflow experiment because it handles branching conversations natively. Airflow was built for data pipelines, not decision trees.
 
-The run has one sentence for success:
+**Model routing:** Not every step needs GPT-4 class intelligence. I route classification tasks to a smaller, faster model (around $0.002 per 1,000 tokens at current rates) and reserve the expensive model for drafting and reasoning steps. This cut my API costs by roughly 60 percent.
 
-> Produce a 7-section article outline for one target query, with sources, gaps, and a suggested title.
+**Memory:** Each agent has a scoped memory. The triage agent remembers customer history for 90 days. The reporting agent remembers nothing beyond the current run. I learned this the hard way when a reporting agent hallucinated trends based on stale context from a previous quarter.
 
-No "research and write and publish and promote." One outcome. If the task grows, I split it into another run.
+**Tools:** Agents get access to specific functions, not raw API keys. A "send email" tool, a "query database" tool, a "search docs" tool. Each tool has a defined schema and a permission boundary. I never give an agent shell access or broad database write permissions.
 
-### 2. Give the agent a small toolbox
+## The Workflow That Took Me Longest to Get Right
 
-I limit the agent to these tools:
+Weekly reporting. I wanted an agent that pulls metrics from four sources, correlates anomalies, writes a narrative summary, and posts it to Slack.
 
-- `search_web(query)` for candidate pages
-- `fetch_page(url)` for full text
-- `extract_headings(text)` for structure
-- `save_note(key, value)` for memory inside the run
-- `finish(outline)` to end the run
+The first version was a disaster. It would find correlations that were coincidences, write confident explanations for them, and send the message before I reviewed. I added a human-in-the-loop gate after seeing one bad report go to the team with a completely fabricated causal claim.
 
-Five tools is my usual ceiling. Past seven, tool selection gets sloppy. The tool descriptions are written like API docs, not like marketing copy.
+Current version: the agent gathers data, identifies three candidate anomalies, writes a draft with confidence scores, and waits for my approval via a Slack button. I click approve or edit. The whole process takes me two minutes instead of forty. The agent does the tedious part. I do the judgment part.
 
-### 3. Use a state object, not vibes
+## Three Rules That Made the Difference
 
-I keep state in a simple structure. In Python, that looks like this:
+**1. Define failure explicitly.** Every workflow has a documented failure mode and a fallback. If the triage agent cannot classify an email with 80 percent confidence, it routes to me with the raw text and its top two guesses. No silent failures. No defaulting to "general inquiry."
 
-```python
-class RunState(BaseModel):
-    query: str
-    candidate_urls: list[str] = []
-    fetched_pages: dict[str, str] = {}
-    headings: list[str] = []
-    sources: list[dict] = []
-    outline: str = ""
-    errors: list[str] = []
-```
+**2. Log everything.** I log every agent decision, tool call, input, output, and token count. When something breaks, and it will, the log tells me whether the problem was the model, the prompt, the tool, or bad input data. I use a simple SQLite database for this. Nothing fancy.
 
-The agent must update state through tools, not through hidden reasoning. If a value is not in state, it does not exist for the next step.
-
-### 4. Cap the run
-
-I set hard limits:
-
-- Maximum 8 tool calls
-- Maximum 90 seconds wall-clock time
-- Maximum 2 retries for a failed fetch
-- Maximum 5 source pages
-
-These numbers are not magic. They are guardrails that stop runaway loops. If the agent hits the cap, it stops and returns a partial result with an error note.
-
-### 5. Validate before finishing
-
-Before `finish()` is accepted, I run checks:
-
-- At least 3 unique domains in `sources`
-- Outline has exactly 7 sections
-- Each section has 2 to 4 bullet points
-- No source URL is duplicated
-- Every factual claim in the outline links to a source index
-
-If validation fails, the agent gets one repair attempt. If it fails again, the run ends with `status: needs_review`.
-
-### 6. Add a human gate
-
-Nothing is published from the agent directly. The final output is a markdown file with three parts:
-
-1. Proposed outline
-2. Source list
-3. Agent notes, including errors and low-confidence areas
-
-I review that file in 5 to 10 minutes. The agent does the gathering. I make the judgment call.
-
-## A Concrete Run
-
-Here is what a normal run looks like for the query "how to build a habit tracker."
-
-1. Agent calls `search_web("habit tracker system")`.
-2. It saves 6 candidate URLs.
-3. It fetches 5 pages.
-4. It extracts headings from each page.
-5. It deduplicates similar headings.
-6. It notices that most guides skip "failure recovery."
-7. It builds a 7-section outline and includes that missing section.
-8. Validation passes.
-9. Output lands in `runs/habit-tracker-outline.md`.
-
-The useful part is not the outline itself. It is the gap detection. A human reading five pages might miss that pattern. The agent, forced to compare headings, tends to find it.
-
-## Logging and Replay
-
-Every tool call is written to SQLite with:
-
-- timestamp
-- tool name
-- input
-- output summary
-- run ID
-
-When a run behaves strangely, I replay it by feeding the same inputs back through the tool layer. That usually reveals whether the problem was model reasoning, bad tool output, or a vague instruction.
-
-I also store the final state as JSON. If a run fails halfway, I can restart from the last valid state instead of starting over.
+**3. Start with one workflow.** I see people try to automate five processes simultaneously. They end up debugging five broken systems. I built and stabilized one workflow, ran it for three weeks, then started the second. The second took half the time because I reused the patterns.
 
 ## The Honest Limitation
 
-This workflow still cannot be trusted with niche facts. If the topic is medical, legal, financial, or highly specialized, the agent can assemble plausible-sounding structure around weak sources.
+Here is the trade-off nobody mentions: agents are only as reliable as the tools and data they connect to. My reporting agent is flawless at writing narrative summaries. It is terrible when the underlying database query returns stale data because a cron job failed. I spent more time building data freshness checks than I spent building the agent itself.
+
+Agents do not fix broken systems. They automate decisions on top of existing systems. If your data pipeline is unreliable, the agent will make unreliable decisions quickly and confidently. I now spend about 20 percent of my agent maintenance time on the agents themselves and 80 percent on the data infrastructure they depend on.
+
+## Where to Start
+
+If you want to try this yourself, do not start with your hardest problem. Pick the task you do most often that follows a clear pattern: same inputs, same decision logic, same outputs. Build one agent. Give it three tools maximum. Add a human approval step. Log everything. Run it for two weeks before touching a second workflow.
+
+The time savings are real but they come after an upfront investment of roughly 20 to 30 hours of careful setup. For me, that investment paid back within the first month.
