@@ -1,79 +1,35 @@
 # AI agent workflows
 
-# AI Agent Workflows
+# Building Reliable AI Agent Workflows
 
-I have built a reliable AI agent workflow that can be reproduced at any time. Below is the full process, the tools I use, the concrete steps, and the single trade‑off I accept.
+I built my first agent workflow after watching a single LLM call fail at a three-step task. The model could write a plan, but it could not execute the plan, read the tool output, notice an error, and adjust. That gap is what an agent workflow closes.
 
-## Overview
+An agent workflow is an LLM wrapped in a loop. It has access to external tools, a place to store state, and a controller that decides when to call a tool, when to ask the model again, and when to stop.
 
-My workflow consists of five core stages:
+## The loop I use
 
-1. **Task definition** – a precise, single‑sentence goal.
-2. **Prompt engineering** – a template with a fixed token budget.
-3. **Execution** – a lightweight API that calls the LLM.
-4. **Post‑processing** – parsing, formatting, and error handling.
-5. **Observability** – structured logging and simple queuing.
+Every workflow I build follows the same four-step cycle:
 
-Each stage is implemented with concrete tools and measurable parameters, making the system repeatable and transparent.
+1. **Plan**: The model proposes the next action and selects a tool.
+2. **Act**: The system executes the tool and captures the raw result.
+3. **Observe**: The result is injected back into the prompt as context.
+4. **Reflect**: The model decides whether the goal is met or whether another iteration is needed.
 
-## 1. Task Definition
+If the model requests a tool that does not exist, or if a tool returns an error, the loop catches it and feeds the error message back so the model can retry with corrected arguments.
 
-I start by writing a one‑sentence description of the required output, e.g., “Summarize the key points from a 2,000‑word article.” This keeps the scope narrow and avoids ambiguous instructions that would force the agent to guess.
+## A concrete example
 
-## 2. Prompt Engineering
+I once built a document research agent with these tools:
 
-I use a YAML‑based prompt template stored in a file called `prompt.yaml`. The template looks like:
+- `search_kb(query)` — semantic search over an internal knowledge base
+- `read_chunk(doc_id, offset)` — fetch a specific text segment
+- `summarize(text)` — condense long passages
 
-```yaml
-task: "{{task_description}}"
-context: "{{relevant_context}}"
-instructions: |
-  - Read the context carefully.
-  - Output exactly three bullet points.
-  - Keep each bullet under 30 words.
-```
+Given the question "What are the refund policy exceptions for enterprise customers?", the workflow did this:
 
-I set the token budget to **150 tokens** for the prompt, which balances quality and cost. The LLM I call (via the OpenAI API) consistently returns the requested format within **150 ms** on average.
-
-## 3. Execution
-
-I expose the workflow through a FastAPI endpoint running on a modest virtual machine with **2 vCPU** and **8 GB RAM**. The request flow is:
-
-1. Receive JSON payload (`task_description`, `relevant_context`).
-2. Render the YAML template using Python’s `jinja2` engine (version 3.1.2).
-3. Send the rendered prompt to the LLM endpoint with a **500 ms timeout**.
-4. Return the LLM response as JSON.
-
-The endpoint processes **up to 12 concurrent requests** without latency spikes, thanks to the built‑in async support of FastAPI.
-
-## 4. Post‑Processing
-
-After the LLM returns the raw text, I:
-
-- Parse the output with a simple regex that looks for the bullet markers (`- `).
-- Validate that exactly three bullets are present; if not, trigger a retry with exponential backoff (1 s, 2 s, 4 s).
-- Format the bullets into a markdown list and attach a timestamp‑free metadata block (`"prompt_tokens": 120, "response_time_ms": 138`).
-
-## 5. Observability
-
-Every interaction is logged as a single JSON line in a file named `workflow.log`. A typical log entry looks like:
-
-```json
-{
-  "task": "Summarize article",
-  "prompt_tokens": 120,
-  "response_tokens": 85,
-  "latency_ms": 138,
-  "status": "success"
-}
-```
-
-I rotate the log daily using a `logrotate` cron job, keeping the last 30 files to control size.
-
-## Queuing for Burst Traffic
-
-When I anticipate spikes (e.g., a marketing campaign that will generate many requests), I place the incoming payloads into a Redis list (`rpush workflow_queue`). A separate worker process (`rpop` + `rpush`) pulls items and processes them, ensuring that the API remains responsive. This adds a **~20 ms** overhead per request but prevents request loss.
-
-## Trade‑off
-
-The main trade‑off I accept is **higher
+1. The model called `search_kb("enterprise refund policy exceptions")`.
+2. The search returned three document IDs.
+3. The model called `read_chunk` on the most relevant document.
+4. The chunk mentioned a 90-day window but excluded custom contracts.
+5. The model called `read_chunk` on a second document about contract overrides.
+6
