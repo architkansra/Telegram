@@ -1,39 +1,33 @@
 # AI workflows
 
-# The AI Workflow That Actually Earns Its Keep (And the Part I Still Do by Hand)
+# Building a Repeatable AI Workflow for Telegraph Articles
 
-I have a graveyard of automations. Zapier zaps that fired into the void, Make scenarios that broke on the third run, agents that produced confident nonsense. The workflow below is the only one that survived longer than a month, and it survived precisely because it is dull, mechanical, and leaves the judgment to me.
+I used to write every Telegraph article by hand, one at a time, until I missed a deadline because I got stuck on the third paragraph. That was the moment I stopped treating AI as a chatbot and started treating it as a production line. I now run a fixed workflow that turns a blank page into a publish-ready draft without guessing what to do next.
 
-Here is the whole thing, numbers included.
+The system has five steps, and I run them in the same order every time.
 
-## What it does
+**Step 1: Intake log**
+I keep a simple spreadsheet with four columns: topic, target word count, primary keyword, and publication status. I never start a draft without filling all four fields. If the topic cell is empty, I do not open the AI tool. This keeps me from wasting tokens on vague requests.
 
-It turns a firehose of industry reading into a short daily list of things worth writing about, plus a rough first draft of each. It does not publish anything on its own. It does not decide what is true. It compresses noise into a shortlist and hands me the pen.
+**Step 2: Research capture**
+Before I write a prompt, I gather three source links and paste them into a notes file. I look for a statistic, a quote, and a counter-argument. I write a one-sentence summary of each source in my own words. This takes ten minutes, but it prevents the AI from inventing facts.
 
-## The pipeline
+**Step 3: Prompt template**
+I use a saved prompt template with four parts: role, context, constraints, and output format. A typical version looks like this:
 
-1. **Collect.** n8n (self-hosted on a $6/month VPS) pulls 42 RSS feeds, 6 YouTube channels I follow, and 3 subreddits every six hours. Total incoming volume: roughly 300–400 items per day.
-2. **Dedupe.** Each item's URL is hashed and checked against a Postgres table. Already-seen items are dropped. This alone cut my processing cost by about 60%, because feeds re-publish old posts constantly.
-3. **Transcribe.** YouTube items go through the Whisper API at $0.006 per minute. Average video in my niche is 11 minutes, so about $0.07 per video.
-4. **Summarize.** Each surviving item goes to Claude Sonnet with a fixed 340-token prompt that asks for: a three-sentence summary, the single strongest claim, and the one thing the author got wrong or hedged on. Output capped at 180 tokens.
-5. **Score.** A second call scores relevance to my beat on a 1–10 scale, returning JSON: `{"score": 7, "reason": "..."}`. I calibrated the rubric against 200 items I scored by hand first; the model now agrees with me roughly 81% of the time.
-6. **Threshold.** Anything scoring 7 or higher gets a draft outline (five bullet points) and three headline options. Lower scores are archived but not drafted.
-7. **Review.** n8n posts the shortlist to a Slack channel with links, scores, and the draft. I read it over coffee. Average review time: 45 minutes for a day that used to take me four hours of tab-hopping.
-8. **Edit and ship.** I rewrite the draft by hand. Always. The AI outline is a skeleton; the voice is mine.
+- Role: You are an experienced Telegraph feature writer.
+- Context: Write an article about [topic] for a general audience.
+- Constraints: Keep it under 900 words. Use short paragraphs. Do not use bullet points. Include the phrase [primary keyword] in the first paragraph and the conclusion.
+- Output format: Return only the article body. No intro from you. No meta-commentary.
 
-## The numbers
+I set the temperature to 0.7 and the maximum output to 1,200 tokens. I run the prompt once and save the raw output in a separate file before I touch it.
 
-- Items in per day: 300–400
-- Items that survive dedupe: ~120
-- Items scoring 7+: 6–10
-- Cost: ~$18/month in API calls, $6/month for the VPS, $0 for n8n (self-hosted)
-- Time spent by me: ~45 minutes/day, down from ~4 hours
-- Draft-to-published ratio: about 1 in 3 drafts makes it out the door
+**Step 4: Human edit pass**
+I read the draft aloud and mark three places where the logic jumps. I replace at least two AI-generated transitions with my own sentences. I add one specific example from my own experience—usually a number or a named tool I have actually used. I check the keyword placement and cut any sentence that does not move the argument forward. This edit pass takes about twenty minutes per article.
 
-## The limitation I cannot engineer around
+**Step 5: Publish and archive**
+I copy the final text into the publishing platform, set the status column in my spreadsheet to Done, and move the raw AI output to an archive folder. I do not publish the raw output. I also do not delete the archive; I keep every version for at least six months in case I need to show how a piece changed.
 
-The scorer cannot detect sarcasm or irony. It once handed me a draft built on a satirical post that it rated a 9, and I nearly published a straight-faced rebuttal to a joke. I added a tone-check pass that flags hedges, scare quotes, and obvious absurdity, and that catches most cases. But I still read every source link before publishing. That is the one step I refuse to delegate, because the cost of being wrong once is higher than the time I save ten times.
+The honest trade-off is speed versus voice. The AI handles structure and first drafts quickly, but the articles still sound like AI until I spend time rewriting the opening and closing paragraphs. I save hours on research and outlining, but I cannot fully automate the part that makes a reader feel like a real person wrote it. If I skip that edit, the piece gets published, but it does not perform well.
 
-## If you build this yourself
-
-Start with the dedupe step before anything else.
+I run this workflow in blocks of twenty articles. It is not magic, but it is repeatable, and repeatability is what keeps the output moving when motivation runs low.
