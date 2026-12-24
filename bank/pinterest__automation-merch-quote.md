@@ -1,56 +1,33 @@
 # Automation merch quote
 
-# How I Automate Quote Merch Design for Pinterest Pins
+# How I Automate Quote Merchandise for Pinterest Sales
 
-I stopped designing each merch quote by hand after I spent four hours on a single Pinterest pin that sold one shirt. Now I run a repeatable system that turns a batch of quotes into shop-ready Pinterest assets without touching every file individually.
+I started selling quote-based merchandise after noticing that simple text designs consistently repin better than complex graphics on Pinterest. Instead of designing each product by hand, I built a repeatable system that turns a single quote into a full product listing and a set of design pins in under an hour.
 
-Here is the exact process I use, including the tools, numbers, and steps.
+## The workflow
 
-## 1. Build a quote spreadsheet
+**Step 1: Collect quotes**  
+I keep a spreadsheet of short quotes under ten words. Longer text gets cut off on mobile pins. I source from public domain material or write original copy to avoid copyright issues. Each row has the quote, the author, and the niche category.
 
-I start with a plain CSV file. Each row contains one quote, the attribution, and the niche tag. I stick to public domain quotes or original copy I write myself to avoid trademark issues. A typical batch holds 50 quotes across five niches: fitness, nursing, accounting, dog owners, and early rising.
+**Step 2: Batch design in Canva**  
+I use Canva’s Bulk Create feature. I set up a base template at 1000 × 1500 pixels, which is the standard vertical pin ratio. I upload my quote spreadsheet, map the text field to the design, and generate twenty variations at once. I use two fonts maximum per batch—one for the quote and one for the attribution—to keep production fast.
 
-Columns:
-- Quote text
-- Author or "Original"
-- Niche
-- Product type (t-shirt, poster, mug)
+**Step 3: Export and upload to print-on-demand**  
+I download the designs as PNGs at 300 DPI and upload them to Printify. I typically put each quote on three products: a unisex tee, a tote bag, and a mug. I set the retail price so I net about $7 to $9 per shirt after base costs and platform fees.
 
-## 2. Create one master template
+**Step 4: Create Pinterest pins**  
+For every product, I make two pins: one lifestyle mockup and one direct product shot with the quote overlaid. I write the pin title using the quote itself plus the niche keyword, and I add a two-sentence description with a call to action. I link each pin directly to the product page.
 
-I open Canva and set a custom size to 1000 by 1500 pixels. That is the 2:3 vertical ratio Pinterest favors for standard pins. I lay out the design once:
+**Step 5: Organize by board**  
+I create one board per niche, not one board per product. A board titled “Minimalist Quotes for Home Office” performs better than a board named after my shop name. I pin three to five times per board and rotate older pins to the top of the board quarterly.
 
-- Background: solid color or subtle texture
-- Quote font: bold sans-serif, centered, large enough to read on a phone screen
-- Attribution: smaller, italic, placed below the quote
-- Small brand mark in the bottom corner
+## Numbers that matter
 
-I save this as the master template and duplicate it for every niche batch.
+- **Batch design time:** roughly 45 minutes for twenty quotes across three product types  
+- **Pin image size:** 1000 × 1500 pixels  
+- **Average profit per sale:** $7–$9 on apparel, $4–$6 on mugs and totes  
+- **Designs per product niche:** I aim for twenty to thirty quotes before expecting consistent repin traffic
 
-## 3. Run bulk generation
+## The trade-off
 
-Canva’s Bulk Create tool lets me upload the CSV and map the quote column to the text element in my template. I click generate, and Canva produces 50 unique designs in minutes. I export them as PNG files at 300 DPI.
-
-I do not tweak every design individually. If a quote is unusually long, I manually shrink that one text box, but the rest move through untouched.
-
-## 4. Make product mockups
-
-I take the exported PNGs into Printful’s mockup generator. I apply each design to a unisex cotton t-shirt and a matte poster. I download the lifestyle mockup images—usually the flat-lay and the model shot—because those perform better on Pinterest than plain product shots.
-
-For a batch of 50 quotes, I end up with roughly 100 mockup images: one t-shirt and one poster per quote.
-
-## 5. List and connect fulfillment
-
-I upload the designs to my print-on-demand store. I set the t-shirt price at $28.00. After base costs, my profit is about $8.50 per sale. The poster lists at $22.00 with roughly $6.00 profit.
-
-My store connects to Printful, so when an order comes in, fulfillment happens automatically. I do not hold inventory or ship anything.
-
-## 6. Schedule Pinterest pins
-
-I upload the mockup images to Pinterest using the native scheduler. Each pin links directly to the product page. I write the pin title as the quote itself plus the niche, for example: "Discipline equals freedom — Fitness T-Shirt." The description includes two or three relevant keywords and a call to action.
-
-I schedule pins in batches of 10, spaced two days apart. I do not pin all 50 on the same day; that looks like spam to the platform.
-
-## Honest limitation
-
-This is a volume game, not a high-ticket one. Most Pinterest users browse without buying, so conversion rates stay low. I need hundreds of designs and consistent pinning to see meaningful monthly revenue, and a single quote design rarely breaks out on its own. The trade-off is that I trade upfront design time for thin margins per sale, and I accept that most pins will earn nothing at all.
+The honest limitation is that automation makes it easy to publish volume, but volume alone does not guarantee sales. Because quote designs are simple, many sellers use the same phrases and fonts. My conversion rate depends more on choosing underserved niches and writing specific pin descriptions than on how many designs I upload. I spend as much time researching niche keywords as I do designing the actual graphics.
