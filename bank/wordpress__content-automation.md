@@ -1,73 +1,36 @@
 # Content automation
 
-# How I Automated 80% of My Content Production Without Losing Quality
+# Building a Content Automation Stack That Doesn't Embarrass You
 
-I run a small niche site portfolio. For the first two years, I wrote every post by hand. That meant 12-15 hours a week on drafting, editing, formatting, and scheduling, and I still fell behind. Content automation changed that equation. Here is the exact system I use now, what it costs, and where it still breaks.
+I run content operations for a portfolio of niche sites, and three years ago I spent roughly 14 hours a week just moving text from a doc into a CMS, attaching images, filling meta fields, and scheduling. That number is now closer to 90 minutes, and the output is higher. The difference is not a single magic tool. It's a stack of small automations glued together, each one doing one thing, and a boring editorial checklist at the end that catches the mistakes the machines make.
 
-## What I Actually Automated
+Here's how I build the pipeline.
 
-I did not automate "writing." I automated the scaffolding around writing. The stuff that eats time but does not require taste.
+## The core pipeline: four stages, four tools
 
-The breakdown of my week before automation:
+1. **Draft generation.** I write briefs in Notion with a fixed template: target keyword, search intent, audience, required H2s, 3 internal links, 1 external citation. Those briefs feed into Make.com, which sends the structured payload to the OpenAI API with a system prompt that includes my voice guidelines and a banned-word list. Output lands back in Notion as a draft page. Cost: about $0.04 per 1,500-word post at current API pricing.
 
-- 6 hours writing first drafts
-- 3 hours outlining and research
-- 2 hours formatting in WordPress
-- 1 hour scheduling and metadata
-- 1.5 hours generating social snippets and email blurbs
+2. **Editorial pass.** A human (me, or a contractor) reads every draft. This is non-negotiable. I give it 8 minutes per post: check claims, verify the one statistic, fix the intro, cut the filler. Roughly 40% of drafts need one rewrite of the opening paragraph. The rest just need tightening.
 
-After automation, the split looks like this:
+3. **Publishing.** A Make.com scenario watches a Notion database property called "Ready." When it flips to true, it creates the WordPress post via REST API, uploads the featured image from a Cloudinary URL, fills Yoast fields, and sets status to draft — never auto-publish. I review in the WP preview, then hit publish manually. That manual click is the last quality gate.
 
-- 4 hours on drafts (still manual, still the bottleneck)
-- 45 minutes on outlines (AI-assisted, human-verified)
-- 15 minutes formatting
-- 5 minutes scheduling
-- 0 minutes on social snippets (automated)
+4. **Distribution.** On publish, a webhook fires a Make.com scenario that spins the post into: a LinkedIn text post, a Twitter thread (6 tweets), an email newsletter section, and a Pinterest pin with the featured image. Each variant uses its own prompt with channel-specific length and tone constraints.
 
-Total: roughly 5 hours instead of 13.5. That is the 80% I am talking about. The writing stayed human. Everything around it got delegated.
+## The numbers that matter
 
-## My Stack
+- Time saved per post: ~3 hours → ~25 minutes (including editorial)
+- Cost per post: ~$0.35 in API + tooling, amortized
+- Publish cadence: from 2/week to 12/week across four sites
+- Error rate caught at final review: ~1 in 8 posts has a hallucinated stat or broken internal link
 
-I keep the tool count low on purpose. Every new tool is a new failure point.
+That last number is why I never auto-publish. The machines are fast and confident and occasionally wrong about a product price or a feature that doesn't exist. One wrong price in an affiliate post costs more than the automation saves.
 
-**Outlines and research briefs — ChatGPT with a custom GPT.** I built a custom GPT trained on my best-performing posts. I feed it a keyword, a target audience, and a desired word count. It returns an H2/H3 outline, a list of questions to answer, and three internal link targets from my existing content. I review and edit every outline. This takes about 10 minutes per post instead of 45.
+## The honest limitation
 
-**Drafting — still me.** I write the actual article. No AI draft generator. I tried Jasper and Claude for full drafts and the output always sounded like a LinkedIn post from 2019. My readers noticed. I stopped.
+The stack has a ceiling: voice. The generated drafts are competent and consistent, but they read like a smart intern, not like me. My best-performing posts are the ones where I rewrote the intro and added one personal anecdote — the one about the 14 hours, for example. Automation scales volume. It does not scale taste. If your niche rewards a distinct personality, plan to keep a human in the loop on every single piece, or accept that you're trading brand for throughput.
 
-**Formatting — Make.com scenario.** When I paste a finished draft into a Google Doc with a specific tag, a Make.com automation triggers. It converts the doc to clean HTML, pulls the first image from a designated Drive folder, sets the featured image, and creates a WordPress draft with the title, slug, and meta description filled in. I review the draft, tweak the slug, and hit publish.
+## Where to start if you're new
 
-**Scheduling — WordPress native.** I batch-schedule on Sundays. Nothing fancy.
+Don't build all four stages at once. Start with stage 3 only: auto-create WordPress drafts from a Notion database via Make.com. That alone saves an hour a week and teaches you how the APIs behave. Add stage 1 once your prompts are stable. Add stage 4 last — distribution amplifies mistakes as fast as it amplifies good content, and you'll want the pipeline trustworthy before you broadcast it.
 
-**Social snippets and email — Zapier + Buffer.** When a post goes live, Zapier sends the title and excerpt to Buffer with three pre-formatted variations: a tweet-length version, a LinkedIn version, and a short email blurb. Buffer queues them across the week. I review the queue once a week on Friday.
-
-**Internal linking — Link Whisper.** After publishing, I run Link Whisper's suggestions and accept or reject each. About 60% acceptance rate. Takes 3 minutes per post.
-
-## The Numbers
-
-Monthly cost of the stack:
-
-- ChatGPT Plus: $20
-- Make.com Core plan: $9
-- Zapier Starter: $19.99
-- Buffer Essentials: $6
-- Link Whisper: amortized at about $4/month on a one-time license
-
-Total: roughly $59/month. Against the time saved — about 34 hours a month at my effective rate of $40/hour — that is $1,360 of recovered capacity. The ROI math is not close.
-
-## The Honest Limitation
-
-Here is where automation hurts me: voice drift.
-
-When you automate scaffolding, you start thinking in templates. My outlines all follow the same shape now — problem, three solutions, numbers, limitation, CTA. That structure works, but I have caught myself writing posts that feel interchangeable. The automation did not make me lazy exactly, but it made my process efficient in a way that started flattening my voice.
-
-My fix: one post per month written completely by hand with no outline, no automation, no template. Just a blank doc and a topic. Those posts are usually my best performers and they keep the rest of my content from feeling mechanical.
-
-## What I Would Not Automate
-
-Image creation. AI images still look wrong for my niche and the conversion rate on posts with them dropped 15% in my testing. I use Canva templates and swap photos from Unsplash.
-
-Comment moderation. Automated moderation missed genuine reader questions and I lost subscribers because of it. I read every comment myself now. Takes 20 minutes a day. Worth it.
-
-## The Takeaway
-
-Automate the boring parts. Keep the parts that require judgment. Measure whether your readers can tell the difference. If they cannot, you automated too much.
+The tooling changes every six months. The principle doesn't: automate the boring parts, protect the parts that require judgment, and always keep a human finger on the publish button.
