@@ -1,46 +1,44 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design and Sell T-Shirts Without Holding Inventory
+# How I Run AI Agents to Design T-Shirts for Pinterest Print-on-Demand
 
-I used to sketch tee designs on paper and scan them into my computer. Now I let AI agents handle the generation while I handle the selection and upload.
+I used to spend an entire evening on a single t-shirt concept: sketching, revising, mocking it up, and building a Pinterest pin by hand. Now I run an agent workflow that produces five print-ready designs and their matching pins in roughly twenty minutes. I still review every output before it goes live, but the heavy lifting happens through chained AI tasks rather than manual labor.
 
-I run a print-on-demand tee shop. When a customer buys, the printer produces and ships the shirt. I never hold inventory and I never visit a post office.
+Here is the exact system I use, the tools I pay for, and the one trade-off I accept.
 
-## My tool stack
+## What I mean by “AI agent” in this context
 
-- **Midjourney** or **Ideogram** for image generation. Ideogram is better when the design includes words; Midjourney is better for illustration style.
-- **Remove.bg** or **Adobe Photoshop** for background removal.
-- **Canva** or **Placeit** for product mockups.
-- **Printful** or **Printify** connected to **Etsy** or **Shopify** for fulfillment.
-- **Zapier** or **Make** to move approved designs from a folder to the store listing.
+I do not rely on a single chatbot prompt. I use an agent loop: one agent generates design concepts, a second agent critiques them against print specifications, and a third agent formats the final files for Pinterest and my print-on-demand provider. I trigger the loop through a no-code automation platform that watches a folder, sends prompts to an image model, and saves the results back to my design drive.
 
-## My workflow, step by step
+The tools in my stack are:
 
-**Step 1: Pick a narrow niche.**  
-I do not design "funny t-shirts." I design "vintage hiking t-shirts for Pacific Northwest trail runners" or "minimalist coffee shirts for night-shift nurses." Narrow niches convert better because the buyer feels the design was made specifically for them.
+- **Image generation:** Midjourney or Ideogram for the base artwork (I choose based on whether I need clean typography or illustrated detail)
+- **Agent orchestration:** A visual automation builder (Make or Zapier) connected to an LLM API for prompt chaining
+- **Mockups:** Placeit or Canva Smartmockups for placing the design on a tee
+- **Print-on-demand:** Printful or Printify for fulfillment
+- **Pinterest assets:** Canva with the 2:3 vertical preset (1000 × 1500 pixels)
 
-**Step 2: Generate the base image.**  
-I write one prompt per design and run it 10 to 15 times. Example prompt structure: "vector flat illustration of a cedar tree and a coffee mug, white background, minimalist style, two colors, suitable for screen printing, no shading." I save every version I like to a folder.
+## My step-by-step workflow
 
-**Step 3: Clean the file.**  
-I upload the best generation to Remove.bg to strip the background, then open it in Photoshop to fix stray pixels. A clean PNG with a transparent background is non-negotiable for print quality.
+**Step 1: Lock the niche before the agent starts.**  
+I give the agent a narrow theme instead of a broad one. “Vintage-style camping tee for solo hikers” performs better than “outdoor shirt.” I also specify a color palette of no more than three ink colors to keep screen-printing and DTG costs predictable.
 
-**Step 4: Build the mockup.**  
-I place the PNG on a blank tee template in Canva. I use a front-view mockup and one lifestyle mockup where a model wears the shirt. Two images per listing are enough to start.
+**Step 2: Generate five concept variations.**  
+The first agent receives the niche and outputs five distinct prompts for the image model. I run them in parallel. Each prompt includes style descriptors (e.g., “flat vector, limited palette, white background, centered chest graphic”) so the art is production-ready rather than just decorative.
 
-**Step 5: List and automate.**  
-I upload the design to Printful or Printify, set the retail price, and push it to Etsy or Shopify. When an order arrives, the fulfillment partner handles printing and shipping automatically.
+**Step 3: Run a print-readiness critique.**  
+A second agent reviews the generated images against a checklist: minimum 300 DPI equivalent, transparent background where required, no text too close to the edge, and no copyrighted logos. It flags anything that fails. I discard the flagged images immediately rather than trying to fix them later.
 
-## The numbers I work with
+**Step 4: Build the Pinterest pin.**  
+I take the winning design and place it on a tee mockup using Canva. The pin canvas is always vertical—1000 × 1500 pixels. I add a short headline at the top (fewer than six words) and a small brand mark at the bottom. Pinterest favors clean vertical images with legible text, so I keep the design centered in the upper two-thirds of the pin where it displays best in the feed.
 
-- Base cost for a standard cotton tee: $9 to $13
-- Retail price I list: $24 to $32
-- Profit after platform fees and fulfillment: $6 to $11 per shirt
-- Time from prompt to published listing: 20 to 40 minutes once the workflow is familiar
-- Designs I publish per week: 8 to 12
+**Step 5: Export and schedule.**  
+I export the pin as a PNG at 2× resolution and upload it to my Pinterest board linked to the product page. I also upload the flat design file to my print-on-demand provider so the tee listing matches the pin exactly.
 
-I treat each design as a small experiment. If a listing sells two shirts in its first month, I create five variations in the same niche. If it sells zero after six weeks, I unpublish it and try a different angle.
+## The numbers I track
 
-## One honest limitation
+I measure this workflow by three metrics:
 
-AI image generators still struggle with precise text placement and consistent typography. If your design relies on a specific slogan spelled exactly right, expect to spend extra time fixing letters in Photoshop or choosing a generator that handles text well. Automation handles the volume, but it does not remove the need for a human to check the final file before it goes to print.
+- **Designs per hour:** 12 to 15 finished tee concepts with matching pins
+- **Cost per design:** Roughly $0.40 to $0.80 in image generation and automation fees
+- **Pin-to-click rate
