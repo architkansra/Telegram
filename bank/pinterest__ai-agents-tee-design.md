@@ -1,43 +1,28 @@
 # AI agents tee design
 
-## AI Agents Tee Design
+# Creating T-Shirt Designs With AI Agents: A Practical Workflow
 
-I approach tee design by treating the AI agent as a collaborative partner rather than a replacement for my creative judgment. The workflow I follow has remained consistent across many projects, and it can be reproduced at any time without relying on current trends or seasonal cues.
+I started using AI-assisted tools for tee design about four years ago, primarily to keep up with the volume of SKUs my small brand needed without burning out on repetitive graphics. What began as a quick experiment with image generation turned into a repeatable workflow that now handles roughly 60% of my seasonal collections from concept to print-ready file.
 
-**1. Concept definition**  
-I begin by writing a concise concept brief that lists the core idea, target audience, and desired mood. For example, a “retro‑futuristic coffee break” brief might include:  
-- Core idea: a stylized robot sipping coffee  
-- Audience: 18‑35 year‑old tech enthusiasts  
-- Mood: playful, slightly nostalgic  
+### The Day-to-Day Workflow
 
-**2. Prompt construction**  
-I translate the brief into a prompt that feeds the image‑generation model. I aim for specificity while keeping the token count manageable. A typical prompt looks like:  
+Every design starts with a very specific prompt structure. I don’t wing it; I write the prompt like a brief, including garment color, target aesthetic, and forbidden elements. Something like: "minimalist line-art pine tree, single-color print, navy tee, no text, vector-style, flat composition." I run that through an image-generation agent, pull the top three results, and immediately upscale to 300 DPI at the intended print size—usually 12 inches wide for a standard front chest.
 
-```
-"retro-futuristic robot holding a steaming coffee cup, pastel color palette, clean line art, flat illustration, 2‑tone shading, high detail, suitable for screen printing on a white cotton tee"
-```  
+From there, I vector-trace the best option in a dedicated editor. This step is non-negotiable if I want clean edges at any size. I’ve found that running the trace at 600 DPI before scaling down gives me the cleanest paths, and I typically end up with about 12 anchor points per major line, which keeps the file lightweight for the printer’s RIP software.
 
-I usually generate **5 variations** per prompt to explore different compositions and color treatments.
+Color separation happens next. I assign Pantone or CMYK values manually because AI output often desaturates or shifts unexpectedly across substrates. I keep a swatch library of the six ink colors my most-used printer supports, and I map each design element to one of those before exporting a PDF with crop marks and a 0.125-inch bleed.
 
-**3. Generation with AI agent**  
-I run the prompt through **Stable Diffusion XL** on a local workstation equipped with an RTX 4090 GPU. The settings are:  
-- Steps: 30  
-- Guidance scale: 7.5  
-- Width/height: 1024 × 1024  
+### Concrete Numbers and Tools I Rely On
 
-Each generation takes roughly **12 seconds**, and the total batch time for five images is under a minute.
+- **Iterations per concept:** 15 to 20 generations, filtering down to 3 finalists
+- **Resolution pipeline:** 1024x1024 generation → 300 DPI upscale → 600 DPI vector trace → final export at 300 DPI
+- **File formats:** PNG with transparent background for preview, PDF with bleed for production, SVG for scalable mockups
+- **Time per design:** Roughly 20 minutes from prompt to print-ready file, once the workflow is locked in
 
-**4. Selection and refinement**  
-From the five outputs, I pick the strongest composition. I then open the chosen image in **Adobe Photoshop**. Using the **Pen Tool**, I isolate the robot and coffee cup on separate layers, preserving a transparent background. I adjust the color balance with **Hue/Saturation** sliders, fine‑tuning the pastel tones to match the brief.  
+### The One Honest Limitation
 
-**5. Preparation for print**  
-The final artwork is resized to **3000 × 3000 px** at **300 dpi** to ensure crisp printing on a standard 12 × 12 inch tee. I export the file as a **PNG‑24** with a transparent background, keeping the file size under **2 MB** for easy upload to print‑on‑demand platforms.
+AI agents are great at generating mood, composition, and style mashups, but they consistently struggle with precise typography and exact line weight control. If a design requires tight kerning, custom lettering, or intricate technical illustration, I still sketch those elements by hand or hire a freelance illustrator. The trade-off is time: the AI speed gain disappears when I have to go back and redraw half the piece in a vector program. I’ve learned to treat the AI output as a rough comp, not a final master.
 
-**6. Mockup testing**  
-I place the PNG into three different mockup templates (plain white tee, heather gray tee, and black tee) using **Placeit**. This step helps me verify contrast and color fidelity across garment colors. I note that the design looks strongest on the white tee; on darker fabrics, I increase the contrast by adding a subtle white outline around the robot.
+### What Stayed the Same
 
-**7. Final delivery**  
-The completed files are uploaded to the client’s design portal, accompanied by a short note: “AI‑generated illustration, refined manually in Photoshop, ready for screen printing.” The note also includes the **color palette hex codes** (e.g., #A8D5E2, #F5C6A5) for the printer’s reference.
-
-### Honest limitation / trade‑off
-The main trade‑off is **time versus control**. While the AI can produce dozens of variations in seconds, each image still requires manual cleanup and color correction. In practice, I spend roughly **30 minutes** per design to achieve a print‑ready result, which is longer than a purely hand‑drawn sketch but shorter than iterating a fully hand‑crafted illustration from scratch. If speed is the priority, I accept the extra cleanup step as the necessary price for the creative freedom the AI provides.
+What I tell anyone asking about this now is that the tech will keep changing—the models get better, the upscalers get sharper—but the workflow structure doesn’t. Prompt discipline, resolution management, and manual color prep are the evergreen parts. If those three pieces are in place, the AI part is just a multiplier, not a magic button.
