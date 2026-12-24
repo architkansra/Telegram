@@ -1,30 +1,65 @@
 # Freelancing with AI agents
 
-# I Freelance Using AI Agents—Here’s My Workflow
+# How I Freelance Using AI Agents
 
-I outsource parts of my freelance client work to AI agents. Not the whole project—just the repetitive research, first drafts, and data formatting that used to eat my mornings.
+I outsourced repetitive freelance work to AI agents after a client project ate forty hours of manual data entry. That project paid $1,200. I rebuilt the same workflow with agents and delivered it in four hours. My effective rate jumped from $30 an hour to $300 an hour.
 
-My stack is an n8n orchestration layer, Anthropic’s Claude for reasoning, and Pinecone for storing client style guides and past work. When a new project arrives, a Typeform submission triggers n8n, which pulls the client’s brand documents from Pinecone and passes them to the agent with a system prompt.
+Here is how I run it, what I charge, and where it breaks down.
 
-Here is the exact flow I use for a standard writing engagement:
+## What I mean by an AI agent
 
-**Step 1: Intake and context loading**
-The client fills out a form with the topic, word count, target audience, and tone. n8n grabs the three most recent pieces I published for that client from Pinecone so the agent can match voice and structure.
+I do not mean a chatbot you prompt once and hope for the best. An agent, in my setup, is a multi-step system that receives an input, reasons through a task, uses tools to act on it, and returns a finished output without me clicking every button.
 
-**Step 2: Research agent**
-I run a research agent that takes the topic and finds five relevant source URLs. It summarizes each source into bullet points and flags conflicting claims. This step replaces about two hours of manual searching. I set a hard limit of ten minutes per research run to prevent runaway token costs.
+My standard stack looks like this:
 
-**Step 3: Drafting agent**
-A second agent receives the research bullets and the client’s style guide. It produces a first draft with an outline, subheadings, and placeholder citations. I instruct it to never invent statistics. If it cannot verify a number, it must write “[verify]” instead.
+- **n8n** for workflow orchestration
+- **OpenAI API** for reasoning and generation
+- **Pinecone** for storing client context and past work
+- **Slack** for agent notifications
+- **GitHub** for code delivery when the agent writes software
 
-**Step 4: Human review**
-I read the draft, replace every “[verify]” with a real source or delete the claim, and rewrite the introduction so it sounds like me rather than a model. I typically spend 25 minutes editing a 1,200-word article that the agent assembled in eight minutes.
+I keep the stack boring on purpose. The tools change less often than the prompts, and boring tools mean fewer emergency fixes at midnight.
 
-**Step 5: Delivery**
-I upload the final file to the client’s Google Drive folder and send the invoice. n8n logs the job in my spreadsheet so I can track which clients generate the most agent-assisted work.
+## A real workflow I ship
 
-On pricing, I bill per project, not per hour. A blog post that used to take me four hours at $75 per hour now takes me 45 minutes of total involvement. I still charge the client $300 because they are paying for the outcome and my editorial judgment, not my typing speed. The margin difference goes to me, not the client.
+One of my repeat clients sells B2B software. They needed lead enrichment: take a list of company domains, visit each website, figure out what the company does, and score whether they fit the ideal customer profile.
 
-One honest limitation: agents drift. A prompt that worked last month can suddenly produce verbose, off-tone drafts after a model update, and I have to spend an afternoon rewriting instructions. I treat every agent output as a draft that requires my name on it, never as a finished deliverable I can send blind.
+Manual version: a virtual assistant or junior freelancer spends roughly one minute per domain. For 500 domains, that is eight hours of clicking, copying, and pasting.
 
-If you are freelancing, start with one repeatable task—client research, invoice formatting, or first-draft outlines—and build the agent around that single task. Add more steps only after the first one runs without supervision for a full month.
+Agent version:
+
+1. I upload a CSV of domains to a n8n workflow.
+2. The first agent pulls the homepage and meta description using a headless browser step.
+3. A second agent reads the text and writes a one-sentence value proposition.
+4. A third agent compares that sentence against the client’s ICP criteria and outputs a score from 1 to 10.
+5. The results write back to a Google Sheet, and a Slack message pings me when the batch finishes.
+
+The full 500-domain batch runs in about twenty minutes. Token cost is roughly $8. I charge the client a flat $800 per enrichment project.
+
+That is not an anomaly. I have run similar workflows for:
+
+- Content repurposing: one long-form article turned into a LinkedIn post, Twitter thread, and email newsletter
+- Code audit: scanning a repository for deprecated dependencies and generating a fix list
+- Customer support triage: sorting incoming tickets by urgency and drafting first responses
+
+## How I price agent work
+
+I stopped billing hourly for agent-delivered projects. Hourly billing punishes efficiency, and agents make me efficient.
+
+Instead, I price by outcome:
+
+- **Small workflows** (single task, under 100 records): $300 to $600
+- **Medium workflows** (multi-step, CRM or API integration): $1,000 to $2,500
+- **Custom agent systems** (memory, multi-agent orchestration, ongoing maintenance): $3,000 and up
+
+I also charge a monthly maintenance retainer for workflows that break when APIs change or when a client’s data format shifts. That retainer usually runs $200 to $500 per month per active agent.
+
+## What I tell clients before we start
+
+I am transparent that I use agents. Most clients do not care how the work gets done as long as it is accurate and on time, but some have confidentiality or security requirements.
+
+Before I build anything, I confirm:
+
+- Whether client data can leave their environment
+- Who owns the output and the underlying prompts
+- What the error rate tolerance is (agents hallucinate; I build human review steps
