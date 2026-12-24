@@ -1,53 +1,77 @@
 # Automation side hustles
 
-# I Built a Side Income Automating Other People's Boring Work
+# How I Turn Small Business Automations Into a Steady Side Income
 
-I didn't start an automation side hustle because I loved no-code tools. I started because a friend running a small plumbing business complained that he spent two hours every Friday copying leads from a web form into a spreadsheet, then texting his crew. I wrote a three-step Make.com scenario in about forty minutes. He paid me $200 and asked what else I could fix. That was the whole business model: find the boring manual step, replace it with a workflow, charge for the hours I saved someone else.
+I make between $300 and $1,500 per build by automating boring admin work for small businesses, plus $50 to $200 a month in retainers for keeping those automations alive. My best week was five small builds. My worst was one build and three support emails. The work is not glamorous, but it is repeatable, and the demand is easy to spot if you know what to look for.
 
-Here's what's worked, what hasn't, and the honest trade-off nobody mentions.
+The basic offer is simple: I watch how a business moves data from one place to another, then I remove the manual middle. A lead form becomes a CRM record. A paid invoice becomes a Slack message. A calendar booking becomes a prep checklist. Nothing exotic. The value is that the owner stops copying and pasting.
 
-## What I Actually Sell
+## Three offers that actually sell
 
-I don't sell "automation." I sell the removal of a specific annoying task. Clients don't care about Zapier, n8n, or Make.com — they care that new leads stop falling through the cracks. My menu is small and repeatable:
+I sell three packages, and I keep the scope tight.
 
-- **Lead capture to CRM + notification.** Form submission → row in Airtable or Google Sheets → Slack message to the owner → optional email auto-reply. Price: $150–$300 one-time, plus $40/month if I host and maintain it.
-- **Invoice follow-up.** Unpaid invoice in Stripe or QuickBooks → wait 7 days → send reminder email → wait another 7 days → send a firmer reminder → notify the owner. Price: $200–$400.
-- **Review request flow.** Job marked "complete" in a spreadsheet or CRM → wait 24 hours → send a review link → log the response. Price: $150–$250.
-- **Social scheduling repurposing.** New blog post URL → extract title and excerpt → create drafts in Buffer or Later → notify the client. Price: $250–$500 depending on platforms.
+1. **Lead capture cleanup: $300 to $600**
+   A form submission triggers a CRM contact, an internal notification, and a follow-up email. I usually build this in Make or Zapier with Airtable or Google Sheets as the buffer. Most clients already have the tools; I just connect them.
 
-I keep the catalog short on purpose. Every new workflow type is a new thing I have to debug at 11 PM when a client's API key expires. Four products, sold repeatedly, is more profitable than fifteen custom builds.
+2. **Order or invoice routing: $500 to $1,000**
+   When a payment clears, the system updates inventory, notifies fulfillment, and creates a task. Stripe webhooks plus a small Google Sheet or Airtable base handle 80% of cases.
 
-## The Stack I Actually Use
+3. **Reporting dashboards: $800 to $1,500**
+   Weekly metrics pulled from ad platforms, ecommerce, and email into one sheet or Notion page. This one takes longer because data definitions are messy.
 
-- **Make.com** for most client work. Visual, easy to hand off screenshots, good error handling. I pay for a mid-tier plan and pass the cost through as part of the monthly maintenance fee.
-- **n8n** (self-hosted on a small VPS) for clients who want data to stay in their own environment, and for my own internal workflows. Free to run, but I spend more time on upkeep. I charge a premium for n8n builds because of that.
-- **Airtable** as a lightweight CRM and logging layer. Clients understand spreadsheets. Airtable is a spreadsheet with superpowers, and that's an easier sell than "a real database."
-- **Google Sheets** when the client already lives there and refuses to learn anything new. Half my clients.
-- **Stripe** for collecting payments and triggering invoice workflows.
-- **Loom** for recording a 3-minute walkthrough of every build. This single habit cut my "how does this work?" support messages by more than half.
+I avoid custom code unless the client pays for it. Code turns a side hustle into unpaid support.
 
-I avoid building anything that requires a custom backend. If a workflow needs real code beyond a few lines of JavaScript inside a Make module, I quote it as a separate, larger project or decline it. The side hustle stays profitable only when each build takes under four hours.
+## My tool stack
 
-## How I Find Clients
+I do not chase new tools. I use a small set and learn its edges.
 
-Three channels, in order of what's worked:
+- **Make** for complex branching and cheaper high-volume runs.
+- **Zapier** when the client wants to edit things without me.
+- **n8n** on a small VPS when data privacy matters or volume gets high.
+- **Airtable** for flexible databases.
+- **Google Sheets** when the client lives in spreadsheets.
+- **Slack, Gmail, Stripe, Shopify, HubSpot, Calendly** as common endpoints.
 
-1. **Upwork, filtered ruthlessly.** I search for "Zapier," "Make," "automation," and "no-code," then filter to fixed-price jobs under $500. I don't bid on enterprise RFPs. I bid on "I need my form to talk to my spreadsheet" jobs. My proposal is always the same shape: one sentence diagnosing their problem, one sentence naming the tool, one sentence with a price and a timeline, then a link to a Loom of a similar build. Response rate is modest, but the jobs that come through are small and fast.
+I keep a personal "failure log" of scenarios that broke: rate limits, duplicate webhooks, timezone mismatches, and fields that arrive empty. That log is worth more than any course I bought.
 
-2. **Cold email to local service businesses.** Plumbers, cleaners, landscapers, bookkeepers. I find them on Google Maps, check whether their contact form goes anywhere sensible (most don't), and send a short email: "I noticed your website's quote form doesn't send you a text when someone fills it out. I build that in about an hour for $150. Want to see an example?" I send maybe fifteen of these a week. Two or three reply. One becomes a client.
+## How I find work
 
-3. **Asking existing clients for one introduction.** After a successful build, I ask: "Is there one other business owner you'd be comfortable introducing me to?" Not a referral program with discounts. Just the question. About a third of clients say yes, and those introductions convert at a much higher rate than cold outreach because the trust is already transferred.
+I do not run ads. I look for businesses already leaking time.
 
-I don't run ads. I don't post on social media about automation. The work sells itself once someone sees a Loom of their exact problem being solved.
+- I ask local service businesses how they handle new leads.
+- I review public job posts for "data entry" or "admin assistant" and pitch the automation instead of the hire.
+- I offer a free 20-minute audit: I watch them do one repetitive task, then I estimate the build.
+- I ask for referrals only after the first automation has run cleanly for two weeks.
 
-## Pricing and Time
+My best clients are boring: plumbers, tutors, small agencies, boutique ecommerce. They have enough volume to feel pain and not enough budget to hire an operations person.
 
-Realistic numbers from my own books:
+## A concrete build
 
-- Average build: 2–4 hours including client calls.
-- Average one-time fee: $200–$350.
-- Monthly maintenance retainers: $40–$100 per client, covering hosting, error monitoring, and minor tweaks.
-- Active client base that feels sustainable: 8–12 monthly retainers plus 2–4 new builds per month.
-- Time invested: roughly 6–10 hours per week, including client communication.
+A tutoring company sent me a Typeform lead, a Google Sheet of tutors, a Calendly link, and a Gmail inbox full of manual replies.
 
-The retainers are where the real money is. A one-time $250 build is nice. Twelve clients paying $60/month is $720
+I built this:
+
+1. Typeform webhook sends lead data to Make.
+2. Make checks Airtable for tutor availability by subject and time zone.
+3. It creates a Calendly scheduling link with the tutor's email as host.
+4. It emails the parent with the link and a short intake summary.
+5. It adds the lead to a "needs follow-up" view if no booking happens in 48 hours.
+6. It posts a daily summary to the owner's Slack channel.
+
+Build time: about 9 hours. Price: $750. Retainer: $75 per month for monitoring and small changes. The owner estimated 6 hours a week saved. I did not verify that number, but she renewed the retainer, so the value was real enough.
+
+## Pricing and margins
+
+I price by outcome, not hours, but I track hours to protect myself.
+
+- Small build: 4 to 8 hours, $300 to $600.
+- Medium build: 8 to 16 hours, $600 to $1,000.
+- Dashboard build: 16 to 30 hours, $800 to $1,500.
+
+My margin comes from reusing patterns. The first invoice router took 12 hours. The fifth took 3. I do not discount the fifth; I keep the price and improve the margin.
+
+I charge 20% of the build price per month for retainers, with a $50 minimum. That covers monitoring, minor tweaks, and answering "why did this stop?" emails. If a client wants new features, that is a new build.
+
+## The honest trade-off
+
+Automations are not passive income. They are small systems with sharp edges. APIs change. Form
