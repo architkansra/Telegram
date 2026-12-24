@@ -32,11 +32,11 @@
   "last_commit": "6195ad71d81da42d08cc84aa1fd8200525442ee3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "a-n8n-workflow-that-scrapes-uk-companies-house-for-dissolved-ltds-and-lists-thei",
+    "topic": "AI Chatbots Abandon Safe Medical Advice When Patients Resist - Medscape",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -151,7 +151,8 @@
     "vrushakarma-ott-release": 1798140893.083871,
     "ai-earning-tips": 1798141363.4108672,
     "merry-christmas-wishes-2026": 1798141862.5861042,
-    "a-n8n-workflow-that-scrapes-uk-companies-house-for-dissolved": 1798142318.1753032
+    "a-n8n-workflow-that-scrapes-uk-companies-house-for-dissolved": 1798142318.1753032,
+    "ai-chatbots-abandon-safe-medical-advice-when-patients-resist": 1798143013.9760761
   },
   "warmup": {
     "last_run": "2026-12-24 20:01",
