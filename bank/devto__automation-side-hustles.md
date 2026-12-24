@@ -1,62 +1,52 @@
 # Automation side hustles
 
-# How I Built a $2,000/Month Automation Side Hustle Without Quitting My Job
+# How I Run a Small Automation Side Hustle
 
-I charge $450 to move data from a Typeform into a Google Sheet every time someone submits an application. The setup takes me about three hours. The client pays once for the build, then $50 a month so I keep the connection alive. That is the core of my automation side hustle: find a manual task a business repeats daily, connect two apps they already use, and charge for the time they get back.
+I built my first paid automation for a freelance bookkeeper who was copying invoice data from emails into a spreadsheet by hand. It took me four hours to build, and I charged $450. She saved roughly six hours a week, and I realized there was a market for small, boring workflows that save people from manual data entry. I do not run an agency. I build standalone automations and a few monthly retainers, usually working evenings and weekends.
 
-Here is how I do it, what I charge, and where it breaks.
+## The stack I use
 
-## The model that works
+I keep the toolbox small so I am not maintaining ten different platforms. My standard stack is:
 
-I do not build custom software. I glue existing tools together. My stack is intentionally boring because boring tools break less and clients already know how to log in.
+- **Make** for the workflow logic
+- **Airtable** or **Google Sheets** as the database
+- **Gmail** and **Slack** for notifications
+- **Typeform** for client intake forms
+- **Stripe** for payments when the automation needs to trigger an invoice
 
-- **Make.com** (formerly Integromat): the orchestration layer. I use it for 90% of builds because the visual scenario editor lets me show a client exactly how data moves.
-- **Zapier**: only when a client insists on it or when I need a one-off app integration that Make does not support.
-- **Airtable**: the lightweight database for lead trackers, inventory logs, and client dashboards.
-- **Google Workspace**: Sheets, Docs, Gmail, and Drive as the source and destination for most data.
-- **Python + Playwright**: for the rare jobs that need browser automation, like scraping a vendor portal that has no API.
+I avoid custom-coded scrapers unless the job strictly requires them. A browser automation script breaks more often than a native integration, and I do not want to spend my weekends fixing broken selectors.
 
-## Three repeatable side-hustle offers
+## A real workflow example
 
-### Offer 1: Lead intake automation
-A service business collects inquiries through Typeform or Tally. Someone on their team copies each submission into a spreadsheet and Slacks the sales rep.
+One repeatable project I sell is a client-onboarding workflow. Here is exactly how it is put together:
 
-I build this:
-1. Typeform submission triggers a Make scenario.
-2. Make creates a row in Airtable with the lead name, email, service interest, and timestamp.
-3. Make sends a Slack message to the sales channel with a link to the Airtable record.
-4. Make sends a Gmail confirmation to the lead using a template I draft with the client.
+1. A new client fills out a Typeform with their business details, website, and preferred contact method.
+2. Make watches for new Typeform submissions.
+3. Make creates a record in Airtable with the client name, status set to "Onboarding," and a unique client ID.
+4. Make creates a folder in Google Drive named `[Client ID] - [Client Name]` and saves the onboarding documents there.
+5. Make sends a welcome email from my Gmail account with the client’s login credentials attached.
+6. Make posts a message to a Slack channel saying `New client: [Name] is ready to start.`
 
-**Price:** $350–$600 setup, $40–$80/month maintenance.  
-**Build time:** 3–5 hours.
+The whole build takes about six to eight hours, including testing and a 30-minute handover call with the client.
 
-### Offer 2: Invoice filing
-A freelancer or agency downloads PDF invoices from email, renames them, and uploads them to a client folder in Google Drive or Dropbox.
+## Pricing and packaging
 
-I build this:
-1. Gmail watches for emails from a specific sender with the subject line "Invoice."
-2. Make downloads the attachment to Google Drive.
-3. Make logs the filename, date, and amount in a Google Sheet.
-4. Make sends a Slack notification: "Invoice from Acme Corp saved."
+I price by the build, not by the hour. A simple two-app automation with one trigger and two actions starts at $300. A multi-step workflow with conditional logic, Airtable, and email usually lands between $600 and $900. I also offer a maintenance retainer at $100 per month, which covers fixing broken connections and adding one small change per month.
 
-**Price:** $500–$900 flat.  
-**Build time:** 4–6 hours.
+I scope every project in writing before I start. The scope lists the trigger app, the action apps, the exact data fields being moved, and what happens if a step fails. Without that document, clients ask for “just one more thing” until the project doubles in size.
 
-### Offer 3: Content cross-posting
-A creator publishes to an RSS feed or a blog and manually copies the link to Twitter, LinkedIn, and a newsletter.
+## Where the work comes from
 
-I build this:
-1. RSS feed or WordPress webhook triggers Make.
-2. Make formats the post for each platform (character limits, image handling, hashtags).
-3. Make posts to Twitter and LinkedIn via their APIs.
-4. Make drafts the newsletter email in Mailchimp or ConvertKit but does not send it—human approval stays in the loop.
+I do not advertise. Most of my clients come from three places:
 
-**Price:** $200–$400 setup, $30–$60/month.  
-**Build time:** 2–3 hours.
+- Former coworkers who know I tinker with software
+- Niche forums where freelancers complain about manual admin work
+- Referrals from one client to another in the same industry
 
-## A real build, step by step
+I keep a simple spreadsheet of leads and follow up once every three weeks if they do not reply. That cadence has converted more leads than any cold email template I tried.
 
-Here is the exact flow for a lead intake automation I completed last month for a landscaping company.
+## The honest limitation
 
-**Step 1: Capture the manual process.**  
-I sat with the owner while she processed three submissions. She
+Automations break. A client renames a column in their Google Sheet, an API changes its authentication method, or a third-party service goes down, and the workflow stops. I spend roughly 20 percent of my side-hustle time fixing things I already built instead of building new ones. I price the retainer to cover that reality, but it still means the income is not fully passive.
+
+If you want to start, pick one repetitive task you or someone you know does every week, map the steps on paper, and build the smallest version that works. Everything else is just refinement.
