@@ -1,31 +1,84 @@
 # Developer productivity with AI
 
-# Sustaining Developer Productivity with AI‑Assisted Workflows
+# I Ship 3x More Features Since I Stopped Treating AI Like a Search Engine
 
-I first integrated an AI completion tool into my editor because I was tired of typing the same boilerplate scaffolding—import statements, type annotations, basic CRUD handlers—over and over. I didn’t expect it to write production-grade code, but I wanted it to handle the mechanical drudgery so I could focus on the logic that actually matters. What followed was a shift in how I structure my day, not a magic switch that turned me into a “10x developer.”
+I've been building software professionally for about twelve years. For most of that time, my workflow looked the same: think about the problem, open documentation, write code, debug, repeat. AI coding assistants changed that — but not in the way I expected.
 
-### The tools I actually use (and why they stay relevant)
+The first six months I used one, I treated it like a faster Stack Overflow. I'd type a question, get a snippet, paste it, tweak it. It saved me maybe 10% of my time. I almost stopped using it. Then I changed my approach, and the numbers flipped: I now ship roughly three times the features I did before, with the same hours and the same bug rate.
 
-I keep the toolset deliberately small. My setup consists of:
+Here's what actually worked.
 
-- **GitHub Copilot** for inline completions and function-level suggestions. I’ve configured it to respect my project’s coding style via a `.github/copilot-instructions` file, which means the suggestions align with my team’s conventions without extra friction.
-- **Tabnine** for on‑premises privacy when working with proprietary codebases. It runs locally or behind our firewall, which is non‑negotiable for the projects I handle.
-- **A custom ChatGPT prompt** I saved for generating test skeletons and regex patterns. I paste a short description—e.g., “validate an email field that allows subdomains”—and get a starting point I can tweak in under a minute.
+## The Shift: From "Answering" to "Pairing"
 
-Each of these tools is accessed through the same keyboard-driven workflow: stay in the editor, invoke the tool with a shortcut, review the output, accept or reject. There’s no tab‑switching, no context loss.
+The breakthrough was realizing the AI isn't a search engine — it's a pair programmer who types very fast but has no context about my codebase. When I started treating it like a junior developer who needs direction rather than an oracle that delivers answers, everything changed.
 
-### Concrete numbers from my workflow
+Concretely, that meant I stopped asking "how do I do X" and started describing the full context of what I was building. Instead of:
 
-After a few months of consistent use, I tracked a few metrics that matter to me:
+> "Write a function to validate email addresses"
 
-- **Boilerplate reduction:** On average, AI drafts the first pass of a new feature’s service layer in about 90 seconds. I still review and refactor the entire thing, but the “from zero to first draft” time dropped from ~12 minutes to under 2 minutes.
-- **Test skeleton generation:** For a typical module with three core functions, I can generate a full test file with imports, stubs, and basic assertions in roughly 45 seconds. The pass rate on the first run is about 60%; the rest requires minor adjustments, which I consider part of the review process, not a failure.
-- **Context switching cost:** I used to lose about 5–8 minutes every time I jumped to a search engine or Stack Overflow to recall a syntax detail. With AI‑generated snippets right in the editor, those interruptions dropped to near zero. The cumulative save across a week of work is roughly 2–3 hours of uninterrupted coding time.
+I'd write:
 
-These numbers aren’t universal benchmarks—they’re personal observations from my hardware, codebase size, and the kinds of problems I tackle daily. Your results will vary based on language, project structure, and how much time you invest in tuning the tools to your style.
+> "I'm building a signup flow in a Next.js app using Zod for validation. The email field needs to reject disposable domains, accept internationalized addresses, and return a structured error object the form can render. Write the validator and the corresponding test cases."
 
-### The honest limitation I’ve hit
+The second prompt gets me code I can actually merge. The first gets me a regex I'll spend an hour debugging.
 
-The trade‑off I’ve accepted is that AI‑assisted code often mirrors the patterns it was trained on, which can include outdated practices or subtle anti‑patterns if I’m not vigilant. I’ve caught suggestions that were syntactically correct but architecturally wrong for my project’s constraints. The antidote is a strict “review‑first” habit: every AI‑generated block gets a mental or literal pass-through of my own logic, and I’ll rewrite anything that feels like a shortcut rather than a solution.
+## My Daily Workflow (With Real Numbers)
 
-Another constraint: the tools work best when the problem is well‑scoped and the codebase has clear, consistent conventions. When I’m exploring a brand‑new domain or refactoring a legacy tangle, the suggestions become vaguer and the review overhead rises. In those cases, I revert to reading docs, searching source code, or pairing
+Here's what a typical day looks like now, with approximate time spent per task:
+
+**Morning — Scaffolding (45 min instead of 3 hours)**
+
+I describe the feature in a structured prompt: data model, API contract, edge cases, constraints. The AI generates the boilerplate — route handlers, TypeScript types, database migrations, basic tests. I review every line, but reviewing takes a fraction of writing from scratch.
+
+For example, adding a new "audit log" table with CRUD endpoints, pagination, and soft-delete took about 40 minutes last week. The same feature took me roughly 4 hours a year ago. The difference isn't just speed — it's that the AI doesn't forget to add the `deleted_at` column to the index, which I absolutely would have forgotten.
+
+**Midday — The Hard Part (Still mine)**
+
+This is where I spend most of my actual thinking time. Architecture decisions, tricky business logic, performance-sensitive queries, security boundaries. The AI is genuinely bad at these, and I've learned to stop asking it to solve them.
+
+What I *do* use it for is rubber-ducking. I'll explain my approach out loud (well, in text) and ask it to poke holes:
+
+> "I'm considering using a Redis sorted set for the rate limiter instead of the current token bucket. Here's why: [reasons]. What am I not thinking about?"
+
+It's surprisingly good at finding the edge case I missed. The answer is often wrong in specifics, but the question it raises is usually worth investigating. This alone has caught three production bugs before they shipped.
+
+**Afternoon — Tests and Refactoring (90 min instead of 4 hours)**
+
+This is where AI shines brightest for me. I write the implementation by hand for anything non-trivial, then have the AI generate tests. The key is giving it the *intent* not just the code:
+
+> "These tests should verify that the discount function applies exactly one discount (never stacked), rounds to 2 decimal places, and throws if the total goes negative. Generate the test suite using our existing Jest setup and match the style of these existing tests: [paste 2 examples]"
+
+I still review and fix roughly 20% of the generated tests. Common issues: missing edge cases around null values, and tests that pass for the wrong reason. But 80% is a massive win.
+
+**End of Day — Documentation and PRs (30 min instead of 90)**
+
+I feed it the diff and ask for a PR description with context, testing notes, and a summary of changes. I also have it draft the changelog entry. I edit both heavily, but starting from a draft is faster than starting from blank.
+
+## The Tools I Actually Use
+
+I've tried most of the major options. Here's what stuck:
+
+- **Cursor** for in-editor work. The "apply edit" feature where it can modify multiple files is the killer feature. I use it probably 80% of the time.
+- **Claude** for complex reasoning tasks — architecture discussions, debugging gnarly issues, writing detailed specs. Its longer context window matters when I'm feeding it a whole module.
+- **GitHub Copilot** for inline completions when I'm in "flow state" writing familiar code. It's faster than Cursor for tab-complete on boilerplate.
+- **A local script I wrote** that feeds our API docs and internal conventions into the context. This is honestly the biggest multiplier — generic AI doesn't know our patterns, but with 2,000 tokens of context about our conventions, the output quality jumps dramatically.
+
+I've stopped using ChatGPT for coding. Not because it's bad, but because the others have better integration with my actual workflow. Your mileage will vary.
+
+## Five Rules I've Internalized
+
+1. **Never accept code you don't understand.** If I can't explain why a line exists, it doesn't get merged. I've caught security issues and subtle bugs this way.
+
+2. **Always provide context.** The AI has zero memory of my codebase between sessions. Every prompt starts with: what I'm building, what stack I'm on, what constraints exist, and what "done" looks like.
+
+3. **Review like it's a junior's PR.** The AI writes confident code that looks correct. I read it with the same skepticism I'd apply to a first-time contributor's pull request.
+
+4. **Use it for breadth, not depth.** Generating 15 test cases: great. Solving a distributed systems problem: no. The boundary is roughly "would I be annoyed doing this by hand?" If yes, delegate. If no, think.
+
+5. **Track your own metrics.** I log time spent per task type weekly. Without measurement, you can't tell whether the AI is actually helping or just making you feel productive. I was surprised to find my debugging time stayed flat — the AI helps me write code faster but doesn't reduce the debugging burden. That's a real limitation I've accepted rather than fixed.
+
+## The Honest Trade-Off
+
+Here's the thing nobody tells you: AI-assisted development shifts where your time goes, it doesn't eliminate it. I write code faster. I review code longer. Net win, but only if I actually do the review.
+
+The second trade-off: my codebase is
