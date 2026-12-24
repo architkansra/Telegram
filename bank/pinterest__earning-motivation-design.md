@@ -1,56 +1,57 @@
 # Earning motivation design
 
-# Designing Pins That Earn: A Motivation-First Approach
+# Designing Pinterest Pins That Actually Motivate Earning Actions
 
-I spent two years making pretty pins that got saves but zero clicks. The fix wasn't better aesthetics — it was designing for motivation. Here's the system I use now.
+I learned this the hard way after my first 200 pins got almost no clicks. They were pretty. They were useless. The problem wasn't the topic; it was that nothing in the design told a scrolling stranger why to stop, why to trust, or what to do next. "Earning motivation design" is my shorthand for fixing that gap: building pins that move someone from passive browsing to a measurable action—click, save, or purchase—without feeling manipulative.
 
-## The Core Shift
+Here is the system I use now.
 
-Most pin design starts with "what looks good." I start with "what makes someone stop scrolling and act." Pinterest users aren't browsing for art; they're hunting for solutions to a problem they'll spend money to solve. Every pin I build now passes one test: does the viewer feel the gap between where they are and where they want to be within one second?
+## The 3-Part Pin Skeleton
 
-That gap is the engine. Everything else is decoration.
+Every converting pin I make has three zones, stacked vertically on a 2:3 canvas (1000 x 1500 px):
 
-## The Four-Part Motivation Stack
+1. **Hook (top 20%)** — One bold promise or question. Not a headline about me. About the reader's outcome. Example: "Make Your First $100 With a 3-Pin Routine."
+2. **Proof (middle 50%)** — A screenshot, mini chart, or before/after that earns trust in under two seconds. I use real numbers from my own dashboard, never stock photos of laptops.
+3. **Action (bottom 30%)** — A single, unambiguous CTA button-shaped area with one verb. "Get the Template" beats "Learn More" by a wide margin in my tests.
 
-I structure every earning pin around four stacked elements, top to bottom:
-
-1. **The outcome promise** — a specific, believable result. Not "grow your income" but "first $500 month from one pin template." Specificity beats aspiration because specificity feels achievable.
-2. **The mechanism** — one sentence showing how. "Using the 3-frame text overlay method." This converts skepticism into curiosity.
-3. **The proof cue** — a small, credible detail. A screenshot corner, a number, a "before → after." Not testimonials. Evidence.
-4. **The frictionless next step** — the button or text direction. "Get the template" not "learn more."
-
-I keep each element to one line. Clutter kills motivation faster than weak copy.
+If a pin has two CTAs, it has zero. I delete the weaker one and re-export.
 
 ## Color and Contrast Rules I Actually Follow
 
-- Background: dark slate or warm cream. Never pure white — it blends into the feed.
-- Accent color: one. I use a single high-contrast accent (usually a saturated coral or teal) for the outcome line only.
-- Text: two weights max. Bold for the promise, regular for the mechanism.
-- Image: one human element or one object. No collages. Collages read as "ad" and trigger scroll-past behavior.
+- Background: one solid color or a very subtle gradient. No busy photo backgrounds behind text.
+- Text contrast: minimum 4.5:1 against background. I check with the WebAIM contrast checker before exporting.
+- Accent color: used on exactly one element, usually the CTA. My current palette is deep navy (#1F2A44) base, warm amber (#F4A261) accent, off-white (#F8F5F0) text.
+- I limit each pin to three colors total. Four colors and the eye stops parsing.
 
-My click-through rate on redesigned pins using this palette: roughly 2.3x the old multicolor approach. Not scientific, but consistent across six niches.
+## Typography That Survives the Feed
 
-## Typography Sizing
+Pinterest compresses and shrinks. I design for the thumbnail, not the full view.
 
-I design at 1000x1500px (standard ratio). Text sizing:
+- Headline: 72–96 pt equivalent, bold sans-serif (I use Montserrat Bold or Poppins Bold).
+- Supporting line: 32–40 pt, regular weight, max 8 words.
+- CTA label: 48–56 pt, all caps or title case, inside a rounded rectangle with 12 px radius.
+- Line height: 1.1 on headlines, 1.3 on body. Tighter and it becomes unreadable at thumbnail size.
 
-- Outcome line: 72–84pt, bold
-- Mechanism: 36–42pt, regular
-- Proof cue: 24–28pt, italic or lighter weight
-- Call to action: 32–36pt, bold, accent color
+I keep all text within the center 80% of the canvas so nothing gets cropped by Pinterest's UI overlays.
 
-If the outcome line isn't legible at thumbnail size, the pin fails before anyone reads it. I always zoom out to 25% before finalizing.
+## My Production Workflow
 
-## The Honest Trade-Off
+1. **Keyword first.** I search Pinterest in an incognito window, note the autocomplete suggestions, and pick one phrase with commercial intent. No keyword, no pin.
+2. **Template reuse.** I keep 6 master templates in Canva (free tier is enough). I change only hook text, proof image, and CTA label. This keeps brand consistency and cuts creation time to about 4 minutes per pin.
+3. **Export settings.** PNG, 1000 x 1500, under 20 MB. I rename files with the target keyword before upload because Pinterest reads filenames.
+4. **Pin title and description.** Title mirrors the hook almost exactly. Description adds 2–3 sentences of context plus one link. I do not keyword-stuff; I write for a human who might click.
+5. **Board placement.** First pin goes to the most relevant niche board, then I repin to 1–2 secondary boards after 24 hours. More than that looks spammy to me.
 
-Here's what I gave up: my pins look less "beautiful" than before. The old designs got more saves. The new ones get more clicks and more revenue. Saves feel good; clicks pay the bills. If your goal is brand awareness or portfolio, the pretty approach still works. If your goal is earning, motivation-first wins — and you have to be okay with fewer compliments on your aesthetics.
+## The One Trade-Off I Accept
 
-## Tools
+High-motivation design leans on urgency and outcome promises, which can attract low-intent scrollers who bounce. My pins get more saves than clicks when the promise is too big. The fix I use is simple: I make the CTA specific to the next step ("Download the $0 Starter Checklist") instead of the end result ("Make $5,000"). Conversion rate drops slightly, but the people who do click stay longer and actually buy. I would rather have 40 qualified visitors than 400 curiosity clicks.
 
-- Canva Pro for templates (I keep a master file with the four-part stack as locked text boxes)
-- Pinterest's native analytics for click-through, not just impressions
-- A spreadsheet tracking pin variant → clicks → affiliate revenue, reviewed weekly
+## A Quick Pre-Publish Checklist
 
-## One Step to Start Tomorrow
+- [ ] Hook readable at 200 px wide thumbnail
+- [ ] One CTA only
+- [ ] Contrast checked
+- [ ] File named with keyword
+- [ ] Link goes to a page that matches the promise exactly
 
-Take your best-performing pin from the last three months. Rebuild it with only the four stacked elements, one accent color, and thumbnail-legible text. Pin it to a fresh board. Compare click-through after two weeks. That single test taught me more than any course.
+That last item is where most people lose the money they earned with the design. The pin gets the click; the landing page has to close it. I build both as one unit, never in isolation.
