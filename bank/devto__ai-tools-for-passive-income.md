@@ -1,68 +1,65 @@
 # AI tools for passive income
 
-# Building a Passive Income System with AI Tools
+# AI Tools I Actually Use to Build Passive Income Streams
 
-I run a niche content site that generates revenue without daily involvement. The setup took about forty hours of focused work. Current upkeep is a few hours of oversight. The income comes from display ads, affiliate links, and digital products, all supported by AI-assisted production.
+I spent about eighteen months testing AI tools for passive income before anything stuck. Most of what I tried failed quietly. What follows is the short list of approaches that actually produced recurring revenue, with the numbers, tools, and trade-offs I wish someone had told me about.
 
-Here is the exact stack and workflow I use.
+## The framing that matters
 
-## The toolset
+Passive income is a misleading label. What I actually built was "front-loaded income with delayed returns." Every stream required real work up front, and the AI tools did not remove that work; they compressed it. If you go in expecting money while you sleep in week one, you will quit in week three. If you go in expecting to work hard for two months to build an asset that pays for a year, the math starts to make sense.
 
-I rely on three categories of tools:
+## Stream 1: Niche digital products (templates, prompts, micro-tools)
 
-- **Writing assistant:** An AI text generator for drafting articles, product comparisons, and email sequences. I use it to produce first drafts, not final copy.
-- **Image generator:** An AI image tool for featured images, infographics, and product mockups. This removes the need for stock photo subscriptions.
-- **Automation glue:** A no-code automation platform that connects the content management system to the email newsletter and social posting.
+This is where I made the most consistent money. The playbook:
 
-I pay roughly $60 per month across these subscriptions. Before automation, producing the same volume required a freelance writer at $0.10 per word plus a designer at $35 per image.
+1. Pick a narrow audience with a specific, recurring pain. I chose "freelance copywriters who need to repurpose long-form content into short-form posts."
+2. Build a small product that solves one slice of that pain. I built a Notion template plus a set of prompt chains for Claude and ChatGPT that turn a blog post into LinkedIn posts, email newsletters, and tweet threads.
+3. Price it between $19 and $49. I landed on $29.
+4. Sell on Gumroad (or Lemon Squeezy). Both handle tax collection and delivery automatically.
+5. Drive traffic with a free lead magnet: a single prompt that does 20% of the job, offered in exchange for an email.
 
-## Step 1: Pick a narrow niche with commercial intent
+Numbers from my first product: about 40 hours of work over three weeks, including prompt iteration, template design, and sales copy. First month revenue was roughly $340. By month four, after I added two more products to the same audience, monthly revenue stabilized around $1,200. Not life-changing, but it compounds because the maintenance cost is near zero.
 
-I choose topics where readers are close to a purchase decision. Examples include home office gear, pet care supplies, and personal finance software. Broad topics like "health" or "technology" are too competitive for a small site.
+The AI tools I actually used: Claude for prompt refinement, ChatGPT for brainstorming edge cases, Midjourney for cover images, and a small bit of custom Python to batch-test prompt outputs against sample inputs so I was not eyeballing 200 variations by hand.
 
-Criteria I use:
-- Search volume exists but is not dominated by major media brands.
-- Affiliate programs offer at least 10 percent commission or a flat bounty over $20.
-- The audience buys physical or digital products regularly.
+## Stream 2: faceless YouTube channels with AI-assisted production
 
-I validate demand by checking autocomplete suggestions and looking at how many advertisers appear for related keywords.
+I run one channel in the personal finance explainer niche. The workflow:
 
-## Step 2: Build a content library with AI drafting
+- I write the script myself. AI drafts are too generic and audiences can feel it.
+- ElevenLabs for voiceover, using a cloned voice I recorded samples for.
+- Pictory or CapCut for assembly, with stock footage from Storyblocks.
+- Thumbnail concepts from Midjourney, then I redraw the final in Photoshop because AI thumbnails often look off-brand.
 
-I create article outlines manually, then feed them to the writing assistant. A typical workflow:
+Realistic numbers: each video takes me about 6 hours instead of the 20+ it took me manually. I publish twice a week. Revenue from AdSense and one affiliate partnership sits around $800 to $1,400 per month after the channel crossed the monetization threshold. The first 90 days earned almost nothing. Growth was slow and algorithm-dependent.
 
-1. Write a headline and three to five subheadings.
-2. Prompt the AI for a 1,000-word draft per section.
-3. Rewrite the introduction and conclusion in my own voice.
-4. Insert personal examples, specific product names, and honest criticism of each product.
-5. Add a comparison table with price, pros, and cons.
+Honest limitation: this stream requires consistent output. Miss two weeks and views drop. It is passive in revenue, not passive in effort. I also had to be careful about disclosure; I state in the description that voiceover uses AI, and I avoid implying a human host is on camera.
 
-I publish two to three articles per week during the build phase. Each article targets one primary keyword and two secondary keywords. I do not publish raw AI output. Unedited AI content sounds generic and performs poorly with readers and search algorithms.
+## Stream 3: SEO content sites with AI editing, not AI writing
 
-## Step 3: Create visual assets without a designer
+I tried fully AI-generated articles and they ranked poorly and converted worse. What worked was using AI as a research and editing layer on top of my own writing.
 
-For every article, I generate:
-- One featured image (1200 x 630 pixels).
-- One infographic or chart summarizing key data.
-- Three to five social media image variations.
+Process:
 
-I use consistent colors and fonts across all assets so the brand looks cohesive. This visual consistency increases click-through rates from social platforms by roughly 15 percent compared to using random stock photos.
+- I pick a long-tail keyword with clear commercial intent using Ahrefs.
+- I write the first draft manually, focused on actual experience and specific examples.
+- I use Claude to find gaps: "What questions does this article not answer that a reader searching this term would have?"
+- I use ChatGPT to generate a comparison table or FAQ section, then rewrite it in my voice.
+- I publish on a site monetized with display ads and a couple of affiliate links.
 
-## Step 4: Set up monetization layers
+One article I wrote this way, about choosing a invoicing tool for contractors, brings in roughly $150 per month consistently from search traffic and has done so for over a year. I have about 40 such articles. Combined they bring in around $2,500 per month. The trade-off is that this is the slowest stream to build; it took about eight months before search traffic became meaningful.
 
-I layer three income streams so the site is not dependent on one source:
+## What did not work
 
-1. **Display ads:** An ad network places banners on high-traffic articles. Revenue scales with page views.
-2. **Affiliate links:** Product reviews include tracked links. When a reader buys within the cookie window, I earn a commission.
-3. **Digital products:** A simple PDF guide or checklist sold directly through the site. AI drafts the outline; I write the final copy and design the cover.
+- "Automated" faceless TikTok accounts. Low retention, low revenue, account bans.
+- Prompt marketplaces where I listed prompts for $5. The marketplace took too much of the margin and buyers expected constant updates.
+- AI-generated ebooks sold on Amazon. Sales were near zero and the content quality problem was real.
+- Any tool promising "one-click passive income." I spent money on three of these. None delivered.
 
-Affiliate links generate the most revenue per visitor. Display ads require the most traffic. Digital products have the highest margin but need an email list to sell effectively.
+## The honest trade-off
 
-## Step 5: Automate distribution
+The single biggest thing I underappreciated: maintenance. Every stream decays. Prompts break when models update. YouTube thumbnails need refreshing. SEO articles need updating when products change pricing. I budget about 8 to 10 hours per month per stream just for maintenance, and that time is not optional if I want the revenue to hold.
 
-I connect the site to an email newsletter using automation. When a new article publishes, the system:
-- Sends a summary email to subscribers.
-- Posts the headline and image to social accounts.
-- Adds the article to a keyword-tagged archive page.
+My recommendation if you are starting: pick one stream, not three. Build it to $500 per month before adding a second. The tools matter less than the audience and the distribution. AI speeds up production; it does not replace having something worth producing.
 
-This means
+If you want, I can go deeper on any one of these, including the exact prompt templates I use for content repurposing or the YouTube workflow file structure. Leave a comment and I will write a follow-up.
