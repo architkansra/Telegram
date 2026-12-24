@@ -29,25 +29,18 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "276d30e00451a0ca54b62f03e7345d86e865a659",
+  "last_commit": "013b50e2ee01c6d7063cd8a16716646be334a22a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "An AI bot that scrapes local gig boards, auto-generates proposal templates, and ",
-    "until": 1798156198.7343504,
-    "started_by": "devto",
+    "topic": "A Shopify abandoned-cart agent for digital template stores that escalates discou",
+    "until": 0,
+    "started_by": "mastodon",
     "used_by": [
-      "devto"
+      "mastodon"
     ]
   },
   "topic_blocklist": {
     "ai-tools-for-passive-income-dec-2026-edition": 1798053217.7850714,
-    "inside-anthropic-humans-struggle-to-keep-up-with-ai-agents-w": 1798047621.071027,
-    "galatasaray-vs-mu-1984-mu-spor": 1798047800.6475816,
-    "a-calendly-to-gumroad-pipeline-that-delivers-ai-coaching-ses": 1798048027.0457194,
-    "a-zapier-to-telegram-bot-that-turns-stripe-disputes-into-ref": 1798048194.77548,
-    "a-notion-database-trigger-that-converts-client-feedback-into": 1798048336.7479532,
-    "a-cron-job-that-scrapes-hacker-news-who-is-hiring-threads-ev": 1798049457.0619643,
-    "build-a-subdomain-based-ai-affiliate-link-rotator-that-pulls": 1798049916.7401578,
     "react-ref-is-null-but-the-element-is-in-the-dom-react": 1798051044.769182,
     "a-notion-database-that-auto-populates-weekly-ai-tool-reviews": 1798051196.3306847,
     "passive-income-systems": 1798051469.003877,
@@ -148,7 +141,14 @@
     "a-flip-bot-that-scans-local-classifieds-for-underpriced-elec": 1798132403.8027916,
     "an-n8n-workflow-that-watches-etsy-digital-inventory-writes-a": 1798132483.4711335,
     "a-notion-template-that-auto-invoices-freelance-clients-via-z": 1798132698.1374197,
-    "king-review-bollywood-s-emperor-shah-rukh-khan-has-no-clothe": 1798133446.450961
+    "king-review-bollywood-s-emperor-shah-rukh-khan-has-no-clothe": 1798133446.450961,
+    "an-ai-bot-that-scrapes-local-gig-boards-auto-generates-propo": 1798135699.7454991,
+    "qazi-touqeer-bigg-boss": 1798135701.4466097,
+    "be-ikta-vs-eski-ehirspor": 1798135704.6378677,
+    "india-national-cricket-team-vs-sri-lanka-national-cricket-te": 1798136525.37947,
+    "dutch-court-orders-meta-to-halt-sales-of-smart-glasses-in-th": 1798136547.3410378,
+    "a-mastodon-paywall-that-sells-notion-templates-through-activ": 1798136591.9217062,
+    "a-shopify-abandoned-cart-agent-for-digital-template-stores-t": 1798136815.6311076
   },
   "warmup": {
     "last_run": "2026-12-24 17:59",
@@ -403,6 +403,6 @@
       "devto": "2026-12-24T17:03:06Z"
     }
   },
-  "heartbeat": 1798130971.442563,
+  "heartbeat": 1798135178.9090579,
   "pending_reminders": {}
 }
