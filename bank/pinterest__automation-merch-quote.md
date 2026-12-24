@@ -1,50 +1,111 @@
 # Automation merch quote
 
-# Automating Merch Quotes: From 20-Minute Manual Replies to Instant Pricing
+# How I Automated Merch Quotes and Cut Turnaround From Days to Minutes
 
-I run a small custom merch shop that does print-on-demand apparel, stickers, and promo items for local businesses and online creators. For the first year, every quote request came in through Instagram DMs or email, and I typed each one out by hand. A single quote for 50 hoodies with a two-color front print and a back pocket print meant checking the blank cost, the print cost, the size breakdown, shipping, and my margin. Roughly 20 minutes per quote, and half the people never replied. That math hurt.
+I run a small custom merchandise shop — mostly t-shirts, stickers, and mugs for local businesses and school groups. For years, quoting was my biggest time sink. A customer would email asking for "50 shirts, 2 colors, front and back print, what's the price?" and I'd spend 20 to 40 minutes per request: pulling blank costs, calculating print area, checking freight, adding margin, formatting a PDF. With 15 to 20 quote requests a week, that was nearly a full day of unpaid admin work.
 
-So I built a quoting system that now handles about 80% of requests without me touching them. Here's exactly how it works and what it costs.
+I finally automated the entire flow. Here's exactly what I built, what it costs, and where it still breaks.
 
-## The manual process I was replacing
+## The Problem With Manual Quoting
 
-Before automation, a quote request looked like this:
+Manual quoting has three failure modes I kept hitting:
 
-1. Customer DMs: "How much for 100 tees, 2-color front?"
-2. I ask for sizes, colors, delivery location.
-3. They reply three hours later.
-4. I open a spreadsheet, look up blank costs, add print cost, add shipping estimate, add 40% margin.
-5. I type it back. Total time: 15-25 minutes.
+1. **Inconsistent pricing.** I'd forget a setup fee one week and charge it the next. Customers noticed.
+2. **Slow response time.** By the time I replied, the buyer had already ordered from someone faster.
+3. **No paper trail.** Quotes lived in email threads. Disputes about "you said X" were brutal.
 
-I was spending 8-10 hours a week just quoting, and my close rate on those quotes was maybe 30%. I was essentially doing free labor for tire-kickers.
+I needed a system that took a customer's inputs, applied my actual cost structure, and returned a clean quote — fast, consistent, and logged.
 
-## The tool stack I landed on
+## The Stack I Chose
 
-I tested three approaches before settling. Here's what actually stuck.
+I kept it deliberately simple and cheap:
 
-**Form + calculator combo.** I replaced DMs with a structured quote form embedded on my site. Fields: product type (dropdown), quantity (number), colors (dropdown), print locations (checkboxes), zip code for shipping. The form feeds a Google Sheet that runs the math.
+- **Google Forms** for intake (free, everyone knows how to use it)
+- **Google Sheets** as the calculation engine
+- **Make.com** (formerly Integromat) to glue everything together ($9/month for 10,000 operations)
+- **PDFMonkey** or **DocuSign templates** for formatted quote PDFs ($12/month)
+- **Gmail** for delivery with a templated response
 
-The sheet itself is simple. Column A is blank cost per unit (I update this monthly from my supplier price list). Column B is print cost per location per color. Column C is a quantity discount tier (1-24 = full price, 25-99 = 10% off, 100+ = 18% off). Column D is shipping, pulled from a USPS flat-rate lookup table I built from their published rates. Column E multiplies it all and adds my margin.
+Total cost: about $25/month. Total build time: one weekend.
 
-**Automation layer.** I use Zapier to connect the form submission to the sheet, then to Gmail. When someone submits, Zapier runs a formula lookup in the sheet, formats a quote email, and sends it within about 90 seconds. I get a BCC so I can review.
+## Step 1: Intake Form
 
-**The one manual piece I kept.** Orders over 500 units or anything involving custom dye-sublimation still come to me. The pricing on those is too variable and the relationships too valuable to automate.
+I created a Google Form with these fields:
 
-## The actual numbers after 90 days
+- Customer name and email
+- Product type (dropdown: t-shirt, sticker, mug, tote bag)
+- Blank color (white, black, heather — affects base cost)
+- Quantity (number)
+- Print locations (checkboxes: front, back, sleeve, etc.)
+- Number of colors (1, 2, 3+)
+- Rush order? (yes/no, adds 25%)
+- Delivery method (pickup, local ship, freight)
 
-- Quote turnaround: from ~20 minutes to under 2 minutes (mostly the automated reply).
-- Close rate on automated quotes: about 42%, up from 30%. I think the speed matters — people quote-shop, and the first reply usually wins.
-- Time saved: roughly 6 hours a week, which I redirected into sample development and outreach.
-- Cost: Zapier at $29/month, form hosting at $15/month. Total $44/month. It paid for itself in the first week.
+The key decision: I made quantity a single number, not a range. "50 to 100" is where humans create ambiguity. Force a single integer.
 
-## The mistake I made first
+## Step 2: The Calculation Sheet
 
-My first version of the calculator used flat shipping estimates — $8 per order regardless of size. That underpriced heavy hoodie orders by $15-30 each and I ate the difference on four orders before I caught it. The lookup table fixed it, but the lesson stuck: every automated number needs a real-world check before it goes live.
+In Google Sheets, I built a pricing table with these columns:
 
-## The honest limitation
+| Product | Base Blank Cost | Print Cost Per Location | Setup Fee | Margin % |
+|---|---|---|---|---|
+| T-shirt (white) | $2.80 | $1.20 | $35.00 | 45% |
+| T-shirt (black/heather) | $3.40 | $1.20 | $35.00 | 45% |
+| Sticker (3") | $0.15 | $0.08 | $25.00 | 50% |
+| Mug (11oz) | $3.20 | $1.50 | $20.00 | 40% |
+| Tote bag | $2.40 | $1.30 | $30.00 | 45% |
 
-Automated quotes can't read tone or intent. A customer asking about 50 tees for a wedding and a customer asking about 50 tees for a resale business get the same email, and they shouldn't. I added a single free-text field — "tell us what this is for" — and I manually review any quote where that field is filled out. It adds maybe 20 minutes a week back, but the conversion on those personalized replies is noticeably higher, and it keeps the system honest.
+Then a calculation tab takes the form responses and runs:
 
-## If you're starting from scratch
+```
+= (base_cost * quantity) + (print_cost * locations * quantity) + setup_fee
+```
 
-Don't automate quoting until you've done at least 30 manual quotes. You need to know your real cost structure before you encode it. Once you do, start with a simple spreadsheet calculator, then add the form, then add the automation. Skipping straight to a polished tool without knowing your numbers will just automate your mistakes faster.
+Then applies margin:
+
+```
+= subtotal * (1 + margin%)
+```
+
+Then adds freight from a lookup table by ZIP code zone (I pre-calculated 5 zones, $8 to $22). Rush multiplier applies last.
+
+I also added a "minimum order" check: if the quoted total came in under $75, the sheet flagged it for manual review. My margin floor matters more than winning tiny jobs.
+
+## Step 3: The Automation Flow in Make.com
+
+Here's the exact scenario I built, module by module:
+
+1. **Google Forms → Watch Responses** (trigger, polls every 5 minutes)
+2. **Google Sheets → Search Rows** (look up pricing table row matching product + color)
+3. **Google Sheets → Add Row** (log the quote request with timestamp and a unique Quote ID like Q-2024-0047)
+4. **PDFMonkey → Create PDF** (pass variables: customer name, line items, totals, terms)
+5. **Gmail → Send Email** (attach PDF, use template body)
+
+The whole flow runs in under 90 seconds from form submission to inbox delivery.
+
+I added one branch: if quantity > 500, route to a Slack notification instead of auto-quoting. Big orders get a human call — that's a deliberate business decision, not a technical limitation.
+
+## Step 4: The Quote PDF Template
+
+I built a clean one-page quote in PDFMonkey with:
+
+- My logo and contact info
+- Quote ID and date
+- Line items with quantity, unit price, subtotal
+- Freight line (shown separately so customers can see shipping isn't inflated)
+- Total
+- Terms: "Quote valid 30 days. 50% deposit to schedule. Balance due on delivery."
+
+The terms line saved me from three disputes in the first month alone.
+
+## What Went Wrong (and How I Fixed It)
+
+**Issue 1: Color count broke the math.** My first version treated 1-color and 3-color the same. I had to add a "color tier" column (1-2 colors = standard rate, 3+ = +$0.40 per location). Took 20 minutes to fix the sheet formula.
+
+**Issue 2: Customers wanted revisions.** The form didn't allow "change my quantity from 50 to 75." I added a "Revision of Quote ID" field. If filled, the flow skips the PDF and emails me a note to update the original. Ugly but functional.
+
+**Issue 3: Freight zones were wrong.** My ZIP-to-zone lookup missed rural addresses, undercharging by $8 to $14. I now use a free USPS Zone lookup API call in Make.com (HTTP module) for accuracy. Added 30 seconds to the flow but eliminated the losses.
+
+## The Honest Limitation
+
+This system works beautifully for standard products with predictable costs. It falls apart for anything custom: embroidery (stitch count varies), all-over sublimation (artwork-dependent pricing), or multi-SKU orders where blanks mix. For those, I still quote manually — maybe 3 to 4 jobs a month. I could build branching logic for embroidery, but the ROI isn't there for my
