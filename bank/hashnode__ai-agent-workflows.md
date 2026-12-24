@@ -1,67 +1,67 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Execute Without Babysitting
+# Building a 4-Agent Research Workflow That Actually Ships
 
-I started building agent workflows because I was tired of writing the same glue code between a language model and an API. The first version looped forever trying to fix a JSON parse error and burned through $14 in tokens before I killed it. That taught me the difference between a chatbot and a workflow: a workflow needs boundaries.
+I run a small content pipeline, and the single biggest change in output quality came from stopping the one-big-prompt approach and splitting the work across four specialized agents with a shared state. This is the exact workflow I use, the tools, the numbers, and the one trade-off that still bugs me.
 
-## What an Agent Workflow Actually Is
+## The shape of the workflow
 
-An agent workflow is a loop where a model decides which tool to call, runs it, reads the output, and decides again. Unlike a linear prompt chain, the model controls the sequence. The loop continues until a completion condition is met or a hard limit is reached.
+Four agents, one shared state object, one retry loop:
 
-The core cycle looks like this:
+1. **Planner** — turns a topic into 3 to 5 sub-questions.
+2. **Researcher** — answers each sub-question with cited sources.
+3. **Writer** — drafts from the research bundle only, never from parametric memory.
+4. **Critic** — verifies every claim against the sources; routes failures back to the Researcher.
 
-1. **Plan**: The model receives a goal and selects a tool.
-2. **Act**: The system executes the tool and captures the result.
-3. **Observe**: The result is fed back to the model as context.
-4. **Decide**: The model either calls another tool or returns a final answer.
+The state is a single JSON document passed between nodes: topic, sub-questions, research bundle, draft, critique notes, retry count. Keeping it explicit is what makes debugging possible.
 
-## The Stack I Use
+## Tools I actually use
 
-I keep the stack boring so I can debug it at 2 a.m.
+- **LangGraph** for the state machine and conditional edges.
+- **OpenAI GPT-4o** for Planner, Writer, and Critic; **GPT-4o-mini** for the Researcher's extraction step.
+- **Tavily** for search, capped at 5 results per sub-question.
+- **Firecrawl** for scraping the top 2 results per sub-question.
+- **SQLite** for checkpointing state between runs, so a failed run resumes instead of restarting.
 
-- **Orchestration**: LangChain or CrewAI. LangChain gives me granular control over the agent loop; CrewAI is faster when I need multiple agents with defined roles.
-- **Language model**: A frontier reasoning model with tool-calling support. I do not fine-tune for this; I rely on system prompts and few-shot examples.
-- **Short-term memory**: Redis. I store the last ten turns of a session so the agent does not forget what it just did.
-- **Long-term memory**: Chroma or Pinecone. I index past successful runs and retrieve them when a new task looks similar.
-- **Execution environment**: Python inside a Docker container with no network access to internal services unless explicitly allow-listed.
+## Step-by-step
 
-## A Repeatable Workflow Structure
+### 1. Planner: 3 to 5 sub-questions, no more
 
-Every agent workflow I ship follows the same skeleton.
+The Planner prompt is short: given the topic, produce 3 to 5 sub-questions a careful reader would want answered, each self-contained. I cap at 5 because beyond that the Researcher's cost and latency grow linearly while quality plateaus. Output is a JSON array of strings.
 
-### Step 1: Define the goal in one sentence
+### 2. Researcher: search, scrape, extract
 
-Vague goals produce infinite loops. I write goals like "Extract invoice numbers from the last three PDFs and upload them to the accounting spreadsheet" rather than "Help me with accounting."
+For each sub-question:
 
-### Step 2: Inventory the tools
+- Run Tavily with `search_depth: advanced`, max 5 results.
+- Scrape the top 2 URLs with Firecrawl.
+- Pass the raw text to GPT-4o-mini with an extraction prompt: return 4 to 8 bullet facts, each with the source URL and a one-line quote or paraphrase.
 
-I list every tool the agent is allowed to call, with exact input and output schemas. Examples:
+The Researcher never writes prose. Its only job is structured facts with provenance. This single constraint eliminated most hallucinations in my pipeline.
 
-- `read_file(path: string) -> string`
-- `query_database(sql: string) -> list[dict]`
-- `send_email(to: string, body: string) -> boolean`
-- `calculate(expression: string) -> number`
+### 3. Writer: draft from the bundle only
 
-Each tool returns either data or a structured error. Never raw exceptions.
+The Writer receives the topic plus the full research bundle and must cite every factual claim with a source URL inline. Target length is 900 to 1,300 words. I instruct it to skip any sub-question with fewer than 2 solid sources rather than pad with filler.
 
-### Step 3: Set hard guardrails
+### 4. Critic: verify, then either approve or retry
 
-I enforce three limits on every run:
+The Critic checks each claim in the draft against the research bundle. For unsupported claims it emits a list of "fixes" pointing at specific sentences. If fixes exist, the run loops back to the Researcher with the fix list (max 2 retries). After 2 retries the run ships with the Critic's notes appended as a disclaimer block.
 
-- **Max iterations**: 10. If the agent has not finished in ten tool calls, it stops and returns a partial result.
-- **Timeout per tool**: 30 seconds. A hung API call should not hang the agent.
-- **Cost ceiling**: $2 per task. I track token usage and abort if the projection exceeds the limit.
+## A concrete run
 
-These numbers are not arbitrary. Ten iterations is enough for most multi-step research or data tasks, and $2 keeps experiments affordable.
+Topic: "how to choose a standing desk."
 
-### Step 4: Add a human-in-the-loop gate
+- Planner output: 4 sub-questions (ergonomics, motor types, stability, price-to-value).
+- Researcher: 4 searches, 8 scrapes, 24 cited bullets.
+- Writer: 1,120-word draft, 14 inline citations.
+- Critic: flagged 2 claims on "calorie burn" as unsupported. One retry. Final draft shipped clean.
 
-Destructive actions—deleting records, sending emails, writing to production databases—require explicit approval. The agent proposes the action, pauses, and waits for a human to confirm. I store the pending action in Redis with a 15-minute expiry.
+End-to-end: about 40 seconds and roughly $0.35 in API costs per article on my machine.
 
-### Step 5: Log everything
+## The honest trade-off
 
-I log the goal, every tool call, every observation, and the final outcome. When an agent fails, I replay the log to find the exact turn where it chose the wrong tool. Without logs, debugging an agent is guesswork.
+The Critic loop is where the money and time go. A clean run costs ~$0.35 and 40 seconds; a run that retries twice lands near $1.00 and 2 minutes. Worse, the Critic is only as good as the research bundle — if Tavily returns SEO spam, the Critic will happily verify claims against garbage. My mitigation is an allowlist of ~60 domains (manufacturer sites, peer-reviewed journals, established review publications) that the Researcher prefers, with a fallback to the open web when allowlisted results are thin.
 
-## A Concrete Example
+## When I would not use this
 
-I built a workflow to triage support tickets.
+For anything that fits in a single well-structured prompt — a product description, a short email, a FAQ entry — the agent overhead is pure waste. I only reach for this workflow when the output needs multiple verified facts and I would otherwise spend 20+ minutes researching by hand. The rule of thumb: if I cannot name the sub-questions in 10 seconds, the topic is complex enough to justify the pipeline. If I can
