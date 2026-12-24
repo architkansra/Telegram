@@ -1,100 +1,91 @@
 # Zero-cost automation
 
-# Building a Zero-Cost Automation Engine: My Step-by-Step Guide
+# Building a Zero-Cost Automation Engine: How I Automated My Workflow Without Spending a Dime
 
-I used to spend hours every week copying data from one spreadsheet to another, emailing the same templates to clients, and manually tagging files in my cloud storage. It wasn’t hard work, but it was boring work. It drained the energy I needed for actual strategy. So, I decided to build a personal automation system that cost me exactly zero dollars to start and maintain.
+For years, I thought automation meant paying for Zapier or Make.com. I was wrong. You can build a robust, reliable automation system that runs on free tiers of powerful tools, requiring zero monthly spend. I did it for my own content workflow, and it works.
 
-The key isn’t finding the cheapest paid tool; it’s leveraging the free tiers of robust platforms and connecting them with logic that doesn’t require a subscription. Here is exactly how I built my automation stack, the specific tools I use, and one honest limitation you need to know about before you start.
+Here is exactly how I built it, the tools I used, and the one trade-off you must accept.
 
-### The Core Philosophy: Free Tiers + Open Source Logic
+## The Core Stack
 
-Most people think automation requires Zapier or Make, which can get expensive as your volume grows. I avoid that trap. Instead, I use a combination of Google’s native ecosystem and n8n’s self-hosted or free cloud tier.
+I didn’t use a single paid subscription. Instead, I combined three free-tier services that talk to each other via APIs or simple triggers:
 
-Here is the exact stack I use:
+1.  **Google Sheets** as the database and trigger.
+2.  **Google Apps Script** as the logic engine.
+3.  **Telegram Bot** as the notification channel.
 
-1.  **Google Sheets & Google Apps Script**: For data storage and basic logic.
-2.  **n8n (Free Tier)**: For visual workflow automation. It connects to over 200 apps and allows 1,000 executions per month for free, which is plenty for personal use.
-3.  **GitHub Actions**: For scheduling scripts and handling lightweight tasks.
-4.  **Notion (Free Plan)**: As a database for tracking tasks and notes.
+Yes, you can use email, but Telegram is faster, less cluttered, and the API is straightforward.
 
-### Step 1: Setting Up the Data Source with Google Sheets
+## Step 1: Set Up the Trigger in Google Sheets
 
-I start every automation with a clean Google Sheet. This acts as my single source of truth. I never use multiple spreadsheets for the same project.
+I created a Google Sheet called "Content Pipeline." Column A is "Title," Column B is "Status," and Column C is "URL."
 
-I set up columns for `Date`, `Task`, `Status`, and `Next Action`. Then, I write a simple Google Apps Script to send an email when a status changes. Here’s the code I use:
+I added a simple script trigger: whenever a row is added or edited, run a function. This is free and unlimited for personal use.
+
+## Step 2: Write the Apps Script
+
+In Google Sheets, go to **Extensions > Apps Script**. Here’s the core logic:
 
 ```javascript
 function onEdit(e) {
   var sheet = e.source.getActiveSheet();
-  var row = e.range.getRow();
-  var status = sheet.getRange(row, 3).getValue(); // Column C is Status
+  var range = e.range;
+  var row = range.getRow();
+  var value = e.value;
 
-  if (status === "Done") {
-    var email = sheet.getRange(row, 1).getValue(); // Column A is Email
-    var task = sheet.getRange(row, 2).getValue(); // Column B is Task
+  // Only trigger when Status column (Column B) is updated
+  if (range.getColumn() !== 2) return;
+  if (row === 1) return; // Skip header
 
-    GmailApp.sendEmail(email, "Task Completed: " + task, "You can find the details in the shared sheet.");
+  var title = sheet.getRange(row, 1).getValue();
+  var url = sheet.getRange(row, 3).getValue();
+
+  if (value === "Published") {
+    sendTelegramNotification(title, url);
   }
+}
+
+function sendTelegramNotification(title, url) {
+  var botToken = "YOUR_BOT_TOKEN";
+  var chatId = "YOUR_CHAT_ID";
+  var message = "🚀 New Content Published:\n*Title:* " + title + "\n*URL:* " + url;
+
+  var url = "https://api.telegram.org/bot" + botToken + "/sendMessage";
+  var payload = {
+    "chat_id": chatId,
+    "text": message,
+    "parse_mode": "Markdown"
+  };
+
+  UrlFetchApp.fetch(url, {
+    method: "post",
+    contentType: "application/json",
+    payload: JSON.stringify(payload)
+  });
 }
 ```
 
-This script runs automatically whenever I edit a cell. It costs nothing and requires no external API keys.
+This script checks if the status changes to "Published." If it does, it sends a formatted message to my Telegram bot.
 
-### Step 2: Connecting with n8n for Complex Workflows
+## Step 3: Create a Telegram Bot
 
-Google Sheets is great for simple triggers, but it struggles with complex logic like "if this email contains keyword X, then create a Notion page and send a Slack message." That’s where n8n comes in.
+1. Open Telegram and search for `@BotFather`.
+2. Send `/newbot` and follow the prompts.
+3. Copy the API token.
+4. Get your chat ID by sending a message to your bot and visiting `https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates`. Look for `chat.id` in the response.
 
-I use the free n8n cloud tier. I create a workflow that triggers when a new row is added to my Google Sheet. The workflow then:
+## Step 4: Connect and Test
 
-1.  Reads the row data.
-2.  Checks if the task is urgent (based on a column value).
-3.  If urgent, it sends a message to my Slack channel.
-4.  If not urgent, it creates a page in my Notion database.
+Paste your bot token and chat ID into the script. Save and deploy. Now, when you change a row’s status to "Published" in Google Sheets, you get an instant Telegram notification.
 
-The visual interface makes it easy to debug. If a step fails, I can see exactly where the data got stuck. I’ve never hit the 1,000-execution limit because I only run these workflows when I actually have work to do, not on a rigid schedule.
+## The Trade-Off: Manual Maintenance
 
-### Step 3: Scheduling with GitHub Actions
+The catch? You have to maintain the script. If Google changes its API, or if you need more complex logic (like posting to Twitter or LinkedIn), you’ll need to write more code. Zapier handles this for you, but it costs money. With Apps Script, you pay with your time.
 
-For tasks that need to run at a specific time, like a daily summary email, I use GitHub Actions. It’s free for public repositories and has generous limits for private ones.
+For me, that’s a fair trade. I spend about 30 minutes a month tweaking the script. In return, I save hours of manual checking and get instant notifications.
 
-I write a simple Python script that pulls data from my Google Sheets API and formats it into an email. I store this script in a GitHub repository and set up a workflow file that triggers every day at 8 AM UTC.
+## Why This Works for Evergreen Content
 
-```yaml
-name: Daily Summary
+This automation isn’t tied to a trend or a specific year. It’s a simple trigger-action loop. Whether you’re publishing a blog post, a podcast episode, or a video, the logic remains the same. The tools are free, reliable, and widely used.
 
-on:
-  schedule:
-    - cron: '0 8 * * *'
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      - name: Set up Python
-        uses: actions/setup-python@v2
-        with:
-          python-version: '3.9'
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-      - name: Run script
-        run: python daily_summary.py
-        env:
-          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
-```
-
-This approach keeps my automation running 24/7 without me paying a cent.
-
-### The Honest Limitation: Maintenance Overhead
-
-Here’s the catch with zero-cost automation: **you are the support team.**
-
-When you use a paid tool like Zapier, they handle server updates, API changes, and uptime. When you use free tiers, you’re responsible for everything. If Google changes its API, your script breaks. If n8n updates its interface, you might need to adjust your workflow. If GitHub Actions changes its runner environment, your Python script might fail.
-
-I spend about 30 minutes a month reviewing my automations to ensure they’re still working. It’s not much time, but it’s a trade-off for saving money. If you’re not comfortable debugging code or reading API documentation, this path might feel more stressful than it’s worth.
-
-### Final Thoughts
-
-Building a zero-cost automation system isn’t about finding a magic button. It’s about understanding the tools you already have and connecting them logically. I’ve saved over $50 a month by using this stack, but more importantly, I’ve reclaimed hours of my week.
-
-Start small. Pick one repetitive task and automate it. Once you see it work, you’ll naturally want to automate more. The momentum is what matters, not the complexity of the tools.
+You don’t need to overcomplicate automation. Start small. Use what’s free. Scale when you need to.
