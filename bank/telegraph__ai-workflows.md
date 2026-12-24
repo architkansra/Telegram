@@ -1,34 +1,52 @@
 # AI workflows
 
-# How I Built an AI Workflow That Writes and Publishes Client Content
+# The Workflow That Cut My Client Work From Three Days to Four Hours
 
-I spend Monday mornings staring at a blank Google Doc while a client deadline looms. That changed when I stopped writing every draft by hand and started routing the work through an AI workflow.
+I run a small content studio, and for most of 2023 my bottleneck wasn't ideas or writing speed — it was the glue between tasks. Research lived in one tab, drafts in another, approvals in email, and final files in a folder nobody could find. I tried six different "productivity" setups before landing on a four-step AI workflow that I now use for roughly 80% of my projects.
 
-Here is the exact setup I use, the tools I pay for, and the numbers I track.
+Here is the exact system, with the tools named, the numbers attached, and the one place it still breaks.
 
-## The workflow in three steps
+## The Four Steps
 
-**Step 1: Capture the brief.**  
-I keep a Google Sheet with one row per assignment. Columns include client name, target keyword, word count, tone, and a link to the source material. When I mark a row as "ready," it triggers the automation.
+**1. Brief extraction — 10 minutes, down from 90.**
 
-**Step 2: Generate the draft.**  
-I use Make (formerly Integromat) to watch that sheet. When a new row is flagged, Make sends the brief to a large-language-model API with a strict system prompt: write in the client's voice, hit the requested word count, avoid filler phrases, and cite the source material where relevant. The API returns a draft, which Make drops into a shared Google Doc.
+Every project starts with a client call, a voice memo, or a messy email thread. I paste the transcript or thread into Claude with a fixed prompt:
 
-**Step 3: Human review and publish.**  
-I open the doc, verify facts, replace any generic examples with one specific case study from the client's actual work, and run it through Grammarly for a final pass. Then I push it to WordPress via the API. Total human time per article: about 20 minutes.
+> "Extract: deliverable, audience, tone, three must-haves, three must-avoid, deadline implied (not stated), and the single sentence the client would use to judge success. Output as a table. Do not draft anything yet."
 
-## The stack and the cost
+The "do not draft anything yet" line matters. Without it, the model skips to writing copy, and I lose the structured brief. I save the table as a Markdown file named `brief.md` in the project folder.
 
-- **Google Sheets:** brief intake and status tracking  
-- **Make:** workflow automation between apps  
-- **Large-language-model API:** draft generation  
-- **Grammarly:** grammar and tone check  
-- **WordPress API:** publishing  
+**2. Research condensation — 20 minutes, down from 4 hours.**
 
-I spend roughly $40 per month across API calls and platform subscriptions. Before this setup, I was paying a freelance writer $75 per article. At eight articles per month, the workflow saves me about $560 monthly in writer fees, not counting my own time.
+I used to read 15–25 sources per piece. Now I run a two-pass system. First, I feed URLs into a Perplexity thread and ask for "facts, with source links, that a skeptical editor would accept." Second, I take that output and run it through Claude with: "Flag any claim that lacks a primary source. Remove it or mark it [UNVERIFIED]." On average, this cuts the research doc from 4,000 words to 900 usable ones.
 
-## The honest trade-off
+**3. Drafting in passes, not in one shot — 90 minutes total.**
 
-The workflow is fast, but it cannot do original reporting. It summarizes what already exists; it cannot interview a source, visit a location, or uncover a new angle. If I publish the raw output without adding a real-world example or a client-specific detail, the content reads as generic and clients notice. The system handles structure and grammar, but the human edit is what makes the piece worth paying for.
+I do not ask for a finished article. I ask for three things in sequence:
 
-If you are considering this, start with one repeatable content type—blog posts, product descriptions, or newsletter issues—before you try to automate everything. A narrow workflow that works is better than a broad one that breaks.
+- Pass one: an outline with section headers and one sentence per section, plus a suggested word count.
+- Pass two: one section at a time, each with a target of 250–350 words.
+- Pass three: a transition and conclusion pass only.
+
+Between passes I edit by hand. The model writes faster than I read, so I read every paragraph before moving on. A full 1,500-word piece takes me about 90 minutes of active work, versus the three hours it took when I drafted linearly.
+
+**4. Repurposing — 15 minutes.**
+
+From the finished piece, I generate: five social posts (each under 280 characters, each making one point), one email newsletter blurb (120 words), and a short script for a voiceover (90 seconds spoken). These go into a `repurpose.md` file. I edit them, but the skeleton is done.
+
+## The Tools and Costs
+
+I use Claude (Pro, $20/month), Perplexity (Pro, $20/month), and Notion for storage. Total AI spend: $40/month. I tried adding Zapier for automation between steps and abandoned it — the handoffs were too contextual for reliable automation, and I lost more time debugging than I saved.
+
+## Where It Breaks
+
+The honest limitation: this workflow assumes the client knows what they want. When the brief is vague ("make it sound professional, like Apple"), step one produces a clean table that is confidently wrong. The model will not push back. It will give me a beautiful brief that describes an Apple ad for a product that is not an Apple product. I now add a 15-minute call before step one on any project where the client cannot name a single competitor. That call is not billable in my head, but it saves a full day of revision later.
+
+## The Numbers, Summarized
+
+- Time per 1,500-word article: 2.5 hours (down from ~7)
+- Research sources processed: 15–25, output 900 words of usable notes
+- Cost: $40/month in tooling
+- Failure mode: confident, well-formatted bad briefs when the input is vague
+
+If you adopt one piece, adopt the "do not draft anything yet" instruction. That single line is worth more than any tool subscription I have ever paid for.
