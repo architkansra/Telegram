@@ -1,51 +1,29 @@
 # AI tools for passive income
 
-# Building Passive Income with AI Tools: My Setup
+# Building a Hands-Off Content System with AI Tools
 
-I run several passive income streams built largely with AI tools. The setup took months of testing before it produced reliable revenue, and it still requires maintenance. Here is how I use specific tools, what I charge, and where the system breaks down.
+I started with a single niche site and a $20 monthly budget for AI subscriptions. The goal was not to replace a salary overnight; it was to build something that earns while I sleep.
 
-## 1. Niche Content Sites
+## The pipeline
 
-I publish informational articles on narrow topics—specific home repairs, pet care, and software tutorials. I use an AI writing assistant to draft the first version of each article. My process is:
+I use a large language model to draft outlines and full articles. I feed it a keyword, a target audience, and a word-count target. For this system, I aim for 800 to 1,200 words per piece and publish three times a week. The model writes the draft, and I spend about twenty minutes editing for tone and factual accuracy before it goes live.
 
-- Find a keyword with search volume using a paid SEO tool.
-- Generate an outline with the AI writer.
-- Write the draft myself by expanding the outline, then run it through the AI tool to tighten phrasing.
-- Add original photos or screenshots that I take myself.
-- Publish on WordPress with display ads and affiliate links.
+For visuals, I generate images using an image synthesis tool. I set a fixed aspect ratio and a consistent style prompt so every article looks like it belongs to the same publication. I also run top-performing articles through a voice synthesis tool to create short audio versions, which I embed at the top of the page.
 
-I pay $29 per month for the writing assistant and $99 per month for the SEO research tool. A single article costs me about two hours of editing and publishing time. Once an article ranks, it earns between $15 and $60 per month from ads and affiliate commissions. My best-performing site brings in roughly $800 per month across forty articles.
+To keep the process hands-off, I connect a Google Sheet to my CMS through an automation platform. When I add a new topic to the sheet, the automation triggers the draft, pulls in the generated image, and schedules the post. I do not touch the publish button for routine content.
 
-## 2. Digital Products
+## Monetization layer
 
-I create short PDF guides and Notion templates that solve one specific problem, such as a freelance invoice tracker or a meal-prep checklist for shift workers. I use AI to:
+Every article contains at least one affiliate link. I use Amazon Associates for physical products and direct software affiliate programs for digital tools. I disclose the relationships in a short line at the end of each post.
 
-- Brainstorm product ideas based on common search questions.
-- Draft the written content inside the PDF.
-- Generate placeholder images for the cover and interior pages.
+Once a section of the site reaches about 10,000 monthly pageviews, I add display ads through a standard ad network. I also package the best-performing articles into a $9 PDF checklist. The checkout page is hosted on a digital product platform, and the delivery link is sent automatically after purchase.
 
-I sell through Gumroad and deliver files automatically after purchase. I spend about fifteen hours building each product, then almost zero time fulfilling orders. My most consistent product earns around $300 per month at a $12 price point. The AI writes the first draft, but I rewrite every section to make sure the steps actually work in real life.
+## Maintenance loop
 
-## 3. Faceless Video Channels
+I review Google Search Console once a month. I prune pages with zero impressions after ninety days and refresh the ones that are slipping in position. I check affiliate links quarterly to make sure prices and product names still match. The total upkeep is about five hours per month.
 
-I operate one YouTube channel that uses stock footage, AI-generated voiceovers, and AI-written scripts. The topic is personal finance explainers. My workflow:
+## One honest limitation
 
-- Write a script outline manually.
-- Use an AI scriptwriter to expand it into a full voiceover script.
-- Generate the voiceover with an AI text-to-speech tool.
-- Edit the video using stock clips and auto-captions.
-- Publish on a schedule of one video per week.
+The system does not run itself forever. Search algorithms change, affiliate programs adjust commission rates, and AI-generated content can drift into repetition if you do not edit it. You still need to monitor performance and intervene when a page stops earning.
 
-The voiceover tool costs $30 per month. Stock footage runs another $25 per month. Each video takes me roughly four hours to produce. Ad revenue and sponsorships average $450 per month across thirty uploads. The platform takes a cut, and algorithm changes can drop traffic without warning.
-
-## 4. Print-on-Demand Designs
-
-I upload AI-generated artwork to print-on-demand marketplaces for t-shirts, mugs, and wall art. I use an image generator to create the base design, then clean it up in vector software before uploading. I do not hold inventory. The marketplace handles printing, shipping, and customer service.
-
-I pay $15 per month for the image generator. Each design takes about one hour to prepare. Royalty payments range from $3 to $8 per sale. My top three designs account for most of the $200 per month this stream generates. The downside is high competition; new designs often sell nothing for weeks.
-
-## The Honest Limitation
-
-AI tools reduce production time, but they do not remove the need for judgment. I have published AI-assisted articles that contained incorrect information, and I have lost revenue when a platform changed its commission structure. Passive income from AI is more accurately described as "front-loaded active income with ongoing maintenance." I still spend five to ten hours per week checking analytics, updating old content, and responding to customer messages.
-
-## My
+If you treat AI as the writer and yourself as the editor and operator, the math works. If you expect the tools to build and guard the business without oversight, the income stops the moment something breaks.
