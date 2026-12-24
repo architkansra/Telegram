@@ -1,41 +1,45 @@
 # AI agents tee design
 
-# AI Agents Tee Design: What Actually Sells on Print-on-Demand
+# Designing T-Shirts With AI Agents: My Repeatable Workflow
 
-I run a small print-on-demand shop alongside my day job, and the niche that surprised me most this year wasn't cats or coffee—it was AI-themed apparel. Specifically, designs built around "AI agents" as a concept. The keyword has real search volume, and the aesthetic direction is wide open because the visual language hasn't settled yet.
+I design t-shirt graphics for a small print-on-demand shop, and over the past year I moved from manual Illustrator sessions to a pipeline where AI agents do roughly 70% of the heavy lifting. The shirts still look intentional, not auto-generated, because I treat the agents as junior designers with strict art-direction rules. Here is the exact workflow I run, including the parts that broke before I fixed them.
 
-Here's what I've learned from listing roughly 40 designs in this niche.
+## What I Mean by "AI Agent" Here
 
-## The Three Design Angles That Convert
+Not a chatbot you prompt once. I use agent-style tools that take a goal, break it into steps, and iterate: an image-generation agent for concepts, a vectorization agent for production files, and a QA agent that checks contrast, safe zones, and readability. The agents pass files between each other through a shared folder; I only intervene at decision gates.
 
-**1. The "Agent Badge" approach.** Treat the AI agent like a classified operative. Monochrome, stamp-style, slightly distressed. I use a 2-color palette (usually black + one accent) on a heavyweight tee. These sell best to developers and tech-adjacent buyers who want something subtle. My best performer in this category is a simple circular badge reading "AGENT // AUTONOMOUS" in a monospace font. It moved 23 units in its first month on Redbubble.
+## The 5-Step Pipeline
 
-**2. The cute anthropomorphic bot.** Big eyes, small body, holding a tiny briefcase or clipboard. This angle sells to the broader tech-curious crowd—partners buying gifts, parents, coworkers. I draw these in Procreate at 4500x5400px at 300 DPI, then clean up in Affinity Photo. The key detail: keep the bot expression neutral, not smug. Smug reads as threatening; neutral reads as charming.
+**1. Brief the concept agent (5 minutes).**
+I write a one-paragraph brief with four locked fields: subject, mood, palette (max 3 hex colors), and print method. Example: "Retro-futurist robot bartender holding a shaker, muted teal and cream, screen print, 4-color max." I keep a swipe file of 40 reference images in a folder named `style-refs/` and point the agent at 3 of them. The agent generates 12 variations in about 90 seconds.
 
-**3. The workflow diagram shirt.** This is the risky one. A simplified flowchart on a tee—boxes, arrows, "INPUT → THINK → ACT." It sells to a very narrow audience, but that audience pays full price without discount codes. I've sold only 7 of these, but at $28 each with zero returns.
+**2. Cull to 3.**
+I delete anything with text artifacts, off-palette colors, or faces that drift into uncanny territory. Usually 8 of 12 go. I have a rule: if I cannot tell within 2 seconds what the image is, it is gone.
 
-## Tools I Actually Use
+**3. Vectorize and clean (10 minutes).**
+The vectorization agent converts the raster to SVG at 300 DPI equivalent. I then run a manual pass in Affinity Designer: merge overlapping paths, reduce node count (I aim under 5,000 nodes per design to keep print files light), and outline any text. Agents leave messy compound paths; skipping this step caused a $340 reprint last quarter.
 
-- **Procreate** for illustration (iPad Pro, Apple Pencil)
-- **Affinity Photo** for cleanup and mockups
-- **Canva Pro** for lifestyle mockup templates
-- **Printify** as my primary POD partner (Gildan Heavy Cotton 64000 base for the badge style)
-- **Etsy** as secondary marketplace
+**4. QA gate.**
+The QA agent checks: 0.25" safe zone from trim, minimum 1pt line weight at print size, contrast ratio against the shirt color, and a simulated 2-pass screen print. I reject roughly 40% of designs at this gate. Most failures are line weights too thin to hold ink.
 
-Total tool cost: about $14/month for Canva Pro. Everything else was one-time purchase.
+**5. Mockup and tag.**
+The agent drops the design onto 5 shirt mockups (front, back, sleeve, fold, ghost) and writes a metadata file: title, tags, alt text. I review tags manually because agents overstuff them.
 
-## The Workflow
+## Numbers That Matter to Me
 
-Each design takes me roughly 2.5 hours from sketch to live listing. I batch them: sketch 5 concepts on Sunday, ink on Monday, mockup and list on Tuesday. I use the same tee color (black, navy, or heather gray) across a collection so buyers can mix without thinking.
+- Concept-to-final ratio: 12 generated, 3 kept, 1 printed. That is normal; do not fight it.
+- Time per design: ~25 minutes of my time, down from ~90 before agents.
+- Cost: $0.18 per design in API usage, versus $45 when I outsourced vector work.
+- Reprint rate dropped from ~12% to under 2% after I added the QA gate.
 
-Mockups matter more than the design itself. I shoot 3 angles: flat lay, on-model, and a close-up of the print. On Etsy, the on-model shot gets 3x the click-through of the flat lay.
+## The Trade-Off I Live With
 
-## One Honest Limitation
+Speed costs distinctiveness. Because the concept agent trains on broad style references, my early designs all looked like they came from the same shop. The fix was not better prompting; it was restricting the reference set to my own 40-image style library and refusing to use trending style tags. Designs are now recognizable as mine, but I generate fewer winners per session. That is the honest exchange: agent speed versus a recognizable voice.
 
-The niche is small. "AI agents" as a search term converts well, but the ceiling is low. I'd estimate maybe 200-400 units/month across all platforms if I scaled aggressively. It's side-income, not a business. And the designs age fast—if the visual trope of "robot with briefcase" becomes overused in six months, I'll need to pivot the aesthetic while keeping the keyword.
+## One Limitation to State Plainly
 
-## Pricing
+Agents cannot judge printability the way a human separator does. They will happily output gradients that look gorgeous on screen and fall apart on a 6-color press. I keep a physical swatch book on my desk and check every gradient against it. If you skip that step, you will eat reprints.
 
-I price at $24-$28 on Etsy, $22-$26 on Redbubble. Margins land around $7-$11 per shirt after POD costs and fees. The badge designs have the best margin because they use fewer colors.
+## What I Would Tell a Beginner
 
-If you're starting from zero: pick one angle, make five designs, list them across two platforms, and watch which angle gets traction before making more. Don't make 40 designs in week one like I did.
+Lock your palette before you generate anything. Unconstrained color is where agent output stops looking designed and starts looking like a slot machine. Three colors, named hex codes, stated in the brief. Everything else follows from that.
