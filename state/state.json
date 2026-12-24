@@ -32,12 +32,11 @@
   "last_commit": "2adcd528b852848a8b857966cf09289da9d1bc7d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "BJP MP Baijayant Panda introduces Bills on AI deepfakes, children\u2019s online safety - The Hindu",
-    "until": 0,
-    "started_by": "wordpress",
+    "topic": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+    "until": 1798171559.9686148,
+    "started_by": "hashnode",
     "used_by": [
-      "wordpress",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
