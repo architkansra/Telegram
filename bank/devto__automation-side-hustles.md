@@ -1,51 +1,20 @@
 # Automation side hustles
 
-# Automating Side Hustles: A Practical Guide
+## Automation Side Hustles: Building Passive Income with Code
 
-I have built a side hustle that uses automation to earn extra income while reducing manual effort. Below is a step‑by‑step outline of the workflow I run, the tools I use, the numbers I track, and the single limitation I accept.
+I run several automated side hustles that generate steady extra income, and I’ll walk you through the most reliable ones.
 
-## 1. Identify a repetitive task
-I looked for a task that consumes at least 5 hours each week and can be performed by a script or a web service. In my case, collecting leads from public directories and appending them to a Google Sheet was the target.
+### 1. Price‑Tracking Bot for Niche E‑Commerce
+I built a Python script that scrapes product prices from three competitor sites using **BeautifulSoup** and **Selenium**. The script runs on a **DigitalOcean droplet** with a **cron** job that executes every 12 hours. Price data are stored in a **Google Sheet** via the **gspread** library, and a simple **Zapier** workflow sends an email alert when a product drops more than 10 % below my target price. I charge a subscription of $15 per month to a small group of hobbyist resellers; the bot currently brings in about $600 per month after a one‑time setup cost of roughly $200 for the server and tooling.
 
-## 2. Choose the automation platform
-- **Python** for data extraction and transformation (runs on a $5 DigitalOcean droplet).
-- **Google Apps Script** to write directly into a Google Sheet via its API.
-- **Zapier** (free tier) to trigger the Python script when a new item appears in a Trello card.
+### 2. Automated Social‑Media Content Generator
+I created a **Node.js** microservice that pulls trending headlines from the **RSS** feed of a niche blog, generates short captions with the **OpenAI API**, and schedules posts on **Twitter**, **LinkedIn**, and **Instagram** using their respective APIs. The service runs on **Render** and is triggered by **GitHub Actions** whenever I add a new headline list. I monetize the output by offering a “done‑for‑you” package at $30 per month per client, and I have 12 active clients, which yields roughly $360 per month. The only limitation here is the need for constant API quota monitoring; if a platform changes its rate limits, the service may miss scheduled posts.
 
-## 3. Set up the data source
-I created a Trello board with a list called “New Leads.” Each time I find a prospect, I add a card with the name, email, and website. The board has a webhook URL that Zapier watches.
+### 3. Lead‑Capture Form with AI Qualification
+On a personal blog built with **WordPress** and **Elementor**, I embedded a **Typeform** form that asks visitors for their email and a brief project description. The form data are sent to an **Airtable** base via **Zapier**, where an **OpenAI** prompt evaluates the lead’s relevance and assigns a score. High‑scoring leads are automatically added to a **Mailchimp** campaign that offers a premium consulting service priced at $200 per month. In the past month, the form captured 45 leads, and 5 of them converted, generating $1,000 in recurring revenue. The trade‑off is that the AI qualification step adds a small latency (about 2–3 seconds per submission) and occasional misclassifications, which means I must manually review a handful of leads each week.
 
-## 4. Build the Python script
-The script does the following:
-1. Calls the website’s public API (or scrapes the page) to retrieve the contact details.
-2. Normalizes the data (removes duplicates, formats phone numbers).
-3. Sends a POST request to a Google Apps Script endpoint with a JSON payload containing the new lead.
+### 4. Affiliate‑Driven Review Site with Dynamic Content
+I set up a **Django** site that publishes automated product reviews. The site pulls product specifications from an **API** (e.g., **RapidAPI**), uses **LangChain** to generate SEO‑optimized text, and stores images in **Cloudinary**. Each article includes an affiliate link to **Amazon**; when a visitor clicks and completes a purchase, I earn a commission. By publishing 30 articles per month, I consistently see an average commission of $25 per article, resulting in roughly $750 per month. The main drawback is the initial content creation cost: writing the first batch of 100 articles took about 40 hours, and the site requires ongoing maintenance to keep the API integration functional.
 
-I wrote the script in a single file (`lead_collector.py`) and scheduled it to run every 15 minutes using a cron job on the droplet.
-
-## 5. Connect to Google Sheets
-The Google Apps Script receives the payload, validates the fields, and appends a new row to a sheet named “Leads.” The sheet has columns: Name, Email, Website, Date Added. The script also logs any errors to a separate log sheet.
-
-## 6. Automate the trigger
-In Zapier, I created a “Zap”:
-- **Trigger:** New card in Trello list “New Leads.”
-- **Action:** Call the droplet’s public URL (via a simple Flask endpoint) which runs the Python script.
-
-The Zap runs without any manual intervention; each new card instantly starts the data pull.
-
-## 7. Measure results
-Since I launched the system, I have processed an average of 200 leads per week. The manual effort dropped from roughly 5 hours to less than 30 minutes of oversight per week. The extra time translates into about $250 of additional billable work each month.
-
-## 8. Honest limitation
-The biggest trade‑off is maintenance. If the website changes its HTML structure or blocks the scraper, the Python script breaks and I must update the selectors manually. This occasional upkeep consumes a few hours each month, which is a cost I accept for the overall time saved.
-
-## 9. Quick recap of steps
-1. Find a repetitive task that takes measurable time.
-2. Pick a low‑cost server (e.g., $5 droplet) and a scripting language you know.
-3. Build a script that pulls data and sends it to a web endpoint.
-4. Use a spreadsheet script or API to store the data.
-5. Set up a no‑code connector (Zapier, Make, IFTTT) to launch the script automatically.
-6. Track the volume of data processed and the time saved.
-7. Plan for periodic updates when the source changes.
-
-This workflow shows that a modest investment of a few hours to set up can create a reliable side income stream that runs continuously, with the only downside being the need to monitor and adjust the script when the source evolves.
+### 5. Simple SaaS Tool for Image Text Extraction
+I developed a lightweight **Python** Flask app that uses **Tesseract OCR** and **FFmpeg** to extract text from images and PDFs. Users upload a file, receive the extracted text via **Slack** webhook, and can download a CSV. I price the service at $
