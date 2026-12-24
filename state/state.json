@@ -33,10 +33,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "top instagram live views in india",
-    "until": 1798151685.5926816,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
-      "telegraph"
+      "telegraph",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -136,7 +137,8 @@
     "10-ai-trends-that-defined-2026-and-reshaped-the-tech-industr": 1798128845.9113383,
     "trabzonspor-vs-sebat-gen-likspor": 1798128868.6059477,
     "how-i-used-a-simple-python-script-to-automate-my-daily-news-": 1798128966.02423,
-    "how-to-build-a-50-mo-passive-income-stream-using-an-ai-agent": 1798129241.0954833
+    "how-to-build-a-50-mo-passive-income-stream-using-an-ai-agent": 1798129241.0954833,
+    "top-instagram-live-views-in-india": 1798130443.1923096
   },
   "warmup": {
     "last_run": "2026-12-24 16:35",
