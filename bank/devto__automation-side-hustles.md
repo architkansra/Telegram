@@ -1,48 +1,39 @@
 # Automation side hustles
 
-# How I Run Automation Side Hustles Without Trading Hours for Dollars
+# How I Run a Solo Automation Side Hustle
 
-I built my first paid automation because I was tired of manually copying form submissions into a spreadsheet. A client paid me $450 to connect their website contact form to a Google Sheet, send a Slack alert, and fire off a confirmation email. That single workflow took me about six hours to build and test. It still runs without me touching it.
+I sell small automations to solo founders and small teams. Not full-scale digital transformation. Just one painful manual task at a time—usually something involving copying data between a form, a spreadsheet, and an email inbox.
 
-Since then, I have run a small portfolio of automation side hustles. I do not build apps. I connect tools that already exist so small businesses stop doing repetitive manual work.
+My stack is boring on purpose. Make.com for orchestration, Airtable as a lightweight database, Gmail and Slack for notifications, and occasionally a Python script with BeautifulSoup when I need to scrape a site that doesn't have an API. I charge between $300 and $900 per build depending on complexity, plus $75 an hour for maintenance. Most builds take me four to twelve hours.
 
-## What I actually automate
+Here is the process I use for every client.
 
-Most of my revenue comes from three repeatable patterns:
+**Step 1: Find the manual task**
 
-**Lead intake and routing**
-A prospect fills out a Typeform or Tally. The automation creates a record in Airtable, assigns a lead owner based on territory, sends a Slack message to the sales channel, and emails the prospect a Calendly link. I charge between $500 and $900 to build it, plus a monthly retainer of $75 to $150 to keep it running.
+I start with a screen-share call and ask the client to show me the task they hate most. The best candidates have three traits: they happen weekly or daily, they move data between two apps, and they follow a rule-based pattern. A recent client manually copied new Typeform entries into Airtable, then sent a personalized welcome email from Gmail. That took them twenty minutes every morning.
 
-**Ecommerce order sync**
-Orders from Shopify or WooCommerce get pushed into a Google Sheet, then into a simple accounting tool. The automation flags low inventory and sends a Slack message when a high-value order comes in. Setup fees here run from $800 to $1,200.
+**Step 2: Map the data flow**
 
-**Content repurposing**
-An RSS feed or Notion database triggers a Make scenario that formats the text, shortens the link, and drafts posts for LinkedIn and X. The client reviews the drafts in a Google Doc before anything publishes. I charge $600 to $1,000 for the build and $100 per month for monitoring.
+I draw the flow on paper before touching any tool. Trigger (new form submission), action one (create record in Airtable), action two (send Gmail using data from step one), action three (ping Slack channel). I name every field exactly as it appears in the source app so I do not have to guess later.
 
-## The stack I use
+**Step 3: Build the scenario in Make**
 
-I do not chase new tools. I stick to a small set of platforms that have stable APIs and good error logging.
+I use Make because the visual scenario editor makes it easy to show a client exactly where data is moving. I connect the Typeform module, add an Airtable module to create a record, then add a Gmail module to send the email. I use Make’s built-in functions to format dates and capitalize names automatically. For clients without Make experience, I build the scenario in a free Make account first, then transfer ownership once they pay.
 
-- **Make.com** for the bulk of multi-step workflows. It handles branching logic and API connections better than Zapier for complex scenarios, and the operations pricing scales predictably.
-- **Zapier** only for simple two-step triggers when a client already has an account and wants to maintain it themselves.
-- **Airtable** as a lightweight database when the client needs a visual interface they can edit without breaking the automation.
-- **Google Sheets** when the client already lives in spreadsheets and just wants rows added automatically.
-- **Gmail API** and **Slack API** for notifications and outreach.
-- **Puppeteer** or **Playwright** for the occasional scrape when no official integration exists. I keep these scripts minimal because they break the most often.
+**Step 4: Test with dummy data**
 
-## A sample workflow, step by step
+I submit three fake entries through the form. I check that the Airtable record appears with all fields correct, that the email sends to the right address, and that the Slack notification fires. I watch for edge cases: missing phone numbers, duplicate submissions, special characters in names. I fix anything that breaks before the client sees it.
 
-Here is one automation I maintain for a consulting client:
+**Step 5: Handoff and documentation**
 
-1. A new row appears in a Google Sheet labeled "New Leads."
-2. Make checks if an email address already exists in Airtable to prevent duplicates.
-3. If it is new, Make creates a contact in Airtable and assigns a status of "New."
-4. The automation sends a templated but personalized email through the Gmail API.
-5. It posts a message to a private Slack channel with the lead name, source, and a link to the Airtable record.
-6. It updates the Google Sheet row with the status "Contacted" and a timestamp.
+I record a five-minute Loom video walking through the scenario, explaining what each module does, and showing how to turn it off if something goes wrong. I also write a one-page doc with login credentials, the scenario URL, and a list of apps connected. I do not leave a client with a black box they cannot understand.
 
-The whole thing runs in under ten seconds. The client used to do this by hand for twenty minutes every morning.
+**Pricing**
 
-## Real numbers
+I quote a flat project fee upfront. A simple two-app automation with one conditional branch usually lands around $400. A multi-step build with error handling and custom formatting runs closer to $800. I offer a thirty-day window where I fix bugs caused by my build, but I do not include ongoing monitoring unless the client pays for a maintenance retainer.
 
-I currently manage twelve active automations across six clients. Monthly retainers range from $75 to $400 per client, depending on how many operations run and how much monitoring I provide. Setup fees range from $400 to $1,200. I spend roughly eight hours a week on maintenance and new builds. One of my longest-running clients has not
+**The trade-off**
+
+The hardest part is not the technical build. It is the handoff. Clients often change their source app or add a new field without telling me, which breaks the automation. They expect me to fix it immediately because they assume it is my responsibility forever. I have learned to set firm boundaries: I fix build errors for thirty days, but anything caused by changes on their end is billable at my hourly rate.
+
+Automation side hustles work because the value is obvious to the buyer. They see a task that used to take twenty minutes now happen in two seconds. The risk is becoming the unpaid IT department for someone who does not respect the boundary between a product and a service.
