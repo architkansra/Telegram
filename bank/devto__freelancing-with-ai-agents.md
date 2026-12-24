@@ -1,50 +1,43 @@
 # Freelancing with AI agents
 
-# I Freelance Using AI Agents—Here Is My Actual Workflow
+# Freelancing with AI Agents: How I Automate Client Work Without Losing Control
 
-The first client project I ran through an AI agent was a messy spreadsheet of 400 Shopify stores. I needed contact emails, tech stacks, and recent hiring signals for each one. Doing it by hand would have taken two days. I built a simple agent loop instead, delivered the list in four hours, and charged a flat $800.
+I used to bill 40 hours for a technical SEO audit. Now I bill 22, and the client receives a more detailed report than I could write by hand. The difference is not a faster typing speed. It is an AI agent that crawls a site, extracts metadata, compares it against a checklist, and drafts the findings before I ever open a text editor.
 
-That project changed how I price freelance work. I no longer sell hours. I sell verified output, and I use agents to handle the repetitive research and drafting that used to eat my schedule.
+I do not use "AI" as a buzzword. I mean an autonomous system that can take a goal, break it into subtasks, and execute them with tools: a headless browser, a file writer, an API client, and a language model that decides the next step. I have been freelancing this way for several years, and it changed how I price, scope, and deliver work.
 
-## What I mean by “agent”
+## What an agent actually does for me
 
-I do not mean a chatbot you prompt once and hope for the best. I mean a program that can take a goal, break it into steps, use tools (search, a browser, a spreadsheet, an API), and loop until the task is done—or until it hits a checkpoint where I review it.
+A chatbot answers questions. An agent performs work. In my workflow, the agent is the junior associate, and I am the senior reviewer.
 
-My stack is deliberately boring so it does not break every few months:
+Here is a concrete example from a recent content migration project:
 
-- **Language model:** Any API-accessible model with function-calling support
-- **Orchestration:** LangChain or CrewAI, depending on whether I need linear steps or a multi-agent debate
-- **Browser automation:** Playwright for scraping sites that block simple HTTP requests
-- **Storage:** Airtable or Google Sheets as the input/output queue
-- **Vector store:** Chroma or Pinecone when I need to remember context across a large client account
+1. **Ingestion.** The agent reads a sitemap XML, extracts every URL, and flags pages missing canonical tags.
+2. **Extraction.** It visits each URL with a headless browser, pulls the H1, meta description, and word count, and saves the results to a CSV.
+3. **Analysis.** It compares the extracted data against the client's style guide and marks violations.
+4. **Drafting.** It writes a migration brief for each section, including recommended redirects and copy edits.
+5. **Review.** I open the brief, correct the agent's mistakes, and send it to the client.
 
-If those exact tools change, the pattern stays the same: trigger → research → draft → human review → delivery.
+The first four steps take about 90 minutes for a 200-page site. Doing them manually took me roughly eight hours. I still spend two hours reviewing, which means I deliver in under three hours what used to take a full day.
 
-## A repeatable service I sell
+## The stack I run
 
-The easiest entry point I have found is B2B lead enrichment. A client gives me a list of target companies. I need to find the right decision-maker, verify their email format, summarize what the company does, and write a one-line icebreaker based on their website.
+I keep the stack boring and replaceable. If one service shuts down, I can swap it without rewriting the whole system.
 
-Here is the agent flow I built for that:
+- **Language model:** API access to a frontier model with a large context window. I use it for reasoning and drafting, not for factual lookup.
+- **Browser automation:** Playwright or Puppeteer for scraping and form interaction. I run it headless on a small VPS.
+- **Orchestration:** A simple task queue. I write the agent's loop in Python: it pulls a job, executes a tool, observes the result, and decides the next action.
+- **Memory:** A local vector database stores client-specific context, such as brand voice guidelines and past deliverables, so the agent does not forget preferences between sessions.
+- **Storage:** Plain Markdown files and CSVs in a Git repository. Every agent run produces a commit, so I have an audit trail.
 
-1. **Input schema:** Company name, website URL, ideal job title.
-2. **Search step:** The agent queries a search API for the company’s domain plus the job title.
-3. **Scrape step:** It opens the top two results and pulls text from the About and Team pages.
-4. **Extraction step:** It identifies a likely name and email pattern (e.g., first.last@company.com).
-5. **Draft step:** It writes a 15-word icebreaker referencing something specific on the site.
-6. **Review gate:** The output lands in a spreadsheet with a “Verified” checkbox. I do not send anything to the client until I check it.
+I do not recommend building everything from scratch unless you enjoy debugging browser selectors at midnight. Start with one narrow task. My first agent only did one thing: it checked whether image alt text existed on a list of URLs. That single task saved me two hours per project and taught me where the agent tends to fail.
 
-Manual, this took me about 12 minutes per lead. With the agent, the first pass takes under two minutes. I spend about 90 seconds verifying each row. On a 200-lead project, that is roughly five hours of work instead of forty.
+## Pricing changed more than my workflow
 
-I charge $1,200 for that project. My effective hourly rate on the delivery side is around $240, and the client still gets a price that feels fair compared to a manual agency.
+The hardest part was not the code. It was the invoice.
 
-## How I talk to clients about it
+When I billed hourly, the agent was a threat. If a task dropped from ten hours to two, my income dropped with it. I switched to project-based and value-based pricing. I charge for the outcome—the audit, the migration brief, the competitor matrix—not for the hours I sit at the keyboard.
 
-I do not lead with “I use AI agents.” Clients care about the result, not the engine. I say something like:
+I tell clients upfront that I use automation. I do not hide it. The conversation goes like this:
 
-> “I deliver verified lead lists with custom outreach lines. I automate the research portion so I can turn it around in three days instead of three weeks, and every entry is human-checked before you see it.”
-
-If they ask how, I explain that I use software to gather public information and that I personally review every record. That honesty matters. It also sets the boundary: I am not selling them a black box. I am selling them a filtered, verified dataset.
-
-## The honest limitation
-
-Agents are nondeterministic. Run the same company through the loop twice
+> I use AI agents to handle the repetitive parts of this project: data extraction, first drafts, and quality checks. I personally review
