@@ -817,47 +817,61 @@ async def tick(bot=None) -> dict:
         return {"action": "idle", "reason": "koi campaign joined nahi"}
     if not _gap_elapsed(state):
         return {"action": "wait", "reason": _gap_reason(state)}
-    campaign = _next_campaign(state, queue)
-    if not campaign:
-        return {"action": "idle", "reason": "aaj ke saare campaigns post ya failed list me hain"}
-    if not _available(campaign):
-        _record_failure(state, campaign, "campaign unavailable")
-        _save(state)
-        await instant_commit()
-        return {"action": "failed", "campaign": _brand(campaign), "reason": "campaign unavailable"}
-    try:
-        clip = _ready_clip_for_campaign(campaign)
-        if not clip:
-            import clip_pipeline
-
-            made = clip_pipeline.run_once(max_clips=1, preferred_brand=_brand(campaign))
-            if not made.get("made"):
-                _record_failure(state, campaign, "clip ready nahi tha")
+    selection_changed = False
+    generation_attempted = False
+    while True:
+        campaign = _next_campaign(state, queue)
+        if not campaign:
+            if selection_changed:
                 _save(state)
                 await instant_commit()
-                return {"action": "failed", "campaign": _brand(campaign), "reason": "clip ready nahi tha"}
+            return {"action": "idle", "reason": "aaj ke saare campaigns post ya failed list me hain"}
+        if not _available(campaign):
+            _record_failure(state, campaign, "campaign unavailable")
+            selection_changed = True
+            _save(state)
+            continue
+        try:
             clip = _ready_clip_for_campaign(campaign)
             if not clip:
-                _record_failure(state, campaign, "clip bana par manifest me nahi mila")
-                _save(state)
-                await instant_commit()
-                return {"action": "failed", "campaign": _brand(campaign), "reason": "manifest clip nahi mila"}
-    except Exception as exc:
-        reason = f"{type(exc).__name__}: {str(exc)[:160]}"
-        _record_failure(state, campaign, reason)
+                if generation_attempted:
+                    if selection_changed:
+                        _save(state)
+                        await instant_commit()
+                    return {"action": "wait", "reason": "is tick mein ek clip generation attempt ho chuka; agle tick mein agla campaign"}
+                generation_attempted = True
+                import clip_pipeline
+
+                made = clip_pipeline.run_once(max_clips=1, preferred_brand=_brand(campaign))
+                if not made.get("made"):
+                    _record_failure(state, campaign, "clip ready nahi tha")
+                    selection_changed = True
+                    _save(state)
+                    continue
+                clip = _ready_clip_for_campaign(campaign)
+                if not clip:
+                    _record_failure(state, campaign, "clip bana par manifest me nahi mila")
+                    selection_changed = True
+                    _save(state)
+                    continue
+        except Exception as exc:
+            reason = f"{type(exc).__name__}: {str(exc)[:160]}"
+            _record_failure(state, campaign, reason)
+            selection_changed = True
+            _save(state)
+            continue
+        if selection_changed:
+            await instant_commit()
+        approval = _new_approval(campaign, clip)
+        state["pending_approval"] = approval
         _save(state)
         await instant_commit()
-        return {"action": "failed", "campaign": _brand(campaign), "reason": reason}
-    approval = _new_approval(campaign, clip)
-    state["pending_approval"] = approval
-    _save(state)
-    await instant_commit()
-    approval["card_sent"] = await _send_approval_card(bot, approval)
-    _save(state)
-    await instant_commit()
-    return {
-        "action": "approval_requested" if approval["card_sent"] else "approval_pending",
-        "campaign": _brand(campaign),
-        "approval_id": approval["id"],
-        "ready_ratio": _round_ready_ratio(queue),
-    }
+        approval["card_sent"] = await _send_approval_card(bot, approval)
+        _save(state)
+        await instant_commit()
+        return {
+            "action": "approval_requested" if approval["card_sent"] else "approval_pending",
+            "campaign": _brand(campaign),
+            "approval_id": approval["id"],
+            "ready_ratio": _round_ready_ratio(queue),
+        }

@@ -248,22 +248,66 @@ class PostingScheduleTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["ready_ratio"], 0.5)
         self.assertIn(first["id"], self.read_state()["failed_campaigns"])
 
-    async def test_clip_exception_is_isolated_to_one_campaign(self):
+    async def test_clip_exception_skips_campaign_and_requests_next_ready_approval(self):
+        first = campaign("camp-1", "Reach")
+        second = campaign("camp-2", "Clip Farm")
+        self.write_state(self.base_state())
+
+        def ready(camp):
+            return clip(camp) if camp["id"] == second["id"] else None
+
+        with (
+            patch.object(posting_schedule, "_queue", return_value=[first, second]),
+            patch.object(posting_schedule, "_ready_clip_for_campaign", side_effect=ready),
+            patch.object(clip_pipeline, "run_once", side_effect=RuntimeError("boom")) as run,
+            patch.object(posting_schedule, "_send_approval_card", new=AsyncMock(return_value=True)),
+        ):
+            result = await posting_schedule.tick()
+        self.assertEqual(result["action"], "approval_requested")
+        self.assertEqual(result["campaign"], second["brand"])
+        run.assert_called_once_with(max_clips=1, preferred_brand=first["brand"])
+        state = self.read_state()
+        self.assertIn(first["id"], state["failed_campaigns"])
+        self.assertNotIn(second["id"], state["failed_campaigns"])
+        self.assertEqual(state["pending_approval"]["campaign_key"], second["id"])
+
+    async def test_not_ready_campaign_does_not_block_next_ready_campaign(self):
+        first = campaign("camp-1", "Reach")
+        second = campaign("camp-2", "Clip Farm")
+        self.write_state(self.base_state())
+
+        def ready(camp):
+            return clip(camp) if camp["id"] == second["id"] else None
+
+        with (
+            patch.object(posting_schedule, "_queue", return_value=[first, second]),
+            patch.object(posting_schedule, "_ready_clip_for_campaign", side_effect=ready),
+            patch.object(clip_pipeline, "run_once", return_value={"made": 0}) as run,
+            patch.object(posting_schedule, "_send_approval_card", new=AsyncMock(return_value=True)),
+        ):
+            result = await posting_schedule.tick()
+        self.assertEqual(result["action"], "approval_requested")
+        self.assertEqual(result["campaign"], second["brand"])
+        run.assert_called_once_with(max_clips=1, preferred_brand=first["brand"])
+        state = self.read_state()
+        self.assertEqual(state["failed_campaigns"][first["id"]]["reason"], "clip ready nahi tha")
+        self.assertEqual(state["pending_approval"]["campaign_key"], second["id"])
+
+    async def test_clip_generation_is_capped_once_per_tick(self):
         first = campaign("camp-1", "Reach")
         second = campaign("camp-2", "Clip Farm")
         self.write_state(self.base_state())
         with (
             patch.object(posting_schedule, "_queue", return_value=[first, second]),
             patch.object(posting_schedule, "_ready_clip_for_campaign", return_value=None),
-            patch.object(clip_pipeline, "run_once", side_effect=RuntimeError("boom")),
+            patch.object(clip_pipeline, "run_once", return_value={"made": 0}) as run,
         ):
             result = await posting_schedule.tick()
-        self.assertEqual(result["action"], "failed")
-        self.assertEqual(result["campaign"], first["brand"])
+        self.assertEqual(result["action"], "wait")
+        run.assert_called_once()
         state = self.read_state()
         self.assertIn(first["id"], state["failed_campaigns"])
         self.assertNotIn(second["id"], state["failed_campaigns"])
-        self.assertEqual(posting_schedule._next_campaign(state, [first, second])["id"], second["id"])
 
     def test_ready_clips_can_return_every_campaign(self):
         entries = [
