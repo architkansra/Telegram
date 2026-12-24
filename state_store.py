@@ -60,6 +60,17 @@ def save(state: dict) -> None:
         logging.warning("state save fail: %s", exc)
 
 
+def max_update_offset(*values):
+    offsets = []
+    for value in values:
+        try:
+            if value is not None:
+                offsets.append(int(value))
+        except (TypeError, ValueError):
+            continue
+    return max(offsets) if offsets else None
+
+
 def today_date() -> str:
     import time
 

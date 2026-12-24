@@ -92,9 +92,7 @@ async def _updates_listener(application) -> None:
     while True:
         try:
             async with _UPD_LOCK:
-                offset = _LIVE_OFFSET
-                if offset is None:
-                    offset = state_store.load().get("update_offset")
+                offset = state_store.max_update_offset(_LIVE_OFFSET, state_store.load().get("update_offset"))
                 updates = await application.bot.get_updates(offset=offset, timeout=3)
                 new_off = offset
                 for update in updates:
@@ -107,7 +105,7 @@ async def _updates_listener(application) -> None:
                 _LIVE_OFFSET = new_off
                 if updates:
                     st = state_store.load()
-                    st["update_offset"] = new_off
+                    st["update_offset"] = state_store.max_update_offset(st.get("update_offset"), new_off)
                     state_store.save(st)
         except Exception as exc:
             logging.warning("listener poll fail: %s", str(exc)[:80])
@@ -935,11 +933,11 @@ def register_agents(agents: list) -> None:
 def _save_cycle_state(state: dict, consumed_resend: list) -> None:
     fresh = state_store.load()
     for key in (
-        "heartbeat", "last_run", "last_commit", "update_offset",
-        "pending",
+        "heartbeat", "last_run", "last_commit", "pending",
     ):
         if key in state:
             fresh[key] = state[key]
+    fresh["update_offset"] = state_store.max_update_offset(fresh.get("update_offset"), state.get("update_offset"))
     if consumed_resend:
         used = set(consumed_resend)
         fresh["resend_cards"] = [
@@ -1027,7 +1025,7 @@ async def run_once() -> None:
 
     bot = application.bot
     global _LIVE_OFFSET
-    offset = _LIVE_OFFSET if _LIVE_OFFSET is not None else state.get("update_offset")
+    offset = state_store.max_update_offset(_LIVE_OFFSET, state.get("update_offset"))
     try:
         async with _UPD_LOCK:
             updates = await bot.get_updates(offset=offset, timeout=5)
@@ -1210,7 +1208,7 @@ async def run_once() -> None:
                 errorbox.record_error("pages", f"mid-run state commit fail: {type(exc).__name__}: {str(exc)[:120]}")
     state["last_commit"] = os.getenv("GITHUB_SHA", state.get("last_commit"))
 
-    state["update_offset"] = max(offset or 0, _LIVE_OFFSET or 0)
+    state["update_offset"] = state_store.max_update_offset(offset, _LIVE_OFFSET, state_store.load().get("update_offset"))
     state["pending"] = [
         proposal.to_dict()
         for proposal in (approval_queue.get(pid) for pid in approval_queue.pending_ids())
