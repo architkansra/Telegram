@@ -33,19 +33,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Altman says AI 'models now smarter than people in important ways,' calls for regulation - Mashable",
-    "until": 1798119828.8122137,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "my-19-ai-meeting-notes-template-made-612-before-i-fixed-one-": 1798011888.325065,
-    "abu-dhabi-ai-start-up-seeks-valuation-of-3bn-financial-times": 1798012145.9226632,
-    "how-i-built-a-400-month-digital-product-using-only-make-com-": 1798012423.220899,
-    "the-recode-data-selling-playbook-for-creators-pricing-anonym": 1798012565.993793,
-    "how-to-price-micro-automation-workflows-for-smbs-without-und": 1798012974.425549,
-    "how-i-built-a-3-2k-mo-micro-saas-using-gemini-2-5-s-new-comp": 1798013499.9293869,
     "i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-f": 1798014218.491948,
     "the-further-mis-adventures-of-cliff-booth": 1798016593.6332505,
     "selling-notion-lifeos-templates-through-telegram-mini-apps-w": 1798017408.2723155,
@@ -185,7 +180,8 @@
     "a-sonnet-for-another-machine-openai": 1798093977.2231598,
     "ca-final-nov-2026-result-date": 1798094054.0721273,
     "opus-5-6-passes-opus-5-5-as-most-condescending-model": 1798095379.3332202,
-    "a-sonnet-for-another-machine": 1798097914.2494128
+    "a-sonnet-for-another-machine": 1798097914.2494128,
+    "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798100429.2485304
   },
   "warmup": {
     "last_run": "2026-12-24 07:57",
