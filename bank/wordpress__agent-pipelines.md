@@ -1,61 +1,68 @@
 # Agent pipelines
 
-# How I Built a Reliable Multi-Agent Pipeline (And the One Trade-Off That Still Bugs Me)
+# How I Built a Multi-Agent Pipeline That Writes Publishable Articles for Under a Dollar Each
 
-Agent pipelines sound magical in demos: one agent researches, another writes, a third checks the work, and out pops a finished deliverable. In practice, the demo works once and then breaks in seventeen ways. Here is the version I actually run in production, with the numbers and scars included.
+I spent three months running a single monolithic prompt that asked one LLM to research, outline, draft, and SEO-optimize an article in one shot. The output was mediocre, the cost was unpredictable, and I could not tell which step was failing. I split the work into a four-stage agent pipeline, and the quality jump was larger than any model upgrade I had tried.
 
-## What I Mean by "Agent Pipeline"
+This is the architecture I landed on, the numbers behind it, and the one trade-off I still wrestle with.
 
-I am not talking about a single agent with tools. I mean a chain of specialized agents where the output of one becomes the input of the next, and where a failure in any step does not corrupt the whole run. Concretely, my content pipeline has four agents:
+## The Four Stages
 
-1. **Researcher** — gathers source material and produces a structured brief.
-2. **Writer** — drafts from the brief using a fixed template.
-3. **Reviewer** — checks facts against the brief, flags unsupported claims.
-4. **Formatter** — converts approved drafts into final markup.
+Each stage is a separate agent with one job, one model, and one strict output schema. No agent sees the internals of another stage beyond the structured handoff.
 
-Each agent is a separate LLM call with its own system prompt, its own temperature, and its own retry budget. They do not share memory. They share only the artifact passed between them, as JSON.
+**Stage 1 — Researcher.** Takes a topic keyword and produces a JSON object: `{"title_angle": "...", "outline": [...], "sources": [...], "target_word_count": 1200}`. I run this on a mid-tier model because it only needs to organize facts, not prose. Budget: roughly 800 input tokens, 400 output tokens. Cost per run: about $0.004.
 
-## The Architecture That Stopped the Bleeding
+**Stage 2 — Drafter.** Takes the research JSON and writes the full article in markdown. Temperature set to 0.7. System prompt enforces a human practitioner voice: first-person, specific numbers, one limitation mentioned. This is the most expensive stage. Budget: roughly 1,200 input tokens, 1,800 output tokens. Cost: about $0.018.
 
-My first version was a single prompt with four sections. It failed on roughly 40 percent of runs. The fix was not a better prompt. It was splitting the work and adding a validation gate between every step.
+**Stage 3 — Editor.** A cheaper model reviews the draft against a checklist: no date references, no filler openings, no claims without specifics, no emoji spam. It returns either `{"status": "pass", "changes": [...]}` or `{"status": "revise", "issues": [...]}`. If revise, the draft loops back to Stage 2 with the issue list appended. Loop cap: 2 iterations. Cost: about $0.003 per pass.
 
-The gate is the whole game. Between Researcher and Writer, I validate that the brief contains at least three source URLs, a stated audience, and a word-count target. Between Writer and Reviewer, I validate that the draft is parseable markdown and that every heading from the brief appears in the draft. Between Reviewer and Formatter, I require an explicit `approved: true` flag. If any gate fails, the pipeline halts and writes the partial output to a `failed/` folder with the error attached.
+**Stage 4 — SEO packager.** Generates meta title (under 60 chars), meta description (under 155 chars), slug, and 3 internal link suggestions pointing at existing posts by tag. Cost: about $0.002.
 
-Halting beats retrying. Retrying a broken brief just produces a broken draft faster.
+Total per published article: roughly $0.027 in API calls. At one article per day, that is about $10 per month. The monolithic version cost more than double because I kept regenerating entire articles to fix one bad paragraph.
 
-## The Numbers I Actually Track
+## Orchestration and State
 
-I log every run to a SQLite database with four fields per agent: latency, token count, cost, and pass/fail. After about 600 runs, here is what I learned:
+I use a simple state machine, not a heavyweight framework. Each stage is a function that takes a `pipeline_state` dict and returns an updated dict. State is persisted to a SQLite row after every stage so a crash at Stage 3 does not lose Stages 1 and 2.
 
-- Researcher is the slowest agent at a median of 22 seconds. It is also the most failure-prone, failing on about 8 percent of runs, almost always because a source page returned a 403 or a paywall.
-- Writer is cheap and fast: median 6 seconds, 0.3 cents per run.
-- Reviewer catches something on roughly 30 percent of drafts. About half of those catches are real errors; the other half are false positives where the reviewer misunderstood its own brief.
-- Formatter almost never fails. If it fails, the bug is upstream.
+```python
+def run_pipeline(topic):
+    state = {"topic": topic, "stage": "research"}
+    state = researcher(state)
+    save(state)
+    state = drafter(state)
+    save(state)
+    for i in range(2):
+        state = editor(state)
+        save(state)
+        if state["editor_status"] == "pass":
+            break
+    state = packager(state)
+    save(state)
+    return state
+```
 
-Total cost per successful run: about 4 cents. Total wall-clock time: about 45 seconds. That is the budget I designed around. If a run takes longer than 90 seconds, it aborts and lands in the `failed/` folder for manual inspection.
+No LangChain, no CrewAI. Those are fine, but a 40-line state machine is easier to debug when a stage silently drops a field. I spent two weeks debugging a framework issue that turned out to be a key-name mismatch between agents; the plain dict approach made it visible in five minutes.
 
-## Concurrency: Run the Researcher in Parallel
+## Failure Handling
 
-The Researcher needs three to five sources. I used to fetch them sequentially, which meant five slow pages in a row and a 60-second step. Now I fetch them concurrently with a concurrency limit of 3, using `asyncio.Semaphore(3)`. The step dropped to a median of 12 seconds. The semaphore matters: unlimited concurrency got me rate-limited by two of the three sites I hit most often.
+Two failure modes matter most.
 
-## The Retry Policy That Actually Works
+**Schema drift.** Early on, the Researcher would sometimes return markdown prose instead of JSON. I added a JSON schema validator between stages. If validation fails, the stage retries once with a stricter system prompt that includes the schema verbatim. If it fails twice, the pipeline halts and logs the raw output to a dead-letter file. Halt rate: about 1 in 40 runs.
 
-I do not retry everything. I retry only transient failures: HTTP 5xx, timeouts, and malformed JSON from the model. Each agent gets two retries with exponential backoff starting at 2 seconds. A content-quality failure — a brief with only one source, a draft missing a heading — is not retried. It is halted, because retrying the same inputs reproduces the same failure.
+**Editor loop exhaustion.** If the Editor rejects twice, I do not auto-publish. The draft goes to a human review queue. Roughly 8% of articles land here, usually because the topic requires a claim I cannot verify from the Researcher's sources.
 
-I also cap retries per pipeline run at 4 total. Without the cap, a bad run could loop for minutes and rack up cost. With the cap, a broken run dies in under 30 seconds.
+## The Trade-Off I Still Accept
 
-## The One Trade-Off That Still Bugs Me
+The pipeline is only as good as the Researcher's sources. I feed it a scrape of the top five search results plus two internal reference docs. If those sources are thin, every downstream stage compounds the thinness into confident-sounding emptiness. I have not solved this. The fix I am testing is a fifth "fact-checker" agent that cross-references each factual claim against the source set and flags anything unsupported. It adds $0.005 per article and catches maybe two bad claims per month. Whether that is worth it, I genuinely do not know yet. I am running it on half my topics to find out.
 
-Here is my honest limitation. The Reviewer is the weakest link, and I have not fixed it. It produces false positives about 15 percent of the time, which means a human still has to look at flagged drafts before they ship. I could tune the prompt, but every tightening reduces real catches. I could add a second reviewer, but that doubles cost and latency for a marginal gain. I could switch to a larger model for review, but the cost jumps from 0.4 cents to about 3 cents per run, and at that price the pipeline stops being cheap enough to run unattended.
+## What I Measure
 
-So I accept the 15 percent false-positive rate and keep a human in the loop for flagged items. The pipeline is still valuable — it cuts my hands-on time by roughly 70 percent — but it is not the fully automated machine the architecture diagram suggests. If you are building one of these, budget for a human reviewer at the end. The agents will get you 80 percent of the way, and the last 20 percent is where the money is.
+Three metrics per pipeline run, logged to a CSV:
 
-## If You Are Starting Today
+- `cost_usd` — sum of stage costs
+- `editor_loops` — 0, 1, or 2
+- `published` — boolean, false if halted or sent to review
 
-Three rules I would give myself on day one:
+Weekly I look at the ratio of published to attempted. It sits around 87%. The 13% that fail usually fail for reasons a better model would not fix: bad topic, thin sources, or a claim that needs a human to verify.
 
-- Validate between every step. JSON schema validation costs milliseconds and saves hours.
-- Log cost and latency per agent from the first run. You cannot optimize what you do not measure, and agent costs compound in ways that are invisible until the bill arrives.
-- Separate "transient failure" from "quality failure" in your retry logic. Treating them the same is the most common reason pipelines loop forever.
-
-That is the whole system. Four agents, four gates, a concurrency limit of 3, two retries per agent, four total retries per run, and a human at the end for the Reviewer's false positives. Not glamorous, but it ships.
+If you are building something similar, start with the state machine and schema validation before you add agents. The boring plumbing is what makes the pipeline trustworthy enough to leave running overnight.

@@ -32,15 +32,14 @@
   "last_commit": "1a9ce13bbd40c86296806a9c90d4221b559bcaeb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Neon vs. Opus: we measured what benchmarks can't tell you",
+    "topic": "oracle co-ceo on job cuts",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
-    "oicl-ao-recruitment-notification": 1798019998.787141,
     "how-a-solo-developer-turned-a-notion-ai-template-into-4-200-": 1798020178.0624418,
     "a-no-code-micro-saas-that-turns-expired-domain-backlink-data": 1798022485.778214,
     "i-built-a-19-notion-template-that-auto-turns-client-meeting-": 1798022519.1361518,
@@ -176,7 +175,8 @@
     "before-you-trust-ai-with-your-money-advice-check-these-thing": 1798105089.9519985,
     "empowering-higher-education-faculty-through-generative-ai-a-": 1798105847.3988097,
     "ai-agents-behind-virtual-wedding-showed-independent-behaviou": 1798106003.3088336,
-    "neon-vs-opus-we-measured-what-benchmarks-can-t-tell-you": 1798106316.3061619
+    "neon-vs-opus-we-measured-what-benchmarks-can-t-tell-you": 1798106316.3061619,
+    "oracle-co-ceo-on-job-cuts": 1798106506.1249454
   },
   "warmup": {
     "last_run": "2026-12-24 09:43",
