@@ -236,9 +236,9 @@ _OLLAMA_LADDER = tuple(
         "OLLAMA_LOCAL_MODEL",
         # R287b: 18-model offline pool, SMARTEST-FIRST — bade model pehle (zyada samajhdaar),
         # chhote backup. Sab ollama library ke public models, zero account. Per-model 6h cooldown.
-        "gemma3:4b,qwen2.5:3b,llama3.2:3b,phi3:mini,gemma2:2b,qwen2.5:1.7b,"
-        "smollm2:1.7b,deepseek-r1:1.5b,dolphin3:1.6b,stablelm2:1.6b,llama3.2:1b,gemma3:1b,"
-        "qwen2.5:0.5b,qwen2.5-coder:0.5b,tinyllama,smollm2:360m,smollm:360m,dolphin-mistral:7b",
+        "dolphin-mistral:7b,gemma3:4b,llama3.2:3b,qwen2.5:3b,phi3:mini,gemma2:2b,"
+        "qwen2.5:1.7b,smollm2:1.7b,deepseek-r1:1.5b,dolphin3:1.6b,stablelm2:1.6b,"
+        "llama3.2:1b,gemma3:1b,tinyllama,qwen2.5:0.5b,qwen2.5-coder:0.5b,smollm2:360m,smollm:360m",
     ).split(",")
     if m.strip()
 )  # R283d/e + R287: offline ladder — pehla jo pull+chat ho, wahi use (sab public models, zero account)
@@ -328,11 +328,11 @@ _GGUF_POOL = (
     ("llama3.2-1b", "https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q4_K_M.gguf"),
     ("falcon3-1b", "https://huggingface.co/tiiuae/Falcon3-1B-Instruct-GGUF/resolve/main/Falcon3-1B-Instruct-Q4_K_M.gguf"),
     ("stablelm2-1.6b", "https://huggingface.co/bartowski/stablelm-2-1_6b-chat-GGUF/resolve/main/stablelm-2-1_6b-chat-Q4_K_M.gguf"),
+    ("tinyllama", "https://huggingface.co/bartowski/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/TinyLlama-1.1B-Chat-v1.0-Q4_K_M.gguf"),
     ("smollm2-360m", "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct-GGUF/resolve/main/smollm2-360m-instruct-q4_k_m.gguf"),
     ("smollm-360m", "https://huggingface.co/HuggingFaceTB/SmolLM-360M-Instruct-GGUF/resolve/main/smollm-360m-instruct-q4_k_m.gguf"),
     ("qwen2.5-0.5b", "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"),
     ("qwen2.5-coder-0.5b", "https://huggingface.co/bartowski/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-0.5B-Instruct-Q4_K_M.gguf"),
-    ("tinyllama", "https://huggingface.co/bartowski/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/TinyLlama-1.1B-Chat-v1.0-Q4_K_M.gguf"),
 )
 _GGUF_DIR = os.path.join(os.getenv("HOME", "/tmp"), ".cache", "gguf")
 _LOYAL_HOME = os.getenv("LOYAL_HOME", os.path.join(os.getenv("HOME", "/tmp"), ".cache", "loyal-llama"))
@@ -689,7 +689,7 @@ def _template_brain(messages: list, temperature: float = 0.8, max_tokens: int = 
 
 
 _PREWARM_STATE = {"running": False, "done": False}
-_PREWARM_TOP = ("gemma3:4b", "qwen2.5:3b")
+_PREWARM_TOP = ("dolphin-mistral:7b", "gemma3:4b")
 
 
 async def _prewarm_offline() -> None:
@@ -1672,20 +1672,20 @@ _ROTATION = (
     # Ollama free cloud tier killed Nov 2026, ModelScope intl 403 region wall,
     # Cloudflare model retired Nov 2026). Adapters intact — key dalte hi wapas jod sakte hain.
     "openrouter",
-    "cohere",
-    "zai",
-    "plugsky",
-    "ovh",
-    "pollinations",
-    "typhoon",
-    "zen",
-    "llm7",
     "blockrun",
-    "anyapi",
-    "electronhub",
     "router9",
-    "github_models",
+    "zen",
+    "ovh",
     "cerebras",
+    "anyapi",
+    "zai",
+    "pollinations",
+    "cohere",
+    "typhoon",
+    "github_models",
+    "electronhub",
+    "plugsky",
+    "llm7",
 )
 
 _BRAIN_CALLS = {
@@ -1725,7 +1725,47 @@ _BRAIN_CALLS = {
     "llama_cpp": _llama_cpp_local,
     "hf_local": _hf_local,
     "onnx_local": _onnx_local,
+    "loyal_6gb": _loyal_local,
 }
+
+_ONLINE_CHAIN = (
+    "modelscope_kimi",
+    "openrouter",
+    "nim",
+    "blockrun",
+    "sambanova",
+    "router9",
+    "zen",
+    "gonka",
+    "ollama",
+    "ovh",
+    "groq",
+    "sarvam",
+    "cerebras",
+    "anyapi",
+    "modelscope",
+    "zai",
+    "pollinations",
+    "deepseek",
+    "vaaya",
+    "cloudflare",
+    "cohere",
+    "typhoon",
+    "github_models",
+    "electronhub",
+    "dream",
+    "gemini",
+    "plugsky",
+    "kilo",
+    "apillmfree",
+    "apiaifree",
+    "synap",
+    "freeai",
+    "llm7",
+    "jina",
+    "moondream",
+)
+_OFFLINE_CHAIN = ("loyal_6gb", "ollama_local", "llama_cpp", "hf_local", "onnx_local")
 
 
 def _rotation_brain() -> str:
@@ -1750,8 +1790,8 @@ async def _rotated_head(messages: list, temperature: float, max_tokens: int) -> 
         return ""
 
 
-_RESERVE_BRAINS = ("kilo", "pollinations", "llm7", "blockrun")  # R282: sirf live/resurrectable — 402/403 wale removed
-_RESERVE_BANK_2 = ("anyapi", "electronhub", "router9")  # R239: CSV brains — R282 me 402/401 wale hataye
+_RESERVE_BRAINS = ("blockrun", "pollinations", "kilo", "llm7")  # R282: sirf live/resurrectable — 402/403 wale removed
+_RESERVE_BANK_2 = ("router9", "anyapi", "electronhub")  # R239: CSV brains — R282 me 402/401 wale hataye
 
 
 def _reserve_needed() -> bool:
@@ -1763,20 +1803,20 @@ def _active_brain() -> tuple:
     picked = _next_healthy()
     if picked:
         return (picked,)
-    for name in _RESERVE_BRAINS + _RESERVE_BANK_2 + ("ollama_local", "llama_cpp", "hf_local", "onnx_local"):
+    for name in _RESERVE_BRAINS + _RESERVE_BANK_2 + _OFFLINE_CHAIN:
         if name in _BRAIN_CALLS and _cooldown_ok(name) and _budget_left(name):
             return (name,)
     return ()
 
 
-async def _call_brain_named(name: str, messages: list, prompt: str, system: str, temperature: float, max_tokens: int) -> str:
+async def _call_brain_named(name: str, messages: list, prompt: str, system: str, temperature: float, max_tokens: int, big: bool = False, mark_fail: bool = True) -> str:
     try:
         if name == "gemini":
             text = await _gemini(prompt, system, temperature, max_tokens)
         elif name == "nim":
             text = await _nim(NIM_MODEL, messages, temperature, max_tokens)
         elif name == "groq":
-            text = await _groq(BRAIN_FAST, messages, temperature, max_tokens)
+            text = await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, temperature, max_tokens)
         else:
             fn = _BRAIN_CALLS.get(name)
             if not fn:
@@ -1786,7 +1826,7 @@ async def _call_brain_named(name: str, messages: list, prompt: str, system: str,
         logging.warning("consensus voter %s fail: %s", name, type(exc).__name__)
         text = ""
     _record_call(name, ok=bool(text))
-    if not text and _cooldown_ok(name):
+    if not text and mark_fail and _cooldown_ok(name):
         _mark_brain_fail(name)
     return text
 
@@ -2069,37 +2109,23 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
                 messages[1]["content"] = f"{ctx}\n\n{prompt}"[:14000]
         except Exception:
             pass
-    text = final_text(await _rotated_head(messages, 0.8, max_tok))
-    if not text:
-        text = final_text(await _nim(NIM_MODEL, messages, 0.8, max_tok))
-    if text:
-        return text
-    text = final_text(await _gemini(prompt, system_line, 0.8, max_tok))
-    if text:
-        return text
-    if config.GROQ_API_KEY:
-        text = final_text(await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, max_tok))
-        if text:
-            return text
-    head = _rotation_brain()
-    for name in _ROTATION:
-        if name == head:
-            continue
-        if not _budget_left(name):
-            continue
-        fn = _BRAIN_CALLS.get(name)
-        if not fn:
+    text = ""
+    for name in _ONLINE_CHAIN:
+        if not _cooldown_ok(name) or not _budget_left(name):
             continue
         try:
-            text = final_text(await fn(messages, 0.8, max_tok))
+            text = final_text(await _call_brain_named(
+                name, messages, prompt, system_line, 0.8, max_tok,
+                big=big, mark_fail=False,
+            ))
         except Exception:
+            text = ""
             _record_call(name, ok=False)
             continue
-        _record_call(name, ok=bool(text))
         if text:
             return text
     if not text:
-        _spawn_prewarm()  # R287c: online tank low — background me smartest offline models download
+        _spawn_prewarm()
         for res_name in _RESERVE_BRAINS:
             try:
                 if res_name == "kilo":
@@ -2127,7 +2153,6 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
                     "baaki rotation brains cooldown me the - reserve tank activate hua",
                 )
                 return text
-        # R239: BANK-2 — CSV brains ka second reserve, primary reserve fail hone pe force=True
         for res_name in _RESERVE_BANK_2:
             try:
                 res_fn = _BRAIN_CALLS.get(res_name)
@@ -2146,29 +2171,19 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
                     "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya",
                 )
                 return text
-        # R283b: OFFLINE last-resort — ollama local (Actions CPU), quota zero, kaam kabhi nahi rukega
-        try:
-            text = final_text(await _ollama_local(messages, 0.8, max_tok, force=True))
-            if text:
-                errorbox.record_event(
-                    "offline_brain_used",
-                    "ollama_local",
-                    "saare online brains fail - LOCAL ollama ne bacha liya (zero quota)",
-                )
-                return text
-        except Exception:
-            pass
-        # R284+R287: offline layer-2/3/4 — llama.cpp GGUF pool, HF pool, ONNX
         import errorbox
 
-        for offline_name, offline_fn in (("loyal_6gb", _loyal_local), ("llama_cpp", _llama_cpp_local), ("hf_local", _hf_local), ("onnx_local", _onnx_local)):
+        for offline_name in _OFFLINE_CHAIN:
+            offline_fn = _BRAIN_CALLS.get(offline_name)
+            if offline_fn is None:
+                continue
             try:
                 text = final_text(await offline_fn(messages, 0.8, max_tok, force=True))
                 if text:
                     errorbox.record_event(
                         "offline_brain_used",
                         offline_name,
-                        "ollama local bhi fail - agla offline layer ne bacha liya (zero quota)",
+                        "saare online brains fail - agla offline layer ne bacha liya (zero quota)",
                     )
                     return text
             except Exception:
@@ -2201,14 +2216,14 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
 
         errorbox.record_event(
             "reserve_fail",
-            "+".join(_RESERVE_BRAINS + _RESERVE_BANK_2),
-            "reserve tank (8 brains) + BANK-2 (8 CSV brains) dono empty - sab quota/cooldown me",
+            "+".join(_ONLINE_CHAIN),
+            "saare online brains fail - offline fallback bhi empty",
         )
     import errorbox
 
     errorbox.record_error(
         "brain",
-        f"SABHII BRAINS DOWN ({len(_ROTATION)} rotation + nim+gemini+groq sab empty) - content generation ruk gaya",
+        f"SABHII BRAINS DOWN ({len(_ONLINE_CHAIN)} online + {len(_OFFLINE_CHAIN)} offline layers sab empty) - content generation ruk gaya",
         heal="quota/key check karo - circuit breaker 5 min me auto-retry karega",
     )
     return ""
