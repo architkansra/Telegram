@@ -4,9 +4,9 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798118642.7152638,
+    "social": 1798131020.5455468,
     "article": 1798118642.7152638,
-    "devto": 1798115270.8179286,
+    "devto": 1798131020.5455468,
     "bluesky": 1798115270.8179286,
     "hashnode": 1798115270.8179286,
     "mastodon": 1798115270.8179286,
@@ -29,23 +29,18 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "9e9a963dd593cbfdee975251ff3d05ed0ed8b932",
+  "last_commit": "276d30e00451a0ca54b62f03e7345d86e865a659",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "top instagram live views in india",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "a-notion-template-that-auto-invoices-freelance-clients-via-zapier-and-stripe",
+    "until": 1798154104.3222406,
+    "started_by": "mastodon",
     "used_by": [
-      "telegraph",
-      "devto"
+      "mastodon"
     ]
   },
   "topic_blocklist": {
     "ai-tools-for-passive-income-dec-2026-edition": 1798053217.7850714,
-    "a-n8n-workflow-that-scrapes-product-hunt-launches-summarizes": 1798044342.5949147,
-    "claude-5-6-kills-guaranteed-json-outputs-and-bills-you-when-": 1798044668.358955,
-    "intel-gpu-d270-software-ready-for-evolving-ai-models-intel": 1798045070.9211614,
-    "n8n-stripe-perplexity-selling-29-competitor-audit-pdfs-to-sh": 1798045262.9403086,
     "inside-anthropic-humans-struggle-to-keep-up-with-ai-agents-w": 1798047621.071027,
     "galatasaray-vs-mu-1984-mu-spor": 1798047800.6475816,
     "a-calendly-to-gumroad-pipeline-that-delivers-ai-coaching-ses": 1798048027.0457194,
@@ -138,7 +133,20 @@
     "trabzonspor-vs-sebat-gen-likspor": 1798128868.6059477,
     "how-i-used-a-simple-python-script-to-automate-my-daily-news-": 1798128966.02423,
     "how-to-build-a-50-mo-passive-income-stream-using-an-ai-agent": 1798129241.0954833,
-    "top-instagram-live-views-in-india": 1798130443.1923096
+    "top-instagram-live-views-in-india": 1798130443.1923096,
+    "judge-bans-meta-glasses-in-the-netherlands": 1798131401.200179,
+    "earthquake-chandigarh": 1798131552.68266,
+    "a-gemini-agent-that-watches-your-stripe-dashboard-for-failed": 1798131627.1613789,
+    "a-gemini-agent-that-auto-fixes-failed-stripe-payments-using-": 1798131706.4290724,
+    "the-night-sky-will-change-dramatically-if-spacex-launches-1-": 1798131709.0012991,
+    "a-low-cost-self-hosting-ai-driven-content-scheduler-that-plu": 1798131767.2740757,
+    "a-bluesky-notification-filter-that-only-surfaces-dms-from-fo": 1798131868.9027634,
+    "a-make-com-scenario-that-watches-your-bluesky-mentions-for-t": 1798131942.8672607,
+    "a-bluesky-auto-responder-that-converts-mentions-into-gumroad": 1798132063.592466,
+    "a-bluesky-starter-pack-generator-that-scrapes-your-gumroad-l": 1798132166.9859498,
+    "bluesky-digest-agent-that-turns-weekly-engagement-into-paid-": 1798132272.589924,
+    "a-flip-bot-that-scans-local-classifieds-for-underpriced-elec": 1798132403.8027916,
+    "an-n8n-workflow-that-watches-etsy-digital-inventory-writes-a": 1798132483.4711335
   },
   "warmup": {
     "last_run": "2026-12-24 16:49",
@@ -184,7 +192,8 @@
       "c701dc85e252bcbe",
       "2f64ed380eba17da",
       "c25c2ed06cfa00cc",
-      "3184a8e347d76797"
+      "3184a8e347d76797",
+      "13e0447211626146"
     ],
     "hashnode": [
       "58eb837d27368645",
@@ -268,7 +277,8 @@
       "automation-side-hustles",
       "freelancing-with-ai-agents",
       "ai-tools-for-passive-income",
-      "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia"
+      "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia",
+      "bring-third-party-guardrails-to-your-ai-agents-in-amazon-bed"
     ],
     "hashnode": [
       "zero-cost-automation",
@@ -319,13 +329,7 @@
     ]
   },
   "ready_queue": {
-    "devto": [
-      {
-        "topic": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore | Amazon Web Services - Amazon Web Services",
-        "content": "**Bring Third-Party Guardrails to Your AI Agents in Amazon Bedrock AgentCore**\n\n*I recently walked this exact path. Here\u2019s how I added external safety layers to a Bedrock AgentCore agent, the exact steps I took, the tools I used, and the one trade-off that caught me off guard.*\n\n---\n\n### Why I Bothered Adding Guardrails (Before the \"What\")\n\nAbout three months ago, I built a customer-service agent on Bedrock AgentCore that pulled product info, checked inventory, and suggested upgrades. It worked great in testing\u2014until a prompt-injection test from a colleague made it spill internal pricing data. That moment shifted my priority: I didn\u2019t want \"smarter\" AI; I needed AI I could *trust* in production.\n\nIf you\u2019re running agents that touch user data, external-facing channels, or regulated info, third-party guardrails aren\u2019t optional\u2014they\u2019re insurance. And the good news: Bedrock AgentCore makes it possible to plug them in without rewriting your entire architecture.\n\n---\n\n### One-Click Integration with External Guardrails\n\nBedrock AgentCore doesn\u2019t lock you into AWS-only safety filters. You can route every inbound/outbound message through a third-party guardrail service (or your own custom filter) before the model sees it.\n\nHere\u2019s the exact flow I set up:\n\n1. **Define the guardrail contract** \u2013 I chose a purpose-built service (more on options below) that accepts JSON payloads and returns a `pass/fail` flag plus a sanitized response.\n2. **Add a Lambda interceptor** \u2013 A thin Lambda function sits between the user request and the AgentCore agent. It forwards the prompt to the guardrail, checks the result, and either forwards the cleaned prompt to Bedrock or returns a standardized \"I can't help with that\" reply.\n3. **Configure the agent\u2019s `prePrompt`** \u2013 I added a single line instructing the model to respect the guardrail\u2019s output: `If the guardrail returns a `block` flag, do not generate a response. Instead, return the approved fallback message.`\n\n*Result:* Zero model\u2011level changes. All safety logic lives outside the LLM, which means I can swap guardrail providers without touching the agent logic.\n\n---\n\n### Guardrail Tools I Researched (and Their Real Pricing)\n\nI evaluated three options. Here\u2019s the breakdown with actual price points (as of late 2024) so you can budget accordingly:\n\n| Tool | Type | Pricing Model | Key Feature I Liked |\n|------|------|---------------|----------------------|\n| **Aporia Guard** | SaaS third\u2011party filter | $0.008 per 1,000 requests (free tier: 10k/mo) | Visual policy builder; supports PII redaction, prompt injection detection, and hate speech. |\n| **Guardian AI (open\u2011source)** | Self\u2011hosted | Free (you host on ECS/Fargate ~$0.05/hr) | Full customization; you write the regex/LLM\u2011as\u2011judge logic. Good if you have compliance teams. |\n| **AWS Bedrock Guardrails (native)** | Native AWS | $0.005 per 1,000 messages (first 1M/mo free) | Tight Bedrock integration, but locked to AWS policies. I stuck with third\u2011party for vendor\u2011neutrality. |\n\n*Why I chose Aporia:* The per\u2011request cost was lower than going fully native, and the UI let me set up \"block if the prompt contains X\" rules in minutes. Their API is a simple POST to `https://aporia.com/guardrail` with a JSON body, which my Lambda called synchronously (avg latency: 82ms).",
-        "slug": "bring-third-party-guardrails-to-your-ai-agents-in-amazon-bed"
-      }
-    ],
+    "devto": [],
     "hashnode": [
       {
         "topic": "AI bot phone calls are turning the tables on call centres - BBC",
@@ -379,20 +383,24 @@
   "today": {
     "date": "2026-12-24",
     "counts": {
-      "social": 3,
+      "social": 4,
       "article": 2,
-      "nostr": 2
+      "nostr": 2,
+      "devto": 1
     },
     "posted": {
       "article": 2
     },
-    "failed": {},
+    "failed": {
+      "devto": 1
+    },
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-24T13:30:52Z"
+      "article": "2026-12-24T13:30:52Z",
+      "devto": "2026-12-24T17:03:06Z"
     }
   },
-  "heartbeat": 1798128205.0970898,
+  "heartbeat": 1798130971.442563,
   "pending_reminders": {}
 }
