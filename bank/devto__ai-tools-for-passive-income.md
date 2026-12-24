@@ -1,50 +1,68 @@
 # AI tools for passive income
 
-# Building Passive Income with AI Tools: My Setup
+# Building a Passive Income System with AI Tools
 
-I sell three digital products that I did not write from scratch. The oldest one has earned roughly $1,400 over the last twelve months with almost no weekly maintenance. I did not build this by prompting an AI once and hitting publish. I built it by treating AI as a production assistant, not a replacement for judgment.
+I run a niche content site that generates revenue without daily involvement. The setup took about forty hours of focused work. Current upkeep is a few hours of oversight. The income comes from display ads, affiliate links, and digital products, all supported by AI-assisted production.
 
-Here is the actual stack and workflow I use, including the one trade-off that keeps me from scaling faster.
+Here is the exact stack and workflow I use.
 
-## 1. The product: narrow digital guides
+## The toolset
 
-I create short PDF guides—usually 15 to 30 pages—on very specific problems. Examples: a setup checklist for freelance bookkeeping, a template pack for Notion project boards, and a reference guide for async remote meetings. Narrow topics convert better than broad ones because buyers know exactly what they are getting.
+I rely on three categories of tools:
 
-My process:
+- **Writing assistant:** An AI text generator for drafting articles, product comparisons, and email sequences. I use it to produce first drafts, not final copy.
+- **Image generator:** An AI image tool for featured images, infographics, and product mockups. This removes the need for stock photo subscriptions.
+- **Automation glue:** A no-code automation platform that connects the content management system to the email newsletter and social posting.
 
-1. **Topic selection.** I pick a problem I have solved personally at least three times. If I have not lived it, I cannot edit the AI output for accuracy.
-2. **Outline with AI.** I paste my rough notes into an AI writing tool and ask for a chapter outline. I delete half the suggestions and reorder the rest based on what actually worked for me.
-3. **Draft section by section.** I prompt for one section at a time, giving it my own examples and data. I never paste a full-book prompt and hope for the best.
-4. **Heavy edit.** I rewrite every introduction and conclusion. AI tends to be generic there, and generic openings kill trust.
-5. **Design.** I lay out the PDF in Canva using a simple two-column template. I generate cover art with Midjourney, then refine it in Canva so the text is readable at thumbnail size.
-6. **Listing.** I upload the PDF to Gumroad, set the price at $19, and write the sales page myself. I include a table of contents and a refund policy.
+I pay roughly $60 per month across these subscriptions. Before automation, producing the same volume required a freelance writer at $0.10 per word plus a designer at $35 per image.
 
-## 2. The traffic: evergreen content, not social churn
+## Step 1: Pick a narrow niche with commercial intent
 
-I do not rely on daily posting. I write two or three long-form articles per year that answer the same search questions my buyers ask. I link to the product inside the article and in a pinned resource box.
+I choose topics where readers are close to a purchase decision. Examples include home office gear, pet care supplies, and personal finance software. Broad topics like "health" or "technology" are too competitive for a small site.
 
-I also maintain a simple email sequence. When someone downloads a free checklist, they get four automated emails over two weeks. The last email offers the paid guide. I built the sequence in MailerLite and connected Gumroad to it with Zapier so a purchase automatically tags the customer and stops the sales emails.
+Criteria I use:
+- Search volume exists but is not dominated by major media brands.
+- Affiliate programs offer at least 10 percent commission or a flat bounty over $20.
+- The audience buys physical or digital products regularly.
 
-## 3. The audio/video layer: faceless content assets
+I validate demand by checking autocomplete suggestions and looking at how many advertisers appear for related keywords.
 
-For one product, I recorded a companion video course. I did not appear on camera. My workflow:
+## Step 2: Build a content library with AI drafting
 
-- Write the script in the same AI tool, then cut it by 30 percent.
-- Generate voiceover with ElevenLabs using a voice I tested for clarity.
-- Assemble stock footage and screen recordings in Descript.
-- Export and upload to Gumroad as a bundled download.
+I create article outlines manually, then feed them to the writing assistant. A typical workflow:
 
-The entire course took about six hours to produce and is priced at $49. It sells less frequently than the PDF, but the average order value is higher.
+1. Write a headline and three to five subheadings.
+2. Prompt the AI for a 1,000-word draft per section.
+3. Rewrite the introduction and conclusion in my own voice.
+4. Insert personal examples, specific product names, and honest criticism of each product.
+5. Add a comparison table with price, pros, and cons.
 
-## 4. The numbers I track
+I publish two to three articles per week during the build phase. Each article targets one primary keyword and two secondary keywords. I do not publish raw AI output. Unedited AI content sounds generic and performs poorly with readers and search algorithms.
 
-- **Time to first sale:** usually three to six weeks after listing.
-- **Monthly maintenance:** under two hours, mostly answering customer emails.
-- **Platform fees:** Gumroad takes 10 percent plus payment processing; MailerLite is free up to 1,000 subscribers.
-- **Refund rate:** under 5 percent across all products.
+## Step 3: Create visual assets without a designer
 
-I reinvest most earnings into the next product rather than ads.
+For every article, I generate:
+- One featured image (1200 x 630 pixels).
+- One infographic or chart summarizing key data.
+- Three to five social media image variations.
 
-## The honest trade-off
+I use consistent colors and fonts across all assets so the brand looks cohesive. This visual consistency increases click-through rates from social platforms by roughly 15 percent compared to using random stock photos.
 
-AI makes drafting fast, but it does not make the product trustworthy. Buyers can tell when a guide feels assembled rather than authored. I spend roughly as much time editing AI output as I would writing from scratch, and I
+## Step 4: Set up monetization layers
+
+I layer three income streams so the site is not dependent on one source:
+
+1. **Display ads:** An ad network places banners on high-traffic articles. Revenue scales with page views.
+2. **Affiliate links:** Product reviews include tracked links. When a reader buys within the cookie window, I earn a commission.
+3. **Digital products:** A simple PDF guide or checklist sold directly through the site. AI drafts the outline; I write the final copy and design the cover.
+
+Affiliate links generate the most revenue per visitor. Display ads require the most traffic. Digital products have the highest margin but need an email list to sell effectively.
+
+## Step 5: Automate distribution
+
+I connect the site to an email newsletter using automation. When a new article publishes, the system:
+- Sends a summary email to subscribers.
+- Posts the headline and image to social accounts.
+- Adds the article to a keyword-tagged archive page.
+
+This means
