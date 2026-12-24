@@ -1,55 +1,60 @@
 # Online earning basics
 
-# How I Actually Started Earning Money Online (And What I'd Skip)
+# Online Earning Basics: Field Notes From My First £1,000 Online
 
-I spent my first three months earning exactly zero dollars online, and the reason was simple: I was consuming instead of producing. I bought two courses, joined four Facebook groups, and watched roughly ninety hours of YouTube videos about "passive income." None of it moved the needle. What finally worked was embarrassingly basic — I offered a concrete service to a specific person and got paid through PayPal.
+I didn’t start online earning with a grand plan. I started because my car needed a repair and my wage didn’t stretch. Over the next few months I tested freelancing, micro-tasks, and one small digital product. These are the basics I wish someone had handed me before I wasted evenings on dead ends.
 
-That's the throughline of this piece: online earning is not a secret system. It's a set of small, repeatable transactions. Let me walk through what I wish someone had told me.
+## The Only Three Models That Consistently Pay
 
-## The Three Buckets (And Which One to Start With)
+Most “online earning” advice collapses into three real models. Everything else is a variation.
 
-I group online income into three buckets.
+1. **Selling a skill by the hour or by the job.**  
+   Writing, editing, design, data entry, transcription, bookkeeping. You trade time for money, but the barrier to entry is low. My first sale was a 600-word blog post for £14 on a marketplace. It took me 45 minutes, so roughly £18.60 an hour before fees. Not glamorous, but it was proof that strangers would pay me.
 
-**Bucket one: selling your time.** Freelancing, tutoring, virtual assistance, transcribing. You trade hours for money. It's the fastest to start and the slowest to scale. I made my first $40 on Fiverr writing product descriptions for an Etsy seller. Took about six hours of actual work across two days. Not glamorous, but it proved the concept.
+2. **Selling a product you make once.**  
+   Templates, presets, short guides, niche spreadsheets. I built a simple budget tracker in Google Sheets and sold it for £7. It took six hours to make and has since earned about £340 with no extra work. That ratio is why I keep coming back to products.
 
-**Bucket two: selling assets you build once.** Templates, Notion dashboards, stock photos, short ebooks, simple software tools. Higher upfront effort, lower ongoing effort. My first template — a budget tracker I made for myself — sold three copies at $9 each on Gumroad before I ever promoted it. The fourth sale came from a tweet. Slow, but those sales arrive while I sleep.
+3. **Earning from attention.**  
+   Ads, sponsorships, affiliate links. This is the slowest. I had a small blog post that earned £2.10 in a month from display ads. It’s real money, but it needs traffic you don’t control.
 
-**Bucket three: audience-based income.** Ads, sponsorships, affiliate links, memberships. This is where the big numbers live, but it requires trust and attention you probably don't have yet. I tried to skip to this bucket twice. Both times I burned out after six weeks of posting into silence.
+If you’re new, start with model one. It teaches you what buyers actually want, and the feedback loop is fast.
 
-My recommendation: start in bucket one, migrate to bucket two, and only touch bucket three once you have a small, loyal group of people who actually open your emails.
+## Setting Up the Plumbing
 
-## The Concrete First-Week Plan
+Before you chase income, set up the pipes. This took me two evenings and saved me weeks of confusion.
 
-If I were starting from zero today — and I mean truly zero, no skills advertised anywhere — here's the exact sequence I'd follow.
+- **One dedicated email address.** Not your personal one. I use a separate Gmail folder with labels for “clients”, “payments”, and “admin”.
+- **A payment method that matches your country.** For me that’s PayPal and a Wise account. Check fees: PayPal took 3.4% + £0.20 on a £14 payment, which stung more than I expected.
+- **A simple invoice template.** A one-page PDF with your name, the service, price, and payment link. Buyers trust documents more than chat messages.
+- **A time tracker.** I use Toggl. It showed me I was undercharging because a “quick” 30-minute task was actually 90 minutes with revisions.
+- **A basic portfolio.** Three samples are enough. I made mine as a free Notion page with links to Google Docs. No website needed at the start.
 
-**Day 1-2: Pick one skill you already have.** Not "learn to code." Pick something you've done for free. I've seen people monetize: editing resumes, organizing Google Drive folders, writing LinkedIn summaries, recording voiceovers in their native language, cleaning up Excel sheets. The bar is lower than you think.
+## A Realistic First-Month Plan
 
-**Day 3: Create a one-page offer.** Not a website. A Google Doc. Title it "I'll do X for $Y in Z days." Include three bullet points of what's included, one sample, and a payment link. I use Stripe's payment links; PayPal invoices work fine too. Total cost: zero.
+Here’s the plan I’d give a friend who has five evenings a week.
 
-**Day 4-5: Send ten direct messages.** Not posts. Direct messages. To specific people. I found my first five clients by messaging Etsy shop owners whose listings had typos in the descriptions. I didn't pitch a package. I fixed one listing for free and said, "I noticed this. Want me to do the rest of your shop for $30?" Three said yes.
+**Week 1: Pick one skill and make three samples.**  
+Choose something you can do in under an hour. I chose proofreading because I already did it for friends. Write three pieces, 500–800 words each, and put them in a shared folder.
 
-**Day 6-7: Deliver, ask for a testimonial, raise the price $5.** This is the loop. Your first price is a learning fee, not a market rate.
+**Week 2: Open one marketplace account and apply to ten jobs.**  
+I used Upwork and Fiverr. On Upwork I sent ten proposals in two nights. I got one reply. That reply became my first £14 sale. Ten proposals sounds like a lot, but each took about eight minutes once I had a template.
 
-## Tools I Actually Use (With Real Costs)
+**Week 3: Deliver fast, then ask for a review.**  
+I delivered 24 hours ahead of deadline and messaged: “If you’re happy, a short review helps me a lot.” Two of my first five clients left reviews, which made the next batch of proposals convert better.
 
-I'm skeptical of tool lists that recommend $50/month software to someone who hasn't earned $5 yet. Here's my minimal stack:
+**Week 4: Raise your rate or add a small product.**  
+After five completed jobs I raised my price from £14 to £22 per post. Nobody complained. I also packaged my proofreading checklist into a £5 PDF. It sold four copies in a week.
 
-- **Gumroad** for selling digital products. Free to start; they take a percentage. No monthly fee until you want advanced features.
-- **Stripe** for direct invoices and payment links. No monthly fee; transaction fees only.
-- **Notion** for organizing clients, tasks, and deliverables. Free tier is generous.
-- **Loom** for recording quick video explanations to clients. Free tier covers the basics.
-- **Canva** for simple graphics and templates. Free tier sufficient for a long time.
+## Numbers I Actually See
 
-I do not recommend buying a domain, hosting, or email software until you have at least ten paying customers. I bought a domain in month one and didn't use it for eleven months. That was $140 wasted.
+These are my rough, honest figures, not screenshots from a guru.
 
-## The Honest Limitation
+- **First sale to first £100:** about 11 days.
+- **Time spent per £1 earned in month one:** roughly 4 minutes. That’s because I was slow and undercharging.
+- **Fees and taxes set aside:** 25% of every payment. I move it into a separate pot the same day.
+- **Realistic month-one total for a beginner with five evenings:** £60–£180 if you stay consistent. Some people do more; many do less.
+- **Hourly rate after month three:** I reached about £22/hour on writing tasks. Still not high, but higher than my starting £18.60.
 
-Here's the trade-off nobody puts in the headline: **income in bucket one is capped by your hours, and raising prices requires evidence you don't have yet.** For about four months, I was effectively earning $8-11 per hour on freelance work because I underpriced myself to build a portfolio. That's not passive income. That's a low-paying job with no boss and no benefits. It's still worth doing — it taught me what people actually pay for — but I want to be clear that "online earning" often starts as "slightly worse offline earning with better commute."
+## The Trade-Off Nobody Warns You About
 
-The escape hatch is bucket two. Once you've done a service twenty times, you've seen the patterns. Turn the pattern into a template, a checklist, or a short guide. Sell that. That's how the hours stop being the ceiling.
-
-## One Last Thing
-
-Ignore the income screenshots. The ones with the commas. They're either real and unrepresentative, or they're selling a course. The real progression looks like: $0 for weeks, then $40, then $120, then a quiet month, then $300, then a flat quarter, then a breakthrough tied to one specific thing you got better at.
-
-It's slower than the videos promise and faster than most people actually try. Pick the skill. Send the ten messages. Raise the price five dollars. That's the whole game.
+Here’s the honest limitation: **early online earning is mostly a second job, not passive income.** The “work once, earn forever” story is real eventually, but only after you’ve built an audience or a product people want. In the beginning you’re trading evenings for money, and the money is small. If you already have a demanding day job, five evenings a week may be too much. I burned out in week six and took a weekend off.
