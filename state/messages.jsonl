@@ -1,5 +1,3 @@
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 20/40, queue total 7, bank total 3", "ts": "2026-12-24T20:01:57Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:09:35Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T20:09:35Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:09:35Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:09:35Z"}
@@ -398,3 +396,5 @@
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): New technology can diagnose four deadly diseases i", "ts": "2026-12-24T21:45:52Z"}
 {"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-24T21:47:31Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-24T21:47:31Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T21:47:58Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-24T21:47:58Z"}
