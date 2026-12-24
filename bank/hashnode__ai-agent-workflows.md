@@ -1,159 +1,124 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows Without Turning Everything Into an Agent
+# A Practical AI Agent Workflow I Actually Trust
 
-An AI agent is useful when a task requires a model to choose what to do next, use tools, and adjust based on the results. It is not automatically better than a script or a single model call.
+I build agent systems for repetitive knowledge work, and the pattern that survived real use is not the cleverest one. It is the one with strict boundaries. My most reliable workflow turns a single content brief into a reviewed outline, and it does that by treating the agent like an unreliable employee with a very clear job description.
 
-I use agents for bounded workflows where the input can vary but the outcome is clear: triaging a support request, gathering information from approved sources, or preparing a draft for human review. For predictable tasks, I prefer ordinary code. A rule-based script is easier to test, cheaper to run, and less likely to improvise.
+## The Core Problem I Kept Hitting
 
-Here is the workflow structure I reach for when an agent is justified.
+My early agents failed in boring ways. They would call tools in the wrong order, repeat the same search, invent a fact, then confidently write a final answer around it. The model was not the main problem. The workflow was.
 
-## 1. Define the job and its stopping point
+I fixed most of that by adding four constraints:
 
-Start with a narrow job description. “Handle customer support” is too broad. “Classify a support message, retrieve the matching help article, and draft a response without sending it” is testable.
+- One outcome per run
+- A fixed tool list
+- A written state object
+- A human approval gate before anything is published
 
-I write down four things before choosing a model:
+## The Workflow I Use
 
-- **Input:** What does the agent receive?
-- **Allowed actions:** Which tools may it call?
-- **Output:** What must it return?
-- **Stop condition:** When is the task complete, or when must it ask for help?
+Here is the exact shape of a run for a research-and-outline agent.
 
-For example, a ticket-triage agent might receive a message and a customer ID. It can search a read-only knowledge base and label the ticket. It returns a category, a short rationale, and either a draft reply or an escalation reason. It cannot change billing details or send a message.
+### 1. Define one outcome
 
-The stop condition matters. Without one, an agent may keep searching, repeat tool calls, or produce an answer even when it lacks enough information.
+The run has one sentence for success:
 
-## 2. Keep the workflow small
+> Produce a 7-section article outline for one target query, with sources, gaps, and a suggested title.
 
-A useful starting workflow has three parts:
+No "research and write and publish and promote." One outcome. If the task grows, I split it into another run.
 
-1. A model interprets the input and proposes an action.
-2. Application code validates and runs the action.
-3. A model or deterministic formatter turns the result into the required output.
+### 2. Give the agent a small toolbox
 
-The model should not directly control the whole application. I keep permissions, retries, logging, and business rules in code, where they can be inspected and tested.
+I limit the agent to these tools:
 
-A simple tool loop looks like this:
+- `search_web(query)` for candidate pages
+- `fetch_page(url)` for full text
+- `extract_headings(text)` for structure
+- `save_note(key, value)` for memory inside the run
+- `finish(outline)` to end the run
+
+Five tools is my usual ceiling. Past seven, tool selection gets sloppy. The tool descriptions are written like API docs, not like marketing copy.
+
+### 3. Use a state object, not vibes
+
+I keep state in a simple structure. In Python, that looks like this:
 
 ```python
-MAX_STEPS = 5
-
-for step in range(MAX_STEPS):
-    response = model.respond(
-        messages=messages,
-        tools=available_tools,
-    )
-
-    if response.tool_call is None:
-        return validate_final_answer(response.text)
-
-    tool_call = validate_tool_call(response.tool_call)
-    result = run_allowed_tool(tool_call)
-
-    messages.append(response.as_message())
-    messages.append(tool_result_message(tool_call.id, result))
-
-raise WorkflowLimitExceeded("Agent did not finish within five steps")
+class RunState(BaseModel):
+    query: str
+    candidate_urls: list[str] = []
+    fetched_pages: dict[str, str] = {}
+    headings: list[str] = []
+    sources: list[dict] = []
+    outline: str = ""
+    errors: list[str] = []
 ```
 
-The important details are not the loop itself. They are the boundaries around it:
+The agent must update state through tools, not through hidden reasoning. If a value is not in state, it does not exist for the next step.
 
-- `validate_tool_call` checks the tool name and arguments.
-- `run_allowed_tool` enforces permissions and applies timeouts.
-- `validate_final_answer` checks that the result matches the expected schema.
-- The step limit prevents an unbounded loop.
+### 4. Cap the run
 
-I also set limits on input size, output size, and tool execution time. A workflow that cannot finish within its budget should fail clearly rather than consume resources indefinitely.
+I set hard limits:
 
-## 3. Give tools narrow, explicit interfaces
+- Maximum 8 tool calls
+- Maximum 90 seconds wall-clock time
+- Maximum 2 retries for a failed fetch
+- Maximum 5 source pages
 
-Tool design has a large effect on agent reliability. A tool called `do_anything` gives the model too much room to act. A tool called `search_help_articles(query, limit)` is easier to reason about.
+These numbers are not magic. They are guardrails that stop runaway loops. If the agent hits the cap, it stops and returns a partial result with an error note.
 
-I prefer tools that:
+### 5. Validate before finishing
 
-- Have one purpose.
-- Accept typed, validated arguments.
-- Return structured results.
-- Expose only the permissions needed for the task.
-- Fail with clear errors the workflow can handle.
+Before `finish()` is accepted, I run checks:
 
-For example, a search tool could return:
+- At least 3 unique domains in `sources`
+- Outline has exactly 7 sections
+- Each section has 2 to 4 bullet points
+- No source URL is duplicated
+- Every factual claim in the outline links to a source index
 
-```json
-{
-  "results": [
-    {
-      "article_id": "refund-policy",
-      "title": "Refund eligibility",
-      "excerpt": "Refunds are available for qualifying purchases..."
-    }
-  ]
-}
-```
+If validation fails, the agent gets one repair attempt. If it fails again, the run ends with `status: needs_review`.
 
-It should not return an unfiltered dump of the entire database. Smaller, relevant results reduce noise and make the agent’s next decision easier to inspect.
+### 6. Add a human gate
 
-For any action that changes external state—sending a message, issuing a refund, deleting a record—I add a separate approval step. In many workflows, the best agent is one that prepares an action for a person rather than carrying it out.
+Nothing is published from the agent directly. The final output is a markdown file with three parts:
 
-## 4. Treat model output as untrusted input
+1. Proposed outline
+2. Source list
+3. Agent notes, including errors and low-confidence areas
 
-A model can return malformed JSON, invent a tool name, omit a required field, or provide arguments that do not match the task. I validate every response before using it.
+I review that file in 5 to 10 minutes. The agent does the gathering. I make the judgment call.
 
-For a structured response, define a schema such as:
+## A Concrete Run
 
-```json
-{
-  "category": "billing",
-  "confidence": 0.82,
-  "evidence": ["Customer asks about a duplicate charge"],
-  "next_action": "draft_reply"
-}
-```
+Here is what a normal run looks like for the query "how to build a habit tracker."
 
-Then check that:
+1. Agent calls `search_web("habit tracker system")`.
+2. It saves 6 candidate URLs.
+3. It fetches 5 pages.
+4. It extracts headings from each page.
+5. It deduplicates similar headings.
+6. It notices that most guides skip "failure recovery."
+7. It builds a 7-section outline and includes that missing section.
+8. Validation passes.
+9. Output lands in `runs/habit-tracker-outline.md`.
 
-- `category` belongs to an allowed set.
-- `confidence` is a number in the range from 0 to 1.
-- `evidence` contains text from the input or retrieved material.
-- `next_action` is permitted for this workflow.
+The useful part is not the outline itself. It is the gap detection. A human reading five pages might miss that pattern. The agent, forced to compare headings, tends to find it.
 
-A schema check does not prove that an answer is correct. It catches structural problems and blocks some unsafe actions. I still need content-level checks, such as verifying that cited article IDs came from the search tool.
+## Logging and Replay
 
-## 5. Separate retrieval from reasoning
+Every tool call is written to SQLite with:
 
-When an agent needs internal information, I retrieve relevant material through an explicit search tool rather than asking the model to rely on memory. The search results become part of the workflow state and can be logged or inspected.
+- timestamp
+- tool name
+- input
+- output summary
+- run ID
 
-For a small knowledge base, a basic sequence is:
+When a run behaves strangely, I replay it by feeding the same inputs back through the tool layer. That usually reveals whether the problem was model reasoning, bad tool output, or a vague instruction.
 
-1. Normalize the user’s query.
-2. Search for a limited number of relevant records.
-3. Pass the records, with their IDs, to the model.
-4. Ask the model to answer only from those records.
-5. Check that any references in the response match retrieved IDs.
+I also store the final state as JSON. If a run fails halfway, I can restart from the last valid state instead of starting over.
 
-This does not eliminate errors. The search can miss a useful document, and the model can misread a result. It does make the information path clearer: I can inspect what the agent actually saw.
+## The Honest Limitation
 
-## 6. Add retries only for recoverable failures
-
-Retries are useful when a tool fails temporarily. They are not a general cure for a bad workflow.
-
-I distinguish between:
-
-- **Transient errors:** network timeouts or temporary service failures. A limited retry may help.
-- **Invalid requests:** malformed arguments or unsupported actions. Retrying the same request usually will not help.
-- **Insufficient information:** the agent should ask a question or escalate.
-- **Model uncertainty:** the workflow may request human review instead of producing a confident-sounding guess.
-
-For a network call, I might allow two retries with exponential backoff and a total timeout. For an invalid tool call, I return a clear error to the agent once and then stop if it repeats the mistake.
-
-I also make state-changing tools idempotent where possible. If a retry occurs after a timeout, an idempotency key can help prevent duplicate actions.
-
-## 7. Log enough to diagnose failures
-
-A useful trace records the workflow’s inputs and decisions without collecting more personal data than necessary. For each run, I want to know:
-
-- Which workflow version ran.
-- Which model and settings were used.
-- Which tools were called and with what validated arguments.
-- How long each step took.
-- Whether the run completed, failed, or
+This workflow still cannot be trusted with niche facts. If the topic is medical, legal, financial, or highly specialized, the agent can assemble plausible-sounding structure around weak sources.
