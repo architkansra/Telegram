@@ -2,58 +2,61 @@
 
 # How I Use AI to Ship Code Faster Without Losing Control
 
-I used to spend entire mornings writing the same boilerplate: API route handlers, form validation schemas, and repetitive test cases. The code was simple, but it swallowed hours that I needed for harder problems. I started integrating AI into my editor, and the shift changed how I ship features.
+I used to spend hours writing the same boilerplate: repository interfaces, DTO mappings, and basic unit tests that assert nothing interesting. I integrated AI into my editor and cut that overhead roughly in half. The catch is that I had to change how I read code, not just how I write it.
 
-Here is the workflow I use, the tools I rely on, and the one trade-off I watch closely.
+## My stack
 
-## 1. I start with a spec, not a blank prompt
+I run three tools side by side:
 
-Before I open the chat panel, I write a short comment block or paste an OpenAPI snippet describing exactly what the function needs to do. I include the input shape, the output shape, and one error case.
+- **GitHub Copilot** inside VS Code for inline completions.
+- **Cursor** for multi-file refactors and chat-driven edits.
+- **Claude** through a browser tab for architecture questions and regex patterns I always forget.
+
+I do not use AI to generate entire features from a one-sentence prompt. I use it to remove typing fatigue while I keep full authorship of the logic.
+
+## The workflow
+
+### 1. Start with a failing test
+
+Before I ask AI for anything, I write one failing test that defines the expected behavior. If the test is red, I know exactly what the code must do. If I skip this step, AI tends to produce generic implementations that pass a smoke check but miss edge cases.
 
 Example:
 
-```ts
-// POST /users
-// Body: { email: string, password: string }
-// Returns: { id: string, created_at: string }
-// Error: 409 if email already exists
+```typescript
+it('should return empty array when no orders match the filter', () => {
+  const result = service.findByStatus('archived', []);
+  expect(result).toEqual([]);
+});
 ```
 
-I feed that into GitHub Copilot Chat in VS Code and ask it to generate the route handler. Because the boundaries are defined, the AI spends less time guessing and more time writing code that fits the existing patterns in my repository.
+### 2. Paste context, not just instructions
 
-## 2. I use inline edits for refactoring, not just generation
+When I open the chat panel, I paste the surrounding interface, the error message, and the relevant model definition. AI writes better code when it sees the actual types in my project instead of guessing them.
 
-When I have a working but messy function, I select the block and ask the AI to:
+Bad prompt:
 
-- Add error handling and structured logging
-- Convert callbacks to async/await
-- Extract a repeated block into a utility function
-- Add TypeScript types to a JavaScript file
+> Write a function to validate user input.
 
-I use Cursor for multi-file refactors because it can track changes across related files. For a single file, Copilot’s inline edit is faster. I review every suggestion line by line before accepting.
+Better prompt:
 
-## 3. I let AI write the tests I would otherwise skip
+> Here is the `UserRegistrationDto` interface and the `ValidationError` class. Add a method that checks email format and password strength, throwing `ValidationError` with field-specific messages.
 
-I used to skip edge-case tests because they felt tedious. Now I prompt the AI to generate Jest or Pytest cases for:
+### 3. Review the diff line by line
 
-- Empty input
-- Null values
-- Maximum string length
-- Invalid types
-- Concurrent requests
+I accept suggestions only after I can explain every block to myself. If Copilot suggests a three-line helper I do not understand, I reject it and write the helper manually. Unreviewed AI code becomes technical debt the moment it is merged.
 
-I still write the happy-path tests myself, but having the AI draft the edge cases means my test coverage goes up without adding an hour to my day.
+### 4. Ask for tests after implementation
 
-## 4. I run local models when code cannot leave the machine
+Once the feature works, I ask the AI to generate additional test cases for boundary conditions: empty inputs, null values, concurrent calls, invalid enum strings. I keep the tests that pass and delete the ones that test nothing meaningful.
 
-For proprietary codebases, I use Ollama with a local code model so nothing is sent to a cloud API. The local model is slower and less accurate than the cloud alternatives, but it keeps sensitive logic on my machine. I use it for internal API design and database schema reviews.
+## A concrete example
 
-## The numbers I actually see
+I needed to paginate a list of audit logs sorted by timestamp. Instead of writing the offset logic by hand, I described the entity fields and asked Cursor to generate the repository method. It produced a working implementation in seconds, but it used `skip` and `take` in the wrong order for our database driver. I caught it because I had already written the integration test. The fix took two minutes; without the test, it would have reached production as a silent data issue.
 
-A standard CRUD endpoint that used to take me 45 minutes now takes about 12 minutes, including review. I estimate that AI handles roughly 60 percent of my boilerplate tokens. The time I save goes into architecture decisions and performance tuning instead of typing.
+## The honest limitation
 
-## One honest limitation
+AI writes plausible code that compiles but does not match my team’s conventions or domain rules. It will import a library that is not in our lockfile, or use a deprecated API because its training data includes older versions. I spend as much time verifying imports and checking documentation as I save in typing. The productivity gain is real, but it comes from faster drafting, not from skipping review.
 
-The code looks correct, but it can import outdated dependencies or hallucinate a library function that does not exist. I now spend more time reviewing imports and security boundaries than I used to, which means I type less but think harder about every line the AI suggests. I never merge AI-generated code without running the test suite and checking the package versions manually.
+## What I keep in mind
 
-If you adopt this workflow, treat the AI as a fast junior developer who needs a senior engineer to review the pull request. The speed gain is real, but the review responsibility stays with you.
+AI is a pair programmer that never gets tired, but it also never owns the system. I treat every suggestion as a draft from a junior developer who knows syntax but not our production environment. The goal is not to write more code; it is to ship correct code with less repetitive effort.
