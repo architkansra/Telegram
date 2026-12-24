@@ -1,57 +1,44 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Ship
+# My 3-Agent Workflow That Cuts Client Research From 6 Hours to 45 Minutes
 
-I spent three months building an agent that would research a topic, draft a summary, and file it into a notes folder. The first version ran for eleven minutes, called the search API forty-seven times, and produced a paragraph that confidently cited sources that did not exist. The second version, after I stopped letting the model decide its own loop boundaries, finished in under ninety seconds and cost me about four cents per run. This article is about the gap between those two versions.
+I used to bill clients for a full day of research before writing a single word. The work was real—reading forums, skimming docs, pulling quotes—but most of it was mechanical. So I broke the job into three agents and kept the one part I actually enjoy: deciding what matters.
 
-## What an agent workflow actually is
+Here is the exact setup I run on client projects. It is not flashy. It is a pipeline I can explain to a client in two sentences, which matters more than the tech stack.
 
-An agent is not a chatbot with extra steps. It is a loop: observe state, decide an action, execute it, observe the result, repeat until done. The model is the decision-maker; your code is the body. That separation matters. If the model both decides and executes, you get the eleven-minute disaster. If your code enforces the contract, you get something you can run in production.
+## The three agents
 
-A useful workflow has three parts. A planner that breaks the goal into steps. Tools the agent can call, each with a strict schema. And a controller that decides when to stop. Most tutorials focus on the planner and ignore the controller. That is why most demos fail on real inputs.
+**Agent 1 — Researcher.** Given a niche and a target audience, it searches 12–15 sources: docs, changelogs, Reddit threads, and one or two competitor landing pages. It returns raw excerpts with URLs, not summaries. I want the receipts, not opinions.
 
-## The stack I landed on
+**Agent 2 — Extractor.** It takes those excerpts and pulls structured facts: pricing tiers, feature limits, common complaints, repeated phrases users actually say. Output is a JSON object with five keys: `pricing`, `limits`, `complaints`, `language`, `gaps`.
 
-I use Python 3.11, LangGraph for the state machine, and a small set of hand-written tools. LangGraph over LangChain because I want explicit state transitions I can read in a debugger. I tried CrewAI for two weeks; it is pleasant for demos and painful when an agent loops, because the abstractions hide the loop.
+**Agent 3 — Drafter.** It reads the JSON and writes a one-page brief: problem statement, three positioning angles, and five headline options. It never writes the final article. Final copy is mine.
 
-My tool set for the research agent:
+## Tools and cost
 
-- `search_web(query: str) -> list[Result]` — wraps a search API, returns five results with title, snippet, url.
-- `fetch_page(url: str) -> str` — fetches and strips HTML to plain text, truncated to 4000 tokens.
-- `write_note(path: str, content: str) -> None` — writes markdown to a local folder.
-- `finish(summary: str) -> None` — terminal tool. Calling it ends the run.
+- Orchestration: n8n (self-hosted, one workflow, 22 nodes)
+- Research calls: SerpAPI + a headless fetch of the top results
+- LLM calls: Claude Sonnet for extraction, GPT-4o for drafting the brief
+- Typical run: ~1,800 tokens in, ~900 out, about $0.04 in API cost per brief
 
-Four tools. That is the ceiling I have found useful. Past six, the model starts confusing them. Past ten, it invents parameters.
+The whole run takes 6–9 minutes of agent time. I spend the next 30–40 minutes reading the brief, checking two or three claims against the original sources, and writing.
 
-## The controller is the whole game
+## The step-by-step I actually follow
 
-The failure mode that bit me hardest was not bad answers. It was runaway loops. The model would search, read a page, decide it needed more context, search again, read another page, and never converge. Sometimes it would call `search_web` with the same query three times and act surprised each time.
+1. Fill a form with: niche, audience, one competitor URL, and a "must avoid" list (usually two or three overused buzzwords).
+2. Researcher runs. I glance at the URL list before letting it proceed—if three results are junk, I kill the run and tighten the query.
+3. Extractor runs. I scan the JSON for anything that looks invented. Prices and limits get a second look.
+4. Drafter runs. I read the brief like a client would.
+5. I write the final deliverable from the brief, not from the raw research. The brief is the filter.
 
-My controller enforces four rules:
+## The honest trade-off
 
-1. **Hard step cap.** Twenty tool calls maximum per run. The graph raises if exceeded. This single change cut my worst-case cost by roughly 90%.
-2. **Dedup on tool calls.** Before executing, hash `(tool_name, canonical_args)`. If seen before, return a cached result with a note that says "already done, try something else." The model usually pivots.
-3. **Forced finish.** After step fifteen, I inject a system message: "You have five steps remaining. Summarize what you have." This alone moved completion from ~60% to ~95% on my eval set.
-4. **Strict output schema.** Every tool returns JSON with a fixed shape. No prose. Prose in tool results is how you get the model to hallucinate context.
+Agents hallucinate citations confidently. The Researcher once returned a "quote" from a forum thread that did not contain those words. It was close enough that I almost used it. Now I verify the top three claims in every brief against the original URLs—adds about 8 minutes, but it is the difference between a useful assistant and a liability.
 
-## Eval before you tune
+The other cost is taste. The Drafter's headline options are competent and forgettable. I treat them as a starting list, not a menu. If I ship them unchanged, the work sounds like everyone else's.
 
-I built a set of thirty inputs with expected behaviors, not expected answers. "Should call search_web at least once." "Should not call fetch_page more than three times." "Should end with finish." These are cheap to check and catch regressions fast. Answer-quality evals came later, and only after the behavioral ones were green.
+## When I would not use this
 
-My first eval suite took an afternoon to write and has saved me from at least a dozen bad prompt changes. The prompt change that felt clever almost always broke something measurable.
+For a topic where the source material is thin—new products with under 50 reviews, or niche B2B tools with no public docs—the Researcher returns noise, and the Extractor amplifies it. In those cases I go back to reading primary sources by hand. The 6-hour method still wins when the internet has not caught up to the product.
 
-## Cost and latency numbers
-
-On my eval set, median run is 6.2 seconds and 0.0043 USD with a small model. P95 is 22 seconds and 0.019 USD. The long tail comes from pages that are slow to fetch, not from the model. I added a three-second timeout on `fetch_page` and a fallback to the snippet, which cut P95 latency in half.
-
-I use a small model for tool selection and a larger one only for the final summary. This two-tier split cut costs by about 60% versus using one large model throughout, with no measurable drop in task success on my set.
-
-## One honest limitation
-
-Tool schemas are a contract, and models violate contracts when the schema is ambiguous. I spent two days debugging a case where the model passed `path` as a list because my description said "file path or paths." The fix was changing the description to "single file path as a string." No code change. The honest limitation is that a lot of agent reliability is description-writing, and descriptions are hard to test. I still do not have a good way to regression-test a tool description change beyond re-running the eval set and eyeballing diffs.
-
-## Where I would start today
-
-If I were building this from scratch now, the order would be: write the tools with strict schemas first, then the controller with caps and dedup, then a trivial planner that just loops, then evals, then prompt tuning. Most people do it backwards and wonder why their agent is flaky. The model is the last thing to optimize. The scaffolding is the product.
-
-That is the whole thing. Forty-seven API calls down to four tools and twenty steps. The eleven-minute version was not smarter. It was just less constrained. Constraint is the feature.
+If you build something like this, keep the agents boring. Give each one a narrow job, make the handoff explicit, and never let the last agent publish. The value is not automation; it is that I stop paying attention to steps that do not need my judgment.
