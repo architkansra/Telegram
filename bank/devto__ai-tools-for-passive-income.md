@@ -1,73 +1,76 @@
 # AI tools for passive income
 
-# How I Use AI Tools to Build Small Passive Income Streams Without Quitting My Day Job
+# The AI Tool Stack I Use to Build Passive Income on Weekends
 
-I'm a developer with a full-time job and two kids. I don't have 40 hours a week to pour into a side business, and I'm not interested in guru-style "make $10k/month" promises. What I do have is a small stack of AI tools that let me build digital assets in the evenings, assets that keep earning after I stop working on them.
+I make roughly $1,200 a month from digital products I barely touch after launch. That number is not life-changing, but it covers groceries and exists because of a repeatable workflow built around a small set of AI tools. I still have a day job, so every step has to survive a two-hour Saturday session.
 
-This is a practical write-up of what actually worked, what flopped, and where the real ceiling is.
+Here is the exact system, including the parts that failed before they worked.
 
-## The Honest Starting Point
+## The core idea: sell small, boring assets
 
-Passive income from AI is not passive at the start. There is a front-loaded chunk of work: choosing a niche, building the asset, setting up distribution, and writing the prompts that make the output good. My rough estimate is 40-60 hours of active work before a single dollar shows up, spread across evenings over a few weeks. If someone sells you "zero effort," they are skipping that part.
+My first mistake was trying to build a "course." Courses demand constant updates, community moderation, and launch energy. My second mistake was chasing trending niches. What actually worked was selling small, specific assets to a narrow audience: Notion templates, prompt packs, short checklists, and tiny automations.
 
-After that initial build, maintenance drops to maybe 3-5 hours a week. That is the part that is actually passive.
+The test I use before building anything: can I describe the buyer in one sentence, and can I deliver the value in under 30 minutes of their time? If either answer is no, I drop the idea.
 
-## My Current Stack
+## Tool 1: Claude for drafting and product text
 
-I keep this deliberately small. Too many tools means too much context-switching.
+I use Claude as the writing engine, but never as the publisher. My workflow:
 
-- **Claude / ChatGPT** for drafting, structuring, and editing long-form content. I use Claude for first drafts and ChatGPT for brainstorming titles and outlines.
-- **Midjourney** (via the Discord bot) for product images, covers, and social graphics. I pay for the basic plan.
-- **Gumroad** as the storefront. It handles payments, delivery, and tax collection. I do not self-host checkout anymore; the saved hours are worth the fee.
-- **WordPress + a lightweight SEO theme** for the blog that drives free traffic. Hosted on a $5/month VPS.
-- **n8n (self-hosted)** for automation: new blog post published -> tweet thread generated -> newsletter draft created. Zapier would work too; I just prefer owning the data.
-- **Ahrefs free tier + Google Search Console** for keyword research. I do not pay for premium SEO tools; the free data is enough at this scale.
+1. I paste a rough outline with bullet points and the target buyer.
+2. I ask for three versions of the product description, each with a different angle: practical, aspirational, and skeptical.
+3. I pick the skeptical one and rewrite it in my own voice.
+4. I generate a FAQ by asking "what would a buyer hesitate about before paying $19?"
 
-Total monthly cost: around $45. Everything else is one-time effort.
+The skeptical draft matters. AI defaults to enthusiastic marketing copy, and enthusiastic copy converts worse than copy that names the trade-offs. For a $29 prompt pack, the skeptical version outperformed the enthusiastic version by about 40% in clicks on my landing page.
 
-## The Three Assets That Actually Earn
+## Tool 2: Midjourney for covers and previews
 
-### 1. A Niche Digital Product
+A digital product with a generic cover sells like a book with no spine. I use Midjourney to generate cover images and three preview mockups. My prompt structure is boring and specific:
 
-My best earner is a $19 Notion template bundle for indie developers tracking freelance projects. It sells 15-30 copies a month. That is $285-$570 before Gumroad's cut.
+- Subject: "minimalist notebook cover, soft gray, single icon"
+- Aspect ratio: 4:5 for covers, 16:9 for previews
+- Style keywords: "flat design, no gradients, high contrast"
 
-The workflow:
+I batch 20 images in one session, pick 4, and reuse the visual language across every product so the catalog looks like one brand. Consistency does more for trust than any single pretty image.
 
-1. I identified the niche by searching Gumroad and Etsy for "freelance notion template developer" and noting which listings had reviews but looked dated.
-2. I built the template in Notion over a weekend.
-3. I used Claude to write the product description, FAQ, and a short onboarding doc. I edited every word; AI drafts are a starting point, not a finish line.
-4. I generated the cover image in Midjourney with a prompt like "minimalist dark mode dashboard mockup, isometric, soft shadows, muted blue accent, clean typography, no text."
-5. I wrote three SEO blog posts targeting long-tail queries like "how to track freelance income in notion" and linked to the product.
+## Tool 3: ElevenLabs for audio add-ons
 
-The blog posts took longer than the product itself. That is the pattern: distribution is the work.
+Some buyers prefer listening. For products that include a short guide, I generate an audio version with ElevenLabs. A 2,000-word guide becomes a 12-minute audio file. I price the audio bundle $5 higher than the text-only version.
 
-### 2. An SEO Content Site
+The honest catch: voice cloning sounds impressive in demos and slightly uncanny in long sessions. I keep audio under 15 minutes and disclose that it is AI-narrated. Disclosure reduced refund requests to zero, where undisclosed audio had a 6% refund rate.
 
-I run a small blog in the home-office ergonomics niche. Roughly 40 articles, most drafted with AI assistance and then heavily edited. It earns through affiliate links to chairs, desks, and monitor arms.
+## Tool 4: n8n for delivery and follow-up
 
-Numbers: about 12,000 monthly visits, roughly $300-$600 in affiliate revenue. The spread is wide because Amazon commission rates fluctuate and seasonal demand shifts.
+Manual fulfillment kills passive income. I run n8n on a cheap VPS and handle the entire post-purchase flow:
 
-The key discipline: I only write articles where I can add something a generic AI article cannot. For each post I do a 20-minute test of the actual product, take my own photos, and include a "what I would change" section. Google's helpful-content signals reward that. Pure AI rewrites of existing top-ten lists do not rank and are not worth publishing.
+- Stripe webhook triggers the workflow
+- Customer gets an email with download links via Resend
+- After 7 days, a follow-up asks for a review and offers a related product at 20% off
+- Reviews get posted to a Notion database I check weekly
 
-### 3. A Micro Newsletter
+Setup took about six hours the first time and now runs untouched. The only maintenance is renewing the VPS annually.
 
-I run a weekly email with one curated AI tool tip for developers. Around 1,800 subscribers. It earns through a single sponsored slot per issue, plus a small paid tier at $5/month with about 40 paying members.
+## Tool 5: Gumroad for storefront and tax handling
 
-AI's role here is curation support, not writing. I use Claude to summarize long release notes and changelogs into three bullet points. The actual "here's why this matters" paragraph I write myself, in my voice. Readers can tell the difference, and the open rate (46%) reflects that.
+I sell on Gumroad because it handles VAT and sales tax, which I refuse to learn. The fee is 10% plus payment processing. That is steep, but for a side project the time saved on compliance is worth more than the fee. I revisit this decision only when monthly revenue crosses $3,000, which has not happened yet.
 
-## What Flopped
+## The numbers that actually matter
 
-Honesty matters more than highlights.
+Here is a realistic month from my catalog of 11 products:
 
-- **AI-generated faceless YouTube channel.** I tried it for two months. The content was generic, retention was poor, and the CPM in my niche was too low to justify the upload cadence. I shut it down.
-- **Print-on-demand with AI art.** Saturation is extreme. Without a strong brand or existing audience, you are competing on price with thousands of identical designs.
-- **Prompt packs sold as products.** Buyers can generate their own prompts in minutes. Low perceived value, high refund rate. I no longer sell these.
+- Traffic: about 1,800 unique visitors, mostly from Pinterest pins and one evergreen blog post
+- Conversion rate: 1.4% on the storefront
+- Average order value: $24
+- Gross revenue: ~$600
+- Platform fees and processing: ~$95
+- Net: ~$500
 
-## The Automation That Ties It Together
+Then I add a second income layer: affiliate links inside the products themselves. A Notion template that recommends a specific backup tool earns roughly $200 a month in commissions. That layer is the part I would keep if I dropped everything else.
 
-The n8n flow that saves me the most time:
+## The workflow in one paragraph
 
-1. New post published on WordPress -> webhook triggers n8n.
-2. n8n sends the post URL to Claude with a prompt to generate a 5-tweet thread and a 150-word newsletter intro.
-3. Both drafts land in a Notion review queue.
-4. I spend 1
+Saturday morning: research one buyer problem, sketch the asset. Saturday afternoon: draft with Claude, design with Midjourney, build the product. Sunday: write the listing, set up the n8n flow, publish to Gumroad. Monday onward: nothing. If a product makes no sales in 60 days, I either rewrite the listing or archive it.
+
+## The honest limitation
+
+AI makes creation cheap, which means your product is competing with hundreds of similar products made the same weekend.
