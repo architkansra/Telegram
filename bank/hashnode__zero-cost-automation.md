@@ -1,75 +1,67 @@
 # Zero-cost automation
 
-# Building a Zero-Cost Automation Workflow: My Hands-On Experience with N8N and Make
+# Zero-cost automation: my $0 stack for scheduled tasks
 
-I used to spend hours every week manually copying data from my email inbox to a spreadsheet, then tagging those entries in my project management tool. It was tedious, error-prone, and boring. Then I decided to build a simple automation that cost me exactly zero dollars in software fees. It wasn’t magic; it was just connecting a few free-tier tools together.
+I stopped paying for automation when my monthly SaaS bill crossed $40 for tools that mostly ran in the background while I slept. I replaced every paid piece with free alternatives and haven’t looked back. Here is exactly what I run, what it costs, and where it breaks.
 
-Here is exactly how I built it, the specific tools I used, and the one trade-off that still bites me sometimes.
+## The setup
 
-## The Goal
+I use three layers: local cron on an old laptop, GitHub Actions for cloud scheduling, and Google Apps Script for spreadsheet glue. None of these require a credit card.
 
-I wanted an automation that would:
-1. Watch a specific Gmail label for new emails.
-2. Extract the subject line and sender email.
-3. Create a new row in a Google Sheet.
-4. Send a Slack notification to a specific channel.
+### Layer 1: Local cron on old hardware
 
-## The Tools
+I keep a repurposed laptop running Linux in a closet. It handles anything that needs local file access or a persistent IP address. Crontab is built in, so scheduling is free.
 
-I chose **n8n** as the core automation engine because its self-hosted version is free and open-source. I used **Gmail**, **Google Sheets**, and **Slack** because I already had accounts for them, and their free tiers were sufficient for my low-volume needs.
+My crontab entry looks like this:
 
-If you don’t want to host anything, **Make.com** (formerly Integromat) offers a generous free tier with 1,000 operations per month, which is enough for most small projects. I’ll focus on n8n here because it gives you full control without monthly limits on the number of workflows, provided you have a server.
-
-## Step-by-Step Setup
-
-### 1. Hosting n8n
-I deployed n8n on a small Virtual Private Server (VPS) using Docker. If you don’t have a server, you can use **n8n Cloud**’s free trial, but for true zero-cost, self-hosting is the way. I used a $5/month DigitalOcean droplet, but since I already had one running, the marginal cost was zero.
-
-To install:
 ```bash
-docker run -it --rm --name n8n -p 5678:5678 n8nio/n8n
-```
-Then I accessed `http://your-server-ip:5678` and created an admin account.
-
-### 2. Connecting Gmail
-In n8n, I added a **Gmail** node. I used OAuth2 to connect my Google account. I set the operation to "Watch for new emails" and filtered by the label "Automation Test". This node polls Gmail every few minutes.
-
-### 3. Processing Data
-I added a **Code** node (JavaScript) to extract the sender’s email address and the subject line. This was necessary because the Gmail node returns raw email data, and I needed clean fields for the spreadsheet.
-
-```javascript
-// Extract sender and subject
-const sender = $item().json.from[0].email;
-const subject = $item().json.subject;
-
-return {
-  json: {
-    sender: sender,
-    subject: subject
-  }
-};
+0 6 * * * /home/user/scripts/backup_photos.sh >> /home/user/logs/backup.log 2>&1
 ```
 
-### 4. Writing to Google Sheets
-I added a **Google Sheets** node. I connected my Google account and selected the "Append row" operation. I mapped the `sender` and `subject` fields from the previous step to the corresponding columns in my sheet.
+This runs a Bash script every morning at 6:00 that copies new photos from an SD card to an encrypted external drive, then logs success or failure. The script uses `rsync` with `--ignore-existing` so it never duplicates files. Total runtime: about 4 minutes. Hardware cost: $0 because I already owned the laptop. Electricity is the only ongoing expense, roughly $2–$3 per month where I live.
 
-### 5. Notifying Slack
-Finally, I added a **Slack** node. I connected my Slack workspace and set the message to: `"New email from {{ $json.sender }}: {{ $json.subject }}"`. I sent it to my #automation-test channel.
+### Layer 2: GitHub Actions for cloud jobs
 
-## The One Honest Limitation
+For tasks that need to run from the internet rather than my laptop, I use GitHub Actions on a private repository. The free tier includes 2,000 minutes per month for private repos, which is more than enough for light automation.
 
-The biggest drawback of this zero-cost setup is **polling latency**. Because I’m using Gmail’s API to poll for new emails, there’s a delay. n8n’s free tier (or self-hosted) doesn’t support true webhooks for Gmail without additional configuration. This means my automation might take anywhere from 1 to 15 minutes to trigger after an email arrives. If you need real-time, sub-second responses, you’d need to pay for a higher-tier service or use a more complex webhook setup.
+A sample workflow file (`.github/workflows/digest.yml`):
 
-For my use case, this delay was acceptable. I didn’t need instant notifications; I just needed the data recorded.
+```yaml
+name: Daily digest
+on:
+  schedule:
+    - cron: '0 8 * * *'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run script
+        run: python scripts/digest.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+```
 
-## Why This Works
+The Python script checks an RSS feed, formats new items, and sends them to a Telegram chat using the Bot API. Telegram bots are free to create and use. I store the token and chat ID in GitHub Secrets so they never appear in the code.
 
-- **No Monthly Fees**: n8n is free if self-hosted. Gmail, Sheets, and Slack have free tiers.
-- **Scalable**: I can add more nodes (e.g., send an email reply, update a CRM) without increasing costs.
-- **Transparent**: I can see exactly what data is flowing through the system at any time.
+### Layer 3: Google Apps Script for spreadsheet automation
 
-## Final Thoughts
+When I need to move data between Google Sheets and Gmail, I use Google Apps Script. It runs on Google’s servers, requires no hosting, and includes a generous daily trigger allowance for personal accounts.
 
-Building this automation took me about two hours. I didn’t need to be a developer; I just needed to understand how to connect nodes. The key is to start small. Don’t try to automate your entire business on day one. Start with one repetitive task, build the workflow, and then expand.
+Example: I have a function that scans a sheet for rows marked “follow up,” drafts an email in Gmail, and marks the row as “sent.” It runs once per hour via a time-driven trigger. The setup takes five minutes inside the Sheets extensions menu, and the code lives entirely in the browser.
 
-If you’re looking to save time without spending money, n8n is a powerful tool. Just be prepared to handle the minor delays inherent in polling-based systems.
+## Specific numbers I track
+
+| Tool | Free limit | My actual usage |
+|------|-----------|-----------------|
+| GitHub Actions (private) | 2,000 minutes/month | ~150 minutes/month |
+| Google Apps Script triggers | 100/day (consumer accounts) | ~24/day |
+| Cron on local hardware | Unlimited | 3 jobs daily |
+| Telegram Bot API | Unlimited for personal use | ~30 messages/month |
+
+I do not pay for a VPS, a Zapier plan, an IFTTT subscription, or any middleware. The entire stack runs on resources I already had or services that provide a permanent free tier.
+
+## One honest limitation
+
+Free automation makes me the on-call engineer. When GitHub Actions
