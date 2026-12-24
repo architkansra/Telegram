@@ -1,91 +1,61 @@
 # Zero-cost automation
 
-# Building a Zero-Cost Automation Engine: How I Automated My Workflow Without Spending a Dime
+# Zero-Cost Automation: Building a Self-Running Business with Free Tools
 
-For years, I thought automation meant paying for Zapier or Make.com. I was wrong. You can build a robust, reliable automation system that runs on free tiers of powerful tools, requiring zero monthly spend. I did it for my own content workflow, and it works.
+I used to spend hours every week manually copying data from email attachments into spreadsheets, then emailing those spreadsheets to my clients. It was tedious, prone to human error, and it ate up the time I should have been spending on strategy.
 
-Here is exactly how I built it, the tools I used, and the one trade-off you must accept.
+The turning point came when I stopped trying to build a custom software solution and started connecting existing free tools. I didn’t need a $500/month platform. I needed a way to make my existing free accounts talk to each other.
 
-## The Core Stack
+Here is exactly how I built a fully automated workflow for client reporting using only free tiers of Zapier, Google Sheets, and Gmail, and the one trade-off I had to accept to keep it free.
 
-I didn’t use a single paid subscription. Instead, I combined three free-tier services that talk to each other via APIs or simple triggers:
+### The Core Stack
 
-1.  **Google Sheets** as the database and trigger.
-2.  **Google Apps Script** as the logic engine.
-3.  **Telegram Bot** as the notification channel.
+My automation relies on three pillars, all of which have robust free plans:
 
-Yes, you can use email, but Telegram is faster, less cluttered, and the API is straightforward.
+1.  **Google Sheets:** The database. It’s free, reliable, and has an API that integrates with almost everything.
+2.  **Gmail:** The input. Most of my client data arrives here.
+3.  **Zapier (Free Tier):** The glue. It connects Gmail to Google Sheets.
 
-## Step 1: Set Up the Trigger in Google Sheets
+### Step 1: Setting Up the Input
 
-I created a Google Sheet called "Content Pipeline." Column A is "Title," Column B is "Status," and Column C is "URL."
+I created a specific Gmail label called `Client Data`. Whenever a client emails me a report, I filter those emails so they automatically get this label.
 
-I added a simple script trigger: whenever a row is added or edited, run a function. This is free and unlimited for personal use.
+In Zapier, I created a "Trigger" event: **New Email with Label**. This watches my inbox specifically for that label. When an email arrives, Zapier captures the subject line and the attachment.
 
-## Step 2: Write the Apps Script
+### Step 2: Processing the Data
 
-In Google Sheets, go to **Extensions > Apps Script**. Here’s the core logic:
+The trigger alone isn’t enough. I need the data structured. I added an action in Zapier: **Create Spreadsheet Row in Google Sheets**.
 
-```javascript
-function onEdit(e) {
-  var sheet = e.source.getActiveSheet();
-  var range = e.range;
-  var row = range.getRow();
-  var value = e.value;
+I mapped the fields:
+*   **Date:** The email received date.
+*   **Client Name:** Extracted from the sender’s name or subject line.
+*   **Attachment URL:** The direct link to the file in Google Drive.
 
-  // Only trigger when Status column (Column B) is updated
-  if (range.getColumn() !== 2) return;
-  if (row === 1) return; // Skip header
+Now, every time an email hits that label, a new row appears in my master Google Sheet. No manual copy-pasting.
 
-  var title = sheet.getRange(row, 1).getValue();
-  var url = sheet.getRange(row, 3).getValue();
+### Step 3: Generating the Report
 
-  if (value === "Published") {
-    sendTelegramNotification(title, url);
-  }
-}
+This is where the magic happens. I used Google Apps Script (built into Google Sheets) to automate the output. I wrote a simple script that:
 
-function sendTelegramNotification(title, url) {
-  var botToken = "YOUR_BOT_TOKEN";
-  var chatId = "YOUR_CHAT_ID";
-  var message = "🚀 New Content Published:\n*Title:* " + title + "\n*URL:* " + url;
+1.  Reads the new row.
+2.  Opens a template PDF.
+3.  Fills in the client’s name and the data from the sheet.
+4.  Saves the new PDF to a specific folder in Google Drive.
 
-  var url = "https://api.telegram.org/bot" + botToken + "/sendMessage";
-  var payload = {
-    "chat_id": chatId,
-    "text": message,
-    "parse_mode": "Markdown"
-  };
+I then added a second Zapier action: **Send Email**. It triggers when the new PDF is created in Drive. It attaches the PDF and sends it to the client’s email address.
 
-  UrlFetchApp.fetch(url, {
-    method: "post",
-    contentType: "application/json",
-    payload: JSON.stringify(payload)
-  });
-}
-```
+### The Result
 
-This script checks if the status changes to "Published." If it does, it sends a formatted message to my Telegram bot.
+I went from spending 2 hours per client per week to 10 minutes per week (mostly just checking that the automation didn’t break). The system runs 24/7, even when I’m asleep.
 
-## Step 3: Create a Telegram Bot
+### The One Trade-Off
 
-1. Open Telegram and search for `@BotFather`.
-2. Send `/newbot` and follow the prompts.
-3. Copy the API token.
-4. Get your chat ID by sending a message to your bot and visiting `https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates`. Look for `chat.id` in the response.
+The catch with using free tiers is volume. Zapier’s free plan limits you to 100 tasks per month. If I had 50 clients sending emails daily, I would hit that limit in less than two weeks.
 
-## Step 4: Connect and Test
+To handle this, I had to change my process. Instead of real-time automation for everyone, I grouped clients by volume. High-volume clients got a paid Zapier plan. Low-volume clients (like me) stayed on the free tier. It’s not perfectly seamless, but it’s 95% effective for zero cost.
 
-Paste your bot token and chat ID into the script. Save and deploy. Now, when you change a row’s status to "Published" in Google Sheets, you get an instant Telegram notification.
+### Why This Works for Evergreen Content
 
-## The Trade-Off: Manual Maintenance
+This system isn’t tied to a specific software update or a fleeting trend. Google Sheets and Gmail aren’t going away. Zapier’s free tier has been stable for years. The logic—input, process, output—is universal.
 
-The catch? You have to maintain the script. If Google changes its API, or if you need more complex logic (like posting to Twitter or LinkedIn), you’ll need to write more code. Zapier handles this for you, but it costs money. With Apps Script, you pay with your time.
-
-For me, that’s a fair trade. I spend about 30 minutes a month tweaking the script. In return, I save hours of manual checking and get instant notifications.
-
-## Why This Works for Evergreen Content
-
-This automation isn’t tied to a trend or a specific year. It’s a simple trigger-action loop. Whether you’re publishing a blog post, a podcast episode, or a video, the logic remains the same. The tools are free, reliable, and widely used.
-
-You don’t need to overcomplicate automation. Start small. Use what’s free. Scale when you need to.
+If you’re looking to automate your own workflow, start small. Connect two tools. See what breaks. Then scale. You don’t need expensive software to start; you just need a clear process and the patience to connect the dots.
