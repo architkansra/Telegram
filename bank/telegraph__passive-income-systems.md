@@ -1,57 +1,41 @@
 # Passive income systems
 
-# The Boring Mechanics Behind Passive Income That Actually Pays
+# The Passive Income Systems I Actually Run (And What They Really Pay)
 
-I built my first income stream that ran without me in 2019, and it earned £47 in its first month. Not life-changing. But it kept earning while I slept, and that detail changed how I thought about money entirely.
+I spent four years chasing passive income before I understood the word "system." I thought passive meant "do nothing." It doesn't. It means front-load the work so the output decouples from your hours. Here are the four systems I run today, what each costs to maintain, and the honest math.
 
-The word "passive" is misleading. Nothing I've built runs on zero effort. What it actually means is front-loaded effort — you do the work once, and then maintenance drops to a few hours per month. The income doesn't stop, but it does decay if ignored. That distinction matters.
+## System 1: Automated dividend reinvestment ladders
 
-Here's what I've learned across five different streams, three of which I've shut down and two of which still pay.
+I hold index funds in a taxable account and a Roth. The "system" is boring: auto-invest every payday, DRIP turned on, no trading. Dividends reinvest automatically. My effective hourly rate on maintenance is zero; setup took about six hours total including researching expense ratios. Realistic expectation: 4-7% nominal returns over decades, not months. The trade-off: money is locked up psychologically and practically, and sequence-of-returns risk is real if you need it early.
 
-## The Only Three Models I Trust
+## System 2: A small digital product library
 
-I've tried affiliate sites, print-on-demand, newsletters, software, and a handful of others. Most failed. The three that survived share one trait: they solve a problem people search for with intent to spend money.
+I wrote three templates (a budget spreadsheet, a meal plan, a Notion task system) and listed them on two marketplaces. Each took roughly 15 hours to build and polish. Combined they earn $180-$400 monthly, fluctuating with search traffic I don't control. Maintenance: about two hours per month answering buyer questions and refreshing screenshots. The honest limitation: sales are lumpy, and one bad review can stall a product for weeks. I keep prices low ($7-$15) to reduce refund friction.
 
-### 1. Niche Affiliate Sites
+## System 3: Royalty-style content
 
-I built a site reviewing commercial espresso machines. Boring. Specific. Profitable.
+I have a library of articles on a revenue-share platform. Each piece pays a small ongoing royalty based on views. I publish roughly one well-researched article per week. A single article might earn $0.50-$4 monthly for years. The system works only at volume—fifty articles earn real money, five do not. Maintenance is near zero after publishing, but the upfront writing is not passive; it is deferred payment for past labor.
 
-The setup took four months. I wrote 34 articles averaging 1,200 words each, structured around buying-intent keywords — "best two-group espresso machine under £3,000" rather than "how does espresso work." Each article linked to products through Amazon Associates and two specialist retailers.
+## System 4: Cashback and reward stacking
 
-Traffic came slowly. Month one: 200 visitors. Month six: 4,000. Month twelve: 11,000. Revenue followed a similar curve — £12 in month one, £890 by month twelve, and it's held near £1,100 monthly since with roughly four hours of maintenance.
+This is the smallest but most reliable. I route all spending through one card with a 2% flat rate, plus category bonuses, plus a cashback portal for online purchases. Annual yield on my spending is roughly 2.5-3.5%. It is not income in the traditional sense, but it reduces outflow, which functions identically to earning. Setup took one afternoon; maintenance is five minutes monthly reviewing statements.
 
-The maintenance is the part people underestimate. Links break. Products get discontinued. Google updates shuffle rankings. I spend one Saturday per month checking links, updating prices, and refreshing the top five articles. Skip that month and I've seen revenue drop 15% within sixty days.
+## What I stopped doing
 
-### 2. Small Software Products
+I quit attempting to run an automated dropshipping store. The margins looked fine on paper, but chargebacks, supplier delays, and customer service consumed 10-15 hours weekly. It was a job dressed as passive income. I also quit a "set and forget" crypto yield product after realizing I could not explain the counterparty risk to myself in plain language.
 
-I built a simple Chrome extension that reformats invoices for UK contractors. It took three weeks. I listed it at £4.99 one-time and later switched to £2.99 monthly.
+## The honest framework
 
-Current numbers: 340 active subscribers, roughly £1,020 monthly. Support takes maybe two hours per month — mostly people who can't find the install button.
+Every system I keep passes three tests:
 
-The trade-off here is technical debt. The extension breaks when Chrome updates. I've had to patch it four times in two years. Each patch is a full day of work. If I were less technical, this stream would have died.
+1. Can I explain the risk in one sentence?
+2. Does the monthly maintenance stay under two hours?
+3. Would I still value it if returns halved?
 
-### 3. Digital Products With Built-In Distribution
+If any answer is no, it is active income with marketing.
 
-I wrote a guide to buying commercial kitchen equipment. It's 47 pages, sells for £19, and lives on Gumroad. The reason it works isn't the product — it's that I already had an audience from the espresso site. The product and the audience came from the same niche.
+## Total picture
 
-Last quarter it sold 89 copies. Almost zero maintenance beyond replying to occasional emails.
+After four years, my passive systems cover roughly 25-30% of my fixed expenses. The rest comes from work. Anyone promising you full replacement of a salary from passive systems in under a few years is selling you the dream, not the math. The real goal is optionality: a cushion that buys you time to make better career decisions, negotiate harder, or take a lower-paying job you actually want.
 
-## What I Got Wrong
-
-My biggest mistake was chasing diversification. I had six streams at once, each getting a fraction of my attention, none performing well. I killed three of them and put the saved time into improving the survivors. Revenue from the remaining two jumped 40% in the following quarter.
-
-The lesson: one stream done properly beats five done badly.
-
-## The Real Costs Nobody Mentions
-
-- **Time before money.** My fastest stream took three months to reach £100 monthly. Most take six to twelve. Anyone promising faster is selling a course.
-- **Skill dependency.** The espresso site needed writing ability and basic SEO. The extension needed coding. The guide needed both. Passive income is a use of skills you already have, not a replacement for having them.
-- **Platform risk.** Amazon Associates cut its commission rates overnight once. My revenue dropped 30% and recovered partially. Any single platform can change the rules.
-
-## My Honest Assessment
-
-Passive income is real, but it's closer to owning a small business than to earning interest in a savings account. The income is recurring, the work is not zero, and the assets depreciate if neglected.
-
-If I were starting today with no audience and no technical skills, I'd pick one niche, build one site targeting buying-intent keywords, and expect nothing meaningful for six months. That's not exciting advice. It's what worked.
-
-The £47 I earned in that first month is now part of a system that generates roughly £2,100 monthly across two streams. Still not retirement money. But it's money that arrives without a calendar invite attached, and that changes how you think about every hour you trade for a salary.
+Start with one system. Master the accounting of it—gross, net, time spent, risk exposure. Then add the second. The compounding is not just financial; it is the compounding of your own understanding of how money behaves when you stop watching it.
