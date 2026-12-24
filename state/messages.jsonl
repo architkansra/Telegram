@@ -1,4 +1,3 @@
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Meta Glasses Banned in the Netherlands", "ts": "2026-12-24T16:12:07Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Meta Glasses Banned in the Netherlands", "ts": "2026-12-24T16:12:07Z"}
 {"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T16:12:07Z"}
 {"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: qazi touqeer live instagram views - 6h window, sab content works isko use karenge", "ts": "2026-12-24T16:12:07Z"}
@@ -398,3 +397,4 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-24T17:56:50Z"}
 {"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-24T17:59:33Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-24T17:59:33Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/30, queue total 0, bank total 0", "ts": "2026-12-24T17:59:36Z"}
