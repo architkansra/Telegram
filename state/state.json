@@ -181,10 +181,10 @@
     "three-years-of-trust-in-an-imperfect-human-ai-working-relati": 1798107760.9397743
   },
   "warmup": {
-    "last_run": "2026-12-24 10:04",
-    "spent": 40,
+    "last_run": "2026-12-24 10:25",
+    "spent": 27,
     "queue_posts": 9,
-    "bank_posts": 8
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
