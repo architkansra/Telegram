@@ -1,41 +1,55 @@
 # Freelancing with AI agents
 
-# I Let AI Agents Handle My Freelance Admin—Here’s My Setup
+# Freelancing with AI Agents: How I Ship Client Work
 
-I used to spend Friday afternoons copying client emails into a spreadsheet, drafting proposals, and chasing invoices. It was billable time I wasn’t billing. I built a small system of AI agents to take over the repetitive parts of my freelance business, and I now run client work through them before I ever open my code editor.
+I built a lead-scoring agent for a logistics client using Python, LangGraph, and the Anthropic API. The client needed to rank inbound form submissions by conversion potential. Without agents, I would have spent two days writing scraping rules, normalization logic, and scoring heuristics. With agents, I delivered a working prototype in four hours and billed a flat project fee of $1,800.
 
-By “agent,” I mean a script that uses a language model to make decisions and call tools on its own, not just a chat window where I type prompts. My agents can read an inbox, query a database, write a file, and send a message without me clicking through every step.
+Here is how I use AI agents in freelance client work, the exact stack I run, and where the system breaks down.
 
-## The stack I use
+## What I mean by an AI agent
 
-I keep the stack boring so it does not break while I am asleep. The pieces are:
+I do not mean a chatbot that answers questions. I mean an autonomous loop that takes a goal, breaks it into subtasks, calls tools, checks its own output, and repeats until the task is done or it hits a limit. In my freelance work, an agent usually handles one bounded piece of a larger project: researching competitors, scaffolding a Next.js page, auditing CSS for accessibility issues, or converting a Figma export into Tailwind components.
 
-- A local LLM API running on a small VPS, so client data does not leave my machine.
-- A Python orchestrator that chains model calls together.
-- A vector database that stores past project briefs, client style guides, and contract templates.
-- Read/write access to my Gmail via IMAP/SMTP and my invoicing app via its API.
-- A task queue so agents retry if an API call fails.
+## My stack
 
-The total monthly cost is under twenty dollars, mostly for the VPS and API tokens.
+- **Orchestration:** LangGraph (Python) for stateful multi-agent workflows
+- **Models:** Anthropic Claude for reasoning and code, OpenAI GPT for structured JSON extraction
+- **Tools:** Serper.dev for web search, Supabase for client data storage, GitHub CLI for repo operations
+- **Execution environment:** Docker containers so agents never touch my host machine or production credentials
+- **Version control:** Every agent-generated change lands on a feature branch, never directly on main
 
-## How a client project flows through the agents
+## A typical project flow
 
-### 1. Intake
-When a new inquiry hits my inbox, an agent reads the thread, extracts the client’s budget, timeline, and technical requirements, and writes a summary into my CRM. It then drafts a reply asking for any missing details. I review the draft and hit send. This cut my intake time from about ninety minutes to under ten minutes per client.
+### 1. Scope the boundary
 
-### 2. Scoping and proposals
-Once the client confirms, a second agent pulls relevant past proposals from the vector database, matches the tone of previous emails with that client, and generates a first draft of the scope of work. It includes line items, deliverables, and a payment schedule. I edit the numbers and send it. What used to take half a day now takes twenty minutes of my review time.
+I write a one-paragraph contract for the agent. Example: "Audit all public pages on the client site. Find images missing alt text, links returning 404, and heading levels that skip more than one rank. Output a CSV with URL, issue type, and severity."
 
-### 3. Delivery support
-During the build phase, I use an agent to write boilerplate code, generate unit tests, and review pull requests for obvious security issues. It does not ship production code. It flags things like hardcoded API keys or missing error handling, and I fix or dismiss the findings. I estimate it catches about forty percent of the basic mistakes I would otherwise find in manual code review.
+I do not give the agent open-ended access. It gets read-only access to the staging site and write access only to a dedicated output folder.
 
-### 4. Invoicing and follow-up
-When a project is marked complete, an agent drafts the invoice in my accounting app, attaches the final deliverables, and sends it. If payment is not received within seven days, the agent sends a polite reminder. It does not escalate beyond the second reminder; that is my job.
+### 2. Feed it context
 
-## The honest limitation
+Before the agent runs, I inject project-specific context:
+- The client’s brand voice document
+- The last three style-guide PDFs
+- A sitemap.xml
+- Relevant API documentation
 
-Agents are bad at nuance. They will use the wrong client name, misread a tone, or invent a deadline that was never discussed. I never let an agent send a final message without my review. The trade-off is that I spend as much time auditing agent output as I save in drafting it. The net gain is still positive, but it is not fully autonomous, and I do not expect it to be.
+I paste this into a context file the agent reads at startup. Without this, agents generate generic output that sounds like it came from a template.
 
-## Getting started
+### 3. Run in a sandbox
 
-Pick one repetitive task that costs you more than an hour a week. Connect a language model to that one tool—email, calendar, or invoicing—and let it draft, not act. Add write access only after you have reviewed fifty outputs and trust the pattern. Freelancing with agents works best when they handle the structure and you handle the judgment.
+I spin up a Docker container with the project repo, install dependencies, and give the agent a shell tool with read-only permissions on source files and write permissions on a `reports/` directory. I run the agent, watch the logs, and intervene only if it gets stuck in a loop.
+
+### 4. Review the diff, not the summary
+
+Agents are confident and wrong. I never accept an agent’s summary of its own work. I open the actual files it changed and read the diff line by line. If an agent wrote a Python script, I run it against test data. If it wrote frontend code, I open it in a browser and click through every state.
+
+### 5. Deliver with a changelog
+
+I send the client the deliverable plus a short changelog: what the agent did, what I verified, and what still needs manual review. I charge for the outcome, not the hours saved.
+
+## Real numbers from my workflow
+
+A competitor-research brief that used to take me six hours of manual browsing and note-taking now takes forty-five minutes of agent runtime plus fifteen minutes of my review. I bill it as a half-day discovery fee.
+
+A landing-page build that required two days of copying Figma tokens into CSS now takes one morning of agent-assisted component generation and one afternoon of polish. I have taken on three
