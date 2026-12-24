@@ -1,25 +1,45 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# How I Freelance Using AI Agents
 
-I started using AI agents to handle the boring parts of freelancing about three years ago. At the time, I was juggling three client projects, answering endless email threads, and spending more time on invoicing than actual delivery. I wanted more margin without working 80-hour weeks, so I built a small automation layer around the tools I already used.
+I stopped billing by the hour for a specific kind of work. The shift happened when I started shipping AI agents that handle parts of client delivery without me sitting at the keyboard for every step. I now run a small freelance practice where agents do intake, research, drafting, and basic QA, while I handle architecture, edge cases, and final sign-off.
 
-Here’s what the workflow looks like, the numbers behind it, and the one trade-off I’ve learned to live with.
+Here is how it works, what I charge, and where it breaks.
 
-### The daily split
-I structure my week into three buckets: client delivery, admin, and agent maintenance. On a typical 40-hour week, I spend about 25 hours on billable work, 8 hours on client communication and project management, and 7 hours tweaking or monitoring the AI agents I’ve set up. The remaining time is buffer or admin that doesn’t feel like “work.”
+## What I mean by an agent
 
-### Tools that stay useful
-I keep the toolset minimal and functional. For research and drafting, I use a general-purpose AI assistant that handles outlines, client emails, and first-pass content. For coding projects, I rely on an AI pair-programmer that suggests functions, writes tests, and refactors legacy scripts. I also run a simple automation platform that triggers actions—like posting updates to a status page or organizing incoming files—based on prompts I’ve written myself. None of these require constant updates or subscription churn; they’ve been stable enough that I haven’t had to rebuild my workflow in months.
+An agent is not just a chatbot. It is a system that takes a goal, breaks it into subtasks, decides which tools to call, and loops until the goal is met or it hands off to me. I build mine with a combination of n8n or Make for orchestration, LangChain or CrewAI for agent logic, and either OpenAI or Anthropic models for reasoning. I connect them to Notion, Slack, Google Drive, and Stripe through API nodes.
 
-### Concrete numbers
-A few data points from my practice:
-- **Time saved:** On average, I shave 3–4 hours off weekly admin tasks. That’s roughly 150 hours a year reclaimed without raising rates.
-- **Rate impact:** Because I can take on 1–2 additional clients per quarter without burning out, my effective hourly rate has increased by about 20% compared to three years ago.
-- **Project turnaround:** Draft deliverables that once took two days now land in about 12 hours, including review and polish. Clients notice the speed, and it hasn’t affected quality when I stay hands-on with the final edit.
+## My standard delivery workflow
 
-### The honest limitation
-The trade-off is that AI agents handle the *shape* of the work, not the *judgment* behind it. I’ve had to slow down and add a review step whenever a project involves nuanced client voice or industry-specific terminology the model doesn’t pick up on naturally. The agents are fast, but they’re not mind readers. I’ve learned to budget about 15% of each project’s time for “human polish,” and I’m upfront with clients about that split. It’s not a flaw in the tools; it’s just the boundary between automation and expertise.
+I use a four-step pattern for most client projects.
 
-### What I’d suggest if you’re starting out
-Pick one repetitive task—answering common client questions, formatting invoices, generating first drafts—and automate just that. Write the prompts yourself, test them on real work, and measure the time saved before adding another layer. The sweet spot isn’t replacing yourself; it’s clearing the low-value noise so you can say yes to the work that actually matters.
+**Step 1: Intake agent.** When a client fills out a Typeform, an agent parses the response, extracts requirements, and writes a short project brief into Notion. It flags missing information and sends a Slack message to the client if something is unclear. This replaced a 30-minute discovery call and a manual brief document.
+
+**Step 2: Research agent.** For technical writing or code audits, an agent crawls provided documentation, summarizes API endpoints, and drafts a comparison table. I review the output and correct any hallucinated parameters before moving on.
+
+**Step 3: Drafting agent.** A second agent takes the brief and research summary and produces a first draft—whether that is a React component, a landing page, or a technical whitepaper. I treat this as a rough draft, not final deliverable.
+
+**Step 4: QA agent.** A third agent checks the draft against the original requirements, runs a linter if it is code, and highlights sections where it is uncertain. I spend my time reviewing those flags instead of reading every line.
+
+## What I charge
+
+I used to quote $4,000 for a two-week custom automation build. Now I quote $1,500 flat for an agent setup that delivers the same outcome in about six hours of my time, spread across setup, review, and handoff. I keep three retainer clients at $800 per month each, where I monitor agent logs, tweak prompts, and handle the exceptions the agents cannot resolve.
+
+My margin comes from not selling my hours. I sell the outcome, and the agent does the repetitive labor between my review checkpoints.
+
+## The honest limitation
+
+Agents fail silently. A drafting agent can invent a feature that does not exist, or a research agent can cite a deprecated API endpoint. Because the work looks complete at a glance, the risk is that I ship something wrong if I do not manually verify the output. I now treat every agent result as untrusted until I review it, which means the time savings are real but smaller than they first appear.
+
+## How I start with a new client
+
+1. Identify one repeatable task in their workflow that follows clear rules.
+2. Build a minimal agent that handles only that task, with a mandatory human approval step.
+3. Run it for two weeks while I review every output.
+4. Remove the approval step only for the subtasks the agent gets right consistently.
+5. Add the next subtask only after the first one is stable.
+
+I do not try to automate the whole client relationship. I automate the boring middle, keep the client-facing judgment, and charge for the result.
+
+If you are freelancing, start with one agent and one client. The rest follows from there.
