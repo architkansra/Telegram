@@ -159,7 +159,9 @@ async def instant_commit() -> int:
                 digest = hashlib.sha256(content.encode()).hexdigest()
                 if cache.get(rel) == digest:
                     continue
-                if await executors.commit_site_file(rel, content):
+                force = os.path.abspath(path) == os.path.abspath(JOINED_PATH)
+                kwargs = {"force": True} if force else {}
+                if await executors.commit_site_file(rel, content, **kwargs):
                     cache[rel] = digest
                     committed += 1
             except Exception:
@@ -173,6 +175,37 @@ async def instant_commit() -> int:
         return committed
     except Exception:
         return 0
+
+
+async def commit_joined() -> bool:
+    try:
+        import hashlib
+
+        import executors
+
+        with open(JOINED_PATH, encoding="utf-8") as handle:
+            content = handle.read()
+        rel = os.path.relpath(JOINED_PATH, os.path.dirname(config.STATE_DIR)).replace(os.sep, "/")
+        committed = await executors.commit_site_file(rel, content, force=True)
+        if committed:
+            cache_path = os.path.join(config.STATE_DIR, "campaign_radar_commit_cache.json")
+            try:
+                with open(cache_path, encoding="utf-8") as handle:
+                    cache = json.load(handle)
+                if not isinstance(cache, dict):
+                    cache = {}
+            except (OSError, ValueError):
+                cache = {}
+            cache[rel] = hashlib.sha256(content.encode()).hexdigest()
+            try:
+                os.makedirs(config.STATE_DIR, exist_ok=True)
+                with open(cache_path, "w", encoding="utf-8") as handle:
+                    json.dump(cache, handle)
+            except OSError:
+                pass
+        return committed
+    except Exception:
+        return False
 
 
 def get_clip_chat() -> int | None:
@@ -323,16 +356,17 @@ def _keyboard(camps: list[dict]):
             InlineKeyboardButton(f"✅ {label}", callback_data=f"crjoin:{c['id']}"),
             InlineKeyboardButton("➖", callback_data=f"crskip:{c['id']}"),
         ])
-    return InlineKeyboardMarkup(rows)
+    return refresh_keyboard(InlineKeyboardMarkup(rows))
 
 
-def _append_joined(entry: dict) -> None:
+def _append_joined(entry: dict) -> bool:
     try:
         os.makedirs(STATE_DIR, exist_ok=True)
         with open(JOINED_PATH, "a", encoding="utf-8") as handle:
             handle.write(json.dumps(entry) + "\n")
+        return True
     except OSError:
-        pass
+        return False
 
 
 def joined_campaigns() -> list[dict]:
@@ -341,6 +375,49 @@ def joined_campaigns() -> list[dict]:
             return [json.loads(ln) for ln in handle if ln.strip()]
     except OSError:
         return []
+
+
+def _campaign_button_label(text: str) -> str:
+    label = text
+    for prefix in ("✅ ", "⚠️ "):
+        if label.startswith(prefix):
+            label = label[len(prefix):]
+            break
+    if label.endswith(" — retry"):
+        label = label[:-len(" — retry")]
+    if label.startswith("JOINED · "):
+        label = label[len("JOINED · "):]
+    return label
+
+
+def refresh_keyboard(markup, retry_ids=None):
+    if markup is None:
+        return None
+    try:
+        from telegram import InlineKeyboardButton, InlineKeyboardMarkup
+    except ImportError:
+        return markup
+    joined_ids = {str(entry.get("id")) for entry in joined_campaigns() if entry.get("id")}
+    retry_ids = {str(cid) for cid in (retry_ids or set())}
+    rows = []
+    for row in markup.inline_keyboard:
+        updated_row = []
+        for button in row:
+            callback_data = getattr(button, "callback_data", None) or ""
+            if callback_data.startswith("crjoin:"):
+                cid = callback_data.split(":", 1)[1]
+                if cid in joined_ids:
+                    label = _campaign_button_label(button.text)
+                    if cid in retry_ids:
+                        updated_row.append(
+                            InlineKeyboardButton(f"⚠️ JOINED · {label} — retry", callback_data=callback_data)
+                        )
+                    else:
+                        updated_row.append(InlineKeyboardButton(f"✅ JOINED · {label}"))
+                    continue
+            updated_row.append(button)
+        rows.append(updated_row)
+    return InlineKeyboardMarkup(rows) if rows else None
 
 
 def eligible_joined_campaigns() -> list[dict]:
@@ -360,12 +437,14 @@ def handle_button(cid: str, joined: bool) -> str:
             return "❌ " + " | ".join(conflicts)
         seen_joined = {j.get("id") for j in joined_campaigns()}
         if cid not in seen_joined:
-            _append_joined({
+            appended = _append_joined({
                 "id": cid,
                 "ts": datetime.now(timezone.utc).isoformat(),
                 "status": "joined",
                 **camp,
             })
+            if not appended:
+                return "❌ JOINED save fail — local state likhna fail hua; dobara dabao"
             _record(f"JOINED: {camp['brand']} — clip pipeline target ban gaya")
         return (
             f"✅ JOINED: {camp['brand']} — {camp['title']}\n\n"
@@ -382,6 +461,23 @@ def handle_button(cid: str, joined: bool) -> str:
     state["skipped"] = skipped
     _save_state(state)
     return f"➖ Skip: {camp['brand']} — agli baar nahi bhejunga"
+
+
+async def handle_button_with_commit(cid: str, joined: bool) -> tuple[str, bool]:
+    reply = handle_button(cid, joined)
+    if not joined or not reply.startswith("✅ JOINED:"):
+        return reply, True
+    try:
+        committed = await commit_joined()
+    except Exception:
+        committed = False
+    if committed:
+        return reply, True
+    return (
+        "❌ JOINED save fail — state repo me save nahi hua. "
+        "Dobara ✅ dabao; clip pipeline tab tak target nahi banega.",
+        False,
+    )
 
 
 def _eligible(camp: dict) -> bool:
