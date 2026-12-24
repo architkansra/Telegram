@@ -32,11 +32,11 @@
   "last_commit": "a9746e373c12a63c98879475de088993328c5520",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How AI \u2018bad bots\u2019 are threatening public access to UK cultural archives - The Guardian",
+    "topic": "Indian enterprises ramp up AI adoption, but only 13% achieve advanced maturity: PwC - ET Enterprise AI",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -181,7 +181,8 @@
     "a-sonnet-for-another-machine": 1798097914.2494128,
     "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798100429.2485304,
     "ai-is-accelerating-cyberattacks-experts-warn-of-even-more-da": 1798100747.5662043,
-    "how-ai-bad-bots-are-threatening-public-access-to-uk-cultural": 1798102511.4505818
+    "how-ai-bad-bots-are-threatening-public-access-to-uk-cultural": 1798102511.4505818,
+    "indian-enterprises-ramp-up-ai-adoption-but-only-13-achieve-a": 1798102643.9752913
   },
   "warmup": {
     "last_run": "2026-12-24 08:39",
