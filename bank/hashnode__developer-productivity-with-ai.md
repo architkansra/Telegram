@@ -1,28 +1,52 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Context
+# Leveraging AI to Boost Developer Productivity
 
-I used to spend mornings staring at a blank test file, waiting for the right test cases to occur to me. Now I start with a failing test and an AI pair programmer. The difference is not that I write less code. It is that I spend less time on boilerplate and more time on decisions that actually matter.
+I have integrated AI tools into my daily coding routine, and the results are measurable.
 
-Here is the workflow I have settled on, with the numbers I actually see.
+## Setup the environment  
+- Install the **GitHub Copilot** extension in Visual Studio Code (or the **Tabnine** plugin for JetBrains IDEs).  
+- Connect the extension to my GitHub account and enable the “suggest as you type” mode.  
+- Configure a personal prompt library in a `prompt.md` file, for example:  
+  ```
+  # Function scaffold
+  Write a function that [describe task] in [language].
+  ```  
 
-## 1. Feed the AI context, not just instructions
+## Workflow steps  
 
-I do not paste a one-line request like "write a login function." I open the relevant source file, copy the surrounding code, and paste it into the chat alongside the prompt.
+1. **Identify repetitive tasks** – Before writing any new feature, I list the boilerplate I expect (e.g., JSON parsing, HTTP client setup).  
 
-Example prompt structure I reuse:
+2. **Generate with AI** – I type a concise prompt from the library, such as:  
+   ```
+   Write a function that parses a JSON payload and returns a typed object in TypeScript.
+   ```  
+   Copilot instantly proposes a complete implementation.  
 
-```
-Here is the existing user service:
-[code block]
+3. **Review and adapt** – I spend roughly 2–3 minutes scanning the suggestion, adjusting type annotations, and ensuring error handling matches my project conventions.  
 
-Write a unit test for the updateEmail method. Use Jest. Mock the database layer. Cover the case where the email is already taken.
-```
+4. **Document automatically** – I feed the function signature to Copilot with the prompt:  
+   ```
+   Add a JSDoc comment for the function above.
+   ```  
+   The AI inserts a well‑formed comment block, saving me about 5 minutes per function.  
 
-Because the model sees the actual imports, naming conventions, and error patterns in my codebase, the first suggestion usually compiles. Without that context, I spend ten minutes fixing import paths and mock signatures.
+5. **Scaffold tests** – By prompting:  
+   ```
+   Generate a Jest test file that covers the above function.
+   ```  
+   I receive a skeleton test suite that I run and tweak, cutting test‑writing time from 10 minutes to 2 minutes on average.  
 
-## 2. Generate tests before implementation
+6. **Integrate into CI** – I add a step that runs `eslint` and `jest` on any AI‑generated file before merging, ensuring quality without manual inspection of every line.  
 
-When I add a new feature, I ask the AI to write the tests first. I paste the interface or API contract, then request test cases for the happy path, validation errors, and server failures.
+## Measurable impact  
 
-I run the tests. They fail. Then I ask the AI to implement the feature until the tests pass. This loop takes
+- **Boilerplate reduction:** Average feature scaffolding time dropped from 45 minutes to 12 minutes.  
+- **Documentation speed:** Adding JSDoc comments fell from 6 minutes to 1 minute per function.  
+- **Test creation:** Test skeleton generation time decreased by 80 %.  
+
+## Honest limitation  
+
+The primary trade‑off is the need for verification. AI‑generated code can contain subtle logic errors or security oversights. In my experience, I must allocate about 15 % of the total development time to reviewing and fixing AI suggestions, which slightly reduces the net productivity gain.  
+
+By balancing rapid AI assistance with disciplined manual review, I keep the workflow efficient while maintaining code reliability.
