@@ -3,7 +3,7 @@
   "batch": [],
   "slots_posted": 0,
   "posted_today": {},
-  "pointer": 0,
+  "pointer": 2,
   "queue_len": 15,
   "failed_campaigns": {
     "d19077f3-1249-4292-8cd8-efd0a01542bd": {
@@ -25,13 +25,19 @@
       "brand": "Clipping Culture",
       "reason": "clip ready nahi tha",
       "ts": "2026-12-25T01:50:17.701574+05:30"
+    },
+    "2b32d783-7b45-40ac-b7aa-127f000e09fa": {
+      "brand": "Clipping Culture",
+      "reason": "clip ready nahi tha",
+      "ts": "2026-12-25T02:12:46.783471+05:30"
     }
   },
   "attempted_today": [
     "d19077f3-1249-4292-8cd8-efd0a01542bd",
     "222867c0-d182-4a4a-bfc9-9d30c13b3079",
     "d193a618-beb1-4add-867d-f458979e9f14",
-    "aa0b3e29-0080-42c8-9e0d-a1cce1d3a738"
+    "aa0b3e29-0080-42c8-9e0d-a1cce1d3a738",
+    "2b32d783-7b45-40ac-b7aa-127f000e09fa"
   ],
   "pending_approval": null,
   "pending_yt": null,
