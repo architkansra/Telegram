@@ -1,17 +1,30 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# I Freelance Using AI Agents—Here’s My Workflow
 
-I've been using an AI agent for my freelance writing work for over a year. It handles the initial research and draft generation, freeing me to focus on editing and client communication. The agent doesn't replace my expertise—it handles the repetitive work so I can deliver higher-value services.
+I outsource parts of my freelance client work to AI agents. Not the whole project—just the repetitive research, first drafts, and data formatting that used to eat my mornings.
 
-Here's how it works in practice:
+My stack is an n8n orchestration layer, Anthropic’s Claude for reasoning, and Pinecone for storing client style guides and past work. When a new project arrives, a Typeform submission triggers n8n, which pulls the client’s brand documents from Pinecone and passes them to the agent with a system prompt.
 
-First, I set up a task in Tasker (a workflow automation tool) that connects to my OpenAI API. I trained it on 50 of my past successful articles about sustainable business practices. The setup took 3 hours and cost $20 in API credits. Now, when a client requests a 1,000-word article on "renewable energy trends," I input the brief, and the agent generates a 300-word draft in 15 minutes. I then spend 45 minutes refining it—adding specific case studies and adjusting the tone to match the client's brand voice.
+Here is the exact flow I use for a standard writing engagement:
 
-The results are concrete: I've reduced my average project time by 70%. For a typical 500-word blog post, I used to spend 3 hours on research and drafting. Now, the agent handles the first draft in 12 minutes, and I spend 30 minutes editing. This means I can take on 2-3 more projects per week without sacrificing quality. My client satisfaction rate remains at 95% because I focus the agent's output on actionable insights rather than generic fluff.
+**Step 1: Intake and context loading**
+The client fills out a form with the topic, word count, target audience, and tone. n8n grabs the three most recent pieces I published for that client from Pinecone so the agent can match voice and structure.
 
-The agent handles specific tasks I find tedious: scanning industry reports for statistics, compiling keyword lists, and drafting initial outlines. For example, it pulled 12 relevant statistics from a 2023 McKinsey report on solar energy adoption in 8 minutes—something that would've taken me 45 minutes to research manually. I use Grammarly and Hemingway App for final edits, which catch 80% of basic errors before I review the work.
+**Step 2: Research agent**
+I run a research agent that takes the topic and finds five relevant source URLs. It summarizes each source into bullet points and flags conflicting claims. This step replaces about two hours of manual searching. I set a hard limit of ten minutes per research run to prevent runaway token costs.
 
-The biggest trade-off is the initial setup time. Training the agent on my specific writing style required 3 hours of feeding it my past work. For a freelancer who only takes one-off projects, this setup might not be cost-effective. But for recurring clients—like the 7 retainer clients I have—I've recouped the time investment in just two months. The agent makes 1-2 factual errors per 10 articles, which I fix in 5 minutes each. This small error rate is worth the time saved on research.
+**Step 3: Drafting agent**
+A second agent receives the research bullets and the client’s style guide. It produces a first draft with an outline, subheadings, and placeholder citations. I instruct it to never invent statistics. If it cannot verify a number, it must write “[verify]” instead.
 
-This approach has become a steady part of my workflow. It doesn't handle client negotiations, complex creative strategy, or final quality control—those remain entirely human. But for the mechanical parts of content creation, it's a reliable tool that lets me focus on what matters: building relationships and delivering exceptional results. The key is choosing tasks that benefit from automation without compromising the human touch that keeps clients coming back.
+**Step 4: Human review**
+I read the draft, replace every “[verify]” with a real source or delete the claim, and rewrite the introduction so it sounds like me rather than a model. I typically spend 25 minutes editing a 1,200-word article that the agent assembled in eight minutes.
+
+**Step 5: Delivery**
+I upload the final file to the client’s Google Drive folder and send the invoice. n8n logs the job in my spreadsheet so I can track which clients generate the most agent-assisted work.
+
+On pricing, I bill per project, not per hour. A blog post that used to take me four hours at $75 per hour now takes me 45 minutes of total involvement. I still charge the client $300 because they are paying for the outcome and my editorial judgment, not my typing speed. The margin difference goes to me, not the client.
+
+One honest limitation: agents drift. A prompt that worked last month can suddenly produce verbose, off-tone drafts after a model update, and I have to spend an afternoon rewriting instructions. I treat every agent output as a draft that requires my name on it, never as a finished deliverable I can send blind.
+
+If you are freelancing, start with one repeatable task—client research, invoice formatting, or first-draft outlines—and build the agent around that single task. Add more steps only after the first one runs without supervision for a full month.
