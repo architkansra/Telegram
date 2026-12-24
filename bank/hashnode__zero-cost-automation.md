@@ -1,102 +1,72 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My Setup
+# Building a Zero-Cost Automation Stack
 
-I stopped paying for automation tools. My personal stack runs entirely on free tiers, self-hosted scripts, and built-in platform quotas. It handles daily checks, sends notifications, and moves data between services without a monthly bill.
+I stopped paying for automation tools after I realized I was paying $19 a month to run a Python script for forty-five seconds once a day. The math never made sense, so I rebuilt my personal automation pipeline using only free tiers, self-hosted software, and scripts I maintain myself. It has been running without a paid subscription for over two years. Here is how it works, and where it falls short.
 
-Here is how I built it, the exact tools I use, and where it breaks down.
+## The rule I follow
 
-## The core tools
+I only automate something after I have done it manually at least once a week for a month. If a task is not repetitive enough to bore me, it is not worth the maintenance cost of an automation. This keeps my stack small enough to run entirely on free resources.
 
-I use three tools that cost nothing for personal volume:
+## The zero-cost stack
 
-- **GitHub Actions**: 2,000 free minutes per month for private repositories, unlimited for public ones. Each workflow job can run for up to six hours.
-- **Python 3**: Runs inside the GitHub Actions Ubuntu runner. No server to maintain.
-- **Telegram Bot API**: Free to send messages to private chats. No webhook server required if you use polling or simple HTTP requests.
+These are the specific tools I use, with their actual free limits:
 
-These three cover scheduling, execution, and delivery. I do not pay for a VPS, a cron service, or a messaging platform.
+- **GitHub Actions**: 2,000 free minutes per month for private repositories, unlimited for public ones. I use it as the scheduler.
+- **Python 3**: Runs inside the GitHub Actions runner. No server to manage.
+- **Telegram Bot API**: Completely free. I use it for notifications instead of paid SMS or email API services.
+- **Google Apps Script**: Free, browser-based JavaScript environment that reads and writes to Google Sheets. I use it as a lightweight database.
+- **BeautifulSoup and requests**: Standard Python libraries for scraping and HTTP calls. Pre-installed on GitHub runners.
 
-## A concrete example: page-change monitor
+Total monthly cost: zero dollars.
 
-I built a script that checks a specific webpage for updates and messages me on Telegram when the content changes. It runs once a day.
+## A concrete example: price-drop watcher
 
-### Step 1: Create the Telegram bot
+I wanted to know when a specific computer part dropped below a target price. I did not want to check the product page every morning. Here is the exact workflow I built.
 
-1. Open Telegram and search for @BotFather.
-2. Send `/newbot` and follow the prompts to name your bot.
-3. Copy the API token BotFather gives you.
-4. Start a chat with your new bot and send it any message.
-5. Visit `https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates` in a browser.
-6. Find the `"id"` inside the `"chat"` object. That is your chat ID.
+### Step 1: Create the notification channel
 
-Store both values. You will need them in the next step.
+I opened Telegram, searched for @BotFather, and created a new bot. BotFather gave me an API token. I then messaged my new bot once so it knew my chat ID. I copied both values: the token looks like `123456789:ABCdefGHIjklMNOpqrsTUVwxyz`, and the chat ID is a simple number like `987654321`.
 
-### Step 2: Write the Python script
+### Step 2: Write the checker script
 
-Save this as `check_page.py` in your project folder:
+I created a file called `check_price.py` in a private GitHub repository:
 
 ```python
 import os
-import hashlib
 import requests
+from bs4 import BeautifulSoup
 
-URL = os.environ.get("TARGET_URL")
-BOT_TOKEN = os.environ.get("TELEGRAM_TOKEN")
-CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
-STATE_FILE = "last_hash.txt"
+URL = "https://example-store.com/product/12345"
+TARGET_PRICE = 189.00
 
-def fetch_hash():
-    response = requests.get(URL, timeout=30)
-    response.raise_for_status()
-    return hashlib.sha256(response.content).hexdigest()
+headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)"}
+response = requests.get(URL, headers=headers, timeout=15)
+soup = BeautifulSoup(response.text, "html.parser")
 
-def load_last_hash():
-    if not os.path.exists(STATE_FILE):
-        return None
-    with open(STATE_FILE, "r") as f:
-        return f.read().strip()
+price_element = soup.select_one(".price-current")
+if not price_element:
+    raise SystemExit("Could not find price element")
 
-def save_hash(current_hash):
-    with open(STATE_FILE, "w") as f:
-        f.write(current_hash)
+price_text = price_element.get_text(strip=True).replace("$", "").replace(",", "")
+current_price = float(price_text)
 
-def send_telegram(message):
-    api_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-    payload = {
-        "chat_id": CHAT_ID,
-        "text": message,
-        "disable_web_page_preview": True
-    }
-    requests.post(api_url, json=payload, timeout=30)
-
-def main():
-    current_hash = fetch_hash()
-    last_hash = load_last_hash()
-
-    if last_hash is None:
-        save_hash(current_hash)
-        send_telegram(f"Monitoring started for {URL}")
-        return
-
-    if current_hash != last_hash:
-        save_hash(current_hash)
-        send_telegram(f"Change detected: {URL}")
-    else:
-        print("No change detected.")
-
-if __name__ == "__main__":
-    main()
+if current_price <= TARGET_PRICE:
+    token = os.environ["TELEGRAM_TOKEN"]
+    chat_id = os.environ["TELEGRAM_CHAT_ID"]
+    message = f"Price drop alert: ${current_price} (target: ${TARGET_PRICE})\n{URL}"
+    requests.post(
+        f"https://api.telegram.org/bot{token}/sendMessage",
+        data={"chat_id": chat_id, "text": message},
+        timeout=10,
+    )
 ```
 
-The script stores a SHA-256 hash of the page in a small text file. If the hash differs from the previous run, it sends a Telegram alert.
+The script fetches the page, parses the price, and if it is at or below my target, it sends a Telegram message.
 
-### Step 3: Add the GitHub Actions workflow
+### Step 3: Schedule it with GitHub Actions
 
-Create `.github/workflows/monitor.yml`:
+I added `.github/workflows/price-check.yml`:
 
 ```yaml
-name: Daily Page Monitor
-
-on:
-  schedule:
-    - cron: '0 9 * *
+name: Price
