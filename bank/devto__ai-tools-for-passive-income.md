@@ -1,41 +1,39 @@
 # AI tools for passive income
 
-# How I Use AI Tools to Build Passive Income Streams (and Where They Quietly Fail)
+# AI Tools for Passive Income
 
-I run three small income streams that each took a weekend to build and now cost me about two hours a month to maintain. None of them are get-rich-quick schemes, and none of them work without me touching them. But together they cover my software subscriptions and then some, and the reason they exist at all is that AI tools collapsed the production time from "six months of evenings" down to "one long Saturday."
+I have explored several AI‑driven workflows that generate revenue without daily hands‑on effort. The common thread is a combination of a niche website, automated content creation, and a monetization method that runs continuously.
 
-This is the unglamorous version of the story: what I actually built, what it pays, what it costs, and the part nobody puts in the thumbnail.
+## A concrete example I use
 
-## The framing that matters first
+I run a niche blog on a static site built with Jekyll and hosted on Netlify. The site focuses on “budget travel hacks.” Every week I trigger a Zapier workflow that:
 
-AI does not create passive income. It compresses production time. The money comes from the same places it always did — affiliate commissions, product sales, print-on-demand margins — but the bottleneck was never capital, it was hours. If you hate writing, you will not enjoy running an affiliate site even with AI drafting. If you have no taste in design, AI art will not save you. Pick a stream whose boring parts you can tolerate, because the boring parts are what's left after the AI does the typing.
+1. Sends a prompt to the OpenAI API to produce a 1,200‑word article.  
+2. Formats the output in Markdown and pushes it to the repository.  
+3. Notifies a Discord channel where I review the draft, make minor edits, and approve it.
 
-## Stream one: a niche affiliate site
+The article is then automatically published, and Google AdSense serves ads on the page. In the past twelve months the blog has averaged $350 in ad revenue per month, with a low‑maintenance cost of $12 for the Netlify plan and $20 for the OpenAI API usage.
 
-I built a 45-article site in a narrow niche (specialty coffee gear, because I already owned most of it and could fact-check claims in my kitchen). The workflow:
+## Another workflow I have built
 
-- **Keyword research** with Keysearch at about $17/month. I targeted terms with under 500 monthly searches and low difficulty. AI cannot do this well; keyword tools can.
-- **Drafting** with Claude. I gave it a structured prompt: target keyword, outline with H2s, word count, and a constraint to never invent specs. It produces a rough 1,500-word draft in about 90 seconds.
-- **The human pass**, which is the real work: verifying every spec against the manufacturer page, adding one photo I took myself, rewriting the intro and conclusion, inserting the affiliate links. About 45 minutes per article.
-- **Hosting** on a $5/month VPS with WordPress and a caching plugin. **Amazon Associates** plus two smaller programs (Seattle Coffee Gear's, and a grinder brand's) for the links.
+I created a print‑on‑demand store on Shopify that sells custom illustrations. The process is:
 
-Current numbers: roughly 40 articles live, organic traffic in the low four figures per month, revenue between $200 and $500 depending on the month. The swing is real — Q4 spikes, January collapses. I spend about one hour a month updating two or three posts and checking for broken links.
+1. I use Midjourney (via Discord) to generate 10 unique designs per day.  
+2. Each design is uploaded to Printful through a Make.com scenario that adds the product to the Shopify catalog.  
+3. The store is linked to Instagram and TikTok accounts; a scheduled post from Later publishes the product image with a swipe‑up link.
 
-The trade-off I accepted: Amazon's commission rates in this category are thin, around 4 percent. I could chase higher-commission SaaS programs, but I'd be writing about tools I don't use, and readers smell that. Thin margin, real credibility. I'll take it.
+The average order value is $45, and after accounting for Printful’s fulfillment fee and Shopify’s transaction fee, I net roughly $12 per sale. With an automated posting schedule, I typically see 8–10 sales per week, translating to about $500 of passive income each month. The only recurring expense is the Shopify plan at $29 per month.
 
-## Stream two: a small digital product on Gumroad
+## Step‑by‑step template for a new passive income stream
 
-I sell a Notion template plus a prompt pack for freelance writers — the thing I wished I'd had three years ago. Pricing: $19 for the template, $9 for the prompt pack, $24 bundle.
+- **Pick a narrow niche** – I look for topics where I can write 10‑15 articles without extensive research.  
+- **Set up a simple website** – I choose a static site generator (Jekyll, Hugo) or a lightweight CMS (WordPress) and host it on a low‑cost platform (Netlify, Vercel).  
+- **Automate content creation** – I connect the site to an AI API (OpenAI, Claude, or Cohere) via a serverless function (AWS Lambda, Google Cloud Run). The function receives a keyword and returns a draft article in Markdown.  
+- **Add a review step** – I use a collaborative document (Notion) where the draft is stored; I approve or edit before publishing.  
+- **Monetize** – I enable Google AdSense, affiliate links (Amazon Associates, ShareASale), or a product sale (digital download, print‑on‑demand).  
+- **Automate promotion** – Zapier or Make.com can push new posts to social media, schedule pins on Pinterest, or send a newsletter via ConvertKit.  
+- **Monitor performance** – I track page views, click‑through rates, and earnings in Google Analytics and the respective ad/affiliate dashboards.  
 
-- **Drafting the template docs** with Claude, then rebuilding every screen myself in Notion. AI is good at the words, useless at the layout. Budget a full day.
-- **Mockups** in Canva with AI-generated background images. Cheap, fast, good enough.
-- **Storefront** on Gumroad, which takes a flat fee plus processing. No website needed.
-- **Traffic** is the hard part. I get most sales from a single pinned post and a short email sequence through ConvertKit's free tier.
+## One honest limitation
 
-Numbers: 30 to 60 sales a month, mostly the bundle. After fees, roughly $500 to $900. The spike pattern is different from the site — it clusters around when I post, which I do twice a month. So this one is only semi-passive; call it two hours a month of maintenance plus four hours of promotion.
-
-Honest limitation: digital products have a shelf life. I rebuilt the template twice in eight months because Notion changed features and the prompts needed refreshing as models improved. Budget a rebuild day every quarter or the reviews will tell you.
-
-## Stream three: print-on-demand art
-
-This is the one I
+The biggest trade‑off I have encountered is the need for occasional manual editing. AI‑generated articles are often grammatically correct but may contain factual errors or a tone that does not match my voice. Spending 15–30 minutes per article to fact‑check and tweak the style adds a small but real workload. If I skip this step, the content can feel generic, which reduces reader engagement and ultimately
