@@ -1,33 +1,41 @@
 # AI workflows
 
-# Building a Repeatable AI Workflow for Telegraph Articles
+# The Workflow That Cut My Admin Drafting Time in Half
 
-I used to write every Telegraph article by hand, one at a time, until I missed a deadline because I got stuck on the third paragraph. That was the moment I stopped treating AI as a chatbot and started treating it as a production line. I now run a fixed workflow that turns a blank page into a publish-ready draft without guessing what to do next.
+I run a small content studio, and for years the bottleneck was not ideas but the mechanical work between an idea and a first draft. I now use a simple pipeline that turns a one-line topic into a rough draft, a fact-check checklist, and a formatted document. It is not magic, and it does not replace judgment, but it removes about fifteen hours of typing from a typical 40-piece batch.
 
-The system has five steps, and I run them in the same order every time.
+## The Stack
 
-**Step 1: Intake log**
-I keep a simple spreadsheet with four columns: topic, target word count, primary keyword, and publication status. I never start a draft without filling all four fields. If the topic cell is empty, I do not open the AI tool. This keeps me from wasting tokens on vague requests.
+- **n8n** (self-hosted on a $6/month VPS) for orchestration
+- **Airtable** as the input queue, with columns for topic, angle, audience, and target length
+- **OpenAI API** using a mid-tier model for drafting
+- **Google Docs API** for output
+- **Slack** for the final “ready to review” ping
 
-**Step 2: Research capture**
-Before I write a prompt, I gather three source links and paste them into a notes file. I look for a statistic, a quote, and a counter-argument. I write a one-sentence summary of each source in my own words. This takes ten minutes, but it prevents the AI from inventing facts.
+Total running cost is roughly $4 per 40 drafts. Setup took one afternoon.
 
-**Step 3: Prompt template**
-I use a saved prompt template with four parts: role, context, constraints, and output format. A typical version looks like this:
+## The Flow, Step by Step
 
-- Role: You are an experienced Telegraph feature writer.
-- Context: Write an article about [topic] for a general audience.
-- Constraints: Keep it under 900 words. Use short paragraphs. Do not use bullet points. Include the phrase [primary keyword] in the first paragraph and the conclusion.
-- Output format: Return only the article body. No intro from you. No meta-commentary.
+1. **Intake.** A new row lands in Airtable with the topic, angle, audience, and a word-count target. Nothing else. If the row is missing the angle, a formula column flags it and the row waits.
 
-I set the temperature to 0.7 and the maximum output to 1,200 tokens. I run the prompt once and save the raw output in a separate file before I touch it.
+2. **Prompt assembly.** n8n builds a two-part prompt. The system message locks in voice, banned phrases, and formatting rules. The user message injects the Airtable fields. I keep the system prompt in a versioned text file so changes are tracked, not buried in a node.
 
-**Step 4: Human edit pass**
-I read the draft aloud and mark three places where the logic jumps. I replace at least two AI-generated transitions with my own sentences. I add one specific example from my own experience—usually a number or a named tool I have actually used. I check the keyword placement and cut any sentence that does not move the argument forward. This edit pass takes about twenty minutes per article.
+3. **Draft generation.** One API call per row, temperature set low (0.3) for consistency. The output is plain Markdown with H2s, a short intro, and a closing section.
 
-**Step 5: Publish and archive**
-I copy the final text into the publishing platform, set the status column in my spreadsheet to Done, and move the raw AI output to an archive folder. I do not publish the raw output. I also do not delete the archive; I keep every version for at least six months in case I need to show how a piece changed.
+4. **Fact-check scaffold.** A second, cheaper call extracts every claim, number, and named entity from the draft into a checklist. This is the part that saves the most time later, because the reviewer now has a list of things to verify instead of hunting through prose.
 
-The honest trade-off is speed versus voice. The AI handles structure and first drafts quickly, but the articles still sound like AI until I spend time rewriting the opening and closing paragraphs. I save hours on research and outlining, but I cannot fully automate the part that makes a reader feel like a real person wrote it. If I skip that edit, the piece gets published, but it does not perform well.
+5. **Delivery.** n8n creates a Google Doc from a template, pastes the draft, appends the checklist at the bottom, and posts the link to a Slack channel named `#drafts-ready`.
 
-I run this workflow in blocks of twenty articles. It is not magic, but it is repeatable, and repeatability is what keeps the output moving when motivation runs low.
+## Numbers I Actually Track
+
+- Average draft length: 900–1,200 words
+- API cost per draft: about $0.04
+- Review time per draft before: ~25 minutes of editing from scratch
+- Review time per draft after: ~8 minutes of verification plus light rewriting
+- Rejection rate (draft sent back for a full rewrite): about 1 in 12
+
+## The Honest Limitation
+
+The workflow is only as good as the intake row. When the angle field is vague (“something about productivity”), the draft is generic and gets rejected. The system does not fix a bad brief; it accelerates a good one. I have stopped trying to make the model “creative” and instead treat it as a fast first-drafter that needs a sharp human to steer it.
+
+If you build this, spend your effort on the intake form and the review checklist before touching any API node. That is where the real time savings live.
