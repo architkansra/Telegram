@@ -1,74 +1,75 @@
 # AI agents tee design
 
-# How I Design T-Shirt Graphics with AI Agents (From Prompt to Print-Ready File)
+# Designing AI Agents Tees That Actually Sell on Pinterest
 
-I've been designing tees for print-on-demand for about three years now, and the workflow I've settled into uses AI agents at three specific choke points rather than letting them run the whole show. The point of this post is the exact sequence, with real numbers, so you can copy it.
+I spent three months testing AI-agent-themed t-shirt designs across two print-on-demand stores before I figured out what moves. The short version: the designs that sold were never the ones I thought were clever. They were the ones that felt like inside jokes only people building agents would understand.
 
-## The stack I actually use
+Here's the system I landed on.
 
-- **Ideation agent** — a custom GPT that generates 20 theme angles from a one-line niche prompt
-- **Image agent** — Midjourney v6 for the hero graphic, with a fixed prompt template
-- **Cleanup agent** — Photoshop (Beta) Generative Fill for removing artifacts and extending backgrounds
-- **Vector agent** — Vectorizer.ai for the final SVG conversion
-- **Mockup agent** — Placeit or Printful mockup generator for listing images
+## What Actually Works for This Niche
 
-Total software cost for me: about $30/month for Midjourney + $20/month for Photoshop + $12/month for Vectorizer.ai. The rest is free tier or one-time.
+AI agents are a narrow audience. You're selling to developers, indie hackers, and the small slice of tech-forward professionals who know what an agent loop is. That's a feature, not a bug — narrow niches convert well on Pinterest because the algorithm can find them precisely.
 
-## Step 1: Theme generation (5 minutes)
+The designs that got saves and clicks fell into three buckets:
 
-I don't ask the ideation agent for designs. I ask it for *angles*. My prompt is always the same shape:
+1. **Tool-call humor.** "I asked my agent to fix the bug. It opened 47 PRs." Text-heavy, monospace font, black on off-white.
+2. **Architecture diagrams as art.** Clean vector line art of an agent loop — Observe, Think, Act, Repeat — with one element slightly wrong for comic effect. The "slightly wrong" part is what gets shared.
+3. **Status/error message shirts.** Designs that look like terminal output: `[ERROR] human intervention required` or `agent.status = "reasoning..."`. These read as identity statements.
 
-> "Give me 20 t-shirt theme angles for the niche [X]. Each should be one line, punchy, and printable. Avoid licensed characters, avoid copyrighted phrases. Format as a numbered list."
+What did not work: generic robot illustrations, "AI is the future" slogans, anything that looked like it was designed for a tech conference swag bag. Those got zero traction.
 
-I pick three angles, not one. Three because I've learned that my first pick is usually the one everyone else is also making. The second and third picks are where the money is.
+## My Design Process
 
-## Step 2: Hero graphic generation (20 minutes)
+I work in Figma for layout and use Midjourney for base imagery, then clean everything up by hand. Here's the actual workflow:
 
-My Midjourney template, which took me about six weeks to refine:
+**Step 1: Pick a concept from real pain.** I keep a running note of frustrations from my own agent-building — tools that loop forever, context window overflow, the agent confidently doing the wrong thing. Each frustration becomes a shirt. The best ones come from moments where I laughed at my own code.
 
-```
-[subject], [style], t-shirt graphic design, centered composition,
-transparent background, high contrast, bold silhouette, vector-style,
-clean edges, no text, no watermark, isolated on white --ar 1:1 --v 6 --style raw
-```
+**Step 2: Sketch the layout in Figma.** I set up artboards at 4500×5400 pixels (standard for most print-on-demand platforms). Safe zone for chest placement is roughly 14×16 inches centered. I keep all critical text inside that zone.
 
-I generate 4 variations per angle, so 12 images total. I reject anything with text in it (Midjourney still sneaks letters in), anything with muddy edges, and anything that looks like a stock photo. That usually leaves me with 2-3 keepers.
+**Step 3: Generate base imagery if needed.** For the architecture-diagram shirts I draw everything by hand in Figma using the 1px stroke weight. For the humor shirts I sometimes use Midjourney to generate a simple illustration — a frustrated robot at a desk, a tangled flowchart — but I always run it through a vectorization pass in Vectorizer.ai before placing it on the design. Raster art on POD tees looks cheap.
 
-## Step 3: Cleanup (15 minutes per image)
+**Step 4: Typography.** This is where most AI merch fails. I use JetBrains Mono for anything code-adjacent. For slogans I use Inter at 700 weight with tight letter-spacing (-2%). I never use more than two fonts per design.
 
-This is where I spend the most actual human attention. Photoshop Generative Fill handles three jobs:
+**Step 5: Color.** Two colors maximum per design. Black and off-white is the safest combo and it's what sells. I've tested navy, charcoal, and forest green as second options — charcoal performs second-best. Bright colors almost never sell in this niche.
 
-1. Removing artifacts from the background
-2. Extending the canvas so the graphic has breathing room
-3. Fixing one or two details that look off
+**Step 6: Mockup and export.** I use Placeit for mockups because the lighting is consistent. Export at 300 DPI, PNG with transparent background, under 25MB.
 
-I do NOT use it to redraw faces or major elements. Every time I've tried that, the result looks like an AI image, which kills conversions on Etsy and Shopify.
+## Pinterest Pin Strategy for These Designs
 
-## Step 4: Vector conversion (2 minutes)
+The pin is more important than the shirt. A mediocre design with a great pin outsells a great design with a mediocre pin every time.
 
-Vectorizer.ai. Settings: 2 colors max for simple designs, 4-6 for complex ones. I always check the preview at 100% zoom before downloading. The free tier gives you a watermarked preview; I pay for the clean version because a watermark in a vector file will ruin a print run.
+**Image specs:** 1000×1500 pixels (2:3 ratio). I create these in Canva using a template I built once and reuse. The template has the mockup photo on top, a bold text overlay, and a small badge in the corner.
 
-## Step 5: Mockups (10 minutes)
+**Text overlay formula:** [Specific pain point] + [implied solution]. Examples:
+- "When your agent loops 47 times before asking for help"
+- "Your agent has a plan. It's wrong. But it has a plan."
+- "I gave my agent access to production. What could go wrong."
 
-I build 5 listing images: front on a model, front flat lay, detail close-up, back, and a lifestyle shot. Placeit for the first three, Printful's generator for the back and lifestyle. I've tested 3 mockups vs 5 mockups on Etsy listings and the 5-mockup version converts about 40% better. Worth the extra time.
+**Description:** 150-200 characters. Include the keywords "AI agent shirt," "developer tee," "programmer gift" — but write them into a sentence, not a keyword list. Pinterest's algorithm reads natural language better than stuffed keywords.
 
-## Step 6: Listing copy (10 minutes)
+**Boards:** I pin to three boards — "Developer Humor," "AI Builder Stuff," and "Tech Gift Ideas." The third board is where most of my sales come from. People buy these as gifts for developers more often than developers buy them for themselves.
 
-The ideation agent writes the title and tags. My prompt:
+**Posting cadence:** One pin per design, then re-pin the same image to a different board 7-10 days later. I create 2-3 new designs per month. That's enough to maintain growth without burning out.
 
-> "Write an Etsy title (140 chars max) and 13 tags for a t-shirt design about [angle]. SEO-focused, no fluff, no 'amazing' or 'perfect'."
+## Pricing and Margins
 
-I edit the output heavily. Agents overuse adjectives and underuse specific search terms. I swap in terms I've actually seen buyers use in my shop's search analytics.
+I price at $24.99 for a standard tee. My supplier cost is $11.40 per unit (Gildan 64000, the soft style). That leaves $13.59 before platform fees and advertising. After Etsy fees I net about $9.20 per shirt.
 
-## The numbers that matter
+I don't run paid ads on Pinterest for these. Organic reach in this niche is strong enough that paid would eat the margin. The exception: if a design gets over 50 saves in its first week, I'll put $5/day behind it for 10 days. That usually doubles the organic velocity.
 
-- End to end: about 2 hours per finished design
-- Hit rate: roughly 1 in 4 designs gets more than 10 sales in its first month
-- My best design to date sells about 30 units a month at a $7.50 margin
-- Total time investment for that one design: ~2 hours, so the ROI math works
+## The Honest Trade-off
 
-## The honest limitation
+Here's the limitation I have to own: this niche has a ceiling. The total addressable audience of people who understand agent-loop humor is small, and Pinterest's algorithm will eventually saturate them. I've seen growth flatten after about 8 months per store. The fix is to expand horizontally — same humor style, applied to adjacent niches like DevOps, data engineering, or LLM fine-tuning — rather than trying to deepen the agent niche.
 
-AI agents are genuinely bad at *taste*. Every design I publish has been through my manual filter at least twice. The agent will hand you a technically competent graphic that nobody wants to wear. The fix isn't a better prompt — it's a human who has actually sold shirts deciding what ships.
+Also, trend-chasing doesn't work here. I tried making a shirt referencing a popular agent framework name and it sold 4 units total. The humor has to be structural — about the experience of building agents — not topical. Topical humor dies in 3 weeks. Structural humor sells for years.
 
-If I had to cut one step, it would be mockups. If I had to keep one step human-only, it's the final keep/reject decision. That's the whole game.
+## Quick-Start Checklist
+
+- Figma artboard at 4500×5400px, 300 DPI
+- 2 colors max, black and off-white preferred
+- JetBrains Mono or Inter, never both
+- Vectorize all imagery before export
+- Pin at 1000×1500 with text overlay
+- Price at $24.99, don't discount below $22
+- 2-3 new designs per month, re-pin after 7-10 days
+- Track saves per design
