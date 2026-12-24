@@ -1,40 +1,54 @@
 # Freelancing with AI agents
 
-# Freelancing With AI Agents: My Setup and Pricing
+# How I Run My Freelance Writing Business with AI Agents
 
-The first client I billed for an AI agent paid me $1,200 for a system that reads incoming support emails, categorizes them by urgency, and drafts replies for my review. It took me two weekends to build. I now run a freelance practice where I sell agent-based automation to small businesses, and most of my projects follow the same pattern: I identify a repetitive knowledge task, build an agent that handles the first draft, and charge for the outcome rather than the hours.
+I used to spend Tuesday mornings staring at a blank Google Doc while a client deadline loomed in my calendar. Now I spend those same mornings reviewing three drafts that my agents already assembled while I was asleep. The difference isn't magic. It is a repeatable pipeline I built once and now run for every paying project.
 
-## What I Sell
+Here is how I did it, what it costs, and where it still breaks.
 
-I do not market myself as an "AI freelancer." Clients do not want to buy agents; they want fewer manual hours and fewer missed follow-ups. I package my work as three specific services:
+## What I mean by an AI agent
 
-1. **Lead qualification agent** – scrapes a form submission, researches the company domain, scores the lead, and adds it to a CRM with a recommended outreach message.
-2. **Content repurposing agent** – takes a long-form article or transcript, generates a newsletter summary, three LinkedIn posts, and a Twitter thread, then saves them to a folder for approval.
-3. **Invoice and receipt parser** – extracts vendor, amount, date, and line items from uploaded PDFs, flags anomalies, and exports a CSV to accounting software.
+An agent is not just a chat window where I type a prompt and wait. It is a small program that can decide which tool to use next, call that tool, read the result, and then decide whether to continue or stop. In my business, agents handle research, drafting, and quality checks. I handle strategy, client relationships, and final sign-off.
 
-Each service has a fixed build fee and a monthly maintenance retainer. My typical build fee ranges from $1,500 to $3,500 depending on the number of integrations. Retainers are usually $250 to $600 per month, covering monitoring, prompt tuning, and API error handling.
+## My stack
 
-## My Stack
+I built this with tools that have stable APIs and clear pricing, so the setup does not depend on a feature that disappears next month.
 
-I keep the stack boring and replaceable. If a client wants to take the system in-house, they should be able to hire a developer and understand it within a day.
+- **Orchestration:** CrewAI (Python framework for assigning roles to agents)
+- **Language model:** OpenAI API (GPT-4o-mini for drafting, GPT-4 for review)
+- **Web search:** Serper API (Google search results returned as JSON)
+- **Content storage:** Notion (client briefs, approved drafts, version history)
+- **Automation glue:** Make.com (connects Typeform submissions to my agent runner)
+- **Payments:** Stripe (invoices sent after delivery)
 
-- **Language:** Python
-- **Agent framework:** LangGraph or CrewAI, depending on whether I need strict sequential steps or collaborative role-playing
-- **LLM provider:** Anthropic API for writing-heavy tasks, OpenAI API for structured JSON extraction
-- **Storage:** PostgreSQL for state and memory, Airtable when the client needs a visual admin panel
-- **Integrations:** Slack API, Gmail API, SendGrid, and webhooks via n8n or Make
-- **Hosting:** Railway or Render, with Docker containers costing roughly $20 to $40 per month
+Total monthly tool cost: about $60, not including API token usage.
 
-A single agent run usually costs me between $0.04 and $0.18 in API tokens, depending on document length. I bake that cost into the retainer so the client never sees a per-token invoice.
+## The workflow, step by step
 
-## The Build Process
+### Step 1: Client intake
+A new client fills out a Typeform with their topic, word count, tone, and deadline. Make.com watches that form and pushes the data into a Notion database row. It also triggers a Python script on my laptop that launches the agent crew.
 
-Step 1: Record the manual process. I sit with the client while they do the task once and I write down every decision point. If they cannot explain why they chose one option over another, the agent cannot replicate it yet.
+### Step 2: Research agent
+I assign one agent the role of Researcher. Its only job is to find three credible sources on the topic and extract key statistics, quotes, and opposing viewpoints.
 
-Step 2: Map inputs and outputs. For a lead qualification agent, the input is a webhook payload from a form. The output is a CRM record, a Slack notification, and a draft email. I draw this on paper before opening a code editor.
+It uses Serper to run searches, opens the top results, and writes a brief in Notion. A typical run costs me about $0.12 in search and reading tokens and takes roughly three minutes. If I did this manually, it would take me forty-five minutes.
 
-Step 3: Write the system prompt. I treat the prompt like a job description. It includes the role, the constraints, the tone, and examples of good and bad outputs. I test it with ten historical records before connecting any live data.
+### Step 3: Drafting agent
+A second agent, the Writer, receives the brief and produces a first draft. I give it a strict outline: introduction, three body sections, conclusion, and a maximum word count. It outputs Markdown directly into a Notion page.
 
-Step 4: Add a human-in-the-loop gate. The agent drafts; a human approves. I never let an agent send email or publish content automatically in the first version. This protects the client relationship and catches hallucinations early.
+For an 800-word article, the drafting pass costs about $0.20 in tokens. The first draft is usually 70 percent finished. It reads cleanly but lacks the specific client examples that only the client can provide.
 
-Step 5: Deploy and document. I write a one-page runbook that explains where the API keys live, what to do if the agent stops responding, and how to retrain it on new examples.
+### Step 4: Review agent
+A third agent, the Editor, checks the draft against a style guide I uploaded to Notion. It flags passive voice, unsupported claims, and broken links. It does not rewrite; it returns a list of issues with line references.
+
+This step costs roughly $0.08 and catches about half of my embarrassing mistakes before I ever see the text.
+
+### Step 5: My human pass
+I open the Notion page, fix the examples, insert the client’s actual product names, and verify every statistic the Researcher found. This takes me twenty to thirty minutes per article.
+
+### Step 6: Delivery and invoicing
+I move the Notion page to a “Client Approved” section, export it as a PDF, and email it to the client. Make.com then creates a Stripe invoice for the agreed rate and emails it automatically.
+
+## The numbers
+
+Before agents
