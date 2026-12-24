@@ -1,34 +1,50 @@
 # Automation merch quote
 
-# The "Done-For-You" Quote Business: How I Built an Automated Merch System
+# Automating Merch Quotes: From 20-Minute Manual Replies to Instant Pricing
 
-I first encountered the idea of automated merchandise while scrolling through a design forum late one night. The concept was simple: create a system that could generate, list, and manage products without constant manual input. I had dabbled in print-on-demand before, but the idea of true automation—where the machine handles the repetitive grind while I focus on strategy—was irresistible.
+I run a small custom merch shop that does print-on-demand apparel, stickers, and promo items for local businesses and online creators. For the first year, every quote request came in through Instagram DMs or email, and I typed each one out by hand. A single quote for 50 hoodies with a two-color front print and a back pocket print meant checking the blank cost, the print cost, the size breakdown, shipping, and my margin. Roughly 20 minutes per quote, and half the people never replied. That math hurt.
 
-## The Workflow I Built
+So I built a quoting system that now handles about 80% of requests without me touching them. Here's exactly how it works and what it costs.
 
-My setup rests on three core pillars: design generation, listing automation, and order fulfillment.
+## The manual process I was replacing
 
-**Design Generation**
-I use a combination of vector graphic software and a script that pulls random motivational phrases from a curated database. The script formats the text into a few standard sizes—typically 11x17 inches for posters and smaller formats for apparel. I’ve found that sticking to a limited set of fonts and color palettes keeps the output cohesive, even when the phrases change. The script outputs SVG files, which I can then upload directly to my production platforms.
+Before automation, a quote request looked like this:
 
-**Listing Automation**
-Once the designs are ready, I use a scheduling tool that interfaces with my storefront APIs. I set up templates for titles, tags, and descriptions. The tool pulls the design file, applies my pre-written copy blocks, and pushes the product live. I can queue up a month’s worth of designs in a single afternoon. The system handles the SEO metadata, though I still review the tags occasionally to ensure they align with current search trends—though “current” is a relative term here; I aim for evergreen phrases that won’t feel dated in six months.
+1. Customer DMs: "How much for 100 tees, 2-color front?"
+2. I ask for sizes, colors, delivery location.
+3. They reply three hours later.
+4. I open a spreadsheet, look up blank costs, add print cost, add shipping estimate, add 40% margin.
+5. I type it back. Total time: 15-25 minutes.
 
-**Fulfillment**
-The beauty of the print-on-demand model is that I never touch the inventory. When a customer orders a hoodie or a mug, the provider prints and ships it. My role is to monitor the dashboard for any fulfillment errors and to engage with customers if a question arises. It’s a hands-off approach, but it isn’t zero-maintenance.
+I was spending 8-10 hours a week just quoting, and my close rate on those quotes was maybe 30%. I was essentially doing free labor for tire-kickers.
 
-## The Honest Trade-Off
+## The tool stack I landed on
 
-There is a limitation I’ve learned to live with: the lack of true creative control in the moment of generation. Because the designs are algorithmic, I can’t spontaneously capitalize on a cultural moment or a sudden surge of interest in a specific style. The system is great for consistent output, but it can’t “feel” the zeitgeist. I’ve had to accept that some quarters will underperform simply because the algorithm didn’t guess right, and I’ve learned to buffer those dips with evergreen content that performs steadily over time.
+I tested three approaches before settling. Here's what actually stuck.
 
-## Getting Started
+**Form + calculator combo.** I replaced DMs with a structured quote form embedded on my site. Fields: product type (dropdown), quantity (number), colors (dropdown), print locations (checkboxes), zip code for shipping. The form feeds a Google Sheet that runs the math.
 
-If you’re looking to set something similar up, here’s the skeleton I’d recommend:
+The sheet itself is simple. Column A is blank cost per unit (I update this monthly from my supplier price list). Column B is print cost per location per color. Column C is a quantity discount tier (1-24 = full price, 25-99 = 10% off, 100+ = 18% off). Column D is shipping, pulled from a USPS flat-rate lookup table I built from their published rates. Column E multiplies it all and adds my margin.
 
-1.  **Database:** Create a spreadsheet of 50 to 100 phrases. Keep them positive, short, and versatile.
-2.  **Template:** Design one master template in your graphic tool of choice. Leave placeholders for the text and maybe a small graphic element.
-3.  **Script:** Learn the basics of a scripting language (Python or even advanced Excel macros can work) to swap the text into the template automatically.
-4.  **Platform:** Choose a print-on-demand service that offers an API or easy upload process.
-5.  **Scheduler:** Set up a simple automation (Zapier or a custom cron job) to push the finished files to your store.
+**Automation layer.** I use Zapier to connect the form submission to the sheet, then to Gmail. When someone submits, Zapier runs a formula lookup in the sheet, formats a quote email, and sends it within about 90 seconds. I get a BCC so I can review.
 
-It takes a weekend to get the first cycle running, and then the maintenance is mostly checking analytics and refreshing the phrase list every few months. It won’t make you rich overnight, but it’s a reliable way to generate passive income streams that don’t require you to be glued to a computer screen every day.
+**The one manual piece I kept.** Orders over 500 units or anything involving custom dye-sublimation still come to me. The pricing on those is too variable and the relationships too valuable to automate.
+
+## The actual numbers after 90 days
+
+- Quote turnaround: from ~20 minutes to under 2 minutes (mostly the automated reply).
+- Close rate on automated quotes: about 42%, up from 30%. I think the speed matters — people quote-shop, and the first reply usually wins.
+- Time saved: roughly 6 hours a week, which I redirected into sample development and outreach.
+- Cost: Zapier at $29/month, form hosting at $15/month. Total $44/month. It paid for itself in the first week.
+
+## The mistake I made first
+
+My first version of the calculator used flat shipping estimates — $8 per order regardless of size. That underpriced heavy hoodie orders by $15-30 each and I ate the difference on four orders before I caught it. The lookup table fixed it, but the lesson stuck: every automated number needs a real-world check before it goes live.
+
+## The honest limitation
+
+Automated quotes can't read tone or intent. A customer asking about 50 tees for a wedding and a customer asking about 50 tees for a resale business get the same email, and they shouldn't. I added a single free-text field — "tell us what this is for" — and I manually review any quote where that field is filled out. It adds maybe 20 minutes a week back, but the conversion on those personalized replies is noticeably higher, and it keeps the system honest.
+
+## If you're starting from scratch
+
+Don't automate quoting until you've done at least 30 manual quotes. You need to know your real cost structure before you encode it. Once you do, start with a simple spreadsheet calculator, then add the form, then add the automation. Skipping straight to a polished tool without knowing your numbers will just automate your mistakes faster.
