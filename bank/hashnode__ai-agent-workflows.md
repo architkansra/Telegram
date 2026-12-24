@@ -1,59 +1,53 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows That Run Unattended
+# Building Deterministic AI Agent Workflows That Actually Run
 
-I stopped treating AI agents like chatbots and started treating them like cron jobs. A chatbot waits for input; an agent workflow needs to start, act, fail, retry, and finish without me watching the screen. After building a few of these, I settled on a repeatable structure that keeps runs bounded, observable, and cheap.
+The first autonomous agent I deployed sent the same follow-up email to a prospect twelve times in one hour. It had no stop condition, no human gate, and no memory of what it had already done. That mistake taught me the difference between an LLM chatbot and an agent workflow: a chatbot answers; a workflow decides, acts, observes, and decides again—repeatedly, until a condition is met.
 
-## The loop I use
+I now build agent workflows as small, stateful machines rather than open-ended conversations. Here is the anatomy I use, a concrete example, and the trade-off I accept every time.
 
-Every agent I deploy follows the same four-step cycle:
+## The Anatomy of a Workflow I Trust
 
-1. **Plan** – The model decides what to do next based on the current state.
-2. **Act** – It calls one tool from a fixed registry.
-3. **Observe** – The tool result gets appended to the state.
-4. **Reflect** – It decides whether the goal is met or if another step is needed.
+Every agent workflow I run has five fixed parts. Without all five, the system eventually drifts into an infinite loop or leaks data.
 
-I cap this loop at five steps per run. Without a hard ceiling, an agent can spiral into recursive tool calls and burn through tokens before you notice.
+**1. Router (LLM with a narrow job)**
+I use one model call strictly to classify intent and pick the next tool. Temperature stays at 0.1. Max output is capped at 400 tokens. The router never writes final copy; it only returns a JSON object like `{"tool": "search_company", "args": {"domain": "acme.com"}}`.
 
-## Tools in my stack
+**2. Tool Registry**
+Tools are plain functions with strict input schemas. I keep the registry small: web search, database read, email draft, calendar check, and a calculator. Each tool returns structured text, not HTML or raw JSON blobs, so the next model call can parse it without cleaning.
 
-I write these in Python because the ecosystem is the most mature. My standard stack looks like this:
+**3. Executor with Guardrails**
+The executor runs the chosen tool and captures the output. I enforce three hard limits on every run:
+- Maximum 8 reasoning steps per workflow instance.
+- Maximum 30 seconds per tool call.
+- Maximum 3 retry attempts with exponential backoff starting at 2 seconds.
 
-- **Language model**: OpenAI API via the `openai` Python SDK
-- **Schema validation**: Pydantic models for every tool input and output
-- **State store**: SQLite file on disk, one row per agent run
-- **Retries**: `tenacity` with exponential backoff, max three attempts
-- **Timeout**: 30 seconds per LLM call
+If any limit is hit, the workflow halts and flags a human for review.
 
-I keep the model temperature low—usually 0.1—for extraction and routing steps, and bump it to 0.7 only when the agent needs to generate creative copy or summarize unstructured text.
+**4. Memory Layer**
+Short-term memory lives in Redis as a sliding window of the last 6 turns. Long-term facts—customer preferences, past tickets, product specs—live in PostgreSQL with pgvector. Before the router runs, I inject the 3 most relevant long-term documents plus the short-term window into the system prompt.
 
-## A concrete example
+**5. Human Gate**
+Any tool that writes to the outside world—sending email, creating a calendar event, updating a CRM record—requires an approval step. The agent drafts the action, pauses, and waits for a human to click confirm.
 
-The first agent I put on a schedule was a lead-enrichment workflow. Given a company domain, it had to return company size, tech stack, and a likely contact email.
+## A Concrete Workflow: Lead Enrichment and Outreach
 
-The tool registry contained exactly three functions:
+Here is a workflow I run weekly to qualify inbound leads.
 
-- `dns_lookup(domain)` – returns MX and TXT records
-- `scrape_homepage(url)` – returns the first 4,000 characters of visible text
-- `extract_entities(text, schema)` – returns structured JSON matching a Pydantic model
+**Step 1: Trigger**
+A new lead submits a contact form. The webhook pushes the name, email, and company domain into the workflow state.
 
-A typical run cost about $0.12 and finished in under 90 seconds. If the scraper returned a 404 or the LLM produced invalid JSON, the retry handler caught it, logged the failure to SQLite, and tried once with a simpler prompt. After three failures, the run marked itself `failed` and queued a Slack notification.
+**Step 2: Company Research**
+The router selects the web search tool. It searches for the domain and returns the company size, industry, and recent funding stage. I save these fields to the lead record.
 
-## State management
+**Step 3: Pricing Check**
+If the company has a public pricing page, the agent fetches it and extracts the entry-level plan price. I compare that number against a threshold I set—currently $500/month—to decide whether to route the lead to sales or self-service.
 
-I write the full conversation history and tool outputs to SQLite after every single step. If the process crashes mid-run, I can restart from the last committed state instead of replaying from scratch. I also store a hash of the input parameters so identical jobs don't run twice within a 24-hour window.
+**Step 4: Draft Message**
+A second, larger model call writes a short email using the researched details. The prompt includes three examples of emails that previously got replies. The output is saved as a draft, not sent.
 
-## The honest limitation
+**Step 5: Approval**
+The draft appears in my inbox with a single approve/reject button. If I approve, the email sender tool fires. If I reject, the agent rewrites once with a new prompt instruction, then asks again.
 
-Agents are non-deterministic. Give the same input to the same workflow twice, and it may choose a different tool order or produce a slightly different summary. I never let an agent write directly to a production database or send outbound email without a human approval step. The trade-off is speed versus safety: fully autonomous agents move faster, but audited agents sleep better at night.
-
-## What I check before deploying
-
-Before I put any agent workflow on a schedule, I verify four things:
-
-1. Every tool has a strict Pydantic schema, not a free-text description.
-2. There is a maximum step count enforced in code, not just in the prompt.
-3. Failed runs leave enough logs in SQLite to debug without re-running the agent.
-4. Destructive actions require a separate confirmation table or API endpoint.
-
-If you start with those guardrails, the agent becomes a background worker rather than a experiment you have to babysit.
+**Step 6: Log**
+Regardless of outcome, the full trace—router decisions
