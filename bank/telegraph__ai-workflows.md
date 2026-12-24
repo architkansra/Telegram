@@ -1,22 +1,30 @@
 # AI workflows
 
-# The Practical AI Workflow: From Data to Deployment
+# AI Workflows: Building Systems That Actually Work
 
-In my experience building AI systems for business applications, a well-structured workflow is the foundation of success. The process isn't about chasing the latest model but about creating a reliable pipeline that turns data into value consistently.
+When I first started automating tasks with AI, I treated it like a magic wand—just point and click. That approach burned me twice before I learned better. Now I build AI workflows the same way I'd design any other system: start small, measure everything, and iterate based on real data, not assumptions.
 
-## Data Collection and Preprocessing
-I begin by gathering data from sources like customer transaction logs (using SQL queries on PostgreSQL) and public datasets (such as the UCI Machine Learning Repository). For example, in a recent project, I processed 1.2 million rows of sales data, cleaning missing values and standardizing formats with Python's pandas library. A key step is feature engineering: I created 15 new features from raw data, which improved model accuracy by 8%. My main limitation here is the time required to clean and structure data — often 60% of the project timeline — which can delay deployment if not managed proactively.
+The tool stack I actually use daily includes Claude for code review and documentation, ChatGPT for brainstorming, and a handful of smaller models running locally for specific tasks like parsing invoices or extracting data from PDFs. I keep everything in a simple folder structure with version-controlled prompts stored as markdown files. It's not sexy, but when something breaks at 11 PM, I need boring reliability over clever architecture.
 
-## Model Selection and Training
-I choose models based on the problem: for classification, I often use XGBoost (with 500 trees) or a simple neural network in PyTorch. In one case, training a ResNet-18 model on 10,000 images took 4 hours on a single NVIDIA RTX 3090 GPU. I use cross-validation with 5 folds to avoid overfitting, which is critical for maintaining model performance over time. The trade-off is computational cost — larger models require expensive hardware, which small teams may lack.
+Here's how I set up my current workflow for content creation:
 
-## Evaluation and Testing
-After training, I evaluate using precision, recall, and F1-score. For a fraud detection model, I set a threshold that achieves 95% recall while keeping false positives below 5%. I also test on a holdout set that's 20% of the data, ensuring the model generalizes well. This step prevents costly errors in production, though it requires careful tuning to balance false positives and negatives.
+## Step 1: Input Processing
+I dump raw materials into a structured directory. Each piece gets a unique ID, timestamp metadata, and source tags. Simple bash scripts rename files and update a master index. I use `ripgrep` for searching and `fzf` for fuzzy finding when I need to pull specific assets.
 
-## Deployment
-Deployment is where the workflow meets reality. I containerize the model with Docker and deploy it via AWS SageMaker, which handles scaling automatically. The endpoint processes 100 requests per second with 99.9% uptime. I use Flask for the API layer, which connects the model to the application. The main trade-off is latency — real-time applications may need model optimization to meet response time requirements under 200ms.
+## Step 2: Initial Draft Generation
+For writing, I prompt Claude with a clear structure: "Write a 1200-word article about X for a technical audience. Include three concrete examples, explain the underlying mechanism, and end with actionable next steps." I always specify length and tone upfront—that's where most people waste time.
 
-## Monitoring and Maintenance
-Post-deployment, I monitor model drift using tools like Evidently AI. When performance drops by more than 2%, I trigger a retraining cycle using new data. This ensures sustained accuracy without manual intervention. The only consistent limitation is the need for continuous data updates, which can strain resources if the data pipeline isn't robust.
+## Step 3: Multi-Stage Review
+First pass: I let a local Llama model check for obvious errors. Second pass: I run the text through a readability analyzer and trim anything scoring below 60 on the Flesch-Kincaid scale. Third pass: I manually read it aloud. If I stumble, I rewrite that sentence.
 
-This workflow has remained unchanged for years because it prioritizes reliability over novelty. Every step is designed to be repeatable, scalable, and focused on delivering measurable business value — whether deployed tomorrow or five years from now.
+## Step 4: Output Formatting
+I pipe everything through a series of markdown processors that handle code syntax highlighting, link validation, and image optimization. ImageMagick takes care of thumbnail generation with consistent sizing and watermarks.
+
+## Step 5: Deployment Pipeline
+A simple GitHub Action triggers when I merge to main. It builds the final HTML, pushes to my static site host, and sends me a Slack notification with the live URL. No fancy CI/CD platform—just Git hooks and shell scripts that do one thing well.
+
+The biggest limitation I've learned to accept? AI workflows aren't fire-and-forget. They require constant calibration. When OpenAI changed their token limits or when Claude updated their reasoning patterns, half my prompts stopped working. I've built monitoring scripts that flag when outputs drop below quality thresholds, but ultimately I check results manually. Automation saves hours, but it doesn't replace judgment.
+
+My current system generates about 15 pieces of content per week with roughly 2 hours of daily maintenance. That's 70% less time than my old manual process, but it took three iterations to get there. The key was treating each component as replaceable rather than perfect. When I find a better tool, I swap it in without rebuilding everything around it.
+
+What works for me might not work for you. Start with one task, document your prompts, and measure the time savings. Then expand outward. The goal isn't building the most sophisticated AI stack—it's creating something reliable enough that you forget it's there until you need it.
