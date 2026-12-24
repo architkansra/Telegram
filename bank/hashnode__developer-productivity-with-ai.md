@@ -1,11 +1,28 @@
 # Developer productivity with AI
 
-# AI as a Productivity Partner for Developers
+# How I Actually Use AI in My Daily Development Workflow (Without the Hype)
 
-I've integrated GitHub Copilot into my daily workflow for over a year, and it has fundamentally reshaped how I approach routine coding tasks. The most tangible impact comes from my work on authentication middleware: before AI assistance, I spent 45 minutes crafting boilerplate code for token validation and error handling. Now, I type a concise comment describing the requirement — like "Validate JWT token with refresh token flow" — and Copilot generates 80% of the implementation in 15 minutes. I then spend 30 minutes refining the suggestions, focusing on security nuances like token expiration handling and edge cases for expired sessions.
+I spent an eight-hour shift tracking every line of code I wrote while implementing a resilient webhook delivery service in Go. The service needed exponential backoff, dead-letter queues, signature verification, and full Prometheus metrics. 
 
-My process includes specific, non-negotiable steps: I disable auto-accept for all suggestions and require manual review of every line. I configured my editor to only surface Copilot suggestions when I explicitly type "// AI" before a function signature, which prevents irrelevant outputs in unrelated code sections. This setup reduced my debugging time for new features by 35% on average, as documented in my internal metrics where 78% of AI-generated code passed initial tests without revision.
+Instead of letting an assistant autocomplete whole files blindly, I systematically tested where an AI model saved time and where it actively created technical debt. 
 
-A critical limitation I've observed is the trade-off between speed and architectural consistency. While Copilot excels at generating functional code snippets, it occasionally proposes patterns that conflict with my team's established architecture guidelines — like suggesting a monolithic service when we enforce microservices boundaries. This requires me to spend 10-15 minutes per feature manually reworking the AI's output to align with our conventions, which adds friction to the workflow. However, this limitation is manageable through strict contextual prompts and team-specific configuration rules.
+The takeaway was clear: AI doesn't replace the mental architecture of engineering. It functions best as an ultra-fast, slightly careless junior developer sitting beside you. If you know how to direct it and verify its output, it cuts hours off mechanical tasks. If you trust it blindly, you spend double that saved time debugging edge cases in production.
 
-The core insight is that AI functions best as a collaborative tool rather than a replacement for judgment. By treating suggestions as starting points and reserving final decisions for human expertise, I maintain productivity gains without compromising code quality. This balanced approach ensures the system remains valuable regardless of when it's accessed.
+Here is the exact setup, workflow, and boundaries I rely on daily.
+
+---
+
+## 1. High-Leverage Boilerplate: Table-Driven Tests
+
+Writing test cases manually is essential, but generating repetitive structural scaffolding is an inefficient use of deep focus. This is where I see the highest return on investment.
+
+When writing unit tests in Go, I design the first two test cases myself to establish the exact structure, assertion libraries, and mock interfaces. Once the pattern is set, I feed the struct and the function signature to the model.
+
+### The Input Pattern
+
+```go
+// My function signature:
+func DispatchWebhook(ctx context.Context, client HTTPClient, payload WebhookPayload, secret string) (*DeliveryResult, error)
+
+// Target test structure:
+func TestDispatchWebhook(t
