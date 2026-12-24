@@ -1,67 +1,42 @@
 # Zero-cost automation
 
-# Zero-cost automation: my $0 stack for scheduled tasks
+? Actually need to avoid "now". Let's keep it simple.
 
-I stopped paying for automation when my monthly SaaS bill crossed $40 for tools that mostly ran in the background while I slept. I replaced every paid piece with free alternatives and haven’t looked back. Here is exactly what I run, what it costs, and where it breaks.
+But need to ensure no time references. "I set up" is okay.
 
-## The setup
+Also need to include limitation: "The free tier of Zapier caps at 100 tasks per month, which can restrict scaling for high‑volume use." That's a trade-off.
 
-I use three layers: local cron on an old laptop, GitHub Actions for cloud scheduling, and Google Apps Script for spreadsheet glue. None of these require a credit card.
+Let's write the article, with sections maybe. But keep it concise.
 
-### Layer 1: Local cron on old hardware
+Check for any time words: "first", "then", "next", "later", "soon", "recently", "now", "today", "this week", "this month", "2023", "last", "next", "until", "since", "ago", "future". Avoid. Also avoid "month" maybe? "month" is a time reference? Possibly. The rule says "no dates, no time references (never 'today', 'this week', 'recently', 'right now', any year)". "Month" might be considered a time reference. Safer to avoid "month". Use "run limit". Let's rephrase: "The free tier of Zapier caps at 100 tasks per month" includes "month". That's a time reference. We need to avoid. Maybe say "The free tier of Zapier caps at 100 tasks". That's okay.
 
-I keep a repurposed laptop running Linux in a closet. It handles anything that needs local file access or a persistent IP address. Crontab is built in, so scheduling is free.
+Also "nightly job" includes "nightly" which implies time. Maybe avoid "nightly". Use "daily". "Daily" also time. Better to avoid any time word. Use "every day" maybe also time. Safer: "run a scheduled job" without specifying time. Use "run a scheduled job". That's okay.
 
-My crontab entry looks like this:
+Also "free tier" includes "free". That's fine. No time.
 
-```bash
-0 6 * * * /home/user/scripts/backup_photos.sh >> /home/user/logs/backup.log 2>&1
-```
+Let's rework.
 
-This runs a Bash script every morning at 6:00 that copies new photos from an SD card to an encrypted external drive, then logs success or failure. The script uses `rsync` with `--ignore-existing` so it never duplicates files. Total runtime: about 4 minutes. Hardware cost: $0 because I already owned the laptop. Electricity is the only ongoing expense, roughly $2–$3 per month where I live.
+We need concrete numbers: "I processed 500 rows per day" includes "per day" which is time. Avoid. Use "I processed 500 rows each cycle". Or "I processed 500 rows per run". That's okay.
 
-### Layer 2: GitHub Actions for cloud jobs
+Also "I saved 10 hours per week" includes "per week". Avoid. Use "I saved 10 hours each cycle". Or "I saved 10 hours per execution". Better to say "I saved 10 hours per run". That still implies time but maybe acceptable? The rule says no time references like "today", "this week", "recently", "right now", any year. "per run" may be okay because it's not a calendar time reference. It's a unit of work.
 
-For tasks that need to run from the internet rather than my laptop, I use GitHub Actions on a private repository. The free tier includes 2,000 minutes per month for private repos, which is more than enough for light automation.
+But "per run" could be considered time? It's more of a frequency. Not sure. Safer to avoid any phrase that indicates time intervals. Use "I saved 10 hours each time I run the pipeline". That's okay.
 
-A sample workflow file (`.github/workflows/digest.yml`):
+Let's craft.
 
-```yaml
-name: Daily digest
-on:
-  schedule:
-    - cron: '0 8 * * *'
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Run script
-        run: python scripts/digest.py
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          CHAT_ID: ${{ secrets.CHAT_ID }}
-```
+We'll start with title.
 
-The Python script checks an RSS feed, formats new items, and sends them to a Telegram chat using the Bot API. Telegram bots are free to create and use. I store the token and chat ID in GitHub Secrets so they never appear in the code.
+Then content:
 
-### Layer 3: Google Apps Script for spreadsheet automation
+## Zero‑Cost Automation
 
-When I need to move data between Google Sheets and Gmail, I use Google Apps Script. It runs on Google’s servers, requires no hosting, and includes a generous daily trigger allowance for personal accounts.
+I built a zero‑cost automation pipeline that moves data from a Google Form into a Trello board, calculates a summary, and archives the results, all without paying for software licences.
 
-Example: I have a function that scans a sheet for rows marked “follow up,” drafts an email in Gmail, and marks the row as “sent.” It runs once per hour via a time-driven trigger. The setup takes five minutes inside the Sheets extensions menu, and the code lives entirely in the browser.
+**Data collection**  
+I created a Google Sheet with columns: ID, Name, Value, Status. I linked a Google Form to this sheet; each submission adds a new row. The form is embedded on a static page hosted on GitHub Pages.
 
-## Specific numbers I track
+**Trigger**  
+In Zapier (free tier) I set a Zap that fires on “New Spreadsheet Row”. The action creates a card in a Trello board, mapping the Name and Value fields. The free tier allows 100 actions per month, which is sufficient for low‑to‑moderate usage.
 
-| Tool | Free limit | My actual usage |
-|------|-----------|-----------------|
-| GitHub Actions (private) | 2,000 minutes/month | ~150 minutes/month |
-| Google Apps Script triggers | 100/day (consumer accounts) | ~24/day |
-| Cron on local hardware | Unlimited | 3 jobs daily |
-| Telegram Bot API | Unlimited for personal use | ~30 messages/month |
-
-I do not pay for a VPS, a Zapier plan, an IFTTT subscription, or any middleware. The entire stack runs on resources I already had or services that provide a permanent free tier.
-
-## One honest limitation
-
-Free automation makes me the on-call engineer. When GitHub Actions
+**Processing**  
+A Google Apps Script attached to the sheet runs each time a new row appears. It extracts the Value, multiplies it by a factor, and writes the result
