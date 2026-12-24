@@ -384,16 +384,19 @@ async def schedule_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         import posting_schedule
 
         s = posting_schedule.current_status()
-        batch = "\n".join(f"  {i+1}. {b}" for i, b in enumerate(s.get("batch", []))) or "  (khali)"
-        mode = "🟢 POSTING WINDOW" if s.get("in_window") else "🌙 PREP MODE (7 PM ke baad next-day clips)"
         posted = s.get("posted_today") or {}
         posted_txt = "\n".join(f"  ✅ {k} → {v.get('platforms', '?')}" for k, v in posted.items()) or "  (abhi koi nahi)"
+        pending = s.get("pending_approval") or {}
+        pending_txt = f"  {pending.get('campaign')} ({pending.get('id')})" if pending else "  (koi pending nahi)"
+        failed = s.get("failed_campaigns") or {}
+        failed_txt = "\n".join(f"  ❌ {v.get('brand', k)} — {v.get('reason', '?')}" for k, v in failed.items()) or "  (koi fail nahi)"
         await update.message.reply_text(
-            "📅 POSTING SCHEDULE (3-7 PM IST, 4 slots)\n"
-            f"🕐 Abhi: {s.get('now_ist')} IST — {mode}\n"
-            f"🎯 Aaj ka batch:\n{batch}\n"
-            f"✅ Slots done: {s.get('slots_posted', 0)}/4\n"
+            "📅 POSTING SCHEDULE (unlimited daily posts)\n"
+            "🔒 Owner Yes/No approval zaroori | 1 post/campaign/day | 90 min gap\n"
+            f"🕐 Abhi: {s.get('now_ist')} IST\n"
             f"Posted:\n{posted_txt}\n"
+            f"⏳ Approval:\n{pending_txt}\n"
+            f"Failed:\n{failed_txt}\n"
             f"📚 Queue: {s.get('queue_len', 0)} campaigns | pointer: {s.get('pointer', 0)}"
         )
     except Exception as exc:
@@ -685,6 +688,26 @@ def _campaign_markup_after_press(markup, callback_data: str):
     return InlineKeyboardMarkup(rows) if rows else None
 
 
+async def _clip_approval_callback(query, bot) -> None:
+    if not _is_owner_press(query):
+        _reject_stranger_button(query)
+        try:
+            await query.answer("🔒 Sirf owner approval kar sakta hai", show_alert=False)
+        except Exception:
+            pass
+        return
+    import posting_schedule
+
+    action, approval_id = query.data.split(":", 1)
+    await posting_schedule.handle_callback(
+        action,
+        approval_id,
+        query=query,
+        bot=bot,
+        owner_verified=True,
+    )
+
+
 async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     query = update.callback_query
     try:
@@ -729,6 +752,9 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
                 f"button fail ({action}): {type(exc).__name__}: {str(exc)[:120]}",
                 heal="digest agli cycle me dobara aayega",
             )
+        return
+    if action in ("clipapprove", "clipreject"):
+        await _clip_approval_callback(query, context.bot)
         return
     try:
         await resolve_and_reply(query, action, target_id, context.bot)
@@ -855,6 +881,9 @@ async def process_update(update: Update, bot) -> None:
             from types import SimpleNamespace
 
             await on_button(update, SimpleNamespace(bot=bot))
+            return
+        if action in ("clipapprove", "clipreject"):
+            await _clip_approval_callback(query, bot)
             return
         await resolve_and_reply(query, action, proposal_id, bot)
     if update.effective_message is not None and update.effective_message.text:

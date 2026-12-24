@@ -3,7 +3,7 @@ import os
 import tempfile
 import unittest
 from datetime import datetime, timezone
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import clip_pipeline
 
@@ -201,6 +201,41 @@ class ClipPipelineTest(unittest.TestCase):
             self.assertEqual(len(rows), 1)
             self.assertEqual(rows[0]["out"], "new.mp4")
             self.assertEqual(rows[0]["caption"], "new.txt")
+
+    def test_improved_clip_uses_glitch_filter(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            commands = []
+            campaign = {"brand": "Test Brand", "rules": "", "description": ""}
+            video = {"video_id": "improved-1", "title": "Improved", "url": "https://example.com/v1"}
+
+            def fake_download(cmd):
+                output = cmd[cmd.index("-o") + 1]
+                with open(output, "wb") as handle:
+                    handle.write(b"video")
+                return Mock(returncode=0, stderr="")
+
+            def fake_cut(cmd, **kwargs):
+                commands.append(cmd)
+                with open(cmd[-1], "wb") as handle:
+                    handle.write(b"clip")
+                return Mock(returncode=0, stderr="")
+
+            with (
+                patch.object(clip_pipeline, "CLIPS_DIR", os.path.join(tmp, "clips")),
+                patch.object(clip_pipeline, "STATE_DIR", tmp),
+                patch.object(clip_pipeline, "_compliance_drawtext", return_value=[]),
+                patch.object(clip_pipeline, "_cookie_args", return_value=([], "")),
+                patch.object(clip_pipeline, "_run_yt_dlp", side_effect=fake_download),
+                patch.object(clip_pipeline.subprocess, "run", side_effect=fake_cut),
+                patch.object(clip_pipeline.campaign_compliance, "validate_caption", return_value=[]),
+                patch.object(clip_pipeline.campaign_compliance, "caption_extras", return_value=[]),
+                patch.object(clip_pipeline.campaign_compliance, "validate_clip", return_value=([], [])),
+                patch.object(clip_pipeline, "_purge_failures"),
+            ):
+                result = clip_pipeline.make_clip(campaign, video, improved=True)
+            self.assertIsNotNone(result)
+            video_filter = commands[0][commands[0].index("-vf") + 1]
+            self.assertTrue(video_filter.startswith("deinterlace,hqdn3d,"))
 
 
 if __name__ == "__main__":

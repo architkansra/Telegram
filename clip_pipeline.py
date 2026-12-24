@@ -389,7 +389,7 @@ def _piped_download(video: dict, tmp: str) -> bool:
     return False
 
 
-def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | None:
+def make_clip(campaign: dict, video: dict, _team_retry: bool = False, improved: bool = False) -> dict | None:
     vid = video.get("video_id")
     if not vid:
         return None
@@ -484,7 +484,7 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
             return None
     base_filter = "scale=1080:1920:force_original_aspect_ratio=decrease:flags=lanczos,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:black,setsar=1"
     drawtext = _compliance_drawtext(campaign, video)
-    video_filter = base_filter + ("," + ",".join(drawtext) if drawtext else "")
+    video_filter = ("deinterlace,hqdn3d," if improved else "") + base_filter + ("," + ",".join(drawtext) if drawtext else "")
     cut_cmd = [
         _ffmpeg_bin(),
         "-y",
@@ -514,8 +514,8 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
     ]
     cut = subprocess.run(cut_cmd, capture_output=True, text=True, timeout=300)
     warnings = []
-    if cut.returncode != 0 and drawtext:
-        warnings.append("drawtext fail; on-screen disclosure/hook manually verify karo")
+    if cut.returncode != 0 and (drawtext or improved):
+        warnings.append("drawtext/glitch filter fail; safer re-encode try hua")
         cut_cmd[cut_cmd.index("-vf") + 1] = base_filter
         cut = subprocess.run(cut_cmd, capture_output=True, text=True, timeout=300)
     try:
@@ -543,12 +543,14 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
     return {"out": out_path, "caption": caption_path, "cached": False, "warnings": warnings}
 
 
-def ready_clips(limit: int = 10) -> list[dict]:
+def ready_clips(limit: int | None = 10) -> list[dict]:
+    if limit is not None and limit <= 0:
+        return []
     out = []
     for m in reversed(_load_manifest()):
         if m.get("status") == "ready_to_post" and not _clip_entry_errors(m):
             out.append(m)
-            if len(out) >= limit:
+            if limit is not None and len(out) >= limit:
                 break
     return out
 
@@ -571,7 +573,48 @@ def mark_posted(campaign: str, video_id: str) -> None:
             pass
 
 
-def run_once(max_clips: int = 1, preferred_brand: str = "", max_attempts: int = 3) -> dict:
+def reject_clip(campaign: str, video_id: str, reason: str = "") -> bool:
+    entries = _load_manifest()
+    removed = []
+    kept = []
+    for entry in entries:
+        if (
+            entry.get("campaign") == campaign
+            and entry.get("video_id") == video_id
+            and entry.get("status") == "ready_to_post"
+        ):
+            removed.append(entry)
+        else:
+            kept.append(entry)
+    if not removed:
+        return False
+    try:
+        os.makedirs(STATE_DIR, exist_ok=True)
+        with open(MANIFEST_PATH, "w", encoding="utf-8") as handle:
+            for entry in kept:
+                handle.write(json.dumps(entry) + "\n")
+    except OSError:
+        return False
+    clips_root = os.path.abspath(CLIPS_DIR)
+    for entry in removed:
+        for key in ("out", "caption"):
+            path = entry.get(key) or ""
+            if not path:
+                continue
+            try:
+                absolute = os.path.abspath(path)
+                if os.path.commonpath((clips_root, absolute)) != clips_root:
+                    continue
+                if os.path.isfile(absolute):
+                    os.remove(absolute)
+            except (OSError, ValueError):
+                continue
+    if reason:
+        errorbox.record_event("clip_rejected", "clip_pipeline", f"{campaign}/{video_id}: {reason[:160]}")
+    return True
+
+
+def run_once(max_clips: int = 1, preferred_brand: str = "", max_attempts: int = 3, improved: bool = False) -> dict:
     tg = targets()
     if preferred_brand:
         preferred = [t for t in tg if t["campaign"].get("brand", "").lower() == preferred_brand.lower()]
@@ -592,7 +635,10 @@ def run_once(max_clips: int = 1, preferred_brand: str = "", max_attempts: int = 
             break
         attempts += 1
         start = time.monotonic()
-        result = make_clip(t["campaign"], t["video"])
+        if improved:
+            result = make_clip(t["campaign"], t["video"], improved=True)
+        else:
+            result = make_clip(t["campaign"], t["video"])
         if not result:
             continue
         key = (t["campaign"].get("brand", ""), t["video"].get("video_id", ""))
@@ -609,6 +655,8 @@ def run_once(max_clips: int = 1, preferred_brand: str = "", max_attempts: int = 
             "title": t["video"].get("title", ""),
             "url": t["video"].get("url", ""),
             "join_url": t["campaign"].get("join_url", ""),
+            "ppsy_url": t["campaign"].get("ppsy_url", ""),
+            "quality_check_url": t["campaign"].get("quality_check_url", ""),
             "sources": t["campaign"].get("sources", []),
             "rules": t["campaign"].get("rules", ""),
             "description": t["campaign"].get("description", ""),
