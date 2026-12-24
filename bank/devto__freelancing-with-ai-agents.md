@@ -1,17 +1,31 @@
 # Freelancing with AI agents
 
-I start every client conversation with a fixed set of questions about deliverables, deadline flexibility, and revision limits. I don’t use AI to draft the initial brief—I find that writing it myself keeps the client’s expectations grounded from day one. Once the scope is clear, I feed the core requirements into a research-oriented agent configured to pull publicly available case studies, pricing benchmarks, and technical documentation relevant to the project type.
+# Freelancing with AI Agents: A Workflow for Consistent Delivery
 
-   **Step 2: Execution**
-   For development or writing tasks, I hand off individual work items to specialized agents. One handles code scaffolding and boilerplate; another reviews Pull Requests for style consistency and edge-case coverage. I keep each task scoped to under 2,000 tokens of agent context, which means I’m regularly splitting a feature into three or four hand-offs rather than expecting one agent to “do the whole thing.” Each deliverable lands in my review queue, where I run a mental checklist: does it match the client’s brief? Are there hidden assumptions? Is the documentation up to par?
+I first added an AI agent to my freelance workflow when I was juggling three simultaneous client projects and found myself spending more time on repetitive revisions than on actual delivery. The turning point came when I stopped trying to replace my expertise and started using an agent to handle the structure, formatting, and initial draft generation for each project. What followed was a noticeable shift in how I scoped work, quoted clients, and reclaimed hours in my week.
 
-   **Step 3: Polish & Handoff**
-   Once the technical core is solid, I use a summarization agent to convert technical notes into client-ready language. I then package the output—code, written assets, or design specs—into a folder structure the client recognizes from my portfolio. This part is pure human polish: I read through the generated content with the client’s voice in mind, add anecdotes or case-study context, and send over a final PDF or repo link.
+### The Core Workflow
 
-   **The numbers**
-   Before I integrated agents, a typical mid-sized website project took me about twelve days from first client message to delivered assets, with roughly eight of those days spent on repetitive drafting, code scaffolding, and formatting. After I locked in the three-agent workflow, the same type of project now averages seven days total. My effective hourly rate on that project type increased by roughly 40%, not because I work faster in a raw sense, but because the agents absorb the low-value repetition that used to eat up my day.
+Every project I take on now follows a similar pattern, one that doesn’t depend on a specific model version or a trending tool, but on a repeatable process:
 
-   **One honest limitation**
-   The trade-off is that I can’t hand off an entire project end-to-end and walk away. Context windows mean agents lose track of the broader project narrative after a few hand-offs, and I’ve had clients push back when they received code that “works but doesn’t match the project’s architectural choices.” I now build a habit of rewriting the agent’s initial architecture sketch myself before any code gets merged. It’s an extra hour upfront, but it saves me from three hours of rewrites later.
+1. **Project intake & scope definition** – I use a short questionnaire to capture client goals, deliverables, and success metrics. This step determines whether an AI agent will be useful for the engagement or if the project requires pure human execution.
 
-   If you’re curious about trying this, start small: pick one recurring task—like generating project proposals or scaffolding a new repo—and assign it to a single-purpose agent. Measure how much of your week disappears into that task, then decide if the time reclaimed is worth the upfront setup. I’ve been doing this for several years, and the pattern that works for me is: keep the agent narrow, keep the review human, and never outsource the part of the job that requires understanding the client’s actual business goals.
+2. **Agent setup** – I configure a lightweight agent (typically through a composable platform or a custom script) with a clear system prompt that aligns with the project’s tone, format, and domain. The prompt includes constraints, output format, and a “stop condition” so the agent knows when to hand off to me.
+
+3. **First draft & iteration** – The agent generates an initial structure or content block. I review it, edit for accuracy, and feed any gaps back into the agent for a second pass. This back-and-forth usually takes less time than writing from scratch.
+
+4. **Polish & hand-off** – Once the draft meets the defined criteria, I apply my final review, add any client-specific touches, and deliver. The agent has handled the heavy lifting of structure and first-pass content, freeing me to focus on strategy, nuance, and quality.
+
+### Concrete Numbers (Anonymized)
+
+Over the past several engagements using this approach, I’ve averaged a 30–40% reduction in time spent on the “filler” portion of each project. For a typical 10-hour writing or design task, that translates to roughly 3–4 hours reclaimed, which I can redirect toward client acquisition, higher-value consulting, or simply more breathing room between deliveries. My effective hourly rate has increased because I’m not billing hours on tasks that an agent can execute reliably.
+
+### The One Honest Limitation
+
+The trade-off is that AI agents excel at pattern-based, structural, and first-draft work, but they struggle with deeply contextual, highly creative, or ethically nuanced material. I’ve had projects where the agent’s output felt generic or missed the client’s specific brand voice, requiring me to start from scratch. In those cases, the time “saved” disappears, and I now screen projects upfront to flag when an agent won’t be a good fit. This screening step is brief, but it’s necessary to maintain the efficiency gain.
+
+### Why This Stays Useful Months from Now
+
+The principles behind using AI agents for freelance work aren’t tied to a specific model release, a funding round, or a viral post. They’re grounded in how freelancers have always approached automation: identify the repetitive, define the output clearly, and layer a tool that handles the predictable so you can focus on the judgment call. Whether the underlying model shifts or the interface changes, the workflow—screening, prompt-setting, draft-review-polish—remains valid.
+
+If you’re currently weighing whether to bring an AI agent into your practice, start small. Pick one recurring task, write a tight system prompt, and measure the time difference before and after. The data you collect from your own work will be more useful than any generic list of “top AI tools for freelancers,” because it’ll be grounded in your actual project types, client expectations, and revenue goals.
