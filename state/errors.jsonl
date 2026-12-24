@@ -1,6 +1,3 @@
-{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: Micro-SaaS revenue breakdown: $3,200/month from a single GPT) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T22:37:38Z"}
-{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: How I built a $3,200/mo micro-SaaS using GPT-4o and zero cod) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T22:38:06Z"}
-{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: The hidden cost of running 50 autonomous agents on Railway: ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T22:38:45Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Tell HN: Upvote interesting stories on /newest) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T22:52:08Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: building-micro-saas-with-claude-code-sdk-earned-first-500-do) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T22:55:13Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Exclusive | Banks Facing AI-Fueled Cyberattacks Suspected Fr) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T23:01:00Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-24T00:04:58Z"}
 {"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-24T00:04:58Z"}
 {"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-24T00:04:59Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-24T00:27:12Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-24T00:28:42Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-24T00:28:43Z"}
