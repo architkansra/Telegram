@@ -1,59 +1,60 @@
 # Freelancing with AI agents
 
-# How I Run a Solo Freelance Practice with AI Agents
+# I Replaced 60% of My Freelance Workflow with AI Agents — Here's the Exact Stack
 
-I used to spend roughly twelve hours every week on proposals, follow-up emails, and status updates. I closed about two projects a month. The work itself was fine, but the surrounding admin ate the hours that should have gone to billable delivery.
+I've been freelancing for four years. Roughly eighteen months ago I started handing routine work to AI agents instead of doing it myself. My billable hours went up, my hours-worked stayed flat, and my client complaints stayed at zero — but only after I got ruthless about where I let the agent touch the deliverable and where I kept my hands on it.
 
-About eighteen months into that pattern, I stopped trying to "use AI" as a chatbot and started treating it as a set of agents: small, scoped automations that could read a trigger, make a decision, and take an action without me in the loop. That shift is what let me go from two projects a month to five or six, without hiring help.
+This is the actual setup, with numbers.
 
-Here is the exact setup I run today, the numbers behind it, and the one trade-off I have not been able to engineer away.
+## What I Automated vs. What I Didn't
 
-## What I mean by "agent" (and what I do not)
+I split every project into three buckets.
 
-An agent is not a prompt I type into a chat box. In my practice, an agent is a workflow with three parts:
+**Bucket 1 — Agent does it, I review.** First drafts of blog posts, code scaffolding, test generation, SEO meta descriptions, email sequences, meeting summaries, invoice line-item descriptions. This is about 60% of my total output hours.
 
-1. A trigger (a new lead form, a paid invoice, a calendar event).
-2. A model that interprets the trigger and drafts an action.
-3. An integration that executes the action (sends an email, creates a task, updates a record).
+**Bucket 2 — Agent assists, I write.** Architecture decisions, client-facing strategy docs, pricing proposals, anything that requires knowing the client's unstated priorities. The agent drafts, I rewrite 70%+.
 
-If a human still has to copy-paste the output, it is not an agent. It is a template with extra steps.
+**Bucket 3 — Hands only.** Final client calls, contract negotiation, debugging production incidents at 2am, anything where being wrong costs more than being slow.
 
-I run four agents. Each one maps to a stage of the client lifecycle.
+The mistake I made early on was letting agents into Bucket 3. I let an agent draft a revision to a client's pricing model. It was internally consistent and mathematically correct. It was also tone-deaf to the fact that this particular client had already rejected a similar structure twice. I had to eat two hours of awkward repair conversation.
 
-## Agent 1: Lead triage and proposal drafting
+## The Stack
 
-**Trigger:** A submission on my contact form (Typeform).
+**Claude Code** for anything in a terminal. I use it for scaffolding new projects, writing tests, refactoring. I keep a `CLAUDE.md` file in every repo with project-specific rules — "always use Tailwind, never inline styles, prefer Server Components." Without that file, output quality drops noticeably. With it, I accept roughly 80% of generated code unchanged.
 
-**What it does:** An n8n workflow catches the submission, pulls the company domain, and sends a structured prompt to Claude. The model returns a one-paragraph qualification summary, a suggested project tier (small / medium / large), and a draft proposal in my voice. The draft lands in a Notion database with a status of "Needs review."
+**Cursor** for editing. I use it as a smart autocomplete more than a chat interface. The tab-completion is where the time savings live; the chat is where I get into trouble if I'm not careful.
 
-**Time saved:** I used to spend thirty minutes per proposal. I now spend eight minutes reviewing and editing. At twelve proposals a week, that is roughly four and a half hours back.
+**n8n** for glue. I self-host it on a $6/month VPS. Workflows: new Stripe payment → create Notion project page → send welcome email → schedule first call. Another one: client uploads file to a shared Dropbox folder → agent summarizes it → summary lands in Slack. These two workflows alone save me about four hours a week.
 
-**Concrete numbers:** My close rate moved from about one in six to about one in three, mostly because I stopped sending generic proposals. The agent forces me to answer three qualification questions before anything goes out, which filtered out clients who were never going to pay.
+**A custom agent built on the Anthropic API** for content drafting. It's a Python script — about 400 lines — that takes a brief, pulls context from a vector store of my past writing, and produces a first draft. It is not magic. It is a well-prompted API call with retrieval. I spent three weeks tuning the prompt. The retrieval piece matters more than the model choice.
 
-## Agent 2: Onboarding and kickoff
+## Pricing
 
-**Trigger:** A signed contract and first invoice paid in Stripe.
+I did not lower my rates. This is important.
 
-**What it does:** The workflow creates the client in Airtable, generates a project channel in Slack, schedules a kickoff call through Calendly, and sends a welcome email with a link to a shared Notion workspace. It also creates three default tasks: "send NDA," "collect brand assets," "confirm timeline."
+Clients are not paying for keystrokes. They are paying for judgment, accountability, and someone who answers the phone. My rates went *up* 15% after I had six months of agent-assisted work to show as portfolio. Faster delivery + same quality = premium positioning, not discount.
 
-**Time saved:** About forty-five minutes per new client. More importantly, nothing gets forgotten. Before this, I missed sending the asset request on roughly one in four onboardings, which delayed projects by a week.
+I do not tell clients which parts were agent-drafted. I tell them I use AI tools as part of my workflow, the same way I use linters and test runners. Nobody has ever asked for a line-by-line breakdown. If they did, I would provide it.
 
-## Agent 3: Weekly status reports
+## The Honest Limitation
 
-**Trigger:** Every Friday at 4 PM (scheduled cron in n8n).
+Agents are bad at *taste*.
 
-**What it does:** The agent reads the Airtable project board, pulls completed tasks from the past seven days, and drafts a status email per active client. It includes what shipped, what is blocked, and what is next. I review each one before it sends.
+They will produce something that is correct, complete, and competent. They will not produce something that is *distinctive*. Every blog post an agent drafts reads like every other blog post an agent drafted. Every code scaffold has the same shape. This is fine for 60% of my work. It is disqualifying for the other 40%.
 
-**Time saved:** An hour and a half per week. The real win is consistency. Clients who receive weekly updates renew at a higher rate; I saw renewals move from roughly sixty percent to roughly eighty percent after I made the reports automatic and reliable.
+The trade-off: I spend the time I save on Bucket 1 work doing more Bucket 2 and Bucket 3 work at higher quality. If I instead used the time to take on more Bucket 1 volume, I would be competing on price with people who are just running agents with no review. That is a race to the bottom and I will not run it.
 
-## Agent 4: Invoice chasing
+## Numbers, If You Want Them
 
-**Trigger:** An invoice in Stripe that is seven days past due.
+- Roughly 35 hours/week total work, of which ~21 are agent-assisted
+- ~$8,400/month revenue at current rates
+- Tool costs: ~$45/month (API usage, n8n hosting, Cursor subscription)
+- Time saved vs. pre-agent baseline: ~12 hours/week, reinvested into client strategy work and one personal project
 
-**What it does:** Sends a polite, specific reminder that references the project name and the deliverable tied to that invoice. If it is still unpaid at fourteen days, it escalates to a slightly firmer tone and adds a task for me to call.
+## If You're Starting
 
-**Time saved:** I no longer forget to chase. Late payments dropped from about one in five invoices to about one in twelve.
+Do not build a custom agent first. Use Claude Code or Cursor for two weeks on real client work. Notice which tasks you keep correcting the same way. *Those* corrections become your prompt instructions. Then automate. The agents are only as good as the rules you write for them, and you cannot write good rules until you've felt the failure modes yourself.
 
-## The stack I actually use
+Start with one workflow. n8n is overkill at first — Zapier or Make works fine for a single chain. Add complexity only when a workflow breaks in a way that costs you money.
 
-- **n8n** (self-hosted on a $6/month VPS) for orchestration. I chose self-hosted because per-execution pricing on Zapier
+And keep a kill switch. Every automated workflow I run has a manual override I can hit in under thirty seconds. I have used it twice. Both times it saved a client relationship.
