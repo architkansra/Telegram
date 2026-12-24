@@ -1,53 +1,45 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Sell
+# How I Use AI Agents to Design T-Shirts for Passive Sales
 
-I stopped drawing every tee design by hand and switched to an agent-based workflow. Instead of prompting one image at a time, I run a small chain of AI agents that handle research, concept generation, variation, and file prep. The result is a repeatable system for uploading print-on-demand designs without spending hours in a graphics editor.
+I started using AI agents to handle tee design after I realized I was spending more time editing pixels than listing products. An AI agent, in my setup, is a chained set of prompts that moves from niche research to finished print-ready art without me redrawing every element.
 
-Here is exactly how I do it, with the tools and numbers I use.
+Here is the exact workflow I run, with the tools and numbers I use.
 
-## What I mean by an AI agent
+## Step 1: Pick a micro-niche with proven demand
 
-A single prompt gives you one image. An agent gives you a workflow. I use one agent to scan for underserved micro-niches, a second agent to generate design concepts based on those niches, and a third agent to build color variations and mockup-ready files. The human still makes the final call, but the agents do 80 percent of the repetitive production.
+I search Pinterest and Etsy for specific phrases like "vintage gardening" or "minimalist dog dad." I only move forward if I see at least three listings with hundreds of reviews and few direct copies. I keep a spreadsheet with the keyword, estimated monthly views, and the top three competing price points.
 
-## My tool stack
+If a niche looks viable, I note the common visual style—hand-drawn line art, bold typography, muted color palettes—and feed those details into the agent.
 
-- **Midjourney** for initial concept art
-- **Vectorizer.ai** or **Adobe Illustrator** for converting raster to clean vector paths
-- **Canva** or **Adobe Photoshop** for final layout and mockup placement
-- **Printify** or **Printful** for print-on-demand fulfillment
-- **Pinterest** for driving traffic to the listings
+## Step 2: Let the agent draft design briefs
 
-## Step-by-step process
+I feed the niche details into my AI agent with a strict template:
 
-**Step 1: Pick a micro-niche with buying intent**
+- Subject
+- Composition (centered chest print, pocket size, or full front)
+- Color palette (maximum three hex codes)
+- Style reference (line art, distressed vintage, flat vector)
+- Text instruction (exact phrase or "no text")
 
-I do not target "funny t-shirts." I target "funny t-shirts for night-shift librarians" or "minimalist hiking designs for Pacific Northwest trails." I look for niches where I can find at least 20 competing listings but none of them dominate the first page. A narrow niche means lower ad costs and higher conversion.
+The agent returns five prompt variations. I run them through an image generator set to 4500 by 5400 pixels at 300 DPI, which is the standard for most print-on-demand providers. I export everything as transparent PNG files in sRGB color space.
 
-**Step 2: Run the concept agent**
+## Step 3: Clean and prep the print files
 
-I feed the niche into a concept agent with a prompt like this:
+AI output almost always needs one manual pass. I open the best candidate in Photoshop or GIMP, check the edges for stray pixels, and make sure the transparent background is actually empty. I also verify that any text is spelled correctly and kerned tightly enough to survive printing on fabric.
 
-> Create a t-shirt graphic for [micro-niche]. Style: flat vector, maximum 6 colors, no gradients, centered composition, transparent background, 4500 x 5400 pixels at 300 DPI. Include negative space around the design. Avoid text unless the niche specifically requires it.
+I save a master file at full resolution and a web-sized JPEG at 1000 by 1500 pixels for the Pinterest pin.
 
-I generate 12 to 20 variations per niche. I keep the ones with clear silhouettes and high contrast.
+## Step 4: List on a print-on-demand platform
 
-**Step 3: Clean the file**
+I upload the design to Printful or Printify, select a unisex cotton tee, and set the retail price. My formula is base cost plus shipping plus a $12 to $15 profit margin. For a $10 base shirt, I usually list at $26 to $28.
 
-AI output is rarely print-ready. I import the best raster into Vectorizer.ai or Illustrator to trace it into paths. I check that the smallest line weight is at least 1 point so it survives screen printing or DTG (direct-to-garment) production. I remove stray pixels and expand all strokes.
+I write the product title using the exact keyword phrase from Step 1, and I add five to seven tags that match how shoppers actually search.
 
-**Step 4: Build color variations**
+## Step 5: Build the Pinterest pin
 
-I create three colorways from every approved design: one for light garments, one for dark garments, and one monochrome version. This takes 10 minutes per design in Illustrator and doubles my listing real estate without new concept work.
+I design the pin in Canva using a vertical 1000 by 1500 pixel template. The top 60 percent shows the tee mockup; the bottom 40 percent has a bold headline and the niche keyword. I publish it to a relevant board with a description that repeats the keyword naturally, then I link the pin directly to the product page.
 
-**Step 5: Mockup and list**
+One honest limitation: AI agents are fast at generating options, but they are bad at spelling and consistent brand style. I still have to proof every design and reject about half of what the agent produces. The trade-off is speed versus perfection—I trade some creative control for the ability to list twenty designs in the time it used to take me to finish one.
 
-I place the final vector on a Printify mockup using a front-center placement at 11 inches wide. I export the mockup as a 2000 x 2000 pixel square for Etsy or Shopify, and a 1000 x 1500 pixel vertical version for Pinterest. I write the title using the niche keyword plus a descriptive phrase, and I use 13 tags that mix broad and long-tail terms.
-
-**Step 6: Pin it**
-
-I design the Pinterest pin in Canva using the vertical mockup. I add a short headline overlay—three to five words max—and a brand watermark in the bottom corner. I link the pin directly to the product page. I aim for 3 to 5 pins per design over the first month, spaced across different boards.
-
-## Numbers I track
-
-- **
+When the system is running, the agent handles the research and drafting, I handle the quality check, and the print provider handles fulfillment. That separation is what makes the income passive after the initial setup.
