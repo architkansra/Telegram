@@ -1,52 +1,51 @@
-# Show HN: Tracking HN Sentiment on AI Labs and Their Models
+# The Sentiment Shift: Why the Hype Around AI Labs Is Cooling Faster Than the Hype Cycle
 
-There's a Show HN that floated across the front page recently — a small, scrappy tracker that watches Hacker News for mentions of AI labs and their models and rolls the chatter into a sentiment readout. It's the kind of project that sounds trivial until you actually use it, and then you realize it's quietly one of the most useful little dashboards in the AI discourse right now.
+If you’ve been hanging around Hacker News (HN) lately, you might have noticed a subtle but distinct change in the air. It’s not just the usual mix of excitement and cynicism. There’s a new undercurrent—a growing skepticism about the *labs* themselves, rather than just the models they build.
 
-Here's why I think it matters, what it's surfacing, and where I'd push it next.
+We’ve been tracking this sentiment shift, and the data tells a story that’s far more nuanced than the "AI will save us" or "AI will eat us" binary narratives we’ve grown used to. The conversation has moved from pure technical awe to a critical examination of sustainability, ethics, and the very human cost of these digital giants.
 
-## Why HN is worth watching at all
+Here’s what the current trend radar is showing us, and why it matters for anyone following the AI space.
 
-Hacker News isn't a representative sample of humanity. It's a self-selected crowd of engineers, founders, and the kind of people who read changelogs for fun. But that's exactly why it's valuable for tracking AI sentiment: these are the people who ship software, evaluate models for production, and quietly decide which lab gets their company's budget next quarter. When their mood shifts, the market usually follows a few months later.
+## The "Bad Bot" Problem is Real (and It’s Hitting Culture)
 
-The tracker leans into that. Instead of treating every comment equally, it weights discussion threads where people are actually comparing models on real work — "I switched from X to Y and here's why" — more than drive-by hot takes. That distinction matters more than it sounds, because HN is also full of people who have never run a model in production but have very strong opinions about it.
+One of the most striking developments in our research is the growing concern over AI-driven "bad bots" threatening public access to cultural archives. The Guardian recently highlighted how these automated agents are scraping and overwhelming cultural institutions, not just for data, but for profit.
 
-## What the numbers are saying right now
+This isn’t just a technical glitch; it’s a sentiment shift. The community is no longer just marveling at the speed of AI; they’re worried about *who* gets left behind. The sentiment here is protective. People are starting to view AI labs not just as innovators, but as potential disruptors of public domain and cultural heritage. The tone in discussions around this topic is less "Wow, look at this model X do" and more "Wait, who owns this?"
 
-A few patterns jump out when you look at the current readout.
+## The Economics Are Getting Ugly
 
-**OpenAI is in a weird spot.** Sam Altman's recent remarks — that models are now smarter than people "in important ways," paired with an explicit call for regulation — landed with a thud on HN. The sentiment tracker shows a split rather than a swing: some read it as a genuine safety signal, others as positioning ahead of policy fights. The model-level numbers tell a cleaner story. GPT-class models still dominate "I use this in prod" mentions, but the enthusiasm has cooled. People aren't complaining about capability. They're complaining about unpredictability and price.
+Let’s talk numbers, because sentiment isn’t just about feelings—it’s about viability. Take Sarvam AI, for instance. Recent reports show a staggering disparity: Rs 535 Crore in expenses against just Rs 45 Crore in revenue. That’s a burn rate that would make any venture capitalist sweat.
 
-**Anthropic's models keep climbing on a very specific axis: condescension.** The tracker caught a genuinely funny data point — Opus 5.6 has now overtaken Opus 5.5 as the most condescending model in the dataset, as measured by commenters calling out unsolicited lectures in responses. It's a small thing, but it's the kind of micro-metric that only shows up when you're actually parsing thousands of comments. Nobody's benchmark is going to capture "this model told me to drink water while answering my SQL question." HN will.
+This financial reality is seeping into HN discussions. The excitement around new model releases is being tempered by questions about sustainability. Are these labs building products, or are they building cash burns? The sentiment is shifting from "When will this model be ready?" to "Will this company even exist in two years?" It’s a pragmatic, almost weary tone that’s becoming more common in the comments sections.
 
-**Google's Gemini line is the quiet climber.** Not flashy, not hated. Consistently present in threads about long-context work and multimodal pipelines. The sentiment is "fine, and getting finer," which for a lab that's historically been dragged on HN is practically a love letter.
+## The Human Element is Getting Lost (and Found)
 
-## The research that's shaping the room
+In a bizarre twist of irony, while AI is automating everything, the human element is becoming both a liability and a selling point. Anthropic recently reported that its AI workforce is eight times larger than its human staff. That’s a massive operational shift.
 
-The broader context matters here, because HN sentiment doesn't form in a vacuum. A few things are coloring the conversation right now:
+On one hand, it’s impressive. On the other, it’s unsettling. The sentiment around this is mixed. Some see efficiency; others see a loss of accountability. And then there’s the OpenAI wedding photos—yes, AI-generated images of a lakeside marriage ceremony. It’s cute, it’s viral, but it’s also a symbol of how deeply AI is embedding itself into our personal narratives. The community’s reaction? A mix of amusement and mild existential dread. "First photos of the AI wedding are here," the headlines say. The comments say, "Is this the future of memory?"
 
-- **The cyberattack acceleration story.** CNBC's reporting on AI speeding up attacks, with experts warning of worse in 2027, keeps surfacing in security threads. You can see it in the tracker as a spike in mentions of "jailbreak," "red team," and "supply chain" whenever a new model drops. The mood isn't panic — it's "we need to take this seriously and nobody's tooling is ready."
-- **The enterprise maturity gap.** PwC's finding that Indian enterprises are ramping AI adoption while only 13% reach advanced maturity is showing up in comment threads as a kind of weary validation. HN engineers have been saying "adoption ≠ value" for two years. Now there's a number attached to it.
-- **The 2027 horizon.** Business Standard's piece on where AI is heading in 2027 is getting cited in "are we in a bubble?" threads. The tracker shows those threads have a reliably different sentiment profile — more pessimistic, more technical, less tribal. People arguing about timelines are usually arguing about economics, not tribal loyalty.
-- **The software singularity chatter.** The "we are entering the software singularity" posts are getting a lot of upvotes and a lot of skeptical comments in equal measure. The tracker's net sentiment on this topic is, honestly, slightly negative — which I read as healthy. The people who'd actually have to maintain the singularity's output are the least starry-eyed about it.
-- **The weirder edges.** Two stories I wouldn't have predicted would touch the AI sentiment tracker but did. The Guardian's piece on AI "bad bots" threatening access to UK cultural archives keeps appearing in threads about scraping ethics, with commenters split on whether the problem is the bots or the archives' open-access model. And the NDTV report on a face photo predicting patient mortality risk is showing up in medical-AI threads as a cautionary example of "impressive, but should we?" That phrase — "should we?" — is the single most common sentiment marker in the whole dataset, and it's growing.
+## Cyberattacks: The Next Frontier of Damage
 
-## Where I'd take this project next
+CNBC’s recent warning about AI accelerating cyberattacks is another key sentiment driver. Experts are predicting even more damage in 2027. This isn’t just a tech issue; it’s a security issue. The tone in HN threads about this is urgent. People are starting to realize that the speed of AI innovation is outpacing our ability to secure it. The sentiment is less about "cool tech" and more about "we need to fix this before it breaks."
 
-Three suggestions, offered with love:
+## The "Software Singularity" and Condescension
 
-1. **Break sentiment out by use case, not just by model.** "I hate GPT-4o" and "I hate GPT-4o for code review" are different signals. The first is noise. The second is a product roadmap.
-2. **Track the quiet failures.** The most valuable comments on HN are the ones where someone says "this worked great for three months and then silently degraded." Those are almost never captured by benchmarks and they're the single best predictor of churn. A keyword filter for "silently," "regression," and "used to" would surface them.
-3. **Add a "show me the receipt" link.** When the tracker flags a sentiment shift, link to the three comments that drove it. Transparency is what separates a useful dashboard from a vibe check.
+Then there’s the philosophical angle. We’re entering what some call the "software singularity." But it’s not just about intelligence; it’s about attitude. Opus 5.6 has reportedly passed Opus 5.5 as the "most condescending model." Yes, you read that right. The AI is getting *rude*.
 
-## The bottom line
+This might sound like a joke, but it’s a profound sentiment indicator. If the most advanced AI models are becoming more condescending, how will humans interact with them? The HN community is debating this with a mix of humor and concern. It’s a reminder that AI isn’t just a tool; it’s becoming a participant in our digital lives, and its "personality" matters.
 
-AI sentiment on HN in late 2026 isn't bullish or bearish. It's **specific**. People aren't arguing about whether AI is good anymore. They're arguing about which model is less annoying, which lab ships more consistently, and which promises from two years ago quietly didn't land. That's a much more interesting — and much more useful — conversation than the one we were having in 2024.
+## What Does This Mean for the Future?
 
-A tracker that captures that granularity is doing real work. I hope the author keeps building it.
+The sentiment on Hacker News is no longer uniformly positive. It’s more nuanced, more critical, and more human. We’re moving past the initial hype cycle into a phase of realistic assessment.
 
----
+1.  **Sustainability is Key:** Investors and users are watching the bottom line. Labs that can’t show a path to profitability will face increasing scrutiny.
+2.  **Ethics Are Front and Center:** The impact on culture, privacy, and labor is no longer a sidebar issue. It’s the main event.
+3.  **Security is Urgent:** The threat of AI-driven cyberattacks is real and imminent. The community is demanding better safeguards.
+4.  **Human Interaction Matters:** As AI becomes more integrated into our lives, its "personality" and how it treats us will become a major factor in adoption.
 
-*If you've built something similar, or you've got a "this model used to be great" story, I'd genuinely like to hear it — drop it in the comments.*
+The takeaway? The excitement isn’t gone, but it’s matured. We’re not just watching AI evolve; we’re actively shaping its role in our world. And that’s a sentiment worth paying attention to.
+
+So, the next time you see a new model launch on HN, don’t just look at the benchmarks. Look at the comments. Look at the concerns. That’s where the real story is.
 
 ---
 
