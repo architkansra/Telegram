@@ -1,37 +1,51 @@
 # Earning motivation design
 
-# Designing a Motivation System for Automated Online Earnings
+# Designing Visual Motivation for Automated Online Earnings
 
-I used to check my earnings dashboard first thing every morning and see zero dollars. After a few weeks of that, I stopped opening it. The automation was running, but my motivation was not. I fixed it by redesigning my workspace around visible progress instead of hoping I would feel inspired.
+I stopped treating my online income like a spreadsheet and started treating it like a wall. After a few months of running an automated earning system, I noticed the numbers stopped moving me. The dashboard updated, the deposits arrived, but the work felt invisible. I needed something I could look at that connected the abstract idea of passive income to the actual reason I started. So I began designing Pinterest-style pins specifically for motivation, not for traffic.
 
-Here is the system I built, with the exact tools and numbers I use.
+Here is the system I use, the tools I rely on, and the trade-off I accept to keep it running.
 
-## Pick one controllable number
+## The core idea
 
-Revenue is a lagging measure. You cannot force it. I track a lead measure instead: the number of income-generating assets I publish each day. For my setup, that number is five Pinterest pins linked to automated offers. Five pins is concrete. I either did it or I did not.
+Motivation fades when earning becomes routine. A pin acts as a visual anchor. It does not need to go viral. It only needs to exist in a private board where I see it when I log in to manage my system. Each pin represents a real income milestone and what that money actually covers in my life.
 
-I write this number in a Google Sheet with four columns: date, target, actual, and result. Green cell for a hit, red cell for a miss. Nothing else goes in that sheet.
+## Tools I use
 
-## Build a visual tracker you cannot ignore
+- **Canva** for designing the pins. I use the free version; Pro is not required.
+- **Google Sheets** to track actual earnings by month and source.
+- **Notion** to host a private board where I embed the pins and link them to income tiers.
+- **Pinterest** (private board only) as the visual storage layer.
 
-A hidden spreadsheet dies fast. I made my tracker unavoidable.
+I work with the standard vertical pin ratio: **1000 x 1500 pixels**. That size displays cleanly on desktop and mobile without cropping the text.
 
-I use Canva to design a simple board: a 30-day grid where each square represents one day. I print it on A4 paper and tape it to the wall directly above my monitor. Every evening, I color the square green or red with a marker. After seven green days, I allow myself one small reward—usually a coffee shop visit or an hour of non-work reading. After thirty green days, I review the system and decide whether to scale the daily target to eight pins.
+## The step-by-step process
 
-On my desktop, I keep the same grid as my wallpaper so I see it even when I am not at the wall.
+**Step 1: Define three income tiers.**  
+I pick three dollar amounts that mean something specific. For example:
 
-## Set up your environment for the work
+- Tier 1: $100 per month — covers my domain and hosting.
+- Tier 2: $500 per month — covers one utility bill and groceries for a week.
+- Tier 3: $1,000 per month — funds a short trip or a piece of equipment.
 
-Automation removes urgency, so I add it back through design. My desk has two monitors. The left one shows the tracker and my task list in Notion. The right one shows the actual work: the pin designs, the scheduler, and the offer pages. I keep my phone in another room during work blocks.
+These numbers stay fixed until I hit them consistently for three months. Then I raise them.
 
-I use a basic kitchen timer for forty-five-minute work sprints. No email, no stats, no switching tabs. When the timer rings, I mark the day’s progress on the wall grid before I do anything else.
+**Step 2: Design one pin per tier.**  
+In Canva, I create a vertical canvas at 1000 x 1500 pixels. The top half holds a concrete image—my actual workspace, a printed bill, a photo of the destination I want to visit. The bottom half holds bold text: the dollar amount and what it pays for. I use one font family, two colors maximum, and no more than six words. The goal is readability at a glance, not artistic complexity.
 
-## Review on a fixed schedule, not a mood
+**Step 3: Pin to a private board.**  
+I upload the finished images to a secret Pinterest board. Only I can see it. I name the board something neutral like "Income Anchors" so it does not appear in public feeds or search results.
 
-I review earnings once a week, on the same day and time. Checking daily creates noise. A single bad day looks like failure when it is just one data point. Weekly review lets me see the trend without reacting to every fluctuation.
+**Step 4: Link earnings to the board.**  
+In my Google Sheet, I add a column next to each monthly total that links to the corresponding pin. When I open the sheet to log income, the link takes me straight to the visual reminder of what that money represents.
 
-During the review, I compare the number of green days to the actual earnings. If I have twenty green days and still no income, the problem is not motivation. It is the offer or the traffic source. Design cannot fix a broken funnel.
+**Step 5: Rotate and archive.**  
+Once I have held a tier for three consecutive months, I archive that pin and design a new one for the next level. I keep no more than seven active pins at a time. Any more, and the board becomes noise instead of signal.
 
-## One honest limitation
+## Time and effort
 
-A beautiful tracker will not make people click. If your automated system has no traffic or your offer does not convert, motivation design only helps you show up consistently while you fail. It keeps you in the game longer, but it does not replace fixing the product or the distribution channel.
+A batch of three pins takes me about forty-five minutes. I design them in one sitting so I do not interrupt my actual earning work with small design tasks. I update the board only when my earnings sheet confirms a new tier has been reached, not on a fixed schedule.
+
+## The honest limitation
+
+Designing motivation pins can become procrastination dressed up as productivity. It is easy to spend an afternoon picking fonts and colors instead of fixing
