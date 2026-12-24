@@ -4,8 +4,8 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798074583.924906,
-    "article": 1798068571.2299721,
+    "social": 1798103141.9655802,
+    "article": 1798103141.9655802,
     "devto": 1798097297.6038074,
     "bluesky": 1798097297.6038074,
     "hashnode": 1798094917.3898554,
@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "a9746e373c12a63c98879475de088993328c5520",
+  "last_commit": "1a9ce13bbd40c86296806a9c90d4221b559bcaeb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Where is AI heading in 2027? The trends that may shape the year ahead - Business Standard",
@@ -281,8 +281,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "4a015e681e65b1eb",
-      "d9e3caed3bccb6cf",
       "9bd253cf546faae3",
       "54d2210717ce2d1d",
       "99e5addeee491e73",
@@ -300,7 +298,9 @@
       "5580765a459b9cb9",
       "a8e1897fdc22ecca",
       "4e715444143278cd",
-      "c5068ff144b140a8"
+      "c5068ff144b140a8",
+      "64489e836b043b0c",
+      "62363db0b5b4fe20"
     ],
     "social": [
       "6c521ef2ac985d63"
@@ -425,13 +425,19 @@
   "today": {
     "date": "2026-12-24",
     "counts": {
-      "social": 1
+      "social": 2,
+      "article": 1
     },
-    "posted": {},
+    "posted": {
+      "article": 1
+    },
     "failed": {},
     "draft": {},
-    "last_link": {}
+    "last_link": {},
+    "last_result_ts": {
+      "article": "2026-12-24T09:06:00Z"
+    }
   },
-  "heartbeat": 1798074520.0622735,
+  "heartbeat": 1798103040.9483747,
   "pending_reminders": {}
 }

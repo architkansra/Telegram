@@ -1,27 +1,3 @@
-{"type": "last_brain_guard", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-24T03:07:12Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 9/40, queue total 3, bank total 0", "ts": "2026-12-24T03:07:30Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-24T03:19:23Z"}
-{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-24T03:19:23Z"}
-{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-24T03:19:27Z"}
-{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-24T03:19:30Z"}
-{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 4/6", "ts": "2026-12-24T03:19:33Z"}
-{"type": "ready_queue_pop", "id": "devto", "work": "devto", "detail": "pre-gated content instant publish (zero brains wait): Bring third-party guardrails to your AI agents in ", "ts": "2026-12-24T03:19:36Z"}
-{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore | Amazon Web Services - Amazo", "ts": "2026-12-24T03:19:36Z"}
-{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 1/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-24-031936-bring-th", "ts": "2026-12-24T03:19:37Z"}
-{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-24-031942-bring-th", "ts": "2026-12-24T03:19:44Z"}
-{"type": "approval_needed", "id": "devto", "work": "devto", "detail": "poster: ⚠️ Post FAIL (agle run me retry): dev.to article: Bring third-party guardrails t", "ts": "2026-12-24T03:19:55Z"}
-{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 5/6", "ts": "2026-12-24T03:19:55Z"}
-{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 6/6", "ts": "2026-12-24T03:20:00Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T03:28:27Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T03:28:27Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T03:28:27Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T03:28:27Z"}
-{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-24T03:28:44Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T03:30:21Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T03:30:21Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-24T03:32:29Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-24T03:32:34Z"}
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "ollama local bhi fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-24T03:35:36Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-24T03:35:36Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T03:36:32Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-24T03:36:32Z"}
@@ -398,3 +374,27 @@
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T09:03:50Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Content automation", "ts": "2026-12-24T09:03:50Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 24/30, queue total 9, bank total 5", "ts": "2026-12-24T09:03:58Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $20,275 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-24T09:04:06Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Wellwithall — $1,436 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-24T09:04:06Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "18 campaigns live, 2 naye, 14 bade-budget", "ts": "2026-12-24T09:04:06Z"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-24T09:04:07.544067+00:00"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-24T09:04:07.884116+00:00"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-24T09:04:08.202198+00:00"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja → chat -1005736439307: 15 campaigns", "ts": "2026-12-24T09:04:08Z"}
+{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-24T09:04:14Z"}
+{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: HTTP 429", "ts": "2026-12-24T09:04:16Z"}
+{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: not sent: instagram answered rate at 2026-12-24T09:04:16.291Z (HTTP 429), so nothing goes to it unti", "ts": "2026-12-24T09:04:19Z"}
+{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: not sent: instagram answered rate at 2026-12-24T09:04:16.291Z (HTTP 429), so nothing goes to it unti", "ts": "2026-12-24T09:04:25Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "21 sources, 1 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 14, 'twitch': 1, 'instagram': 3, 'tiktok': 1}, searches=1", "ts": "2026-12-24T09:04:26Z"}
+{"type": "clip_ready", "id": "clip_pipeline", "work": "clip_pipeline", "detail": "She’s so happy🥹❤️‍🩹 #fyp #viral #lacy #darlaclaire  ready (drafts/clips/reach/7722741325543542029.mp4)", "ts": "2026-12-24T09:05:35Z"}
+{"type": "clip_cycle", "id": "clip_pipeline", "work": "clip_pipeline", "detail": "1 clip bana, targets 18", "ts": "2026-12-24T09:05:35Z"}
+{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-24T09:05:39Z"}
+{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-24T09:05:40Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T09:05:41Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T09:05:42Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T09:05:42Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T09:05:42Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T09:05:59Z"}
+{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: Show HN: Tracking HN sentiment on AI labs and their models", "ts": "2026-12-24T09:05:59Z"}
+{"type": "message", "id": "261224-090600-a5f9", "target": "6168543054", "title": "✅ Posted: Publish article: Show HN: Tracking HN sentiment on AI labs and their models", "ok": true, "detail": "plain-text fallback (NetworkError)", "ts": "2026-12-24T09:06:02Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T09:06:09Z"}
