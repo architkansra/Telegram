@@ -42,6 +42,20 @@ class WorkflowRegressionTest(unittest.TestCase):
             self.assertIn("YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}", text)
             self.assertIn("INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}", text)
 
+    def test_post_workflow_has_platform_publishing_credentials(self):
+        text = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
+        for key in (
+            "IG_ACCESS_TOKEN",
+            "IG_APP_ID",
+            "IG_APP_SECRET",
+            "IG_DRY_RUN",
+            "YT_CLIENT_ID",
+            "YT_CLIENT_SECRET",
+            "YT_REFRESH_TOKEN",
+            "YT_DRY_RUN",
+        ):
+            self.assertIn(f"{key}:", text)
+
     def test_poke_skips_recent_completed_run(self):
         latest = {"status": "completed", "updated_at": datetime.now(timezone.utc).isoformat()}
         with patch.object(poke, "_workflow_runs", return_value=[latest]):

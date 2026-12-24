@@ -21,6 +21,7 @@ SLOTS_IST = (15, 16, 17, 18)
 WINDOW_END = 19
 BATCH_SIZE = 4
 YT_RETRY_MAX = 3
+IG_RETRY_MAX = 3
 MIN_POST_GAP_MIN = 90
 YT_STAGGER_MIN = MIN_POST_GAP_MIN
 ROUND_READY_THRESHOLD = 0.5
@@ -105,6 +106,7 @@ def _new_day(state: dict, queue: list[dict]) -> None:
     state["queue_len"] = len(queue)
     state["pending_approval"] = None
     state["pending_yt"] = None
+    state["pending_ig"] = None
 
 
 def current_status() -> dict:
@@ -435,6 +437,8 @@ def _post_result(clip: dict, platforms: str, links: dict) -> dict:
 
 async def _publish_clip(clip: dict, state: dict, campaign_data: dict | None = None) -> dict:
     campaign_data = campaign_data or {"brand": clip.get("campaign", "?"), "id": clip.get("campaign", "")}
+    platforms = [str(p).lower() for p in (clip.get("platforms") or [])]
+    ig_allowed = not platforms or any("instagram" in p or p in ("ig", "reels") for p in platforms)
     posted_ig = False
     try:
         import ig_poster
@@ -457,6 +461,16 @@ async def _publish_clip(clip: dict, state: dict, campaign_data: dict | None = No
         import yt_poster
 
         if await yt_poster.post_video(clip):
+            if ig_allowed:
+                state["pending_ig"] = {
+                    "brand": _brand(campaign_data),
+                    "campaign_key": _key(campaign_data),
+                    "campaign_data": dict(campaign_data),
+                    "clip": dict(clip),
+                    "at": (_now_ist() + timedelta(minutes=MIN_POST_GAP_MIN)).isoformat(),
+                    "retries": 0,
+                    "approved": True,
+                }
             return _post_result(clip, "youtube", {"youtube": clip.get("last_link", "")})
     except Exception:
         pass
@@ -488,8 +502,8 @@ async def _execute_approved(state: dict, pending: dict, bot=None) -> dict:
         "id": pending.get("campaign_key"),
         "brand": pending.get("campaign"),
     }
-    if state.get("pending_yt"):
-        return {"posted": False, "wait": True, "reason": "pehle staggered YouTube post complete hone do"}
+    if state.get("pending_yt") or state.get("pending_ig"):
+        return {"posted": False, "wait": True, "reason": "pehle staggered platform post complete hone do"}
     allowed, reason = _can_post(state, campaign)
     if not allowed:
         if reason == "gap":
@@ -574,6 +588,70 @@ async def _flush_pending_yt(state: dict, errorbox) -> bool:
             heal="agle approved post ka fresh try hoga",
         )
         state["pending_yt"] = None
+        return True
+    pending["retries"] = retries
+    pending["at"] = (now + timedelta(minutes=10)).isoformat()
+    return True
+
+
+async def _flush_pending_ig(state: dict, errorbox) -> bool:
+    pending = state.get("pending_ig")
+    if not pending:
+        return False
+    if not pending.get("approved"):
+        state["pending_ig"] = None
+        errorbox.record_error(
+            "posting_schedule",
+            "unapproved staggered IG post drop kiya",
+            heal="naya owner approval card bhejo",
+        )
+        return True
+    now = _now_ist()
+    try:
+        due = datetime.fromisoformat(pending["at"])
+        if due.tzinfo is None:
+            due = due.replace(tzinfo=IST)
+    except (KeyError, TypeError, ValueError):
+        state["pending_ig"] = None
+        return True
+    if now < due or not _gap_elapsed(state, now):
+        return False
+    brand = pending.get("brand", "?")
+    clip = pending.get("clip") or {}
+    posted = False
+    try:
+        import ig_poster
+
+        posted = await ig_poster.post_reel(clip)
+    except Exception:
+        posted = False
+    if posted:
+        key = pending.get("campaign_key") or _key({"brand": brand})
+        record = state.setdefault("posted_today", {}).setdefault(
+            key, {"brand": brand, "platforms": "", "links": {}, "posted": True}
+        )
+        platforms = {p for p in str(record.get("platforms", "")).split("+") if p}
+        platforms.add("instagram")
+        record["platforms"] = "+".join(sorted(platforms))
+        links = record.get("links") or {}
+        links["instagram"] = clip.get("last_link", "")
+        record["links"] = links
+        record["quality_check_url"] = clip.get("ppsy_url") or clip.get("quality_check_url") or clip.get("join_url", "")
+        state["last_post_at"] = now.isoformat()
+        state["pending_ig"] = None
+        errorbox.record_event(
+            "schedule_stagger", "posting_schedule",
+            f"IG retry done: {brand} (YouTube fallback ke baad)",
+        )
+        return True
+    retries = int(pending.get("retries", 0)) + 1
+    if retries >= IG_RETRY_MAX:
+        errorbox.record_error(
+            "posting_schedule",
+            f"IG retry drop: {brand} — {IG_RETRY_MAX} retries fail",
+            heal="agle approved post ka fresh try hoga",
+        )
+        state["pending_ig"] = None
         return True
     pending["retries"] = retries
     pending["at"] = (now + timedelta(minutes=10)).isoformat()
@@ -791,11 +869,13 @@ async def tick(bot=None) -> dict:
     changed = False
     if state.get("pending_yt"):
         changed = await _flush_pending_yt(state, errorbox) or changed
-        if changed:
-            _save(state)
-            await instant_commit()
-        if state.get("pending_yt"):
-            return {"action": "wait", "reason": "staggered YouTube post pending"}
+    if state.get("pending_ig"):
+        changed = await _flush_pending_ig(state, errorbox) or changed
+    if changed:
+        _save(state)
+        await instant_commit()
+    if state.get("pending_yt") or state.get("pending_ig"):
+        return {"action": "wait", "reason": "staggered platform post pending"}
     if await _process_remake_queue(state, errorbox):
         changed = True
     if changed:
