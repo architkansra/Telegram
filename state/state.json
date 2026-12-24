@@ -4,19 +4,19 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798131020.5455468,
+    "social": 1798143628.94,
     "article": 1798139452.4403777,
     "devto": 1798131020.5455468,
     "bluesky": 1798139452.4403777,
     "hashnode": 1798139452.4403777,
     "mastodon": 1798115270.8179286,
-    "nostr": 1798128261.904587,
+    "nostr": 1798143628.94,
     "pinterest": 1798139452.4403777,
     "medium": 1798139452.4403777,
     "telegram_channel": 1798117579.9863675,
-    "affiliate_deals": 1798117579.9863675,
+    "affiliate_deals": 1798143628.94,
     "telegraph": 1798139452.4403777,
-    "stars_paid_media": 1798115270.8179286,
+    "stars_paid_media": 1798143628.94,
     "wordpress": 1798084970.1572416,
     "buttondown": 1798084970.1572416,
     "star_subscriptions": 1798076278.6359751,
@@ -29,14 +29,14 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "6195ad71d81da42d08cc84aa1fd8200525442ee3",
+  "last_commit": "2adcd528b852848a8b857966cf09289da9d1bc7d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Public warning needed as vulnerable people turn to AI chatbots, says Mind - The Guardian",
+    "topic": "A Shopify app that writes regret-minimization email sequences for cart abandoner",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "nostr",
     "used_by": [
-      "hashnode"
+      "nostr"
     ]
   },
   "topic_blocklist": {
@@ -153,7 +153,24 @@
     "merry-christmas-wishes-2026": 1798141862.5861042,
     "a-n8n-workflow-that-scrapes-uk-companies-house-for-dissolved": 1798142318.1753032,
     "ai-chatbots-abandon-safe-medical-advice-when-patients-resist": 1798143013.9760761,
-    "public-warning-needed-as-vulnerable-people-turn-to-ai-chatbo": 1798143272.1286945
+    "public-warning-needed-as-vulnerable-people-turn-to-ai-chatbo": 1798143272.1286945,
+    "a-n8n-workflow-that-scans-client-gmail-inboxes-for-unused-sa": 1798143715.0745595,
+    "a-n8n-workflow-that-scrapes-trending-reddit-threads-in-niche": 1798143761.3742812,
+    "ai-agents-handling-micro-tasks-via-mastodon-dms-for-0-01-per": 1798143828.6293936,
+    "a-self-hosted-n8n-workflow-that-monitors-gumroad-refunds-and": 1798143996.127973,
+    "a-mastodon-thread-to-email-funnel-that-turns-followers-into-": 1798144063.8923573,
+    "automation-guides": 1798144466.8956037,
+    "best-ai-tools-deals": 1798144496.6831715,
+    "book-deals-for-creators": 1798144518.2697525,
+    "automation-gear-picks": 1798144546.9613912,
+    "an-automation-that-turns-reddit-what-should-i-buy-threads-in": 1798144592.5305312,
+    "minnesota-based-affiliate-fraud-patterns-mapped-to-bicycle-r": 1798144636.7787912,
+    "premium-automation-guide": 1798144666.1458924,
+    "a-nostr-zap-driven-micro-task-board-where-ai-agents-bid-on-1": 1798144720.9540806,
+    "an-n8n-workflow-that-pulls-your-etsy-shop-stats-via-api-flag": 1798144754.3741252,
+    "a-nostr-bot-that-scrapes-nostr-feed-for-mentions-of-upcoming": 1798144787.1648483,
+    "an-n8n-workflow-that-scrapes-new-chrome-web-store-extensions": 1798144826.8139021,
+    "a-shopify-app-that-writes-regret-minimization-email-sequence": 1798144891.0184875
   },
   "warmup": {
     "last_run": "2026-12-24 20:19",
@@ -387,15 +404,17 @@
   "today": {
     "date": "2026-12-24",
     "counts": {
-      "social": 4,
+      "social": 5,
       "article": 3,
-      "nostr": 2,
+      "nostr": 3,
       "devto": 1,
       "telegraph": 1,
       "bluesky": 1,
       "hashnode": 1,
       "pinterest": 1,
-      "medium": 1
+      "medium": 1,
+      "affiliate_deals": 1,
+      "stars_paid_media": 1
     },
     "posted": {
       "article": 3
@@ -412,6 +431,6 @@
       "hashnode": "2026-12-24T19:30:52Z"
     }
   },
-  "heartbeat": 1798139403.3894708,
+  "heartbeat": 1798143577.6193445,
   "pending_reminders": {}
 }

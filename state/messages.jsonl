@@ -1,243 +1,3 @@
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: New Inkling Interaction Model) - post BLOCK", "ts": "2026-12-24T18:48:34Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: New Inkling Interaction Model", "ts": "2026-12-24T18:48:34Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): New Inkling Interaction Model", "ts": "2026-12-24T18:48:34Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 23/40, queue total 8, bank total 3", "ts": "2026-12-24T18:49:01Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T19:00:01Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T19:00:01Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:00:01Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:00:01Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Personalized AI speeches temporarily reduce deep-r - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:00:10Z"}
-{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "dolphin-mistral:7b cached — offline tank ready", "ts": "2026-12-24T19:01:13Z"}
-{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2026-12-24T19:01:23Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:04:59Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-24T19:04:59Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:05:32Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-24T19:05:32Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:05:58Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-24T19:05:58Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:06:51Z"}
-{"type": "survival_bake_reject", "id": "devto", "work": "devto", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2026-12-24T19:06:51Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Personalized AI speeches temporarily reduce deep-r", "ts": "2026-12-24T19:06:51Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:08:12Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:08:12Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Personalized AI speeches temporarily reduce deep-rooted nega) - post BLOCK", "ts": "2026-12-24T19:08:14Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Personalized AI speeches temporarily reduce deep-r", "ts": "2026-12-24T19:08:14Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Personalized AI speeches temporarily reduce deep-r", "ts": "2026-12-24T19:08:14Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:08:41Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-24T19:08:41Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:09:13Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-24T19:09:13Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 6/30, queue total 3, bank total 0", "ts": "2026-12-24T19:10:01Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "20 campaigns live, 0 naye, 15 bade-budget", "ts": "2026-12-24T19:10:09Z"}
-{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-24T19:10:14Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "22 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 14, 'twitch': 1}, searches=1", "ts": "2026-12-24T19:10:23Z"}
-{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-24T19:10:45Z"}
-{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-24T19:10:47Z"}
-{"type": "anything_api", "id": "youtube:search", "work": "youtube:search", "detail": "fail: no results for these args (none of the 4 items has a picked field (id=videoRenderer.videoId, title=v", "ts": "2026-12-24T19:10:48Z"}
-{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-24T19:10:48Z"}
-{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-24T19:10:50Z"}
-{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-24T19:10:51Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-24T19:10:51Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T19:10:52Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T19:10:52Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:10:52Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:10:52Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: My account got suspended, because of my own tool 😢 - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:10:53Z"}
-{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "dolphin-mistral:7b cached — offline tank ready", "ts": "2026-12-24T19:10:53Z"}
-{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2026-12-24T19:10:54Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:11:47Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:11:47Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: My account got suspended, because of my own tool 😢 [producti) - post BLOCK", "ts": "2026-12-24T19:11:47Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: My account got suspended, because of my own tool 😢", "ts": "2026-12-24T19:11:47Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): My account got suspended, because of my own tool 😢", "ts": "2026-12-24T19:11:47Z"}
-{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T19:11:47Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T19:11:47Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T19:11:47Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:11:48Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:11:48Z"}
-{"type": "evergreen_topic", "id": "telegraph", "work": "telegraph", "detail": "work ke evergreen topics me se naya: Passive income systems", "ts": "2026-12-24T19:11:48Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Passive income systems - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:11:48Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:12:42Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:12:42Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Passive income systems) - post BLOCK", "ts": "2026-12-24T19:12:42Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Passive income systems", "ts": "2026-12-24T19:12:42Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Passive income systems", "ts": "2026-12-24T19:12:42Z"}
-{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T19:12:42Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T19:12:42Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T19:12:42Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:12:42Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:12:42Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:12:55Z"}
-{"type": "brain_topic_gen", "id": "telegraph", "work": "telegraph", "detail": "brain ne bilkul naye topics bane: Create a $15/month micro SaaS that pulls hourly ea", "ts": "2026-12-24T19:12:55Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Create a $15/month micro SaaS that pulls hourly ea - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:12:55Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:13:45Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:13:45Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Create a $15/month micro SaaS that pulls hourly earnings dat) - post BLOCK", "ts": "2026-12-24T19:13:45Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Create a $15/month micro SaaS that pulls hourly ea", "ts": "2026-12-24T19:13:45Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Create a $15/month micro SaaS that pulls hourly ea", "ts": "2026-12-24T19:13:45Z"}
-{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T19:13:45Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T19:13:45Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T19:13:45Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:13:45Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:13:45Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:14:02Z"}
-{"type": "brain_topic_gen", "id": "telegraph", "work": "telegraph", "detail": "brain ne bilkul naye topics bane: A Shopify watchdog agent that detects sudden Etsy ", "ts": "2026-12-24T19:14:02Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: A Shopify watchdog agent that detects sudden Etsy  - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:14:02Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:14:21Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:14:21Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: A Shopify watchdog agent that detects sudden Etsy and TikTok) - post BLOCK", "ts": "2026-12-24T19:14:21Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: A Shopify watchdog agent that detects sudden Etsy ", "ts": "2026-12-24T19:14:21Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): A Shopify watchdog agent that detects sudden Etsy ", "ts": "2026-12-24T19:14:21Z"}
-{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T19:14:21Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T19:14:21Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T19:14:22Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:14:22Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:14:22Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:14:40Z"}
-{"type": "brain_topic_gen", "id": "telegraph", "work": "telegraph", "detail": "brain ne bilkul naye topics bane: A Shopify webhook that flags Jellycat restocks in ", "ts": "2026-12-24T19:14:40Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: A Shopify webhook that flags Jellycat restocks in  - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:14:40Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:15:06Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:15:06Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: A Shopify webhook that flags Jellycat restocks in real time ) - post BLOCK", "ts": "2026-12-24T19:15:06Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: A Shopify webhook that flags Jellycat restocks in ", "ts": "2026-12-24T19:15:06Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): A Shopify webhook that flags Jellycat restocks in ", "ts": "2026-12-24T19:15:06Z"}
-{"type": "gate_bridge_stop", "id": "telegraph", "work": "telegraph", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-24T19:15:06Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T19:15:06Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T19:15:06Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:15:06Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:15:06Z"}
-{"type": "evergreen_topic", "id": "bluesky", "work": "bluesky", "detail": "work ke evergreen topics me se naya: AI agents", "ts": "2026-12-24T19:15:09Z"}
-{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: AI agents - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:15:09Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:16:06Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:16:06Z"}
-{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: AI agents) - post BLOCK", "ts": "2026-12-24T19:16:06Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI agents", "ts": "2026-12-24T19:16:06Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI agents", "ts": "2026-12-24T19:16:06Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T19:16:06Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T19:16:06Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T19:16:06Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:16:06Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:16:06Z"}
-{"type": "radar_source", "id": "news", "work": "news", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:16:06Z"}
-{"type": "topic_refetch", "id": "bluesky", "work": "bluesky", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-24T19:16:07Z"}
-{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: Open-source AI backers are organizing for a Washin - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:16:07Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:16:30Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:16:30Z"}
-{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: Open-source AI backers are organizing for a Washington fight) - post BLOCK", "ts": "2026-12-24T19:16:30Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Open-source AI backers are organizing for a Washin", "ts": "2026-12-24T19:16:30Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Open-source AI backers are organizing for a Washin", "ts": "2026-12-24T19:16:30Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T19:16:30Z"}
-{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: trending tool: mitnc — MIT + NO CLAUDE License (MI - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:16:30Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:16:51Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:16:51Z"}
-{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: trending tool: mitnc — MIT + NO CLAUDE License (MITNC-1.0): ) - post BLOCK", "ts": "2026-12-24T19:16:51Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: trending tool: mitnc — MIT + NO CLAUDE License (MI", "ts": "2026-12-24T19:16:51Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): trending tool: mitnc — MIT + NO CLAUDE License (MI", "ts": "2026-12-24T19:16:51Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T19:16:51Z"}
-{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: trending tool: NoModem — LTE on a $5 ESP32-S3: no  - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:16:51Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:17:15Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:17:15Z"}
-{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: trending tool: NoModem — LTE on a $5 ESP32-S3: no modem chip) - post BLOCK", "ts": "2026-12-24T19:17:15Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: trending tool: NoModem — LTE on a $5 ESP32-S3: no ", "ts": "2026-12-24T19:17:15Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): trending tool: NoModem — LTE on a $5 ESP32-S3: no ", "ts": "2026-12-24T19:17:15Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T19:17:15Z"}
-{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: trending tool: open-ui — A curated collection of r - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:17:15Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:17:43Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:17:43Z"}
-{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: trending tool: open-ui — A curated collection of real-world ) - post BLOCK", "ts": "2026-12-24T19:17:43Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: trending tool: open-ui — A curated collection of r", "ts": "2026-12-24T19:17:43Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): trending tool: open-ui — A curated collection of r", "ts": "2026-12-24T19:17:43Z"}
-{"type": "gate_bridge_stop", "id": "bluesky", "work": "bluesky", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-24T19:17:43Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T19:17:43Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T19:17:43Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:17:43Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:17:43Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:18:08Z"}
-{"type": "brain_topic_gen", "id": "mastodon", "work": "mastodon", "detail": "brain ne bilkul naye topics bane: A n8n workflow that monitors idle AWS Lambda execu", "ts": "2026-12-24T19:18:08Z"}
-{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: A n8n workflow that monitors idle AWS Lambda execu - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:18:08Z"}
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-24T19:25:16Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:25:16Z"}
-{"type": "runs", "id": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "work": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-24T19:25:16Z"}
-{"type": "ready_queue_pop", "id": "hashnode", "work": "hashnode", "detail": "pre-gated content instant publish (zero brains wait): AI bot phone calls are turning the tables on call ", "ts": "2026-12-24T19:25:16Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T19:25:16Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T19:25:16Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:25:16Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:25:16Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:25:37Z"}
-{"type": "brain_topic_gen", "id": "hashnode", "work": "hashnode", "detail": "brain ne bilkul naye topics bane: A n8n workflow that watches Product Hunt launches,", "ts": "2026-12-24T19:25:37Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: A n8n workflow that monitors idle AWS Lambda execu", "ts": "2026-12-24T19:25:37Z"}
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-24T19:27:45Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:27:45Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: A n8n workflow that monitors idle AWS Lambda executions and ) - post BLOCK", "ts": "2026-12-24T19:27:56Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: A n8n workflow that monitors idle AWS Lambda execu", "ts": "2026-12-24T19:27:56Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): A n8n workflow that monitors idle AWS Lambda execu", "ts": "2026-12-24T19:27:56Z"}
-{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T19:27:56Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T19:27:56Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T19:27:56Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:27:56Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:27:56Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:28:09Z"}
-{"type": "brain_topic_gen", "id": "hashnode", "work": "hashnode", "detail": "brain ne bilkul naye topics bane: How I built a self-hosted n8n workflow that scans ", "ts": "2026-12-24T19:28:09Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: How I built a self-hosted n8n workflow that scans  - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:28:09Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:28:40Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:28:40Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: How I built a self-hosted n8n workflow that scans client Gma) - post BLOCK", "ts": "2026-12-24T19:28:40Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How I built a self-hosted n8n workflow that scans ", "ts": "2026-12-24T19:28:40Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How I built a self-hosted n8n workflow that scans ", "ts": "2026-12-24T19:28:40Z"}
-{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T19:28:40Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T19:28:40Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T19:28:40Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:28:40Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:28:41Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:29:03Z"}
-{"type": "brain_topic_gen", "id": "hashnode", "work": "hashnode", "detail": "brain ne bilkul naye topics bane: a-tiktok-monetization-script-that-automates affili", "ts": "2026-12-24T19:29:03Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: a-tiktok-monetization-script-that-automates affili - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:29:03Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:29:29Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:29:29Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: a-tiktok-monetization-script-that-automates affiliate link i) - post BLOCK", "ts": "2026-12-24T19:29:29Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: a-tiktok-monetization-script-that-automates affili", "ts": "2026-12-24T19:29:29Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): a-tiktok-monetization-script-that-automates affili", "ts": "2026-12-24T19:29:29Z"}
-{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T19:29:29Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T19:29:29Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T19:29:29Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:29:29Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:29:29Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:29:43Z"}
-{"type": "brain_topic_gen", "id": "hashnode", "work": "hashnode", "detail": "brain ne bilkul naye topics bane: stripe-failure-recovery-agent-that-mails-customers", "ts": "2026-12-24T19:29:43Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: stripe-failure-recovery-agent-that-mails-customers - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:29:43Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:30:07Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:30:07Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: stripe-failure-recovery-agent-that-mails-customers-a-persona) - post BLOCK", "ts": "2026-12-24T19:30:07Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: stripe-failure-recovery-agent-that-mails-customers", "ts": "2026-12-24T19:30:07Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): stripe-failure-recovery-agent-that-mails-customers", "ts": "2026-12-24T19:30:07Z"}
-{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T19:30:07Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T19:30:07Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T19:30:07Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:30:07Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:30:07Z"}
-{"type": "topic_refetch", "id": "hashnode", "work": "hashnode", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-24T19:30:09Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: Centre proposes risk-based approach to AI regulati - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:30:09Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:30:31Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:30:31Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Centre proposes risk-based approach to AI regulation - Busin) - post BLOCK", "ts": "2026-12-24T19:30:31Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Centre proposes risk-based approach to AI regulati", "ts": "2026-12-24T19:30:31Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Centre proposes risk-based approach to AI regulati", "ts": "2026-12-24T19:30:31Z"}
-{"type": "gate_bridge_stop", "id": "hashnode", "work": "hashnode", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-24T19:30:31Z"}
-{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: AI bot phone calls are turning the tables on call centres - BBC", "ts": "2026-12-24T19:30:31Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-24-193031-ai-", "ts": "2026-12-24T19:30:33Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-24-193039-ai-", "ts": "2026-12-24T19:30:40Z"}
-{"type": "message", "id": "261224-193052-33e7", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: AI bot phone calls are turning the tables on call centres - BBC", "ok": true, "detail": "", "ts": "2026-12-24T19:30:52Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-24T19:30:52Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:33:34Z"}
-{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs", "ts": "2026-12-24T19:33:34Z"}
-{"type": "message", "id": "261224-193336-bd12", "target": "6168543054", "title": "✅ Posted: Publish article: An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs", "ok": true, "detail": "", "ts": "2026-12-24T19:33:36Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-24T19:33:36Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T19:33:36Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T19:33:36Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:33:36Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T19:33:36Z"}
-{"type": "topic_refetch", "id": "telegram_channel", "work": "telegram_channel", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-24T19:33:37Z"}
-{"type": "campaign_start", "id": "telegram_channel", "work": "telegram_channel", "detail": "topic: UpToDate Expert AI: Clinical AI for medical profes - 6h window, sab content works isko use karenge", "ts": "2026-12-24T19:33:37Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T19:34:00Z"}
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T19:34:00Z"}
 {"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: UpToDate Expert AI: Clinical AI for medical professionals - ) - post BLOCK", "ts": "2026-12-24T19:34:00Z"}
@@ -398,3 +158,243 @@
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:19:11Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2026-12-24T20:19:11Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 16/30, queue total 7, bank total 1", "ts": "2026-12-24T20:19:35Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "20 campaigns live, 0 naye, 15 bade-budget", "ts": "2026-12-24T20:19:43Z"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-24T20:19:45.483082+00:00"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (5 campaigns)", "ts": "2026-12-24T20:19:45Z"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-24T20:19:46.198356+00:00"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (5 campaigns)", "ts": "2026-12-24T20:19:46Z"}
+{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST-FALLBACK-DM \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-24T20:19:46.902035+00:00"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest fallback lane se bheja (5 campaigns)", "ts": "2026-12-24T20:19:46Z"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja → chat -1005736439307: 15 campaigns", "ts": "2026-12-24T20:19:46Z"}
+{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-24T20:19:52Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "22 sources, 3 naye videos ready, kind={'youtube': 3, 'kick': 0, 'manual': 14, 'twitch': 1}, searches=1", "ts": "2026-12-24T20:20:03Z"}
+{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-24T20:20:25Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-24T20:20:26Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-24T20:20:26Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-24T20:20:27Z"}
+{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-24T20:20:28Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-24T20:20:28Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:20:29Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T20:20:29Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:20:29Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:20:29Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:20:30Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:20:30Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:20:30Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:20:30Z"}
+{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "dolphin-mistral:7b cached — offline tank ready", "ts": "2026-12-24T20:20:35Z"}
+{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2026-12-24T20:20:36Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:20:56Z"}
+{"type": "brain_topic_gen", "id": "mastodon", "work": "mastodon", "detail": "brain ne bilkul naye topics bane: A n8n workflow that scans client Gmail inboxes for", "ts": "2026-12-24T20:20:56Z"}
+{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: A n8n workflow that scans client Gmail inboxes for - 6h window, sab content works isko use karenge", "ts": "2026-12-24T20:20:56Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:21:55Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:21:55Z"}
+{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: A n8n workflow that scans client Gmail inboxes for unused Sa) - post BLOCK", "ts": "2026-12-24T20:21:55Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: A n8n workflow that scans client Gmail inboxes for", "ts": "2026-12-24T20:21:55Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): A n8n workflow that scans client Gmail inboxes for", "ts": "2026-12-24T20:21:55Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T20:21:55Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:21:55Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T20:21:55Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:21:55Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:21:55Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:22:14Z"}
+{"type": "brain_topic_gen", "id": "mastodon", "work": "mastodon", "detail": "brain ne bilkul naye topics bane: A n8n workflow that scrapes trending Reddit thread", "ts": "2026-12-24T20:22:14Z"}
+{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: A n8n workflow that scrapes trending Reddit thread - 6h window, sab content works isko use karenge", "ts": "2026-12-24T20:22:14Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:22:41Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:22:41Z"}
+{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: A n8n workflow that scrapes trending Reddit threads in niche) - post BLOCK", "ts": "2026-12-24T20:22:41Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: A n8n workflow that scrapes trending Reddit thread", "ts": "2026-12-24T20:22:41Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): A n8n workflow that scrapes trending Reddit thread", "ts": "2026-12-24T20:22:41Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T20:22:41Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:22:41Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T20:22:41Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:22:41Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:22:41Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:23:21Z"}
+{"type": "brain_topic_gen", "id": "mastodon", "work": "mastodon", "detail": "brain ne bilkul naye topics bane: AI agents handling micro-tasks via Mastodon DMs fo", "ts": "2026-12-24T20:23:21Z"}
+{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: AI agents handling micro-tasks via Mastodon DMs fo - 6h window, sab content works isko use karenge", "ts": "2026-12-24T20:23:21Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:23:48Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:23:48Z"}
+{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: AI agents handling micro-tasks via Mastodon DMs for $0.01 pe) - post BLOCK", "ts": "2026-12-24T20:23:48Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI agents handling micro-tasks via Mastodon DMs fo", "ts": "2026-12-24T20:23:48Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI agents handling micro-tasks via Mastodon DMs fo", "ts": "2026-12-24T20:23:48Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T20:23:48Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:23:48Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T20:23:48Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:23:48Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:23:48Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:24:26Z"}
+{"type": "brain_topic_gen", "id": "mastodon", "work": "mastodon", "detail": "brain ne bilkul naye topics bane: A self-hosted n8n workflow that monitors Gumroad r", "ts": "2026-12-24T20:24:26Z"}
+{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: A self-hosted n8n workflow that monitors Gumroad r - 6h window, sab content works isko use karenge", "ts": "2026-12-24T20:24:26Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:25:12Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:25:12Z"}
+{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: A self-hosted n8n workflow that monitors Gumroad refunds and) - post BLOCK", "ts": "2026-12-24T20:26:35Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: A self-hosted n8n workflow that monitors Gumroad r", "ts": "2026-12-24T20:26:36Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): A self-hosted n8n workflow that monitors Gumroad r", "ts": "2026-12-24T20:26:36Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T20:26:36Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:26:36Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T20:26:36Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:26:36Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:26:36Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:27:12Z"}
+{"type": "brain_topic_gen", "id": "mastodon", "work": "mastodon", "detail": "brain ne bilkul naye topics bane: a-mastodon-thread-to-email-funnel-that-turns-follo", "ts": "2026-12-24T20:27:12Z"}
+{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: a-mastodon-thread-to-email-funnel-that-turns-follo - 6h window, sab content works isko use karenge", "ts": "2026-12-24T20:27:12Z"}
+{"type": "runs", "id": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "work": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-24T20:27:28Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:27:28Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T20:27:29Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:27:29Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:27:29Z"}
+{"type": "evergreen_topic", "id": "telegram_channel", "work": "telegram_channel", "detail": "work ke evergreen topics me se naya: Automation guides", "ts": "2026-12-24T20:27:29Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: a-mastodon-thread-to-email-funnel-that-turns-follo", "ts": "2026-12-24T20:27:29Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:27:43Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:27:43Z"}
+{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: a-mastodon-thread-to-email-funnel-that-turns-followers-into-) - post BLOCK", "ts": "2026-12-24T20:27:43Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: a-mastodon-thread-to-email-funnel-that-turns-follo", "ts": "2026-12-24T20:27:43Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): a-mastodon-thread-to-email-funnel-that-turns-follo", "ts": "2026-12-24T20:27:43Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T20:27:43Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:27:43Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:27:44Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:27:44Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:27:44Z"}
+{"type": "evergreen_topic", "id": "telegram_channel", "work": "telegram_channel", "detail": "work ke evergreen topics me se naya: Automation guides", "ts": "2026-12-24T20:27:44Z"}
+{"type": "campaign_start", "id": "telegram_channel", "work": "telegram_channel", "detail": "topic: Automation guides - 6h window, sab content works isko use karenge", "ts": "2026-12-24T20:27:44Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:28:38Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:28:38Z"}
+{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: Automation guides) - post BLOCK", "ts": "2026-12-24T20:34:26Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Automation guides", "ts": "2026-12-24T20:34:26Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Automation guides", "ts": "2026-12-24T20:34:26Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T20:34:26Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:34:26Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T20:34:27Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:34:27Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:34:27Z"}
+{"type": "runs", "id": "tick budget se kata (420s): telegram_channel — agli cycle me wahi se continue", "work": "tick budget se kata (420s): telegram_channel — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-24T20:34:28Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:34:28Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:34:29Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:34:29Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:34:29Z"}
+{"type": "evergreen_topic", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "work ke evergreen topics me se naya: Best AI tools deals", "ts": "2026-12-24T20:34:31Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:34:56Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:34:56Z"}
+{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: Best AI tools deals) - post BLOCK", "ts": "2026-12-24T20:34:56Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Best AI tools deals", "ts": "2026-12-24T20:34:56Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T20:34:56Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:34:56Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:34:56Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:34:56Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:34:56Z"}
+{"type": "evergreen_topic", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "work ke evergreen topics me se naya: Automation gear picks", "ts": "2026-12-24T20:34:58Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:35:18Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:35:18Z"}
+{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: Book deals for creators) - post BLOCK", "ts": "2026-12-24T20:35:18Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Book deals for creators", "ts": "2026-12-24T20:35:18Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T20:35:18Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:35:18Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T20:35:18Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:35:18Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:35:18Z"}
+{"type": "evergreen_topic", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "work ke evergreen topics me se naya: Automation gear picks", "ts": "2026-12-24T20:35:20Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:35:46Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:35:46Z"}
+{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: Automation gear picks) - post BLOCK", "ts": "2026-12-24T20:35:46Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Automation gear picks", "ts": "2026-12-24T20:35:46Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T20:35:46Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:35:47Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:35:47Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:35:47Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:35:47Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:36:04Z"}
+{"type": "brain_topic_gen", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "brain ne bilkul naye topics bane: An AI agent that reads your past Amazon purchase h", "ts": "2026-12-24T20:36:04Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:36:32Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:36:32Z"}
+{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: An automation that turns Reddit 'what should I buy' threads ) - post BLOCK", "ts": "2026-12-24T20:36:32Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): An automation that turns Reddit 'what should I buy", "ts": "2026-12-24T20:36:32Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T20:36:32Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:36:32Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T20:36:32Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:36:32Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:36:32Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:36:47Z"}
+{"type": "brain_topic_gen", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "brain ne bilkul naye topics bane: Bicycle retailer affiliate tracking using AI to de", "ts": "2026-12-24T20:36:47Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:37:16Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:37:16Z"}
+{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: Minnesota-based affiliate fraud patterns mapped to bicycle r) - post BLOCK", "ts": "2026-12-24T20:37:16Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Minnesota-based affiliate fraud patterns mapped to", "ts": "2026-12-24T20:37:16Z"}
+{"type": "gate_bridge_stop", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-24T20:37:16Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:37:16Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T20:37:16Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:37:16Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:37:16Z"}
+{"type": "evergreen_topic", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "work ke evergreen topics me se naya: Premium automation guide", "ts": "2026-12-24T20:37:17Z"}
+{"type": "campaign_start", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "topic: Premium automation guide - 6h window, sab content works isko use karenge", "ts": "2026-12-24T20:37:17Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:37:46Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:37:46Z"}
+{"type": "gate_reject", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "final gate reject (topic: Premium automation guide) - post BLOCK", "ts": "2026-12-24T20:37:46Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Premium automation guide", "ts": "2026-12-24T20:37:46Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Premium automation guide", "ts": "2026-12-24T20:37:46Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:37:57Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:37:57Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:37:57Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:37:57Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:37:57Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:38:13Z"}
+{"type": "brain_topic_gen", "id": "nostr", "work": "nostr", "detail": "brain ne bilkul naye topics bane: A Nostr zap-driven micro-task board where AI agent", "ts": "2026-12-24T20:38:13Z"}
+{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: A Nostr zap-driven micro-task board where AI agent - 6h window, sab content works isko use karenge", "ts": "2026-12-24T20:38:13Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:38:40Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:38:40Z"}
+{"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: A Nostr zap-driven micro-task board where AI agents bid on 1) - post BLOCK", "ts": "2026-12-24T20:38:40Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: A Nostr zap-driven micro-task board where AI agent", "ts": "2026-12-24T20:38:40Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): A Nostr zap-driven micro-task board where AI agent", "ts": "2026-12-24T20:38:40Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T20:38:40Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:38:40Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T20:38:41Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:38:41Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:38:41Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:38:54Z"}
+{"type": "brain_topic_gen", "id": "nostr", "work": "nostr", "detail": "brain ne bilkul naye topics bane: An n8n workflow that pulls your Etsy shop stats vi", "ts": "2026-12-24T20:38:54Z"}
+{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: An n8n workflow that pulls your Etsy shop stats vi - 6h window, sab content works isko use karenge", "ts": "2026-12-24T20:38:54Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:39:14Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:39:14Z"}
+{"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: An n8n workflow that pulls your Etsy shop stats via API, fla) - post BLOCK", "ts": "2026-12-24T20:39:14Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: An n8n workflow that pulls your Etsy shop stats vi", "ts": "2026-12-24T20:39:14Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): An n8n workflow that pulls your Etsy shop stats vi", "ts": "2026-12-24T20:39:14Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T20:39:14Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:39:14Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T20:39:14Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:39:14Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:39:14Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:39:21Z"}
+{"type": "brain_topic_gen", "id": "nostr", "work": "nostr", "detail": "brain ne bilkul naye topics bane: A Nostr bot that scrapes Nostr feed for mentions o", "ts": "2026-12-24T20:39:21Z"}
+{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: A Nostr bot that scrapes Nostr feed for mentions o - 6h window, sab content works isko use karenge", "ts": "2026-12-24T20:39:21Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:39:47Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:39:47Z"}
+{"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: A Nostr bot that scrapes Nostr feed for mentions of upcoming) - post BLOCK", "ts": "2026-12-24T20:39:47Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: A Nostr bot that scrapes Nostr feed for mentions o", "ts": "2026-12-24T20:39:47Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): A Nostr bot that scrapes Nostr feed for mentions o", "ts": "2026-12-24T20:39:47Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T20:39:47Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:39:47Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:39:47Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:39:47Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:39:47Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:40:07Z"}
+{"type": "brain_topic_gen", "id": "nostr", "work": "nostr", "detail": "brain ne bilkul naye topics bane: An n8n workflow that scrapes new Chrome Web Store ", "ts": "2026-12-24T20:40:07Z"}
+{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: An n8n workflow that scrapes new Chrome Web Store  - 6h window, sab content works isko use karenge", "ts": "2026-12-24T20:40:07Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:40:26Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:40:26Z"}
+{"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: An n8n workflow that scrapes new Chrome Web Store extensions) - post BLOCK", "ts": "2026-12-24T20:40:26Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: An n8n workflow that scrapes new Chrome Web Store ", "ts": "2026-12-24T20:40:26Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): An n8n workflow that scrapes new Chrome Web Store ", "ts": "2026-12-24T20:40:26Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-24T20:40:26Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T20:40:26Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T20:40:26Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:40:26Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T20:40:27Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:40:40Z"}
+{"type": "brain_topic_gen", "id": "nostr", "work": "nostr", "detail": "brain ne bilkul naye topics bane: A Shopify app that writes regret-minimization emai", "ts": "2026-12-24T20:40:40Z"}
+{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: A Shopify app that writes regret-minimization emai - 6h window, sab content works isko use karenge", "ts": "2026-12-24T20:40:40Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T20:41:31Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T20:41:31Z"}
+{"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: A Shopify app that writes regret-minimization email sequence) - post BLOCK", "ts": "2026-12-24T20:41:31Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: A Shopify app that writes regret-minimization emai", "ts": "2026-12-24T20:41:31Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): A Shopify app that writes regret-minimization emai", "ts": "2026-12-24T20:41:31Z"}
+{"type": "gate_bridge_stop", "id": "nostr", "work": "nostr", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-24T20:41:31Z"}
