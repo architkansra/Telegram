@@ -32,13 +32,11 @@
   "last_commit": "55737fec6e9099fa21ac14cf57289e5d3fbfc84c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Testing AI Systems: Same Techniques on a Different Landscape - infoq.com",
+    "topic": "AI\u2019s Year of Uncertain Funding - WSJ",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto",
-      "hashnode",
-      "telegraph"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -162,7 +160,8 @@
     "ai-model-improves-testicular-torsion-diagnosis-on-ultrasound": 1798112205.7225287,
     "capability-institutions-and-gendered-ai-transitions-in-india": 1798116233.6494977,
     "is-ai-moving-beyond-the-transformer-ieee-spectrum": 1798119554.4501913,
-    "testing-ai-systems-same-techniques-on-a-different-landscape-": 1798122304.023666
+    "testing-ai-systems-same-techniques-on-a-different-landscape-": 1798122304.023666,
+    "ai-s-year-of-uncertain-funding-wsj": 1798122576.216854
   },
   "warmup": {
     "last_run": "2026-12-24 14:15",
