@@ -1,48 +1,28 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster (Without Trusting It)
+# How I Use AI to Ship Code Faster Without Losing Context
 
-I stared at a 300-line legacy service that converted CSV uploads into invoices. The logic was tangled, the tests were missing, and I had an afternoon to refactor it. I did not ask AI to "build the feature." I asked it to explain one function at a time, then used those explanations to write tests before touching the original code. That afternoon, I replaced the whole module with 90 lines and a test suite that caught three edge cases I would have missed manually.
+I used to spend mornings staring at a blank test file, waiting for the right test cases to occur to me. Now I start with a failing test and an AI pair programmer. The difference is not that I write less code. It is that I spend less time on boilerplate and more time on decisions that actually matter.
 
-Here is how I actually use AI in my daily work, the tools I keep installed, and the one trade-off I cannot ignore.
+Here is the workflow I have settled on, with the numbers I actually see.
 
-## My Stack
+## 1. Feed the AI context, not just instructions
 
-I run three tools side by side, depending on whether the code is proprietary or open source.
+I do not paste a one-line request like "write a login function." I open the relevant source file, copy the surrounding code, and paste it into the chat alongside the prompt.
 
-- **GitHub Copilot** for inline autocomplete inside VS Code. It handles imports, boilerplate, and repetitive API shapes.
-- **Cursor** for multi-file refactoring. I highlight a directory, describe the change, and let it propose edits across components and types.
-- **Ollama** running a local model when I paste snippets that contain customer data or internal endpoints. Nothing leaves my machine.
+Example prompt structure I reuse:
 
-I do not use AI to generate architecture. I use it to generate code after I have already decided the architecture.
+```
+Here is the existing user service:
+[code block]
 
-## The Workflow I Follow
+Write a unit test for the updateEmail method. Use Jest. Mock the database layer. Cover the case where the email is already taken.
+```
 
-Every time I reach for AI, I follow the same five steps. Skipping any of them is how bugs get shipped.
+Because the model sees the actual imports, naming conventions, and error patterns in my codebase, the first suggestion usually compiles. Without that context, I spend ten minutes fixing import paths and mock signatures.
 
-**Step 1: Write the test first.**  
-I write a failing test that describes the behavior I want. AI cannot design requirements; it can only satisfy them.
+## 2. Generate tests before implementation
 
-**Step 2: Prompt with context, not just a task.**  
-Bad prompt: "Write a function to parse dates."  
-Good prompt: "Write a TypeScript function that parses `YYYY-MM-DD` strings, rejects invalid dates like February 30, and returns a `Result<Date, ParseError>`. Use only the standard library. Do not use external date packages."
+When I add a new feature, I ask the AI to write the tests first. I paste the interface or API contract, then request test cases for the happy path, validation errors, and server failures.
 
-**Step 3: Read every line before accepting.**  
-I never tab through Copilot suggestions without reading them. If I cannot explain what a line does to a teammate, I delete it and write it myself.
-
-**Step 4: Run the test suite.**  
-The test from Step 1 must pass. Then I run the full suite for that module. AI often writes code that passes the obvious case and breaks the adjacent one.
-
-**Step 5: Commit only if I can defend it.**  
-If a code reviewer asks why I chose this approach, the answer cannot be "AI suggested it." The answer must be my own.
-
-## Concrete Examples
-
-**Boilerplate reduction**  
-I needed a React form with ten fields, validation, and submission handling. Writing the skeleton by hand takes me about forty minutes. I described the schema to the AI, reviewed the generated component, and trimmed it to match our existing design system. Total time: twelve minutes. The saved time went into writing edge-case tests for empty submissions and max-length inputs.
-
-**Regex**  
-I needed a regex to validate a custom identifier format: two letters, a dash, four digits, an optional suffix. I would normally spend twenty minutes testing it in a regex playground. I described the rules to the AI, copied the pattern into a unit test with five positive and five negative cases, and verified it in ninety seconds.
-
-**Refactoring legacy conditionals**  
-A service had a nested `if-else` block six levels deep that determined shipping eligibility. I pasted the block into Cursor and asked it to flatten the logic into guard clauses. It returned a version that was shorter but changed the order of two checks. I caught that during review, reordered them, and ended up with a function that was easier to test because each branch was isolated
+I run the tests. They fail. Then I ask the AI to implement the feature until the tests pass. This loop takes
