@@ -158,7 +158,7 @@ class PipelineRegressionTest(unittest.TestCase):
             ):
                 result = clip_pipeline.make_clip(
                     {"brand": "Test"},
-                    {"video_id": "v1", "title": "Title", "url": "https://example.com/v"},
+                    {"video_id": "v1", "title": "Title", "url": "https://www.youtube.com/watch?v=v1"},
                 )
             self.assertIsNotNone(result)
             self.assertEqual(commands["cookie_data"], "cookie-data")
@@ -291,7 +291,7 @@ class PipelineRegressionTest(unittest.TestCase):
         self.assertEqual([target["video"]["video_id"] for target in targets], ["bad"])
         self.assertEqual([clip["video_id"] for clip in ready], ["good"])
 
-    def test_youtube_cookie_cooldown_skips_youtube_until_credentials(self):
+    def test_youtube_cookie_failure_does_not_block_cookie_less_retry(self):
         with tempfile.TemporaryDirectory() as tmp:
             campaign = {"brand": "Test Brand"}
             videos = [
@@ -313,7 +313,7 @@ class PipelineRegressionTest(unittest.TestCase):
                     patch("source_capture.ready_videos", return_value=videos),
                 ):
                     targets = clip_pipeline.targets()
-                    self.assertEqual([target["video"]["video_id"] for target in targets], ["tt"])
+                    self.assertEqual([target["video"]["video_id"] for target in targets], ["yt", "tt"])
                     with patch.object(clip_pipeline.config, "YOUTUBE_COOKIES", "configured"):
                         targets = clip_pipeline.targets()
                     self.assertEqual([target["video"]["video_id"] for target in targets], ["yt", "tt"])
@@ -363,7 +363,9 @@ class PipelineRegressionTest(unittest.TestCase):
             self.assertEqual(clip_pipeline._source_cookies("https://www.youtube.com/watch?v=x"), "yt-data")
             self.assertEqual(clip_pipeline._source_cookies("https://youtu.be/x"), "yt-data")
             self.assertEqual(clip_pipeline._source_cookies("https://www.instagram.com/p/abc/"), "ig-data")
-            self.assertEqual(clip_pipeline._source_cookies("https://www.twitch.tv/videos/1"), "yt-data")
+            self.assertEqual(clip_pipeline._source_cookies("https://www.twitch.tv/videos/1"), "")
+            self.assertEqual(clip_pipeline._source_cookies("https://www.tiktok.com/@x/video/1"), "")
+            self.assertEqual(clip_pipeline._source_cookies("https://kick.com/x/videos/1"), "")
 
     def test_instagram_cookie_fallback_parses_yt_dlp(self):
         fake = subprocess.CompletedProcess(

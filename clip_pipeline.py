@@ -166,7 +166,9 @@ def _source_cookies(url: str) -> str:
     lowered = (url or "").lower()
     if "instagram.com" in lowered:
         return getattr(config, "INSTAGRAM_COOKIES", "")
-    return getattr(config, "YOUTUBE_COOKIES", "")
+    if "youtube.com" in lowered or "youtu.be" in lowered:
+        return getattr(config, "YOUTUBE_COOKIES", "")
+    return ""
 
 
 def _cookie_args(cookie_data: str) -> tuple[list[str], str]:
@@ -275,7 +277,7 @@ def targets() -> list[dict]:
         import source_capture
 
         joined = campaign_radar.eligible_joined_campaigns()
-        vids = [v for v in source_capture.ready_videos(limit=50)]
+        vids = list(source_capture.ready_videos(limit=None))
     except Exception:
         return []
     manifest_entries = _load_manifest()
@@ -286,7 +288,6 @@ def targets() -> list[dict]:
     manifest = {(m.get("campaign"), m.get("video_id")) for m in valid_entries}
     manifest_video_ids = {m.get("video_id") for m in valid_entries if m.get("status") in ("ready_to_post", "posted")}
     failed = _recent_failures()
-    youtube_blocked = _youtube_cookie_blocked()
     joined_brands = {j.get("brand", "").lower(): j for j in joined}
     out = []
     for v in vids:
@@ -295,9 +296,6 @@ def targets() -> list[dict]:
             continue
         key = (v.get("campaign"), v.get("video_id"))
         if key in manifest or v.get("video_id") in manifest_video_ids:
-            continue
-        url = str(v.get("url") or "")
-        if youtube_blocked and ("youtube.com" in url or "youtu.be" in url):
             continue
         if v.get("video_id") in failed:
             continue
@@ -448,10 +446,17 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
     result = None
     full_download = False
     try:
+        base_dl_cmd = list(dl_cmd)
         cookie_args, cookie_path = _cookie_args(_source_cookies(video.get("url", "")))
         if cookie_args:
             dl_cmd[1:1] = cookie_args
         result = _run_yt_dlp(dl_cmd)
+        if (
+            cookie_args
+            and _youtube_source(video.get("url", ""))
+            and (result is None or result.returncode != 0 or not os.path.exists(tmp))
+        ):
+            result = _run_yt_dlp(base_dl_cmd)
     except (OSError, subprocess.SubprocessError):
         result = None
     finally:
@@ -571,7 +576,39 @@ def mark_posted(campaign: str, video_id: str) -> None:
             pass
 
 
+def _campaign_fair_targets(targets: list[dict], clip_counts: Counter, cursor: int) -> list[dict]:
+    groups = {}
+    for target in targets:
+        brand = str(target["campaign"].get("brand") or "").lower()
+        groups.setdefault(brand, []).append(target)
+    if not groups:
+        return []
+    brands = sorted(groups)
+    start = cursor % len(brands)
+    rotated = [brands[(start + offset) % len(brands)] for offset in range(len(brands))]
+    counts = {str(brand).lower(): count for brand, count in clip_counts.items()}
+    rotated.sort(key=lambda brand: counts.get(brand, 0))
+    queues = {brand: list(groups[brand]) for brand in brands}
+    ordered = []
+    while any(queues.values()):
+        for brand in rotated:
+            if queues[brand]:
+                ordered.append(queues[brand].pop(0))
+    return ordered
+
+
 def run_once(max_clips: int = 1, preferred_brand: str = "", max_attempts: int = 3) -> dict:
+    previous_state = {}
+    if not preferred_brand:
+        try:
+            with open(os.path.join(STATE_DIR, "state.json"), encoding="utf-8") as handle:
+                previous_state = json.load(handle)
+        except (OSError, ValueError, TypeError):
+            previous_state = {}
+    try:
+        cursor = int(previous_state.get("campaign_cursor", 0) or 0)
+    except (TypeError, ValueError):
+        cursor = 0
     tg = targets()
     if preferred_brand:
         preferred = [t for t in tg if t["campaign"].get("brand", "").lower() == preferred_brand.lower()]
@@ -579,7 +616,17 @@ def run_once(max_clips: int = 1, preferred_brand: str = "", max_attempts: int = 
     clip_counts = Counter(
         m.get("campaign") for m in _load_manifest() if m.get("status") in ("ready_to_post", "posted")
     )
-    tg.sort(key=lambda t: clip_counts.get(t["campaign"].get("brand", ""), 0))
+    if preferred_brand:
+        tg.sort(key=lambda t: clip_counts.get(t["campaign"].get("brand", ""), 0))
+        next_cursor = cursor
+    else:
+        campaigns = sorted({str(t["campaign"].get("brand") or "").lower() for t in tg})
+        if campaigns:
+            cursor %= len(campaigns)
+            next_cursor = (cursor + 1) % len(campaigns)
+        else:
+            next_cursor = cursor
+        tg = _campaign_fair_targets(tg, clip_counts, cursor)
     made = 0
     attempts = 0
     details = []
@@ -640,6 +687,7 @@ def run_once(max_clips: int = 1, preferred_brand: str = "", max_attempts: int = 
         "made": made,
         "attempts": attempts,
         "details": details,
+        "campaign_cursor": next_cursor,
     }
     if not preferred_brand:
         try:
