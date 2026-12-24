@@ -32,11 +32,11 @@
   "last_commit": "2adcd528b852848a8b857966cf09289da9d1bc7d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "New technology can diagnose four deadly diseases in an hour with little blood",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "BJP MP Baijayant Panda introduces Bills on AI deepfakes, children\u2019s online safety - The Hindu",
+    "until": 1798170982.4135711,
+    "started_by": "wordpress",
     "used_by": [
-      "hashnode"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -170,13 +170,14 @@
     "getting-started-with-open-models": 1798146047.1522048,
     "tetris-and-pong-could-slow-down-ai-cyberattacks-researchers-": 1798146832.120064,
     "fear-among-doctors-after-ai-found-to-abandon-medical-advice-": 1798148239.80085,
-    "new-technology-can-diagnose-four-deadly-diseases-in-an-hour-": 1798148752.9922805
+    "new-technology-can-diagnose-four-deadly-diseases-in-an-hour-": 1798148752.9922805,
+    "google-ai-lead-resigns-calls-for-development-slowdown-to-sto": 1798149358.9408042
   },
   "warmup": {
-    "last_run": "2026-12-24 21:15",
-    "spent": 18,
+    "last_run": "2026-12-24 21:56",
+    "spent": 23,
     "queue_posts": 7,
-    "bank_posts": 3
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
