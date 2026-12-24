@@ -1,37 +1,67 @@
 # Automation side hustles
 
-# Automating Income: A Practitioner's Side Hustle Playbook
+# The Automation Side Hustle That Actually Pays: Building Small Workflows for Small Businesses
 
-I first stumbled into automation while trying to stop manually copy-pasting job listings from one board to another. What started as a weekend script turned into a small, recurring income stream that still runs in the background months later. If you’re comfortable with a basic script or a no-code workflow, automation side hustles are one of the most sustainable ways to trade setup time for ongoing returns without trading hourly hours.
+I make roughly $1,800 to $2,400 a month on the side selling tiny automation setups to businesses that still do things by hand. Not enterprise RPA. Not AI agents. Just small, boring workflows: "when a new row appears in this Google Sheet, send a Slack message and create a contact in HubSpot." Ten to twenty minutes of work per client, charged as a one-time build plus a monthly maintenance retainer.
 
-### The Model That Worked for Me
+This post is the playbook I wish I had when I started.
 
-I built a simple “content curation” system. Every morning, a lightweight script checks a handful of niche RSS feeds, filters posts by keyword, formats the results into a clean HTML email, and drops it into a mailing list via an SMTP relay. No paid advertising, no audience building—just a regular delivery people can subscribe to.
+## The market you're actually selling to
 
-**Tools I used (all still functional, no vendor lock-in):**
-- **Python** with `feedparser` for RSS parsing
-- **Jinja2** for email templating
-- **SMTP** via Gmail’s free relay or a cheap SendGrid tier for higher volume
-- **GitHub Actions** for scheduling (free tier, cron-compatible)
+Every small business has a person whose job is to copy data between systems. The receptionist who types web form leads into a spreadsheet. The bookkeeper who downloads a CSV from Stripe and re-uploads it into QuickBooks. The ops manager who sends a follow-up email manually 24 hours after a quote goes out.
 
-The whole pipeline is under 40 lines of code. I set the schedule once, and it executes automatically. The recurring cost is near zero; the only “maintenance” is occasionally adding a new feed or adjusting a filter.
+That person costs $20–$40 an hour. A workflow that removes two hours of their week pays for itself in days. You are not selling "automation." You are selling back someone's Tuesday afternoon.
 
-### Concrete Steps (Evergreen, No Dates)
+The mistake I made early on was pitching the technology. Nobody cares about n8n or webhooks. I now lead with the time saved and the error rate eliminated. "You'll stop losing leads because someone forgot to check the inbox." That lands.
 
-1. **Pick a narrow niche.** Job listings, local event roundups, price alerts for a specific product category, or daily coding challenges. The narrower, the easier to filter and the more valuable the output.
-2. **Set up the data pull.** Use a free RSS feed or a public API that offers JSON output. Write a short script that fetches the data, applies your filter logic (keywords, date ranges, source exclusions), and stores the results.
-3. **Format for delivery.** Design a minimal HTML template. Keep it fast-loading and mobile-readable. I use inline CSS and a one-column layout—it’s been the same since I launched.
-4. **Choose a delivery method.** SMTP is the most universal. If you want higher reliability or tracking, a free SendGrid account or Mailgun’s free tier works without locking you into a platform.
-5. **Automate the run.** A cron job, a GitHub Actions workflow, or even a cheap VPS with a systemd timer will keep it running. The key is one-time setup; after that, it’s invisible.
-6. **Add a signup path.** A simple Google Form, a TinyLetter link, or a static HTML page with an email input field that adds subscribers to a list you control. I’ve used both TinyLetter and a self-hosted Mailman list—both work, no recurring fees.
+## The stack I actually use
 
-### Numbers I’ve Seen (and You Can Too)
+I standardized on three tools and stopped chasing new ones:
 
-- **Setup time:** ~3 to 6 hours the first time, mostly hunting for the right feed and debugging the filter.
-- **Ongoing time:** <15 minutes a month, usually just to swap in a new feed or adjust a keyword.
-- **Typical return:** $50 to $200/month depending on list size and monetization (affiliate links in the footer, sponsorship slots, or a paid “premium” edition for a small, engaged subset).
-- **Scalability:** You can run 3 to 5 of these in parallel on the same infrastructure, each targeting a different niche, without adding proportional work.
+- **n8n** (self-hosted on a $6/month VPS) for anything with branching logic, loops, or data transformation. It's open source, so I can hand the client the workflow JSON if they ever want to self-host.
+- **Make** (Integromat) for clients who want a hosted, visual editor they can poke at without calling me. I bill the Make subscription through my own account and mark it up 30%.
+- **Zapier** only when a client already has a Zapier account and refuses to migrate. The per-task pricing gets expensive fast, so I use it as a last resort.
 
-### The Honest Trade-Off
+For scraping or anything the no-code tools can't do, I drop into a small Python script on the same VPS, scheduled with cron, pushing results to a webhook that n8n picks up.
 
-The upfront time investment is real. If you’re looking for income tomorrow, this isn’t it. The value comes from the fact that once the pipeline is live, it continues regardless of whether you’re on vacation, sick, or focused on another project. The trade
+## Finding the first five clients
+
+I did not run ads. I did three things:
+
+1. **Audited my own network.** I messaged fifteen former coworkers and small business owners I knew and asked one question: "What's the most annoying copy-paste task in your week?" Four of them had an answer worth building. Two became paying clients.
+2. **Offered a free audit.** I'd sit with a business owner for thirty minutes, watch them work, and write down every manual handoff I saw. Then I'd quote fixing the top one for a flat price. Conversion rate on the audit was about one in three.
+3. **Cold outreach to operations managers**, not founders. Founders are busy and skeptical. Ops managers are evaluated on efficiency and have budget authority for small tools. I sent short messages referencing a specific process I noticed on their public job postings or website. Roughly one reply per twenty messages, one client per ten replies.
+
+## Pricing that doesn't make you broke
+
+I price in three tiers now, learned the hard way:
+
+- **Single workflow build:** $300–$600 depending on complexity. Fixed price, scoped tightly. "When X happens, do Y and Z." Anything beyond that is a new quote.
+- **Monthly retainer:** $75–$200/month per client for monitoring, small tweaks, and hosting. This is where the actual recurring money is. Eight clients on retainers is a car payment plus some.
+- **Hourly overflow:** $95/hour for work that doesn't fit a fixed scope. I rarely use this; clients hate uncertainty and I hate tracking hours.
+
+The rule I broke for too long: never do the first build for free. A free build sets the anchor at zero. Even $150 establishes that this is paid work. I now charge a "pilot price" of $150 for the first workflow with a new client, credited toward a full build if they continue. That single change cut my flaky-client rate in half.
+
+## A concrete example with real numbers
+
+A local insurance broker had two staff members manually entering quote requests from a web form into their CRM, then sending a templated acknowledgment email. About ninety minutes a day across both of them, plus occasional lost leads when nobody checked the inbox over lunch.
+
+I built one n8n workflow: form submission triggers a webhook, deduplicates by email address against the CRM, creates the contact, tags it by product line, and sends a personalized acknowledgment with the assigned agent's name. If the form is incomplete, it routes to a "needs review" Slack channel instead of silently failing.
+
+Build time: four hours, including testing edge cases. Price: $450. Retainer: $100/month for monitoring and tweaks. The client saved roughly thirty hours of staff time in the first month and stopped losing leads. They've since referred two other brokers.
+
+## The limitation I have to be honest about
+
+The unglamorous truth: **you are the on-call engineer for every workflow you ship.** APIs change, auth tokens expire, a SaaS vendor restructures their webhook payload, and suddenly a client's "automatic" process stops working silently. No-code tools do not tell anyone when something breaks; they just stop.
+
+I handle this with three habits, and it's still the worst part of the job:
+
+- A daily n8n execution log review. Ten minutes, every morning. Failures are visible there before the client notices.
+- Error branches on every workflow that send me a message when anything fails, not just the happy path.
+- A written handoff document per client so that if I'm sick or busy, someone else can read it and restart the thing.
+
+Even with all three, I've had a client's lead flow break for two days because HubSpot changed an endpoint and I missed the alert. I refunded the month and fixed it in an hour. That's the trade-off: the money is genuinely passive-ish, but the failure modes are yours personally. If you want zero maintenance, this is the wrong side hustle. If you don't mind being the person whose phone buzzes when a Zap breaks at 6pm, the income is steady and the work is genuinely satisfying.
+
+## Where to start this weekend
+
+Pick one tool. Build three workflows for your own life: one that saves you time, one that you could sell, one that's slightly too ambitious. The third one teaches you the edges. Then
