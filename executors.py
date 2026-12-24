@@ -1557,10 +1557,10 @@ async def _put_contents(path: str, content: str) -> bool:
                 body["sha"] = current.json()["sha"]
             response = await client.put(url, headers=headers, json=body)
             if response.status_code == 422:
-                sha = await client.get(f"{url}?ref={config.GITHUB_BRANCH}", headers=headers)
-                if sha.status_code == 200:
-                    body["sha"] = sha.json()["sha"]
-                    response = await client.put(url, headers=headers, json=body)
+                import errorbox
+
+                errorbox.record_error("pages", f"commit conflict {path}: HTTP 422; remote update preserved")
+                return False
             if response.status_code >= 300:
                 import errorbox
 
@@ -1583,14 +1583,22 @@ async def flush_pending_state() -> int:
     return flushed
 
 
-async def commit_site_file(path: str, content: str) -> bool:
-    if path.startswith("state/") and not path.endswith("state.json"):
+async def commit_site_file(path: str, content: str, force: bool = False) -> bool:
+    if path.startswith("state/") and not path.endswith("state.json") and not force:
         now = time.time()
         if now - _state_flush_ts.get(path, 0.0) < _state_flush_interval:
             _state_pending[path] = content
             return True
         _state_flush_ts[path] = now
         _state_pending.pop(path, None)
+    if force:
+        _state_pending.pop(path, None)
+        result = await _put_contents(path, content)
+        if result:
+            _state_flush_ts[path] = time.time()
+        else:
+            _state_pending[path] = content
+        return result
     return await _put_contents(path, content)
 
 

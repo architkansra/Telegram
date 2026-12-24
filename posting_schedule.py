@@ -50,7 +50,7 @@ def _save(data: dict) -> None:
         pass
 
 
-async def instant_commit() -> bool:
+async def instant_commit(force: bool = False) -> bool:
     try:
         import executors
 
@@ -58,7 +58,7 @@ async def instant_commit() -> bool:
             return False
         with open(SCHEDULE_PATH, encoding="utf-8") as handle:
             return await executors.commit_site_file(
-                "state/posting_schedule.json", handle.read()
+                "state/posting_schedule.json", handle.read(), force=force
             )
     except Exception:
         return False
@@ -699,27 +699,35 @@ async def handle_callback(
     if action == "clipreject":
         result = _reject_approval(state, pending)
         _save(state)
-        await instant_commit()
+        committed = await instant_commit(force=True)
+        if not committed:
+            await _callback_reply(query, bot, "❌ Rejection state sync fail; manual check ke baad dobara remake queue verify karo.")
+            return {**result, "state_committed": False}
         await _callback_reply(query, bot, result["message"])
-        return result
+        return {**result, "state_committed": True}
     if action != "clipapprove":
         await _callback_reply(query, bot, "❌ Unknown approval action")
         return {"handled": False, "reason": "unknown action"}
     pending["approved"] = True
     pending["approved_at"] = _now_ist().isoformat()
     _save(state)
+    if not await instant_commit(force=True):
+        await _callback_reply(query, bot, "❌ Approval state save fail; post nahi hua. Dobara Yes dabo.")
+        return {"handled": False, "reason": "state commit failed"}
     result = await _execute_approved(state, pending, bot)
     _save(state)
-    await instant_commit()
+    committed = await instant_commit(force=True)
     if result.get("wait"):
         message = f"✅ Approval save ho gaya. {result.get('reason') or _gap_reason(state)}; phir auto-post hoga."
     elif result.get("posted"):
         message = _post_success_text(result)
+        if not committed:
+            message += "\n⚠️ Post live hai, lekin state sync fail; agli run mein sync retry hoga."
         await _send_text(bot, message)
     else:
         message = f"❌ Post fail: {result.get('reason', '?')}\nFailed list me campaign add ho gaya."
     await _callback_reply(query, bot, message)
-    return {"handled": True, **result}
+    return {"handled": True, "state_committed": committed, **result}
 
 
 def _post_success_text(result: dict) -> str:
@@ -798,13 +806,20 @@ async def tick(bot=None) -> dict:
         if pending.get("approved"):
             result = await _execute_approved(state, pending, bot)
             _save(state)
-            await instant_commit()
+            await instant_commit(force=True)
             if result.get("wait"):
                 return {"action": "wait", "reason": result.get("reason", _gap_reason(state))}
             if result.get("posted"):
                 await _send_text(bot, _post_success_text(result))
             return {"action": "post" if result.get("posted") else "post_fail", **result}
         if not pending.get("card_sent"):
+            if not await instant_commit(force=True):
+                return {
+                    "action": "approval_pending",
+                    "campaign": pending.get("campaign"),
+                    "approval_id": pending.get("id"),
+                    "reason": "state commit fail; approval card nahi bheja",
+                }
             pending["card_sent"] = await _send_approval_card(bot, pending)
             _save(state)
             await instant_commit()
@@ -865,7 +880,13 @@ async def tick(bot=None) -> dict:
         approval = _new_approval(campaign, clip)
         state["pending_approval"] = approval
         _save(state)
-        await instant_commit()
+        if not await instant_commit(force=True):
+            return {
+                "action": "approval_pending",
+                "campaign": _brand(campaign),
+                "approval_id": approval["id"],
+                "reason": "state commit fail; approval card nahi bheja",
+            }
         approval["card_sent"] = await _send_approval_card(bot, approval)
         _save(state)
         await instant_commit()

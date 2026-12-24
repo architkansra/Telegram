@@ -127,6 +127,37 @@ class PostingScheduleTest(unittest.IsolatedAsyncioTestCase):
         self.assertIn(camp["id"], state["posted_today"])
         self.assertIsNotNone(state["last_post_at"])
 
+    async def test_approval_card_is_not_sent_when_state_commit_fails(self):
+        camp = campaign()
+        state = self.base_state()
+        state["pending_approval"] = self.pending_state(camp)["pending_approval"]
+        state["pending_approval"]["card_sent"] = False
+        self.write_state(state)
+        with (
+            patch.object(posting_schedule, "_queue", return_value=[camp]),
+            patch.object(posting_schedule, "instant_commit", new=AsyncMock(return_value=False)),
+            patch.object(posting_schedule, "_send_approval_card", new=AsyncMock()) as send,
+        ):
+            result = await posting_schedule.tick()
+        self.assertEqual(result["action"], "approval_pending")
+        self.assertIn("card nahi bheja", result["reason"])
+        send.assert_not_awaited()
+
+    async def test_yes_callback_does_not_publish_when_approval_commit_fails(self):
+        camp = campaign()
+        self.write_state(self.pending_state(camp))
+        with (
+            patch.object(posting_schedule, "instant_commit", new=AsyncMock(return_value=False)),
+            patch.object(posting_schedule, "_post_campaign_clip", new=AsyncMock()) as publish,
+            patch.object(posting_schedule, "_send_text", new=AsyncMock(return_value=True)),
+        ):
+            result = await posting_schedule.handle_callback(
+                "clipapprove", "clip-test", owner_verified=True
+            )
+        self.assertFalse(result["handled"])
+        self.assertEqual(result["reason"], "state commit failed")
+        publish.assert_not_awaited()
+
     async def test_no_callback_deletes_clip_and_queues_improved_remake(self):
         camp = campaign()
         self.write_state(self.pending_state(camp))
