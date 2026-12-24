@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import campaign_compliance
 import clip_pipeline
@@ -393,6 +393,71 @@ class PipelineRegressionTest(unittest.TestCase):
         self.assertEqual(videos, [])
         self.assertEqual(err, "HTTP 429")
         run.assert_not_called()
+
+
+    def test_piped_stream_url_picks_best_combined_mp4(self):
+        payload = {"videoStreams": [
+            {"url": "http://x/2160.mp4", "mimeType": "video/mp4", "quality": "2160p", "videoOnly": False},
+            {"url": "http://x/1080.mp4", "mimeType": "video/mp4", "quality": "1080p", "videoOnly": False},
+            {"url": "http://x/720.mp4", "mimeType": "video/mp4", "quality": "720p", "videoOnly": False},
+            {"url": "http://x/vonly.mp4", "mimeType": "video/mp4", "quality": "1080p", "videoOnly": True},
+            {"url": "http://x/clip.webm", "mimeType": "video/webm", "quality": "1080p", "videoOnly": False},
+        ]}
+        self.assertEqual(clip_pipeline._piped_stream_url(payload), "http://x/1080.mp4")
+
+    def test_piped_download_falls_back_across_instances(self):
+        payload = {"videoStreams": [{"url": "http://x/720.mp4", "mimeType": "video/mp4", "quality": "720p", "videoOnly": False}]}
+        fake_response = MagicMock(status_code=200)
+        fake_response.json.return_value = payload
+        stream_response = MagicMock(status_code=200)
+        stream_response.iter_bytes.return_value = [b"x" * 20000]
+        stream_ctx = MagicMock()
+        stream_ctx.__enter__.return_value = stream_response
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(clip_pipeline, "_piped_instances", return_value=["bad.instance", "good.instance"]),
+            patch.object(clip_pipeline.httpx, "get", side_effect=[Exception("down"), fake_response]) as get_mock,
+            patch.object(clip_pipeline.httpx, "stream", return_value=stream_ctx),
+        ):
+            target = os.path.join(tmp, "dl.mp4")
+            ok = clip_pipeline._piped_download({"url": "https://www.youtube.com/watch?v=abc12345"}, target)
+            self.assertTrue(ok)
+            self.assertTrue(os.path.exists(target))
+            self.assertEqual(get_mock.call_count, 2)
+
+    def test_make_clip_falls_back_to_piped_when_yt_dlp_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            def fake_piped(video, target):
+                with open(target, "wb") as handle:
+                    handle.write(b"full-video")
+                return True
+
+            commands = {}
+
+            def cut(cmd, **kwargs):
+                commands["cut"] = cmd
+                with open(cmd[-1], "wb") as handle:
+                    handle.write(b"clip")
+                return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+            with (
+                patch.object(clip_pipeline, "CLIPS_DIR", tmp),
+                patch.object(clip_pipeline, "MANIFEST_PATH", os.path.join(tmp, "manifest.jsonl")),
+                patch.object(clip_pipeline, "_run_yt_dlp", return_value=subprocess.CompletedProcess([], 1, stdout="", stderr="cookie error")),
+                patch.object(clip_pipeline, "_piped_download", side_effect=fake_piped) as piped,
+                patch.object(clip_pipeline, "_compliance_drawtext", return_value=[]),
+                patch.object(clip_pipeline, "_ffmpeg_bin", return_value="ffmpeg"),
+                patch.object(clip_pipeline.subprocess, "run", side_effect=cut),
+                patch.object(clip_pipeline.campaign_compliance, "validate_clip", return_value=([], [])),
+            ):
+                result = clip_pipeline.make_clip(
+                    {"brand": "Test"},
+                    {"video_id": "pv1", "title": "T", "url": "https://www.youtube.com/watch?v=pv1", "clip_start": "00:01:00", "clip_end": "00:01:15"},
+                )
+            self.assertIsNotNone(result)
+            piped.assert_called_once()
+            self.assertIn("-ss", commands["cut"])
+            self.assertEqual(commands["cut"][commands["cut"].index("-ss") + 1], "00:01:00")
 
 
 if __name__ == "__main__":

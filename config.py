@@ -24,6 +24,7 @@ if not INSTAGRAM_COOKIES and INSTAGRAM_COOKIES_FILE:
             INSTAGRAM_COOKIES = _ig_cookies_handle.read()
     except OSError:
         pass
+PIPED_INSTANCES = os.getenv("PIPED_INSTANCES", "")
 POSTING_WEBHOOK_URL = os.getenv("POSTING_WEBHOOK_URL", "")
 STATE_DIR = os.getenv("STATE_DIR", "state")
 CHAT_ID = os.getenv("CHAT_ID", "")

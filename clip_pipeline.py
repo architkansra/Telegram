@@ -19,6 +19,7 @@ import time
 from datetime import datetime, timedelta, timezone
 
 import config
+import httpx
 
 import errorbox
 import campaign_compliance
@@ -309,6 +310,67 @@ def _discover_skill_help(query: str, campaign: dict | None = None, video: dict |
         pass
 
 
+PIPED_DEFAULT_INSTANCES = [
+    "pipedapi.ducks.party",
+    "pipedapi.kavin.rocks",
+    "pipedapi.adminforge.de",
+    "pipedapi.leptons.xyz",
+    "pipedapi.noseblock.net",
+]
+
+
+def _piped_instances() -> list[str]:
+    configured = getattr(config, "PIPED_INSTANCES", "")
+    if configured:
+        return [item.strip() for item in configured.split(",") if item.strip()]
+    return PIPED_DEFAULT_INSTANCES
+
+
+def _youtube_video_id(url: str) -> str:
+    matched = re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]{6,20})", url or "")
+    return matched.group(1) if matched else ""
+
+
+def _piped_stream_url(payload: dict) -> str:
+    candidates = []
+    for stream in payload.get("videoStreams") or []:
+        url = stream.get("url") or ""
+        if not url or "mp4" not in str(stream.get("mimeType") or "") or stream.get("videoOnly"):
+            continue
+        matched = re.search(r"(\d{3,4})p", str(stream.get("quality") or ""))
+        candidates.append((int(matched.group(1)) if matched else 0, url))
+    candidates = [item for item in candidates if item[0] <= 1080] or candidates
+    if not candidates:
+        return ""
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    return candidates[0][1]
+
+
+def _piped_download(video: dict, tmp: str) -> bool:
+    video_id = _youtube_video_id(video.get("url", ""))
+    if not video_id:
+        return False
+    for instance in _piped_instances():
+        try:
+            response = httpx.get(f"https://{instance}/streams/{video_id}", timeout=20, follow_redirects=True)
+            if response.status_code != 200:
+                continue
+            stream_url = _piped_stream_url(response.json())
+            if not stream_url:
+                continue
+            with httpx.stream("GET", stream_url, timeout=120, follow_redirects=True) as stream_response:
+                if stream_response.status_code != 200:
+                    continue
+                with open(tmp, "wb") as handle:
+                    for chunk in stream_response.iter_bytes(256 * 1024):
+                        handle.write(chunk)
+            if os.path.exists(tmp) and os.path.getsize(tmp) > 10000:
+                return True
+        except Exception:
+            continue
+    return False
+
+
 def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | None:
     vid = video.get("video_id")
     if not vid:
@@ -365,27 +427,22 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
         video["url"],
     ]
     cookie_path = ""
+    result = None
+    full_download = False
     try:
         cookie_args, cookie_path = _cookie_args(_source_cookies(video.get("url", "")))
         if cookie_args:
             dl_cmd[1:1] = cookie_args
         result = _run_yt_dlp(dl_cmd)
-    except (OSError, subprocess.SubprocessError) as exc:
-        _record_failure(vid, f"{type(exc).__name__}: {str(exc)[:120]}", source=_youtube_source(video.get("url", "")))
-        errorbox.record_error(
-            "clip_pipeline",
-            f"download fail ({vid}): {type(exc).__name__}: {str(exc)[:120]}",
-            heal="agle cycle me dobara try hoga",
-        )
-        _discover_skill_help("yt-dlp download fail", campaign, video, _team_retry)
-        return None
+    except (OSError, subprocess.SubprocessError):
+        result = None
     finally:
         if cookie_path:
             try:
                 os.remove(cookie_path)
             except OSError:
                 pass
-    if result.returncode != 0 or not os.path.exists(tmp):
+    if result is None or result.returncode != 0 or not os.path.exists(tmp):
         actual = tmp if os.path.exists(tmp) else None
         if not actual:
             for suffix in (".mp4", ".mkv", ".webm"):
@@ -393,22 +450,30 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
                 if os.path.exists(guess):
                     actual = guess
                     break
-        if not actual:
-            _record_failure(vid, result.stderr[-120:], source=_youtube_source(video.get("url", "")))
+        if actual:
+            tmp = actual
+        elif _piped_download(video, tmp):
+            full_download = True
+        else:
+            detail = result.stderr[-120:] if result is not None else "yt-dlp unavailable; Piped bhi fail"
+            _record_failure(vid, detail, source=_youtube_source(video.get("url", "")))
             errorbox.record_error(
                 "clip_pipeline",
-                f"download fail ({vid}): {result.stderr[-120:]}",
-                heal="agle cycle me dobara try hoga",
+                f"download fail ({vid}): {detail}",
+                heal="Piped fallback bhi fail; agle cycle me dobara try hoga",
             )
             _discover_skill_help("yt-dlp download fail", campaign, video, _team_retry)
             return None
-        tmp = actual
     base_filter = "scale=1080:1920:force_original_aspect_ratio=decrease:flags=lanczos,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:black,setsar=1"
     drawtext = _compliance_drawtext(campaign, video)
     video_filter = base_filter + ("," + ",".join(drawtext) if drawtext else "")
     cut_cmd = [
         _ffmpeg_bin(),
         "-y",
+    ]
+    if full_download:
+        cut_cmd += ["-ss", section.split("-")[0]]
+    cut_cmd += [
         "-i",
         tmp,
         "-t",
