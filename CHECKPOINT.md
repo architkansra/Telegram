@@ -5524,3 +5524,12 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 ## R304 — PIPED COOKIE-LESS DOWNLOAD FALLBACK
 
 **Clip pipeline ab Piped API se bhi download kar sakta hai (cookies ke bina).** yt-dlp fail hone par `_piped_download()` Piped public instances se stream URL nikaalkar full video download karta hai; ffmpeg cut mein `-ss <clip_start>` seek add hota hai. Instances `PIPED_INSTANCES` env se override ho sakte hain (default: ducks.party, kavin.rocks, adminforge.de, leptons.xyz, noseblock.net). YouTube cookie expiry/datacenter block ke against backup. Live proof: pipedapi.ducks.party se bina cookies ke MP4 chunk download verified. 72 tests OK (3 naye).
+
+## R305 — ALL-CAMPAIGN CLIP RELIABILITY (koi campaign starve na ho)
+
+**Teen fixes taaki har campaign ke clips bane:**
+1. `_recent_failures()` ab cookie-error entries ignore karta hai — Piped cookie-less fallback unhe turant retry karega (pehle 24h block tha)
+2. `_purge_failures(vid)` — make_clip success par us video ke failure records clear (transient failure kabhi block na rahe)
+3. `run_once()` fairness sort — zero-clip campaigns pehle (pehle newest-first hone se Reach hamesha aage rehta tha, baaki starve hote the)
+Irubyanaclips: Twitch channel par VODs nahi — owner-side campaign rules fix zaroori (code se nahi hota).
+75 tests OK (3 naye).

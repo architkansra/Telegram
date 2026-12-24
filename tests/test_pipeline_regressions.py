@@ -460,5 +460,51 @@ class PipelineRegressionTest(unittest.TestCase):
             self.assertEqual(commands["cut"][commands["cut"].index("-ss") + 1], "00:01:00")
 
 
+    def test_purge_failures_removes_video(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            failures = os.path.join(tmp, "failures.jsonl")
+            with open(failures, "w", encoding="utf-8") as handle:
+                handle.write(json.dumps({"video_id": "v1", "reason": "cookie error", "ts": "2026-01-01T00:00:00+00:00"}) + "\n")
+                handle.write(json.dumps({"video_id": "v2", "reason": "other", "ts": "2026-01-01T00:00:00+00:00"}) + "\n")
+            with patch.object(clip_pipeline, "_failures_path", return_value=failures):
+                clip_pipeline._purge_failures("v1")
+                remaining = clip_pipeline._load_failures()
+            self.assertEqual([e["video_id"] for e in remaining], ["v2"])
+
+    def test_recent_failures_ignores_cookie_errors(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            failures = os.path.join(tmp, "failures.jsonl")
+            now = datetime.now(timezone.utc).isoformat()
+            with open(failures, "w", encoding="utf-8") as handle:
+                handle.write(json.dumps({"video_id": "yt1", "reason": "Sign in to confirm you're not a bot — exporting youtube cookies", "ts": now}) + "\n")
+                handle.write(json.dumps({"video_id": "other1", "reason": "ffmpeg cut fail", "ts": now}) + "\n")
+            with patch.object(clip_pipeline, "_failures_path", return_value=failures):
+                failed = clip_pipeline._recent_failures()
+            self.assertNotIn("yt1", failed)
+            self.assertIn("other1", failed)
+
+    def test_run_once_prioritizes_campaign_without_clips(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            targets = [
+                {"campaign": {"brand": "Reach"}, "video": {"video_id": "newreach", "url": "https://www.tiktok.com/@x/video/1"}},
+                {"campaign": {"brand": "Clip Farm"}, "video": {"video_id": "farm1", "url": "https://www.youtube.com/watch?v=farm1"}},
+            ]
+            manifest_rows = [{"campaign": "Reach", "video_id": "old", "status": "ready_to_post"}]
+            called = []
+
+            def fake_make(campaign, video, _team_retry=False):
+                called.append(campaign["brand"])
+                return {"out": os.path.join(tmp, "c.mp4"), "caption": os.path.join(tmp, "c.txt"), "cached": False, "warnings": []}
+
+            with (
+                patch.object(clip_pipeline, "targets", return_value=targets),
+                patch.object(clip_pipeline, "_load_manifest", return_value=manifest_rows),
+                patch.object(clip_pipeline, "make_clip", side_effect=fake_make),
+                patch.object(clip_pipeline, "_upsert_manifest"),
+            ):
+                clip_pipeline.run_once()
+            self.assertEqual(called[0], "Clip Farm")
+
+
 if __name__ == "__main__":
     unittest.main()
