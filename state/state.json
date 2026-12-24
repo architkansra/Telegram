@@ -32,12 +32,11 @@
   "last_commit": "88a5c3f59e83122a2c5330fc1e6ca86234060adb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Capability, Institutions, and Gendered AI Transitions in India - orfonline.org",
-    "until": 0,
+    "topic": "Testing AI Systems: Same Techniques on a Different Landscape - infoq.com",
+    "until": 1798139599.495643,
     "started_by": "devto",
     "used_by": [
-      "devto",
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
