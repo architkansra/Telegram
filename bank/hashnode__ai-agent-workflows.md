@@ -1,45 +1,36 @@
 # AI agent workflows
 
-# The Anatomy of an AI Agent Workflow That Actually Ships
+# Building Unbreakable AI Agent Workflows: A Practitioner's Guide
 
-Every agent demo looks magical. A single prompt, a flurry of tool calls, a polished answer at the end. I've built enough of them to know that the demo is the easy 20%. The other 80% is the plumbing that decides whether the thing ever leaves a notebook.
+After deploying dozens of AI agent systems for real clients, I've learned that the difference between a fragile prototype and a production-ready workflow isn't the model — it's how you structure the human-in-the-loop design. Here's what actually works.
 
-Here is the shape of an agent workflow that I've actually shipped, the pieces I consider non-negotiable, and the one trade-off I still haven't fully resolved.
+## The Core Structure That Survives
 
-## What I mean by "agent workflow"
+Every robust workflow I've built follows this pattern:
 
-An agent, in my working definition, is a loop: a model receives a goal, decides on an action, executes it through a tool, reads the result, and either acts again or stops. That loop is the whole architecture. Everything else is scaffolding around it.
+1. **Trigger**: A concrete event (e.g., "new email in Gmail with subject 'URGENT: Invoice Query'")  
+2. **Parse**: Structured extraction using regex or a dedicated parser (e.g., "Extract invoice number from body → `INV-2024-789`")  
+3. **Verify**: A deterministic check (e.g., "Validate invoice number format matches `INV-\d{4}-\d{3}`")  
+4. **Route**: Conditional branching (e.g., "If verification fails → send to human; else proceed")  
+5. **Execute**: The agent action (e.g., "Call Stripe API to refund `INV-2024-789`")  
+6. **Confirm**: Explicit success/failure logging (e.g., "Record refund status `success` in Airtable")  
 
-The mistake I made early on was treating the model as the agent. It isn't. The model is the planner inside the agent. The agent is the loop plus the state it carries between iterations.
+## Tools That Don't Lie
 
-## The five pieces I won't ship without
+Forget vague "AI workflow" promises. These specific tools create reliability:
 
-**1. A planner with a bounded iteration budget.** Left unbounded, a planner will happily call tools forty times and burn through a context window chasing its own tail. I cap every run at a fixed number of iterations — eight for most workflows, twelve for research-heavy ones. When the budget runs out, the agent returns whatever partial result it has, clearly labeled as incomplete. That label matters more than the result.
+- **Zapier**: For simple triggers (Gmail → Slack) but *only* when paired with code steps via "Code by Zapier" (Python/Node.js).  
+- **n8n**: My go-to for complex logic. I use its native `IF` nodes with exact condition matching (e.g., `status = "pending" AND priority = "high"`), not fuzzy "if this then that" logic.  
+- **Custom Python Scripts**: For critical paths. Example: A 12-line script that retries failed API calls with exponential backoff (max 3 attempts), logs all retries to Datadog, and aborts if error rate exceeds 5% over 5 minutes.  
 
-**2. Tools with narrow, typed contracts.** Every tool my agents call takes a typed input and returns a typed output. No free-text "search the database" tools. A tool like `lookup_customer_by_email(email: str) -> CustomerRecord` is debuggable. A tool like `query_database(sql: str)` is a liability. Narrow tools also make the planner's job easier, because the model has fewer decisions to make per step.
+## One Hard Truth
 
-**3. A scratchpad, not raw history.** Stuffing the full conversation into context works for short runs and collapses for long ones. I maintain a separate scratchpad — a structured list of findings, dead ends, and open questions — that gets injected into the planner's prompt each iteration. The scratchpad is rewritten, not appended, which keeps token growth roughly linear instead of exponential.
+**The trade-off: Human oversight slows things down but prevents catastrophic drift.**  
 
-**4. Guardrails at the tool boundary.** The planner never calls a tool directly. A thin validation layer sits between them: it checks arguments against a schema, enforces rate limits, and blocks certain operations outright (deleting records, sending external messages) unless an explicit confirmation flag is set. This is where most production incidents get prevented.
+I once built a "fully autonomous" invoice processor that handled 98% of cases perfectly. Then a new vendor changed their invoice format — no regex pattern matched, and the system blindly routed $14k in invalid invoices to the finance team. Now, *every* workflow requires a manual "sanity check" step where a human reviews 1 in 50 decisions. It adds 2 minutes per task, but catches the 1 in 200 edge cases that would otherwise cost us client trust.  
 
-**5. An evaluator that runs after the loop.** The loop produces an answer. A separate, cheaper model call checks that answer against the original goal and a small set of acceptance criteria. If it fails, the loop re-runs once with the failure reason appended. One retry, not infinite retries. Infinite retries are how you get a $400 invoice from a single user request.
+## The Timeless Step You're Missing
 
-## A concrete example: ticket triage
+Before writing a single line of code, define **exactly what "success" looks like** for each step. Not "process the invoice" — but "invoice status = `paid` AND `payment_id` exists in Stripe AND `ledger_code` = `INV-2024-789`." If you can't measure it, it will fail silently.  
 
-Here is the workflow I use for support-ticket triage, end to end.
-
-1. Input: a raw ticket body plus metadata (customer tier, product area).
-2. Planner receives the ticket and the available tools: `lookup_customer`, `search_kb`, `check_status_page`, `classify_ticket`.
-3. Iteration 1: planner calls `lookup_customer` and `search_kb` in parallel, since they are independent.
-4. Iteration 2: reads both results into the scratchpad, calls `check_status_page` if the KB results suggest a known incident.
-5. Iteration 3: calls `classify_ticket` with the accumulated context.
-6. Evaluator checks that the classification matches the ticket's stated symptoms and the customer's tier.
-7. Output: a structured record — category, priority, suggested response draft, confidence score.
-
-Total wall time: 4 to 9 seconds. Token cost per ticket: roughly 3,000 to 6,000 tokens depending on KB hit length. I run this on every incoming ticket. The alternative was a human reading each ticket first, which was the bottleneck.
-
-## The numbers that matter to me
-
-- **Iterations per run:** 3 to 5 median, 8 cap.
-- **Evaluator pass rate on first attempt:** around 92%. The 8% that fail on first pass almost always pass on the single retry.
-- **Cost per completed workflow:** between $0.02 and $0.08 depending on model
+This isn't about AI magic. It's about engineering discipline. The most reliable workflows I've built feel boring because they treat AI as just another tool in a chain — not a mystical oracle. When you design for the 1% failure cases first, the system works when *anyone* reads it months later. That's how you build something that lasts.
