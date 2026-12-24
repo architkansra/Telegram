@@ -1,17 +1,24 @@
 # AI agents tee design
 
-# AI-Optimized Tee Design: A Practitioner's Blueprint
+# AI Agent Tee Design: My Automated Print-on-Demand Workflow
 
-When I design tees for our automated online-earning system, I prioritize visuals that convert consistently without relying on fleeting trends. My process centers on solving specific audience pain points through disciplined execution.
+I run my tee shop through a chain of AI agents instead of a design team. Here is the exact setup I use to go from idea to listed product without touching a pencil.
 
-First, I define the core problem for the target demographic. For our "remote work lifestyle" niche, I specify professionals aged 28-45 who need minimalist office aesthetics. This clarity avoids vague concepts that waste iteration cycles.
+**Step 1: Prompt the concept agent**  
+I start with a text agent that generates 50 niche-specific design concepts in one batch. I feed it parameters like "minimalist line art," "vintage distressed typography," or "dark academia botanical," plus target audience constraints. The output is a spreadsheet of titles, descriptions, and visual prompts.
 
-I use Midjourney v6 with a structured prompt template: "Minimalist vector illustration of [specific object] on [surface], [lighting condition], [color palette], 8k resolution, no text, clean lines." For example, "Minimalist vector illustration of a ceramic coffee mug on a linen desk, soft daylight, warm beige tones, 8k resolution, no text, clean lines." This reduces failed generations by 65% compared to open-ended prompts.
+**Step 2: Generate the artwork**  
+I pipe those prompts into an image agent set to 4500 x 5400 pixels at 300 DPI, which is the standard for print-on-demand fulfillment. I run five variations per concept, then select the three with clean negative space and centered composition. I upscale the winners and run them through a background remover so they export as transparent PNGs.
 
-Next, I generate 5 variants per prompt and run A/B tests using Canva Pro's analytics. Designs with diagonal composition consistently outperform others by 22% in click-through rates. I prioritize these for final refinement in Adobe Illustrator, ensuring CMYK color profiles to prevent 95% of print production errors.
+**Step 3: Build the mockups**  
+An image agent places the designs on unisex cotton tees, oversized tees, and tote bags using lighting and shadow maps that match real fabric folds. I batch-render 20 mockups per design and keep the four that look sharpest at thumbnail size.
 
-The main trade-off involves time investment. Mastering prompt engineering required 3 weeks of dedicated practice, delaying my first design by 2 days. While this slows initial output, it eliminates costly reprints from color mismatches or unresponsive audiences.
+**Step 4: List and route orders**  
+I connect the design files and mockups to my storefront through an automation layer. When a customer buys, the order routes to the print provider, the agent sends the correct file, and the tracking number posts back to the shop. I set my retail price between $24 and $28, which leaves roughly 20 to 30 percent margin after production and platform fees.
 
-This method has generated $500+ monthly per tee in our system for 18 months straight. The consistency comes from anchoring designs to measurable audience needs rather than aesthetic trends. Every element serves a conversion purpose: color psychology drives emotional connection, vector formats ensure scalability, and text-free layouts maintain versatility across product types.
+**Step 5: Monitor and prune**  
+Once a week I check which designs have zero sales after 30 days and archive them. I keep the top 20 percent of performers and use their styles as the prompt template for the next batch.
 
-My limitation is clear: I cannot automate audience insight generation. Each design requires 90 minutes of manual demographic research using Google Trends and Reddit community analysis to validate pain points. This human step prevents designs that look appealing but fail to resonate with buyers.
+**One honest limitation:** The image agent sometimes misses text inside a design, dropping letters or garbling short phrases. I always zoom in to 100 percent before approving a file, which adds about ten minutes of manual review per design. If you skip that step, you will eventually ship tees with misspelled words.
+
+Start with one niche, run 20 designs, and let the data tell you which visual style your buyers actually want.
