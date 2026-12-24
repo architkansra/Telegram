@@ -1,73 +1,50 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# How I Build AI Agent Workflows That Run Unattended
 
-I design AI agent workflows that can run unattended for months, producing consistent output without human intervention. Below is the exact process I follow, with the tools, numbers, and steps that keep the system stable.
+I used to write linear scripts: fetch data, transform it, send an email. If a step failed, the whole thing broke and I got an alert at an inconvenient hour. I moved to agent workflows because I needed a system that could decide what to do next based on what it found, not just follow a fixed list of commands.
 
-## 1. Define the Core Task and Sub‑tasks  
-I start by writing a one‑sentence description of the overall goal, then break it into three to five discrete sub‑tasks. For example, a content‑generation agent might have the sub‑tasks:  
-- **Research**: retrieve a list of relevant URLs.  
-- **Summarize**: produce a 150‑word summary of each page.  
-- **Outline**: create a structured outline for the final article.  
-- **Write**: generate the full article using the outline.
+An AI agent workflow is a directed graph. Nodes are steps—LLM calls, tool executions, database writes—and edges are conditional routes decided by the model or by rules. Instead of hardcoding `if lead.score > 70`, I let an agent evaluate context and choose the next node.
 
-## 2. Choose a Framework and Set Up the Environment  
-I use **Python 3.11** with the **LangChain** library (version 0.2.2) because it provides a clear chain‑of‑thought interface. My development machine has **16 GB RAM** and a **4‑core CPU**, which is sufficient for the workload I test.
+Here is the stack I use and how I put it together.
 
-```bash
-pip install langchain openai python-dotenv sqlite3
-```
+## The stack
 
-## 3. Build the Prompt Templates  
-I create a prompt template for each sub‑task, keeping the token limit at **1500 tokens** to stay within the free tier of the OpenAI API. Example for the summarization step:
+- **Orchestration:** LangGraph (Python). It handles state, checkpoints, and cyclic edges so an agent can revisit a step if needed.
+- **Model:** A tool-calling LLM accessed via API. I keep temperature at 0.2 for execution steps and 0.7 for planning or synthesis steps.
+- **State store:** Postgres with LangGraph checkpointers. Every run saves state after each node, so I can resume from the exact point of failure.
+- **Trigger:** n8n webhooks. An external event—form submission, inbound email, database row—kicks off the graph.
+- **Validation:** Pydantic models for every agent output. If the model returns malformed JSON, the node retries up to three times before escalating.
 
-```python
-summarize_prompt = PromptTemplate(
-    input_variables=["text"],
-    template="Summarize the following text in exactly 150 words: {text}"
-)
-```
+## A concrete workflow: lead enrichment and routing
 
-## 4. Implement the Chain with Error Handling  
-I chain the prompts using a `SequentialChain` and add a retry mechanism:
+This is a workflow I run in production. It takes an inbound lead and decides whether to create a CRM opportunity, draft a nurture email, or flag a human for review.
 
-- **Maximum attempts**: 3  
-- **Initial delay**: 5 seconds  
-- **Backoff factor**: 2 (delay doubles after each retry)
+**Node 1: Intake parser**
+Receives the webhook payload. Extracts email, company domain, and any free-text notes. Outputs a structured `LeadInput` object.
 
-```python
-from tenacity import retry, stop_after_attempt, wait_exponential
+**Node 2: Research agent**
+Receives the domain. Uses a search tool and a scraper to find company size, industry, and recent funding. Returns a summary under 500 tokens. I cap this step at 30 seconds; if it hangs, the graph falls back to domain-only data.
 
-@retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=5, min=5, max=60))
-def call_openai(prompt):
-    response = openai.ChatCompletion.create(
-        model="gpt-3.5-turbo",
-        messages=[{"role": "user", "content": prompt}],
-        max_tokens=1500,
-        timeout=30
-    )
-    return response.choices[0].message.content
-```
+**Node 3: Qualification agent**
+Takes the research summary and scores the lead from 0 to 100 against my ideal customer profile. It must output a JSON object with `score`, `reason`, and `recommended_action`.
 
-## 5. Store Intermediate Results  
-I persist each sub‑task’s output in a **SQLite** database (`workflow.db`). Each row contains:
-- `id` (UUID primary key)  
-- `step` (text label)  
-- `output` (text)  
-- `token_count` (integer)  
+**Node 4: Router**
+Reads the score:
+- 80 or higher: create CRM record, assign to sales, send Slack notification.
+- 40 to 79: draft a personalized email, save to drafts folder, notify marketing.
+- Below 40: log and close.
 
-This design lets me replay or debug any step without rerunning the whole pipeline.
+**Node 5: Human-in-the-loop gate**
+If the qualification score falls between 45 and 55, the graph pauses and posts a Slack message with approve/reject buttons. The run waits up to 24 hours for a response before defaulting to the nurture path.
 
-## 6. Orchestrate the Agent  
-The agent runs in a loop that processes a batch of **50** items per minute. I limit the loop to **10,000** total tokens per execution to control cost, which translates to roughly **6** full article cycles before needing a reset.
+**Loop guard**
+I set a maximum of 10 iterations per run. If an agent keeps routing back to itself without reaching a terminal node, the graph halts and alerts me. Without this, a misconfigured prompt can loop indefinitely and burn through tokens.
 
-## 7. Monitoring and Alerting  
-I add a lightweight Prometheus exporter that reports:
-- **Success rate** (target > 98%)  
-- **Average latency** (target < 12 seconds per step)  
-- **Token usage** (capped at 1500 per call)
+## Error handling and observability
 
-If any metric deviates, an alert is sent to my Slack channel via a webhook.
+Every node wraps its LLM call in a try/except block. On failure, LangGraph rewinds to the last checkpoint and replays the node. I log token counts per node so I can spot which step is driving cost. I also trace the full state history for every run, which makes it possible to replay a failed execution with the exact same inputs.
 
-## Honest Limitation / Trade‑off  
-The primary trade‑off is **cost versus control**. Raising the token limit improves accuracy on complex tasks but increases API expense and can cause occasional timeouts, slowing the overall throughput. I mitigate this by capping each call at 1500 tokens and accepting a modest drop in nuance for higher reliability and lower bills.
+## The honest trade-off
+
+Agent workflows are
