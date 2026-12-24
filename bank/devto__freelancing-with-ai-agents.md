@@ -1,55 +1,68 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: How I Ship Client Work
+# Freelancing with AI Agents: My Setup and Workflow
 
-I built a lead-scoring agent for a logistics client using Python, LangGraph, and the Anthropic API. The client needed to rank inbound form submissions by conversion potential. Without agents, I would have spent two days writing scraping rules, normalization logic, and scoring heuristics. With agents, I delivered a working prototype in four hours and billed a flat project fee of $1,800.
+I use AI agents to execute bounded freelance tasks that used to consume entire workdays. The shift changed how I price projects, how fast I deliver, and which clients I take on.
 
-Here is how I use AI agents in freelance client work, the exact stack I run, and where the system breaks down.
+## What I delegate to agents
 
-## What I mean by an AI agent
+I do not use agents to write final articles or ship production code without review. I use them for scoped, repeatable work:
 
-I do not mean a chatbot that answers questions. I mean an autonomous loop that takes a goal, breaks it into subtasks, calls tools, checks its own output, and repeats until the task is done or it hits a limit. In my freelance work, an agent usually handles one bounded piece of a larger project: researching competitors, scaffolding a Next.js page, auditing CSS for accessibility issues, or converting a Figma export into Tailwind components.
+- Scraping public business directories and enriching contact lists
+- Converting discovery call transcripts into project scopes and proposals
+- Generating first-draft HTML/CSS from Figma design exports
+- Auditing page titles and meta descriptions across a client site
+- Formatting raw data into client-ready spreadsheets
+
+Each agent handles one job. It receives input, produces output, and stops. I review everything before the client sees it.
 
 ## My stack
 
-- **Orchestration:** LangGraph (Python) for stateful multi-agent workflows
-- **Models:** Anthropic Claude for reasoning and code, OpenAI GPT for structured JSON extraction
-- **Tools:** Serper.dev for web search, Supabase for client data storage, GitHub CLI for repo operations
-- **Execution environment:** Docker containers so agents never touch my host machine or production credentials
-- **Version control:** Every agent-generated change lands on a feature branch, never directly on main
+- **Language:** Python
+- **Agent framework:** CrewAI
+- **LLM access:** API keys from model providers
+- **Browser automation:** Playwright
+- **Scheduling and webhooks:** n8n
+- **Client delivery:** Email and shared Google Drive folders
 
-## A typical project flow
+This stack costs me under $50 per month in software and API usage, excluding my own time.
 
-### 1. Scope the boundary
+## A concrete example
 
-I write a one-paragraph contract for the agent. Example: "Audit all public pages on the client site. Find images missing alt text, links returning 404, and heading levels that skip more than one rank. Output a CSV with URL, issue type, and severity."
+A client hired me to build a lead list for a local services business. I configured an agent to:
 
-I do not give the agent open-ended access. It gets read-only access to the staging site and write access only to a dedicated output folder.
+1. Search ten public directories for businesses in a specific ZIP code and industry.
+2. Visit each business website and extract the contact email and service categories.
+3. Score each lead based on whether the site had a contact form and a mobile-friendly layout.
+4. Export a CSV with name, website, email, and score.
 
-### 2. Feed it context
+The agent processed 200 directories and returned 42 qualified leads in about eight minutes. Doing the same work manually took me roughly four hours on previous projects. I billed the client $600 for the list. My direct cost was under $2 in API tokens.
 
-Before the agent runs, I inject project-specific context:
-- The client’s brand voice document
-- The last three style-guide PDFs
-- A sitemap.xml
-- Relevant API documentation
+## How I price agent-assisted work
 
-I paste this into a context file the agent reads at startup. Without this, agents generate generic output that sounds like it came from a template.
+I stopped billing hourly for tasks an agent can perform. Instead, I use project-based pricing tied to the deliverable.
 
-### 3. Run in a sandbox
+For example, a landing page project:
+- Client pays $1,800 flat.
+- Agent builds the first draft from design files in about 30 minutes.
+- I spend three hours reviewing, refining, and deploying.
+- Total delivery time: three days instead of ten.
 
-I spin up a Docker container with the project repo, install dependencies, and give the agent a shell tool with read-only permissions on source files and write permissions on a `reports/` directory. I run the agent, watch the logs, and intervene only if it gets stuck in a loop.
+My effective rate rises because the client pays for the outcome, not my keystrokes. I still bill hourly for strategy calls, complex debugging, and custom integrations that fall outside agent capabilities.
 
-### 4. Review the diff, not the summary
+## My standard workflow
 
-Agents are confident and wrong. I never accept an agent’s summary of its own work. I open the actual files it changed and read the diff line by line. If an agent wrote a Python script, I run it against test data. If it wrote frontend code, I open it in a browser and click through every state.
+1. **Contract and deposit:** Client signs and pays 50 percent upfront.
+2. **Discovery:** I record a 30-minute call with client consent.
+3. **Agent intake:** I feed the transcript and client brief into a proposal agent. It outputs a scope document, tech stack, and milestone list.
+4. **Review:** I edit the scope, add assumptions, and send it to the client for approval.
+5. **Execution:** Relevant agents generate drafts, data, or code. I review each output in a local environment before pushing anything live.
+6. **Delivery:** I upload files, transfer accounts, and invoice the remaining 50 percent.
 
-### 5. Deliver with a changelog
+## One honest limitation
 
-I send the client the deliverable plus a short changelog: what the agent did, what I verified, and what still needs manual review. I charge for the outcome, not the hours saved.
+Agents fail silently. A scraper might return empty fields because a website changed its class names, or a proposal agent might hallucinate a deliverable I cannot actually provide. I have shipped incorrect data to clients twice because I trusted the output without a spot check. Now I treat every agent result as a first draft that requires human verification. The time saved is real, but the oversight cannot be automated away.
 
-## Real numbers from my workflow
+## Getting started
 
-A competitor-research brief that used to take me six hours of manual browsing and note-taking now takes forty-five minutes of agent runtime plus fifteen minutes of my review. I bill it as a half-day discovery fee.
-
-A landing-page build that required two days of copying Figma tokens into CSS now takes one morning of agent-assisted component generation and one afternoon of polish. I have taken on three
+Pick one repeatable task in your freelance work. Build an agent that handles only that task. Measure the time difference between manual and agent
