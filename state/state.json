@@ -5,9 +5,9 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798143628.94,
-    "article": 1798139452.4403777,
+    "article": 1798154302.4694407,
     "devto": 1798145645.7793276,
-    "bluesky": 1798139452.4403777,
+    "bluesky": 1798154302.4694407,
     "hashnode": 1798139452.4403777,
     "mastodon": 1798145645.7793276,
     "nostr": 1798143628.94,
@@ -29,18 +29,17 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "2adcd528b852848a8b857966cf09289da9d1bc7d",
+  "last_commit": "ccb03fd522d658ff4a6e63134382aa8d05290268",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "a-twitter-to-gumroad-bridge-that-turns-thread-engagement-into-recurring-subscrip",
-    "until": 1798175493.6348093,
-    "started_by": "hashnode",
+    "topic": "How I made a Python file locker that fights back [python]",
+    "until": 0,
+    "started_by": "bluesky",
     "used_by": [
-      "hashnode"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
-    "tell-hn-openai-is-nerfing-their-models-too-even-with-daybrea": 1798067943.8346674,
     "google-s-a-i-agent-has-arrived-try-these-5-tasks-the-new-yor": 1798073037.9787004,
     "inside-india-newsletter-one-of-the-world-s-biggest-digital-m": 1798073931.658325,
     "qcon-ai-ny-2026-from-one-agent-to-a-software-factory-scaling": 1798074055.998683,
@@ -172,7 +171,11 @@
     "openai-codex-now-refuses-to-compose-original-music-via-midi-": 1798152144.3492043,
     "semiconductor-and-ai-revolution-press-information-bureau": 1798152383.6540961,
     "jake-paul-vs-cedric-doumbe": 1798153071.16694,
-    "0-99-per-bluesky-mention-auto-converted-to-gumroad-product-l": 1798153711.0541072
+    "0-99-per-bluesky-mention-auto-converted-to-gumroad-product-l": 1798153711.0541072,
+    "a-twitter-to-gumroad-bridge-that-turns-thread-engagement-int": 1798154735.9417143,
+    "google-bets-big-on-chips-with-search-revenue-under-pressure-": 1798154757.227798,
+    "earthquake-today-kangra-himachal-pradesh": 1798154784.7491443,
+    "how-i-made-a-python-file-locker-that-fights-back-python": 1798154865.5174208
   },
   "warmup": {
     "last_run": "2026-12-24 23:17",
@@ -271,8 +274,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "6e2baef1fe24d054",
-      "62751b23c07b9c3c",
       "3216ec8c348b8e5d",
       "ce4b064f88e48be6",
       "f91d6f4ca06cdb1f",
@@ -290,7 +291,9 @@
       "56e55462e8e98b89",
       "78e952d58458b36f",
       "a39cfbf903e582a2",
-      "c13a5bc42f9da940"
+      "c13a5bc42f9da940",
+      "926a389fda95267e",
+      "b050f350a39e945a"
     ],
     "social": [
       "6c521ef2ac985d63"
@@ -407,11 +410,11 @@
     "date": "2026-12-24",
     "counts": {
       "social": 5,
-      "article": 3,
+      "article": 4,
       "nostr": 3,
       "devto": 1,
       "telegraph": 1,
-      "bluesky": 1,
+      "bluesky": 2,
       "hashnode": 1,
       "pinterest": 1,
       "medium": 1,
@@ -419,7 +422,7 @@
       "stars_paid_media": 1
     },
     "posted": {
-      "article": 3
+      "article": 4
     },
     "failed": {
       "devto": 1,
@@ -428,11 +431,11 @@
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-24T19:33:36Z",
+      "article": "2026-12-24T23:24:42Z",
       "devto": "2026-12-24T17:03:06Z",
       "hashnode": "2026-12-24T19:30:52Z"
     }
   },
-  "heartbeat": 1798143577.6193445,
+  "heartbeat": 1798154258.789994,
   "pending_reminders": {}
 }
