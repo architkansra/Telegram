@@ -1,116 +1,138 @@
 # Automation merch quote
 
-# Automating Your Merch Quote Process: A Practical Guide
+# Automating Your Merchandise Quotation Process: A Step‑by‑Step Guide
 
-When I first started selling custom apparel, every order felt like a mini project. I’d sketch a design, choose a print method, calculate material costs, and then draft a quote for the customer—all in my head and a spreadsheet. That chaos taught me one hard lesson: if you don’t automate the quoting workflow, you’ll spend more time on admin than on growing your brand. Below is the exact system I built, which reduces manual steps from 12 to 2 and cuts quote turnaround time from hours to minutes.
+When I first started selling custom apparel, the quoting phase was a nightmare. Every time a client sent an email with a design, I had to manually calculate fabric costs, print fees, labor, and shipping, then draft a price in a spreadsheet, reply, and hope I didn’t miss a detail. It was time‑consuming, error‑prone, and left me feeling like a part of the process was lost in the shuffle. 
 
----
-
-## 1. Map Your Quote Variables
-
-Before you can automate, you need to know what data changes per order. Typical variables for merch quotes are:
-
-| Variable | Example | Why it matters |
-|----------|---------|----------------|
-| Item type | T‑shirt, hoodie, mug | Different sizes, materials, and printing methods |
-| Print area | Front, back, sleeve | Affects ink usage and cost |
-| Color | White, black, pastel | Some colors cost more due to dye or base material |
-| Quantity | 1, 10, 50, 100+ | Bulk discounts change per‑unit cost |
-| Print method | DTG, screen, sublimation | Different equipment and setup fees |
-| Shipping destination | Domestic, international | Variable shipping rates |
-
-Write each variable on a sticky note and place it on a whiteboard. This visual map will guide the automation logic.
+I decided to automate the entire quoting workflow. Below is the exact roadmap I used to turn a chaotic, manual system into a streamlined, repeatable process that delivers accurate quotes in minutes. Follow these steps and you’ll free up hours each week while giving your clients a professional, instant response.
 
 ---
 
-## 2. Build a Master Quote Sheet
+## 1. Gather Your Cost Data
 
-I use Google Sheets because of its built‑in scripting and easy sharing. The sheet has three key tabs:
+| Item | Typical Cost | Notes |
+|------|--------------|-------|
+| Fabric per yard | $12 | Depends on material; use average if you have many suppliers |
+| Printing per shirt | $5 | Includes ink, setup, and operator time |
+| Labor per hour | $20 | Estimate based on staff wage plus benefits |
+| Shipping per unit | $3 | Use flat rate or calculate via carrier API |
 
-1. **`Pricing Engine`** – holds the raw cost data and formulas.
-2. **`Quote Template`** – a pre‑formatted PDF layout.
-3. **`Orders`** – the live feed of incoming requests.
+*Tip:* Store these figures in a single Google Sheet or Airtable base. Use a dedicated column for “Unit Cost” and another for “Markup %.” That way you can adjust one number, and everything updates automatically.
 
-### 2.1 Pricing Engine
+---
 
-| Item | Base Cost (USD) | Print Cost (USD) | Bulk Discount % |
-|------|-----------------|------------------|-----------------|
-| T‑shirt | 5.00 | 1.50 | 10 |
-| Hoodie | 8.00 | 2.00 | 12 |
-| Mug | 3.50 | 0.80 | 8 |
+## 2. Build a Simple Quote Form
 
-Add a column for shipping cost per destination, then use a nested `IF` formula to apply bulk discounts:
+### Tool: Google Forms + Sheet Integration
 
-```excel
-=IF(B2>=50, B2*(1-0.12), B2)
+1. **Create a form** that asks for:
+   - Customer name and contact
+   - Quantity (e.g., 10, 20, 50)
+   - Product type (t‑shirt, hoodie, tote)
+   - Print details (color, location, number of colors)
+   - Shipping destination (city, ZIP)
+
+2. **Link the form to a Google Sheet** where each submission populates a new row.
+
+3. **Add hidden columns** that will store calculated fields (see next section).
+
+---
+
+## 3. Automate the Calculation
+
+### Tool: Google Sheets formulas + Apps Script
+
+1. **Calculate Base Cost**  
+   ```excel
+   =Quantity * (FabricCost + PrintCost + LaborCost)
+   ```
+
+2. **Add Shipping**  
+   ```excel
+   =BaseCost + Quantity * ShippingPerUnit
+   ```
+
+3. **Apply Markup**  
+   ```excel
+   =ShippingCost * (1 + MarkupPercent)
+   ```
+
+4. **Round to Two Decimals**  
+   ```excel
+   =ROUND(Formula, 2)
+   ```
+
+5. **Generate Quote Summary**  
+   ```excel
+   ="Quote for "&Quantity&" "&Product&": $"&TotalCost
+   ```
+
+6. **Trigger Email** – Use Apps Script to send an email automatically:
+
+   ```javascript
+   function sendQuote(e) {
+     var email = e.namedValues['Email'][0];
+     var subject = 'Your Custom Merchandise Quote';
+     var body = 'Hi '+e.namedValues['Name'][0]+',\n\n' + e.namedValues['QuoteSummary'][0] + '\n\nThank you!';
+     MailApp.sendEmail(email, subject, body);
+   }
+   ```
+
+   Attach the script to the form’s “On form submit” trigger.
+
+---
+
+## 4. Test with a Sample Order
+
+| Quantity | Product | Print Details | Shipping | Base Cost | Markup (15%) | Final Quote |
+|----------|---------|---------------|----------|-----------|--------------|-------------|
+| 25 | T‑shirt | Front, 2 colors | 100 mi | $425 | $63.75 | **$488.75** |
+
+Run through several scenarios (different products, high quantity, international shipping) to confirm that the formulas hold up.
+
+---
+
+## 5. Add a Quick‑Reply Template
+
+Keep the email copy consistent:
+
+```
+Subject: Your Custom Merchandise Quote
+
+Hi {{Name}},
+
+Thanks for your interest! Here’s the quote for your {{Quantity}} {{Product}} order:
+
+- Fabric: ${{FabricCost}}
+- Print: ${{PrintCost}}
+- Labor: ${{LaborCost}}
+- Shipping: ${{ShippingCost}}
+- **Total: ${{TotalCost}}**
+
+Let me know if you’d like to proceed or have any questions.
+
+Best,
+{{YourName}}
 ```
 
-### 2.2 Quote Template
-
-Using Google Docs’ “Template Builder” add placeholders (e.g., `{{CustomerName}}`, `{{TotalPrice}}`). Convert the final doc to PDF via the built‑in “Download as PDF” command.
-
-### 2.3 Orders Tab
-
-Columns:
-- Order ID
-- Customer Email
-- Item
-- Print Area
-- Color
-- Quantity
-- Destination
-- Status (Pending, Sent, Approved)
-
-When a new row appears, it triggers the automation.
+Use merge tags ({{…}}) in the script to insert the calculated values.
 
 ---
 
-## 3. Automate With Zapier
+## 6. Monitor and Refine
 
-Zapier acts as the middleman between the Orders tab, the Pricing Engine, and your email system. Create a Zap with the following steps:
-
-1. **Trigger**: *New Spreadsheet Row* in Google Sheets (Orders tab).
-2. **Action**: *Lookup Spreadsheet Row* in Pricing Engine to fetch base and print costs.
-3. **Action**: *Formatter* → *Numbers* to calculate total cost:
-   ```text
-   Total = (Base + Print) * Quantity * (1 - BulkDiscount)
-   ```
-4. **Action**: *Google Docs* → *Create Document from Template* (Quote Template). Map placeholders to the corresponding order fields.
-5. **Action**: *Google Drive* → *Upload File* to store the PDF in a folder named by Order ID.
-6. **Action**: *Gmail* → *Send Email* to the customer with the PDF attached and a friendly message.
-
-With this setup, a new order pops into the sheet, and within seconds a polished quote lands in the customer’s inbox.
+1. **Track response times** – Set a goal of delivering quotes within 5 minutes of form submission.
+2. **Collect feedback** – Ask clients if the quote met their expectations. Adjust markup or cost assumptions accordingly.
+3. **Update cost sheet quarterly** – Material prices fluctuate; keep the cost base current.
 
 ---
 
-## 4. Test and Iterate
+## Honest Limitation
 
-- **Dry Run**: Input a handful of test orders with varying quantities and destinations. Verify that the PDF displays correct prices and that the email opens correctly.
-- **Error Handling**: Add a Zap “Filter” step that checks for missing data (e.g., no Quantity). If any required field is blank, the Zap stops and sends you a notification.
-- **Review**: Every week, audit the last 10 quotes to confirm pricing accuracy. Adjust the bulk discount percentages if you notice margin drift.
+The biggest trade‑off is **initial setup time**. Building the form, sheet, and script can take 3–5 hours, especially if you’re new to Apps Script. However, once the system is live, it handles all subsequent quotes automatically, saving at least 30 minutes per order. If you have a very niche product line with fluctuating custom costs, you may need to tweak the formulas regularly, but that’s a small price for the automation benefits.
 
 ---
 
-## 5. One Honest Limitation
+## Bottom Line
 
-Automation can’t replace human judgment for unusual requests—like custom artwork or special packaging. If a customer needs a non‑standard print area or a gift wrap option, you’ll still need to manually intervene. The best practice is to flag these orders in the spreadsheet and set a reminder to follow up personally.
-
----
-
-## 6. Quick‑Start Checklist
-
-| ✅ | Task | Tool |
-|---|------|------|
-| 1 | List all quote variables | Whiteboard |
-| 2 | Create Pricing Engine | Google Sheets |
-| 3 | Design Quote Template | Google Docs |
-| 4 | Build Zapier workflow | Zapier |
-| 5 | Test with sample orders | All tools |
-| 6 | Set up weekly audit | Google Sheets |
-| 7 | Train team on flagging special orders | Internal SOP |
-
----
-
-### Final Thought
-
-By turning a handful of manual calculations into a seamless, automated flow, I freed up three hours each week to focus on design and customer engagement. The key is to start small—automate the most repetitive part of the process—and then expand. Once you have the foundation, adding new product lines or shipping options is just a matter of updating the Pricing Engine and tweaking a few Zap steps. Happy automating!
+By consolidating cost data, creating a responsive form, automating calculations with Google Sheets, and sending instant email replies, you transform a tedious, manual quoting process into a fast, error‑free workflow. The time you save can be redirected to design, marketing, or scaling your business—exactly what you want from automation.
