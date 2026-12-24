@@ -3,7 +3,7 @@
   "batch": [],
   "slots_posted": 0,
   "posted_today": {},
-  "pointer": 11,
+  "pointer": 13,
   "queue_len": 15,
   "failed_campaigns": {
     "d19077f3-1249-4292-8cd8-efd0a01542bd": {
@@ -15,11 +15,17 @@
       "brand": "Clip Farm",
       "reason": "clip ready nahi tha",
       "ts": "2026-12-25T01:07:51.235423+05:30"
+    },
+    "d193a618-beb1-4add-867d-f458979e9f14": {
+      "brand": "The Clip Ship",
+      "reason": "clip ready nahi tha",
+      "ts": "2026-12-25T01:32:32.910371+05:30"
     }
   },
   "attempted_today": [
     "d19077f3-1249-4292-8cd8-efd0a01542bd",
-    "222867c0-d182-4a4a-bfc9-9d30c13b3079"
+    "222867c0-d182-4a4a-bfc9-9d30c13b3079",
+    "d193a618-beb1-4add-867d-f458979e9f14"
   ],
   "pending_approval": null,
   "pending_yt": null,
