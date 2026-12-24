@@ -1,68 +1,19 @@
 # Agent pipelines
 
-# How I Built a Multi-Agent Pipeline That Writes Publishable Articles for Under a Dollar Each
+# Agent Pipelines for Automated Online‑Earning Systems  
 
-I spent three months running a single monolithic prompt that asked one LLM to research, outline, draft, and SEO-optimize an article in one shot. The output was mediocre, the cost was unpredictable, and I could not tell which step was failing. I split the work into a four-stage agent pipeline, and the quality jump was larger than any model upgrade I had tried.
+I design agent pipelines that move data from raw ingestion to model serving while keeping the system reliable for months‑long storage.  
 
-This is the architecture I landed on, the numbers behind it, and the one trade-off I still wrestle with.
+**Ingestion** – I pull daily CSV exports from the S3 bucket using the boto3 client and store them in a PostgreSQL table. Each file contains roughly 150 000 rows, and I verify row counts before proceeding.  
 
-## The Four Stages
+**Pre‑processing** – In a Docker container I run a Python script that uses pandas to clean missing values, cast types, and create feature columns. I encode categorical variables with category_encoders and scale numeric features using StandardScaler. The cleaned dataset is written back to a Parquet file in the lakehouse layer.  
 
-Each stage is a separate agent with one job, one model, and one strict output schema. No agent sees the internals of another stage beyond the structured handoff.
+**Training** – I launch a TensorFlow training job on a 4‑GPU node. The script reads the Parquet file, splits the data 80/20 into train and validation sets, and trains a gradient‑boosted tree model with XGBoost. I log hyperparameters and metrics to MLflow and keep the best model version in the model_registry.  
 
-**Stage 1 — Researcher.** Takes a topic keyword and produces a JSON object: `{"title_angle": "...", "outline": [...], "sources": [...], "target_word_count": 1200}`. I run this on a mid-tier model because it only needs to organize facts, not prose. Budget: roughly 800 input tokens, 400 output tokens. Cost per run: about $0.004.
+**Evaluation** – After training, I compute root‑mean‑square error on the validation set. A target RMSE of 0.08 is required for the earnings forecast to stay within acceptable bounds.  
 
-**Stage 2 — Drafter.** Takes the research JSON and writes the full article in markdown. Temperature set to 0.7. System prompt enforces a human practitioner voice: first-person, specific numbers, one limitation mentioned. This is the most expensive stage. Budget: roughly 1,200 input tokens, 1,800 output tokens. Cost: about $0.018.
+**Registration & Deployment** – I promote the selected model version to the production stage in MLflow, then export it as a SavedModel. A FastAPI service, containerized with Docker, serves predictions through a Kubernetes Deployment. The service scales horizontally to handle up to 200 requests per second.  
 
-**Stage 3 — Editor.** A cheaper model reviews the draft against a checklist: no date references, no filler openings, no claims without specifics, no emoji spam. It returns either `{"status": "pass", "changes": [...]}` or `{"status": "revise", "issues": [...]}`. If revise, the draft loops back to Stage 2 with the issue list appended. Loop cap: 2 iterations. Cost: about $0.003 per pass.
+**Monitoring & Feedback** – I expose Prometheus metrics for latency, error rate, and request volume. A nightly Airflow DAG checks that the model’s prediction distribution stays within a 0.02 KL‑divergence threshold; if it exceeds, I trigger a retraining pipeline.  
 
-**Stage 4 — SEO packager.** Generates meta title (under 60 chars), meta description (under 155 chars), slug, and 3 internal link suggestions pointing at existing posts by tag. Cost: about $0.002.
-
-Total per published article: roughly $0.027 in API calls. At one article per day, that is about $10 per month. The monolithic version cost more than double because I kept regenerating entire articles to fix one bad paragraph.
-
-## Orchestration and State
-
-I use a simple state machine, not a heavyweight framework. Each stage is a function that takes a `pipeline_state` dict and returns an updated dict. State is persisted to a SQLite row after every stage so a crash at Stage 3 does not lose Stages 1 and 2.
-
-```python
-def run_pipeline(topic):
-    state = {"topic": topic, "stage": "research"}
-    state = researcher(state)
-    save(state)
-    state = drafter(state)
-    save(state)
-    for i in range(2):
-        state = editor(state)
-        save(state)
-        if state["editor_status"] == "pass":
-            break
-    state = packager(state)
-    save(state)
-    return state
-```
-
-No LangChain, no CrewAI. Those are fine, but a 40-line state machine is easier to debug when a stage silently drops a field. I spent two weeks debugging a framework issue that turned out to be a key-name mismatch between agents; the plain dict approach made it visible in five minutes.
-
-## Failure Handling
-
-Two failure modes matter most.
-
-**Schema drift.** Early on, the Researcher would sometimes return markdown prose instead of JSON. I added a JSON schema validator between stages. If validation fails, the stage retries once with a stricter system prompt that includes the schema verbatim. If it fails twice, the pipeline halts and logs the raw output to a dead-letter file. Halt rate: about 1 in 40 runs.
-
-**Editor loop exhaustion.** If the Editor rejects twice, I do not auto-publish. The draft goes to a human review queue. Roughly 8% of articles land here, usually because the topic requires a claim I cannot verify from the Researcher's sources.
-
-## The Trade-Off I Still Accept
-
-The pipeline is only as good as the Researcher's sources. I feed it a scrape of the top five search results plus two internal reference docs. If those sources are thin, every downstream stage compounds the thinness into confident-sounding emptiness. I have not solved this. The fix I am testing is a fifth "fact-checker" agent that cross-references each factual claim against the source set and flags anything unsupported. It adds $0.005 per article and catches maybe two bad claims per month. Whether that is worth it, I genuinely do not know yet. I am running it on half my topics to find out.
-
-## What I Measure
-
-Three metrics per pipeline run, logged to a CSV:
-
-- `cost_usd` — sum of stage costs
-- `editor_loops` — 0, 1, or 2
-- `published` — boolean, false if halted or sent to review
-
-Weekly I look at the ratio of published to attempted. It sits around 87%. The 13% that fail usually fail for reasons a better model would not fix: bad topic, thin sources, or a claim that needs a human to verify.
-
-If you are building something similar, start with the state machine and schema validation before you add agents. The boring plumbing is what makes the pipeline trustworthy enough to leave running overnight.
+**Limitation** – The trade‑off is that the full‑pipeline automation adds a 5‑10 second latency per request, which can reduce the immediacy of earnings calculations. I mitigate this by caching recent predictions in a Redis store, accepting a slight increase in stale data risk for faster response times.
