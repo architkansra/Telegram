@@ -1,73 +1,41 @@
 # Zero-cost automation
 
-# Building a Zero-Cost Automation Engine: My Hands-On Guide to Free Tools
+# Building a Zero-Cost Automation Engine with Free Tier Tools
 
-I used to spend hours every week manually copying data from spreadsheets, emailing clients, and updating project trackers. It was tedious, prone to human error, and frankly, boring. Then I decided to build a personal automation system that cost me exactly zero dollars in monthly software fees.
+I used to spend hours every week manually copying data from emails into spreadsheets, then formatting that data for reports, and finally emailing the results to my team. It was tedious, prone to human error, and frankly, boring. I decided to build a fully automated workflow that costs me nothing but time to set up, using only free-tier tools. Here is exactly how I did it, the specific tools I chose, and one major limitation you need to know about before you start.
 
-This isn’t about finding a "free trial" that expires in 30 days. This is about leveraging robust, free-tier tools that don’t expire as long as you stay within their usage limits. Here is exactly how I built it, the specific tools I chose, and the one major trade-off you need to accept.
+### The Core Stack
 
-## The Core Philosophy: Event-Driven Workflows
+My automation relies on three free components that work together seamlessly:
 
-Most people think automation requires expensive enterprise software. It doesn’t. It requires logic. I structured my automation around three pillars: **Trigger** (what starts the process), **Action** (what happens), and **Output** (where the data goes).
+1.  **Make (formerly Integromat) Free Plan**: This is the brain of the operation. The free tier allows 1,000 operations per month and 2 scenarios running simultaneously. For most small business workflows, this is more than enough.
+2.  **Google Sheets**: The database. It’s free, reliable, and easy to read.
+3.  **Gmail (via IMAP/SMTP or API)**: The input and output channel.
 
-I didn’t buy a new platform. I connected existing free tools using a logic layer.
+### Step 1: Setting Up the Trigger
 
-## The Tool Stack (All Free Tiers)
+I started by creating a new scenario in Make. I added a Gmail module and configured it to watch for emails with a specific label (e.g., "Invoice Received"). The trigger is set to poll every 15 minutes. This means the system checks for new emails every quarter-hour. It’s not real-time, but for most non-urgent tasks, it’s sufficient and saves API calls.
 
-### 1. The Trigger: Google Sheets
-I use Google Sheets as the central database. It’s free, accessible from any device, and has a robust API. I set up a sheet with columns for `Task`, `Status`, `Deadline`, and `Notes`.
+### Step 2: Parsing the Data
 
-**Why it works:** Google gives you 10,000 read operations and 2,000 write operations per day for free via their API. For a solo practitioner or small team, this is hundreds of automations per day. I never hit the limit.
+Once an email is detected, Make extracts the attachment (usually a PDF or CSV) and the email body. I used a parser module to extract specific fields like "Invoice Number," "Amount," and "Date." If the email doesn’t contain these fields, the scenario stops, and I get a notification. This prevents garbage data from entering my spreadsheet.
 
-### 2. The Logic Engine: n8n (Self-Hosted or Cloud Free Tier)
-This is the heart of the system. I chose **n8n** because its free tier allows up to 1,000 workflow executions per month on their cloud, or unlimited if you self-host it on a cheap VPS (which I’ll address later).
+### Step 3: Writing to Google Sheets
 
-n8n connects to Google Sheets, Gmail, Slack, and dozens of other services without needing a credit card. I built a workflow that:
-- Watches the Google Sheet for new rows.
-- Checks if the `Status` is "Pending".
-- If yes, it formats a message and sends it to Slack.
+The parsed data is then pushed into a specific Google Sheet. I created a sheet called "Invoices" with columns matching the extracted fields. Make adds a new row for each successful extraction. This creates a live, up-to-date database without me lifting a finger.
 
-### 3. The Communication: Slack & Gmail
-I used Slack for internal team alerts and Gmail for client notifications. Both have free tiers that are generous enough for small-scale automation. I didn’t pay for Zapier or Make.com because n8n handles the routing for free.
+### Step 4: Generating and Sending Reports
 
-## Step-by-Step: Building My First Workflow
+Here’s where the automation gets powerful. I set up a second scenario that triggers once a week (on Mondays at 9 AM). This scenario reads all rows from the "Invoices" sheet, calculates the total amount, and formats a summary table. It then sends an email to my team with the summary attached.
 
-Here’s exactly how I set up the automation for tracking client invoices.
+### The Honest Limitation: Error Handling
 
-1. **Connect Google Sheets to n8n:**
-   - I created a new workflow in n8n.
-   - I added a "Google Sheets" node set to "On New Row".
-   - I authenticated my Google account using OAuth2. This is secure and doesn’t expose my password.
+The biggest drawback of using free-tier automation tools is error handling. When a scenario fails (e.g., an email format changes slightly), Make sends you an email notification. However, it doesn’t automatically retry or fix the issue. You have to manually intervene to correct the data and rerun the scenario. This means you need to check your automation dashboard at least once a week to ensure everything is running smoothly. It’s not entirely "set and forget," but it’s still far less work than manual entry.
 
-2. **Add Logic:**
-   - I added an "If" node. Condition: `Status` equals "Overdue".
-   - This ensures I only get notified when something needs attention, not for every single update.
+### Why This Works
 
-3. **Send Notification:**
-   - I connected a "Gmail" node to send an email to the client.
-   - I used a template variable to pull the `Client Name` and `Invoice Amount` directly from the sheet.
+This system eliminates repetitive tasks, reduces errors, and provides real-time data access. By using free tools, I’ve reduced my operational costs to zero, aside from the time spent building and maintaining the scenarios. It’s a simple, effective way to automate routine tasks without breaking the bank.
 
-4. **Update Status:**
-   - After sending the email, I added a "Google Sheets" node to update the `Status` to "Notified".
+### Getting Started
 
-**Result:** When I mark an invoice as overdue in the sheet, the system automatically emails the client and updates the sheet. No manual clicking. No missed deadlines.
-
-## The One Honest Limitation: Maintenance Overhead
-
-The biggest trade-off with zero-cost automation is **maintenance**. When you use a paid service like Zapier, they handle server updates, API changes, and downtime. With n8n or similar self-hosted or free-tier tools, you are responsible for the infrastructure.
-
-If Google changes its API structure, your workflow breaks. You need to monitor your workflows. I spend about 30 minutes a month checking my n8n logs to ensure no errors occurred. If you’re not willing to troubleshoot a JSON error at 2 AM, this model might frustrate you. But if you’re willing to learn a bit of logic, it’s free.
-
-## Scaling Without Cost
-
-I initially thought I’d need to pay for more executions. But I optimized my workflows to be efficient:
-- **Batching:** Instead of sending one email per row, I grouped notifications and sent one summary email daily.
-- **Caching:** I used n8n’s built-in caching to avoid redundant API calls.
-
-This reduced my execution count by 80%, keeping me well within the free tier limits.
-
-## Final Thoughts
-
-Zero-cost automation isn’t about finding a magic button. It’s about connecting free tools with a logic engine that respects your time. I’ve saved at least 5 hours a week using this setup. The key is to start small. Build one workflow. Test it. Break it. Fix it. Then scale.
-
-You don’t need a budget to automate your life. You just need a willingness to learn the tools.
+If you want to replicate this, start with Make’s free tier. Connect your Gmail and Google Sheets accounts, and build a simple scenario to test the flow. Once you’re comfortable, expand to more complex workflows. The key is to start small and iterate.
