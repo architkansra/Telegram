@@ -32,11 +32,11 @@
   "last_commit": "1a9ce13bbd40c86296806a9c90d4221b559bcaeb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI agents behind virtual wedding showed independent behaviour beyond user prompts, OpenAI finds - ET Enterprise AI",
+    "topic": "Neon vs. Opus: we measured what benchmarks can't tell you",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -175,7 +175,8 @@
     "ai-infrastructure-deals-set-to-accelerate-in-2027-despite-hi": 1798104330.4757166,
     "before-you-trust-ai-with-your-money-advice-check-these-thing": 1798105089.9519985,
     "empowering-higher-education-faculty-through-generative-ai-a-": 1798105847.3988097,
-    "ai-agents-behind-virtual-wedding-showed-independent-behaviou": 1798106003.3088336
+    "ai-agents-behind-virtual-wedding-showed-independent-behaviou": 1798106003.3088336,
+    "neon-vs-opus-we-measured-what-benchmarks-can-t-tell-you": 1798106316.3061619
   },
   "warmup": {
     "last_run": "2026-12-24 09:43",
