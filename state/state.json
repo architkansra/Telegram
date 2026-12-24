@@ -10,7 +10,7 @@
     "bluesky": 1798115270.8179286,
     "hashnode": 1798115270.8179286,
     "mastodon": 1798115270.8179286,
-    "nostr": 1798107991.788296,
+    "nostr": 1798128261.904587,
     "pinterest": 1798115270.8179286,
     "medium": 1798117579.9863675,
     "telegram_channel": 1798117579.9863675,
@@ -29,24 +29,18 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "7fa7be19f2a68879a417fb600b0574fb21c9e555",
+  "last_commit": "9e9a963dd593cbfdee975251ff3d05ed0ed8b932",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Meta Glasses Banned in the Netherlands",
-    "until": 1798149210.689718,
-    "started_by": "devto",
+    "topic": "trabzonspor vs sebat gen\u00e7likspor",
+    "until": 0,
+    "started_by": "nostr",
     "used_by": [
-      "devto"
+      "nostr"
     ]
   },
   "topic_blocklist": {
     "ai-tools-for-passive-income-dec-2026-edition": 1798053217.7850714,
-    "ai-solves-the-beal-conjecture-a-difficult-generalization-of-": 1798040276.4496748,
-    "december-23-gold-rates-india": 1798040684.7448974,
-    "a-n8n-workflow-that-turns-youtube-community-polls-into-a-mic": 1798040850.8689075,
-    "ai-enters-its-voice-era-as-openai-anthropic-and-meta-vie-to-": 1798041413.718461,
-    "cancelled-nvidia-orders-spark-glut-in-secondhand-ai-chip-mar": 1798042225.4527006,
-    "sap-poised-to-add-3bn-ai-pigment-to-palette-computer-weekly": 1798042360.409982,
     "how-to-stop-proving-the-wrong-bug-theory-discuss": 1798042700.3488176,
     "a-n8n-workflow-that-scrapes-product-hunt-launches-summarizes": 1798044342.5949147,
     "claude-5-6-kills-guaranteed-json-outputs-and-bills-you-when-": 1798044668.358955,
@@ -136,7 +130,12 @@
     "neutrino-2-frontier-26b-reasoning-in-4-8-gb": 1798125541.7039347,
     "jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-com": 1798125645.920841,
     "sarkari-wardi-cm-kamal-payment-status": 1798126203.9588113,
-    "ex-hr-warns-microsoft-buyout-rejection": 1798126528.4593978
+    "ex-hr-warns-microsoft-buyout-rejection": 1798126528.4593978,
+    "meta-glasses-banned-in-the-netherlands": 1798128727.5168166,
+    "qazi-touqeer-live-instagram-views": 1798128755.8018913,
+    "robert-downey-jr-avengers-doomsday": 1798128808.113278,
+    "10-ai-trends-that-defined-2026-and-reshaped-the-tech-industr": 1798128845.9113383,
+    "trabzonspor-vs-sebat-gen-likspor": 1798128868.6059477
   },
   "warmup": {
     "last_run": "2026-12-24 16:03",
@@ -379,7 +378,7 @@
     "counts": {
       "social": 3,
       "article": 2,
-      "nostr": 1
+      "nostr": 2
     },
     "posted": {
       "article": 2
@@ -391,6 +390,6 @@
       "article": "2026-12-24T13:30:52Z"
     }
   },
-  "heartbeat": 1798124759.8401756,
+  "heartbeat": 1798128205.0970898,
   "pending_reminders": {}
 }
