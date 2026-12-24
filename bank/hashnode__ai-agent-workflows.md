@@ -1,24 +1,50 @@
 # AI agent workflows
 
-# The Unchanging Mechanics of AI Agent Workflows
+# Building AI Agent Workflows That Run Unattended
 
-I've built over 15 AI agent workflows for various clients, from small business automations to enterprise-level data processing pipelines. What struck me is how these systems remain effective long after their initial deployment, regardless of how the tech landscape evolves.
+I stopped building single-prompt bots and started building agent workflows when I realized a chatbot could answer questions but could not update a spreadsheet, send a Slack message, or follow up three days later. A workflow changes that. It strings together multiple model calls, tools, and decision points so the system can complete a multi-step job without a person watching every turn.
 
-## Core Workflow Structure
+Here is how I build them, what I use, and where they break.
 
-My standard workflow follows three non-negotiable steps, each with concrete execution details:
+## What I mean by an agent workflow
 
-**Step 1: Data Ingestion**  
-I configure agents to pull data from specific sources using Apache NiFi. For example, monitoring an S3 bucket with 10GB daily uploads triggers the workflow automatically via S3 event notifications. This eliminates 8 hours of manual data collection per week for clients with weekly reporting needs. The pipeline processes 500+ records in under 5 minutes using a Python script with boto3, with error rates below 0.5%.
+A single agent takes an input and returns an output. A workflow gives that agent memory, tools, and a graph of possible paths. In practice, that looks like a directed graph: node A parses an email, node B decides if it needs research, node C writes a draft, and node D sends it only if a confidence score clears a threshold.
 
-**Step 2: Processing & Decision**  
-Within the agent, I use LangChain for orchestration alongside a custom Python script leveraging pandas for data cleaning. The script processes 500 rows in under 2 seconds on a standard AWS t3.medium instance. I then deploy a fine-tuned BERT model via Hugging Face API for classification tasks, achieving 92% accuracy as verified by internal audit logs. For sentiment analysis, I use TextBlob with a 95% confidence threshold to filter ambiguous outputs.
+I treat the large language model as the reasoning engine, not the entire application. The model decides what to do; code handles the side effects.
 
-**Step 3: Output & Action**  
-The final output is written to Google Sheets via the Sheets API. I've seen this reduce manual entry errors by 95% for clients with 20+ weekly reports. The agent runs autonomously for 12-hour cycles before restarting to prevent memory leaks, with logs stored in CloudWatch for troubleshooting.
+## The stack I actually use
 
-## The Honest Limitation
+I do not chase every new framework. I stick to a small set of tools I can debug at 2 a.m.
 
-The main trade-off I've observed is the upfront time investment. Setting up a robust workflow typically requires 2-3 days of configuration and testing. While this delays initial deployment, it prevents costly rewrites later when requirements change — a necessary investment for long-term reliability. I've never seen a workflow that skips this phase without introducing critical instability within months.
+- **Orchestration:** LangGraph or CrewAI, depending on whether I need fine-grained state control (LangGraph) or role-based agent collaboration (CrewAI).
+- **Models:** GPT-4o-mini for classification and routing, Claude 3 Sonnet for writing and synthesis. I route cheap tasks to the cheap model.
+- **Triggers and glue:** n8n for webhook ingestion and HTTP calls to external APIs.
+- **State:** PostgreSQL with JSONB columns. I save every step’s input and output so I can replay a failed run.
+- **Notifications:** Slack webhooks for exceptions; email for final deliverables.
 
-These workflows don't rely on fleeting trends; they're built on stable, well-documented tools and principles. Whether you're processing financial data or automating customer support, the core mechanics remain consistent. The true value lies in designing for adaptability within these fixed parameters — not chasing what's new today.
+## A concrete workflow: inbound lead qualification
+
+This is a workflow I run in production. It processes form submissions from a website and decides whether a salesperson should get involved.
+
+**Step 1 — Intake.**  
+A form submission hits an n8n webhook. The payload contains name, email, company, and a free-text message. I write the raw payload to PostgreSQL with a `status` of `pending`.
+
+**Step 2 — Classification.**  
+A classifier agent reads the message and assigns one of four labels: `sales`, `support`, `partnership`, or `spam`. It also extracts a budget range if mentioned. I use GPT-4o-mini here. Cost is roughly $0.001 per run. Latency is about two seconds.
+
+**Step 3 — Enrichment.**  
+If the label is not `spam`, a second agent queries the company domain through a public API to estimate employee count and industry. It appends this to the database row. This step costs about $0.002 and takes three seconds.
+
+**Step 4 — Routing decision.**  
+A routing agent compares the lead score against hardcoded rules: budget over $10,000 and company size over 50 employees goes to `high_priority`. Everything else goes to `nurture`.
+
+**Step 5 — Action.**  
+- `high_priority`: Draft a personalized email via Claude, save it as a draft in the CRM, and post a Slack alert to the sales channel.
+- `nurture`: Add the contact to a drip campaign list and mark the row as `queued`.
+- `spam`: Mark the row as `closed` and notify no one.
+
+Total cost per lead: about $0.004. Total wall-clock time: roughly twelve seconds. I have processed thousands of leads this way with a human touching fewer than five percent.
+
+## Error handling and retries
+
+Agents fail
