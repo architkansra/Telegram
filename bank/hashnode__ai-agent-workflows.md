@@ -1,54 +1,33 @@
 # AI agent workflows
 
-# How I Structure AI Agent Workflows That Actually Ship Work
+# How I Built a 4-Agent Workflow That Actually Ships Work (and Where It Breaks)
 
-I have burned more tokens on agents that loop forever than I care to admit. The ones that survive share one trait: they are boring. They look less like a demo and more like a small backend service with a model bolted onto it. Here is the shape I use now.
+I spent three weeks wiring agents together before I stopped treating them like chatbots and started treating them like a small engineering team. The difference shows up in the output. A single agent with a long prompt will happily produce a confident, well-formatted answer that is wrong in a way you only notice two days later. A pipeline of four agents, each with a narrow job and a hard contract, catches most of those failures before they reach me.
 
-## The three-agent split
+Here is the workflow I run today, what each piece does, and the one trade-off I have not solved.
 
-I do not build one "do everything" agent. I build three roles:
+## The Four Agents
 
-1. **Planner** — reads the task and writes a short plan as JSON: `{"goal": "...", "steps": [...], "tools": [...]}`. No tool calls. Just decomposition.
-2. **Executor** — works through the plan one step at a time, calling tools. It only ever sees the current step plus a rolling summary of completed work.
-3. **Reviewer** — gets the final output and the original goal, returns `{pass: bool, issues: []}`. If it fails, the Executor retries with the issues appended.
+**1. Planner.** Input: a one-sentence task. Output: a JSON list of subtasks with dependencies and a "done condition" for each. It does not do the work. It only decomposes. I cap it at six subtasks; beyond that the plan drifts.
 
-This separation costs an extra two model calls per task, and it is worth every cent. The Planner stops the Executor from drifting; the Reviewer catches the "looks right but is wrong" failure mode that pure self-reflection misses.
+**2. Researcher.** Input: one subtask plus a list of allowed sources. Output: a short brief with cited facts. No opinions, no synthesis. If it cannot find a source for a claim, it must say so.
 
-## State lives outside the model
+**3. Executor.** Input: a subtask plus the researcher's brief. Output: the artifact — code, copy, a draft, a config. This is the only agent allowed to write to disk or call external APIs, and only inside a sandbox.
 
-The model remembers nothing between runs. I keep state in a SQLite table with three columns: `run_id`, `step_index`, `payload` (JSON). Each tool call writes its result there before the next step begins. If a run dies at step 4 of 7, I can resume from step 4 instead of paying for steps 1–3 again. For a pipeline that touches five external APIs, that alone cut my wasted spend by roughly 60%.
+**4. Reviewer.** Input: the artifact plus the original done condition. Output: pass, fail, or fail-with-reason. On fail, the task loops back to the Executor with the reason attached. Three strikes and it escalates to me.
 
-## Tool contracts, not tool descriptions
+## The Contracts Matter More Than the Models
 
-Every tool has a typed schema and a strict validator. Before the Executor can call a tool, I check the arguments with a small validator (zod on the JS side, pydantic on the Python side). If args fail validation, the error goes back to the model as a normal tool result, not as an exception. The model then fixes and retries. This single change removed most of my "agent invented a parameter" incidents.
+The thing that made this work was not a better model. It was making every handoff a typed object instead of free text. Planner outputs a list of `{id, task, depends_on, done_when}`. Researcher outputs `{claims: [{text, source}], gaps: []}`. Executor outputs `{artifact, assumptions}`. Reviewer outputs `{verdict, reason, next_action}`.
 
-I also cap tool output. A search tool that returns 40KB of HTML is useless to the model and expensive. I truncate to 2,000 characters and append `[truncated]`. The model can ask for a specific chunk if it needs more.
+When I let agents pass prose to each other, they paraphrased, dropped constraints, and invented requirements. With typed handoffs, the downstream agent has nothing to misread. The cost was real: I had to write validators and reject malformed outputs, which added about 40 lines of glue code per agent. It was the best 160 lines I have written.
 
-## Checkpoints and human gates
+## The Numbers
 
-Two checkpoints are non-negotiable:
+On a typical content task — research a topic, write a 900-word post, review it — the pipeline runs in about 90 seconds and makes roughly 12 model calls. Cost lands near $0.08 per finished piece. Before this, I was doing the same job in about 40 minutes of my own time. The agents are not faster in wall-clock terms than a focused human, but they run while I am doing something else, and they do not skip the research step, which is the part I used to skip.
 
-- **Before any external write** (sending an email, posting, charging a card), the run pauses and writes a `pending_action` row. A human (or a separate approval agent with a different, cheaper model) must flip it to `approved`.
-- **Before publishing**, the Reviewer's output is stored and shown alongside the artifact. If the Reviewer flagged anything, publish is blocked until someone reads it.
+## The One Thing I Have Not Fixed
 
-I run the approval step on a smaller, cheaper model than the Executor. Reviewing a draft is not a reasoning-heavy task, and this split keeps the cost per run near $0.06 instead of $0.20.
+Compounding error. Each agent's output becomes the next agent's input, and a small hallucination early — say, the Researcher fabricates a statistic that looks plausible — can survive the Reviewer if the Reviewer only checks against the done condition and not against reality. I have mitigated this by forcing the Researcher to include a source URL for every claim and having the Reviewer reject any artifact that cites a claim without a URL. It does not eliminate the problem. It moves the failure from "confident wrong answer" to "refused to finish," which is a better place for a failure to land but still a failure.
 
-## A concrete shape
-
-Here is the skeleton I copy for new workflows:
-
-```
-run/
-  plan.json          # Planner output
-  steps/
-    01.json          # {tool, args, result, status}
-    02.json
-  review.json        # {pass, issues}
-  artifacts/         # final outputs only
-```
-
-Each file is append-only. I never mutate a completed step file; if something changes, I write a new one with a suffix. Debugging a failed run becomes reading JSON files in order, which beats scrolling through a 40,000-token log.
-
-## The honest trade-off
-
-This structure is slower to build than "just give the model tools and a prompt." The first version of a new workflow takes me about half a day instead of an hour. The payoff is that it stops breaking at 3 a.m. when an API changes shape or a page returns an error I did not anticipate. If you are running one-off tasks, skip all of this and use a single agent with good tools. The moment a workflow needs to run unattended more than a few times a week, the scaffolding pays for itself.
+The honest trade-off: this pipeline is slower to set up than a single prompt, costs more per task than a single call, and still needs me to read the Reviewer's escalations. It earns its keep on tasks I would otherwise procrastinate on, not on tasks I could do in five minutes. I keep a one-shot prompt around for those.
