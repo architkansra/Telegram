@@ -33,22 +33,15 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Sam Altman proposes a new federal agency, says AI safety 'requires the attention of the federal government' - TechCrunch",
-    "until": 1798096003.8478854,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
       "telegraph",
-      "nostr"
+      "nostr",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "otherwise-you-ll-get-replaced-how-ai-is-forcing-entry-level-": 1797989062.5092928,
-    "lessons-from-the-front-lines-defending-against-ai-powered-cy": 1797989227.6354163,
-    "how-i-automated-30-percent-of-my-freelance-copy-editing-reve": 1797989282.6466863,
-    "how-solo-ai-operators-are-building-expertise-moats-by-packag": 1797989316.7290044,
-    "why-your-hr-department-is-the-last-moat-against-ai-commoditi": 1797989521.4680154,
-    "micro-saas-revenue-loops-built-with-claude-code-agents-that-": 1797989647.4462252,
-    "the-hidden-cost-of-running-50-ai-agents-on-a-20-vps-real-num": 1797989689.5837312,
-    "how-solo-founders-are-using-ai-to-build-10k-month-micro-saas": 1797990009.7060702,
     "weekly-ai-earning-digest": 1797990040.5848246,
     "automation-roundup": 1797990366.845786,
     "notion-style-templates": 1797990440.1676145,
@@ -215,7 +208,8 @@
     "qcon-ai-ny-2026-from-one-agent-to-a-software-factory-scaling": 1798074055.998683,
     "we-are-entering-the-software-singularity": 1798074618.88685,
     "a-gift-skill-tried-to-take-12-family-secrets-i-gave-my-agent": 1798074758.141856,
-    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798075412.559193
+    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798075412.559193,
+    "sam-altman-proposes-a-new-federal-agency-says-ai-safety-requ": 1798076414.5031328
   },
   "warmup": {
     "last_run": "2026-12-24 01:08",
