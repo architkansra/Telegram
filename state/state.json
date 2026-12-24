@@ -32,11 +32,11 @@
   "last_commit": "2adcd528b852848a8b857966cf09289da9d1bc7d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "$0.99 per Bluesky mention auto-converted to Gumroad product links via Gemini",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "a-twitter-to-gumroad-bridge-that-turns-thread-engagement-into-recurring-subscrip",
+    "until": 1798175493.6348093,
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
