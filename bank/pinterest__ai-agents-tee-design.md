@@ -1,134 +1,42 @@
 # AI agents tee design
 
-# Designing a T‑Shirt Collection Powered by AI Agents
+# How I Use AI Agents to Design and Sell Tee Shirts on Pinterest
 
-I’ve spent the last few years turning a hobby into a small, but steady, revenue stream: designing T‑shirts that capture the spirit of everyday life, pop culture, and quirky humor. The key to scaling this without burning out is to let AI agents do the heavy lifting—generating concepts, refining artwork, and optimizing production. Below is my playbook for anyone who wants to build a T‑shirt line that feels fresh, yet is reproducible and profitable.
+I started using AI agents for tee design because I was spending hours sketching concepts that never sold. My current system runs on a repeatable loop: research, generate, mockup, pin, list. I do not chase trends. I build assets that keep working months after I upload them.
 
----
+## The tools I use
 
-## 1. Define Your Brand Voice
+- **Midjourney** for illustration-style shirt graphics  
+- **Ideogram** when the design needs clean typography  
+- **Canva** for Pinterest pin layouts and mockup composition  
+- **Remove.bg** for isolating artwork from backgrounds  
+- **Printful** for print-on-demand fulfillment  
+- **Zapier** (or Make) to move finished files from my design folder to my product listing folder  
 
-Before any code or canvas, decide on the persona behind the shirts.
+## My step-by-step workflow
 
-| Element | Example | Why It Matters |
-|---------|---------|----------------|
-| Target audience | Millennial coffee lovers, retro video‑game enthusiasts, eco‑activists | Guides style, color palette, and messaging |
-| Core values | Sustainability, humor, inclusivity | Influences material choice and marketing |
-| Tone | Playful but informative | Shapes copy and visual language |
+**1. Pick an evergreen niche**  
+I target sub-markets that do not expire: gardening humor, coding jokes, specific dog breeds, coffee culture, and minimalist outdoor phrases. I avoid anything tied to a holiday, event, or date because the pins need to sell the same way in March as they do in October.
 
-*Honest limitation:* A brand voice that is too narrow can alienate potential customers. Keep a flexible core and adapt sub‑messages for niche segments.
+**2. Generate the artwork**  
+I keep a spreadsheet of prompt templates. A typical prompt looks like this:  
+`Minimalist vector t-shirt graphic, [subject], flat colors, white background, no text, high contrast, centered composition`  
+I generate 20 to 40 variations per concept, then select the 3 to 5 strongest pieces.
 
----
+**3. Clean and prep the files**  
+I upscale the chosen image to at least 4500 x 5400 pixels so it prints cleanly on adult sizes. I run it through Remove.bg if the background needs to go, then save a transparent PNG. I also create a JPEG version for Pinterest previews.
 
-## 2. Gather Inspiration with an AI‑Driven Mood Board
+**4. Build the Pinterest pin**  
+Pinterest performs best with vertical images. I design every pin at 1000 x 1500 pixels in Canva. The layout is simple: the tee mockup fills the right two-thirds, and a short headline sits on the left in one readable font. I use the same two brand colors across every pin so the profile looks cohesive. I do not clutter the image with prices or calls to action; Pinterest suppresses pins that look like ads.
 
-### Tools
-- **Midjourney** (or Stable Diffusion) for concept sketches
-- **Pinterest API** for trend scraping (if you have access)
-- **ChatGPT** for summarizing trend reports
+**5. List and connect**  
+I upload the design to Printful, set a retail price about 2.5 to 3 times the base cost, and push it to my store. Then I create the pin, link it directly to the product page, and write a description that includes the niche keywords I would use to search for that shirt myself.
 
-### Workflow
-1. **Seed Prompt**: “Create a mood board of pastel‑colored, minimalist T‑shirt designs with subtle geometric patterns.”
-2. **Iterate**: Ask the model to tweak color palettes or add specific motifs (e.g., “add a small coffee cup icon in the corner”).
-3. **Collect**: Export the best images, annotate them with keywords, and store them in a shared folder (Google Drive or Notion).
+**6. Let the agent handle repetition**  
+I use a simple automation that watches my finished-design folder. When a new file lands there, it triggers a draft listing in my store and adds the pin image to a Pinterest scheduling queue. I still review everything before it goes live, but the agent removes the manual copying and renaming.
 
-*Trade‑off:* AI-generated images are great for brainstorming but may lack the human touch needed for final artwork. Use them only as a starting point.
+## One honest limitation
 
----
+AI image generators still struggle with readable text on apparel. If a design depends on a specific phrase, I usually have to add the typography myself in Canva or Ideogram rather than trusting the image generator to spell it correctly. I budget an extra 10 to 15 minutes per design for text cleanup and placement.
 
-## 3. Turn Mood Boards into Vector Art with an AI Agent
-
-### Tool: **Vectorify.ai** (or Adobe Illustrator with AI plugins)
-
-#### Step‑by‑Step
-1. **Upload** the chosen mood board image to the vectorizer.
-2. **Set Parameters**:  
-   - *Color reduction*: 4–6 colors  
-   - *Line simplification*: 0.5 px stroke width  
-   - *Shape smoothness*: 0.3
-3. **Generate** the vector file (`.svg`).
-4. **Refine Manually**: Open in Illustrator, clean up any stray nodes, and adjust anchor points.
-
-The AI agent handles the bulk of the heavy lifting, while you add the finishing touches that make the design uniquely yours.
-
----
-
-## 4. Add Text and Brand Elements
-
-1. **Choose a Font**: Use a free, web‑safe font (e.g., Montserrat or Open Sans) or a premium typeface if you have a license.
-2. **Place Text**: Keep the hierarchy clear—headline first, then sub‑heading or tagline.
-3. **Alignment**: Use the 8‑point grid system for consistent spacing.
-4. **Export**: Save the final artwork as a high‑resolution PNG (300 dpi) for printing.
-
----
-
-## 5. Optimize for Print
-
-### Print‑On‑Demand Platforms
-- **Printful**  
-- **TeeSpring**  
-- **Redbubble**
-
-#### Checklist
-| Item | Details |
-|------|---------|
-| **File format** | PNG (transparent background) |
-| **Color mode** | CMYK |
-| **Bleed** | 0.125 in on all sides |
-| **Resolution** | 300 dpi |
-| **Print area** | 12 × 16 in (standard T‑shirt size) |
-
-*Honest trade‑off:* Free platforms give you lower profit margins. If you’re scaling, consider a private print shop for better pricing.
-
----
-
-## 6. Pricing Strategy
-
-1. **Cost of Goods** (COG): Platform fee + shirt cost.  
-   *Example:* Printful base T‑shirt $12 + print fee $5 = $17 COG.
-2. **Desired Margin**: Aim for 50–70 % gross margin.  
-   *Example:* Selling at $34 gives a 50 % margin.
-3. **Tiered Pricing**: Offer a standard shirt and a premium version with a higher‑quality fabric or a limited‑edition design.
-
----
-
-## 7. Automate Listing and Promotion
-
-### AI Agents
-- **Zapier** + **ChatGPT**: When a new design file is uploaded to a folder, automatically create a product listing on your chosen platform.
-- **Buffer** or **Later**: Schedule social media posts that feature the new design. Use AI to generate captions.
-
-### Workflow
-1. **Trigger**: New PNG in Google Drive → Zapier runs.
-2. **Action**: Create listing on Printful → API call with product details.
-3. **Action**: Post to Instagram/Facebook/Twitter with a caption generated by ChatGPT.
-
-*Limitation:* Automated captions may feel generic. Periodically review and tweak them manually for authenticity.
-
----
-
-## 8. Scale Up with AI‑Powered Market Research
-
-- **Google Trends API**: Monitor search volume for keywords like “eco‑friendly T‑shirt” or “retro game shirt.”  
-- **ChatGPT**: Summarize trend reports and suggest new design angles.  
-- **A/B Testing**: Use AI to randomize product titles and descriptions, then track conversion rates.
-
----
-
-## 9. Stay Compliant and Ethical
-
-- **Copyright**: Verify that AI‑generated motifs do not infringe on existing trademarks.  
-- **Transparency**: If a design is AI‑generated, consider adding a brief note in the product description (“Inspired by AI creativity”).  
-- **Sustainability**: Offer at least one eco‑friendly line (organic cotton, recycled polyester).
-
----
-
-## 10. Review and Iterate
-
-Every month, gather sales data, customer feedback, and print quality reports. Use this data to:
-
-1. **Refine AI prompts** (e.g., adjust color palettes).  
-2. **Update pricing** (if costs change).  
-3. **Add new designs** that align with emerging trends.
-
-By treating AI as a collaborative partner—handling the repetitive tasks while you focus on creative decisions—you can maintain a dynamic, profitable T‑shirt line without being tied to any specific time frame.
+This is not a passive income switch you flip once. It is a production system. The people who make it work are the ones who treat each tee design as a reusable asset and keep the pin-to-product pipeline clean.
