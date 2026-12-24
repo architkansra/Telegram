@@ -33,17 +33,15 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "sarkari wardi cm kamal payment status",
-    "until": 1798147245.924306,
+    "until": 0,
     "started_by": "nostr",
     "used_by": [
-      "nostr"
+      "nostr",
+      "devto"
     ]
   },
   "topic_blocklist": {
     "ai-tools-for-passive-income-dec-2026-edition": 1798053217.7850714,
-    "how-i-used-a-notion-stripe-webhook-to-auto-deliver-ai-prompt": 1798039274.8108308,
-    "a-telegram-mini-app-that-delivers-a-12-dollar-ai-prompt-audi": 1798039355.2497983,
-    "the-security-updates-meant-to-protect-you-are-now-helping-ai": 1798039402.0170283,
     "gemini-agent-handoff-exporter-turning-google-workspace-tasks": 1798039911.5931761,
     "ai-solves-the-beal-conjecture-a-difficult-generalization-of-": 1798040276.4496748,
     "december-23-gold-rates-india": 1798040684.7448974,
@@ -138,7 +136,8 @@
     "rs-535-crore-in-expenses-rs-45-crore-revenue-sarvam-ai-s-big": 1798125431.7290792,
     "judge-bans-meta-glasses-effective-immediately-in-the-netherl": 1798125484.3979125,
     "neutrino-2-frontier-26b-reasoning-in-4-8-gb": 1798125541.7039347,
-    "jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-com": 1798125645.920841
+    "jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-com": 1798125645.920841,
+    "sarkari-wardi-cm-kamal-payment-status": 1798126203.9588113
   },
   "warmup": {
     "last_run": "2026-12-24 15:05",
