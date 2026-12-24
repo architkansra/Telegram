@@ -32,11 +32,11 @@
   "last_commit": "a9746e373c12a63c98879475de088993328c5520",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI is accelerating cyberattacks \u2014 experts warn of even more damage in 2027 - CNBC",
+    "topic": "How AI \u2018bad bots\u2019 are threatening public access to UK cultural archives - The Guardian",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -180,7 +180,8 @@
     "opus-5-6-passes-opus-5-5-as-most-condescending-model": 1798095379.3332202,
     "a-sonnet-for-another-machine": 1798097914.2494128,
     "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798100429.2485304,
-    "ai-is-accelerating-cyberattacks-experts-warn-of-even-more-da": 1798100747.5662043
+    "ai-is-accelerating-cyberattacks-experts-warn-of-even-more-da": 1798100747.5662043,
+    "how-ai-bad-bots-are-threatening-public-access-to-uk-cultural": 1798102511.4505818
   },
   "warmup": {
     "last_run": "2026-12-24 08:39",
