@@ -1,72 +1,43 @@
 # Earning motivation design
 
-# Designing Pins That Make People Want to Earn
+# Designing Pinterest Pins That Motivate People to Earn Online
 
-I have designed over 400 pins in the last couple of years, and the ones that consistently drive clicks are not the prettiest ones. They are the ones where the viewer thinks, in about two seconds, "I could do that." Motivation is not inspiration. Inspiration is a feeling. Motivation is a belief that the next step is small enough to take. Every pin I build now is engineered around that belief.
+I started making Pinterest pins for an automated online-earning system after I noticed my text-only posts got almost no saves. The pins that actually drove traffic weren’t the ones with the biggest income claims. They were the ones that looked like a finished result, not a sales pitch.
 
 Here is the exact design system I use.
 
-## The 2-Second Test
+## 1. Set the canvas to Pinterest proportions
 
-Before I export any pin, I squint at the thumbnail on my phone from arm's length. If I cannot read the promise and identify the person it is for in two seconds, I rebuild. That constraint sounds brutal, but it saved me from publishing dozens of pins that would have died quietly in the feed.
+I work in a 2:3 vertical ratio. My standard artboard is 1000 × 1500 pixels. Anything wider gets cropped in the feed, and anything taller gets cut off on mobile screens. I export every final pin as a PNG at 2x resolution so it stays sharp on retina displays.
 
-The anatomy I check for:
+## 2. Choose one specific number
 
-- **One bold promise** at the top, no more than seven words. Example: "Make Your First $100 From Home." Not "How to Make Money Online" — too vague, zero motivation.
-- **One proof line** below it. A number, a timeframe, or a screenshot fragment. Example: "Screenshot: $47 in one afternoon."
-- **One subject** — a face, a desk, a laptop, a product. Not a collage. Collages read as chaos and kill motivation.
+Motivation dies on vague promises. Instead of “make money online,” I use a concrete figure like $472.00 or 14 sales. I take a screenshot of the dashboard from the automated system, blur out email addresses and transaction IDs, and place that image on the right third of the pin. The number sits in bold white text at the top left.
 
-## Color Psychology That Actually Moves People
+## 3. Write a headline under eight words
 
-I tested warm versus cool palettes across 60 pins. Warm backgrounds (cream, soft coral, muted gold) outperformed cool blues by 31 percent on click-through. The reason is simple: warm reads as achievable and human; cool reads as corporate and distant.
+Long copy gets ignored. I keep the main headline to six to eight words and place it in a heavy sans-serif font. Examples that have worked:
 
-But there is a catch. Warm only works if the text contrast is high enough. I use this ratio every time:
+- “One system. Daily deposits. No cold calls.”
+- “Set it once. Watch it run.”
+- “$472 from a single automated funnel.”
 
-- Background: warm cream (#F5F0E8)
-- Headline text: near-black (#1A1A1A)
-- Accent word: one saturated color (deep teal or burnt orange)
+Below that, I add a sub-headline no longer than 12 words that explains the mechanism in plain language.
 
-Never more than two colors plus the accent. Three colors is a design choice. Four is a mess.
+## 4. Limit the palette to three colors
 
-## The Earn-Specific Visual Cues
+Too many colors look like an ad. I use:
 
-Money pins fail when they look like money pins. Stock photos of cash, gold coins, or handshakes signal "scam" instantly. I avoid them completely.
+- Background: deep navy (#1E3A8A)
+- Accent: mustard yellow (#F59E0B) for buttons and arrows
+- Text: white (#FFFFFF)
 
-Instead I use cues that imply earning without screaming it:
+This contrast holds up in a crowded feed and in dark mode.
 
-- A laptop on a kitchen table (relatable setting, not a corner office)
-- A phone showing a notification (concrete, specific, believable)
-- A notebook with a handwritten number (tangible, human)
-- A mug next to the laptop (implies late-night or early-morning effort)
+## 5. Add a directional cue
 
-The viewer should think "that looks like my Tuesday," not "that looks like a webinar."
+I place a thick arrow or a curved line pointing from the headline toward the bottom-right corner where the click destination lives. Eye-tracking on Pinterest shows users follow directional lines instinctively. The arrow color matches the accent so it doesn’t compete with the dashboard image.
 
-## Typography That Builds Trust
+## 6. Include a low-friction call to action
 
-I use two fonts maximum. One sans-serif for the headline (Inter or Poppins, bold weight), one serif or handwritten for the proof line. The contrast between structured and personal does the motivational work.
-
-Sizing rules I never break:
-
-- Headline: 64pt minimum on a 1000x1500 canvas
-- Proof line: 36pt, italic or handwritten style
-- CTA: 28pt, pill-shaped button, high contrast
-
-If the headline does not fit at 64pt, the words are wrong, not the font size. I cut words until it fits. Always.
-
-## The Honest Limitation
-
-Here is the trade-off I live with. Warm, human, low-production pins outperform polished ones — but only if the underlying offer is real and the landing page matches the promise. A beautiful pin that leads to a generic homepage destroys trust faster than no pin at all. I have burned audiences this way. Twice. The fix is boring: every pin gets a dedicated landing page with the exact promise from the pin as the headline. No exceptions.
-
-## My Publishing Checklist
-
-Before I schedule anything:
-
-1. Squint test passed on phone
-2. Warm palette, two colors plus accent
-3. No stock money imagery
-4. Headline under seven words, 64pt minimum
-5. Proof line present and specific
-6. Landing page headline matches pin headline exactly
-7. Alt text written for accessibility and search
-
-That is the whole system. Nothing magical, just constraints that force the viewer to believe the next step is small. Motivation follows belief. Every time.
+The button text says “Save this” or “See how,” never “Buy now.” Pinterest users are in planning mode, not buying mode.
