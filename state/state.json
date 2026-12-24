@@ -32,11 +32,11 @@
   "last_commit": "2adcd528b852848a8b857966cf09289da9d1bc7d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Semiconductor and AI Revolution - Press Information Bureau",
+    "topic": "jake paul vs cedric doumbe",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -170,7 +170,8 @@
     "google-ai-lead-resigns-calls-for-development-slowdown-to-sto": 1798149358.9408042,
     "bjp-mp-baijayant-panda-introduces-bills-on-ai-deepfakes-chil": 1798149640.7843313,
     "openai-codex-now-refuses-to-compose-original-music-via-midi-": 1798152144.3492043,
-    "semiconductor-and-ai-revolution-press-information-bureau": 1798152383.6540961
+    "semiconductor-and-ai-revolution-press-information-bureau": 1798152383.6540961,
+    "jake-paul-vs-cedric-doumbe": 1798153071.16694
   },
   "warmup": {
     "last_run": "2026-12-24 22:20",
