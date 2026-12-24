@@ -1,45 +1,51 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts for Passive Sales
+# AI Agents for Tee Design: My Print-on-Demand Workflow
 
-I started using AI agents to handle tee design after I realized I was spending more time editing pixels than listing products. An AI agent, in my setup, is a chained set of prompts that moves from niche research to finished print-ready art without me redrawing every element.
+I run a print-on-demand tee shop, and for years I designed every shirt by hand or paid freelancers to do it. Now I use AI agents to generate, vet, and prep designs before they ever reach a mockup. This is the exact system I use, with the tools, numbers, and trade-offs included.
 
-Here is the exact workflow I run, with the tools and numbers I use.
+## What I mean by "AI agents"
 
-## Step 1: Pick a micro-niche with proven demand
+I do not mean typing one prompt into a chatbot and hoping for the best. I mean a short chain of specialized steps: an idea agent checks demand, an image agent draws the graphic, a copy agent writes the title and tags, and a prep agent cleans the file for print. Each step has a specific tool and a pass/fail criteria.
 
-I search Pinterest and Etsy for specific phrases like "vintage gardening" or "minimalist dog dad." I only move forward if I see at least three listings with hundreds of reviews and few direct copies. I keep a spreadsheet with the keyword, estimated monthly views, and the top three competing price points.
+## The tools I use
 
-If a niche looks viable, I note the common visual style—hand-drawn line art, bold typography, muted color palettes—and feed those details into the agent.
+- **Ideogram** or **Midjourney** for the base graphic (Ideogram handles text inside images better; Midjourney wins on texture and style)
+- **Vectorizer.ai** or **Upscayl** to convert raster output to print-ready vector or high-resolution PNG
+- **remove.bg** or Photoshop to strip backgrounds to transparent
+- **Canva** or **Placeit** to build product mockups
+- **Printful** or **Printify** for fulfillment and shipping
+- **Etsy** or **Shopify** as the storefront
+- **eRank** or **Marmalead** to check search volume and competition before I design anything
 
-## Step 2: Let the agent draft design briefs
+## My step-by-step workflow
 
-I feed the niche details into my AI agent with a strict template:
+**Step 1: Validate the niche first.**  
+I search a keyword like "vintage camping tee" or "minimalist dog dad shirt" and look for at least 1,000 monthly searches with fewer than 500 competing listings. If the numbers do not line up, I do not design it.
 
-- Subject
-- Composition (centered chest print, pocket size, or full front)
-- Color palette (maximum three hex codes)
-- Style reference (line art, distressed vintage, flat vector)
-- Text instruction (exact phrase or "no text")
+**Step 2: Run the image agent.**  
+I generate 40 to 60 variations using a prompt structure like this:
 
-The agent returns five prompt variations. I run them through an image generator set to 4500 by 5400 pixels at 300 DPI, which is the standard for most print-on-demand providers. I export everything as transparent PNG files in sRGB color space.
+> Vector-style t-shirt graphic, [subject], centered composition, white background, bold outlines, limited color palette, no shading, suitable for DTG printing, --no photorealistic, no text, no watermark
 
-## Step 3: Clean and prep the print files
+I keep only the three designs that read clearly at thumbnail size.
 
-AI output almost always needs one manual pass. I open the best candidate in Photoshop or GIMP, check the edges for stray pixels, and make sure the transparent background is actually empty. I also verify that any text is spelled correctly and kerned tightly enough to survive printing on fabric.
+**Step 3: Clean and prep the file.**  
+I upscale the winner to at least 4500 x 5400 pixels at 300 DPI, remove the background, and save as a transparent PNG. Most print providers reject files under 2000 pixels on the shortest side, so I never upload anything smaller.
 
-I save a master file at full resolution and a web-sized JPEG at 1000 by 1500 pixels for the Pinterest pin.
+**Step 4: Write the listing data.**  
+I use a separate prompt to generate five title variations and twenty tags, then I pick the ones with the highest search score and lowest competition from my keyword tool.
 
-## Step 4: List on a print-on-demand platform
+**Step 5: Build the mockup.**  
+I place the design on a unisex heather tee, a women's v-neck, and a hoodie. I export three mockups at 2000 x 2000 pixels for the listing gallery.
 
-I upload the design to Printful or Printify, select a unisex cotton tee, and set the retail price. My formula is base cost plus shipping plus a $12 to $15 profit margin. For a $10 base shirt, I usually list at $26 to $28.
+**Step 6: Publish and set pricing.**  
+I list the tee at a base price of $24.99 to $28.99, depending on the garment. My target profit after platform fees and fulfillment costs is at least $8 per sale.
 
-I write the product title using the exact keyword phrase from Step 1, and I add five to seven tags that match how shoppers actually search.
+## One honest limitation
 
-## Step 5: Build the Pinterest pin
+AI agents are fast at volume, but they are bad at consistency. If I need ten shirts in the same art style for a collection, the image agent will drift between batches. I spend extra time hand-editing or re-prompting to keep the line cohesive, which eats into the time savings.
 
-I design the pin in Canva using a vertical 1000 by 1500 pixel template. The top 60 percent shows the tee mockup; the bottom 40 percent has a bold headline and the niche keyword. I publish it to a relevant board with a description that repeats the keyword naturally, then I link the pin directly to the product page.
+## How I use this for passive income
 
-One honest limitation: AI agents are fast at generating options, but they are bad at spelling and consistent brand style. I still have to proof every design and reject about half of what the agent produces. The trade-off is speed versus perfection—I trade some creative control for the ability to list twenty designs in the time it used to take me to finish one.
-
-When the system is running, the agent handles the research and drafting, I handle the quality check, and the print provider handles fulfillment. That separation is what makes the income passive after the initial setup.
+Once a design is live, the fulfillment partner handles
