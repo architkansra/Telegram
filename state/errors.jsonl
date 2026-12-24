@@ -1,5 +1,3 @@
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: സിംബാബ്വെ ദേശീയ ക്രിക്കറ്റ് ടീം) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T09:04:39Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-23T09:05:44Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-23T09:16:23Z"}
 {"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: Selling Notion lifeOS templates through Telegram mini-apps w) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T09:16:48Z"}
 {"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: I quit replying to Telegram job offers after reading about I) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T09:18:12Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI Model Improves Testicular Torsion Diagnosis on Ultrasound) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T11:36:45Z"}
 {"type": "error", "work": "devto", "detail": "dev.to fail: HTTPStatusError: Client error '401 Unauthorized' for url 'https://dev.to/api/articles'\nFor more information check: https://developer.mozi", "heal": "agle run me auto-retry", "ts": "2026-12-24T12:27:57Z"}
 {"type": "error", "work": "devto", "detail": "dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-24-122814-bring-third-party-guardrails-to-your-ai-agents-in-amazon-bed.md", "heal": "", "ts": "2026-12-24T12:28:16Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_HXGK4pybHb", "heal": "agle run me auto-retry", "ts": "2026-12-24T12:28:32Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-24-122850-ai-bot-phone-calls-are-turning-the-tables-on-call-centres-bb.md", "heal": "", "ts": "2026-12-24T12:28:51Z"}
