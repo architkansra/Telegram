@@ -1,17 +1,3 @@
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/30, queue total 1, bank total 0", "ts": "2026-12-24T11:14:21Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "18 campaigns live, 0 naye, 14 bade-budget", "ts": "2026-12-24T11:14:29Z"}
-{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-24T11:14:34Z"}
-{"type": "anything_api", "id": "youtube:search", "work": "youtube:search", "detail": "fail: no results for these args (none of the 5 items has a picked field (id=videoRenderer.videoId, title=v", "ts": "2026-12-24T11:14:48Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "22 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 14, 'twitch': 1}, searches=1", "ts": "2026-12-24T11:14:48Z"}
-{"type": "schedule_tick", "id": "posting_schedule", "work": "posting_schedule", "detail": "{'action': 'post', 'campaign': 'Clip Farm', 'posted': False, 'reason': 'clip ready nahi tha, prep me banega'}", "ts": "2026-12-24T11:15:12Z"}
-{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-24T11:15:14Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-24T11:15:15Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T11:28:02Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T11:28:02Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T11:28:02Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T11:28:02Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T11:28:47Z"}
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: First photos of the AI wedding are here: OpenAI shares pictu) - post BLOCK", "ts": "2026-12-24T11:28:51Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: First photos of the AI wedding are here: OpenAI sh", "ts": "2026-12-24T11:28:51Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): First photos of the AI wedding are here: OpenAI sh", "ts": "2026-12-24T11:28:51Z"}
 {"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-24T11:30:25Z"}
@@ -398,3 +384,17 @@
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: trabzonspor vs sebat gençlikspor", "ts": "2026-12-24T16:14:28Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): trabzonspor vs sebat gençlikspor", "ts": "2026-12-24T16:14:28Z"}
 {"type": "gate_bridge_stop", "id": "nostr", "work": "nostr", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-24T16:14:28Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T16:15:07Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T16:15:07Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T16:15:07Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T16:15:07Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T16:15:19Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T16:15:20Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T16:15:20Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T16:15:20Z"}
+{"type": "brain_topic_gen", "id": "devto", "work": "devto", "detail": "brain ne bilkul naye topics bane: How I used a simple Python script to automate my d", "ts": "2026-12-24T16:15:31Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: How I used a simple Python script to automate my d - 6h window, sab content works isko use karenge", "ts": "2026-12-24T16:15:31Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: How I used a simple Python script to automate my daily news ) - post BLOCK", "ts": "2026-12-24T16:16:06Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How I used a simple Python script to automate my d", "ts": "2026-12-24T16:16:06Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How I used a simple Python script to automate my d", "ts": "2026-12-24T16:16:06Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-24T16:16:37Z"}

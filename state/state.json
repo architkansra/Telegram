@@ -32,11 +32,11 @@
   "last_commit": "9e9a963dd593cbfdee975251ff3d05ed0ed8b932",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "trabzonspor vs sebat gen\u00e7likspor",
+    "topic": "How I used a simple Python script to automate my daily news digest and save 5 ho",
     "until": 0,
-    "started_by": "nostr",
+    "started_by": "devto",
     "used_by": [
-      "nostr"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -135,7 +135,8 @@
     "qazi-touqeer-live-instagram-views": 1798128755.8018913,
     "robert-downey-jr-avengers-doomsday": 1798128808.113278,
     "10-ai-trends-that-defined-2026-and-reshaped-the-tech-industr": 1798128845.9113383,
-    "trabzonspor-vs-sebat-gen-likspor": 1798128868.6059477
+    "trabzonspor-vs-sebat-gen-likspor": 1798128868.6059477,
+    "how-i-used-a-simple-python-script-to-automate-my-daily-news-": 1798128966.02423
   },
   "warmup": {
     "last_run": "2026-12-24 16:03",
