@@ -1,31 +1,34 @@
 # AI workflows
 
-# The AI Workflow That Actually Saves Me Twelve Hours a Week
+# How I Built an AI Workflow That Writes and Publishes Client Content
 
-I used to treat AI like a vending machine: type a prompt, get an answer, paste it somewhere, repeat. It felt fast and was quietly exhausting. The real unlock came when I stopped asking one tool to do everything and started building a small assembly line where each step has one job.
+I spend Monday mornings staring at a blank Google Doc while a client deadline looms. That changed when I stopped writing every draft by hand and started routing the work through an AI workflow.
 
-Here is the workflow I run for any piece of long-form writing, research, or client deliverable. It takes about forty minutes end to end and has replaced roughly twelve hours of scattered work.
+Here is the exact setup I use, the tools I pay for, and the numbers I track.
 
-## The four stations
+## The workflow in three steps
 
-**1. Capture (5 minutes, Perplexity or Claude with search).** I dump a messy brain dump of the topic, audience, and goal, then ask for a structured research brief: key angles, counterarguments, and three questions I have not considered. I explicitly ask it to flag anything uncertain. The output is not final content; it is a map.
+**Step 1: Capture the brief.**  
+I keep a Google Sheet with one row per assignment. Columns include client name, target keyword, word count, tone, and a link to the source material. When I mark a row as "ready," it triggers the automation.
 
-**2. Outline (8 minutes, plain Claude or ChatGPT).** I feed the brief in and ask for three possible structures, each with section headers and a one-line purpose per section. I pick one and edit it manually. This is the step most people skip, and it is why their output sounds like a list of paragraphs wearing a trench coat.
+**Step 2: Generate the draft.**  
+I use Make (formerly Integromat) to watch that sheet. When a new row is flagged, Make sends the brief to a large-language-model API with a strict system prompt: write in the client's voice, hit the requested word count, avoid filler phrases, and cite the source material where relevant. The API returns a draft, which Make drops into a shared Google Doc.
 
-**3. Drafting (15 minutes, Claude for prose, ChatGPT for lists and tables).** I work section by section, never the whole thing at once. Each prompt includes: the outline section, the audience, the tone, and a constraint like "no more than 120 words, one concrete example." I write the transitions myself. AI transitions are where the robot smell lives.
+**Step 3: Human review and publish.**  
+I open the doc, verify facts, replace any generic examples with one specific case study from the client's actual work, and run it through Grammarly for a final pass. Then I push it to WordPress via the API. Total human time per article: about 20 minutes.
 
-**4. Polish (12 minutes, my own eyes, plus Grammarly for mechanics).** Read aloud once. Cut 20 percent. Check every factual claim against the research brief. If a stat came from the model and not a source, it gets deleted or verified.
+## The stack and the cost
 
-## The glue
+- **Google Sheets:** brief intake and status tracking  
+- **Make:** workflow automation between apps  
+- **Large-language-model API:** draft generation  
+- **Grammarly:** grammar and tone check  
+- **WordPress API:** publishing  
 
-The whole thing lives in Notion. I keep a template page with the four stations as checkboxes and a "prompt bank" of my refined prompts, versioned by date. When a prompt stops working well, I rewrite it rather than abandoning the system. A Make automation copies the final draft into my CMS and creates a task for image sourcing. Nothing fancy; the point is that the handoffs are frictionless enough that I actually use them.
+I spend roughly $40 per month across API calls and platform subscriptions. Before this setup, I was paying a freelance writer $75 per article. At eight articles per month, the workflow saves me about $560 monthly in writer fees, not counting my own time.
 
-## The numbers
+## The honest trade-off
 
-Before this system: roughly fourteen hours per long piece, spread across four days, with rework. After: forty to fifty minutes of focused work plus a half day of calendar distance before final polish. That distance matters more than any model choice. I catch things on day two that I am blind to on day one.
+The workflow is fast, but it cannot do original reporting. It summarizes what already exists; it cannot interview a source, visit a location, or uncover a new angle. If I publish the raw output without adding a real-world example or a client-specific detail, the content reads as generic and clients notice. The system handles structure and grammar, but the human edit is what makes the piece worth paying for.
 
-## One honest limitation
-
-This workflow is built for solo, thinking-heavy work. The moment I try to run it inside a team with approvals and handoffs, the Notion template becomes a bottleneck and people bypass it. I have not solved the collaborative version. My current answer is to keep the personal system untouched and let team work live in a simpler shared doc with no automation. Two systems, one person. It is not elegant, but it keeps the thing that works actually working.
-
-If you build this, start with just stations one and two for a week. Adding automation before the manual version feels natural is how good systems die.
+If you are considering this, start with one repeatable content type—blog posts, product descriptions, or newsletter issues—before you try to automate everything. A narrow workflow that works is better than a broad one that breaks.
