@@ -1,60 +1,69 @@
 # Developer productivity with AI
 
-# AI in My Daily Development Workflow
+# AI in My Developer Workflow: What Actually Saves Time
 
-The first time I asked an AI to write a database migration, it invented a column type that doesn't exist in PostgreSQL. I caught it during review, but the mistake cost me twenty minutes. That taught me the rule I still follow: AI writes the draft, I write the contract.
+I used to spend hours writing the same boilerplate for every new feature: interface definitions, error-handling wrappers, test stubs. It was necessary work, but it rarely required real thinking. I started handing that layer to AI, and my output changed.
 
-Here is how I use AI in my actual development work, with the tools, steps, and numbers I rely on.
+Here is how I use AI in daily development, the specific steps I follow, and where I draw the line.
 
-## 1. Boilerplate and scaffolding
+## 1. Generate scaffolding, not architecture
 
-I do not start new files from a blank editor. When I need a React component, an Express route, or a SQL schema, I write a comment describing the interface first, then let the AI suggest an implementation.
+When I start a new service, I prompt the AI for the skeleton only. I never ask it to design the system.
 
-Example comment I use:
+Example prompt I reuse:
 
-```ts
-// Create a React component called UserTable.
-// Props: users: User[], onDelete: (id: string) => void.
-// Requirements: sortable columns, loading state, empty state, TypeScript strict mode.
+> Create a Go service with a POST /users endpoint. Use the standard library net/http. Include a User struct with ID, email, and created_at fields. Return JSON. Add basic input validation for email format. Do not include external frameworks.
+
+What comes back is usually 60 to 80 lines. I paste it into a scratch file, review it line by line, then move the pieces I need into the real project. This cuts the time from "empty folder to first compile" from roughly 30 minutes down to about 5 minutes.
+
+I do not let AI choose my folder structure, database schema, or auth strategy. Those decisions still live in my head because they affect how the code evolves six months later.
+
+## 2. Use inline autocomplete for repetitive patterns
+
+I keep an AI pair-programmer active in my editor while I write. It works best when I am repeating a pattern I already know.
+
+For example, if I am writing a React component and need a useEffect that fetches data:
+
+```tsx
+useEffect(() => {
+  let cancelled = false;
+
+  const fetchData = async () => {
+    try {
+      const res = await fetch(`/api/items?id=${itemId}`);
+      if (!res.ok) throw new Error('Failed to fetch');
+      const json = await res.json();
+      if (!cancelled) setData(json);
+    } catch (err) {
+      if (!cancelled) setError(err.message);
+    }
+  };
+
+  fetchData();
+  return () => { cancelled = true; };
+}, [itemId]);
 ```
 
-I accept the suggestion, then delete anything I do not need. A standard CRUD endpoint that used to take me forty minutes now takes ten, including review. I keep a personal snippets file of prompts that worked well so I do not rewrite them from memory.
+I write the first line, accept the suggestion, then modify the endpoint and state names. The AI handles the cleanup function and the loading/error state boilerplate. I still write the business logic inside the try block myself.
 
-## 2. Debugging stack traces
+I treat every suggestion as a draft. If the code compiles but I do not understand why it works, I delete it and write it out longhand.
 
-When an error appears, I copy the stack trace and the surrounding function into a chat window. I never paste API keys, database credentials, or customer data. I ask for the three most likely causes and a fix for each.
+## 3. Debug stack traces with context, not guesses
 
-I usually get a useful hint within two prompts. The AI often spots a null reference or a mismatched type that I glossed over because I had been looking at the same screen for an hour. I treat the answer as a lead, not a solution. I verify the fix in a local test before I merge anything.
+When an error appears in production logs, I copy the full stack trace and the surrounding function into a chat window with this framing:
 
-## 3. Explaining legacy code
+> Here is a stack trace from a Node.js service. The error is `TypeError: Cannot read property 'map' of undefined`. The function receives `res` from an external API. Suggest three defensive checks to add before the map call, and explain which one prevents this exact crash.
 
-I inherit codebases with functions that have no comments and no tests. I paste a single function into the AI and ask:
+The AI usually suggests optional chaining, a default empty array, and an early return with a 400 status. I pick the one that matches the API contract I already defined.
 
-- What does this function do?
-- What are the edge cases?
-- Where is the likely bug?
+This step saves time because I do not have to reproduce the bug locally to see the shape of the failure. But I never paste secrets, user data, or internal endpoints into the chat window.
 
-This gives me a map to explore. I write unit tests based on the AI's description of edge cases, then run them against the real code. If the tests fail, I know the AI's explanation was wrong or incomplete. That verification step is non-negotiable.
+## 4. Refactor legacy code in small slices
 
-## 4. Refactoring without breaking things
+I have a rule: AI refactors one function at a time, never an entire file.
 
-Before I refactor, I ask the AI to generate unit tests for the existing code. I run those tests to establish a baseline. Then I ask for a refactored version and run the same tests again. If the tests pass, I have confidence the behavior did not change.
+If I find a 200-line function that handles validation, transformation, and database insertion, I copy just that function and ask:
 
-I do not let the AI refactor across multiple files at once. I do one function or one module at a time, review the diff, and commit before moving on. This keeps the changes small enough to reason about.
+> Split this into three functions: validateInput, transformPayload, and insertRecord. Keep error handling explicit. Do not change behavior.
 
-## 5. Commit messages and pull requests
-
-I write the code changes first, then ask the AI to draft a commit message and a PR description based on the diff. I edit the draft heavily. The AI tends to be vague ("fixes various issues"), so I replace that language with specific details about what changed and why.
-
-A good PR description from this process includes:
-
-- What the change does
-- How to test it
-- Any breaking changes
-- Links to related issues
-
-This takes me about two minutes instead of fifteen, and the result is clearer because I am not staring at a blank text box.
-
-## The honest limitation
-
-AI writes plausible code, not correct code. It will suggest a library function that does not exist, an API parameter that was deprecated two versions ago, or a security pattern that looks right but leaks data. I review every AI suggestion line by line, and I never merge AI-generated code without running the existing test suite. The time I save on drafting is spent on verification.
+I review the output, run
