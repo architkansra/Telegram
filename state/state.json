@@ -32,17 +32,15 @@
   "last_commit": "7fa7be19f2a68879a417fb600b0574fb21c9e555",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "sarkari wardi cm kamal payment status",
+    "topic": "ex-hr warns microsoft buyout rejection",
     "until": 0,
-    "started_by": "nostr",
+    "started_by": "hashnode",
     "used_by": [
-      "nostr",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
     "ai-tools-for-passive-income-dec-2026-edition": 1798053217.7850714,
-    "gemini-agent-handoff-exporter-turning-google-workspace-tasks": 1798039911.5931761,
     "ai-solves-the-beal-conjecture-a-difficult-generalization-of-": 1798040276.4496748,
     "december-23-gold-rates-india": 1798040684.7448974,
     "a-n8n-workflow-that-turns-youtube-community-polls-into-a-mic": 1798040850.8689075,
@@ -137,7 +135,8 @@
     "judge-bans-meta-glasses-effective-immediately-in-the-netherl": 1798125484.3979125,
     "neutrino-2-frontier-26b-reasoning-in-4-8-gb": 1798125541.7039347,
     "jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-com": 1798125645.920841,
-    "sarkari-wardi-cm-kamal-payment-status": 1798126203.9588113
+    "sarkari-wardi-cm-kamal-payment-status": 1798126203.9588113,
+    "ex-hr-warns-microsoft-buyout-rejection": 1798126528.4593978
   },
   "warmup": {
     "last_run": "2026-12-24 15:05",
