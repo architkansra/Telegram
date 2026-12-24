@@ -5533,3 +5533,7 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 3. `run_once()` fairness sort — zero-clip campaigns pehle (pehle newest-first hone se Reach hamesha aage rehta tha, baaki starve hote the)
 Irubyanaclips: Twitch channel par VODs nahi — owner-side campaign rules fix zaroori (code se nahi hota).
 75 tests OK (3 naye).
+
+## R306 — LOYAL 6GB ULTIMATE BACKUP BRAIN (GGUF pool last entry)
+
+**LoyalAI/loyal-6gb add kiya `_GGUF_POOL` ke END mein** — 27B ternary params, 6.16GB GGUF, 262K context, tool-use+reasoning, apache-2.0 license. Pool ke end mein rakha kyunki 7GB Actions runner par OOM risk hai — chhote models pehle try hon, Loyal sirf last-resort backup ke roop mein (jab sab fail ho). Cache: ~/.cache/gguf (R283c cache mein aayega; total ~8.7GB < 10GB limit). Zero auth, HF public download.
