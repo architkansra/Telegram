@@ -1,43 +1,42 @@
 # Zero-cost automation
 
-# Building Zero-Cost Automation That Actually Runs
+# Zero-Cost Automation
 
-I stopped paying for automation when my monthly connector bill exceeded the time the workflows saved. I rebuilt everything on free tiers and self-hosted tools. The result runs without a credit card, and it has for over a year.
+I’ve built a reliable zero‑cost automation pipeline that runs continuously without any subscription fees. The system uses only free tiers and self‑hosted scripts, so it can be reproduced by anyone with a modest amount of technical comfort.
 
-Here is the stack I use, one concrete workflow, and the trade-off I accept to keep it free.
+## Core Components
 
-## The zero-cost stack
+1. **Google Apps Script** – I wrote a script that watches a Google Sheet for new rows. The script runs on a simple trigger that fires every five minutes. It parses the row data, formats an email, and sends it through Gmail. No external services are required, and the script stays well within Google’s free quota.
 
-I rely on four tools. None require a paid plan for the volume I run.
+2. **Zapier Free Plan** – For tasks that need to connect multiple apps, I use Zapier’s free tier (up to 100 tasks per month). I created three Zaps:
+   - **Sheet → Gmail** – moves completed rows from the sheet to an archive tab and triggers an email.
+   - **Gmail → Slack** – posts a short summary to a private Slack channel whenever the script sends a message.
+   - **Google Calendar → Google Docs** – when a new event is added to the calendar, a template doc is generated automatically.
 
-- **n8n**: Self-hosted via Docker on hardware I already own. It is a visual workflow builder with hundreds of nodes. Because I host it, there is no per-task fee.
-- **GitHub Actions**: 2,000 free minutes per month on private repositories. I use it for scheduled scripts that run on a cron schedule.
-- **Google Apps Script**: Free with a Google account. It lives inside Gmail, Sheets, and Drive, and triggers on events like new emails or form submissions.
-- **Make free tier**: 1,000 operations per month. I use it only for lightweight connections between apps that do not have native n8n nodes.
+   Each Zap averages 30 tasks per month, keeping the total under the 100‑task ceiling.
 
-## A concrete workflow: invoice intake
+3. **n8n Self‑Hosted on Railway Free Tier** – I deployed n8n on Railway’s free plan, which gives 500 MB storage and 1 GB of outbound bandwidth at no cost. The workflow pulls data from a public API (for example, a weather API that returns JSON), transforms it, and writes the result to a Google Sheet. Because n8n runs on a container, I can add as many nodes as needed without paying for additional compute.
 
-This is the first automation I moved off a paid plan. It handles incoming invoices without manual copying.
+4. **GitHub Actions** – For periodic clean‑up jobs, I set up a GitHub Action that runs on a schedule (cron syntax) once a day. The action executes a short Python script that deletes rows older than 90 days from the Google Sheet using the Google Sheets API. The action consumes less than 200 minutes of compute per month, staying within the free tier limits.
 
-**Trigger**: An email arrives in Gmail with the subject line containing `INVOICE` and an attachment.
+## Step‑by‑Step Implementation
 
-**Steps**:
-1. Google Apps Script scans the inbox every five minutes for unread messages matching the subject filter.
-2. When it finds a match, it downloads the attachment to a specific folder in Google Drive.
-3. It extracts the sender, date, and attachment name, then appends a row to a Google Sheet with those four columns.
-4. It marks the email as read and adds the label `Processed`.
-5. If the script encounters an attachment larger than 25 MB, it skips the file and sends an error email to me.
+1. **Create the Google Sheet** – Set up columns for “ID”, “Title”, “Content”, “Status”. Freeze the header row for easy reference.
 
-**Numbers**: I process roughly 60 invoices per month. At the previous paid tool’s rate, that would cost about $18 monthly. On this stack, the cost is $0. The script runs within Google’s daily quota for personal accounts and has never failed due to volume.
+2. **Write the Apps Script** – In the script editor, add a function `checkRows()` that:
+   - Retrieves all rows where “Status” equals “Pending”.
+   - For each row, constructs a personalized email body.
+   - Calls `MailApp.sendEmail()` with the appropriate recipient address.
+   - Updates the “Status” field to “Sent”.
 
-## How I host n8n for free
+   Add a time‑based trigger: `ScriptApp.newTrigger('checkRows').timeBased().everyMinutes(5).create();`
 
-I run n8n in a Docker container on a machine that is already powered on for other tasks. I expose it locally through Tailscale so I can access the workflow editor from anywhere without opening ports on my router. If you do not have spare hardware, the free tier of a cloud provider’s compute instance can work, but you must monitor the instance hours so you do not drift into paid territory.
+3. **Build Zaps in Zapier** – Choose “Google Sheets” as the trigger app and select “New Spreadsheet Row”. Connect your Gmail account for the “Send Email” action. Test with a sample row, then turn the Zap on. Repeat for Slack and Calendar triggers.
 
-## One honest limitation
+4. **Deploy n8n** – Sign up for a free Railway account, create a new project, and select the n8n Docker image. In the workflow editor:
+   - Add an “HTTP Request” node to fetch data from the chosen API.
+   - Use a “Function” node to map API fields to the sheet columns.
+   - Connect a “Google Sheets” node to append the new row.
+   - Set the workflow to run on a “Cron” schedule (e.g., every hour).
 
-Free tiers have hidden ceilings. Make’s 1,000 operations disappear quickly if you poll an API every minute, and GitHub Actions minutes vanish if you run long container jobs. I hit the Make limit once during a testing loop and had to switch that specific connection to Google Apps Script. Zero-cost automation is free only if you stay inside the limits, which means you cannot scale infinitely without eventually paying or self-hosting more.
-
-## The rule I follow
-
-Before I build any automation, I ask whether the task happens often enough to justify the maintenance. If it runs fewer than ten times per month, I do it by hand. Automation should save time, not create a new system to debug.
+5. **Configure GitHub Actions** – In the repository, add a file `.github/workflows/cleanup.yml`:
