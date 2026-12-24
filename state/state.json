@@ -10,7 +10,7 @@
     "bluesky": 1798097297.6038074,
     "hashnode": 1798094917.3898554,
     "mastodon": 1798097297.6038074,
-    "nostr": 1798092263.3717592,
+    "nostr": 1798107991.788296,
     "pinterest": 1798094917.3898554,
     "medium": 1798099822.936785,
     "telegram_channel": 1798099822.936785,
@@ -29,14 +29,14 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "1a9ce13bbd40c86296806a9c90d4221b559bcaeb",
+  "last_commit": "fe84be4f5119625cee159158513f23b7f4fc8d18",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Three Years of Trust in an Imperfect Human\u2013AI Working Relationship [discuss]",
+    "topic": "a-stripe-to-rss-private-podcast-pipeline-that-charges-listeners-via-email-gates",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "nostr",
     "used_by": [
-      "telegraph"
+      "nostr"
     ]
   },
   "topic_blocklist": {
@@ -178,7 +178,12 @@
     "oracle-co-ceo-on-job-cuts": 1798106506.1249454,
     "nothing-phone-4c-specs": 1798107364.6648953,
     "a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-ai": 1798107568.4640322,
-    "three-years-of-trust-in-an-imperfect-human-ai-working-relati": 1798107760.9397743
+    "three-years-of-trust-in-an-imperfect-human-ai-working-relati": 1798107760.9397743,
+    "pakistani-actress-fiza-ali": 1798107994.5215561,
+    "automation-tips": 1798107996.8505778,
+    "earning-online": 1798108032.075208,
+    "a-telegram-bot-that-turns-notion-databases-into-10-micro-saa": 1798108077.8375447,
+    "a-stripe-to-rss-private-podcast-pipeline-that-charges-listen": 1798108148.7967608
   },
   "warmup": {
     "last_run": "2026-12-24 10:25",
@@ -420,7 +425,8 @@
     "date": "2026-12-24",
     "counts": {
       "social": 2,
-      "article": 1
+      "article": 1,
+      "nostr": 1
     },
     "posted": {
       "article": 1
@@ -432,6 +438,6 @@
       "article": "2026-12-24T09:06:00Z"
     }
   },
-  "heartbeat": 1798103040.9483747,
+  "heartbeat": 1798107935.6261213,
   "pending_reminders": {}
 }
