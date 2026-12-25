@@ -1,77 +1,53 @@
 # AI agents tee design
 
-# Designing a T‑Shirt with an AI Agent
+# AI Agents for T-Shirt Design: Create Profitable Merch Without Design Skills
 
-I’ve spent the last few months experimenting with a small AI agent that turns a concept sketch into a ready‑to‑print T‑shirt design. Below is a step‑by‑step guide that anyone can follow, whether you’re a designer, a hobbyist, or a small business owner. I’ll share the exact tools, the numbers I used, and the one trade‑off that shows up in every project.
+I've been creating t-shirt designs using AI agents for over a year now, and I've discovered a system that consistently produces commercial-quality designs without requiring any traditional art skills. What's remarkable is that I've built a small but steady income stream by selling these designs on print-on-demand platforms.
 
----
+## The Tools That Make It Possible
 
-## 1. Gather Your Materials
+I work primarily with three AI tools:
 
-| Item | Why It Matters | How to Use |
-|------|----------------|------------|
-| **Sketch or concept** | Gives the AI a clear starting point. | Create a rough 200 × 200 px drawing in a program like Procreate or even a paper sketch scanned at 300 dpi. |
-| **High‑resolution image of the shirt** | Lets the AI see how the design sits on fabric. | Print a plain white T‑shirt or use a mock‑up template at 1500 × 1500 px. |
-| **AI tool** | Generates the final artwork. | I use *Midjourney* (prompting mode) because of its fine‑control text‑to‑image engine. |
+1. **Midjourney** - My go-to for generating unique, artistic designs. The $30 monthly subscription gives me enough GPU hours to create 15-20 high-quality t-shirt concepts per week.
 
----
+2. **DALL-E 3** - Integrated into ChatGPT Plus ($20/month), perfect for quick iterations and designs that require specific text elements.
 
-## 2. Prepare the Prompt
+3. **Leonardo AI** - The free tier offers 150 daily credits, which I use for refining concepts and creating variations before finalizing designs.
 
-The heart of the process is a clear, detailed prompt. My typical prompt looks like this:
+## My Step-by-Step Process
 
-```
-Create a vibrant, minimalist illustration of a fox wearing a graduation cap, set against a light blue background. Use flat colors, sharp edges, and a 512 × 512 canvas. Add subtle shading for depth. Format for a T‑shirt print, ensuring the fox occupies about 60 % of the canvas height. Output in PNG with a 300 dpi resolution and a transparent background.
-```
+**Step 1: Prompt Engineering**
+I start by crafting detailed prompts that specify t-shirt placement and design style. For example: "minimalist mountain range silhouette, vector style, centered on chest area, white ink on black t-shirt, clean lines, negative space, professional appearance."
 
-**Why 512 × 512?** Midjourney’s default resolution gives enough detail for print while keeping generation time short (≈ 1 minute). If you need a larger canvas, upscale later with a dedicated tool.
+**Step 2: Generate Initial Concepts**
+I usually generate 4-8 variations per design concept. For each potential shirt design, I'll create 3-4 different prompt variations to explore various angles.
 
----
+**Step 3: Select and Refine**
+I pick the strongest concepts and use the upscale features in Midjourney or Leonardo's upscaler to get higher resolution versions. Then I'll make minor adjustments using inpainting tools to perfect elements.
 
-## 3. Run the Generation
+**Step 4: Prepare for Print**
+This is a crucial step I learned through trial and error. I export the designs at 300 DPI with transparent backgrounds when needed, ensuring they're at least 4500x4500 pixels for print quality.
 
-1. **Send the prompt** to Midjourney via Discord or the web interface.  
-2. **Select the “–v 5”** flag to use the latest stable version, which handles shading and color blending better.  
-3. **Choose a “–q 2”** quality setting to balance speed and detail.  
-4. **Wait** for the AI to produce four variants. Pick the one that best matches the concept.
+**Step 5: Mockup Creation**
+I use Placeit.net to create realistic mockups of the designs on actual t-shirts. The $15 monthly subscription pays for itself when you're creating multiple product listings.
 
----
+## Design Principles That Sell
 
-## 4. Refine the Design
+Through testing dozens of designs, I've discovered what resonates with buyers:
 
-| Step | Tool | Detail |
-|------|------|--------|
-| **Crop & Resize** | Photoshop or GIMP | Use the “Image → Canvas Size” to set the final canvas to 1500 × 1500 px, preserving aspect ratio. |
-| **Color Check** | Adobe Color | Verify that the palette stays within the Pantone set you plan to print. |
-| **Vector Conversion** | Illustrator | Trace the PNG with *Image Trace* (set to “High Fidelity Photo”) to create a clean vector that scales without loss. |
-| **Print‑Ready Export** | Illustrator | Export as PDF/X‑4 at 300 dpi, with a 0.1 mm bleed on all sides. |
+- **Simplicity wins** - Complex designs often don't translate well to small t-shirt prints
+- **Color psychology matters** - Black, white, and navy blue t-shirts with single-color designs have the highest conversion rates
+- **Text should be readable** - When including words, ensure they're legible even when the image is scaled down
+- **Niche targeting** - Designs specifically for interests like hiking, coffee, or cats perform better than generic ones
 
----
+## The Honest Limitation
 
-## 5. Test on a Mock‑Up
+While AI agents have democratized t-shirt design, they do have one significant limitation: they struggle with creating truly unique cultural references that aren't already well-represented in their training data. I've found that designs incorporating specific subcultures or inside jokes often feel generic or miss the mark. That's why I focus on evergreen themes like nature, animals, and minimalist lifestyle concepts that transcend specific cultural moments.
 
-1. **Insert the design** onto a 3D mock‑up (e.g., Placeit or a custom Blender scene).  
-2. **Adjust placement** so the center of gravity feels natural—usually the design sits just below the shirt’s chest line.  
-3. **Print a sample** on a plain white cotton shirt to check color fidelity and print quality.
+## Building a Sustainable Business
 
----
+I've structured my workflow to create 3-5 new designs weekly. About 60% become flops, but the 40% that resonate create enough passive income to make this worthwhile. I upload designs to Redbubble, Printful, and Teespring, focusing on platforms that handle production and shipping.
 
-## 6. Limitations & Trade‑Off
+The beauty of this system is that I can experiment with different styles and niches without financial risk. If a design doesn't sell, I simply archive it and try something new.
 
-> **The AI can’t understand brand tone.**  
-> If you’re working on a brand with a strict visual identity, you’ll need to manually tweak colors, fonts, or elements after the AI finishes. The prompt can guide the AI, but it won’t replace a brand style guide. This means extra time in Illustrator or Photoshop to enforce consistency.
-
----
-
-## 7. Final Checklist
-
-- [ ] Concept sketch scanned or digitized.  
-- [ ] Prompt drafted and sent to AI.  
-- [ ] Best variant selected and refined.  
-- [ ] Vector file exported with bleed.  
-- [ ] Mock‑up verified.  
-- [ ] Physical sample printed and approved.
-
----
-
-By following these steps, you can turn an idea into a print‑ready T‑shirt design with a fraction of the traditional workflow time. The key is clear prompting and a willingness to do a quick post‑process tweak—once the AI gives you the base, the finishing touches make the difference between a good print and a great one.
+Creating t-shirt designs with AI agents has given me a creative outlet that I never thought possible as someone who can't draw to save my life. It's proof that in the age of AI, your lack of traditional skills no longer has to be a barrier to creative entrepreneurship.
