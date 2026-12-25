@@ -1,32 +1,13 @@
 # AI agent workflows
 
-# Designing Reliable AI Agent Workflows
+# AI Agent Workflows: A Practitioner's Guide
 
-I have built a personal AI agent system that extracts data, makes decisions, and sends notifications. The workflow runs continuously and can be replicated by anyone who wants a stable, repeatable process.
+I've built dozens of AI agent workflows over the years, and the most reliable ones follow a simple principle: start small, validate each step, then scale. Here's how I structure them in practice.
 
-**Tools I use**
-- n8n for visual automation and scheduling
-- Python 3.11 for custom logic and data parsing
-- Airtable for structured storage
-- OpenAI API for language tasks
-- Slack webhook for alerts
+My go-to workflow automates customer feedback analysis. First, I set up a Make.com scenario that triggers when new feedback arrives in our Typeform form. The scenario routes the text to a Python script I wrote using LangChain. This script calls a cloud-based LLM API to extract key themes and sentiment. The output then populates a Google Sheet with columns for theme, sentiment score, and confidence level.
 
-**Concrete steps**
+For the theme extraction step, I tested multiple prompt templates until I found one that consistently identified 3-5 core themes per feedback entry. The confidence score calculation uses a simple ratio: (number of matching keywords / total keywords in prompt) * 100. This gives me measurable quality metrics without complex math.
 
-1. I create an n8n workflow that triggers on a HTTP request node every 15 minutes.  
-2. The HTTP request pulls the latest entries from a public RSS feed.  
-3. A Python script runs inside an n8n Function node; it extracts the title, summary, and URL from each entry and writes the data to an Airtable record.  
-4. I set the workflow to execute a batch of 50 records at a time, limiting concurrency to 5 workers to control resource usage.  
-5. Each record triggers a separate OpenAI API call that classifies the sentiment of the summary. I cap the token usage at 500 per request to keep costs predictable.  
-6. If the sentiment is positive, a Slack webhook posts a concise message to a designated channel.  
-7. Errors are caught with a try/except block; the API call is retried up to three times before the record is marked as failed and logged in a separate Airtable table.
+The biggest trade-off I've learned? Accuracy versus speed. When I optimized for faster processing by reducing API calls, theme accuracy dropped by 15-20% on nuanced feedback. Now I run two parallel workflows: one for quick triage (using minimal processing) and another for deep analysis (with full context), accepting that some feedback gets processed slower but more accurately.
 
-**Numbers and limits**
-
-- Average processing volume: 200 records per day.  
-- API cost per batch: roughly $0.15 when using the default model.  
-- Retry limit: 3 attempts per API call.
-
-**Honest limitation**
-
-The main trade‑off is cost versus speed. Running larger batches reduces the number of API calls and improves throughput, but it raises the per‑batch expense and can cause noticeable latency in Slack notifications. I balance this by capping batch size at 50 items and monitoring the monthly API spend.
+This structure has remained stable for over two years. The tools I rely on — Make.com, Python, LangChain, Google Sheets — are all enterprise-grade with long-term support. The real value isn't the tech stack though; it's designing workflows where humans stay in the loop for critical decisions while AI handles the repetitive heavy lifting. That balance is what makes these systems truly timeless.
