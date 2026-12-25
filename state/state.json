@@ -40,9 +40,6 @@
     ]
   },
   "topic_blocklist": {
-    "new-technology-can-diagnose-four-deadly-diseases-in-an-hour-": 1798148752.9922805,
-    "google-ai-lead-resigns-calls-for-development-slowdown-to-sto": 1798149358.9408042,
-    "bjp-mp-baijayant-panda-introduces-bills-on-ai-deepfakes-chil": 1798149640.7843313,
     "openai-codex-now-refuses-to-compose-original-music-via-midi-": 1798152144.3492043,
     "semiconductor-and-ai-revolution-press-information-bureau": 1798152383.6540961,
     "jake-paul-vs-cedric-doumbe": 1798153071.16694,
@@ -100,7 +97,8 @@
     "coinbase-hack-80m-stolen": 1798234372.2073479,
     "ask-hn-does-anthropic-use-opted-out-claude-traces-to-build-r": 1798234653.285861,
     "ask-hn-christmas-hn-edition": 1798234753.0126705,
-    "punjab-congress-candidates": 1798234898.1714993
+    "punjab-congress-candidates": 1798234898.1714993,
+    "ladybird-2026-52-0-alpha-password-manager-improvements-among": 1798237884.8466458
   },
   "warmup": {
     "last_run": "2026-12-25 21:41",
