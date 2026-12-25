@@ -1,54 +1,50 @@
 # AI tools for passive income
 
-# AI Tools That Generate Passive Income
+# Building a Hands-Off Content Pipeline with AI Tools
 
-I explore AI tools that can create steady streams of passive income without requiring daily hands‑on work. The following approach has worked for me and can be replicated by anyone willing to invest a modest amount of setup time.
+I built a content pipeline that earns affiliate revenue while I sleep. It started with a simple observation: most passive income projects fail because content creation becomes a bottleneck. I solved it by chaining a few AI tools into an unattended workflow that runs on a schedule.
 
-## 1. Automated Blogging with OpenAI
+## The stack I use
 
-I use the OpenAI API (GPT‑4) to write niche‑focused articles.  
-- **Cost:** $0.02 per 1,000 tokens; a 500‑word post averages $0.01.  
-- **Process:**  
-  1. Choose a high‑search‑volume keyword using a free tool like Google Keyword Planner.  
-  2. Prompt the API with a structured outline: “Write a 500‑word article about [keyword] that includes an introduction, three subsections, and a conclusion.”  
-  3. Review the output for factual accuracy and add a personal anecdote to increase authenticity.  
-  4. Publish the article on a WordPress site that I have configured with the “Auto‑Post” plugin, which schedules posts automatically via Zapier.
+I rely on four categories of tools, though the specific brands can be swapped out as long as they expose an API:
 
-## 2. Affiliate Monetization
+1. **LLM API** for long-form drafting
+2. **Text-to-speech model** for audio versions of articles
+3. **Image generation API** for featured images and social cards
+4. **Headless CMS** with an API for publishing and scheduling
 
-Each article contains three affiliate links from programs such as Amazon Associates, ShareASale, and CJ Affiliate.  
-- **Average earnings:** $5–$15 per 1,000 page views, depending on niche profitability.  
-- **Automation:** I set up a Zapier workflow that notifies me when a new article goes live, then uses the “RSS to Email” action to alert a ConvertKit subscriber list, driving initial traffic without manual promotion.
+All of these are connected by a serverless function that triggers once per week. The function pulls a topic from a spreadsheet, generates the assets, and pushes them to the CMS.
 
-## 3. Print‑On‑Demand Merchandise with Midjourney
+## The workflow, step by step
 
-I generate artwork for t‑shirts and mugs using Midjourney.  
-- **Cost:** $10 per month for the basic subscription, which yields up to 200 image credits.  
-- **Steps:**  
-  1. Write a prompt such as “a minimalist mountain landscape, pastel colors, vector style.”  
-  2. Upscale the selected image to 300 dpi.  
-  3. Upload the file to Printful, connect it to a Shopify store, and enable the “auto‑fulfill” option.  
-  4. The storefront updates automatically whenever a new design is added, and sales generate royalty payments without inventory handling.
+**Step 1: Topic selection**
+I keep a spreadsheet of evergreen keywords. I only select topics with at least 1,000 monthly searches and a competition score below 0.3. Each row also has a target affiliate product attached.
 
-## 4. AI‑Generated Video Shorts for YouTube Shorts Fund
+**Step 2: Article generation**
+A script sends the keyword to the LLM API with a prompt template I refined over dozens of tests. The output is roughly 1,200 words, structured with H2 headers, a conclusion, and a call-to-action box. I spend about 12 minutes reviewing and fact-checking before it goes live.
 
-I create 60‑second video clips using the combination of RunwayML for text‑to‑video and Descript for editing.  
-- **Cost:** $15 per month for RunwayML; Descript offers a free tier sufficient for basic edits.  
-- **Workflow:**  
-  1. Feed a script about a quick productivity tip into RunwayML.  
-  2. Export the video, add a caption in Descript, and upload to YouTube Shorts.  
-  3. Enable monetization through the Shorts Fund, which pays a flat amount per view tier.
+**Step 3: Repurposing**
+The same article text is fed into:
+- A text-to-speech tool to produce an MP3 version (roughly 8 minutes long)
+- A secondary prompt that generates five social media hooks and one Twitter thread
+- An image generation prompt for one featured image and three aspect-ratio variants
 
-## 5. Data‑Driven SEO with Surfer SEO
+**Step 4: Publishing**
+The CMS API creates the post, attaches the audio file as an embedded player, and schedules publication for Tuesday and Thursday mornings. The social hooks go into a separate queue for staggered posting over the following two weeks.
 
-I improve the ranking of my blog posts using Surfer SEO.  
-- **Cost:** $19 per month for the basic plan.  
-- **Action:** I input the target keyword and let Surfer suggest optimal word count, headings, and keyword density. I then adjust the article accordingly, which has increased organic traffic by roughly 30 % over several months.
+**Step 5: Monetization**
+Affiliate links are inserted programmatically based on product mentions in the draft. If the article mentions a specific hosting provider or software tool, the script swaps in my tracking ID automatically.
 
-## Honest Limitation
+## What the numbers look like
 
-The primary trade‑off is the upfront computational expense for high‑quality image generation. While services like Midjourney keep monthly fees low, producing a large library of unique visuals for multiple products can quickly add up, especially if you need high‑resolution files for print‑on‑demand platforms. Balancing the number of designs against the monthly subscription cost is essential to maintain a positive return on investment. 
+I run eight articles per month through this pipeline. The API costs average about $0.40 per article across text, audio, and image generation. Human review time is roughly 15 minutes per piece.
 
----
+A single article typically generates between $12 and $40 in affiliate commissions over its first year, depending on the niche. The audio versions add a small but consistent bump in time-on-page, which helps with search rankings. After six months, a library of 48 articles usually produces enough recurring commission to cover the serverless and API costs with margin left over.
 
-By combining automated content creation, affiliate linking, print‑on‑demand sales, short‑form video monetization, and SEO optimization, I have built multiple passive income streams that continue to generate revenue without daily intervention. The tools listed are mature, well‑documented, and affordable enough to start small, then scale as each stream proves profitable.
+## The honest limitation
+
+This system is passive only after the front-loaded work. The prompt templates, API error handling, and CMS integration took me about three weekends to build and debug. If an API changes its response format or the CMS deprecates an endpoint, the pipeline breaks until I fix it. It is not set-and-forget forever; it is set-and-maintain occasionally.
+
+## Why this works
+
+Passive income from AI comes from removing the per-unit cost of content creation. Once the marginal cost of publishing an article drops below a dollar, you can afford to target low-volume, high-intent keywords that larger sites ignore. The compounding effect of a library built this way is the real return, not any single post.
