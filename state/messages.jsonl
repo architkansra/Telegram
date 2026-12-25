@@ -1,19 +1,3 @@
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:32:33Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-25T17:32:33Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:32:58Z"}
-{"type": "survival_bake_reject", "id": "devto", "work": "devto", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2026-12-25T17:32:58Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:33:55Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/30, queue total 0, bank total 0", "ts": "2026-12-25T17:38:07Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "21 campaigns live, 0 naye, 15 bade-budget", "ts": "2026-12-25T17:38:15Z"}
-{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-25T17:38:20Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "23 sources, 2 naye videos ready, kind={'youtube': 2, 'kick': 0, 'manual': 15, 'twitch': 1}, searches=1", "ts": "2026-12-25T17:38:31Z"}
-{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-25T17:39:12Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-25T17:40:15Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-25T17:40:15Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-25T17:40:15Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-25T17:40:15Z"}
-{"type": "radar_source", "id": "news", "work": "news", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-25T17:40:15Z"}
-{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-25T17:40:36Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:40:43Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:41:02Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3475 -> 3303 chars)", "ts": "2026-12-25T17:41:02Z"}
@@ -398,3 +382,19 @@
 {"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: mahadev betting app case", "ts": "2026-12-25T21:19:31Z"}
 {"type": "approval_needed", "id": "telegraph", "work": "telegraph", "detail": "poster: ✅ Posted: Telegraph article: mahadev betting app case", "ts": "2026-12-25T21:19:33Z"}
 {"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 1/6", "ts": "2026-12-25T21:19:33Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-25T21:21:56Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-25T21:21:56Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-25T21:21:56Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-25T21:21:56Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Coinbase Hack – $80M+ Stolen - 6h window, sab content works isko use karenge", "ts": "2026-12-25T21:22:05Z"}
+{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-25T21:22:10Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T21:22:34Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Coinbase Hack – $80M+ Stolen", "ts": "2026-12-25T21:29:56Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T21:30:25Z"}
+{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2026-12-25T21:32:52Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-25T21:32:52Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Coinbase Hack – $80M+ Stolen) - post BLOCK", "ts": "2026-12-25T21:32:52Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Coinbase Hack – $80M+ Stolen", "ts": "2026-12-25T21:32:52Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Coinbase Hack – $80M+ Stolen", "ts": "2026-12-25T21:32:52Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T21:33:07Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-25T21:33:07Z"}

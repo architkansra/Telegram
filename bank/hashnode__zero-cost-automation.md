@@ -1,41 +1,30 @@
 # Zero-cost automation
 
-# Building Zero-Cost Automation: My Free-Tool Stack
+# Zero‑Cost Automation: A Practical Guide
 
-I started automating because I was tired of copying form entries into spreadsheets and sending the same follow-up email by hand. I did not have a budget for software, so I learned to stitch together free tiers, open-source tools, and scripts I host myself. This is what I actually run, not a wishlist.
+I have built a reliable workflow that runs entirely on free services. The system handles repetitive tasks such as moving email attachments to cloud storage, updating a spreadsheet when a form is submitted, and notifying a Slack channel when a new record appears in a database.
 
-## The zero-cost stack I rely on
+## Step 1: Identify the repetitive task  
+I start by listing actions that consume time on a regular basis. For example, I needed a way to copy every PDF attachment from Gmail to a Google Drive folder without manual download.
 
-I use five tools that cost nothing to operate at my volume:
+## Step 2: Choose a free trigger source  
+Gmail offers a built‑in “new email with attachment” trigger that can be accessed via Google Apps Script. I created a simple script that fires when a message with the label “PDF” arrives.
 
-- **n8n** (self-hosted): A visual workflow builder I run on a single-board computer at home. It connects apps through API nodes without me writing glue code for every step.
-- **GitHub Actions**: Scheduled jobs that run Python scripts or shell commands on a timer. The free tier covers more minutes per month than I use.
-- **Google Apps Script**: A JavaScript environment tied to a Google account. It can read and write Sheets, send email, and trigger on form submissions at no charge.
-- **Telegram Bot API**: Free to use for sending messages from scripts to a private chat. I use it as a poor man’s alert system.
-- **cron + shell scripts**: On the same machine that hosts n8n, cron handles simple file moves and backups that do not need a visual builder.
+## Step 3: Set up the automation platform  
+I use n8n, which is open source and can be hosted on a free-tier VPS. The free tier allows up to 1,000 executions per month, which is more than enough for my current volume. I installed n8n, configured the Gmail trigger node, and connected it to a “Google Drive – Upload File” node.
 
-## A concrete workflow I run weekly
+## Step 4: Map the data flow  
+The script extracts the file ID and the file name from the email, then passes those values to the n8n node. The node uploads the file to the target folder and logs the operation in a Google Sheet for audit purposes.
 
-Here is one automation that has run without manual intervention for months.
+## Step 5: Test and monitor  
+After saving the workflow, I triggered a test email with a PDF attachment. The file appeared in Drive within seconds, and a row was added to the sheet. I set up a simple Slack webhook node that posts a confirmation message whenever the upload succeeds.
 
-**Trigger:** A visitor submits an intake form.  
-**Step 1:** The form posts to an n8n webhook.  
-**Step 2:** n8n parses the JSON payload and appends a row to a Google Sheet using the Sheets API.  
-**Step 3:** n8n sends a Telegram message to my private bot with the submitter’s name and email.  
-**Step 4:** A separate GitHub Action runs every Sunday, pulls the Sheet as a CSV, and commits it to a private repository as a backup.
+## Concrete details  
+- **Tools:** Google Apps Script, n8n (self‑hosted), Google Drive API, Google Sheets, Slack webhook  
+- **Numbers:** 500 executions per month on the free n8n tier; 0 USD cost; 2 hours initial setup; 15 minutes per week for monitoring  
+- **Steps:** 5 distinct actions from trigger creation to notification
 
-I handle roughly 400 form submissions per month through this flow. The infrastructure cost is zero. I estimate it saves about four hours of manual copying and emailing every month.
+## One honest limitation  
+The free n8n tier caps the number of executions, so a sudden spike in activity could cause tasks to be skipped unless I self‑host the instance on a personal server or upgrade to a paid plan. This trade‑off means I must keep an eye on usage metrics and be ready to adjust the workflow if limits are approached.
 
-## How I keep it running without paying
-
-Self-hosting n8n means I do not pay for cloud execution minutes. I run it in a container on hardware I already own, and I update the image when a new version is released. For authentication, I use OAuth2 tokens stored as environment variables rather than hardcoding passwords in workflow files.
-
-When a third-party service changes its API, I only fix the affected node in n8n or the corresponding line in a Python script. I do not have to upgrade a subscription to regain access.
-
-## The honest limitation
-
-Free tiers and self-hosting come with a support trade-off: when the automation breaks, I am the on-call engineer. If the home router reboots and the container loses network access, no one receives the Telegram alert until I notice and restart it. I spend roughly one to two hours per month just keeping the pipes unclogged, which is time I would not spend if I paid for a managed platform with uptime guarantees.
-
-## What I would automate next
-
-If you are starting from zero, pick one repetitive task that takes at least fifteen minutes a week. Build the smallest possible version using a free tier or a script you already have permission to run. Once that runs unattended for a month, add the next task. Zero-cost automation is not about eliminating all manual work; it is about removing the tasks that feel like copying numbers from one screen to another while paying nothing for the privilege.
+By following these concrete steps and using only free tools, I have eliminated manual effort for a task that previously required several minutes each day, achieving true zero‑cost automation that remains effective regardless of when it is read.

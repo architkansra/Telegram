@@ -32,15 +32,15 @@
   "last_commit": "10f4faaa93dd2395153e2228316728676aaa45b3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Found a backdoor on my NixOS laptop",
+    "topic": "Coinbase Hack \u2013 $80M+ Stolen",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "tetris-and-pong-could-slow-down-ai-cyberattacks-researchers-": 1798146832.120064,
     "fear-among-doctors-after-ai-found-to-abandon-medical-advice-": 1798148239.80085,
     "new-technology-can-diagnose-four-deadly-diseases-in-an-hour-": 1798148752.9922805,
     "google-ai-lead-resigns-calls-for-development-slowdown-to-sto": 1798149358.9408042,
@@ -98,7 +98,8 @@
     "pope-leo-laments-darkness-of-wars-and-warns-of-ai-risks-in-c": 1798228810.0318284,
     "an-a-i-agent-did-my-holiday-shopping-it-mostly-saved-christm": 1798229101.3746634,
     "open-source-ai-backers-are-organizing-for-a-washington-fight": 1798232029.7894444,
-    "found-a-backdoor-on-my-nixos-laptop": 1798232682.104993
+    "found-a-backdoor-on-my-nixos-laptop": 1798232682.104993,
+    "coinbase-hack-80m-stolen": 1798234372.2073479
   },
   "warmup": {
     "last_run": "2026-12-25 21:06",
