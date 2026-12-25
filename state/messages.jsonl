@@ -1,5 +1,3 @@
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-25T01:49:18Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: weather at my location) - post BLOCK", "ts": "2026-12-25T01:49:24Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: weather at my location", "ts": "2026-12-25T01:49:24Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): weather at my location", "ts": "2026-12-25T01:49:24Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-25T01:49:46Z"}
@@ -398,3 +396,5 @@
 {"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-25T05:51:20Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T05:51:45Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-25T05:51:45Z"}
+{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-25T05:53:32Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-25T05:53:32Z"}
