@@ -1,20 +1,53 @@
 # Passive income systems
 
-## My Timeless Passive Income Systems
+# The Architecture of an Automated Digital Asset Engine
 
-I have built several streams that generate cash without daily involvement, and each one can be described with concrete numbers, tools, and steps that remain relevant regardless of when you read this.
+I measure the quality of an automated income system by a single metric: maintenance minutes per dollar collected. Most projects marketed as passive fail this test immediately because they require continuous content creation, client management, or manual customer support. True automation requires treating the asset like a headless software pipeline rather than a freelancing sidecar.
 
-### Dividend‑focused ETFs  
-I allocate a portion of my savings to a low‑cost dividend ETF. My initial investment is $10,000, and the fund currently yields about 3% annually. By reinvesting the quarterly dividends, the compounding effect adds roughly $300 in cash each year. I track the performance in Google Sheets, using the “=GOOGLEFINANCE” function to pull the latest dividend yield and price data automatically. The only maintenance required is an annual review to rebalance if the yield drops below 2.5%.
+Here is the exact structure I use to build, deploy, and maintain self-contained digital utilities that generate steady cash flow without ongoing labor.
 
-### Rental Property  
-I own a single‑family house purchased for $150,000 with a 20% down payment. The monthly rent is $1,800, and after accounting for mortgage, property tax, insurance, and a 10% reserve for repairs, the net cash flow is about $250 per month. I use a dedicated QuickBooks account to record income and expenses, and a free mortgage calculator to stress‑test different interest rate scenarios. The key steps are: (1) select a market with stable demand, (2) finance with a fixed‑rate loan, (3) set up a property management system — either self‑management with a rent‑collection app or hiring a manager that costs roughly 8% of gross rent.  
+---
 
-### Digital Product (e‑book)  
-I create a niche guide that I sell on a self‑hosted WordPress site. The writing phase took 30 hours, and I used Canva for cover design and Google Docs for drafting. After uploading the PDF to a Gumroad account, the platform charges a 5% transaction fee. Pricing the e‑book at $25 yields a net profit of $23.75 per sale. Promoting the product through a simple email list built in Mailchimp requires about 5 hours per month to write a newsletter and schedule posts. The system scales because each additional sale adds no extra work.
+### The Three-Tier System
 
-### Peer‑to‑Peer Lending  
-I diversify by lending small amounts on a reputable P2P platform. I spread $5,000 across 100 loans of $50 each, with an average interest rate of 6% over a 3‑year term. The platform provides an automated dashboard that reinvests principal and interest, so I only need to set the initial allocation once every six months. The main tool is the platform’s API, which I connect to a Zapier workflow that logs each transaction in my Google Sheet for easy reconciliation.
+A reliable automated engine separates traffic acquisition, payment handling, and product fulfillment into three decoupled layers. If any single piece experiences an issue, the rest of the infrastructure remains intact.
 
-### One Honest Limitation  
-The biggest trade‑off I face is the need for upfront capital or time to manage each stream. While dividend ETFs and P2P lending require relatively modest money, the rental property demands a sizable down payment and ongoing oversight, which can erode the passive nature if not properly delegated. Balancing these demands is essential to keep the overall system truly hands‑off.
+```
++-------------------------------------------------------------+
+| 1. Acquisition Layer (Static pages, structured programmatic |
+|    data, zero-compute hosting via Cloudflare Pages)         |
++-------------------------------------------------------------+
+                               |
+                               v
++-------------------------------------------------------------+
+| 2. Transaction Layer (Stripe Checkout via custom webhooks)  |
++-------------------------------------------------------------+
+                               |
+                               v
++-------------------------------------------------------------+
+| 3. Fulfillment Layer (Serverless worker + Postmark delivery)|
++-------------------------------------------------------------+
+```
+
+#### 1. The Acquisition Layer
+Instead of manually writing individual blog posts, I build programmatic directories or structured reference tools. Examples include curated technical cheatsheets, regulatory compliance checklists, or proprietary datasets organized for a specific vertical.
+
+* **Framework:** Astro or Hugo. Static sites compile down to raw HTML, CSS, and vanilla JavaScript.
+* **Hosting:** Cloudflare Pages or GitHub Pages. Both offer unlimited bandwidth on their free tiers and sub-100ms global response times without server management.
+* **Data Source:** A clean, flat JSON file or a local SQLite database compiled at build time. 
+
+Because the site uses pre-rendered static assets, it cannot crash under traffic spikes, has zero server vulnerabilities, and incurs $0 in baseline hosting expenses.
+
+#### 2. The Transaction Layer
+Never build a custom authentication or cart management system for simple digital assets. It creates customer support overhead when sessions break or passwords reset.
+
+* **Payment Processor:** Stripe.
+* **Mechanism:** Hosted Stripe Checkout links tied to a specific Price ID. 
+* **Customer Data Collection:** I configure Stripe to collect only an email address and billing country (for automated tax handling via Stripe Tax).
+
+When a buyer completes a transaction, Stripe dispatches a cryptographically signed `checkout.session.completed` event to an endpoint.
+
+#### 3. The Fulfillment Layer
+Fulfillment must run independently of human input.
+
+* **
