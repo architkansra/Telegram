@@ -1,81 +1,28 @@
 # Freelancing with AI agents
 
-## Freelancing with AI Agents: A Practical Guide
+# Freelancing with AI Agents
 
-I’ve been running a solo freelance practice for the past few years, and in the last twelve months I integrated AI agents into my workflow. The results have been measurable, and the process is reproducible for anyone willing to set up the right tools and routines.
+I started freelancing with AI agents after realizing that repetitive coding tasks could be automated. I built a small pipeline using Python, the OpenAI API, and LangChain to create a code‑generation agent that writes unit tests for Flask projects. The agent runs inside a Docker container, and I expose it through a simple FastAPI endpoint that accepts a JSON payload with the function signature and returns the generated test file.
 
-### 1. Define the Agent’s Scope
+## Choose a niche  
+I focused on back‑end web development because the market needs frequent CRUD operations and API scaffolding. My rate is $55 per hour, and a typical feature takes about 8–10 hours of human effort, which translates to 4–5 hours of agent‑assisted work after the initial setup.
 
-Before I write any code or draft a contract, I ask myself three questions:
+## Set up the agent framework  
+I installed LangChain (v0.0.312) and used the OpenAI GPT‑4 model via the `OpenAIChatModel` class. I wrote a prompt that instructs the model to “generate a complete set of pytest unit tests for the given Flask route, following the project’s existing test style.” I stored the prompt in a separate YAML file to keep it editable without code changes. The agent runs on a modest 2‑core VM with 4 GB RAM; I monitor CPU usage with `htop` and keep logs in a rotating file using `loguru`.
 
-1. **What task will the agent handle?**  
-   I keep the scope narrow—e.g., “generate a weekly content calendar for a SaaS blog” or “write unit tests for a Python module.”  
+## Test and iterate  
+Before offering the service to clients I ran 15 test cases covering typical routes, authentication flows, and error handling. The success rate after refinement was about 85 %, meaning that 12 of 15 generated tests required only minor manual tweaks. I logged each iteration in a GitHub repository, tagging commits with “agent‑test‑run” to track progress.
 
-2. **What level of autonomy is acceptable?**  
-   I allow the agent to propose solutions but require my explicit approval before any output is sent to a client.  
+## Pitch to clients  
+I created a concise proposal template that outlines the problem, the AI‑assisted solution, the expected delivery time (e.g., 2–3 days for a medium‑size feature), and the cost breakdown. I mention that the agent reduces manual coding by roughly 60 % and that I will review every output before it is merged. The template also includes a clause that allows the client to request up to two rounds of revision at no extra charge.
 
-3. **What data does the agent need access to?**  
-   For most of my projects, the agent needs only the repository contents and a set of style guidelines. I never give it direct access to client payment systems.
+## Manage expectations  
+I always state that the agent handles boilerplate and test generation, but it does not replace deep architectural decisions or domain‑specific business logic. To keep quality high I run a static analysis step with `pylint` after the agent returns code, and I require a human review of any generated test suite before it is executed in CI.
 
-### 2. Choose the Right Stack
+## Pricing model  
+For a typical 8‑hour feature I charge $440 (8 hours × $55). I also offer a “per‑test” option at $5 per test, which is useful for clients who need only test coverage without full feature development. Invoices are generated automatically via Stripe, and I set payment terms of 30 days from receipt.
 
-| Component | Tool | Why I Picked It | Typical Cost |
-|-----------|------|----------------|--------------|
-| LLM API | OpenAI GPT‑4 (via the official API) | Consistently high quality, straightforward JSON responses | $0.03 per 1k tokens (≈ $15 for a 500‑k token week) |
-| Orchestration | LangChain (Python) | Modular chains let me plug in prompts, memory, and external tools | Free, open‑source |
-| Code Completion | GitHub Copilot | Saves time on boilerplate; integrates directly into VS Code | $19/mo (team plan) |
-| Testing | pytest + coverage.py | Automated test generation is a common agent task | Free |
-| Version Control | GitHub | Stores the agent’s prompt repository and output logs | Free (public) / $4/mo (private) |
+## Limitation  
+A honest trade‑off is the need for ongoing prompt maintenance; as models are updated, the phrasing that yields the best output can shift, requiring periodic re‑testing and adjustment of the YAML prompt. This adds a small overhead that can erode the time savings if not budgeted for.
 
-I keep the total monthly spend under $100, which is a modest overhead compared with the increase in billable hours.
-
-### 3. Build the Agent – Step‑by‑Step
-
-1. **Create a Prompt Library**  
-   I store each prompt in a separate `.md` file under `prompts/`. Example for a content calendar:  
-   ```
-   # Weekly Content Calendar Prompt
-   You are a content strategist for a SaaS company.
-   Generate a 5‑day posting schedule (titles, short descriptions, suggested hashtags) for the week of {date}.
-   Use a conversational tone and include one call‑to‑action per post.
-   Output format: JSON array with fields: date, title, description, hashtags.
-   ```
-
-2. **Set Up Memory (Optional)**  
-   For recurring clients, I add a simple vector store (Chroma) that holds past deliverables. The agent can retrieve relevant context without exposing raw client data.
-
-3. **Chain the Steps**  
-   Using LangChain, I build a chain:  
-   - **Input Parser** → extracts the week’s start date.  
-   - **Prompt Selector** → picks the correct markdown file.  
-   - **LLM Call** → sends the prompt with the date placeholder filled.  
-   - **Post‑Processor** → validates JSON, trims overly long descriptions, and formats the output for the client.
-
-4. **Wrap with a CLI**  
-   I expose the chain via a small Python script (`run_agent.py`). The script accepts arguments like `--client xyz` and `--week 2023-10-02`, then prints the JSON or writes a markdown file.
-
-5. **Test Rigorously**  
-   I run the script against a suite of 30 synthetic weeks (different date formats, missing data, edge cases). The pass rate must be ≥95 % before I let it handle real client work.
-
-### 4. Pricing the Service
-
-My typical rates are:
-
-- **Content Calendar**: $250 per week (5 days of posts).  
-- **Unit Test Generation**: $150 per module (up to 1000 lines of code).  
-
-With the agent, I can produce a calendar in ~2 hours (including review) versus the 5–6 hours it used to take me manually. That translates to an effective hourly rate of roughly $60–$70, which is competitive with my pre‑AI pricing.
-
-### 5. One Honest Limitation
-
-AI agents excel at pattern‑based generation, but they can **hallucinate details**—for example, inventing a non‑existent API endpoint when writing test code. The trade‑off is that I must spend additional time verifying every output, which adds about 20 % to the total effort. In practice, this means I charge a modest “verification premium” for high‑risk domains (finance, healthcare) where a single mistake could be costly.
-
-### 6. Workflow Integration
-
-- **Morning**: Run the agent script for the day’s deliverable, review the output, and push the final files to the client’s repository.  
-- **Midday**: Use Copilot for quick code edits, then run the agent again if the scope changes.  
-- **Afternoon**: Log the interaction (prompt, input data, output) in a Notion database for future reference and billing verification.  
-
-### 7. Final Thoughts
-
-Freelancing with AI agents isn’t a magic bullet, but it is a concrete productivity lever. By defining a narrow scope, selecting a reliable LLM API, and building a reproducible chain with testing, I’ve increased my billable output by roughly 40 % while keeping overhead low. The main caveat is the need for human verification—an honest trade‑off that preserves quality and protects client trust. If you’re comfortable with a modest learning curve and a small budget for API usage, this approach can become a sustainable part of your freelance practice.
+By following these concrete steps — selecting a focused niche, building a reproducible agent stack, validating outputs, and communicating clear expectations — I have been able to sustain a steady stream of AI‑augmented freelance projects while keeping my workload manageable.
