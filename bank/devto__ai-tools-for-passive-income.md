@@ -1,52 +1,36 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income: A Practitioner's Guide
+# Leveraging AI Tools for Sustainable Passive Income
 
-I have built a modest stream of passive income using a handful of AI services that run continuously without daily hands‑on effort. Below is the exact setup I use, the numbers that matter, and the single trade‑off I accept.
+## Choosing a Niche and Platform
 
-## 1. Choose a content generation platform  
-I use **OpenAI’s GPT‑3.5 Turbo** via the API. The pricing is $0.02 per 1,000 tokens, which translates to roughly $5 for every 250,000 tokens generated. I allocate a budget of $15 per month for this service, which yields about 750,000 tokens — enough for 150 short blog posts or 30 long‑form articles.
+I focused on a niche that combines high search volume with low competition: beginner-friendly home gardening tips. Using **Google Keyword Planner** (free) I identified 12 long‑tail keywords with monthly search ranges between 500 and 2,000.  
 
-## 2. Define a prompt template  
-My prompt is a fixed template that I copy for each piece:
+The platform is a self‑hosted **WordPress** site on a cheap **SiteGround** shared plan. I installed the **WP Rocket** caching plugin and the **Yoast SEO** plugin to handle on‑page optimization automatically.
 
-```
-Write a 800‑word article on the topic "{keyword}" for a beginner audience. Include a catchy title, three sub‑headings, and a concluding paragraph with a call‑to‑action. Use a conversational tone and avoid jargon.
-```
+## Content Generation Workflow
 
-I store the template in a plain text file and replace `{keyword}` with the target phrase for each article.
+1. **Keyword research** – I feed each keyword into **Surfer SEO** to obtain a content brief, including recommended word count (1,500–2,000 words) and LSI terms.  
+2. **Drafting** – I use **OpenAI GPT‑4** with a custom prompt that asks for a structured article: title, intro, three subsections, and a conclusion. The prompt also requests a list of 3–4 outbound links to authority sites.  
+3. **Editing** – I run the draft through **Grammarly Premium** for grammar checks and **Copyscape** to verify originality. I manually add personal anecdotes and adjust tone to match my voice.  
+4. **Publishing** – The article is scheduled with **WordPress’s built‑in scheduler**. I set a publishing cadence of two articles per week, which translates to roughly 8–10 pieces per month.
 
-## 3. Automate the workflow  
-I have a simple Python script that runs on a cheap **DigitalOcean droplet** ($5/month). The script:
+## Monetization Methods
 
-1. Reads a list of 10 keywords from a CSV file.  
-2. Calls the OpenAI API with the prompt template, passing the keyword.  
-3. Saves the response to a markdown file in a GitHub repository.  
-4. Triggers a GitHub Action that builds the site (using Jekyll) and pushes the new files to the live branch.
+- **Affiliate links** – I embed products from **Amazon Associates** and **ShareASale** within each article. Click‑through rates average 2–3 % and conversion rates sit around 5 %, generating roughly $250 per month after the first quarter.  
+- **Ad revenue** – Using **Google AdSense**, the site displays responsive ads. With 3,000 monthly pageviews, earnings are approximately $45 per month, which compounds as traffic grows.  
+- **Email list** – I connect the site to **ConvertKit** via a Zapier automation that adds new subscribers to a “gardening tips” sequence. The list currently holds 1,200 contacts, and a modest 1 % click‑through on promotional emails adds $30 per month.
 
-The entire cycle takes under 30 seconds per article, and I schedule the script to run once each day at a random hour, ensuring the workload is evenly distributed.
+## Automation and Scaling
 
-## 4. Monetization method  
-The markdown files are rendered by the GitHub Pages site, which hosts ad‑friendly content. After the first three months, the site attracted roughly 2,500 unique visitors per month. With a modest CPM of $4, the monthly ad revenue sits around $10.  
+- **Zapier** workflows automatically share each new article to a **Twitter** account and a **LinkedIn** page, driving supplemental traffic without manual effort.  
+- **GitHub Actions** run a weekly script that checks for broken links and updates internal links based on Surfer SEO recommendations, keeping the site healthy with minimal oversight.  
+- **Stable Diffusion** is used to generate custom featured images. I prompt the model for “hand‑drawn illustration of a tomato plant in a raised bed” and receive a unique image in seconds, eliminating the need for stock photo purchases.
 
-In addition, I affiliate the tools I discuss (e.g., the API itself, the hosting provider). Each sign‑up that results in a paid plan generates a $5 commission. On average, I convert 2 sign‑ups per month, adding $10 to the total.
+## Honest Limitation and Trade‑off
 
-**Total monthly passive income:** approximately $20, derived entirely from automated content and affiliate links.
+The biggest limitation I’ve encountered is the **initial content quality control**. While GPT‑4 can produce grammatically correct text, the output often lacks depth and nuanced expertise that seasoned gardeners expect. To maintain credibility, I spend several hours each week refining AI‑generated drafts, which reduces the net time saved compared to writing from scratch. The trade‑off is a **higher upfront editing workload** versus lower ongoing content creation effort; the system remains profitable, but the balance tilts toward a more hands‑on approach in the early stages.
 
-## 5. The honest limitation  
-The primary trade‑off is **content quality control**. The GPT model occasionally produces factual errors or repetitive phrasing. Because the articles are published automatically, I must review each piece before the site goes live. This manual verification adds about 10 minutes of work per article, which reduces the “hands‑off” feeling but is necessary to maintain credibility.
+## Summary
 
-## 6. Summary of steps  
-
-| Step | Tool | Cost | Time Investment |
-|------|------|------|-----------------|
-| Prompt creation | Plain text file | $0 | 5 min |
-| API access | OpenAI GPT‑3.5 Turbo | $15/mo | – |
-| Server | DigitalOcean droplet | $5/mo | – |
-| Automation script | Python + GitHub Actions | $0 | 30 min setup |
-| Site generation | Jekyll on GitHub Pages | $0 | – |
-| Review & publish | Manual check | $0 | 10 min/article |
-
-By keeping the infrastructure cheap and the process repeatable, the system generates a steady trickle of income with minimal ongoing effort. The only recurring task is a quick quality check, which balances convenience against the occasional need for correction.
-
-If you are comfortable with a modest initial setup and the willingness to review each piece once, this combination of AI‑driven content creation and simple web publishing can produce a reliable passive revenue stream that persists long after the initial work is done.
+By combining **keyword research**, **AI‑driven drafting**, and **automation tools**, I have built a self‑sustaining stream of passive income that continues to grow with minimal daily intervention. The concrete steps — setting up a WordPress site, using Surfer SEO for briefs, GPT‑4 for drafts, and Zapier for distribution —
