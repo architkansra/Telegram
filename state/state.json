@@ -32,14 +32,11 @@
   "last_commit": "2d9f785854e65b2de6afd5122f26277369fdb5ea",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI Santa chatbots becoming a holiday trend - NBC News",
-    "until": 0,
-    "started_by": "bluesky",
+    "topic": "India, U.S. and eight other nations sign declaration to safeguard AI supply chains - News On AIR",
+    "until": 1798244023.1124353,
+    "started_by": "devto",
     "used_by": [
-      "bluesky",
-      "devto",
-      "hashnode",
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {

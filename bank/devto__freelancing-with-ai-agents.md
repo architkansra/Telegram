@@ -1,52 +1,42 @@
 # Freelancing with AI agents
 
-# Freelancing With AI Agents: My Setup and Pricing
+# Freelancing with AI Agents: My Workflow and Pricing
 
-I was spending six hours a week copying data from client invoices into spreadsheets. That changed when I stopped treating AI as a chatbot and started treating it as an employee.
+I bill $175 per hour for freelance automation work. My clients usually buy flat-fee projects, not hourly contracts, but my effective rate depends on how much I can delegate to AI agents. I use agents to handle repetitive execution—scraping, formatting, first-draft writing, data enrichment—while I handle architecture, prompt design, and quality control.
 
-An AI agent, in my practice, is a large language model connected to tools that can act toward a goal without me clicking every button. It does not just answer questions. It can open a browser, read a webpage, update a database, and draft an email. I build these agents for clients and charge for the outcome, not the hours.
+Here is how I structure the work.
 
-Here is how I do it, what I charge, and where it breaks down.
+## What I mean by an AI agent
 
-## The workflow I use for every client build
+To me, an agent is not just a chatbot. It is a program that can decide which tools to call, chain multiple steps together, and retry when something fails. I build mine with Python, an LLM API, and a lightweight orchestration library. The agent receives a goal, breaks it into subtasks, executes them, and returns a structured result for my review.
 
-I follow the same four-step process whether the client needs lead research, content repurposing, or invoice reconciliation.
+## My standard project workflow
 
-**Step 1: Define the goal and the human checkpoint**
-I write down exactly what success looks like. For one client, success meant extracting contact names and pricing tiers from 200 competitor websites and saving them to a Google Sheet. I also decided where a human must review the output. In my case, the agent drafts the rows, but I approve them before they go into the client’s CRM.
+**Step 1: Define the boundary.**  
+I write down exactly what the agent is allowed to do and what requires human sign-off. For example, an agent can draft personalized outreach emails, but I always approve the final copy before it is sent.
 
-**Step 2: Pick the tools**
-My current stack is mostly stable across projects:
-- **Browser automation:** Playwright or Puppeteer for navigating sites and extracting DOM elements.
-- **Agent framework:** LangChain or CrewAI to chain prompts, tools, and memory together.
-- **LLM provider:** OpenAI API or Anthropic API, depending on whether I need stronger reasoning or larger context windows.
-- **Orchestration:** n8n or Make to trigger runs on a schedule or via webhook.
-- **Storage:** Supabase or Airtable to keep extracted data and conversation history.
+**Step 2: Write the system prompt.**  
+I create a strict prompt that defines the agent's role, available tools, output format, and failure handling. I include examples of good and bad outputs so the agent knows what success looks like.
 
-**Step 3: Build and test on a sample**
-I never build for 1,000 records on day one. I run the agent on 10 records first. I check every extraction manually. If the agent invents a phone number or skips a pricing tier, I tighten the prompt or add a validation step. This sample phase takes about two hours and saves me from debugging hundreds of bad rows later.
+**Step 3: Build the tool layer.**  
+I connect the agent to the tools it needs: a web scraper, a CRM API, a spreadsheet writer, or a document parser. Each tool is a small Python function with a clear schema the agent can call.
 
-**Step 4: Handoff with a review layer**
-I deliver the agent as a script the client can run, plus a short document explaining how to trigger it and where to click “approve.” I do not hand over fully autonomous systems that write directly to production databases without a human in the loop.
+**Step 4: Run with human-in-the-loop review.**  
+I never let an agent ship directly to a client without my review. I run the agent in a staging environment, inspect the outputs, and correct errors before the work reaches the client.
 
-## What I charge and how long it takes
+**Step 5: Deploy and monitor.**  
+For recurring tasks, I set up the agent on a schedule or trigger it through a webhook. I log every run so I can audit what the agent did and why it made specific decisions.
 
-I price agent builds as fixed-project work, not hourly. My typical range is **$800 to $1,200 per agent**, depending on the number of tools and the complexity of the validation logic.
+## Tools I use
 
-A standard build takes me **8 to 12 hours** total:
-- Scoping and tool selection: 2 hours
-- Coding and prompt engineering: 5 hours
-- Testing on sample data: 2 hours
-- Documentation and handoff: 2 to 3 hours
+I keep the stack small. I write agent logic in Python and call an LLM API directly. For orchestration I use a library that supports tool use and state management. I store structured results in PostgreSQL and push notifications to Slack when an agent needs my attention. For scraping I use a headless browser with stealth plugins, and for document parsing I use a dedicated PDF-to-text library. The exact brands matter less than keeping each tool replaceable.
 
-The same work done manually by a virtual assistant would take **40-plus hours** and cost the client more over time. My API costs per run are usually **$15 to $30**, which I either absorb or pass through as a line item depending on the contract.
+## Pricing and numbers
 
-## One honest limitation
+I price by project value, not by hours saved. A lead-generation agent that researches prospects and drafts first-contact messages typically sells for $1,500 to $3,000. A customer-support triage agent that categorizes tickets and suggests replies sells for $3,000 to $6,000. Manual versions of these projects used to take me twenty to forty hours. With agents, delivery time drops to five to ten hours, mostly spent on prompt engineering and review. My clients pay for the outcome, and I keep the efficiency gain.
 
-Agents fail silently. A website changes one CSS class, and the scraper returns empty fields. The agent does not stop; it confidently invents a plausible-looking price or email address and moves to the next record. I have sent clients bad data because I trusted the output too much.
+## The honest limitation
 
-Now I require a review step before any agent output reaches a client’s end system. The agent drafts; a human verifies. That trade-off means the system is not fully hands-off, but it keeps my error rate near zero and protects my reputation.
+Agents hallucinate edge cases. I once had an agent invent a client contact name and insert it into a cold email draft. Because of that, I spend roughly thirty percent of my project time auditing agent outputs and writing fallback rules. I cannot fully automate client-facing deliverables without a human review step, and I tell clients that upfront.
 
-## Why this changes freelancing
-
-The freelancers who benefit from AI agents are not the ones who write the cleverest prompts. They are the ones who
+If you are freelancing in any technical or creative field, the skill is not just using AI. It is designing systems where AI does the repetitive work and you retain final authority over quality.
