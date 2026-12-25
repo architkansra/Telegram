@@ -1,0 +1,16 @@
+{
+  "integration": "vibe",
+  "version": "1.5.1",
+  "installed_at": "2026-12-25T09:44:09.080686+00:00",
+  "files": {
+    ".vibe/skills/speckit-analyze/SKILL.md": "f0b489a4b203ce82b8a455f0a0868fe73589d8d0d4522d2e131d2092d2c24592",
+    ".vibe/skills/speckit-clarify/SKILL.md": "0e688beb3cc7d6db024818b20c4665a38cf7e967f648ab05097844e6bcaefa31",
+    ".vibe/skills/speckit-constitution/SKILL.md": "e85014cfe3298c37340478751fea9d1756782bb88e64fad54d3e10b0227ddf59",
+    ".vibe/skills/speckit-implement/SKILL.md": "99ea91fbb1ce6656902c200b83a7fd12302d0b4e99214646be85ea74f1851b03",
+    ".vibe/skills/speckit-converge/SKILL.md": "438a4287a4bb0d84c3474ca7c0f44e1f004bd392ecefeb952d4ef9b2caf1d5ee",
+    ".vibe/skills/speckit-plan/SKILL.md": "9de66933bc05b1c69c9f517c0b61324df5baadd973f25ca81e605b3492df41cd",
+    ".vibe/skills/speckit-checklist/SKILL.md": "6da92535654c9fa07c451b9285042b1d96f78a35810fe85650d76a5d521a10c7",
+    ".vibe/skills/speckit-specify/SKILL.md": "1873dfa1024c1b94e805260eecc48a1eef8e5e4daa8fba1256177839f05ae970",
+    ".vibe/skills/speckit-tasks/SKILL.md": "1cc5790f7bae4fe62dddf3f8f019d69853b7a9a17b87a9b3a7cdc7805301af08"
+  }
+}
