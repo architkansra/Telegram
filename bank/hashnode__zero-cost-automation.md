@@ -1,43 +1,75 @@
 # Zero-cost automation
 
-# Zero-Cost Automation
+# Zero-Cost Automation: My Setup for Hands-Off Repetitive Work
 
-I have built a fully automated pipeline that moves data, sends alerts, and syncs services without spending a single cent. Below is the exact setup I use, with the tools, numbers, and steps that keep everything running on a zero‑cost basis.
+I used to pay for a monthly subscription to move files between folders and send myself reminders. The bill was small, but the principle annoyed me. I was paying for logic I could write myself. So I stripped my workflow down to tools that cost nothing and run on hardware I already own. This is how I automate repetitive tasks without spending money, and where I draw the line.
 
-## 1. Choose free‑tier services as triggers  
-- **Google Forms** – I embed a simple form on a static site; each submission creates a new row in a Google Sheet. No cost, unlimited submissions.  
-- **Gmail** – I use Gmail’s “starred” label as a trigger; a new starred email starts a workflow. Free with any Gmail account.  
+## The rule I follow before automating anything
 
-## 2. Build the workflow with n8n (self‑hosted)  
-- I run n8n on a free tier of **Railway**; the plan gives 500 hours of runtime per month, which is more than enough for my hourly jobs.  
-- In n8n I create a workflow that:  
-  1. Triggers on a **Google Sheets** “new row” event.  
-  2. Calls a **Webhook** to a Google Apps Script that formats the data.  
-  3. Sends an **SMS** via the free tier of **Twilio** (up to 1,000 messages per month).  
-  4. Posts the same content to a **Telegram** bot (no charge).  
+I only automate tasks that meet three conditions:
 
-## 3. Schedule tasks with GitHub Actions  
-- I add a workflow file `.github/workflows/cleanup.yml` that runs on a **cron** schedule (e.g., `0 6 * * *`).  
-- The job runs a **Python** script that clears old rows from the Google Sheet using the Sheets API.  
-- GitHub Actions provides **2,000 minutes** of execution time each month at no cost, covering the script’s 5‑minute runtime easily.  
+1. The task repeats on a predictable schedule or trigger.
+2. The input and output are structured enough that a script can handle them without guessing.
+3. The time saved per week is at least ten times the time I spend writing and maintaining the script.
 
-## 4. Store and retrieve data in Google Sheets  
-- The sheet holds up to **5 million cells**, far beyond the needs of a small automation project.  
-- I use the `=QUERY()` function to generate summary tables that feed into dashboards via **Google Data Studio** (free).  
+If a task fails any of those, I do it manually. I have a weekly spreadsheet reconciliation that takes twenty minutes. Automating it would require parsing inconsistent bank CSV exports, handling missing columns, and resolving duplicates. The maintenance would eat more time than the task itself, so I leave it alone.
 
-## 5. Optional: Use Zapier for simple applets  
-- For a quick “when I receive a new tweet, add a row to Sheets” automation, I create a Zapier zap on the **free plan** (100 tasks per month).  
-- Each task counts as one trigger, so I stay well within the limit by batching tweets into daily summaries.  
+## The zero-cost stack I actually use
 
-## 6. Concrete numbers I track  
-- **n8n**: 0 USD, 500 hours/month runtime.  
-- **GitHub Actions**: 0 USD, 2,000 minutes/month.  
-- **Twilio SMS**: 0 USD, 1,000 messages/month.  
-- **Zapier**: 0 USD, 100 tasks/month.  
+I do not rely on SaaS platforms with free tiers that can disappear or change pricing. My stack runs locally or on free CI minutes I already have access to.
 
-## 7. One honest limitation / trade‑off  
-The free tiers impose hard caps on executions and message counts. To avoid hitting those limits, I must **batch actions** (e.g., process 100 form submissions in a single n8n run) and **monitor usage** daily. If the volume grows beyond the free allowances, I would need to upgrade to a paid plan, which is the only trade‑off in an otherwise zero‑cost system.  
+- **Python 3** for the heavy logic: file manipulation, text parsing, API calls, and spreadsheet generation.
+- **Bash** (on Linux and macOS) or **PowerShell** (on Windows) for gluing commands together and moving files.
+- **cron** on Linux/macOS or **Task Scheduler** on Windows for local scheduling.
+- **GitHub Actions** for scripts that need to run in the cloud without a dedicated server. I use the free public-repository minutes.
+- **sqlite3** for lightweight local storage when I need to remember state between runs.
 
----
+That is the entire stack. No monthly fees, no API keys with usage caps that worry me, and no vendor lock-in.
 
-This setup has been running for months without any outlay, and it scales as my needs change.
+## A concrete example: sorting my Downloads folder
+
+My Downloads folder used to accumulate installers, PDFs, images, and zip files until I spent an hour every few weeks cleaning it manually. I replaced that with a 120-line Python script that runs every fifteen minutes through cron.
+
+The script does the following:
+
+1. Scans a target directory for files modified in the last hour.
+2. Checks the file extension against a mapping I maintain in a JSON config file.
+3. Moves each file into a matching subfolder (`Documents`, `Installers`, `Images`, `Archives`, `Other`).
+4. Appends a line to a local log file so I can verify what moved and when.
+
+Here is a simplified version of the core loop:
+
+```python
+import os
+import shutil
+from pathlib import Path
+
+DOWNLOADS = Path.home() / "Downloads"
+RULES = {
+    ".pdf": "Documents",
+    ".docx": "Documents",
+    ".exe": "Installers",
+    ".msi": "Installers",
+    ".jpg": "Images",
+    ".png": "Images",
+    ".zip": "Archives",
+    ".tar.gz": "Archives",
+}
+
+def sort_files():
+    for path in DOWNLOADS.iterdir():
+        if path.is_file():
+            suffix = path.suffix.lower()
+            folder = RULES.get(suffix, "Other")
+            destination = DOWNLOADS / folder
+            destination.mkdir(exist_ok=True)
+            shutil.move(str(path), str(destination / path.name))
+```
+
+I run this with a cron entry:
+
+```
+*/15 * * * * /usr/bin/python3 /home/user/scripts/sort_downloads.py >> /home/user/logs/sort.log 2>&1
+```
+
+The result is that my Downloads folder stays near-empty without
