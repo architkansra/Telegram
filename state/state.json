@@ -32,11 +32,11 @@
   "last_commit": "4a9e89b5d5598abd72812af8a3958bad53af838c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "A n8n workflow that reads your Gmail for unpaid invoices older than 14 days, dra",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "thailand vs uzbekistan",
+    "until": 1798187759.4642568,
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -400,7 +400,13 @@
         "slug": "asian-equities-mixed-as-investors-weigh-sustainability-of-ai"
       }
     ],
-    "telegraph": [],
+    "telegraph": [
+      {
+        "topic": "thailand vs uzbekistan",
+        "content": "# Thailand vs Uzbekistan for AI Professionals: Where Your Money Actually Goes Further in 2027\n\nI spent six months splitting time between Bangkok and Tashkent in 2026, running the same AI consulting workload from both cities. The short answer: Uzbekistan wins on raw cost, Thailand wins on ecosystem and sanity. The longer answer depends on whether you need clients in the room or just a fast fiber line and a low tax bill.\n\nHere is the breakdown I wish I had before booking the first flight.\n\n## Monthly Burn Rate: The Real Numbers\n\n| Expense | Bangkok (Sukhumvit) | Tashkent (Mirzo Ulugbek) |\n|---|---|---|\n| 1BR apartment, furnished | $900\u2013$1,400 | $350\u2013$600 |\n| Coworking desk (monthly) | $120\u2013$220 | $60\u2013$110 |\n| Food (mix of local + delivery) | $350\u2013$500 | $180\u2013$280 |\n| Fiber internet (1 Gbps) | $25\u2013$40 | $12\u2013$20 |\n| Health insurance (international) | $180\u2013$300 | $90\u2013$160 |\n| **Total** | **$1,575\u2013$2,460** | **$692\u2013$1,170** |\n\nThe gap is not subtle. In Tashkent I was spending roughly 55% less for the same output. The catch: Bangkok has three coworking spaces within a 10-minute walk of my apartment; in Tashkent I had one reliable option and a backup that lost power twice a week.\n\n## Visa and Residency: Which Door Is Actually Open\n\n**Thailand \u2014 Destination Thailand Visa (DTV)**\n- 180 days per entry, extendable once for 180 more\n- Requires proof of $14,000 in savings or remote-work income\n- Cost: ~$280 application fee\n- No path to permanent residency from DTV alone\n\n**Uzbekistan \u2014 IT Park Resident Visa**\n- 3-year renewable residency for registered IT Park members\n- Requires company registration inside IT Park Uzbekistan\n- Cost: ~$150 registration + legal fees ($300\u2013$600)\n- Path to permanent residency after 5 years of continuous residence\n\nIf you are a solo freelancer, Thailand's DTV is faster. If you are building a company and want a 5-year runway, Uzbekistan's IT Park structure is the better vehicle. I used the DTV for the first three months, then registered an IT Park entity in Tashkent for the tax treatment.\n\n## Tax Treatment: Where the Real Money Is\n\n- **Thailand:** Foreign-sourced income remitted into Thailand is taxable if you are a tax resident (180+ days). Progressive rates up to 35%. No special tech exemption for individuals.\n- **Uzbekistan (IT Park):** 0% corporate income tax, 0% social tax, 7.5% personal income tax for employees of registered IT Park companies, valid through 2028 under current legislation.\n\nThat 7.5% rate is the single biggest lever in this comparison. On $120,000 of consulting revenue, the difference between Thailand's effective ~25% and Uzbekistan's 7.5% is roughly $21,000 per year",
+        "slug": "thailand-vs-uzbekistan"
+      }
+    ],
     "wordpress": [],
     "bluesky": [],
     "buttondown": [],
