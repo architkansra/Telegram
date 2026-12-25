@@ -1,67 +1,64 @@
 # Developer productivity with AI
 
-# Stop Typing, Start Thinking: How I Reclaimed 15 Hours a Week with AI Pair Programming
+# The AI Co-Pilot: How I Actually Saved 10 Hours a Week Without Losing My Mind
 
-I used to spend my mornings in a state of low-grade panic, staring at a blank `index.js` file, trying to remember the exact syntax for a React `useEffect` hook or wrestling with a CSS grid layout that refused to align. I was a developer, but I felt more like a typist.
+I used to believe that "developer productivity" meant typing faster. I’d buy mechanical keyboards, learn Vim shortcuts, and obsess over keyboard layouts. I thought if I could just get my fingers to move faster, I’d ship more code.
 
-That changed when I stopped treating AI as a magic button and started treating it as a senior pair programmer who never sleeps, never gets hungry, and has read every documentation page ever written.
+Then I started using AI coding assistants like GitHub Copilot and Cursor. The first week, I felt like a cheat code was broken. I generated boilerplate in seconds. I refactored legacy functions with a single prompt. I felt like a god.
 
-Here is the honest truth about my workflow now, the specific tools I use, and the one major trade-off that catches everyone off guard.
+Then, two months in, I hit a wall.
 
-## The Shift from "Writing" to "Reviewing"
+I had generated so much code that I no longer understood how it worked. I spent more time debugging AI-generated hallucinations than writing the code itself. I was productive, but I wasn’t *effective*. I was building a house of cards instead of a foundation.
 
-The biggest misconception about AI in development is that it writes the code for you. In reality, it writes the *draft*. My job shifted from typing every character to reviewing logic, suggesting improvements, and catching edge cases.
+Here is how I actually changed my workflow to use AI as a true productivity multiplier, not just a text predictor. And yes, there is a trade-off you need to know about.
 
-I don’t ask AI to "write a login page." I ask it to "create a React component for a login form using Tailwind CSS, including validation for email format and a loading state." The specificity matters. The vaguer the prompt, the more boilerplate you get. The more specific you are, the closer you get to production-ready code.
+## The Shift: From Typing to Reviewing
 
-## My Daily Workflow: The Three-Step Loop
+The biggest mistake developers make with AI is treating it like a autocomplete tool. It’s not. It’s a junior developer who reads documentation really fast but doesn’t always understand the context.
 
-I don’t use AI for everything. I use it for the things that drain my cognitive load the most. Here is the exact process I follow:
+My new workflow looks like this:
 
-### 1. The Skeleton Draft
-When starting a new feature, I open my editor (I use **VS Code** with the **GitHub Copilot** extension) and type out the function signature and comments describing what the function should do.
+1.  **Define the Contract First:** Before I ask AI to write a function, I write the interface or the test case. I define what the input and output should be. This gives the AI a clear target.
+2.  **Generate in Small Chunks:** I don’t ask for "rewrite the entire auth module." I ask for "write a function that validates this specific email format using regex." Small, testable units.
+3.  **The "Explain It Back" Step:** This is the most critical step. After the AI generates code, I don’t just copy-paste. I highlight the code and ask the AI: "Explain what this does in plain English." If the explanation doesn’t match my intent, I rewrite the prompt.
 
-*   **Prompt:** "Create a function that fetches user data from an API endpoint `/api/users`, handles 404 errors, and returns a formatted object. Use async/await."
-*   **Result:** Copilot generates the boilerplate. I review it. Usually, it’s 80% correct. I fill in the 20% that requires context specific to my project’s data structure.
+## The Tools I Actually Use Daily
 
-### 2. The Refactoring Pass
-Once the code works, I run it through an AI refactoring step. I highlight a messy block of code and ask: "Refactor this to be more readable and follow SOLID principles."
+I don’t use ten different AI tools. I stick to three that integrate seamlessly into my existing flow:
 
-*   **Tool:** **Cursor** (an AI-first code editor) or **VS Code** with **Codeium**.
-*   **Why:** AI is surprisingly good at spotting redundant loops or unnecessary nested `if` statements that I might have missed because I was focused on making it *work*, not making it *clean*.
+*   **Cursor (cursor.sh):** This is my primary editor. It’s based on VS Code but has AI context built into the core. It reads my entire codebase, so when I ask it to fix a bug, it knows about the other files. It’s faster than Copilot because it doesn’t just look at the current file; it understands the project structure.
+*   **GitHub Copilot:** I keep this installed for quick inline suggestions when I’m in VS Code or JetBrains IDEs. It’s great for boilerplate and simple functions.
+*   **Claude 3.5 Sonnet (via web):** For complex architectural decisions or when I need to debug a tricky issue, I paste the error log and the relevant code snippets into Claude. It’s better at long-context reasoning than most inline assistants.
 
-### 3. The Test Generator
-This is where the time savings are real. I write the unit tests *after* the code. I paste the function into the AI chat and say: "Generate Jest tests for this function, covering success, failure, and edge cases."
+## A Concrete Example: Refactoring a Legacy Function
 
-*   **Result:** I get 5–10 test cases in seconds. I review them to ensure they actually test the business logic, not just the syntax. Then I run them. If they pass, I’m confident. If they fail, I debug faster because the AI already identified the boundary conditions.
+Last week, I had a 200-line function that handled user registration. It was a mess of nested `if` statements.
 
-## Specific Tools in My Stack
+**My old approach:** I would read it, understand it, and manually rewrite it. It took me 45 minutes.
 
-*   **GitHub Copilot:** For inline suggestions in VS Code. It’s seamless and doesn’t break my flow.
-*   **Cursor:** For larger architectural changes. It can read my entire codebase context, which makes it better for refactoring across multiple files.
-*   **Notion AI:** For writing documentation. I paste my code comments and ask it to "Generate a README.md explaining how to set up this project." It’s not perfect, but it’s 10x faster than typing it out.
+**My new approach:**
+1.  I selected the function.
+2.  I asked Cursor: "Refactor this function to use early returns and extract the validation logic into separate helper functions. Keep the same output format."
+3.  The AI generated a 60-line function.
+4.  I reviewed the changes. I noticed it missed one edge case (empty string input).
+5.  I added a test case for that edge case and asked the AI to adjust.
+6.  Total time: 12 minutes.
 
-## The Honest Trade-Off: The "Illusion of Competence"
+I saved 33 minutes. But more importantly, the code was cleaner and easier to test.
 
-Here is the catch that trips up most developers: **AI doesn’t understand your business logic.**
+## The Honest Limitation: You Lose Your "Muscle Memory"
 
-It understands syntax. It understands patterns. But it doesn’t know that the `userId` in your database is a string, not an integer, because you migrated from MongoDB to PostgreSQL last year.
+Here’s the trade-off: **You stop learning the basics.**
 
-If you blindly accept AI-generated code, you will introduce subtle bugs. I’ve seen it happen. I once accepted a function that assumed a user object always had an `email` property. It didn’t. The code ran fine in development because the test data had emails, but it crashed in production for users who hadn’t verified their email yet.
+When I rely on AI to write SQL queries, I forget the syntax. When I let it handle CSS, I forget how flexbox works. If the AI goes down, or if I need to explain the code to a non-technical stakeholder, I might struggle because I didn’t write it myself.
 
-**The solution?** Treat AI output as a *proposal*, not a *decision*. Always read the code. Always run the tests. Never copy-paste without understanding what the AI just wrote.
+I’ve started forcing myself to write the first draft of simple functions without AI. I only use AI for the complex, repetitive, or unfamiliar parts. This keeps my core skills sharp while still leveraging AI for speed.
 
-## Concrete Steps to Start Today
+## How to Start Today
 
-1.  **Install an AI extension** in your editor (Copilot, Codeium, or Cursor).
-2.  **Start small.** Ask AI to generate a unit test for a function you just wrote.
-3.  **Ask for explanations.** If you see a line of code you don’t understand, highlight it and ask, "Explain this line in simple terms."
-4.  **Use comments as prompts.** Write what you want the code to do in comments, then let AI fill in the blanks.
+1.  **Pick one repetitive task:** Maybe it’s writing unit tests, generating API endpoints, or writing documentation.
+2.  **Ask AI to do it:** Use your preferred tool to generate the first draft.
+3.  **Review critically:** Don’t just accept it. Check for logic errors, security issues, and readability.
+4.  **Iterate:** If the AI misses something, refine your prompt.
 
-## Conclusion
-
-AI didn’t replace me as a developer. It replaced the part of me that was tired of typing the same boilerplate over and over. I’m now spending more time thinking about architecture and less time fighting with syntax errors.
-
-The key isn’t to let AI do all the work. It’s to let AI do the *drudgery* so you can do the *thinking*.
-
-If you’re not using AI yet, start with one small task. If you’re using it heavily, start reading the code it generates. The balance is where the productivity lives.
+AI won’t replace developers. But developers who use AI will replace developers who don’t. The key is to stay in the loop, not hand over the wheel.
