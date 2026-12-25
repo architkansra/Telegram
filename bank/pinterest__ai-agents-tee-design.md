@@ -1,51 +1,38 @@
 # AI agents tee design
 
-(vector work)
-- 300 dpi, 12 × 12 inch canvas
-- Three‑color palette (black, white, neon green)
-- File size < 2 MB (SVG)
-- One sample order per design cycle
-
-## Honest Limitation
-The three‑color restriction, while cost‑effective, can make the design feel less dynamic; adding more colors would increase ink usage and potentially raise the retail price.
-
-## Final Thoughts
-I repeat this workflow for each new AI‑agent concept, adjusting the central element and background pattern while keeping the same technical specs. The process is quick, reproducible, and fits the constraints of a print‑on‑demand business model without relying on fleeting trends.
-
 # AI Agents Tee Design
 
-## Overview
-I create AI‑agent themed t‑shirt graphics for a print‑on‑demand platform. The design process is broken into clear steps that can be repeated any time.
+## Concept Selection  
+I begin by picking a clear visual theme that translates well onto fabric. For this design I chose a minimalist AI agent silhouette with a single accent color. I sketch the idea on paper, then translate it into a short brief: “AI agent, neon blue accent, flat vector style, high contrast, centered composition.” This keeps the brief focused and avoids vague wording that could lead to inconsistent results.
 
-## Step 1: Concept & Research
-- I spend 30 minutes listing core ideas: robot arms, neural network patterns, binary code, and stylized robot silhouettes.  
-- I choose a single focal element (e.g., a robot hand forming a “thumbs‑up”) to keep the artwork simple and scalable.  
-- I limit the palette to three colors – black, white, and neon green – to reduce printing cost.
+## Prompt Engineering  
+I craft a precise prompt for the image generator, including size and style cues:  
 
-## Step 2: Sketch & Layout
-- Using a 12 × 12 inch canvas at 300 dpi in Adobe Illustrator, I draw the outline with the Pen tool.  
-- I place the focal element in the center, leaving a 1‑inch margin on all sides for bleed.  
-- I add a subtle background pattern of circuit lines using a 0.5 pt stroke, set to 20 % opacity.
+```
+AI agent silhouette, neon blue accent line, flat vector design, minimalist, centered, white background, 1080x1080, high contrast, clean edges, --v 5 --ar 1:1 --q 2
+```  
 
-## Step 3: Vectorize & Refine
-- I convert the hand sketch into vector shapes, ensuring all lines are closed paths.  
-- I apply a gradient mesh to the neon green to give depth while keeping file size under 2 MB.  
-- I export the final artwork as an SVG for crisp printing at any size.
+I use Midjourney for the first pass, then run the same prompt in Stable Diffusion with the “Euler a” sampler and a CFG scale of 7 to compare outputs. The prompt includes a negative clause to avoid unwanted elements: “no text, no background clutter, no photorealistic details.” This specificity reduces iteration cycles and keeps the generated image aligned with the brief.
 
-## Step 4: Mockup & Test Print
-- I import the SVG into a mockup template in Placeit, positioning the design on a standard unisex tee (size M, 100% cotton).  
-- I order a single sample from the print‑on‑demand service, checking color fidelity and placement.  
-- The printed tee shows the neon green slightly muted; the trade‑off is that the three‑color limit saves on ink but reduces vibrancy.
+## Generation & Selection  
+I generate 8 variations per tool, then pick the one with the cleanest edges and most accurate color balance. The chosen image measures 4500 × 4500 px at 300 DPI, which matches the print‑ready resolution required by most POD services.
 
-## Tools & Numbers at a Glance
-- Adobe Illustrator CC (vector work)  
-- 300 dpi, 12 × 12 inch canvas  
-- Three‑color palette (black, white, neon green)  
-- File size < 2 MB (SVG)  
-- One sample order per design cycle
+## Post‑Processing  
+I import the selected PNG into Adobe Photoshop. Steps:  
 
-## Honest Limitation
-The three‑color restriction, while cost‑effective, can make the design feel less dynamic; adding more colors would increase ink usage and potentially raise the retail price.
+1. Convert the color profile to CMYK to preview how neon blue will appear on fabric.  
+2. Add a 0.125 in bleed around the canvas to prevent edge clipping.  
+3. Verify that the central element stays at least 2 in from the shirt’s seam line when printed on a standard unisex tee (typically 15 in wide).  
+4. Export a PNG with a transparent background for the POD platform and a PDF with bleed for the print provider.
 
-## Final Thoughts
-I repeat this workflow for each new AI‑agent concept, adjusting the central element and background pattern while keeping the same technical specs. The process is quick, reproducible, and fits the constraints of a print‑on‑demand business model without relying on fleeting trends.
+## Upload & Listing  
+I upload the PNG to Printful, selecting a white 100% cotton tee. I set the print area to 12 in × 12 in, centered, and choose a base price of $15.00, which yields a $6.00 profit per sale after the $9.00 production cost. I also create a matching social media preview at 1080 × 1080 px, using the same PNG but without the bleed, to keep the design consistent across channels.
+
+## Quality Check  
+I order a sample shirt, examine the print for color fidelity, edge sharpness, and placement accuracy. The neon blue appears slightly muted on the fabric, indicating a trade‑off between vibrant on‑screen colors and the limited gamut of textile printing. To compensate, I reduce the blue saturation by 10 % in the final PNG before upload.
+
+## Limitation  
+A key limitation is that the AI may misrender very fine text or intricate line work, so I keep any textual element to a bold, short tagline (e.g., “CODE”) and avoid delicate details that could blur after heat‑press transfer. This trade‑off sacrifices some visual complexity for reliable printing results.
+
+## Iteration Loop  
+If the sample shows any issues, I adjust the prompt — adding “high‑contrast edges” or “simplified line weight” — regenerate, and repeat the post‑processing steps. This iterative loop ensures the design stays consistent regardless of when the backup article is published.
