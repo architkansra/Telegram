@@ -1,19 +1,25 @@
 # AI agents tee design
 
-# Building a Scalable AI Tee Design Pipeline
+# Designing a T‑Shirt for AI Agents
 
-I’ve spent years running print-on-demand stores and testing what actually moves the needle on Pinterest. The platform rewards consistency and niche-specific visuals, but manually creating dozens of variants per week burns out any solo founder. That’s why I built an AI-agent-driven design pipeline that runs in the background while I focus on strategy and traffic.
+I start every tee design with a clear brief that defines the AI agent personality I want to convey: efficiency, curiosity, and a hint of playfulness. The brief includes three concrete constraints: a maximum of four colors for screen printing, a front‑center graphic size of 10 × 12 inches, and a minimum resolution of 300 dpi for the final artwork.
 
-The core of the system is a three-step loop: concept generation, variant scaling, and upload optimization. I use a combination of large language models for copy and theme ideas, and image-generation models trained on my brand’s color palette to produce clean, vector-ready tee fronts. Each design cycle follows this sequence:
+**Step 1 – Concept Sketch**  
+I begin on a 8.5 × 11 inches sheet in Procreate, using a 300 dpi canvas. I sketch three thumbnail variations, each exploring a different visual metaphor for an AI agent: a stylized neural‑network brain, a sleek robot silhouette, and an abstract data‑flow wave. After 15 minutes of rapid drawing, I select the robot silhouette because it balances recognizability with a minimalist aesthetic that works well in limited‑color printing.
 
-1. **Theme extraction** – I feed a niche prompt (e.g., “retro hiking humor” or “caffeinated software developer”) into the agent, which returns five angle options, each with a suggested tagline and target keyword cluster.
+**Step 2 – Vector Refinement**  
+I import the chosen sketch into Adobe Illustrator and trace it with the Pen tool, creating clean vector paths. I set the artboard to 12 × 16 inches, which gives me a 4‑inch bleed on all sides for the printer. I then break the illustration into four color layers: a base navy, a bright teal accent, a crisp white highlight, and a deep black outline. This separation ensures each color will print cleanly without over‑inking.
 
-2. **Batch visual generation** – The agent prompts the image model four times per theme, varying composition, text placement, and color accent. I capture each output at 300 DPI, remove backgrounds in a batch workflow, and save the SVGs to my product folder.
+**Step 3 – Typography**  
+Below the graphic I add the phrase “AI AGENT” in a custom sans‑serif font I built in FontForge. I set the type size to 2 inches high, tracking to 15, and align it centrally. The font’s geometric shapes echo the clean lines of the robot, reinforcing the theme without adding visual clutter.
 
-3. **Pinterest metadata prep** – The agent writes the pin description, selects three hashtags from a fixed set I’ve proven over time, and outputs the file names in the format Pinterest’s algorithm favors: `keyword-color-style.png`.
+**Step 4 – Color Management**  
+I export the layered file as an AI document and also as a flattened PNG at 300 dpi for quick client review. Before sending to the printer, I run a color‑profile check using Adobe Bridge, confirming that the CMYK values stay within the printable gamut. The teal accent is set to C 70 M 0 Y 30 K 0, which translates well on both digital mockups and screen‑printed fabric.
 
-**What I’ve measured:** Running this pipeline at scale, I average 12–18 publish-ready tee designs per week, with roughly 1 in 4 seeing above-average saves and clicks. The time investment dropped from roughly 8 hours of design work per week to under 90 minutes of oversight.
+**Step 5 – Final Checks**  
+I verify that all elements stay within the 10 × 12 inch safe zone, that the black outline is at least 0.25 pt thick to avoid disappearing during printing, and that the total file size is under 25 MB for easy upload to the vendor’s portal.
 
-**The honest trade-off:** The system works best within narrow niches. Broad, fashion-forward themes often require manual refinement because the agent’s style preferences don’t align with current apparel trends. I keep a “human-in-the-loop” step for any design entering a new category, which adds about 15 minutes per collection but protects conversion rates.
+**Limitation / Trade‑off**  
+The biggest trade‑off I face is color vibrancy versus print cost. To keep the design within four inks, I must limit gradients and subtle shading, which can make the robot look flat on a white shirt. I mitigate this by using a bold black outline and a single accent color, but the result is a less nuanced visual compared to a full‑color digital illustration.
 
-The pipeline isn’t a set-it-and-forget-it robot. It’s a repeatable framework that lets me stay visible on Pinterest without sacrificing the design intuition that turns a simple tee into a bestseller.
+By following these concrete steps — sketching, vectorizing, typography, color management, and final verification — I produce a timeless tee design that meets production constraints while clearly representing an AI agent. The process is repeatable, and the limitation of a four‑color palette is a trade‑off I accept for reliable, cost‑effective printing.
