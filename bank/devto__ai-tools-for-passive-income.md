@@ -1,64 +1,51 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# Building Passive Income with AI Tools: What Actually Works
 
-When I first started looking for ways to earn money while I sleep, I realized that the real work is in setting up systems that run on their own. Below is the exact stack I built, the numbers I track, and the single trade‑off I keep honest about.
+I started using AI tools to build passive income streams after I realized most of my freelance work was trading hours for dollars. The shift wasn’t instant, and it wasn’t fully passive at the beginning, but the systems I built now generate revenue while I sleep. Here is the breakdown of what I actually do, the tools I use, and the numbers behind each stream.
 
-## AI‑Generated Articles for Ad Revenue  
+## 1. Niche content sites with AI-assisted writing
 
-**Tool:** OpenAI GPT‑3.5 API (via the “text‑davinci‑003” endpoint)  
-**Cost:** $0.02 per 1,000 tokens → about $0.10 per 500‑word article  
-**Process:**  
-1. Create a prompt template that specifies target keywords, outline, and desired tone.  
-2. Use a Python script (requests library) to send the prompt and receive the response.  
-3. Run the output through a plagiarism checker (Copyscape) and a quick human edit (≈10 minutes).  
-4. Publish the article on a WordPress site that uses the Google AdSense plugin.  
+I run a small portfolio of informational websites that target specific, low-competition questions. My workflow looks like this:
 
-**Numbers:**  
-- 5 articles per week → 20 articles per month  
-- Monthly API cost ≈ $2.00  
-- Average AdSense earnings per article after 30 days ≈ $5.00  
-- Net monthly profit from this stream ≈ $80  
+- I find keyword opportunities using a standard SEO research tool, looking for terms with decent search volume and weak existing results.
+- I use an AI writing assistant to draft the article structure and a first pass of the content.
+- I rewrite every section myself, add personal examples, verify facts, and insert affiliate links where relevant.
+- I publish on a simple WordPress stack with display ads and affiliate programs.
 
-## Affiliate Links with AI‑Written Reviews  
+One site in the home-organization niche now brings in roughly $500 to $700 per month from a mix of display ads and affiliate commissions. It took consistent publishing for several months before traffic stabilized, but once the articles ranked, the maintenance dropped to about two hours per week for updates and new content.
 
-**Tool:** Jasper AI (Boss Mode) for review drafting  
-**Cost:** $29 per month subscription  
-**Process:**  
-1. Feed Jasper a product name and key features.  
-2. Export the generated review as markdown.  
-3. Insert affiliate links from Amazon Associates or ShareASale.  
-4. Schedule the post using WordPress’s built‑in scheduler.  
+## 2. Digital products sold through a storefront
 
-**Numbers:**  
-- 3 reviews per week → 12 per month  
-- Click‑through rate (CTR) ≈ 2 %  
-- Average commission per sale ≈ $15  
-- Monthly commission earnings ≈ $250  
+I create downloadable resources such as spreadsheet templates, Notion setups, and short PDF guides. AI helps me outline the product, write sales copy, and generate FAQ sections, but I design the actual deliverable myself so it works without bugs.
 
-## Micro‑SaaS with No‑Code + AI  
+My setup:
 
-**Tool:** Bubble.io for the UI, Make.com (Integromat) for workflow automation, OpenAI for copy generation  
-**Cost:** Bubble starter plan $29/month, Make.com free tier (up to 1,000 operations)  
-**Process:**  
-1. Build a simple SaaS that offers a “daily quote” generator.  
-2. Use Make.com to trigger OpenAI to create a new quote each day and store it in a Google Sheet.  
-3. Set up a Zapier integration to push the quote to a Mailchimp list, which monetizes via a paid subscription.  
+- Product delivery through Gumroad or Lemon Squeezy
+- AI-written landing page copy and email sequences
+- Organic traffic from search and social bookmarking sites
 
-**Numbers:**  
-- Subscription price $5 per month  
-- Current subscriber count 20 → monthly revenue $100  
-- Automation overhead ≈ 2 hours initial setup, then <15 minutes weekly maintenance  
+A Notion template I built for freelancer invoicing sells for $19. After the initial build, it requires almost no maintenance. It has generated a few thousand dollars in total revenue, with most sales coming from search traffic to a dedicated landing page.
 
-## Stock Photo/Audio Sales  
+## 3. Faceless video content with AI voiceovers
 
-**Tool:** Midjourney for image generation, Audacity for audio editing, Etsy for marketplace  
-**Cost:** Midjourney subscription $10 per month (200 fast generations)  
-**Process:**  
-1. Generate 10 images per week with a prompt that targets high‑search‑volume topics (e.g “remote work home office”).  
-2. Upscale and add metadata in Lightroom.  
-3. Upload to Etsy, set price $2 per download.  
+I operate a channel that explains software tools and personal finance concepts without showing my face. The production pipeline is:
 
-**Numbers:**  
-- 10 images/week → 40 per month  
--
+- AI script generation based on high-interest search queries
+- AI voiceover using a text-to-speech service with natural intonation
+- Stock footage and screen recordings assembled in a basic video editor
+- YouTube upload with AI-written titles, descriptions, and tags
+
+Monetization comes from YouTube Partner Program ad revenue and affiliate links in the description. A video about budgeting apps continues to earn between $80 and $150 per month more than a year after upload. The trade-off is that each video takes roughly five to eight hours to produce upfront, and YouTube’s algorithm can stop recommending older content without warning.
+
+## 4. Micro SaaS tools built with AI coding help
+
+I launched a single-purpose web tool that solves one narrow problem for a specific audience. I used AI coding assistants to write boilerplate, debug errors, and generate documentation, but I handled the architecture and deployment myself.
+
+The stack is simple: a frontend form, a backend script, and Stripe for payments. Users pay a one-time fee or a small monthly subscription. The tool brings in about $300 per month with minimal ongoing work, though I do spend time answering support emails and occasional server maintenance.
+
+## One honest limitation
+
+None of this is passive on day one. The income only becomes passive after a heavy upfront investment of time, and it can disappear if a platform changes its algorithm, ad rates drop, or a competitor publishes better content. I treat these streams as assets that require occasional maintenance, not as set-it-and-forget-it money machines.
+
+If you are starting from zero, pick one stream, build it to the point where it earn
