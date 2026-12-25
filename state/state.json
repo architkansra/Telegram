@@ -32,11 +32,11 @@
   "last_commit": "4a9e89b5d5598abd72812af8a3958bad53af838c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "stock market holidays",
+    "topic": "Agent pipelines",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -174,7 +174,8 @@
     "an-automated-portfolio-rebalancer-that-executes-trades-when-": 1798159330.8186195,
     "an-ai-tool-that-analyzes-social-media-trends-to-create-profi": 1798163312.3077378,
     "weather-at-my-location": 1798163364.2340639,
-    "stock-market-holidays": 1798163745.7349603
+    "stock-market-holidays": 1798163745.7349603,
+    "agent-pipelines": 1798164030.0092409
   },
   "warmup": {
     "last_run": "2026-12-25 01:01",
