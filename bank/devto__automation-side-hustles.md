@@ -1,23 +1,49 @@
 # Automation side hustles
 
-# Leveraging Automation for a Passive Income Stream
-====
+# I Sell Small Automations to Local Businesses
 
-As a developer, I've always been fascinated by the potential of automation to simplify and optimize our workflow. One of the most significant benefits of automation is the ability to create a passive income stream. With the right tools and a solid understanding of the process, anyone can build a lucrative side hustle that generates revenue while they sleep, relax, or pursue other interests.
+The first automation I sold was a two-step workflow that copied new website form submissions into a Google Sheet and sent a Slack alert to the owner. I charged $450 for the build and $90 per month to keep it running. It took me about five hours to set up, test, and hand over. That single client paid for my first month of tool subscriptions, and the logic I built for them became a template I reused for the next four clients.
 
-My journey into automation side hustles began with the development of a simple script using Python. I started with a basic chatbot that responded to basic queries, such as "hello," "goodbye," and "what's your name?" The script used the NLTK library to parse user input and the response was generated using a predefined set of rules.
+I run this as a side hustle. I do not build custom software, and I do not hire developers. I connect tools that small businesses already pay for so their owners stop doing manual data entry between them.
 
-As the script improved, I started to explore more complex automation tasks, such as data scraping and content generation. I used tools like BeautifulSoup to extract data from websites and generated content using a combination of natural language processing (NLP) and machine learning algorithms. These scripts were then deployed on a server using a VPS provider, and the generated content was published on a blog using WordPress.
+## What I actually sell
 
-One of the key benefits of automation is its ability to scale. With a simple script, I was able to automate a significant portion of my work, freeing up time for other projects and interests. As the automation tasks grew in complexity, I found that I needed a more robust infrastructure to support them. I moved to a dedicated server with a higher level of security and scalability, which allowed me to handle larger workloads and more complex tasks.
+Most small businesses have at least one process that looks like this: an employee opens an email, copies a customer's name and phone number, pastes it into a spreadsheet, then sends a follow-up text or email by hand. I find that process and replace it with an automation.
 
-However, there is a trade-off to automation. While it can simplify and optimize our workflow, it also requires a significant upfront investment in terms of time and resources. In my case, I spent several weeks building the initial script and deploying it on a server. This initial investment paid off, however, as the automation tasks started to generate revenue and the side hustle became more lucrative.
+Common builds I have delivered:
 
-To give you an idea of the potential return on investment, let's consider a simple example. Suppose I generate $100 per month in revenue from a blog post using an automation script. If I spend 10 hours per month maintaining the script and updating the content, that's an average return on investment (ROI) of $10 per hour. While this may not seem like a lot, it's a significant improvement over the hours spent on manual work, and it allows me to pursue other interests and projects.
+- New Typeform submission creates a row in Airtable, adds a tag in Mailchimp, and sends a confirmation text through Twilio.
+- Calendly booking creates a Google Calendar event, creates a folder in Google Drive, and notifies the team in Slack.
+- Stripe payment failure adds the customer to a Google Sheet and triggers a Gmail reminder sequence.
+- New lead in Facebook Lead Ads gets added to a CRM and assigned to a salesperson via round-robin logic.
 
-To build your own automation side hustle, I recommend starting with a simple task and gradually increasing the complexity as you gain experience and confidence. Consider using tools like Python, Node.js, or R to automate tasks, and explore platforms like AWS, Google Cloud, or Microsoft Azure for deployment and scalability.
+I do not promise artificial intelligence or machine learning. I promise that when event A happens in Tool B, event C happens in Tool D without anyone touching it.
 
-By leveraging automation, you can create a passive income stream that generates revenue while you sleep, relax, or pursue other interests. With the right tools and a solid understanding of the process, anyone can build a lucrative side hustle that simplifies and optimizes their workflow.
+## Tools I use
 
-Limitation:
-While automation can simplify and optimize our workflow, it also requires a significant upfront investment in terms of time and resources. In my case, I spent several weeks building the initial script and deploying it on a server. This initial investment paid off, however, as the automation tasks started to generate revenue and the side hustle became more lucrative.
+I keep my stack small so I do not spend more time learning software than building for clients.
+
+- **Make.com** or **Zapier** for the workflow logic. I prefer Make for multi-step scenarios because the visual builder makes it easier to show a client exactly where data moves.
+- **Airtable** or **Google Sheets** as lightweight databases when the client needs something more structured than an email inbox.
+- **Gmail** and **Google Calendar** for triggers and notifications.
+- **Typeform** or **Jotform** for client intake forms.
+- **Twilio** for SMS when texting is part of the flow.
+- **Loom** for handover videos. I record myself walking the client through the scenario so they can see how to fix a broken connection themselves.
+
+My monthly tool cost stays under $100 across all client accounts because most of these platforms charge per operation or per seat, and small businesses do not generate high volume.
+
+## How I price and scope a build
+
+I separate the setup fee from the maintenance fee.
+
+Setup fee: $300 to $800, depending on how many apps are involved and whether I need to write custom JavaScript inside Make. A simple two-app zap falls at the bottom; a four-app scenario with conditional logic falls at the top.
+
+Maintenance fee: $50 to $150 per month. This covers monitoring, fixing broken connections when a client changes a password, and minor adjustments. I bill this on the first of the month. If I have ten maintenance clients at $90 each, that is $900 recurring before I build anything new.
+
+I scope strictly. One automation, one trigger, one outcome. If the client wants three different workflows, that is three separate projects. Scope creep turns a five-hour build into a twenty-hour support nightmare.
+
+## A concrete build example
+
+Here is the exact process I followed for a local landscaping company that wanted to stop manually entering leads.
+
+1. **Interview.** I asked the owner to show me exactly what happens when a new customer fills out their contact form. He opened his email, copied the name and address,
