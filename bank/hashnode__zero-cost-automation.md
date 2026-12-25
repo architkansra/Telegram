@@ -1,75 +1,77 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My Setup for Hands-Off Repetitive Work
+# Zero-Cost Automation: My Free Stack for Repetitive Tasks
 
-I used to pay for a monthly subscription to move files between folders and send myself reminders. The bill was small, but the principle annoyed me. I was paying for logic I could write myself. So I stripped my workflow down to tools that cost nothing and run on hardware I already own. This is how I automate repetitive tasks without spending money, and where I draw the line.
+I used to spend Friday afternoons copying numbers from a spreadsheet into an email, then copying that email into a task list. It took twenty minutes, and I forgot it at least twice a month. I built a system to handle it without spending money, and I have not touched that workflow manually in years.
 
-## The rule I follow before automating anything
+## The rules I follow
 
-I only automate tasks that meet three conditions:
+Zero-cost automation only works if the tools are actually free forever, not just free for a trial. I stick to three criteria:
 
-1. The task repeats on a predictable schedule or trigger.
-2. The input and output are structured enough that a script can handle them without guessing.
-3. The time saved per week is at least ten times the time I spend writing and maintaining the script.
+1. No credit card required to sign up.
+2. The free tier has no expiration date.
+3. I can run it on hardware I already own or on a service with a permanent free tier.
 
-If a task fails any of those, I do it manually. I have a weekly spreadsheet reconciliation that takes twenty minutes. Automating it would require parsing inconsistent bank CSV exports, handling missing columns, and resolving duplicates. The maintenance would eat more time than the task itself, so I leave it alone.
+My stack consists of Google Apps Script, GitHub Actions, and a self-hosted instance of n8n running on a Raspberry Pi. All three cost me nothing beyond electricity and internet, which I already pay for.
 
-## The zero-cost stack I actually use
+## A concrete example: the weekly summary
 
-I do not rely on SaaS platforms with free tiers that can disappear or change pricing. My stack runs locally or on free CI minutes I already have access to.
+Here is the exact automation I use for that old spreadsheet-to-email task.
 
-- **Python 3** for the heavy logic: file manipulation, text parsing, API calls, and spreadsheet generation.
-- **Bash** (on Linux and macOS) or **PowerShell** (on Windows) for gluing commands together and moving files.
-- **cron** on Linux/macOS or **Task Scheduler** on Windows for local scheduling.
-- **GitHub Actions** for scripts that need to run in the cloud without a dedicated server. I use the free public-repository minutes.
-- **sqlite3** for lightweight local storage when I need to remember state between runs.
+**The setup**
+- A Google Sheet with columns for date, task, hours, and notes.
+- A Google Apps Script project bound to that sheet.
+- A time-driven trigger set to run every Monday morning.
 
-That is the entire stack. No monthly fees, no API keys with usage caps that worry me, and no vendor lock-in.
-
-## A concrete example: sorting my Downloads folder
-
-My Downloads folder used to accumulate installers, PDFs, images, and zip files until I spent an hour every few weeks cleaning it manually. I replaced that with a 120-line Python script that runs every fifteen minutes through cron.
-
-The script does the following:
-
-1. Scans a target directory for files modified in the last hour.
-2. Checks the file extension against a mapping I maintain in a JSON config file.
-3. Moves each file into a matching subfolder (`Documents`, `Installers`, `Images`, `Archives`, `Other`).
-4. Appends a line to a local log file so I can verify what moved and when.
-
-Here is a simplified version of the core loop:
-
-```python
-import os
-import shutil
-from pathlib import Path
-
-DOWNLOADS = Path.home() / "Downloads"
-RULES = {
-    ".pdf": "Documents",
-    ".docx": "Documents",
-    ".exe": "Installers",
-    ".msi": "Installers",
-    ".jpg": "Images",
-    ".png": "Images",
-    ".zip": "Archives",
-    ".tar.gz": "Archives",
+**The script**
+```javascript
+function sendWeeklySummary() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = sheet.getDataRange().getValues();
+  var rows = data.slice(1); // skip header
+  
+  var body = "Weekly summary:\n\n";
+  rows.forEach(function(row) {
+    body += row[0] + " | " + row[1] + " | " + row[2] + " hours | " + row[3] + "\n";
+  });
+  
+  MailApp.sendEmail({
+    to: "me@example.com",
+    subject: "Weekly Summary",
+    body: body
+  });
 }
-
-def sort_files():
-    for path in DOWNLOADS.iterdir():
-        if path.is_file():
-            suffix = path.suffix.lower()
-            folder = RULES.get(suffix, "Other")
-            destination = DOWNLOADS / folder
-            destination.mkdir(exist_ok=True)
-            shutil.move(str(path), str(destination / path.name))
 ```
 
-I run this with a cron entry:
+**The trigger**
+Inside the Apps Script editor, I click Triggers, add a new trigger for `sendWeeklySummary`, choose time-driven, select week timer, and pick Monday. The script runs, reads the sheet, assembles a plain-text email, and sends it through Gmail. Total cost: zero.
 
-```
-*/15 * * * * /usr/bin/python3 /home/user/scripts/sort_downloads.py >> /home/user/logs/sort.log 2>&1
+## GitHub Actions for code-based jobs
+
+For tasks that need a full programming language, I use GitHub Actions. A public repository gets 2,000 minutes of compute time per month on the free plan, which is more than enough for personal automation.
+
+One workflow I run checks a public API for price changes. If the price drops below a threshold, it opens an issue in the repository and sends me a notification. The workflow file looks like this:
+
+```yaml
+name: Price Check
+on:
+  schedule:
+    - cron: '0 8 * * *'
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run check
+        run: python check_price.py
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
 ```
 
-The result is that my Downloads folder stays near-empty without
+The `cron` syntax means the job runs at 8:00 UTC every day. I store sensitive keys in GitHub Secrets, never in the code itself.
+
+## Self-hosted n8n for visual workflows
+
+When I need to connect more than two services, I use n8n. I run it in Docker on a Raspberry Pi that sits on my desk. Because it is self-hosted, there are no per-execution fees and no account limits.
+
+A typical workflow: watch a specific Gmail label, parse the attachment, upload it to a personal Nextcloud instance, and post a message to a private Matrix room. I built it once, and it runs continuously. The only maintenance is updating the Docker image occasionally.
