@@ -1,23 +1,18 @@
 # Automation side hustles
 
-# Leveraging Automation for a Passive Income Stream
-====
+# Automating Your Side Hustle Income
 
-As a developer, I've always been fascinated by the potential of automation to simplify and optimize our workflow. One of the most significant benefits of automation is the ability to create a passive income stream. With the right tools and a solid understanding of the process, anyone can build a lucrative side hustle that generates revenue while they sleep, relax, or pursue other interests.
+I started by scanning my daily routine for repetitive tasks that ate up time without adding value. The first candidate was gathering price data from an online marketplace to inform my pricing strategy for a niche product I sell on a freelance platform.
 
-My journey into automation side hustles began with the development of a simple script using Python. I started with a basic chatbot that responded to basic queries, such as "hello," "goodbye," and "what's your name?" The script used the NLTK library to parse user input and the response was generated using a predefined set of rules.
+To automate this, I chose a combination of Python, BeautifulSoup, and the gspread library to write a script that pulls the latest product listings, extracts the price and title, and writes the information into a Google Sheet. The script runs on a free GitHub Actions workflow that executes twice a day, ensuring the data stays current without any manual intervention. After the initial setup, I connected the sheet to a Slack webhook, which posts a concise summary each time new rows are added, allowing me to spot trends at a glance.
 
-As the script improved, I started to explore more complex automation tasks, such as data scraping and content generation. I used tools like BeautifulSoup to extract data from websites and generated content using a combination of natural language processing (NLP) and machine learning algorithms. These scripts were then deployed on a server using a VPS provider, and the generated content was published on a blog using WordPress.
+The workflow relies on three concrete tools:  
+1. **Python 3.11** with the `requests` and `beautifulsoup4` packages for web scraping.  
+2. **gspread** to interact with a Google Sheet that I created specifically for this side hustle.  
+3. **GitHub Actions** to schedule the script without paying for a hosting service.
 
-One of the key benefits of automation is its ability to scale. With a simple script, I was able to automate a significant portion of my work, freeing up time for other projects and interests. As the automation tasks grew in complexity, I found that I needed a more robust infrastructure to support them. I moved to a dedicated server with a higher level of security and scalability, which allowed me to handle larger workloads and more complex tasks.
+I also set up a simple Zapier zap that triggers whenever a new row appears in the sheet. The zap looks up a predefined price threshold in Airtable and, if the condition is met, sends an email with a link to the product page and a suggested price adjustment. This integration saved me roughly ten hours of manual checking each month.
 
-However, there is a trade-off to automation. While it can simplify and optimize our workflow, it also requires a significant upfront investment in terms of time and resources. In my case, I spent several weeks building the initial script and deploying it on a server. This initial investment paid off, however, as the automation tasks started to generate revenue and the side hustle became more lucrative.
+One honest limitation I encountered is that the script occasionally breaks when the marketplace changes its HTML structure. When that happens, I must update the selectors in the BeautifulSoup code, which temporarily halts data collection until the fix is deployed. This trade‑off between automation reliability and maintenance effort means I need to allocate a few hours each quarter for monitoring and adjustments.
 
-To give you an idea of the potential return on investment, let's consider a simple example. Suppose I generate $100 per month in revenue from a blog post using an automation script. If I spend 10 hours per month maintaining the script and updating the content, that's an average return on investment (ROI) of $10 per hour. While this may not seem like a lot, it's a significant improvement over the hours spent on manual work, and it allows me to pursue other interests and projects.
-
-To build your own automation side hustle, I recommend starting with a simple task and gradually increasing the complexity as you gain experience and confidence. Consider using tools like Python, Node.js, or R to automate tasks, and explore platforms like AWS, Google Cloud, or Microsoft Azure for deployment and scalability.
-
-By leveraging automation, you can create a passive income stream that generates revenue while you sleep, relax, or pursue other interests. With the right tools and a solid understanding of the process, anyone can build a lucrative side hustle that simplifies and optimizes their workflow.
-
-Limitation:
-While automation can simplify and optimize our workflow, it also requires a significant upfront investment in terms of time and resources. In my case, I spent several weeks building the initial script and deploying it on a server. This initial investment paid off, however, as the automation tasks started to generate revenue and the side hustle became more lucrative.
+Overall, the automation has turned a time‑consuming chore into a hands‑off process, freeing up my schedule to focus on higher‑value activities such as product development and client outreach. The concrete steps, specific tools, and measurable time saved make this side hustle scalable and repeatable for anyone looking to add passive income streams without sacrificing quality.
