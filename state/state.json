@@ -32,11 +32,11 @@
   "last_commit": "c59bfa862216e904993a958d617bdb3684042709",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "hail mary movie malayalam review",
-    "until": 0,
-    "started_by": "wordpress",
+    "topic": "Replying to a comment is much harder now \ud83d\ude16 [discuss]",
+    "until": 1798232802.577153,
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -169,10 +169,10 @@
     "hail-mary-movie-malayalam-review": 1798211095.610926
   },
   "warmup": {
-    "last_run": "2026-12-25 14:39",
-    "spent": 7,
-    "queue_posts": 0,
-    "bank_posts": 0
+    "last_run": "2026-12-25 15:07",
+    "spent": 13,
+    "queue_posts": 6,
+    "bank_posts": 7
   },
   "posting_pause": false,
   "initial_fill_done": true,
