@@ -32,12 +32,11 @@
   "last_commit": "10f4faaa93dd2395153e2228316728676aaa45b3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "India, U.S. and eight other nations sign declaration to safeguard AI supply chains - News On AIR",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "Suspected AI hack compromises data of 860,000 travellers to South Korea - Al Jazeera",
+    "until": 1798246599.0941372,
+    "started_by": "hashnode",
     "used_by": [
-      "devto",
-      "nostr"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
