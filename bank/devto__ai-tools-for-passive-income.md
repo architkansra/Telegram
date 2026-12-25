@@ -1,62 +1,55 @@
 # AI tools for passive income
 
-# Building a Hands-Off Content Pipeline With AI Tools
+# Building AI-Assisted Passive Income Streams
 
-I run a small network of niche informational sites that earn money through display ads and digital product sales. The entire operation runs on a loop I built once and check once every couple of weeks. Here is how the system works, what tools I use, and where it breaks down.
+I run three small digital products that bring in a few hundred dollars each month with minimal upkeep. None of them required a full-time development team. Each one uses AI tools to handle the repetitive production work—writing, image generation, voice synthesis, or code scaffolding—while I handle strategy, quality control, and distribution.
 
-## The Core Idea
+Here is the exact stack I use and how each piece fits into a passive-income workflow.
 
-The goal is not to replace writing. It is to remove the manual labor of moving words from a document to a live page that earns money. I use AI to draft the content, an automation platform to move it, and a simple storefront to collect payment. Once the pipeline is built, adding a new product is mostly a matter of feeding it a topic and clicking one button.
+## 1. Niche affiliate content with AI writing
 
-## Tools in the Stack
+I operate a content site in a narrow B2B niche. Instead of writing every article from scratch, I use an LLM API to generate first drafts. My workflow is:
 
-- **OpenAI API** for drafting articles and rewriting meta descriptions
-- **Airtable** as the content database and queue
-- **Make.com** for the automation logic between Airtable, the AI, and the website
-- **WordPress** as the publishing endpoint
-- **Gumroad** for delivering paid PDFs and email capture
+1. Export a keyword list from a standard SEO tool.
+2. Feed each keyword into a prompt template that asks for an outline, then a 1,200-word draft with specific subheadings.
+3. Paste the draft into a document editor, cut the fluff, add real examples from my own experience, and insert affiliate links.
+4. Publish and schedule.
 
-I chose these because they have stable APIs and do not require maintaining my own server infrastructure.
+The AI handles the blank-page problem. I spend about 30 minutes editing per article instead of three hours writing. At one article per weekday, that is roughly ten hours of production time a month. The site earns through affiliate commissions and display ads. The income is not immediate, but once an article ranks, it keeps working without daily intervention.
 
-## The Workflow Step by Step
+## 2. Print-on-demand graphics with AI image generation
 
-### 1. Maintain a topic queue in Airtable
+I sell simple graphic designs on print-on-demand marketplaces. I use Midjourney to generate base illustrations, then clean them up in a vector editor before uploading.
 
-I keep a base with four columns: Topic, Keyword, Draft, and Status. When I want a new article, I add a row with a keyword like "how to clean a mechanical keyboard" and set the status to "Pending." I never write the first draft in a word processor anymore. The base is the single source of truth.
+My process:
 
-### 2. Generate the draft with a prompt template
+- Generate 20 variations of a design concept.
+- Select the three strongest compositions.
+- Remove backgrounds and convert to SVG.
+- Upload to three print-on-demand platforms with different product catalogs.
 
-My prompt looks like this:
+I do not chase trending aesthetics. I focus on evergreen verticals—office humor, niche hobby icons, and minimalist seasonal designs. Each upload takes under an hour. A design that sells once a month across mugs, t-shirts, and tote bags adds up to a small recurring check. The marketplace handles fulfillment, shipping, and customer service.
 
-```
-Write a 700-word beginner-friendly article about {{Keyword}}.
-Use H2 headings for each major step.
-Include a short introduction, three to five actionable steps, and a conclusion.
-Do not include a date or any reference to current events.
-Tone: practical and direct.
-```
+## 3. Faceless video content with AI voiceovers
 
-I run this through the OpenAI API and paste the result into the Draft column. The output usually needs light editing for factual accuracy, especially around product names or version numbers, but it saves me from staring at a blank page.
+I maintain a small channel of tutorial-style videos that explain software features. I do not appear on camera. I write the script, generate the voiceover with ElevenLabs, and pair it with screen recordings and AI-generated B-roll.
 
-### 3. Automate the hand-off to WordPress
+Steps:
 
-In Make.com, I built a scenario that watches the Airtable base. When a record changes to "Ready," the scenario:
+- Script the video in a plain text file.
+- Generate audio using a consistent voice model so every video sounds like the same narrator.
+- Record the screen walkthrough.
+- Edit audio and video together in a basic editor.
+- Upload and optimize the title and description.
 
-1. Pulls the Draft and Topic fields
-2. Sends the draft to the OpenAI API again for a meta title and meta description under 60 and 160 characters respectively
-3. Creates a new WordPress post via the REST API with the title, body, meta fields, and a featured image pulled from a free stock photo API
-4. Updates the Airtable record to "Published" and stores the post URL
+These videos earn through platform partner programs and affiliate links to the tools being demonstrated. Because the content is tutorial-based, it remains searchable for years. A single video that ranks for a common software question can generate views long after it is published.
 
-The whole transfer takes about thirty seconds. I do not copy-paste between tools.
+## 4. Micro-SaaS with AI-generated code scaffolding
 
-### 4. Bundle and monetize
+I built one small utility app that solves a single problem for freelancers. I used GitHub Copilot to write boilerplate code, generate API integration stubs, and create unit tests. I did not use AI to build the entire product, but it cut the initial development time roughly in half.
 
-Every four to six articles on a related topic, I use AI to combine them into a short PDF guide. I upload the PDF to Gumroad, set a price between $5 and $12, and embed the product link inside the related WordPress articles. The articles bring in ad impressions; the PDFs bring in direct sales. Both continue earning without new work after publication.
+The app charges a flat monthly subscription. AI tools also help me write customer support templates and generate SQL queries for basic analytics. Because the app has a narrow scope, maintenance is minimal. I spend maybe two hours a month on it.
 
-### 5. Refresh on a schedule
+## The honest limitation
 
-I set a reminder to review the top ten pages by traffic once per quarter. If a tool I referenced changed its interface, I update the screenshot and the step. AI helps me rewrite the outdated sections quickly, but I do not automate the review because factual drift is where these sites lose credibility.
-
-## Realistic Numbers
-
-A single article in this pipeline costs roughly $0.04 to $0.12 in API tokens, depending on length. Building the Make
+AI is excellent at producing volume, but it is mediocre at trust. Readers and buyers can tell when content is generic, and platforms are increasingly able to detect low-effort AI output. Every dollar I make from these streams comes from work that I personally
