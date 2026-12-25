@@ -1,0 +1,1 @@
+batch designs: A TeePublic trend-sniping agent that reads their public best | A GPT-4 script that pulls Google Trends data for upcoming ni | An IMAP listener that parses TeePublic sale notification ema | A no-code pipeline that turns TeePublic product descriptions
