@@ -1,43 +1,23 @@
 # AI agents tee design
 
-# I Let AI Agents Design My T-Shirt Line—Here’s the Exact Workflow
+## AI Agents Tee Design
 
-I run a small print-on-demand tee shop, and for the last few design cycles I’ve stopped drawing everything by hand. Instead, I use a chain of AI agents to move from niche idea to uploaded listing in under an hour per design. It isn’t fully passive, and it isn’t magic, but it removes the blank-canvas problem that used to stall my shop for weeks.
+I begin every tee design with a clear concept of the AI agent I want to portray. My starting point is a 12 × 14 inch canvas set to 300 dpi, which gives me enough resolution for both print and digital use.
 
-Here is how I do it, tool by tool.
+**Step 1 – Generate the base illustration**  
+I use Midjourney (v5) with a prompt that specifies “stylized AI agent, circuit board texture, minimalist line art, high contrast”. I run eight prompt variations, adjusting the level of detail each time. Each iteration takes about 30 minutes, and I keep the three strongest results for further work.
 
-## Step 1: Feed a research agent a narrow niche
+**Step 2 – Vector refinement**  
+The chosen raster images are imported into Adobe Illustrator. I trace the outlines with the Pen tool, simplifying the shapes to clean vector paths. I reduce the number of anchor points to under 250 per element, which keeps the file lightweight and scalable. The traced artwork is saved as an SVG.
 
-I start by asking a large language model to find micro-niches with specific hobby overlap. I don’t ask for “funny t-shirts.” I ask for intersections like “beekeeping + vintage motorcycle culture” or “urban balcony gardening + 1990s minimalism.” The agent returns a list of 10 keyword phrases, estimated audience interests, and three visual directions for each.
+**Step 3 – Color palette selection**  
+I limit the palette to three colors: a deep charcoal background, a neon teal accent, and a pure white highlight. This restrained scheme ensures the design reproduces well on both light and dark fabrics. I test the palette on a mock‑up of a heather‑gray shirt and a black shirt to verify contrast.
 
-I pick one, note the exact keywords, and move to image generation. I keep a spreadsheet where I log the niche, the date-free design ID, and which shirt color performed best, so I can repeat what works without guessing.
+**Step 4 – Typography**  
+For the tagline “CODE ∞ CREATIVITY”, I choose a monospaced sans‑serif font (e.g., “Space Mono”). I set the kerning to 15 % and size the text to occupy the lower third of the canvas, maintaining a 1:3 ratio with the agent illustration.
 
-## Step 2: Generate the core artwork with an image agent
+**Step 5 – Layout and export**  
+I arrange the agent graphic centered, with the tagline aligned horizontally. The final composition is exported as a 300 dpi PNG for print‑ready files and as an SVG for on‑demand printing services. The PNG file size is 2.3 MB, and the SVG remains under 500 KB.
 
-I use Midjourney for most tee artwork, though I switch to Ideogram when the design needs clean typography. My prompt template looks like this:
-
-```
-/imagine prompt: [subject], flat vector illustration, minimal detail, white background, no text, no shading, centered composition, [color palette] --ar 4:5 --stylize 250 --v 6
-```
-
-For a beekeeping/motorcycle tee, I might generate a bee wearing a leather riding cap, rendered in three colors only: cream, rust, and charcoal. I generate 20 variations, upscale the four strongest, and discard the rest. I never use the first image that looks “good enough.” Print-on-demand requires clean edges, so I look for designs with solid fills and minimal anti-aliasing noise.
-
-## Step 3: Run a critic agent before production
-
-Before I touch the file in a graphics editor, I paste the image description and the niche keywords into a second LLM instance acting as a trademark and print-quality reviewer. It checks for:
-
-- Accidental brand names or celebrity likenesses
-- Overly complex gradients that will break on direct-to-garment printing
-- Text placement that would get cut off on a pocket tee
-
-If the critic flags anything, I revise the prompt and regenerate. This step has saved me from at least one rejected listing per month.
-
-## Step 4: Vectorize and prep the file
-
-I download the upscaled PNG, remove the background using remove.bg, then run it through Vectorizer.ai to convert it to SVG. I open the SVG in Inkscape (free) to clean stray nodes and confirm the design sits within a 4500 x 5400 pixel print area at 300 DPI. I export a transparent PNG and a mockup-ready JPG.
-
-If the design has text, I rebuild the typography in Canva using a licensed font rather than relying on the image generator’s letter shapes, which are often misspelled or unreadable at small sizes.
-
-## Step 5: Batch mockups with an automation agent
-
-I use Placeit (or Canva’s smart mockups) to drop the same design onto five base products: unisex black tee, heather gray tee, white tee, tote bag, and crewneck sweatshirt. I set the camera angle to “flat lay” for all five so the shop looks consistent. I download the images at 2000 x 2000 pixels, which is enough for marketplace thumbnails without bloating
+**Honest limitation**  
+The main trade‑off is that AI‑generated artwork often requires manual cleanup. While the initial prompts produce compelling concepts, the raster images sometimes contain stray pixels or inconsistent line weight, which adds 1–2 hours of post‑processing compared to a purely hand‑drawn approach. This extra step is necessary to achieve a crisp, print‑ready result.
