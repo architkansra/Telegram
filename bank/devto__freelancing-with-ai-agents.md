@@ -1,59 +1,49 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents  
+# Freelancing with AI Agents
 
-I have built a sustainable freelance practice by pairing my expertise with AI agents that handle repetitive, data‑driven tasks. Below is the exact workflow I follow, the tools I use, the rates I charge, and the single trade‑off I manage every day.
+I started offering AI‑driven services after discovering how quickly a well‑crafted agent can handle repetitive client work. My first contract was for a small e‑commerce store that needed product descriptions generated from supplier CSV files. I charged $120 per hour and delivered the initial batch of 200 descriptions in 5 hours, netting $600 after API costs.
 
-## Define the service niche  
+## Define a concrete service
 
-I focus on three high‑demand areas:  
+I focus on tasks that are rule‑based and data‑heavy:  
+- PDF to Markdown conversion for legal firms.  
+- Lead extraction from LinkedIn profiles and enrichment with company data.  
+- Automated email drafting for sales teams using template variables.
 
-1. **Content generation** – blog posts, SEO articles, and social‑media captions.  
-2. **Data extraction and cleaning** – pulling figures from PDFs, scraping web tables, and normalizing CSV files.  
-3. **Automated report creation** – weekly performance dashboards for marketing clients.  
+Each service has a clear input‑output contract, which makes pricing transparent and reduces scope creep.
 
-For each niche I list the exact prompts the AI agent must follow, the input formats it accepts, and the output structure I require. This specificity eliminates ambiguity and speeds up delivery.
+## Choose the right tool stack
 
-## Set up the AI agent stack  
+I built my workflow with the following components:  
 
-I run the agents on a local Python 3.11 environment with the following libraries:  
+- **Python 3.11** as the language.  
+- **LangChain** for chaining prompts, memory, and external tools.  
+- **OpenAI GPT‑4** via the API (cost $0.02 per 1,000 tokens).  
+- **Pandas** for data manipulation and **FastAPI** to expose a lightweight HTTP endpoint for clients.
 
-- **LangChain** for chaining prompts and memory.  
-- **OpenAI API (gpt‑4)** for language‑heavy tasks.  
-- **Claude 3** for summarization when lower latency is needed.  
-- **Pandas** and **NumPy** for data manipulation.  
+I keep the code in a GitHub repository, use a virtual environment, and store secrets in a `.env` file. This setup costs virtually nothing beyond the API usage.
 
-I store the code in a private GitHub repository, use Jupyter Notebooks for rapid prototyping, and deploy the scripts as Docker containers on a modest VPS. This setup costs roughly $15 per month in hosting fees.
+## Build the agent step by step
 
-## Automate the workflow with Make.com  
+1. **Prompt engineering** – I write a concise system prompt that tells the model to read the input file, extract the required fields, and output JSON. I test the prompt with a few sample inputs and iterate until the output is consistent.  
+2. **Chain construction** – I use a `SequentialChain` that first calls a PDF parsing tool (PyPDF2) and then passes the extracted text to the LLM.  
+3. **Error handling** – I wrap the LLM call in a try/except block and fall back to a simple regex script if the model fails to produce the expected JSON schema.  
+4. **API wrapper** – I expose the agent through FastAPI, allowing clients to POST a file and receive the processed JSON in seconds.
 
-I connect the AI scripts to Make.com (formerly Integromat) to create end‑to‑end pipelines:  
+## Pricing and time management
 
-- A Google Drive folder drops a new PDF → Make.com triggers the PDF‑to‑text module → the AI extracts key metrics → Pandas cleans the data → a Notion page is updated automatically.  
+I bill per project rather than per hour to simplify invoicing. A typical PDF‑to‑Markdown job takes about 3 hours of my time (including prompt tweaking and client review). I price these jobs at $360, which covers my hourly rate and leaves a $100 margin after the API cost (≈ $6 for 300,000 tokens).  
 
-These automations cut manual hand‑off time from an average of 4 hours per project to under 30 minutes.
+I allocate 8 hours per week to client work, which translates to roughly 2–3 projects. This schedule lets me maintain a steady income while keeping other freelance commitments.
 
-## Acquire clients and set pricing  
+## Workflow and client communication
 
-I list my services on Upwork and directly on LinkedIn, using a concise portfolio that shows sample outputs and the exact tools used. My rates are:  
+- **Kick‑off call** – I ask the client to describe the desired output format and any edge cases.  
+- **Prototype** – I deliver a small sample (e.g., 5 rows) within 24 hours to confirm that the agent meets expectations.  
+- **Full delivery** – After approval, I run the agent on the complete dataset and send the final files.  
+- **Review** – I ask the client to flag any inconsistencies; I manually correct them before the final invoice.
 
-- **Content pieces**: $0.12 per word, typically 800‑word articles → $96 per article.  
-- **Data cleaning projects**: $500 flat fee for up to 10 GB of raw material.  
-- **Report automation**: $200 per dashboard, with a recurring $50 maintenance retainer.  
+## One honest limitation
 
-These numbers are based on market research I conducted years ago; they have remained stable because the value proposition is clear and the delivery time is predictable.
-
-## Quality control and limitation  
-
-The single trade‑off I accept is the need for human verification. AI agents can hallucinate figures or misinterpret nuanced language, especially when dealing with proprietary data formats. To mitigate this, I run a two‑step review:  
-
-1. **Automated sanity checks** – scripts that flag outliers, missing keys, or syntax errors.  
-2. **Manual spot‑check** – I review 10 % of the output, focusing on critical numbers and headline statements.  
-
-This extra step adds roughly 15 minutes per project but ensures reliability, which is essential for retaining long‑term clients.
-
-## Scale and diversify  
-
-With the automation in place, I can handle up to five concurrent projects without sacrificing turnaround time. I reinvest a portion of each payment into acquiring new AI models (e.g., newer diffusion models for image‑based content) and expanding into adjacent services such as video caption generation.  
-
-By keeping the toolset lean, the pricing structure transparent, and the quality process consistent, I maintain a freelance business that remains profitable and adaptable, regardless of when the article is read.
+The biggest trade‑off is the need for manual quality control. AI agents can produce plausible‑looking errors — missing fields, incorrect formatting, or off‑topic content. In my experience, about 10 % of the output requires re‑work, which eats into profit and adds to the client’s review time. To mitigate this, I build a lightweight validation
