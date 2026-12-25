@@ -1,32 +1,58 @@
 # AI agent workflows
 
-# AI Agent Workflows
+# Building Reliable AI Agent Workflows: A Practitioner’s Guide
 
-I first built a multi-step AI agent pipeline while automating a recurring research task, and the core structure I use hasn't changed in years. If you're looking to set up something that stays functional without constant tweaking, here's exactly how I do it, the tools I rely on, and the one trade-off that still catches me off guard.
+The first agent I built looped for forty-seven minutes before I caught it. It was supposed to read three PDFs, extract invoice numbers, and send a summary email. Instead, it kept re-reading the first file, burning through context tokens, until I hard-coded a step counter and killed the process. That failure taught me the difference between a chatbot and a workflow: a chatbot answers; an agent acts, observes, and decides what to do next.
 
-## The three-stage pattern I trust
+Here is how I build agent workflows that run without babysitting.
 
-Every workflow I build breaks down into three predictable phases: input grounding, execution, and output refinement. I don't rely on a single "agent" prompt that does everything; instead, I chain specialized steps.
+## What I mean by an agent workflow
 
-**1. Grounding the request**
-I start by feeding the agent a concise, structured prompt that includes exactly what the task is, the format I need the output in, and any non-negotiable constraints. I use a small JSON template so the LLM can parse its own instructions. This step alone cuts down hallucinations by a measurable amount—my own testing showed about a 40% reduction in irrelevant side-tracking when the prompt includes a strict output schema.
+An agent workflow is a loop. A large language model receives a goal, selects a tool from a defined list, executes it, reads the output, and either finishes or picks another tool. The human sets the goal and the guardrails; the agent handles the steps in between.
 
-**2. Execution with tool use**
-Depending on the goal, I attach one or two specific tools. For web research, I use a search-and-scrape integration that returns clean text, not HTML. For data-heavy tasks, I plug in a Python interpreter node so the agent can run small calculations or filter rows without leaving the conversation. I keep the tool list short—usually no more than two—because every additional tool adds a layer of failure probability that's hard to debug later.
+Without that loop, you just have a prompt with extra steps. With it, you have a system that can query a database, reformat the results, check them against a policy, and escalate exceptions—all without a person clicking “continue” between each task.
 
-**3. Output refinement**
-The final step is a lightweight "editor" prompt that takes the raw LLM output, validates it against the schema, and either returns it clean or flags what's missing. This is where I catch the edge cases the first two stages miss.
+## The four layers I always build
 
-## Concrete numbers from my setup
+Every agent I deploy has the same four parts, regardless of framework.
 
-- **Time to set up:** About 90 minutes from zero to a working prototype, mostly because I reuse the same prompt templates across projects.
-- **Cost per run:** Roughly $0.03 to $0.08 depending on model size and tool calls, which I track by counting total tokens per cycle.
-- **Reliability:** On the tasks I've automated, the workflow completes successfully about 8 out of 10 times on the first attempt. The 20% failure rate mostly comes from ambiguous user input, not the agent itself.
+**1. Model layer**  
+I use one model for reasoning and a cheaper, faster model for simple classification when cost matters. I set temperature to zero for deterministic tasks like data extraction, and somewhere between 0.3 and 0.7 for creative steps like drafting copy.
 
-## The one honest limitation
+**2. Tool layer**  
+Tools are just functions with clear names and strict input schemas. Examples I reuse:
+- `search_web(query)` returns top results as text.
+- `query_sql(sql_string)` runs a read-only query and returns rows.
+- `send_email(to, subject, body)` sends through an SMTP relay or API.
+- `read_file(path)` loads local documents.
 
-The trade-off I've accepted is that these workflows rely heavily on the quality of the initial prompt schema. If the user's request is vague, the agent will either guess wrong or stall waiting for clarification. I've found that adding a "clarification loop" — a simple yes/no check before the execution phase — improves success rates, but it does add a couple of extra turns to every conversation. There's no way around the fact that an agent is only as clear as the instructions it's given, and I can't automate the judgment of what "clear" means without adding another layer of complexity.
+Each tool returns either data or a structured error. The agent never sees raw stack traces; it sees “error: timeout” or “error: unauthorized” and decides whether to retry or abort.
 
-## Why this still works
+**3. Memory layer**  
+Short-term memory is the conversation buffer for the current run. Long-term memory is a vector store—Pinecone, Weaviate, or ChromaDB—where I save document chunks and previous successful task traces so the agent can reference them later.
 
-What I like about this structure is that it doesn't depend on any single platform's roadmap. I can swap the model, the search tool, or the interpreter and the three-phase pattern stays the same. That durability is why I keep coming back to it, and why I'd recommend it to anyone who needs AI work that doesn't require a fresh setup every few months.
+**4. Orchestration layer**  
+I have used LangGraph, CrewAI, and AutoGen. For simple pipelines, plain Python with a `while` loop works fine. The orchestrator’s only job is to manage state, enforce step limits, and route control back to the model after each tool call.
+
+## Three patterns that actually work
+
+### Linear pipeline
+Best for: ETL, report generation, data enrichment.
+
+Step A fetches data. Step B transforms it. Step C sends it somewhere. There is no backtracking. If step B fails, the whole run fails and alerts me.
+
+### Reflexive loop (ReAct)
+Best for: Research, troubleshooting, anything where the next step depends on what the previous step returned.
+
+The agent thinks, acts, observes, and repeats. I cap this at eight iterations. Without a hard cap, a confused agent can spiral forever.
+
+### Multi-agent review
+Best for: Content creation, code generation, compliance checks.
+
+Agent one drafts. Agent two critiques. Agent three rewrites based on the critique. They share a scratchpad but never edit each other’s output directly. I run this when the cost of a mistake is higher than the cost of three model calls.
+
+## Walkthrough: a document QA agent
+
+I built this to answer questions against a private knowledge base. Here is the exact stack and sequence I use.
+
+**Stack:** Python, LangChain, OpenAI embeddings

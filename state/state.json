@@ -42,10 +42,6 @@
     ]
   },
   "topic_blocklist": {
-    "first-photos-of-the-ai-wedding-are-here-openai-shares-pictur": 1798111731.4040842,
-    "ai-model-improves-testicular-torsion-diagnosis-on-ultrasound": 1798112205.7225287,
-    "capability-institutions-and-gendered-ai-transitions-in-india": 1798116233.6494977,
-    "is-ai-moving-beyond-the-transformer-ieee-spectrum": 1798119554.4501913,
     "testing-ai-systems-same-techniques-on-a-different-landscape-": 1798122304.023666,
     "ai-s-year-of-uncertain-funding-wsj": 1798122576.216854,
     "rs-535-crore-in-expenses-rs-45-crore-revenue-sarvam-ai-s-big": 1798125431.7290792,
@@ -168,7 +164,8 @@
     "ai-in-india-why-the-humanities-must-shape-its-future-frontli": 1798187645.148132,
     "nagaland-state-lottery-result": 1798187731.3676841,
     "opus-had-silently-removed-full-protein-sequences-from-our-mu": 1798191713.730453,
-    "south-korea-says-suspected-ai-hack-exposes-data-of-860-000-t": 1798197795.2769248
+    "south-korea-says-suspected-ai-hack-exposes-data-of-860-000-t": 1798197795.2769248,
+    "amazon-opens-door-to-ai-shopping-assistants-despite-ad-reven": 1798207564.8691492
   },
   "warmup": {
     "last_run": "2026-12-25 13:44",
