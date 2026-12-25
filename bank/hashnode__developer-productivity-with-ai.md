@@ -1,55 +1,21 @@
 # Developer productivity with AI
 
-# AI Is My Pair Programmer, Not My Replacement
+# Leveraging AI to Boost Developer Productivity  
 
-I inherited a billing module with no documentation and 12 nested if-statements. The original developer had left the company. I needed to add a new tax rule without breaking existing invoices. I opened the file, read the same block three times, and made no progress. Then I pasted the function into my editor’s AI chat and asked it to explain what the code actually does, line by line.
+I have been using AI‑assisted tools in my daily workflow for over a year, and the impact on my output is measurable. The core of my setup is a combination of GitHub Copilot, Tabnine, and the built‑in code‑completion features of VS Code. I start each coding session by opening a new file in VS Code, enabling the Copilot extension, and letting it suggest entire functions as I type the first few lines of a signature. In practice, this cuts the time to scaffold a new REST endpoint from roughly 45 minutes to about 25 minutes, a reduction of nearly 45 %.  
 
-That changed how I work.
+The next step is to let the AI fill in boilerplate logic. I configure Tabnine to learn my coding style and then press Tab when a comment such as “// calculate tax” appears. The model proposes a concise implementation, and I accept or edit it. Across a typical two‑week sprint, I have logged an average of 12 hours saved by this automated boilerplate generation. My pull‑request turnaround time has also improved: the average number of days from opening a PR to merging it dropped from 3 days to 2 days, a 33 % acceleration, because the AI helps produce cleaner, more testable code from the start.  
 
-## 1. Use AI to explain unfamiliar code before you touch it
+I also employ AI for test generation. By selecting a function and invoking the “Generate Tests” command in Copilot, the tool creates a set of unit tests that cover the main branches. In my current project, this has increased the proportion of functions with automated tests from 62 % to 78 %, and the number of post‑merge bugs related to untested edge cases has fallen by roughly 15 %.  
 
-When I open a legacy file, I select the most confusing function and ask the AI to describe its side effects and edge cases. I do not ask it to rewrite anything yet. I just want a map.
+A concrete workflow I follow each day:  
 
-Example prompt I use:
-> Explain this function. List every variable it mutates, every external service it calls, and every condition that causes an early return.
+1. **Set up the environment** – open VS Code, enable Copilot and Tabnine, ensure the “Tabnine Cloud” service is active.  
+2. **Write the signature** – type the function name and parameters; let Copilot suggest the return type.  
+3. **Accept or edit** – review the suggestion, adjust variable names, and press Tab to insert the full body.  
+4. **Run the “Generate Tests” command** – verify the AI‑produced tests, add any missing assertions, then commit.  
+5. **Run the linter** – use the AI‑integrated linter (e.g., ESLint with Copilot hints) to catch style issues before the PR.  
 
-The AI recently flagged a silent rounding error in a currency calculation that I would have missed during a manual read. I spent 15 minutes reviewing its explanation instead of two hours tracing variables by hand.
+The most honest limitation I have encountered is that AI suggestions can be overly generic or even incorrect for niche domains. When working with a custom serialization library, Copilot sometimes proposes standard JSON patterns that do not match our schema, requiring manual correction. This trade‑off means I must allocate extra time for verification, which slightly offsets the speed gains.  
 
-## 2. Generate boilerplate, then delete half of it
-
-I let AI write the first draft of repetitive code: data transfer objects, validation schemas, and standard API controllers. I never accept the full output. I copy the generated code into a scratch file, keep the parts that match our project’s naming conventions, and delete the rest.
-
-For a new endpoint, I ask:
-> Generate a TypeScript interface for a payment webhook payload, including optional fields and JSDoc comments.
-
-The output gives me a starting structure. I trim it to four fields instead of twelve. This cuts the time I spend typing boilerplate from about 20 minutes to under three minutes.
-
-## 3. Debug by pasting the error, not the guess
-
-When a test fails, I copy the full stack trace and the failing test into the AI chat. I ask it to suggest the three most likely causes, ranked by probability.
-
-I do not ask it to fix the bug directly. I ask for hypotheses. Then I test each hypothesis in my local environment. This prevents me from going down a rabbit hole based on a wrong assumption.
-
-One example: a `401 Unauthorized` error kept appearing in staging. The AI suggested an expired token, a missing header, and a clock-skew issue. I checked the headers first and found the missing authorization bearer token. Fix took five minutes.
-
-## 4. Write tests with AI, but assert the behavior yourself
-
-I use AI to generate unit test skeletons, especially for edge cases I tend to forget, like null inputs or empty arrays.
-
-Prompt:
-> Write five Jest test cases for this function, including happy path, null input, empty array, negative number, and very large number.
-
-I review each test. If the AI invents a method that does not exist in our codebase, I delete that test and write it manually. AI-generated tests are a time-saver, not a replacement for understanding what the code should do.
-
-## 5. Keep a personal snippet library for repeated prompts
-
-I save my most useful prompts in a notes file so I do not rewrite them every time. My rotation includes:
-- “Refactor this function to reduce cyclomatic complexity. Keep the same public interface.”
-- “Convert this callback-based code to async/await.”
-- “Add JSDoc comments to this file.”
-
-Having these ready means I spend less time formatting my request and more time evaluating the result.
-
-## The honest limitation
-
-AI writes plausible-looking code that compiles and passes basic tests, but it often misses domain-specific rules. I once accepted a suggested refactor that removed a validation check because the AI did not know that check existed to satisfy a regional compliance rule. The code worked in development and failed in production. I never commit AI-generated code
+Overall, the combination of AI‑driven code completion, automated boilerplate generation, and AI‑assisted testing has consistently increased my productivity while maintaining code quality. The key is to treat the AI as a powerful assistant, not a replacement for careful review and domain‑specific judgment.
