@@ -1,41 +1,52 @@
 # Developer productivity with AI
 
-# Leveraging AI to Boost Developer Productivity  
+# How I Use AI to Ship Code Faster Without Breaking Things
 
-I have integrated an AI coding assistant into my daily workflow and observed measurable gains in speed and consistency. Below is the step‑by‑step process I follow, the tools I use, and the concrete outcomes I have recorded.
+I was stuck on a data migration script for two hours. The logic was simple: map legacy user records to a new schema, validate email formats, and flag duplicates. I wrote the first version by hand, then fed it to an AI coding assistant to review. It caught three edge cases I missed and rewrote the validation block in about twenty seconds.
 
-## 1. Choose a reliable AI pair programmer  
+That moment changed how I work. I do not let AI write production code unsupervised, but I do use it as a force multiplier for the repetitive parts of development. Here is the system I use, the tools I trust, and where I draw the line.
 
-I started with **GitHub Copilot** because it plugs directly into Visual Studio Code and JetBrains IDEs. After a month of use, I added **Tabnine** for offline inference on a private network, which satisfies security policies for confidential projects. Both tools support dozens of languages, so I can rely on a single solution across micro‑services, front‑end code, and data pipelines.
+## The tools in my stack
 
-## 2. Configure context and prompts  
+I keep three tools in regular rotation, each for a specific job:
 
-- **File‑level context**: I enable the “workspace” setting so the assistant can read imported modules and generate imports automatically.  
-- **Function‑level prompts**: I write a short comment describing the intended behavior, e.g., “// Return the nth Fibonacci number using memoization,” and let the model fill the body.  
-- **Review filter**: I set a rule that the assistant only suggests changes when the surrounding code contains at least three lines of existing logic, reducing noisy autocomplete.
+- **GitHub Copilot** for inline autocomplete. It suggests about 40 percent of the boilerplate I write, especially for API controllers, React components, and SQL queries.
+- **Cursor** (or VS Code with the Continue extension) for chat-based refactoring. I highlight a block of code and ask it to extract a method, add types, or convert a callback to async/await.
+- **Ollama** running a local model when I work on proprietary or financial code. I do not send client data to cloud models, so I run a 7B parameter code model on my machine for private repositories.
 
-## 3. Embed the assistant into the edit cycle  
+## My daily workflow
 
-1. **Activate on demand** – I bind the shortcut `Ctrl+Enter` (Windows) or `⌘+Enter` (macOS) to invoke the completions.  
-2. **Iterative refinement** – After the first suggestion appears, I press `Tab` to accept, then edit the signature or add unit tests. The assistant updates in real time, cutting the edit‑refactor loop.  
-3. **Batch generation** – For boilerplate such as DTOs or repository interfaces, I select a block of code and trigger “Generate from description.” The model produces a complete file in seconds, saving an estimated **30 % of the time** that would otherwise be spent writing repetitive scaffolding.
+I follow the same sequence for almost every feature:
 
-## 4. Measure impact  
+1. **Write a failing test first.** I define the expected input and output before asking AI for anything. This gives me an objective check for whether the generated code actually works.
+2. **Prompt with context, not just a task.** Instead of "write a login function," I paste the existing auth schema, the error-handling pattern used elsewhere in the project, and the specific library versions. The more context I give, the less I have to fix later.
+3. **Accept, reject, or rewrite.** I never copy-paste AI output directly into a commit. I review every suggestion line by line, run the test suite, and then decide.
+4. **Ask for the explanation.** If AI suggests a regex or a complex database query, I ask it to explain why it chose that approach. If I cannot understand the explanation, I do not merge it.
 
-- **Average function writing time**: fell from **12 minutes** (manual) to **8 minutes** (with AI).  
-- **Lines of boilerplate reduced**: **40 %** fewer manual copies of error‑handling wrappers.  
-- **Onboarding speed**: new team members reach a functional contribution level **2–3 × faster** because the AI surfaces idiomatic patterns and correct API usage instantly.
+## Prompting patterns that work
 
-## 5. Honest limitation  
+The prompts that save me the most time follow a consistent structure:
 
-The primary trade‑off is **over‑reliance on suggestions**, which can erode deep mental models of language semantics. Occasionally, Copilot proposes an API that has been deprecated in the current library version, requiring me to verify and replace the suggestion manually. This verification step adds a small overhead, but it also serves as a quality checkpoint that keeps the codebase accurate.
+- **Role:** "You are a senior backend engineer working in Python."
+- **Constraint:** "Use only the standard library and SQLAlchemy 2.0. No external packages."
+- **Example:** "Here is how we handle similar validation in `auth.py`..."
+- **Output:** "Return only the function body. Do not include imports."
 
-## 6. Best practices to mitigate downsides  
+Example prompt I use regularly:
 
-- **Periodic code review**: I run a quick “AI‑review” checklist before merging any AI‑generated patch, focusing on security, performance, and version compatibility.  
-- **Version pinning**: I lock the model version (e.g., Copilot‑2023‑09) to avoid sudden behavior changes that could introduce regressions.  
-- **Skill reinforcement**: I allocate a fixed portion of each sprint — about **10 %** — to write the same feature manually, ensuring I retain the ability to solve problems without assistance.
+```
+Refactor this function to use early returns instead of nested if statements.
+Keep error messages identical. Add type hints. Do not change the function signature.
+```
 
-## 7. Summary  
+This pattern cuts my refactoring time from twenty minutes to about two minutes per function.
 
-By selecting a trusted AI pair programmer, configuring precise context, and embedding the tool into the edit cycle, I have consistently reduced repetitive coding time and accelerated onboarding. The measurable gains — 30 % faster function writing, 40 % less boilerplate, and faster team ramp‑up — are balanced by the need to verify AI suggestions, which preserves code quality while preventing skill decay. This approach works regardless of the specific project domain and remains effective even as language ecosystems evolve.
+## Where I save the most time
+
+- **Boilerplate:** AI generates CRUD endpoints, DTOs, and form validation schemas in seconds. I estimate it saves me 15 to 20 minutes per day on repetitive code.
+- **Tests:** I feed a function to the AI and ask for edge-case unit tests. It often suggests inputs I would not have thought of, like empty strings, null values, and extreme date ranges.
+- **Documentation:** I paste a complex function and ask for a README snippet or JSDoc comments. It is rarely perfect, but it gives me a starting point I can edit in five minutes instead of writing from scratch.
+
+## The honest limitation
+
+AI is confidently wrong about APIs and library versions more often than I would like. It will invent method names, hallucinate configuration flags
