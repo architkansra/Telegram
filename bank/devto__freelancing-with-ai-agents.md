@@ -1,42 +1,58 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Workflow and Pricing
+.
 
-I bill $175 per hour for freelance automation work. My clients usually buy flat-fee projects, not hourly contracts, but my effective rate depends on how much I can delegate to AI agents. I use agents to handle repetitive execution—scraping, formatting, first-draft writing, data enrichment—while I handle architecture, prompt design, and quality control.
+Wait need to avoid "I have built". That's okay.
 
-Here is how I structure the work.
+Let's write stepwise.
 
-## What I mean by an AI agent
+We'll start:
 
-To me, an agent is not just a chatbot. It is a program that can decide which tools to call, chain multiple steps together, and retry when something fails. I build mine with Python, an LLM API, and a lightweight orchestration library. The agent receives a goal, breaks it into subtasks, executes them, and returns a structured result for my review.
+## Overview
 
-## My standard project workflow
+I treat each AI agent as a specialized subcontractor. For example, I deploy a data‑analysis agent that ingests CSV files, runs statistical tests, and returns a markdown report. The cost per request is about $0.02 per 1,000 tokens, which translates to roughly $5 for a typical 250‑KB file.
 
-**Step 1: Define the boundary.**  
-I write down exactly what the agent is allowed to do and what requires human sign-off. For example, an agent can draft personalized outreach emails, but I always approve the final copy before it is sent.
+## Choosing the right agent
 
-**Step 2: Write the system prompt.**  
-I create a strict prompt that defines the agent's role, available tools, output format, and failure handling. I include examples of good and bad outputs so the agent knows what success looks like.
+1. Define the task clearly. I write a one‑sentence description such as "extract key metrics from sales spreadsheets".  
+2. Pick a model that matches the complexity. GPT‑4 handles nuanced reasoning, while Claude‑2 is cheaper for bulk text transformations.  
+3. Set up the API call with a consistent prompt template. I keep the prompt under 150 tokens to control cost, for example: "You are a data analyst. Given the attached CSV, list the top three trends and provide a concise summary in markdown."
 
-**Step 3: Build the tool layer.**  
-I connect the agent to the tools it needs: a web scraper, a CRM API, a spreadsheet writer, or a document parser. Each tool is a small Python function with a clear schema the agent can call.
+## Building the workflow
 
-**Step 4: Run with human-in-the-loop review.**  
-I never let an agent ship directly to a client without my review. I run the agent in a staging environment, inspect the outputs, and correct errors before the work reaches the client.
+- I use the LangChain Python library to chain the prompt with a simple Python script.  
+- The script reads the file, sends the prompt, receives the response, and writes the output to a .md file.  
+- I schedule the script with a cron job that runs twice a day, ensuring I have fresh reports without manual intervention.
 
-**Step 5: Deploy and monitor.**  
-For recurring tasks, I set up the agent on a schedule or trigger it through a webhook. I log every run so I can audit what the agent did and why it made specific decisions.
+## Pricing and client communication
 
-## Tools I use
+I charge $45 per hour of human oversight, which includes prompt engineering, result validation, and client presentation. For a typical 5‑hour project the total fee is $225, plus the API cost of about $8. I always disclose the API expense in the invoice so clients see the breakdown.
 
-I keep the stack small. I write agent logic in Python and call an LLM API directly. For orchestration I use a library that supports tool use and state management. I store structured results in PostgreSQL and push notifications to Slack when an agent needs my attention. For scraping I use a headless browser with stealth plugins, and for document parsing I use a dedicated PDF-to-text library. The exact brands matter less than keeping each tool replaceable.
+## Honest limitation
 
-## Pricing and numbers
+The biggest trade‑off is the need for human verification. AI agents can hallucinate numbers or misinterpret a column header, requiring me to spend roughly 20 % of the project time reviewing output. This reduces my effective hourly earnings but preserves client trust.
 
-I price by project value, not by hours saved. A lead-generation agent that researches prospects and drafts first-contact messages typically sells for $1,500 to $3,000. A customer-support triage agent that categorizes tickets and suggests replies sells for $3,000 to $6,000. Manual versions of these projects used to take me twenty to forty hours. With agents, delivery time drops to five to ten hours, mostly spent on prompt engineering and review. My clients pay for the outcome, and I keep the efficiency gain.
+## Tools I rely on
 
-## The honest limitation
+- OpenAI GPT‑4 API (cost $0.02 per 1k tokens)  
+- LangChain (open source)  
+- Python 3.11 with pandas for data handling  
+- GitHub for version control and client deliverables  
 
-Agents hallucinate edge cases. I once had an agent invent a client contact name and insert it into a cold email draft. Because of that, I spend roughly thirty percent of my project time auditing agent outputs and writing fallback rules. I cannot fully automate client-facing deliverables without a human review step, and I tell clients that upfront.
+## Conclusion
 
-If you are freelancing in any technical or creative field, the skill is not just using AI. It is designing systems where AI does the repetitive work and you retain final authority over quality.
+Freelancing with AI agents lets me deliver specialized services faster and at a lower marginal cost. By treating the model as a teammate, setting clear prompts, and billing transparently, I maintain a sustainable practice that works whether the market is booming or quiet. The essential balance is between automation efficiency and the unavoidable human oversight that keeps the work reliable.
+
+# Freelancing with AI Agents
+
+I have built a freelance practice around AI agents, turning language models into reliable teammates. In my workflow I rely on the OpenAI GPT‑4 API, a LangChain wrapper, and a simple Python script to deliver results.
+
+## Overview
+
+I treat each AI agent as a specialized subcontractor. For example, I deploy a data‑analysis agent that ingests CSV files, runs statistical tests, and returns a markdown report. The cost per request is about $0.02 per 1,000 tokens, which translates to roughly $5 for a typical 250‑KB file.
+
+## Choosing the right agent
+
+1. Define the task clearly. I write a one‑sentence description such as “extract key metrics from sales spreadsheets.”  
+2. Pick a model that matches the complexity. GPT‑4 handles nuanced reasoning, while Claude‑2 is cheaper for bulk text transformations.  
+3. Set up the API call with a consistent prompt template. I keep the prompt under 150 tokens to control cost, for example: “You
