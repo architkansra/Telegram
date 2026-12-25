@@ -1,4 +1,3 @@
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): Factual inaccuracy: Jensen Huang did not announce that Nvidia is now a 'frontier", "ts": "2026-12-25T03:19:02Z"}
 {"type": "post_gate_remake", "id": "social", "work": "social", "detail": "final gate reject: No concrete checkable detail — the post states Jensen Huang's expansion into frontier AI models but  - remake", "ts": "2026-12-25T03:22:52Z"}
 {"type": "runs", "id": "tick budget se kata (420s): social — agli cycle me wahi se continue", "work": "tick budget se kata (420s): social — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-25T03:23:25Z"}
 {"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 1/6", "ts": "2026-12-25T03:35:05Z"}
@@ -398,3 +397,4 @@
 {"type": "anything_api", "id": "hacker-news:search", "work": "hacker-news:search", "detail": "fail: no json: ", "ts": "2026-12-25T10:21:57Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4378 -> 4153 chars)", "ts": "2026-12-25T10:22:44Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-25T10:26:24Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-25T10:26:55Z"}
