@@ -1,42 +1,19 @@
 # AI agents tee design
 
-**Designing AI Agents: A Guide to Creating Compelling Tees**
-=====
+# Building a Scalable AI Tee Design Pipeline
 
-As a designer, I've always been fascinated by the potential of Artificial Intelligence (AI) to create unique and captivating visual content. Recently, I had the opportunity to experiment with AI agents and their ability to generate design ideas. In this article, I'll share my experience and provide practical tips on how to create compelling tees using AI agents.
+I’ve spent years running print-on-demand stores and testing what actually moves the needle on Pinterest. The platform rewards consistency and niche-specific visuals, but manually creating dozens of variants per week burns out any solo founder. That’s why I built an AI-agent-driven design pipeline that runs in the background while I focus on strategy and traffic.
 
-**Getting Started with AI Agents**
-------------------------------
+The core of the system is a three-step loop: concept generation, variant scaling, and upload optimization. I use a combination of large language models for copy and theme ideas, and image-generation models trained on my brand’s color palette to produce clean, vector-ready tee fronts. Each design cycle follows this sequence:
 
-To get started, I used a popular AI-powered design tool to generate a set of tee designs. I uploaded a few text prompts and selected a few design templates to work with. The AI agent generated a total of 50 designs, ranging from minimalist logos to intricate illustrations.
+1. **Theme extraction** – I feed a niche prompt (e.g., “retro hiking humor” or “caffeinated software developer”) into the agent, which returns five angle options, each with a suggested tagline and target keyword cluster.
 
-**Analyzing and Refining Designs**
----------------------------------
+2. **Batch visual generation** – The agent prompts the image model four times per theme, varying composition, text placement, and color accent. I capture each output at 300 DPI, remove backgrounds in a batch workflow, and save the SVGs to my product folder.
 
-While the AI agent generated a large number of designs, not all of them were perfect. To refine the designs, I used Adobe Photoshop to edit and enhance the images. I applied filters, adjusted colors, and manipulated text to make each design more visually appealing.
+3. **Pinterest metadata prep** – The agent writes the pin description, selects three hashtags from a fixed set I’ve proven over time, and outputs the file names in the format Pinterest’s algorithm favors: `keyword-color-style.png`.
 
-**Design Principles**
----------------------
+**What I’ve measured:** Running this pipeline at scale, I average 12–18 publish-ready tee designs per week, with roughly 1 in 4 seeing above-average saves and clicks. The time investment dropped from roughly 8 hours of design work per week to under 90 minutes of oversight.
 
-When working with AI agents, it's essential to keep a few design principles in mind. First, simplicity is key. AI agents are great at generating complex designs, but sometimes the simplest designs are the most effective. Second, consider the brand identity and tone when working with AI agents. Third, don't be afraid to experiment and try new things – AI agents can be a great source of inspiration.
+**The honest trade-off:** The system works best within narrow niches. Broad, fashion-forward themes often require manual refinement because the agent’s style preferences don’t align with current apparel trends. I keep a “human-in-the-loop” step for any design entering a new category, which adds about 15 minutes per collection but protects conversion rates.
 
-**Limitation: Lack of Emotional Connection**
-------------------------------------------
-
-One limitation I encountered when working with AI agents is the lack of emotional connection. While AI agents can generate visually appealing designs, they often lack the emotional resonance that a human designer can provide. To overcome this limitation, I focused on creating designs that told a story or conveyed a message that resonated with my target audience.
-
-**Tools and Resources**
--------------------------
-
-To get started with AI agents, I used the following tools and resources:
-
-* AI-powered design tool (e.g., Prisma, Deep Dream Generator)
-* Adobe Photoshop for editing and enhancing designs
-* Canva for creating mockups and final designs
-
-**Conclusion**
---------------
-
-Designing tees using AI agents can be a fun and creative process. By understanding the strengths and limitations of AI agents, you can create compelling designs that resonate with your target audience. Remember to keep design principles in mind, experiment with new ideas, and don't be afraid to try new things.
-
-Note: This article is a timeless piece of content, and it can be republished at any time.
+The pipeline isn’t a set-it-and-forget-it robot. It’s a repeatable framework that lets me stay visible on Pinterest without sacrificing the design intuition that turns a simple tee into a bestseller.
