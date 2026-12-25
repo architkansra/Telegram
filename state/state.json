@@ -4,8 +4,8 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798157565.4345675,
-    "article": 1798154302.4694407,
+    "social": 1798206407.8535643,
+    "article": 1798206556.900363,
     "devto": 1798199820.4996839,
     "bluesky": 1798201230.4211257,
     "hashnode": 1798201230.4211257,
@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "95879bb349d1f874d9c0f436d2fc57d178daf844",
+  "last_commit": "079d20b5c84aead436fb94c88ee5ee0a84f61639",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Think that earworm of a song might be AI? Here are 4 ways to tell, according to a music professor. - Mashable",
@@ -37,7 +37,8 @@
     "started_by": "devto",
     "used_by": [
       "devto",
-      "hashnode"
+      "hashnode",
+      "nostr"
     ]
   },
   "topic_blocklist": {
@@ -272,8 +273,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "3216ec8c348b8e5d",
-      "ce4b064f88e48be6",
       "f91d6f4ca06cdb1f",
       "4283ba3380b83605",
       "f613b2949346ebce",
@@ -291,10 +290,13 @@
       "a39cfbf903e582a2",
       "c13a5bc42f9da940",
       "926a389fda95267e",
-      "b050f350a39e945a"
+      "b050f350a39e945a",
+      "7da5ee48725f8a70",
+      "7b6429f3b2c18e51"
     ],
     "social": [
-      "6c521ef2ac985d63"
+      "6c521ef2ac985d63",
+      "d0f1561fdec77f3e"
     ],
     "nostr": [
       "264b1ea4ad8672a0"
@@ -413,28 +415,35 @@
   "today": {
     "date": "2026-12-25",
     "counts": {
-      "social": 1,
+      "social": 2,
       "pinterest": 2,
       "medium": 2,
       "star_subscriptions": 1,
       "teepublic": 1,
       "telegram_channel": 1,
-      "stars_paid_media": 1
+      "stars_paid_media": 1,
+      "article": 1
     },
-    "posted": {},
+    "posted": {
+      "social": 1,
+      "article": 1
+    },
     "failed": {},
     "draft": {
       "teepublic": 1
     },
-    "last_link": {},
+    "last_link": {
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n5iqb2lj5i2e"
+    },
     "last_result_ts": {
-      "teepublic": "2026-12-25T03:14:32Z"
+      "teepublic": "2026-12-25T03:14:32Z",
+      "social": "2026-12-25T13:46:46Z",
+      "article": "2026-12-25T13:49:16Z"
     }
   },
-  "heartbeat": 1798202413.2516248,
+  "heartbeat": 1798206284.831768,
   "pending_reminders": {},
   "retry_after": {
-    "social": 1798203255.9190035,
-    "article": 1798203675.9286723
+    "nostr": 1798207276.917644
   }
 }
