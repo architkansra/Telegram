@@ -1,53 +1,29 @@
 # Automation merch quote
 
-# The Merch Automation Quote That Saved My Side Hustle
+# Automation Merch Quote Design Blueprint
 
-When I first started automating my merchandise business, I was drowning in manual quotes. Every client wanted something different—some needed basic t-shirt designs, others wanted full print-on-demand packages with custom packaging and shipping. I spent hours copying files, adjusting dimensions, and chasing approvals. That changed when I built a simple automation system that handles 90% of my quoting process.
+I start by selecting a concise automation‑focused quote that can be read at a glance. A good target length is 5‑7 words, keeping the message punchy and the text size manageable.
 
-## My Setup
+**Step 1 – Pick the Quote**  
+I choose a line that resonates with creators and marketers, such as “Automate. Scale. Succeed.” This keeps the wording short enough for clear legibility on small products.
 
-I run three main tools in sequence:
+**Step 2 – Set Up the Canvas**  
+Using Canva’s free version, I create a new design with dimensions 1080 × 1080 px. I set the resolution to 300 DPI to ensure crisp printing on both apparel and accessories. The square format works well for Pinterest pins and scales cleanly for merchandise.
 
-**Notion API** for client intake forms. Every new request drops into a database with these fields:
-- Product type (15 SKUs, each with standard pricing)
-- Quantity breakdown 
-- Brand color palette requirements
-- Special finish requests (embroidery, foil, etc.)
-- Turnaround timeline
+**Step 3 – Choose a Background**  
+I apply a solid dark‑blue background (#2C3E50). This color offers high contrast for light‑colored text, making the quote stand out on both white and black apparel. If I want a subtle texture, I add a 5 % opacity overlay of a diagonal line pattern, but I keep the overall darkness to preserve readability.
 
-**Zapier** connects Notion to my **Figma** workspace. When a form submits, Zapier checks the product type against my pricing sheet (I maintain this in Google Sheets with live margin calculations). If it's a standard item, the automation builds a Figma file pre-populated with the correct dimensions and color codes.
+**Step 4 – Select Fonts and Sizes**  
+For the main phrase I use Montserrat Bold, set at 80 pt. For any supporting text I pair it with Open Sans Regular at 30 pt. I limit the font count to two to avoid visual clutter. The line height is set to 1.1 × font size, giving the text breathing room.
 
-**Make.com** (formerly Integromat) handles the heavy lifting for complex requests. It pulls pricing data, applies my tiered discount structure, and generates PDF quotes with embedded images. The system recognizes when a request needs manual review—typically when special finishes exceed $500 or when clients want custom product development.
+**Step 5 – Align and Space**  
+I center the text both horizontally and vertically, leaving a 10 % padding on all sides. This margin prevents the text from touching the edge of the printable area on merch templates.
 
-## The Exact Workflow
+**Step 6 – Export the File**  
+I export the design as a PNG with a transparent background. The file size stays under 2 MB, which is optimal for quick uploads to print‑on‑demand services.
 
-Here's what happens from client email to sent quote:
+**Step 7 – Upload to Merch Platforms**  
+I upload the PNG to Printful, which integrates directly with Etsy and Shopify stores. I select a unisex tee, a ceramic mug, and a canvas tote. For each product I set a markup of 2× the base cost, ensuring a healthy profit margin while keeping the retail price competitive.
 
-1. **Client emails request** → Forward to my automation inbox
-2. **Email parser** extracts key details into Notion form fields
-3. **Pricing engine** calculates base costs using my supplier price list (updated monthly)
-4. **Figma template** auto-generates with product mockups
-5. **PDF quote** compiles with pricing table, timeline, and approval buttons
-6. **Send** → Client receives branded PDF within 4 minutes
-
-For standard t-shirt orders (70% of my business), the whole process takes under 5 minutes. Complex branding packages with multiple products can take 20-30 minutes if they need custom consultation.
-
-## Numbers That Matter
-
-My automation handles:
-- 45-50 quotes per month
-- 90% accuracy on first draft
-- Average turnaround: 12 minutes per quote
-- Monthly time savings: ~12 hours
-
-The system cost me roughly $800 in initial setup (Figma Pro, Make.com subscription, Zapier premium). I recouped that investment in the first month through faster client responses and being able to take on 3-4 additional projects weekly.
-
-## The Trade-Off
-
-Here's what automation doesn't solve: **creative problem-solving for wildly unusual requests**. When a client wants something that doesn't fit standard categories—a jacket made from recycled parachute material, for example—I still need to research supplier options, get sample pricing, and create custom spec sheets. These outliers take longer than the manual process ever did because I have to build new workflows from scratch.
-
-But those unusual requests represent less than 5% of my business. For everything else, the automation pays for itself every single week.
-
----
-
-*What's your biggest time-sink in the quoting process? I've seen businesses cut quote prep time by 75% with similar systems.*
+**Limitation and Trade‑off**  
+The primary trade‑off is readability versus aesthetic flair. Highly stylized script fonts look striking on screen but can become illegible when printed on fabric at larger sizes. To mitigate this, I stick to bold, sans‑serif typefaces that retain clarity across all product types.
