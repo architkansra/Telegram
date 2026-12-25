@@ -155,10 +155,10 @@
     "what-was-your-win-this-week-weeklyretro": 1798218293.0943332
   },
   "warmup": {
-    "last_run": "2026-12-25 16:53",
-    "spent": 8,
-    "queue_posts": 0,
-    "bank_posts": 0
+    "last_run": "2026-12-25 17:16",
+    "spent": 12,
+    "queue_posts": 5,
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
