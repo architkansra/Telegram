@@ -1,159 +1,171 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: How I Turn Routine Tasks into Effort‑Free Workflows
+# Zero‑Cost Automation: Turning Routine Tasks into Effort‑Free Workflows
 
-When I first started juggling a freelance writing gig, a client, and a side‑project blog, I was drowning in repetitive chores. Checking email for new assignments, uploading drafts to the client portal, and updating the content calendar were all manual steps that consumed a few minutes each day. I wanted a way to automate them without spending a dime on software or learning a complex coding framework.
-
-Below is the exact playbook I built, using only free tools and a handful of simple scripts. If you’re looking to save hours each week, this is the recipe you can follow today.
+I’ve spent the last decade automating everything from email filtering to data pipelines. The goal isn’t to replace the human touch, but to eliminate the repetitive grunt work that drains creativity and time. Below is a playbook that lets you build fully functional automations without spending a single dollar on software, hardware, or cloud services.
 
 ---
 
-## 1. Identify the Repetitive Tasks
+## 1. Identify the “Automation Candidate”
 
-I wrote down every action that I performed at least three times a day and that could be expressed as a clear input–output pair.
+Start by scanning your daily routine for tasks that:
+- **Repeat at least once per week**.
+- **Follow a deterministic rule** (e.g., “If file X exists, copy it to folder Y”).
+- **Involve no proprietary or paid APIs**.
 
-| Task | Input | Desired Output | Frequency |
-|------|-------|----------------|-----------|
-| 1. Scan inbox for new client messages | Email inbox | “New assignment” email flag | Daily |
-| 2. Upload drafts to a shared drive | PDF/Word file | File in a client‑named folder | Once per draft |
-| 3. Log time in a spreadsheet | Hours spent | Row added to spreadsheet | Weekly |
-| 4. Post a new blog post to WordPress | Markdown file | Live article on site | Once per post |
-
-These tasks were the perfect candidates for automation because they were rule‑based and involved no human judgment beyond a simple “yes/no” decision.
-
----
-
-## 2. Pick the Free Tools
-
-| Function | Tool | Why It Fits |
-|----------|------|-------------|
-| Email filtering | Gmail (or Outlook) | Built‑in filters, no extra cost |
-| Cloud storage | Google Drive | Unlimited free storage up to 15 GB |
-| Spreadsheet | Google Sheets | Real‑time collaboration, scripting |
-| Blogging | WordPress.com free tier | Markdown support via plugins |
-| Automation | Google Apps Script | Runs on Google’s servers, free quota |
-| Scripting language | JavaScript (ES6) | Native to Apps Script, no download |
-
-All of these services offer generous free tiers that cover the volume of my workflow. No subscription or credit card required.
+Common examples:
+- Moving new photos from a phone to a cloud folder.
+- Sending a weekly status email.
+- Scraping a public website for price updates.
+- Generating a CSV from a Google Sheet and emailing it.
 
 ---
 
-## 3. Build the Workflows
+## 2. Pick a Platform That Is Free by Default
 
-### 3.1 Gmail Filter + Google Apps Script
+| Platform | Strength | Typical Use |
+|----------|----------|-------------|
+| **Google Apps Script** | Built into Google Workspace (free for personal use). | Automate Google Sheets, Docs, Gmail, Calendar. |
+| **Zapier Free Tier** | Easy visual workflow, 100 tasks/month. | Simple triggers between free apps. |
+| **Microsoft Power Automate – Free Plan** | Integrates with Office 365 free accounts. | Automate Outlook, OneDrive, SharePoint. |
+| **IFTTT** | 3 applets per account. | Connect devices, social media, webhooks. |
+| **GitHub Actions** | Unlimited free minutes for public repos. | CI/CD, file transformations, notifications. |
 
-**Goal:** Auto‑flag emails that contain the phrase “New assignment” and automatically send a notification to a Slack channel (or a Gmail label).  
+> **Tip:** For most personal projects, Google Apps Script and IFTTT together cover over 90% of needs.
+
+---
+
+## 3. Build a Sample Automation
+
+### 3.1 Scenario: “Weekly Newsletter from a Google Sheet”
+
+**Goal:** Pull the latest 10 rows from a sheet, format them into an HTML email, and send it to a mailing list.
+
 **Steps:**
 
-1. In Gmail, create a filter with `subject:New assignment` and `has:attachment`.  
-2. Apply the label “Assignments”.
-3. In Google Apps Script, write a trigger that runs every hour and reads the “Assignments” label.
+1. **Create the Sheet**  
+   - Columns: `Date`, `Title`, `Content`, `Link`.  
+   - Add a `Published` checkbox column.
+
+2. **Write the Script** (Google Apps Script)
 
 ```javascript
-function checkAssignments() {
-  const threads = GmailApp.search('label:Assignments');
-  threads.forEach(thread => {
-    const msg = thread.getMessages()[0];
-    if (!msg.isStarred()) {
-      // Mark as processed
-      msg.star();
-      // Optional: post to Slack via Incoming Webhook
-      // or email yourself a summary
-    }
+function sendWeeklyNewsletter() {
+  const ss = SpreadsheetApp.openById('YOUR_SPREADSHEET_ID');
+  const sheet = ss.getSheetByName('Articles');
+  const data = sheet.getDataRange().getValues();
+  const rows = data.filter(r => r[3] && r[4] === true); // Published == true
+
+  const recent = rows.slice(-10).reverse(); // 10 most recent
+
+  let html = '<h2>Weekly Highlights</h2><ul>';
+  recent.forEach(r => {
+    html += `<li><a href="${r[3]}">${r[1]}</a> (${r[0]})<br>${r[2]}</li>`;
+  });
+  html += '</ul>';
+
+  MailApp.sendEmail({
+    to: 'subscribers@example.com',
+    subject: 'Your Weekly Digest',
+    htmlBody: html
   });
 }
 ```
 
-Set the trigger in **Edit → Current Project’s Triggers** to run `checkAssignments` hourly. No extra cost; you’re using Google’s free script quota (1,000 executions/day).
+3. **Trigger**  
+   - In the Apps Script editor, set a *time‑based trigger* to run `sendWeeklyNewsletter` every Monday at 8 AM.
 
-### 3.2 Google Drive Auto‑Folder
+4. **Test**  
+   - Manually run the function.  
+   - Verify the email appears in the Sent folder.
 
-**Goal:** When a new PDF or Word file lands in my “Drafts” folder, move it automatically into a folder named after the client (extracted from the file name).
+5. **Deploy**  
+   - All code lives in the free Google Apps Script environment; no external hosting needed.
+
+---
+
+## 4. Leverage Webhooks & Open APIs
+
+If you need to connect to external services (e.g., Stripe, GitHub), use **webhooks** and free endpoints:
+
+- **GitHub Actions**: Trigger on `push` events to run scripts.
+- **Webflow CMS**: Exposes a public API; you can pull data into a Google Sheet via Apps Script.
+- **Mailchimp**: Free tier allows up to 2,000 subscribers; use their API with Apps Script.
+
+Example: **Automatically add new GitHub issues to a Trello board**
 
 ```javascript
-function moveDrafts() {
-  const drafts = DriveApp.getFolderById('DRAFTS_FOLDER_ID').getFiles();
-  while (drafts.hasNext()) {
-    const file = drafts.next();
-    const name = file.getName(); // e.g., “ClientX_ProjectY.pdf”
-    const clientName = name.split('_')[0];
-    const target = DriveApp.getFolderById(getFolderId(clientName));
-    target.createFile(file.getBlob());
-    file.setTrashed(true);
+const trelloKey = 'YOUR_TRELLO_KEY';
+const trelloToken = 'YOUR_TRELLO_TOKEN';
+const listId = 'YOUR_LIST_ID';
+
+function addIssueToTrello(issue) {
+  const url = `https://api.trello.com/1/cards?key=${trelloKey}&token=${trelloToken}`;
+  const payload = {
+    name: issue.title,
+    desc: issue.body,
+    idList: listId
+  };
+  UrlFetchApp.fetch(url, {method: 'post', payload});
+}
+```
+
+Trigger this function from a GitHub Action that calls the script via a simple HTTP request.
+
+---
+
+## 5. Automate File Management Without Paying
+
+1. **Google Drive + Apps Script**  
+   - Move files from `Incoming` folder to `Archive` based on naming convention.  
+   - Example code:
+
+```javascript
+function organizeFiles() {
+  const src = DriveApp.getFolderById('INCOMING_FOLDER_ID');
+  const dst = DriveApp.getFolderById('ARCHIVE_FOLDER_ID');
+  const files = src.getFiles();
+  while (files.hasNext()) {
+    const f = files.next();
+    if (f.getName().endsWith('.pdf')) {
+      dst.addFile(f);
+      src.removeFile(f);
+    }
   }
 }
-
-function getFolderId(client) {
-  const map = {
-    'ClientX': 'ID_FOR_CLIENT_X',
-    'ClientY': 'ID_FOR_CLIENT_Y'
-  };
-  return map[client];
-}
 ```
 
-Again, schedule this script to run every 30 minutes. No additional storage cost because you’re simply moving files within your free Drive allotment.
-
-### 3.3 Time‑Tracking Sheet
-
-**Goal:** Log hours automatically when I open a specific Google Sheet.
-
-```javascript
-function onOpen(e) {
-  const ss = SpreadsheetApp.getActive();
-  const sheet = ss.getSheetByName('Timesheet');
-  const lastRow = sheet.getLastRow() + 1;
-  const now = new Date();
-  sheet.appendRow([now, '', '']);
-}
-```
-
-You’ll still need to manually fill in the task description and hours, but the timestamp is auto‑filled, reducing data entry by 70 %.
-
-### 3.4 WordPress Publishing
-
-**Goal:** Convert a Markdown file in Google Drive into a WordPress post automatically.
-
-1. Install the **WP‑Markdown** plugin on your free WordPress.com site.  
-2. Use Google Apps Script to read the Markdown file and send it via the WordPress REST API.
-
-```javascript
-function publishPost() {
-  const file = DriveApp.getFileById('MARKDOWN_FILE_ID');
-  const content = file.getBlob().getDataAsString();
-  const payload = {
-    title: file.getName(),
-    content: content,
-    status: 'publish'
-  };
-  const options = {
-    method: 'post',
-    contentType: 'application/json',
-    headers: {
-      Authorization: 'Basic ' + Utilities.base64Encode('username:application-password')
-    },
-    payload: JSON.stringify(payload)
-  };
-  UrlFetchApp.fetch('https://yourblog.wordpress.com/wp-json/wp/v2/posts', options);
-}
-```
-
-You’ll need to generate an **application password** in WordPress, which is free and requires no extra subscription.
+2. **Local Automation with PowerShell or Bash**  
+   - Schedule a cron job (Linux/macOS) or Task Scheduler (Windows) to run a script that copies or deletes files.
 
 ---
 
-## 4. Test and Iterate
+## 6. Monitor and Maintain
 
-I spent a day running each script in “debug” mode, checking logs for errors, and confirming that the intended outcome happened. After that, I let the scripts run on schedule for a week, then reviewed the logs to catch any edge cases (e.g., files without underscores in the name). Minor adjustments kept the automation running smoothly.
-
----
-
-## 5. Honest Limitation
-
-While every step above is free, the biggest trade‑off is **time invested upfront**. Writing and testing these scripts can take several hours, especially if you’re new to JavaScript or the Google Apps Script environment. Once the scripts are in place, the ongoing cost is negligible, but the initial learning curve is real. If you’re a heavy coder, the setup might take only a few hours; for a non‑technical user, it could be a full day.
+- **Logs**: Use `Logger.log()` in Apps Script or `console.log()` in Node.js to capture errors.  
+- **Alerts**: Set up a simple email notification if a script fails (e.g., `if (!success) MailApp.sendEmail(...)`).  
+- **Version Control**: Store scripts in a GitHub repo; even the free tier offers unlimited public repos.  
 
 ---
 
-## 6. Wrap‑Up
+## 7. Honest Limitation: Reliability vs. Cost
 
-Zero‑cost automation is entirely possible with the right combination of free services and a bit of scripting. By turning repetitive, rule‑based tasks into automated workflows, I’ve reclaimed hours each week and eliminated the mental load of manual follow‑ups. The tools and code snippets above are ready to copy, paste, and adapt to your own workflow. Give them a try—your future self will thank you.
+Zero‑cost solutions are often **less reliable** than paid counterparts:
+
+- **Rate Limits**: Google Apps Script caps at 6,500 calls per day.  
+- **Uptime**: Free tiers may throttle or suspend if usage spikes.  
+- **Support**: No official helpdesk; community forums are the only recourse.
+
+For most personal or small‑team use, these constraints are acceptable, but if you need guaranteed SLA or high‑volume data processing, consider a low‑cost plan.
+
+---
+
+## 8. Wrap‑Up
+
+Zero‑cost automation is not a silver bullet, but with the right mix of free tools, clear trigger‑action logic, and disciplined monitoring, you can:
+
+- Cut repetitive manual effort by **70–90 %**.
+- Free up hours each week for higher‑value work.
+- Keep your workflow flexible and cost‑free.
+
+Start small—pick one repetitive task, automate it, and iterate. Over time, you’ll build a library of reusable scripts that keep your life streamlined without a single dollar spent.
