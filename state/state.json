@@ -42,14 +42,6 @@
     ]
   },
   "topic_blocklist": {
-    "top-instagram-live-views-in-india": 1798130443.1923096,
-    "judge-bans-meta-glasses-in-the-netherlands": 1798131401.200179,
-    "earthquake-chandigarh": 1798131552.68266,
-    "a-gemini-agent-that-watches-your-stripe-dashboard-for-failed": 1798131627.1613789,
-    "a-gemini-agent-that-auto-fixes-failed-stripe-payments-using-": 1798131706.4290724,
-    "the-night-sky-will-change-dramatically-if-spacex-launches-1-": 1798131709.0012991,
-    "a-low-cost-self-hosting-ai-driven-content-scheduler-that-plu": 1798131767.2740757,
-    "a-bluesky-notification-filter-that-only-surfaces-dms-from-fo": 1798131868.9027634,
     "a-make-com-scenario-that-watches-your-bluesky-mentions-for-t": 1798131942.8672607,
     "a-bluesky-auto-responder-that-converts-mentions-into-gumroad": 1798132063.592466,
     "a-bluesky-starter-pack-generator-that-scrapes-your-gumroad-l": 1798132166.9859498,
@@ -159,7 +151,8 @@
     "ai-could-be-the-smartphone-of-the-new-era-says-anand-mahindr": 1798213184.375884,
     "replying-to-a-comment-is-much-harder-now-discuss": 1798213606.0787408,
     "elon-musk-s-advice-on-learning-finally-made-sense-to-me-prod": 1798214092.9691331,
-    "congress-candidate-list-2027-punjab": 1798216110.5404112
+    "congress-candidate-list-2027-punjab": 1798216110.5404112,
+    "what-was-your-win-this-week-weeklyretro": 1798218293.0943332
   },
   "warmup": {
     "last_run": "2026-12-25 16:53",
