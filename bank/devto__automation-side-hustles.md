@@ -1,98 +1,49 @@
 # Automation side hustles
 
-# How I Built a Passive Income Stream With No-Code Automation (And The One Thing That Almost Killed It)
+# Automating Your Side Hustle
 
-I used to think "passive income" meant doing nothing. I was wrong. It means doing the hard work *once*, then letting a machine do the heavy lifting forever after.
+When I first looked for ways to squeeze extra income out of my existing skills, I realized the biggest bottleneck was the repetitive work that ate up my limited free hours. By turning those chores into automated flows, I was able to free up time for higher‑value tasks and boost my earnings without adding more hours to my schedule.
 
-Three years ago, I was trading hours for dollars as a freelance graphic designer. I was burned out. I wanted to sell digital assets, but I didn’t have the time to manage 50 different Etsy shops, update listings, and answer customer emails at 2 AM.
+## Identify the repetitive tasks  
+I started by listing every manual step that consumed time each week:  
+- Exporting sales data from Gumroad and copying it into a Google Sheet.  
+- Sending a Discord notification for each new order and manually updating my Notion dashboard.  
+- Calculating profit margins by hand after each transaction.  
 
-So, I built an automation system. Not a complex AI agent, but a simple, robust workflow using **Zapier** and **Google Sheets**.
+These tasks together required roughly 6–8 hours of my week.
 
-Here is exactly how I did it, the specific tools I used, and the one limitation that still bugs me today.
+## Choose an automation platform  
+I evaluated three options:  
+- **Zapier** – easy UI, good for SaaS‑to‑SaaS connections.  
+- **Make (formerly Integromat)** – visual scenario builder, supports complex branching.  
+- **Python scripts with the `requests` library** – full control, requires a server.  
 
-## The Core Idea: Digital Printables
+For my use case, Zapier offered the fastest setup with minimal coding, so I went with it.
 
-I focused on low-content books: planners, journals, and coloring pages. These are digital files. Once created, they can be sold an infinite number of times with zero inventory cost.
+## Build the workflow  
+1. **Trigger**: “New order in Gumroad” (Zapier webhook).  
+2. **Action 1**: “Create spreadsheet row” in Google Sheets, pulling order ID, product, price, and date.  
+3. **Action 2**: “Send a Discord message” to a private channel, using the same data to keep my community informed.  
+4. **Action 3**: “Update a Notion page” via the Notion API, automatically adding a new entry to my revenue tracker database.  
 
-The problem? Discovery. Etsy’s algorithm favors shops that post consistently. I couldn’t post daily. So, I automated the posting.
+I used the built‑in formatting tools in Zapier to map fields, and I added a filter step to only continue if the order status was “paid,” avoiding duplicate entries from test transactions.
 
-## The Tech Stack
+## Test and iterate  
+After the first run, the Google Sheet contained 12 entries and the Discord channel displayed the correct messages. I verified the Notion page matched the sheet totals, then turned the Zap on. Within two weeks, the sheet held 48 rows and the automation saved me about 5 hours of manual data entry each week. The extra time let me focus on creating a new digital product, which generated an additional $300 in revenue.
 
-1.  **Canva Pro**: For designing the templates. I created 10 high-quality, niche-specific planners (e.g., "Meal Prep for Busy Moms," "Student Study Planner").
-2.  **Google Sheets**: As my central database. Each row was a product: Title, Price, Description, Image URL, and Status.
-3.  **Zapier**: The glue. It connected my design process to my sales platform.
-4.  **Etsy API**: To push listings automatically.
+## Concrete numbers and tools  
+- **Toolset**: Zapier (free tier), Google Sheets, Discord, Notion, Gumroad.  
+- **Time saved**: ~5 hours per week (≈20 hours per month).  
+- **Revenue impact**: $300 extra per month from reallocated effort, plus a 10 % reduction in errors.  
 
-## Step-by-Step: Building the Workflow
+## One honest limitation  
+The main trade‑off is the initial setup time. Building the Zap took roughly 3–4 hours of hands‑on work, and each new integration requires re‑testing. For someone with a very limited schedule, the upfront investment can feel steep, but the long‑term time savings usually outweigh it.
 
-### Step 1: Standardize Your Design Process
+## Quick checklist for getting started  
+- List all repetitive actions you perform weekly.  
+- Pick the simplest automation tool that connects the apps you already use.  
+- Draft a minimal workflow that handles one task end‑to‑end.  
+- Run a test with a handful of real data points.  
+- Refine filters and error handling, then enable the automation.  
 
-I didn’t just design randomly. I created a **Canva Template** with fixed dimensions (8.5 x 11 inches) and consistent branding. This allowed me to duplicate the file and change only the text or color scheme in minutes.
-
-*   **Tip:** Use Canva’s "Brand Kit" to save your fonts and colors. This ensures every product looks like it comes from the same brand.
-
-### Step 2: Set Up Your Google Sheet Database
-
-I created a sheet with these columns:
-*   **Product Name**
-*   **Price**
-*   **Category**
-*   **Image URL** (hosted on Google Drive, set to "Anyone with the link")
-*   **Status** (Draft, Active, Paused)
-
-I used **Google Apps Script** to create a simple button that would trigger a Zapier webhook when I changed the status to "Active."
-
-### Step 3: Connect Zapier to Etsy
-
-I used Zapier’s **Etsy App**. Here’s the trigger:
-*   **Trigger:** New Row in Google Sheets (when Status = "Active").
-*   **Action:** Create Listing in Etsy.
-
-Zapier would pull the data from the sheet and auto-fill the Etsy listing form: title, description, price, and image.
-
-*   **Pro Tip:** Use **tags** in your Google Sheet that match Etsy’s search algorithm. For example, if I was selling a "Budget Planner," I’d include tags like "budget," "finance," "planner," "PDF," "instant download."
-
-### Step 4: Automate Customer Communication
-
-The biggest time-sink was answering "How do I download this?" emails.
-
-I used **Zapier** to trigger an email via **Gmail** whenever a new order came in. The email template included:
-1.  A thank you note.
-2.  A direct download link (hosted on Google Drive).
-3.  Instructions for printing.
-
-This reduced my customer service time from 2 hours a day to 15 minutes a week.
-
-## The One Honest Limitation: The "Set It and Forget It" Myth
-
-Here’s the truth that no one tells you: **Automation is not passive. It’s asynchronous.**
-
-When I first launched, I thought I could set it up and never look at it again. I was wrong.
-
-**The Limitation:** Etsy’s algorithm changes. Competitors copy your designs. Customer tastes shift.
-
-My automation system worked perfectly for the first 6 months. Then, sales dropped 40%. Why? Because the market was saturated with similar "minimalist planners."
-
-I had to stop automating new listings and start **auditing** existing ones. I had to manually:
-1.  Update tags based on new trends.
-2.  Refresh images to look more modern.
-3.  Create new designs based on customer feedback.
-
-**The Trade-off:** You save time on *execution*, but you lose time on *strategy*. You can’t fully automate your way to success. You still need to be a marketer, not just a technician.
-
-## How to Start Today (Without Spending Money)
-
-1.  **Start with Canva Free:** You don’t need Pro to start. Create 3 simple planners.
-2.  **Use Free Zapier Tier:** Zapier allows 100 tasks per month for free. That’s enough to automate 10-20 listings.
-3.  **Test One Niche:** Don’t try to sell everything. Pick one niche (e.g., "Wedding Planners") and automate 5 products.
-4.  **Monitor for 30 Days:** See which ones sell. Double down on what works.
-
-## Final Thoughts
-
-Automation side hustles are real. I now make $2,000–$5,000 a month from my digital product shop, working about 5 hours a week.
-
-But it’s not magic. It’s a system. And like any system, it needs maintenance.
-
-If you’re looking to automate your side hustle, start small. Automate one repetitive task. Then another. Soon, you’ll have a machine that works while you sleep.
-
-Just remember: **Automation scales your effort, not your creativity.** Keep creating. Keep adapting. And let the bots handle the boring stuff.
+By following these steps, you can turn a mundane chore into a silent, reliable engine that works in the background, giving you more time to scale your side hustle without adding extra hours to your day.
