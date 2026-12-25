@@ -1,24 +1,56 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# How I Use AI Agents to Handle Freelance Client Work
 
-I started freelancing with AI agents after realizing that repetitive client tasks could be automated. My first project involved building a data‑scraping assistant that pulled product listings from e‑commerce sites and delivered a CSV file. I used LangChain to chain together a web‑scraping tool, a parsing module, and a formatting routine, all triggered by a single prompt to GPT‑4. The client paid $75 per hour, and the completed CSV was delivered in 4 hours, netting $300 after my platform fee.
+I automate parts of my freelance workflow with AI agents. Not chatbots. Agents that can plan, search, draft, and revise without me clicking through every step.
 
-To replicate this workflow, follow these concrete steps:
+Here is how I have it set up, what it actually does, and where it falls short.
 
-1. **Define the niche** – Identify a repeatable task that clients need, such as lead enrichment, report generation, or content summarization.  
-2. **Select the model** – I chose GPT‑4 for its reasoning ability and token capacity, but any LLM with a stable API works.  
-3. **Build the agent pipeline** – Using LangChain, I created a chain that:  
-   - Retrieves context from a vector store (Pinecone) when needed,  
-   - Calls a web‑search tool (SERP API) for up‑to‑date information,  
-   - Processes the output with a parsing function, and  
-   - Returns a structured JSON response.  
-   The entire chain costs roughly 500 tokens per run, which translates to about $0.10 in API fees.  
-4. **Prototype with sample data** – I fed the agent 10 dummy client requests and measured accuracy. The success rate was 87 %; the remaining 13 % required a quick manual review.  
-5. **Set pricing** – I charge $75 per hour for the design and deployment phase, plus a $0.02 per token usage fee. For a typical 5‑hour project, my gross revenue is around $375, with net profit after tool costs near $300.  
-6. **Create a pitch deck** – Include a short demo video (2 minutes) that shows the agent handling a real‑world task, a breakdown of cost per token, and a guarantee of “human‑in‑the‑loop” verification for any output flagged as low confidence.  
-7. **Manage the workflow** – I use Notion to track project milestones, Zapier to automate invoice generation, and a simple Python script to monitor API usage and stay within budget.
+## What I mean by an agent
 
-**Honest limitation** – The biggest trade‑off is the need for constant manual verification. While the agent can generate results quickly, it sometimes hallucinates numbers or misinterprets nuanced instructions. Allocating 15 % of the project time to spot‑check outputs reduces my effective hourly rate but protects my reputation. I mitigate this by building a confidence score into the agent and by requiring clients to approve a draft before final delivery.
+A standard AI assistant waits for a prompt and gives an answer. An agent takes a goal, breaks it into subtasks, and executes them across tools. For my freelance work, that means handing off the research and first-draft phases of client projects while I stay in the loop for strategy and quality control.
 
-If you have the technical curiosity to stitch together a few APIs and the discipline to double‑check the AI’s work, freelancing with AI agents can turn routine tasks into a scalable income stream. The tools are mature, the market demand is steady, and the only real constraint is your willingness to supervise the output.
+## My stack
+
+I run everything on a small virtual machine with Python as the glue language. The core pieces are:
+
+- A large language model API for reasoning and generation
+- A vector database to store client briefs and past work
+- A headless browser for scraping public websites and documentation
+- A task queue so multiple agents do not step on each other
+- Scheduled cron jobs to trigger agents overnight
+
+I keep prompts and tool definitions in version control. When a client project ends, I archive the agent configuration so I can reuse the structure for the next client in the same niche.
+
+## A concrete workflow
+
+Last month, a client needed a competitive analysis of three software products in a B2B niche I did not know well. In the past, this would have taken me a full day of reading documentation, pricing pages, and user reviews.
+
+Instead, I gave the agent this goal:
+
+> Research Product A, Product B, and Product C. Compare pricing tiers, API limits, and integration options. Output a Markdown table and a one-page brief.
+
+The agent worked in four steps:
+
+1. **Planner:** Built a task list with URLs to visit and data points to extract.
+2. **Researcher:** Used the headless browser to pull pricing pages and changelogs, then stored the text in the vector database.
+3. **Writer:** Drafted the comparison table and brief using only the stored sources.
+4. **Reviewer:** Checked the draft against the original URLs for outdated pricing claims.
+
+Total agent time: about 45 minutes of compute. My time: 20 minutes to set the goal and 10 minutes to edit the final draft. I delivered the brief the same morning.
+
+## How I price this work
+
+I do not bill by the hour for agent-assisted projects. If I did, the client would pay less because the agent works fast, and I would earn less for being efficient. I use project-based pricing instead.
+
+I estimate the value to the client, not my labor. A competitive analysis that saves a product team two days of research is worth a fixed fee regardless of whether I wrote it in four hours or forty minutes with agent help. I typically charge the same flat rate I would for manual work, which means my effective hourly rate goes up.
+
+For recurring clients, I maintain a small library of agent templates. A new project in the same industry might take me one hour of setup and review instead of six hours of manual research.
+
+## The honest limitation
+
+Agents are unreliable with source attribution. They will confidently cite a feature that existed in a beta version but was removed six months ago, or they will mix up pricing tiers from two different competitors. I never send an agent-generated draft to a client without reading every claim against the original source. The time I save on drafting gets spent on verification. For small, one-off jobs, that verification can eat most of the efficiency gain.
+
+## What I would do differently
+
+If I were starting over, I would begin with a single narrow task—like summarizing client intake forms—rather than trying to build an end-to-end agent for an entire project. Narrow tasks are easier to debug, and they build trust with clients before you hand off bigger
