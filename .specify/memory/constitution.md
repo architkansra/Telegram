@@ -26,6 +26,10 @@ New work MUST reuse the existing agents, executors, state stores, and test conve
 
 Every coding task MUST use the installed Spec Kit skills for specification, planning, ordered tasks, implementation, and convergence. A small fix MUST still record a lightweight specification and tasks before implementation; skipping Spec Kit entirely requires an explicit user exception. Ambiguous or high-risk work MUST also use the appropriate clarification, checklist, or analysis skill. The constitution and `AGENTS.md` rules MUST be applied during planning and review.
 
+### VII. Cross-Sandbox Resume
+
+Every new sandbox MUST use `RESTORE.md` as its single entrypoint and run `python3 resume.py` before acting. The scanner MUST refresh the snapshot with `--write` at session end or after resume-relevant changes, and the snapshot MUST be committed when those changes are delivered. A repository MUST NOT be described as automatically starting a sandbox; explicit entrypoint invocation is required. Automatic merge, push, approval, and publishing remain prohibited.
+
 ## Repository-Specific Guardrails
 
 New works MUST be registered through `works.py` and their executor path. State conflict handling MUST use the validated `state_guard.py` flow rather than historical overwrite or conflict-scrubbing shortcuts. Offline verification MUST NOT dispatch real publishing workflows or claim a live Instagram or YouTube post without evidence.
@@ -38,4 +42,4 @@ Each session MUST inspect `CHECKPOINT.md`, `state/state.json`, git status, and r
 
 Amendments MUST have user approval, a documented rationale, and semantic-version updates. Pull requests MUST review compliance with these principles and `AGENTS.md`; this constitution guides Spec Kit planning and MUST NOT weaken the repository rulebook or explicit safety instructions.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-25
+**Version**: 1.2.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-25
