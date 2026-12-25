@@ -32,11 +32,11 @@
   "last_commit": "4a9e89b5d5598abd72812af8a3958bad53af838c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0987\u09a8\u09cd\u09a1\u09bf\u09af\u09bc\u09be\u09a8 \u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09b0 \u09b2\u09bf\u0997",
+    "topic": "galaxy s27 pro specs leak",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "devto",
     "used_by": [
-      "bluesky"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -179,7 +179,8 @@
     "an-ai-powered-tool-that-analyzes-bluesky-engagement-patterns": 1798164332.3804939,
     "revision-0-is-not-an-address-a-react-race-in-browser-tools-r": 1798165854.1681027,
     "a-n8n-workflow-that-reads-your-gmail-for-unpaid-invoices-old": 1798165938.1783886,
-    "thailand-vs-uzbekistan": 1798166604.1204205
+    "thailand-vs-uzbekistan": 1798166604.1204205,
+    "galaxy-s27-pro-specs-leak": 1798167836.3418677
   },
   "warmup": {
     "last_run": "2026-12-25 02:49",
