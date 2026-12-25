@@ -33,10 +33,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "thailand vs uzbekistan",
-    "until": 1798187759.4642568,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
-      "telegraph"
+      "telegraph",
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -178,7 +179,8 @@
     "agent-pipelines": 1798164030.0092409,
     "an-ai-powered-tool-that-analyzes-bluesky-engagement-patterns": 1798164332.3804939,
     "revision-0-is-not-an-address-a-react-race-in-browser-tools-r": 1798165854.1681027,
-    "a-n8n-workflow-that-reads-your-gmail-for-unpaid-invoices-old": 1798165938.1783886
+    "a-n8n-workflow-that-reads-your-gmail-for-unpaid-invoices-old": 1798165938.1783886,
+    "thailand-vs-uzbekistan": 1798166604.1204205
   },
   "warmup": {
     "last_run": "2026-12-25 02:05",
