@@ -1,14 +1,3 @@
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3024 -> 2865 chars)", "ts": "2026-12-25T11:48:03Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T11:50:32Z"}
-{"type": "runs", "id": "tick budget se kata (420s): devto — 299s retry backoff", "work": "tick budget se kata (420s): devto — 299s retry backoff", "detail": "", "ts": "2026-12-25T11:52:16Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: How to Turn Your PDFs and SDK Docs into Reusable G", "ts": "2026-12-25T11:52:16Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T11:52:39Z"}
-{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2026-12-25T11:55:52Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-25T11:55:52Z"}
-{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: How to Turn Your PDFs and SDK Docs into Reusable Google Anti) - post BLOCK", "ts": "2026-12-25T11:55:53Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How to Turn Your PDFs and SDK Docs into Reusable G", "ts": "2026-12-25T11:55:53Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How to Turn Your PDFs and SDK Docs into Reusable G", "ts": "2026-12-25T11:55:53Z"}
-{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-25T11:55:53Z"}
 {"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: Think that earworm of a song might be AI? Here are - 6h window, sab content works isko use karenge", "ts": "2026-12-25T11:55:53Z"}
 {"type": "runs", "id": "tick budget se kata (420s): mastodon — 299s retry backoff", "work": "tick budget se kata (420s): mastodon — 299s retry backoff", "detail": "", "ts": "2026-12-25T11:56:16Z"}
 {"type": "runs", "id": "cycle budget khatam (1500s) — 2 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 2 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-25T11:56:16Z"}
@@ -398,3 +387,14 @@
 {"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: mahadev betting app case", "ts": "2026-12-25T15:07:55Z"}
 {"type": "approval_needed", "id": "telegraph", "work": "telegraph", "detail": "poster: ✅ Posted: Telegraph article: mahadev betting app case", "ts": "2026-12-25T15:07:56Z"}
 {"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 1/6", "ts": "2026-12-25T15:07:56Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-25T15:20:08Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-25T15:20:08Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-25T15:20:08Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-25T15:20:08Z"}
+{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: Replying to a comment is much harder now 😖 [discus", "ts": "2026-12-25T15:20:22Z"}
+{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "dolphin-mistral:7b cached — offline tank ready", "ts": "2026-12-25T15:21:08Z"}
+{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2026-12-25T15:21:19Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T15:21:26Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4445 -> 3279 chars)", "ts": "2026-12-25T15:21:26Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T15:24:23Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-25T15:24:23Z"}
