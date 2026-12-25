@@ -1,56 +1,50 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle Freelance Client Work
+# Freelancing with AI Agents: My Daily Workflow
 
-I automate parts of my freelance workflow with AI agents. Not chatbots. Agents that can plan, search, draft, and revise without me clicking through every step.
+I run a one-person freelance business building websites and automation scripts for small clients. A year ago, I spent half my week on admin: writing proposals, cleaning up briefs, chasing feedback, and formatting invoices. Now I use AI agents to handle the repeatable parts, which lets me keep my client load steady without working evenings.
 
-Here is how I have it set up, what it actually does, and where it falls short.
+Here is how I actually do it.
 
-## What I mean by an agent
+## The setup
 
-A standard AI assistant waits for a prompt and gives an answer. An agent takes a goal, breaks it into subtasks, and executes them across tools. For my freelance work, that means handing off the research and first-draft phases of client projects while I stay in the loop for strategy and quality control.
+I use three agents, each with a specific job:
 
-## My stack
+1. **Brief agent** — Takes a raw client message and turns it into a structured project spec.
+2. **Review agent** — Reads my draft code or copy and flags tone mismatches, missing requirements, or security issues.
+3. **Admin agent** — Drafts follow-up emails, invoice descriptions, and project handoff notes.
 
-I run everything on a small virtual machine with Python as the glue language. The core pieces are:
+I orchestrate them with n8n and Make. For writing and code review, I use a mix of local models through Ollama and cloud models depending on how sensitive the client data is. When I am writing code, I work inside Cursor with agent mode enabled so I can delegate file edits and refactoring while I stay in control of the architecture.
 
-- A large language model API for reasoning and generation
-- A vector database to store client briefs and past work
-- A headless browser for scraping public websites and documentation
-- A task queue so multiple agents do not step on each other
-- Scheduled cron jobs to trigger agents overnight
+## A typical project
 
-I keep prompts and tool definitions in version control. When a client project ends, I archive the agent configuration so I can reuse the structure for the next client in the same niche.
+When a new client inquiry comes in through my contact form, Make captures the submission and sends it to my brief agent. The agent asks clarifying questions if the message is vague, then outputs a one-page spec with:
 
-## A concrete workflow
+- Deliverables
+- Timeline
+- Tech stack
+- Estimated billable hours
 
-Last month, a client needed a competitive analysis of three software products in a B2B niche I did not know well. In the past, this would have taken me a full day of reading documentation, pricing pages, and user reviews.
+I review the spec in about two minutes, tweak it if needed, and send it to the client. This used to take me thirty to forty minutes of back-and-forth email.
 
-Instead, I gave the agent this goal:
+Once the project starts, I do the core build myself. For a standard small-business website, I bill around twelve to sixteen hours total. Before I had agents, the same project took me twenty to twenty-four hours because I spent so much time on proposal writing, research, and formatting deliverables. Now I deliver in roughly eight to ten billable hours while keeping the same quality bar.
 
-> Research Product A, Product B, and Product C. Compare pricing tiers, API limits, and integration options. Output a Markdown table and a one-page brief.
+During development, I paste my code into the review agent. It checks for hardcoded API keys, missing alt tags, and inconsistent naming conventions. It catches about half the issues I would otherwise miss in a final manual pass, though I still read every file myself before pushing to production.
 
-The agent worked in four steps:
+When the project wraps, my admin agent drafts the final email and breaks the invoice into line items matching the original spec. I copy the text into my invoicing tool, adjust the numbers, and send it.
 
-1. **Planner:** Built a task list with URLs to visit and data points to extract.
-2. **Researcher:** Used the headless browser to pull pricing pages and changelogs, then stored the text in the vector database.
-3. **Writer:** Drafted the comparison table and brief using only the stored sources.
-4. **Reviewer:** Checked the draft against the original URLs for outdated pricing claims.
+## The numbers
 
-Total agent time: about 45 minutes of compute. My time: 20 minutes to set the goal and 10 minutes to edit the final draft. I delivered the brief the same morning.
-
-## How I price this work
-
-I do not bill by the hour for agent-assisted projects. If I did, the client would pay less because the agent works fast, and I would earn less for being efficient. I use project-based pricing instead.
-
-I estimate the value to the client, not my labor. A competitive analysis that saves a product team two days of research is worth a fixed fee regardless of whether I wrote it in four hours or forty minutes with agent help. I typically charge the same flat rate I would for manual work, which means my effective hourly rate goes up.
-
-For recurring clients, I maintain a small library of agent templates. A new project in the same industry might take me one hour of setup and review instead of six hours of manual research.
+- **Active clients:** 10 to 12 at any time
+- **Admin time per week:** down from roughly six hours to about ninety minutes
+- **Brief creation:** under two minutes per client
+- **Standard project rate:** $1,200 to $1,800 depending on scope
+- **Agent cost:** roughly $40 to $70 per month across all tools and API usage
 
 ## The honest limitation
 
-Agents are unreliable with source attribution. They will confidently cite a feature that existed in a beta version but was removed six months ago, or they will mix up pricing tiers from two different competitors. I never send an agent-generated draft to a client without reading every claim against the original source. The time I save on drafting gets spent on verification. For small, one-off jobs, that verification can eat most of the efficiency gain.
+Agents are fast, but they are not careful. My brief agent once summarized a client’s request and dropped a key requirement about mobile menu behavior because it was buried in a long email thread. I caught it during my review, but if I had trusted the output blindly, I would have built the wrong feature and wasted a full day. I treat every agent output as a first draft that needs human sign-off, not as a finished product.
 
-## What I would do differently
+## What this means for freelancing
 
-If I were starting over, I would begin with a single narrow task—like summarizing client intake forms—rather than trying to build an end-to-end agent for an entire project. Narrow tasks are easier to debug, and they build trust with clients before you hand off bigger
+AI agents will not replace freelancers, but they change the economics of small projects. If you can deliver the same result in half the time, you either lower your price to win more bids or keep your rate and increase your margin. I keep my rates steady and use the reclaimed time to take on one extra client per month or to work
