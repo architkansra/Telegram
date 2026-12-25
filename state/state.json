@@ -191,10 +191,10 @@
     "mahadev-betting-app-case": 1798177157.4787982
   },
   "warmup": {
-    "last_run": "2026-12-25 05:58",
-    "spent": 17,
-    "queue_posts": 6,
-    "bank_posts": 1
+    "last_run": "2026-12-25 06:22",
+    "spent": 13,
+    "queue_posts": 1,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
