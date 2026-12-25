@@ -1,21 +1,42 @@
 # Passive income systems
 
-# Building a Passive Income System That Stands the Test of Time
+# A Passive Income System I Built and Actually Use
 
-I have built a diversified passive income system that generates cash flow without daily involvement. My approach combines three pillars: dividend‑paying equities, real‑estate investment trusts, and peer‑to‑peer lending.
+I spent six months building something that now makes money while I sleep. It did not start that way. The first version took three weekends and earned zero dollars. I had to throw out two products before I found one that people would buy without me sending a single email.
 
-First, I opened a brokerage account with Fidelity and funded it with $5,000. I allocated $3,000 to the Vanguard Dividend Appreciation ETF (VIG) and $2,000 to the iShares Select Dividend ETF (DVY). Both ETFs focus on companies with a history of increasing quarterly payouts, and the platform automatically reinvests dividends through the “DRIP” option.
+Here is the system as it runs now, with the tools, prices, and conversion numbers I actually see.
 
-Second, I used a real‑estate crowdfunding platform to acquire shares in income‑producing properties. I invested $5,000, selecting a mix of commercial and residential assets that distribute monthly cash flow. The platform provides a dashboard that tracks occupancy rates and distributions, allowing me to monitor performance without manual involvement.
+## Step 1: A narrow digital product
 
-Third, I entered the peer‑to‑peer lending space through LendingClub. I allocated $2,000 across 100 loans with interest rates ranging from 6% to 8%. The platform handles loan servicing and collections, so I receive monthly interest payments directly into my bank account.
+I sell a 42-page PDF guide that solves one specific problem for freelance designers. It costs $49. I wrote it in Google Docs, designed the cover in Canva, and host the file on Gumroad. Gumroad handles payment processing and automatic delivery, so I never touch an order after it is placed.
 
-To keep the system running smoothly, I follow these concrete steps:
+I chose a PDF because it takes days to create, not months, and it is easy to update. The downside is that the perceived value is lower than a video course, so I had to price it under $50 to make the impulse buy work.
 
-- Review dividend statements each quarter and confirm that reinvestment is active.
-- Check the real‑estate dashboard monthly for occupancy changes and distribution updates.
-- Examine the peer‑to‑peer loan portfolio semi‑annually to assess default rates and adjust the allocation if needed.
+## Step 2: A lead magnet that qualifies buyers
 
-The main trade‑off I accept is reduced liquidity. A portion of my capital is locked in property shares and loan notes that cannot be withdrawn instantly, so I keep a separate emergency fund in a high‑yield savings account to cover short‑term cash needs.
+Before anyone sees the sales page, they get a free five-point checklist. It is hosted on a Carrd landing page that costs $19 per year. When someone enters their email, ConvertKit delivers the checklist and starts a five-email welcome sequence over seven days.
 
-By combining these three avenues, I generate a steady stream of income that requires minimal active management, providing financial resilience over the long term.
+Email four contains the link to the $49 product. Email five is a plain-text follow-up asking why they did not buy. That last email has generated more product improvements than any survey I have run.
+
+## Step 3: Evergreen traffic
+
+I do not run ads. I write blog posts that target questions people type into search engines and keep typing for years. I use Ahrefs to find keywords with under 200 monthly searches and low competition from big domains. I publish those posts on a WordPress site running on Namecheap shared hosting.
+
+Right now I have 12 posts in rotation. Each one links naturally to the checklist landing page. I spend roughly two hours a month checking Google Search Console and fixing broken links. Everything else is hands off.
+
+## Step 4: The numbers
+
+Across the last twelve months, the funnel looks like this:
+
+- Blog visitors to checklist opt-in: 3 percent
+- Opt-in to purchase: 4 percent
+- Average revenue per blog visitor: $2 to $4
+- Monthly time spent maintaining the system: 2 to 3 hours
+
+The income is not life-changing, but it is consistent enough to cover my hosting, email software, and a few dinners out without me logging in for weeks at a time.
+
+## The honest limitation
+
+The trade-off is that passive income is not passive at the start. I logged roughly 140 hours building the first funnel before I made my first sale. If I stop publishing or if search traffic drops, revenue usually dries up within 30 to 60 days because the email list stops growing. The system is automated, but it is not self-healing.
+
+If you want to copy this, start with one product, one lead magnet, and one traffic source. Add complexity only after the first automated sale hits your account.
