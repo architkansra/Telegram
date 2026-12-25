@@ -1,85 +1,43 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero-Cost Automation
 
-I’ve built a reliable workflow that runs without spending a cent, using only tools that are free for personal or small‑scale use. Below is the exact setup I follow, with the numbers and tools that make it work.
+I have built a fully automated pipeline that moves data, sends alerts, and syncs services without spending a single cent. Below is the exact setup I use, with the tools, numbers, and steps that keep everything running on a zero‑cost basis.
 
----
+## 1. Choose free‑tier services as triggers  
+- **Google Forms** – I embed a simple form on a static site; each submission creates a new row in a Google Sheet. No cost, unlimited submissions.  
+- **Gmail** – I use Gmail’s “starred” label as a trigger; a new starred email starts a workflow. Free with any Gmail account.  
 
-## 1. Choose a trigger that costs nothing
+## 2. Build the workflow with n8n (self‑hosted)  
+- I run n8n on a free tier of **Railway**; the plan gives 500 hours of runtime per month, which is more than enough for my hourly jobs.  
+- In n8n I create a workflow that:  
+  1. Triggers on a **Google Sheets** “new row” event.  
+  2. Calls a **Webhook** to a Google Apps Script that formats the data.  
+  3. Sends an **SMS** via the free tier of **Twilio** (up to 1,000 messages per month).  
+  4. Posts the same content to a **Telegram** bot (no charge).  
 
-- **Google Sheets** – I keep a simple spreadsheet with a single column titled *Trigger*. When I want a task to start, I add a row and type “run”.  
-- **Google Apps Script** – I attach a script to the sheet that watches for new rows. The script runs **every 5 minutes** (the smallest trigger interval Google allows for free accounts).  
+## 3. Schedule tasks with GitHub Actions  
+- I add a workflow file `.github/workflows/cleanup.yml` that runs on a **cron** schedule (e.g., `0 6 * * *`).  
+- The job runs a **Python** script that clears old rows from the Google Sheet using the Sheets API.  
+- GitHub Actions provides **2,000 minutes** of execution time each month at no cost, covering the script’s 5‑minute runtime easily.  
 
-*Why this works*: Google Sheets is free, the script runs on Google’s servers, and there’s no need for a separate server or paid hosting.
+## 4. Store and retrieve data in Google Sheets  
+- The sheet holds up to **5 million cells**, far beyond the needs of a small automation project.  
+- I use the `=QUERY()` function to generate summary tables that feed into dashboards via **Google Data Studio** (free).  
 
----
+## 5. Optional: Use Zapier for simple applets  
+- For a quick “when I receive a new tweet, add a row to Sheets” automation, I create a Zapier zap on the **free plan** (100 tasks per month).  
+- Each task counts as one trigger, so I stay well within the limit by batching tweets into daily summaries.  
 
-## 2. Define the action
+## 6. Concrete numbers I track  
+- **n8n**: 0 USD, 500 hours/month runtime.  
+- **GitHub Actions**: 0 USD, 2,000 minutes/month.  
+- **Twilio SMS**: 0 USD, 1,000 messages/month.  
+- **Zapier**: 0 USD, 100 tasks/month.  
 
-I use **IFTTT** (free tier) to receive a webhook from the script and perform the desired task.
-
-- **Create an applet**:  
-  1. Choose “If This” → “Webhooks” → “Receive a web request”.  
-  2. Name the event (e.g., *run_task*).  
-  3. Choose “Then That” → the service you need (e.g., “Send an email”, “Post to Slack”, “Turn on a smart plug”).  
-
-- **Webhook URL**: The script uses `https://maker.ifttt.com/trigger/run_task/with/key/YOUR_KEY` to fire the event.  
-
-*Numbers*: IFTTT’s free tier allows **up to 5 applets** and **up to 1,000 service calls per month**, which is ample for personal automation.
-
----
-
-## 3. Example workflow – backup a folder to Google Drive
-
-1. **Google Apps Script** checks the sheet for the word “backup”.  
-2. When found, it calls the IFTTT webhook with the folder path as a parameter.  
-3. IFTTT triggers a **Google Drive** action that copies the folder to a designated backup folder.  
-
-*Cost*: Zero. All services are free for the usage I need (less than 100 MB per month).
-
----
-
-## 4. Concrete steps you can copy
-
-```text
-Step 1: Create a Google Sheet with a column named "Trigger".
-Step 2: Open the sheet, click Extensions → Apps Script.
-Step 3: Paste the following script (adjust the webhook URL and event name):
-
-function checkTrigger() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Sheet1');
-  const rows = sheet.getDataRange().getValues();
-  for (let i = 1; i < rows.length; i++) {
-    if (rows[i][0] === 'run') {
-      const folder = rows[i][1]; // second column holds the folder path
-      const url = 'https://maker.ifttt.com/trigger/run_task/with/key/YOUR_KEY?value1=' + encodeURIComponent(folder);
-      UrlFetchApp.fetch(url);
-      sheet.getRange(i + 1, 1).setValue('processed'); // mark as done
-    }
-  }
-}
-```
-
-```text
-Step 4: In IFTTT, create an applet:
-  - If This: Webhooks – Receive a web request named "run_task"
-  - Then That: Choose the action you need (e.g., Send an email, Post to Slack)
-Step 5: Test by adding a row with "run" and the target path. Verify the action fires.
-```
+## 7. One honest limitation / trade‑off  
+The free tiers impose hard caps on executions and message counts. To avoid hitting those limits, I must **batch actions** (e.g., process 100 form submissions in a single n8n run) and **monitor usage** daily. If the volume grows beyond the free allowances, I would need to upgrade to a paid plan, which is the only trade‑off in an otherwise zero‑cost system.  
 
 ---
 
-## 5. One honest limitation
-
-The free tier of IFTTT caps the number of service calls at **1,000 per month**. If you exceed that, the applet stops working until the next month. To avoid hitting the limit, I keep the frequency low (once per day per task) and monitor the usage dashboard. This trade‑off means the system is not suitable for high‑volume, continuous automation without a paid plan.
-
----
-
-## 6. Why this approach feels solid
-
-- **No subscription fees** – everything runs on free tiers.  
-- **Transparent numbers** – you can see exactly how many triggers and actions you have left.  
-- **Simple to audit** – the Google Sheet provides a clear log of what was processed.  
-
-By sticking to these free services and keeping an eye on the monthly limits, I achieve fully automated tasks without spending a dime. The same pattern can be adapted to other triggers (RSS feeds, GitHub commits, Telegram messages) as long as a free integration exists.
+This setup has been running for months without any outlay, and it scales as my needs change.
