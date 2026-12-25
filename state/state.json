@@ -32,19 +32,14 @@
   "last_commit": "10f4faaa93dd2395153e2228316728676aaa45b3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Dev Opportunity Radar #31: $50K Nebius AI Hackathon, Hack-Nation Global AI Hackathon, and Entrepreneurs First Residency [discuss]",
+    "topic": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "telegraph",
     "used_by": [
-      "devto",
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "a-twitter-to-gumroad-bridge-that-turns-thread-engagement-int": 1798154735.9417143,
-    "google-bets-big-on-chips-with-search-revenue-under-pressure-": 1798154757.227798,
-    "earthquake-today-kangra-himachal-pradesh": 1798154784.7491443,
-    "how-i-made-a-python-file-locker-that-fights-back-python": 1798154865.5174208,
     "the-bizarre-wedding-where-ai-agents-kissed-danced-and-got-ba": 1798157715.5641556,
     "backdoor-in-upstream-anacron-since-dec-2025": 1798159325.3615263,
     "an-automated-portfolio-rebalancer-that-executes-trades-when-": 1798159330.8186195,
@@ -96,7 +91,8 @@
     "ask-hn-christmas-hn-edition": 1798234753.0126705,
     "punjab-congress-candidates": 1798234898.1714993,
     "ladybird-2026-52-0-alpha-password-manager-improvements-among": 1798237884.8466458,
-    "dev-opportunity-radar-31-50k-nebius-ai-hackathon-hack-nation": 1798241103.334658
+    "dev-opportunity-radar-31-50k-nebius-ai-hackathon-hack-nation": 1798241103.334658,
+    "anthropic-employee-confirms-opus-5-6-s-paranoia-about-rules-": 1798241524.712773
   },
   "warmup": {
     "last_run": "2026-12-25 22:40",
