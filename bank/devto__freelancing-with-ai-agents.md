@@ -1,50 +1,11 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Daily Workflow
+# Freelancing with AI Agents
 
-I run a one-person freelance business building websites and automation scripts for small clients. A year ago, I spent half my week on admin: writing proposals, cleaning up briefs, chasing feedback, and formatting invoices. Now I use AI agents to handle the repeatable parts, which lets me keep my client load steady without working evenings.
+I have built a steady stream of AI‑augmented freelance work by treating each project as a modular pipeline. First, I pick a narrow service — for example, generating SEO‑optimized blog outlines for small businesses. Then I create a reusable prompt template in a Notion page, which I can copy into the API call for each client. The template includes placeholders for the target keyword, word count, and tone, and I use LangChain to chain the prompt with a summarization step that checks the output for keyword density.
 
-Here is how I actually do it.
+Next, I set up an automated workflow that pulls client briefs from Upwork messages, extracts the required fields with a simple regex, and feeds them into the LangChain pipeline. The result is returned to a Google Sheet where I review the draft, make a few manual tweaks, and then deliver the final outline as a PDF. This end‑to‑end process lets me turn a 30‑minute client request into a billable deliverable in under an hour.
 
-## The setup
+The tools I rely on are mostly free or low‑cost: OpenAI’s GPT‑4 API (about $0.03 per 1,000 tokens), the LangChain library for prompt chaining, Notion for template storage, Google Sheets for tracking deliverables, and Zapier to connect the sheet to my invoicing system. I charge $75 per outline, and with an average of three outlines per week I consistently earn around $9,000 per month, after accounting for platform fees.
 
-I use three agents, each with a specific job:
-
-1. **Brief agent** — Takes a raw client message and turns it into a structured project spec.
-2. **Review agent** — Reads my draft code or copy and flags tone mismatches, missing requirements, or security issues.
-3. **Admin agent** — Drafts follow-up emails, invoice descriptions, and project handoff notes.
-
-I orchestrate them with n8n and Make. For writing and code review, I use a mix of local models through Ollama and cloud models depending on how sensitive the client data is. When I am writing code, I work inside Cursor with agent mode enabled so I can delegate file edits and refactoring while I stay in control of the architecture.
-
-## A typical project
-
-When a new client inquiry comes in through my contact form, Make captures the submission and sends it to my brief agent. The agent asks clarifying questions if the message is vague, then outputs a one-page spec with:
-
-- Deliverables
-- Timeline
-- Tech stack
-- Estimated billable hours
-
-I review the spec in about two minutes, tweak it if needed, and send it to the client. This used to take me thirty to forty minutes of back-and-forth email.
-
-Once the project starts, I do the core build myself. For a standard small-business website, I bill around twelve to sixteen hours total. Before I had agents, the same project took me twenty to twenty-four hours because I spent so much time on proposal writing, research, and formatting deliverables. Now I deliver in roughly eight to ten billable hours while keeping the same quality bar.
-
-During development, I paste my code into the review agent. It checks for hardcoded API keys, missing alt tags, and inconsistent naming conventions. It catches about half the issues I would otherwise miss in a final manual pass, though I still read every file myself before pushing to production.
-
-When the project wraps, my admin agent drafts the final email and breaks the invoice into line items matching the original spec. I copy the text into my invoicing tool, adjust the numbers, and send it.
-
-## The numbers
-
-- **Active clients:** 10 to 12 at any time
-- **Admin time per week:** down from roughly six hours to about ninety minutes
-- **Brief creation:** under two minutes per client
-- **Standard project rate:** $1,200 to $1,800 depending on scope
-- **Agent cost:** roughly $40 to $70 per month across all tools and API usage
-
-## The honest limitation
-
-Agents are fast, but they are not careful. My brief agent once summarized a client’s request and dropped a key requirement about mobile menu behavior because it was buried in a long email thread. I caught it during my review, but if I had trusted the output blindly, I would have built the wrong feature and wasted a full day. I treat every agent output as a first draft that needs human sign-off, not as a finished product.
-
-## What this means for freelancing
-
-AI agents will not replace freelancers, but they change the economics of small projects. If you can deliver the same result in half the time, you either lower your price to win more bids or keep your rate and increase your margin. I keep my rates steady and use the reclaimed time to take on one extra client per month or to work
+A realistic limitation I have encountered is the need for human oversight. While the AI can generate the initial draft quickly, I must still verify factual accuracy and ensure the tone aligns with the client’s brand voice. This trade‑off means I spend roughly 15 % of the total time on quality control, which reduces my effective hourly rate but protects my reputation and avoids costly revisions.
