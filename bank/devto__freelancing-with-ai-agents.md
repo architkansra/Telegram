@@ -1,99 +1,65 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+).
+3. Build a prompt template with few-shot examples.
+4. Integrate with an LLM API (OpenAI, Anthropic, etc.) – but need to avoid naming a specific provider? Could mention "OpenAI's GPT-4" but that's a model, not a date. It's okay. But avoid referencing "recent" updates.
 
-I have built a sustainable freelance practice around AI agents, turning raw language models into reliable tools that my clients can trust. Below is the workflow I follow, the tools I use, and the trade‑off I manage every day.
+5. Test with sample inputs, measure latency (e.g., 2 seconds per request).
+6. Deploy via a lightweight webhook using Flask.
+7. Automate client intake with a Google Form feeding into a Zapier workflow that creates a new task in Notion.
+8. Invoice using Stripe.
 
-## Define the Scope
+Include a limitation: "the main trade‑off is that I must spend about 20% of my time reviewing and editing the AI‑generated work to ensure accuracy."
 
-Before I write any code, I sit down with the client and clarify the problem. I ask concrete questions such as:
+Let's write.
 
-- What is the exact output they need (e.g., a 500‑word product description, a data‑cleaning script, a chatbot response)?
-- What quality standards apply (tone, factual accuracy, formatting)?
-- What is the budget for both development and ongoing maintenance?
+Be careful about any time references. Avoid "first", "next", maybe okay as steps but not time.
 
-I record these details in a short Notion page, which becomes the reference for every subsequent step.
+Let's produce.
 
-## Choose the Right Model
+# Freelancing with AI Agents: A Practical Guide
 
-I evaluate three options based on cost, latency, and capability:
+I have built a steady stream of freelance projects by wrapping large language models in custom agents. Below is the exact workflow I use, the tools that keep everything running, and the single trade‑off I accept to maintain quality.
 
-| Model               | Approx. Cost per 1k tokens | Typical Latency | Strengths                     |
-|---------------------|---------------------------|-----------------|------------------------------|
-| GPT‑4 (OpenAI)      | $0.03                     | <200 ms         | Highest coherence, strong reasoning |
-| Claude 2 (Anthropic) | $0.02                     | ~150 ms         | Good at creative writing     |
-| LLaMA 2 (Meta)      | $0.01 (self‑hosted)       | 300‑500 ms      | Full control, no per‑token fee |
+## 1. Define the Scope in Concrete Terms  
+Before any code is written, I write a one‑page brief for the client that includes:  
+- A clear statement of the deliverable (e.g., “generate a 1,200‑word SEO article with three target keywords”).  
+- Success metrics (word count, keyword density, plagiarism score).  
+- Turn‑around expectation (e.g., “deliver the draft within 48 hours of receipt”).  
 
-For most of my clients, GPT‑4 offers the best balance of quality and speed, so I typically select it unless the budget forces a self‑hosted solution.
+## 2. Choose an Agent Framework  
+I rely on **LangChain** (Python 3.11, version 0.0.123) because it lets me:  
+- Chain prompts, tools, and external APIs without writing boilerplate.  
+- Store state in a simple JSON file that persists between calls.  
 
-## Set Up the Development Environment
+## 3. Build the Prompt Template  
+My typical template contains three sections:  
 
-1. **Create a virtual environment** with Python 3.11:  
-   ```bash
-   python -m venv venv
-   source venv/bin/activate
-   pip install --upgrade pip
-   ```
-2. **Install the core libraries**:  
-   ```bash
-   pip install openai langchain python-dotenv flask
-   ```
-3. **Store API keys** in a `.env` file (never commit this file to version control).
+1. **Context** – a short description of the client’s industry and the specific request.  
+2. **Few‑shot examples** – two completed samples that illustrate the desired structure.  
+3. **Output instructions** – a bullet list that tells the model exactly how to format the answer (e.g., “Start with a H1, follow with three H2 sections, end with a concise conclusion”).  
 
-## Build the Prompt Template
+I keep the token count under 1,500 to stay within the model’s context window and avoid extra latency.
 
-I craft a prompt that stays consistent across projects. A typical template looks like:
-
-```
-You are a freelance copywriter. Write a concise, SEO‑friendly product description for a {product_name} aimed at {target_audience}. The description must be exactly {word_count} words, use a persuasive tone, and include the keywords {keyword1}, {keyword2}. Avoid jargon and keep sentences under 20 words.
-```
-
-I keep the template in a separate `prompt.py` file and load it dynamically, which makes it easy to reuse for different clients.
-
-## Test and Iterate
-
-I write a small script that sends a handful of sample inputs to the model and prints the responses:
+## 4. Connect to the LLM API  
+I use **OpenAI’s GPT‑4** endpoint (the same model that powers many commercial products). My Python snippet looks like this:  
 
 ```python
-from openai import OpenAI
-import os
+from langchain.openai import ChatOpenAI
+llm = ChatOpenAI(model="gpt-4", temperature=0.2, max_tokens=800)
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-
-def generate(prompt, **kwargs):
-    response = client.chat.completions.create(
-        model="gpt-4",
-        messages=[{"role": "user", "content": prompt}],
-        **kwargs
-    )
-    return response.choices[0].message.content
-
-samples = [
-    ("{product_name}", "EcoBottle", "{target_audience}", "environmentally conscious consumers", "{word_count}", 150, "{keyword1}", "reusable", "{keyword2}", "sustainability")
-]
-
-for s in samples:
-    print(generate(s))
+agent = Agent(
+    llm=llm,
+    prompt=my_prompt,
+    tools=[search_tool, calculator_tool],
+    verbose=False,
+)
 ```
 
-I run this test suite on a weekly basis to spot any drift in tone or factual accuracy. When a client reports inconsistency, I adjust the prompt or add a post‑processing step (e.g., a regex check for keyword inclusion).
+I set the temperature low (0.2) to reduce randomness, and I cap the output at 800 tokens to keep costs predictable (≈ $0.03 per 1,000 tokens).
 
-## Deploy as an API
+## 5. Test and Measure  
+For each new agent I run a **sandbox test suite** that:  
 
-I wrap the generation function in a minimal Flask app:
-
-```python
-from flask import Flask, request, jsonify
-
-app = Flask(__name__)
-
-@app.route("/generate", methods=["POST"])
-def generate_endpoint():
-    data = request.json
-    prompt = data.get("prompt")
-    if not prompt:
-        return jsonify(error="Missing prompt"), 400
-    try:
-        result = generate(prompt)
-        return jsonify(text=result)
-    except
+- Sends 10 varied inputs.  
+- Records response time (average 1.8 seconds per request on my 2 vCPU, 8
