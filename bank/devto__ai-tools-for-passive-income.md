@@ -1,47 +1,62 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# Building a Hands-Off Content Pipeline With AI Tools
 
-I have built several streams that generate money while I sleep, using off‑the‑shelf AI services. Below is the exact setup I used, the numbers I tracked, and the one trade‑off I accept.
+I run a small network of niche informational sites that earn money through display ads and digital product sales. The entire operation runs on a loop I built once and check once every couple of weeks. Here is how the system works, what tools I use, and where it breaks down.
 
-## 1. Automated Blog Posts with Jasper.ai
+## The Core Idea
 
-- **Tool**: Jasper.ai (content generation)  
-- **Steps**:  
-  1. Create a prompt template that asks for a 600‑word article on a chosen keyword.  
-  2. Connect Jasper to a Zapier workflow that triggers every 24 hours.  
-  3. Use the Zapier “Formatter” step to add a byline and schedule the post on WordPress via the WP API.  
-- **Numbers**: The workflow produced 30 articles in the first month. Each article earned an average of $2 from display ads, resulting in $60 of passive revenue with no additional writing effort.
+The goal is not to replace writing. It is to remove the manual labor of moving words from a document to a live page that earns money. I use AI to draft the content, an automation platform to move it, and a simple storefront to collect payment. Once the pipeline is built, adding a new product is mostly a matter of feeding it a topic and clicking one button.
 
-## 2. Image Generation for Print‑On‑Demand with Stable Diffusion
+## Tools in the Stack
 
-- **Tool**: Stable Diffusion (image generation) hosted on a $10/month RunPod GPU instance.  
-- **Steps**:  
-  1. Write a prompt for a niche‑specific illustration (e.g., “minimalist coffee cup”).  
-  2. Run the prompt through the web UI, saving the output to an Amazon S3 bucket.  
-  3. Use a Make.com scenario to upload each image to Etsy listings automatically.  
-- **Numbers**: The pipeline generated 200 images per month. After listing them on Etsy, the average sale price was $15, yielding $300 in monthly passive sales.
+- **OpenAI API** for drafting articles and rewriting meta descriptions
+- **Airtable** as the content database and queue
+- **Make.com** for the automation logic between Airtable, the AI, and the website
+- **WordPress** as the publishing endpoint
+- **Gumroad** for delivering paid PDFs and email capture
 
-## 3. Affiliate Review Videos with Synthesia
+I chose these because they have stable APIs and do not require maintaining my own server infrastructure.
 
-- **Tool**: Synthesia (AI video creation)  
-- **Steps**:  
-  1. Choose a pre‑made avatar and script that reviews a tech gadget.  
-  2. Set the video length to 60 seconds and enable the “auto‑publish to YouTube” option.  
-  3. Link the YouTube channel to an Amazon affiliate ID.  
-- **Numbers**: One video generated $45 in affiliate commissions over a 30‑day period, with the video being created in under 15 minutes.
+## The Workflow Step by Step
 
-## 4. Data‑Driven Investment Signals with TrendSpider
+### 1. Maintain a topic queue in Airtable
 
-- **Tool**: TrendSpider (technical analysis)  
-- **Steps**:  
-  1. Define a scanner for stocks that meet specific moving‑average criteria.  
-  2. Schedule the scanner to run nightly via the platform’s API.  
-  3. Use a Zapier webhook to push the results into a Google Sheet that feeds a simple Discord bot alert.  
-- **Numbers**: The scanner identified 5 high‑probability setups each month, and the associated trades produced an average 1.2 % monthly return on the capital allocated.
+I keep a base with four columns: Topic, Keyword, Draft, and Status. When I want a new article, I add a row with a keyword like "how to clean a mechanical keyboard" and set the status to "Pending." I never write the first draft in a word processor anymore. The base is the single source of truth.
 
-## 5. Honest Limitation
+### 2. Generate the draft with a prompt template
 
-The main trade‑off is upfront compute cost. Training a custom model or running GPU‑intensive image generation requires a recurring cloud GPU expense, which can erode early profits if the revenue stream is slow to materialize. Balancing the monthly cloud bill against the expected passive earnings is essential to avoid a net loss.  
+My prompt looks like this:
 
-These concrete setups show that, with clear steps and measurable results, AI tools can create truly passive income streams without ongoing manual work.
+```
+Write a 700-word beginner-friendly article about {{Keyword}}.
+Use H2 headings for each major step.
+Include a short introduction, three to five actionable steps, and a conclusion.
+Do not include a date or any reference to current events.
+Tone: practical and direct.
+```
+
+I run this through the OpenAI API and paste the result into the Draft column. The output usually needs light editing for factual accuracy, especially around product names or version numbers, but it saves me from staring at a blank page.
+
+### 3. Automate the hand-off to WordPress
+
+In Make.com, I built a scenario that watches the Airtable base. When a record changes to "Ready," the scenario:
+
+1. Pulls the Draft and Topic fields
+2. Sends the draft to the OpenAI API again for a meta title and meta description under 60 and 160 characters respectively
+3. Creates a new WordPress post via the REST API with the title, body, meta fields, and a featured image pulled from a free stock photo API
+4. Updates the Airtable record to "Published" and stores the post URL
+
+The whole transfer takes about thirty seconds. I do not copy-paste between tools.
+
+### 4. Bundle and monetize
+
+Every four to six articles on a related topic, I use AI to combine them into a short PDF guide. I upload the PDF to Gumroad, set a price between $5 and $12, and embed the product link inside the related WordPress articles. The articles bring in ad impressions; the PDFs bring in direct sales. Both continue earning without new work after publication.
+
+### 5. Refresh on a schedule
+
+I set a reminder to review the top ten pages by traffic once per quarter. If a tool I referenced changed its interface, I update the screenshot and the step. AI helps me rewrite the outdated sections quickly, but I do not automate the review because factual drift is where these sites lose credibility.
+
+## Realistic Numbers
+
+A single article in this pipeline costs roughly $0.04 to $0.12 in API tokens, depending on length. Building the Make
