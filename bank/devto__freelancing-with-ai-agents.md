@@ -1,65 +1,60 @@
 # Freelancing with AI agents
 
-).
-3. Build a prompt template with few-shot examples.
-4. Integrate with an LLM API (OpenAI, Anthropic, etc.) – but need to avoid naming a specific provider? Could mention "OpenAI's GPT-4" but that's a model, not a date. It's okay. But avoid referencing "recent" updates.
+# I Freelance Using AI Agents—Here's My Actual Workflow
 
-5. Test with sample inputs, measure latency (e.g., 2 seconds per request).
-6. Deploy via a lightweight webhook using Flask.
-7. Automate client intake with a Google Form feeding into a Zapier workflow that creates a new task in Notion.
-8. Invoice using Stripe.
+I built my first agent to scrape competitor pricing for a retail client. It ran on a schedule and dropped a spreadsheet into their Slack channel by Monday morning. The client never asked how many hours I spent on it. They paid a flat monthly fee, and I spent the rest of the week on higher-value work.
 
-Include a limitation: "the main trade‑off is that I must spend about 20% of my time reviewing and editing the AI‑generated work to ensure accuracy."
+That is the core shift: when you freelance with AI agents, you sell outcomes, not time. The agent does the execution. You do the architecture, quality control, and client management.
 
-Let's write.
+## What I mean by "AI agent"
 
-Be careful about any time references. Avoid "first", "next", maybe okay as steps but not time.
+I use the term to describe a system that chains together a large language model, tools, and memory to complete a multi-step task without me clicking through every step. It is not just a chatbot. It can search the web, read a PDF, update a CRM, draft an email, and decide whether the result is good enough to send—or flag it for me.
 
-Let's produce.
+## My stack
 
-# Freelancing with AI Agents: A Practical Guide
+I keep the toolbox small so I am not maintaining ten different integrations:
 
-I have built a steady stream of freelance projects by wrapping large language models in custom agents. Below is the exact workflow I use, the tools that keep everything running, and the single trade‑off I accept to maintain quality.
+- **n8n** for workflow automation and scheduling
+- **OpenAI** models for reasoning and drafting
+- **Pinecone** for storing client-specific context and past work
+- **Google Sheets** as a lightweight database for client deliverables
+- **Slack** for notifications and approvals
 
-## 1. Define the Scope in Concrete Terms  
-Before any code is written, I write a one‑page brief for the client that includes:  
-- A clear statement of the deliverable (e.g., “generate a 1,200‑word SEO article with three target keywords”).  
-- Success metrics (word count, keyword density, plagiarism score).  
-- Turn‑around expectation (e.g., “deliver the draft within 48 hours of receipt”).  
+Everything connects through API keys. I do not write custom infrastructure. I glue existing services together.
 
-## 2. Choose an Agent Framework  
-I rely on **LangChain** (Python 3.11, version 0.0.123) because it lets me:  
-- Chain prompts, tools, and external APIs without writing boilerplate.  
-- Store state in a simple JSON file that persists between calls.  
+## A concrete example: SEO content briefs
 
-## 3. Build the Prompt Template  
-My typical template contains three sections:  
+One recurring client needs weekly SEO briefs for their blog. Previously, I spent about four hours per brief manually researching top-ranking pages, extracting headings, and noting keyword gaps.
 
-1. **Context** – a short description of the client’s industry and the specific request.  
-2. **Few‑shot examples** – two completed samples that illustrate the desired structure.  
-3. **Output instructions** – a bullet list that tells the model exactly how to format the answer (e.g., “Start with a H1, follow with three H2 sections, end with a concise conclusion”).  
+Now the agent handles the first draft:
 
-I keep the token count under 1,500 to stay within the model’s context window and avoid extra latency.
+1. It takes a target keyword from a Google Sheet row.
+2. It pulls the top ten search results for that keyword.
+3. It scrapes the H1, H2, and meta description from each page.
+4. It compares those against the client’s existing style guide stored in Pinecone.
+5. It drafts a brief with recommended headings, word count, internal linking opportunities, and a short outline.
+6. It posts the draft to a private Slack channel and waits for my reaction.
 
-## 4. Connect to the LLM API  
-I use **OpenAI’s GPT‑4** endpoint (the same model that powers many commercial products). My Python snippet looks like this:  
+I review the brief in ten minutes, make edits if needed, and approve it. The client receives it by their usual deadline. I bill a flat fee per brief. The effective hourly rate is much higher than when I did the research manually, but the client pays for the result, not my clock time.
 
-```python
-from langchain.openai import ChatOpenAI
-llm = ChatOpenAI(model="gpt-4", temperature=0.2, max_tokens=800)
+## How I price agent-based work
 
-agent = Agent(
-    llm=llm,
-    prompt=my_prompt,
-    tools=[search_tool, calculator_tool],
-    verbose=False,
-)
-```
+I use three models depending on the client:
 
-I set the temperature low (0.2) to reduce randomness, and I cap the output at 800 tokens to keep costs predictable (≈ $0.03 per 1,000 tokens).
+- **Flat fee per deliverable.** Best for repeatable outputs like briefs, lead lists, or product descriptions. The client knows the cost upfront. I keep the margin from time saved.
+- **Monthly retainer.** Best for ongoing monitoring or enrichment, such as competitor tracking or CRM hygiene. The agent runs in the background; I handle exceptions.
+- **Setup fee plus maintenance.** For custom agent builds. I charge for the initial build and a smaller monthly fee to keep APIs connected and prompts tuned.
 
-## 5. Test and Measure  
-For each new agent I run a **sandbox test suite** that:  
+I never bill hourly for work an agent performs. If I did, I would be penalizing myself for being efficient.
 
-- Sends 10 varied inputs.  
-- Records response time (average 1.8 seconds per request on my 2 vCPU, 8
+## The honest limitation
+
+Agents hallucinate. They will invent a competitor’s phone number, misread a pricing table, or cite a page that no longer exists. I treat every agent output as a first draft that requires human review. I also spend more time upfront building and debugging the workflow than I would doing the task manually once. The investment pays off only after the task repeats enough times to amortize the setup.
+
+## Getting started without overbuilding
+
+Pick one task you do for a client that meets three conditions:
+
+1. It happens on a regular schedule.
+2. It follows clear rules you can write down.
+3. It has
