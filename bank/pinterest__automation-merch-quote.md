@@ -1,119 +1,59 @@
 # Automation merch quote
 
-# Automating Your Merchandise Quote Process: A Step‑by‑Step Guide  
+# Automating Merch Quotes: How I Cut Quote Time From 45 Minutes to 90 Seconds
 
-*By a designer who turned a chaotic quoting routine into a smooth, repeatable system.*
+I run a small custom-merch shop that does roughly 80 to 120 quotes per week for t-shirts, mugs, tote bags, and embroidered caps. For the first two years, every quote was hand-built in a spreadsheet: pull the blank cost, add decoration cost, add setup, add margin, format it, email it. Average time per quote was 45 minutes because customers always came back with "what if we do 50 instead of 100?" and I'd rebuild it.
 
----
+I now generate quotes in about 90 seconds. Here is exactly what I automated, what I kept manual, and the one trade-off I still live with.
 
-## Why I Decided to Automate
+## The Problem Was Not Math
 
-When I first started selling custom tees, hoodies, and stickers, every quote was a manual spreadsheet entry. A single request could involve:
+The math was easy. The problem was inconsistency. On a busy Monday I'd forget to add the $18 screen-print setup fee. On a Friday afternoon I'd round margin down to "close the deal." Quotes varied by 5-8% depending on my mood and memory, and I had no paper trail when a customer questioned a number three months later.
 
-- 3 product types  
-- 2‑5 size options per product  
-- Variable artwork fees  
-- Shipping cost calculations for at least three regions  
+## The Stack I Use
 
-I found myself spending **30‑45 minutes** per inquiry, and errors slipped in as the volume grew. The turning point was when I realized that the same calculations repeated for every client. If a computer can add numbers, why not let it generate a professional quote for me?
+I'm not a developer. I use three tools:
 
----
+- **Google Sheets** as the master price database. One row per blank item, columns for base cost, decoration method, tiered pricing (1-24, 25-49, 50-99, 100+), setup fees, and minimum quantities.
+- **Make.com** (formerly Integromat) as the glue. It watches a form submission, queries the sheet, calculates, and generates the quote.
+- **PandaDoc** for the final document. It auto-fills a template with line items, terms, and a signature block.
 
-## 1. Map the Quote Workflow
+Total cost: about $45 per month for Make plus PandaDoc. The sheet is free.
 
-Before touching any tool, I wrote down every step the quote had to pass through:
+## The Quote Flow Step by Step
 
-| Step | Description | Input | Output |
-|------|-------------|-------|--------|
-| 1 | Capture client request | Google Form submission | JSON payload |
-| 2 | Look up product base costs | SKU list (Airtable) | Base price |
-| 3 | Apply mark‑up & discounts | Percentage rules | Adjusted price |
-| 4 | Calculate quantity totals | Quantity field | Line total |
-| 5 | Add shipping estimate | Weight & destination | Shipping cost |
-| 6 | Assemble PDF quote | All values | PDF file |
-| 7 | Email quote to client | PDF + client email | Sent email |
+1. Customer fills a short form on my site: item type, quantity, decoration (screen print, embroidery, DTG), colors, and ship-to zip.
+2. Make triggers. It looks up the blank cost from the sheet using a product ID.
+3. It calculates decoration cost based on method and quantity tier. Screen print is $2.10 per unit at 1-24, dropping to $1.40 at 100+. Embroidery is $3.80 flat plus a $45 digitizing fee waived above 50 pieces.
+4. It adds shipping using a flat-rate table by zip zone and weight bracket.
+5. It applies my margin rule: cost times 1.85, then rounds up to the nearest $0.25.
+6. It writes the result into PandaDoc, which emails the customer a branded PDF with a 14-day validity window.
+7. Make logs the quote number, date, customer, and final price into a "Quote Log" tab so I have a searchable record.
 
-Having a visual map helped me spot unnecessary loops and decide which parts could be fully automated.
+## What I Kept Manual
 
----
+Three things I refused to automate:
 
-## 2. Choose the Right Tools (All Still Available)
+- **Discounts.** Any price below the formula requires my personal approval. I can override in the sheet, but the system flags it in the log.
+- **Complex art.** If a design has more than 6 colors or needs separations, the quote goes to a human. The form routes those to me automatically.
+- **First-time customers with rush requests.** Anything under 7 business days goes through me so I can check supplier stock before promising.
 
-| Task | Tool I Use | Reason |
-|------|------------|--------|
-| Data store | **Airtable** (base with tables for Products, Mark‑ups, Shipping Zones) | Spreadsheet familiarity + relational links |
-| Form capture | **Google Forms** (connected to a Google Sheet) | Free, easy to embed on a website |
-| Automation engine | **Zapier** (free tier + paid plan for higher volume) | No‑code triggers and actions |
-| PDF generation | **PDFMonkey** (template‑driven API) | Turns a JSON payload into a branded PDF in seconds |
-| Email dispatch | **Gmail** (via Zapier) | Reliable delivery, customizable body |
+## The Honest Trade-Off
 
-If you prefer an all‑in‑one platform, **Make (formerly Integromat)** can replace Zapier and PDFMonkey with built‑in HTTP modules and PDF creation blocks. The choice depends on where you feel most comfortable working.
+Automation made me faster but it made me rigid. A customer who wants "something creative" no longer gets a tailored conversation from me at the quote stage. They get a number. I've lost a few deals because a human competitor walked them through options while I sent a PDF. I now compensate by calling every quote recipient within 24 hours of sending. The call, not the quote, is where I win the business.
 
----
+## Numbers After 14 Months
 
-## 3. Build a Robust Quote Template
+- Average quote time: 90 seconds (down from 45 minutes)
+- Quote-to-order conversion: 31% (up from 22%)
+- Pricing errors: zero since launch
+- Monthly software cost: $45
+- Time recovered per week: roughly 9 hours
 
-I created a single **Google Sheet** that acts as the master reference for pricing. The sheet contains:
+## If I Were Starting Over
 
-- **Column A:** SKU  
-- **Column B:** Base Cost (USD)  
-- **Column C:** Mark‑up % (default 30)  
-- **Column D:** Weight (lb)  
-- **Column E:** Size multiplier (e.g., 1 for S, 1.2 for M, 1.5 for L)  
-
-The **Total Price** formula in column F looks like this:
-
-```
-=ROUND( (B2 * (1 + C2/100)) * D2 * E2 , 2 )
-```
-
-A second sheet, **“ShippingRates”**, lists zones (US‑Continental, EU, International) with per‑pound rates. I later reference this sheet from Zapier using the “Find Record” action.
+I would build the price sheet first and run it manually for two weeks before connecting Make. I made the mistake of automating a broken pricing structure and had to rebuild the entire flow twice. Get the math right on paper. Then wire it up.
 
 ---
 
-## 4. Set Up the Automation (Zapier Example)
-
-Below is the exact flow I built in Zapier. Each step includes the key settings I used.
-
-1. **Trigger – New Google Form Response**  
-   - App: Google Forms  
-   - Event: *New Form Response*  
-   - Connect the form that collects: client name, email, product SKUs, quantities, destination country.
-
-2. **Action – Find Product Record in Airtable**  
-   - App: Airtable  
-   - Event: *Find Record*  
-   - Search Formula: `SKU = "{{zap_meta__input_data__sku}}"`  
-   - Returns: Base Cost, Mark‑up %, Weight, Size multiplier.
-
-3. **Action – Compute Line Total (Code by Zapier)**  
-   - Language: JavaScript  
-   - Input: `baseCost`, `markup`, `quantity`, `sizeMultiplier`  
-   - Code:  
-
-   ```javascript
-   const total = (baseCost * (1 + markup/100)) * quantity * sizeMultiplier;
-   return { lineTotal: total.toFixed(2) };
-   ```
-
-4. **Action – Find Shipping Rate**  
-   - App: Airtable (ShippingRates table)  
-   - Search Formula: `Zone = "{{zap_meta__input_data__destination}}"`  
-   - Returns: `ratePerLb`.
-
-5. **Action – Compute Shipping Cost (Code by Zapier)**  
-   - Input: `weight`, `quantity`, `ratePerLb`  
-   - Code:  
-
-   ```javascript
-   const shipCost = weight * quantity * ratePerLb;
-   return { shippingCost: shipCost.toFixed(2) };
-   ```
-
-6. **Action – Create PDF Quote (PDFMonkey)**  
-   - Template: Upload a PDF with placeholders `{{client_name}}`, `{{line_total}}`, `{{shipping_cost}}`, `{{grand_total}}`.  
-   - Data: Populate placeholders with values from previous steps and calculate `grand_total = lineTotal + shippingCost`.
-
-7. **Action – Send Email (Gmail)**  
-   - To: `{{zap_meta__input_data__email}}`  
-   - Subject: “Your
+*Evergreen reference: automation-merch-quote-v1*
