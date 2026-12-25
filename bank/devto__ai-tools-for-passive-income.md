@@ -1,44 +1,36 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income: What I Actually Use
+# AI Tools for Passive Income: The Three Streams That Actually Stuck
 
-I run four content sites that earn money while I sleep. None of them require me to write every article from scratch, and none of them required venture capital to start. The income is real, but it is not effortless. Here is the exact stack, the steps, and the trade-off.
+I've spent an embarrassing amount of money on "passive income with AI" courses. Most of the advice is a landfill of hype. What follows is the unglamorous version: three small income streams I built using AI tools, the exact stack for each, what they pay, and the one trade-off nobody mentions.
 
-## The model
+## Stream 1: Notion and spreadsheet templates on Gumroad
 
-Each site covers a narrow niche—specific home repairs, pet care for one breed, budget software for freelancers, and beginner gardening in small spaces. The content answers specific questions people type into search engines. Monetization comes from affiliate links and display ads. AI handles the first draft; I handle the fact-checking, formatting, and publishing.
+This is the highest return on time of anything I've tried.
 
-## My stack
+I built a freelance invoice tracker and a content calendar template. Drafting copy and writing the formula logic took about six hours total, with Claude handling the Excel formulas and ChatGPT writing the Gumroad product description. I used Midjourney for the cover image, then cleaned it up in Canva.
 
-- **AI writing:** OpenAI API via a custom script, plus Claude for longer editorial passes. I pay for API usage by the token, not a flat monthly seat fee.
-- **Keyword research:** Ahrefs and AnswerThePublic. I only target keywords with a difficulty score under 20 and at least 300 monthly searches.
-- **CMS:** WordPress on shared hosting ($12 per month per site).
-- **Design:** Canva Free for featured images and Pinterest pins.
-- **Email:** ConvertKit free plan for a simple newsletter that recirculates old content.
-- **Affiliate links:** Amazon Associates and two niche-specific affiliate programs.
+Numbers: two templates, priced at $9 and $14. One sells roughly twice a week, the other about once a week. Combined, they clear around $140 a month. I have not touched either file in months.
 
-I do not use an all-in-one "AI website builder." I have found those produce generic sites that search engines ignore.
+The honest catch: Gumroad takes a cut, and discoverability on their marketplace is weak. Almost all traffic comes from a single Reddit post I wrote in a small freelancing subreddit. If that post stops getting views, revenue drops. So "passive" here means "I'm not actively working on it," not "I never have to think about it again."
 
-## The workflow
+## Stream 2: Stock images on Adobe Stock
 
-**Step 1: Find a keyword cluster.** I pick one topic and brainstorm ten related questions. Example: "how to fix a leaky faucet," "leaky faucet cartridge replacement," "faucet won't stop dripping," "compression faucet vs cartridge faucet."
+I uploaded around 340 images generated with Midjourney and Leonardo. Selection matters more than volume. I only uploaded images that looked like real photography or clean illustration, avoided anything with hands, text, or weird lighting, and keyworded each one carefully.
 
-**Step 2: Generate an outline.** I paste the keyword into the AI with this constraint: "Write an outline for an 800-word article. Include a troubleshooting section and a safety warning. Do not invent product names."
+Numbers: roughly $214 in payouts so far, with a running rate of about $12 to $30 a month. Not life-changing. But it is genuinely passive after upload, and each image can sell multiple times.
 
-**Step 3: Draft and verify.** I generate the draft section by section. I verify every product claim, every price, and every safety step. AI hallucinates specifications and prices constantly. I never publish a draft without reading it aloud.
+The honest catch: Adobe Stock's AI content policy requires disclosure, and rejection rates are high. About 40 percent of my submissions got rejected for "quality" or "similarity." If you do this, expect to generate ten images for every three that make it through.
 
-**Step 4: Add original value.** I insert one screenshot I took myself, one comparison table I built in Google Sheets, and one personal note about a mistake I made. This is the difference between content that ranks and content that gets filtered.
+## Stream 3: A niche blog with affiliate links
 
-**Step 5: Publish and link.** I schedule one article per week per site. I add internal links to older articles on the same topic. I insert affiliate links only where I genuinely recommend the product.
+I picked a narrow topic (budget home office gear) and published 40 articles. AI drafted every one; I rewrote the intro, added personal photos, and fact-checked prices. I used Ahrefs' free keyword tool to find low-competition queries, and published through WordPress.
 
-## Real numbers
+Numbers: after indexing settled, the site earns roughly $90 a month in Amazon affiliate commissions. Traffic is modest and slow, but it compounds.
 
-Across the four sites, I publish roughly fifteen articles per month. My total time investment is about five hours per week: one hour for research, three hours for editing and publishing, and one hour for email and link maintenance.
+The honest catch: this is the least passive of the three. Posts decay, prices change, products get discontinued. I spend about two hours a month updating dead links and refreshing content. Skip that and the income fades within a quarter.
 
-Combined monthly earnings range between $800 and $1,200. The best month was $1,400. The worst month was $410. Hosting and API costs total under $60 per month. It took longer than expected to reach the first payout, but once a site passes the initial indexing period, older articles continue earning without updates for long stretches.
+## What did not work
 
-## The honest limitation
-
-Search traffic is not guaranteed. A single algorithm change can cut a site's visitors by half, and recovery can take months. AI makes production cheap, but it does not make distribution reliable. I treat these sites as one income stream among several, not as a set-it-and-forget-it machine.
-
-If you start one, begin with a single site in a niche you actually understand. The AI can write the words, but it cannot replace your
+- AI ebooks on Kindle Direct Publishing. Low quality bar, saturated market, and Amazon's content review flagged two of my manuscripts. I pulled them.
+- Faceless YouTube with AI voiceover. Demonetized on the second
