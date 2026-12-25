@@ -1,23 +1,43 @@
 # AI agents tee design
 
-# AI Agent Tee Design
+# I Let AI Agents Design My T-Shirt Line—Here’s the Exact Workflow
 
-I begin the design process by defining the core concept. I ask myself what message the tee should convey and which visual elements will support that message. For a typical AI‑focused tee, I choose a clean, minimalist illustration that can be reproduced at various sizes without losing clarity.
+I run a small print-on-demand tee shop, and for the last few design cycles I’ve stopped drawing everything by hand. Instead, I use a chain of AI agents to move from niche idea to uploaded listing in under an hour per design. It isn’t fully passive, and it isn’t magic, but it removes the blank-canvas problem that used to stall my shop for weeks.
 
-**Canvas and resolution**  
-I set up a 1080 × 1080 pixel canvas at 300 dpi in Adobe Photoshop. This resolution provides enough detail for both large prints and small tag reproductions. I keep the file size under 5 MB to ensure quick loading when sharing on design platforms.
+Here is how I do it, tool by tool.
 
-**Prompt engineering**  
-I use a text‑to‑image model such as Stable Diffusion XL. I craft prompts that include specific attributes: “minimalist line art of a neural network node, flat colors, limited to three hues, vector‑style”. I run the model with a guidance scale of 7.5 and a sampler of Euler a, generating 4 variations per prompt. I select the version with the strongest silhouette and clear negative space.
+## Step 1: Feed a research agent a narrow niche
 
-**Iterative refinement**  
-After the initial output, I import the image into Illustrator. I trace the vector paths using the Image Trace function, set the threshold to 0.45, and expand the result. I then simplify the paths, reducing node count by 30 % while preserving the intended shape. I adjust the color palette to match Pantone 186 C, 2945 C, and 7488 C, ensuring print‑ready CMYK values.
+I start by asking a large language model to find micro-niches with specific hobby overlap. I don’t ask for “funny t-shirts.” I ask for intersections like “beekeeping + vintage motorcycle culture” or “urban balcony gardening + 1990s minimalism.” The agent returns a list of 10 keyword phrases, estimated audience interests, and three visual directions for each.
 
-**Layer organization**  
-I structure the Photoshop file into three layers: background, main illustration, and optional accent. I keep each layer separate to allow easy color swapping for different product colors. I export the final artwork as a PNG with transparency and as a PDF with spot colors for screen‑printing vendors.
+I pick one, note the exact keywords, and move to image generation. I keep a spreadsheet where I log the niche, the date-free design ID, and which shirt color performed best, so I can repeat what works without guessing.
 
-**Testing on mockups**  
-I load the PNG into a mockup generator such as Placeit, applying it to a standard unisex tee template. I verify that the design remains legible at a 2 inch chest print size and that the color contrast meets WCAG AA standards for readability. I note any distortion and return to the source file for minor tweaks.
+## Step 2: Generate the core artwork with an image agent
 
-**One honest limitation**  
-The trade‑off I accept is detail versus scalability. Highly intricate line work looks striking at full size but can become muddy when reduced to a small tag. To mitigate this, I deliberately simplify complex patterns and rely on bold shapes that retain recognizability at any scale. This approach limits artistic depth but guarantees the design works across all typical tee printing formats.
+I use Midjourney for most tee artwork, though I switch to Ideogram when the design needs clean typography. My prompt template looks like this:
+
+```
+/imagine prompt: [subject], flat vector illustration, minimal detail, white background, no text, no shading, centered composition, [color palette] --ar 4:5 --stylize 250 --v 6
+```
+
+For a beekeeping/motorcycle tee, I might generate a bee wearing a leather riding cap, rendered in three colors only: cream, rust, and charcoal. I generate 20 variations, upscale the four strongest, and discard the rest. I never use the first image that looks “good enough.” Print-on-demand requires clean edges, so I look for designs with solid fills and minimal anti-aliasing noise.
+
+## Step 3: Run a critic agent before production
+
+Before I touch the file in a graphics editor, I paste the image description and the niche keywords into a second LLM instance acting as a trademark and print-quality reviewer. It checks for:
+
+- Accidental brand names or celebrity likenesses
+- Overly complex gradients that will break on direct-to-garment printing
+- Text placement that would get cut off on a pocket tee
+
+If the critic flags anything, I revise the prompt and regenerate. This step has saved me from at least one rejected listing per month.
+
+## Step 4: Vectorize and prep the file
+
+I download the upscaled PNG, remove the background using remove.bg, then run it through Vectorizer.ai to convert it to SVG. I open the SVG in Inkscape (free) to clean stray nodes and confirm the design sits within a 4500 x 5400 pixel print area at 300 DPI. I export a transparent PNG and a mockup-ready JPG.
+
+If the design has text, I rebuild the typography in Canva using a licensed font rather than relying on the image generator’s letter shapes, which are often misspelled or unreadable at small sizes.
+
+## Step 5: Batch mockups with an automation agent
+
+I use Placeit (or Canva’s smart mockups) to drop the same design onto five base products: unisex black tee, heather gray tee, white tee, tote bag, and crewneck sweatshirt. I set the camera angle to “flat lay” for all five so the shop looks consistent. I download the images at 2000 x 2000 pixels, which is enough for marketplace thumbnails without bloating
