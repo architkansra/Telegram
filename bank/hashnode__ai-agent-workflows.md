@@ -1,37 +1,54 @@
 # AI agent workflows
 
-# How I Built a 4-Stage AI Agent Workflow That Actually Ships Work
+# Building Unattended AI Agent Workflows
 
-I spent three weeks last year trying to get an AI agent to autonomously handle client research reports. The first version hallucinated sources, missed half the deliverables, and confidently handed me garbage. After rebuilding it into a four-stage pipeline with explicit checkpoints, it now produces usable first drafts about 85% of the time. Here's the architecture.
+The first agent workflow I left running overnight processed 47 support tickets. It drafted replies for 31 of them and escalated 16 to a human queue. It also hallucinated a refund policy once, which cost me a morning of cleanup. That experience taught me the difference between a demo that works in a notebook and a workflow that runs unattended.
 
-## Why Single-Agent Loops Fail
+An AI agent workflow is not just a chatbot with extra steps. It is a loop where a language model decides which tools to call, interprets the results, and decides whether to continue, hand off, or stop. The LLM is the runtime; everything else is plumbing.
 
-The naive approach is one agent with a system prompt and a tool list. You tell it "research this topic and write a report," and it spirals. It searches once, reads two articles, then writes 2,000 words of confident nonsense.
+## What I actually build
 
-The problem isn't the model. It's the lack of structure. A human researcher doesn't do everything in one mental step either. They scope, they gather, they synthesize, they draft. So I built the workflow to mirror that.
+I separate the agent into five parts:
 
-## The Four Stages
+1. **Trigger**: A webhook, a scheduled cron job, or a new file landing in a folder.
+2. **Planner**: The LLM receives a system prompt, the current state, and a list of available tools.
+3. **Tools**: API calls, database queries, email drafts, or Slack messages. Each tool returns structured text back to the planner.
+4. **Memory**: A short conversation buffer plus a persistent store—usually a JSON blob or a vector database—for facts that outlive a single run.
+5. **Guardrails**: A maximum step count, a hard timeout, and an output schema the LLM must follow.
 
-**Stage 1: Scoping agent.** This agent takes the raw request and produces a structured brief. It outputs a JSON object with three fields: `research_questions` (list of 3-5 specific questions), `source_types` (what kinds of sources to prioritize), and `deliverable_format` (length, sections, tone). I constrain it to output valid JSON with a schema enforced through function calling. If the JSON doesn't parse, the workflow halts rather than continuing with garbage.
+Without guardrails, an agent can loop forever calling the same tool or burn through tokens on a task that should have failed fast.
 
-**Stage 2: Research agent.** This agent receives only the scoping output, never the original prompt. It has access to two tools: a web search API and a page fetcher. The critical detail is that I set a hard token budget of 4,000 tokens per search result summary. Without that cap, the agent would pull entire articles and burn through context. It produces a `research_notes` object with each claim linked to a source URL.
+## A concrete workflow: invoice triage
 
-**Stage 3: Synthesis agent.** This one takes the research notes and the original brief, and produces a structured outline with evidence assignments. Each outline section references specific research notes by index. This is the step that killed hallucinations. When the drafting agent has explicit evidence assignments, it can't wander off into invented facts.
+Here is a workflow I run to handle incoming vendor invoices:
 
-**Stage 4: Drafting agent.** Takes the outline plus evidence references, writes the actual document. I give it a 3,000-token target and instruct it to cite sources inline using bracketed numbers.
+**Trigger**: A PDF lands in a monitored folder.
 
-## The Checkpoint Between Each Stage
+**Step 1 — Extract**: A local OCR script turns the PDF into raw text.
 
-Between every stage, I run a validation function. Not another agent, a plain function. Stage 1 output must have at least 3 research questions. Stage 2 output must have at least 5 source URLs. Stage 3 must reference at least 60% of available research notes. Stage 4 must include at least half the planned citations.
+**Step 2 — Classify**: The LLM reads the text and outputs one of three labels: `purchase_order`, `recurring_subscription`, or `unrecognized`.
 
-If any checkpoint fails, the workflow stops and returns an error with the stage number and what failed. No silent failures. No partial output that looks complete.
+**Step 3 — Extract fields**: If classified, the LLM pulls vendor name, invoice number, amount, and due date into a strict JSON schema.
 
-## The Honest Limitation
+**Step 4 — Verify**: A Python script checks the invoice number against an internal spreadsheet via API.
 
-This system requires roughly 6x the token cost of a single-agent approach. A report that cost me $0.12 with one agent costs about $0.75 with the pipeline. For high-stakes client deliverables, that's trivial. For bulk content generation where quality tolerance is lower, the math doesn't work. I still use the single-agent approach for internal drafts and brainstorming where errors are cheap.
+**Step 5 — Act**:
+- If the invoice matches and the amount is under $2,000, the agent drafts an email in my drafts folder for approval.
+- If the amount is over $2,000, it posts to a Slack channel for a manager.
+- If anything fails validation, it logs the issue and notifies me directly.
 
-## What I'd Do Differently
+I orchestrate this with Python and LangChain for the agent logic, and n8n for the folder watching and HTTP calls. The LLM calls are made through the OpenAI API with temperature set to 0.1 for extraction tasks and 0.4 for drafting.
 
-I'd add a fifth stage for fact-checking earlier. I added it later as an optional post-processing step, and it catches about 12% of remaining issues. Building it in from the start would have saved me a rewrite.
+## Failure handling that matters
 
-The architecture isn't clever. It's just sequential decomposition with validation gates. That's the whole insight.
+Agents fail in predictable ways. I plan for three:
+
+**Output parsing errors**: The LLM returns markdown instead of JSON. I wrap every tool call in a retry loop—maximum three attempts—and if it still fails, I route the item to a human queue instead of guessing.
+
+**Tool timeouts**: An external API hangs. I set a 12-second timeout on every outbound call. On timeout, the agent logs the failure and moves to the next step rather than blocking the whole run.
+
+**Cost drift**: Because agents can call the LLM multiple times per task, I track token usage per workflow ID. If a single run exceeds 8,000 total tokens, it pauses and alerts me. That limit stopped one runaway loop before it reached a $40 bill.
+
+## The honest trade-off
+
+The biggest trade-off is observability. A traditional script fails at a line number; an agent fails inside a probabilistic decision you cannot step through with a debugger. When an agent
