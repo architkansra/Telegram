@@ -2,44 +2,27 @@
 
 # Freelancing with AI Agents
 
-I have built a freelance practice centered on AI agents, and I share the workflow that has kept my side‑business sustainable over many projects.
+I have been freelancing with AI agents and have built a reliable workflow that I share with clients and peers.
 
-## Defining the Service
+**Define the scope**  
+I start by writing a short brief that lists the exact output the client needs – for example, a 1500‑word blog post, a set of 10 product descriptions, or a weekly social‑media calendar. I break the brief into discrete tasks so the agent can be chained.
 
-The first step is to clarify exactly what the client needs. I ask for a short brief that specifies the problem to solve, the data sources the agent will access, and the desired output format. For example, a client may want an agent that scrapes product listings, extracts key attributes, and returns a JSON payload.
+**Choose an agent framework**  
+I use LangChain for its modularity. I create a Python script that imports the needed chains, memory modules, and LLM wrappers. The script is version‑controlled on GitHub and deployed via a Docker container on a 2‑CPU droplet.
 
-## Choosing the Toolchain
+**Set up the API**  
+I subscribe to the OpenAI API and keep the key in a GitHub secret. My typical usage is around 200,000 tokens per month, which translates to roughly $9 in API fees. I also enable the “moderation” endpoint to filter inappropriate content before it reaches the client.
 
-I rely on the LangChain framework because it lets me chain together prompts, external tools, and language models with minimal boilerplate. My typical stack includes:
+**Prompt engineering**  
+I craft a base prompt that instructs the agent to stay within the brief, cite sources when required, and output in the requested format (Markdown, JSON, etc.). I test the prompt with a few sample inputs and iterate until the agent reliably produces the desired structure. I keep a notebook of effective phrasing patterns.
 
-- **Python 3.11** as the runtime
-- **LangChain** for agent orchestration
-- **OpenAI GPT‑4** (or an equivalent LLM API) for language generation
-- **Pinecone** or **Weaviate** for vector storage when retrieval‑augmented generation is required
-- **GitHub Actions** for automated testing and deployment
+**Automation and hand‑off**  
+Once the agent works locally, I wrap it in a simple webhook using Flask. The client can send a JSON payload with the brief, and the agent returns the finished artifact via a POST request. I monitor the endpoint with UptimeRobot to ensure availability.
 
-These tools are platform‑agnostic and remain relevant regardless of market fluctuations.
+**Billing and invoicing**  
+I charge $50 per hour of agent runtime, which includes prompt testing, revisions, and final delivery. A typical 6‑hour project bills $300. I use Stripe to generate invoices automatically after the client approves the deliverable.
 
-## Building the Agent – Concrete Steps
+**Limitation and trade‑off**  
+The main limitation is API cost: each additional external lookup or long‑form generation can quickly increase fees, squeezing margins on low‑budget projects. To mitigate this, I cap the number of external calls and prefer on‑device models for simple tasks, accepting a modest drop in output quality as a trade‑off.
 
-1. **Create a prompt template** that instructs the model on the required reasoning steps. I keep the template under 200 tokens to stay within cost limits.
-2. **Select a memory strategy**. For short‑lived tasks I use a simple in‑context memory; for longer projects I integrate a vector store and retrieve relevant context on each turn.
-3. **Add tool calls**. I expose a custom Python function that fetches data from an API or runs a local script. The function returns a structured response that the agent can incorporate into its next prompt.
-4. **Implement a validation layer**. After the agent produces output, I run a lightweight parser that checks schema compliance and flags any anomalies.
-5. **Package the solution**. I deliver a GitHub repository containing the code, a README with usage instructions, and a Dockerfile for reproducible environments.
-
-## Pricing and Delivery
-
-My standard rate is $45 per hour for custom agent development. A typical project — defining the task, building the agent, and delivering the repository — takes about 12 hours, resulting in a $540 invoice. I also offer a “maintenance retainer” of $200 per month for clients who need ongoing updates or monitoring.
-
-## Finding Clients
-
-I list my services on freelance platforms that cater to technical work, and I maintain a simple landing page that showcases a few demo agents (e.g., a sentiment analyzer, a data summarizer). The page includes a short video that demonstrates the agent’s output, which helps potential clients understand the value quickly.
-
-## One Honest Limitation
-
-The biggest trade‑off I encounter is the need for continuous prompt tuning. An agent that performs well with the initial dataset may produce inconsistent results when the client’s data changes, requiring additional hours of fine‑tuning and validation. This can extend the project timeline and increase costs, which I disclose up front to set realistic expectations.
-
-## Summary
-
-Freelancing with AI agents blends clear problem definition, a reliable toolchain, and disciplined delivery practices. By charging a transparent hourly rate, packaging each solution as a reproducible repository, and communicating the maintenance trade‑off, I have created a sustainable model that works today and will continue to work when this article is read months or years from now.
+By following these concrete steps and keeping the cost structure transparent, I have been able to deliver consistent, high‑quality work while maintaining a sustainable freelance business.
