@@ -1,61 +1,57 @@
 # Automation side hustles
 
-# Selling Small Automations as a Side Hustle
+# How I Run Automation Side Hustles Without Quitting My Day Job
 
-A local marketing agency paid me $800 to move form submissions from their website into a Google Sheet and send a Slack alert whenever a new lead arrived. The setup took four hours. That was my first paid automation, and it taught me that businesses will pay for the removal of manual busywork even when the underlying task is simple.
+I sold my first automation for $250. It took me three weekends to build, and the client never had to manually copy-paste a web form submission into a Google Sheet again. That single workflow saved them about five hours a week, and it proved to me that small businesses will pay to remove repetitive manual work even when the fix is simple.
 
-I run this as a side hustle alongside full-time employment. I do not build enterprise platforms. I build small, bounded workflows that connect tools a business already uses. Here is how I structure the work, what I charge, and where it breaks down.
+Here is how I approach automation side hustles, the exact stack I use, and the one trade-off I wish someone had told me earlier.
 
-## The Offer
+## The services I actually sell
 
-I sell one thing: a workflow that moves data from point A to point B without a human copying and pasting. Common requests I have fulfilled:
+I do not build enterprise AI platforms. I build small, bounded automations that solve one painful manual task. The most common requests I get fall into three categories:
 
-- Website contact form submissions logged into a spreadsheet and routed to the right salesperson
-- E-commerce order details pulled into an accounting tool and flagged for fulfillment
-- New calendar events converted into project tasks with reminder emails
-- Social media captions pushed from an Airtable base to multiple platforms
+- **Lead intake:** Form submission triggers a record in Airtable, a Slack notification to the sales owner, a calendar event, and a follow-up email.
+- **Invoice chasing:** A spreadsheet row marked "unpaid" triggers a reminder email and a Slack ping to the freelancer.
+- **Content distribution:** A new blog post or product listing auto-posts to Twitter, LinkedIn, and a Telegram channel with formatted text.
 
-The value proposition is not fancy AI. It is reliability. A business owner would rather pay a flat fee than spend five hours a week on data entry.
+Each project is scoped as a fixed-price build plus an optional monthly maintenance fee.
 
-## The Stack I Use
+## My stack
 
-I keep my toolbox small so I can support what I sell.
+I keep the toolbox small so I do not spend more time learning software than building solutions.
 
-- **Make.com** (or Zapier for simpler, linear flows): the orchestration layer
-- **Google Sheets** or **Airtable**: lightweight databases and client-facing dashboards
-- **Gmail** and **Microsoft Outlook**: triggers and notifications
-- **Slack**: internal alerts for teams
-- **Typeform** and **Tally**: intake forms
-- **Webhooks**: when a client’s software does not have a native integration
+- **Make.com** (formerly Integromat) for complex multi-step workflows with conditional logic
+- **Zapier** for simple two-app connections when speed matters more than cost
+- **Airtable** as a lightweight database when the client needs a visual interface
+- **Google Sheets** when the client already lives in spreadsheets and wants to keep it there
+- **Gmail** and **Slack** for notifications and outgoing messages
+- **Typeform** or **Tally** for client-facing intake forms
 
-For anything beyond these tools, I write short Python scripts, usually for parsing PDFs or scraping public directories. I avoid custom software development because it creates support debt I cannot carry on weekends.
+Most of my builds live entirely in Make.com because the scenario history makes debugging easier when a client calls three months later asking why a record did not create.
 
-## Pricing and Scope
+## My build process
 
-I use two pricing models.
+Every automation follows the same five steps so I do not reinvent the wheel each time.
 
-**Flat build fee:** $500 to $1,200 per automation. This covers discovery, building, testing, and a one-week warranty period where I fix logic errors.
+**Step 1: Record the manual process**
+I ask the client to record a five-minute Loom video showing exactly how they do the task today. I watch for copy-paste steps, email forwarding, and manual data entry. Those are the automation candidates.
 
-**Maintenance retainer:** $100 to $250 per month per active workflow. This covers API authentication refreshes, error monitoring, and minor adjustments.
+**Step 2: Map the trigger and actions**
+I draw the flow on paper: what starts the automation (new row, new email, form submission), what happens next, and where exceptions go. If a step requires a human decision, I build a manual review step rather than trying to automate judgment.
 
-In practice, I complete one to three builds per month. That keeps the side hustle under ten hours weekly and prevents it from colliding with my main job. I do not offer unlimited revisions. The scope is defined in a short document before I build anything.
+**Step 3: Build with dummy data**
+I connect the apps using test accounts and run the scenario five times with fake data. I check error handling: what happens if the email is missing? What happens if the spreadsheet is locked?
 
-## Finding Clients
+**Step 4: Handoff with documentation**
+I record a three-minute walkthrough video showing the client how to turn the scenario on and off, where to find logs, and who to contact if it breaks. I also give them a one-page doc with the app connections and credentials they own.
 
-I do not rely on job boards alone. My best clients come from three sources:
+**Step 5: Optional retainer**
+I offer a monthly check-in for $75 to $150. I review scenario logs, reconnect any apps that required re-authentication, and adjust filters if their process changed. About 40 percent of clients take it.
 
-1. **Direct outreach to niche service businesses.** I search for real estate agencies, property managers, and boutique e-commerce stores. I look for public complaints about manual data entry on their social media or reviews.
-2. **Referrals from accountants and bookkeepers.** They see their clients struggling with spreadsheet chaos and are happy to introduce someone who can clean it up.
-3. **Freelance platforms with specific keywords.** I search for "Zapier," "Make.com," "workflow automation," and "Airtable." I ignore generic "virtual assistant" postings.
+## What I charge
 
-When I message a prospect, I reference a specific manual task I noticed and propose one automation, not a digital transformation.
+When I started, I charged flat project fees between $300 and $600. Now I typically quote:
 
-## A Build I Repeated Often
-
-One of my most common setups is a lead intake flow. Here are the exact steps:
-
-1. Client publishes a Typeform on their website.
-2. Typeform submission triggers a Make scenario.
-3. Make creates a row in a Google Sheet with timestamp, name, email, and service interest.
-4. Make sends a Slack message to a private channel tagged `@sales-team`.
-5. If
+- **Simple two-step automation:** $400–$700
+- **Multi-app workflow with error handling:** $800–$1,500
+- **Monthly
