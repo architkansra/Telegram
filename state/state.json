@@ -33,7 +33,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Pope Leo laments \u2018darkness of wars\u2019 and warns of AI risks in Christmas message - The Guardian",
-    "until": 1798248860.6959906,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -41,24 +41,6 @@
     ]
   },
   "topic_blocklist": {
-    "create-a-15-month-micro-saas-that-pulls-hourly-earnings-data": 1798139625.664775,
-    "a-shopify-watchdog-agent-that-detects-sudden-etsy-and-tiktok": 1798139661.9575565,
-    "a-shopify-webhook-that-flags-jellycat-restocks-in-real-time-": 1798139706.0708823,
-    "ai-agents": 1798139766.443932,
-    "open-source-ai-backers-are-organizing-for-a-washington-fight": 1798139790.1277757,
-    "trending-tool-mitnc-mit-no-claude-license-mitnc-1-0-mit-styl": 1798139811.5708616,
-    "trending-tool-nomodem-lte-on-a-5-esp32-s3-no-modem-chip-no-s": 1798139835.1432354,
-    "trending-tool-open-ui-a-curated-collection-of-real-world-ui-": 1798139863.3950894,
-    "a-n8n-workflow-that-monitors-idle-aws-lambda-executions-and-": 1798140476.3890653,
-    "how-i-built-a-self-hosted-n8n-workflow-that-scans-client-gma": 1798140520.775194,
-    "a-tiktok-monetization-script-that-automates-affiliate-link-i": 1798140569.2346213,
-    "stripe-failure-recovery-agent-that-mails-customers-a-persona": 1798140607.387758,
-    "centre-proposes-risk-based-approach-to-ai-regulation-busines": 1798140631.5285974,
-    "uptodate-expert-ai-clinical-ai-for-medical-professionals-wol": 1798140840.2159321,
-    "vrushakarma-ott-release": 1798140893.083871,
-    "ai-earning-tips": 1798141363.4108672,
-    "merry-christmas-wishes-2026": 1798141862.5861042,
-    "a-n8n-workflow-that-scrapes-uk-companies-house-for-dissolved": 1798142318.1753032,
     "ai-chatbots-abandon-safe-medical-advice-when-patients-resist": 1798143013.9760761,
     "public-warning-needed-as-vulnerable-people-turn-to-ai-chatbo": 1798143272.1286945,
     "a-n8n-workflow-that-scans-client-gmail-inboxes-for-unused-sa": 1798143715.0745595,
@@ -134,7 +116,8 @@
     "the-grug-brained-developer-2022": 1798220763.3123107,
     "ai-santa-chatbots-becoming-a-holiday-trend-nbc-news": 1798221421.6408513,
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798224908.967719,
-    "suspected-ai-hack-compromises-data-of-860-000-travellers-to-": 1798225980.9274085
+    "suspected-ai-hack-compromises-data-of-860-000-travellers-to-": 1798225980.9274085,
+    "pope-leo-laments-darkness-of-wars-and-warns-of-ai-risks-in-c": 1798228810.0318284
   },
   "warmup": {
     "last_run": "2026-12-25 19:54",
