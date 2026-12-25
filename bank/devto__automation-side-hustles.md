@@ -1,25 +1,47 @@
 # Automation side hustles
 
-## Automation Side Hustles
+# The Automation Side Hustle That Actually Pays Me (and the One That Flopped)
 
-I discovered automation while trying to reduce the hours I spent manually copying data between spreadsheets for a small e‑commerce side project. By writing a Python script that used BeautifulSoup to scrape product titles and prices from a supplier site, I cut the manual effort from two hours each day to under ten minutes.
+I run a small automation consultancy on the side. It pays my rent most months. It is not a course, not a template shop, not a YouTube channel. It is me, sitting at a desk, building workflows for small businesses that do not want to learn Zapier.
 
-**Step 1 – Identify the repetitive task**  
-I listed every manual action that consumed time: extracting product data, updating a Google Sheet, sending confirmation emails. The most time‑intensive step was copying data from a CSV export into a Notion database.
+This is the honest version of how it works, including the attempt that cost me two months and $400.
 
-**Step 2 – Choose the right tools**  
-For the data extraction I used Python 3, the requests library to fetch the page, and BeautifulSoup for parsing. To push the data into Notion I employed the official Notion API via a simple Python script. For workflow automation I built a Zapier zap that watches a Google Form submission, extracts the fields with a short Python code block, and creates a new page in Notion.
+## What I actually sell
 
-**Step 3 – Build and test**  
-I wrote the scraper to run locally, storing the output in a JSON file. After confirming the data matched the source, I scheduled the script with Windows Task Scheduler to run every 24 hours. The first test processed 250 rows and wrote them to Notion without errors.
+I sell one thing, packaged three ways:
 
-**Step 4 – Scale the solution**  
-When client demand grew, I moved the script to an AWS Lambda function with a free tier, allowing it to handle up to 500 rows per run. The Lambda execution time averaged 3.2 seconds, and the cost stayed well below $1 per month. The Notion pages automatically updated, giving my clients real‑time inventory visibility.
+- **Lead routing automations** — new lead comes in from a Facebook form, Google form, or web form; it gets parsed, deduplicated, dropped into a CRM, a Slack or SMS alert fires to the owner, and a follow-up email sequence starts. Build time: 2 to 4 hours. I charge $200 to $350 for setup plus $40 to $80 per month for maintenance and minor tweaks.
+- **Report automations** — pull numbers from Stripe, Google Analytics, and a spreadsheet, compile a weekly summary, email it to the owner every Monday at 7am. Build time: 3 to 6 hours. I charge $300 to $500 setup, $50 to $100 per month.
+- **Invoice chasing** — when an invoice passes its due date, send escalating reminders at day 3, day 7, day 14, and create a task for the owner. Build time: 1 to 2 hours. I charge $150 to $250 setup.
 
-**Step 5 – Automate the automation**  
-I added a simple health‑check script that pings the Lambda endpoint daily and logs any failure. If the script detects a 404 response from the supplier site, it sends an email alert to my inbox, prompting a quick fix.
+That is the entire menu. Three products. I stopped expanding the menu because every new product type doubled my support burden.
 
-**Honest limitation**  
-The biggest trade‑off is maintenance: any change in the supplier’s HTML structure breaks the scraper, requiring a manual update that can take an hour or more. This means I must stay vigilant and allocate time each month for script upkeep.
+## The stack
 
-Overall, the automation side hustle turned a repetitive chore into a reliable income stream, delivering consistent value to clients while freeing my schedule for higher‑margin work. The key is to start with a clear, well‑defined task, pick tools that integrate cleanly, and budget time for ongoing maintenance.
+I use Make.com (formerly Integromat) as the primary engine. I keep a Zapier account for clients who already have Zapier and want native integrations I do not want to rebuild. I self-host n8n on a $5 VPS for anything that needs custom logic or sensitive data, but I only offer n8n to clients who will pay for the hosting line item.
+
+I have tried client-facing no-code builders. They do not want to build. They want to pay and forget. The moment I hand a client a login to a builder, the engagement dies.
+
+## How I find clients
+
+No cold email. No ads. Two channels only.
+
+First, I walk into local service businesses — HVAC, plumbing, dentists, real estate teams — and ask the owner one question: "What do you do every Friday afternoon that you wish you didn't?" The answer is always a report, a reconciliation, or a follow-up task. That becomes the demo.
+
+Second, I ask existing clients for one introduction. Not a referral program, not a discount. Just "is there one person in your network who complains about paperwork?" That converts at roughly one in four asks.
+
+I cap at eight active clients. Beyond eight, response time slips and clients leave. Eight clients at an average of $60 per month maintenance plus two or three new builds per month lands me around $1,200 to $1,800 per month. Not life-changing. Pays rent, which was the goal.
+
+## The one that flopped
+
+I spent two months building a fully autonomous social media posting system. Scheduled content, auto-generated captions from a template library, auto-posted to four platforms, with engagement tracking feeding back into topic selection. I priced it at $600 setup plus $150 per month. I sold it to three clients.
+
+All three churned within sixty days.
+
+The reason was simple and I should have known it before building: social media performance depends on a human voice and timing judgment that an automation cannot fake for more than a few posts. Engagement dropped, followers noticed, clients got embarrassed, they canceled. I refunded two of the three setups. Net loss on the experiment was roughly $400 in refunded fees plus the two months of build time.
+
+The lesson I took from it: automate the plumbing, not the performance. Lead routing is plumbing. Reporting is plumbing. Invoice chasing is plumbing. Anything where the output is judged by a human audience should keep a human in the loop.
+
+## The honest limitation
+
+The trade-off nobody mentions: maintenance is the business, not the build. Clients break their own automations. They rename a column in a spreadsheet. They switch from Google Forms to Typeform without telling me. They let an API key expire. I spend roughly 30 percent of my side-hustle
