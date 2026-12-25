@@ -1,5 +1,3 @@
-{"type": "error", "work": "telegram", "detail": "get_updates fail: Timed out - is cycle approvals skip", "heal": "agle run me auto-retry", "ts": "2026-12-24T16:03:30Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (y6iUjQFvLzE): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-24T16:04:01Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (gM3B7vjRgH4): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-24T16:04:23Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-24T16:05:55Z"}
 {"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: Meta Glasses Banned in the Netherlands) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T16:12:07Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (OljpyFIBtE4): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-25T14:40:13Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout;step-5-preview:ReadTimeout", "heal": "", "ts": "2026-12-25T14:41:17Z"}
 {"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-25T14:41:24Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-25T14:47:47Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: AI regulation paper: Industry, analysts have mixed reactions) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-25T14:49:32Z"}
