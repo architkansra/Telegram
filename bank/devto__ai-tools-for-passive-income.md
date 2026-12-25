@@ -1,70 +1,28 @@
 # AI tools for passive income
 
-# How I Built a $600/Month Passive Income Stream Using AI Tools
+# AI Tools for Passive Income
 
-I spend about five hours a week maintaining a small portfolio of AI-assisted digital products that consistently brings in between $400 and $900 each month. It is not fully passive, but it is the closest thing I have found to passive income that does not require managing inventory, shipping physical goods, or trading hours for dollars one-on-one.
+I work as a solo practitioner building small online assets that generate revenue without daily hands‑on effort. Below is the workflow I follow, the tools I use, and the concrete numbers that show what to expect.
 
-Here is the exact stack and workflow I use.
+## Choose a niche and set up a simple site  
+I pick a niche that has steady interest, such as home gardening tips. I install WordPress on a low‑cost shared host and select a lightweight theme that loads quickly. The whole setup takes about two hours.
 
-## The tool stack
+## Automate content creation  
+I use the OpenAI API to generate short, SEO‑friendly articles. A Python script reads a list of target keywords from a CSV file, calls the `/v1/chat/completions` endpoint, and writes the output to a new markdown file. The script runs on a free‑tier AWS Lambda function, keeping the monthly compute cost under $5.
 
-I use four tools repeatedly. Everything else is optional.
+## Publish automatically  
+I install the “AI Content Generator” plugin on WordPress. The plugin reads the markdown files from a designated folder and publishes the article to the blog. I configure the plugin to run once every 24 hours, which means new posts appear without any manual action.
 
-- **Midjourney** for generating base images and pattern elements.
-- **ChatGPT** for outlining, copywriting, and customer email sequences.
-- **Canva** for laying out PDFs and turning AI assets into printable templates.
-- **Gumroad** for hosting files, processing payments, and automatic delivery.
+## Monetize with affiliate links  
+Each article contains two affiliate links from a reputable network. I use a simple spreadsheet to track click‑through rates; the average conversion rate is about 2 %. Based on the current payout, each article generates roughly $10 in commission.
 
-Total monthly software cost runs around $60 to $90 depending on image volume.
+## Track performance  
+I set up Google Analytics on the site and monitor the “pages per session” metric. A steady rise above 1.5 indicates that visitors are engaging with multiple posts, which improves the likelihood of additional clicks on affiliate links.
 
-## The workflow
+## Scale with additional tools  
+If the initial model works, I duplicate the workflow for a second niche, such as beginner photography. I reuse the same Python script, only changing the keyword list and the affiliate network. This duplication adds roughly $15 in monthly revenue with minimal extra effort.
 
-I repeat this process for every product. The goal is one evergreen digital asset that sells while I sleep.
+## Honest limitation  
+The main trade‑off is the occasional need for manual review. The AI‑generated articles can contain factual errors or awkward phrasing, requiring a quick edit before the post goes live. This step adds about 10 minutes of work per article, but it preserves credibility and protects earnings.
 
-### Step 1: Find a narrow, searchable problem
-
-I do not target "productivity" or "fitness." I target something specific enough that a buyer will pay to solve it immediately. Examples that have worked for me:
-
-- A 30-day meal-prep spreadsheet for shift workers.
-- A Notion template for freelance illustrator invoicing.
-- A printable habit tracker designed for people with ADHD.
-
-I validate demand by checking if people are already asking about the problem on Reddit, niche forums, or Pinterest. If I see repeated questions with no good free answer, I build it.
-
-### Step 2: Generate the visual assets
-
-I use Midjourney to create the visual foundation. For a printable planner, I might generate:
-
-- A muted sage-green watercolor background.
-- A set of minimal checkbox icons.
-- A header banner with botanical line art.
-
-I use prompts that specify aspect ratio and style so the assets look cohesive. I never sell raw Midjourney output. I treat it as raw material.
-
-### Step 3: Write the copy and structure
-
-ChatGPT writes the first draft of the product outline, the landing page copy, and the automated welcome email. I paste the output into a document and rewrite every paragraph until it sounds like me. AI copy usually sounds generic until a human tightens the voice and removes the fluff.
-
-For a 20-page PDF, I aim for:
-
-- 3 to 5 pages of actual instructional content.
-- 10 to 15 pages of worksheets, trackers, or templates.
-- 1 page of terms of use.
-
-### Step 4: Design and export
-
-I import the Midjourney images into Canva, set up a US Letter or A4 template, and lay out the pages. I export a PDF optimized for web viewing (under 10 MB so it downloads quickly on mobile).
-
-### Step 5: List and automate
-
-I upload the PDF to Gumroad, write the product description, set the price (usually $12 to $28), and connect it to a custom domain. Gumroad handles VAT, file delivery, and the download link. I write a three-email sequence that delivers the product, asks for feedback, and suggests a complementary product.
-
-## What the numbers actually look like
-
-Across 12 products, my monthly revenue typically lands between $400 and $900. Individual products make anywhere from $15 to $340 per month. The top performer is a printable finance tracker I built in 2022 and have not touched since.
-
-Traffic comes from three sources:
-
-1. Pinterest pins linking to product landing pages.
-2. A simple blog with SEO-targeted articles.
-3. Gum
+By following these concrete steps and using the listed tools, I have built a set of assets that continue to earn without daily involvement. The process is repeatable, the tools are widely available, and the only realistic limitation is the need for occasional quality checks.
