@@ -1,66 +1,61 @@
 # AI agents tee design
 
-# Designing AI Agent Tees: A Designer’s Guide to Coding Culture
+# Designing AI Agent Tees: A Designer’s Guide to Visualizing the Invisible
 
-I’ve been designing t-shirts for tech crowds for years, but the shift from "I code" to "I build agents" changed the game. It’s not just about putting a robot on a shirt anymore; it’s about visualizing the invisible logic of autonomous systems. When I sit down to create a design for an AI agent tee, I’m trying to capture the tension between human intent and machine autonomy.
+When I first started receiving requests for "AI agent" themed t-shirts, I was confused. What do you even draw for a software agent? It’s not a robot with a face, and it’s not a generic brain. It’s logic. It’s flow. It’s the invisible architecture of decision-making made visible.
 
-Here is how I approach the process, step by step, and the one trade-off I always have to make.
+Over the last few years, I’ve refined a specific workflow for creating these designs. It’s not about drawing cute robots. It’s about capturing the *feeling* of autonomy and precision. Here is exactly how I approach it, the tools I use, and one trade-off you need to accept if you want your designs to stand out in a crowded market.
 
-## 1. Conceptualizing the "Agent"
+## The Core Concept: Flow Over Form
 
-An AI agent isn’t just a chatbot; it’s an entity that perceives, decides, and acts. My first step is always sketching the **Perception-Decision-Action loop**.
+The biggest mistake beginners make is drawing a robot head. Everyone does that. To create an evergreen design, you need to visualize the *process* of an AI agent. An agent perceives, reasons, acts, and observes.
 
-I don’t start with a cute robot face. I start with abstract representations of data flow. I use simple geometric shapes to represent:
-*   **Input:** Sensory data (eyes, sensors, or abstract waves).
-*   **Processing:** The neural network or decision tree (often represented as a grid or a complex knot).
-*   **Output:** The action (a hand, a gear, or a directed arrow).
+I start with a **flowchart aesthetic**. Think clean lines, geometric nodes, and directional arrows. The design should look like a piece of technical documentation that has been elevated into art.
 
-I usually work in Adobe Illustrator for this because the vector lines need to be crisp. I avoid overly complex gradients because they don’t print well on dark fabrics. I stick to high-contrast, solid shapes.
+### My Step-by-Step Workflow
 
-## 2. Typography and Code Snippets
+1.  **Sketch the Logic, Not the Character**
+    I open **Figma** (my go-to for vector precision) or **Adobe Illustrator**. I don’t start with a sketch on paper; I start with a grid. I map out a simple decision tree:
+    *   Input Node (Circle)
+    *   Processing Node (Hexagon)
+    *   Output Node (Square)
+    *   Feedback Loop (Curved arrow returning to the start)
 
-The second layer of my design is always text. But it’s not just any text. I use monospaced fonts like **Courier New**, **Fira Code**, or **JetBrains Mono**. These fonts scream "developer."
+2.  **Choose a Monochromatic or Dual-Tone Palette**
+    AI feels cold, precise, and futuristic. I avoid rainbow gradients unless they are very subtle. I stick to:
+    *   **Black on White** (for a stark, minimalist look)
+    *   **Neon Cyan on Black** (for a "cyberpunk" tech vibe)
+    *   **White on Dark Grey** (for a premium, understated feel)
 
-I often include a snippet of pseudocode that represents the agent’s core function. For example:
-```python
-while agent.active:
-    observe(environment)
-    decide(action)
-    execute(action)
-```
+    I use hex codes like `#00FFFF` (Cyan) and `#1A1A1A` (Dark Grey) to ensure consistency across all print files.
 
-I place this text in a subtle, small font at the bottom of the design, almost like a footer. It’s a detail that only other developers will catch, which creates a sense of insider community. I usually set the text color to a muted gray or a soft neon green against a black background.
+3.  **Add Typography That Screams "System"**
+    The font is 50% of the design. I use **monospaced fonts** like *Roboto Mono*, *Fira Code*, or *Space Mono*. These fonts mimic code editors and terminal windows.
+    *   I place small labels next to the nodes: `INPUT`, `REASON`, `ACTION`, `OBSERVE`.
+    *   I add a small "system status" bar at the bottom of the design, e.g., `STATUS: ACTIVE` or `AGENT_ID: 01`.
 
-## 3. Color Palette: The "Dark Mode" Aesthetic
+4.  **Incorporate Abstract Data Elements**
+    To make it look authentic, I add subtle background elements:
+    *   Faint binary code (`010101`) in the background at 5% opacity.
+    *   Circuit board traces connecting the nodes.
+    *   A small "error" or "success" icon (a checkmark or an exclamation point) in a corner.
 
-AI agents live in servers and screens. They don’t live in sunlight. Therefore, my color palette is almost always **dark mode**.
+## The Tool Stack
 
-*   **Background:** Black, Charcoal, or Deep Navy.
-*   **Accents:** Neon Cyan, Electric Purple, or Matrix Green.
+*   **Figma**: For vector shapes and layout. It’s free for individuals and has excellent auto-layout features.
+*   **Kittl**: For adding textured, vintage, or grunge effects to the vectors. This gives the design a "worn-in" look that appeals to t-shirt buyers.
+*   **Canva**: For quick mockups to show clients or list on Etsy. I use a high-quality mockup of a black Bella+Canvas 3001 shirt.
 
-I use a technique called "halftone" for the background elements. This gives the design a retro-tech feel that contrasts nicely with the modern concept of AI. I layer the halftone pattern at 10-20% opacity so it doesn’t distract from the main graphic.
+## One Honest Limitation: The "Too Technical" Trap
 
-## 4. The One Honest Limitation: Over-Simplification
+Here’s the trade-off: If you make the design *too* technical, it loses appeal to the general public. A design that looks exactly like a UML diagram might confuse someone who doesn’t understand what an AI agent is.
 
-Here is the trade-off I always face: **Complexity vs. Readability.**
+**My solution:** I always balance the technical elements with a strong, simple central icon. For example, I might have a complex flowchart in the background, but in the center, I place a single, clean, abstract symbol—like a stylized eye or a neural network node—that is instantly recognizable. This ensures the shirt looks good even if the wearer doesn’t know what "reinforcement learning" means.
 
-An AI agent is a massive, complex system involving LLMs, memory, tools, and planning. But on a t-shirt, you have about 12x16 inches of space. If I try to include every component, the design becomes a cluttered mess that looks like a error message.
+## Final Tips for Evergreen Success
 
-I have to strip away 80% of the technical reality to make it visually appealing. I sacrifice accuracy for aesthetics. I might simplify a neural network into a simple circle with lines, even though a real transformer model looks nothing like that. I accept this limitation because the goal isn’t to teach someone how an agent works; it’s to make them *feel* like part of the AI revolution.
+*   **Avoid Specific Brand Names:** Don’t use the word "ChatGPT" or "OpenAI" in your design. Use generic terms like "AGENT," "SYSTEM," or "NEURAL." This prevents trademark issues and keeps the design relevant even if the technology changes.
+*   **Focus on the "Vibe":** People buy these shirts because they identify with the tech-savvy, forward-thinking identity. The design should feel cool, not like a uniform.
+*   **Test on Dark Fabrics:** AI agent designs look best on black, charcoal, or navy shirts. White shirts can make the design look too clinical.
 
-## 5. Production Tips for Print
-
-When I send my files to print, I use these settings to ensure quality:
-
-*   **Format:** PDF or EPS with outlines.
-*   **Resolution:** 300 DPI.
-*   **Color Mode:** CMYK for professional printing, or RGB if using DTG (Direct-to-Garment) on black shirts.
-*   **Bleed:** 0.125 inches on all sides.
-
-I always test print a small version on a scrap piece of fabric first. I check if the neon colors pop or if they look muddy. If the green looks too yellow, I adjust the hex code before sending the final file.
-
-## Final Thoughts
-
-Designing for AI agents is about capturing the future in a present-day format. It’s not about the robot; it’s about the intelligence behind it. By focusing on the loop of perception and action, using clean code typography, and embracing the dark mode aesthetic, you create a tee that resonates with the people who actually build these systems.
-
-Remember: the best designs are the ones that make a developer nod in recognition, not the ones that try to explain everything in one glance.
+By focusing on the *logic* of AI agents rather than the *appearance* of robots, you create designs that feel authentic, modern, and timeless. They don’t look like they were made for a specific year; they look like they belong to the future.
