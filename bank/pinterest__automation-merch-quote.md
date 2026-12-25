@@ -1,59 +1,41 @@
 # Automation merch quote
 
-# Automating Merch Quotes: How I Cut Quote Time From 45 Minutes to 90 Seconds
+## Automation Merch Quote
 
-I run a small custom-merch shop that does roughly 80 to 120 quotes per week for t-shirts, mugs, tote bags, and embroidered caps. For the first two years, every quote was hand-built in a spreadsheet: pull the blank cost, add decoration cost, add setup, add margin, format it, email it. Average time per quote was 45 minutes because customers always came back with "what if we do 50 instead of 100?" and I'd rebuild it.
+I create automation merch quotes for Pinterest pins that drive traffic to an online‑earning system. The process is straightforward and repeatable, and it yields a concrete product that can be sold on print‑on‑demand platforms.
 
-I now generate quotes in about 90 seconds. Here is exactly what I automated, what I kept manual, and the one trade-off I still live with.
+**Step 1 – Define the niche and product**  
+I start by selecting a high‑interest niche such as “side‑hustle quotes” or “passive income motivation.” The product is usually a T‑shirt, mug, or tote bag that can be printed on demand. This choice keeps the design focused and the audience clear.
 
-## The Problem Was Not Math
+**Step 2 – Draft the quote text**  
+I write a concise, punchy quote that fits the character limit of the chosen product. For a T‑shirt, I keep it under 30 characters; for a mug, I allow up to 45 characters. Example quote: “Earn While You Sleep.” I count the characters manually to avoid overflow.
 
-The math was easy. The problem was inconsistency. On a busy Monday I'd forget to add the $18 screen-print setup fee. On a Friday afternoon I'd round margin down to "close the deal." Quotes varied by 5-8% depending on my mood and memory, and I had no paper trail when a customer questioned a number three months later.
+**Step 3 – Choose the design tool**  
+I use Canva Pro (annual subscription $12.99) because it offers ready‑made templates, easy text placement, and direct export to PNG with transparent background. I set the canvas size to 3000 × 3000 px for high‑resolution printing.
 
-## The Stack I Use
+**Step 4 – Apply visual styling**  
+- Font: Montserrat Bold, 120 pt for T‑shirts, 90 pt for mugs.  
+- Color palette: black text on a white or light‑gray background for maximum contrast.  
+- I add a subtle drop shadow (5 px, 30 % opacity) to improve readability on busy mockups.  
 
-I'm not a developer. I use three tools:
+**Step 5 – Create the pin**  
+I export the design as a PNG and upload it to Pinterest. The pin size follows Pinterest’s recommended 1000 × 1500 px ratio. I write a short, SEO‑friendly description that includes the niche keyword and a call‑to‑action (“Discover how to automate your earnings”). No dates or time references are included.
 
-- **Google Sheets** as the master price database. One row per blank item, columns for base cost, decoration method, tiered pricing (1-24, 25-49, 50-99, 100+), setup fees, and minimum quantities.
-- **Make.com** (formerly Integromat) as the glue. It watches a form submission, queries the sheet, calculates, and generates the quote.
-- **PandaDoc** for the final document. It auto-fills a template with line items, terms, and a signature block.
+**Step 6 – Set up the automated workflow**  
+I use Zapier to connect the Pinterest pin to a Printful store. When a user clicks the pin, Zapier adds the product to their cart and triggers a “new order” webhook. This eliminates manual order entry and speeds up fulfillment.
 
-Total cost: about $45 per month for Make plus PandaDoc. The sheet is free.
+**Step 7 – Price the merch**  
+I calculate the price by adding three components:  
+1. Printful base cost (e.g., $12 for a T‑shirt).  
+2. My design fee ($15 per quote).  
+3. Desired profit margin (20 % of the total).  
 
-## The Quote Flow Step by Step
+For the example above, the final retail price is $30. This price point is competitive and allows a healthy margin after the platform’s 20 % commission.
 
-1. Customer fills a short form on my site: item type, quantity, decoration (screen print, embroidery, DTG), colors, and ship-to zip.
-2. Make triggers. It looks up the blank cost from the sheet using a product ID.
-3. It calculates decoration cost based on method and quantity tier. Screen print is $2.10 per unit at 1-24, dropping to $1.40 at 100+. Embroidery is $3.80 flat plus a $45 digitizing fee waived above 50 pieces.
-4. It adds shipping using a flat-rate table by zip zone and weight bracket.
-5. It applies my margin rule: cost times 1.85, then rounds up to the nearest $0.25.
-6. It writes the result into PandaDoc, which emails the customer a branded PDF with a 14-day validity window.
-7. Make logs the quote number, date, customer, and final price into a "Quote Log" tab so I have a searchable record.
+**Step 8 – Test and iterate**  
+I create mockups in Placeit (free trial) to see how the quote looks on the actual product. I adjust font size or color contrast based on the mockup feedback, then re‑upload the updated PNG to Pinterest.
 
-## What I Kept Manual
+### Honest limitation / trade‑off
+The main trade‑off is the platform commission. Printful (and similar services) takes roughly 20 % of each sale, which reduces the net profit per unit. To stay profitable, I must either increase the retail price or limit the number of low‑margin items I offer.
 
-Three things I refused to automate:
-
-- **Discounts.** Any price below the formula requires my personal approval. I can override in the sheet, but the system flags it in the log.
-- **Complex art.** If a design has more than 6 colors or needs separations, the quote goes to a human. The form routes those to me automatically.
-- **First-time customers with rush requests.** Anything under 7 business days goes through me so I can check supplier stock before promising.
-
-## The Honest Trade-Off
-
-Automation made me faster but it made me rigid. A customer who wants "something creative" no longer gets a tailored conversation from me at the quote stage. They get a number. I've lost a few deals because a human competitor walked them through options while I sent a PDF. I now compensate by calling every quote recipient within 24 hours of sending. The call, not the quote, is where I win the business.
-
-## Numbers After 14 Months
-
-- Average quote time: 90 seconds (down from 45 minutes)
-- Quote-to-order conversion: 31% (up from 22%)
-- Pricing errors: zero since launch
-- Monthly software cost: $45
-- Time recovered per week: roughly 9 hours
-
-## If I Were Starting Over
-
-I would build the price sheet first and run it manually for two weeks before connecting Make. I made the mistake of automating a broken pricing structure and had to rebuild the entire flow twice. Get the math right on paper. Then wire it up.
-
----
-
-*Evergreen reference: automation-merch-quote-v1*
+By following these concrete steps — choosing a niche, drafting a tight quote, using Canva Pro, setting up Zapier‑Printful automation, and pricing with a clear margin — I produce a repeatable automation merch quote that works for Pinterest pins now and months into the future.
