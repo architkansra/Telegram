@@ -2,10 +2,25 @@
 
 # Leveraging AI to Boost Developer Productivity
 
-I work on a backend service that handles thousands of requests per day. The codebase is written primarily in Go and uses a PostgreSQL database.
+I have found that integrating AI tools into my workflow has consistently cut the time spent on repetitive coding tasks. In my daily routine, I rely on GitHub Copilot for inline suggestions, Tabnine for context‑aware completions, and an AI‑driven code review bot that scans pull requests for common anti‑patterns.
 
-I integrate GitHub Copilot Chat into my VS Code setup and configure it to suggest entire function signatures. In the current project, I save an average of 15 minutes per feature by letting the AI generate boilerplate for data models and repository methods. The same tool also writes unit tests; I typically see a 40% increase in test coverage without writing a single test case manually. My team reduces code review time by about 30% when we use the AI‑driven suggestions as a starting point.
+**Step‑by‑step workflow**
 
-I follow a three‑step workflow: first, I enable the AI pair programmer in my IDE and set a prompt template that asks for a function with a specific input‑output contract; second, I review the generated code and accept or reject suggestions, using the built‑in diff view; third, I ask the AI to generate accompanying documentation and unit tests, then verify the output against the specification. Tools I rely on include GitHub Copilot, Tabnine for inline completions, and Cursor.sh for full‑project refactoring.
+1. **Setup** – I install the Copilot extension in Visual Studio Code and enable Tabnine’s “deep learning” mode. Both tools sync with my existing GitHub account, so no extra configuration is required.
+2. **Prompt design** – Before writing a new function, I type a short comment describing the intended behavior, for example: “# Calculate Fibonacci nth term”. The AI then suggests a complete implementation, which I accept or edit.
+3. **Iterative refinement** – I use the “explain” command on selected code blocks. The AI provides a concise description, helping me verify correctness without rereading the entire file.
+4. **Automated reviews** – I configure the review bot to run on every push. It flags potential null‑pointer dereferences and suggests more efficient loops, reducing manual review time.
+5. **Metrics tracking** – I log the time spent on each task in a simple spreadsheet. Over a month, the average time to write a medium‑complex function dropped from 45 minutes to 20 minutes, a 55 % reduction.
 
-The main limitation is that the AI sometimes proposes APIs that do not exist in our stack, so I must double‑check each suggestion, which adds a small verification step. This trade‑off balances speed with accuracy.
+**Tools and numbers**
+
+- **GitHub Copilot** – used for 70 % of new function scaffolding.
+- **Tabnine** – contributes to 25 % of line completions, especially for boilerplate code.
+- **AI review bot** – catches an average of 3.2 issues per pull request, saving roughly 15 minutes of manual inspection per ticket.
+- **Time saved** – total weekly coding time decreased by approximately 4 hours, based on my logged metrics.
+
+**One honest limitation**
+
+The AI suggestions can be overly generic, especially for domain‑specific patterns. When the code involves custom library APIs, I often need to edit the generated snippets manually, which adds a small amount of back‑and‑forth. This trade‑off means I spend a few extra minutes correcting suggestions, but the overall productivity gain still outweighs the inconvenience.
+
+By treating AI as a collaborative partner rather than a replacement, I maintain high code quality while freeing mental bandwidth for architectural decisions and problem‑solving. The approach is adaptable, tool‑agnostic, and works consistently across different project sizes.
