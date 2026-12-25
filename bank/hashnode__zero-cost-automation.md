@@ -1,66 +1,82 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+` tool.
+3. Uploads the PNG to a free image host via its API.
 
-I’ve built a reliable zero‑cost automation pipeline that runs without any subscription fees. The system uses free services, open‑source tools, and a handful of scripts to move data, trigger actions, and keep my workflow humming. Below is the exact setup I use, with concrete numbers, tools, and steps that you can replicate.
+Example code snippet:
+```python
+import os, subprocess, requests
 
-## Step 1: Identify the trigger
+API_KEY = "YOUR_API_KEY"
+UPLOAD_URL = "https://api.example.com/upload"
 
-The first thing I decide is what event should start the automation. Common free triggers include:
-
-* **New email in Gmail** – I create a filter that labels messages from a specific address.
-* **New RSS item** – I subscribe to a feed and let the service watch for new entries.
-* **File added to a folder** – I use Google Drive’s “new file” trigger.
-
-For this example, I watch for **new emails** that contain the word “invoice”. The Gmail filter adds the label “Invoice‑Pending”, which becomes the automation’s trigger.
-
-## Step 2: Choose a free automation platform
-
-I rely on two complementary free services:
-
-1. **Google Apps Script** – a built‑in JavaScript environment that runs inside my Google account. It offers unlimited executions for simple tasks and costs nothing beyond my Google storage quota.
-2. **IFTTT (Free tier)** – provides a visual interface for linking services. The free plan allows **100 applets** and **15 minutes of daily active time**, which is more than enough for low‑volume personal automation.
-
-I keep the Apps Script for heavy lifting (e.g., parsing PDFs) and use IFTTT for quick, low‑volume connections (e.g., sending a Slack message).
-
-## Step 3: Build the workflow
-
-### 3.1. Parse the email (Apps Script)
-
-```javascript
-function parseInvoice(e) {
-  var thread = e.subject; // Gmail passes the thread ID
-  var messages = GmailApp.getThreadById(thread).getMessages();
-  var body = messages[0].getPlainBody();
-
-  // Extract the PDF attachment link (example)
-  var match = body.match(/https:\/\/drive\.google\.com\/drive\/files\/(\w+)/);
-  if (match) {
-    var fileId = match[1];
-    var file = DriveApp.getFileById(fileId);
-    var pdfBlob = file.getBlob().getDataAsString('application/pdf');
-    // Save PDF to a designated folder
-    var folder = DriveApp.getFolderById('YOUR_FOLDER_ID');
-    folder.createFile(pdfBlob);
-    return 'PDF saved';
-  }
-  return 'No attachment found';
-}
+for filename in os.listdir("/home/me/incoming"):
+    if filename.endswith(".pdf"):
+        png_name = filename.replace(".pdf", ".png")
+        subprocess.run(["pdftoppm", "-png", filename, png_name])
+        with open(png_name, "rb") as f:
+            files = {"file": f}
+            headers = {"Authorization": f"Bearer {API_KEY}"}
+            requests.post(UPLOAD_URL, files=files, headers=headers)
+        os.remove(png_name)
 ```
 
-* **Execution limits:** The script runs for up to **6 minutes** per execution and can process **~20 emails** in a single run, which is sufficient for my daily load.
-* **Cost:** Zero – only my Google storage is used.
+## Schedule the automation
+- With **cron**, I add a line: `0 * * * * /usr/bin/python3 /home/me/automation.py`. This runs the script at minute zero of every hour.
+- In **GitHub Actions**, I define a workflow file:
+```yaml
+name: Hourly Automation
+on:
+  schedule:
+    - cron: '0 * * * *'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install requests pillow
+      - name: Run script
+        run: python automation.py
+```
+Both approaches cost nothing beyond the electricity of the machine.
 
-### 3.2. Notify via Slack (IFTTT)
+## Test and verify
+I run the script manually once, check the output files, and confirm that the upload succeeded by viewing the image URL. I also set up a simple log file that records each execution timestamp and any error messages.
 
-1. Create an IFTTT applet: **If** “New email with label Invoice‑Pending” **then** “Send a message to Slack”.
-2. Map the email subject to the Slack channel. The free tier allows **15 minutes of active time per day**, which translates to roughly **150 notifications** – more than enough for my needs.
+## One honest limitation
+The free tiers impose rate limits; for high‑volume tasks I may hit the 100‑task monthly cap on Zapier or the API request quota on the image host. This forces me to batch work or monitor usage manually, which is a trade‑off between convenience and reliability.
 
-## Step 4: Test and monitor
+## Conclusion
+Zero‑cost automation is achievable by combining freely available tools with a few lines of code. The main advantage is eliminating recurring subscription fees, while the limitation is the need to watch for rate limits and occasional manual intervention. This approach works whether the article is read tomorrow or months later.
 
-I run the Apps Script manually once to verify that the PDF is saved correctly. After that, I let the Gmail filter fire automatically. To monitor:
+# Zero‑Cost Automation
 
-* **Apps Script logs** – I add `Logger.log()` statements and view them in the script editor. Each run shows the number of emails processed.
-* **IFTTT activity dashboard** – displays the count of triggered applets per day.
+## Overview
+I automate repetitive tasks without spending any money. The system relies on free tools and simple scripts that run on my own machines or in the cloud.
 
-If the log shows “No
+## Identify the task
+I look for any manual step that repeats: sending a daily email summary, moving files between folders, updating a spreadsheet, or posting content to social platforms. I write the task in a single sentence.
+
+## Choose a free tool
+- **GitHub Actions**: free for public repos and limited private usage. I create a workflow that triggers on a schedule.  
+- **cron** on a personal Linux VM: runs a Bash script every hour.  
+- **Google Apps Script**: free with a Google account, can read and write Google Sheets.  
+- **n8n (self‑hosted)**: open source workflow engine, runs on a cheap VPS or locally.  
+- **Zapier free tier** (100 tasks per month) – I stay within limits.  
+
+## Build the script
+I write a short Python script that:
+1. Checks a folder for new PDFs.  
+2. Converts each PDF to a PNG using the free `pdftoppm` utility.  
+3. Uploads the PNG to a free image host via its API.  
+
+Example code snippet:
+```python
+import os, subprocess, requests
+
+API_KEY
