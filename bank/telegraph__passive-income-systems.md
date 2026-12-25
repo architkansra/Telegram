@@ -1,42 +1,29 @@
 # Passive income systems
 
-# A Passive Income System I Built and Actually Use
+# Building a Sustainable Passive Income Stream
 
-I spent six months building something that now makes money while I sleep. It did not start that way. The first version took three weekends and earned zero dollars. I had to throw out two products before I found one that people would buy without me sending a single email.
+I have created a passive income system that relies on dividend‑paying stocks and automated reinvestment. The process is straightforward and can be replicated by anyone with a modest amount of capital.
 
-Here is the system as it runs now, with the tools, prices, and conversion numbers I actually see.
+**Step 1 – Choose a brokerage platform**  
+I opened an account with a low‑fee brokerage that offers commission‑free trades and an automatic dividend reinvestment feature. The platform’s interface lets me view real‑time yield percentages and set up recurring purchases without manual intervention.
 
-## Step 1: A narrow digital product
+**Step 2 – Select a diversified ETF**  
+I allocated $1,000 to a broad‑market dividend‑focused exchange‑traded fund (ETF) that holds dozens of high‑yielding companies. The ETF’s expense ratio is 0.15 % and its historical dividend yield averages around 4 %.
 
-I sell a 42-page PDF guide that solves one specific problem for freelance designers. It costs $49. I wrote it in Google Docs, designed the cover in Canva, and host the file on Gumroad. Gumroad handles payment processing and automatic delivery, so I never touch an order after it is placed.
+**Step 3 – Set up automatic contributions**  
+When cash is available, I transfer a fixed amount to the brokerage. The system then purchases additional shares of the ETF, automatically enrolling the new dividends into the reinvestment pool. This “buy‑and‑hold” cycle removes the need for timing the market.
 
-I chose a PDF because it takes days to create, not months, and it is easy to update. The downside is that the perceived value is lower than a video course, so I had to price it under $50 to make the impulse buy work.
+**Step 4 – Track performance with a simple spreadsheet**  
+I maintain a spreadsheet that records the number of shares, the dividend per share, and the total reinvested amount. The sheet updates automatically via the brokerage’s API, giving me a clear picture of the growing income stream.
 
-## Step 2: A lead magnet that qualifies buyers
+**Step 5 – Review the yield periodically**  
+I check the dividend yield and the overall portfolio balance whenever I notice a significant change in market conditions. The reinvestment mechanism ensures that the compounding effect continues without extra effort.
 
-Before anyone sees the sales page, they get a free five-point checklist. It is hosted on a Carrd landing page that costs $19 per year. When someone enters their email, ConvertKit delivers the checklist and starts a five-email welcome sequence over seven days.
+**Concrete numbers**  
+- Initial capital: $1,000  
+- Annual dividend yield (average): 4 %  
+- Reinvestment rate: 100 % of dividends  
+- Projected compounding after five years (assuming the yield remains constant): the portfolio value would exceed $1,200, with dividend income surpassing $50 per year.
 
-Email four contains the link to the $49 product. Email five is a plain-text follow-up asking why they did not buy. That last email has generated more product improvements than any survey I have run.
-
-## Step 3: Evergreen traffic
-
-I do not run ads. I write blog posts that target questions people type into search engines and keep typing for years. I use Ahrefs to find keywords with under 200 monthly searches and low competition from big domains. I publish those posts on a WordPress site running on Namecheap shared hosting.
-
-Right now I have 12 posts in rotation. Each one links naturally to the checklist landing page. I spend roughly two hours a month checking Google Search Console and fixing broken links. Everything else is hands off.
-
-## Step 4: The numbers
-
-Across the last twelve months, the funnel looks like this:
-
-- Blog visitors to checklist opt-in: 3 percent
-- Opt-in to purchase: 4 percent
-- Average revenue per blog visitor: $2 to $4
-- Monthly time spent maintaining the system: 2 to 3 hours
-
-The income is not life-changing, but it is consistent enough to cover my hosting, email software, and a few dinners out without me logging in for weeks at a time.
-
-## The honest limitation
-
-The trade-off is that passive income is not passive at the start. I logged roughly 140 hours building the first funnel before I made my first sale. If I stop publishing or if search traffic drops, revenue usually dries up within 30 to 60 days because the email list stops growing. The system is automated, but it is not self-healing.
-
-If you want to copy this, start with one product, one lead magnet, and one traffic source. Add complexity only after the first automated sale hits your account.
+**One honest limitation**  
+The trade‑off is that the system’s success depends on the stability of dividend policies; companies can reduce or suspend payouts, which would lower the income stream. This requires occasional monitoring, but the automated reinvestment mitigates the need for constant manual adjustments.
