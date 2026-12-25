@@ -1,66 +1,98 @@
 # Freelancing with AI agents
 
-# How I Run a Solo Freelance Business With AI Agents (And the One Thing That Still Eats My Time)
+# How I Run a Solo Freelance Business With AI Agents (Without Losing the Human Touch)
 
-I started treating AI agents as junior contractors about eighteen months ago. Not chatbots I paste prompts into. Agents that run in a loop: take a task, call tools, write files, check their own work, hand back a result. That shift changed my freelance economics more than any single skill I have ever learned.
+Last year I invoiced about $94k as a solo freelance developer. About 60% of my delivery hours were spent on tasks I now delegate to AI agents. That number is the honest one — the other 40% is still mine, and probably always will be.
 
-Let me be specific about what that means, because "AI agent" has become a meaningless phrase.
+This post is about the actual setup, not the hype. I'll cover which agents I use, how I route work between them, where I draw the line, and the one thing I got wrong for the first three months.
 
-## What I Actually Mean by an Agent
+## The Stack I Actually Use
 
-A chatbot answers. An agent acts. In my setup, an agent has three things a chatbot lacks: a toolset (file system, browser, terminal, API calls), a planning step, and a feedback loop where it can notice its own errors and retry.
+I tested most of the popular agent frameworks before settling on a boring, stable combination. My current stack:
 
-I run most of this through Claude Code for code tasks, Cursor with background agents for repo-level work, and a small custom LangGraph pipeline for content and research tasks. The custom one is roughly 400 lines of Python. It is not fancy. It has a researcher node, a drafter node, and a reviewer node. The reviewer can reject the draft back to the drafter with notes. That loop is the whole point.
+- **Claude Code** for terminal work: refactors, test generation, migration scripts
+- **Cursor** with Composer for in-IDE multi-file edits
+- **A custom agent built on the OpenAI Agents SDK** that handles client intake emails, proposal drafts, and invoice follow-ups
+- **n8n** as the glue — webhooks, scheduled jobs, routing between the above
 
-## The Economics, With Real Numbers
+Total monthly cost: roughly $180 in API credits and subscriptions. The ROI math on that is not close.
 
-Before agents, my effective hourly rate on a typical web project was around $45/hour. I was billing $1,200 for a small marketing site and spending 25-30 hours on it. Most of that time was not thinking. It was boilerplate, wiring, debugging CSS, writing placeholder copy, setting up deployments.
+## The Workflow That Changed Everything
 
-After agents, the same project takes 8-10 hours of my time. I still bill $1,200-$1,800 depending on scope. The math is obvious. My effective rate moved from ~$45 to ~$150/hour without raising my headline prices.
+The big shift was treating agents like junior contractors instead of magic buttons.
 
-I did not raise prices because I was afraid of losing clients. That was a mistake I corrected later. If you are reading this and hesitating: raise your prices. Clients who pay for outcomes do not care how many hours you spent.
+I have a `projects/` folder in my home directory with one subfolder per client. Each contains:
 
-## My Weekly Workflow
+```
+projects/
+  acme-corp/
+    brief.md          # what they hired me for
+    constraints.md    # stack, deadlines, off-limits areas
+    examples/         # code samples, brand assets
+    agent-context.md  # the prompt I feed agents for this client
+```
 
-I keep a single Kanban board with three columns: Inbox, Agent, Me. Every incoming task gets triaged within 24 hours. "Agent" means the agent can take it end to end with me reviewing only the final output. "Me" means it needs human judgment, taste, or a client conversation.
+Before touching code, I write `agent-context.md`. It's maybe 200-400 words: who the client is, what the codebase looks like, what "done" means, and the three mistakes a new developer would make on this project. That file gets prepended to every agent prompt for that client.
 
-Roughly 60% of tasks land in Agent. 30% in Me. 10% get declined or parked.
+Without it, agents produce generic code. With it, they produce code that fits. The difference is night and day, and it's the single highest-leverage habit I've built.
 
-For a code task in the Agent column, my process is:
+## Task Routing: What Goes to Which Agent
 
-1. Write a spec in a markdown file. Not a prompt. A spec with acceptance criteria, edge cases, and "do not touch" files.
-2. Hand it to the agent with a starting command like "read SPEC.md, implement in a feature branch, run tests, open a PR, stop."
-3. Review the PR diff myself. This is where I earn my money. I check for security issues, unnecessary complexity, and places where the agent invented APIs that do not exist.
-4. Merge, deploy, notify client.
+I route by task shape, not by tool loyalty.
 
-Step 3 is non-negotiable. I have seen agents hallucinate dependencies, write tests that assert nothing, and silently drop error handling. Trust but verify is not a slogan here. It is the job.
+**Claude Code** handles anything where I want to see the diff before committing. Refactors, dependency upgrades, "add tests for this module." I run it in `--dangerously-skip-permissions` mode only in a sandboxed worktree, never on main. It's fast, it reads the whole repo, and the diffs are reviewable.
 
-## The Content Side
+**Cursor Composer** is for in-flow editing. When I'm already in a file and need a multi-file change — rename a concept across 12 files, update a data model plus its tests plus its API serialization — Composer does it in one pass. The key is being specific about scope: "only change files under `src/models/` and `tests/models/`."
 
-For content work, my LangGraph pipeline handles research and first drafts. A typical deliverable is a 1,500-word article with sources. The agent researches, drafts, and a reviewer node checks claims against the sources. I then spend 30-45 minutes editing for voice and accuracy.
+**The custom intake agent** is the boring one that makes money. It watches a dedicated email alias. When a lead comes in, it:
 
-I sell these at $400-$800 each. Time invested: about an hour. That is the best margin in my business.
+1. Extracts budget, timeline, and technical requirements into structured JSON
+2. Scores the lead 1-10 against my `ideal-client.md` criteria
+3. Drafts a reply using my proposal template, personalized to their project
+4. Drops a summary in my Slack with the draft attached
 
-## What I Tell Clients
+I review every draft before sending. Takes me about 90 seconds. Previously that loop took 20-30 minutes per lead, and I dropped leads because I was busy with delivery.
 
-I am honest. My contract says I use AI tools to accelerate delivery and that a human reviews all output. No client has ever objected. Two have asked for discounts because "AI does the work." I declined both and they hired me anyway. Clients are not stupid. They know the alternative is a slower, more expensive freelancer. They want the outcome.
+**n8n** handles the glue: "when a PR is merged to main on the client's repo, run the test agent, post results to Slack, and if green, notify the client's PM that staging is ready."
 
-I do not put "AI-powered" in my marketing. It sounds gimmicky and attracts the wrong buyers. I market speed and reliability. The AI is how I deliver that.
+## The 40% I Won't Automate
 
-## The Honest Limitation
+Here's the line I draw:
 
-Here is the trade-off I promised: agents are bad at ambiguity, and clients are full of ambiguity.
+- **Architecture decisions.** Agents are great at "implement this." They're mediocre at "should we use event sourcing here." I decide.
+- **Client communication beyond first contact.** The intake agent drafts; I send. After the kickoff call, I'm the one talking to them. Trust is the product.
+- **Pricing.** Never let an agent suggest numbers to a client. I've seen agents anchor low because they optimize for "helpful," not for "sustainable business."
+- **Anything touching auth, billing, or data deletion.** Reviewed by me, line by line, every time.
 
-The single biggest time sink in my business is not writing code or content. It is translating a vague client request like "make it feel more premium" into a spec an agent can execute. That translation is pure human work. It requires taste, negotiation, and reading between the lines. No agent does it well. Probably no agent will do it well soon, because the problem is not language understanding. It is that the client does not know what they want until they see something.
+The honest trade-off: this means I'm still the bottleneck on the high-value work. I've considered training a junior developer to take the 40%, but that's a different business decision, not a tooling one.
 
-So my real moat is not the agents. It is the ability to take a fuzzy human desire and turn it into a precise brief. The agents amplify that skill. They do not replace it.
+## The Mistake I Made for Three Months
 
-If you take one thing from this article: learn to write specs. Everything else is tooling.
+I spent three months building an elaborate multi-agent orchestration system with LangGraph. Supervisor agent routes to specialist agents (frontend, backend, DevOps, QA). Beautiful architecture. Impressive demo.
 
-## Getting Started If You Are New
+In practice: the supervisor agent made wrong routing decisions about 30% of the time. Debugging which agent hallucinated what was harder than just doing the task. And the token costs were brutal — a single feature took $4-8 in API calls, which ate my margin on small projects.
 
-Do not build a framework. Pick one agent tool, Cursor or Claude Code, and run it on a task you have already done manually. Compare. Note where it hallucinated. Write down the correction. That correction becomes a line in your next spec. Repeat weekly.
+I ripped it out and went back to single-purpose agents with me as the router. Cheaper, faster, debuggable. The lesson: **agents are good at narrow tasks with clear inputs and outputs. They're bad at being managers.**
 
-Within a month you will have a personal playbook of failure modes. That playbook is worth more than any course.
+This is the limitation I want to be honest about. The "autonomous agent team" vision is real in demos and fragile in production. I've been building software for eleven years and I still can't reliably get a multi-agent system to do a two-hour task end-to-end without intervention. If someone tells you otherwise, ask to see their logs.
 
-I am not selling anything here. I am a freelancer who found a leverage point and wanted to write it down while it was still fresh. If you try this and it breaks something, email me. I have made most of the mistakes already.
+## Practical Numbers
+
+For a recent 6-week client project (Next.js app, Stripe integration, admin dashboard):
+
+- Total hours billed: 120
+- Hours I personally spent: 47
+- Hours agents spent (supervised): 73
+- My effective rate: went from ~$90/hr to ~$230/hr on that project
+- Client satisfaction: they renewed for a second phase
+
+That rate jump isn't because I work faster. It's because I stopped billing for boilerplate and started billing for judgment.
+
+## Getting Started If You Want To Try This
+
+Don't build an agent framework. Start with one agent for one repetitive task.
+
+1. Pick the task you do most often that has the most predictable structure. For me it was "write tests for this function."
+2. Write the context file. This is 80% of the value. Spend an hour on it.
+3. Run it on three real examples. Read every line of output. Fix the context file based on what's wrong.
+4. Only after it's reliable, automate the trigger.
