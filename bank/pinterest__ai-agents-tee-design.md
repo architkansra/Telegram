@@ -1,42 +1,41 @@
 # AI agents tee design
 
-# How I Build AI Agent Workflows for T-Shirt Designs
+# AI Agents for Tee Design: My Pinterest Print-on-Demand Workflow
 
-I run a print-on-demand tee shop, and I use AI agents to handle the design loop from concept to upload. It took me about three weeks to settle on a repeatable system, and the numbers below are what I actually track.
+I design t-shirt graphics using AI agents before I ever open a pin template. The agent handles image generation, background removal, and prompt variation, while I handle the Pinterest side: vertical dimensions, keyword-rich descriptions, and the link to the print-on-demand product. This split is what makes the system run without me designing every shirt by hand.
 
-## The tools I use
+## The Tools I Use
 
-- **Midjourney** for image generation
-- **Leonardo.ai** for upscaling and background cleanup
-- **Canva** for mockup composition
-- **Printify** for fulfillment and shop connection
-- **Zapier** to move approved files from my design folder to the print provider
+I run the design side through three main tools:
 
-I work at **4500 x 5400 pixels at 300 DPI**, export PNG files with transparent backgrounds, and keep the color profile in sRGB so colors don’t shift between screen and fabric.
+- **Midjourney** or **DALL-E 3** for initial image generation
+- **Remove.bg** or Photoshop’s select-subject tool for transparent backgrounds
+- **Canva** for assembling the Pinterest pin and the tee mockup
 
-## My step-by-step process
+For the earning side, I connect the finished design to a print-on-demand provider like Printful or Printify, then sync that product to a shop. Pinterest acts as the traffic source; the pin links directly to the product page.
 
-**Step 1: Pick a narrow niche.**  
-I do not design “funny shirts.” I design “minimalist trail maps for Pacific Northwest hikes” or “vintage botanical illustrations for houseplant owners.” A tight niche gives the AI agent clearer parameters and reduces the number of variations I need to test.
+## My Step-by-Step Process
 
-**Step 2: Generate the base art.**  
-I run 20 to 30 image variations in Midjourney using a saved prompt template. I look for clean line work, high contrast, and plenty of negative space around the edges so the design prints well on both small chest logos and oversized back prints.
+1. **Pick a narrow niche.** I do not design “funny shirts.” I design “vintage-style hiking shirts for Pacific Northwest trail runners.” The narrower the niche, the better the Pinterest search performance.
 
-**Step 3: Let the agent clean and prep.**  
-I send the best three outputs through an automated workflow: background removal, contrast normalization, and a check for stray pixels. If a file fails the agent’s quality gate, it gets flagged for manual review instead of hitting the shop.
+2. **Generate image variations with an AI agent.** I prompt the agent for 20 to 40 variations at once, specifying vector-style illustration, limited color palette (three to four colors max), and transparent background compatibility. I look for clean shapes that will print well on fabric.
 
-**Step 4: Mock it up.**  
-I place the design on five shirt colors—usually black, white, navy, heather gray, and one accent color like forest green or burnt orange. I use Canva’s smart mockups so the fabric folds look realistic without hiring a photographer.
+3. **Upscale to print resolution.** Tee print files need to be at least 4500 x 5400 pixels at 300 DPI. I run the best AI outputs through an upscaler before sending them to the print provider.
 
-**Step 5: Price and publish.**  
-A standard unisex tee costs me about $12.50 to produce and ship. I list it at $24.99, which leaves roughly $8.50 before platform fees. I only publish designs that clear at least a 25 percent margin after fees.
+4. **Build the mockup.** I place the design on a blank tee template in Canva, export a lifestyle mockup image, and save a separate PNG of just the design with transparency for the product listing.
 
-## The honest trade-off
+5. **Create the Pinterest pin.** Pinterest favors vertical images. I use a 2:3 aspect ratio, typically 1000 x 1500 pixels. The pin shows the tee mockup plus a short text overlay—no more than four words—so it remains readable on mobile feeds.
 
-AI agents handle repetition well, but they struggle with typography and precise text placement. If a design depends on a specific slogan or font kerning, I still fix it by hand in Canva before it goes live. Fully automated text-on-apparel usually looks amateur, so I treat the agent as a production assistant, not a replacement for a final design review.
+6. **Publish and link.** I upload the pin to a relevant board, write a description using search terms a buyer would actually type, and set the destination URL to the print-on-demand product page.
 
-## Why this works for Pinterest
+## The Numbers That Matter
 
-Pinterest users save tee designs they can picture wearing. I create vertical pins at **1000 x 1500 pixels**, show the flat-lay mockup in the top two-thirds, and put a short benefit line in the bottom third—something like “Minimalist trail map tee, unisex fit.” The pin links directly to the product page, so a save turns into a shop visit without an extra landing page.
+A single tee design can produce multiple pins. I usually make three pin variations per design: one close-up of the graphic, one lifestyle shot of someone wearing the shirt, and one flat-lay with the tee folded next to related gear. Each variation targets a slightly different keyword phrase on Pinterest.
 
-If you are building the same system, start with one niche, lock your pixel dimensions, and let the agent handle the boring cleanup. Your job is choosing which designs deserve to be printed.
+Print providers typically handle fulfillment, shipping, and customer service. My margin is the difference between the retail price I set and the provider’s base cost. If a tee base costs $12.50 and I list it for $27.99, the gross margin before ads or platform fees is roughly $15.49 per sale.
+
+## The Honest Limitation
+
+AI agents are fast at imagery, but they are inconsistent with text and trademark-safe phrasing. I still spend time manually fixing lettering, removing accidental copyrighted elements, and making sure the design does not infringe on existing brands. The time I save on illustration gets reinvested into compliance and cleanup.
+
+If you are building this as an automated system, treat the AI agent as a production assistant, not a replacement for judgment. The agent generates volume; you provide the niche focus and the quality check.
