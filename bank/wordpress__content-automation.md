@@ -1,63 +1,45 @@
 # Content automation
 
-# Automating Content Creation for WordPress Posts  
+# The Content Automation Stack I Run on 4 Hours a Week
 
-I’ve built a reliable pipeline that lets me generate WordPress articles without manually typing each piece. Below is the exact workflow I use, the tools involved, and the trade‑off I accept to keep the system running.
+I publish a blog post, a newsletter issue, and three social variants from a single idea, and the whole loop takes me about four hours a week. The rest is plumbing. I did not get there by buying a “content robot.” I got there by writing down every step I took from idea to publish, then automating only the boring ones.
 
----
+## Step 1: Map the pipeline before touching any tool
 
-## 1. Define the Content Blueprint  
+I listed 17 distinct steps from “topic idea” to “published and measured.” Nine of them were mechanical: collecting ideas, tagging them, drafting from a brief, formatting, scheduling, cross-posting, appending UTM parameters, exporting analytics, and sending a performance digest. Eight stayed human: choosing the angle, writing the hook, deciding what to cut, and anything with an opinion.
 
-- **Topic pool:** I maintain a Google Sheet with 200+ evergreen topic ideas, each tagged with a primary keyword and a target word count (e.g., “10‑step guide”, “1500‑word review”).  
-- **Structure template:** A reusable markdown skeleton that includes an H1, two H2 sections, a conclusion, and a call‑to‑action. The template is stored in a plain text file for easy reference.
+That split is the whole strategy. Automate the 9, protect the 8.
 
-## 2. Gather Data Automatically  
+## Step 2: The stack I actually use
 
-- **Keyword research:** I connect the sheet to the Ahrefs API (or any keyword tool with a stable REST endpoint). The script pulls search volume and keyword difficulty for each topic and writes the values back to the sheet.  
-- **Competitor outline:** Using the WordPress REST API, a small Python function fetches the top 3 ranking posts for the target keyword, extracts their H2 headings, and appends a list to the template.
+- **Idea bank:** a Notion database with columns for pillar, search intent, stage, and source. Every idea enters here first.
+- **Draft generation:** I feed a structured brief — audience, angle, three key points, CTA — into an LLM and ask for an outline plus a rough draft. The brief is the secret; the model fills in prose, not thinking.
+- **Editing:** a grammar checker for typos, then a manual read for voice. I always read aloud.
+- **Scheduling:** the blog goes out through WordPress’s built-in scheduler. Social variants queue in Buffer.
+- **Cross-posting:** a Make.com scenario watches the RSS feed. On new publish, it creates a newsletter draft in Mailchimp and drops three caption variants into a Google Sheet for review.
+- **Analytics:** Make pulls GA4 and Search Console data into a Google Sheet weekly, then posts a short digest to a Slack channel.
 
-## 3. Generate the Draft  
+Total tooling cost: about $45 a month. The hours saved are worth far more than that.
 
-- **Language model integration:** I send the completed template (title, keyword, outline) to a local Llama‑2 instance via the `requests` library. The model returns a fully formed draft that respects the word‑count target.  
-- **Post‑processing:** A short Python script checks the draft for readability (Flesch‑Kincaid > 60) and inserts the primary keyword in the first 100 words and the meta description field.
+## Step 3: The brief template that makes drafts usable
 
-## 4. Publish to WordPress  
+The model is only as good as the input. My brief is six lines:
 
-- **Authentication:** I use an application password generated in the WordPress profile, stored securely in a 1Password vault.  
-- **API upload:** A `requests.post` call to `https://site.com/wp-json/wp/v2/posts` creates the post, setting the status to *draft* initially.  
-- **Featured image:** If the topic includes a designated image URL, the script downloads the file, uploads it via the media endpoint, and attaches the ID to the post.
+1. Audience and their problem
+2. One sentence angle
+3. Three supporting points, each with a specific example or number
+4. One honest limitation or trade-off to include
+5. Target length and format
+6. CTA
 
-## 5. SEO and Formatting Checks  
+Without line 4, the output sounds like a brochure. With it, the draft already contains the “real practitioner” texture I want, and my editing pass shrinks from an hour to about fifteen minutes.
 
-- **Yoast SEO plugin:** I trigger the Yoast REST endpoint to set the focus keyword, SEO title, and meta description.  
-- **Schema markup:** A custom function adds JSON‑LD schema for “Article” using the post’s published date (stored in a separate JSON file) and author information.
+## Step 4: The human pass I never skip
 
-## 6. Monitoring and Maintenance  
+Automation handles volume; it does not handle judgment. Every post gets a fifteen-minute human edit where I check three things: does the opening sound like me, are the numbers real and sourced, and is there at least one point I would push back on. If a draft has no pushback, I rewrite until it does.
 
-- **Error logging:** All API responses are written to a log file with timestamps (the log itself is timeless; it never references clock time).  
-- **Periodic review:** Every month I run a script that flags any posts with a “status: draft” older than 30 days, prompting me to either publish or delete them.
+## The trade-off I live with
 
----
+Speed costs nuance. Automated drafts are competent and flat. They will never produce the weird specific anecdote that makes a post memorable, and they will happily hallucinate a plausible statistic. My rule: the model writes scaffolding; I write the load-bearing walls. When I violate that rule — usually when I am tired and accept a draft as-is — the post underperforms and I can always tell which one it was.
 
-### Concrete Steps Summary  
-
-1. **Populate** the topic sheet with keyword, word‑count, and tag.  
-2. **Run** the keyword‑research script → update sheet.  
-3. **Execute** the outline‑builder script → augment template.  
-4. **Send** the filled template to the local language model → receive draft.  
-5. **Validate** draft with the readability script.  
-6. **Create** the WordPress post via the REST API (draft mode).  
-7. **Upload** featured image if required.  
-8. **Configure** Yoast SEO fields through their API.  
-9. **Add** schema markup.  
-10. **Log** the operation and schedule a review.
-
----
-
-## Honest Limitation  
-
-The biggest trade‑off is **content originality**. While the automation reliably produces grammatically correct articles that meet word‑count goals, the reliance on a language model can result in generic phrasing that lacks the unique voice or deep expertise I would inject manually. To mitigate this, I review every draft, rewriting sections that feel too formulaic, which adds a manual step but preserves quality.
-
----
-
-This workflow lets me maintain a steady flow of publish‑ready WordPress content without spending hours on each article, and it can be reproduced months later without any changes to the underlying process.
+If you try this, start with one piece of the pipeline, not all nine. Automate scheduling first. Then cross-posting. Then drafting. Each layer you add should buy back time you spend on the writing itself, not replace it.
