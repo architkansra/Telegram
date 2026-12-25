@@ -3,10 +3,18 @@
   "batch": [],
   "slots_posted": 0,
   "posted_today": {},
-  "pointer": 7,
+  "pointer": 9,
   "queue_len": 15,
-  "failed_campaigns": {},
-  "attempted_today": [],
+  "failed_campaigns": {
+    "d19077f3-1249-4292-8cd8-efd0a01542bd": {
+      "brand": "Global Southing Podcast",
+      "reason": "clip ready nahi tha",
+      "ts": "2026-12-26T00:21:40.106127+05:30"
+    }
+  },
+  "attempted_today": [
+    "d19077f3-1249-4292-8cd8-efd0a01542bd"
+  ],
   "pending_approval": null,
   "pending_yt": null,
   "pending_ig": null
