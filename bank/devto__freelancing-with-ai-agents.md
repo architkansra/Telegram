@@ -1,61 +1,46 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing with AI Agents: What I Actually Charge and How It Works
 
-I have built a sustainable freelance practice by wrapping large language models in custom agents that handle client tasks end‑to‑end. Below is the exact workflow I follow, the tools I use, the rates I charge, and the trade‑off I manage every day.
+I sell fixed-scope packages, not hours. That single decision is the reason the work pays. When an agent can compress a three-week deliverable into four days, billing by the hour turns my own tooling into a pay cut.
 
-## Selecting a Focus
+## What I Sell
 
-I specialize in two complementary services:
+Three packages, priced before any tool is opened:
 
-1. **Copywriting and content generation** – blog posts, product descriptions, email sequences.  
-2. **Data extraction and summarization** – pulling information from PDFs, scraping public web pages, creating concise executive summaries.
+- **Research sprint — $800.** A structured brief, 15–25 sources, a comparison table, and a one-page recommendation. Agent handles retrieval and first-pass synthesis; I verify claims and write the recommendation.
+- **Data pipeline build — $1,500.** Ingest, clean, validate, and load a client's messy CSV/JSON exports into a queryable store, with a short runbook. Agent writes the scaffolding and tests; I own schema decisions and edge cases.
+- **Automated QA review — $600.** A checklist-driven pass over a staging site or API: broken links, form validation, auth flows, responsive regressions. Agent executes; I triage and write the report.
 
-Choosing a narrow focus lets me reuse prompts and pipelines across multiple clients without reinventing the wheel.
+Every package has a written scope, a fixed revision count (two), and a kill clause if inputs aren't delivered by the agreed date. No open-ended retainers.
 
-## Building the Agent Pipeline
+## The Stack
 
-### 1. Repository Setup
-- I create a private GitHub repository for each project.  
-- I add a `requirements.txt` containing: `langchain==0.0.314`, `openai==1.36.0`, `tiktoken==0.5.0`, `python-dotenv==1.0.0`.  
-- I initialize a `.env` file with the API key and a budget limit (e.g., `OPENAI_API_KEY=sk-…`, `MAX_TOKENS=5000`).
+Nothing exotic. Boring tools that fail predictably:
 
-### 2. Core Agent Code
-```python
-from langchain import LLMModel, PromptTemplate
-from langchain.chains import LLMChain
-import os
+- **Claude Code** for scaffolding, refactors, and long-context review of client repos.
+- **Cursor** for interactive edits where I want to see diffs line by line.
+- **n8n** for the glue: webhooks, scheduled pulls, Slack/Notion routing.
+- **Playwright** for the QA package and any browser automation.
+- **LangGraph** only when a workflow needs explicit branching and retry logic; otherwise a plain script.
 
-model = LLMModel(model_name="gpt-4", openai_api_key=os.getenv("OPENAI_API_KEY"))
-prompt = PromptTemplate(
-    input_variables=["topic", "tone", "word_count"],
-    template="Write a {word_count}-word piece about {topic} in a {tone} tone."
-)
-chain = LLMChain(llm=model, prompt=prompt)
+I keep one model pinned per task type for a full quarter before swapping. Chasing the newest model every week is how you lose a weekend to a regression you can't reproduce.
 
-def generate_output(topic, tone, words):
-    # enforce token budget
-    max_tokens = int(words / 4)  # rough estimate
-    return chain.run(topic=topic, tone=tone, word_count=words)
-```
-I run the script on a $10/month DigitalOcean droplet. The container restarts automatically via a simple systemd service, ensuring 24/7 availability.
+## The Workflow
 
-### 3. Testing and Validation
-- I use a small set of test cases stored in `tests/` (e.g., “technology blog post, professional, 500 words”).  
-- I verify output quality by checking readability scores (Flesch‑Kincaid > 60) and token usage (stays under the budget).  
-- For data extraction, I embed a Pinecone vector store; the cost is $0.02 per thousand vectors, which I track in a Google Sheet.
+1. **Intake form, not a call.** Ten questions: goal, inputs, success metric, deadline, constraints, who approves. If a client won't fill it out, I decline. Vague intake is where fixed-price work dies.
+2. **Scope lock in writing.** One page. What's in, what's out, what counts as a revision versus a new request.
+3. **Agent first pass.** I give the agent the intake, the inputs, and a checklist. It produces a draft I never ship unedited.
+4. **My pass.** I check every number, every citation, every selector. This is the billable judgment the client is actually buying.
+5. **Client review.** Two rounds included. Comments come back as a single consolidated list, not a drip of emails.
+6. **Handoff.** Files, runbook, a 15-minute recorded walkthrough. Then I'm done unless they buy another package.
 
-## Pricing Model
+## How I Talk About the AI Part
 
-| Service                     | Rate                     | Typical Output                |
-|-----------------------------|--------------------------|------------------------------|
-| Copywriting (per word)      | $0.02/word               | 500‑word article → $10       |
-| Data extraction (per page) | $5/page                  | 10‑page PDF → $50            |
-| Custom script development   | $75 per script           | 2‑hour build → $75           |
+I tell clients upfront that agents do the heavy lifting. Hiding it is a liability: the first time a draft contains a hallucinated citation, the trust is gone and I look dishonest instead of careless. What I sell is judgment, taste, and accountability. The agent is a junior I supervise, not a replacement for me.
 
-I invoice via Stripe, generating a PDF receipt automatically from a GitHub Action that runs on merge to `main`. The action pulls the hours logged in Toggl, calculates the total, and sends the invoice to the client’s email.
+Pricing is fixed for exactly this reason. If I billed hourly, faster agents would directly reduce my income, which would create an incentive to slow down or skip review. Fixed price aligns my incentive with quality: I profit from being fast *and* correct.
 
-## Workflow Automation
+## The Honest Limitation
 
-1. **Client brief** – I capture requirements in a Notion page, tagging the project with a unique ID.  
-2. **Prompt engineering** – I write a concise prompt that encodes tone, length, and any
+Agents are unreliable on domain-specific constraints that live in a client's head, not in their docs. A pipeline that passes every test can still violate an unwritten rule like "never combine rows from the EU export with the US export." I now collect those rules explicitly in the intake as a "landmines" list, and anything on that list is reviewed by me twice. Even so, I've had one deliverable where a subtle constraint surfaced only after handoff and cost me a free revision. The technology is fast; the client's actual requirements are still the bottleneck. If I can't get them written down, I charge hourly instead, because the scope isn't real yet.
