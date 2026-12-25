@@ -1,31 +1,3 @@
-{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2026-12-25T14:14:12Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-25T14:14:12Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Think that earworm of a song might be AI? Here are 4 ways to) - post BLOCK", "ts": "2026-12-25T14:14:12Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Think that earworm of a song might be AI? Here are", "ts": "2026-12-25T14:14:12Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Think that earworm of a song might be AI? Here are", "ts": "2026-12-25T14:14:12Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T14:15:41Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-25T14:15:41Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T14:16:42Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-25T14:16:42Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 26/40, queue total 7, bank total 3", "ts": "2026-12-25T14:16:53Z"}
-{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 1/6", "ts": "2026-12-25T14:17:25Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-25T14:29:00Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-25T14:29:00Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-25T14:29:00Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-25T14:29:00Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Pope Leo issues Christmas 'wake-up' call over AI a - 6h window, sab content works isko use karenge", "ts": "2026-12-25T14:29:08Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T14:30:59Z"}
-{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "dolphin-mistral:7b cached — offline tank ready", "ts": "2026-12-25T14:31:40Z"}
-{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2026-12-25T14:31:54Z"}
-{"type": "reserve_bank2_used", "id": "anyapi", "work": "anyapi", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2026-12-25T14:34:08Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-25T14:34:08Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T14:35:00Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-25T14:35:00Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T14:35:27Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-25T14:35:27Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T14:35:55Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-25T14:35:55Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T14:36:19Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-25T14:36:19Z"}
 {"type": "reserve_bank2_used", "id": "anyapi", "work": "anyapi", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2026-12-25T14:36:34Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-25T14:36:34Z"}
@@ -397,4 +369,32 @@
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-25T17:46:57Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:47:27Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-25T17:47:27Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:47:55Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-25T17:47:55Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:48:22Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-25T17:48:22Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:48:47Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-25T17:48:47Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:49:11Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-25T17:49:11Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:50:40Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-25T17:50:40Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:51:05Z"}
+{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2026-12-25T17:51:05Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: AI Santa chatbots becoming a holiday trend - NBC N", "ts": "2026-12-25T17:55:09Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:56:40Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:56:59Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3677 -> 2617 chars)", "ts": "2026-12-25T17:56:59Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: AI Santa chatbots becoming a holiday trend - NBC News) - post BLOCK", "ts": "2026-12-25T17:57:01Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Santa chatbots becoming a holiday trend - NBC N", "ts": "2026-12-25T17:57:01Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI Santa chatbots becoming a holiday trend - NBC N", "ts": "2026-12-25T17:57:01Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:57:31Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-25T17:57:31Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:57:52Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-25T17:57:52Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:58:46Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-25T17:58:46Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:59:14Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-25T17:59:14Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 20/40, queue total 6, bank total 3", "ts": "2026-12-25T18:00:14Z"}
 {"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 1/6", "ts": "2026-12-25T18:00:46Z"}

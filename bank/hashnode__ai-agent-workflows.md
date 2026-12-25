@@ -1,55 +1,58 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows That Run Without Babysitting
+# Designing AI Agent Workflows That Execute Unattended
 
-I started building agent workflows after losing an entire afternoon to manual data entry between five different tools. The system I use now has four parts: a trigger, a planner, a set of tools, and a router that decides when to stop.
+I built my first autonomous agent to scrape and summarize competitor pricing pages. It ran for six hours, hit a CAPTCHA, and burned through $40 in API tokens before I woke up. That experience taught me the difference between a chatbot that answers questions and an agent workflow that executes tasks without constant supervision.
 
-Here is how I structure it, what breaks, and where I draw the line.
+An agent workflow is a loop: the system perceives a goal, plans a sequence of steps, acts on those steps using tools, observes the result, and repeats until the goal is met or a stop condition triggers. The difference between a demo and something you can leave running overnight is how you handle failure, cost, and boundaries.
 
-## What I mean by an agent workflow
+## The workflow skeleton I use
 
-A basic prompt chain runs top to bottom. An agent workflow loops. It looks at the output of one step, decides which tool to call next, and can repeat that cycle until a condition is met.
+Every agent I deploy follows the same four-part structure.
 
-I use this for tasks that have clear inputs, multiple possible paths, and a defined finish line. Examples: triaging incoming support tickets, enriching lead records, or drafting weekly summaries from scattered notes.
+**1. Goal definition with hard constraints**
+I write the goal as a single sentence, then add constraints in plain language. Example: "Research three cloud providers, compare their object-storage pricing, and save a Markdown report to `/reports/`. Do not make purchases. Do not execute shell commands. Stop after eight tool calls."
 
-## The stack I run
+**2. Tool inventory**
+I give the agent a small, explicit toolset rather than a kitchen sink. For a research agent, that might be:
+- Web search (returns snippets and URLs)
+- Fetch page (returns extracted text, max 4,000 characters per page)
+- Write file (appends to a local Markdown file)
+- Read file (checks existing output)
 
-- **Language:** Python
-- **Orchestration:** LangGraph (state machines for agents)
-- **Models:** Anthropic Claude or OpenAI GPT, depending on which handles the task better; I keep the model choice behind an interface so I can swap it without rewriting the graph
-- **Memory:** Chroma vector database for short-term context
-- **Actions:** SMTP for email, Slack API for notifications, and a CRM API for record updates
+Each tool has a timeout. I set web search to 15 seconds and page fetch to 20 seconds. If a tool hangs, the agent moves to error handling instead of blocking forever.
 
-I pin specific model versions in production. Drift breaks workflows more often than bad prompts.
+**3. The execution loop**
+The loop looks like this in pseudocode:
 
-## The anatomy of one workflow
+```
+while not goal_met and step_count < max_steps:
+    plan = llm.plan(goal, memory, available_tools)
+    result = execute(plan.tool, plan.arguments)
+    memory.append(observation(result))
+    step_count += 1
+```
 
-I built a support-ticket workflow that runs like this:
+I cap `max_steps` at 10 for most tasks. If the agent hasn't finished by then, it hands off to a human or writes a partial report.
 
-1. **Trigger.** A webhook fires when a new ticket arrives. The payload includes subject, body, customer tier, and timestamp.
-2. **Classifier agent.** Reads the ticket and assigns a category: billing, technical, feature request, or spam. It outputs a category and a confidence score.
-3. **Router.** If confidence is below 0.8, the ticket goes to a human queue. If it is spam, the workflow ends. Otherwise, it routes to the matching specialist agent.
-4. **Research agent.** Queries the vector database for past tickets and documentation. It makes up to three retrieval calls, then stops even if it has not found a perfect match.
-5. **Draft agent.** Writes a response using the retrieved context. Temperature set to 0.2. Max output 600 tokens.
-6. **Review gate.** For high-tier customers, a human reviews the draft. For standard tier, an automated rules checker scans for forbidden phrases and PII.
-7. **Action agent.** Sends the reply via email API and updates the ticket status. If the send fails, it retries up to three times with exponential backoff, then alerts me in Slack.
+**4. Error handling and escalation**
+Failed steps get two automatic retries with exponential backoff. On the third failure, the agent logs the error, appends "BLOCKED: <reason>" to the output file, and stops. For any action that writes data or sends a message, I require a human-in-the-loop approval step. The agent proposes; a person confirms.
 
-The whole run takes between 8 and 25 seconds. Most tickets complete in two agent hops.
+## A concrete example
 
-## Numbers I track
+I recently set up a workflow to monitor documentation changes for a library we use. The agent runs on a schedule and does the following:
 
-- **Max retries per tool call:** 3
-- **Tool call timeout:** 30 seconds
-- **Context window per agent turn:** 4000 tokens
-- **Tool calls per workflow:** 2 to 5
-- **Human review rate:** about 15 percent of tickets
+1. Fetch the changelog page (tool: fetch page).
+2. Extract version numbers and dates (tool: regex parser).
+3. Compare against the last known version stored in a SQLite table.
+4. If a new version exists, draft a summary and post it to a Slack channel (tool: Slack API, requires approval).
+5. Update the SQLite table with the new version.
 
-If a workflow exceeds five tool calls, I treat it as a failure and escalate. Long chains increase cost and latency without improving accuracy.
+The whole thing is written in Python. I use LangChain for the agent orchestration layer, Anthropic's Claude for planning, and PostgreSQL for persistent memory. The agent runs inside a Docker container with a 256 MB memory limit. If it exceeds that, the container restarts and the next run picks up from the database.
 
-## Where it breaks
+## Cost controls I actually enforce
 
-The honest limitation is state management. Agents lose context fast. If a workflow spans more than a few steps or waits overnight for a human reply, the agent forgets earlier decisions unless I explicitly write state to a database and reload it at each step. I now treat every agent turn as stateless and pass a structured context object through the graph. That adds boilerplate, but it prevents the kind of silent failures that make agents untrustworthy.
+Unattended agents can spend money while you sleep. I enforce three limits:
 
-## A checklist before you deploy
-
-- Define the stop condition. An agent without a clear ending will loop until you hit your API
+- **Token budget per run:** I estimate the average cost of a completed run and set a hard stop at 3x that amount. If the LLM context window balloons because the agent keeps re-reading long pages, the run aborts.
+- **Tool call

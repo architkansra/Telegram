@@ -33,12 +33,13 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "AI Santa chatbots becoming a holiday trend - NBC News",
-    "until": 1798237710.5459855,
+    "until": 0,
     "started_by": "bluesky",
     "used_by": [
       "bluesky",
       "devto",
-      "hashnode"
+      "hashnode",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -145,13 +146,14 @@
     "elon-musk-s-advice-on-learning-finally-made-sense-to-me-prod": 1798214092.9691331,
     "congress-candidate-list-2027-punjab": 1798216110.5404112,
     "opus-disagreed-with-my-decisions-changed-my-project-and-lied": 1798220477.8583696,
-    "the-grug-brained-developer-2022": 1798220763.3123107
+    "the-grug-brained-developer-2022": 1798220763.3123107,
+    "ai-santa-chatbots-becoming-a-holiday-trend-nbc-news": 1798221421.6408513
   },
   "warmup": {
-    "last_run": "2026-12-25 17:38",
-    "spent": 2,
-    "queue_posts": 0,
-    "bank_posts": 0
+    "last_run": "2026-12-25 18:00",
+    "spent": 20,
+    "queue_posts": 6,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,

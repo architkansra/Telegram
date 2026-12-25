@@ -1,63 +1,53 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Context
+# How I Use AI to Ship Code Faster (Without Losing Control)
 
-I used to spend forty minutes staring at a blank test file before writing a single assertion. Now I write the comment that describes what the function should do, let the editor suggest the implementation, and spend my time verifying edge cases instead of typing boilerplate. The shift did not happen because I found a magic prompt. It happened because I stopped treating the AI like a search engine and started treating it like a junior pair programmer who needs constant supervision.
+I spent an entire afternoon once manually writing boilerplate for a new API endpoint: the route handler, the validation schema, the service layer, and the repository methods. It was repetitive, and I knew I would do the same thing again soon. That was the moment I stopped treating AI as a novelty and started treating it as a pair programmer.
 
-Here is the workflow I use, with the tools and numbers that actually moved the needle for me.
+Here is how I actually use it, with the tools and numbers I track.
 
-## Start with intent, not syntax
+## 1. Boilerplate generation with GitHub Copilot
 
-Before I touch the keyboard, I write a plain-language comment describing the function's purpose and constraints. For example:
+I keep Copilot enabled in my editor for inline completion. When I start a new service file, I write a comment describing what the function should do, then let Copilot suggest the implementation.
 
-```python
-# Parse a CSV upload, skip malformed rows, and return a list of
-# dictionaries with keys: id, email, created_at
-# Raise ValueError if the file is empty or missing required headers
+Example:
+
+```typescript
+// Fetch user preferences from cache, fall back to database, and merge defaults
+async function getUserPreferences(userId: string): Promise<UserPreferences>
 ```
 
-I paste that into my editor's inline completion and let it generate the first draft. I do not copy-paste the result directly into the codebase. I read it line by line, rename variables to match my project's conventions, and delete anything that imports a library I do not use.
+Copilot usually fills in the cache lookup, the database fallback, and the merge logic. I rarely accept the first suggestion verbatim. I review it, adjust the error handling, and rename variables to match my codebase conventions. This cuts the time to write a standard CRUD service from roughly 45 minutes to about 10 minutes.
 
-This step alone cut my boilerplate time from roughly forty minutes to about five minutes per function. The remaining thirty-five minutes go into verification, which is where the actual engineering happens.
+## 2. Multi-file refactoring with Cursor
 
-## Let the AI write tests, but write the assertions yourself
+When I need to rename a domain concept across ten files—for example, changing `Customer` to `Client` throughout the domain layer—I use Cursor’s chat interface with the codebase indexed. I ask it to find every occurrence and propose the edits. I review each change in the diff view before accepting.
 
-I ask the AI to generate test scaffolding for the function I just wrote:
+This is faster than global find-and-replace because the model understands context. It knows the difference between a `client` HTTP request and a `Client` domain entity. A refactor that used to take me an hour of careful searching now takes fifteen minutes, most of which is review time.
 
-```
-Write pytest fixtures and test cases for the parse_csv_upload function.
-Include cases for empty files, missing headers, and malformed rows.
-```
+## 3. Debugging with stack traces
 
-Then I rewrite the assertions myself. AI-generated tests often pass for the wrong reasons or assert implementation details instead of behavior. By writing the assertions, I force myself to understand what correctness looks like. If I cannot write the assertion, I do not understand the function well enough to ship it.
+When I hit an error I have not seen before, I copy the full stack trace and the relevant function into a chat window with Claude or ChatGPT. I ask: “What are the most likely causes of this error, and what should I check first?”
 
-## Use AI for refactoring, not for architecture
+The model often points me to a specific line—an unhandled promise rejection, a missing environment variable, or a type mismatch. I still verify everything against the official documentation, but the model narrows the search space significantly. I estimate this saves me twenty to forty minutes per obscure bug.
 
-When I have a working function that feels messy, I paste it into the chat and ask:
+## 4. Writing tests for edge cases
 
-```
-Refactor this function to reduce nesting and separate I/O from business logic.
-Keep the public signature unchanged.
-```
+I write the happy-path tests myself, then ask the AI to generate edge cases. For a function that processes a list of orders, I prompt:
 
-The AI usually suggests a cleaner structure. I apply the parts that fit my codebase and discard the rest. I never ask the AI to design a new module or choose a database schema. It does not know my deployment constraints, my team's on-call rotation, or the weird edge case that appeared in production last quarter. Architecture decisions stay with me; syntax cleanup goes to the AI.
+> Generate test cases for: empty input, null items, negative prices, duplicate order IDs, and rate-limit responses.
 
-## Debugging with stack traces, not guesses
+I paste the output into my test file, then trim or adjust anything that does not match my testing library’s syntax. I have found this catches boundary conditions I would otherwise forget until production.
 
-When an exception hits, I paste the full stack trace and the relevant source file into the chat:
+## 5. Architecture decisions
 
-```
-This endpoint returns a 500 when the payload contains nested JSON.
-Here is the traceback and the handler code. Suggest three likely causes
-and one fix for each.
-```
+For bigger decisions—choosing between a message queue and a webhook, or structuring a multi-tenant database schema—I describe my constraints and ask for trade-offs. I treat the response as a starting point for discussion, not a final answer. I usually end up combining two or three of the model’s suggestions with my own experience.
 
-The AI often spots a missing null check or an incorrect exception type that I overlooked because I was reading the same code for the tenth time. I treat its suggestions as hypotheses, not fixes. I reproduce the issue locally before applying any change.
+## The trade-off
 
-## My tool stack
+The biggest limitation is confidence without correctness. AI will suggest a library function that does not exist, an outdated API, or an import path from a different version of a framework. It sounds certain. I have lost time chasing down hallucinated methods before I realized the suggestion was invented. Because of that, I never commit AI-generated code without running it through my test suite and checking the official documentation.
 
-I use an editor with inline AI completion for daily coding, a separate chat window for refactoring and debugging, and a local LLM for sensitive code that cannot leave my machine. The specific products matter less than the boundary I keep between generation and review. If the tool can read my codebase and suggest edits inside the editor, I use it for boilerplate. If it cannot, I paste carefully and never include secrets, API keys, or customer data.
+## My current stack
 
-## The honest limitation
-
-AI writes code that looks correct but fails in production because it does not know your data. It will suggest a database query that works on a sample schema but locks your
+- **Editor:** Cursor (with Copilot also installed)
+- **Chat:** Claude and

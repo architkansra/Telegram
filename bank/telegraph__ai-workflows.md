@@ -1,36 +1,33 @@
 # AI workflows
 
-# Four AI Workflows That Survived My Testing
+# My AI Workflow: A System That Runs in the Background
 
-I collected AI tips for a long time before realizing most of them were useless. The ones that stuck were boring and repeatable — workflows I could run the same way each time without reinventing the prompt. Here are four I use constantly, with the exact steps and tools.
+I used to spend Tuesday mornings copying form submissions into a spreadsheet, then writing follow-up emails one by one. It took about three hours and felt like assembly-line work. I rebuilt that process with an AI workflow, and now the same block takes twenty minutes.
 
-## 1. The Draft-to-Polish Pipeline
+Here is the exact setup I use.
 
-For any piece over 800 words, I never ask for a finished article. I ask for scaffolding.
+## The four-step flow
 
-- **Tool:** A capable chat model plus a plain text editor.
-- **Step 1:** Write 5–7 bullets covering the argument, audience, and tone. Paste them in.
-- **Step 2:** Prompt: "Turn these bullets into a rough first draft. Do not polish. Preserve my ordering. Flag where you are uncertain."
-- **Step 3:** Edit by hand for 15–20 minutes. This is where the voice comes back.
-- **Step 4:** Paste the edited version back. Prompt: "Tighten transitions, cut filler, keep my phrasing where it works."
-- **Step 5:** One final human read-through. Always.
+**Step 1: Capture.**  
+When someone fills out my intake form, the submission lands in Airtable. I use Airtable because it handles structured data better than a plain spreadsheet, and I can add status fields like "Drafting," "Review," and "Sent."
 
-Result: roughly 45 minutes instead of two to three hours, and the output still sounds like me.
+**Step 2: Trigger.**  
+I connect Airtable to Make (formerly Integromat). Make watches for new records and kicks off the scenario the moment a submission appears. I pay about $19 a month for the automation layer.
 
-## 2. Research Synthesis
+**Step 3: Draft with AI.**  
+Make sends the form data to the OpenAI API with a strict prompt: write a short, friendly follow-up email using only the details provided, do not invent pricing, and keep it under 120 words. The API returns a draft, which Make writes back into an Airtable field called "AI Draft."
 
-When I have 5 to 10 PDFs or saved articles on one question, I stop reading them start to finish.
+**Step 4: Human review.**  
+I open Airtable once a day, scan the drafts, tweak anything that sounds off, and click send through Gmail. The AI writes the first version; I make the final call.
 
-- **Tool:** A chat model with file upload.
-- **Step 1:** Upload all sources at once.
-- **Step 2:** Prompt: "For each source, give me its 3 strongest claims, any numbers cited, and one thing it contradicts in the others. Then list gaps — what none of them address."
-- **Step 3:** Ask for a structured memo: claims, contradictions, gaps, recommended next read.
-- **Step 4:** Verify any number I plan to reuse by opening the original file.
+I also run a second, smaller workflow for content. I drop a URL into a Notion table, Make pulls the page, asks the AI to summarize it into three bullet points, and pushes those bullets to a social-media scheduler. That saves me roughly forty-five minutes per post.
 
-This turns a full afternoon of reading into about 30 minutes of focused checking.
+## The honest limitation
 
-## 3. Inbox Triage
+The trade-off is that I cannot fully let go. If I remove the human review step and let the AI send messages automatically, it occasionally hallucinates a detail or misreads the tone. Fixing one angry reply takes longer than the time saved by skipping review, so I keep a person in the loop.
 
-I run this manually on weekday mornings; no automation touches send.
+## What I would tell someone starting out
 
-- **
+Pick one repetitive task that happens at least once a week. Map the inputs and outputs before you touch any tool. Connect two apps first—usually a form and a spreadsheet—then add the AI step only after the data moves reliably. Start with a draft-and-review model rather than full automation. Once the workflow is stable, you can decide whether to remove the safety net or keep it.
+
+The goal is not to remove yourself from the work. It is to stop doing the part that feels like copying and pasting, and spend the saved time on the part that actually requires your judgment.

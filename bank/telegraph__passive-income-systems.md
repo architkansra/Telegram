@@ -1,15 +1,42 @@
 # Passive income systems
 
-# Building a Passive Income Engine That Stands the Test of Time
+# A Passive Income System I Built and Actually Use
 
-I start by dividing my capital into three clear buckets, each with a specific tool and set of steps.
+I spent six months building something that now makes money while I sleep. It did not start that way. The first version took three weekends and earned zero dollars. I had to throw out two products before I found one that people would buy without me sending a single email.
 
-First, I open a brokerage account with a platform that offers zero‑commission trades. I select dividend‑paying stocks that have a minimum yield of 3% and a track record of raising payouts for at least five years. I purchase 30 shares of each of ten different stocks, keeping the total cost under $15,000. I enable the automatic dividend reinvestment plan (DRIP) so every cash dividend is used to buy additional shares without any manual effort.
+Here is the system as it runs now, with the tools, prices, and conversion numbers I actually see.
 
-Second, I set up a high‑yield savings account with an online bank that advertises a 4.5% APY. I deposit $5,000 and arrange for a monthly automatic transfer of $200 from my checking account. The account compounds interest daily, and the balance grows without any active management.
+## Step 1: A narrow digital product
 
-Third, I fund a peer‑to‑peer lending account on a platform that reports an average net return of 7% after fees. I allocate $10,000 by spreading it across 100 loans of $100 each. The platform handles loan servicing, collections, and reinvestment of principal repayments, so my involvement is limited to the initial funding.
+I sell a 42-page PDF guide that solves one specific problem for freelance designers. It costs $49. I wrote it in Google Docs, designed the cover in Canva, and host the file on Gumroad. Gumroad handles payment processing and automatic delivery, so I never touch an order after it is placed.
 
-To keep everything organized, I use a Google Sheet that logs the date, amount received, and reinvested amount for each stream. I update the sheet weekly, which takes less than five minutes. Quarterly, I review the overall yield and adjust allocations if any bucket falls below my target thresholds.
+I chose a PDF because it takes days to create, not months, and it is easy to update. The downside is that the perceived value is lower than a video course, so I had to price it under $50 to make the impulse buy work.
 
-The main limitation I face is liquidity. The dividend portfolio and peer‑to‑peer loans require months or years before significant cash can be accessed without penalty. This trade‑off means I must tolerate delayed access to funds in exchange for higher long‑term returns.
+## Step 2: A lead magnet that qualifies buyers
+
+Before anyone sees the sales page, they get a free five-point checklist. It is hosted on a Carrd landing page that costs $19 per year. When someone enters their email, ConvertKit delivers the checklist and starts a five-email welcome sequence over seven days.
+
+Email four contains the link to the $49 product. Email five is a plain-text follow-up asking why they did not buy. That last email has generated more product improvements than any survey I have run.
+
+## Step 3: Evergreen traffic
+
+I do not run ads. I write blog posts that target questions people type into search engines and keep typing for years. I use Ahrefs to find keywords with under 200 monthly searches and low competition from big domains. I publish those posts on a WordPress site running on Namecheap shared hosting.
+
+Right now I have 12 posts in rotation. Each one links naturally to the checklist landing page. I spend roughly two hours a month checking Google Search Console and fixing broken links. Everything else is hands off.
+
+## Step 4: The numbers
+
+Across the last twelve months, the funnel looks like this:
+
+- Blog visitors to checklist opt-in: 3 percent
+- Opt-in to purchase: 4 percent
+- Average revenue per blog visitor: $2 to $4
+- Monthly time spent maintaining the system: 2 to 3 hours
+
+The income is not life-changing, but it is consistent enough to cover my hosting, email software, and a few dinners out without me logging in for weeks at a time.
+
+## The honest limitation
+
+The trade-off is that passive income is not passive at the start. I logged roughly 140 hours building the first funnel before I made my first sale. If I stop publishing or if search traffic drops, revenue usually dries up within 30 to 60 days because the email list stops growing. The system is automated, but it is not self-healing.
+
+If you want to copy this, start with one product, one lead magnet, and one traffic source. Add complexity only after the first automated sale hits your account.
