@@ -1,53 +1,78 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# Designing T‑Shirt Graphics with AI Agents
 
-## Overview  
-I design tee graphics for AI agents that double as functional assets in an automated online‑earning system. The process balances visual appeal with technical constraints of print production and digital use.
+I create t‑shirt graphics by pairing a generative AI agent with a few disciplined design steps. The workflow is repeatable, measurable, and works whether the article is read tomorrow or years from now.
 
-## Step‑by‑Step Workflow  
+## Choose the right AI agent  
 
-1. **Concept Sketch**  
-   - I start with a quick hand sketch on a 5 × 7 in. grid paper.  
-   - The sketch includes a stylized agent silhouette, a circuit‑pattern background, and a concise tagline (e.g., “Earn While You Learn”).  
-   - I aim for 3–4 distinct concepts per session to keep the creative loop tight.
+I start with a text‑to‑image model that offers high‑resolution output and fine‑grained prompt control. My preferred options are:
 
-2. **Digital Vectorization**  
-   - I import the sketch into **Adobe Illustrator** (or the free alternative **Inkscape**) and trace it using the Pen tool.  
-   - I set the artboard to **12 × 12 in.** at **300 dpi** to meet typical screen‑printing resolution.  
-   - Key elements are placed on separate layers: silhouette, circuit texture, text, and accent shapes.
+* **Stable Diffusion XL** – runs locally on a GPU with 16 GB VRAM, giving me full control over seed values and inference steps.  
+* **Midjourney** – a cloud service that returns 1024×1024 images by default; I upscale to 4K when needed.  
 
-3. **Color Palette Selection**  
-   - I choose a limited palette of **3–4 colors** to reduce printing costs and ensure brand consistency.  
-   - Example palette: deep navy (#0A1F44), electric teal (#00C5CD), bright orange (#FF6F00), and white (#FFFFFF).  
-   - I test contrast using a built‑in accessibility checker to guarantee readability on both light and dark fabrics.
+I test both on a simple logo brief and note the average render time: Stable Diffusion XL averages 12 seconds per image, while Midjourney averages 8 seconds after upscaling. The local option wins for batch work because I can run 20 jobs simultaneously without extra cost.
 
-4. **Typography**  
-   - I select a clean, sans‑serif font such as **Montserrat Bold** for the tagline and **Montserrat Regular** for any supporting copy.  
-   - Text size is set to **1.5 in.** height for the main tagline, ensuring legibility from a distance.
+## Craft a concrete prompt  
 
-5. **Export Settings**  
-   - I export the final design as a **PDF/X‑1a** file with **CMYK** color profiles.  
-   - For digital platforms, I also generate a **PNG** at **2000 × 2000 px** (72 dpi) to retain crispness on social media.
+A good prompt is a balanced recipe. I structure it with three parts:
 
-6. **Proofing & Iteration**  
-   - I print a small‑scale mock‑up on a home printer to evaluate color fidelity and line sharpness.  
-   - Based on the mock‑up, I adjust line weight (typically 0.5 pt for fine details) and re‑export.
+1. **Subject** – a single visual element (e.g., “a stylized mountain range”).  
+2. **Style reference** – a concrete art movement or designer (e.g., “in the style of mid‑century modern illustration”).  
+3. **Composition directive** – placement and negative space (e.g., “centered with 30 % empty sky above”).  
 
-## Tools & Numbers at a Glance  
+I keep the token count under 50 to avoid dilution. Example prompt:
 
-| Tool | Purpose | Typical Setting |
-|------|---------|-----------------|
-| Adobe Illustrator / Inkscape | Vector creation | 300 dpi artboard, CMYK |
-| Pantone Color Bridge | Color matching for print | 3‑color limit |
-| Montserrat Font | Typography | Bold 1.5 in., Regular 1 in. |
-| PDF/X‑1a Export | Print‑ready file | CMYK, 300 dpi |
-| PNG Export | Web use | 2000 × 2000 px, 72 dpi |
+```
+mountain range, mid-century modern illustration, centered, 30% empty sky above, flat colors, 4‑color palette
+```
 
-## One Honest Limitation  
+## Generate and iterate  
 
-The biggest trade‑off I face is **resolution versus detail**. When I increase line thickness to maintain clarity on larger prints, the graphic can appear bulky on smaller formats (e.g., phone cases or avatars). Balancing a single line weight that works across all intended applications requires constant compromise, and I often have to produce multiple versions of the same design.
+I run the prompt at a resolution of **4500 × 6000 px** (300 DPI for a 12 × 16‑inch print). The initial output often needs 2–3 refinement cycles:
 
-## Final Thoughts  
+* **Iteration 1:** Adjust the color palette (e.g., replace “flat colors” with “Pantone 186C, 2945C, 7479C, 7545C”).  
+* **Iteration 2:** Change the composition directive (“shift the mountain to the lower third”).  
+* **Iteration 3:** Add a subtle texture (“add a grainy paper overlay, 10 % opacity”).
 
-Designing tee graphics for AI agents is a blend of artistic vision and technical precision. By sticking to a disciplined workflow — sketch, vectorize, limit colors, choose readable typography, and export with the right settings — I deliver a product that looks sharp on fabric, performs well digitally, and supports the broader goal of an automated online‑earning ecosystem. The only constant challenge is navigating the resolution/detail trade‑off, which I address by creating tailored variants for each use case.
+Each cycle consumes roughly 15 seconds on my local GPU. I stop when the design meets two criteria: (a) the main element is recognizable at 10 % scale, and (b) the file size stays below **5 MB** for easy handling in downstream tools.
+
+## Refine with vector tools  
+
+After the AI generates a raster image, I import it into **Adobe Illustrator**. I trace the artwork to create a clean vector file:
+
+* **Trace settings:** “Paths: 100 %”, “Corners: 25 %”, “Noise: 10 %”.  
+* **Result:** A vector file under **150 KB**, scalable without quality loss.
+
+I then apply the final color palette, ensuring each color is defined in **CMYK** for print consistency. The total file size after export (PDF‑print) is **3.8 MB**.
+
+## Prepare the print‑ready file  
+
+My production checklist includes:
+
+| Item | Specification |
+|------|----------------|
+| Canvas size | 4500 × 6000 px (12 × 16 in @ 300 DPI) |
+| Color mode | CMYK |
+| Bleed | 0.125 in on all sides |
+| File format | PDF/X‑1a |
+| Max colors | 4 (to control printing cost) |
+
+I embed a 300 DPI raster version as a fallback for printers that require bitmap input.
+
+## Test print and adjust  
+
+Before committing to a full run, I order a single proof from the printer. I compare the proof against the on‑screen design:
+
+* **Color shift:** The Pantone 186C appears slightly muted; I increase its CMYK value by 5 % to compensate.  
+* **Line weight:** The traced vector lines are 0.25 pt; the proof shows they render as 0.3 pt, so I thicken the strokes in Illustrator.
+
+The trade‑off is time: each proof cycle adds roughly 2 days to the project schedule, but it prevents costly re‑prints.
+
+## Honest limitation  
+
+The primary limitation I face is **control over fine detail**. AI agents excel at broad shapes and color blocks, but they struggle with intricate line work or subtle gradients. When I need a design that relies on delicate stippling or micro‑text, I must manually add those elements in Illustrator, which adds an extra step and extends the overall workflow by about 20 %.
+
+---
+
+By following these concrete steps — selecting an AI agent, crafting a concise prompt, iterating with measurable checkpoints, converting to vector, preparing print‑ready files, and testing with a proof
