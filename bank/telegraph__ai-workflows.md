@@ -1,23 +1,45 @@
 # AI workflows
 
-# Building a Reliable AI Workflow for Content Creation
+## My Reliable AI Workflow for Content Creation
 
-I have built a repeatable AI workflow that turns raw ideas into polished articles without relying on any external timeline. The process is broken into five concrete steps, each documented with the specific tools and numbers that keep the system consistent.
+I rely on a repeatable AI workflow that turns a vague idea into a polished article without sacrificing quality. The process is built around a handful of concrete steps, specific tools, and measurable inputs and outputs.
 
-## 1. Define the scope and collect source material  
-I start by listing the key points I need to cover in a plain‑text outline. The outline is stored in a Git‑tracked Markdown file, which lets me version the ideas and revert if needed. I gather relevant web pages, PDFs, and data sheets, saving them in a folder named after the article title. Using Python’s `pandas` library, I merge all sources into a single DataFrame, then run a quick script that removes duplicate paragraphs and extracts clean sentences. The result is a tidy dataset of roughly 2,500 clean sentences ready for prompting.
+**1. Define the objective (5 minutes)**  
+I write a one‑sentence goal in a plain‑text file. For example, “Explain how renewable energy storage improves grid stability.” This keeps the scope tight and prevents drift.
 
-## 2. Craft and version the prompts  
-I design a prompt template that includes the article goal, the target audience, and a style guide (formal, conversational, etc.). The template lives in a separate Markdown file, and every tweak is committed to Git, so I can track which prompt version produced the best results. I keep a spreadsheet with three columns – *Prompt version*, *Token count*, *Average edit rate* – to compare performance. Typical token counts range from 800 to 1,200 tokens, and the edit rate (percentage of sentences that need post‑generation editing) drops from 30 % with a generic prompt to under 10 % with a refined version.
+**2. Draft three prompt variations (7 minutes)**  
+Using a Python script, I generate three distinct prompts that target the same goal from different angles:
 
-## 3. Call the AI API and handle rate limits  
-I use the OpenAI API via the official Python `openai` client. Before each request I check my remaining token quota; the script automatically pauses when the quota falls below 20 % to avoid hitting the rate limit. In practice, a single request for a 1,000‑token draft costs about $0.02, and I usually issue 300 requests per full cycle, keeping the total API expense under $6. The response is streamed to a file, and a simple checksum verifies that the output matches the expected length (within ±5 %).
+- Prompt A: “Summarize the technical benefits of lithium‑ion battery storage for grid frequency regulation.”  
+- Prompt B: “Compare lithium‑ion storage with flow batteries regarding scalability and cost.”  
+- Prompt C: “List five actionable steps a utility manager can take to integrate battery storage into existing infrastructure.”
 
-## 4. Review, edit, and log metrics  
-After generation, I run a lightweight Python script that scores the draft on three metrics: word count, readability (Flesch‑Kincaid grade), and keyword density. The script writes the scores to the same spreadsheet used in step 2, allowing me to see trends over time. I then manually edit the draft, focusing on the 10 % of sentences flagged as low‑confidence by the script. On average, I spend 12 minutes per article on editing, which translates to roughly 5 edits per minute.
+I keep each prompt under 150 words to stay within token limits.
 
-## 5. Automate the pipeline  
-All steps are wrapped in a single Bash script that I invoke from a task scheduler. The script orchestrates data cleaning, prompt selection, API calls, and post‑processing without any manual intervention. Because the script is deterministic, the same input always yields the same output, which is essential for backup purposes.
+**3. Run inference (2 minutes per 500 words)**  
+I call the OpenAI GPT‑4 API with a temperature of 0.7 and a maximum token count of 2048. The service returns roughly 1500 words per minute on my 1‑TB SSD‑backed workstation, which is equipped with 2 CPU cores and 16 GB RAM. I store each response in a local folder named after the prompt label.
 
-### Honest limitation / trade‑off  
-The primary trade‑off is latency versus cost. Each API request adds roughly 4–6 seconds of delay, and high‑throughput runs can push the total turnaround time beyond 30 minutes. To keep costs low, I limit the number of simultaneous requests to three, which reduces latency but also caps the number of drafts I can generate in a single run. This balance ensures the workflow remains affordable while staying fast enough for practical use.
+**4. Initial review and selection (10 minutes)**  
+I open the three drafts in VS Code and score each on relevance, depth, and readability using a simple 1‑5 rubric. I typically select the highest‑scoring draft (average score ≥ 4) and discard the others.
+
+**5. Manual editing (30 minutes)**  
+Even the best AI output needs human refinement. I edit for flow, factual accuracy, and style, aiming for a 10 % reduction in word count while preserving key points. This step consumes about 30 minutes for a 1500‑word article.
+
+**6. Fact‑checking and citation insertion (15 minutes)**  
+I run a Python script that queries a local Pinecone vector store for relevant scholarly articles, then inserts concise citations in Chicago style. The script flags any claim without a matching source, prompting a quick verification step.
+
+**7. Publish preparation (5 minutes)**  
+I export the edited text to a Google Docs file via the Google Docs API, set the sharing permissions to “Anyone with the link can comment,” and add the final headline and meta description.
+
+**Tools and numbers at a glance**
+
+- **Language model:** OpenAI GPT‑4 (API version 2023‑03)  
+- **Scripting language:** Python 3.11  
+- **Orchestration:** LangChain library for prompt management  
+- **Vector store:** Pinecone (index size ≈ 500 k vectors)  
+- **Hardware:** 1 TB NVMe SSD, 16 GB RAM, 2 CPU cores, optional RTX 3080 GPU for faster inference (used only for batch jobs)  
+- **Output metrics:** 1500 words per minute, 3 drafts, 1 final article of 1200 words after editing  
+
+**Honest limitation / trade‑off**
+
+The primary trade‑off is the time spent on manual editing. While the AI can generate a full draft in under five minutes, achieving publish‑ready prose typically requires 30–40 % additional effort. This
