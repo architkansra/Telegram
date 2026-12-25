@@ -1,57 +1,55 @@
 # AI tools for passive income
 
-# The AI Tools I Actually Use to Run Three Small Passive-Income Streams
+# How I Built a Small Passive Income Stream With AI Tools (And What Actually Worked)
 
-I run three small income streams that each require roughly two hours of setup work per month once they're live: a Notion template shop, a print-on-demand art storefront, and a small faceless audio channel. None of them made money in the first sixty days. All three are now profitable enough to cover my software stack and leave a few hundred dollars on top. Here is the exact system, the tools, and the part I got wrong at the start.
+I want to be upfront: this is not a "I made $50k in 30 days" story. It's the opposite. Over roughly a year of weekend work, I built a small portfolio of digital products that now brings in a few hundred dollars a month with almost no ongoing effort. The number is modest, but it's real, it's recurring, and it didn't require me to become a full-time creator.
 
-## What "passive" means in practice
+This article is about the mechanics — which tools I used, in what order, and what I'd skip if I started again.
 
-Passive income is a misnomer for the first ninety days. What I actually built was front-loaded work: research, drafting, listing, and a feedback loop. After that, the maintenance is answering occasional customer messages, refreshing listings that stop converting, and uploading new products when I feel like it. The AI tools did not remove the work. They compressed the parts that used to take me a week into an afternoon.
+## The Model I Settled On
 
-## Stream one: Notion templates
+I tried three approaches before landing on one that stuck:
 
-**The idea:** Sell niche Notion workspaces on Gumroad. Think "freelancer client tracker" or "student semester planner," not generic "productivity dashboard."
+1. **Affiliate content sites** — too slow, too SEO-dependent, and the AI-generated articles needed so much editing they weren't passive.
+2. **Print-on-demand** — fine, but margins are thin and design taste matters more than AI generation.
+3. **Digital products + evergreen content** — this worked. Small, specific, well-documented assets (templates, prompt packs, starter kits) sold on a storefront, promoted by a handful of evergreen posts and a simple email sequence.
 
-**The workflow:**
+The reason #3 worked is that AI genuinely compresses the *production* cost, while the *value* comes from curation and documentation — things I can do once and sell forever.
 
-1. **Research (manual, 20 minutes).** I search Gumroad and Etsy for the niche, sort by reviews, and note the three most common complaints in the 2-star and 3-star reviews. Those complaints become my feature list.
-2. **Drafting the template (manual, 2 hours).** I build it in Notion by hand. AI is bad at Notion formulas and relation logic. I tried twice. Both times I spent longer fixing it than if I had just typed it.
-3. **Copy and SEO (AI-assisted, 30 minutes).** I paste the product into Claude with this prompt shape: "Here is a Notion template for [audience]. Write a Gumroad listing with a hook, three bullet benefits, a FAQ answering the top three objections, and five SEO keywords. Tone: direct, no hype." I edit every line. The AI gives me a scaffold, not a finished page.
-4. **Mockups (AI-assisted, 20 minutes).** Midjourney for lifestyle mockups of the template on a laptop screen. I use a consistent prompt prefix so the shop looks like one brand: "minimal desk setup, soft window light, [template on screen], editorial photography, 35mm."
-5. **Delivery and automation.** Gumroad handles delivery. I connect it to Zapier so every sale adds the buyer to a ConvertKit tag for a follow-up sequence.
+## The Tool Stack
 
-**Numbers:** My best template sells 8 to 12 copies a month at $14. The worst sells zero. I have eleven live. Net after Gumroad fees and my $20/month Notion plus $20/month Claude subscription: roughly $180 to $260 a month. One template took off after I rewrote its first line based on a customer email. That rewrite took four minutes and doubled its conversion rate.
+I kept this deliberately small. Every tool added is a tool that can break or change pricing.
 
-## Stream two: print-on-demand art
+- **Writing and structuring:** Claude and ChatGPT for first drafts of documentation, README files, and product descriptions. I never publish raw output — I treat it as a junior writer's draft.
+- **Code and templates:** Cursor and GitHub Copilot for building the actual starter kits (small CLI tools, boilerplate repos, config files).
+- **Visual assets:** Midjourney for cover images and mockups; Stable Diffusion locally when I need volume without per-image cost.
+- **Automation:** n8n self-hosted for the glue — form submissions, email tagging, file delivery, license key generation.
+- **Storefront:** Lemon Squeezy for payments, taxes, and delivery. Gumroad is fine too; I switched for the EU VAT handling.
+- **Email:** Buttondown. Simple, cheap, does the one thing I need.
 
-**The idea:** Sell wall art on Etsy, fulfilled by Printful. No inventory, no shipping.
+## The Workflow, Step by Step
 
-**The workflow:**
+**1. Pick a narrow problem.** Not "productivity templates." Something like "a Notion workspace for tracking freelance invoices with tax estimates." Narrow means you can finish it in a weekend and there's less competition.
 
-1. **Niche selection (manual).** I pick micro-niches: "vintage botanical prints for a kitchen" rather than "botanical prints." Broad niches are a graveyard.
-2. **Image generation (AI-assisted).** Midjourney for the art, Upscayl for upscaling to print resolution. I generate in batches of 20 and keep maybe 3. The reject rate is high and I have stopped pretending it is not.
-3. **Listing copy (AI-assisted).** Claude writes the Etsy title, tags, and description. Etsy's algorithm cares about the first 40 characters of the title and 13 tags. I force the prompt to front-load the keyword and output exactly 13 comma-separated tags.
-4. **Fulfillment.** Printful auto-syncs. I set a 40 percent margin and forget it.
+**2. Build the asset.** The AI does the scaffolding; I do the judgment. For a code template, that means Copilot writes the boilerplate, I write the tests and the README. For a prompt pack, that means I write the 10 prompts that actually matter and use AI to format and document them.
 
-**Numbers:** 34 active listings. Average 6 to 9 sales a month at $24 to $38 each. Profit after Printful base cost and Etsy fees: around $120 to $200 a month. The honest caveat: Etsy search traffic is the whole game. When a listing stops getting impressions, I retire it rather than tweaking it forever.
+**3. Document it obsessively.** This is the underrated step. A product with a good README sells for years. A product without one gets refund requests. I spend about 40% of total time here.
 
-## Stream three: faceless audio channel
+**4. Create the listing.** Cover image, three screenshots, a short demo video (Loom, 90 seconds), and a clear "who this is for / who it isn't for" section. The last part cuts refund rates dramatically.
 
-**The idea:** Short, calm, narrated articles on a niche topic, published as audio on YouTube and as a podcast. Monetization is YouTube ad revenue plus a small sponsorship once a month.
+**5. Set up delivery automation.** Buyer pays → Lemon Squeezy fires webhook → n8n generates a license key, tags the email in Buttondown, and sends the download link. Zero manual work after that.
 
-**The workflow:**
+**6. Publish evergreen content.** One or two posts on dev.to and a niche forum, plus a short YouTube walkthrough. No daily posting. Each piece of content links to the product. I aim for timeless tutorials, not news.
 
-1. **Script (AI-assisted, then human rewrite).** I outline in Notion, then have Claude draft. I rewrite the first paragraph and the last paragraph by hand. Those two paragraphs are where the voice lives. If I skip the rewrite, retention drops.
-2. **Voice (AI).** ElevenLabs for narration. I cloned my own voice from a 30-minute recording. The clone is good enough that two listeners have asked if it was me. It is me, just faster.
-3. **Editing (manual, 25 minutes).** Descript for cutting filler and generating captions. I do not fully automate editing because pacing is where the channel's personality is.
-4. **Thumbnails and titles (AI-assisted).** Claude suggests five title variants. I pick one and A/B test it on YouTube's built-in thumbnail tester.
+**7. Add an email sequence.** Five emails over two weeks: welcome, the "why I built this," a use-case story, a discount, then a "last call" that's honest about being automated. That sequence does more selling than the posts.
 
-**Numbers:** 40 videos live. Average 1,200 to 3,000 views per video. Monthly ad revenue: $90 to $160. One monthly sponsor at $150. Total channel income: roughly $240 to $310 a month. Growth is slow and linear. There is no viral lever in this niche and I have stopped looking for one.
+## What the Numbers Look Like
 
-## The tool stack and what it costs
+Across six products, my store averages between $200 and $400 a month. The top product carries about 60% of that. I spend roughly two hours a month maintaining things — replying to the occasional question, fixing a broken link, updating a screenshot.
 
-- Claude Pro: $20/month
-- Midjourney: $10/month
-- ElevenLabs Starter: $5/month
-- Descript: $15/month (I could drop this and use free tools, but I have not)
-- Gumroad,
+The honest math: about 120 hours of upfront work for a stream that now pays a few hundred dollars a month. That's not life-changing money. It's "covers my tooling and a bit extra" money. But it's recurring, and the marginal hour is close to zero.
+
+## What Didn't Work
+
+- **Selling AI-generated content directly.** Prompt packs of "1000 ChatGPT prompts" are a race to the bottom. Everyone has them, nobody values them, refund rates are high.
+- **Chasing trends.** A product
