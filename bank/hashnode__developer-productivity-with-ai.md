@@ -1,151 +1,55 @@
 # Developer productivity with AI
 
-# Boosting Developer Productivity with AI
+# How I Actually Use AI to Stop Drowning in Boilerplate
 
-I’ve spent more than a decade turning lines of code into products that people use. Over that time I’ve seen a lot of tools come and go, but one trend that keeps growing is the use of AI to speed up everyday development tasks. In this post I’ll walk through the concrete ways I use AI in my workflow, the tools I rely on, and the trade‑offs I’ve learned to accept.
+I used to spend forty percent of my day writing the same five lines of code over and over. Setting up a new React component? Boilerplate. Connecting to a database? Boilerplate. Writing unit tests for a simple utility function? You guessed it. Boilerplate.
 
-## 1. Writing Boilerplate with GPT‑style Models
+It wasn’t that I was a slow coder. It was that I was a slow *context-switcher*. Every time I had to type out the same imports, the same error handling structures, or the same API response parsers, I broke my flow. I’d get into a "zone" for twenty minutes, only to be pulled out by the mundane task of typing `const [state, setState] = useState(null);` for the tenth time that hour.
 
-### What I do
+Then I stopped trying to "learn AI" as a magic wand and started treating it as a junior developer who knows everything but has no memory. Here is exactly how I integrated AI into my daily workflow to reclaim that time, along with the one trade-off that catches me off guard.
 
-Every time I start a new project I pull a template from my GitHub repository. The first line of code is usually a `README.md` with a description, license, and a few usage examples. Instead of typing that out manually, I feed the project name and a few keywords into a language model and let it generate the boilerplate. The typical prompt I use:
+### The Setup: It’s Not About the Chat, It’s About the Context
 
-```
-Generate a README.md for a TypeScript library called "json‑validator" that checks objects against a schema. Include a license header, installation instructions, and a basic usage example.
-```
+Most people open a chat window and ask, "Write me a login form." That’s inefficient. I don’t want a generic login form; I want a login form that fits *my* specific project structure.
 
-### Why it works
+I use a local LLM instance (I run a quantized version of Llama 3 on my machine via Ollama) connected to my IDE’s context. This means when I highlight a block of code, the AI doesn’t just see the snippet; it sees the file it’s in, the imports at the top, and the types defined in my `types.ts` file.
 
-- **Speed**: I get a polished readme in 30 seconds versus a few minutes of manual typing.
-- **Consistency**: All my projects share the same structure, so newcomers can jump in quickly.
-- **Accuracy**: The model pulls the correct import paths and command syntax from the most recent docs.
+**The concrete step:** I don’t just ask for code. I ask for *refactoring*. I’ll write a messy, functional component, highlight it, and say: "Refactor this to use TypeScript interfaces, add proper error handling, and extract the API call into a custom hook."
 
-### Tooling
+The result isn’t just code; it’s code that matches my existing architecture. This reduces the "merge conflict" anxiety because the AI isn’t inventing new patterns; it’s adapting to mine.
 
-- **OpenAI’s GPT‑4** (via the `openai` npm package) or the free `ChatGPT` web app.
-- **GitHub Copilot** for inline suggestions when I write code.
+### The Workflow: Three Specific Uses
 
-### Limitation
+**1. The "Explain This Legacy Code" Step**
+Before I touch a piece of code I didn’t write, I paste it into the AI with the prompt: "Explain what this function does in plain English, and list any side effects." This saves me from spending an hour debugging a function because I misunderstood its purpose. I don’t trust the AI to *fix* it yet; I trust it to *translate* it.
 
-The model can occasionally hallucinate APIs or documentation URLs. I always cross‑check the generated links against the official docs before committing.
+**2. The Test Generator**
+I write the production code first. Then, I select the function and ask the AI to "Write three Jest tests: one for the happy path, one for the error case, and one for an edge case." I review the tests, run them, and if they pass, I keep them. If they fail, I debug the AI’s assumption. This has cut my testing time by roughly 60%.
 
-## 2. Refactoring and Code Review
+**3. The Documentation Draft**
+After I’m done with a feature, I don’t write docs from scratch. I paste the final code and ask: "Generate a README section for this component, including props, usage example, and edge cases." I then spend ten minutes editing the output to make it sound human. It’s faster than starting from a blank page.
 
-### What I do
+### The Tool Stack
 
-When I merge a pull request, I run a quick AI review that highlights potential issues:
+*   **Ollama:** For running local models. It’s free, private, and doesn’t send my code to a cloud server.
+*   **Continue.dev:** An VS Code extension that integrates Ollama directly into my editor. I can ask questions in a sidebar without leaving my code.
+*   **Cursor:** For heavier refactoring tasks. It’s an AI-first IDE that understands my entire codebase. I use it when I need to refactor a whole module, not just a single function.
 
-```
-Review the following TypeScript file for type safety, performance, and best practices. Provide a concise summary of any problems.
-```
+### The Honest Limitation: The "Confident Hallucination"
 
-The model returns a bullet list of concerns and suggestions, often catching edge cases I might have missed.
+Here’s the trade-off: AI is *too* good at sounding right.
 
-### Why it works
+I once asked it to refactor a database query. It wrote clean, modern SQL. I deployed it. It worked. But it was using a JOIN syntax that was slightly inefficient for our specific dataset size. The AI didn’t know our data volume; it only knew the syntax.
 
-- **Coverage**: It scans the entire file, including areas I may not focus on during a manual review.
-- **Learning**: The explanations help me understand why a certain pattern is suboptimal, improving my future code.
+I had to spend time *verifying* the AI’s output instead of just trusting it. This is the key shift: **AI is not a replacement for review; it’s a replacement for typing.**
 
-### Tooling
+If you treat AI as a source of truth, you’ll make mistakes. If you treat it as a source of *drafts*, you’ll move faster.
 
-- **GitHub Copilot Labs**: “AI Review” feature integrated into PRs.
-- **DeepSource**: Adds AI‑based static analysis to CI pipelines.
+### How to Start Today
 
-### Limitation
+1.  **Pick one repetitive task.** Maybe it’s writing API endpoints. Maybe it’s writing CSS for a new component.
+2.  **Use a local model first.** Try Ollama. It’s free and keeps your code private.
+3.  **Ask for explanations, not just code.** Before you paste AI-generated code into production, ask it to explain *why* it made certain choices. This builds your understanding and helps you catch errors.
+4.  **Review everything.** Always. Even if it looks perfect.
 
-The AI may flag false positives, especially in legacy code where patterns are intentionally unconventional. I filter those manually, which adds a tiny extra step.
-
-## 3. Auto‑Generating Unit Tests
-
-### What I do
-
-After writing a new function, I ask the model to produce a set of Jest tests:
-
-```
-Generate Jest unit tests for the following TypeScript function that parses a CSV string into an array of objects. Include edge cases for empty lines and malformed data.
-```
-
-The generated tests cover typical inputs and some corner cases I hadn’t thought of.
-
-### Why it works
-
-- **Coverage**: Tests for edge conditions that I might forget.
-- **Speed**: I can run the tests immediately and focus on the implementation.
-
-### Tooling
-
-- **OpenAI** (via API) or **ChatGPT** for generating test code.
-- **Jest** for running tests locally.
-
-### Limitation
-
-The AI may produce tests that are too strict or too lenient. I always review and adjust the assertions to match the real requirements.
-
-## 4. Automating Documentation
-
-### What I do
-
-I maintain a `docs/` folder with Markdown files for each module. Instead of writing these from scratch, I feed the function signatures and a brief description into the model:
-
-```
-Write a Markdown section for the function `calculateTotal(price: number, tax: number): number`. Explain the parameters, return value, and provide a usage example.
-```
-
-The output is a ready‑to‑publish documentation snippet that I paste into the appropriate file.
-
-### Why it works
-
-- **Consistency**: All docs follow the same structure.
-- **Time‑saving**: I can focus on the code itself rather than documentation boilerplate.
-
-### Tooling
-
-- **DocFX** or **Typedoc** for generating API docs automatically.
-- **OpenAI** for drafting the prose.
-
-### Limitation
-
-The model may miss subtle nuances in complex APIs. I still need to read the generated docs to ensure accuracy.
-
-## 5. Enhancing IDE Productivity
-
-### What I do
-
-Within Visual Studio Code I rely on:
-
-- **Copilot** for real‑time code suggestions.
-- **Tabnine** for predictive completions based on my codebase.
-- **GitLens** for contextual Git information.
-
-When I encounter a hard problem, I pause, open a terminal, and ask the AI a question. For example:
-
-```
-Explain how to implement a debounce function in JavaScript that works with both callbacks and promises.
-```
-
-The response includes code snippets and a brief explanation that I can copy directly into the editor.
-
-### Why it works
-
-- **Rapid problem solving**: I get a working solution in under a minute.
-- **Learning**: The explanation helps me understand the pattern for future use.
-
-### Limitation
-
-Sometimes the AI’s solution is not the most efficient or idiomatic for the language version I’m using. I must adapt the code to fit my project’s conventions.
-
-## 6. Continuous Learning and Experimentation
-
-I treat AI tools as a sandbox. Every week I experiment with a new prompt or a different model. I keep a personal log of prompts that work well and those that don’t. This habit ensures that I’m always improving my prompts and learning the nuances of each model.
-
-## Key Takeaways
-
-| Area | AI Benefit | Trade‑off |
-|------|------------|-----------|
-| Boilerplate | Fast, consistent | Requires verification |
-| Code review | Broad coverage | May flag false positives |
-| Unit tests | Edge‑case coverage | Needs manual adjustment |
-| Docs | Structured, quick | Must validate accuracy |
-| IDE help | Instant solutions | Not always idiomatic |
-
-By integrating AI thoughtfully into each phase of the development cycle, I’ve cut my average feature‑completion time by roughly 25 %. The biggest lesson? AI is a powerful assistant, not a replacement. A good developer still needs to verify, refine, and understand the code. When you combine that mindset with the right tools, AI becomes a catalyst for higher productivity and better code quality.
+Developer productivity isn’t about typing faster. It’s about thinking clearer. AI handles the typing. You handle the thinking.
