@@ -1,55 +1,67 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Control
+# How I Actually Use AI to Ship Code 3x Faster (Without Losing My Mind)
 
-I write most of my production code in an editor with an AI pair programmer running in the sidebar. It does not replace my judgment, but it removes the tedious parts of shipping features. Over the last year, I have folded AI into four specific parts of my workflow: scaffolding, debugging, explaining legacy code, and refactoring.
+I've been a software engineer for eight years, and for the last two, AI has been baked into my daily workflow. Not as a novelty. As a tool I reach for dozens of times a day. My pull request throughput went from roughly 4 PRs a week to 12, and I didn't work longer hours. I just stopped spending time on the wrong things.
 
-## 1. Scaffolding with inline completion
+This isn't a hype piece. I'm going to walk you through exactly what I use, how I use it, and where it still lets me down.
 
-I use GitHub Copilot for boilerplate. When I start a new function, I write a comment describing what it should do, then let the tool suggest the implementation.
+## The Setup That Actually Stuck
 
-Example comment in a TypeScript service:
+I've tried every AI coding tool that's crossed my radar. Most of them I uninstalled within a week. Here's what survived:
 
-```typescript
-// Validate an incoming webhook payload, return a typed object, 
-// and throw a descriptive error if the signature is missing
-```
+- **Cursor** as my primary editor, with Claude as the underlying model. I switched from VS Code to Cursor about six months ago and the inline diff generation alone saved me from context-switching between my editor and a chat window.
+- **GitHub Copilot** as a secondary, for autocomplete in files where I want speed over depth. It's better at finishing lines than generating whole functions.
+- **Claude (web)** for architecture questions, debugging sessions, and writing test suites. I paste entire files in. The 200k context window means I can drop a 1,200-line module and ask "where is this leaking memory?" and get a real answer.
+- **Aider** for small, scoped refactors where I want every change tracked as a git commit. It's slower than Cursor but the audit trail is worth it for production code.
 
-The model usually generates the function body, the type definitions, and the error handling in one block. I then:
+My rule: one tool per task type. No juggling.
 
-1. Rename variables to match my domain language.
-2. Delete any imports I do not actually use.
-3. Write one test case for the happy path and one for the error path.
-4. Run the test suite before accepting the code.
+## The Workflow That Changed My Output
 
-A standard REST endpoint with validation and error handling used to take me about twenty-five minutes to write by hand. With this loop, I get to a reviewable draft in under five minutes. The time I save goes into testing edge cases instead of typing the same `try/catch` block for the tenth time.
+Here's the sequence I run on every feature now:
 
-## 2. Debugging stack traces
+**1. Skeleton first, AI second.** I write the function signatures, the types, the interfaces. Maybe 30 lines. Then I ask the AI to implement the bodies. This matters because AI is terrible at architectural decisions but excellent at filling in well-defined boxes. When I let it design the structure, I spend twice as long untangling its choices.
 
-When an exception stops a service, I copy the full stack trace and the three files involved into a chat window with Claude. I ask it to list the most likely causes and the exact line where the state probably became invalid.
+**2. Prompt with constraints, not vibes.** Bad prompt: "Write a function that validates email." Good prompt: "Write a TypeScript function `validateEmail(input: string): {valid: boolean, reason?: string}` that rejects disposable domains using the list at `./disposable-domains.json`, returns a reason string for each failure mode, and handles null/undefined by returning `{valid: false, reason: 'null_input'}`." The second one gets me working code on the first try. The first one gets me a 40-line function I have to rewrite.
 
-A `NullPointerException` in a Java service that took me two hours to trace manually took me twenty minutes once I pasted the trace and the relevant source files into the chat. The model spotted that a configuration object was being initialized after the service that depended on it, which was not obvious from reading the code linearly.
+**3. Review like it's a junior dev's PR.** I read every line. I've caught hallucinated method names, wrong edge-case handling, and once an entire SQL injection. AI code looks confident. Confidence is not correctness.
 
-Rule: I never paste API keys, database credentials, or customer PII into the chat. If the stack trace contains secrets, I sanitize it first or I do not use the tool for that incident.
+**4. Tests before merge, always.** I have the AI write the tests too, but I write the test *cases* first as comments. "Should reject emails with consecutive dots. Should accept plus-addressing." Then I ask for implementation. This catches the cases the AI would otherwise skip.
 
-## 3. Explaining legacy code
+## Where the Time Actually Goes
 
-I inherited a four-hundred-line data transformation script with no comments and no tests. Instead of stepping through it with a debugger for an afternoon, I asked the model to explain the script in plain English and to draw a dependency graph of the functions.
+Before AI, my week looked roughly like this:
 
-The output gave me a map: which functions mutate shared state, which ones are pure, and where the input schema changes shape. I used that map to write characterization tests before I touched any logic. Without it, I would have introduced a regression in the date-formatting branch within an hour.
+- 40% writing code
+- 30% reading docs and Stack Overflow
+- 20% debugging
+- 10% meetings
 
-## 4. Refactoring with constraints
+Now:
 
-I use AI for refactoring only when I can give it hard constraints. For example, I asked it to convert a nested callback structure in Node.js to async/await while preserving the exact error-handling order. I also told it not to change any public function names.
+- 55% writing code (but faster, because the AI handles boilerplate)
+- 15% reading docs (AI summarizes, I verify)
+- 15% debugging (less time, but harder bugs remain)
+- 15% reviewing AI output and prompt iteration
 
-After the suggestion, I:
+The debugging number barely dropped. That's the part nobody talks about. AI doesn't reduce debugging time much — it shifts it. You debug the AI's mistakes instead of your own, and AI mistakes are harder to spot because they look plausible.
 
-1. Run the existing test suite.
-2. Diff the output against the original to spot silent behavior changes.
-3. Check that no new dependencies were introduced.
+## The Honest Limitation
 
-I treat the AI output as a draft pull request, not a finished change.
+Here's my one trade-off, and it's a real one: **I've gotten worse at writing code from memory.**
 
-## The honest limitation
+Six months ago I could write a debounce function from scratch in 30 seconds. Now I pause, reach for AI, and watch it generate. My raw recall has decayed. I'm not worried about job security — system design and judgment matter more than syntax — but I've had to deliberately practice "no AI" sessions twice a week to keep the muscle intact. Thirty minutes of writing code by hand, no autocomplete, no chat. It's humbling and necessary.
 
-AI writes code that looks correct but can fail silently on edge cases I have not thought of. It is especially weak at understanding the full context of a distributed system—it sees the file I give it, not the three other services that consume its output. I have shipped one subtle bug because I accepted a suggested refactor that changed the order of asynchronous operations in a way that mattered only under load. Now I require a test for every AI-generated block that touches
+If you go all-in on AI and never look back, you'll ship faster and understand less. That's the deal.
+
+## What I'd Tell Someone Starting Tomorrow
+
+1. Pick one tool. Learn its failure modes. Don't tool-hop.
+2. Write the structure yourself. Let AI fill the boxes.
+3. Prompt with constraints, inputs, and expected outputs — never with vibes.
+4. Review every line like a PR from someone you don't fully trust.
+5. Write tests, or at least test cases as comments, before you accept AI code.
+6. Keep a no-AI practice session weekly. Protect the skill underneath the tool.
+
+The gains are real. They're also narrower than the marketing suggests. AI makes me faster at the parts of programming I was already good at. It does not make me better at the parts I'm bad at. That part is still on me.
