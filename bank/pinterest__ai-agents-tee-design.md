@@ -2,33 +2,52 @@
 
 # AI Agents Tee Design
 
-I approach the tee design for AI agents as a structured workflow that balances creativity with technical precision.
+## Overview  
+I design tee graphics for AI agents that double as functional assets in an automated online‑earning system. The process balances visual appeal with technical constraints of print production and digital use.
 
-**1. Concept definition**  
-I begin by listing core attributes of AI agents: autonomy, learning, decision‑making, and data flow. From this list I extract visual metaphors — circuit traces, neural network nodes, and abstract data streams. I keep the concept to a single, recognizable symbol so the design remains clear at small sizes.
+## Step‑by‑Step Workflow  
 
-**2. Research and reference gathering**  
-I browse high‑resolution icon libraries such as Feather Icons and Noun Project, noting line weights that work well on fabric. I also study existing tech‑themed apparel to see which silhouettes and color palettes have proven popular in the market, noting that minimalistic layouts tend to reproduce cleanly on cotton blends.
+1. **Concept Sketch**  
+   - I start with a quick hand sketch on a 5 × 7 in. grid paper.  
+   - The sketch includes a stylized agent silhouette, a circuit‑pattern background, and a concise tagline (e.g., “Earn While You Learn”).  
+   - I aim for 3–4 distinct concepts per session to keep the creative loop tight.
 
-**3. Sketching**  
-Using a tablet and Procreate, I sketch three thumbnail variations. Each thumbnail is kept under 2 inches wide to ensure the final print does not lose detail. I annotate line thickness (0.5 pt for fine details, 1.5 pt for bold outlines) to guide the vector conversion.
+2. **Digital Vectorization**  
+   - I import the sketch into **Adobe Illustrator** (or the free alternative **Inkscape**) and trace it using the Pen tool.  
+   - I set the artboard to **12 × 12 in.** at **300 dpi** to meet typical screen‑printing resolution.  
+   - Key elements are placed on separate layers: silhouette, circuit texture, text, and accent shapes.
 
-**4. Vector creation**  
-I import the chosen thumbnail into Adobe Illustrator. I trace the sketch with the Pen tool, setting anchor points at 0.25 in intervals for smooth curves. I apply a consistent stroke weight of 1 pt for outlines and 0.75 pt for internal details, which balances visibility and print cost.
+3. **Color Palette Selection**  
+   - I choose a limited palette of **3–4 colors** to reduce printing costs and ensure brand consistency.  
+   - Example palette: deep navy (#0A1F44), electric teal (#00C5CD), bright orange (#FF6F00), and white (#FFFFFF).  
+   - I test contrast using a built‑in accessibility checker to guarantee readability on both light and dark fabrics.
 
-**5. Color selection**  
-I choose a limited palette of three colors to maintain vibrancy on both screen and fabric: a deep navy (#0A1F44), a bright teal (#00C5B7), and a crisp white (#FFFFFF). I convert the colors to CMYK values (C 71 M 56 Y 0 K 71; C 71 M 0 Y 30 K 0; C 0 M 0 Y 0 K 0) to avoid unexpected shifts during printing.
+4. **Typography**  
+   - I select a clean, sans‑serif font such as **Montserrat Bold** for the tagline and **Montserrat Regular** for any supporting copy.  
+   - Text size is set to **1.5 in.** height for the main tagline, ensuring legibility from a distance.
 
-**6. Layout and typography**  
-I place the graphic centrally on a 12 × 12 inch canvas. For the tagline “Intelligent by Design,” I select a geometric sans‑serif font — Montserrat Bold — at 48 pt, tracking set to 10. I align the text baseline 0.5 in above the bottom edge to create balanced negative space.
+5. **Export Settings**  
+   - I export the final design as a **PDF/X‑1a** file with **CMYK** color profiles.  
+   - For digital platforms, I also generate a **PNG** at **2000 × 2000 px** (72 dpi) to retain crispness on social media.
 
-**7. Export settings**  
-I export the final artwork as a PDF/X‑1a file at 300 dpi, with bleed set to 0.125 in on all sides. The file is saved in CMYK color mode, ensuring the printer receives a ready‑to‑use file that preserves the intended colors.
+6. **Proofing & Iteration**  
+   - I print a small‑scale mock‑up on a home printer to evaluate color fidelity and line sharpness.  
+   - Based on the mock‑up, I adjust line weight (typically 0.5 pt for fine details) and re‑export.
 
-**8. Print preparation**  
-Before sending to the manufacturer, I order a single proof print to verify color fidelity and fabric texture. The proof reveals a slight reduction in teal saturation compared to the screen preview, which I adjust by increasing the cyan component by 5 % in the next iteration.
+## Tools & Numbers at a Glance  
 
-**Limitation**  
-The trade‑off I accept is that the limited three‑color palette, while ensuring reliable reproduction, restricts the dynamic visual range of the design; more intricate gradients or photorealistic elements would require a higher‑cost printing process.
+| Tool | Purpose | Typical Setting |
+|------|---------|-----------------|
+| Adobe Illustrator / Inkscape | Vector creation | 300 dpi artboard, CMYK |
+| Pantone Color Bridge | Color matching for print | 3‑color limit |
+| Montserrat Font | Typography | Bold 1.5 in., Regular 1 in. |
+| PDF/X‑1a Export | Print‑ready file | CMYK, 300 dpi |
+| PNG Export | Web use | 2000 × 2000 px, 72 dpi |
 
-By following these concrete steps — concept extraction, targeted research, precise sketching, vector tracing, disciplined color management, balanced typography, and rigorous export settings — I create a tee design that remains clear, professional, and reproducible regardless of when or where the final product is printed.
+## One Honest Limitation  
+
+The biggest trade‑off I face is **resolution versus detail**. When I increase line thickness to maintain clarity on larger prints, the graphic can appear bulky on smaller formats (e.g., phone cases or avatars). Balancing a single line weight that works across all intended applications requires constant compromise, and I often have to produce multiple versions of the same design.
+
+## Final Thoughts  
+
+Designing tee graphics for AI agents is a blend of artistic vision and technical precision. By sticking to a disciplined workflow — sketch, vectorize, limit colors, choose readable typography, and export with the right settings — I deliver a product that looks sharp on fabric, performs well digitally, and supports the broader goal of an automated online‑earning ecosystem. The only constant challenge is navigating the resolution/detail trade‑off, which I address by creating tailored variants for each use case.
