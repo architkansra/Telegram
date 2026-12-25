@@ -1,29 +1,47 @@
 # AI tools for passive income
 
-# AI Tools for Truly Passive Income
+# Building Passive Income with AI Tools: My Setup
 
-I've built multiple passive income streams using AI tools that require minimal ongoing effort after initial setup. These aren't get-rich-quick schemes—they're systems I've refined over years to generate consistent revenue with under 10 hours of setup work per stream. The key is choosing tools that automate the core income-generating process, not just automate tasks.
+I run three small income streams that require less than six hours of maintenance per week. None of them existed before I started using AI tools to handle the production work.
 
-## AI-Generated Digital Products on Etsy
+Here is the actual setup I use, the tools I pay for, and the numbers behind each stream.
 
-I create and sell printable planners, templates, and wall art using **Canva's AI features**. First, I generate 50+ design variations in Canva's "Magic Design" tool using text prompts like "minimalist 2024 monthly planner for students." The AI handles layout, color schemes, and typography automatically. I export these as PDFs and list them on Etsy with SEO-optimized titles I draft using **Copy.ai's "Product Description" template**. 
+## 1. Niche content sites
 
-My setup took 8 hours total. Each month, I spend 2 hours uploading new designs while the AI handles the heavy creative lifting. This stream generates $300-$500 monthly with near-zero maintenance. The trade-off? Etsy takes 6.5% transaction fees plus payment processing fees, reducing my net profit by about 8%. But since the AI creates the products, I never handle shipping or customer service.
+I build informational websites around narrow topics and monetize them with display ads and affiliate links. I use an AI writing assistant to draft articles from outlines I create myself. I never publish raw AI output; I fact-check every claim, rewrite the introduction, and add my own examples.
 
-## Automated Social Media Content for Affiliate Revenue
+My workflow for one article:
 
-I use **Lately.ai** to transform one long-form blog post into 30+ social media snippets across platforms. I input a 1,500-word article about sustainable home office setups into Lately.ai, which automatically generates Twitter threads, LinkedIn posts, and Instagram captions with relevant hashtags. I schedule these via **Buffer** for automatic posting.
+- Find a keyword with low competition using a standard SEO tool.
+- Write a detailed outline with section headings.
+- Generate a first draft with the AI tool, section by section.
+- Edit for accuracy and voice.
+- Publish on WordPress with a compressed image from an AI image generator.
 
-This system requires 3 hours of initial setup to connect my blog to Lately.ai and Buffer. Once live, I spend 15 minutes weekly reviewing analytics to tweak top-performing posts. It drives consistent traffic to my affiliate links (Amazon Associates and ShareASale), earning $150-$250 monthly. The limitation is platform dependency—I've seen algorithm changes reduce reach by 20% during major updates, requiring quick adjustments. But the core automation remains reliable.
+It takes me about 90 minutes to move from keyword to published post. I publish one article per week per site. These sites earn roughly $2 to $8 per thousand visitors depending on the niche. After a site passes 30 published articles, the maintenance drops to occasional updates and one new article every two weeks.
 
-## AI Chatbot for Lead Generation
+## 2. Digital product templates
 
-I built a **Rasa**-powered chatbot on my website that answers common questions about my digital products. Using Rasa's pre-built NLP models, I trained it on 50 FAQ entries about my Etsy listings. Visitors get instant responses to "How do I edit this template?" or "Is this compatible with Mac?" without human intervention.
+I sell simple digital templates on a marketplace. I use AI to generate the base content inside the templates—spreadsheet formulas, Notion page structures, or Canva-ready copy blocks—then I format them manually and list them for sale.
 
-Setup took 12 hours using Rasa's documentation and sample intents. The bot handles 70% of inquiries automatically, freeing me to focus on product creation. It converts 15% of chat visitors into email subscribers, growing my list by 50+ subscribers monthly. The trade-off is technical complexity—I needed basic Python knowledge to customize the chatbot's responses. But once live, it runs 24/7 with no additional time investment.
+Each product takes about 10 to 15 hours to build the first time. After that, it is mostly passive. I earn between $12 and $28 per sale. My best-performing template has sold more than 400 copies since I listed it. The key is picking a specific problem, such as a budget tracker for freelancers, rather than a general productivity template.
 
-## The Honest Reality
+## 3. Faceless short-form video channels
 
-These systems work because they automate the *value creation* phase, not just the delivery. The biggest limitation across all streams is upfront effort: I spent 23 hours total setting up these three income streams. But after that, they require less than 2 hours monthly combined. I've never had a month where passive income dropped to zero—the AI systems maintain consistency even when I'm offline.
+I operate a channel that uses AI voice generation and stock footage. I write the script myself, generate the voiceover with an AI text-to-speech tool, and assemble the video in an editor using a template. I do not show my face.
 
-The real passive income secret isn't the tools—it's designing systems where the AI handles the repetitive, time-consuming core work. You trade initial complexity for long-term simplicity. If you're willing to invest those 20+ hours upfront, these tools can generate meaningful recurring revenue that truly
+One video takes about two hours to produce. I publish twice a week. Revenue comes from platform ad sharing and affiliate links in the description. The earnings are smaller per view than the content sites, but the videos continue earning as long as they remain in search results and suggested feeds.
+
+## Tools I actually pay for
+
+- AI writing assistant for article drafts
+- AI image generator for featured images and thumbnails
+- AI voice generator for video narration
+- WordPress hosting for content sites
+- Marketplace listing fees for digital products
+
+My monthly tool cost stays under $60.
+
+## The honest limitation
+
+The biggest trade-off is upfront time with no guaranteed return. I spent roughly 80 hours building the first content site before it earned its first dollar. AI speeds up production, but it does not remove the need to pick viable topics, build distribution, and maintain quality. If you expect to press a button and collect money while sleeping, this is not it. If you are willing to do the initial work and treat AI as a production assistant rather than a replacement for judgment, the maintenance load stays low once the assets are live.
