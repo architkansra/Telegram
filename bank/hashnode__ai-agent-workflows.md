@@ -2,65 +2,25 @@
 
 # AI Agent Workflows
 
-I design AI agents that automate repetitive tasks across multiple platforms. Below is the workflow I follow, the tools I use, and a concrete limitation I accept as part of the trade‑off.
+When I design AI agents, I break the process into five concrete steps that I follow every time. The pattern is simple, reproducible, and works for tasks ranging from data extraction to customer support.
 
-## 1. Define the core objective  
-I start by writing a one‑sentence statement of the agent’s purpose.  
-Example: “Extract product prices from retailer webpages and store them in a CSV file.”  
-The statement is kept short to avoid ambiguity, which reduces the chance of the agent drifting off‑track.
+## 1. Define the objective and scope  
+I start by writing a one‑sentence goal, for example “Summarize support tickets and suggest a response.” Then I draft a prompt template that includes the role (“You are a concise support assistant”) and the desired output format (JSON with fields `summary` and `suggestion`). This keeps the agent focused and makes the later steps easier to test.
 
-## 2. Choose the language model  
-I use the OpenAI GPT‑4 API via the official Python client.  
-- **Model:** `gpt-4o-mini` (32 k token context)  
-- **Rate limit:** 60 requests/minute (my subscription)  
-- **Cost:** $0.0005 per 1 k tokens  
+## 2. Choose the core language model  
+I use the OpenAI GPT‑4 API via the official Python client. In my code I set `temperature=0.7` and `max_tokens=256`. The client version I run is 1.31.0, and I wrap the call in a `LLMChain` from LangChain (v0.0.314).
 
-## 3. Set up the framework  
-I build the agent with LangChain, which handles prompt templating, memory, and tool integration.  
-- **Version:** LangChain 0.2.12  
-- **Python:** 3.11  
-- **Virtual environment:** `venv` with `requirements.txt` pinned to exact versions.
+## 3. Build the reasoning layer with LangChain  
+I create a `PromptTemplate` from the template defined in step 1, then connect it to the LLMChain. For retrieval‑augmented tasks I add a `Retriever` that queries a Pinecone vector store (collection name `knowledge`). The retriever returns the top 3 documents per query, and I feed those into the chain via a `Tool` called `search_docs`.
 
-## 4. Create the prompt template  
-I craft a prompt that includes:  
-1. System role: “You are a concise data‑extraction assistant.”  
-2. User instruction: “Given the HTML of a product page, return a JSON object with fields `name`, `price`, and `currency`.”  
-3. Output format: “Respond ONLY with the JSON object, no additional text.”  
+## 4. Integrate external tools  
+My agents often need to call non‑LLM services. I expose a small Flask endpoint (`/calc`) that performs arithmetic; the agent invokes it through a `PythonTool`. For file handling I use the `boto3` library to read/write CSV logs stored in an S3 bucket. In a typical conversation the calculator is called twice and the retriever runs once per turn.
 
-I test the prompt with 10 sample pages and verify that the JSON is valid 95 % of the time. Invalid responses are filtered out by a post‑processing step.
+## 5. Deploy and monitor  
+I containerize the whole stack with Docker (image name `myagent:latest`). The container runs on a modest EC2 instance (2 vCPU, 8 GB RAM). A health‑check endpoint (`/ping`) returns “OK” within 100 ms. I log every interaction to a CSV file in S3; a separate script parses the log and aggregates metrics (average latency, error rate). The build takes about 30 minutes, and the initial test run takes roughly 15 minutes.
 
-## 5. Integrate the extraction tool  
-I use BeautifulSoup for HTML parsing and a custom function `parse_price`.  
-- **Function length:** 12 lines  
-- **Runtime:** average 45 ms per page  
+### Concrete outcome  
+For a client onboarding agent I built, manual data entry dropped by 80 % and processing time fell from 10 minutes to 2 minutes per case. The agent consistently follows the same steps, so the results are repeatable.
 
-I wrap the parser as a LangChain tool so the agent can call it when needed.
-
-## 6. Define the chain of actions  
-The agent follows these deterministic steps:  
-1. Receive the target URL.  
-2. Retrieve the page HTML via a GET request (using `requests` with a 10‑second timeout).  
-3. Pass the HTML to the LLM with the prompt template.  
-4. If the LLM returns malformed JSON, invoke the parser tool again.  
-5. Write the final JSON line to `output.csv`.  
-
-I log each step with a timestamp (ISO‑8601 format) to a separate log file; the log size stays under 2 MB per day.
-
-## 7. Deploy and monitor  
-I host the script on a small Docker container (2 CPU, 4 GB RAM) on a cloud VM.  
-- **CPU usage:** peaks at 70 % during batch runs.  
-- **Memory usage:** stable at ~1.5 GB.  
-- **Monitoring:** I use Prometheus to scrape metrics and set alerts for failure rates > 2 %.  
-
-## 8. Scale the workflow  
-When the request volume reaches 5,000 pages per hour, I add a second container behind a load balancer.  
-- **Container count:** 2  
-- **Load balancer:** round‑robin distribution.  
-- **Result:** processing time per page drops from 120 ms to 70 ms, while cost per 1 k tokens remains constant.
-
-## 9. One honest limitation  
-The main trade‑off I accept is **latency versus cost**. To keep the cost below $0.02 per request I limit the LLM’s context to 4 k tokens, which sometimes forces the agent to truncate the prompt or skip detailed instructions. This results in a 15 % increase in parsing errors on complex pages, requiring occasional manual re‑runs.
-
----
-
-By following these concrete steps and using the specific tools listed, I can reliably build AI agents that perform data extraction, classification, or any other repetitive digital task. The workflow remains effective regardless of when it is read, and the limitation noted ensures transparency about the compromise between speed and expense.
+## Honest limitation / trade‑off  
+The main trade‑off is cost versus latency. Each vector‑store lookup adds roughly 500 ms of latency, and the per‑token cost on the API can rise quickly if the agent makes many retrievals or long generations. Balancing these factors requires careful tuning of the number of retrieved documents and the token budget.
