@@ -191,9 +191,9 @@
     "rrb-ntpc-ug-exam-city-intimation-slip": 1798174431.8741555
   },
   "warmup": {
-    "last_run": "2026-12-25 04:02",
-    "spent": 24,
-    "queue_posts": 7,
+    "last_run": "2026-12-25 05:13",
+    "spent": 25,
+    "queue_posts": 8,
     "bank_posts": 3
   },
   "posting_pause": false,
