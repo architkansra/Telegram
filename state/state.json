@@ -4,13 +4,13 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798217710.2432973,
+    "social": 1798238590.2917395,
     "article": 1798223497.8789644,
     "devto": 1798230609.1561751,
     "bluesky": 1798230609.1561751,
     "hashnode": 1798237421.8082907,
     "mastodon": 1798230609.1561751,
-    "nostr": 1798223973.514597,
+    "nostr": 1798239358.9420798,
     "pinterest": 1798235827.0361521,
     "medium": 1798235827.0361521,
     "telegram_channel": 1798221646.1118882,
@@ -29,19 +29,17 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "10f4faaa93dd2395153e2228316728676aaa45b3",
+  "last_commit": "4a3647737b8f5e6ff02a316dcc8e3c8033dae254",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Dev Opportunity Radar #31: $50K Nebius AI Hackathon, Hack-Nation Global AI Hackathon, and Entrepreneurs First Residency [discuss]",
-    "until": 1798257795.1784394,
-    "started_by": "devto",
+    "topic": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+    "until": 0,
+    "started_by": "nostr",
     "used_by": [
-      "devto"
+      "nostr"
     ]
   },
   "topic_blocklist": {
-    "openai-codex-now-refuses-to-compose-original-music-via-midi-": 1798152144.3492043,
-    "semiconductor-and-ai-revolution-press-information-bureau": 1798152383.6540961,
     "jake-paul-vs-cedric-doumbe": 1798153071.16694,
     "0-99-per-bluesky-mention-auto-converted-to-gumroad-product-l": 1798153711.0541072,
     "a-twitter-to-gumroad-bridge-that-turns-thread-engagement-int": 1798154735.9417143,
@@ -98,7 +96,12 @@
     "ask-hn-does-anthropic-use-opted-out-claude-traces-to-build-r": 1798234653.285861,
     "ask-hn-christmas-hn-edition": 1798234753.0126705,
     "punjab-congress-candidates": 1798234898.1714993,
-    "ladybird-2026-52-0-alpha-password-manager-improvements-among": 1798237884.8466458
+    "ladybird-2026-52-0-alpha-password-manager-improvements-among": 1798237884.8466458,
+    "dev-opportunity-radar-31-50k-nebius-ai-hackathon-hack-nation": 1798239197.747027,
+    "openai-releases-ai-agent-wedding-photos-and-investigation-fi": 1798239228.7550838,
+    "what-was-your-win-this-week-weeklyretro": 1798239273.9819229,
+    "ai-agents": 1798239337.0252676,
+    "anthropic-employee-confirms-opus-5-6-s-paranoia-about-rules-": 1798239358.9407783
   },
   "warmup": {
     "last_run": "2026-12-25 22:40",
@@ -342,14 +345,15 @@
   "today": {
     "date": "2026-12-25",
     "counts": {
-      "social": 3,
+      "social": 4,
       "pinterest": 3,
       "medium": 3,
       "star_subscriptions": 1,
       "teepublic": 1,
       "telegram_channel": 1,
       "stars_paid_media": 1,
-      "article": 2
+      "article": 2,
+      "nostr": 1
     },
     "posted": {
       "social": 1,
@@ -368,12 +372,12 @@
       "article": "2026-12-25T18:31:37Z"
     }
   },
-  "heartbeat": 1798223016.9471257,
+  "heartbeat": 1798238430.1389353,
   "pending_reminders": {},
   "retry_after": {
-    "nostr": 1798224239.2966943,
     "telegraph": 1798210305.4570854,
     "stars_paid_media": 1798213378.7358007,
-    "bluesky": 1798216422.0201545
+    "bluesky": 1798216422.0201545,
+    "article": 1798239383.3893652
   }
 }
