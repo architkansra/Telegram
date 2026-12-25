@@ -1,8 +1,3 @@
-{"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: ക്രിസ്റ്റ്യാനോ റൊണാള്ഡോ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T22:45:13Z"}
-{"type": "error", "work": "stars_paid_media", "detail": "brains ne approve nahi kiya (topic: ക്രിസ്റ്റ്യാനോ റൊണാള്ഡോ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T22:46:13Z"}
-{"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: ക്രിസ്റ്റ്യാനോ റൊണാള്ഡോ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T22:57:18Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Tell HN: OpenAI is nerfing their models too, even with Daybr) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-23T23:19:03Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (YxHbHA9NjnI): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T23:29:14Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (FM7gBlCWLKM): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T23:29:16Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (15sxlCxNIg8): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T23:29:17Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (XWs5Rbf-XGc): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T23:29:22Z"}
@@ -398,3 +393,8 @@
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: இந்தியா தேசிய கிரிக்கெட் அணி - இலங்கை தேசிய கிரிக்கெட் அணி) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T23:33:28Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: இந்தியா தேசிய கிரிக்கெட் அணி - இலங்கை தேசிய கிரிக்கெட் அணி) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T23:38:44Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: இந்தியா தேசிய கிரிக்கெட் அணி - இலங்கை தேசிய கிரிக்கெட் அணி) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T23:46:13Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-25T00:02:18Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-25T00:02:18Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-25T00:02:19Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-25T00:02:52Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-25T00:02:52Z"}
