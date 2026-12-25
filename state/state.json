@@ -101,10 +101,10 @@
     "ladybird-2026-52-0-alpha-password-manager-improvements-among": 1798237884.8466458
   },
   "warmup": {
-    "last_run": "2026-12-25 21:41",
-    "spent": 12,
-    "queue_posts": 6,
-    "bank_posts": 7
+    "last_run": "2026-12-25 22:40",
+    "spent": 4,
+    "queue_posts": 0,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
