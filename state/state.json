@@ -41,7 +41,6 @@
     ]
   },
   "topic_blocklist": {
-    "opus-5-6-passes-opus-5-5-as-most-condescending-model": 1798095379.3332202,
     "a-sonnet-for-another-machine": 1798097914.2494128,
     "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798100429.2485304,
     "ai-is-accelerating-cyberattacks-experts-warn-of-even-more-da": 1798100747.5662043,
@@ -189,7 +188,8 @@
     "rrb-ntpc-ug-exam-city-intimation-slip": 1798174431.8741555,
     "mahadev-betting-app-case": 1798177157.4787982,
     "openai-reveals-details-about-wedding-organised-by-its-ai-age": 1798181288.0938365,
-    "bank-of-maharashtra-cyberattack": 1798181643.4573746
+    "bank-of-maharashtra-cyberattack": 1798181643.4573746,
+    "a-sonnet-for-another-machine-openai": 1798183145.3810182
   },
   "warmup": {
     "last_run": "2026-12-25 06:22",
