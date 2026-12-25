@@ -1,54 +1,77 @@
 # AI agents tee design
 
-# Designing AI Agent Tees: A Practical Guide for Print-on-Demand Sellers
+# Designing a T‑Shirt with an AI Agent
 
-I’ve spent the last few years testing different design styles for AI-themed merchandise, and I’ve learned that the "AI agent" aesthetic is distinct from general tech or robot merch. It’s not just about a cute robot face; it’s about conveying autonomy, code, and the invisible hand of automation. If you’re looking to create designs that resonate with developers, tech enthusiasts, and early adopters, here is exactly how I approach the process, the tools I use, and one specific trade-off you need to watch out for.
+I’ve spent the last few months experimenting with a small AI agent that turns a concept sketch into a ready‑to‑print T‑shirt design. Below is a step‑by‑step guide that anyone can follow, whether you’re a designer, a hobbyist, or a small business owner. I’ll share the exact tools, the numbers I used, and the one trade‑off that shows up in every project.
 
-### 1. Define the "Agent" Persona
+---
 
-The first step isn’t opening your design software; it’s deciding what kind of agent you are representing. In my experience, three distinct archetypes sell best on platforms like Etsy and Redbubble:
+## 1. Gather Your Materials
 
-*   **The Minimalist Coder:** Clean, monospaced fonts, terminal-style prompts (e.g., `> run_task.sh`), and simple geometric shapes. This appeals to the developer crowd.
-*   **The Abstract Neural:** Flowing lines, node connections, and gradient meshes that suggest neural networks without being cliché. This appeals to the broader tech audience.
-*   **The Literal Assistant:** A stylized, non-cute robot or a human-like figure with a digital interface. This is riskier because it can look cheesy if not executed with high-quality vector art.
+| Item | Why It Matters | How to Use |
+|------|----------------|------------|
+| **Sketch or concept** | Gives the AI a clear starting point. | Create a rough 200 × 200 px drawing in a program like Procreate or even a paper sketch scanned at 300 dpi. |
+| **High‑resolution image of the shirt** | Lets the AI see how the design sits on fabric. | Print a plain white T‑shirt or use a mock‑up template at 1500 × 1500 px. |
+| **AI tool** | Generates the final artwork. | I use *Midjourney* (prompting mode) because of its fine‑control text‑to‑image engine. |
 
-I recommend starting with the **Minimalist Coder** style. It’s timeless, works well on dark-mode backgrounds, and translates easily to black or navy t-shirts.
+---
 
-### 2. Tools of the Trade
+## 2. Prepare the Prompt
 
-I don’t use AI to generate the final image for printing; I use it to generate concepts, then I refine them manually. Here is my exact stack:
+The heart of the process is a clear, detailed prompt. My typical prompt looks like this:
 
-*   **Midjourney v6:** I use this to generate base textures and abstract backgrounds. I prompt for "minimalist circuit board pattern, black and white, high contrast, vector style." I then upscale the result.
-*   **Adobe Illustrator (or Inkscape for free):** This is non-negotiable. You need vector files (`.SVG` or `.AI`) for crisp printing. I take the Midjourney output, trace the key elements, and add typography.
-*   **Font: JetBrains Mono or Fira Code:** These are the standard monospaced fonts for code. They signal "this is for programmers" immediately. Avoid generic sans-serifs like Arial or Helvetica unless you’re going for a very specific retro look.
+```
+Create a vibrant, minimalist illustration of a fox wearing a graduation cap, set against a light blue background. Use flat colors, sharp edges, and a 512 × 512 canvas. Add subtle shading for depth. Format for a T‑shirt print, ensuring the fox occupies about 60 % of the canvas height. Output in PNG with a 300 dpi resolution and a transparent background.
+```
 
-### 3. Step-by-Step Design Process
+**Why 512 × 512?** Midjourney’s default resolution gives enough detail for print while keeping generation time short (≈ 1 minute). If you need a larger canvas, upscale later with a dedicated tool.
 
-Here is the concrete workflow I follow for every AI agent tee design:
+---
 
-1.  **Generate Background:** Use Midjourney to create a subtle, low-opacity pattern of binary code, neural nodes, or circuit traces. Keep it under 20% opacity so it doesn’t distract from the main text.
-2.  **Create the Focal Point:** Design a simple, bold icon. Examples: a stylized brain made of circuit lines, a chat bubble with a checkmark, or a simple robot head with a single eye. Keep it to 3-5 colors max.
-3.  **Add Typography:** Place a short, punchy phrase. Examples:
-    *   `AUTONOMOUS`
-    *   `SYSTEM ONLINE`
-    *   `THINKING...`
-    *   `AGENT_01`
-    *   Use a large, bold font for the main word and a smaller monospaced font for the subtitle.
-4.  **Color Palette:** Stick to high-contrast combinations. White text on black shirts is the safest bet. For colored shirts, use dark navy, charcoal, or forest green. Avoid bright primary colors unless you’re going for a retro 90s tech vibe.
-5.  **Export:** Save as a PNG with a transparent background at 300 DPI. Ensure the design is at least 3000x3000 pixels for print quality.
+## 3. Run the Generation
 
-### 4. The One Honest Limitation: The "Uncanny Valley" of Text
+1. **Send the prompt** to Midjourney via Discord or the web interface.  
+2. **Select the “–v 5”** flag to use the latest stable version, which handles shading and color blending better.  
+3. **Choose a “–q 2”** quality setting to balance speed and detail.  
+4. **Wait** for the AI to produce four variants. Pick the one that best matches the concept.
 
-The biggest mistake I see (and made myself early on) is letting AI generate the text in the image. If you use Midjourney or DALL-E to create the entire design, the text will often be garbled or misspelled. While you can fix this in post-production, it’s time-consuming.
+---
 
-**My rule:** Use AI for the *art* (icons, backgrounds, textures), but add the *text* manually in Illustrator or Photoshop. This ensures perfect spelling and allows you to choose the exact font weight and spacing. If you must use AI-generated text, plan for a 20% revision rate where you have to redo the text layer.
+## 4. Refine the Design
 
-### 5. Where to Sell and Market
+| Step | Tool | Detail |
+|------|------|--------|
+| **Crop & Resize** | Photoshop or GIMP | Use the “Image → Canvas Size” to set the final canvas to 1500 × 1500 px, preserving aspect ratio. |
+| **Color Check** | Adobe Color | Verify that the palette stays within the Pantone set you plan to print. |
+| **Vector Conversion** | Illustrator | Trace the PNG with *Image Trace* (set to “High Fidelity Photo”) to create a clean vector that scales without loss. |
+| **Print‑Ready Export** | Illustrator | Export as PDF/X‑4 at 300 dpi, with a 0.1 mm bleed on all sides. |
 
-Once you have 5-10 designs, you need a place to sell them. I recommend starting with **Printful** or **Printify** integrated with **Etsy**. This allows you to upload your designs and let the print-on-demand service handle fulfillment. You don’t need to hold inventory.
+---
 
-For marketing, create a Pinterest account and pin your designs. Use keywords like "AI developer gift," "coding humor tee," and "tech minimalist apparel." Pinterest is a visual search engine, and it drives consistent, long-tail traffic to your Etsy shop.
+## 5. Test on a Mock‑Up
 
-### Final Thought
+1. **Insert the design** onto a 3D mock‑up (e.g., Placeit or a custom Blender scene).  
+2. **Adjust placement** so the center of gravity feels natural—usually the design sits just below the shirt’s chest line.  
+3. **Print a sample** on a plain white cotton shirt to check color fidelity and print quality.
 
-The key to success in this niche is consistency. Don’t just make one design and hope for the best. Create a cohesive collection of 10-20 designs that share the same visual language. When customers see a unified brand, they are more likely to buy multiple items. Start small, refine your process, and let the data tell you which designs resonate with your audience.
+---
+
+## 6. Limitations & Trade‑Off
+
+> **The AI can’t understand brand tone.**  
+> If you’re working on a brand with a strict visual identity, you’ll need to manually tweak colors, fonts, or elements after the AI finishes. The prompt can guide the AI, but it won’t replace a brand style guide. This means extra time in Illustrator or Photoshop to enforce consistency.
+
+---
+
+## 7. Final Checklist
+
+- [ ] Concept sketch scanned or digitized.  
+- [ ] Prompt drafted and sent to AI.  
+- [ ] Best variant selected and refined.  
+- [ ] Vector file exported with bleed.  
+- [ ] Mock‑up verified.  
+- [ ] Physical sample printed and approved.
+
+---
+
+By following these steps, you can turn an idea into a print‑ready T‑shirt design with a fraction of the traditional workflow time. The key is clear prompting and a willingness to do a quick post‑process tweak—once the AI gives you the base, the finishing touches make the difference between a good print and a great one.
