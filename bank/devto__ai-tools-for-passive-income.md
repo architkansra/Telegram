@@ -1,31 +1,98 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# I Ran 3 AI-Powered Micro-Businesses for 90 Days: What Actually Made Money
 
-I have built several passive income streams using AI tools that run with minimal ongoing effort. Below is a step‑by‑step outline of the workflow, the specific tools I use, concrete numbers, and the single limitation I keep in mind.
+I spent the better part of three months building small, semi-automated income streams with AI tools. Not as a guru. As a developer with a day job who wanted to see what was real. I tracked every dollar, every hour, and every failed experiment. This is the honest breakdown.
 
-## 1. Choose a niche and set up a simple website  
-I pick a niche with steady search interest, such as “home office ergonomics.” I install WordPress on a low‑cost shared host, add the free “Rank Math” SEO plugin, and enable the “WP Auto‑Post” plugin to schedule publishing. The site is live within a day, and the only recurring cost is the host fee, about $8 per month.
+## The Setup
 
-## 2. Generate content with AI  
-I use OpenAI’s GPT‑4 API via the “WriteBot” WordPress plugin. I create a prompt template that includes the target keyword, desired word count (800 words), and a brief outline. The plugin sends the request, receives the article, and publishes it automatically. Each article costs roughly $0.03 per 1,000 tokens; a 800‑word piece uses about 500 tokens, so the cost per article is about $0.015. I schedule five articles per week, which totals roughly $0.08 per week in API fees.
+I committed to a simple rule: each project had to run on less than five hours of weekly maintenance, cost under $50/month in tooling, and have a clear path to revenue without me actively selling. I built three things:
 
-## 3. Insert monetization links  
-Within each article I place two affiliate links from Amazon and one Google AdSense unit. I use the “Affiliate Link Manager” plugin to keep the links tidy and track clicks. The average click‑through rate (CTR) on my site is 1.2%, and the average conversion rate on Amazon links is 2%. With an average affiliate commission of $5 per sale, each article generates about $0.30 in affiliate income. With five articles per week, that’s roughly $1.50 weekly from affiliates.
+1. A niche content site with AI-assisted writing and SEO
+2. A small digital product (a template pack) with AI-generated marketing assets
+3. An AI-powered newsletter curation service
 
-## 4. Promote automatically  
-I connect the “Buffer” social‑media scheduler to the WordPress auto‑post feature. Buffer posts a short teaser with a link to the new article on Twitter, LinkedIn, and Reddit once per week. The scheduling cost is $15 per month, which spreads to about $3.75 per week. No manual outreach is required after the initial setup.
+Let me walk through each.
 
-## 5. Monitor earnings  
-I review the “Google Analytics” dashboard and the “Affiliate Dashboard” each Sunday. The combined weekly earnings from AdSense, affiliate sales, and a small “Patreon” tip pool average $55. After subtracting the $8 host cost, $15 Buffer fee, and $0.08 API fee, the net passive profit is about $36 per week.
+## Project 1: The Niche Content Site
 
-## 6. Scale by adding more topics  
-I repeat the process for three additional niches (e.g., “budget travel,” “DIY woodworking,” “remote work tools”). Each new niche follows the same workflow, so the time investment remains constant while the total weekly earnings climb proportionally.
+I picked a narrow topic: documentation tools for solo developers. Not because it was trending, but because I actually use these tools daily and could spot thin content competitors a mile away.
 
-## Honest limitation / trade‑off  
-The primary trade‑off is content quality: AI‑generated articles often need a quick manual edit to remove repetitive phrasing and to add personal anecdotes. This editing step adds roughly 10‑15 minutes per article, which reduces the “hands‑off” feeling. If I skip the edit, the content can feel generic, which sometimes lowers click‑through rates and conversion rates.
+**The stack:**
 
-## Summary of tools and numbers  
-- **WordPress + Rank Math + WP Auto‑Post** – $8/month host  
-- **WriteBot (GPT‑4 API)** – $0.015/article  
-- **Affiliate Link Manager** – free
+- Astro for the site (static, fast, free to host on Cloudflare Pages)
+- Claude for first drafts, heavily edited by me
+- Ahrefs free tier plus Google Search Console for keyword research
+- Midjourney for hero images
+
+I wrote 40 articles in the first month. Each took about 90 minutes: 20 minutes prompting and editing the AI draft, 40 minutes adding real examples from my own workflow, 30 minutes formatting and publishing.
+
+**Revenue:** $0 for the first 60 days. Display ads were pointless at low traffic. I added affiliate links to tools I actually use (Railway, Linear, Supabase) and made my first $18 in month three. By day 90, the site was averaging $47/month. Not life-changing, but compounding.
+
+**The catch:** Google's helpful content signals reward first-hand experience. Articles where I just polished AI drafts flatlined. Articles where I added screenshots of real workflows and specific configuration details ranked. The AI was a drafting assistant, not the author.
+
+## Project 2: The Template Pack
+
+I built a Notion + GitHub template combo for indie hackers tracking side projects. Pricing: $19.
+
+**The stack:**
+
+- Notion for the template itself
+- Canva for mockups (I used AI image generation for the listing hero, then refined it manually)
+- Gumroad for delivery
+- ChatGPT for writing the sales page, which I rewrote twice because the first version sounded like every other indie product
+
+I launched to a small Twitter audience (around 400 followers) and posted in three relevant communities. First week: 7 sales. Then it went quiet. I added a free lead-magnet version with a "buy the full pack" upsell. That revived it: roughly 2-3 sales per week.
+
+**Revenue at day 90:** $312 total. Maintenance is about 30 minutes weekly updating templates.
+
+**The catch:** The product only sold when I showed my actual workflow. The listing video where I walked through how I personally use it outperformed the polished AI-generated demo by 4x.
+
+## Project 3: Newsletter Curation Service
+
+This was the most "AI-native" project. I built a weekly digest for solo founders: tool launches, funding rounds, and essay highlights.
+
+**The stack:**
+
+- Feedly plus custom RSS feeds as sources
+- Claude API to summarize and categorize
+- Buttondown for delivery
+- A simple Python script running on a $5 VPS cron job
+
+Total infrastructure cost: about $12/month.
+
+I offered it free for the first month to build a list, then added a paid tier at $5/month for "deep dives" and early access. At day 90: 180 free subscribers, 11 paid. That's $55/month minus $12 in costs.
+
+**The catch:** Curation quality matters enormously. The first two weeks I let Claude summarize everything without review. Unsubscribe rate was 8%. Once I added a 20-minute human review pass where I cut fluff and added my own one-line commentary, unsubscribes dropped to 2%.
+
+## What I Learned
+
+The tools that earned their keep:
+
+- **Claude / ChatGPT** for first drafts and summarization, never final copy
+- **Midjourney** for hero images, refined in Photoshop
+- **Cursor** for writing the newsletter automation script
+- **Gumroad and Buttondown** for zero-friction commerce and delivery
+
+The tools that wasted money:
+
+- An AI SEO content generator that promised "rank-ready articles." I published three. Google ignored all of them. Deleted.
+- An AI social media scheduler that posted at "optimal times." Engagement was indistinguishable from manual posting. Cancelled.
+
+## The Honest Numbers
+
+| Project | Monthly Revenue (Day 90) | Monthly Cost | Weekly Hours |
+|---------|------------------------|--------------|--------------|
+| Content site | $47 | $15 (tools) | 3 |
+| Template pack | ~$52 (avg) | $0 (Gumroad takes cut) | 0.5 |
+| Newsletter | $43 net | $12 | 2.5 |
+
+Total: roughly $142/month net, about 6 hours of weekly work. Not passive. Not life-changing. But it's real money from assets I own, and the template pack in particular is approaching zero-marginal-effort.
+
+## The Real Trade-Off
+
+Here's what nobody selling the "AI passive income dream" will tell you: the AI handles the 80% that's tedious, but the 20% that creates value still requires human judgment. Every project that worked had one thing in common — I added a specific, non-replicable personal layer. My workflow screenshots. My one-line commentary. My template built from actual pain.
+
+Strip that out and you have a content farm that earns nothing and a product that converts no one.
+
+If you're starting, pick one project. Add the human layer obsessively. Measure in months, not days. The AI is a multiplier on effort you actually put in, not a substitute for it.
