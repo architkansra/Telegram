@@ -1,45 +1,55 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# How I Run an Automation Side Hustle Without Burning Out
 
-I built my first automated side hustle by turning a repetitive spreadsheet task into a Zapier workflow that saves me 10 hours a month. The process is straightforward and can be replicated with any skill set that values efficiency.
+I started this side hustle after a client paid me $300 to stop copying Typeform entries into Google Sheets by hand. The build took me four hours. That was the moment I realized people will pay for the removal of repetitive manual work, not for the technology itself.
 
-## Identify the repetitive task  
-The first step is to list activities you perform multiple times each week. Common examples include:
-- Copy‑pasting data from emails into a CRM  
-- Generating daily sales reports from multiple spreadsheets  
-- Posting curated content to social media channels  
+Since then, I have sold small automations to roughly a dozen clients. Most are solo operators or small teams who have a process that works but costs them five to ten hours a week in copy-paste labor. I do not sell "digital transformation." I sell one specific outcome: a task that used to require a human now runs without one.
 
-I started with a manual data‑entry routine that consumed 30 minutes every weekday.
+## What I Actually Build
 
-## Choose a tool that fits the workflow  
-I evaluated three platforms before deciding:
-1. **Zapier** – visual, no‑code, integrates with Google Sheets, Gmail, and HubSpot.  
-2. **Make (formerly Integromat)** – more granular control, good for multi‑step scenarios.  
-3. **Python scripts with Selenium** – requires programming knowledge but can automate browser actions.
+The automations that pay best are usually boring. They fall into three categories:
 
-For my use case, Zapier offered the fastest setup with a free tier that covered up to 100 tasks per month. The cost later rose to $20 per month once I exceeded that limit, which became a clear trade‑off.
+- **Form intake:** A web form submission creates a record, notifies a Slack channel, and sends a confirmation email.
+- **Document parsing:** An email with a PDF attachment gets parsed, key fields are extracted, and the data lands in a spreadsheet or CRM.
+- **Status sync:** When a task moves in one project tool, the corresponding record updates in a second tool so the team does not have to enter it twice.
 
-## Build the automation (step‑by‑step)  
-1. **Create a trigger** – set the workflow to fire when a new row is added to a specific Google Sheet.  
-2. **Add actions** – map the new row data to a “Create Contact” action in HubSpot, then trigger a “Send Email” step via Gmail.  
-3. **Configure filters** – include a condition to only run the workflow if the “Status” column equals “Pending”.  
-4. **Test with sample data** – I inserted three dummy rows and verified that contacts were created and emails sent without errors.  
-5. **Activate and monitor** – after turning the Zap on, I checked the task history daily for the first week to ensure no missed triggers.
+I rarely build anything that requires custom machine learning or complex AI. The money is in reliable, deterministic workflows.
 
-## Results and metrics  
-- **Time saved:** 30 minutes per day → under 5 minutes of manual effort per week.  
-- **Revenue impact:** The side hustle now generates a steady $250 monthly commission from the automated lead flow.  
-- **Maintenance cost:** $20/month for Zapier plus a $5/month Google Workspace add‑on, totaling $25/month in recurring expenses.
+## My Stack
 
-## Honest limitation  
-The biggest trade‑off is the ongoing subscription cost of the automation platform. If the volume of tasks is low, the monthly fee can outweigh the time savings, reducing net profit. I mitigate this by consolidating multiple small automations into a single Zap, but that requires careful planning and sometimes sacrifices flexibility.
+I keep the toolbox small so I can support what I build.
 
-## Quick checklist for newcomers  
-- List all repetitive tasks and estimate weekly time spent.  
-- Match each task to a tool that offers the needed triggers and actions.  
-- Start with a free tier to validate the workflow before committing financially.  
-- Build a small test batch, verify results, then scale gradually.  
-- Keep an eye on platform pricing and adjust the scope of automation to maintain a healthy margin.
+- **Make.com** for the majority of workflows. It handles multi-step logic better than Zapier, and the visual scenario editor makes it easy to show a client exactly how data moves.
+- **Zapier** only for very simple two-step connections where speed matters more than flexibility.
+- **Airtable** as a lightweight database when the client does not have one. It is easier to explain to non-technical clients than PostgreSQL.
+- **Gmail and Google Workspace** triggers because most small businesses already live there.
+- **Python** with `pdfplumber` or `pypdf` when I need to extract text from PDFs that Make cannot handle natively.
 
-By following these concrete steps, you can turn any mundane process into a revenue‑generating side hustle without needing to be a full‑time developer. The key is to focus on tasks that consume a lot of time, choose a tool that aligns with your budget, and continuously monitor the balance between automation effort and cost.
+I avoid building on top of platforms that change their API weekly. Stability matters more than novelty when you are the only person on call.
+
+## A Real Build: Invoice Intake
+
+Here is a concrete example of a build I have delivered more than once.
+
+**The problem:** A client receives invoices as PDF attachments in a shared Gmail inbox. Someone opens each email, downloads the PDF, opens it, copies the invoice number, vendor name, and total into a Google Sheet, then messages the bookkeeper on Slack.
+
+**The build:**
+
+1. Make watches the Gmail inbox for emails with a specific label and a PDF attachment.
+2. The scenario downloads the attachment and sends it to a PDF parsing module.
+3. Extracted fields (invoice number, vendor, amount, date) are mapped to columns in a Google Sheet.
+4. A new row is created in the sheet.
+5. Make sends a Slack message to a channel: "New invoice logged: Vendor X — $1,200.00."
+6. If parsing confidence is low, the scenario routes the email to a "review" label instead of writing to the sheet.
+
+**Time to build:** About six hours, including testing with three sample invoices.  
+**Charge:** $600 flat for the build, $80 per month for monitoring and minor fixes.
+
+## Pricing and Time
+
+I price by the build, not by the hour, because clients care about the result and I get faster as I reuse patterns.
+
+- Simple two-app sync: $250–$400
+- Multi-step workflow with parsing and notifications: $500–$900
+- Monthly maintenance retainer: 10 to 20 percent of the build fee, covering
