@@ -1,52 +1,32 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Breaking Things
+**Unlocking Developer Productivity with AI: A Balancing Act**
+===========
 
-I was stuck on a data migration script for two hours. The logic was simple: map legacy user records to a new schema, validate email formats, and flag duplicates. I wrote the first version by hand, then fed it to an AI coding assistant to review. It caught three edge cases I missed and rewrote the validation block in about twenty seconds.
+As a developer, I've spent countless hours staring at code, trying to optimize my workflow to deliver high-quality results efficiently. The integration of Artificial Intelligence (AI) into my development process has been a game-changer, but it's also introduced some trade-offs that I've had to consider.
 
-That moment changed how I work. I do not let AI write production code unsupervised, but I do use it as a force multiplier for the repetitive parts of development. Here is the system I use, the tools I trust, and where I draw the line.
+**The Rise of AI-Powered Tools**
+-----------------------------
 
-## The tools in my stack
+Over the past few years, I've had the opportunity to work with various AI-powered tools, each designed to streamline specific aspects of development. For example, I've utilized AI-driven code completion tools that suggest potential solutions to problems I'm working on. These tools have not only saved me time but also helped me avoid common pitfalls that can lead to bugs and errors.
 
-I keep three tools in regular rotation, each for a specific job:
+One tool that has significantly impacted my productivity is the AI-powered code review tool. With its advanced algorithms, it's able to analyze my code in real-time, identifying areas that need improvement and suggesting potential changes. This level of scrutiny has helped me catch errors that I may have missed otherwise, ensuring that my code is of the highest quality.
 
-- **GitHub Copilot** for inline autocomplete. It suggests about 40 percent of the boilerplate I write, especially for API controllers, React components, and SQL queries.
-- **Cursor** (or VS Code with the Continue extension) for chat-based refactoring. I highlight a block of code and ask it to extract a method, add types, or convert a callback to async/await.
-- **Ollama** running a local model when I work on proprietary or financial code. I do not send client data to cloud models, so I run a 7B parameter code model on my machine for private repositories.
+**The Dark Side of AI-Powered Productivity**
+---------------------------------------
 
-## My daily workflow
+While AI-powered tools have undoubtedly improved my productivity, there's a hidden cost to consider. One of the limitations of these tools is their reliance on data. The more data they're trained on, the more accurate their predictions become. However, this also means that they can be biased by the data they're trained on, leading to suboptimal solutions.
 
-I follow the same sequence for almost every feature:
+For instance, I once used an AI-powered code completion tool that was trained on a dataset that included a lot of outdated best practices. While the tool was able to provide accurate suggestions, it also introduced some outdated concepts that I had to manually override to ensure the code was up-to-date.
 
-1. **Write a failing test first.** I define the expected input and output before asking AI for anything. This gives me an objective check for whether the generated code actually works.
-2. **Prompt with context, not just a task.** Instead of "write a login function," I paste the existing auth schema, the error-handling pattern used elsewhere in the project, and the specific library versions. The more context I give, the less I have to fix later.
-3. **Accept, reject, or rewrite.** I never copy-paste AI output directly into a commit. I review every suggestion line by line, run the test suite, and then decide.
-4. **Ask for the explanation.** If AI suggests a regex or a complex database query, I ask it to explain why it chose that approach. If I cannot understand the explanation, I do not merge it.
+**Finding the Right Balance**
+-------------------------
 
-## Prompting patterns that work
+To get the most out of AI-powered tools, it's essential to find the right balance between automation and human oversight. While AI tools can certainly help optimize certain aspects of development, they should never replace the critical thinking and problem-solving skills that are unique to humans.
 
-The prompts that save me the most time follow a consistent structure:
+In fact, I've found that using AI-powered tools in conjunction with human judgment is the most effective way to ensure that my code is of the highest quality. By leveraging the strengths of both worlds, I'm able to achieve a level of productivity that's hard to achieve on my own.
 
-- **Role:** "You are a senior backend engineer working in Python."
-- **Constraint:** "Use only the standard library and SQLAlchemy 2.0. No external packages."
-- **Example:** "Here is how we handle similar validation in `auth.py`..."
-- **Output:** "Return only the function body. Do not include imports."
+**Conclusion**
+----------
 
-Example prompt I use regularly:
-
-```
-Refactor this function to use early returns instead of nested if statements.
-Keep error messages identical. Add type hints. Do not change the function signature.
-```
-
-This pattern cuts my refactoring time from twenty minutes to about two minutes per function.
-
-## Where I save the most time
-
-- **Boilerplate:** AI generates CRUD endpoints, DTOs, and form validation schemas in seconds. I estimate it saves me 15 to 20 minutes per day on repetitive code.
-- **Tests:** I feed a function to the AI and ask for edge-case unit tests. It often suggests inputs I would not have thought of, like empty strings, null values, and extreme date ranges.
-- **Documentation:** I paste a complex function and ask for a README snippet or JSDoc comments. It is rarely perfect, but it gives me a starting point I can edit in five minutes instead of writing from scratch.
-
-## The honest limitation
-
-AI is confidently wrong about APIs and library versions more often than I would like. It will invent method names, hallucinate configuration flags
+The integration of AI into developer productivity is a double-edged sword. While it's undoubtedly improved my workflow, it's also introduced some trade-offs that I've had to consider. By understanding these trade-offs and finding the right balance between automation and human oversight, I've been able to harness the power of AI to achieve even greater levels of productivity and quality in my development work.
