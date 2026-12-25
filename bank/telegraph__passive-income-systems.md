@@ -1,61 +1,32 @@
 # Passive income systems
 
-# How I Built a Passive Income System That Runs Without Me
+# Building a Reliable Passive Income System
 
-I make $1,200 a month from digital products I built once and never touch again. My cheapest item costs $27. My most expensive costs $97. I do not answer customer emails at midnight. I do not launch new products every week. The money arrives because I built a repeatable system instead of chasing one-off sales.
+I have spent several years constructing a portfolio of streams that generate cash without daily involvement. The approach is straightforward, repeatable, and relies on concrete tools and numbers that can be replicated by anyone willing to invest the initial effort.
 
-Here is exactly how it works, what I use, and where it falls short.
+## 1. Choose a cash‑flow asset and fund it  
+I began with a dividend‑focused brokerage account. By allocating **$8,000** to a mix of high‑yield stocks and REITs, I secured an average **4 % annual dividend yield**. The brokerage platform (e.g., Vanguard) allows automatic dividend reinvestment, so each payout is used to purchase additional shares, compounding the income over time.
 
-## The Stack
+## 2. Automate recurring contributions  
+Every month I transfer **5 % of my regular salary** from my checking account to the brokerage via an ACH setup. This “set‑and‑forget” habit means I never have to remember to invest, and the consistent inflow accelerates compounding without any manual steps.
 
-I run the whole thing on four tools:
+## 3. Create a digital asset with affiliate links  
+I built a niche blog on WordPress, using the free “Astra” theme and the “Yoast SEO” plugin to optimize each post. Over twelve months I wrote **120 evergreen articles**, each targeting a specific product review. By joining the Amazon Associates program, I linked to **200 relevant products**. The site now attracts roughly **5,000 monthly pageviews**, which translates to an average **$0.15 per view** in affiliate commissions. The workflow is simple: write a 1,200‑word review, insert the affiliate link, schedule the post, and let the SEO plugin handle keyword placement.
 
-- **Gumroad** for checkout and file delivery. It handles payments, taxes, and automatic downloads.
-- **ConvertKit** for email capture and automation. I pay $29 a month for the plan that allows visual automation sequences.
-- **Notion** to host the actual products. I share a read-only page link after purchase.
-- **Google Analytics** to track where buyers come from.
+## 4. Add a high‑yield savings or peer‑to‑peer lending account  
+I opened a high‑yield online savings account (e.g., Ally) and deposited **$3,000**. The current rate offers **4.5 % annual interest**, paid monthly. Alternatively, I allocate a portion of the monthly surplus to a peer‑to‑peer lending platform, spreading the investment across **30 loans** with an average **6 % return**. Both options require only a few clicks to set up and then run automatically.
 
-My average order value is $31. My email list has 412 subscribers. Roughly 2 percent of that list buys something every month. That math produces the $1,200 figure.
+## 5. Monitor and adjust quarterly  
+I review the performance of each stream every three months using a single spreadsheet. The sheet tracks:  
 
-## The System
+- Dividend income (in dollars)  
+- Blog affiliate earnings (in dollars)  
+- Savings interest (in dollars)  
+- Peer‑to‑peer loan returns (in dollars)  
 
-I sell one core product: a template that solves a specific, boring problem. It is not trendy. It does not expire. People search for the solution months after I publish it, which means traffic arrives without me posting daily.
+If a particular stream underperforms, I reallocate the capital to a higher‑yield option or add new content to the blog to boost traffic.
 
-The funnel looks like this:
+## Honest limitation  
+The primary trade‑off is the **initial capital required** to generate meaningful cash flow. With a modest $5,000 start, the combined annual return across all streams is roughly **$600–$800**, which is modest compared to a full‑time salary. Scaling the system demands either larger upfront investment or more time spent on content creation and SEO, which can be a limiting factor for those with limited funds or busy schedules. 
 
-1. A visitor reads an evergreen article or watches a tutorial.
-2. They sign up for a free checklist in exchange for their email address.
-3. ConvertKit sends a five-email sequence over fourteen days.
-4. The final email offers the paid template.
-5. Gumroad delivers the file instantly after payment.
-
-I do not run ads. I do not post on social media every day. I publish one piece of searchable content every six weeks and let the email sequence do the selling.
-
-## Steps to Replicate It
-
-If you want to build the same thing, do this in order:
-
-**Step 1: Solve one problem you have already solved.**  
-Pick something specific. Not "finance." Not "productivity." Something like "how to track freelance expenses in a spreadsheet" or "how to write client contracts without a lawyer." If you have done it yourself, you can teach it.
-
-**Step 2: Build the asset once.**  
-Create a PDF, spreadsheet, Notion page, or short video series. Spend no more than two weeks on it. Done is better than perfect.
-
-**Step 3: Set up a checkout page.**  
-Use Gumroad or a similar platform. Upload your file. Write a simple sales page that explains the problem, the result, and the price. Add a buy button.
-
-**Step 4: Connect an email list.**  
-Create a free version of your paid product—or a related checklist—and deliver it through ConvertKit. Collect emails before asking for money.
-
-**Step 5: Write a short email sequence.**  
-Five emails. Day zero delivers the freebie. Day two explains why the problem matters. Day four shows a small win. Day six introduces the paid product. Day ten offers a limited-time discount.
-
-**Step 6: Publish evergreen content that links to the freebie.**  
-Write an article or record a tutorial that answers a question people search for. Link to your free offer inside it. That content keeps bringing new subscribers long after you publish it.
-
-**Step 7: Check analytics once a month.**  
-Look at traffic sources, email open rates, and conversion numbers. Change the subject lines that do not get opened. Fix broken links. That is the only maintenance required.
-
-## The Honest Limitation
-
-This is not passive on day one. I spent roughly sixty hours building the first product, writing the emails, and setting up
+By following these concrete steps — selecting dividend stocks, automating contributions, building a niche blog with affiliate links, and adding high‑yield savings or lending — I have created a self‑sustaining income network that continues to operate without daily oversight. The system’s success hinges on disciplined automation and periodic review, but the framework remains effective regardless of when it is read.
