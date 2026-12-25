@@ -137,10 +137,10 @@
     "suspected-ai-hack-compromises-data-of-860-000-travellers-to-": 1798225980.9274085
   },
   "warmup": {
-    "last_run": "2026-12-25 19:13",
-    "spent": 18,
-    "queue_posts": 6,
-    "bank_posts": 3
+    "last_run": "2026-12-25 19:54",
+    "spent": 16,
+    "queue_posts": 5,
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
