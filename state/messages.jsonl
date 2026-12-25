@@ -1,5 +1,3 @@
-{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: Bench & Whiskers #02 - How Circuits Remember (Latches, Flip-) - post BLOCK", "ts": "2026-12-25T03:16:25Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Bench & Whiskers #02 - How Circuits Remember (Latc", "ts": "2026-12-25T03:16:25Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Bench & Whiskers #02 - How Circuits Remember (Latc", "ts": "2026-12-25T03:16:25Z"}
 {"type": "gate_bridge_stop", "id": "telegram_channel", "work": "telegram_channel", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-25T03:16:25Z"}
 {"type": "campaign_start", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "topic: Close Your Eyes to Take a Photo With Your Eyes Ope - 6h window, sab content works isko use karenge", "ts": "2026-12-25T03:16:25Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2026-12-25T09:59:50Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-25T10:00:20Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-25T10:00:59Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-25T10:01:21Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 22/40, queue total 7, bank total 5", "ts": "2026-12-25T10:01:57Z"}
