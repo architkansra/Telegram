@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "1843794e7293176006112d6135408131d1247d66",
+  "last_commit": "e9eac0f74235bec536c150fea41dc0a237ef2313",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "How to Turn Your PDFs and SDK Docs into Reusable Google Antigravity SKILL.md Files with NotebookLM [ai]",
@@ -449,6 +449,10 @@
       "teepublic": "2026-12-25T03:14:32Z"
     }
   },
-  "heartbeat": 1798179727.6450152,
-  "pending_reminders": {}
+  "heartbeat": 1798194714.5726974,
+  "pending_reminders": {},
+  "retry_after": {
+    "social": 1798195517.2668655,
+    "article": 1798195937.298873
+  }
 }
