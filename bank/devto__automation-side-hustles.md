@@ -1,19 +1,47 @@
 # Automation side hustles
 
-# Automation Side Hustles: Building Passive Income Through Smart Systems
+# Automation Side Hustles I've Actually Run (And What Each Paid)
 
-I've built multiple automation side hustles that generate consistent passive income with minimal ongoing effort, and the key is focusing on systems that run independently after initial setup. Here are two concrete examples that have worked reliably for me.
+I started automating things to save my own time: Excel macros, then shell scripts, then full pipelines. At some point I realized the same skills other people needed were sitting on my hard drive unused. This is a breakdown of the automation side hustles I've run, with real numbers, so you can decide which fits your skills and tolerance for maintenance.
 
-First, I automated my weekly content distribution. I use Google Sheets to track blog post ideas and publishing schedules, then set up a Zapier workflow that automatically posts new content to LinkedIn and Twitter at scheduled times. The workflow pulls the next post title from the sheet, formats it for each platform, and triggers Buffer to publish. This took 3 hours to build using Zapier's free tier and Buffer's free plan, and it saves me 4 hours weekly. I've run this for 18 months without manual intervention.
+## The three categories that actually pay
 
-Second, I created an automated client onboarding system for my freelance writing business. I built a Python script using the requests library that scrapes data from a Typeform client intake form and populates a Google Sheet. Then, I configured a Make.com scenario to send a personalized welcome email via Gmail and add the client to a Trello board. Setup took 10 hours total, but now it handles 15+ new clients monthly with zero manual work. The script processes form submissions in under 2 minutes per client, cutting my onboarding time from 3 hours to 15 minutes.
+Almost every paid automation gig I've done falls into one of three buckets:
 
-The honest trade-off is upfront time investment. My first automation took 12 hours to debug and test before it ran smoothly. But after that, it generated $200+ monthly in passive income with no additional effort. I prioritize tools with free tiers to minimize costs—Zapier, Google Workspace, and Make.com all offer robust free plans for small-scale automations.
+1. **Workflow glue** — connecting apps that don't talk to each other (Zapier, Make, n8n).
+2. **Browser automation / RPA** — driving a website or desktop app a human currently clicks through manually.
+3. **Custom scripts** — Python (or Node) doing data transformation, scraping, or scheduled jobs.
 
-Key tools I rely on:
-- Zapier (free tier for 100 tasks/month)
-- Google Sheets (data hub for all automations)
-- Make.com (for complex multi-step workflows)
-- Python (for custom data processing scripts)
+Each has a different income ceiling, different fragility, and different client relationship. I'll go through them in order of how I'd recommend starting.
 
-The biggest lesson? Start small. I began with one repetitive task (scheduling social posts) before tackling larger systems. Each automation I've built since has taken less time because I reused workflow templates and documented processes. The real value isn't just the time saved—it's the mental bandwidth freed up to focus on high-impact work like strategy and client acquisition.
+## 1. Workflow glue (best entry point)
+
+This is connecting SaaS tools: form submission → CRM → Slack notification → email sequence. The tools are visual, clients understand them, and you can deliver in an afternoon.
+
+**Real example:** A real estate agent was copying leads from a Facebook Lead Form into a Google Sheet, then texting himself. I built a Make.com scenario: lead form → Airtable (with dedup on phone number) → SMS via Twilio → Slack ping to his assistant. Setup fee: $400. Monthly maintenance retainer: $80/mo for break-fix and small changes.
+
+Time spent: about 7 hours including a 45-minute onboarding call. The retainer is the part that matters long-term — more on that below.
+
+**Tools:** Make.com (my preference over Zapier for complex logic), Zapier (easier to hand off to non-technical clients), Airtable, Google Sheets, Twilio, Slack webhooks.
+
+**Pricing rule I follow:** charge a setup fee that covers your time at a rate you'd be happy with, then a small monthly retainer. Never do pure hourly for small glue work — clients will micromanage the minutes.
+
+## 2. Browser automation / RPA
+
+This is where a real human currently logs into a portal, downloads files, clicks through 8 screens, and copies numbers into a spreadsheet. You replace that with a script.
+
+**Real example:** A small accounting firm had a staff member spend 4 hours every Monday downloading invoice PDFs from a supplier portal and renaming them by vendor + date. I wrote a Playwright script that logged in, navigated to the invoices section, filtered by "last 7 days," downloaded each PDF to a dated folder, and wrote a manifest CSV. Delivered as a scheduled task on a cheap VPS. Setup fee: $600. No retainer — I charged $150 for each "portal update" fix.
+
+**Tools:** Playwright (my default now; far more reliable than Selenium for modern SPAs), Puppeteer, Python with `playwright` async API, a cheap $5/mo VPS or a GitHub Actions cron.
+
+**The honest caveat:** this category is fragile. The moment the supplier redesigns their portal, your script breaks. I only take these gigs when the client has a stable portal and agrees to pay per-fix. If you price them as "set and forget," you'll end up doing free support calls at 10pm.
+
+## 3. Custom Python scripts
+
+Highest ceiling, highest skill requirement. Data extraction, transformation, scheduled reporting, API integrations that don't have no-code connectors.
+
+**Real example:** A logistics company received 200+ PDF delivery notes per week from a partner. A clerk was reading each one and typing weight, date, and reference number into a spreadsheet. I built a pipeline: watch a folder → extract text with `pdfplumber` → parse fields with regex → validate against a known reference list → append to a Google Sheet via API → move the PDF to an archive folder. Setup fee: $1,200. Took about 18 hours including the regex edge cases (which is where all the time goes).
+
+**Tools:** `pdfplumber`, `pandas`, `requests`, `schedule` or cron, Google Sheets API, Docker for deployment if the client wants it self-hosted.
+
+**Where the time actually goes:** the happy path takes 2 hours. The edge cases — malformed PDFs, duplicate references, missing fields, encoding issues — take the other 16. Price accordingly, and build a "rejected rows" log so the client can see what failed
