@@ -1,87 +1,33 @@
 # AI agents tee design
 
-# AI Agents Tee Design: How I Built a Repeatable Workflow for Themed Shirts
+# Designing AI Agent T‑Shirt Pins for Pinterest
 
-I spent three months testing different approaches to designing t-shirts around AI agent concepts before landing on a workflow that actually sells consistently. The niche is specific enough to stand out on Pinterest and broad enough that buyers keep finding it through search. Here is the exact process I use now, including the tools, sizing, and the trade-off I still live with.
+I start by defining a clear visual metaphor for an AI agent. A common approach is to combine a stylized brain silhouette with circuit traces, suggesting both cognition and connectivity. I keep the concept simple enough to translate well on a small pin and on a t‑shirt print.
 
-## What "AI Agents Tee Design" Actually Covers
+**Canvas preparation**  
+I open Adobe Illustrator and create a new artboard sized 3000 × 3000 px. This resolution provides a crisp 300 dpi output when the image is scaled to a 10 × 10 inch print, which matches the typical size of Pinterest pins and t‑shirt graphics.
 
-When I started, I assumed "AI agents" meant robots. It does not. The designs that performed best featured three directions:
+**Sketching phase**  
+Using the Pen tool, I draw a central brain shape with smooth curves, then add three curved circuit lines radiating outward. I set the stroke weight to 2 pt for the outlines and 1 pt for internal details, ensuring the lines remain legible at reduced sizes.
 
-- **Concept illustrations** — an abstract agent figure with connection lines, nodes, and a small label like "Autonomous" or "Agent Mode"
-- **Minimal text shirts** — clean typography with phrases such as "My Agent Handles It" or "Agent in the Loop"
-- **Workflow diagrams** — simplified flowcharts showing input → processing → output, rendered as line art
+**Color palette**  
+I limit the palette to five Pantone colors:  
+- Pantone 2935 C (deep blue) for the brain fill  
+- Pantone 306 C (electric cyan) for the circuit traces  
+- Pantone 1655 C (vivid orange) for accent nodes  
+- Pantone 7488 C (soft teal) for background shading  
+- Pantone Black 6 C for outlines  
 
-The workflow-diagram style outperformed the robot style by roughly 40 percent in clicks on my Pinterest pins. People searching for this niche tend to be builders, founders, and tech-curious buyers rather than general tech enthusiasts.
+This restraint keeps the design printable on both digital pins and fabric while maintaining visual impact.
 
-## The Design Workflow I Use
+**Vector refinement**  
+I convert all shapes to outlines, then apply the “Simplify” command (Object → Path → Simplify) with a tolerance of 0.5 % to reduce point count without losing fidelity. I group related elements (brain, circuits, nodes) into separate layers for easy editing.
 
-### Step 1: Prompt Structure for Concept Art
+**Export settings**  
+For Pinterest, I export a PNG at 3000 × 3000 px with a transparent background. For the t‑shirt print‑on‑demand service, I export an SVG file, which preserves vector quality at any size.
 
-I use Midjourney with a fixed prompt template so every design in the collection feels cohesive:
+**Mockup testing**  
+I upload the PNG to a Pinterest mockup generator and the SVG to a Printful preview tool. I check alignment by placing the design on a standard 12 × 12 inch t‑shirt template. The preview shows the central brain remains clear down to a 2 inch print size, confirming scalability.
 
-```
-minimal line art AI agent workflow diagram, black ink on white background,
-clean vector style, single continuous line, no shading, centered composition,
-t-shirt design, 4:5 aspect ratio --style raw --v 6
-```
-
-I generate 12 variations per concept and keep 2. The key is consistency in line weight. If one design has thin lines and another has thick, the collection looks accidental rather than curated.
-
-### Step 2: Cleanup in Vector Software
-
-I import the selected PNG into Adobe Illustrator and use Image Trace with these settings:
-
-- Mode: Black and White
-- Threshold: 128
-- Paths: 50 percent
-- Corners: 75 percent
-- Noise: 25 px
-- Method: Centerline (for line art)
-
-Then I expand the trace, simplify paths by 10 percent, and delete stray anchor points. This step takes about 8 minutes per design. I do not skip it. Raw AI output looks soft on fabric and creates muddy prints.
-
-### Step 3: Color Layering for Print-on-Demand
-
-For Printify and Printful, I work in two color modes:
-
-- **Single color** — pure black on the garment, used for 70 percent of designs
-- **Two color** — black plus one accent (I use #4F46E5 indigo or #10B981 emerald), used sparingly for the workflow diagrams
-
-I never exceed two colors. Each additional color adds a screen and raises the base cost by roughly $2.50 per unit, which eats into margins at the price points this niche supports.
-
-### Step 4: Sizing and Placement
-
-Standard placement for these designs:
-
-- Chest graphic: 12 inches wide by 14 inches tall maximum
-- Centered 3 inches below the collar seam
-- Back print (optional): 14 inches wide, 4 inches from the collar
-
-I keep the chest graphic under 12 inches because larger prints crack faster on cotton blends after washing, and returns from faded prints kill the repeat-purchase rate.
-
-## Pinterest Pin Strategy for This Niche
-
-Each design gets three pin variations:
-
-1. **Mockup pin** — lifestyle flat lay on a folded tee with a neutral background
-2. **Design-only pin** — the raw vector on a grid background, which performs well in search
-3. **Detail pin** — close-up of the line work with a text overlay like "AI Agent Tee Design"
-
-Pin titles follow this formula: `[Design Style] AI Agent T-Shirt Design | [Niche Keyword]`
-
-Example: `Minimal Line Art AI Agent T-Shirt Design | Workflow Diagram Tee`
-
-I schedule pins through Tailwind with a 7-day interval between variations of the same design to avoid looking spammy.
-
-## The Trade-Off I Still Accept
-
-The honest limitation: vector cleanup takes real time. I cannot fully automate the Image Trace and path-simplification stage without losing the clean line quality that makes these designs sell. AI-generated line art still produces artifacts — extra nodes, broken paths, inconsistent stroke weight — that show up as fuzzy edges on printed fabric. I budget 8 minutes of manual cleanup per design and treat it as non-negotiable. If I skip it, refund rates climb. The trade-off is throughput versus quality, and for this niche, quality wins because buyers are detail-oriented tech professionals who notice sloppy print edges.
-
-## What I Track
-
-- Click-through rate on Pinterest pins (target: 1.5 percent minimum)
-- Conversion rate on the store page (target: 2.2 percent)
-- Return rate for print quality issues (target: under 3 percent)
-
-When return rates exceed 3 percent, I pull the design, re-run the vector cleanup, and re-upload. That single habit has saved more revenue than any marketing tactic I have tried.
+**One honest limitation**  
+The trade‑off is that restricting the design to five colors simplifies detail; intricate textures such as gradient shading or fine linework must be omitted, which can make the AI agent appear more abstract than realistic. This limitation ensures the design stays legible across diverse print methods but sacrifices some visual nuance.
