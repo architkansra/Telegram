@@ -1,69 +1,99 @@
 # Freelancing with AI agents
 
-# How I Built a Freelance Workflow Around AI Agents (and What Broke)
+# Freelancing with AI Agents
 
-I've been freelancing in software for about six years, and for the last eighteen months I've been running my projects through a small stack of AI agents. Not as a gimmick — as actual infrastructure. This post is about the specific setup, the numbers, and the one place where it fell apart on me.
+I have built a sustainable freelance practice around AI agents, turning raw language models into reliable tools that my clients can trust. Below is the workflow I follow, the tools I use, and the trade‑off I manage every day.
 
-## What "AI agent" actually means in my workflow
+## Define the Scope
 
-I'm not talking about chatbots. An agent, in my usage, is a tool that can take an action across multiple steps without me prompting each one. The difference matters: a chatbot answers a question; an agent completes a task.
+Before I write any code, I sit down with the client and clarify the problem. I ask concrete questions such as:
 
-My stack has four pieces:
+- What is the exact output they need (e.g., a 500‑word product description, a data‑cleaning script, a chatbot response)?
+- What quality standards apply (tone, factual accuracy, formatting)?
+- What is the budget for both development and ongoing maintenance?
 
-- **Claude Code** for repo work — refactors, migrations, writing tests
-- **Cursor** for in-editor generation and inline edits
-- **A custom agent (LangGraph + OpenAI)** that triages client emails and drafts replies
-- **n8n** for glue — moving things between the above
+I record these details in a short Notion page, which becomes the reference for every subsequent step.
 
-Total monthly cost: roughly $80 in API fees plus $20 for Cursor Pro. That's it.
+## Choose the Right Model
 
-## The project that made me take agents seriously
+I evaluate three options based on cost, latency, and capability:
 
-A client needed a Rails app migrated from 6.1 to 7.1. Normally that's a three-to-four-week engagement for me. I scoped it at 80 hours.
+| Model               | Approx. Cost per 1k tokens | Typical Latency | Strengths                     |
+|---------------------|---------------------------|-----------------|------------------------------|
+| GPT‑4 (OpenAI)      | $0.03                     | <200 ms         | Highest coherence, strong reasoning |
+| Claude 2 (Anthropic) | $0.02                     | ~150 ms         | Good at creative writing     |
+| LLaMA 2 (Meta)      | $0.01 (self‑hosted)       | 300‑500 ms      | Full control, no per‑token fee |
 
-I used Claude Code to do the mechanical work: updating `config.load_defaults`, fixing deprecated calls, running the test suite after each change. I reviewed every diff. I did not let it merge anything without my eyes on it.
+For most of my clients, GPT‑4 offers the best balance of quality and speed, so I typically select it unless the budget forces a self‑hosted solution.
 
-Total time: 22 hours. I billed the scoped 80 and the client was happy because it shipped early. That gap — 58 hours of my life back — is when I stopped treating agents as toys.
+## Set Up the Development Environment
 
-## Where agents earn their keep now
+1. **Create a virtual environment** with Python 3.11:  
+   ```bash
+   python -m venv venv
+   source venv/bin/activate
+   pip install --upgrade pip
+   ```
+2. **Install the core libraries**:  
+   ```bash
+   pip install openai langchain python-dotenv flask
+   ```
+3. **Store API keys** in a `.env` file (never commit this file to version control).
 
-Three areas, in order of reliability:
+## Build the Prompt Template
 
-**1. Test writing.** I point an agent at a module and say "write tests for the happy path and the three edge cases in comments." It gets about 70% right. I spend 15 minutes fixing the rest. Net: tests I would have skipped get written.
+I craft a prompt that stays consistent across projects. A typical template looks like:
 
-**2. Dependency updates.** Renovate or Dependabot opens the PR; the agent reads the changelog and writes a migration summary. I approve or push back. Saves maybe 2 hours per month across clients.
+```
+You are a freelance copywriter. Write a concise, SEO‑friendly product description for a {product_name} aimed at {target_audience}. The description must be exactly {word_count} words, use a persuasive tone, and include the keywords {keyword1}, {keyword2}. Avoid jargon and keep sentences under 20 words.
+```
 
-**3. Email triage.** The LangGraph agent reads incoming client messages, classifies them (bug report, feature request, billing question), and drafts a reply in my voice. I edit and send. This one saves the most *stress*, not necessarily time — I used to dread inbox days.
+I keep the template in a separate `prompt.py` file and load it dynamically, which makes it easy to reuse for different clients.
 
-## Where I draw the line
+## Test and Iterate
 
-I do not let agents:
+I write a small script that sends a handful of sample inputs to the model and prints the responses:
 
-- Touch production databases
-- Send emails without my review
-- Make architectural decisions
-- Talk to clients directly
+```python
+from openai import OpenAI
+import os
 
-Every one of those is a line I drew after something went wrong. The email one in particular — I had a draft that confidently told a client a feature would ship "next sprint" when it was actually three sprints out. The agent had hallucinated a timeline from a casual mention in a standup note. I caught it in review, but only because I was reading carefully. That's the lesson: agents are confident, and confidence is not accuracy.
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
-## The honest limitation
+def generate(prompt, **kwargs):
+    response = client.chat.completions.create(
+        model="gpt-4",
+        messages=[{"role": "user", "content": prompt}],
+        **kwargs
+    )
+    return response.choices[0].message.content
 
-Here's the trade-off nobody puts in the marketing: **agents multiply your throughput but they also multiply your review burden.**
+samples = [
+    ("{product_name}", "EcoBottle", "{target_audience}", "environmentally conscious consumers", "{word_count}", 150, "{keyword1}", "reusable", "{keyword2}", "sustainability")
+]
 
-Before agents, I wrote code slowly and reviewed nothing. Now I review everything an agent produces, and review is its own skill. I spend roughly 40% of my "saved" time reviewing agent output. The net gain is still positive — I'd estimate 30-40% more billable capacity — but it's not the 5x that people imply. If you're not willing to be a careful reviewer, agents will quietly ship bugs into your clients' codebases and you'll find out at 2am.
+for s in samples:
+    print(generate(s))
+```
 
-## Pricing advice
+I run this test suite on a weekly basis to spot any drift in tone or factual accuracy. When a client reports inconsistency, I adjust the prompt or add a post‑processing step (e.g., a regex check for keyword inclusion).
 
-Don't discount your rates because you used an agent. The client is paying for the outcome and the accountability, not the keystrokes. I charge the same hourly rate I charged before. The difference is I can take on more clients at that rate, or finish fixed-price projects faster.
+## Deploy as an API
 
-The one exception: if an agent genuinely does 90% of a task and I'm just glancing at it, I'll sometimes quote a fixed price that assumes partial automation. I don't advertise that. The client gets a fair price; I get margin.
+I wrap the generation function in a minimal Flask app:
 
-## If you're starting from zero
+```python
+from flask import Flask, request, jsonify
 
-Week one: pick one tool. I'd start with Claude Code or Cursor, whichever fits your editor. Use it on a low-stakes task — writing tests for an existing module, or a refactor you've been putting off. Review every diff. Get comfortable with the failure modes.
+app = Flask(__name__)
 
-Week two: add a second tool only if the first one has stuck. Most people never need more than two.
-
-Week three: measure. Track hours before and after on a comparable task. If the number isn't moving, the agent isn't helping — usually because the review time is eating the gains.
-
-That's the whole playbook. No magic, no thousand-dollar course. Just a careful human in the loop.
+@app.route("/generate", methods=["POST"])
+def generate_endpoint():
+    data = request.json
+    prompt = data.get("prompt")
+    if not prompt:
+        return jsonify(error="Missing prompt"), 400
+    try:
+        result = generate(prompt)
+        return jsonify(text=result)
+    except
