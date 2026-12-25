@@ -1,35 +1,51 @@
 # Automation side hustles
 
-# Automation Side Hustles: A Practical Guide
+# Building Automation Side Hustles with Make and Google Sheets
 
-I have turned repetitive tasks into a reliable source of extra income by building small automations that run in the background. The work is straightforward, requires modest technical skills, and can be scaled without a large upfront investment.
+I started selling automations after I built a workflow that copied form responses into a spreadsheet, routed them to Slack, and sent a confirmation email—all without me touching it. A client saw it and asked if I could build the same thing for their business. That single project paid $600 and took me about six hours. I now treat automation as a productized service: I scope a repetitive task, build it once, and hand it over.
 
-## Identify a repeatable task  
-The first step is to find a process that takes a predictable amount of time and follows the same pattern each time. In my case, I was spending several hours each week creating invoices for my freelance design clients. The steps were: gather client details, calculate hours, generate a PDF, and email it. This routine was ideal for automation because the inputs were consistent and the output format never changed.
+## The stack I use
 
-## Choose a tool  
-I evaluated a few options before settling on a combination of Python, Google Sheets, and the ReportLab library. Python handled the data extraction and PDF generation, Google Sheets stored the client information, and Zapier linked the triggers to the script. This stack cost nothing beyond the time I invested in learning the basics.
+I keep the toolset small so I can support what I sell.
 
-## Build the automation  
-1. **Set up a Google Sheet** with columns for client name, hourly rate, estimated hours, and email address.  
-2. **Create a Python script** that reads the sheet, computes the total amount, and uses ReportLab to produce a PDF invoice. The script runs on a free-tier Heroku app that wakes up on demand.  
-3. **Connect the sheet to the script** using a simple webhook. Whenever a new row is added, the webhook triggers the script via a Zapier “Catch Hook” action.  
-4. **Add an email step**: Zapier sends the generated PDF to the client’s address automatically.  
+- **Make.com** for the scenario builder and scheduling
+- **Google Sheets** as the lightweight database
+- **Gmail** and **Slack** for outbound notifications
+- **Airtable** when a client needs relational data instead of flat rows
 
-The entire flow takes less than five minutes to set up and runs without further manual input.
+I avoid custom code unless absolutely necessary. No-code platforms let me hand off the scenario to the client, and they can tweak simple filters without breaking the logic.
 
-## Measure the impact  
-Since launching the automation, I have processed an average of fifteen invoices each day. The time saved amounts to roughly ten hours of work each cycle, allowing me to focus on higher‑value activities such as client outreach and skill development. The revenue generated from these invoices is approximately five hundred dollars per cycle, which adds a steady boost to my overall earnings.
+## A concrete example
 
-## One honest limitation  
-The main trade‑off is the initial setup time required to learn the tools and write the script. For someone without any programming background, the learning curve can be steep, and the first few attempts may take days to debug. This upfront investment is the primary barrier to entry, but once the pipeline is stable, the ongoing maintenance is minimal.
+One of my repeatable offers is a lead-intake automation. Here is exactly how it works:
 
-## Scaling the side hustle  
-After the first automation proved reliable, I replicated the pattern for other repetitive tasks:  
-- **Content scheduling**: A Make scenario pulls article ideas from Airtable, creates draft posts in Notion, and publishes them to WordPress at a set time.  
-- **Lead enrichment**: A Zapier workflow adds new leads from a landing page to a CRM, enriches them with data from Hunter.io, and assigns them to a sales pipeline.  
+1. A client’s website form drops a new row into a Google Sheet.
+2. Make watches that sheet for new rows.
+3. The scenario validates the email format and enriches the record with company data.
+4. It creates a draft in Gmail with a personalized first line pulled from the sheet.
+5. It posts a summary to a private Slack channel.
+6. It writes the status back to the sheet so the client sees “Contacted” instead of “New.”
 
-Each new automation follows the same three‑step structure: define the task, choose compatible tools, and connect them with a trigger. The consistency of the process makes it easy to add more automations without reinventing the wheel.
+I charged $900 for that build. It took two days including one revision round. The client now runs it weekly without logging into Make.
 
-## Final thoughts  
-Automation side hustles offer a tangible way to convert time spent on mundane chores into extra income. By focusing on a single repeatable task, selecting a modest toolset, and building a simple trigger‑action flow, you can create a self‑sustaining revenue stream. The key is to start small, iterate quickly, and be prepared for the initial learning effort that comes with any new technical skill.
+## How I find work
+
+I do not bid on general freelance marketplaces. The competition there races to the bottom on price. Instead, I join niche Slack communities and Discord servers for agency owners, e-commerce operators, and real estate teams. I offer a free 15-minute audit: I screen-share their current manual process, point out where data is copied by hand, and quote a flat fee to remove that step.
+
+One audit turned into a $1,200 project plus a $200 monthly maintenance retainer. The retainer covers fixing broken connections when an API changes, which happens more often than you would expect.
+
+## Pricing structure
+
+I price by outcome, not by hour.
+
+- **Simple sync**: $400–$700 flat
+- **Multi-app workflow with conditional logic**: $900–$1,500 flat
+- **Monthly maintenance**: $150–$300 per month, depending on how many scenarios I monitor
+
+Flat fees protect me if I finish faster than estimated. They also make it easy for clients to approve the expense without tracking my time.
+
+## The honest limitation
+
+Automations break. A platform changes its authentication method, an API rate limit drops, or a spreadsheet column gets renamed, and the scenario stops running. Clients often expect those fixes to be free because “it used to work.” I now write maintenance terms into every contract so I am not working for free when a third-party service updates its backend.
+
+If you can tolerate that maintenance overhead, automation side hustles scale well because you build the logic once and sell the same pattern to multiple clients with minor adjustments.
