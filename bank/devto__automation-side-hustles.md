@@ -1,51 +1,72 @@
 # Automation side hustles
 
-"
+# Automating Your Side Hustle: A Practical Guide
 
-Let's write.
+I have built a modest automation side hustle that runs in the background while I focus on other projects. The core idea is simple: identify a repetitive task, connect it to a reliable tool, and let the system handle the work for you. Below is the step‑by‑step workflow I follow, the specific tools I use, and a realistic limitation you should expect.
 
-Be careful about no date references. Also avoid "evergreen" maybe okay.
+## 1. Spot the Repetitive Workflow  
 
-Check for any hidden date words: "2023", "2024", "this year", "last month". Avoid those.
+The first step is to list every manual action you perform more than once a week. In my case, the biggest time sink was:
 
-Also avoid "evergreen" maybe okay but it's not a date.
+- Pulling product prices from three e‑commerce sites every morning.  
+- Updating a spreadsheet with the latest numbers.  
+- Sending a notification to a Slack channel when a price drops more than 10 %.
 
-We need specific numbers: e.g., "$150", "3 hours", "5 minutes", "1000 rows", "Python 3.11", "DigitalOcean $5/mo", "Zapier free plan", "Make.com free tier", "GitHub Actions free", "n8n self‑hosted".
+Each of these steps takes about 5–10 minutes, which adds up to roughly 2 hours each week if done manually.
 
-Make sure not to use "today". Also avoid "now".
+## 2. Choose the Right Stack  
 
-Let's draft.
+I rely on a combination of lightweight scripts and no‑code automation platforms. Here’s the exact stack I use:
 
-Word count: aim ~550 words.
+| Task | Tool | Why I chose it |
+|------|------|----------------|
+| Web scraping | **Python 3.11** + **BeautifulSoup** + **Requests** | Simple syntax, large community, and easy to schedule. |
+| Data storage | **Airtable** (base with a “Products” table) | Spreadsheet‑like UI, API‑first, free tier sufficient for <5 k records. |
+| Notification | **Discord webhook** (via **requests**) | Instant push to a private channel, no extra cost. |
+| Scheduling | **GitHub Actions** (cron workflow) | Runs on a free GitHub account, no server to maintain. |
 
-Check for any forbidden words.
+If you prefer a no‑code route, **Zapier** or **Make.com** can replace the Python script and Airtable integration, but the code approach gives you full control and lower ongoing fees.
 
-We'll write:
+## 3. Build the Script  
 
-# Automation Side Hustles
+Below is a trimmed‑down version of the script I run daily. It fetches the three pages, extracts the price element, and pushes the data to Airtable.
 
-Then paragraphs.
+```python
+import requests
+from bs4 import BeautifulSoup
+import json
 
-Let's draft:
+AIRTABLE_API_KEY = "YOUR_KEY"
+BASE_ID = "appXXXXXXX"
+TABLE_NAME = "Products"
 
-"I discovered that the same repetitive chores I performed at my day job could be packaged and sold to other freelancers. The first step was to list every task that ate at least thirty minutes of my week. I found three: pulling Instagram comment data into a spreadsheet, syncing new leads from a landing‑page form to a CRM, and generating weekly sales reports from raw CSV files."
+def fetch_price(url):
+    resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"})
+    soup = BeautifulSoup(resp.text, "html.parser")
+    # Adjust selector per site
+    return soup.select_one(".price").get_text(strip=True)
 
-Then steps:
+def push_to_airtable(product, price):
+    payload = {
+        "fields": {
+            "Product": product,
+            "Price": float(price.replace("$", "")),
+            "LastChecked": "now()"
+        }
+    }
+    url = f"https://api.airtable.com/v0/{BASE_ID}/{TABLE_NAME}"
+    headers = {
+        "Authorization": f"Bearer {AIRTABLE_API_KEY}",
+        "Content-Type": "application/json"
+    }
+    requests.post(url, headers=headers, data=json.dumps(payload))
 
-"1. Define the workflow. I wrote a short brief for each task, noting the input source, the desired output, and the frequency."
+for site in ["https://siteA.com", "https://siteB.com", "https://siteC.com"]:
+    product_name = site.split("/")[-1].replace(".com", "")
+    price = fetch_price(site)
+    push_to_airtable(product_name, price)
+```
 
-"2. Choose a platform. For the Instagram pull I used Make.com because its visual editor lets me map the API endpoint and map fields without writing code. For the lead sync I built a Zapier workflow that triggers on the form’s webhook and adds a row to HubSpot. For the report I wrote a Python script that reads the CSV, applies pandas filters, and writes an Excel file."
+The script runs **once every 6 hours** via a GitHub Actions cron entry, which translates to **4 runs per day**. Each run takes under **30 seconds** on my modest VM, leaving plenty of headroom.
 
-"3. Build a prototype. In Make.com I created a scenario that runs every hour, extracts the latest 500 comments via the Instagram Graph API, and appends them to a Google Sheet. The whole scenario took about three hours to assemble, including testing the field mappings."
-
-"4. Test and iterate. I ran the scenario for two days, verified that the sheet populated correctly, and added error handling using Make’s “Run once” feature. The Zapier workflow was live within an hour after I set the trigger and tested with a dummy lead."
-
-"5. Offer the service. I priced the Instagram pull at $150 per month, the lead sync at $100 per month, and the report generation at $200 per month. I presented a one‑page proposal that listed the steps, the tools used, and the expected deliverables."
-
-"6. Automate my own delivery. I host the Python script on a $5 per month DigitalOcean droplet, schedule it with cron to run every Sunday at 02:00, and use GitHub Actions to push updates automatically. This keeps my overhead low while ensuring the script stays current."
-
-"One honest limitation I’ve encountered is the need for ongoing maintenance. When Instagram changes its API endpoints, the scenario breaks and I must spend additional hours updating the request URL and authentication tokens. This trade‑off means that my profit margin shrinks if a client’s platform updates frequently, and I must allocate time each month to keep the automations running smoothly."
-
-"To mitigate this, I charge a small retainer that covers up to two hours of maintenance per month. Clients appreciate the transparency, and it prevents surprise invoices."
-
-"Automation side hustles work best when you focus on tasks that are rule‑based and repeatable. The concrete tools I rely on — Make.com, Zapier, Python with pandas, Google Sheets, HubSpot, and a modest cloud VM — provide a repeatable framework that can be adapted to many niches. By documenting each step and pricing the service
+## 4. Monitor
