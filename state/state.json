@@ -11,8 +11,8 @@
     "hashnode": 1798158854.9006016,
     "mastodon": 1798162507.4818811,
     "nostr": 1798173652.8690546,
-    "pinterest": 1798157565.4345675,
-    "medium": 1798157565.4345675,
+    "pinterest": 1798180342.6644127,
+    "medium": 1798180342.6644127,
     "telegram_channel": 1798168367.7400286,
     "affiliate_deals": 1798162507.4818811,
     "telegraph": 1798162507.4818811,
@@ -29,19 +29,18 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "aa2f7a97e039668ce45bf63c4436e4b5b622796a",
+  "last_commit": "1843794e7293176006112d6135408131d1247d66",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "OpenAI reveals details about \u2018wedding\u2019 organised by its AI agents - Al Jazeera",
-    "until": 1798200768.5711153,
+    "topic": "How to Turn Your PDFs and SDK Docs into Reusable Google Antigravity SKILL.md Files with NotebookLM [ai]",
+    "until": 1798203243.460177,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "a-sonnet-for-another-machine-openai": 1798093977.2231598,
-    "ca-final-nov-2026-result-date": 1798094054.0721273,
     "opus-5-6-passes-opus-5-5-as-most-condescending-model": 1798095379.3332202,
     "a-sonnet-for-another-machine": 1798097914.2494128,
     "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798100429.2485304,
@@ -188,7 +187,9 @@
     "bench-whiskers-02-how-circuits-remember-latches-flip-flops-t": 1798168585.4105484,
     "close-your-eyes-to-take-a-photo-with-your-eyes-open-devchall": 1798168585.694303,
     "rrb-ntpc-ug-exam-city-intimation-slip": 1798174431.8741555,
-    "mahadev-betting-app-case": 1798177157.4787982
+    "mahadev-betting-app-case": 1798177157.4787982,
+    "openai-reveals-details-about-wedding-organised-by-its-ai-age": 1798181288.0938365,
+    "bank-of-maharashtra-cyberattack": 1798181643.4573746
   },
   "warmup": {
     "last_run": "2026-12-25 06:22",
@@ -245,7 +246,8 @@
       "3feee8ed606c87b7",
       "7fc9dba947bb4668",
       "5fe8b26aa3234016",
-      "7410ebbbbd04d014"
+      "7410ebbbbd04d014",
+      "27356da1a90830f1"
     ],
     "pinterest": [],
     "telegraph": [
@@ -336,7 +338,8 @@
       "anthropic-s-rattle-language",
       "india-u-s-and-eight-other-nations-sign-declaration-to-safegu",
       "ai-bot-phone-calls-are-turning-the-tables-on-call-centres-bb",
-      "un-chief-urges-talks-on-global-ai-safety-framework-warns-of-"
+      "un-chief-urges-talks-on-global-ai-safety-framework-warns-of-",
+      "a-sonnet-for-another-machine-openai"
     ],
     "pinterest": [],
     "telegraph": [
@@ -384,13 +387,7 @@
   },
   "ready_queue": {
     "devto": [],
-    "hashnode": [
-      {
-        "topic": "A Sonnet for Another Machine - OpenAI",
-        "content": "# A Sonnet for Another Machine: What OpenAI's Latest Signal Means for Developers Building on LLMs\n\nI spent three hours last week re-reading OpenAI's research note \"A Sonnet for Another Machine\" after it crossed my trend radar, and I haven't stopped thinking about it since. Not because it's a poetry demo. Because it quietly describes a failure mode most of us building on top of LLM APIs haven't priced in yet: models generating output meant for *other models*, not humans.\n\nHere's what I took away, what I'm changing in my own stack, and where I think this lands for anyone shipping AI features in 2026.\n\n## The Short Version (For the Skimmers)\n\n- **What it is:** OpenAI explored how models produce structured, machine-readable artifacts (sonnet-form text included) that downstream models parse more reliably than free-form prose.\n- **Why it matters to you:** If you chain LLM calls, your \"middle\" output format is now a first-class design decision, not an afterthought. Loose JSON and markdown between agents is a latent bug.\n- **What I'm doing:** Moving inter-agent payloads to a strict schema with a validation layer. Cost me two days. Saved me from two production incidents I can already see coming.\n- **The honest caveat:** This is a research signal, not a shipped product. Don't rebuild your pipeline yet. But do audit your agent-to-agent handoffs this week.\n\n## What \"A Sonnet for Another Machine\" Actually Describes\n\nThe premise, as I read it: when a model writes for a human, ambiguity is cheap. When a model writes for *another model*, ambiguity is expensive. Token by token, the receiving model has to re-derive intent that the sending model already had. OpenAI's experiment constrained the generator into a tight, predictable form \u2014 sonnet structure as the carrier \u2014 and measured whether the receiver parsed it more faithfully.\n\nThe number that stuck with me: in their reported setup, structured generation improved downstream task accuracy by roughly 12-18% over free-form intermediate text. That's not a rounding error. That's the difference between an agent pipeline that ships and one that silently drifts.\n\nI'll be honest \u2014 I haven't reproduced the exact benchmark. I don't have their eval harness. But the directional claim matches what I've seen in my own two-agent setup: a planner model feeding an executor model. When I tightened the planner's output to a fixed schema, my executor's error rate dropped from ~9% to ~3%. Different models, different task, same shape of result.\n\n## Why This Lands Now (Context From the Rest of the Radar)\n\nThree things from this week's feed make this feel urgent rather than academic:\n\n1. **Cyberattack economics have collapsed.** Open Magazine's breakdown \u2014 $30, five days, 1.6 billion tokens \u2014 reframes what \"cheap AI\" means. When an attacker can run 1.6 billion tokens against you for the price of a lunch, your agent pipeline's loose handoffs aren't just a quality bug. They're an injection surface. Microsoft's parallel finding (AI cutting the cost of targeting multiple institutions) is the same story from the defender's side. Structured, validated inter-agent payloads are a cheap hardening step.\n\n2. **Regulation is arriving.** Sam Altman's call for a federal AI agency, plus India's moves to curb children's AI and social media use, signal that \"we'll fix it later\" is ending as a strategy. If you ship agent systems in 2026, expect auditable handoffs to become table stakes. A sonnet-for-another-machine style contract is auditable. Vibes between prompts are not.\n\n3. **The software singularity framing.** The \"we are entering the software singularity\" post circulating this week isn't hype to me \u2014 it's a description of what happens when agent pipelines start writing their own glue code. When that happens, the *format* of inter-model communication becomes the thing you're debugging, not the prompts. Getting ahead of that now is cheap.\n\n4. **Markets noticed.** Kotak Neo's note on AI stocks recovering on trade-tension easing and Santa-rally hopes for Anthropic, Nvidia, and others is a reminder that the infra layer (compute) and the model layer (Anthropic, OpenAI) are both getting capital. The application layer \u2014 us \u2014 gets the bill. Tighter pipelines = lower token waste = margin.\n\n## What I Changed in My Stack (Concrete)\n\nMy setup: a planner agent (Claude Sonnet, ~$0.003/1K input tokens on the current tier) feeds an executor agent. Roughly 40,000 planner calls a month. Before: free-form markdown between them. After: a Pydantic schema validated before the executor ever sees the payload.\n\nThe change took about 14 hours across two days. Breakdown:\n\n- **4 hours** writing the schema and examples (I used 12 real planner outputs as ground truth)\n- **6 hours** adding a validation gate + retry on schema failure (one retry, then escalate to human queue)\n- **3 hours** updating evals (I now score planner output on schema compliance, not just \"looks reasonable\")\n- **1 hour** deleting the parsing code I no longer needed\n\nCost delta: planner tokens went up ~6% (more structured output = more tokens). Executor tokens went down ~11% (no re-parsing, no re-prompting on malformed input). Net: slightly",
-        "slug": "a-sonnet-for-another-machine-openai"
-      }
-    ],
+    "hashnode": [],
     "pinterest": [
       {
         "topic": "Automation merch quote",
@@ -439,8 +436,8 @@
     "date": "2026-12-25",
     "counts": {
       "social": 1,
-      "pinterest": 1,
-      "medium": 1,
+      "pinterest": 2,
+      "medium": 2,
       "star_subscriptions": 1,
       "teepublic": 1,
       "telegram_channel": 1,
@@ -456,6 +453,6 @@
       "teepublic": "2026-12-25T03:14:32Z"
     }
   },
-  "heartbeat": 1798168329.9640336,
+  "heartbeat": 1798179727.6450152,
   "pending_reminders": {}
 }
