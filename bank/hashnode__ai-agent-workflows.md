@@ -1,55 +1,51 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows That Run Without Babysitting
+# Building AI Agent Worksheets That Run Without Me
 
-I started building agent workflows after losing an entire afternoon to manual data entry between five different tools. The system I use now has four parts: a trigger, a planner, a set of tools, and a router that decides when to stop.
-
-Here is how I structure it, what breaks, and where I draw the line.
+I once spent six hours every Monday copying CRM rows into a spreadsheet, researching each lead, drafting outreach, and logging the results. I replaced that manual loop with an agent workflow that reads a new lead, decides what to do with it, writes a message, and waits for my approval before sending anything. It is not magic. It is a graph of LLM calls with hard guardrails, and it runs the same way whether I am awake or asleep.
 
 ## What I mean by an agent workflow
 
-A basic prompt chain runs top to bottom. An agent workflow loops. It looks at the output of one step, decides which tool to call next, and can repeat that cycle until a condition is met.
+A single prompt is a request. An agent workflow is a loop where a model chooses which tool to use next based on the output of the previous tool. I treat it like a very junior employee who can read documents, call APIs, and write drafts, but who needs a manager to sign off before anything goes live.
 
-I use this for tasks that have clear inputs, multiple possible paths, and a defined finish line. Examples: triaging incoming support tickets, enriching lead records, or drafting weekly summaries from scattered notes.
+The core loop I build looks like this:
 
-## The stack I run
+1. **Intent** – Incoming data arrives (form submission, email, webhook).
+2. **Plan** – The model lists the steps needed to handle it.
+3. **Act** – It calls one tool: scrape a website, query a database, or draft text.
+4. **Observe** – It reads the tool result and decides if the task is done or if another tool is needed.
+5. **Decide** – Repeat or hand off to a human.
+
+I cap this loop at five iterations. Without a hard stop, a model can spiral into endless tool calls that cost money and never finish.
+
+## The stack I actually use
+
+I do not chase the newest framework. I use tools with stable APIs and good error logging:
 
 - **Language:** Python
-- **Orchestration:** LangGraph (state machines for agents)
-- **Models:** Anthropic Claude or OpenAI GPT, depending on which handles the task better; I keep the model choice behind an interface so I can swap it without rewriting the graph
-- **Memory:** Chroma vector database for short-term context
-- **Actions:** SMTP for email, Slack API for notifications, and a CRM API for record updates
+- **Orchestration:** LangGraph or CrewAI, depending on whether I need strict state machine control (LangGraph) or role-based agents (CrewAI)
+- **Models:** GPT-4o for classification and routing, Claude 3 Sonnet for long-form drafting
+- **Memory:** PostgreSQL with pgvector for storing past outcomes
+- **Triggers:** n8n or a lightweight FastAPI webhook
+- **Notifications:** Slack incoming webhook for approval requests
+- **Email:** SendGrid API, only after a manual approve button is clicked
 
-I pin specific model versions in production. Drift breaks workflows more often than bad prompts.
+## A concrete example: inbound lead qualification
 
-## The anatomy of one workflow
+Here is the exact workflow I run for new website leads:
 
-I built a support-ticket workflow that runs like this:
+**Step 1: Trigger.** A form submission hits a webhook with name, email, company, and message.
 
-1. **Trigger.** A webhook fires when a new ticket arrives. The payload includes subject, body, customer tier, and timestamp.
-2. **Classifier agent.** Reads the ticket and assigns a category: billing, technical, feature request, or spam. It outputs a category and a confidence score.
-3. **Router.** If confidence is below 0.8, the ticket goes to a human queue. If it is spam, the workflow ends. Otherwise, it routes to the matching specialist agent.
-4. **Research agent.** Queries the vector database for past tickets and documentation. It makes up to three retrieval calls, then stops even if it has not found a perfect match.
-5. **Draft agent.** Writes a response using the retrieved context. Temperature set to 0.2. Max output 600 tokens.
-6. **Review gate.** For high-tier customers, a human reviews the draft. For standard tier, an automated rules checker scans for forbidden phrases and PII.
-7. **Action agent.** Sends the reply via email API and updates the ticket status. If the send fails, it retries up to three times with exponential backoff, then alerts me in Slack.
+**Step 2: Research.** The agent scrapes the company website (timeout: 30 seconds) and feeds the text plus the lead message into a classification prompt. Temperature: 0.2. It outputs a JSON object with `fit_score` (1–10), `reason`, and `recommended_action`.
 
-The whole run takes between 8 and 25 seconds. Most tickets complete in two agent hops.
+**Step 3: Branch.** If `fit_score` is below 6, the agent tags the lead as low-priority in Airtable and ends. If it is 6 or higher, it moves to drafting.
 
-## Numbers I track
+**Step 4: Draft.** A second model call writes a short, personalized email. Temperature: 0.7. It must include the lead’s name, one specific detail from their website, and a clear call to action. The output is validated against a JSON schema before it is saved.
 
-- **Max retries per tool call:** 3
-- **Tool call timeout:** 30 seconds
-- **Context window per agent turn:** 4000 tokens
-- **Tool calls per workflow:** 2 to 5
-- **Human review rate:** about 15 percent of tickets
+**Step 5: Human gate.** A Slack message posts to a private channel with the draft, the fit score, and two buttons: Approve and Reject. Nothing is sent until someone clicks Approve.
 
-If a workflow exceeds five tool calls, I treat it as a failure and escalate. Long chains increase cost and latency without improving accuracy.
+**Step 6: Execute and log.** On approval, SendGrid sends the email. The result (sent, bounced, error) is written to PostgreSQL. Total cost per lead is roughly $0.04 to $0.08 in API tokens, depending on website length.
 
-## Where it breaks
+## One honest limitation
 
-The honest limitation is state management. Agents lose context fast. If a workflow spans more than a few steps or waits overnight for a human reply, the agent forgets earlier decisions unless I explicitly write state to a database and reload it at each step. I now treat every agent turn as stateless and pass a structured context object through the graph. That adds boilerplate, but it prevents the kind of silent failures that make agents untrustworthy.
-
-## A checklist before you deploy
-
-- Define the stop condition. An agent without a clear ending will loop until you hit your API
+These workflows are non-deterministic. Give
