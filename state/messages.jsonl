@@ -1,8 +1,3 @@
-{"type": "teepublic_batch", "id": "teepublic", "work": "teepublic", "detail": "4 designs: A TeePublic print-on-demand store that u ...", "ts": "2026-12-25T03:14:19Z"}
-{"type": "drafted", "id": "teepublic", "work": "teepublic", "detail": "TeePublic design x4", "ts": "2026-12-25T03:14:19Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-25T03:14:32Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-25T03:14:32Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-25T03:14:32Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-25T03:14:32Z"}
 {"type": "evergreen_topic", "id": "telegram_channel", "work": "telegram_channel", "detail": "work ke evergreen topics me se naya: Tool recommendations", "ts": "2026-12-25T03:14:32Z"}
 {"type": "campaign_start", "id": "telegram_channel", "work": "telegram_channel", "detail": "topic: Tool recommendations - 6h window, sab content works isko use karenge", "ts": "2026-12-25T03:14:32Z"}
@@ -398,3 +393,8 @@
 {"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: AI in India: Why the Humanities Must Shape Its Future - Fron) - post BLOCK", "ts": "2026-12-25T08:34:05Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI in India: Why the Humanities Must Shape Its Fut", "ts": "2026-12-25T08:34:05Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-25T08:34:25Z"}
+{"type": "survival_bake_reject", "id": "devto", "work": "devto", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2026-12-25T08:35:23Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-25T08:35:30Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: nagaland state lottery result) - post BLOCK", "ts": "2026-12-25T08:35:31Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): nagaland state lottery result", "ts": "2026-12-25T08:35:31Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-25T08:35:33Z"}
