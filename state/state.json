@@ -42,22 +42,6 @@
     ]
   },
   "topic_blocklist": {
-    "top-instagram-live-views-in-india": 1798130443.1923096,
-    "judge-bans-meta-glasses-in-the-netherlands": 1798131401.200179,
-    "earthquake-chandigarh": 1798131552.68266,
-    "a-gemini-agent-that-watches-your-stripe-dashboard-for-failed": 1798131627.1613789,
-    "a-gemini-agent-that-auto-fixes-failed-stripe-payments-using-": 1798131706.4290724,
-    "the-night-sky-will-change-dramatically-if-spacex-launches-1-": 1798131709.0012991,
-    "a-low-cost-self-hosting-ai-driven-content-scheduler-that-plu": 1798131767.2740757,
-    "a-bluesky-notification-filter-that-only-surfaces-dms-from-fo": 1798131868.9027634,
-    "a-make-com-scenario-that-watches-your-bluesky-mentions-for-t": 1798131942.8672607,
-    "a-bluesky-auto-responder-that-converts-mentions-into-gumroad": 1798132063.592466,
-    "a-bluesky-starter-pack-generator-that-scrapes-your-gumroad-l": 1798132166.9859498,
-    "bluesky-digest-agent-that-turns-weekly-engagement-into-paid-": 1798132272.589924,
-    "a-flip-bot-that-scans-local-classifieds-for-underpriced-elec": 1798132403.8027916,
-    "an-n8n-workflow-that-watches-etsy-digital-inventory-writes-a": 1798132483.4711335,
-    "a-notion-template-that-auto-invoices-freelance-clients-via-z": 1798132698.1374197,
-    "king-review-bollywood-s-emperor-shah-rukh-khan-has-no-clothe": 1798133446.450961,
     "an-ai-bot-that-scrapes-local-gig-boards-auto-generates-propo": 1798135699.7454991,
     "qazi-touqeer-bigg-boss": 1798135701.4466097,
     "be-ikta-vs-eski-ehirspor": 1798135704.6378677,
@@ -159,7 +143,8 @@
     "ai-could-be-the-smartphone-of-the-new-era-says-anand-mahindr": 1798213184.375884,
     "replying-to-a-comment-is-much-harder-now-discuss": 1798213606.0787408,
     "elon-musk-s-advice-on-learning-finally-made-sense-to-me-prod": 1798214092.9691331,
-    "congress-candidate-list-2027-punjab": 1798216110.5404112
+    "congress-candidate-list-2027-punjab": 1798216110.5404112,
+    "opus-disagreed-with-my-decisions-changed-my-project-and-lied": 1798220477.8583696
   },
   "warmup": {
     "last_run": "2026-12-25 17:38",
