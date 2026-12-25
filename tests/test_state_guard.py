@@ -75,6 +75,16 @@ class StateGuardTest(unittest.TestCase):
             self.assertEqual(name, "earning-bot")
             self.assertEqual(email, "action@github.com")
 
+    def test_git_timeout_returns_retryable_result(self):
+        with patch.object(
+            state_guard.subprocess,
+            "run",
+            side_effect=subprocess.TimeoutExpired(["git", "push"], 120),
+        ):
+            result = state_guard._run(["git", "push"])
+        self.assertEqual(result.returncode, 124)
+        self.assertIn("timed out", result.stderr)
+
     def test_existing_identity_is_preserved(self):
         def run(args):
             if args[:3] == ["git", "config", "--get"]:
@@ -98,6 +108,49 @@ class StateGuardTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             state_guard._merge_json_value({"pointer": 1}, {"pointer": 2}, {"pointer": 3}, "state/test.json.pointer")
 
+    def test_json_merge_preserves_concurrent_brain_counters_and_cooldowns(self):
+        base = {
+            "cursor": 1,
+            "usage": {"router9": {"date": "2026-12-25", "calls": 10, "ok": 5, "fail": 5}},
+        }
+        local = {
+            "cursor": 2,
+            "usage": {"router9": {"date": "2026-12-25", "calls": 12, "ok": 6, "fail": 6}},
+        }
+        remote = {
+            "cursor": 3,
+            "usage": {"router9": {"date": "2026-12-25", "calls": 13, "ok": 5, "fail": 8}},
+        }
+        merged = state_guard._merge_json_value(base, local, remote, "state/brain_load.json")
+        self.assertEqual(merged["cursor"], 3)
+        self.assertEqual(merged["usage"]["router9"]["calls"], 15)
+        self.assertEqual(merged["usage"]["router9"]["ok"], 6)
+        self.assertEqual(merged["usage"]["router9"]["fail"], 9)
+        cooldown = state_guard._merge_json_value(
+            {"blockrun": 100}, {"blockrun": 200}, {"blockrun": 150}, "state/brain_cooldowns.json"
+        )
+        self.assertEqual(cooldown["blockrun"], 200)
+        deleted_vs_updated = state_guard._merge_json_value(
+            {"blockrun": 100}, {}, {"blockrun": 150}, "state/brain_cooldowns.json"
+        )
+        self.assertEqual(deleted_vs_updated["blockrun"], 150)
+        dated = state_guard._merge_json_value(
+            {"usage": {"router9": {"date": "2026-12-24"}}},
+            {"usage": {"router9": {"date": "2026-12-25"}}},
+            {"usage": {"router9": {"date": "2026-12-26"}}},
+            "state/brain_load.json",
+        )
+        self.assertEqual(dated["usage"]["router9"]["date"], "2026-12-26")
+
+    def test_json_merge_uses_latest_warmup_and_agent_timestamps(self):
+        base = {"warmup": {"last_run": "2026-12-25 08:00"}, "last_run": {"article": 10}, "retry_after": {}}
+        local = {"warmup": {"last_run": "2026-12-25 09:00"}, "last_run": {"article": 12}, "retry_after": {"social": 100}}
+        remote = {"warmup": {"last_run": "2026-12-25 08:30"}, "last_run": {"article": 11}, "retry_after": {"social": 200}}
+        merged = state_guard._merge_json_value(base, local, remote, "state/state.json")
+        self.assertEqual(merged["warmup"]["last_run"], "2026-12-25 09:00")
+        self.assertEqual(merged["last_run"]["article"], 12)
+        self.assertEqual(merged["retry_after"]["social"], 200)
+
     def test_jsonl_append_merge_preserves_both_sides(self):
         merged = state_guard._merge_jsonl_text(
             "state/messages.jsonl",
@@ -106,6 +159,20 @@ class StateGuardTest(unittest.TestCase):
             '{"n": 1}\n{"n": 3}\n',
         )
         self.assertEqual([json.loads(line)["n"] for line in merged.splitlines()], [1, 2, 3])
+
+    def test_jsonl_merge_preserves_rows_when_both_sides_trimmed_base(self):
+        base = "".join(json.dumps({"n": n}) + "\n" for n in (1, 2, 3))
+        local = "".join(json.dumps({"n": n}) + "\n" for n in (2, 3, 4))
+        remote = "".join(json.dumps({"n": n}) + "\n" for n in (3, 5))
+        merged = state_guard._merge_jsonl_text("state/messages.jsonl", base, local, remote)
+        self.assertEqual([json.loads(line)["n"] for line in merged.splitlines()], [2, 3, 4, 5])
+
+    def test_jsonl_arbitrary_row_deletion_still_fails_closed(self):
+        base = '{"n": 1}\n{"n": 2}\n{"n": 3}\n'
+        local = '{"n": 1}\n{"n": 3}\n{"n": 4}\n'
+        remote = '{"n": 1}\n{"n": 2}\n{"n": 3}\n{"n": 5}\n'
+        with self.assertRaises(ValueError):
+            state_guard._merge_jsonl_text("state/messages.jsonl", base, local, remote)
 
     def test_manifest_merge_updates_existing_video_and_preserves_new_videos(self):
         base = [{"campaign": "Reach", "video_id": "v1", "status": "ready_to_post", "warnings": []}]

@@ -67,6 +67,29 @@ class BrainChainTest(unittest.TestCase):
         loyal.assert_awaited_once()
         ollama.assert_not_awaited()
 
+    def test_reserve_skips_cooldown_but_preserves_force_fallback(self):
+        pollinations = AsyncMock(return_value="should-not-run")
+        kilo = AsyncMock(return_value="reserve text")
+        with (
+            patch.object(llm, "_ONLINE_CHAIN", ()),
+            patch.object(llm, "_RESERVE_BRAINS", ("pollinations", "kilo")),
+            patch.object(llm, "_RESERVE_BANK_2", ()),
+            patch.object(llm, "_OFFLINE_CHAIN", ()),
+            patch.dict(llm._BRAIN_CALLS, {"pollinations": pollinations}),
+            patch.object(llm, "_kilo", new=kilo),
+            patch.object(llm, "_cooldown_ok", side_effect=lambda name: name != "pollinations"),
+            patch.object(llm, "_budget_left", return_value=True),
+            patch.object(llm, "_record_call"),
+            patch.object(llm, "_spawn_prewarm"),
+            patch("skill_loader.append", return_value="system"),
+            patch("errorbox.record_event"),
+        ):
+            result = asyncio.run(llm.brain("test"))
+        self.assertEqual(result, "reserve text")
+        pollinations.assert_not_awaited()
+        kilo.assert_awaited_once()
+        self.assertTrue(kilo.await_args.kwargs["force"])
+
     def test_groq_big_uses_big_model(self):
         with (
             patch.object(llm, "_groq", new=AsyncMock(return_value="text")) as groq,

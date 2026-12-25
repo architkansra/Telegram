@@ -7,6 +7,7 @@ import os
 import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 
 CONFLICT = re.compile(rb"^(?:<<<<<<< |>>>>>>> |=======$)", re.M)
 
@@ -66,7 +67,10 @@ def validate_tree(roots=("state", "bank")):
 
 
 def _run(args):
-    return subprocess.run(args, capture_output=True, text=True, timeout=120)
+    try:
+        return subprocess.run(args, capture_output=True, text=True, timeout=120)
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(args, 124, stdout="", stderr="git command timed out")
 
 
 def _output(result):
@@ -103,6 +107,40 @@ def _show(revision, path):
     return result.stdout
 
 
+def _is_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _timestamp_value(value):
+    if _is_number(value):
+        return float(value)
+    if not isinstance(value, str) or not value.strip():
+        return None
+    text = value.strip()
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S"):
+            try:
+                parsed = datetime.strptime(text, fmt)
+                break
+            except ValueError:
+                parsed = None
+        if parsed is None:
+            return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.timestamp()
+
+
+def _merge_timestamp(local, remote):
+    local_value = _timestamp_value(local)
+    remote_value = _timestamp_value(remote)
+    if local_value is None or remote_value is None:
+        return _MISSING
+    return local if local_value >= remote_value else remote
+
+
 def _merge_json_value(base, local, remote, path):
     if local == remote:
         return local
@@ -110,6 +148,41 @@ def _merge_json_value(base, local, remote, path):
         return remote
     if remote == base:
         return local
+    normalized_path = path.replace("\\", "/")
+    if ".usage." in normalized_path and normalized_path.rsplit(".", 1)[-1] in {"calls", "ok", "fail"}:
+        if _is_number(local) and _is_number(remote):
+            if _is_number(base) and (local < base or remote < base):
+                return max(local, remote)
+            if _is_number(base):
+                return local + remote - base
+            return local + remote
+    if normalized_path.startswith("state/brain_cooldowns.json."):
+        values = [value for value in (local, remote) if value is not _MISSING]
+        if values and all(_is_number(value) for value in values):
+            return max(values)
+    if ".retry_after." in normalized_path:
+        values = [value for value in (local, remote) if value is not _MISSING]
+        if values and all(_timestamp_value(value) is not None for value in values):
+            if len(values) == 1:
+                return values[0]
+            merged = _merge_timestamp(local, remote)
+            if merged is not _MISSING:
+                return merged
+    if (
+        normalized_path.endswith(".last_run")
+        or ".last_run." in normalized_path
+        or (".usage." in normalized_path and normalized_path.endswith(".date"))
+    ):
+        merged = _merge_timestamp(local, remote)
+        if merged is not _MISSING:
+            return merged
+    if path.endswith((".update_offset", ".heartbeat")) and _is_number(local) and _is_number(remote):
+        return max(local, remote)
+    if normalized_path.endswith(".cursor") and "brain_load.json" in normalized_path and _is_number(local) and _is_number(remote):
+        return max(local, remote)
+    if ".warmup." in normalized_path and normalized_path.rsplit(".", 1)[-1] in {"spent", "queue_posts", "bank_posts"}:
+        if _is_number(local) and _is_number(remote):
+            return max(local, remote)
     if isinstance(local, dict) and isinstance(remote, dict):
         if base is not _MISSING and not isinstance(base, dict):
             raise ValueError(path)
@@ -137,8 +210,16 @@ def _merge_json_value(base, local, remote, path):
                     result.append(item)
             return result
         raise ValueError(path)
-    if path.endswith((".update_offset", ".heartbeat")) and isinstance(local, (int, float)) and isinstance(remote, (int, float)):
-        return max(local, remote)
+    if (
+        "manifest.jsonl" in normalized_path
+        and normalized_path.endswith(".status")
+        and isinstance(local, str)
+        and isinstance(remote, str)
+    ):
+        if {local, remote} == {"ready_to_post", "posted"}:
+            return "posted"
+        if {local, remote} == {"ready_to_post", "rejected"}:
+            return "rejected"
     raise ValueError(path)
 
 
@@ -146,6 +227,16 @@ def _jsonl_lines(text):
     if text is None:
         return []
     return [line for line in text.splitlines() if line.strip()]
+
+
+def _jsonl_rows(lines, path):
+    rows = []
+    for line in lines:
+        try:
+            rows.append(json.loads(line, object_pairs_hook=_unique_object))
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"{path}: invalid JSONL") from exc
+    return rows
 
 
 def _merge_manifest_rows(base_rows, local_rows, remote_rows, path):
@@ -175,6 +266,90 @@ def _merge_manifest_rows(base_rows, local_rows, remote_rows, path):
     return "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in output)
 
 
+def _jsonl_row_key(row, key_name):
+    if not isinstance(row, dict) or key_name not in row or row[key_name] in (None, ""):
+        return None
+    if key_name == "video_id":
+        return (key_name, str(row.get("campaign") or ""), str(row[key_name]))
+    return (key_name, str(row[key_name]))
+
+
+def _keyed_jsonl_mappings(rows, key_name):
+    mapping = {}
+    for row in rows:
+        key = _jsonl_row_key(row, key_name)
+        if key is None or key in mapping:
+            return None
+        mapping[key] = row
+    return mapping
+
+
+def _merge_keyed_jsonl_rows(base_rows, local_rows, remote_rows, key_name, path):
+    mappings = [_keyed_jsonl_mappings(rows, key_name) for rows in (base_rows, local_rows, remote_rows)]
+    if any(mapping is None for mapping in mappings):
+        return None
+    base_map, local_map, remote_map = mappings
+    keys = list(dict.fromkeys([*base_map, *local_map, *remote_map]))
+    output = []
+    for key in keys:
+        value = _merge_json_value(
+            base_map.get(key, _MISSING),
+            local_map.get(key, _MISSING),
+            remote_map.get(key, _MISSING),
+            f"{path}:{key_name}:{key[-1]}",
+        )
+        if value is not _MISSING:
+            output.append(value)
+    return "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in output)
+
+
+def _event_key(row):
+    return json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def _prefix_trim_start(base_rows, side_rows):
+    base_keys = [_event_key(row) for row in base_rows]
+    side_keys = [_event_key(row) for row in side_rows]
+    for start in range(len(base_keys)):
+        suffix = base_keys[start:]
+        if len(side_keys) >= len(suffix) and side_keys[: len(suffix)] == suffix:
+            return start
+    if not any(key in base_keys for key in side_keys):
+        return len(base_keys)
+    return None
+
+
+def _merge_event_rows(base_rows, local_rows, remote_rows):
+    mappings = []
+    for rows in (base_rows, local_rows, remote_rows):
+        mapping = {}
+        for row in rows:
+            mapping.setdefault(_event_key(row), row)
+        mappings.append(mapping)
+    base_map, local_map, remote_map = mappings
+    keys = list(dict.fromkeys([*base_map, *local_map, *remote_map]))
+    output = []
+    for key in keys:
+        if key in base_map and key not in local_map and key not in remote_map:
+            continue
+        row = local_map.get(key, remote_map.get(key, base_map.get(key)))
+        output.append(row)
+    return output
+
+
+def _trim_event_rows(path, rows):
+    if os.path.basename(path) not in {"messages.jsonl", "errors.jsonl"} or len(rows) <= 400:
+        return rows
+
+    def sort_key(item):
+        index, row = item
+        timestamp = _timestamp_value(row.get("ts")) if isinstance(row, dict) else None
+        return (timestamp is not None, timestamp or 0, index)
+
+    ordered = [row for _, row in sorted(enumerate(rows), key=sort_key)]
+    return ordered[-400:]
+
+
 def _merge_jsonl_text(path, base_text, local_text, remote_text):
     if local_text == remote_text:
         return local_text
@@ -184,28 +359,25 @@ def _merge_jsonl_text(path, base_text, local_text, remote_text):
         return local_text or ""
     if local_text is None or remote_text is None:
         raise ValueError(path)
-    base_lines = _jsonl_lines(base_text)
-    local_lines = _jsonl_lines(local_text)
-    remote_lines = _jsonl_lines(remote_text)
+    base_rows = _jsonl_rows(_jsonl_lines(base_text), path)
+    local_rows = _jsonl_rows(_jsonl_lines(local_text), path)
+    remote_rows = _jsonl_rows(_jsonl_lines(remote_text), path)
+    all_rows = [*base_rows, *local_rows, *remote_rows]
     if path.endswith("manifest.jsonl"):
-        try:
-            base_rows = [json.loads(line) for line in base_lines]
-            local_rows = [json.loads(line) for line in local_lines]
-            remote_rows = [json.loads(line) for line in remote_lines]
-        except (json.JSONDecodeError, TypeError) as exc:
-            raise ValueError(f"{path}: invalid JSONL") from exc
-        if all(
+        if not all(
             isinstance(row, dict) and row.get("campaign") and row.get("video_id")
-            for row in [*base_rows, *local_rows, *remote_rows]
+            for row in all_rows
         ):
-            return _merge_manifest_rows(base_rows, local_rows, remote_rows, path)
-    if local_lines[: len(base_lines)] == base_lines and remote_lines[: len(base_lines)] == base_lines:
-        merged = list(local_lines)
-        for line in remote_lines[len(base_lines) :]:
-            if line not in merged:
-                merged.append(line)
-        return "".join(line + "\n" for line in merged)
-    raise ValueError(path)
+            raise ValueError(path)
+        return _merge_manifest_rows(base_rows, local_rows, remote_rows, path)
+    for key_name in ("id", "video_id", "url"):
+        merged = _merge_keyed_jsonl_rows(base_rows, local_rows, remote_rows, key_name, path)
+        if merged is not None:
+            return merged
+    if _prefix_trim_start(base_rows, local_rows) is None or _prefix_trim_start(base_rows, remote_rows) is None:
+        raise ValueError(path)
+    merged_rows = _trim_event_rows(path, _merge_event_rows(base_rows, local_rows, remote_rows))
+    return "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in merged_rows)
 
 
 def _merge_conflicted_file(base_revision, local_revision, remote_revision, path):
@@ -216,10 +388,10 @@ def _merge_conflicted_file(base_revision, local_revision, remote_revision, path)
         raise ValueError(path)
     if path.endswith(".json"):
         try:
-            base = json.loads(base_text) if base_text is not None else _MISSING
-            local = json.loads(local_text) if local_text is not None else _MISSING
-            remote = json.loads(remote_text) if remote_text is not None else _MISSING
-        except (json.JSONDecodeError, TypeError) as exc:
+            base = json.loads(base_text, object_pairs_hook=_unique_object) if base_text is not None else _MISSING
+            local = json.loads(local_text, object_pairs_hook=_unique_object) if local_text is not None else _MISSING
+            remote = json.loads(remote_text, object_pairs_hook=_unique_object) if remote_text is not None else _MISSING
+        except (TypeError, ValueError) as exc:
             raise ValueError(f"{path}: invalid JSON") from exc
         merged = _merge_json_value(base, local, remote, path)
         if merged is _MISSING:
@@ -334,7 +506,10 @@ def sync(branch, paths, message):
         if pushed.returncode == 0:
             return 0
         output = _output(pushed)
-        if not any(token in output for token in ("non-fast-forward", "fetch first", "rejected")):
+        retryable = pushed.returncode == 124 or any(
+            token in output for token in ("non-fast-forward", "fetch first", "rejected")
+        )
+        if not retryable:
             print(output or "git push failed", file=sys.stderr)
             return 1
         fetched = _run(["git", "fetch", "origin", branch])

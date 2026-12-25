@@ -48,6 +48,21 @@ class FakeAsyncClient:
 
 
 class PipelineRegressionTest(unittest.TestCase):
+    def test_humanizer_uses_evolved_skill_without_os_scope_error(self):
+        import skill_loader
+
+        with tempfile.TemporaryDirectory() as tmp:
+            skill_dir = os.path.join(tmp, "skills")
+            os.makedirs(skill_dir)
+            with open(os.path.join(skill_dir, "humanizer.md"), "w", encoding="utf-8") as handle:
+                handle.write("evolved-humanizer-skill")
+            with (
+                patch.object(skill_loader, "STATE_DIR", tmp),
+                patch.object(skill_loader, "load", return_value="evolved-humanizer-skill"),
+                patch.object(llm, "_HUMANIZER_SKILL_CACHE", ""),
+            ):
+                self.assertEqual(llm._humanizer_system(), "evolved-humanizer-skill")
+
     def test_github_models_uses_current_generic_adapter(self):
         messages = [{"role": "user", "content": "hello"}]
         with (
@@ -424,6 +439,50 @@ class PipelineRegressionTest(unittest.TestCase):
             self.assertTrue(ok)
             self.assertTrue(os.path.exists(target))
             self.assertEqual(get_mock.call_count, 2)
+
+    def test_unavailable_video_does_not_trigger_cookie_retry(self):
+        result = subprocess.CompletedProcess(
+            [], 1, stdout="", stderr="exporting-youtube-cookies\nVideo unavailable. This content isn’t available."
+        )
+        self.assertFalse(clip_pipeline._cookie_related_failure(result))
+
+    def test_youtube_cookie_failure_retries_public_download_before_piped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            commands = []
+
+            def download(cmd, **kwargs):
+                commands.append(cmd)
+                if len(commands) == 1:
+                    return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="exporting-youtube-cookies")
+                with open(cmd[cmd.index("-o") + 1], "wb") as handle:
+                    handle.write(b"public-video")
+                return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+            def cut(cmd, **kwargs):
+                with open(cmd[-1], "wb") as handle:
+                    handle.write(b"clip")
+                return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+            with (
+                patch.object(clip_pipeline, "CLIPS_DIR", tmp),
+                patch.object(clip_pipeline, "MANIFEST_PATH", os.path.join(tmp, "manifest.jsonl")),
+                patch.object(clip_pipeline.config, "YOUTUBE_COOKIES", "cookie-data"),
+                patch.object(clip_pipeline, "_run_yt_dlp", side_effect=download),
+                patch.object(clip_pipeline, "_piped_download") as piped,
+                patch.object(clip_pipeline, "_compliance_drawtext", return_value=[]),
+                patch.object(clip_pipeline, "_ffmpeg_bin", return_value="ffmpeg"),
+                patch.object(clip_pipeline.subprocess, "run", side_effect=cut),
+                patch.object(clip_pipeline.campaign_compliance, "validate_clip", return_value=([], [])),
+            ):
+                result = clip_pipeline.make_clip(
+                    {"brand": "Test"},
+                    {"video_id": "public1", "title": "T", "url": "https://www.youtube.com/watch?v=public1"},
+                )
+            self.assertIsNotNone(result)
+            self.assertEqual(len(commands), 2)
+            self.assertIn("--cookies", commands[0])
+            self.assertNotIn("--cookies", commands[1])
+            piped.assert_not_called()
 
     def test_make_clip_falls_back_to_piped_when_yt_dlp_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
