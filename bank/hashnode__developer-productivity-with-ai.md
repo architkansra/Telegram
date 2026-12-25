@@ -1,68 +1,85 @@
 # Developer productivity with AI
 
-# Leveraging AI to Boost Developer Productivity
+# How I Use AI to Ship Code Faster Without Losing Context
 
-I have integrated AI assistants into my daily development routine for several years, and the impact on my output has been measurable. Below is a concrete, step‑by‑step account of what works for me, the tools I rely on, and the trade‑offs I have observed.
+I opened a pull request for a feature that touched three files: a React form, an API route, and a database migration. The diff was small, but the surrounding logic was brittle. Instead of writing every line by hand, I used an AI coding assistant to draft the boilerplate, then reviewed and tested each change before merging. The feature shipped in half the time it usually takes me.
 
-## 1. Choose an AI pair‑programming companion  
+Here is the workflow I follow, with concrete examples and the one trade-off I accept.
 
-I started with GitHub Copilot because it integrates directly into Visual Studio Code and JetBrains IDEs. After installing the extension, I signed in with my organization account and enabled the “suggest as you type” setting. The tool offers three models: the default GPT‑4‑based model, a faster “Copilot‑Lite” model, and a “self‑hosted” model for on‑premises compliance. I keep the default model active because it delivers the most accurate suggestions for complex algorithms.
+## 1. Generate boilerplate, not architecture
 
-## 2. Configure context‑aware prompts  
+I let AI write the repetitive parts of a feature, but I never let it design the system boundaries.
 
-To get the most relevant output, I add a short comment at the top of each file that describes the intended functionality. For example:
+When I need a new form with validation, I prompt the assistant with the exact shape I want:
 
-```python
-# Calculate the moving average of a list of numbers.
+```
+Create a React hook called useRegistrationForm that:
+- Uses Zod for schema validation
+- Exposes register, errors, and isSubmitting
+- Calls an async function submitRegistration(data) passed as an argument
+- Returns early if validation fails
 ```
 
-When Copilot sees this comment, it generates a function skeleton, variable names, and even edge‑case handling. In my tests, this reduces the time I spend writing boilerplate by roughly 30 % compared with typing everything manually.
+The assistant returns a working hook in about twenty lines. I copy it into my editor, rename the submit function to match my API client, and delete any unused imports. What would take me fifteen minutes of typing and fixing typos now takes two minutes of review.
 
-## 3. Use AI for automated code reviews  
+I track this loosely: for standard CRUD screens, AI cuts the initial drafting time from roughly forty minutes to under ten. The time I save goes into edge cases and error handling, which the assistant usually misses.
 
-I run my pull requests through a lightweight AI reviewer called “CodeGuru”. After pushing a branch, I trigger the tool, which scans the diff and returns a JSON report containing:
+## 2. Debug with stack traces, not guesses
 
-- A list of potential bugs (average of 2.4 per PR)
-- Suggested refactorings (average of 1.1 per PR)
-- Confidence scores for each finding
+When an error appears, I copy the full stack trace and the relevant function into the chat window. I ask for three likely causes, not a fix.
 
-I spend about 5 minutes reviewing the report and applying the highest‑confidence suggestions, which cuts my manual review time by roughly 40 %.
+Example error:
 
-## 4. Automate documentation generation  
-
-For each public function, I add a docstring template:
-
-```python
-"""{{docstring}}"""
+```
+TypeError: Cannot read properties of undefined (reading 'map')
+    at UserList.render (src/components/UserList.tsx:24)
 ```
 
-Copilot fills in the description, parameter list, and return type based on the implementation. In a recent project with 120 public APIs, this automated step saved me approximately 6 hours of manual doc writing.
+The assistant responds with:
 
-## 5. Leverage AI for onboarding and knowledge sharing  
+1. The API returned an empty object instead of an array.
+2. The props are undefined because the parent component conditionally renders the list.
+3. The data fetching hook resolves before the parent sets the initial state.
 
-When a new teammate joins, I ask the AI to generate a short “getting‑started” guide that includes:
+I check each hypothesis in order. Usually the first one points me to a missing fallback value. I add `|| []` and the error disappears. This keeps me from staring at the same twenty lines for an hour.
 
-- Setup commands
-- Key configuration files
-- Common pitfalls
+## 3. Refactor legacy functions with before-and-after snippets
 
-The guide is reviewed and customized, but the initial draft cuts the onboarding time from three days to roughly one day.
+I use AI to modernize old code only when I can show it the exact before and after.
 
-## 6. Honest limitation / trade‑off  
+I had a function that fetched user permissions using nested callbacks:
 
-The primary trade‑off is that AI‑generated code can introduce subtle logic errors that are not caught by static analysis tools. Because the suggestions are based on patterns learned from large codebases, they sometimes propose APIs that have been deprecated or misuse language features. I mitigate this by:
+```javascript
+function getPermissions(userId, callback) {
+  db.getUser(userId, function(err, user) {
+    if (err) return callback(err);
+    db.getRoles(user.roleIds, function(err, roles) {
+      if (err) return callback(err);
+      const permissions = roles.flatMap(r => r.permissions);
+      callback(null, permissions);
+    });
+  });
+}
+```
 
-- Running a linter (e.g., `flake8` for Python) on every AI‑suggested block before committing.
-- Allocating extra review time for files with a high proportion of AI‑generated code (typically > 50 % of the file).
+I pasted this into the chat and asked for an async/await version with the same error behavior. It returned:
 
-This additional checkpoint adds about 10 % to the overall review cycle, but it preserves code quality.
+```javascript
+async function getPermissions(userId) {
+  const user = await db.getUser(userId);
+  const roles = await db.getRoles(user.roleIds);
+  return roles.flatMap(r => r.permissions);
+}
+```
 
-## 7. Measurable productivity gains  
+I kept the function signature, added a try/catch block, and ran the existing unit tests. The refactor took five minutes instead of thirty, and the test suite caught a null-reference issue I would have missed if I had rewritten it from memory.
 
-Across three major projects, the combined effect of the above practices has been:
+## 4. Write tests for the happy path and one edge case
 
-- 25 % reduction in time spent on repetitive boilerplate tasks.
-- 15 % faster pull‑request turnaround due to AI‑assisted reviews.
-- 20 % decrease in time required to produce external documentation.
+I ask the assistant to generate tests for a utility function, then I write the edge cases myself.
 
-These figures are derived
+For a currency formatter:
+
+```javascript
+export function formatCurrency(amount, currency = 'USD') {
+  return new Intl.NumberFormat('en
