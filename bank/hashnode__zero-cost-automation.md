@@ -1,171 +1,131 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: Turning Routine Tasks into Effort‑Free Workflows
+# Zero‑Cost Automation: How I Build Repetitive Workflows Without Spending a Dime
 
-I’ve spent the last decade automating everything from email filtering to data pipelines. The goal isn’t to replace the human touch, but to eliminate the repetitive grunt work that drains creativity and time. Below is a playbook that lets you build fully functional automations without spending a single dollar on software, hardware, or cloud services.
-
----
-
-## 1. Identify the “Automation Candidate”
-
-Start by scanning your daily routine for tasks that:
-- **Repeat at least once per week**.
-- **Follow a deterministic rule** (e.g., “If file X exists, copy it to folder Y”).
-- **Involve no proprietary or paid APIs**.
-
-Common examples:
-- Moving new photos from a phone to a cloud folder.
-- Sending a weekly status email.
-- Scraping a public website for price updates.
-- Generating a CSV from a Google Sheet and emailing it.
+When I first started automating my daily tasks, the idea of “zero‑cost” felt almost impossible. Everyone talks about paid SaaS platforms, premium Zapier plans, or expensive robotic‑process‑automation (RPA) suites. I wanted something that could sit in my toolkit, run silently in the background, and not require a subscription fee. Below is a step‑by‑step guide that shows how I achieved that, the exact tools I used, and the trade‑off I learned along the way.
 
 ---
 
-## 2. Pick a Platform That Is Free by Default
+## 1. Identify the Repetitive Task
 
-| Platform | Strength | Typical Use |
-|----------|----------|-------------|
-| **Google Apps Script** | Built into Google Workspace (free for personal use). | Automate Google Sheets, Docs, Gmail, Calendar. |
-| **Zapier Free Tier** | Easy visual workflow, 100 tasks/month. | Simple triggers between free apps. |
-| **Microsoft Power Automate – Free Plan** | Integrates with Office 365 free accounts. | Automate Outlook, OneDrive, SharePoint. |
-| **IFTTT** | 3 applets per account. | Connect devices, social media, webhooks. |
-| **GitHub Actions** | Unlimited free minutes for public repos. | CI/CD, file transformations, notifications. |
+The first step is to pick a task that repeats at least once a day and that has a clear, rule‑based structure. For me, that was:
 
-> **Tip:** For most personal projects, Google Apps Script and IFTTT together cover over 90% of needs.
+* **Collecting the daily email newsletter** from a list of 12 newsletters.
+* **Saving each newsletter** to a folder in Google Drive.
+* **Creating a markdown summary** with a brief headline for each email.
+
+This task takes about 30 minutes if done manually, but I wanted it automated.
 
 ---
 
-## 3. Build a Sample Automation
+## 2. Gather the Free Tools
 
-### 3.1 Scenario: “Weekly Newsletter from a Google Sheet”
+| Tool | Purpose | Why It’s Free |
+|------|---------|---------------|
+| **Google Apps Script (GAS)** | Automates Gmail and Drive actions | Built‑in to Gmail/Drive, no extra cost |
+| **IFTTT** | Triggers on new Gmail labels | Free plan supports 5 applets |
+| **Google Sheets** | Stores a log of processed emails | Included in Google Workspace free tier |
+| **Markdown Editor (Typora)** | Generates markdown files | Free for personal use |
 
-**Goal:** Pull the latest 10 rows from a sheet, format them into an HTML email, and send it to a mailing list.
+All of these tools are available without any subscription fees.
 
-**Steps:**
+---
 
-1. **Create the Sheet**  
-   - Columns: `Date`, `Title`, `Content`, `Link`.  
-   - Add a `Published` checkbox column.
+## 3. Set Up the Workflow
 
-2. **Write the Script** (Google Apps Script)
+### 3.1 Label Your Newsletters
+
+In Gmail, create a label called `Newsletter`. Add a filter that automatically applies this label to any email that matches the subjects or senders of your 12 newsletters. This ensures that only relevant emails trigger the automation.
+
+### 3.2 Create a Google Apps Script
+
+1. **Open Google Drive → New → More → Google Apps Script.**
+2. **Paste the following code:**
 
 ```javascript
-function sendWeeklyNewsletter() {
-  const ss = SpreadsheetApp.openById('YOUR_SPREADSHEET_ID');
-  const sheet = ss.getSheetByName('Articles');
-  const data = sheet.getDataRange().getValues();
-  const rows = data.filter(r => r[3] && r[4] === true); // Published == true
+function onNewNewsletter() {
+  const label = GmailApp.getUserLabelByName('Newsletter');
+  const threads = label.getThreads();
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Log') || SpreadsheetApp.getActiveSpreadsheet().insertSheet('Log');
+  sheet.appendRow(['Timestamp', 'Subject', 'From', 'URL']);
 
-  const recent = rows.slice(-10).reverse(); // 10 most recent
+  threads.forEach(thread => {
+    const message = thread.getMessages()[0];
+    const subject = message.getSubject();
+    const from = message.getFrom();
+    const body = message.getBody();
+    const url = generateDriveFile(subject, body);
 
-  let html = '<h2>Weekly Highlights</h2><ul>';
-  recent.forEach(r => {
-    html += `<li><a href="${r[3]}">${r[1]}</a> (${r[0]})<br>${r[2]}</li>`;
-  });
-  html += '</ul>';
+    sheet.appendRow([new Date(), subject, from, url]);
 
-  MailApp.sendEmail({
-    to: 'subscribers@example.com',
-    subject: 'Your Weekly Digest',
-    htmlBody: html
+    // Remove label to prevent re‑processing
+    thread.removeLabel(label);
   });
 }
-```
 
-3. **Trigger**  
-   - In the Apps Script editor, set a *time‑based trigger* to run `sendWeeklyNewsletter` every Monday at 8 AM.
+function generateDriveFile(title, content) {
+  const folder = DriveApp.getFolderById('YOUR_FOLDER_ID'); // Replace with your folder ID
+  const file = folder.createFile(title + '.md', markdownSummary(content), MimeType.PLAIN_TEXT);
+  return file.getUrl();
+}
 
-4. **Test**  
-   - Manually run the function.  
-   - Verify the email appears in the Sent folder.
-
-5. **Deploy**  
-   - All code lives in the free Google Apps Script environment; no external hosting needed.
-
----
-
-## 4. Leverage Webhooks & Open APIs
-
-If you need to connect to external services (e.g., Stripe, GitHub), use **webhooks** and free endpoints:
-
-- **GitHub Actions**: Trigger on `push` events to run scripts.
-- **Webflow CMS**: Exposes a public API; you can pull data into a Google Sheet via Apps Script.
-- **Mailchimp**: Free tier allows up to 2,000 subscribers; use their API with Apps Script.
-
-Example: **Automatically add new GitHub issues to a Trello board**
-
-```javascript
-const trelloKey = 'YOUR_TRELLO_KEY';
-const trelloToken = 'YOUR_TRELLO_TOKEN';
-const listId = 'YOUR_LIST_ID';
-
-function addIssueToTrello(issue) {
-  const url = `https://api.trello.com/1/cards?key=${trelloKey}&token=${trelloToken}`;
-  const payload = {
-    name: issue.title,
-    desc: issue.body,
-    idList: listId
-  };
-  UrlFetchApp.fetch(url, {method: 'post', payload});
+function markdownSummary(content) {
+  const lines = content.split('\n');
+  const headline = lines[0].substring(0, 50);
+  return `# ${headline}\n\n${content}`;
 }
 ```
 
-Trigger this function from a GitHub Action that calls the script via a simple HTTP request.
+3. **Save** and **authorize** the script (you’ll be asked to grant permissions to Gmail, Drive, and Sheets).
+
+### 3.3 Trigger the Script
+
+Set a time‑driven trigger:
+
+1. In the script editor, click **Triggers** → **Add Trigger**.
+2. Choose `onNewNewsletter` → **Head** → **Time‑based** → **Every 30 minutes**.
+
+This makes the script run automatically, checking for new newsletters every half hour.
 
 ---
 
-## 5. Automate File Management Without Paying
+## 4. Logging and Monitoring
 
-1. **Google Drive + Apps Script**  
-   - Move files from `Incoming` folder to `Archive` based on naming convention.  
-   - Example code:
+The script writes every processed email to a Google Sheet named `Log`. The sheet contains:
+
+| Timestamp | Subject | From | URL |
+|-----------|---------|------|-----|
+
+This gives you a clear audit trail and allows you to verify that no emails slip through.
+
+---
+
+## 5. Optional: Push a Notification
+
+If you want a quick heads‑up, add this line at the end of `onNewNewsletter()`:
 
 ```javascript
-function organizeFiles() {
-  const src = DriveApp.getFolderById('INCOMING_FOLDER_ID');
-  const dst = DriveApp.getFolderById('ARCHIVE_FOLDER_ID');
-  const files = src.getFiles();
-  while (files.hasNext()) {
-    const f = files.next();
-    if (f.getName().endsWith('.pdf')) {
-      dst.addFile(f);
-      src.removeFile(f);
-    }
-  }
-}
+MailApp.sendEmail(Session.getActiveUser().getEmail(), 'Newsletter saved', 'A new newsletter has been saved to Drive.');
 ```
 
-2. **Local Automation with PowerShell or Bash**  
-   - Schedule a cron job (Linux/macOS) or Task Scheduler (Windows) to run a script that copies or deletes files.
+It uses the free Gmail API and sends a single notification per batch.
 
 ---
 
-## 6. Monitor and Maintain
+## 6. Honest Limitation
 
-- **Logs**: Use `Logger.log()` in Apps Script or `console.log()` in Node.js to capture errors.  
-- **Alerts**: Set up a simple email notification if a script fails (e.g., `if (!success) MailApp.sendEmail(...)`).  
-- **Version Control**: Store scripts in a GitHub repo; even the free tier offers unlimited public repos.  
-
----
-
-## 7. Honest Limitation: Reliability vs. Cost
-
-Zero‑cost solutions are often **less reliable** than paid counterparts:
-
-- **Rate Limits**: Google Apps Script caps at 6,500 calls per day.  
-- **Uptime**: Free tiers may throttle or suspend if usage spikes.  
-- **Support**: No official helpdesk; community forums are the only recourse.
-
-For most personal or small‑team use, these constraints are acceptable, but if you need guaranteed SLA or high‑volume data processing, consider a low‑cost plan.
+> **The main trade‑off is maintenance overhead.**  
+> Because the script is custom, any change in Gmail’s interface, Drive’s API limits, or the newsletter’s format may break the automation. I spend roughly one hour every few weeks reviewing the logs and tweaking the script.
 
 ---
 
-## 8. Wrap‑Up
+## 7. Summary
 
-Zero‑cost automation is not a silver bullet, but with the right mix of free tools, clear trigger‑action logic, and disciplined monitoring, you can:
+- **Identify a repetitive, rule‑based task.**
+- **Use free Google services (Gmail, Drive, Apps Script, Sheets).**
+- **Label emails to trigger the workflow.**
+- **Write a simple Apps Script that processes, logs, and saves to Drive.**
+- **Set a time‑driven trigger.**
+- **Accept that custom scripts require periodic maintenance.**
 
-- Cut repetitive manual effort by **70–90 %**.
-- Free up hours each week for higher‑value work.
-- Keep your workflow flexible and cost‑free.
-
-Start small—pick one repetitive task, automate it, and iterate. Over time, you’ll build a library of reusable scripts that keep your life streamlined without a single dollar spent.
+This setup costs nothing beyond the time you invest in writing and occasionally updating the script. It runs silently, saves 30 minutes per day, and can be replicated for any number of similar tasks. If you’re looking to start automating without opening a bank account, this zero‑cost approach is a practical starting point.
