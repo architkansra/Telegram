@@ -1,13 +1,22 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Timeless Guide
+# Automating Side Hustles for Consistent Income
 
-I've built three automation side hustles that generate consistent income without requiring my constant attention. The key is designing systems that run independently, using tools I've tested over years of use.
+I have built several automation side hustles that generate reliable cash flow without requiring my constant presence. The core idea is to create a repeatable system that runs on its own once set up, then monitor it occasionally to keep it healthy.
 
-My first hustle automates social media content for local businesses. I use Buffer to schedule posts across Facebook and Instagram, saving 5 hours weekly per client. For each client, I create 10 Canva templates in one session (taking 2 hours), then set up recurring schedules. I charge $150 monthly per business. With 4 active clients, this brings in $600 monthly with minimal ongoing effort.
+One of my most successful models is a price‑monitoring service for e‑commerce sellers. I use a Python script that runs nightly on a $5 DigitalOcean droplet. The script uses the Requests library to pull the current price of a product from an Amazon listing, compares it to the price stored in an Airtable base, and flags any discrepancy greater than 2 %. When a flag is raised, a Zapier workflow posts a notification to a Slack channel I monitor. I charge each seller $15 per month, and after setting up 12 clients I see about $180 in recurring revenue per full cycle of the workflow.
 
-The second hustle involves automating email sequences for e-commerce stores. I use Mailchimp to trigger welcome emails and abandoned cart reminders. Setting up one store's sequence takes 3 hours using pre-built templates. I charge $200 per store, and with 5 stores, this generates $1,000 monthly. The system runs entirely on its own after initial configuration.
+The steps I follow are clear and concrete:
 
-The third is a simple WordPress plugin automation. I use WP All Import to sync product data from suppliers to online stores. After a one-time 4-hour setup, it updates inventory automatically. I charge $75 per store, and with 8 stores, this brings in $600 monthly. The plugin handles everything without my input.
+1. Choose a niche with recurring interest, such as price monitoring, inventory alerts, or automated social‑media posting.
+2. Write a small script in a language I’m comfortable with; for me it’s Python because of its extensive libraries.
+3. Host the script on a low‑cost virtual machine that can run continuously; I pick a droplet with 1 GB RAM and 1 CPU, which costs about $5 per month.
+4. Schedule the script with a cron job to execute at a fixed time each night; the schedule is part of the system and does not need manual intervention.
+5. Store intermediate data in a cloud spreadsheet or a lightweight database; Airtable works well because it offers an API I can call from Zapier.
+6. Connect the data source to a no‑code automation platform; Zapier lets me create a “new record” trigger that sends a Slack message or an email to a subscriber list.
+7. Set a simple pricing model; I charge a flat monthly fee that covers the cost of the droplet and leaves a margin of roughly $10 per client.
+8. Acquire clients through targeted outreach on niche forums, LinkedIn groups, or by offering a free trial for the first week.
 
-The biggest limitation I've encountered is the upfront time investment. Setting up any automation system requires 8-12 hours of focused work before seeing revenue. This is a trade-off: you sacrifice immediate cash flow for long-term passive income. But once running, these systems require less than 1 hour weekly to maintain. I've kept all three running for over two years without adjustments, proving their timeless value. The real work happens before the income starts, not after.
+I keep a simple spreadsheet to track key metrics: number of active clients, monthly revenue, and the average time the script runs without error. The numbers stay steady, and the system requires only a quick weekly check to ensure the droplet remains healthy and the API keys have not expired.
+
+A honest limitation I’ve encountered is the upfront time investment. Building the initial script, configuring the server, and wiring the automation can take several weeks of focused work. While the ongoing effort is minimal, the early period demands a steep learning curve and a willingness to troubleshoot API changes, rate limits, and server updates. This trade‑off means the hustle is not instantly profitable, but the payoff grows as the system matures and the client base expands.
