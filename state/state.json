@@ -33,7 +33,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "India, U.S. and eight other nations sign declaration to safeguard AI supply chains - News On AIR",
-    "until": 1798244023.1124353,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -41,16 +41,6 @@
     ]
   },
   "topic_blocklist": {
-    "an-ai-bot-that-scrapes-local-gig-boards-auto-generates-propo": 1798135699.7454991,
-    "qazi-touqeer-bigg-boss": 1798135701.4466097,
-    "be-ikta-vs-eski-ehirspor": 1798135704.6378677,
-    "india-national-cricket-team-vs-sri-lanka-national-cricket-te": 1798136525.37947,
-    "dutch-court-orders-meta-to-halt-sales-of-smart-glasses-in-th": 1798136547.3410378,
-    "a-mastodon-paywall-that-sells-notion-templates-through-activ": 1798136591.9217062,
-    "a-shopify-abandoned-cart-agent-for-digital-template-stores-t": 1798136815.6311076,
-    "it-ministry-puts-out-ai-regulation-consultation-paper-the-hi": 1798137025.8814795,
-    "an-arm-hackintosh-with-a-metal-driver-for-amd-rdna3-gpus": 1798137483.6217155,
-    "new-inkling-interaction-model": 1798138114.6126838,
     "personalized-ai-speeches-temporarily-reduce-deep-rooted-nega": 1798139294.6643565,
     "my-account-got-suspended-because-of-my-own-tool-productivity": 1798139507.8133118,
     "passive-income-systems": 1798139562.7150502,
@@ -145,7 +135,8 @@
     "congress-candidate-list-2027-punjab": 1798216110.5404112,
     "opus-disagreed-with-my-decisions-changed-my-project-and-lied": 1798220477.8583696,
     "the-grug-brained-developer-2022": 1798220763.3123107,
-    "ai-santa-chatbots-becoming-a-holiday-trend-nbc-news": 1798221421.6408513
+    "ai-santa-chatbots-becoming-a-holiday-trend-nbc-news": 1798221421.6408513,
+    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798224908.967719
   },
   "warmup": {
     "last_run": "2026-12-25 18:23",
