@@ -3,7 +3,7 @@
   "batch": [],
   "slots_posted": 0,
   "posted_today": {},
-  "pointer": 13,
+  "pointer": 0,
   "queue_len": 15,
   "failed_campaigns": {
     "d19077f3-1249-4292-8cd8-efd0a01542bd": {
@@ -20,12 +20,18 @@
       "brand": "The Clip Ship",
       "reason": "clip ready nahi tha",
       "ts": "2026-12-26T01:25:00.144584+05:30"
+    },
+    "aa0b3e29-0080-42c8-9e0d-a1cce1d3a738": {
+      "brand": "Clipping Culture",
+      "reason": "clip ready nahi tha",
+      "ts": "2026-12-26T01:40:07.255078+05:30"
     }
   },
   "attempted_today": [
     "d19077f3-1249-4292-8cd8-efd0a01542bd",
     "222867c0-d182-4a4a-bfc9-9d30c13b3079",
-    "d193a618-beb1-4add-867d-f458979e9f14"
+    "d193a618-beb1-4add-867d-f458979e9f14",
+    "aa0b3e29-0080-42c8-9e0d-a1cce1d3a738"
   ],
   "pending_approval": null,
   "pending_yt": null,
