@@ -41,9 +41,6 @@
     ]
   },
   "topic_blocklist": {
-    "a-sonnet-for-another-machine": 1798097914.2494128,
-    "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798100429.2485304,
-    "ai-is-accelerating-cyberattacks-experts-warn-of-even-more-da": 1798100747.5662043,
     "how-ai-bad-bots-are-threatening-public-access-to-uk-cultural": 1798102511.4505818,
     "indian-enterprises-ramp-up-ai-adoption-but-only-13-achieve-a": 1798102643.9752913,
     "sam-altman-calls-for-dedicated-us-federal-agency-to-regulate": 1798102905.6919005,
@@ -189,7 +186,8 @@
     "mahadev-betting-app-case": 1798177157.4787982,
     "openai-reveals-details-about-wedding-organised-by-its-ai-age": 1798181288.0938365,
     "bank-of-maharashtra-cyberattack": 1798181643.4573746,
-    "a-sonnet-for-another-machine-openai": 1798183145.3810182
+    "a-sonnet-for-another-machine-openai": 1798183145.3810182,
+    "ai-in-india-why-the-humanities-must-shape-its-future-frontli": 1798187645.148132
   },
   "warmup": {
     "last_run": "2026-12-25 07:38",
