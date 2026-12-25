@@ -33,11 +33,12 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "mahadev betting app case",
-    "until": 1798196188.9887483,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
-      "telegraph"
+      "telegraph",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -188,7 +189,8 @@
     "building-a-telegram-bot-that-scans-local-classifieds-for-und": 1798168584.6468794,
     "bench-whiskers-02-how-circuits-remember-latches-flip-flops-t": 1798168585.4105484,
     "close-your-eyes-to-take-a-photo-with-your-eyes-open-devchall": 1798168585.694303,
-    "rrb-ntpc-ug-exam-city-intimation-slip": 1798174431.8741555
+    "rrb-ntpc-ug-exam-city-intimation-slip": 1798174431.8741555,
+    "mahadev-betting-app-case": 1798177157.4787982
   },
   "warmup": {
     "last_run": "2026-12-25 05:13",
