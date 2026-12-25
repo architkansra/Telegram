@@ -32,22 +32,14 @@
   "last_commit": "4a9e89b5d5598abd72812af8a3958bad53af838c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "An AI tool that analyzes social media trends to create profitable digital produc",
-    "until": 1798181377.6516836,
-    "started_by": "telegraph",
+    "topic": "weather at my location",
+    "until": 0,
+    "started_by": "hashnode",
     "used_by": [
-      "telegraph",
-      "wordpress"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
-    "google-s-a-i-agent-has-arrived-try-these-5-tasks-the-new-yor": 1798073037.9787004,
-    "inside-india-newsletter-one-of-the-world-s-biggest-digital-m": 1798073931.658325,
-    "qcon-ai-ny-2026-from-one-agent-to-a-software-factory-scaling": 1798074055.998683,
-    "we-are-entering-the-software-singularity": 1798074618.88685,
-    "a-gift-skill-tried-to-take-12-family-secrets-i-gave-my-agent": 1798074758.141856,
-    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798075412.559193,
-    "sam-altman-proposes-a-new-federal-agency-says-ai-safety-requ": 1798076414.5031328,
     "a-sonnet-for-another-machine-openai": 1798093977.2231598,
     "ca-final-nov-2026-result-date": 1798094054.0721273,
     "opus-5-6-passes-opus-5-5-as-most-condescending-model": 1798095379.3332202,
@@ -179,7 +171,9 @@
     "how-i-made-a-python-file-locker-that-fights-back-python": 1798154865.5174208,
     "the-bizarre-wedding-where-ai-agents-kissed-danced-and-got-ba": 1798157715.5641556,
     "backdoor-in-upstream-anacron-since-dec-2025": 1798159325.3615263,
-    "an-automated-portfolio-rebalancer-that-executes-trades-when-": 1798159330.8186195
+    "an-automated-portfolio-rebalancer-that-executes-trades-when-": 1798159330.8186195,
+    "an-ai-tool-that-analyzes-social-media-trends-to-create-profi": 1798163312.3077378,
+    "weather-at-my-location": 1798163364.2340639
   },
   "warmup": {
     "last_run": "2026-12-25 01:01",
