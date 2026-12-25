@@ -1,43 +1,52 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Client Workflow
+# Freelancing With AI Agents: My Setup and Pricing
 
-I closed a $2,400 content automation project for a logistics client last year. The delivery took me eight hours of active work across two weeks. The rest was handled by software I programmed to plan, draft, and review its own output before I ever looked at it.
+I was spending six hours a week copying data from client invoices into spreadsheets. That changed when I stopped treating AI as a chatbot and started treating it as an employee.
 
-That is what freelancing with AI agents looks like for me. It is not a magic button. It is a layer of autonomous software that sits between a client brief and my final invoice.
+An AI agent, in my practice, is a large language model connected to tools that can act toward a goal without me clicking every button. It does not just answer questions. It can open a browser, read a webpage, update a database, and draft an email. I build these agents for clients and charge for the outcome, not the hours.
 
-## What I mean by an agent
+Here is how I do it, what I charge, and where it breaks down.
 
-An agent is software that receives a goal, breaks it into steps, chooses which tools to use, and executes those steps with minimal hand-holding. Unlike a simple chatbot that answers one question and stops, an agent can browse a website, read the results, decide the information is insufficient, run a new search, and write a summary document—all without me typing another prompt.
+## The workflow I use for every client build
 
-I run my agents on a stack that includes a local LLM runner, a browser automation library, a vector store, and an orchestration framework. I do not share version numbers because they change, but the categories matter: language model, browser control, memory storage, and task chaining.
+I follow the same four-step process whether the client needs lead research, content repurposing, or invoice reconciliation.
 
-## My standard client workflow
+**Step 1: Define the goal and the human checkpoint**
+I write down exactly what success looks like. For one client, success meant extracting contact names and pricing tiers from 200 competitor websites and saving them to a Google Sheet. I also decided where a human must review the output. In my case, the agent drafts the rows, but I approve them before they go into the client’s CRM.
 
-### Step 1: Scope extraction
+**Step 2: Pick the tools**
+My current stack is mostly stable across projects:
+- **Browser automation:** Playwright or Puppeteer for navigating sites and extracting DOM elements.
+- **Agent framework:** LangChain or CrewAI to chain prompts, tools, and memory together.
+- **LLM provider:** OpenAI API or Anthropic API, depending on whether I need stronger reasoning or larger context windows.
+- **Orchestration:** n8n or Make to trigger runs on a schedule or via webhook.
+- **Storage:** Supabase or Airtable to keep extracted data and conversation history.
 
-When a client sends a brief, I paste it into an agent configured to extract deliverables, deadlines, assumptions, and risks. The agent outputs a markdown scope document. I read every line and edit the parts where the agent guessed wrong. This step saves me about thirty minutes per project and prevents scope creep later.
+**Step 3: Build and test on a sample**
+I never build for 1,000 records on day one. I run the agent on 10 records first. I check every extraction manually. If the agent invents a phone number or skips a pricing tier, I tighten the prompt or add a validation step. This sample phase takes about two hours and saves me from debugging hundreds of bad rows later.
 
-### Step 2: Research and competitor analysis
+**Step 4: Handoff with a review layer**
+I deliver the agent as a script the client can run, plus a short document explaining how to trigger it and where to click “approve.” I do not hand over fully autonomous systems that write directly to production databases without a human in the loop.
 
-For research-heavy work, I give the agent a list of competitor URLs and a set of questions: pricing models, feature gaps, target audience language. The agent visits the pages, pulls relevant sections, and saves them to a shared client folder. I spot-check three random links per batch to verify the agent did not hallucinate a price or misread a feature list.
+## What I charge and how long it takes
 
-### Step 3: Drafting and self-editing
+I price agent builds as fixed-project work, not hourly. My typical range is **$800 to $1,200 per agent**, depending on the number of tools and the complexity of the validation logic.
 
-For writing deliverables, I use a multi-agent loop. One agent drafts an outline based on the approved scope. A second agent writes the section content. A third agent reviews the draft against the client’s style guide and flags tone issues or unsupported claims. I review the final draft myself before delivery. A typical 1,000-word article takes about twenty minutes to generate and forty-five minutes for me to edit and format.
+A standard build takes me **8 to 12 hours** total:
+- Scoping and tool selection: 2 hours
+- Coding and prompt engineering: 5 hours
+- Testing on sample data: 2 hours
+- Documentation and handoff: 2 to 3 hours
 
-### Step 4: Delivery and revision handling
+The same work done manually by a virtual assistant would take **40-plus hours** and cost the client more over time. My API costs per run are usually **$15 to $30**, which I either absorb or pass through as a line item depending on the contract.
 
-I push final files to the client’s preferred folder. If they request revisions, I feed the feedback back into the agent with instructions on what to change. The agent produces a revision draft, and I apply my judgment before sending it over.
+## One honest limitation
 
-## Numbers I track
+Agents fail silently. A website changes one CSS class, and the scraper returns empty fields. The agent does not stop; it confidently invents a plausible-looking price or email address and moves to the next record. I have sent clients bad data because I trusted the output too much.
 
-I bill $120 per hour for strategy and review work, and I quote fixed prices for deliverables built with agent assistance. On a standard four-article package, my effective hourly rate lands around $180 because the production time drops while my advisory time stays constant. I keep agent usage under 30 percent of the total billable hours on any project so that if a tool breaks or a model behaves unpredictably, I can still finish the work manually without missing a deadline.
+Now I require a review step before any agent output reaches a client’s end system. The agent drafts; a human verifies. That trade-off means the system is not fully hands-off, but it keeps my error rate near zero and protects my reputation.
 
-## The honest limitation
+## Why this changes freelancing
 
-Agents hallucinate. They will invent statistics, misattribute quotes, and confidently summarize a page they never actually loaded. I treat every agent output as a first draft written by a fast but careless junior freelancer. The trade-off is speed versus trust: I move faster, but I cannot outsource final accountability. If something goes wrong with a client deliverable, the responsibility is mine, not the software’s.
-
-## What I would tell someone starting out
-
-Pick one repeatable task in your freelance work—proposal drafting, research summarization, or code scaff
+The freelancers who benefit from AI agents are not the ones who write the cleverest prompts. They are the ones who
