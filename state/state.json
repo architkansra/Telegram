@@ -6,7 +6,7 @@
     "report": 1797733484.4035747,
     "social": 1798206407.8535643,
     "article": 1798206556.900363,
-    "devto": 1798199820.4996839,
+    "devto": 1798214353.8950377,
     "bluesky": 1798201230.4211257,
     "hashnode": 1798201230.4211257,
     "mastodon": 1798199820.4996839,
@@ -166,10 +166,10 @@
     "elon-musk-s-advice-on-learning-finally-made-sense-to-me-prod": 1798214092.9691331
   },
   "warmup": {
-    "last_run": "2026-12-25 15:58",
-    "spent": 27,
-    "queue_posts": 6,
-    "bank_posts": 3
+    "last_run": "2026-12-25 15:30",
+    "spent": 4,
+    "queue_posts": 0,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
