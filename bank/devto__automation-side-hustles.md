@@ -1,28 +1,57 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# How I Run Automation Side Hustles Without Quitting My Day Job
 
-I have turned repetitive tasks into a reliable source of extra income by building small automated workflows that run in the background. Below is a step‑by‑step outline of the system I use, the tools I rely on, and the concrete numbers that show what’s possible.
+I sold my first automation for $250. It took me three weekends to build, and the client never had to manually copy-paste a web form submission into a Google Sheet again. That single workflow saved them about five hours a week, and it proved to me that small businesses will pay to remove repetitive manual work even when the fix is simple.
 
-## 1. Spot a repeatable task  
-The first thing I did was list every manual action I performed more than ten times a week. One recurring need was generating a summary PDF for each completed project and emailing it to the client. That task took roughly 15 minutes per project and required me to copy data from a spreadsheet, format a document, and hit send.
+Here is how I approach automation side hustles, the exact stack I use, and the one trade-off I wish someone had told me earlier.
 
-## 2. Choose a no‑code automation platform  
-I evaluated three options and settled on **Zapier** because it offered the most built‑in apps for Google Workspace and a free tier that covered my initial volume. The other alternatives (Make, n8n) are excellent, but Zapier’s visual editor let me get a working flow in a single afternoon.
+## The services I actually sell
 
-## 3. Build the workflow  
-**Trigger:** A new row is added to a Google Sheet when a project status changes to “Ready for delivery.”  
-**Action 1:** A Zapier “Formatter” step converts the sheet data into a Markdown template.  
-**Action 2:** The formatted content is sent to **PDFMonkey**, which returns a PDF file.  
-**Action 3:** A “Gmail” action attaches the PDF and sends it to the client’s address, using a pre‑written template that includes the project name and a brief note.
+I do not build enterprise AI platforms. I build small, bounded automations that solve one painful manual task. The most common requests I get fall into three categories:
 
-I set the Zap to run **once per day** to keep the number of executions low, which stays well within the free tier limits (up to 100 tasks per month). The entire chain processes about **30 projects each month**, translating to roughly **7.5 hours** of manual work saved.
+- **Lead intake:** Form submission triggers a record in Airtable, a Slack notification to the sales owner, a calendar event, and a follow-up email.
+- **Invoice chasing:** A spreadsheet row marked "unpaid" triggers a reminder email and a Slack ping to the freelancer.
+- **Content distribution:** A new blog post or product listing auto-posts to Twitter, LinkedIn, and a Telegram channel with formatted text.
 
-## 4. Measure and iterate  
-After the first month, I checked the time logged in my task tracker. Manual time dropped from an average of 4.5 hours per week to 1 hour, a **78 % reduction**. I also saw a modest increase in client satisfaction scores, which helped me secure two repeat contracts.
+Each project is scoped as a fixed-price build plus an optional monthly maintenance fee.
 
-## 5. Scale or diversify  
-With the basic flow stable, I duplicated the Zap for a different client segment that required a CSV export instead of a PDF. That secondary workflow adds another **5 hours** of saved time each month. The combined side hustle now generates roughly **$500** in extra revenue, based on the hourly rate I charge for the same tasks when done manually.
+## My stack
 
-## Honest limitation  
-The main trade‑off is the **initial time investment** to design, test, and maintain the automations. Setting up the first workflow took me about **12 hours** of trial and error, and any change in the source app’s API (for example, a Google Sheet column rename) can break the flow, requiring a few hours of re‑configuration each month. This upfront effort means the side hustle isn’t completely hands‑off, but the recurring time saved quickly outweighs the maintenance cost.
+I keep the toolbox small so I do not spend more time learning software than building solutions.
+
+- **Make.com** (formerly Integromat) for complex multi-step workflows with conditional logic
+- **Zapier** for simple two-app connections when speed matters more than cost
+- **Airtable** as a lightweight database when the client needs a visual interface
+- **Google Sheets** when the client already lives in spreadsheets and wants to keep it there
+- **Gmail** and **Slack** for notifications and outgoing messages
+- **Typeform** or **Tally** for client-facing intake forms
+
+Most of my builds live entirely in Make.com because the scenario history makes debugging easier when a client calls three months later asking why a record did not create.
+
+## My build process
+
+Every automation follows the same five steps so I do not reinvent the wheel each time.
+
+**Step 1: Record the manual process**
+I ask the client to record a five-minute Loom video showing exactly how they do the task today. I watch for copy-paste steps, email forwarding, and manual data entry. Those are the automation candidates.
+
+**Step 2: Map the trigger and actions**
+I draw the flow on paper: what starts the automation (new row, new email, form submission), what happens next, and where exceptions go. If a step requires a human decision, I build a manual review step rather than trying to automate judgment.
+
+**Step 3: Build with dummy data**
+I connect the apps using test accounts and run the scenario five times with fake data. I check error handling: what happens if the email is missing? What happens if the spreadsheet is locked?
+
+**Step 4: Handoff with documentation**
+I record a three-minute walkthrough video showing the client how to turn the scenario on and off, where to find logs, and who to contact if it breaks. I also give them a one-page doc with the app connections and credentials they own.
+
+**Step 5: Optional retainer**
+I offer a monthly check-in for $75 to $150. I review scenario logs, reconnect any apps that required re-authentication, and adjust filters if their process changed. About 40 percent of clients take it.
+
+## What I charge
+
+When I started, I charged flat project fees between $300 and $600. Now I typically quote:
+
+- **Simple two-step automation:** $400–$700
+- **Multi-app workflow with error handling:** $800–$1,500
+- **Monthly

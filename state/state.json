@@ -32,12 +32,12 @@
   "last_commit": "10f4faaa93dd2395153e2228316728676aaa45b3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Suspected AI hack compromises data of 860,000 travellers to South Korea - Al Jazeera",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "Pope Leo laments \u2018darkness of wars\u2019 and warns of AI risks in Christmas message - The Guardian",
+    "until": 1798248860.6959906,
+    "started_by": "devto",
     "used_by": [
-      "hashnode",
-      "telegraph"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -137,10 +137,10 @@
     "suspected-ai-hack-compromises-data-of-860-000-travellers-to-": 1798225980.9274085
   },
   "warmup": {
-    "last_run": "2026-12-25 19:13",
-    "spent": 18,
-    "queue_posts": 6,
-    "bank_posts": 3
+    "last_run": "2026-12-25 19:54",
+    "spent": 16,
+    "queue_posts": 5,
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
