@@ -43,12 +43,6 @@
     ]
   },
   "topic_blocklist": {
-    "how-ai-bad-bots-are-threatening-public-access-to-uk-cultural": 1798102511.4505818,
-    "indian-enterprises-ramp-up-ai-adoption-but-only-13-achieve-a": 1798102643.9752913,
-    "sam-altman-calls-for-dedicated-us-federal-agency-to-regulate": 1798102905.6919005,
-    "where-is-ai-heading-in-2027-the-trends-that-may-shape-the-ye": 1798102959.1264098,
-    "ai-infrastructure-deals-set-to-accelerate-in-2027-despite-hi": 1798104330.4757166,
-    "before-you-trust-ai-with-your-money-advice-check-these-thing": 1798105089.9519985,
     "empowering-higher-education-faculty-through-generative-ai-a-": 1798105847.3988097,
     "ai-agents-behind-virtual-wedding-showed-independent-behaviou": 1798106003.3088336,
     "neon-vs-opus-we-measured-what-benchmarks-can-t-tell-you": 1798106316.3061619,
@@ -190,7 +184,8 @@
     "bank-of-maharashtra-cyberattack": 1798181643.4573746,
     "a-sonnet-for-another-machine-openai": 1798183145.3810182,
     "ai-in-india-why-the-humanities-must-shape-its-future-frontli": 1798187645.148132,
-    "nagaland-state-lottery-result": 1798187731.3676841
+    "nagaland-state-lottery-result": 1798187731.3676841,
+    "opus-had-silently-removed-full-protein-sequences-from-our-mu": 1798191713.730453
   },
   "warmup": {
     "last_run": "2026-12-25 08:53",
