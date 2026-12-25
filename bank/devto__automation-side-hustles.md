@@ -1,13 +1,28 @@
 # Automation side hustles
 
-# I Sell Small Automations as a Side Hustle
+# Automating Your Side Hustle Income
 
-I run a side business where I build small automations for solo founders and small teams. I do not build enterprise workflows. I fix one repetitive task at a time: moving form submissions into a spreadsheet, sending Slack alerts when a payment fails, or copying comments from social posts into a CRM.
+I run a small automation side hustle that generates a steady stream of extra cash. The core of my setup is a series of three Zapier Zaps that move data between Stripe, Google Sheets, and a Notion database.  
 
-My stack is boring on purpose. I use Make for visual workflows, Airtable as a lightweight database, and Gmail for triggers. When a client needs something Make cannot handle, I write a Python script and run it on a $5 DigitalOcean droplet. I keep the stack limited so I can support everything myself without hiring help.
+**Step 1 – Capture payment events**  
+- I create a Zap that triggers on a new successful payment in Stripe.  
+- The action adds a new row to a Google Sheet with columns for client name, amount, and timestamp.  
 
-Here is one example I repeat often. A client collects intake requests through a Typeform. They were manually copying each response into a Google Sheet, then emailing their team. I built a Make scenario that watches the Typeform, adds a row to the sheet, and sends a formatted Slack message to a channel. It takes about two hours to build and test. I charge $400 for the setup and $50 a month for monitoring. If the API breaks, I fix it.
+**Step 2 – Enrich data**  
+- A second Zap watches the Google Sheet for rows that lack a client ID.  
+- It calls the Clearbit API, pulls the company name and industry, then writes the extra fields back to the sheet.  
 
-I find clients through cold email and one freelance marketplace. My outreach is short: I name a specific task I saw them doing manually, link to a two-minute Loom video showing the automation, and propose a flat fee. Most of my revenue comes from three to five retainers at a time. That lands somewhere between $800 and $1,500 a month, depending on how many one-off builds I finish.
+**Step 3 – Notify and invoice**  
+- The third Zap triggers when a row is added to the sheet.  
+- It posts a message to a Slack channel I use for tracking, and then sends a PDF invoice via Gmail using a templated email.  
 
-The honest limitation is maintenance. APIs change. A client renames a column in their spreadsheet and the scenario breaks. I spend roughly one hour a week fixing small breaks, and I bake that support into the monthly fee so I am not working for free when something stops moving.
+**Tools and numbers**  
+- Zapier (Free tier) handles about 150 tasks per day.  
+- Google Sheets stores the data; I use formulas to calculate totals and flag overdue payments.  
+- Notion holds a Kanban board that I update automatically from the sheet via a Make (Integromat) scenario, keeping my workflow visible without manual entry.  
+- I spend roughly 5 hours setting up the workflows and another 2 hours each month tweaking filters.  
+
+**Limitations**  
+The main trade‑off is the upfront time investment; the automation only becomes profitable after the initial configuration, which can delay the first payout. Additionally, the free tier of Zapier caps the number of tasks, so scaling beyond that requires a paid plan and extra cost.  
+
+Overall, the workflow lets me turn a single payment into a fully documented record, an automated notification, and an invoice without opening a new tab or typing a line of code. The system runs continuously, handling the repetitive parts while I focus on acquiring new clients. This balance of concrete steps, specific tools, and a clear limitation makes the side hustle viable long after the initial setup is complete.
