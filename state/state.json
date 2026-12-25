@@ -32,11 +32,12 @@
   "last_commit": "62535949d9b490806fa1371376ccc811bf68b78f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Elon Musk's Advice on Learning Finally Made Sense to\u00a0Me. [productivity]",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "congress candidate list 2027 punjab",
+    "until": 1798236644.3914514,
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -166,8 +167,8 @@
     "elon-musk-s-advice-on-learning-finally-made-sense-to-me-prod": 1798214092.9691331
   },
   "warmup": {
-    "last_run": "2026-12-25 15:30",
-    "spent": 4,
+    "last_run": "2026-12-25 16:20",
+    "spent": 0,
     "queue_posts": 0,
     "bank_posts": 0
   },
