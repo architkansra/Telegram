@@ -1,31 +1,27 @@
 # Automation merch quote
 
-# Automating Merch Quotes: A Practitioner's Guide to Effortless Design
+# Automation Merch Quote
 
-I built an automated quote system for merchandise design that processes orders without manual intervention. Before automation, I spent 2 hours per quote manually calculating costs, selecting product templates, and drafting client proposals. Now, the entire workflow completes in under 15 minutes per order.
+I design automation merch quotes for an online‑earning system that can be used on Pinterest pins, t‑shirts, stickers, and digital downloads. My process stays the same regardless of when the content is viewed, because the focus is on clear, repeatable steps and measurable results.
 
-Here’s how I set it up using specific tools and steps:
+**Brainstorming the phrase**  
+I start by listing core concepts: “automation,” “earn,” “scale,” “passive,” “profit.” I then combine them into short phrases that fit a 3‑5 word limit and stay under 12 characters per word. Examples I have used: “Automate Your Income,” “Scale Without Limits,” “Earn While You Sleep.” I keep a spreadsheet with the phrase, character count, and word count for quick reference.
 
-1. **Trigger**: When a new order email arrives (via Gmail), Zapier detects it and extracts key details like product type (e.g., "premium t-shirt"), quantity (e.g., "50 units"), and design file ID from Dropbox.
+**Choosing the right tool**  
+For the graphic I use Canva’s free version because it offers preset canvas sizes and easy text editing. I set the canvas to 1080 × 1080 px, which matches the standard Pinterest pin dimension, and export at 300 dpi for print‑ready quality. If I need more control over typography, I switch to Adobe Photoshop and work with a 2000 × 2000 px canvas, saving the final file as PNG.
 
-2. **Calculation**: The Zapier workflow pulls pricing data from Printful’s API. For example, it uses this formula:  
-   `(Base product cost × Quantity) + (Design complexity fee × 0.15) + (Shipping estimate × Quantity)`  
-   In my case, a standard t-shirt costs $8.50/base. For 50 units, that’s $425. Adding a $7.50 design fee (15% of base cost) and $15 shipping per unit totals $515.
+**Design steps**  
+1. Open the chosen tool and create the canvas with the dimensions above.  
+2. Add a text box and type the selected phrase.  
+3. Choose a sans‑serif font such as Montserrat or a clean slab serif like Roboto Slab; I set the font size to 120 pt for a 1080 px canvas, which scales proportionally for smaller items.  
+4. Apply a high‑contrast color scheme: white text on a deep navy background, or black text on a bright teal background. I test the contrast using the WebAIM contrast checker to ensure readability on both light and dark product colors.  
+5. Center the text both horizontally and vertically, leaving a 5 % margin on all sides to avoid cropping on cut‑to‑size items.  
+6. Export the file as PNG with a transparent background for stickers, or as a JPG for fabric prints.
 
-3. **Quote Generation**: The system auto-generates a PDF quote using Canva’s API. It inserts:  
-   - Company logo (top-left)  
-   - Line-item breakdown (e.g., "50 x Premium T-Shirt @ $8.50 = $425.00")  
-   - Final total with tax (calculated via Stripe API)  
-   - Expiration date (30 days from generation, hardcoded as "30 days after creation")
+**Testing readability**  
+I print a 10 % scale version of the pin on standard printer paper and hold it at arm’s length. If the phrase is legible at that size, it will be readable on a 12 × 12 in t‑shirt or a 2 × 2 in sticker. I also upload the design to a mock‑up generator to see how it appears on a phone screen, confirming that the text does not become pixelated.
 
-4. **Delivery**: Zapier emails the PDF to the client with a subject line: "Your [Product] Quote - [Date]" and includes a "Confirm & Pay" button linking to Stripe.
+**One honest limitation**  
+The main trade‑off is space versus legibility. On very small items, such as a 2 × 2 in sticker, cramming more than four words forces the font size down to 60 pt, which can make the text appear thin and hard to read. I mitigate this by selecting the shortest, most impactful phrase and by using bold weight for the key word, but the design must accept that some words may need to be omitted for the smallest product formats.
 
-**Concrete Results**:  
-- Reduced quote creation time from 120 minutes to 12 minutes per order  
-- 0% human error in pricing calculations (verified over 200+ quotes)  
-- 22% increase in client conversion (clients received quotes within 5 minutes vs. 24+ hours manually)
-
-**One Honest Limitation**:  
-This system only handles standard product templates. Custom designs requiring art approval (e.g., complex illustrations needing client revisions) still require manual intervention. I’ve capped custom design quotes at 3 rounds of revisions to maintain efficiency, but this excludes high-complexity projects from full automation. The trade-off is clear: speed sacrifices flexibility for non-standard requests.  
-
-The system runs entirely on cloud-based tools with no local software dependencies. It’s designed to scale without rework — adding new product types only requires updating the pricing formula in Printful’s API. I’ve maintained this workflow for 18 months without adjustments, proving its timeless reliability.
+By following these concrete steps — brainstorming concise phrases, using specific canvas sizes, applying consistent font and color choices, and testing at reduced scale — I create automation merch quotes that remain clear and effective whether they are viewed months from now or tomorrow.
