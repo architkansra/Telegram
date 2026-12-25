@@ -1,42 +1,36 @@
 # AI workflows
 
-# How I Built an AI Workflow That Runs My Side Income
+# How I Built an AI Content Workflow That Runs Without Me
 
-I do not write every product description, email sequence, or social caption by hand anymore. I built a pipeline that takes raw inputs from a spreadsheet, runs them through a language model, checks the output against a rule set, and pushes finished copy to a publishing queue. The whole thing runs without me touching it most days, and it earns a steady monthly sum from clients who pay per piece.
+The first time I tried to publish a series of articles automatically, I spent an entire Sunday copying text between browser tabs. By midnight my wrists ached and I had three half-finished drafts. I realized the bottleneck wasn’t the writing—it was the handoff between idea, draft, and publication. So I rebuilt the process as a repeatable workflow.
 
-Here is how the workflow is put together, what it costs, and where it still falls short.
+Here is the system I use, the tools I connect, and the one trade-off I accept.
 
-## The tools I use
+## The workflow in four steps
 
-I run the automation on n8n, self-hosted on a small virtual private server that costs about five dollars a month. The core logic lives in a Google Sheet: column A holds the product name, column B holds the raw features, and column C is where the finished copy appears.
+**Step 1: Capture the idea in a spreadsheet.**  
+I maintain a single Google Sheet with four columns: topic, target word count, status, and publish date. When I change a row’s status to “ready,” that row becomes the trigger for everything that follows. I never write directly in the publishing tool anymore. The sheet is my inbox.
 
-The language model connects through an API. I pay per token, and for the volume I run—roughly eight hundred short pieces a month—the API bill comes to under thirty dollars. I also use Airtable as a staging area for client approvals, and Zapier to move approved copy into the client’s content manager.
+**Step 2: Send the prompt through an automation platform.**  
+I use Make.com to watch that sheet. When a new row hits “ready,” the platform pulls the topic and word count, then sends them to a language-model API with a fixed prompt. The prompt asks for a structured outline first, then a full draft, then a headline and meta description. I keep the prompt in a separate Google Doc so I can tweak the tone without touching the automation logic.
 
-The stack costs me less than fifty dollars a month in total, not including my time.
+**Step 3: Review and queue in a writing tool.**  
+The model’s output lands in a Notion database. I skim it for factual errors and cut any repetitive transitions. I do not rewrite from scratch. If a draft needs more than ten minutes of editing, I reject it and adjust the prompt instead. Accepted drafts move to a “scheduled” view.
 
-## The workflow step by step
+**Step 4: Publish to Telegraph.**  
+A second automation pulls the approved draft from Notion and posts it to Telegraph using the platform’s API. It pastes the title, body, and tags exactly as formatted. The article goes live without me opening a browser.
 
-**Step 1: Intake.**  
-I paste a client brief into the first tab of the Google Sheet. Each row is one job. A status column marks the row as “pending.”
+## Numbers I track
 
-**Step 2: Trigger.**  
-n8n watches the sheet. When it sees a row marked “pending,” it grabs the product name and features and sends them to the language model with a prompt I wrote once and have not changed in months. The prompt specifies tone, word count, and a forbidden-words list.
-
-**Step 3: Generation.**  
-The model returns draft copy. n8n writes that draft into column C of the sheet and flips the status to “review.”
-
-**Step 4: Human check.**  
-I open the sheet once a day and scan the “review” tab. I change about one in ten drafts—usually fixing a wrong product detail or tightening a sentence. Then I flip the status to “approved.”
-
-**Step 5: Delivery.**  
-Zapier sees “approved,” pulls the finished copy, and posts it to the client’s folder or publishing platform. The client gets an email notification, and I mark the row as “done.”
-
-From intake to delivery takes about fifteen minutes of my attention per batch, and most of that is the daily scan.
-
-## The numbers
-
-Last month I processed 820 pieces through this pipeline. My direct time investment was roughly six hours. The effective rate works out to well above minimum wage once the API and server costs are subtracted. The system does not scale infinitely—at very high volume the API costs rise linearly—but for a solo operation it handles the load comfortably.
+- **Draft generation time:** under 90 seconds per article once the row is marked ready.
+- **My manual time per article:** about eight minutes, mostly review and tag selection.
+- **Batch size:** I usually queue twenty rows at once. The automation processes them sequentially while I do other work.
+- **Failure rate:** roughly one in fifteen drafts hits a formatting error and needs a manual re-run.
 
 ## The honest limitation
 
-The trade-off is voice. The model produces clean, grammatical copy, but it smooths out the idiosyncrasies that make a brand sound like a person rather than a document. I still have to rewrite anything that needs a strong opinion, a distinct personality, or humor. If you need copy that sounds like a specific founder speaking, this workflow will get you 80 percent of the way there, but the last 20 percent requires a human ear.
+The trade-off is rigidity. Because the prompt and the sheet structure are fixed, the workflow struggles with breaking topics that require a different voice or format. If I suddenly need a personal essay or a news-style piece, I have to pause the automation and write it manually. The system earns its keep on standard, repeatable articles, but it is not a substitute for editorial judgment on every subject.
+
+## Why this matters
+
+Automation only saves time if the handoffs are predictable. I stopped trying to make the AI write like me and started making my process machine-readable instead. The result is a backlog of published articles that I did not type word for word, but that still passed through my review before going live.
