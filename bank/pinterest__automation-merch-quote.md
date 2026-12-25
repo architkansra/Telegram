@@ -1,20 +1,28 @@
 # Automation merch quote
 
-# Automation Meets Merch: A Repeatable Quote Workflow
+# Crafting an Automation Merch Quote for Pinterest Pins  
 
-I built this system because I wanted to turn words into income without spending hours per design. What started as manual sketching and uploading became a lean workflow I can run on autopilot, and I’m sharing the exact steps so you can adapt them to your own setup.
+I design automation merch quotes that work on Pinterest pins, t‑shirts, mugs, and phone cases. The process is straightforward and repeatable, and the result stays relevant no matter when it’s viewed.
 
-**Quote generation & research**
-I keep a running list of quote categories that stay perpetually relevant: humor for remote workers, concise motivation for creators, short self-care reminders, and lighthearted takes on everyday struggles. I don’t chase what’s “viral right now”; instead, I pull from timeless human experiences. I use a simple spreadsheet with columns for category, tone, and a few keyword hooks. When I need fresh angles, I scroll through classic quote databases or public domain collections, filter for punchiness (under 12 words usually works best for merch real estate), and paste the winners into the sheet. Over time, the sheet becomes a curated bank I can dip into anytime.
+**1. Define the core message**  
+I start by listing the key benefit of automation: “Work smarter, not harder.” I keep the phrase under 30 characters so it fits most printable templates without crowding.
 
-**Design template & creation**
-I work in a design tool that supports layers and artboards—something that lets me duplicate a base layout and swap out text in under a minute. My standard merch mockup is a 4500×5400 px canvas at 300 DPI, which covers the most common print-on-demand product sizes without needing a resize. I keep a limited font palette (one bold display font for the quote, one clean sans-serif for any tagline or small print) and a small library of simple icon assets that don’t date. For each quote, I type the text directly into a pre-named layer, adjust kerning until it feels balanced, and export a PNG. I typically batch 8–12 variations in a single sitting, which means I’ve got a month’s worth of assets in under two hours.
+**2. Choose a readable font**  
+I open Canva and select a bold sans‑serif font such as Helvetica Bold. I set the size to 48 pt for a 1080 × 1080 px canvas; this size ensures the text remains crisp on a 12‑oz mug or a standard t‑shirt print.
 
-**Pin preparation & Pinterest optimization**
-Each design gets a pin that follows the same structural formula: the quote or a close-up of the design as the main visual, a clean title overlay in the same font family, and a description that spells out the problem the quote solves or the vibe it captures. I keep the title under 50 characters so it doesn’t get truncated in the feed, and I write the description in full sentences that naturally include the quote’s key phrases—this way, the pin stays searchable months later without feeling “optimized.” I’ve found that pins with a single, clear focal point and plenty of negative space consistently outperform cluttered ones, and that preference hasn’t shifted in years.
+**3. Test legibility**  
+I zoom out to 25 % and view the pin for two seconds. If the words blur, I reduce the character count or increase the line spacing. In my experience, a 1‑line layout with a 10 px margin around the edges gives the cleanest look.
 
-**Automation trigger**
-The part that actually makes this “automated” is the hand-off. I use a low-code workflow platform that watches a specific folder on my computer. When I drop a batch of PNGs into that folder, a script reads the filename (which I format as `category-quote#.png`), pulls the associated text from a JSON file, and pushes the design and its description to my print-on-demand account’s API. The whole chain takes about 30 seconds per batch. I’ve set it up so that if the API rejects a file (wrong dimensions, missing bleed area), the script logs the error and emails me, so I can fix it without losing the whole batch. It’s not fully hands-free—the initial setup took an afternoon—but once it’s running, I rarely need to log into the POD dashboard manually.
+**4. Add visual contrast**  
+I place the text on a solid background that matches the product color. For a white mug, I use a deep navy background; for a black t‑shirt, I use a light gray. The contrast ratio I aim for is at least 4.5:1, which meets accessibility standards.
 
-**One honest limitation**
-The trade-off is that the system rewards consistency over creativity spikes. Because the workflow is built around repeatable templates and a curated quote bank, it thrives on regular input but struggles when I try to force a one-off, highly experimental design. The automation assumes a certain level of sameness, so if I want to test a completely different visual style or paper texture, I have to manually step outside the pipeline. That
+**5. Export the design**  
+I export the pin as a PNG with a transparent background at 300 dpi. This file works directly with Printful’s mock‑up generator, eliminating the need for extra editing steps.
+
+**6. Upload and preview**  
+I upload the PNG to Printful, select the product (e.g., 12‑oz ceramic mug), and generate a preview. The preview shows the quote centered, with a 2 cm safe zone from the rim, ensuring no text is cut off during printing.
+
+**Limitation and trade‑off**  
+The main trade‑off is brevity versus uniqueness. A very short quote is easy to read but can feel generic; a longer phrase adds personality but risks reduced legibility on small items. I balance this by keeping the core message to 30 characters while adding a subtle visual element — such as a simple line or icon — to fill space without compromising clarity.
+
+By following these concrete steps — choosing a concise benefit, using a bold 48 pt Helvetica font, testing readability at 25 % zoom, ensuring high contrast, exporting at 300 dpi PNG, and previewing on Printful — I create automation merch quotes that remain effective whether viewed today or months from now.
