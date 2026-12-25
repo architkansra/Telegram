@@ -3,17 +3,23 @@
   "batch": [],
   "slots_posted": 0,
   "posted_today": {},
-  "pointer": 9,
+  "pointer": 11,
   "queue_len": 15,
   "failed_campaigns": {
     "d19077f3-1249-4292-8cd8-efd0a01542bd": {
       "brand": "Global Southing Podcast",
       "reason": "clip ready nahi tha",
       "ts": "2026-12-26T00:21:40.106127+05:30"
+    },
+    "222867c0-d182-4a4a-bfc9-9d30c13b3079": {
+      "brand": "Clip Farm",
+      "reason": "clip ready nahi tha",
+      "ts": "2026-12-26T00:56:37.605364+05:30"
     }
   },
   "attempted_today": [
-    "d19077f3-1249-4292-8cd8-efd0a01542bd"
+    "d19077f3-1249-4292-8cd8-efd0a01542bd",
+    "222867c0-d182-4a4a-bfc9-9d30c13b3079"
   ],
   "pending_approval": null,
   "pending_yt": null,
