@@ -32,11 +32,11 @@
   "last_commit": "10f4faaa93dd2395153e2228316728676aaa45b3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+    "topic": "Ask HN: Christmas HN Edition?",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -98,7 +98,8 @@
     "open-source-ai-backers-are-organizing-for-a-washington-fight": 1798232029.7894444,
     "found-a-backdoor-on-my-nixos-laptop": 1798232682.104993,
     "coinbase-hack-80m-stolen": 1798234372.2073479,
-    "ask-hn-does-anthropic-use-opted-out-claude-traces-to-build-r": 1798234653.285861
+    "ask-hn-does-anthropic-use-opted-out-claude-traces-to-build-r": 1798234653.285861,
+    "ask-hn-christmas-hn-edition": 1798234753.0126705
   },
   "warmup": {
     "last_run": "2026-12-25 21:06",
