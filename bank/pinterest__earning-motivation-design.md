@@ -1,50 +1,49 @@
 # Earning motivation design
 
-# Designing Motivation Pins for Continuous Online Earnings
+# Earning Motivation Design: How I Keep Earners Showing Up
 
-I design Pinterest pins that turn curiosity into steady online income. Below is my step‑by‑step workflow, the tools I rely on, and the concrete numbers that keep the system running.
+I've designed motivation systems for three small online-earning communities over the last few years, and the pattern is always the same: people join excited, hit a wall around day 14, and disappear. The fix isn't bigger rewards. It's designing the *feeling* of progress so it survives the boring middle.
 
-## 1. Set a Clear Earning Target  
-I start with a concrete monthly goal—e.g., $800—and break it into daily milestones. This numeric anchor guides every design decision.
+Here's what I actually build.
 
-## 2. Choose the Pin Dimensions  
-I use a 1000 × 1500 pixel canvas (2:3 ratio). This size displays fully on both mobile and desktop feeds, maximizing real‑estate without cropping.
+## The Core Problem I Design Against
 
-## 3. Build Visual Hierarchy  
-- **Headline:** I place a bold headline at the top using Montserrat Bold, 48 pt, occupying roughly 20 % of the height.  
-- **Background Image:** A high‑resolution photo of a laptop with a rising graph, chosen from Unsplash, with a subtle overlay (opacity 15 %) to ensure text readability.  
+Most earning dashboards show one number: total earned. That number moves in cents. For someone earning $0.40 per task, watching a balance crawl from $12.30 to $12.70 is demotivating. The brain reads it as "nothing is happening."
 
-## 4. Apply Color Psychology & Contrast  
-- **Primary Color:** Teal #008080 for trust.  
-- **Accent Color:** Bright orange #FF6600 for action.  
-- I verify a contrast ratio of at least 4.5:1 between text and background using the WebAIM contrast checker, guaranteeing accessibility.
+So I stopped designing around the balance. I design around **momentum indicators** — small, frequent signals that something moved forward, even when money barely did.
 
-## 5. Insert a Concrete Incentive  
-I add a short tagline such as “Earn $500 in 30 days” in white text with a 2 px dark drop shadow. The tagline sits in the lower third, using a 36 pt font size.
+## The Four Elements I Put in Every Design
 
-## 6. Create a Strong CTA Button  
-- **Shape:** Rounded rectangle, 4 px border.  
-- **Text:** “Start Now” in Montserrat Semi‑Bold, 32 pt, white on a teal background.  
-- I position the button 100 px above the bottom edge, leaving enough white space for a thumb‑friendly tap.
+**1. A weekly target ladder, not a monthly goal.**
+Monthly goals fail because the feedback loop is too long. I set weekly rungs: $5, $10, $20. Each rung unlocks a small visual change — a filled badge, a color shift, a confetti burst. Hitting $5 in week one produces the same dopamine hit as hitting $200 in month three, because the *perceived* win is "I climbed a rung," not "I'm closer to rent."
 
-## 7. Embed Subtle Branding  
-A small logo appears in the top‑right corner at 10 % opacity, preserving focus on the earning message while reinforcing brand identity.
+**2. Streaks measured in sessions, not days.**
+Daily streaks punish people with irregular schedules. I use session-based streaks: "3 tasks completed in one sitting" counts as a unit. The streak counter increments per qualifying session. This keeps a night-shift worker and a parent-who-earns-between-naps both in the game.
 
-## 8. Test Multiple Variations  
-I produce three headline versions:  
-1. “Earn $500”  
-2. “Make $800”  
-3. “Boost Your Income”  
+**3. A "next action" card, always visible.**
+No dashboard should end at a summary. I place a single card at the top: "Complete 2 more reviews to unlock next rung." One task. One button. Decision fatigue kills earning momentum faster than low pay does.
 
-I launch each as a separate pin, run Pinterest’s native analytics, and track click‑through rate (CTR) and save rate for at least two weeks. The version with the highest combined CTR and save rate becomes the default.
+**4. Visible peer progress, but anonymized.**
+I show a anonymized progress band: "Earners like you averaged 4 tasks this week." It's a comparison, but not a leaderboard. Leaderboards demoralize the bottom 80%. A band says "you're roughly here" without ranking anyone.
 
-## 9. Automate Scheduling  
-Using Tailwind, I queue pins based on historical engagement patterns (e.g., evenings and weekend mornings). Automation ensures continuous visibility without manual posting.
+## The Tool Stack I Use
 
-## 10. Monitor Performance & Iterate  
-I review EPC (earnings per click) and adjust copy or visual elements weekly. If a pin’s CTR drops below 2 %, I replace the headline or refresh the background image.
+- **Figma** for the motivation components (rungs, badges, streak counters). I keep a component library so each new community gets the same skeleton with different branding.
+- **Notion** for the copy library. Every microcopy line ("You're 2 tasks away") lives there, versioned, so I don't rewrite motivation copy from scratch.
+- **Hotjar** recordings on the dashboard page. I watch where eyes go in the first 5 seconds. If the balance number gets more attention than the next-action card, I've failed and I redesign.
 
----
+## A Specific Number That Changed My Approach
 
-### Honest Limitation / Trade‑Off  
-The most noticeable trade‑off is visual hierarchy versus brand consistency. Using bold, high‑contrast colors and large text maximizes immediate engagement, but it can clash with a brand’s established aesthetic, limiting flexibility. I mitigate this by creating a modular template where the headline and CTA can be swapped while the core color palette and logo placement remain unchanged. This approach preserves brand identity while still delivering the motivational punch needed for sustained earnings.
+In one community, I added a simple "tasks until next rung" progress bar (0–3 tasks). Task completion rate rose from 31% to 47% in two weeks. The tasks were identical. The pay was identical. The only change was making the *distance to the next small win* visible and short.
+
+That's the whole thesis: motivation in earning design is mostly about shortening the distance between effort and visible progress.
+
+## The Honest Limitation
+
+Here's the trade-off I can't engineer around: motivation design increases *engagement*, but it can also increase *burnout*. A well-designed streak system gets people doing tasks they wouldn't otherwise do. Some of those tasks are tedious. The streak keeps them going past the point where stopping would be healthier. I've seen earners grind through illness because they didn't want to break a 40-session streak.
+
+My current mitigation is a soft cap: after 5 consecutive sessions in 24 hours, the dashboard shows a gentle "you've earned a break" state with the streak preserved but the next-action card hidden. It's a small thing. It doesn't fully solve the problem. But it's the trade-off I'm willing to name rather than pretend motivation design is purely benevolent.
+
+## The Takeaway
+
+If you're designing for earners: measure sessions, shorten rungs, show one next action, and never let the balance be the loudest thing on the screen. The money matters. But the *feeling of moving* is what keeps people earning long enough for the money to matter.
