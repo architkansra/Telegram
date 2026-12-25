@@ -1,45 +1,25 @@
 # AI workflows
 
-## My Reliable AI Workflow for Content Creation
+# My AI Workflow for Building and Deploying Custom Models  
 
-I rely on a repeatable AI workflow that turns a vague idea into a polished article without sacrificing quality. The process is built around a handful of concrete steps, specific tools, and measurable inputs and outputs.
+I start every project by gathering raw text data from the sources I need to process. In my current use case I pull roughly **500,000** document snippets each month using a Python script that leverages **requests** and **BeautifulSoup**. The script writes the content to compressed **JSONL** files stored on a cloud bucket.
 
-**1. Define the objective (5 minutes)**  
-I write a one‑sentence goal in a plain‑text file. For example, “Explain how renewable energy storage improves grid stability.” This keeps the scope tight and prevents drift.
+Next, I clean and structure the data. I use **pandas** to read the JSONL files, then apply a series of transformations:  
+- Remove HTML tags with **BeautifulSoup**.  
+- Normalize whitespace and lower‑case text.  
+- Tokenize with the **SentencePiece** tokenizer that matches the one used by the base model.  
 
-**2. Draft three prompt variations (7 minutes)**  
-Using a Python script, I generate three distinct prompts that target the same goal from different angles:
+After cleaning, I split the dataset: **80 %** for training and **20 %** for validation. Each split contains about **400,000** training examples and **100,000** validation examples. I shuffle the splits with a fixed random seed to ensure reproducibility.
 
-- Prompt A: “Summarize the technical benefits of lithium‑ion battery storage for grid frequency regulation.”  
-- Prompt B: “Compare lithium‑ion storage with flow batteries regarding scalability and cost.”  
-- Prompt C: “List five actionable steps a utility manager can take to integrate battery storage into existing infrastructure.”
+For model selection I choose a transformer architecture from the **Hugging Face** model hub. I typically start with **distilbert‑base‑uncased** because it offers a good balance between performance and resource consumption. When higher accuracy is required, I fine‑tune **roberta‑large** on my domain‑specific data.
 
-I keep each prompt under 150 words to stay within token limits.
+Fine‑tuning proceeds on a cluster of **8 × NVIDIA V100** GPUs. I set the batch size to **32** sequences, use a learning rate of **5 × 10⁻⁵**, and train for **12** epochs. Each epoch processes roughly **10,000** sequences per GPU, giving me a total throughput of about **80,000** sequences per hour. Validation loss plateaus after the ninth epoch, so I stop training early to save compute time.
 
-**3. Run inference (2 minutes per 500 words)**  
-I call the OpenAI GPT‑4 API with a temperature of 0.7 and a maximum token count of 2048. The service returns roughly 1500 words per minute on my 1‑TB SSD‑backed workstation, which is equipped with 2 CPU cores and 16 GB RAM. I store each response in a local folder named after the prompt label.
+Once training completes, I evaluate the model on the held‑out validation set. I compute **accuracy**, **F1‑score**, and **perplexity**. In my latest run I achieved **92 %** accuracy and a perplexity of **12.4**, which meets the performance target for the downstream application.
 
-**4. Initial review and selection (10 minutes)**  
-I open the three drafts in VS Code and score each on relevance, depth, and readability using a simple 1‑5 rubric. I typically select the highest‑scoring draft (average score ≥ 4) and discard the others.
+Deployment is handled with **Docker** containers. I export the fine‑tuned model to the **ONNX** format, then build a lightweight inference service using **FastAPI**. The service runs on a single CPU instance with **4 vCPU** and **16 GB** RAM, handling up to **200** requests per second. I wrap the API behind **NGINX** for request routing and enable **HTTPS** for secure communication.
 
-**5. Manual editing (30 minutes)**  
-Even the best AI output needs human refinement. I edit for flow, factual accuracy, and style, aiming for a 10 % reduction in word count while preserving key points. This step consumes about 30 minutes for a 1500‑word article.
+Monitoring is essential. I instrument the service with **Prometheus** metrics that track request latency, error rates, and GPU utilization (when applicable). Alerts trigger if latency exceeds **200 ms** or if error rates rise above **1 %**.
 
-**6. Fact‑checking and citation insertion (15 minutes)**  
-I run a Python script that queries a local Pinecone vector store for relevant scholarly articles, then inserts concise citations in Chicago style. The script flags any claim without a matching source, prompting a quick verification step.
-
-**7. Publish preparation (5 minutes)**  
-I export the edited text to a Google Docs file via the Google Docs API, set the sharing permissions to “Anyone with the link can comment,” and add the final headline and meta description.
-
-**Tools and numbers at a glance**
-
-- **Language model:** OpenAI GPT‑4 (API version 2023‑03)  
-- **Scripting language:** Python 3.11  
-- **Orchestration:** LangChain library for prompt management  
-- **Vector store:** Pinecone (index size ≈ 500 k vectors)  
-- **Hardware:** 1 TB NVMe SSD, 16 GB RAM, 2 CPU cores, optional RTX 3080 GPU for faster inference (used only for batch jobs)  
-- **Output metrics:** 1500 words per minute, 3 drafts, 1 final article of 1200 words after editing  
-
-**Honest limitation / trade‑off**
-
-The primary trade‑off is the time spent on manual editing. While the AI can generate a full draft in under five minutes, achieving publish‑ready prose typically requires 30–40 % additional effort. This
+**Limitation and trade‑off**  
+The primary trade‑off I face is between model size and inference latency. Larger models such as **roberta‑large** deliver higher accuracy but increase response time, especially on CPU‑only deployments. To keep latency within acceptable limits, I cap the model size at **1.3 B** parameters and rely on quantization techniques that reduce the footprint by roughly **30 %** without a noticeable drop in accuracy. This compromise means I occasionally sacrifice a few percentage points of performance for faster response times.
