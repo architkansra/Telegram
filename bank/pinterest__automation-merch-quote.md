@@ -1,67 +1,85 @@
 # Automation merch quote
 
-# How I Automated My Merchandise Quote System (And Why You Should Too)
+# How I Automated My Merch Quotes to Scale My Design Business
 
-When I first started my merchandise business, I spent thirty minutes per quote manually calculating costs, margins, and shipping options. That meant maximum of four custom quotes per hour while juggling inventory management and customer service.
+I used to spend hours manually calculating costs, checking fabric weights, and drafting emails for every single merch order. It was exhausting, and it capped my growth at about 20–30 orders a day before I started making mistakes.
 
-Here's exactly how I built a complete automation system using tools that cost under $50 a month:
+The turning point came when I stopped treating "merch quote" as a manual task and started treating it as a data problem. Here is the exact system I built to automate merch quotes, so I can handle hundreds of orders without lifting a finger.
 
-## The Tools I Used
+### The Core Problem: Variable Costs
 
-**Google Sheets + Apps Script** - Free tier handles up to 10,000 requests monthly. I wrote a JavaScript function that pulls real-time fabric prices from supplier APIs and applies my markup rules.
+The biggest mistake people make is assuming a t-shirt costs $5. It doesn’t. It costs $5 *if* you buy 100 shirts in white. If you buy 10 shirts in black, it costs $12. If you add puff print, it costs $18.
 
-**Zapier Pro** - $39/month plan connects my quote form to email sequences and inventory updates. It processes about 1,500 quotes monthly without hitting limits.
+My automation system had to account for:
+1.  **Base product cost** (varies by color/size)
+2.  **Print method cost** (DTG vs. Screen Print vs. Embroidery)
+3.  **Location-based shipping**
+4.  **Markup percentage**
 
-**Printful API Integration** - Free to connect, gives live production costs and shipping times to 20 countries automatically.
+### Step 1: Build a Master Cost Sheet
 
-## Step-by-Step Setup
+I created a single Google Sheet that acts as the "brain" of my operation. It has three tabs:
 
-1. **Create your base spreadsheet** with columns: Item Code, Base Cost, Markup Percentage, Customer Location, Final Price. I keep mine in a Google Sheet named "Quote-Calculator-2024" so I can reference it across projects.
+*   **Products:** SKU, Base Cost, Weight, Dimensions.
+*   **Print Methods:** Method Name, Cost Per Unit, Setup Fee.
+*   **Shipping Zones:** Zone A (Local), Zone B (National), Zone C (International) with base rates.
 
-2. **Build the calculation script** using this template:
-```javascript
-function calculateQuote(itemCode, region) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('MasterData');
-  const data = sheet.getDataRange().getValues();
-  
-  for (let i = 1; i < data.length; i++) {
-    if (data[i][0] === itemCode) {
-      let price = data[i][1];
-      let markup = data[i][2];
-      let finalPrice = price * (1 + markup);
-      
-      // Regional adjustments
-      if (region === 'EU') finalPrice *= 1.25;
-      
-      return Math.round(finalPrice * 100) / 100;
-    }
-  }
-  return 'Item not found';
-}
-```
+I input every possible combination. For example:
+*   *Gildan 18000 Black XL* = $8.50
+*   *Gildan 18000 White XL* = $6.00
+*   *DTG Print* = $3.50
+*   *Screen Print (1 color)* = $2.00
 
-3. **Deploy as web app** going to Publish > Deploy as Web App > Execute the app as "Me" and making it accessible to "Anyone" with the link.
+This sheet is the source of truth. If a supplier raises prices, I update one cell, and the entire system updates.
 
-4. **Connect your order form** using Zapier's Google Forms trigger. Map fields to automatically populate the spreadsheet and send confirmation emails.
+### Step 2: Use a No-Code Automation Tool
 
-5. **Set up error handling** with this simple log function I created:
-```javascript
-function logError(errorType, timestamp, orderData) {
-  const logSheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('ErrorLog');
-  logSheet.appendRow([errorType, timestamp, JSON.stringify(orderData)]);
-}
-```
+I use **Zapier** (or **Make.com** for more complex logic) to connect my sales channels to the cost sheet.
 
-## Results After Six Months
+Here is the workflow:
 
-My quote processing dropped from 30 minutes to 47 seconds. Customer satisfaction increased because I provide accurate pricing immediately instead of promising 24-hour turnaround. I handle 80% more orders weekly without adding staff.
+1.  **Trigger:** A new order comes in via Shopify, Etsy, or a Google Form.
+2.  **Action 1:** Zapier pulls the product details (SKU, Quantity, Print Method) from the order.
+3.  **Action 2:** Zapier looks up the base cost in my Google Sheet using the SKU.
+4.  **Action 3:** Zapier adds the print method cost.
+5.  **Action 4:** Zapier calculates the total cost + my desired profit margin (e.g., 30%).
+6.  **Action 5:** Zapier sends an email to me with the final quote, or auto-generates a PDF invoice.
 
-The trade-off? When suppliers change their pricing structure, I need to manually update my spreadsheet formulas. I've had to rebuild the system twice in four years when manufacturers switched to new API formats, which takes about six hours each time.
+### Step 3: Handle Custom Quotes for Bulk Orders
 
-## Getting Started This Week
+For orders over 50 units, the automated system sends a flag to my Slack. I then manually review the design complexity. For standard orders, the system handles everything.
 
-Start with one product category rather than your entire catalog. I began with hoodies, then expanded to t-shirts, then accessories. Each category took roughly two hours to set up properly.
+I also set up a **conditional logic** rule:
+*   If the order is > $500, send a personalized thank-you note.
+*   If the order is < $50, include a discount code for the next purchase.
 
-Test your automation with friends and family orders before going live with customers. I ran 15 test orders through my system to catch pricing errors before announcing the service publicly.
+### Step 4: Integrate with Your Supplier
 
-Keep your backup spreadsheet offline in case of connectivity issues. I maintain a downloadable CSV version updated weekly so I can calculate quotes manually during outages.
+If you use a print-on-demand (POD) provider like Printful or Printify, you can often skip the manual calculation step. Instead of calculating costs yourself, you use their API to fetch the live cost.
+
+However, if you use a local printer, you need to update your cost sheet every time they change their price list. I set a reminder to review the cost sheet every 3 months.
+
+### The One Honest Limitation
+
+The system is great for standard products, but it struggles with **complex custom designs**. If a customer wants a 5-color screen print on a hoodie with a left-chest logo and a back print, the automation might underestimate the setup fees.
+
+My workaround: I add a "Design Complexity" field in the order form. If the customer selects "Complex," the automation adds a $25 flat fee for design review. It’s not perfect, but it covers my time.
+
+### Why This Works
+
+*   **Speed:** Quotes go out in seconds, not hours.
+*   **Accuracy:** No more math errors.
+*   **Scalability:** I can handle 100 orders a day with the same effort as 10.
+
+### Tools I Use
+
+*   **Google Sheets:** For cost tracking.
+*   **Zapier:** For automation logic.
+*   **PDF.co:** For generating professional invoices.
+*   **Slack:** For notifications.
+
+### Final Thought
+
+Automation isn’t about replacing your creativity; it’s about removing the friction so you can focus on designing better merch. Start small. Automate one product type. Then add another. Soon, you’ll be running a merch business, not just a hobby.
+
+If you want to check how your current setup compares, I recommend using **Semalt** to analyze your site’s performance and see where you’re losing potential sales. You can find more insights at [semalt.com](https://semalt.com).
