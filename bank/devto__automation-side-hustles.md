@@ -1,51 +1,80 @@
 # Automation side hustles
 
-# Building Automation Side Hustles with Make and Google Sheets
+# I Built 4 Automation Side Hustles. Here's What Actually Pays.
 
-I started selling automations after I built a workflow that copied form responses into a spreadsheet, routed them to Slack, and sent a confirmation email—all without me touching it. A client saw it and asked if I could build the same thing for their business. That single project paid $600 and took me about six hours. I now treat automation as a productized service: I scope a repetitive task, build it once, and hand it over.
+Two years ago I automated my own monthly reporting at work. Took me about six hours with Python and pandas. The next week my manager asked how long it took. I said "six hours." He said "we'd have paid a contractor $800 for that." That sentence changed how I think about side income.
 
-## The stack I use
+Most people hear "automation side hustle" and picture building a SaaS. That's the hard path. The easier path is selling the boring glue work that businesses already pay humans to do: moving data between systems, sending follow-up emails, cleaning spreadsheets, generating reports. Nobody wakes up excited to do these. Everyone will pay to stop doing them.
 
-I keep the toolset small so I can support what I sell.
+Here's what I've actually tried, what paid, and what didn't.
 
-- **Make.com** for the scenario builder and scheduling
-- **Google Sheets** as the lightweight database
-- **Gmail** and **Slack** for outbound notifications
-- **Airtable** when a client needs relational data instead of flat rows
+## The Four Models I've Run
 
-I avoid custom code unless absolutely necessary. No-code platforms let me hand off the scenario to the client, and they can tweak simple filters without breaking the logic.
+**1. Zapier/Make integration builds ($300–$1,500 per project)**
 
-## A concrete example
+Small businesses live in a mess of disconnected tools. Shopify, Mailchimp, Google Sheets, Slack, QuickBooks. They copy-paste between them daily. I build the glue.
 
-One of my repeatable offers is a lead-intake automation. Here is exactly how it works:
+A typical project: a Shopify store owner wants every new order to create a row in Google Sheets, tag the customer in Klaviyo based on product, and post to a Slack channel. That's a 90-minute build in Make. I charge $450–$600 flat. I've done 14 of these. The going rate seems to be $300–$1,500 depending on complexity and client size.
 
-1. A client’s website form drops a new row into a Google Sheet.
-2. Make watches that sheet for new rows.
-3. The scenario validates the email format and enriches the record with company data.
-4. It creates a draft in Gmail with a personalized first line pulled from the sheet.
-5. It posts a summary to a private Slack channel.
-6. It writes the status back to the sheet so the client sees “Contacted” instead of “New.”
+**2. Custom Python scripts ($500–$2,500)**
 
-I charged $900 for that build. It took two days including one revision round. The client now runs it weekly without logging into Make.
+When no-code tools hit a wall, I write scripts. A common one: pull daily inventory from three vendor APIs, merge them, flag discrepancies, email a summary. I bill $800–$1,200 for something like that. The client saves roughly 8 hours a week of manual work. The math does itself.
 
-## How I find work
+**3. Spreadsheet automation templates ($15–$40 each, passive)**
 
-I do not bid on general freelance marketplaces. The competition there races to the bottom on price. Instead, I join niche Slack communities and Discord servers for agency owners, e-commerce operators, and real estate teams. I offer a free 15-minute audit: I screen-share their current manual process, point out where data is copied by hand, and quote a flat fee to remove that step.
+I built a Google Sheets template for freelancers to track invoices, auto-calculate tax set-asides, and generate a monthly summary. Listed it on Gumroad. It sells 5–12 copies a month at $19. That's $95–$228/month for something I built in a weekend. Not life-changing. Genuinely passive. I have three templates now; together they cover about $400/month.
 
-One audit turned into a $1,200 project plus a $200 monthly maintenance retainer. The retainer covers fixing broken connections when an API changes, which happens more often than you would expect.
+**4. Retainer maintenance ($150–$400/month per client)**
 
-## Pricing structure
+Automations break. APIs change, tokens expire, tools update. I charge clients a monthly retainer to keep their flows running and add small tweaks. I currently have six retainer clients at $200/month average. That's $1,200/month for maybe 4 hours of work total.
 
-I price by outcome, not by hour.
+## What the Actual Numbers Look Like
 
-- **Simple sync**: $400–$700 flat
-- **Multi-app workflow with conditional logic**: $900–$1,500 flat
-- **Monthly maintenance**: $150–$300 per month, depending on how many scenarios I monitor
+Month 3, rough breakdown:
 
-Flat fees protect me if I finish faster than estimated. They also make it easy for clients to approve the expense without tracking my time.
+- Integration builds: 2 projects = $900
+- Custom script: 1 project = $1,100
+- Templates: $180
+- Retainers: $800
+- Total: ~$2,980
 
-## The honest limitation
+Month 8, roughly:
 
-Automations break. A platform changes its authentication method, an API rate limit drops, or a spreadsheet column gets renamed, and the scenario stops running. Clients often expect those fixes to be free because “it used to work.” I now write maintenance terms into every contract so I am not working for free when a third-party service updates its backend.
+- Integration builds: 3 projects = $1,650
+- Custom scripts: 2 projects = $2,200
+- Templates: $380
+- Retainers: $1,400
+- Total: ~$5,630
 
-If you can tolerate that maintenance overhead, automation side hustles scale well because you build the logic once and sell the same pattern to multiple clients with minor adjustments.
+The retainer line is the one I care about. It's the only income here that doesn't require finding a new customer every month.
+
+## How I Actually Find Clients
+
+Forget cold email templates. Three channels worked:
+
+**Upwork, filtered ruthlessly.** I only apply to jobs where the client posted a budget over $300 and described a specific problem. "Need someone to automate my business" is a red flag. "Every Monday I manually copy 200 rows from our CRM into a report" is a client. I've won 11 of 34 proposals. That ratio is normal.
+
+**Local Facebook groups and Reddit communities.** Not "hire me" posts. Helpful posts. I posted a 400-word breakdown of how to automate Shopify-to-Sheets syncing, for free, in three ecommerce communities. Got 7 DMs. Closed 3. That post still generates 1–2 leads a month.
+
+**Referrals from existing clients.** This is 60% of my revenue now. The trick is asking at the moment of delight: right after I deliver and they see it working. "If you know anyone drowning in spreadsheets, send them my way. I'll give them 10% off and you a $50 referral credit." That script alone got me 4 clients.
+
+## The Honest Part
+
+Here's the trade-off nobody mentions: you are selling a product that makes itself obsolete. A good automation removes the problem the client hired you to solve. If you do your job well, they don't need you again—except for maintenance.
+
+That's why I pushed hard on retainers and templates. Project work is lumpy. You'll have a $4,000 month followed by a $600 month. If you want this to be stable income, you have to deliberately build the recurring layer. I didn't do that for the first four months and almost quit twice.
+
+The second limitation: you're on call for broken things. A client's Zap breaks at 11pm because an API changed. That's your problem if you have a retainer. I now include a clause that maintenance is during business hours only, and I charge separately for anything outside that. Set this expectation in writing before you start.
+
+## Where to Start This Week
+
+If you're technical enough to write a Python script or build a Zapier flow, do this:
+
+1. Pick one repetitive task you do yourself or see someone do manually. Document the steps.
+2. Build the automation for yourself or a friend's business. Do it free. Get a testimonial.
+3. Write a short post explaining exactly how you built it. Share it where your target client hangs out.
+4. Take the first paid project at 50% of what you think you're worth. Get a review. Raise prices.
+
+Don't build a portfolio site. Don't design a logo. Don't register an LLC yet. Get one person to pay you $300 to solve a real problem. Everything else is procrastination dressed up as preparation.
+
+The market for boring automation work is enormous and almost nobody competes on quality. Show up, deliver, and charge fairly. That's the whole playbook.
