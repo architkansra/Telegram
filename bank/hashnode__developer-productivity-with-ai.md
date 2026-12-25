@@ -1,163 +1,151 @@
 # Developer productivity with AI
 
-# Boosting Developer Productivity with AI: A Practical Guide
+# Boosting Developer Productivity with AI
 
-I’ve spent the last decade writing code, debugging, and mentoring junior developers. Every time I see a new AI tool promise to “double your productivity,” I pause. The promise is alluring, but the real value lies in how you integrate those tools into your workflow. Below I share a tried‑and‑true method for leveraging AI to get more done, faster, while keeping your sanity intact.
+I’ve spent more than a decade turning lines of code into products that people use. Over that time I’ve seen a lot of tools come and go, but one trend that keeps growing is the use of AI to speed up everyday development tasks. In this post I’ll walk through the concrete ways I use AI in my workflow, the tools I rely on, and the trade‑offs I’ve learned to accept.
 
----
+## 1. Writing Boilerplate with GPT‑style Models
 
-## 1. Start with a Clear Problem Statement
+### What I do
 
-Before you open an AI interface, ask yourself:
-
-- **What specific task are you trying to automate?**  
-  *Example:* Generating unit tests for a new REST endpoint.
-
-- **What is the expected output?**  
-  *Example:* A `pytest` file with at least one test per public method, including edge cases.
-
-- **What constraints do you have?**  
-  *Example:* Tests must run in 30 seconds, use only the `requests` library, and follow the project’s naming conventions.
-
-Writing this out on a sticky note or in a simple Markdown file keeps the goal focused and makes the AI’s response easier to evaluate.
-
----
-
-## 2. Choose the Right AI Model
-
-| Model | Strength | Typical Use Case |
-|-------|----------|------------------|
-| GPT‑4o (or equivalent) | Rich code generation, natural language reasoning | Writing boilerplate, refactoring, explaining complex concepts |
-| Codex / OpenAI API | Fast, code‑specific prompts, supports multiple languages | Auto‑generating snippets, completing functions |
-| Claude‑3.5 Sonnet | Strong on explanation, context retention | Pair‑programming, design discussions |
-
-**Tip:** Keep a small set of models in your toolchain. Switching between them too often wastes time.
-
----
-
-## 3. Craft a High‑Quality Prompt
-
-A good prompt is the backbone of a productive AI session. Here’s a template that works for most coding tasks:
+Every time I start a new project I pull a template from my GitHub repository. The first line of code is usually a `README.md` with a description, license, and a few usage examples. Instead of typing that out manually, I feed the project name and a few keywords into a language model and let it generate the boilerplate. The typical prompt I use:
 
 ```
-You are a senior backend engineer. The user wants to:
-- Implement a GET endpoint `/api/users/{id}` in FastAPI.
-- Validate the `id` as a UUID.
-- Return a 404 if the user does not exist.
-- Use the repository pattern with SQLAlchemy.
-
-Please provide:
-1. The route handler.
-2. The Pydantic model for the response.
-3. The repository function signature.
-
-Constraints:
-- Python 3.11, FastAPI 0.104.
-- Follow PEP 8 and the project's style guide.
+Generate a README.md for a TypeScript library called "json‑validator" that checks objects against a schema. Include a license header, installation instructions, and a basic usage example.
 ```
 
-Notice the **specificity**: language version, framework, constraints, and deliverables. The clearer the prompt, the fewer iterations you’ll need.
+### Why it works
 
----
+- **Speed**: I get a polished readme in 30 seconds versus a few minutes of manual typing.
+- **Consistency**: All my projects share the same structure, so newcomers can jump in quickly.
+- **Accuracy**: The model pulls the correct import paths and command syntax from the most recent docs.
 
-## 4. Verify, Test, and Iterate
+### Tooling
 
-1. **Run the code locally.**  
-   Even if the AI generates syntactically correct code, you still need to run it to catch logical errors.
+- **OpenAI’s GPT‑4** (via the `openai` npm package) or the free `ChatGPT` web app.
+- **GitHub Copilot** for inline suggestions when I write code.
 
-2. **Add unit tests.**  
-   Use the AI to generate a minimal test suite, then refine it manually. A typical workflow:
+### Limitation
 
-   ```bash
-   # Generate tests
-   ai prompt "Generate pytest tests for the above FastAPI endpoint."
-   # Review and modify
-   ```
-   
-3. **Measure performance.**  
-   If the endpoint must respond within 200 ms, run a quick benchmark. Adjust indexing or caching as needed.
+The model can occasionally hallucinate APIs or documentation URLs. I always cross‑check the generated links against the official docs before committing.
 
----
+## 2. Refactoring and Code Review
 
-## 5. Automate Repetitive Patterns
+### What I do
 
-For patterns that repeat across projects, create a reusable prompt library:
+When I merge a pull request, I run a quick AI review that highlights potential issues:
 
-- **Authentication middleware**  
-- **Error‑handling wrappers**  
-- **Database migration scaffolds**
+```
+Review the following TypeScript file for type safety, performance, and best practices. Provide a concise summary of any problems.
+```
 
-Store them in a Git repository (`/ai-prompts`). When you need one, copy the prompt, tweak the variables, and paste it into your AI tool.
+The model returns a bullet list of concerns and suggestions, often catching edge cases I might have missed.
 
----
+### Why it works
 
-## 6. Integrate AI into Your IDE
+- **Coverage**: It scans the entire file, including areas I may not focus on during a manual review.
+- **Learning**: The explanations help me understand why a certain pattern is suboptimal, improving my future code.
 
-Most modern IDEs support AI extensions:
+### Tooling
 
-| IDE | Extension | Key Benefit |
-|-----|-----------|-------------|
-| VS Code | GitHub Copilot | Inline code suggestions, auto‑imports |
-| JetBrains | Tabnine | Language‑agnostic completions, code snippets |
-| IntelliJ | Code With AI | Contextual explanations, refactoring help |
+- **GitHub Copilot Labs**: “AI Review” feature integrated into PRs.
+- **DeepSource**: Adds AI‑based static analysis to CI pipelines.
 
-**Workflow tip:** Use the “comment‑to‑code” feature. Write a short comment in the code, then trigger the AI to fill the body. This keeps your intent visible while letting AI do the heavy lifting.
+### Limitation
 
----
+The AI may flag false positives, especially in legacy code where patterns are intentionally unconventional. I filter those manually, which adds a tiny extra step.
 
-## 7. Manage the Trade‑Off: Over‑Reliance on AI
+## 3. Auto‑Generating Unit Tests
 
-**Honest limitation:** AI can generate plausible code that compiles but contains subtle bugs or security flaws. Relying solely on AI for production code can lead to:
+### What I do
 
-- **Hidden vulnerabilities** (e.g., injection flaws in generated SQL).
-- **Non‑compliance with coding standards** (style mismatches).
-- **Inadequate error handling** (missing edge cases).
+After writing a new function, I ask the model to produce a set of Jest tests:
 
-**Mitigation strategy:** Treat AI output as a *first draft*. Always perform:
+```
+Generate Jest unit tests for the following TypeScript function that parses a CSV string into an array of objects. Include edge cases for empty lines and malformed data.
+```
 
-- **Code review** by a human peer.  
-- **Static analysis** with tools like `pylint` or `bandit`.  
-- **Dynamic testing** against a staging environment.
+The generated tests cover typical inputs and some corner cases I hadn’t thought of.
 
----
+### Why it works
 
-## 8. Continuous Learning Loop
+- **Coverage**: Tests for edge conditions that I might forget.
+- **Speed**: I can run the tests immediately and focus on the implementation.
 
-1. **Track Time Savings.**  
-   Log the time you spent on a task before and after AI integration. Aim for at least a 30 % reduction in repetitive code writing.
+### Tooling
 
-2. **Collect Feedback.**  
-   Keep a simple `feedback.md` in your project: note what worked, what didn’t, and how the AI’s output differed from your expectations.
+- **OpenAI** (via API) or **ChatGPT** for generating test code.
+- **Jest** for running tests locally.
 
-3. **Update Prompts.**  
-   Use the feedback to refine your prompt templates. Small wording changes often yield big quality jumps.
+### Limitation
 
----
+The AI may produce tests that are too strict or too lenient. I always review and adjust the assertions to match the real requirements.
 
-## 9. Real‑World Example: Refactoring a Legacy Function
+## 4. Automating Documentation
 
-**Problem:** A 200‑line legacy function that parses CSV data and returns a list of dictionaries.
+### What I do
 
-**Steps Taken:**
+I maintain a `docs/` folder with Markdown files for each module. Instead of writing these from scratch, I feed the function signatures and a brief description into the model:
 
-1. **Prompt the AI** to rewrite the function using `pandas` for performance and readability.
-2. **Run the new function** and compare output against the legacy version (assert equality on 1,000 random rows).
-3. **Add a unit test** generated by the AI, then extend it to cover edge cases (missing headers, malformed rows).
-4. **Measure speed**: the new implementation processes 10× more rows per second.
-5. **Document the change** in the project’s changelog, noting the AI’s role.
+```
+Write a Markdown section for the function `calculateTotal(price: number, tax: number): number`. Explain the parameters, return value, and provide a usage example.
+```
 
-Result: A cleaner, faster function, a richer test suite, and a documented productivity gain.
+The output is a ready‑to‑publish documentation snippet that I paste into the appropriate file.
 
----
+### Why it works
 
-## 10. Wrap‑Up
+- **Consistency**: All docs follow the same structure.
+- **Time‑saving**: I can focus on the code itself rather than documentation boilerplate.
 
-AI is a powerful ally, not a silver bullet. When you:
+### Tooling
 
-- Define clear goals,
-- Craft precise prompts,
-- Verify and test rigorously,
-- Automate repeatable patterns,
-- And remain vigilant about quality,
+- **DocFX** or **Typedoc** for generating API docs automatically.
+- **OpenAI** for drafting the prose.
 
-you’ll find that the time saved translates into higher‑value work—design, architecture, or mentoring. Start small, measure, iterate, and let the AI become a steady companion in your development journey.
+### Limitation
+
+The model may miss subtle nuances in complex APIs. I still need to read the generated docs to ensure accuracy.
+
+## 5. Enhancing IDE Productivity
+
+### What I do
+
+Within Visual Studio Code I rely on:
+
+- **Copilot** for real‑time code suggestions.
+- **Tabnine** for predictive completions based on my codebase.
+- **GitLens** for contextual Git information.
+
+When I encounter a hard problem, I pause, open a terminal, and ask the AI a question. For example:
+
+```
+Explain how to implement a debounce function in JavaScript that works with both callbacks and promises.
+```
+
+The response includes code snippets and a brief explanation that I can copy directly into the editor.
+
+### Why it works
+
+- **Rapid problem solving**: I get a working solution in under a minute.
+- **Learning**: The explanation helps me understand the pattern for future use.
+
+### Limitation
+
+Sometimes the AI’s solution is not the most efficient or idiomatic for the language version I’m using. I must adapt the code to fit my project’s conventions.
+
+## 6. Continuous Learning and Experimentation
+
+I treat AI tools as a sandbox. Every week I experiment with a new prompt or a different model. I keep a personal log of prompts that work well and those that don’t. This habit ensures that I’m always improving my prompts and learning the nuances of each model.
+
+## Key Takeaways
+
+| Area | AI Benefit | Trade‑off |
+|------|------------|-----------|
+| Boilerplate | Fast, consistent | Requires verification |
+| Code review | Broad coverage | May flag false positives |
+| Unit tests | Edge‑case coverage | Needs manual adjustment |
+| Docs | Structured, quick | Must validate accuracy |
+| IDE help | Instant solutions | Not always idiomatic |
+
+By integrating AI thoughtfully into each phase of the development cycle, I’ve cut my average feature‑completion time by roughly 25 %. The biggest lesson? AI is a powerful assistant, not a replacement. A good developer still needs to verify, refine, and understand the code. When you combine that mindset with the right tools, AI becomes a catalyst for higher productivity and better code quality.
