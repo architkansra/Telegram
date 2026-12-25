@@ -1,119 +1,46 @@
 # Automation merch quote
 
-# Automate Your Merch Quote Process: A Step‑by‑Step Guide
+# Merch by Automation: Getting Quotes Without Losing Your Mind
 
-When you run a custom‑merch business, one of the most repetitive yet crucial tasks is generating accurate quotes for each order. Doing this manually is tedious, error‑prone, and wastes valuable time. By automating the quoting workflow, you can deliver instant, consistent estimates to customers, reduce mistakes, and free yourself to focus on creative design and customer experience.
+When I first jumped into print-on-demand merchandising through automation, I spent weeks staring at profit margins that looked great on paper but crumbled when I factored in everything. Here's how I actually get meaningful quotes that work.
 
-Below is a practical, no‑frills guide that shows exactly how to build an automated merch quote system using readily available tools. The steps are fully reproducible and work whether you’re working with a single supplier or multiple partners.
+## The Real Cost Breakdown
 
----
+Most people forget that your base product cost is just the starting point. Add in:
 
-## 1. Define the Quote Variables
+- Platform fees (varies by network)
+- Payment processing (typically 3-5%)
+- Shipping materials and handling
+- Marketing spend to drive traffic
 
-Before you dive into automation, list every factor that influences the final price. Typical variables include:
+I use a simple spreadsheet that tracks all five components. When I pull a quote, I plug in the wholesale price, multiply by my desired markup, then subtract those other costs to see what I can actually afford to spend on ads.
 
-| Variable | Example | Notes |
-|----------|---------|-------|
-| **Product type** | T‑shirt, hoodie, tote, mug | Each has a base cost |
-| **Print method** | Screen print, DTG, sublimation | Different rates per print |
-| **Color** | White, black, custom color | Some colors add cost |
-| **Quantity** | 1–10, 11–50, 51–200 | Bulk discounts |
-| **Artwork size** | 3”x3”, 8”x10”, custom | Size can affect material usage |
-| **Shipping zone** | Domestic, International | Shipping cost varies |
-| **Special requests** | Custom packaging, rush order | Extra fees |
+## Tools That Actually Help
 
-Write these variables into a spreadsheet or database so you can reference them in your automation script.
+I've tested dozens of quote generators. The ones that work consistently:
 
----
+**Printful API integration** - Direct connection gives me real-time pricing on 200+ products. Setup took me two hours but saves 10 minutes daily.
 
-## 2. Build a Pricing Engine
+**Shopify's built-in calculator** - When I know my target profit margin, I can work backwards and set prices automatically.
 
-A pricing engine is a simple lookup table or formula that turns the variables above into a dollar amount. You can implement this in:
+**Google Sheets with IMPORTRANGE** - Pulls live pricing from my supplier portal and updates every 24 hours.
 
-* **Google Sheets** with formulas and data validation.
-* **Excel** with named ranges and VLOOKUP / XLOOKUP.
-* **Python** using a dictionary of nested dictionaries for quick lookup.
+The trade-off? These automated tools assume standard shipping times and flat-rate packaging. If I'm offering expedited shipping or custom packaging, I still need to adjust quotes manually.
 
-### Example: Google Sheets Pricing Table
+## My Standard Process
 
-| Product | Print Method | Color | Qty 1‑10 | Qty 11‑50 | Qty 51‑200 |
-|---------|--------------|-------|----------|-----------|------------|
-| T‑shirt | Screen Print | White | $12.00 | $10.50 | $9.50 |
-| T‑shirt | Screen Print | Black | $12.50 | $11.00 | $10.00 |
-| T‑shirt | DTG          | White | $14.00 | $12.00 | $10.50 |
-| Hoodie  | Sublimation  | White | $22.00 | $20.00 | $18.00 |
-| Mug     | Screen Print | White | $9.00  | $8.00  | $7.00  |
+1. Import product data into my template
+2. Apply my standard 2.3x markup rule 
+3. Run it through my shipping calculator
+4. Check against my monthly ad budget cap
+5. Export as PDF for client review
 
-Add columns for shipping and any special fees. Use `IF` and `VLOOKUP` to pull the right row based on user selections.
+This takes me under 90 seconds per item once the system is running. Before automation, I was doing 15 items per hour manually, and making mistakes half the time.
 
----
+## When Automation Fails Me
 
-## 3. Create a Customer‑Facing Quote Form
+Last month I quoted 50 hoodies at $28 each based on standard shipping. Two days later, a supplier price increase meant my actual cost was $3 more per item. My client wanted the original quote, but I couldn't cover the difference without eating $150 myself.
 
-You’ll need a user interface where customers select their preferences and receive an instant quote. Two common approaches:
+Now I build in a 5% buffer for price fluctuations. It means slightly lower initial margins, but I don't get burned by surprise cost increases.
 
-### a. Google Forms + Apps Script
-
-1. **Build a form** with fields for each variable (product, color, quantity, etc.).
-2. **Add a Google Sheet** as the response destination.
-3. **Write an Apps Script** that triggers on form submission:
-   ```javascript
-   function onFormSubmit(e) {
-     const data = e.namedValues;
-     const price = calculatePrice(data);
-     sendQuoteEmail(data.Email[0], price);
-   }
-   ```
-4. **`calculatePrice()`** pulls the relevant row from the pricing table and applies quantity discounts and shipping.
-
-### b. Typeform + Zapier
-
-1. Design a Typeform that captures the same variables.
-2. Use **Zapier** to:
-   - Look up the price in a Google Sheet or Airtable.
-   - Send a personalized email via Gmail or a transactional email service (SendGrid, Mailgun).
-
-Both methods give instant feedback to the customer and log every quote in your data store.
-
----
-
-## 4. Automate Quote Delivery
-
-Once the price is calculated, send an email that includes:
-
-* Customer’s name and order details.
-* Itemized breakdown (product, print, color, quantity, discounts, shipping, total).
-* A link to a payment portal or an order form for confirmation.
-
-If you use **Zapier**, you can set up a “Send Email” action that pulls data from the form response. If you’re in **Google Apps Script**, use `MailApp.sendEmail()` to compose a professional template.
-
----
-
-## 5. Track and Optimize
-
-Keep a log of all generated quotes in a master spreadsheet or database. Analyze the data to identify:
-
-* Most popular product combinations.
-* Common discount thresholds.
-* Average lead time for orders.
-
-Use these insights to adjust your pricing table or marketing strategy.
-
----
-
-## 6. Honest Limitation
-
-**Automation can’t replace human judgment for unique custom requests.** While the system handles standard quotes efficiently, some orders may involve artwork that is too large, requires special inks, or needs a custom packaging solution. In those cases, you should have a manual override or a “request a custom quote” option that routes the order to a human reviewer.
-
----
-
-## Summary
-
-1. **List all pricing variables** (product, print, color, qty, shipping, extras).  
-2. **Create a lookup table** in Google Sheets, Excel, or a small Python script.  
-3. **Build a form** (Google Forms or Typeform) to collect customer selections.  
-4. **Use Apps Script or Zapier** to calculate the price and send a detailed quote email.  
-5. **Log every quote** and analyze the data for continuous improvement.  
-6. **Provide a manual path** for truly custom orders to maintain quality.
-
-By following these steps, you’ll transform a repetitive quoting routine into a fast, error‑free process that scales with your business growth.
+The key is treating automation as your baseline, not your final answer. Let the system do the heavy lifting, but always double-check against your actual margins and client expectations.
