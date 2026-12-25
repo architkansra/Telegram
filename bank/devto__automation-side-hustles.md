@@ -1,53 +1,57 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Practical Guide
+# Automation Side Hustles: How I Earn Consistent Income Building Bots and Workflows
 
-I have built a modest automation side hustle that brings in a reliable $600 each month. The work revolves around turning repetitive tasks into sellable services for small businesses and freelancers.
+I got into automation side hustles by accident. A friend ran a small landscaping company and was copy-pasting leads from a web form into a spreadsheet every morning. I wrote a twenty-line Python script that did it in under a second. He paid me $80 to build it, then $40 a month to keep it running. That was the moment I realized most small businesses have a version of that same problem sitting right in front of them.
 
-## Step 1: Spot the Repetitive Work
-I start by listing tasks that take at least 30 minutes and happen on a regular basis. Examples include:
-- Copy‑pasting data from emails into a Google Sheet.
-- Generating weekly status reports from multiple API endpoints.
-- Sending follow‑up messages to leads after a set interval.
+Since then, I've built everything from price-monitoring bots to invoice-reminder workflows to data pipelines that sync three different SaaS tools. None of it is glamorous. All of it pays reliably. Here's how the whole thing actually works from the inside.
 
-## Step 2: Choose the Right Tool
-For most of my workflows I rely on Zapier because it offers a visual editor and supports over 5,000 apps. I also use Make (formerly Integromat) for more complex branching logic, and occasional Python scripts hosted on a cheap VPS for custom API interactions.
+## The Three Kinds of Automation Work That Pay
 
-- **Zapier**: I run three Zaps, each costing $20 per month, for a total tool expense of $60.
-- **Make**: The free tier covers the simplest scenario; when I need extra runs I upgrade to the $10 plan.
-- **Python**: A modest $5 monthly VPS fee covers the script host.
+I group my projects into three buckets. Each one has a different earning shape, and knowing the difference keeps you from quoting wrong.
 
-## Step 3: Build the Automation
-1. **Create a trigger** – e.g., a new email in Gmail or a new row added to Google Sheets.
-2. **Add actions** – format the data, call an API, update a spreadsheet, or send a Slack message.
-3. **Insert a filter** – ensure the workflow only runs when certain conditions are met (e.g., email subject contains “order”).
-4. **Test with sample data** – I use a small set of dummy records to verify that values map correctly.
-5. **Activate** – once the test passes, I turn the Zap on and monitor the run history for errors.
+**1. One-off scripts and bots.** A client needs something scraped, transformed, or moved once, or on a simple schedule. Examples: pulling competitor prices daily, downloading all files from a client portal, converting a folder of PDFs into structured rows. These are typically $150 to $600, scoped tightly, and done in a weekend. I charge a flat fee plus a small handoff doc.
 
-## Step 4: Package the Service
-I offer two delivery models:
-- **Ready‑made Zaps**: Clients receive a pre‑built Zap that they can enable with a single click. Pricing starts at $150 per Zap, with a one‑time setup fee of $50.
-- **Custom Scripts**: For unique needs, I write a Python script, host it, and provide monthly maintenance. Rates range from $200 to $500 depending on complexity.
+**2. Workflow automation for small businesses.** This is the bread and butter. A client has a process that touches four tools, say a form, an email, a spreadsheet, and a CRM, and wants it to run without a human. I build it in Make.com or n8n, test it for a week, and hand over a documented flow. Pricing lands between $400 and $1,200 depending on branch logic and error handling. I also offer a $50 to $150 monthly maintenance retainer, and roughly half my clients take it.
 
-## Step 5: Scale and Optimize
-After the first three clients, I automated the onboarding process itself:
-- A Google Form captures client details.
-- A Zap adds the new row to a “Clients” sheet.
-- Another Zap triggers an email with a welcome link and a short questionnaire.
+**3. Data pipelines and integrations.** Slightly bigger. A client needs sales data from Shopify, ad spend from Meta, and email metrics from their ESP combined into one reporting sheet or dashboard. These run $800 to $2,500 and usually take one to two weeks. The deliverable is the pipeline plus a short video walkthrough.
 
-This reduces manual setup time from 2 hours per client to under 15 minutes.
+## A Real Example With Real Numbers
 
-## Honest Limitation
-The biggest trade‑off is the initial time investment. Building the first end‑to‑end workflow consumed roughly 12 hours of focused work, which temporarily reduced billable hours for other projects. While the long‑term profit margin improves dramatically, the upfront commitment can be a barrier for those needing immediate cash flow.
+A local home-services company was paying a virtual assistant six hours a week to copy leads from a web form into their CRM, tag them by service type, and send a welcome email. I built a Make.com scenario: webhook catches the form, a router splits by service type, CRM record created, tag applied, welcome email sent, and a Slack notification to the owner. Total build time was about four hours. I charged $500 for setup and $60 a month to monitor and fix edge cases.
 
-## Tools and Numbers at a Glance
-| Tool | Monthly Cost | Typical Use |
-|------|--------------|-------------|
-| Zapier (3 Zaps) | $60 | Trigger → Action → Filter |
-| Make (basic) | $10 | Complex branching |
-| VPS (Python) | $5 | Custom API calls |
-| Google Sheets | Free | Data store |
-| Email (Gmail) | Free | Trigger source |
+Their VA hours dropped to about thirty minutes a week of review. The owner told me the $60 retainer paid for itself in the first hour it saved. That is the pitch in one sentence: I sell back time at a discount.
 
-## Final Thoughts
-Automation side hustles let you convert routine tasks into repeatable income streams. By selecting the right tools, documenting each step, and pricing transparently, you can generate a steady supplemental revenue without needing
+## The Stack I Actually Use
+
+I keep tools boring on purpose. Clients do not care about cleverness; they care that it keeps running.
+
+- **Make.com** for business workflows with lots of app connectors. Fast to build, easy for clients to understand, and the pricing tiers are predictable.
+- **n8n** when a client wants self-hosting or has strict data rules. I run it on a small VPS.
+- **Python with requests, BeautifulSoup, and Playwright** for scraping and anything Make cannot reach. Playwright earns its keep on JavaScript-heavy sites.
+- **Airtable and Google Sheets** as the cheap database layer. Most small businesses already live in spreadsheets, so meeting them there reduces friction.
+- **cron or a simple scheduler** for timing. I avoid overengineering. A daily cron job is fine until volume demands a queue.
+- **A $5 VPS** for anything that must run continuously. Total infrastructure cost per client is usually under $10 a month, which makes retainers almost pure margin.
+
+I write everything in plain Python or no-code first, and only reach for a framework when a project clearly needs it. Half my projects never touch a framework at all.
+
+## Finding Clients Without Cold Outreach
+
+I do not cold email. My pipeline comes from three places.
+
+First, **existing small-business owners I already know.** The landscaping friend referred two more. Word of mouth is slow but the trust is pre-built, and those clients rarely haggle.
+
+Second, **Upwork, but only on specific searches.** I filter for "Make.com," "Zapier," "scraping," and "data entry automation." I ignore the vague postings. A posting that says "need someone to automate my Shopify to Google Sheets" is a real job with a real budget. I reply with a two-sentence plan and a fixed price. Conversion is decent because specificity signals competence.
+
+Third, **a simple portfolio page** listing three past projects with the problem, the tool, and the result in hours saved. No case-study novel. Clients skim; give them numbers.
+
+## Pricing Rules I Learned the Hard Way
+
+- Quote fixed prices, not hourly, for scoped work. Hourly invites scope creep and awkward conversations.
+- Always include a "what happens when it breaks" clause. Data sources change. APIs deprecate. Say upfront whether fixes are billable.
+- Charge for the first month of monitoring separately. If it survives thirty days without intervention, it is stable enough to drop to a lower retainer.
+- Never discount the build to win a retainer. The build is where the value is; the retainer is gravy.
+
+## The Honest Trade-Off
+
+Here is the part most automation content skips. Automation work is not passive income, at least not for the first year. Every client's site will change its markup.
