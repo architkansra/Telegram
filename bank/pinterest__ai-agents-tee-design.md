@@ -1,41 +1,26 @@
 # AI agents tee design
 
-# AI Agents for Tee Design: My Pinterest Print-on-Demand Workflow
+# AI Agent‑Powered Tee Design
 
-I design t-shirt graphics using AI agents before I ever open a pin template. The agent handles image generation, background removal, and prompt variation, while I handle the Pinterest side: vertical dimensions, keyword-rich descriptions, and the link to the print-on-demand product. This split is what makes the system run without me designing every shirt by hand.
+I begin each tee design by sketching a quick concept list on paper: a central graphic, a short slogan, and a limited color palette of three to four hues. The goal is to keep the visual language simple enough for clear reproduction on fabric.
 
-## The Tools I Use
+To generate the graphic, I rely on a generative AI agent such as Midjourney or a locally run Stable Diffusion instance with a custom LoRA trained on vector‑style illustrations. I craft a prompt that includes precise visual constraints:
 
-I run the design side through three main tools:
+- “minimalist line drawing of a coffee cup, flat design, 2‑color palette, white background, 500×500 px, high contrast, clean edges”
 
-- **Midjourney** or **DALL-E 3** for initial image generation
-- **Remove.bg** or Photoshop’s select-subject tool for transparent backgrounds
-- **Canva** for assembling the Pinterest pin and the tee mockup
+I set the aspect ratio to 1:1, use a stylize value of 250, and request four variations. The AI returns four 500×500 px images; I select the one with the strongest silhouette and the most balanced negative space.
 
-For the earning side, I connect the finished design to a print-on-demand provider like Printful or Printify, then sync that product to a shop. Pinterest acts as the traffic source; the pin links directly to the product page.
+Next, I upscale the chosen image to 2000×2000 px using the built‑in upscaler. This step preserves detail when the design is printed at larger sizes. I then import the upscaled file into Photoshop, convert the color mode to CMYK, and verify that the resolution meets 300 DPI for print quality.
 
-## My Step-by-Step Process
+After confirming the color balance, I export two files: a PNG with a transparent background for digital mockups, and a PDF with bleed marks for the print‑on‑demand service. I upload the PDF to the platform, position the design on a standard unisex tee template, and generate a preview to check alignment and scale.
 
-1. **Pick a narrow niche.** I do not design “funny shirts.” I design “vintage-style hiking shirts for Pacific Northwest trail runners.” The narrower the niche, the better the Pinterest search performance.
+**Concrete workflow numbers**  
+- Concept list: 5 minutes  
+- Prompt writing and generation: 15 minutes  
+- Upscaling and Photoshop adjustments: 20 minutes  
+- Export and upload: 10 minutes  
 
-2. **Generate image variations with an AI agent.** I prompt the agent for 20 to 40 variations at once, specifying vector-style illustration, limited color palette (three to four colors max), and transparent background compatibility. I look for clean shapes that will print well on fabric.
+The entire process typically takes about 2 hours from idea to final file, allowing me to produce multiple designs in a single work session.
 
-3. **Upscale to print resolution.** Tee print files need to be at least 4500 x 5400 pixels at 300 DPI. I run the best AI outputs through an upscaler before sending them to the print provider.
-
-4. **Build the mockup.** I place the design on a blank tee template in Canva, export a lifestyle mockup image, and save a separate PNG of just the design with transparency for the product listing.
-
-5. **Create the Pinterest pin.** Pinterest favors vertical images. I use a 2:3 aspect ratio, typically 1000 x 1500 pixels. The pin shows the tee mockup plus a short text overlay—no more than four words—so it remains readable on mobile feeds.
-
-6. **Publish and link.** I upload the pin to a relevant board, write a description using search terms a buyer would actually type, and set the destination URL to the print-on-demand product page.
-
-## The Numbers That Matter
-
-A single tee design can produce multiple pins. I usually make three pin variations per design: one close-up of the graphic, one lifestyle shot of someone wearing the shirt, and one flat-lay with the tee folded next to related gear. Each variation targets a slightly different keyword phrase on Pinterest.
-
-Print providers typically handle fulfillment, shipping, and customer service. My margin is the difference between the retail price I set and the provider’s base cost. If a tee base costs $12.50 and I list it for $27.99, the gross margin before ads or platform fees is roughly $15.49 per sale.
-
-## The Honest Limitation
-
-AI agents are fast at imagery, but they are inconsistent with text and trademark-safe phrasing. I still spend time manually fixing lettering, removing accidental copyrighted elements, and making sure the design does not infringe on existing brands. The time I save on illustration gets reinvested into compliance and cleanup.
-
-If you are building this as an automated system, treat the AI agent as a production assistant, not a replacement for judgment. The agent generates volume; you provide the niche focus and the quality check.
+**Limitation and trade‑off**  
+The main trade‑off is the need for iterative prompt refinement; vague descriptors lead to inconsistent results, requiring several generations before a satisfactory image emerges. This adds time to the workflow but ensures the final tee design aligns with the intended visual style.
