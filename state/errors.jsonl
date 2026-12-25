@@ -1,6 +1,3 @@
-{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-24-064857-ai-bot-phone-calls-are-turning-the-tables-on-call-centres-bb.md", "heal": "", "ts": "2026-12-24T06:48:58Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Opus 5.6 passes Opus 5.5 as most condescending model) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T06:56:19Z"}
-{"type": "error", "work": "brain", "detail": "kilo: HTTP 503", "heal": "", "ts": "2026-12-24T06:56:20Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout", "heal": "", "ts": "2026-12-24T07:10:38Z"}
 {"type": "error", "work": "devto", "detail": "dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-24-072835-bring-third-party-guardrails-to-your-ai-agents-in-amazon-bed.md", "heal": "", "ts": "2026-12-24T07:28:36Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: A sonnet for another machine) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T07:38:34Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "brain", "detail": "nim: HTTP 404", "heal": "", "ts": "2026-12-25T04:53:41Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: rrb ntpc ug exam city intimation slip) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-25T04:53:51Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-25T04:53:52Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-25T04:54:04Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-25T04:54:04Z"}
+{"type": "error", "work": "brain", "detail": "github_models: JSONDecodeError", "heal": "", "ts": "2026-12-25T04:54:05Z"}

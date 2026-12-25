@@ -1,115 +1,57 @@
 # AI tools for passive income
 
-# 8 AI‑Powered Paths to Passive Income (and How I Use Them)
+# The AI Tools I Actually Use to Run Three Small Passive-Income Streams
 
-I’ve spent the last several years experimenting with machine‑learning services, low‑cost cloud hosting, and automated marketing funnels. The goal? To generate cash streams that need only a handful of hours of setup and occasional tweaks. Below, I’ll walk through the eight most reliable tools and workflows I’ve built, complete with pricing tiers, concrete steps, and the one honest trade‑off that comes with each method.
+I run three small income streams that each require roughly two hours of setup work per month once they're live: a Notion template shop, a print-on-demand art storefront, and a small faceless audio channel. None of them made money in the first sixty days. All three are now profitable enough to cover my software stack and leave a few hundred dollars on top. Here is the exact system, the tools, and the part I got wrong at the start.
 
----
+## What "passive" means in practice
 
-## 1. AI‑Generated E‑Books on Amazon KDP
+Passive income is a misnomer for the first ninety days. What I actually built was front-loaded work: research, drafting, listing, and a feedback loop. After that, the maintenance is answering occasional customer messages, refreshing listings that stop converting, and uploading new products when I feel like it. The AI tools did not remove the work. They compressed the parts that used to take me a week into an afternoon.
 
-**Tool:** ChatGPT (or GPT‑4) + Kindle Direct Publishing  
-**Cost:** $0 to start (KDP takes a 70 % royalty on sales above $2.99).  
-**Time to launch:** ~8 hours.
+## Stream one: Notion templates
 
-### Steps
+**The idea:** Sell niche Notion workspaces on Gumroad. Think "freelancer client tracker" or "student semester planner," not generic "productivity dashboard."
 
-1. **Topic Selection** – Use ChatGPT to brainstorm 10 niche ideas, filtering for “low competition, high demand” by cross‑checking with Google Trends and Amazon’s “Best Sellers” list.  
-2. **Content Draft** – Prompt GPT to write a 25‑page manual (≈9,000 words) on the chosen topic, specifying a friendly tone and including actionable tips.  
-3. **Editing & Formatting** – Run the draft through Hemingway App for readability, then use Calibre to convert to MOBI/Epub.  
-4. **Cover Design** – Generate a thumbnail in Canva with an AI‑powered “Image Generator” and upload it to KDP.  
-5. **Pricing** – Set $2.99 (common price point for 20–30 page guides).  
-6. **Publish & Promote** – Publish via KDP, then schedule a 30‑day Amazon Ads campaign (budget $15/day).
+**The workflow:**
 
-**Passive income potential** – 30–60 books can earn $1–3 k/month with minimal ongoing effort.  
-**Trade‑off** – The market can saturate quickly; you’ll need to refresh content or bundle related titles every 6–12 months.
+1. **Research (manual, 20 minutes).** I search Gumroad and Etsy for the niche, sort by reviews, and note the three most common complaints in the 2-star and 3-star reviews. Those complaints become my feature list.
+2. **Drafting the template (manual, 2 hours).** I build it in Notion by hand. AI is bad at Notion formulas and relation logic. I tried twice. Both times I spent longer fixing it than if I had just typed it.
+3. **Copy and SEO (AI-assisted, 30 minutes).** I paste the product into Claude with this prompt shape: "Here is a Notion template for [audience]. Write a Gumroad listing with a hook, three bullet benefits, a FAQ answering the top three objections, and five SEO keywords. Tone: direct, no hype." I edit every line. The AI gives me a scaffold, not a finished page.
+4. **Mockups (AI-assisted, 20 minutes).** Midjourney for lifestyle mockups of the template on a laptop screen. I use a consistent prompt prefix so the shop looks like one brand: "minimal desk setup, soft window light, [template on screen], editorial photography, 35mm."
+5. **Delivery and automation.** Gumroad handles delivery. I connect it to Zapier so every sale adds the buyer to a ConvertKit tag for a follow-up sequence.
 
----
+**Numbers:** My best template sells 8 to 12 copies a month at $14. The worst sells zero. I have eleven live. Net after Gumroad fees and my $20/month Notion plus $20/month Claude subscription: roughly $180 to $260 a month. One template took off after I rewrote its first line based on a customer email. That rewrite took four minutes and doubled its conversion rate.
 
-## 2. AI‑Driven Stock Photography
+## Stream two: print-on-demand art
 
-**Tool:** DALL‑E 3 + Adobe Stock or Shutterstock  
-**Cost:** $0 to $200/month (depending on API usage).  
-**Time to launch:** ~4 hours.
+**The idea:** Sell wall art on Etsy, fulfilled by Printful. No inventory, no shipping.
 
-### Steps
+**The workflow:**
 
-1. **Keyword Research** – Use Ahrefs or SEMrush to find high‑search, low‑competition photo tags.  
-2. **Prompt Crafting** – Feed DALL‑E a prompt like: *“A high‑resolution, minimal‑color illustration of a bamboo forest at sunrise, 4K, commercial use”*.  
-3. **Batch Generation** – Produce 30 images per prompt; adjust style parameters to stay within license guidelines.  
-4. **Metadata** – Tag each image with 10–12 relevant keywords, write concise captions, and upload to Adobe Stock.  
-5. **Licensing** – Choose royalty‑free and rights‑managed options; set pricing ($5–$20 per download).  
+1. **Niche selection (manual).** I pick micro-niches: "vintage botanical prints for a kitchen" rather than "botanical prints." Broad niches are a graveyard.
+2. **Image generation (AI-assisted).** Midjourney for the art, Upscayl for upscaling to print resolution. I generate in batches of 20 and keep maybe 3. The reject rate is high and I have stopped pretending it is not.
+3. **Listing copy (AI-assisted).** Claude writes the Etsy title, tags, and description. Etsy's algorithm cares about the first 40 characters of the title and 13 tags. I force the prompt to front-load the keyword and output exactly 13 comma-separated tags.
+4. **Fulfillment.** Printful auto-syncs. I set a 40 percent margin and forget it.
 
-**Passive income potential** – 50 images can generate $200–$500/month after a few weeks.  
-**Trade‑off** – High‑quality prompts require creative input; repetitive images may be flagged by AI‑detection tools.
+**Numbers:** 34 active listings. Average 6 to 9 sales a month at $24 to $38 each. Profit after Printful base cost and Etsy fees: around $120 to $200 a month. The honest caveat: Etsy search traffic is the whole game. When a listing stops getting impressions, I retire it rather than tweaking it forever.
 
----
+## Stream three: faceless audio channel
 
-## 3. Automated YouTube Shorts
+**The idea:** Short, calm, narrated articles on a niche topic, published as audio on YouTube and as a podcast. Monetization is YouTube ad revenue plus a small sponsorship once a month.
 
-**Tool:** Pictory (video editor) + Synthesia (AI voice) + TubeBuddy (SEO)  
-**Cost:** $49/month for Pictory, $30/month for Synthesia, $49/month for TubeBuddy.  
-**Time to launch:** ~6 hours.
+**The workflow:**
 
-### Steps
+1. **Script (AI-assisted, then human rewrite).** I outline in Notion, then have Claude draft. I rewrite the first paragraph and the last paragraph by hand. Those two paragraphs are where the voice lives. If I skip the rewrite, retention drops.
+2. **Voice (AI).** ElevenLabs for narration. I cloned my own voice from a 30-minute recording. The clone is good enough that two listeners have asked if it was me. It is me, just faster.
+3. **Editing (manual, 25 minutes).** Descript for cutting filler and generating captions. I do not fully automate editing because pacing is where the channel's personality is.
+4. **Thumbnails and titles (AI-assisted).** Claude suggests five title variants. I pick one and A/B test it on YouTube's built-in thumbnail tester.
 
-1. **Script Creation** – Ask ChatGPT to produce a 30‑second script on a trending niche (e.g., “3 Life‑Changing Productivity Hacks”).  
-2. **Video Assembly** – Input script into Pictory; let it auto‑match stock clips, overlay text, and add background music.  
-3. **Voice‑over** – Export the script to Synthesia, pick an AI voice, and generate narration.  
-4. **SEO** – Use TubeBuddy to find optimal tags, create a compelling thumbnail, and schedule uploads.  
-5. **Monetization** – Enable AdSense once 1,000 subscribers and 4,000 watch hours are achieved (or use affiliate links in the description).  
+**Numbers:** 40 videos live. Average 1,200 to 3,000 views per video. Monthly ad revenue: $90 to $160. One monthly sponsor at $150. Total channel income: roughly $240 to $310 a month. Growth is slow and linear. There is no viral lever in this niche and I have stopped looking for one.
 
-**Passive income potential** – A single channel can earn $200–$1,000/month after a few thousand views per video.  
-**Trade‑off** – YouTube’s algorithm can shift; consistent uploads remain essential to maintain visibility.
+## The tool stack and what it costs
 
----
-
-## 4. AI‑Powered Dropshipping Store
-
-**Tool:** Shopify + Oberlo + Jasper AI + Mailchimp  
-**Cost:** $29/month (Shopify Basic) + $0–$50/month (Oberlo) + $29/month (Jasper) + $0–$30/month (Mailchimp).  
-**Time to launch:** ~12 hours.
-
-### Steps
-
-1. **Niche & Product Search** – Jasper generates a list of 10 potential products, including profit margin estimates.  
-2. **Store Setup** – Create a Shopify store, install Oberlo, and import products.  
-3. **Copywriting** – Jasper writes product titles, descriptions, and FAQ sections.  
-4. **Email Automation** – Mailchimp automates welcome emails, cart abandonment reminders, and post‑purchase follow‑ups.  
-5. **Ads** – Run a small Facebook/Instagram ad campaign ($10/day) targeting the niche audience.  
-
-**Passive income potential** – 5–10 products can net $500–$2,000/month with a 15–20 % conversion rate.  
-**Trade‑off** – Customer support is still needed for returns and complaints; automation can’t replace human touch entirely.
-
----
-
-## 5. AI‑Generated Podcast Episodes
-
-**Tool:** Descript + Descript Overdub + Anchor (distribution)  
-**Cost:** $12/month (Descript Basic) + $0 (Anchor).  
-**Time to launch:** ~5 hours.
-
-### Steps
-
-1. **Script Draft** – Ask ChatGPT to outline a 20‑minute episode on a chosen topic.  
-2. **Recording** – Use Descript’s “Studio” mode to record your voice or use Overdub to synthesize a voice.  
-3. **Editing** – Remove filler words, add background music, and export to MP3.  
-4. **Distribution** – Upload to Anchor; it automatically distributes to Spotify, Apple Podcasts, and more.  
-5. **Monetization** – Enable Anchor’s “Monetized” feature or insert sponsorship slots after 10 episodes.  
-
-**Passive income potential** – A niche podcast can earn $300–$800/month once it gains 10,000 monthly listeners.  
-**Trade‑off** – Building an audience takes time; early episodes may not generate revenue immediately.
-
----
-
-## 6. AI‑Curated Newsletter
-
-**Tool:** Substack + Mailmodo + ChatGPT  
-**Cost:** $0–$50/month (Substack), $0–$100/month (Mailmodo).  
-**Time to launch:** ~4 hours.
-
-### Steps
-
-1. **Content Calendar** – ChatGPT produces a 4‑week editorial plan.  
-2. **Article Writing** – Generate 3–4 articles per week, each 600–800 words.  
-3. **Design** – Use Mailmodo’s drag‑and‑drop editor for visually appealing
+- Claude Pro: $20/month
+- Midjourney: $10/month
+- ElevenLabs Starter: $5/month
+- Descript: $15/month (I could drop this and use free tools, but I have not)
+- Gumroad,
