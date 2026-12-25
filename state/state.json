@@ -4,12 +4,12 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798229734.2053926,
+    "social": 1798217710.2432973,
     "article": 1798223497.8789644,
     "devto": 1798230609.1561751,
     "bluesky": 1798216160.234736,
     "hashnode": 1798218993.3526347,
-    "mastodon": 1798230557.433218,
+    "mastodon": 1798230609.1561751,
     "nostr": 1798223973.514597,
     "pinterest": 1798217636.3921533,
     "medium": 1798217636.3955142,
@@ -29,17 +29,24 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "579cb22c464af3928f5f164843a813e0e9cdfb9b",
+  "last_commit": "10f4faaa93dd2395153e2228316728676aaa45b3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Freenet 1.0: Freenet is a decentralized replacement for the World Wide Web",
+    "topic": "An A.I. Agent Did My Holiday Shopping. It (Mostly) Saved Christmas. - The New York Times",
     "until": 0,
-    "started_by": "mastodon",
+    "started_by": "hashnode",
     "used_by": [
-      "mastodon"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
+    "ai-chatbots-abandon-safe-medical-advice-when-patients-resist": 1798143013.9760761,
+    "public-warning-needed-as-vulnerable-people-turn-to-ai-chatbo": 1798143272.1286945,
+    "a-n8n-workflow-that-scans-client-gmail-inboxes-for-unused-sa": 1798143715.0745595,
+    "a-n8n-workflow-that-scrapes-trending-reddit-threads-in-niche": 1798143761.3742812,
+    "ai-agents-handling-micro-tasks-via-mastodon-dms-for-0-01-per": 1798143828.6293936,
+    "a-self-hosted-n8n-workflow-that-monitors-gumroad-refunds-and": 1798143996.127973,
+    "a-mastodon-thread-to-email-funnel-that-turns-followers-into-": 1798144063.8923573,
     "automation-guides": 1798144466.8956037,
     "best-ai-tools-deals": 1798144496.6831715,
     "book-deals-for-creators": 1798144518.2697525,
@@ -110,13 +117,7 @@
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798224908.967719,
     "suspected-ai-hack-compromises-data-of-860-000-travellers-to-": 1798225980.9274085,
     "pope-leo-laments-darkness-of-wars-and-warns-of-ai-risks-in-c": 1798228810.0318284,
-    "an-a-i-agent-did-my-holiday-shopping-it-mostly-saved-christm": 1798229101.3746634,
-    "open-source-ai-backers-are-organizing-for-a-washington-fight": 1798229772.171648,
-    "found-a-backdoor-on-my-nixos-laptop": 1798230199.663405,
-    "anacron-was-backdoored-what-now": 1798230331.9865818,
-    "epfo-provident-fund-amnesty-extension": 1798230394.2592058,
-    "what-was-your-win-this-week-weeklyretro": 1798230519.9328046,
-    "freenet-1-0-freenet-is-a-decentralized-replacement-for-the-w": 1798230557.009959
+    "an-a-i-agent-did-my-holiday-shopping-it-mostly-saved-christm": 1798229101.3746634
   },
   "warmup": {
     "last_run": "2026-12-25 20:09",
@@ -360,15 +361,14 @@
   "today": {
     "date": "2026-12-25",
     "counts": {
-      "social": 4,
+      "social": 3,
       "pinterest": 3,
       "medium": 3,
       "star_subscriptions": 1,
       "teepublic": 1,
       "telegram_channel": 1,
       "stars_paid_media": 1,
-      "article": 2,
-      "mastodon": 1
+      "article": 2
     },
     "posted": {
       "social": 1,
@@ -387,13 +387,12 @@
       "article": "2026-12-25T18:31:37Z"
     }
   },
-  "heartbeat": 1798229362.0676064,
+  "heartbeat": 1798223016.9471257,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798224239.2966943,
     "telegraph": 1798210305.4570854,
     "stars_paid_media": 1798213378.7358007,
-    "bluesky": 1798216422.0201545,
-    "devto": 1798230454.211741
+    "bluesky": 1798216422.0201545
   }
 }
