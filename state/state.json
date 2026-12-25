@@ -32,11 +32,10 @@
   "last_commit": "10f4faaa93dd2395153e2228316728676aaa45b3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Pope Leo laments \u2018darkness of wars\u2019 and warns of AI risks in Christmas message - The Guardian",
+    "topic": "An A.I. Agent Did My Holiday Shopping. It (Mostly) Saved Christmas. - The New York Times",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto",
       "hashnode"
     ]
   },
@@ -117,7 +116,8 @@
     "ai-santa-chatbots-becoming-a-holiday-trend-nbc-news": 1798221421.6408513,
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798224908.967719,
     "suspected-ai-hack-compromises-data-of-860-000-travellers-to-": 1798225980.9274085,
-    "pope-leo-laments-darkness-of-wars-and-warns-of-ai-risks-in-c": 1798228810.0318284
+    "pope-leo-laments-darkness-of-wars-and-warns-of-ai-risks-in-c": 1798228810.0318284,
+    "an-a-i-agent-did-my-holiday-shopping-it-mostly-saved-christm": 1798229101.3746634
   },
   "warmup": {
     "last_run": "2026-12-25 19:54",
