@@ -101,10 +101,10 @@
     "found-a-backdoor-on-my-nixos-laptop": 1798232682.104993
   },
   "warmup": {
-    "last_run": "2026-12-25 20:09",
-    "spent": 16,
-    "queue_posts": 5,
-    "bank_posts": 1
+    "last_run": "2026-12-25 21:06",
+    "spent": 19,
+    "queue_posts": 6,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
