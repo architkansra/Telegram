@@ -1,53 +1,69 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building Powerful Workflows Without Spending a Dime
+# Building Zero-Cost Automation Pipelines
 
-When I first stumbled across the concept of zero-cost automation, I'll admit I thought it was one of those "too good to be true" propositions. After all, I'd been burned before by slick promises that required expensive tools or subscriptions I couldn't justify. But after spending three months building out completely free automation systems, I've become a believer—and you can too.
+I automate repetitive work because I hate copying data between two browser tabs late at night. The constraint was simple: I would not pay a monthly subscription for a workflow that runs while I sleep. After two years of running these pipelines on personal projects, I have settled on a stack that costs nothing and requires only a laptop or a cheap always-on device.
 
-## The Core Philosophy
+## The tools I actually use
 
-Zero-cost automation isn't about doing less; it's about being strategic about where you invest your resources. The key insight I learned early on is that most automation value comes from connecting existing tools, not from buying new ones. Your email, calendar, notes, and task manager likely already have robust automation capabilities built in—you just need to know how to unlock them.
+- **Google Apps Script**: Free with any Google account. Runs JavaScript in Google’s cloud and can read/write Sheets, send Gmail, and trigger on form submissions.
+- **Python 3**: Pre-installed on macOS and most Linux distributions. I use it for local file manipulation and API gluing.
+- **cron**: Built into Unix-like systems. Schedules scripts without installing anything.
+- **GitHub Actions**: Free minutes are included with accounts. I use it for cloud-scheduled jobs that should not run on my home hardware.
+- **n8n (self-hosted)**: Free when you run it yourself via Docker. Gives a visual workflow builder without the platform fee.
 
-## My Starting Point
+None of these require a credit card to start.
 
-I began with three free tools: Google Sheets, Zapier's free tier, and IFTTT. These three alone handle about 80% of my regular automation needs. The trick is thinking through your daily workflows first, then finding the free pathways to automate them.
+## Example 1: Form responses to processed email
 
-## Practical Examples I Use Daily
+A Google Form feeds a Google Sheet. I attach an Apps Script project to the sheet that triggers on every form submission. The script does three things:
 
-**Email to Task List**: I have Gmail connected to my Todoist account through Zapier. Every email I flag with a star automatically creates a task with the subject line and a link to the email. This single connection has saved me approximately 15 minutes per day from forgotten emails.
+1. Reads the new row.
+2. Sends a confirmation email through `GmailApp.sendEmail`.
+3. Moves the row to a "Processed" sheet and clears the source row so the sheet does not grow forever.
 
-**Social Media Cross-Posting**: Using IFTTT, my LinkedIn posts automatically publish to Twitter and Facebook with appropriate formatting adjustments. I lose some nuance in translation, but the time savings are worth it—I'm typically posting 4-5 times per week across platforms with zero extra effort.
+The code is under forty lines. I have run this for months at a volume of roughly one hundred submissions per month with zero cost. The only setup is enabling the Gmail service in the Apps Script editor and authorizing the script once.
 
-**Meeting Notes Automation**: When I schedule meetings in Google Calendar, Zapier triggers a process that creates a new document in Google Drive with the meeting title, attendees, and a template agenda. I fill it out during the call and then archive it automatically.
+## Example 2: Sorting a downloads folder
 
-## The Hidden Costs (Because There Are Always Trade-offs)
+On my laptop, a Python script runs every fifteen minutes through cron. It watches the Downloads folder, checks file extensions, and moves items into year-agnostic folders such as `Documents/PDFs`, `Documents/Installers`, and `Media/Images`.
 
-Here's what I won't sugarcoat: zero-cost automation has real limitations. The free tiers of Zapier and IFTTT cap you at around 100-1,000 tasks per month depending on the service. When I hit those limits, which happens occasionally during busy periods, I have to manually handle the overflow. It's not ideal, but it's manageable with a bit of planning.
+Key parts of the script:
 
-Another trade-off is flexibility. Paid automation platforms offer more trigger types, better error handling, and more granular control over workflows. With free tools, I often end up creating slightly clunky workarounds rather than elegant solutions.
+```python
+from pathlib import Path
+import shutil
 
-## Getting Started Without Overcomplicating Things
+downloads = Path.home() / "Downloads"
+rules = {
+    ".pdf": "Documents/PDFs",
+    ".dmg": "Documents/Installers",
+    ".exe": "Documents/Installers",
+    ".jpg": "Media/Images",
+    ".png": "Media/Images",
+}
 
-Start with one pain point that costs you real time—something that happens at least three times per week. Map out exactly what steps involve repetitive actions, then search for free integrations that can connect your existing tools.
+for file in downloads.iterdir():
+    if file.is_file() and file.suffix.lower() in rules:
+        destination = Path.home() / rules[file.suffix.lower()]
+        destination.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(file), str(destination / file.name))
+```
 
-I recommend beginning with Zapier's automation library. Browse through recipes similar to what you want to build, then modify them to fit your exact needs. Most of the valuable automations I use started as slight modifications of pre-built templates.
+The cron entry looks like this:
 
-## Scaling Within Free Constraints
+```
+*/15 * * * * /usr/bin/python3 /Users/you/scripts/sort_downloads.py >> /Users/you/logs/sort.log 2>&1
+```
 
-Once you're comfortable with basic automations, you can build more sophisticated systems. I layer my workflows: Email triggers create tasks, which trigger calendar events, which trigger reminder systems. This creates a web of connected processes that handle entire workflows from start to finish.
+It costs nothing and has saved me from manually dragging files for years.
 
-The key is designing with failure modes in mind. When an automation fails (and they will), you need clear manual backup processes. I still do weekly reviews of my automated systems to catch anything that slipped through.
+## Example 3: Scheduled cloud backup
 
-## Tools Worth Exploring
+I use GitHub Actions to run a nightly database dump and upload it to an S3-compatible bucket. The workflow file lives in a private repository. It checks out the repo, runs `pg_dump`, compresses the output, and uses `aws s3 cp` to push it to storage.
 
-Beyond the big three, check out Make (formerly Integromat) for visual workflow builders, Automate.io for team collaboration automations, and native app integrations like Slack's workflow builder. Many productivity apps now include their own automation features that often go unused.
+Because I self-host the runner on an old Intel NUC, the job does not consume GitHub’s free minutes at all. If you do not have spare hardware, the free tier of GitHub Actions still covers small backup jobs for most individual users.
 
-Google Apps Script is another powerful option if you're comfortable with a bit of JavaScript—it's free, runs on Google's infrastructure, and can connect virtually anything in the Google ecosystem.
+## How to start without spending money
 
-## The Reality Check
-
-After a year of running mostly free automation, I estimate I save 5-7 hours per week. That's significant, but it came from patience and experimentation, not instant magic. Some automations I built never worked as expected and I scrapped them entirely. Others required constant tweaking to handle edge cases.
-
-The bottom line: zero-cost automation works, but it requires the same mindset as building anything valuable—you start small, iterate based on real usage, and accept that perfection isn't free. What is free is the freedom to build systems that work for you without breaking the bank.
-
-The question isn't whether you can automate without spending money; it's whether you're willing to think creatively about the tools you already have access to. I am, and my workflow efficiency has never been higher—even with the occasional manual intervention when the free tiers hit their limits.
+Pick one task you do manually at least once a week. Map the inputs and outputs. If the task

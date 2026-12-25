@@ -32,13 +32,11 @@
   "last_commit": "aa2f7a97e039668ce45bf63c4436e4b5b622796a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "mahadev betting app case",
-    "until": 0,
+    "topic": "\u0b95\u0bbe\u0bb0\u0bcd\u0ba4\u0bcd\u0ba4\u0bbf\u0b95\u0bcd \u0b9a\u0bc1\u0baa\u0bcd\u0baa\u0bc1\u0bb0\u0bbe\u0b9c\u0bcd",
+    "until": 1798199152.3715055,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "telegraph",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
