@@ -47,8 +47,6 @@ def _humanizer_system() -> str:
         return evolved
     if _HUMANIZER_SKILL_CACHE:
         return _HUMANIZER_SKILL_CACHE
-    import os
-
     base = os.path.dirname(os.path.abspath(__file__))
     for name in ("DISTILLED.md", "SKILL.md"):
         try:
@@ -2127,6 +2125,10 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
     if not text:
         _spawn_prewarm()
         for res_name in _RESERVE_BRAINS:
+            if res_name not in {"kilo", "blockrun", "apillmfree", "apiaifree"} and (
+                not _cooldown_ok(res_name) or not _budget_left(res_name)
+            ):
+                continue
             try:
                 if res_name == "kilo":
                     text = final_text(await _kilo(messages, 0.8, max_tok, force=True))

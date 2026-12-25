@@ -16,6 +16,7 @@ from telegram.ext import (
     ContextTypes,
 )
 
+import agent_scheduler
 import config
 import state_store
 from agents.article import ArticleAgent
@@ -939,7 +940,7 @@ def register_agents(agents: list) -> None:
 def _save_cycle_state(state: dict, consumed_resend: list) -> None:
     fresh = state_store.load()
     for key in (
-        "heartbeat", "last_run", "last_commit", "pending",
+        "heartbeat", "last_run", "retry_after", "last_commit", "pending",
     ):
         if key in state:
             fresh[key] = state[key]
@@ -1148,29 +1149,36 @@ async def run_once() -> None:
         errorbox.record_error("yt_poster", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
 
     last_run = state.get("last_run", {})
+    if not isinstance(last_run, dict):
+        last_run = {}
+    retry_after = state.get("retry_after", {})
+    if not isinstance(retry_after, dict):
+        retry_after = {}
+    state["last_run"] = last_run
+    state["retry_after"] = retry_after
     now = time.time()
     agents = sorted(
         agents,
-        key=lambda a: (now - last_run.get(a.name, 0)) - a.interval_seconds,
+        key=lambda a: agent_scheduler.overdue_seconds(a.name, a.interval_seconds, last_run, now),
         reverse=True,
     )
     due_agent_count = 0
     cycle_deadline = time.monotonic() + int(os.getenv("BOT_CYCLE_BUDGET_SEC", "1500"))
     skipped_agents = 0
-    for agent in agents:
+    for index, agent in enumerate(agents):
+        if not agent_scheduler.is_due(agent.name, agent.interval_seconds, last_run, retry_after, now):
+            continue
         if time.monotonic() > cycle_deadline:
             skipped_agents = sum(
                 1
-                for a in agents[agents.index(agent):]
-                if now - last_run.get(a.name, 0) >= a.interval_seconds
+                for a in agents[index:]
+                if agent_scheduler.is_due(a.name, a.interval_seconds, last_run, retry_after, now)
             )
             errorbox.record_event(
                 "runs",
                 f"cycle budget khatam ({os.getenv('BOT_CYCLE_BUDGET_SEC', '1500')}s) — {skipped_agents} due agents agli cycle me (overdue-order pehle chale)",
             )
             break
-        if now - last_run.get(agent.name, 0) < agent.interval_seconds:
-            continue
         due_agent_count += 1
         tick_deadline_left = cycle_deadline - time.monotonic()
         if tick_deadline_left <= 0:
@@ -1184,12 +1192,14 @@ async def run_once() -> None:
                 agent.tick(),
                 timeout=min(tick_deadline_left, int(os.getenv("BOT_TICK_BUDGET_SEC", "420"))),
             )
-            last_run[agent.name] = now
+            last_run[agent.name] = time.time()
+            agent_scheduler.clear_timeout(retry_after, agent.name)
             state_store.record_tick(agent.name)
         except asyncio.TimeoutError:
+            retry_at = agent_scheduler.defer_timeout(retry_after, agent.name, agent.interval_seconds, time.time())
             errorbox.record_event(
                 "runs",
-                f"tick budget se kata ({os.getenv('BOT_TICK_BUDGET_SEC', '420')}s): {agent.name} — agli cycle me wahi se continue",
+                f"tick budget se kata ({os.getenv('BOT_TICK_BUDGET_SEC', '420')}s): {agent.name} — {max(0, int(retry_at - time.time()))}s retry backoff",
             )
         except Exception as exc:
             logging.exception("agent %s tick failed", agent.name)
@@ -1198,6 +1208,7 @@ async def run_once() -> None:
                 heal="agle run me auto-retry hoga",
             )
         state["last_run"] = last_run
+        state["retry_after"] = retry_after
         try:
             _save_cycle_state(state, resend_ids)
         except Exception as exc:
