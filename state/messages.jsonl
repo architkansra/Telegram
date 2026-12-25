@@ -1,5 +1,3 @@
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T23:10:35Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-24T23:10:35Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T23:11:07Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-24T23:11:07Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T23:11:25Z"}
@@ -398,3 +396,5 @@
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: ইন্ডিয়ান প্রিমিয়ার লিগ", "ts": "2026-12-25T02:46:26Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ইন্ডিয়ান প্রিমিয়ার লিগ", "ts": "2026-12-25T02:46:26Z"}
 {"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning online", "ts": "2026-12-25T02:46:51Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-25T02:47:34Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 18/40, queue total 7, bank total 11", "ts": "2026-12-25T02:49:53Z"}
