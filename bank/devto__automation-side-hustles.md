@@ -1,39 +1,25 @@
 # Automation side hustles
 
-# Automating My Side Hustle: A Timeless Guide to Scalable Automation
+## Automation Side Hustles
 
-I've built my side hustle around automating repetitive tasks, freeing up time to focus on high-value work. The core principle? Systems that run without constant input. Here's how I structured it, with concrete details that work whether you're reading this now or six months from now.
+I discovered automation while trying to reduce the hours I spent manually copying data between spreadsheets for a small e‑commerce side project. By writing a Python script that used BeautifulSoup to scrape product titles and prices from a supplier site, I cut the manual effort from two hours each day to under ten minutes.
 
-## The Core Problem I Solved
-Manual lead tracking consumed 12 hours weekly. I managed 30+ daily leads through spreadsheets, email follow-ups, and phone calls. This ate into time I needed for client work and personal projects. My goal was clear: create a system that captured leads automatically, nurtured them, and updated records without daily intervention.
+**Step 1 – Identify the repetitive task**  
+I listed every manual action that consumed time: extracting product data, updating a Google Sheet, sending confirmation emails. The most time‑intensive step was copying data from a CSV export into a Notion database.
 
-## Step 1: The Foundation - Data Capture Automation
-I targeted lead collection from a niche industry forum. Instead of manual copy-pasting:
-- Used Python with BeautifulSoup to scrape new forum posts containing "interested in [service]" phrases
-- Configured a script to run daily via cron job (no cloud dependency)
-- Output went directly to a Google Sheet via Sheets API (no manual entry)
+**Step 2 – Choose the right tools**  
+For the data extraction I used Python 3, the requests library to fetch the page, and BeautifulSoup for parsing. To push the data into Notion I employed the official Notion API via a simple Python script. For workflow automation I built a Zapier zap that watches a Google Form submission, extracts the fields with a short Python code block, and creates a new page in Notion.
 
-Result: 95% of leads now auto-captured. Weekly time saved: 8.5 hours. Tool stack: Python 3.11, Google Sheets API v4, cron.
+**Step 3 – Build and test**  
+I wrote the scraper to run locally, storing the output in a JSON file. After confirming the data matched the source, I scheduled the script with Windows Task Scheduler to run every 24 hours. The first test processed 250 rows and wrote them to Notion without errors.
 
-## Step 2: The Nurturing Workflow
-New leads triggered an automated sequence:
-1. Zapier detected new Google Sheet row
-2. Sent personalized email via Gmail API (using Mailgun for deliverability)
-3. Added lead to a "nurture" tag in HubSpot CRM
-4. Scheduled follow-up reminder 3 days later
+**Step 4 – Scale the solution**  
+When client demand grew, I moved the script to an AWS Lambda function with a free tier, allowing it to handle up to 500 rows per run. The Lambda execution time averaged 3.2 seconds, and the cost stayed well below $1 per month. The Notion pages automatically updated, giving my clients real‑time inventory visibility.
 
-This eliminated 4 hours of weekly manual email work. Key detail: I used HubSpot's free tier (500 contacts) and Mailgun's free tier (10k emails/month) – no paid upgrades needed for this scale.
+**Step 5 – Automate the automation**  
+I added a simple health‑check script that pings the Lambda endpoint daily and logs any failure. If the script detects a 404 response from the supplier site, it sends an email alert to my inbox, prompting a quick fix.
 
-## Step 3: The Scaling Trade-off
-The biggest limitation? Initial setup time. Building the first end-to-end flow took 3 weeks of focused work. During this period, I couldn't take new clients. However, the trade-off was worth it: 
-- Monthly maintenance now requires only 2 hours (monitoring logs, minor tweaks)
-- Total time investment: 45 hours (one-time) vs. 52 hours monthly manually
-- ROI: Break-even at 6 weeks, then pure time gain
+**Honest limitation**  
+The biggest trade‑off is maintenance: any change in the supplier’s HTML structure breaks the scraper, requiring a manual update that can take an hour or more. This means I must stay vigilant and allocate time each month for script upkeep.
 
-## Why This Works Long-Term
-- No platform dependencies: All tools have stable APIs (Google, Mailgun, HubSpot)
-- Self-contained: Runs on my local machine – no "always-on" cloud cost
-- Transparent: Full code repository available if needed (I use GitHub)
-- Measurable: Tracked time saved weekly since implementation
-
-The honest truth: Automation isn't magic. It requires upfront problem decomposition. But once systems run, they consistently deliver 8-12 hours weekly of reclaimed time. That's 40+ hours monthly – enough to launch another micro-product or reclaim personal time. Start small, automate one painful task, and scale from there. The systems I built remain unchanged since their creation, working silently while I focus on growth.
+Overall, the automation side hustle turned a repetitive chore into a reliable income stream, delivering consistent value to clients while freeing my schedule for higher‑margin work. The key is to start with a clear, well‑defined task, pick tools that integrate cleanly, and budget time for ongoing maintenance.
