@@ -1,100 +1,77 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building Powerful Systems Without Spending a Dime
+# Building Zero-Cost Automation Pipelines That Actually Run
 
-When I first dove into automation, I was shocked by how expensive tooling seemed. Zapier's paid plans, cloud functions with usage fees, and sophisticated APIs all required credit cards I wasn't ready to commit to. But after months of experimentation, I discovered that you can build genuinely useful automation systems using nothing but free-tier services and clever combinations of existing tools.
+I stopped paying for automation when my monthly SaaS bill hit $89 for three simple workflows. That was the moment I rebuilt everything using only free tiers and self-hosted tools. The result is zero monthly cost, but it is not zero effort. Here is exactly how I did it, what I pay for, and where it breaks.
 
-My current setup revolves around Google Workspace's free tier, which many people overlook beyond email. I've built workflows that automatically organize my files, generate reports from spreadsheet data, and even send me daily summaries. Here's how I structured one of my most valuable automations:
+## The stack I actually use
 
-## The Foundation: Google Apps Script
+I run four layers. None of them require a credit card.
 
-Google Apps Script is essentially JavaScript that runs on Google's servers. It connects seamlessly with Sheets, Docs, Gmail, and Drive. I start by creating a Google Sheet that tracks my project deadlines, then write a simple script that runs every morning:
+**n8n** — Self-hosted via Docker on an old laptop that sits on my desk. It handles the workflow logic: triggers, conditions, and HTTP requests. I expose it locally through Tailscale so I can reach it from outside my network without opening ports on my router.
 
-```javascript
-function sendDeadlineReminders() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  const data = sheet.getDataRange().getValues();
-  
-  for (let i = 1; i < data.length; i++) {
-    const deadline = data[i][1]; // Assuming deadline is in column B
-    const daysUntil = Math.ceil((deadline - new Date()) / (1000 * 60 * 60 * 24));
-    
-    if (daysUntil === 1) {
-      GmailApp.sendEmail(
-        data[i][0], // Email address in column A
-        "Deadline Tomorrow: " + data[i][2], // Project name in column C
-        "Reminder: Your project deadline is tomorrow."
-      );
+**Google Apps Script** — Free with a Google account. I use it for lightweight triggers that n8n cannot reach directly, such as watching a Google Sheet for new rows and pushing a webhook to n8n.
+
+**GitHub Actions** — Free tier gives 2,000 minutes per month for private repositories. I use it for scheduled scripts that run on GitHub’s infrastructure instead of my own hardware, such as checking a website for changes once per hour and sending a Telegram message if something differs.
+
+**Telegram Bot API** — Completely free. It is my notification layer. I created a bot with @BotFather, grabbed the token, and use it to send alerts from any script or workflow.
+
+## A concrete example: price monitor
+
+I wanted to know when a specific product drops below a target price without checking the site manually. Here is the exact flow.
+
+**Step 1: Write the checker.**  
+A Python script uses `requests` and `BeautifulSoup` to fetch the product page, parse the price element, and compare it to my target. If the price is lower, it sends a POST request to a Telegram webhook URL.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+URL = "https://example-shop.com/product-page"
+TARGET = 45.00
+TELEGRAM_URL = "https://api.telegram.org/bot<TOKEN>/sendMessage"
+CHAT_ID = "<MY_CHAT_ID>"
+
+html = requests.get(URL, timeout=15).text
+soup = BeautifulSoup(html, "html.parser")
+price_text = soup.select_one(".price").get_text(strip=True)
+price = float(price_text.replace("$", "").replace(",", ""))
+
+if price <= TARGET:
+    payload = {
+        "chat_id": CHAT_ID,
+        "text": f"Price dropped to ${price}! {URL}"
     }
-  }
-}
+    requests.post(TELEGRAM_URL, json=payload, timeout=10)
 ```
 
-This script checks deadlines daily and sends personalized emails. Setting it up took about an hour, including testing different trigger intervals until I found the sweet spot.
+**Step 2: Schedule it for free.**  
+I pushed the script to a private GitHub repository and added a `.github/workflows/price-check.yml` file:
 
-## Layering Services: The Power of Combinations
-
-The real magic happens when you combine free-tier services. I use a combination of Google Forms, Sheets, and Gmail to manage my content calendar. Team members fill out a form, data lands in a spreadsheet, and my script automatically schedules social media posts and sends confirmation emails.
-
-For more advanced needs, IFTTT (If This Then That) offers powerful integrations at no cost. I have applets that save email attachments to Google Drive, post Instagram photos to Twitter automatically, and back up important messages to a spreadsheet. Each applet uses one of IFTTT's free monthly "tasks," and I've carefully selected ones that align with my actual usage patterns.
-
-## The Trade-Off: Limited Flexibility
-
-Here's the honest limitation I've encountered: free-tier automation often requires creative problem-solving rather than straightforward implementation. When I wanted to process images through a custom filter, I couldn't just add a paid API call. Instead, I had to learn Google Apps Script's advanced image manipulation methods, which took significantly longer to implement but required zero ongoing costs.
-
-Another constraint is rate limiting. Google's execution quotas mean I have to be thoughtful about how frequently my scripts run and how much data they process. I've had to optimize my workflows to stay within bounds—batch processing data instead of individual triggers, for example.
-
-## Getting Started: Your First Automation
-
-Begin with something simple. Create a Google Sheet with your daily tasks, then write a script that emails you incomplete items each evening. Here's the minimal version:
-
-```javascript
-function dailyTaskCheck() {
-  const sheet = SpreadsheetApp.openById("YOUR_SHEET_ID").getActiveSheet();
-  const data = sheet.getDataRange().getValues();
-  
-  let incompleteTasks = "Incomplete tasks for tomorrow:\n\n";
-  
-  for (let i = 1; i < data.length; i++) {
-    if (!data[i][1]) { // Assuming column B is completion status
-      incompleteTasks += "- " + data[i][0] + "\n"; // Column A is task name
-    }
-  }
-  
-  if (incompleteTasks !== "Incomplete tasks for tomorrow:\n\n") {
-    GmailApp.sendEmail("youremail@example.com", "Daily Task Reminder", incompleteTasks);
-  }
-}
+```yaml
+name: Price Check
+on:
+  schedule:
+    - cron: '0 */6 * * *'  # every six hours
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+      - name: Run checker
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: python check_price.py
 ```
 
-Set a trigger for 10 PM nightly through the Apps Script interface. Test it with just a couple of rows, then expand as you become comfortable.
+I stored the Telegram token and chat ID as GitHub repository secrets so they never appear in the code.
 
-## Advanced Techniques: Webhooks Without Costs
-
-For systems that need to communicate across platforms, I use free webhook services. Services like webhook.site let you capture and inspect webhook data without any account required. While they don't store data permanently, they're perfect for debugging and temporary integrations.
-
-For persistent webhook handling, I've set up simple Google Apps Script web apps that act as endpoints. These respond to POST requests and can trigger other automations, update spreadsheets, or send notifications. The code is straightforward:
-
-```javascript
-function doPost(e) {
-  const data = JSON.parse(e.postData.contents);
-  
-  // Process your data here
-  const sheet = SpreadsheetApp.openById("YOUR_SHEET_ID").getActiveSheet();
-  sheet.appendRow([new Date(), data.message, data.source]);
-  
-  return ContentService.createTextOutput(JSON.stringify({status: "success"}));
-}
-```
-
-After deploying this as a web app (set to "Anyone, even anonymous"), you get a URL that accepts POST requests. Any service supporting webhooks can now interact with your Google Sheet.
-
-## Building a Sustainable System
-
-The key to successful zero-cost automation is starting small and iterating. I began with email-to-spreadsheet workflows, then gradually added more sophisticated triggers and actions. Each component serves a specific purpose, and I can modify or remove individual pieces without breaking the entire system.
-
-Document everything thoroughly. Free tools change their terms, limits, or availability. What works perfectly today might need adjustment in six months. Keep notes about setup steps, trigger configurations, and any workarounds you've implemented.
-
-Regular maintenance is crucial. Check your automations monthly to ensure they're still functioning correctly and staying within usage limits. As your needs grow, you'll naturally identify which paid tools would save you time, but for now, the free ecosystem provides surprisingly robust capabilities.
-
-The satisfaction of seeing a complex system run entirely on free services is unmatched. I've automated hours of manual work each week without spending a penny, and that's a return no subscription fee can match.
+**Step 3: Verify it works.**  
+I triggered the workflow
