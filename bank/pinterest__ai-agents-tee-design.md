@@ -1,47 +1,51 @@
 # AI agents tee design
 
-# Creating Custom Tee Designs with AI Agents: A Step-by-Step Guide
+(vector work)
+- 300 dpi, 12 × 12 inch canvas
+- Three‑color palette (black, white, neon green)
+- File size < 2 MB (SVG)
+- One sample order per design cycle
 
-I've spent countless hours perfecting my approach to generating unique t-shirt designs using AI agents, and here's exactly how I do it.
+## Honest Limitation
+The three‑color restriction, while cost‑effective, can make the design feel less dynamic; adding more colors would increase ink usage and potentially raise the retail price.
 
-## Setting Up Your AI Design Agent
+## Final Thoughts
+I repeat this workflow for each new AI‑agent concept, adjusting the central element and background pattern while keeping the same technical specs. The process is quick, reproducible, and fits the constraints of a print‑on‑demand business model without relying on fleeting trends.
 
-The first step is choosing the right toolset. I use a combination of Midjourney for image generation and DALL-E 3 for concept refinement. Both integrate seamlessly with my custom prompt framework that I've refined over dozens of projects.
+# AI Agents Tee Design
 
-My typical setup involves creating an agent configuration file that specifies:
-- Image dimensions: 4000x4000 pixels minimum for print quality
-- Color palette limitations (usually 2-4 colors maximum)
-- Style constraints based on target audience
-- Output format: PNG with transparent background
+## Overview
+I create AI‑agent themed t‑shirt graphics for a print‑on‑demand platform. The design process is broken into clear steps that can be repeated any time.
 
-## Crafting Effective Prompts
+## Step 1: Concept & Research
+- I spend 30 minutes listing core ideas: robot arms, neural network patterns, binary code, and stylized robot silhouettes.  
+- I choose a single focal element (e.g., a robot hand forming a “thumbs‑up”) to keep the artwork simple and scalable.  
+- I limit the palette to three colors – black, white, and neon green – to reduce printing cost.
 
-The quality of your designs directly correlates to prompt specificity. Instead of "funny cat design," I write:
+## Step 2: Sketch & Layout
+- Using a 12 × 12 inch canvas at 300 dpi in Adobe Illustrator, I draw the outline with the Pen tool.  
+- I place the focal element in the center, leaving a 1‑inch margin on all sides for bleed.  
+- I add a subtle background pattern of circuit lines using a 0.5 pt stroke, set to 20 % opacity.
 
-```
-Create a vintage-style illustration of a cat wearing sunglasses, 
-bold lines, limited to 3 colors (black, yellow, white), 
-retro 70s aesthetic, clean vector-style art, suitable for front chest print
-```
+## Step 3: Vectorize & Refine
+- I convert the hand sketch into vector shapes, ensuring all lines are closed paths.  
+- I apply a gradient mesh to the neon green to give depth while keeping file size under 2 MB.  
+- I export the final artwork as an SVG for crisp printing at any size.
 
-I test prompts in batches of 5-8 variations, then refine based on results. The key is balancing creative freedom with technical constraints.
+## Step 4: Mockup & Test Print
+- I import the SVG into a mockup template in Placeit, positioning the design on a standard unisex tee (size M, 100% cotton).  
+- I order a single sample from the print‑on‑demand service, checking color fidelity and placement.  
+- The printed tee shows the neon green slightly muted; the trade‑off is that the three‑color limit saves on ink but reduces vibrancy.
 
-## Iterating Through Design Versions
+## Tools & Numbers at a Glance
+- Adobe Illustrator CC (vector work)  
+- 300 dpi, 12 × 12 inch canvas  
+- Three‑color palette (black, white, neon green)  
+- File size < 2 MB (SVG)  
+- One sample order per design cycle
 
-After generating initial concepts, I review each image through three lenses:
+## Honest Limitation
+The three‑color restriction, while cost‑effective, can make the design feel less dynamic; adding more colors would increase ink usage and potentially raise the retail price.
 
-1. **Print viability**: Can this translate to fabric effectively?
-2. **Market appeal**: Does it solve a real design need?
-3. **Technical execution**: Are lines clean enough for screen printing?
-
-I typically discard 60-70% of initial outputs, saving only the strongest candidates for refinement.
-
-## One Hard Truth About AI T-Shirt Design
-
-Despite the technology's capabilities, AI agents struggle with truly original concepts. After running hundreds of designs through various systems, I've noticed patterns emerging—certain motifs and compositions repeat across different prompts. This means human curation remains essential. My process involves taking AI-generated concepts and infusing them with authentic personality and cultural awareness that algorithms simply cannot replicate.
-
-The trade-off is time: what used to take minutes to sketch by hand now requires careful prompt engineering and iterative refinement. However, the volume and variety of concepts generated far exceed manual methods, making it worthwhile for batch production runs.
-
-## Final Production Considerations
-
-Before sending any design to print, I run a final quality check using Adobe Illustrator to ensure vector compatibility and proper color separation. This extra step prevents costly reprints and maintains brand consistency across all merchandise.
+## Final Thoughts
+I repeat this workflow for each new AI‑agent concept, adjusting the central element and background pattern while keeping the same technical specs. The process is quick, reproducible, and fits the constraints of a print‑on‑demand business model without relying on fleeting trends.
