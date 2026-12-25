@@ -1,54 +1,60 @@
 # Automation side hustles
 
-# How I Run Automation Side Hustles Without Quitting My Day Job
+# Three Automation Side Hustles I Run With Python and Google Sheets
 
-I built my first paid automation while working a full-time job. A small e-commerce owner needed someone to copy order details from a marketplace into a shipping spreadsheet twice a day. I wrote a Python script that pulled the orders through an API and pushed them into Google Sheets. They paid me $150 to set it up and $40 a month to keep it running. That was the moment I realized automation side hustles are not about building complex software. They are about removing repetitive manual work that someone already pays for.
+I started selling small automations after I built one to handle my own freelance invoicing. The first version was a 40-line Python script that pulled time entries from a CSV, calculated totals, and emailed a PDF to my client. It took me two hours to write and saved me four hours every month. When I showed it to another freelancer, they offered to pay me to build the same thing for their business. That was the moment I realized people will pay for boring problems solved reliably.
 
-Here is how I approach it, the tools I use, and the numbers behind it.
+Here are the three automation side hustles I have run, including the exact tools, time investment, and pricing I used.
 
-## What counts as an automation side hustle
+## 1. Lead list cleanup and enrichment
 
-I define it as a repeatable digital task that a business does manually, which I replace with a system that runs on a schedule or trigger. The client pays for the build and usually a monthly maintenance fee. I do not build custom apps. I connect existing tools.
+Small businesses often export messy spreadsheets from LinkedIn, trade shows, or old CRMs. The data has duplicates, missing email addresses, and inconsistent job titles. I built a script that accepts a CSV, deduplicates rows, validates email formats, and appends publicly available company details.
 
-Common examples I have worked on:
-- Moving form submissions from a website into a CRM and sending a welcome email
-- Scraping public pricing from competitor websites and updating a client spreadsheet weekly
-- Posting the same content across multiple social platforms from one source
-- Converting PDF invoices into accounting software line items
+**Tool stack:** Python, pandas, Google Sheets API, an email verification API, GitHub Actions  
+**Time to build first version:** 8 hours  
+**What I charged:** $350 per list of up to 2,000 rows  
 
-## The stack I actually use
+**Steps:**
+1. Accept a CSV export from the client.
+2. Load it with pandas and remove exact duplicate rows.
+3. Run each email through a verification API to catch bounces.
+4. Append company name and industry where the field is blank.
+5. Output a clean Google Sheet and share it with the client.
 
-I keep the toolbox small. Learning too many platforms slows me down.
+I scheduled the script with GitHub Actions so it could re-run whenever the client dropped a new file into a specific folder.
 
-- **Make.com** (formerly Integromat): My main workflow builder. It handles HTTP requests, data transformation, and scheduling better than most alternatives for the price.
-- **Zapier**: Only when a client already pays for it and needs something simple like Gmail to Slack.
-- **Python with BeautifulSoup and Requests**: For scraping public websites when no API exists.
-- **Apify**: For ready-made scrapers when I do not want to maintain my own browser automation.
-- **Google Sheets and Airtable**: As lightweight databases for clients who do not want a real backend.
-- **Hunter.io**: For finding email addresses when I do outreach for my own clients.
+## 2. Cross-posting content from RSS to social media
 
-I do not use low-code platforms that lock data behind proprietary formats unless the client specifically asks. I want to be able to hand off a working system and walk away.
+Creators often publish to a blog and then manually copy links to Twitter, LinkedIn, and a newsletter. I automated the hand-off so a new blog post triggers posts across channels without manual copy-pasting.
 
-## A concrete example: lead enrichment
+**Tool stack:** Make (formerly Integromat), RSS feed, Twitter API, LinkedIn API, SendGrid  
+**Time to build first version:** 5 hours  
+**What I charged:** $250 setup plus $50 per month for monitoring  
 
-One of my most repeatable side hustles is lead enrichment. A sales team exports a list of company domains from LinkedIn Sales Navigator. They need the company size, industry, and a decision-maker email for each domain.
+**Steps:**
+1. Connect the client's blog RSS feed as the trigger.
+2. Map the post title, URL, and featured image to each platform.
+3. Format the text differently for Twitter (short) and LinkedIn (longer).
+4. Send a notification email to the client after each successful run.
+5. Add an approval step so nothing posts without a human click.
 
-My workflow:
-1. The client uploads a CSV of domains to a Google Sheet.
-2. Make.com watches that sheet for new rows.
-3. For each domain, it calls an enrichment API to get company metadata.
-4. It calls Hunter.io to find email addresses associated with that domain.
-5. It writes the results back to adjacent columns in the same sheet.
-6. It sends the client a Slack message when the batch is complete.
+This one runs on a schedule and checks for new items every 15 minutes.
 
-I charge $120 to build this workflow and $35 per month for maintenance. Setup takes about two hours. Once it is running, it needs almost no attention unless the enrichment API changes its response format.
+## 3. Invoice payment reminders
 
-## Pricing I have used
+Freelancers hate chasing late invoices. I built a system that reads unpaid invoices from a spreadsheet or accounting export and sends polite reminder emails on day 7, day 14, and day 30.
 
-- **One-time build fee:** $75 to $300, depending on the number of apps connected and whether custom code is required.
-- **Monthly maintenance:** $25 to $60 per automation. This covers monitoring, fixing broken connections, and minor tweaks.
-- **Hourly consulting:** $80 per hour if the client wants me to teach their team how to modify the workflows themselves.
+**Tool stack:** Google Apps Script, Gmail API, Google Sheets  
+**Time to build first version:** 4 hours  
+**What I charged:** $200 setup plus $75 per month  
 
-I do not charge by the hour for the build itself. I charge for the outcome. If a task used to take an employee five hours a week and my automation does it in seconds, the value is obvious even at a few hundred dollars.
+**Steps:**
+1. Import unpaid invoices into a Google Sheet with columns for client email, amount, due date, and last reminder sent.
+2. Write a Google Apps Script that checks the due date against today's date.
+3. Send a templated email when the invoice is 7, 14, or 30 days overdue.
+4. Log the reminder date in the sheet so the same client is not emailed twice.
+5. Add a menu item in the sheet so the user can run it manually or on a timer.
 
-## How I find
+## How to get your first client
+
+Pick one boring task you already do yourself.
