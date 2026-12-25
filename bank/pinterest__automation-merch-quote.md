@@ -1,17 +1,46 @@
 # Automation merch quote
 
-## Crafting an Automation Merch Quote That Sells
+# How I Automate Quote Merch Pins for Pinterest Sales
 
-I start by picking a product that fits the niche, such as a 100% cotton t‑shirt or a ceramic mug. My base cost for a plain shirt is $12, which includes the garment and the printing fee when I order through Printful. For mugs, the base cost is $7.50, covering the blank item and the sublimation process.
+I run a print-on-demand shop that sells quote-based apparel, and Pinterest design pins drive most of my traffic. Instead of designing each pin one by one, I built a repeatable system that turns a list of quotes into scheduled pins ready to link to product pages.
 
-Next, I calculate the markup. I aim for a 2.5× multiplier on the base cost, which gives me a final price of $30 for the shirt and $18.75 for the mug. This range balances profitability with buyer appeal; a higher multiplier can deter customers, so I keep the markup between 2.0 and 2.5.
+## Step 1: Build the quote library
 
-I then create a mockup using Canva’s free templates. I upload the design file, adjust the placement to fit the printable area, and add a subtle drop shadow to give depth. For the mug, I use Placeit’s 3‑D mug mockup tool, which lets me preview the design on a rotating view. Both tools export PNG files at 300 dpi, ready for upload.
+I keep a spreadsheet with three columns: quote text, author, and category. I pull from public domain sources and short original lines under twenty words. Shorter quotes render better on mobile Pinterest feeds. I aim for two hundred quotes per batch so I never sit down wondering what to design next.
 
-After the visual is finalized, I upload the product to the marketplace. I set the title to include the primary keyword “automation” and a secondary keyword like “quote.” The description follows a clear structure: a brief benefit statement, the design’s unique feature, the base cost, the final price, and a call‑to‑action. I also add bullet points that list the material, print method, and care instructions.
+## Step 2: Set one master template
 
-Pricing strategy continues with a quick test. I list the shirt at $30 and the mug at $18.75, then monitor the conversion rate over a two‑week window. If the conversion stays below 2 %, I lower the price by 5 % or reduce the markup to 2.2×. This iterative approach ensures the quote remains competitive without sacrificing margin.
+I use Canva at 1000 by 1500 pixels, the standard vertical Pinterest pin size. My master template has:
 
-A concrete limitation I’ve encountered is the trade‑off between price and conversion. When I increase the markup beyond 2.5×, sales volume drops noticeably, even though the profit per unit rises. To mitigate this, I keep the markup within the 2.0‑2.5 range and rely on high‑quality mockups to justify the price.
+- One text box for the quote in Montserrat Bold, size 64
+- One smaller text box for the author in Playfair Display Italic, size 32
+- A fixed color palette: deep navy background, cream text, one accent color per category
+- A small logo lockup in the bottom corner
 
-Overall, the process is repeatable: select product → determine base cost → apply markup → create mockup → upload with optimized copy → test and adjust. This workflow lets me generate a reliable automation merch quote that can be stored as an emergency backup and published at any time without losing relevance.
+I duplicate this template rather than starting from a blank canvas every time.
+
+## Step 3: Bulk generate designs
+
+Using Canva’s bulk create tool, I upload my spreadsheet and map the quote and author columns to the text boxes. The tool generates two hundred finished pin designs in one run. I spot-check about ten percent of them for awkward line breaks, then download the whole set as PNG files.
+
+## Step 4: Add product mockups
+
+I take the best fifty designs from each batch and layer them over apparel mockups in Placeit. I choose three mockups per quote—a t-shirt, a tote bag, and a poster—so each design feeds three potential product listings. I export these as separate files and name them by category and product type.
+
+## Step 5: Connect to print-on-demand
+
+I upload the mockup images to Printful and create product listings tied to each design. When someone clicks a Pinterest pin and buys, Printful handles production and shipping. I set the retail price at roughly three times the base cost to cover ads, platform fees, and profit.
+
+## Step 6: Schedule pins
+
+I upload the pin images to Tailwind and schedule them to niche boards. I space pins from the same quote across at least three weeks so followers do not see the same image back-to-back. Each pin links directly to the matching product page in my shop.
+
+## The numbers
+
+A batch of fifty quotes produces about one hundred fifty product mockups. From design upload to scheduled pins, the full batch takes me roughly four hours. Individual pins typically earn between three and twelve dollars per sale, depending on the product. The system works because I am not redesigning the same layout over and over; I am changing only the words.
+
+## One honest limitation
+
+Automation rewards volume over uniqueness. If I run the same template too many times without changing fonts, colors, or layout, Pinterest surfaces the pins less often and shoppers start scrolling past them. I have to retire a template and build a new visual style every few months, which means the system is not entirely hands-off.
+
+If you want to scale quote merch without designing every pin manually, start with one template, one spreadsheet, and one batch of fifty quotes. The rest is repetition.
