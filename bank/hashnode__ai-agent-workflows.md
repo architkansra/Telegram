@@ -1,58 +1,38 @@
 # AI agent workflows
 
-# Designing AI Agent Workflows That Execute Unattended
+# Building Reliable AI Agent Workflows That Actually Hold Up
 
-I built my first autonomous agent to scrape and summarize competitor pricing pages. It ran for six hours, hit a CAPTCHA, and burned through $40 in API tokens before I woke up. That experience taught me the difference between a chatbot that answers questions and an agent workflow that executes tasks without constant supervision.
+When I first tried to string multiple LLM calls together into a functional agent, the system unraveled by the third step. Outputs drifted, context vanished, and what started as a promising automation turned into a debugging marathon. Over time, I landed on a lean, repeatable structure that keeps things grounded without adding unnecessary complexity. I’m sharing what actually works in practice, the tools I keep in the toolkit, and one honest trade-off I’ve learned to live with.
 
-An agent workflow is a loop: the system perceives a goal, plans a sequence of steps, acts on those steps using tools, observes the result, and repeats until the goal is met or a stop condition triggers. The difference between a demo and something you can leave running overnight is how you handle failure, cost, and boundaries.
+### The Core Loop: Plan → Execute → Validate → Iterate
 
-## The workflow skeleton I use
+Every workflow I build starts with four phases, repeated until the task is done or a ceiling is hit.
 
-Every agent I deploy follows the same four-part structure.
+**1. Plan**  
+I ask the model to decompose the objective into concrete, independent sub-tasks. I’ve found that prompting the agent to output a numbered list of steps, each with a defined input and expected output format, creates a stable map for the rest of the pipeline. This doesn’t require a fancy framework—just a careful prompt and a bit of discipline.
 
-**1. Goal definition with hard constraints**
-I write the goal as a single sentence, then add constraints in plain language. Example: "Research three cloud providers, compare their object-storage pricing, and save a Markdown report to `/reports/`. Do not make purchases. Do not execute shell commands. Stop after eight tool calls."
+**2. Execute**  
+Each sub-task runs against a specific tool or prompt template. I keep a small registry of function calls the agent can invoke: a calculator, a search wrapper, a file reader, or a data formatting script. The agent decides which tool to call based on the step description. This separation means the LLM focuses on reasoning, not on implementing utilities it wasn’t built for.
 
-**2. Tool inventory**
-I give the agent a small, explicit toolset rather than a kitchen sink. For a research agent, that might be:
-- Web search (returns snippets and URLs)
-- Fetch page (returns extracted text, max 4,000 characters per page)
-- Write file (appends to a local Markdown file)
-- Read file (checks existing output)
+**3. Validate**  
+After each execution, a lightweight validation script checks the output against the expected format. If the output is missing a required field, has the wrong type, or fails a regex, the step is marked failed and either retried (once) or escalated. This single step has kept me from chasing ghosts through layers of generated text.
 
-Each tool has a timeout. I set web search to 15 seconds and page fetch to 20 seconds. If a tool hangs, the agent moves to error handling instead of blocking forever.
+**4. Iterate**  
+If a step fails validation, the agent loops back to the planning phase with a brief error context. If it succeeds, the result is appended to a rolling context window that feeds the next planning cycle. I cap the total number of loop iterations at five. Beyond that, I intervene manually rather than letting the system spin.
 
-**3. The execution loop**
-The loop looks like this in pseudocode:
+### Concrete Tools and How I Wire Them
 
-```
-while not goal_met and step_count < max_steps:
-    plan = llm.plan(goal, memory, available_tools)
-    result = execute(plan.tool, plan.arguments)
-    memory.append(observation(result))
-    step_count += 1
-```
+I don’t subscribe to a single framework, but I do reuse a few reliable primitives:
 
-I cap `max_steps` at 10 for most tasks. If the agent hasn't finished by then, it hands off to a human or writes a partial report.
+- **Prompt templates stored as files.** Each sub-task has its own `.txt` file with placeholders for variables. This keeps prompts out of the code body and makes them versionable.
+- **A function-call registry.** I maintain a JSON map of available functions, each with a clear description, expected parameters, and a return-schema example. The agent references this map when deciding what to call next.
+- **A validation script written in Python.** It’s usually under thirty lines. It checks JSON structure, required keys, and basic type constraints. It runs in under a second and produces a pass/fail flag the agent can read.
+- **A context window manager.** I truncate the history to the last two successful steps plus the current goal. This prevents context bloat while preserving enough information for the agent to stay oriented.
 
-**4. Error handling and escalation**
-Failed steps get two automatic retries with exponential backoff. On the third failure, the agent logs the error, appends "BLOCKED: <reason>" to the output file, and stops. For any action that writes data or sends a message, I require a human-in-the-loop approval step. The agent proposes; a person confirms.
+### One Honest Limitation
 
-## A concrete example
+The validation step is strict. It catches format errors, but it can’t judge quality. An output might pass the schema check and still be factually wrong, poorly reasoned, or hallucinated. I’ve learned to surface the most critical validation checks early and reserve manual review for high-stakes outputs. The trade-off is that the system feels “safer” but still requires a human eye for anything where accuracy matters beyond structure.
 
-I recently set up a workflow to monitor documentation changes for a library we use. The agent runs on a schedule and does the following:
+### Wrapping Up
 
-1. Fetch the changelog page (tool: fetch page).
-2. Extract version numbers and dates (tool: regex parser).
-3. Compare against the last known version stored in a SQLite table.
-4. If a new version exists, draft a summary and post it to a Slack channel (tool: Slack API, requires approval).
-5. Update the SQLite table with the new version.
-
-The whole thing is written in Python. I use LangChain for the agent orchestration layer, Anthropic's Claude for planning, and PostgreSQL for persistent memory. The agent runs inside a Docker container with a 256 MB memory limit. If it exceeds that, the container restarts and the next run picks up from the database.
-
-## Cost controls I actually enforce
-
-Unattended agents can spend money while you sleep. I enforce three limits:
-
-- **Token budget per run:** I estimate the average cost of a completed run and set a hard stop at 3x that amount. If the LLM context window balloons because the agent keeps re-reading long pages, the run aborts.
-- **Tool call
+What I’ve described isn’t a magic bullet, and it isn’t a plug-and-play product you can download off the shelf. It’s a minimal, concrete set of habits and files I’ve refined over months of iterating on real tasks. If you’re starting out, I’d suggest
