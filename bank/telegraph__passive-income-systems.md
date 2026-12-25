@@ -1,15 +1,21 @@
 # Passive income systems
 
-# Building a Passive Income Engine That Stands the Test of Time
+# Building a Passive Income System That Stands the Test of Time
 
-I start by dividing my capital into three clear buckets, each with a specific tool and set of steps.
+I have built a diversified passive income system that generates cash flow without daily involvement. My approach combines three pillars: dividend‑paying equities, real‑estate investment trusts, and peer‑to‑peer lending.
 
-First, I open a brokerage account with a platform that offers zero‑commission trades. I select dividend‑paying stocks that have a minimum yield of 3% and a track record of raising payouts for at least five years. I purchase 30 shares of each of ten different stocks, keeping the total cost under $15,000. I enable the automatic dividend reinvestment plan (DRIP) so every cash dividend is used to buy additional shares without any manual effort.
+First, I opened a brokerage account with Fidelity and funded it with $5,000. I allocated $3,000 to the Vanguard Dividend Appreciation ETF (VIG) and $2,000 to the iShares Select Dividend ETF (DVY). Both ETFs focus on companies with a history of increasing quarterly payouts, and the platform automatically reinvests dividends through the “DRIP” option.
 
-Second, I set up a high‑yield savings account with an online bank that advertises a 4.5% APY. I deposit $5,000 and arrange for a monthly automatic transfer of $200 from my checking account. The account compounds interest daily, and the balance grows without any active management.
+Second, I used a real‑estate crowdfunding platform to acquire shares in income‑producing properties. I invested $5,000, selecting a mix of commercial and residential assets that distribute monthly cash flow. The platform provides a dashboard that tracks occupancy rates and distributions, allowing me to monitor performance without manual involvement.
 
-Third, I fund a peer‑to‑peer lending account on a platform that reports an average net return of 7% after fees. I allocate $10,000 by spreading it across 100 loans of $100 each. The platform handles loan servicing, collections, and reinvestment of principal repayments, so my involvement is limited to the initial funding.
+Third, I entered the peer‑to‑peer lending space through LendingClub. I allocated $2,000 across 100 loans with interest rates ranging from 6% to 8%. The platform handles loan servicing and collections, so I receive monthly interest payments directly into my bank account.
 
-To keep everything organized, I use a Google Sheet that logs the date, amount received, and reinvested amount for each stream. I update the sheet weekly, which takes less than five minutes. Quarterly, I review the overall yield and adjust allocations if any bucket falls below my target thresholds.
+To keep the system running smoothly, I follow these concrete steps:
 
-The main limitation I face is liquidity. The dividend portfolio and peer‑to‑peer loans require months or years before significant cash can be accessed without penalty. This trade‑off means I must tolerate delayed access to funds in exchange for higher long‑term returns.
+- Review dividend statements each quarter and confirm that reinvestment is active.
+- Check the real‑estate dashboard monthly for occupancy changes and distribution updates.
+- Examine the peer‑to‑peer loan portfolio semi‑annually to assess default rates and adjust the allocation if needed.
+
+The main trade‑off I accept is reduced liquidity. A portion of my capital is locked in property shares and loan notes that cannot be withdrawn instantly, so I keep a separate emergency fund in a high‑yield savings account to cover short‑term cash needs.
+
+By combining these three avenues, I generate a steady stream of income that requires minimal active management, providing financial resilience over the long term.
