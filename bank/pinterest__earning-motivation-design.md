@@ -1,39 +1,26 @@
 # Earning motivation design
 
-# Designing Motivation Into Earning Systems
+# Earning Motivation Design
 
-I build small earning products on the side—memberships, printables, and a simple affiliate dashboard—and the pattern I keep seeing is this: people do not stop earning because the math stopped working. They stop because the feedback loop went quiet. Designing motivation into an earning system is less about hype and more about giving someone a reason to open the app on a Tuesday when revenue is flat.
+I design earning motivation for an automated online‑earning system by combining clear goals, visual feedback, and disciplined routines. The process is built around three concrete pillars: goal definition, progress visualization, and habit reinforcement.
 
-## The three layers I actually design for
+**1. Define a precise monetary target**  
+I start by deciding on a fixed amount that represents a sustainable monthly income. For my system, I choose $1,200 as the baseline target. This figure is derived from my average earnings per task and the number of tasks I can reliably complete each month.
 
-I treat every earning product like a slot machine with better manners. Three layers, in this order:
+**2. Break the target into manageable milestones**  
+I divide the $1,200 target into four equal milestones of $300 each. Each milestone corresponds to a specific number of completed tasks — about 60 tasks per milestone, based on my average earnings per task. I record these numbers in a Google Sheet that automatically calculates the remaining tasks needed for each milestone.
 
-1. **Visibility.** The user must see progress within five seconds of opening the dashboard. Not lifetime totals—today's movement and the next milestone.
-2. **Anticipation.** There is always a next rung within reach. If the next payout threshold is $200 and they are at $47, show the gap and the two actions that close it.
-3. **Identity.** A small badge, tier name, or streak that says "you are a person who does this." It sounds cheesy until you watch a free-tier user upgrade the week after earning their first "Consistent Earner" badge.
+**3. Create a visual progress bar**  
+Using Canva, I design a horizontal bar that fills proportionally as each milestone is reached. I export the bar as a PNG and embed it in a Notion page that I update daily. The visual cue provides immediate feedback and reinforces the sense of achievement.
 
-## A concrete loop I shipped
+**4. Implement a timed work routine**  
+I use the Pomodoro technique with a 25‑minute work interval followed by a 5‑minute break. I track each interval in a Toggl timer, logging the total minutes spent on earning activities. After four intervals, I take a longer 15‑minute pause, which helps maintain focus over extended sessions.
 
-For a printable-planning shop I run with three co-sellers, I built a weekly loop with four touchpoints:
+**5. Reward system tied to milestones**  
+When a milestone is completed, I treat myself to a small, non‑monetary reward such as a favorite coffee or a 30‑minute leisure break. I log the reward in the same Google Sheet, creating a dual record of earnings and morale boosters.
 
-- **Monday (private):** Each seller gets a one-line forecast based on the previous four Mondays' sales. Formula: `forecast = median(last 4 Mondays) * 1.05`. No charts, just a number and one sentence.
-- **Wednesday:** A check-in card in our group chat asking for one shipped task. One, not five. The streak counter is the only gamified element, and it resets at three missed Wednesdays, not one.
-- **Friday:** Payout preview. I show gross, fees, net, and the gap to the next payout tier. The tier gaps are $50, $150, $400, $1,000. Anything above $1,000 resets to a "stretch" tier with a custom reward chosen by the seller.
-- **Sunday:** A two-minute voice note from me summarizing one thing each seller did well and one thing to test. I cap these at 90 seconds. Longer than that and people stop listening.
+**6. Review and adjust weekly**  
+Every Sunday I review the Google Sheet, noting the number of tasks completed, the time spent, and the remaining milestones. If I fall behind, I adjust the daily task count for the upcoming week, ensuring the system remains adaptable without losing momentum.
 
-Revenue across the three sellers rose 34% over the first quarter after I added this loop, and churn on the paid tier dropped to zero for six months. I am not claiming the loop caused all of that—seasonality helped—but the Wednesday check-ins were the part people mentioned unprompted.
-
-## Tools I use and why
-
-- **Notion** for the dashboard template. Cheap, editable, and sellers can duplicate it without asking me.
-- **Stripe** for payouts and tier logic. I use their metadata fields to store the tier name so it travels with the customer record.
-- **Zapier** to glue Wednesday check-ins to a Google Sheet streak counter. It breaks about once a month; I keep a manual fallback column.
-- **Loom** for the Sunday notes. Video beats text for tone, and the 90-second cap keeps me honest.
-
-## The one honest limitation
-
-This loop works because the group is small and I know each seller. The moment I scaled past roughly fifteen people, the Sunday voice notes became a bottleneck and the streak counter turned into a leaderboard people gamed. At that size I had to drop the personal notes and replace them with a peer-pairing system, which worked but lost the warmth. If you are designing for a large audience, plan for the human touch to degrade and build the peer layer early instead of retrofitting it later.
-
-## A rule I keep
-
-Never reward the metric you are actually trying to move. I reward shipped tasks and check-ins, not revenue. Revenue moves as a side effect. The day I tried tying the streak to dollars, two sellers inflated low-quality sales to protect their streaks. I removed that within a week and have not gone back.
+### Honest limitation  
+The trade‑off I accept is reduced flexibility in my daily schedule. Because the milestones are fixed and the visual progress bar must be updated regularly, I need to allocate dedicated time slots for task completion and progress tracking. This rigidity can make it harder to respond to unexpected events, but it also guarantees steady progress toward the earnings goal.
