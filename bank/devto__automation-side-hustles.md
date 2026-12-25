@@ -1,28 +1,46 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# Leveraging Automation for Financial Freedom
+=====
 
-I run a small automation side hustle that generates a steady stream of extra cash. The core of my setup is a series of three Zapier Zaps that move data between Stripe, Google Sheets, and a Notion database.  
+As a developer, I've always been fascinated by the potential of automation to simplify and amplify my productivity. When I first started exploring automation side hustles, I was surprised by the ease of entry and the numerous opportunities that became available. In this article, I'll share my personal experience with automation side hustles, including the tools, steps, and limitations I've encountered along the way.
 
-**Step 1 – Capture payment events**  
-- I create a Zap that triggers on a new successful payment in Stripe.  
-- The action adds a new row to a Google Sheet with columns for client name, amount, and timestamp.  
+## Getting Started with Automation
 
-**Step 2 – Enrich data**  
-- A second Zap watches the Google Sheet for rows that lack a client ID.  
-- It calls the Clearbit API, pulls the company name and industry, then writes the extra fields back to the sheet.  
+For me, the journey began with identifying areas in my life where I could apply automation to optimize my time and energy. I decided to focus on creating a simple website that would serve as a portfolio, and I chose to use the Netlify platform, which offers a free plan and seamless integration with GitHub.
 
-**Step 3 – Notify and invoice**  
-- The third Zap triggers when a row is added to the sheet.  
-- It posts a message to a Slack channel I use for tracking, and then sends a PDF invoice via Gmail using a templated email.  
+## Choosing the Right Tools
 
-**Tools and numbers**  
-- Zapier (Free tier) handles about 150 tasks per day.  
-- Google Sheets stores the data; I use formulas to calculate totals and flag overdue payments.  
-- Notion holds a Kanban board that I update automatically from the sheet via a Make (Integromat) scenario, keeping my workflow visible without manual entry.  
-- I spend roughly 5 hours setting up the workflows and another 2 hours each month tweaking filters.  
+When it comes to automation, the choice of tools is crucial. I recommend starting with a few essential ones, such as:
 
-**Limitations**  
-The main trade‑off is the upfront time investment; the automation only becomes profitable after the initial configuration, which can delay the first payout. Additionally, the free tier of Zapier caps the number of tasks, so scaling beyond that requires a paid plan and extra cost.  
+* Netlify or Vercel for hosting and deployment
+* Zapier or Automator for automation tasks
+* Google Forms or Airtable for data collection
+* Webhooks or APIs for integrating with external services
 
-Overall, the workflow lets me turn a single payment into a fully documented record, an automated notification, and an invoice without opening a new tab or typing a line of code. The system runs continuously, handling the repetitive parts while I focus on acquiring new clients. This balance of concrete steps, specific tools, and a clear limitation makes the side hustle viable long after the initial setup is complete.
+I started by using Zapier to automate tasks such as:
+
+* Sending new blog posts to Twitter
+* Notifying me of new comments on my website
+* Creating a new task on Trello when a new project is assigned
+
+## Creating a Profitable Automation Side Hustle
+
+To create a profitable automation side hustle, you need to focus on creating value for others. I decided to create a simple online course that would teach web development basics. Using the Webhook API, I set up a system that would automatically send new course enrollments to students via email.
+
+## Limitations and Trade-Offs
+
+While automation has the potential to save me a tremendous amount of time and energy, there are limitations and trade-offs to consider. One of the biggest limitations is the initial setup and configuration time required to get automation working smoothly. Additionally, automation can sometimes lead to a loss of human connection and nuance, particularly in tasks that require empathy and understanding.
+
+## Lessons Learned
+
+After exploring automation side hustles for a while, I've learned a few valuable lessons:
+
+* Start small and focus on creating value for others
+* Be patient and persistent when setting up automation tasks
+* Don't be afraid to experiment and try new things
+* Be mindful of the limitations and trade-offs of automation
+
+## Conclusion
+
+Automation side hustles offer a vast array of opportunities for developers to create value, simplify their lives, and earn a profit. While there are limitations and trade-offs to consider, the benefits of automation can be life-changing. By starting small, being patient, and persistent, and focusing on creating value for others, you can create a profitable automation side hustle that brings you financial freedom and personal fulfillment.
