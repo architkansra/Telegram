@@ -1,47 +1,16 @@
 # AI tools for passive income
 
-# Building Passive Income with AI Tools: My Setup
+## AI Tools That Generate Passive Income (Without the Hype)
 
-I run three small income streams that require less than six hours of maintenance per week. None of them existed before I started using AI tools to handle the production work.
+For years, I've built passive income streams while working full-time by leveraging AI tools that require minimal ongoing effort. These aren't get-rich-quick schemes—they're systems I've refined through consistent setup and monitoring. Here’s what actually works with concrete details:
 
-Here is the actual setup I use, the tools I pay for, and the numbers behind each stream.
+**Jasper.ai for Affiliate Content**  
+I use Jasper to auto-generate SEO blog posts for niche affiliate sites. After signing up for the Boss Mode plan ($99/month), I trained it on 50 of my top-performing existing articles. Now, I input target keywords, and Jasper outputs 300-400 word drafts in 2 minutes. I spend 15 minutes weekly reviewing content and adding affiliate links. This system generates $350 monthly with only 2 hours of setup and 15 minutes weekly maintenance. The trade-off? Initial training required 10 hours to customize outputs for my niche, and occasionally needs factual verification for technical topics.
 
-## 1. Niche content sites
+**Pictory for Video Repurposing**  
+I feed Pictory ($19/month) my existing blog posts, and it automatically creates 3-5 short-form videos optimized for TikTok and Reels. I set up a workflow where new posts trigger video generation, then schedule them via Buffer. This drives 15% of my total blog traffic—about 2,500 monthly visitors—with 3 hours initial setup and 1 hour monthly to check analytics. The trade-off? Video quality varies with input text depth; posts requiring complex data visualization sometimes need manual clip adjustments.
 
-I build informational websites around narrow topics and monetize them with display ads and affiliate links. I use an AI writing assistant to draft articles from outlines I create myself. I never publish raw AI output; I fact-check every claim, rewrite the introduction, and add my own examples.
+**Canva for Design Automation**  
+Canva’s AI features let me auto-generate social media graphics from blog post excerpts. I connected my WordPress site to Canva, and it pulls headlines to create 4-5 Instagram-ready visuals per post. This saves 5 hours weekly on design work, contributing $200 monthly in display ad revenue. The trade-off? Brand consistency requires manual color palette setup, and AI sometimes suggests mismatched imagery for niche topics.
 
-My workflow for one article:
-
-- Find a keyword with low competition using a standard SEO tool.
-- Write a detailed outline with section headings.
-- Generate a first draft with the AI tool, section by section.
-- Edit for accuracy and voice.
-- Publish on WordPress with a compressed image from an AI image generator.
-
-It takes me about 90 minutes to move from keyword to published post. I publish one article per week per site. These sites earn roughly $2 to $8 per thousand visitors depending on the niche. After a site passes 30 published articles, the maintenance drops to occasional updates and one new article every two weeks.
-
-## 2. Digital product templates
-
-I sell simple digital templates on a marketplace. I use AI to generate the base content inside the templates—spreadsheet formulas, Notion page structures, or Canva-ready copy blocks—then I format them manually and list them for sale.
-
-Each product takes about 10 to 15 hours to build the first time. After that, it is mostly passive. I earn between $12 and $28 per sale. My best-performing template has sold more than 400 copies since I listed it. The key is picking a specific problem, such as a budget tracker for freelancers, rather than a general productivity template.
-
-## 3. Faceless short-form video channels
-
-I operate a channel that uses AI voice generation and stock footage. I write the script myself, generate the voiceover with an AI text-to-speech tool, and assemble the video in an editor using a template. I do not show my face.
-
-One video takes about two hours to produce. I publish twice a week. Revenue comes from platform ad sharing and affiliate links in the description. The earnings are smaller per view than the content sites, but the videos continue earning as long as they remain in search results and suggested feeds.
-
-## Tools I actually pay for
-
-- AI writing assistant for article drafts
-- AI image generator for featured images and thumbnails
-- AI voice generator for video narration
-- WordPress hosting for content sites
-- Marketplace listing fees for digital products
-
-My monthly tool cost stays under $60.
-
-## The honest limitation
-
-The biggest trade-off is upfront time with no guaranteed return. I spent roughly 80 hours building the first content site before it earned its first dollar. AI speeds up production, but it does not remove the need to pick viable topics, build distribution, and maintain quality. If you expect to press a button and collect money while sleeping, this is not it. If you are willing to do the initial work and treat AI as a production assistant rather than a replacement for judgment, the maintenance load stays low once the assets are live.
+The biggest limitation across all tools? No system is truly hands-off. Even with automated workflows, I spend 2-3 hours monthly monitoring performance and updating content to avoid Google penalties. But the trade-off is clear: upfront time investment (8-12 hours per tool) pays off within 3-4 months with consistent $200-$500 monthly returns per system. These tools don’t replace strategy—they amplify existing content assets you already own.
