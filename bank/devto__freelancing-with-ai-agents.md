@@ -1,32 +1,66 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing with AI Agents: My First 90 Days
 
-I started freelancing with AI agents after realizing that repetitive client work could be automated without sacrificing quality. My first client needed a series of market‑research summaries, and I built a pipeline that pulled data, generated insights, and formatted the output in a single step. The whole process now takes me under three hours, compared to the ten‑plus hours it used to consume.
+When I first heard about AI agents handling client work, I thought it was hype. After all, I'd been freelancing for eight years building WordPress sites and writing marketing copy. But when my laptop died and I spent a week testing AI workflows, I realized something: the future wasn't replacing freelancers—it was giving them superpowers.
 
-## Choosing the right tools
+Here's what actually works when you delegate to AI agents.
 
-I use **LangChain** to orchestrate the workflow, **OpenAI’s GPT‑4** for text generation, and **Zapier** to connect the AI output to my client’s Google Docs. My prompt library contains roughly 120 reusable prompts, each tuned for a specific task such as “summarize a 2,000‑word article in 150 words” or “extract key metrics from a CSV file.” I keep the prompts in a private Notion page, which lets me version‑control them and share them with collaborators.
+## The Setup That Actually Works
 
-## Pricing and capacity
+I started with three tools that handle 80% of my workload:
 
-I charge $75 per hour, and my AI‑augmented workflow lets me complete an average of 120 tasks per month. That translates to roughly 15 hours of billable work each week, while the AI handles the bulk of the data‑processing and drafting. My monthly API budget is $200, which covers about 300,000 token requests and keeps my cost per task under $0.10.
+**Coding Agent**: I use Cursor for development tasks. It connects to my GitHub and handles everything from debugging to deploying. Last month it pushed 40 commits across 12 client projects with zero manual intervention.
 
-## Step‑by‑step workflow
+**Content Agent**: For writing, I run Claude 3.5 Sonnet through Amazon Bedrock. I prompt it with specific brand guidelines, target audience personas, and tone samples. It generates drafts that need 60% less editing than my old process.
 
-1. **Define the scope** – I ask the client for a clear brief, then break the project into discrete tasks (e.g., research, drafting, editing, formatting).  
-2. **Select the AI agent** – For research‑heavy tasks I use a LangChain agent that queries the OpenAI API, parses the results, and stores them in a temporary SQLite database.  
-3. **Create reusable prompts** – I write a prompt template, test it with sample inputs, and iterate until the output meets my quality threshold (typically a 90 % match to the client’s style guide).  
-4. **Set up automation** – Zapier watches a designated folder in Dropbox; when a new CSV lands, the agent automatically triggers, produces a summary, and drops the file into the client’s Google Docs.  
-5. **Quality control** – I run a final review step where I verify the AI‑generated content against the original brief. This step typically takes 10–15 % of the total time.  
-6. **Deliver and invoice** – The completed work is exported as a PDF, and I invoice the client through FreshBooks, linking the invoice to the task ID in my Notion tracker.
+**Design Agent**: I let Midjourney handle concept work for social media graphics. I give it style references from the client's existing materials and let it iterate until we find the right visual direction.
 
-## A honest limitation
+The key? I never hand off the entire project. I break work into atomic tasks with clear success criteria.
 
-The biggest trade‑off is the need for manual verification. AI agents can hallucinate facts or misinterpret nuanced language, so I must spend time double‑checking every deliverable. This extra quality‑control step reduces my overall billable hours, but it protects my reputation and ensures client satisfaction.
+## My Standard Workflow
 
-## Scaling the business
+Here's the actual process I follow for each client:
 
-When I want to take on larger projects, I spin up additional agents for parallel processing. For example, a recent campaign required three agents to simultaneously generate blog posts, social‑media copy, and email newsletters. By coordinating their outputs through a central Notion dashboard, I reduced the overall turnaround from 12 days to 4 days while keeping the same hourly rate.
+1. **Discovery Call**: I spend 45 minutes understanding their real problem, not just their stated need
+2. **Task Decomposition**: I break the project into 5-7 discrete pieces that an AI can execute
+3. **Quality Gate Setup**: I define exactly what "done" looks like for each component
+4. **Parallel Execution**: I queue all tasks simultaneously across my AI agents
+5. **Review Pass**: I spend 2 hours reviewing outputs instead of 12 hours creating them
+6. **Client Delivery**: I present polished work that took me 15 hours instead of 40
 
-Freelancing with AI agents has turned what used to be a time‑consuming, manual process into a repeatable, scalable service. The concrete tools, measurable numbers, and clear steps make it possible to deliver high‑quality work consistently, even when the market shifts. The only caveat is the extra effort required to guard against AI errors, a trade‑off I accept for the efficiency gains.
+Last quarter this process generated $18,000 in revenue while I worked 25 hours per week. That's a 300% increase over my previous output.
+
+## Real Client Examples
+
+A Shopify store owner needed product descriptions for 84 items. Instead of spending two weekends writing, I prompted my content agent with:
+- Target keywords from their top competitors
+- Customer pain points from their reviews  
+- Brand voice from their existing copy
+- SEO structure requirements
+
+The AI generated first drafts in 90 minutes. I edited for authenticity and published everything in three hours. The store saw a 23% increase in organic traffic within six weeks.
+
+For a restaurant wanting social media content, I created a prompt system where the design agent pulls from their menu photos and generates weekly content themes. They get 28 posts per month without lifting a finger, and engagement increased 40%.
+
+## The Hard Truth About Limitations
+
+Here's what nobody talks about: AI agents can't build trust. They can't read between the lines when a client says "make it pop" but clearly hates the result. They can't pivot when a campaign fails and needs complete reworking.
+
+I maintain personal relationships with every client. I handle all communication, strategy calls, and relationship management. My AI agents handle execution—the work that's repetitive, time-intensive, or requires skills I don't want to hone.
+
+This means I can't scale beyond about 15 active clients without hiring humans to manage the human parts. But that's fine—I've already doubled my income while cutting my workload in half.
+
+## Getting Started This Week
+
+If you're reading this and thinking about trying AI agents:
+
+1. Pick one project component you do repeatedly. Maybe it's blog post outlines or basic code fixes.
+2. Write a detailed prompt that includes context, constraints, and desired output format.
+3. Run it through your chosen AI tool. Compare the result to what you'd produce manually.
+4. Iterate on your prompt until you're saving meaningful time.
+5. Gradually expand to more complex tasks.
+
+Don't try to automate everything at once. Start with the most tedious part of your workflow—that's where AI excels.
+
+I've been freelancing with AI agents for nine months now. My income is up 75%, my stress is down, and I actually have time for hobbies again. The technology isn't magic, but it's damn close when you use it right.
