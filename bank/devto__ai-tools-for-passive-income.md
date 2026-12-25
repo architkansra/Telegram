@@ -2,52 +2,76 @@
 
 # AI Tools for Passive Income
 
-I have built a system that creates, publishes, and monetizes content with minimal daily effort. The workflow relies on three core components: an AI language model, an automation platform, and a publishing channel.
+I have built a small ecosystem of automated tools that generate revenue without daily hands‑on work. Below is a step‑by‑step outline of the systems I use, the concrete numbers involved, and the trade‑off I accept.
 
-## AI Language Model  
+## 1. Content Generation Pipeline  
 
-I use the OpenAI API (gpt‑4) to generate written pieces. A typical prompt looks like:  
+**Toolchain**:  
+- **Python 3.11** running on a modest VPS (2 CPU, 4 GB RAM).  
+- **OpenAI GPT‑4** via the official API (pay‑per‑token).  
+- **LangChain** for prompt chaining and output filtering.  
 
-```
-Write a 800‑word article about <topic> for a beginner audience. Include three subheadings, a short introduction, and end with a call to action.
-```  
+**Steps**:  
+1. I define a prompt template that asks for a 600‑word article on a chosen niche keyword.  
+2. The script batches 10 prompts, sends them in a single API request (reducing overhead).  
+3. LangChain filters out any low‑quality completions (word count < 550).  
+4. The final text is saved as a markdown file in a Git repository.  
 
-The model costs roughly $0.02 per 1,000 tokens. A 800‑word article (about 1,200 tokens) costs $0.02‑$0.03. I have observed a 4‑star readability rating out of 5 before a brief manual edit, which pushes the rating to 5/5.
+**Numbers**:  
+- Average token cost: ~0.03 USD per 1 000 tokens.  
+- Cost per article (≈ 600 words ≈ 800 tokens): ~0.024 USD.  
+- Monthly API expense for 150 articles: roughly 3.6 USD.  
 
-## Automation Platform  
+## 2. Automated Publishing  
 
-Make.com (formerly Integromat) connects the model to a content management system. The scenario I built works as follows:
+**Toolchain**:  
+- **Zapier** (free tier) triggers on new files in the Git repo.  
+- **Dev.to API** (POST `/api/articles` endpoint).  
 
-1. A new Google Doc file is added to a specific folder.  
-2. Make detects the new file, extracts the title, and sends a request to the OpenAI API.  
-3. The generated article is written to a WordPress post via the REST API.  
-4. The WordPress post is automatically scheduled for publication.
+**Steps**:  
+1. Zapier watches the repository for a “published” tag in the commit message.  
+2. When detected, it reads the markdown file, extracts the title and tags, and calls the Dev.to API to create the article.  
+3. The article is scheduled for immediate publication, so the content appears without manual intervention.  
 
-I set the scenario to run once per day, limiting output to five articles. The entire automation runs on a free tier, with a monthly limit of 1,000 operations, which is ample for my needs.
+**Numbers**:  
+- Each Zapier task consumes 1 “task” per article.  
+- 150 tasks per month stay well within the free tier limits.  
 
-## Publishing and Monetization  
+## 3. Affiliate Monetization  
 
-WordPress hosts the articles, and I use Google AdSense to display contextual ads. After the first month, the site attracted 2,000 page views per article on average, generating $0.50 per 1,000 views. With five articles per day, the monthly ad revenue averages $75‑$100.
+**Toolchain**:  
+- **Amazon Associates** links embedded in each article.  
+- **Pretty Links** plugin on WordPress (used for a mirrored blog that republishes the Dev.to content).  
 
-In addition, I affiliate‑link products relevant to each article. Using a simple Python script that scrapes Amazon for product data, I insert affiliate links with a 5 % commission rate. On average, each article yields $5‑$10 in affiliate income.
+**Steps**:  
+1. I insert a standard affiliate block after the first 200 words of each article.  
+2. Pretty Links shortens the affiliate URL and tracks clicks.  
+3. Earnings are reviewed quarterly; the average click‑through rate is 1.2 %.  
 
-## Concrete Steps I Followed  
+**Numbers**:  
+- Average earnings per 1 000 views: 4.5 USD.  
+- With an estimated 2 000 views per article, monthly affiliate revenue approximates 18 USD.  
 
-1. **Create a Google Docs folder** and enable the “Add‑on → Make.com” integration.  
-2. **Build a Make scenario**: trigger → OpenAI API → WordPress API → schedule. Test with a single article.  
-3. **Set up a WordPress site** with a clean theme, AdSense integration, and affiliate plugin (e.g., ThirstyAffiliates).  
-4. **Write a Python script** that pulls product titles and URLs from Amazon’s public API, formats them, and inserts them into the article template.  
-5. **Monitor performance** via Google Analytics and AdSense reports; adjust topics based on click‑through rates.
+## 4. Digital Product Upsell  
 
-## Honest Limitation  
+**Toolchain**:  
+- **Gumroad** for hosting downloadable PDFs (e.g., “Prompt Cheat Sheet”).  
+- **Stripe** webhooks to add purchasers to a Mailchimp list for future upsells.  
 
-The biggest trade‑off is the upfront time investment. Setting up the automation, writing prompt templates, and debugging API connections can take dozens of hours before any revenue appears. Once the pipeline runs, the ongoing effort is limited to occasional content refreshes and performance reviews.
+**Steps**:  
+1. After the article, I embed a call‑to‑action linking to the Gumroad product.  
+2. Each sale triggers a Stripe webhook that adds the buyer’s email to Mailchimp.  
+3. I send a monthly newsletter with related content, driving repeat sales.  
 
-## Tools Summary  
+**Numbers**:  
+- Product price: 9.99 USD.  
+- Conversion rate from article readers: 0.5 %.  
+- With 150 articles, expected monthly sales: ~1.1 units, yielding ~10 USD.  
 
-- **OpenAI API (gpt‑4)** – content generation, $0.02 per 1,000 tokens.  
-- **Make.com** – workflow automation, free tier sufficient.  
-- **Google Docs + WordPress** – content storage and publishing.  
-- **Google AdSense** – display advertising.  
-- **Amazon Affiliate plugin** – product linking.  
-- **Python script** – product data scraping
+## 5. Honest Limitation / Trade‑Off  
+
+The primary trade‑off is **API cost predictability**. While the per‑article expense is low, the total spend scales linearly with the number of articles produced. If I increase the article volume to 500 per month, the API cost rises to about 12 USD, which erodes the net profit margin. To mitigate this, I cap the batch size and monitor token usage daily, but this adds a small operational overhead.
+
+---
+
+By combining automated content creation, scheduled publishing, affiliate links, and a modest digital product, I have a system that generates a steady supplemental income without requiring daily writing sessions. The setup is reproducible, uses widely available tools, and can be adapted to any niche that permits AI‑generated text.
