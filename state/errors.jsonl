@@ -1,10 +1,3 @@
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (tmPBsWQ3He0): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-24T11:15:16Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: First photos of the AI wedding are here: OpenAI shares pictu) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T11:28:51Z"}
-{"type": "error", "work": "brain", "detail": "apiaifree: ReadTimeout", "heal": "", "ts": "2026-12-24T11:30:21Z"}
-{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-24T11:30:21Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-24T11:33:24Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI Model Improves Testicular Torsion Diagnosis on Ultrasound) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T11:36:45Z"}
-{"type": "error", "work": "devto", "detail": "dev.to fail: HTTPStatusError: Client error '401 Unauthorized' for url 'https://dev.to/api/articles'\nFor more information check: https://developer.mozi", "heal": "agle run me auto-retry", "ts": "2026-12-24T12:27:57Z"}
 {"type": "error", "work": "devto", "detail": "dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-24-122814-bring-third-party-guardrails-to-your-ai-agents-in-amazon-bed.md", "heal": "", "ts": "2026-12-24T12:28:16Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_HXGK4pybHb", "heal": "agle run me auto-retry", "ts": "2026-12-24T12:28:32Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-24-122850-ai-bot-phone-calls-are-turning-the-tables-on-call-centres-bb.md", "heal": "", "ts": "2026-12-24T12:28:51Z"}
@@ -398,3 +391,10 @@
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-25T11:23:14Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: South Korea says suspected AI hack exposes data of 860,000 t) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-25T11:23:15Z"}
 {"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-25T11:30:15Z"}
+{"type": "error", "work": "campaign_radar", "detail": "digest send fail (-1005736439307): BadRequest: Can't parse inlinekeyboardbutton: text buttons are not allowed in the inline key", "heal": "agle run me dobara try hoga", "ts": "2026-12-25T11:30:33Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (WYkgP3HVyxw): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-25T11:31:32Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (pZ7YlY0sx-E): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-25T11:31:36Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-25T11:38:18Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:ReadTimeout;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-25T11:38:52Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-25T11:47:36Z"}
+{"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: How to Turn Your PDFs and SDK Docs into Reusable Google Anti) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-25T11:55:53Z"}
