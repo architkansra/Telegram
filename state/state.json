@@ -32,11 +32,11 @@
   "last_commit": "4a9e89b5d5598abd72812af8a3958bad53af838c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "weather at my location",
+    "topic": "stock market holidays",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -173,7 +173,8 @@
     "backdoor-in-upstream-anacron-since-dec-2025": 1798159325.3615263,
     "an-automated-portfolio-rebalancer-that-executes-trades-when-": 1798159330.8186195,
     "an-ai-tool-that-analyzes-social-media-trends-to-create-profi": 1798163312.3077378,
-    "weather-at-my-location": 1798163364.2340639
+    "weather-at-my-location": 1798163364.2340639,
+    "stock-market-holidays": 1798163745.7349603
   },
   "warmup": {
     "last_run": "2026-12-25 01:01",
