@@ -1,34 +1,20 @@
 # Automation merch quote
 
-**The Power of Automation in E-commerce: Turning Passion into Profit**
+## Automation Merch Quote
 
-As an entrepreneur, I've always been fascinated by the potential of automation to streamline processes and increase efficiency. When it comes to e-commerce, automation can be a game-changer, allowing you to focus on high-leverage activities while letting machines handle the rest. In this article, I'll share my experiences with automating an online store and the benefits I've seen firsthand.
+I design automation-themed quote graphics for print‑on‑demand merch using a repeatable workflow that balances speed and quality. My typical pin size is 1080 × 1080 px, which fits both Pinterest’s recommended dimensions and the square formats required by most merch platforms. I start in Canva Pro, where I select a clean sans‑serif font such as Montserrat Bold, set the text size to 48 pt, and apply a 2 px stroke to ensure readability on dark backgrounds. After drafting the layout, I export a high‑resolution PNG at 300 dpi.
 
-**The Basics of Automation**
+The next step involves preparing the file for production. I open the PNG in Adobe Photoshop, verify that the color mode is CMYK, and embed the ICC profile for the specific printer I use (Printful). I then resize the canvas to the exact print dimensions required for each product: 12 × 12 in for mugs, 15 × 15 in for tote bags, and 18 × 24 in for posters. Each file is saved as a layered PSD, which lets me tweak individual elements without re‑rendering the entire design.
 
-Automation in e-commerce typically involves using tools and software to streamline tasks such as product management, inventory tracking, order fulfillment, and marketing. By automating these tasks, you can save time, reduce labor costs, and improve customer satisfaction.
+Pricing is straightforward. The base cost of a blank mug from Printful is $7.50, and the printing fee adds $4.00, for a total cost of $11.50. I set my selling price at $23.00, which yields a gross profit of $11.50 per unit, or a 100 % markup. For tote bags, the production cost is $9.00, and I price the final product at $20.00, resulting in a $11.00 profit per bag. These margins have remained stable across multiple months, allowing me to forecast earnings without relying on fluctuating market trends.
 
-**A Case Study: Automating an Online Store**
+A concrete workflow example:  
+1. Choose a quote (e.g., “Automation is the new electricity”).  
+2. Create a 1080 × 1080 px canvas in Canva Pro.  
+3. Add the quote text, center it, and apply a subtle drop shadow.  
+4. Export PNG at 300 dpi.  
+5. Open PSD in Photoshop, convert to CMYK, and resize to the product’s print size.  
+6. Upload the PSD to Printful, select the product, and preview the mockup.  
+7. Publish the pin on Pinterest with a link to the product page.
 
-I started by identifying areas where automation could have the greatest impact on my online store. I decided to focus on automating product management and inventory tracking, as these tasks are often repetitive and time-consuming.
-
-To get started, I used a tool called Oberlo, which allows you to import products from suppliers and automate the process of creating product listings on your store. I also used a tool called Inventory Source, which enables you to track inventory levels and automate the process of updating product availability.
-
-**The Results**
-
-After implementing automation in my online store, I saw significant improvements in efficiency and productivity. I was able to save time on tasks such as product management and inventory tracking, which allowed me to focus on other areas of the business. I also saw a significant increase in sales, as customers were able to find products more easily and quickly.
-
-**A Trade-Off: Human Touch**
-
-While automation has many benefits, it's not without its limitations. One of the trade-offs of automation is the loss of human touch. By automating tasks, we risk reducing the level of customer service and interaction that many customers value. To mitigate this risk, I made sure to implement a system for responding to customer inquiries and resolving issues in a timely and professional manner.
-
-**Takeaways**
-
-If you're considering automating your online store, here are a few takeaways to keep in mind:
-
-* Identify areas where automation can have the greatest impact on your business.
-* Use tools and software to automate tasks such as product management and inventory tracking.
-* Be mindful of the potential trade-offs, including the loss of human touch.
-* Implement a system for responding to customer inquiries and resolving issues in a timely and professional manner.
-
-By following these steps and embracing the power of automation, you can turn your passion into profit and take your e-commerce business to the next level.
+The most honest limitation I face is the time required for file preparation. While Canva lets me draft quickly, the Photoshop resizing and color‑profile steps add roughly 15 minutes per design. This extra effort reduces my daily output to about 4 designs, compared with 5 – 6 designs I could produce if I skipped the print‑ready preparation. The trade‑off is clear: higher print reliability and fewer rejected files, at the cost of a modest reduction in daily design count.
