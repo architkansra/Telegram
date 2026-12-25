@@ -32,11 +32,11 @@
   "last_commit": "10f4faaa93dd2395153e2228316728676aaa45b3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Ask HN: Christmas HN Edition?",
+    "topic": "punjab congress candidates",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -99,13 +99,14 @@
     "found-a-backdoor-on-my-nixos-laptop": 1798232682.104993,
     "coinbase-hack-80m-stolen": 1798234372.2073479,
     "ask-hn-does-anthropic-use-opted-out-claude-traces-to-build-r": 1798234653.285861,
-    "ask-hn-christmas-hn-edition": 1798234753.0126705
+    "ask-hn-christmas-hn-edition": 1798234753.0126705,
+    "punjab-congress-candidates": 1798234898.1714993
   },
   "warmup": {
-    "last_run": "2026-12-25 21:06",
-    "spent": 19,
+    "last_run": "2026-12-25 21:41",
+    "spent": 12,
     "queue_posts": 6,
-    "bank_posts": 3
+    "bank_posts": 7
   },
   "posting_pause": false,
   "initial_fill_done": true,
