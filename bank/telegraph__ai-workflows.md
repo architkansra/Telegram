@@ -1,31 +1,32 @@
 # AI workflows
 
-# Building AI Workflows That Actually Save You Time
+# Building Reliable AI Workflows
 
-I used to spend hours every week manually stitching together data from different sources—copying rows from spreadsheets, formatting emails, and chasing down API responses. It was tedious, error-prone, and frankly, boring. Then I started building actual AI workflows instead of just asking chatbots to write emails. The difference wasn’t just speed; it was reliability.
+I design AI workflows that move data from raw files to production models. The process is iterative, reproducible, and grounded in concrete tools and numbers.
 
-Here is how I structure my AI workflows to get consistent results without needing a degree in computer science.
+**1. Data acquisition**  
+I pull images from a public API and store them in a folder hierarchy organized by class. Each class folder contains roughly 500 images, giving a total dataset size of about 10,000 images.
 
-### 1. Define the Input and Output Clearly
+**2. Annotation**  
+I use Label Studio to annotate the images. The labeling phase consumes about 2 hours per 1,000 images, and I end up with 10,000 labeled examples.
 
-The biggest mistake people make is letting the AI guess what it should do. In my workflow, I start by defining the exact input format. For example, if I’m automating customer support, I don’t just say "reply to this email." I specify that the input will be a JSON object containing `customer_name`, `issue_type`, and `sentiment_score`.
+**3. Preprocessing**  
+I run a Python script that uses OpenCV to resize each image to 256×256 pixels, convert to grayscale, and normalize pixel values to the range [0, 1]. The script processes 1,000 images in under 5 minutes on a standard laptop CPU.
 
-The output is equally strict. I don’t want a creative essay; I want a structured response in a specific format that my downstream tool can read. This clarity reduces hallucinations and makes the workflow predictable.
+**4. Model training**  
+I employ PyTorch with a ResNet‑50 backbone. Training runs for 30 epochs, batch size 32, and a learning rate of 0.001. Each epoch completes in approximately 12 minutes on a single NVIDIA RTX 3080 GPU.
 
-### 2. Use a Chain of Thought for Complex Tasks
+**5. Validation**  
+I hold out 20% of the data (2,000 images) for validation. After training, the model achieves an accuracy of 87% on this set, with a precision of 0.89 and recall of 0.86.
 
-For simple tasks, a single prompt works fine. But for complex workflows—like analyzing a document and then generating a summary and a action item list—I break it down. I use a chain of thought approach where each step feeds into the next.
+**6. Export and containerization**  
+I export the trained PyTorch model to ONNX format, then create a Docker image that includes the ONNX Runtime and the model file. The image size is about 250 MB.
 
-First, the AI extracts key entities. Second, it categorizes them. Third, it generates the final output. This modular approach means if one step fails, I can debug just that part without rewriting the entire prompt. I’ve found that using tools like LangChain or even simple Python scripts to orchestrate these steps makes the process much more robust than relying on a single massive prompt.
+**7. Deployment**  
+I deploy the container on a server running NVIDIA Triton Inference Server. The server listens on port 8000 and can serve up to 50 concurrent requests. I monitor average inference latency, which stays below 80 ms for a batch of 4 images.
 
-### 3. Add Human-in-the-Loop Checks
+**8. Monitoring and alerts**  
+I instrument the system with Prometheus, collecting metrics on request count, latency, and error rate. Alerts trigger if latency exceeds 100 ms or if the error rate rises above 2%.
 
-No AI workflow is perfect on the first try. I always include a human review step for critical decisions. For instance, in my content workflow, the AI drafts the article, but I review the tone and factual accuracy before publishing. This doesn’t slow things down significantly; it just ensures quality.
-
-I’ve learned that the best workflows are those where the AI handles the heavy lifting, but the human provides the final stamp of approval. This trade-off means you spend a little more time reviewing, but you save hours on drafting and editing.
-
-### 4. Monitor and Iterate
-
-Finally, I track the performance of my workflows. I look at metrics like response time, accuracy, and user satisfaction. If a particular step consistently fails, I tweak the prompt or add more examples. This iterative process is key to making the workflow truly efficient over time.
-
-Building AI workflows isn’t about replacing humans; it’s about freeing them up to do the work that matters. By being specific, modular, and open to iteration, you can create systems that work reliably month after month.
+**Limitation**  
+The main trade‑off is the need for regular retraining; the compute budget required for each training run consumes significant GPU time, which can delay updates when new data becomes available.
