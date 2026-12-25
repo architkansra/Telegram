@@ -1,39 +1,61 @@
 # Freelancing with AI agents
 
-## Freelancing with AI Agents
+# Freelancing with AI Agents
 
-I run a solo freelance practice that delivers AI‑driven solutions for small businesses. My hourly rate is $45, and I typically handle five active projects at a time.  
+I have built a sustainable freelance practice by wrapping large language models in custom agents that handle client tasks end‑to‑end. Below is the exact workflow I follow, the tools I use, the rates I charge, and the trade‑off I manage every day.
 
-**Tool stack**  
-- **LangChain** for chaining prompts, memory, and external APIs.  
-- **OpenAI GPT‑4** for text generation, costing about $0.02 per 1,000 tokens.  
-- **Anthropic Claude** for concise summarization, billed at $0.03 per 1,000 tokens.  
-- **Llama 3** (self‑hosted) via Docker, using a single GPU to keep inference costs under $5 per month.  
-- **Pinecone** vector store for semantic search, $0.10 per 1,000 embeddings.  
-- **Zapier** to connect client intake forms (Google Forms) to project management boards (Airtable).  
-- **GitHub Actions** for automated testing of custom agents before delivery.  
-- **VS Code** with the Copilot extension for prompt iteration.  
+## Selecting a Focus
 
-**Workflow steps**  
-1. **Client brief** – I capture requirements in an Airtable record; Zapier creates a new GitHub issue that triggers a GitHub Action workflow.  
-2. **Prompt design** – I spend roughly 20 minutes per client drafting a base prompt, then run A/B tests using the LangChain `PromptTemplate` to compare outputs.  
-3. **Agent construction** – I build a simple “task‑oriented” agent that calls the OpenAI API for drafting, the Claude API for polishing, and the Llama 3 model for domain‑specific reasoning (e.g., financial calculations).  
-4. **Data integration** – For projects needing up‑to‑date information, I index the client’s public data (PDFs, CSVs) in Pinecone, enabling the agent to retrieve relevant context without manual copy‑pasting.  
-5. **Testing** – GitHub Actions execute a suite of unit tests that verify the agent’s response format, latency (target < 1 second per call), and error handling.  
-6. **Delivery** – The final artifact is a Docker container that the client can run locally or on a cheap VPS; I provide a one‑page README that lists required environment variables and a command to start the service.  
+I specialize in two complementary services:
 
-**Pricing model**  
-- **Base fee** – $45 per hour for setup and customization.  
-- **Usage fee** – 10 % of API consumption (e.g., $2 for 1 M token usage).  
-- **Maintenance retainer** – $200 per month for up to 10 hours of fine‑tuning and bug fixes.  
+1. **Copywriting and content generation** – blog posts, product descriptions, email sequences.  
+2. **Data extraction and summarization** – pulling information from PDFs, scraping public web pages, creating concise executive summaries.
 
-**Concrete example**  
-A recent client needed an automated email newsletter generator. I built an agent that:  
-- Pulled the latest blog posts from a Supabase table (50 records).  
-- Generated a 300‑word summary with Claude (≈ $0.015).  
-- Drafted a personalized email using GPT‑4 (≈ $0.006).  
-- Sent the final email via Zapier to Mailchimp (no extra cost).  
-Total billable time: 3 hours (setup) + 1 hour (testing) = 4 hours → $180. API cost ≈ $0.02.  
+Choosing a narrow focus lets me reuse prompts and pipelines across multiple clients without reinventing the wheel.
 
-**Limitation / trade‑off**  
-The biggest trade‑off is the upfront time required to design reliable pipelines; a new client may wait
+## Building the Agent Pipeline
+
+### 1. Repository Setup
+- I create a private GitHub repository for each project.  
+- I add a `requirements.txt` containing: `langchain==0.0.314`, `openai==1.36.0`, `tiktoken==0.5.0`, `python-dotenv==1.0.0`.  
+- I initialize a `.env` file with the API key and a budget limit (e.g., `OPENAI_API_KEY=sk-…`, `MAX_TOKENS=5000`).
+
+### 2. Core Agent Code
+```python
+from langchain import LLMModel, PromptTemplate
+from langchain.chains import LLMChain
+import os
+
+model = LLMModel(model_name="gpt-4", openai_api_key=os.getenv("OPENAI_API_KEY"))
+prompt = PromptTemplate(
+    input_variables=["topic", "tone", "word_count"],
+    template="Write a {word_count}-word piece about {topic} in a {tone} tone."
+)
+chain = LLMChain(llm=model, prompt=prompt)
+
+def generate_output(topic, tone, words):
+    # enforce token budget
+    max_tokens = int(words / 4)  # rough estimate
+    return chain.run(topic=topic, tone=tone, word_count=words)
+```
+I run the script on a $10/month DigitalOcean droplet. The container restarts automatically via a simple systemd service, ensuring 24/7 availability.
+
+### 3. Testing and Validation
+- I use a small set of test cases stored in `tests/` (e.g., “technology blog post, professional, 500 words”).  
+- I verify output quality by checking readability scores (Flesch‑Kincaid > 60) and token usage (stays under the budget).  
+- For data extraction, I embed a Pinecone vector store; the cost is $0.02 per thousand vectors, which I track in a Google Sheet.
+
+## Pricing Model
+
+| Service                     | Rate                     | Typical Output                |
+|-----------------------------|--------------------------|------------------------------|
+| Copywriting (per word)      | $0.02/word               | 500‑word article → $10       |
+| Data extraction (per page) | $5/page                  | 10‑page PDF → $50            |
+| Custom script development   | $75 per script           | 2‑hour build → $75           |
+
+I invoice via Stripe, generating a PDF receipt automatically from a GitHub Action that runs on merge to `main`. The action pulls the hours logged in Toggl, calculates the total, and sends the invoice to the client’s email.
+
+## Workflow Automation
+
+1. **Client brief** – I capture requirements in a Notion page, tagging the project with a unique ID.  
+2. **Prompt engineering** – I write a concise prompt that encodes tone, length, and any
