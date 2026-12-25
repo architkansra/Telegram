@@ -1,9 +1,3 @@
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T23:09:22Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-24T23:09:22Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T23:09:47Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-24T23:09:47Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T23:10:15Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-24T23:10:15Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T23:10:35Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-24T23:10:35Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T23:11:07Z"}
@@ -398,3 +392,9 @@
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): thailand vs uzbekistan", "ts": "2026-12-25T02:43:24Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2026-12-25T02:44:01Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2026-12-25T02:45:08Z"}
+{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: ইন্ডিয়ান প্রিমিয়ার লিগ - 6h window, sab content works isko use karenge", "ts": "2026-12-25T02:45:59Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-25T02:46:21Z"}
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: ইন্ডিয়ান প্রিমিয়ার লিগ) - post BLOCK", "ts": "2026-12-25T02:46:26Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: ইন্ডিয়ান প্রিমিয়ার লিগ", "ts": "2026-12-25T02:46:26Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ইন্ডিয়ান প্রিমিয়ার লিগ", "ts": "2026-12-25T02:46:26Z"}
+{"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning online", "ts": "2026-12-25T02:46:51Z"}

@@ -32,12 +32,11 @@
   "last_commit": "4a9e89b5d5598abd72812af8a3958bad53af838c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "thailand vs uzbekistan",
+    "topic": "\u0987\u09a8\u09cd\u09a1\u09bf\u09af\u09bc\u09be\u09a8 \u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09b0 \u09b2\u09bf\u0997",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "bluesky",
     "used_by": [
-      "telegraph",
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
