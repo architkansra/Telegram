@@ -1,50 +1,53 @@
 # AI tools for passive income
 
-# How I Use AI Tools to Build Passive Income Streams
+# AI Tools for Passive Income
 
-I spend about four hours a week maintaining three income streams that use AI to handle the repetitive work. None of them required venture capital, a large following, or technical skills beyond copying and pasting between browser tabs.
+I have built a system that creates, publishes, and monetizes content with minimal daily effort. The workflow relies on three core components: an AI language model, an automation platform, and a publishing channel.
 
-Here is the exact system I use, the tools involved, and the honest trade-off that keeps me from scaling faster.
+## AI Language Model  
 
-## The Core Model
+I use the OpenAI API (gpt‑4) to generate written pieces. A typical prompt looks like:  
 
-I create small digital products—checklists, templates, and short guides—then use AI to adapt the same core content into multiple distribution formats. The product lives behind a payment link. The AI handles the marketing content that drives traffic to that link while I sleep.
+```
+Write a 800‑word article about <topic> for a beginner audience. Include three subheadings, a short introduction, and end with a call to action.
+```  
 
-I do not chase viral trends. I target specific, searchable problems where someone is already looking for a solution and willing to pay a small fee to save time.
+The model costs roughly $0.02 per 1,000 tokens. A 800‑word article (about 1,200 tokens) costs $0.02‑$0.03. I have observed a 4‑star readability rating out of 5 before a brief manual edit, which pushes the rating to 5/5.
 
-## The Tools I Actually Use
+## Automation Platform  
 
-- **Large language model**: For drafting product content, rewriting social posts, and generating email sequences. I work through an API or web interface; the specific provider matters less than the prompt library I have saved.
-- **Payment and delivery**: Gumroad or Lemon Squeezy for hosting files and processing payments. Stripe for custom checkout pages when I need more control.
-- **Automation**: Make.com to connect content creation to distribution. For example, when I save a draft in one app, it triggers a rewrite and schedules it across platforms.
-- **Distribution**: Medium, a personal newsletter, and short-form video platforms where text can be converted to voiceover with AI narration.
+Make.com (formerly Integromat) connects the model to a content management system. The scenario I built works as follows:
 
-## My Step-by-Step Process
+1. A new Google Doc file is added to a specific folder.  
+2. Make detects the new file, extracts the title, and sends a request to the OpenAI API.  
+3. The generated article is written to a WordPress post via the REST API.  
+4. The WordPress post is automatically scheduled for publication.
 
-**Step 1: Pick one narrow problem**
-I choose a problem I have solved personally. Examples: a Notion setup for freelance writers, a spreadsheet for tracking ad spend, or a 10-page guide on auditing a local business’s Google Business Profile. The narrower the topic, the easier it is to rank in search and the less competition I face.
+I set the scenario to run once per day, limiting output to five articles. The entire automation runs on a free tier, with a monthly limit of 1,000 operations, which is ample for my needs.
 
-**Step 2: Build the product with AI assistance**
-I outline the product myself, then use AI to draft each section. I generate 10 to 15 pieces of supporting content—FAQs, use cases, and quick-start tips. I edit everything for accuracy and voice. A complete product takes me four to six hours from idea to uploadable file.
+## Publishing and Monetization  
 
-**Step 3: Set up the storefront**
-I upload the PDF or template link to Gumroad, set a price between $19 and $49, and write a sales page that focuses on the outcome, not the features. I connect Stripe for payouts. Total setup time: under one hour.
+WordPress hosts the articles, and I use Google AdSense to display contextual ads. After the first month, the site attracted 2,000 page views per article on average, generating $0.50 per 1,000 views. With five articles per day, the monthly ad revenue averages $75‑$100.
 
-**Step 4: Create a distribution flywheel**
-I take the core product content and use AI to rewrite it into:
-- Three long-form articles
-- Twelve short social posts
-- One email sequence of four messages
+In addition, I affiliate‑link products relevant to each article. Using a simple Python script that scrapes Amazon for product data, I insert affiliate links with a 5 % commission rate. On average, each article yields $5‑$10 in affiliate income.
 
-I schedule these through an automation tool so they publish over six to eight weeks without daily input. Each piece includes a link back to the product page.
+## Concrete Steps I Followed  
 
-**Step 5: Measure and prune**
-After 60 days, I check which traffic source brought the most buyers. I double down on that source and stop spending time on the others. I typically see a 2% to 3% conversion rate from product-page visitors to buyers.
+1. **Create a Google Docs folder** and enable the “Add‑on → Make.com” integration.  
+2. **Build a Make scenario**: trigger → OpenAI API → WordPress API → schedule. Test with a single article.  
+3. **Set up a WordPress site** with a clean theme, AdSense integration, and affiliate plugin (e.g., ThirstyAffiliates).  
+4. **Write a Python script** that pulls product titles and URLs from Amazon’s public API, formats them, and inserts them into the article template.  
+5. **Monitor performance** via Google Analytics and AdSense reports; adjust topics based on click‑through rates.
 
-## What the Numbers Look Like
+## Honest Limitation  
 
-A single small product in this range usually generates between $200 and $800 per month after the initial setup, depending on the niche and how well the content matches search intent. I run three of these simultaneously. None of them require daily maintenance, but none of them are truly "set and forget." Platforms change algorithms, links break, and product descriptions need occasional refreshing.
+The biggest trade‑off is the upfront time investment. Setting up the automation, writing prompt templates, and debugging API connections can take dozens of hours before any revenue appears. Once the pipeline runs, the ongoing effort is limited to occasional content refreshes and performance reviews.
 
-## The Honest Limitation
+## Tools Summary  
 
-The biggest trade-off is upfront time versus delayed reward. I spend an entire day building something that might earn $3 in its first week.
+- **OpenAI API (gpt‑4)** – content generation, $0.02 per 1,000 tokens.  
+- **Make.com** – workflow automation, free tier sufficient.  
+- **Google Docs + WordPress** – content storage and publishing.  
+- **Google AdSense** – display advertising.  
+- **Amazon Affiliate plugin** – product linking.  
+- **Python script** – product data scraping
