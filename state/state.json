@@ -29,22 +29,17 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "e9eac0f74235bec536c150fea41dc0a237ef2313",
+  "last_commit": "67a867a4a4ce6a279e2511d2265915e651ad9930",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How to Turn Your PDFs and SDK Docs into Reusable Google Antigravity SKILL.md Files with NotebookLM [ai]",
-    "until": 1798203243.460177,
-    "started_by": "hashnode",
+    "topic": "Think that earworm of a song might be AI? Here are 4 ways to tell, according to a music professor. - Mashable",
+    "until": 1798221353.9384294,
+    "started_by": "mastodon",
     "used_by": [
-      "hashnode",
-      "devto",
-      "telegraph",
-      "wordpress"
+      "mastodon"
     ]
   },
   "topic_blocklist": {
-    "first-photos-of-the-ai-wedding-are-here-openai-shares-pictur": 1798111731.4040842,
-    "ai-model-improves-testicular-torsion-diagnosis-on-ultrasound": 1798112205.7225287,
     "capability-institutions-and-gendered-ai-transitions-in-india": 1798116233.6494977,
     "is-ai-moving-beyond-the-transformer-ieee-spectrum": 1798119554.4501913,
     "testing-ai-systems-same-techniques-on-a-different-landscape-": 1798122304.023666,
@@ -169,7 +164,8 @@
     "ai-in-india-why-the-humanities-must-shape-its-future-frontli": 1798187645.148132,
     "nagaland-state-lottery-result": 1798187731.3676841,
     "opus-had-silently-removed-full-protein-sequences-from-our-mu": 1798191713.730453,
-    "south-korea-says-suspected-ai-hack-exposes-data-of-860-000-t": 1798197795.2769248
+    "south-korea-says-suspected-ai-hack-exposes-data-of-860-000-t": 1798197795.2769248,
+    "how-to-turn-your-pdfs-and-sdk-docs-into-reusable-google-anti": 1798199753.9245288
   },
   "warmup": {
     "last_run": "2026-12-25 11:30",
@@ -433,10 +429,12 @@
       "teepublic": "2026-12-25T03:14:32Z"
     }
   },
-  "heartbeat": 1798194714.5726974,
+  "heartbeat": 1798198224.367871,
   "pending_reminders": {},
   "retry_after": {
-    "social": 1798195517.2668655,
-    "article": 1798195937.298873
+    "social": 1798198996.462888,
+    "article": 1798199416.530923,
+    "devto": 1798199836.5404031,
+    "mastodon": 1798200076.4582675
   }
 }
