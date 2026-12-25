@@ -1,71 +1,55 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows
+# How I Build AI Agent Workflows That Run Without Babysitting
 
-I spent three weeks debugging an agent that kept calling the same API endpoint in a loop. It cost me a few hundred dollars in tokens and taught me that an agent is only as good as the guardrails around its decision loop. Since then, I have built several agent workflows for internal automation, and I use the same pattern every time.
+I started building agent workflows after losing an entire afternoon to manual data entry between five different tools. The system I use now has four parts: a trigger, a planner, a set of tools, and a router that decides when to stop.
 
-An AI agent workflow is a loop where a model observes a state, chooses a tool, executes it, reads the result, and repeats until a goal is met. Unlike a standard prompt chain, which runs top to bottom, an agent workflow can branch, backtrack, or stop early based on what it finds.
+Here is how I structure it, what breaks, and where I draw the line.
 
-Here is how I build them, step by step.
+## What I mean by an agent workflow
 
-## Step 1: Separate deterministic logic from model decisions
+A basic prompt chain runs top to bottom. An agent workflow loops. It looks at the output of one step, decides which tool to call next, and can repeat that cycle until a condition is met.
 
-Before I touch an LLM, I map out which parts of the process are fixed and which parts require judgment. Fixed steps—validating an email address, querying a database, writing a file—go into regular code. Judgment steps—deciding if a support ticket is urgent, summarizing a research result, choosing the next tool—go to the model.
+I use this for tasks that have clear inputs, multiple possible paths, and a defined finish line. Examples: triaging incoming support tickets, enriching lead records, or drafting weekly summaries from scattered notes.
 
-If I skip this separation, the agent starts making up tools or calling them in the wrong order. I draw the flow on paper first: start state, decision points, tool calls, and end states.
+## The stack I run
 
-## Step 2: Define a small, explicit tool set
+- **Language:** Python
+- **Orchestration:** LangGraph (state machines for agents)
+- **Models:** Anthropic Claude or OpenAI GPT, depending on which handles the task better; I keep the model choice behind an interface so I can swap it without rewriting the graph
+- **Memory:** Chroma vector database for short-term context
+- **Actions:** SMTP for email, Slack API for notifications, and a CRM API for record updates
 
-I give each agent no more than five tools. Every tool has a strict JSON schema, a clear name, and a one-line description in the system prompt. More tools do not make an agent smarter; they make it more confused.
+I pin specific model versions in production. Drift breaks workflows more often than bad prompts.
 
-Example tool definitions I use:
-- `search_knowledge_base(query: string)`: returns relevant documents
-- `create_ticket(title: string, priority: string)`: logs an issue
-- `send_email(to: string, body: string)`: sends a message
-- `escalate_to_human(reason: string)`: hands off to a person
+## The anatomy of one workflow
 
-I keep descriptions under twenty words so the model does not waste tokens parsing them.
+I built a support-ticket workflow that runs like this:
 
-## Step 3: Write the planner prompt
+1. **Trigger.** A webhook fires when a new ticket arrives. The payload includes subject, body, customer tier, and timestamp.
+2. **Classifier agent.** Reads the ticket and assigns a category: billing, technical, feature request, or spam. It outputs a category and a confidence score.
+3. **Router.** If confidence is below 0.8, the ticket goes to a human queue. If it is spam, the workflow ends. Otherwise, it routes to the matching specialist agent.
+4. **Research agent.** Queries the vector database for past tickets and documentation. It makes up to three retrieval calls, then stops even if it has not found a perfect match.
+5. **Draft agent.** Writes a response using the retrieved context. Temperature set to 0.2. Max output 600 tokens.
+6. **Review gate.** For high-tier customers, a human reviews the draft. For standard tier, an automated rules checker scans for forbidden phrases and PII.
+7. **Action agent.** Sends the reply via email API and updates the ticket status. If the send fails, it retries up to three times with exponential backoff, then alerts me in Slack.
 
-The planner is a separate model call that reads the current state and outputs the next action. I use a low temperature, usually 0.1 or 0.2, so the output is predictable.
+The whole run takes between 8 and 25 seconds. Most tickets complete in two agent hops.
 
-The prompt structure I follow:
+## Numbers I track
 
-1. Role and goal
-2. Available tools with schemas
-3. Current state and conversation history
-4. Strict output format: either a tool call or a final answer
-5. A hard rule: never repeat the same tool with the same arguments twice in a row
+- **Max retries per tool call:** 3
+- **Tool call timeout:** 30 seconds
+- **Context window per agent turn:** 4000 tokens
+- **Tool calls per workflow:** 2 to 5
+- **Human review rate:** about 15 percent of tickets
 
-Here is a simplified version:
+If a workflow exceeds five tool calls, I treat it as a failure and escalate. Long chains increase cost and latency without improving accuracy.
 
-```
-You are a workflow agent. Your goal is to resolve the user request using the tools below.
-Tools:
-- search_knowledge_base(query: string)
-- create_ticket(title: string, priority: string)
-- send_email(to: string, body: string)
-- escalate_to_human(reason: string)
+## Where it breaks
 
-Rules:
-- Output exactly one tool call or one final answer per turn.
-- Do not call the same tool with identical arguments more than once.
-- If you cannot make progress after three tool calls, escalate_to_human.
+The honest limitation is state management. Agents lose context fast. If a workflow spans more than a few steps or waits overnight for a human reply, the agent forgets earlier decisions unless I explicitly write state to a database and reload it at each step. I now treat every agent turn as stateless and pass a structured context object through the graph. That adds boilerplate, but it prevents the kind of silent failures that make agents untrustworthy.
 
-Current state: {state}
-History: {history}
+## A checklist before you deploy
 
-Next action:
-```
-
-## Step 4: Implement the execution loop with a hard stop
-
-I run the planner in a while loop. Each iteration does three things: call the model, parse the tool call, execute the tool, and append the result to the state.
-
-Critical settings I always set:
-- Maximum iterations: 10. Without this, a confused agent can run forever.
-- Tool timeout: 30 seconds. If a tool hangs, the whole workflow hangs.
-- Retry limit: 2. If a tool fails twice, the agent must choose a different path or escalate.
-
-Pseudocode I
+- Define the stop condition. An agent without a clear ending will loop until you hit your API
