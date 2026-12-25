@@ -1,60 +1,71 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# How I Build AI Agent Workflows
 
-I have spent the last year designing and refining AI agent workflows for small‑scale automation tasks. Below is the exact process I follow, the tools I use, the concrete steps I take, and a clear limitation I keep in mind.
+I spent three weeks debugging an agent that kept calling the same API endpoint in a loop. It cost me a few hundred dollars in tokens and taught me that an agent is only as good as the guardrails around its decision loop. Since then, I have built several agent workflows for internal automation, and I use the same pattern every time.
 
-## Overview
+An AI agent workflow is a loop where a model observes a state, chooses a tool, executes it, reads the result, and repeats until a goal is met. Unlike a standard prompt chain, which runs top to bottom, an agent workflow can branch, backtrack, or stop early based on what it finds.
 
-My typical workflow moves data from a trigger source, runs an AI‑powered decision step, and then writes the result to a destination. I break the process into three core stages:
+Here is how I build them, step by step.
 
-1. **Trigger & Input Capture** – 1‑minute setup  
-2. **AI Decision Engine** – 30‑second configuration  
-3. **Output Post‑Processing** – 1‑minute wiring  
+## Step 1: Separate deterministic logic from model decisions
 
-Each stage is implemented with a specific tool, and I quantify the effort and resources required.
+Before I touch an LLM, I map out which parts of the process are fixed and which parts require judgment. Fixed steps—validating an email address, querying a database, writing a file—go into regular code. Judgment steps—deciding if a support ticket is urgent, summarizing a research result, choosing the next tool—go to the model.
 
-## 1. Trigger & Input Capture
+If I skip this separation, the agent starts making up tools or calling them in the wrong order. I draw the flow on paper first: start state, decision points, tool calls, and end states.
 
-- **Tool**: Google Sheets (as a simple webhook‑friendly source)  
-- **Step**: I create a sheet with a single column titled “Prompt”.  
-- **Action**: I set up a Google Apps Script that fires a POST request to a Zapier webhook URL whenever a new row is added.  
-- **Details**: The script extracts the cell value, base64‑encodes it, and posts to `https://hooks.zapier.com/hooks/catch/123456/abcde`.  
-- **Metrics**: The webhook receives an average of 150 requests per day, with a 99.8 % success rate.
+## Step 2: Define a small, explicit tool set
 
-## 2. AI Decision Engine
+I give each agent no more than five tools. Every tool has a strict JSON schema, a clear name, and a one-line description in the system prompt. More tools do not make an agent smarter; they make it more confused.
 
-- **Tool**: LangChain (Python 3.11) + OpenAI ChatGPT API (gpt‑3.5‑turbo)  
-- **Setup**:  
-  1. Install LangChain via `pip install langchain`.  
-  2. Create a Python script (`agent_workflow.py`) that:  
-     - Reads the incoming payload from the webhook.  
-     - Constructs a `PromptTemplate` containing the user‑provided text.  
-     - Instantiates a `ChatOpenAI` object with `temperature=0.2` and `max_tokens=200`.  
-- **Execution**:  
-  - I wrap the call in a `try/except` block.  
-  - On success, the response text is returned; on failure, I log the exception to a local `error.log` file.  
-- **Performance**: Each request consumes ~0.8 seconds of compute time and costs $0.0005 per 1,000 tokens.  
-- **Scale**: With the current traffic, monthly API cost stays under $10.
+Example tool definitions I use:
+- `search_knowledge_base(query: string)`: returns relevant documents
+- `create_ticket(title: string, priority: string)`: logs an issue
+- `send_email(to: string, body: string)`: sends a message
+- `escalate_to_human(reason: string)`: hands off to a person
 
-## 3. Output Post‑Processing
+I keep descriptions under twenty words so the model does not waste tokens parsing them.
 
-- **Tool**: Make (formerly Integromat)  
-- **Step**: I add a Make scenario that watches the same Google Sheet for a new row marked “Processed”.  
-- **Action**: When the row appears, Make sends a GET request to a Flask endpoint (`/result/<row_id>`) that returns the AI’s answer as JSON.  
-- **Write‑back**: The JSON is parsed, and the answer is written back to a second column titled “Result”.  
-- **Reliability**: This round‑trip adds roughly 1.2 seconds of latency, keeping total end‑to‑end time under 2 seconds per request.
+## Step 3: Write the planner prompt
 
-## Honest Limitation
+The planner is a separate model call that reads the current state and outputs the next action. I use a low temperature, usually 0.1 or 0.2, so the output is predictable.
 
-The biggest trade‑off I face is **cost versus control**. Using the managed OpenAI API removes the need to maintain GPU infrastructure, but each token incurs a monetary cost and introduces external latency. If I were to self‑host a smaller language model, I could reduce per‑request expense, yet I would need to invest time in model fine‑tuning, monitoring, and scaling the compute resources. Balancing these factors determines whether the workflow stays affordable or remains tightly controllable.
+The prompt structure I follow:
 
-## Final Checklist
+1. Role and goal
+2. Available tools with schemas
+3. Current state and conversation history
+4. Strict output format: either a tool call or a final answer
+5. A hard rule: never repeat the same tool with the same arguments twice in a row
 
-- [ ] Google Sheet with “Prompt” and “Result” columns.  
-- [ ] Apps Script webhook → Zapier → LangChain script.  
-- [ ] `langchain` + `OpenAI` configuration (temperature 0.2, max_tokens 200).  
-- [ ] Flask endpoint exposing `/result/<row_id>`.  
-- [ ] Make scenario that writes the response back to the sheet.  
+Here is a simplified version:
 
-By following these concrete steps and keeping the limitation in mind, I can reliably automate AI‑driven decision making without relying on any time‑bound or trend‑specific references. The workflow remains functional whether it is read tomorrow or six months from now.
+```
+You are a workflow agent. Your goal is to resolve the user request using the tools below.
+Tools:
+- search_knowledge_base(query: string)
+- create_ticket(title: string, priority: string)
+- send_email(to: string, body: string)
+- escalate_to_human(reason: string)
+
+Rules:
+- Output exactly one tool call or one final answer per turn.
+- Do not call the same tool with identical arguments more than once.
+- If you cannot make progress after three tool calls, escalate_to_human.
+
+Current state: {state}
+History: {history}
+
+Next action:
+```
+
+## Step 4: Implement the execution loop with a hard stop
+
+I run the planner in a while loop. Each iteration does three things: call the model, parse the tool call, execute the tool, and append the result to the state.
+
+Critical settings I always set:
+- Maximum iterations: 10. Without this, a confused agent can run forever.
+- Tool timeout: 30 seconds. If a tool hangs, the whole workflow hangs.
+- Retry limit: 2. If a tool fails twice, the agent must choose a different path or escalate.
+
+Pseudocode I
