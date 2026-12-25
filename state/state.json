@@ -32,14 +32,11 @@
   "last_commit": "62535949d9b490806fa1371376ccc811bf68b78f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Replying to a comment is much harder now \ud83d\ude16 [discuss]",
+    "topic": "Elon Musk's Advice on Learning Finally Made Sense to\u00a0Me. [productivity]",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "telegraph",
     "used_by": [
-      "bluesky",
-      "devto",
-      "hashnode",
-      "stars_paid_media"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -165,7 +162,8 @@
     "llmjacking-hackers-hijack-ai-access-leaving-enterprises-with": 1798210981.343268,
     "hail-mary-movie-malayalam-review": 1798211095.610926,
     "ai-could-be-the-smartphone-of-the-new-era-says-anand-mahindr": 1798213184.375884,
-    "replying-to-a-comment-is-much-harder-now-discuss": 1798213606.0787408
+    "replying-to-a-comment-is-much-harder-now-discuss": 1798213606.0787408,
+    "elon-musk-s-advice-on-learning-finally-made-sense-to-me-prod": 1798214092.9691331
   },
   "warmup": {
     "last_run": "2026-12-25 15:30",
