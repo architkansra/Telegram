@@ -1,0 +1,19 @@
+{
+  "version": "1.5.1",
+  "integration_state_schema": 1,
+  "installed_integrations": [
+    "vibe"
+  ],
+  "integration_settings": {
+    "vibe": {
+      "script": "sh",
+      "raw_options": "--no-model-invocation",
+      "parsed_options": {
+        "no_model_invocation": true
+      },
+      "invoke_separator": "-"
+    }
+  },
+  "integration": "vibe",
+  "default_integration": "vibe"
+}
