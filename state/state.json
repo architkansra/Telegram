@@ -32,12 +32,11 @@
   "last_commit": "c59bfa862216e904993a958d617bdb3684042709",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Pope Leo issues Christmas 'wake-up' call over AI and global wars - Reuters",
-    "until": 1798230548.0662835,
-    "started_by": "devto",
+    "topic": "hail mary movie malayalam review",
+    "until": 0,
+    "started_by": "wordpress",
     "used_by": [
-      "devto",
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -164,7 +163,10 @@
     "south-korea-says-suspected-ai-hack-exposes-data-of-860-000-t": 1798197795.2769248,
     "amazon-opens-door-to-ai-shopping-assistants-despite-ad-reven": 1798207564.8691492,
     "think-that-earworm-of-a-song-might-be-ai-here-are-4-ways-to-": 1798208052.539833,
-    "ai-regulation-paper-industry-analysts-have-mixed-reactions-b": 1798210172.108708
+    "ai-regulation-paper-industry-analysts-have-mixed-reactions-b": 1798210172.108708,
+    "pope-leo-issues-christmas-wake-up-call-over-ai-and-global-wa": 1798210789.5744243,
+    "llmjacking-hackers-hijack-ai-access-leaving-enterprises-with": 1798210981.343268,
+    "hail-mary-movie-malayalam-review": 1798211095.610926
   },
   "warmup": {
     "last_run": "2026-12-25 14:39",
