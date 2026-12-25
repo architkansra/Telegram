@@ -1,53 +1,53 @@
 # Automation merch quote
 
-## Automation Merch Quote
+# The Merch Automation Quote That Saved My Side Hustle
 
-I design Pinterest pins for an automated online‑earning system that sells merch with witty quotes about automation. The pin serves as both a visual hook and a product showcase, driving traffic to the store.
+When I first started automating my merchandise business, I was drowning in manual quotes. Every client wanted something different—some needed basic t-shirt designs, others wanted full print-on-demand packages with custom packaging and shipping. I spent hours copying files, adjusting dimensions, and chasing approvals. That changed when I built a simple automation system that handles 90% of my quoting process.
 
-**Step 1 – Pick a Quote**  
-Select a short, memorable line that ties automation to earnings. Examples I use:  
-- “Automation: Work Smarter, Earn More”  
-- “Code Today, Cash Tomorrow”  
-- “Automation Pays, No Overtime Required”  
+## My Setup
 
-**Step 2 – Set Canvas Size**  
-Open a new document in Canva (free) or Photoshop.  
-- Width: 1000 px  
-- Height: 1500 px  
-- Resolution: 300 dpi (suitable for both web and print)  
+I run three main tools in sequence:
 
-**Step 3 – Choose Background**  
-I apply a solid #2C3E50 (deep slate blue) background. For a subtle texture, I add a 5 % opacity overlay of a brushed metal pattern (downloaded from Unsplash, free license).
+**Notion API** for client intake forms. Every new request drops into a database with these fields:
+- Product type (15 SKUs, each with standard pricing)
+- Quantity breakdown 
+- Brand color palette requirements
+- Special finish requests (embroidery, foil, etc.)
+- Turnaround timeline
 
-**Step 4 – Add the Quote Text**  
-- Font: Montserrat Bold  
-- Size: 80 pt (adjust until the text fills ~70 % of the vertical space)  
-- Color: #FFFFFF (pure white)  
-- Alignment: Centered horizontally and vertically  
-- Line spacing: 1.2  
+**Zapier** connects Notion to my **Figma** workspace. When a form submits, Zapier checks the product type against my pricing sheet (I maintain this in Google Sheets with live margin calculations). If it's a standard item, the automation builds a Figma file pre-populated with the correct dimensions and color codes.
 
-**Step 5 – Insert a Small Icon**  
-I place a minimalist gear icon (SVG from Feather Icons) to the left of the quote, sized at 40 px, colored #ECF0F1 (light gray). This reinforces the automation theme without clutter.
+**Make.com** (formerly Integromat) handles the heavy lifting for complex requests. It pulls pricing data, applies my tiered discount structure, and generates PDF quotes with embedded images. The system recognizes when a request needs manual review—typically when special finishes exceed $500 or when clients want custom product development.
 
-**Step 6 – Add a Merch Mockup**  
-- Tool: Placeit (free trial) or Smartmockups (subscription)  
-- T‑shirt mockup dimensions: 1200 × 1600 px, placed at the bottom 30 % of the canvas.  
-- Position the quote text on the mockup’s shirt area, using the same font and color.  
-- Ensure the mockup background remains transparent so the pin’s background shows through.
+## The Exact Workflow
 
-**Step 7 – Export Files**  
-- Web version: PNG, 150 dpi, file size < 2 MB (compressed with TinyPNG).  
-- Print version: JPEG, 300 dpi, file size < 5 MB (quality set to 85 %).  
+Here's what happens from client email to sent quote:
 
-**Step 8 – Write Pin Description**  
-I include these keywords, separated by commas, to aid SEO:  
-automation, passive income, merch design, Pinterest pin, online earnings, digital product, t‑shirt graphic, quote artwork  
+1. **Client emails request** → Forward to my automation inbox
+2. **Email parser** extracts key details into Notion form fields
+3. **Pricing engine** calculates base costs using my supplier price list (updated monthly)
+4. **Figma template** auto-generates with product mockups
+5. **PDF quote** compiles with pricing table, timeline, and approval buttons
+6. **Send** → Client receives branded PDF within 4 minutes
 
-**Step 9 – Upload to Board**  
-I add the pin to a board titled “Passive Income Ideas”. The board already contains related graphics, so the pin fits naturally within the existing collection.
+For standard t-shirt orders (70% of my business), the whole process takes under 5 minutes. Complex branding packages with multiple products can take 20-30 minutes if they need custom consultation.
 
-**Step 10 – Monitor Performance**  
-I track impressions and saves using Pinterest Analytics. The data informs minor tweaks, such as adjusting contrast or repositioning the gear icon.
+## Numbers That Matter
 
-**Limitation / Trade‑off**  
-The main trade‑off is file size: the high‑resolution merch mockup increases the PNG weight, which can slow loading for users on slower connections. I mitigate this by providing a compressed web‑optimized version, accepting a slight reduction in visual crispness for the sake of faster page loads.
+My automation handles:
+- 45-50 quotes per month
+- 90% accuracy on first draft
+- Average turnaround: 12 minutes per quote
+- Monthly time savings: ~12 hours
+
+The system cost me roughly $800 in initial setup (Figma Pro, Make.com subscription, Zapier premium). I recouped that investment in the first month through faster client responses and being able to take on 3-4 additional projects weekly.
+
+## The Trade-Off
+
+Here's what automation doesn't solve: **creative problem-solving for wildly unusual requests**. When a client wants something that doesn't fit standard categories—a jacket made from recycled parachute material, for example—I still need to research supplier options, get sample pricing, and create custom spec sheets. These outliers take longer than the manual process ever did because I have to build new workflows from scratch.
+
+But those unusual requests represent less than 5% of my business. For everything else, the automation pays for itself every single week.
+
+---
+
+*What's your biggest time-sink in the quoting process? I've seen businesses cut quote prep time by 75% with similar systems.*
