@@ -1,67 +1,47 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: The Workflows That Actually Earn Money
+# Freelancing with AI Agents: How I Actually Use Them to Ship Client Work Faster
 
-I started using AI agents in my freelance practice about 18 months into a slow stretch of client work. Not the "ask ChatGPT to write a blog post" kind of AI use. I mean agents that take a goal, break it into steps, call tools, and come back with a deliverable I can ship.
+I run a freelance practice building automations and small SaaS tools for clients. About eighteen months ago I started using AI agents — not chatbots, but agents that can plan, call tools, read files, and execute code — inside my actual client delivery pipeline. This is what works, what doesn't, and the exact setup I'd recommend to another freelancer.
 
-That distinction matters. Chat assistants save you minutes. Agents save you hours, sometimes entire days, and the economics of freelancing change completely when a task that used to bill at 20 hours bills at 4.
+## What I mean by "agent" vs. a chatbot
 
-Here is what I have actually built, what I charge for it, and where it has bitten me.
+A chatbot gives you text. An agent gives you completed work: it can open a repo, run tests, hit an API, draft a migration, and come back with a pull request. The difference in practice is that a chatbot helps me *think*; an agent helps me *ship*. I still review everything, but the grunt work of scaffolding, refactoring, and writing boilerplate moves off my plate.
 
-## What an "Agent" Means in a Freelance Context
+The tools I use day to day: Claude Code for codebase-level work, Cursor for inline editing inside a project, and a small custom agent (LangChain-based, roughly 200 lines) that I pointed at client Stripe and Postgres instances for billing reconciliation tasks. Total tooling cost lands around $40–60/month.
 
-A large language model with tools. That is the whole definition. The model plans, picks tools (web search, code execution, file reads, API calls), loops until the goal is met, and returns output.
+## Where agents actually save me time
 
-For freelancing, the useful agents fall into four buckets:
+**1. First-pass scaffolding.** A client wants a small Next.js dashboard with auth and a Stripe webhook. I used to spend 4–6 hours on boilerplate. With an agent I describe the spec, it generates the project structure, routes, and a working (but ugly) UI. I spend my time on the business logic. Roughly 3 hours saved per project.
 
-1. **Research and synthesis agents** — gather sources, extract facts, produce a brief.
-2. **Drafting agents** — first-pass code, copy, or design specs from a structured input.
-3. **QA and review agents** — run tests, lint, check accessibility, diff against requirements.
-4. **Ops agents** — triage inboxes, draft replies, update project trackers, generate invoices.
+**2. Test writing.** I'm honest with clients that I write tests. Agents are excellent at generating edge-case tests for functions I've already written. I review them, delete the silly ones, keep the rest. This cut my test-writing time by about 60%.
 
-I do not sell "AI" to clients. I sell outcomes. The agents are how I hit the outcome faster than my competitors. Clients do not care which model I used. They care that the deliverable landed on Thursday instead of next Wednesday.
+**3. Legacy refactors.** One client had a 4,000-line Rails controller. An agent split it into services in about an hour of supervised work that would have taken me a full day. I reviewed every diff. None of the business logic changed. The client paid for a day; I delivered in half.
 
-## A Concrete Workflow: Technical Content Brief to Published Post
+**4. Client communication drafts.** Not writing code — drafting the weekly status update email based on git log and Linear tickets. I give the agent my notes, it drafts, I edit in 5 minutes instead of 30.
 
-A typical engagement for me is a technical blog post for a B2B SaaS company. Flat rate, $400 to $900 depending on depth. Before agents, my cost was roughly 12 hours: 4 on research, 4 on drafting, 3 on editing, 1 on formatting and publishing.
+## The setup that makes this reliable
 
-My current agent-assisted pipeline:
+Agents fail in predictable ways. The setup matters more than the model.
 
-1. **Brief intake.** Client fills a form: topic, audience, product, competitors, keywords, desired CTA. I feed this into a research agent I built with LangChain and Tavily search. It pulls 15 to 20 sources, extracts claims with citations, and produces a structured outline with H2s, key points, and a "must mention" list. Time: 8 minutes of agent run, 15 minutes of my review. Down from 4 hours.
+- **Give it a working directory, not a chat.** Agents need file system access and a terminal. Running Claude Code or Cursor inside the actual repo beats copy-pasting code into a web chat by a wide margin.
+- **A CLAUDE.md / .cursorrules file.** I keep a per-project file with conventions: "we use pnpm not npm", "tests live next to source", "never touch the migrations folder without asking". This single file cut my "no, redo that" iterations by maybe 70%.
+- **Small, scoped tasks.** "Refactor the whole auth system" produces garbage. "Extract the password reset flow into its own service with these three methods" works. I break work into chunks an agent can hold in context.
+- **Always run tests before declaring done.** Agents will happily report success on code that doesn't compile. I wire the test command into the agent's loop so it can't mark a task complete without green tests.
+- **Git branches per task.** Every agent run gets its own branch. If it goes sideways, I throw it away. Cheap insurance.
 
-2. **Drafting.** I use a drafting agent with a system prompt containing the client's style guide, voice notes from past posts, and a few-shot examples. It writes the first draft against the outline. I review, rewrite weak sections, add the personal anecdotes and specific numbers that only I can provide. Time: 90 minutes, down from 4 hours.
+## Pricing: how I actually charge
 
-3. **QA pass.** A separate agent runs the draft through a checklist: keyword density, link validity, code snippet syntax (via a sandboxed executor), reading grade level, brand term consistency. It returns a punch list. Time: 10 minutes of me fixing, down from 90 minutes of manual checking.
+I don't discount because I'm faster. I charge the same project price and absorb the margin. Clients buy outcomes, not hours. The agent speed means I can take on two more projects per month without working weekends, which is the real win. On hourly contracts I still bill actual hours — I just finish in 12 hours what used to take 20, and the client is happy.
 
-4. **Publishing.** An ops agent pushes the final markdown to the client's CMS via API, sets metadata, schedules, and pings me on Slack with the preview link.
+One thing I stopped doing: telling clients I use agents. Some love it, some get nervous about "AI writing their code." I frame it as tooling, same as I'd mention VS Code. The code is mine; I review it, I ship it, I support it.
 
-Total human time: roughly 3 hours. Same $400 to $900 fee. My effective rate went from ~$33/hour to ~$130/hour. That is the entire game.
+## The honest limitation
 
-## The Tools I Actually Use
+Agents are confident liars. They'll invent an API method that doesn't exist, hallucinate a config option, or write a test that passes because it asserts the wrong thing. I've shipped a bug from an agent-written test that asserted `true === true`. This means **you cannot skip review**. The time you save generating code, you spend (partly) verifying it. Net, you still come out ahead — but only if you treat agent output as a junior dev's PR, not as finished work. If you're the kind of freelancer who doesn't review your own code carefully, agents will make your problems worse, not better.
 
-I have tried a lot. These are the ones that survived:
+## Where to start
 
-- **LangChain + LangGraph** for anything with branching logic. The graph model maps cleanly onto "do research, then decide, then draft, then review."
-- **CrewAI** when I want role-based collaboration fast. I have a "researcher + writer + editor" crew for long-form content that ships in an afternoon.
-- **Model Context Protocol (MCP)** servers for tool access. I run a small set: filesystem, GitHub, Postgres, Slack, a custom CMS connector. Agents compose these without me writing glue code each time.
-- **Claude Code** for coding tasks. It is the best thing I have found for refactoring and test generation inside a repo.
-- **n8n or Make** for the boring glue: webhooks, scheduled runs, routing. Not an agent itself, but where agents live in production.
+If you're new to this: pick one repetitive task in your current workflow — writing tests, generating migrations, drafting client emails — and give an agent a constrained version of it for two weeks. Don't try to automate everything at once. Measure the time saved honestly. Then expand.
 
-I self-host the orchestration on a $12/month VPS. Model costs run $40 to $80 per month across providers. That is my entire AI tooling budget. I am not paying $500/month for an "AI platform."
-
-## Pricing: Stop Selling Hours
-
-This is the part freelancers get wrong. If you charge hourly and you get 4x faster, you earn 4x less. The math punishes efficiency.
-
-I moved to fixed-fee deliverables and outcome-based pricing. A landing page rewrite is $1,200 whether it takes me 6 hours or 20. An SEO content retainer is $2,500/month for 8 posts, regardless of how I produce them. The client buys the outcome. I keep the efficiency gain.
-
-The honest trade-off: you are now on the hook for quality in less time. If the agent produces something subtly wrong and you miss it, you eat the revision. I learned this the hard way on a client migration where an agent-generated SQL script dropped a column constraint. Two hours of recovery, $0 extra. Quality review is not optional, and it does not compress as fast as generation does.
-
-## Where Agents Genuinely Fail
-
-I want to be straight about the limitations, because the marketing skips them.
-
-- **Novel domains.** Agents are great at "write another post in the style of the last ten." They are mediocre at "invent a positioning strategy for a category that does not exist yet." Original thinking is still my job.
-- **Long-horizon reliability.** The longer an agent runs autonomously, the more likely it is to drift, loop, or hallucinate a tool result. I cap autonomous runs at about 15 steps. Anything longer gets human checkpoints.
-- **Silent failures.** An agent will confidently report "task complete" when it half-finished. Every agent output I ship gets a human review pass. No exceptions. This is where the time savings actually live or die.
-- **Client trust.**
+The freelancers who will do well over the next few years aren't the ones who refuse AI, and they're not the ones who blindly trust it. They're the ones who learned where the boundary sits between "agent does this" and "I do this." That boundary is different for every person. Find yours.
