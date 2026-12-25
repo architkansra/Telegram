@@ -147,10 +147,10 @@
     "ai-santa-chatbots-becoming-a-holiday-trend-nbc-news": 1798221421.6408513
   },
   "warmup": {
-    "last_run": "2026-12-25 18:00",
-    "spent": 20,
-    "queue_posts": 6,
-    "bank_posts": 3
+    "last_run": "2026-12-25 18:23",
+    "spent": 1,
+    "queue_posts": 0,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
