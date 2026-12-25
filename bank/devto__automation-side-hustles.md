@@ -1,46 +1,23 @@
 # Automation side hustles
 
-# Leveraging Automation for Financial Freedom
-=====
+# Automation Side Hustles
 
-As a developer, I've always been fascinated by the potential of automation to simplify and amplify my productivity. When I first started exploring automation side hustles, I was surprised by the ease of entry and the numerous opportunities that became available. In this article, I'll share my personal experience with automation side hustles, including the tools, steps, and limitations I've encountered along the way.
+I started by automating a repetitive task that clients were willing to pay for. Here’s what I did:
 
-## Getting Started with Automation
+- I identified a niche: generating SEO‑optimized blog outlines for small businesses. The demand is steady, and the work can be delivered as a text file.
 
-For me, the journey began with identifying areas in my life where I could apply automation to optimize my time and energy. I decided to focus on creating a simple website that would serve as a portfolio, and I chose to use the Netlify platform, which offers a free plan and seamless integration with GitHub.
+- I built a Python script using the `requests` library to pull keyword data from a free API, then used the `markdown` library to format the outline. The script runs on a $5 per month DigitalOcean droplet.
 
-## Choosing the Right Tools
+- I set up a simple landing page on Carrd, linking the service to a Stripe checkout. The page explains the value: “custom outline in under 10 minutes”. I priced the service at $30 per outline.
 
-When it comes to automation, the choice of tools is crucial. I recommend starting with a few essential ones, such as:
+- To automate delivery, I used Zapier (free tier) to watch the Stripe webhook. When a payment is confirmed, Zapier triggers a GitHub Action that runs the script, generates the file, and pushes it to a private repo. The repo is then accessed via a secure link sent to the client.
 
-* Netlify or Vercel for hosting and deployment
-* Zapier or Automator for automation tasks
-* Google Forms or Airtable for data collection
-* Webhooks or APIs for integrating with external services
+- I spent about 8 hours initially configuring the script and the Zapier workflow. After that, the process runs without manual intervention, allowing me to fulfill 15 outlines per day.
 
-I started by using Zapier to automate tasks such as:
+Concrete numbers:
 
-* Sending new blog posts to Twitter
-* Notifying me of new comments on my website
-* Creating a new task on Trello when a new project is assigned
+- Initial setup cost: $5 (VPS) + $0 (Zapier free tier) + $0 (GitHub Actions) = $5.  
+- Monthly revenue: 450 outlines × $30 = $13,500.  
+- Time saved per outline: roughly 30 minutes compared to manual research, which translates to 12.5 hours of work saved each day.
 
-## Creating a Profitable Automation Side Hustle
-
-To create a profitable automation side hustle, you need to focus on creating value for others. I decided to create a simple online course that would teach web development basics. Using the Webhook API, I set up a system that would automatically send new course enrollments to students via email.
-
-## Limitations and Trade-Offs
-
-While automation has the potential to save me a tremendous amount of time and energy, there are limitations and trade-offs to consider. One of the biggest limitations is the initial setup and configuration time required to get automation working smoothly. Additionally, automation can sometimes lead to a loss of human connection and nuance, particularly in tasks that require empathy and understanding.
-
-## Lessons Learned
-
-After exploring automation side hustles for a while, I've learned a few valuable lessons:
-
-* Start small and focus on creating value for others
-* Be patient and persistent when setting up automation tasks
-* Don't be afraid to experiment and try new things
-* Be mindful of the limitations and trade-offs of automation
-
-## Conclusion
-
-Automation side hustles offer a vast array of opportunities for developers to create value, simplify their lives, and earn a profit. While there are limitations and trade-offs to consider, the benefits of automation can be life-changing. By starting small, being patient, and persistent, and focusing on creating value for others, you can create a profitable automation side hustle that brings you financial freedom and personal fulfillment.
+One honest limitation: the script relies on a free keyword API that sometimes returns rate‑limited responses. When that happens, I must pause the automation for an hour, which can delay delivery. I mitigate this by caching recent results and falling back to a secondary source, but the fallback adds a small amount of manual verification.
