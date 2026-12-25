@@ -1,49 +1,35 @@
 # Automation merch quote
 
-## Automation Merch Quote
+# Automating Quote Merch for Pinterest Pins
 
-I design automation merch quotes for an online‑earning system and share the exact workflow I use to turn a simple phrase into a sellable product.
+I run a print-on-demand shop that sells quote-based merchandise, and most of my traffic comes from Pinterest. Instead of designing every shirt and mug by hand, I built a repeatable system that turns a list of quotes into ready-to-list products and matching pins. Here is exactly how I do it, with the tools and numbers I use.
 
-**Step 1 – Pick a high‑impact phrase**  
-I choose a short, memorable line that conveys the core benefit, for example: “Automate to Elevate.” The phrase must be under 10 words so it fits well on a t‑shirt or mug.
+## 1. Build the quote database
 
-**Step 2 – Create the graphic in Canva**  
-- Open Canva and set a custom size of 1200 × 1800 px (optimal for Pinterest and print‑on‑demand mockups).  
-- Add a background color: #0A0A0A (dark charcoal).  
-- Insert the phrase using the “Montserrat Bold” font, size 120 pt, color #FFFFFF.  
-- Apply a subtle drop shadow (10 px offset, 20 % opacity) to improve readability on dark fabric.  
-- Export the design as a PNG with a transparent background.
+I start with a Google Sheet containing three columns: quote text, author, and category. I only use quotes that are in the public domain or ones I write myself to avoid copyright strikes. I aim for 50 to 100 quotes per batch, sorted by theme—motivation, humor, niche hobbies, or short phrases that fit well on a pocket t-shirt.
 
-**Step 3 – Set up the product on Printful**  
-- Log into Printful and click “Create new product.”  
-- Choose “Unisex T‑Shirt – Classic Fit.”  
-- Upload the PNG from Step 2.  
-- Position the design centered, 4 inches from the collar for optimal placement.  
-- Set the base cost at $8 per shirt (including printing and shipping).  
+## 2. Generate the designs in bulk
 
-**Step 4 – Define pricing and profit**  
-- I price the shirt at $20.  
-- Profit per unit = $20 – $8 = $12, which is a 60 % margin.  
-- I keep the price point competitive while preserving a healthy margin for advertising spend.
+I use Canva Pro for the design work. I set up a master template at 4500 x 5400 pixels at 300 DPI, which is the standard print file size for most apparel. I connect the Google Sheet to Canva’s Bulk Create feature, map the quote and author columns to text boxes, and generate 50 design variations in one click.
 
-**Step 5 – List on Etsy**  
-- Copy the product title: “Automation Quote T‑Shirt – Automate to Elevate.”  
-- Write a description that includes the phrase, the benefit (“boost your productivity”), and the material details.  
-- Add 13 relevant tags: automation, quote, motivational, tshirt, printondemand, sidehustle, onlineincome, etc.  
-- Set the shipping profile to “Printful – United States” with a 3‑5 business day handling time (no specific dates are referenced).
+For the Pinterest pin itself, I duplicate the best-performing design and resize it to a 2:3 aspect ratio—typically 1000 x 1500 pixels. I add a simple call-to-action button graphic at the bottom and save the file as a PNG.
 
-**Step 6 – Design a Pinterest pin**  
-- Use the same Canva file, resize to 1000 × 1500 px.  
-- Add a call‑to‑action button graphic: “Shop Now” in white text on a red rectangle (color #E53935).  
-- Include the Etsy shop URL in the pin description.  
-- Pin the image to a board dedicated to “Automation Tools” to attract the right audience.
+## 3. Push to print-on-demand
 
-**Step 7 – Run a test ad**  
-- Allocate $5 per day to a Pinterest promoted pin campaign.  
-- Monitor the click‑through rate; a 2 % rate typically yields one sale every 50 clicks.  
-- Adjust the bid if the cost per acquisition exceeds $4.
+I upload the print files to Printful, which handles manufacturing and shipping. I connect Printful to an Etsy shop, though the same workflow works with Shopify. Each product gets a title built from the quote plus the category, and I write a two-sentence description that includes the quote again for search indexing.
 
-**Limitation / Trade‑off**  
-The automated fulfillment through Printful eliminates the need for inventory, but it also restricts customization: I cannot offer multiple color options for the same design without creating separate product listings, which adds extra management overhead.
+Pricing example: a standard unisex tee costs me about $11.50 to produce. I list it at $24.99. After Etsy fees and Printful’s base cost, I net roughly $7 to $9 per sale. That margin is thin, which is why volume matters.
 
-By following these concrete steps and using the specified tools, I consistently produce automation merch quotes that generate sales without holding physical stock, while being aware of the trade‑off between flexibility and simplicity.
+## 4. Create and schedule the pins
+
+I make one pin per product, using the resized 1000 x 1500 design image. The pin title repeats the quote, and the destination link goes straight to the Etsy listing. I schedule pins in Tailwind, spacing them out so a new batch goes live every few days across relevant boards.
+
+I do not pin every product the same day. I spread the launch over two weeks to avoid looking like spam to Pinterest’s algorithm.
+
+## 5. Track what repeats
+
+I check the Etsy stats dashboard weekly to see which quotes have sold. When a design sells twice, I create a second product—usually a mug or a tote bag—using the same artwork. I also make a “collection” pin that links to a board of five related quote designs.
+
+## The honest trade-off
+
+The biggest limitation is that automated quote merch is easy to copy. Because the system produces clean, templated designs quickly, competitors can replicate the same look. The only way to stay ahead is to pick tighter niches—quotes for bookkeepers, for example, rather than generic “work hard” phrases—and to spend extra time on font pairing so the designs do not look like every other template on the marketplace.
