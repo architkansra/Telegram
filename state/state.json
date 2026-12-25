@@ -32,17 +32,14 @@
   "last_commit": "10f4faaa93dd2395153e2228316728676aaa45b3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Open-source AI backers are organizing for a Washington fight",
+    "topic": "Found a backdoor on my NixOS laptop",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "telegraph",
     "used_by": [
-      "devto",
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "love-letters-nicknames-openai-reveals-new-details-about-ai-a": 1798145781.70399,
-    "getting-started-with-open-models": 1798146047.1522048,
     "tetris-and-pong-could-slow-down-ai-cyberattacks-researchers-": 1798146832.120064,
     "fear-among-doctors-after-ai-found-to-abandon-medical-advice-": 1798148239.80085,
     "new-technology-can-diagnose-four-deadly-diseases-in-an-hour-": 1798148752.9922805,
@@ -100,13 +97,14 @@
     "suspected-ai-hack-compromises-data-of-860-000-travellers-to-": 1798225980.9274085,
     "pope-leo-laments-darkness-of-wars-and-warns-of-ai-risks-in-c": 1798228810.0318284,
     "an-a-i-agent-did-my-holiday-shopping-it-mostly-saved-christm": 1798229101.3746634,
-    "open-source-ai-backers-are-organizing-for-a-washington-fight": 1798232029.7894444
+    "open-source-ai-backers-are-organizing-for-a-washington-fight": 1798232029.7894444,
+    "found-a-backdoor-on-my-nixos-laptop": 1798232682.104993
   },
   "warmup": {
-    "last_run": "2026-12-25 20:09",
-    "spent": 16,
-    "queue_posts": 5,
-    "bank_posts": 1
+    "last_run": "2026-12-25 21:06",
+    "spent": 19,
+    "queue_posts": 6,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,

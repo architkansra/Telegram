@@ -1,4 +1,3 @@
-{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Open-source AI backers are organizing for a Washington fight) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T19:16:30Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: trending tool: mitnc — MIT + NO CLAUDE License (MITNC-1.0): ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T19:16:51Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: trending tool: NoModem — LTE on a $5 ESP32-S3: no modem chip) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T19:17:15Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: trending tool: open-ui — A curated collection of real-world ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T19:17:43Z"}
@@ -397,4 +396,5 @@
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: Freenet 1.0: Freenet is a decentralized replacement for the ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-25T20:29:17Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-25T20:46:40Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Open-source AI backers are organizing for a Washington fight) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-25T20:53:49Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Found a backdoor on my NixOS laptop) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-25T21:04:42Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (XlQI78muAbY): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-25T21:08:14Z"}
