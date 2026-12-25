@@ -1,62 +1,57 @@
 # Automation side hustles
 
-# How I Turned a Free Saturday into a $400/Month Automation Retainer
+# Automation Side Hustles
 
-I didn't plan to start a side hustle in automation. I just got tired of watching my partner copy data between a Google Sheet and a QuickBooks invoice by hand every Monday morning. I built a Zapier flow in twenty minutes, showed her, and she said: "Can you do this for my boss's business too?"
+I have built several small automated side hustles that generate steady extra income without requiring daily manual effort. Below is a concrete walk‑through of one of the setups I run, the tools I use, the steps I follow, and the realistic limitation I keep in mind.
 
-That was the first client. Within six months I had four more, and I now charge between $150 and $800 per month per client for maintenance and small expansions. The work takes me roughly four to six hours a week. This article is what I wish someone had told me before I started — the unglamorous mechanics of selling automation as a service.
+## Choosing a Niche
 
-## What I Actually Sell
+I focus on a niche where public data is readily available and there is a clear demand for curated information, such as a daily weather summary for a specific region. The niche should have:
 
-I am not selling "AI" or "digital transformation." I sell the removal of one specific repetitive task. Every engagement starts the same way: I ask the owner to screen-record thirty minutes of their workday and send me the file. I watch it on 1.5x speed and look for the moments where they sigh.
+- A public API or CSV feed that updates regularly.
+- A target audience that prefers ready‑made reports rather than digging through raw data.
+- Low competition in the automated delivery space.
 
-The most common gigs I've built:
+## Setting Up the Data Pipeline
 
-- **Lead capture to CRM sync** — form submissions on a landing page parsed, deduplicated, and written into HubSpot or Pipedrive with a Slack notification. Typical price: $300 one-time setup plus $75/month.
-- **Invoice generation** — a Google Form filled by a field technician triggers a branded PDF invoice in PandaDoc or HelloSign and logs a row in QuickBooks. $500 setup, $100/month.
-- **Inventory threshold alerts** — a Shopify store monitored via API; when stock drops below a set number, a reorder email goes to the supplier and a Slack message to the owner. $400 setup, $50/month.
-- **Weekly report aggregation** — pull metrics from Stripe, Google Analytics, and a helpdesk into one Notion page every Monday at 7am. $350 setup, $120/month.
+1. **Select a programming language** – I use Python 3.11 because of its extensive libraries for data handling.
+2. **Fetch the data** – I write a short script that calls the public API endpoint and saves the JSON response to a local file.
+3. **Transform the data** – Using `pandas`, I convert the JSON into a tidy table, filter out irrelevant rows, and add a column with a short summary text.
+4. **Store the output** – The processed table is written to a CSV file in a dedicated folder on my cloud storage (Google Drive).
 
-The monthly fee is not for "support." It is for the fact that the integration will break — an API version changes, a password expires, a field gets renamed. Clients pay because they do not want to learn what a webhook is.
+## Automating the Workflow
 
-## The Stack I Actually Use
+I rely on a serverless scheduler to run the script without maintaining a dedicated machine:
 
-I keep the tool list short on purpose. Fewer tools means fewer failure modes I have to debug at 11pm.
+- **GitHub Actions**: I create a workflow file that triggers the script at a fixed interval (e.g., every 24 hours). The workflow installs the required Python packages, runs the script, and commits the updated CSV back to the repository.
+- **ZIP the CSV**: After the script finishes, a second step compresses the CSV into a ZIP file.
+- **Email the result**: Using the built‑in `mail` command, the ZIP file is attached and sent to a distribution list of paying subscribers.
 
-- **Make (formerly Integromat)** for anything with branching logic or data transformation. It is cheaper than Zapier at scale and the visual editor makes it easier to hand off to a client if they ever want to learn it.
-- **n8n** when a client has data residency requirements or wants to self-host. I run a $6/month Hetzner VPS with n8n installed via Docker. Three clients use this setup.
-- **Zapier** only when the client already has an account and refuses to migrate. It is the most expensive option and I pass that cost through.
-- **Python with `requests` and `schedule`** for anything too custom for a no-code tool — a client once needed to scrape a legacy supplier portal that had no API. That script took me a weekend and I charged $900.
-- **Google Sheets** as the universal fallback. When everything else fails, a sheet with a script attached still runs. Half my clients never see the sheet; it is just the glue underneath.
+## Monetization
 
-I stopped using IFTTT entirely. It is fine for home automation and I have never successfully built a business-critical flow on it.
+I charge a modest subscription fee for access to the latest CSV file:
 
-## How I Find Clients
+- **Pricing**: $15 per subscriber per cycle.
+- **Customer base**: I have 30 active subscribers, which yields $450 in revenue per cycle.
+- **Payment processing**: Subscriptions are handled through a simple Stripe webhook that confirms payment before the email is sent.
 
-I do not run ads and I do not cold email. Both of those have worked for other people; they just did not work for me. What works is being the person in a room who says "I can automate that."
+## Steps to Replicate
 
-Concretely:
+1. **Identify a public data source** – Look for APIs or CSV feeds that update on a predictable schedule.
+2. **Write a script** – Use Python (or another language you’re comfortable with) to download, clean, and format the data.
+3. **Set up a scheduler** – Use GitHub Actions, Zapier, or Make.com to run the script on a regular basis.
+4. **Package the output** – Create a ZIP file that contains the latest data file and any instructions for the subscriber.
+5. **Deliver via email** – Use a simple email service (Gmail API, SendGrid, or a built‑in SMTP client) to send the ZIP to each subscriber.
+6. **Collect payment** – Integrate a payment gateway (Stripe, PayPal) and automate the confirmation step.
 
-1. **Local business meetups.** I attend one per month. I bring a printed one-page case study of a real flow I built (with the client's name removed). Three of my four longest-running clients came from a single meetup.
-2. **Upwork, but only for the first two gigs.** I took two small fixed-price jobs at $150 each to get reviews, then raised my rate and stopped taking hourly work. I have not bid on a job in over a year.
-3. **Referrals with a kickback.** I give referring clients one month free for every new client they send. This has produced two clients. It is not a flood, but it is zero-effort after the first setup.
-4. **LinkedIn, occasionally.** I post a short screen recording of an automation working, with no commentary beyond "built this for a client." No engagement-bait, no carousels. One post generated three inbound messages last year.
+## Honest Limitation
 
-The realistic timeline: expect two to three months before the first paying client, and another three before you can call it a reliable income stream. If you need money next month, this is the wrong hustle.
+The primary trade‑off is the initial learning curve. Setting up the GitHub Actions workflow and integrating the email service required several hours of reading documentation and debugging syntax errors. While the ongoing effort is minimal, the upfront time investment can delay the first earnings, especially if you are new to the chosen tools.
 
-## Pricing and Scoping
+## Scaling Thoughts
 
-My biggest early mistake was charging by the hour. Clients would ask "how long will this take?" and I would say "four hours" and they would hear "cheap." Now I price by value. A flow that saves someone eight hours a week is worth far more than four hours of my time at $80/hour.
+If the basic setup proves profitable, I plan to:
 
-My current structure:
-
-- **Discovery call: free, thirty minutes, on Zoom.** I ask them to walk me through the task. If I cannot clearly describe the trigger, the actions, and the output in one sentence, I decline the project.
-- **Fixed setup fee**, quoted after the call. I almost always quote 1.5x what I think it will take me, because there is always a surprise field or a rate limit I did not account for.
-- **Monthly retainer**, billed on the first of the month through Stripe. I do not do annual contracts. If the flow stops being useful, they should stop paying.
-- **Change requests** are quoted separately. A client once asked me to "just add one more column" which turned into a three-hour data model rework. I now say yes to changes only with a written quote first.
-
-I keep a running document of every client's flows, credentials location, and known failure modes. When I get hit by a bus, someone could pick this up. That document has also saved me twice when I forgot why I built something a certain way.
-
-## The Honest Limitation
-
-Here
+- Add a second data source (e.g., a market price API) and combine the reports into a single PDF.
+- Offer a tiered subscription model (basic CSV vs. formatted PDF with charts).
+- Replace the manual email step with an automated delivery service that can handle
