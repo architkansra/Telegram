@@ -1,7 +1,3 @@
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (FM7gBlCWLKM): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T23:29:16Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (15sxlCxNIg8): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T23:29:17Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (XWs5Rbf-XGc): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T23:29:22Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (1iqZUzD_uE4): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T23:29:23Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (h9XJVU2kH2I): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T23:29:24Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (o8jDZJiTra0): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T23:29:24Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (Jj5ZGBiUTVw): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-23T23:29:25Z"}
@@ -398,3 +394,7 @@
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-25T00:02:19Z"}
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-25T00:02:52Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-25T00:02:52Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-25T00:03:07Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-25T00:03:07Z"}
+{"type": "error", "work": "brain", "detail": "github_models: JSONDecodeError", "heal": "", "ts": "2026-12-25T00:03:08Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-25T00:03:09Z"}
