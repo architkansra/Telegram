@@ -13,30 +13,30 @@
     "nostr": 1798158854.9006016,
     "pinterest": 1798157565.4345675,
     "medium": 1798157565.4345675,
-    "telegram_channel": 1798145645.7793276,
+    "telegram_channel": 1798168367.7400286,
     "affiliate_deals": 1798162507.4818811,
     "telegraph": 1798162507.4818811,
-    "stars_paid_media": 1798143628.94,
+    "stars_paid_media": 1798168367.7400286,
     "wordpress": 1798084970.1572416,
     "buttondown": 1798084970.1572416,
-    "star_subscriptions": 1798076278.6359751,
+    "star_subscriptions": 1798168367.7400286,
     "suggested_posts": 1797632563.9139946,
     "ads_revenue": 1797632563.9139946,
-    "teepublic": 1798076278.6359751,
+    "teepublic": 1798168367.7400286,
     "itchio": 1798084970.1572416,
     "apify": 1797635381.6259906,
     "rapidapi": 1797635381.6259906,
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "4a9e89b5d5598abd72812af8a3958bad53af838c",
+  "last_commit": "aa2f7a97e039668ce45bf63c4436e4b5b622796a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0b87\u0ba8\u0bcd\u0ba4\u0bbf\u0baf\u0bbe\u0bb5\u0bbf\u0bb2\u0bcd \u0b87\u0b9f \u0b92\u0ba4\u0bc1\u0b95\u0bcd\u0b95\u0bc0\u0b9f\u0bc1",
-    "until": 1798189476.3583543,
-    "started_by": "hashnode",
+    "topic": "Close Your Eyes to Take a Photo With Your Eyes Open [devchallenge]",
+    "until": 0,
+    "started_by": "stars_paid_media",
     "used_by": [
-      "hashnode"
+      "stars_paid_media"
     ]
   },
   "topic_blocklist": {
@@ -180,7 +180,13 @@
     "revision-0-is-not-an-address-a-react-race-in-browser-tools-r": 1798165854.1681027,
     "a-n8n-workflow-that-reads-your-gmail-for-unpaid-invoices-old": 1798165938.1783886,
     "thailand-vs-uzbekistan": 1798166604.1204205,
-    "galaxy-s27-pro-specs-leak": 1798167836.3418677
+    "galaxy-s27-pro-specs-leak": 1798167836.3418677,
+    "tool-recommendations": 1798168508.3250725,
+    "a-telegram-bot-that-monitors-local-classifieds-for-underpric": 1798168537.0144992,
+    "a-telegram-bot-that-scans-local-classifieds-for-underpriced-": 1798168559.2595532,
+    "building-a-telegram-bot-that-scans-local-classifieds-for-und": 1798168584.6468794,
+    "bench-whiskers-02-how-circuits-remember-latches-flip-flops-t": 1798168585.4105484,
+    "close-your-eyes-to-take-a-photo-with-your-eyes-open-devchall": 1798168585.694303
   },
   "warmup": {
     "last_run": "2026-12-25 03:12",
@@ -273,7 +279,11 @@
       "b5397e82af4f7d4e",
       "8d000ff9d22f425b",
       "8cfe62ed36be2ad9",
-      "b553bb7dd4a3e44d"
+      "b553bb7dd4a3e44d",
+      "4cb0d4d4c6d66a40",
+      "38aad73bd084975a",
+      "9d1f9362904f3094",
+      "3931fbc86fde87bd"
     ],
     "affiliate_deals": [
       "69e4d3a79c581f00",
@@ -356,7 +366,11 @@
       "ip-address-retention-by-isps-approved-in-germany",
       "motivational-quote-tees",
       "ai-humor-merch",
-      "minimalist-slogan-designs"
+      "minimalist-slogan-designs",
+      "a-teepublic-print-on-demand-store-that-uses-ai-to-generate-n",
+      "an-automated-system-that-monitors-teepublic-sales-data-to-id",
+      "a-tool-that-helps-creators-analyze-teepublic-market-trends-b",
+      "an-ai-powered-workflow-that-integrates-teepublic-with-social"
     ],
     "affiliate_deals": [
       "everyone-is-a-target-now-ai-enabled-hacks-leave-cybersecurit",
@@ -419,13 +433,22 @@
     "counts": {
       "social": 1,
       "pinterest": 1,
-      "medium": 1
+      "medium": 1,
+      "star_subscriptions": 1,
+      "teepublic": 1,
+      "telegram_channel": 1,
+      "stars_paid_media": 1
     },
     "posted": {},
     "failed": {},
-    "draft": {},
-    "last_link": {}
+    "draft": {
+      "teepublic": 1
+    },
+    "last_link": {},
+    "last_result_ts": {
+      "teepublic": "2026-12-25T03:14:32Z"
+    }
   },
-  "heartbeat": 1798157527.4555614,
+  "heartbeat": 1798168329.9640336,
   "pending_reminders": {}
 }
