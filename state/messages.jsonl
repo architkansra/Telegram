@@ -1,4 +1,3 @@
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-25T14:35:55Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T14:36:19Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-25T14:36:19Z"}
 {"type": "reserve_bank2_used", "id": "anyapi", "work": "anyapi", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2026-12-25T14:36:34Z"}
@@ -398,3 +397,4 @@
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-25T17:58:46Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T17:59:14Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-25T17:59:14Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 20/40, queue total 6, bank total 3", "ts": "2026-12-25T18:00:14Z"}
