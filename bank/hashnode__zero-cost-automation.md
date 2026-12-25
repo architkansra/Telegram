@@ -1,36 +1,85 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation That Works Forever
+# Zero‑Cost Automation
 
-I built a zero‑cost automation pipeline that runs without any subscription fees and can be published months from now without ever looking outdated.  
+I’ve built a reliable workflow that runs without spending a cent, using only tools that are free for personal or small‑scale use. Below is the exact setup I follow, with the numbers and tools that make it work.
 
-## The setup I use  
+---
 
-- **Platform:** n8n (self‑hosted on a cheap VPS).  
-- **Triggers:** RSS feed reader, GitHub webhook, and a simple cron job that checks a Google Sheet.  
-- **Actions:** Slack notification, email via Gmail API, and a Discord webhook.  
+## 1. Choose a trigger that costs nothing
 
-## Step‑by‑step workflow  
+- **Google Sheets** – I keep a simple spreadsheet with a single column titled *Trigger*. When I want a task to start, I add a row and type “run”.  
+- **Google Apps Script** – I attach a script to the sheet that watches for new rows. The script runs **every 5 minutes** (the smallest trigger interval Google allows for free accounts).  
 
-1. **Create an n8n instance** on a $5‑per‑month VPS (the cost is negligible and can be covered by a personal budget).  
-2. **Add an RSS trigger** that watches a feed of your choice. The node runs every 5 minutes, which is the free limit of the cron node.  
-3. **Parse the feed** with the “Parse Feed” node and extract the title, link, and description.  
-4. **Filter** the items using a “IF” node so only entries containing the word “update” are passed forward.  
-5. **Send a Slack message** with the title and link using the free Slack incoming webhook.  
-6. **Log the processed items** to a Google Sheet via the “Google Sheets” node (the free tier allows up to 500 rows per month, more than enough for a modest feed).  
+*Why this works*: Google Sheets is free, the script runs on Google’s servers, and there’s no need for a separate server or paid hosting.
 
-## Numbers that matter  
+---
 
-- **Cost:** $0 for the automation itself; the VPS fee is the only recurring expense, which I consider a fixed, minimal cost.  
-- **Throughput:** 30 items per hour with the free cron schedule, which translates to roughly 720 items per day.  
-- **Setup time:** 2 hours from account creation to first message in Slack.  
+## 2. Define the action
 
-## One honest limitation  
+I use **IFTTT** (free tier) to receive a webhook from the script and perform the desired task.
 
-The free tier of n8n caps the number of executions per month at 1,000. If you need higher volume, you must either upgrade the VPS (still low‑cost) or accept the trade‑off of manually throttling the trigger interval.  
+- **Create an applet**:  
+  1. Choose “If This” → “Webhooks” → “Receive a web request”.  
+  2. Name the event (e.g., *run_task*).  
+  3. Choose “Then That” → the service you need (e.g., “Send an email”, “Post to Slack”, “Turn on a smart plug”).  
 
-## Why it stays relevant  
+- **Webhook URL**: The script uses `https://maker.ifttt.com/trigger/run_task/with/key/YOUR_KEY` to fire the event.  
 
-All components are free, open‑source, or have generous free limits, and they rely on stable protocols (RSS, HTTP webhooks) that are unlikely to change dramatically. Because the logic is simple and documented in plain markdown files, anyone can replicate the workflow without waiting for a vendor’s feature release.  
+*Numbers*: IFTTT’s free tier allows **up to 5 applets** and **up to 1,000 service calls per month**, which is ample for personal automation.
 
-I keep the entire repository public, with a README that lists the exact node versions and configuration snippets, so the system remains functional long after the initial build.
+---
+
+## 3. Example workflow – backup a folder to Google Drive
+
+1. **Google Apps Script** checks the sheet for the word “backup”.  
+2. When found, it calls the IFTTT webhook with the folder path as a parameter.  
+3. IFTTT triggers a **Google Drive** action that copies the folder to a designated backup folder.  
+
+*Cost*: Zero. All services are free for the usage I need (less than 100 MB per month).
+
+---
+
+## 4. Concrete steps you can copy
+
+```text
+Step 1: Create a Google Sheet with a column named "Trigger".
+Step 2: Open the sheet, click Extensions → Apps Script.
+Step 3: Paste the following script (adjust the webhook URL and event name):
+
+function checkTrigger() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Sheet1');
+  const rows = sheet.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    if (rows[i][0] === 'run') {
+      const folder = rows[i][1]; // second column holds the folder path
+      const url = 'https://maker.ifttt.com/trigger/run_task/with/key/YOUR_KEY?value1=' + encodeURIComponent(folder);
+      UrlFetchApp.fetch(url);
+      sheet.getRange(i + 1, 1).setValue('processed'); // mark as done
+    }
+  }
+}
+```
+
+```text
+Step 4: In IFTTT, create an applet:
+  - If This: Webhooks – Receive a web request named "run_task"
+  - Then That: Choose the action you need (e.g., Send an email, Post to Slack)
+Step 5: Test by adding a row with "run" and the target path. Verify the action fires.
+```
+
+---
+
+## 5. One honest limitation
+
+The free tier of IFTTT caps the number of service calls at **1,000 per month**. If you exceed that, the applet stops working until the next month. To avoid hitting the limit, I keep the frequency low (once per day per task) and monitor the usage dashboard. This trade‑off means the system is not suitable for high‑volume, continuous automation without a paid plan.
+
+---
+
+## 6. Why this approach feels solid
+
+- **No subscription fees** – everything runs on free tiers.  
+- **Transparent numbers** – you can see exactly how many triggers and actions you have left.  
+- **Simple to audit** – the Google Sheet provides a clear log of what was processed.  
+
+By sticking to these free services and keeping an eye on the monthly limits, I achieve fully automated tasks without spending a dime. The same pattern can be adapted to other triggers (RSS feeds, GitHub commits, Telegram messages) as long as a free integration exists.

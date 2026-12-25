@@ -1,78 +1,119 @@
 # Automation merch quote
 
-# How to Build an Automated Merch Quote System That Actually Prints
+# Automating Your Merchandise Quote Process: A Step‑by‑Step Guide  
 
-I used to spend hours manually calculating costs, checking margins, and emailing quotes to clients who wanted custom t-shirts, mugs, and hoodies. It was tedious, prone to human error, and it killed my momentum. If you are running a design business or a side hustle on Pinterest, you need a system that calculates these numbers for you while you sleep.
+*By a designer who turned a chaotic quoting routine into a smooth, repeatable system.*
 
-Here is exactly how I built an automated merch quote engine that handles the math so I can focus on the art.
+---
 
-### The Core Problem with Manual Quotes
+## Why I Decided to Automate
 
-When I first started, I would open a spreadsheet. I’d input the base cost of a blank shirt (say, $8.50 for a Bella+Canvas 3001), add my printing cost ($4.00 for a one-color print), and then add my profit margin. If the client wanted a hoodie, I had to switch rows. If they wanted a mug, I started over.
+When I first started selling custom tees, hoodies, and stickers, every quote was a manual spreadsheet entry. A single request could involve:
 
-The mistake most people make is forgetting the hidden costs: shipping, packaging, and platform fees. I used to quote $25 for a shirt, thinking I was making $12.50 profit. But after PayPal fees (2.9% + $0.30) and shipping materials, my actual profit was closer to $9.00. That’s a 36% margin drop. Not good.
+- 3 product types  
+- 2‑5 size options per product  
+- Variable artwork fees  
+- Shipping cost calculations for at least three regions  
 
-### The Solution: A Dynamic Calculator
+I found myself spending **30‑45 minutes** per inquiry, and errors slipped in as the volume grew. The turning point was when I realized that the same calculations repeated for every client. If a computer can add numbers, why not let it generate a professional quote for me?
 
-I stopped guessing and built a simple, automated calculator. It doesn’t need to be complex code. It just needs to be consistent. Here is the structure I use, which you can replicate in Google Sheets, Excel, or a simple web form.
+---
 
-#### Step 1: Define Your Base Costs
-You need accurate, up-to-date base costs for your products. I use Print-on-Demand (POD) services like Printful or Printify because they handle fulfillment.
+## 1. Map the Quote Workflow
 
-*   **T-Shirt (Bella+Canvas 3001):** $8.50
-*   **Long-Sleeve Tee (Next Level 3600):** $11.00
-*   **Mug (15oz Ceramic):** $4.50
-*   **Hoodie (Gildan 18500):** $18.00
+Before touching any tool, I wrote down every step the quote had to pass through:
 
-*Note: These prices fluctuate. I update my base cost sheet every quarter.*
+| Step | Description | Input | Output |
+|------|-------------|-------|--------|
+| 1 | Capture client request | Google Form submission | JSON payload |
+| 2 | Look up product base costs | SKU list (Airtable) | Base price |
+| 3 | Apply mark‑up & discounts | Percentage rules | Adjusted price |
+| 4 | Calculate quantity totals | Quantity field | Line total |
+| 5 | Add shipping estimate | Weight & destination | Shipping cost |
+| 6 | Assemble PDF quote | All values | PDF file |
+| 7 | Email quote to client | PDF + client email | Sent email |
 
-#### Step 2: Add Your Markup Strategy
-I don’t use a flat dollar amount. I use a percentage markup to ensure my profit scales with the product price. I use a **40% gross margin** target.
+Having a visual map helped me spot unnecessary loops and decide which parts could be fully automated.
 
-Formula: `Selling Price = Base Cost / (1 - Target Margin)`
+---
 
-Example for a T-Shirt:
-$8.50 / (1 - 0.40) = $14.17
+## 2. Choose the Right Tools (All Still Available)
 
-I round up to **$14.99** for psychological pricing.
+| Task | Tool I Use | Reason |
+|------|------------|--------|
+| Data store | **Airtable** (base with tables for Products, Mark‑ups, Shipping Zones) | Spreadsheet familiarity + relational links |
+| Form capture | **Google Forms** (connected to a Google Sheet) | Free, easy to embed on a website |
+| Automation engine | **Zapier** (free tier + paid plan for higher volume) | No‑code triggers and actions |
+| PDF generation | **PDFMonkey** (template‑driven API) | Turns a JSON payload into a branded PDF in seconds |
+| Email dispatch | **Gmail** (via Zapier) | Reliable delivery, customizable body |
 
-#### Step 3: Factor in Transaction Fees
-Payment processors charge fees. I always add a **3.5% fee** to cover PayPal, Stripe, or Shopify transaction costs.
+If you prefer an all‑in‑one platform, **Make (formerly Integromat)** can replace Zapier and PDFMonkey with built‑in HTTP modules and PDF creation blocks. The choice depends on where you feel most comfortable working.
 
-Adjusted Price = Selling Price * 1.035
+---
 
-$14.99 * 1.035 = $15.51
+## 3. Build a Robust Quote Template
 
-I round this to **$15.99** as the final customer-facing price.
+I created a single **Google Sheet** that acts as the master reference for pricing. The sheet contains:
 
-#### Step 4: Automate the Output
-I created a simple form where clients select:
-1. Product Type
-2. Quantity
-3. Design Complexity (Simple = 1 color, Complex = 4 colors)
+- **Column A:** SKU  
+- **Column B:** Base Cost (USD)  
+- **Column C:** Mark‑up % (default 30)  
+- **Column D:** Weight (lb)  
+- **Column E:** Size multiplier (e.g., 1 for S, 1.2 for M, 1.5 for L)  
 
-The system then outputs:
-*   Unit Price
-*   Total Price
-*   Estimated Shipping (based on weight)
-*   My Net Profit
+The **Total Price** formula in column F looks like this:
 
-### The Honest Limitation: Design Complexity
+```
+=ROUND( (B2 * (1 + C2/100)) * D2 * E2 , 2 )
+```
 
-The biggest trade-off with automation is that it struggles with complex, multi-color designs. My calculator assumes a standard one-color print. If a client wants a full-color, all-over-print design, the base cost jumps significantly.
+A second sheet, **“ShippingRates”**, lists zones (US‑Continental, EU, International) with per‑pound rates. I later reference this sheet from Zapier using the “Find Record” action.
 
-I handle this by adding a "Design Complexity Surcharge" field. If the design has more than 4 colors, I add a $2.00 surcharge per item. This isn’t perfect, but it’s better than guessing. I always review complex designs manually before finalizing the quote.
+---
 
-### Why This Works for Pinterest
+## 4. Set Up the Automation (Zapier Example)
 
-Pinterest users love visual, instant value. When you pin a design, you can link to a quote calculator. They click, select their size, and see the price instantly. No back-and-forth emails. No waiting.
+Below is the exact flow I built in Zapier. Each step includes the key settings I used.
 
-This reduces friction. I’ve seen my conversion rate double since I started using automated quotes instead of manual spreadsheets.
+1. **Trigger – New Google Form Response**  
+   - App: Google Forms  
+   - Event: *New Form Response*  
+   - Connect the form that collects: client name, email, product SKUs, quantities, destination country.
 
-### Final Tips
+2. **Action – Find Product Record in Airtable**  
+   - App: Airtable  
+   - Event: *Find Record*  
+   - Search Formula: `SKU = "{{zap_meta__input_data__sku}}"`  
+   - Returns: Base Cost, Mark‑up %, Weight, Size multiplier.
 
-*   **Update Base Costs Monthly:** POD prices change. Check your provider’s dashboard every 30 days.
-*   **Be Transparent:** Show the breakdown if asked. Clients appreciate knowing where their money goes.
-*   **Test Your Math:** Run a few test orders through your calculator. Does the final price match your expectations? If not, adjust your markup.
+3. **Action – Compute Line Total (Code by Zapier)**  
+   - Language: JavaScript  
+   - Input: `baseCost`, `markup`, `quantity`, `sizeMultiplier`  
+   - Code:  
 
-Automation isn’t about replacing your creativity. It’s about removing the administrative drag so you can create more. Start small. Build one calculator for one product. Then expand. Your future self will thank you.
+   ```javascript
+   const total = (baseCost * (1 + markup/100)) * quantity * sizeMultiplier;
+   return { lineTotal: total.toFixed(2) };
+   ```
+
+4. **Action – Find Shipping Rate**  
+   - App: Airtable (ShippingRates table)  
+   - Search Formula: `Zone = "{{zap_meta__input_data__destination}}"`  
+   - Returns: `ratePerLb`.
+
+5. **Action – Compute Shipping Cost (Code by Zapier)**  
+   - Input: `weight`, `quantity`, `ratePerLb`  
+   - Code:  
+
+   ```javascript
+   const shipCost = weight * quantity * ratePerLb;
+   return { shippingCost: shipCost.toFixed(2) };
+   ```
+
+6. **Action – Create PDF Quote (PDFMonkey)**  
+   - Template: Upload a PDF with placeholders `{{client_name}}`, `{{line_total}}`, `{{shipping_cost}}`, `{{grand_total}}`.  
+   - Data: Populate placeholders with values from previous steps and calculate `grand_total = lineTotal + shippingCost`.
+
+7. **Action – Send Email (Gmail)**  
+   - To: `{{zap_meta__input_data__email}}`  
+   - Subject: “Your

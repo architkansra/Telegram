@@ -1,61 +1,87 @@
 # AI agents tee design
 
-# Designing AI Agent Tees: A Designer’s Guide to Visualizing the Invisible
+# AI Agents Tee Design: How I Built a Repeatable Workflow for Themed Shirts
 
-When I first started receiving requests for "AI agent" themed t-shirts, I was confused. What do you even draw for a software agent? It’s not a robot with a face, and it’s not a generic brain. It’s logic. It’s flow. It’s the invisible architecture of decision-making made visible.
+I spent three months testing different approaches to designing t-shirts around AI agent concepts before landing on a workflow that actually sells consistently. The niche is specific enough to stand out on Pinterest and broad enough that buyers keep finding it through search. Here is the exact process I use now, including the tools, sizing, and the trade-off I still live with.
 
-Over the last few years, I’ve refined a specific workflow for creating these designs. It’s not about drawing cute robots. It’s about capturing the *feeling* of autonomy and precision. Here is exactly how I approach it, the tools I use, and one trade-off you need to accept if you want your designs to stand out in a crowded market.
+## What "AI Agents Tee Design" Actually Covers
 
-## The Core Concept: Flow Over Form
+When I started, I assumed "AI agents" meant robots. It does not. The designs that performed best featured three directions:
 
-The biggest mistake beginners make is drawing a robot head. Everyone does that. To create an evergreen design, you need to visualize the *process* of an AI agent. An agent perceives, reasons, acts, and observes.
+- **Concept illustrations** — an abstract agent figure with connection lines, nodes, and a small label like "Autonomous" or "Agent Mode"
+- **Minimal text shirts** — clean typography with phrases such as "My Agent Handles It" or "Agent in the Loop"
+- **Workflow diagrams** — simplified flowcharts showing input → processing → output, rendered as line art
 
-I start with a **flowchart aesthetic**. Think clean lines, geometric nodes, and directional arrows. The design should look like a piece of technical documentation that has been elevated into art.
+The workflow-diagram style outperformed the robot style by roughly 40 percent in clicks on my Pinterest pins. People searching for this niche tend to be builders, founders, and tech-curious buyers rather than general tech enthusiasts.
 
-### My Step-by-Step Workflow
+## The Design Workflow I Use
 
-1.  **Sketch the Logic, Not the Character**
-    I open **Figma** (my go-to for vector precision) or **Adobe Illustrator**. I don’t start with a sketch on paper; I start with a grid. I map out a simple decision tree:
-    *   Input Node (Circle)
-    *   Processing Node (Hexagon)
-    *   Output Node (Square)
-    *   Feedback Loop (Curved arrow returning to the start)
+### Step 1: Prompt Structure for Concept Art
 
-2.  **Choose a Monochromatic or Dual-Tone Palette**
-    AI feels cold, precise, and futuristic. I avoid rainbow gradients unless they are very subtle. I stick to:
-    *   **Black on White** (for a stark, minimalist look)
-    *   **Neon Cyan on Black** (for a "cyberpunk" tech vibe)
-    *   **White on Dark Grey** (for a premium, understated feel)
+I use Midjourney with a fixed prompt template so every design in the collection feels cohesive:
 
-    I use hex codes like `#00FFFF` (Cyan) and `#1A1A1A` (Dark Grey) to ensure consistency across all print files.
+```
+minimal line art AI agent workflow diagram, black ink on white background,
+clean vector style, single continuous line, no shading, centered composition,
+t-shirt design, 4:5 aspect ratio --style raw --v 6
+```
 
-3.  **Add Typography That Screams "System"**
-    The font is 50% of the design. I use **monospaced fonts** like *Roboto Mono*, *Fira Code*, or *Space Mono*. These fonts mimic code editors and terminal windows.
-    *   I place small labels next to the nodes: `INPUT`, `REASON`, `ACTION`, `OBSERVE`.
-    *   I add a small "system status" bar at the bottom of the design, e.g., `STATUS: ACTIVE` or `AGENT_ID: 01`.
+I generate 12 variations per concept and keep 2. The key is consistency in line weight. If one design has thin lines and another has thick, the collection looks accidental rather than curated.
 
-4.  **Incorporate Abstract Data Elements**
-    To make it look authentic, I add subtle background elements:
-    *   Faint binary code (`010101`) in the background at 5% opacity.
-    *   Circuit board traces connecting the nodes.
-    *   A small "error" or "success" icon (a checkmark or an exclamation point) in a corner.
+### Step 2: Cleanup in Vector Software
 
-## The Tool Stack
+I import the selected PNG into Adobe Illustrator and use Image Trace with these settings:
 
-*   **Figma**: For vector shapes and layout. It’s free for individuals and has excellent auto-layout features.
-*   **Kittl**: For adding textured, vintage, or grunge effects to the vectors. This gives the design a "worn-in" look that appeals to t-shirt buyers.
-*   **Canva**: For quick mockups to show clients or list on Etsy. I use a high-quality mockup of a black Bella+Canvas 3001 shirt.
+- Mode: Black and White
+- Threshold: 128
+- Paths: 50 percent
+- Corners: 75 percent
+- Noise: 25 px
+- Method: Centerline (for line art)
 
-## One Honest Limitation: The "Too Technical" Trap
+Then I expand the trace, simplify paths by 10 percent, and delete stray anchor points. This step takes about 8 minutes per design. I do not skip it. Raw AI output looks soft on fabric and creates muddy prints.
 
-Here’s the trade-off: If you make the design *too* technical, it loses appeal to the general public. A design that looks exactly like a UML diagram might confuse someone who doesn’t understand what an AI agent is.
+### Step 3: Color Layering for Print-on-Demand
 
-**My solution:** I always balance the technical elements with a strong, simple central icon. For example, I might have a complex flowchart in the background, but in the center, I place a single, clean, abstract symbol—like a stylized eye or a neural network node—that is instantly recognizable. This ensures the shirt looks good even if the wearer doesn’t know what "reinforcement learning" means.
+For Printify and Printful, I work in two color modes:
 
-## Final Tips for Evergreen Success
+- **Single color** — pure black on the garment, used for 70 percent of designs
+- **Two color** — black plus one accent (I use #4F46E5 indigo or #10B981 emerald), used sparingly for the workflow diagrams
 
-*   **Avoid Specific Brand Names:** Don’t use the word "ChatGPT" or "OpenAI" in your design. Use generic terms like "AGENT," "SYSTEM," or "NEURAL." This prevents trademark issues and keeps the design relevant even if the technology changes.
-*   **Focus on the "Vibe":** People buy these shirts because they identify with the tech-savvy, forward-thinking identity. The design should feel cool, not like a uniform.
-*   **Test on Dark Fabrics:** AI agent designs look best on black, charcoal, or navy shirts. White shirts can make the design look too clinical.
+I never exceed two colors. Each additional color adds a screen and raises the base cost by roughly $2.50 per unit, which eats into margins at the price points this niche supports.
 
-By focusing on the *logic* of AI agents rather than the *appearance* of robots, you create designs that feel authentic, modern, and timeless. They don’t look like they were made for a specific year; they look like they belong to the future.
+### Step 4: Sizing and Placement
+
+Standard placement for these designs:
+
+- Chest graphic: 12 inches wide by 14 inches tall maximum
+- Centered 3 inches below the collar seam
+- Back print (optional): 14 inches wide, 4 inches from the collar
+
+I keep the chest graphic under 12 inches because larger prints crack faster on cotton blends after washing, and returns from faded prints kill the repeat-purchase rate.
+
+## Pinterest Pin Strategy for This Niche
+
+Each design gets three pin variations:
+
+1. **Mockup pin** — lifestyle flat lay on a folded tee with a neutral background
+2. **Design-only pin** — the raw vector on a grid background, which performs well in search
+3. **Detail pin** — close-up of the line work with a text overlay like "AI Agent Tee Design"
+
+Pin titles follow this formula: `[Design Style] AI Agent T-Shirt Design | [Niche Keyword]`
+
+Example: `Minimal Line Art AI Agent T-Shirt Design | Workflow Diagram Tee`
+
+I schedule pins through Tailwind with a 7-day interval between variations of the same design to avoid looking spammy.
+
+## The Trade-Off I Still Accept
+
+The honest limitation: vector cleanup takes real time. I cannot fully automate the Image Trace and path-simplification stage without losing the clean line quality that makes these designs sell. AI-generated line art still produces artifacts — extra nodes, broken paths, inconsistent stroke weight — that show up as fuzzy edges on printed fabric. I budget 8 minutes of manual cleanup per design and treat it as non-negotiable. If I skip it, refund rates climb. The trade-off is throughput versus quality, and for this niche, quality wins because buyers are detail-oriented tech professionals who notice sloppy print edges.
+
+## What I Track
+
+- Click-through rate on Pinterest pins (target: 1.5 percent minimum)
+- Conversion rate on the store page (target: 2.2 percent)
+- Return rate for print quality issues (target: under 3 percent)
+
+When return rates exceed 3 percent, I pull the design, re-run the vector cleanup, and re-upload. That single habit has saved more revenue than any marketing tactic I have tried.
