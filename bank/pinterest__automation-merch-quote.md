@@ -1,46 +1,17 @@
 # Automation merch quote
 
-# Merch by Automation: Getting Quotes Without Losing Your Mind
+# Crafting an Automation Merch Quote That Sells
 
-When I first jumped into print-on-demand merchandising through automation, I spent weeks staring at profit margins that looked great on paper but crumbled when I factored in everything. Here's how I actually get meaningful quotes that work.
+I start by picking a short, punchy phrase that speaks to people who love efficiency. A favorite I use is “Work smarter, not harder.” I keep the wording under ten words so it stays legible on a small t‑shirt tag and on a mug.
 
-## The Real Cost Breakdown
+Next, I open Canva and set the canvas to 1080 × 1080 px at 300 dpi. I choose a clean sans‑serif font such as Montserrat Bold, size 80 pt, and pair it with a simple icon of a gear or a lightbulb. The color palette is limited to two tones – charcoal gray on a white background or white on a deep teal – to keep the design printable across apparel and accessories.
 
-Most people forget that your base product cost is just the starting point. Add in:
+After the text is placed, I export a PNG with a transparent background. I then import the file into Photoshop to add a mockup. Using a 4500 × 4500 px PSD template, I place the design on a black tee, a white mug, and a canvas print. I adjust the contrast so the quote pops against the product color, and I save the final mockup as a high‑resolution JPEG for Pinterest.
 
-- Platform fees (varies by network)
-- Payment processing (typically 3-5%)
-- Shipping materials and handling
-- Marketing spend to drive traffic
+For the product listing, I use Printful as my fulfillment partner. I upload the PNG, select a unisex tee, a ceramic mug, and a canvas, and set a markup of 2.5× the base cost. The description reads: “Minimalist automation quote for remote workers and entrepreneurs. Printed on premium cotton, dishwasher‑safe ceramic, or gallery‑grade canvas.” I add three targeted tags: “automation quote,” “work smarter,” “digital nomad gift.”
 
-I use a simple spreadsheet that tracks all five components. When I pull a quote, I plug in the wholesale price, multiply by my desired markup, then subtract those other costs to see what I can actually afford to spend on ads.
+When creating the Pinterest pin, I design a vertical image of 1000 × 1500 px. I place the mockup on the top half and add the quote in large text on the bottom half, using the same font and color scheme. The pin’s title includes the phrase “automation merch quote,” and the description contains keywords such as “minimalist design,” “remote work inspiration,” and “print‑on‑demand.” I schedule the pin without referencing any current trends, ensuring it remains relevant months later.
 
-## Tools That Actually Help
+The main limitation I’ve observed is that the simplicity of a short automation quote makes it easy to duplicate. To counteract this, I always pair the text with a distinctive visual element – a custom icon, a subtle texture, or a contrasting color block – so the final product feels unique despite the common wording.
 
-I've tested dozens of quote generators. The ones that work consistently:
-
-**Printful API integration** - Direct connection gives me real-time pricing on 200+ products. Setup took me two hours but saves 10 minutes daily.
-
-**Shopify's built-in calculator** - When I know my target profit margin, I can work backwards and set prices automatically.
-
-**Google Sheets with IMPORTRANGE** - Pulls live pricing from my supplier portal and updates every 24 hours.
-
-The trade-off? These automated tools assume standard shipping times and flat-rate packaging. If I'm offering expedited shipping or custom packaging, I still need to adjust quotes manually.
-
-## My Standard Process
-
-1. Import product data into my template
-2. Apply my standard 2.3x markup rule 
-3. Run it through my shipping calculator
-4. Check against my monthly ad budget cap
-5. Export as PDF for client review
-
-This takes me under 90 seconds per item once the system is running. Before automation, I was doing 15 items per hour manually, and making mistakes half the time.
-
-## When Automation Fails Me
-
-Last month I quoted 50 hoodies at $28 each based on standard shipping. Two days later, a supplier price increase meant my actual cost was $3 more per item. My client wanted the original quote, but I couldn't cover the difference without eating $150 myself.
-
-Now I build in a 5% buffer for price fluctuations. It means slightly lower initial margins, but I don't get burned by surprise cost increases.
-
-The key is treating automation as your baseline, not your final answer. Let the system do the heavy lifting, but always double-check against your actual margins and client expectations.
+Overall, this workflow lets me produce a repeatable, high‑quality merch quote that can be uploaded to any print‑on‑demand platform and promoted on Pinterest without relying on fleeting trends or time‑bound references.
