@@ -1,39 +1,43 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing with AI Agents: My Client Workflow
 
-I have built a freelance practice around AI agents, turning language models into reliable teammates.  
+I closed a $2,400 content automation project for a logistics client last year. The delivery took me eight hours of active work across two weeks. The rest was handled by software I programmed to plan, draft, and review its own output before I ever looked at it.
 
-## How I structure my work  
+That is what freelancing with AI agents looks like for me. It is not a magic button. It is a layer of autonomous software that sits between a client brief and my final invoice.
 
-**Step 1 – Define the scope**  
-I start by writing a short brief that lists the exact output the client needs, such as a 1,200‑word blog post, a data‑cleaning script, or a set of unit tests. I keep the brief under 200 words to stay focused.  
+## What I mean by an agent
 
-**Step 2 – Build the agent**  
-I use Python with the LangChain framework to chain prompts, memory, and tool calls. For most tasks I combine:  
+An agent is software that receives a goal, breaks it into steps, chooses which tools to use, and executes those steps with minimal hand-holding. Unlike a simple chatbot that answers one question and stops, an agent can browse a website, read the results, decide the information is insufficient, run a new search, and write a summary document—all without me typing another prompt.
 
-- OpenAI GPT‑4 for text generation (cost ~ $0.03 per 1,000 tokens)  
-- A vector store (Chroma) for retrieval‑augmented generation on longer context  
-- A custom Python function that calls an external API (e.g., Stripe for invoicing)  
+I run my agents on a stack that includes a local LLM runner, a browser automation library, a vector store, and an orchestration framework. I do not share version numbers because they change, but the categories matter: language model, browser control, memory storage, and task chaining.
 
-I store the agent code in a private GitHub repository, which lets me version‑control changes and share a read‑only link with the client.  
+## My standard client workflow
 
-**Step 3 – Test and iterate**  
-I run the agent on a small sample (usually 5–10 examples) and record the output. I adjust temperature, prompt wording, or add a validation step (e.g., regex check) until the success rate exceeds 90 % on the sample.  
+### Step 1: Scope extraction
 
-**Step 4 – Deliver**  
-When the agent meets the quality threshold, I export the final artifact (e.g., a zip file or a GitHub release) and send an invoice. My typical rate is $55 per hour, and a standard project averages $1,200. I usually handle 3–4 projects per month, which translates to roughly $4,500–$6,000 in revenue.  
+When a client sends a brief, I paste it into an agent configured to extract deliverables, deadlines, assumptions, and risks. The agent outputs a markdown scope document. I read every line and edit the parts where the agent guessed wrong. This step saves me about thirty minutes per project and prevents scope creep later.
 
-## Tools I rely on  
+### Step 2: Research and competitor analysis
 
-- **LangChain** for orchestrating prompts and memory  
-- **OpenAI GPT‑4** API (pay‑per‑use)  
-- **Chroma** for vector storage (free tier)  
-- **Zapier** to automate notifications when a task finishes  
-- **GitHub** for code hosting and client access  
+For research-heavy work, I give the agent a list of competitor URLs and a set of questions: pricing models, feature gaps, target audience language. The agent visits the pages, pulls relevant sections, and saves them to a shared client folder. I spot-check three random links per batch to verify the agent did not hallucinate a price or misread a feature list.
 
-## Honest limitation  
+### Step 3: Drafting and self-editing
 
-The main trade‑off is cost versus control. Heavy prompt usage can quickly increase API expenses, so I cap the number of token calls per project to keep the budget predictable. If a client demands very large context windows, I must either negotiate a higher price or accept a lower profit margin. This balance between affordability and quality is the most consistent challenge I face.  
+For writing deliverables, I use a multi-agent loop. One agent drafts an outline based on the approved scope. A second agent writes the section content. A third agent reviews the draft against the client’s style guide and flags tone issues or unsupported claims. I review the final draft myself before delivery. A typical 1,000-word article takes about twenty minutes to generate and forty-five minutes for me to edit and format.
 
-By keeping the workflow simple, using concrete numbers, and stating the trade‑off up front, the process stays clear for any future reader, no matter when the article is accessed.
+### Step 4: Delivery and revision handling
+
+I push final files to the client’s preferred folder. If they request revisions, I feed the feedback back into the agent with instructions on what to change. The agent produces a revision draft, and I apply my judgment before sending it over.
+
+## Numbers I track
+
+I bill $120 per hour for strategy and review work, and I quote fixed prices for deliverables built with agent assistance. On a standard four-article package, my effective hourly rate lands around $180 because the production time drops while my advisory time stays constant. I keep agent usage under 30 percent of the total billable hours on any project so that if a tool breaks or a model behaves unpredictably, I can still finish the work manually without missing a deadline.
+
+## The honest limitation
+
+Agents hallucinate. They will invent statistics, misattribute quotes, and confidently summarize a page they never actually loaded. I treat every agent output as a first draft written by a fast but careless junior freelancer. The trade-off is speed versus trust: I move faster, but I cannot outsource final accountability. If something goes wrong with a client deliverable, the responsibility is mine, not the software’s.
+
+## What I would tell someone starting out
+
+Pick one repeatable task in your freelance work—proposal drafting, research summarization, or code scaff
