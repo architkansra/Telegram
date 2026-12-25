@@ -32,14 +32,11 @@
   "last_commit": "e9eac0f74235bec536c150fea41dc0a237ef2313",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How to Turn Your PDFs and SDK Docs into Reusable Google Antigravity SKILL.md Files with NotebookLM [ai]",
-    "until": 1798203243.460177,
-    "started_by": "hashnode",
+    "topic": "\u092e\u0939\u093e\u0930\u093e\u0937\u094d\u091f\u094d\u0930 \u0932\u094b\u0915\u0938\u0947\u0935\u093e \u0906\u092f\u094b\u0917",
+    "until": 1798222726.8086195,
+    "started_by": "medium",
     "used_by": [
-      "hashnode",
-      "devto",
-      "telegraph",
-      "wordpress"
+      "medium"
     ]
   },
   "topic_blocklist": {
@@ -169,13 +166,14 @@
     "opus-had-silently-removed-full-protein-sequences-from-our-mu": 1798191713.730453,
     "south-korea-says-suspected-ai-hack-exposes-data-of-860-000-t": 1798197795.2769248,
     "think-that-earworm-of-a-song-might-be-ai-here-are-4-ways-to-": 1798200460.0425801,
-    "hacking-has-been-democratised-banks-face-onslaught-of-ai-ass": 1798200646.335745
+    "hacking-has-been-democratised-banks-face-onslaught-of-ai-ass": 1798200646.335745,
+    "how-to-turn-your-pdfs-and-sdk-docs-into-reusable-google-anti": 1798201011.8385549
   },
   "warmup": {
-    "last_run": "2026-12-25 11:30",
-    "spent": 8,
-    "queue_posts": 0,
-    "bank_posts": 0
+    "last_run": "2026-12-25 12:19",
+    "spent": 13,
+    "queue_posts": 7,
+    "bank_posts": 11
   },
   "posting_pause": false,
   "initial_fill_done": true,
