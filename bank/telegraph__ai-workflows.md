@@ -1,37 +1,50 @@
 # AI workflows
 
-# The Three-Step AI Loop That Cut My Drafting Time in Half
+# How I Rebuilt My Workday Around Three AI Workflows That Actually Stick
 
-I used to spend ninety minutes on a first draft. Now I spend thirty, and the thirty is mostly reading, not typing. The change wasn't a new tool. It was the order of operations.
+I used to treat AI like a search engine with better grammar. Ask a question, get an answer, close the tab. It took me an embarrassing amount of trial and error to realize the real leverage was not in single prompts but in repeatable workflows — sequences of steps that run the same way every time, with me as the checkpoint rather than the engine.
 
-For two years I used AI the way most people do: open a chat window, type a prompt, paste the output, then spend forty-five minutes fixing it. The output was always almost right and never usable. The problem wasn't the model. It was that I was asking it to do the whole job in one shot, which meant it had to guess my structure, my audience, and my voice all at once.
+Here are the three workflows I now run daily, plus the one place where I deliberately stop and do the work myself.
 
-Now I split the work into three passes, each with a different prompt and a different goal. I'll walk through them with a real example: a 1,200-word explainer on compound interest for a personal-finance newsletter.
+## Workflow one: the morning triage
 
-## Pass one: skeleton, not prose
+I have a recurring meeting dump. Emails, messages, and notes from the previous day pile up into one folder. Each morning I run them through a simple chain:
 
-I never ask for a full draft first. I ask for an outline with one sentence per section and a stated reason each section earns its place. My prompt looks like this:
+1. Paste everything into a single document.
+2. Ask the model to sort items into three buckets: needs a decision today, needs a reply but not today, noise.
+3. For bucket one, ask for a one-line summary of the actual question being asked, not the email.
+4. For bucket two, draft short replies I will review, not send.
+5. Leave bucket three alone.
 
-> "Outline a 1,200-word explainer on compound interest for newsletter readers who understand basic arithmetic but have never invested. Give me 5-7 sections. For each, one sentence on what it covers and one sentence on why it comes at that point in the piece. Do not write prose."
+The whole thing takes about four minutes. The gain is not speed — it is that I stop re-reading the same email three times. The model's sorting is wrong roughly one in seven times, usually when someone buried the real ask in paragraph four. I catch it by reading only the bucket-one summaries.
 
-The output is a skeleton I can edit in two minutes. I delete sections, reorder them, and add the one thing the model always misses, which in this case was a worked example with real dollar amounts. Once the skeleton is mine, I move on. This pass takes about five minutes including editing.
+## Workflow two: the drafting loop
 
-## Pass two: section by section, with constraints
+I write long-form pieces, and the blank page is where I lose time. My loop is mechanical:
 
-This is where the time savings live. I feed the approved skeleton back in one section at a time, and each prompt carries three constraints: the audience, a word budget, and a tone cue. Example:
+1. Dictate or type a rough outline — messy, half sentences, arrows, fragments.
+2. Ask the model to expand each bullet into a full paragraph without polishing.
+3. Read the result and mark lines that are wrong or flat.
+4. Feed only the marked lines back with a note about what is missing.
+5. Repeat twice, then write the final version myself from the accumulated draft.
 
-> "Write section 3 of this outline. Audience: adults with basic math, no investing background. Word budget: 180. Tone: plain, slightly skeptical, never cheerleading. Section must include a worked example with $500 principal at 6% annual. Do not write an intro or outro. Do not use bullet points."
+The model never produces the final text. It produces scaffolding. The difference in my output is measurable: pieces that used to take a full day now take roughly three hours, and the quality holds because the last pass is mine. If I let the model do the final pass, the voice flattens into something generic within two paragraphs.
 
-The constraints matter more than the model. Word budget stops runaway paragraphs. The "do not write an intro or outro" instruction stops the model from padding. Tone cues like "slightly skeptical" beat generic adjectives like "engaging." I run each section through once, read it, and either accept or ask for one rewrite with a specific fix. Average: forty seconds per section, six sections, four minutes total.
+## Workflow three: the review pass
 
-## Pass three: assembly and the voice pass
+Before anything leaves my hands, I run a structured review. I paste the draft and ask four separate questions, one at a time, never combined:
 
-I paste all sections into one document in order and read it straight through once. This catches the seams, the places where section 2 assumes something section 4 explains, or where the same phrase appears twice. Then I do the voice pass by hand: I rewrite the first paragraph and the last paragraph completely, and I fix any sentence that sounds like a press release. The model is good at the middle of things and bad at endings. I've accepted this.
+- What claim here is least supported?
+- Which sentence would a skeptical reader underline?
+- What is the strongest counterargument I did not address?
+- Where did I assume knowledge the reader does not have?
 
-Total time: roughly twenty-five to thirty minutes for a piece that used to take ninety. The honest number is closer to thirty because I'm not counting the reading time, which is real work even if my fingers aren't moving.
+I answer each in the margin, then revise. Combining these into one prompt gives mushy answers. Asked separately, each question lands differently and I have caught real errors — a statistic I misremembered, an argument I had half-built, a term I used without defining.
 
-## The part that doesn't transfer
+## The honest limitation
 
-Here's the limitation I promised. This loop works because I already know what a good version of the piece looks like. I can reject a weak section in ten seconds because I can see the weakness. When I've tried the same loop on topics I'm learning rather than teaching, the output degrades sharply. I stop catching errors, I accept plausible-sounding wrong numbers, and the final piece reads confident and incorrect. The workflow is a drafting accelerator, not a knowledge substitute. If you can't fact-check the output yourself, the time you save writing gets spent later explaining yourself to your readers. I learned that the hard way on a tax piece I shouldn't have written.
+These workflows save me roughly two hours a day. The cost is that my first drafts got worse before they got better. When you outsource the easy parts, the hard parts stand out, and for a while I leaned on the model for transitions and structure I should have been practicing. I had to deliberately write one piece a week with no AI assistance to keep that muscle from atrophying. That is the trade-off nobody mentions: automation of the comfortable parts can quietly erode the skills that make the uncomfortable parts possible.
 
-The loop also has a hidden cost: you have to hold the whole structure in your head across three passes. On days when I'm tired or interrupted, I skip pass one and go straight to asking for a full draft, and I always regret it. The discipline is the product. The model is just the typist.
+A few tools matter less than the habits. I use a general-purpose model with a long context window, a plain text editor, and a timer. The model costs a monthly subscription; the editor and timer cost nothing. What matters is the discipline of the loop — checkpoint, revise, repeat — not the particular brand.
+
+If you are starting from nothing, pick one workflow, run it for two weeks without changing it, and only then add a second. Changing the system while you are still learning it is the fastest way to abandon it.
