@@ -1,25 +1,49 @@
 # AI agents tee design
 
-# Designing a T‑Shirt for AI Agents
+# AI Agents Tee Design Blueprint
 
-I start every tee design with a clear brief that defines the AI agent personality I want to convey: efficiency, curiosity, and a hint of playfulness. The brief includes three concrete constraints: a maximum of four colors for screen printing, a front‑center graphic size of 10 × 12 inches, and a minimum resolution of 300 dpi for the final artwork.
+## Overview  
+I design a “AI Agents” tee that merges clean vector illustration with a tech‑savvy vibe. The process stays the same whether the shirt is printed tomorrow or six months from now, because every step is rooted in timeless tools and measurable specs.
 
-**Step 1 – Concept Sketch**  
-I begin on a 8.5 × 11 inches sheet in Procreate, using a 300 dpi canvas. I sketch three thumbnail variations, each exploring a different visual metaphor for an AI agent: a stylized neural‑network brain, a sleek robot silhouette, and an abstract data‑flow wave. After 15 minutes of rapid drawing, I select the robot silhouette because it balances recognizability with a minimalist aesthetic that works well in limited‑color printing.
+## Step‑by‑Step Workflow  
 
-**Step 2 – Vector Refinement**  
-I import the chosen sketch into Adobe Illustrator and trace it with the Pen tool, creating clean vector paths. I set the artboard to 12 × 16 inches, which gives me a 4‑inch bleed on all sides for the printer. I then break the illustration into four color layers: a base navy, a bright teal accent, a crisp white highlight, and a deep black outline. This separation ensures each color will print cleanly without over‑inking.
+1. **Concept Sketch**  
+   - I start with a quick hand‑drawn thumbnail on a 5 × 7 in. sketchpad.  
+   - The core idea: a stylized robot arm holding a circuit‑shaped leaf, symbolizing growth through AI.  
 
-**Step 3 – Typography**  
-Below the graphic I add the phrase “AI AGENT” in a custom sans‑serif font I built in FontForge. I set the type size to 2 inches high, tracking to 15, and align it centrally. The font’s geometric shapes echo the clean lines of the robot, reinforcing the theme without adding visual clutter.
+2. **Digital Vectorization**  
+   - Open **Adobe Illustrator** and create an artboard sized **12 × 12 in** at **300 dpi** in **CMYK** color mode.  
+   - Use the **Pen Tool** to trace the sketch, keeping line weight at **0.5 pt** for crisp printing on fabric.  
+   - Apply a limited palette of **5 colors** (Pantone 185 C, 293 C, 300 C, 7479 C, and 7545 C) to keep screen‑printing costs low.  
 
-**Step 4 – Color Management**  
-I export the layered file as an AI document and also as a flattened PNG at 300 dpi for quick client review. Before sending to the printer, I run a color‑profile check using Adobe Bridge, confirming that the CMYK values stay within the printable gamut. The teal accent is set to C 70 M 0 Y 30 K 0, which translates well on both digital mockups and screen‑printed fabric.
+3. **Refinement with Layers**  
+   - Separate elements into distinct layers: *outline*, *fill*, *highlights*.  
+   - Add a subtle gradient on the leaf using a **radial gradient** from 0 % to 100 % opacity, which reproduces well on both light and dark fabrics.  
 
-**Step 5 – Final Checks**  
-I verify that all elements stay within the 10 × 12 inch safe zone, that the black outline is at least 0.25 pt thick to avoid disappearing during printing, and that the total file size is under 25 MB for easy upload to the vendor’s portal.
+4. **Export for Production**  
+   - Export the final artwork as a **PDF/X‑1a** file with **300 dpi** and **embedded fonts**.  
+   - Include a **bleed** of **0.125 in** on all sides to avoid white edges after cutting.  
 
-**Limitation / Trade‑off**  
-The biggest trade‑off I face is color vibrancy versus print cost. To keep the design within four inks, I must limit gradients and subtle shading, which can make the robot look flat on a white shirt. I mitigate this by using a bold black outline and a single accent color, but the result is a less nuanced visual compared to a full‑color digital illustration.
+5. **Mock‑up Placement**  
+   - Load the PDF into **Placeit** or a similar mock‑up generator.  
+   - Position the design centered **4 in** from the collar on a standard unisex tee (size M).  
+   - Verify that the critical artwork stays within the **safe zone** (minimum 1 in from any seam).  
 
-By following these concrete steps — sketching, vectorizing, typography, color management, and final verification — I produce a timeless tee design that meets production constraints while clearly representing an AI agent. The process is repeatable, and the limitation of a four‑color palette is a trade‑off I accept for reliable, cost‑effective printing.
+## Tools & Numbers at a Glance  
+
+| Tool | Purpose | Key Setting |
+|------|---------|-------------|
+| Adobe Illustrator | Vector creation | 12 × 12 in artboard, 300 dpi, CMYK |
+| Pantone Color Guide | Precise color matching | 5‑color limit |
+| PDF/X‑1a Export | Print‑ready file | 300 dpi, 0.125 in bleed |
+| Placeit Mock‑up | Visual placement check | 4 in from collar, safe zone 1 in |
+
+## One Honest Limitation  
+
+The trade‑off is **color fidelity versus cost**. Using a tight five‑color palette keeps screen‑printing expenses down, but it reduces the gradient depth that a full‑color digital print would achieve. If the client demands richer tones, the per‑shirt price rises sharply, which may affect the overall budget.
+
+## Why This Design Stays Evergreen  
+
+- The vector‑based artwork scales without pixelation, so it looks sharp on any shirt size.  
+- The limited color palette avoids trends that fade quickly, ensuring the tee remains appealing months later.  
+- All measurements and file specs are concrete, giving manufacturers a clear, repeatable workflow regardless of when the design is finally produced.
