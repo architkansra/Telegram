@@ -3,7 +3,7 @@
   "batch": [],
   "slots_posted": 0,
   "posted_today": {},
-  "pointer": 4,
+  "pointer": 6,
   "queue_len": 15,
   "failed_campaigns": {
     "d19077f3-1249-4292-8cd8-efd0a01542bd": {
@@ -35,6 +35,11 @@
       "brand": "Eclipse",
       "reason": "clip ready nahi tha",
       "ts": "2026-12-26T02:12:01.758689+05:30"
+    },
+    "2f60ac08-22f0-4143-ac1d-6c63083eb2d0": {
+      "brand": "Clip Farm",
+      "reason": "clip ready nahi tha",
+      "ts": "2026-12-26T02:37:50.328650+05:30"
     }
   },
   "attempted_today": [
@@ -43,7 +48,8 @@
     "d193a618-beb1-4add-867d-f458979e9f14",
     "aa0b3e29-0080-42c8-9e0d-a1cce1d3a738",
     "2b32d783-7b45-40ac-b7aa-127f000e09fa",
-    "97fc912b-9c74-4b32-91cf-6e944f87f878"
+    "97fc912b-9c74-4b32-91cf-6e944f87f878",
+    "2f60ac08-22f0-4143-ac1d-6c63083eb2d0"
   ],
   "pending_approval": null,
   "pending_yt": null,
