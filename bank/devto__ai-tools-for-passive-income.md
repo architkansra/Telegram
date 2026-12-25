@@ -1,44 +1,38 @@
 # AI tools for passive income
 
-# Leveraging AI Tools for Sustainable Passive Income
+# Building a Small Passive Income Stream with AI Tools
 
-I have built a modest passive income stream by combining a few AI services with a simple workflow. Below is the exact setup I use, the tools involved, and the numbers that show how it works.
+I use AI tools to produce digital products that sell without daily work. It is not fully passive at the start, and it never becomes completely hands-off, but the maintenance drops to a few hours a month once the system runs.
 
-## 1. Choose a Niche and Define the Offering
-I focus on short, searchable guides that solve a specific problem for a defined audience. The niche is broad enough to allow many angles but narrow enough to keep the content relevant.
+Here is the exact stack and workflow I use, with real numbers from my own accounts.
 
-## 2. Automate Content Generation
-- **Tool:** OpenAI GPT‑4 API (gpt‑4)  
-- **Cost:** $0.03 per 1,000 tokens  
-- **Process:** I create a prompt template that includes the target keyword, desired word count, and tone. Using LangChain, I chain the prompt with a brief outline generator, then feed the output into GPT‑4 for the final draft.  
-- **Output:** A 1,200‑word article in under two minutes per piece.
+## The product type I sell
 
-## 3. Publish and Distribute
-- **Platform:** Medium (partner program) and a personal Substack newsletter.  
-- **Automation:** Zapier connects the GPT‑4 output to a Google Sheet, which triggers a Zap that posts the article to Medium and schedules a newsletter issue.  
-- **Monetization:** Medium’s partner program pays per read; Substack earnings come from paid subscriptions and affiliate links embedded in the articles.  
+I sell short PDF guides and template bundles for narrow professional niches. Examples include onboarding checklists for virtual assistants, pricing calculators for freelance photographers, and SOP templates for small e-commerce teams. Each product is between 8 and 20 pages, priced from $12 to $28, and delivered as a downloadable file.
 
-## 4. Add Affiliate Revenue
-I include one or two relevant affiliate links per article, using Bitly to track clicks. The average click‑through rate is about 2 %, and each sale generates a commission of $5‑$15. With 20 articles per month, this adds roughly $200 to the income mix.
+I do not sell AI-generated text as-is. I use AI to produce a first draft, then I rewrite every section so the advice matches my own experience and sounds like a human practitioner. Raw AI output tends to be vague and repetitive, which kills conversion.
 
-## 5. Expand with Audio Content
-- **Tool:** Whisper API for transcription of short audio clips I record on industry topics.  
-- **Process:** The transcribed text is fed back into the same prompt template, creating a podcast episode script.  
-- **Distribution:** The episode is uploaded to Anchor, which distributes to Spotify and Apple Podcasts, generating ad revenue over time.
+## My tool stack
 
-## 6. Optimize with No‑Code Automation
-- **Tool:** Make.com (formerly Integromat)  
-- **Workflow:** Monitors the Google Sheet for new articles, automatically creates social media posts with Tailwind, and updates the SEO meta tags via the WordPress API.  
+- **Drafting:** ChatGPT (GPT-4) for outlines and rough drafts. I paste my own notes and case examples into the prompt so the output is anchored in real scenarios.
+- **Editing:** Grammarly for grammar and tone checks. I run the final draft through it before design.
+- **Layout:** Canva Pro with AI-assisted layout suggestions. I build the PDF in Canva because it exports print-ready files and lets me duplicate templates quickly.
+- **Cover assets:** Midjourney or DALL-E for background images and icons. I never use AI-generated faces or hands in the final product because they look off at close range.
+- **Sales and delivery:** Gumroad. It hosts the file, processes payment, and sends the download link automatically. I also collect email addresses during checkout.
+- **Automation:** Make.com to move new Gumroad buyers into a MailerLite sequence. The sequence sends a welcome message and one follow-up two weeks later asking for a review.
 
-## 7. Concrete Numbers
-- **Monthly API spend:** $30  
-- **Average earnings from Medium:** $150  
-- **Average earnings from Substack:** $70  
-- **Affiliate commissions:** $200  
-- **Total monthly passive income:** approximately $450  
+## Step-by-step workflow
 
-## 8. Honest Limitation
-The biggest trade‑off is the upfront time required to design the prompt templates, set up the automation chains, and test the workflow. Without that initial investment, the stream does not generate income, and the system can feel sluggish for the first few weeks. Once the pipeline is stable, the ongoing maintenance is minimal.
+1. **Pick a narrow niche.** I search Reddit and niche forums for recurring complaints. If I see the same question asked three times in a week, that is a signal there is demand for a paid solution.
+2. **Outline the solution.** I write the outline myself. AI handles the expansion, but I decide the structure.
+3. **Generate the draft.** I prompt the AI section by section, not the whole document at once. This keeps the tone consistent and prevents hallucinated statistics.
+4. **Rewrite and verify.** I replace every generic claim with a specific number or example from my own work. If I cannot verify a number, I delete it.
+5. **Design the PDF.** I use a 16-page Canva template. Cover, table of contents, content pages, and a final page with my email list link.
+6. **List on Gumroad.** I write the sales page in plain language: what the buyer gets, who it is for, and who it is not for. I set the price at $19 to start.
+7. **Set up automation.** New buyers enter a two-email sequence in MailerLite via Make.com. Email one delivers the resource. Email two asks how it is working and offers a discount on the next product.
 
-## 9. Final Thoughts
-By combining a high‑quality language model, a lightweight automation layer, and a few niche‑specific affiliate offers, I have created a content‑driven passive income source that requires only occasional oversight. The system scales with the number of articles I produce, and the same framework can be adapted to other AI‑powered ventures such as digital product creation or niche consulting. The key is to focus on a repeatable process rather than chasing fleeting trends.
+## Realistic numbers
+
+My best-performing product sells between 8 and 15 copies per month without any advertising. At $19, that is roughly $150 to $285 per month. My newer products sometimes sell zero copies in their first month. I treat each launch as an experiment, not a guaranteed income stream.
+
+The time investment upfront is about 15 to 20 hours per product: research, drafting, design, and setup. After that, maintenance is roughly two hours per month, mostly answering customer emails and updating links
