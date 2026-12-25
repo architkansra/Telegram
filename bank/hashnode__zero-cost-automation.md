@@ -1,59 +1,61 @@
 # Zero-cost automation
 
-# How I Automated 80% of My Routine Work for $0
+# Zero-Cost Automation: My $0 Stack for Repetitive Tasks
 
-I used to spend roughly twelve hours a week on tasks that required no real thinking: copying rows between spreadsheets, pinging people on Slack, renaming files, posting screenshots, checking whether a deploy succeeded. None of it was hard. All of it was draining. And none of it needed to be done by a human.
+I stopped paying for automation tools. My monthly software budget for workflow automation is zero dollars, and it has stayed there for as long as I have been running these systems. I do not use a "free trial that converts to paid." I use tools with permanent free tiers or self-hosted open-source options, and I combine them so the free limits of one tool never block the whole process.
 
-Over the course of a month, I automated most of it without spending a cent. This is the exact stack, the actual steps, and the one trade-off nobody warns you about.
+Here is the exact stack I use, the specific workflows I run, and the one trade-off you should accept before copying this setup.
 
-## The rule I started with
+## The Tools
 
-Before touching any tool, I wrote down every recurring task I did more than twice a week. Then I sorted them into two buckets: "decisions required" and "no decisions required." Only the second bucket got automated. The first bucket stayed manual, because automating judgment calls is where people waste weeks building brittle systems.
+I rely on four tools. None of them require a credit card to start, and none of them charge me for the volume I process.
 
-The no-decision bucket turned out to be about 80% of my routine work. Renaming screenshots to a consistent format. Appending form submissions to a tracking sheet. Sending a status message when a build finished. Moving files between folders. Generating weekly summary emails from a template. None of these needed a brain.
+**Google Apps Script**  
+Free with any Google account. It runs JavaScript in Google's cloud and can read/write Google Sheets, send Gmail, create Calendar events, and trigger on a timer. I use it for anything tied to spreadsheets or email.
 
-## The $0 stack
+**GitHub Actions**  
+Free for public repositories and includes a generous monthly minute allowance for private repositories. I use it for scheduled tasks that need to run code, fetch APIs, or move files between services.
 
-Here is what I actually use, and what each piece does.
+**n8n (self-hosted)**  
+The workflow builder is open-source. I run it on a free cloud instance that stays active without a monthly bill. It connects to HTTP APIs, webhooks, and dozens of services through a visual interface. If you do not want to self-host, the cloud free tier has execution limits that work for low-volume personal automation.
 
-**Zapier free tier** — 100 tasks per month, single-step Zaps only. I use it for the simplest glue work: when a row lands in a Google Form, append it to a master sheet; when a Stripe payment succeeds, append a row to a revenue log. Single-step means no branching, no filters, no loops. That limitation actually kept me disciplined. If I needed branching, I moved the task to a script.
+**IFTTT (free tier)**  
+I use this only for simple one-to-one triggers, such as "if I post to this RSS feed, then save a copy to a Google Sheet." The free plan limits the number of applets, so I keep it to three or four essential connections.
 
-**Make (formerly Integromat) free tier** — 1,000 operations per month. I use this for anything with two or three steps, like "when a new file appears in a Dropbox folder, rename it using a pattern, then Slack me the link." Make's visual builder is faster than writing code for mid-complexity flows, and 1,000 operations covers a surprising amount if you keep scenarios tight.
+## A Concrete Workflow: Form Response Follow-Up
 
-**GitHub Actions free tier** — 2,000 minutes per month on private repos, unlimited on public ones. This is where I do anything that needs code: parsing CSVs, generating reports, hitting APIs. A cron-scheduled workflow that runs every Monday at 6 AM, pulls data from three sources, writes a summary, and commits it to a repo. Zero cost, version controlled, and I can read the logs when something breaks.
+This is the automation I run most often. It costs nothing and handles a task I used to do manually.
 
-**Google Apps Script** — completely free, runs inside the Google workspace. I have a script that watches a specific Gmail label and forwards matching emails to a Slack webhook. Another one generates a PDF from a Google Doc template and emails it. No server, no deploy, no billing account.
+1. A prospect fills out a Google Form connected to a Google Sheet.
+2. A Google Apps Script bound to that sheet checks for new rows every hour.
+3. If a row has no entry in the "Follow-up Sent" column, the script sends a templated email from my Gmail account and writes "yes" into that column.
+4. If the prospect replies, a Gmail filter labels the thread "Hot Lead," and a second script moves that lead into a separate tracking sheet.
 
-**Windows Task Scheduler / cron on a Mac** — for local-only tasks. A Python script that runs every night at 2 AM, renames the day's screenshots using a date-plus-context naming convention, and moves them into project folders. This one needed no cloud service at all.
+The script runs on a time-driven trigger. I set it to execute every 60 minutes. It processes roughly 20 to 30 submissions per week without touching any paid quota.
 
-**Slack incoming webhooks** — free, unlimited posts to a channel. Every automation above ends by pinging a channel called #automated-log. If something runs and I never hear about it, I assume it broke.
+## A Concrete Workflow: Scheduled API Check
 
-## The actual numbers
+Some tasks need to run even when my computer is off. For those, I use GitHub Actions.
 
-After a month, my recurring task time dropped from roughly twelve hours a week to about two and a half. Most of that remaining two and a half is reviewing the automated output, because I do not fully trust any system I built in a weekend.
+I created a repository with a single Node.js script that hits a public API, parses the JSON response, and posts a message to a Discord webhook if a condition is met. The `.github/workflows/schedule.yml` file contains a cron expression:
 
-The Zapier free tier handled about 40 tasks a month. Make handled about 600 operations. GitHub Actions used roughly 45 minutes of the 2,000 available. Apps Script ran daily with no quota issues. Total spend: zero dollars.
+```yaml
+name: Scheduled Check
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node check.js
+    env:
+      WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+```
 
-## How I avoided building brittle automations
+This runs every six hours. GitHub provides enough free build minutes for this job to execute thousands of times per month before I would approach a limit.
 
-The biggest mistake I made early was building automations that assumed clean data. A form submission with a missing email field would crash a Zap, and I would not notice for a week. Three changes fixed this.
+## Where n8n Fits
 
-First, I added a notification at the end of every flow. Not a success notification — a "this ran" notification. If the #automated-log channel goes quiet for a day, I know something stopped.
-
-Second, I kept each automation to one job. A Zap that does three things is a Zap that breaks in three places, and debugging is painful when the failure could be any of them.
-
-Third, I built a manual fallback for everything. Every automated process has a one-page doc saying "if this stops working, here is how to do it by hand." I have needed that doc twice. Both times, the fallback took fifteen minutes, and I fixed the automation the next day instead of panicking.
-
-## The trade-off
-
-Here is the honest part. Zero-cost automation means you are the support team. When Zapier changes an API connector, or Make renames a module, or GitHub Actions updates its runner images, your automations break and you fix them on your own time. There is no SLA, no ticket system, no one to call. I spend roughly one hour a month maintaining these systems. That is still a massive net win against twelve hours of manual work, but it is not zero effort. It is zero dollars and non-zero attention.
-
-The other trade-off: free tiers have limits that shape your design. I cannot build a flow that processes 5,000 rows a day on Zapier's free plan. I cannot run a long-running job on GitHub Actions without burning through minutes. So I design around constraints, and sometimes that means a manual step where an automated one would be cleaner. That is a fair trade for not paying.
-
-## Where to start
-
-If you want to try this, do not automate everything at once. Pick one task you do at least three times a week that involves no decisions. Write it down as a sentence: "When X happens, do Y." If you can write that sentence without using the word "decide," it is automatable. Build that one flow, let it run for two weeks, and confirm it is reliable before adding the next.
-
-Most people fail at automation not because the tools are hard, but because they automate too much too fast and cannot tell which piece broke when something goes wrong. Start with one. Make it boring. Make it reliable. Then add the next.
-
-The goal was never to build an impressive system. The goal was to get my evenings back. That part worked.
+I use n8n for multi-step logic that would be painful to write as raw code. Example: when a new item is added to a Google Sheet, n8n waits two days
