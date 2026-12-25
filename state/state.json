@@ -32,14 +32,11 @@
   "last_commit": "079d20b5c84aead436fb94c88ee5ee0a84f61639",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Think that earworm of a song might be AI? Here are 4 ways to tell, according to a music professor. - Mashable",
-    "until": 0,
+    "topic": "Pope Leo issues Christmas 'wake-up' call over AI and global wars - Reuters",
+    "until": 1798230548.0662835,
     "started_by": "devto",
     "used_by": [
-      "devto",
-      "hashnode",
-      "nostr",
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
