@@ -1,47 +1,40 @@
 # Automation side hustles
 
-# Automation Side Hustles I've Actually Run (And What Each Paid)
+# I Built Three Automation Side Hustles — Here's What Actually Paid
 
-I started automating things to save my own time: Excel macros, then shell scripts, then full pipelines. At some point I realized the same skills other people needed were sitting on my hard drive unused. This is a breakdown of the automation side hustles I've run, with real numbers, so you can decide which fits your skills and tolerance for maintenance.
+I didn't start with a grand plan. I was manually copying form submissions into a CRM every morning and got tired of it. That annoyance turned into a small automation I sold to the same company. Then two more followed. None of them required a massive audience or a fancy brand. They required noticing friction that someone else was paying to ignore.
 
-## The three categories that actually pay
+Here are the three that actually made money, what I charged, and what broke along the way.
 
-Almost every paid automation gig I've done falls into one of three buckets:
+## Hustle 1: Lead routing for a small real estate agency
 
-1. **Workflow glue** — connecting apps that don't talk to each other (Zapier, Make, n8n).
-2. **Browser automation / RPA** — driving a website or desktop app a human currently clicks through manually.
-3. **Custom scripts** — Python (or Node) doing data transformation, scraping, or scheduled jobs.
+A solo agent was losing leads because inquiries sat in an inbox for hours. I built a Zapier flow: new form submission -> Google Sheet row -> instant email to the agent with a click-to-call link -> Slack ping to their assistant. Setup took four hours. I charged $250 for the build and $75 per month for monitoring and small tweaks. The agent happily paid because one closed deal covered a year of my fee.
 
-Each has a different income ceiling, different fragility, and different client relationship. I'll go through them in order of how I'd recommend starting.
+## Hustle 2: Invoice chasing for a freelance designer
 
-## 1. Workflow glue (best entry point)
+She was spending an evening every week emailing clients about overdue invoices. I wrote a Python script that hit the Stripe API nightly, found invoices past due by 7 and 14 days, and sent templated follow-ups from her Gmail with a payment link. Setup fee $400, no retainer. She sent me a referral within a month, which turned into a second client at the same price.
 
-This is connecting SaaS tools: form submission → CRM → Slack notification → email sequence. The tools are visual, clients understand them, and you can deliver in an afternoon.
+## Hustle 3: Content repurposing for a solo consultant
 
-**Real example:** A real estate agent was copying leads from a Facebook Lead Form into a Google Sheet, then texting himself. I built a Make.com scenario: lead form → Airtable (with dedup on phone number) → SMS via Twilio → Slack ping to his assistant. Setup fee: $400. Monthly maintenance retainer: $80/mo for break-fix and small changes.
+He wrote one long newsletter and wanted it sliced into posts for LinkedIn and X. I built a Make scenario: new Airtable record -> OpenAI summary -> two platform-specific drafts -> scheduled via their APIs. $200 per month. The hard part was not the automation. It was tuning the prompts so the drafts sounded like him rather than a generic robot.
 
-Time spent: about 7 hours including a 45-minute onboarding call. The retainer is the part that matters long-term — more on that below.
+## The toolchain I actually use
 
-**Tools:** Make.com (my preference over Zapier for complex logic), Zapier (easier to hand off to non-technical clients), Airtable, Google Sheets, Twilio, Slack webhooks.
+- **Zapier** for clients who want something they can see and edit themselves.
+- **Make** when the logic has branches or needs HTTP modules.
+- **n8n** when a client is technical and wants self-hosting or lower running costs.
+- **Python + cron** when the job is pure data and I want full control.
+- **Airtable or Google Sheets** as the human-facing database.
+- **Stripe** for billing so I am not chasing invoices myself.
 
-**Pricing rule I follow:** charge a setup fee that covers your time at a rate you'd be happy with, then a small monthly retainer. Never do pure hourly for small glue work — clients will micromanage the minutes.
+## How I price
 
-## 2. Browser automation / RPA
+I charge for the build, then a small monthly for monitoring. The build price is a multiple of my estimated hours, never hourly. Clients prefer a fixed number they can approve. The monthly fee exists because automations rot: APIs rename fields, passwords expire, a form changes. If I am not paid to maintain it, it dies and the client blames me.
 
-This is where a real human currently logs into a portal, downloads files, clicks through 8 screens, and copies numbers into a spreadsheet. You replace that with a script.
+## Honest limitation
 
-**Real example:** A small accounting firm had a staff member spend 4 hours every Monday downloading invoice PDFs from a supplier portal and renaming them by vendor + date. I wrote a Playwright script that logged in, navigated to the invoices section, filtered by "last 7 days," downloaded each PDF to a dated folder, and wrote a manifest CSV. Delivered as a scheduled task on a cheap VPS. Setup fee: $600. No retainer — I charged $150 for each "portal update" fix.
+The biggest trap is scope creep disguised as "just one more field." The second trap is that a broken automation at 2 a.m. becomes my emergency. I now require clients to accept a 24-hour response window and I build error alerts into every flow from day one. Even with that, some weeks I spend more time fixing than building. The honest truth: automation side hustles are real revenue, but they behave like small retainers with occasional fire drills, not passive income. If you want truly hands-off money, this is not it. If you want a skill that compounds and pays per project, it works well.
 
-**Tools:** Playwright (my default now; far more reliable than Selenium for modern SPAs), Puppeteer, Python with `playwright` async API, a cheap $5/mo VPS or a GitHub Actions cron.
+## Where to start
 
-**The honest caveat:** this category is fragile. The moment the supplier redesigns their portal, your script breaks. I only take these gigs when the client has a stable portal and agrees to pay per-fix. If you price them as "set and forget," you'll end up doing free support calls at 10pm.
-
-## 3. Custom Python scripts
-
-Highest ceiling, highest skill requirement. Data extraction, transformation, scheduled reporting, API integrations that don't have no-code connectors.
-
-**Real example:** A logistics company received 200+ PDF delivery notes per week from a partner. A clerk was reading each one and typing weight, date, and reference number into a spreadsheet. I built a pipeline: watch a folder → extract text with `pdfplumber` → parse fields with regex → validate against a known reference list → append to a Google Sheet via API → move the PDF to an archive folder. Setup fee: $1,200. Took about 18 hours including the regex edge cases (which is where all the time goes).
-
-**Tools:** `pdfplumber`, `pandas`, `requests`, `schedule` or cron, Google Sheets API, Docker for deployment if the client wants it self-hosted.
-
-**Where the time actually goes:** the happy path takes 2 hours. The edge cases — malformed PDFs, duplicate references, missing fields, encoding issues — take the other 16. Price accordingly, and build a "rejected rows" log so the client can see what failed
+Pick one repetitive task you already do for yourself or a friend. Map the inputs and outputs on paper. Build the smallest version that removes the manual step. Show it to the person who feels the pain. Charge for the build. Add monitoring before you hand it over. Then repeat with the next task, using the same patterns. The leverage comes from templates, not from novelty.
