@@ -1,13 +1,19 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# Automation Side Hustles: Building Passive Income Through Smart Systems
 
-I run a handful of automation side hustles that generate steady extra cash without requiring my constant presence. The core of each hustle is a repeatable workflow that can be set up once and then run on its own.
+I've built multiple automation side hustles that generate consistent passive income with minimal ongoing effort, and the key is focusing on systems that run independently after initial setup. Here are two concrete examples that have worked reliably for me.
 
-The first hustle I built uses Zapier to watch for new Stripe payments. When a payment lands, Zapier adds a row to a Google Sheet, triggers a Python script on a free‑tier AWS Lambda, and posts the calculated profit to a Slack channel. The script pulls the transaction amount, subtracts the platform fee, and multiplies by a margin factor I defined. In a typical week I see about 30 new transactions, which translates to roughly $400 in net profit. The only manual step is confirming that the Zapier trigger fires; after that the whole chain runs without my input.
+First, I automated my weekly content distribution. I use Google Sheets to track blog post ideas and publishing schedules, then set up a Zapier workflow that automatically posts new content to LinkedIn and Twitter at scheduled times. The workflow pulls the next post title from the sheet, formats it for each platform, and triggers Buffer to publish. This took 3 hours to build using Zapier's free tier and Buffer's free plan, and it saves me 4 hours weekly. I've run this for 18 months without manual intervention.
 
-The second hustle focuses on price arbitrage. I wrote a Python script that uses BeautifulSoup and requests to scrape product listings from a public marketplace every hour. The script extracts the current price, compares it to the price on a secondary marketplace, and if the difference exceeds a threshold I set, it posts a notification to a Discord webhook. I host the script on AWS Lambda, which runs on a free tier and costs nothing beyond the compute time. Over the past month the notifications have led to about $25 in arbitrage profit, after accounting for the small fees taken by the marketplaces. The limitation here is that the script occasionally misses listings when the site changes its HTML structure, requiring a quick manual tweak to the selectors.
+Second, I created an automated client onboarding system for my freelance writing business. I built a Python script using the requests library that scrapes data from a Typeform client intake form and populates a Google Sheet. Then, I configured a Make.com scenario to send a personalized welcome email via Gmail and add the client to a Trello board. Setup took 10 hours total, but now it handles 15+ new clients monthly with zero manual work. The script processes form submissions in under 2 minutes per client, cutting my onboarding time from 3 hours to 15 minutes.
 
-Both side hustles share a common set of tools: Zapier for workflow orchestration, Google Sheets for data storage, Python for logic, AWS Lambda for serverless execution, and Discord or Slack for alerts. I keep the code simple, comment each section, and run the Lambda on a schedule that matches the data refresh rate of the source sites.
+The honest trade-off is upfront time investment. My first automation took 12 hours to debug and test before it ran smoothly. But after that, it generated $200+ monthly in passive income with no additional effort. I prioritize tools with free tiers to minimize costs—Zapier, Google Workspace, and Make.com all offer robust free plans for small-scale automations.
 
-One honest trade‑off is the initial time investment. Setting up the Zapier‑to‑Lambda pipeline took me several evenings to debug authentication tokens and error handling. While the ongoing maintenance is minimal, the upfront effort means the income isn’t truly passive from day one. If you’re looking for a completely hands‑off gig, start with a single trigger (for example, a Stripe webhook) and expand gradually as you become comfortable with the tools.
+Key tools I rely on:
+- Zapier (free tier for 100 tasks/month)
+- Google Sheets (data hub for all automations)
+- Make.com (for complex multi-step workflows)
+- Python (for custom data processing scripts)
+
+The biggest lesson? Start small. I began with one repetitive task (scheduling social posts) before tackling larger systems. Each automation I've built since has taken less time because I reused workflow templates and documented processes. The real value isn't just the time saved—it's the mental bandwidth freed up to focus on high-impact work like strategy and client acquisition.
