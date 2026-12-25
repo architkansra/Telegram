@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "c59bfa862216e904993a958d617bdb3684042709",
+  "last_commit": "62535949d9b490806fa1371376ccc811bf68b78f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Replying to a comment is much harder now \ud83d\ude16 [discuss]",
@@ -38,7 +38,8 @@
     "used_by": [
       "bluesky",
       "devto",
-      "hashnode"
+      "hashnode",
+      "stars_paid_media"
     ]
   },
   "topic_blocklist": {
@@ -438,10 +439,11 @@
       "article": "2026-12-25T13:49:16Z"
     }
   },
-  "heartbeat": 1798209542.570181,
+  "heartbeat": 1798212610.1325529,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798207276.917644,
-    "telegraph": 1798210305.4570854
+    "telegraph": 1798210305.4570854,
+    "stars_paid_media": 1798213378.7358007
   }
 }
