@@ -1,21 +1,26 @@
 # AI agent workflows
 
-# Designing Reliable AI Agent Workflows
+# Building AI Agent Workflows That Actually Ship
 
-I start by breaking the task into discrete actions that each agent can execute without overlapping responsibilities. My current workflow uses Python 3.11, the LangChain library version 0.0.312, and the OpenAI GPT‑4o model via the official API.
+I built my first AI agent workflow to summarize long-form technical documents. It cost $380 in API calls and produced three paragraphs I could actually use. The problem was not the model; it was the lack of structure. I had given one prompt too much responsibility and no way to recover when it hallucinated a source.
 
-1. **Define the data schema** – I create a JSON structure with exactly three fields: `input_text`, `context`, and `metadata`. The schema is validated with the `pydantic` library before any call is made.
+Since then, I have moved away from monolithic prompts and toward agent workflows: small, specialized agents connected by explicit handoffs. Each agent does one job, returns structured output, and passes control to the next. Below is the pattern I use, the tools I rely on, and the trade-off I accept every time I deploy one.
 
-2. **Build the agent chain** – I use a `SequentialChain` from LangChain. The first node runs a prompt that extracts key entities from `input_text`. The second node takes those entities and queries a third‑party knowledge base via its REST endpoint. The final node formats the retrieved information into a concise response.
+## What I mean by an agent workflow
 
-3. **Add error handling** – Each node is wrapped in a try/except block. If a request fails, I retry up to three times with exponential backoff. When all retries fail, the chain returns a structured error object instead of crashing.
+An agent workflow is not a single chatbot. It is a directed graph where nodes are agents or tools, and edges are conditional transitions. A user request enters at one end, moves through validation, execution, and review, and only exits when a success criterion is met.
 
-4. **Log and monitor** – I write each step’s output to a local SQLite database using the `sqlite3` module. The log includes the request ID, processing time in milliseconds, and the final status code. I also push metrics to a Prometheus endpoint for real‑time dashboarding.
+In practice, that means:
 
-5. **Deploy as a serverless function** – The entire script is packaged into a Docker container that runs on a cloud provider’s function‑as‑a‑service platform. The container limits execution time to 30 seconds and memory to 1 GB.
+- One agent parses the input and classifies the intent.
+- A second agent retrieves context from a vector database.
+- A third agent drafts the response using that context.
+- A fourth agent checks the draft against the retrieved sources.
+- If the checker fails, the workflow loops back to the drafter with specific feedback.
 
-6. **Test with synthetic data** – I generate 10,000 synthetic requests, each with random text length between 20 and 200 characters. The test suite measures average latency, which settles around 280 ms per request, and cost, which averages $0.018 per request based on the provider’s pricing schedule.
+## The stack I use
 
-**One honest limitation** – Adding more specialized nodes improves accuracy but also lengthens the overall execution path. In practice, each extra step can add 50–150 ms of latency, which may push the total time beyond acceptable limits for low‑latency applications. Balancing depth of processing against speed is the primary trade‑off I manage.
+I run this on a combination of open-source orchestration and managed APIs:
 
-By following these concrete steps and using the specific tools listed, I have built a repeatable AI agent workflow that can be stored as a backup and deployed whenever needed, without relying on any time‑bound references.
+- **Orchestration:** LangGraph for defining stateful graphs and retry loops.
+- **Reasoning models:** OpenAI GPT-4o for drafting, Anthrop
