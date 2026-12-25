@@ -156,6 +156,32 @@ def _run_yt_dlp(dl_cmd: list[str]):
     return subprocess.run(fallback_cmd, capture_output=True, text=True, timeout=300)
 
 
+def _cookie_related_failure(result) -> bool:
+    if result is None:
+        return False
+    detail = f"{result.stdout or ''}\n{result.stderr or ''}".lower()
+    if any(
+        marker in detail
+        for marker in (
+            "video unavailable",
+            "this content isn't available",
+            "this content isn’t available",
+            "private video",
+        )
+    ):
+        return False
+    return any(
+        marker in detail
+        for marker in (
+            "cookie",
+            "exporting-youtube-cookies",
+            "sign in to confirm",
+            "confirm you’re not a bot",
+            "confirm you're not a bot",
+        )
+    )
+
+
 def _download_section(video: dict) -> str:
     start = video.get("clip_start") or "00:00:00"
     end = video.get("clip_end") or "00:02:15"
@@ -449,9 +475,23 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False, improved: 
     full_download = False
     try:
         cookie_args, cookie_path = _cookie_args(_source_cookies(video.get("url", "")))
+        public_dl_cmd = list(dl_cmd)
         if cookie_args:
             dl_cmd[1:1] = cookie_args
         result = _run_yt_dlp(dl_cmd)
+        if (
+            cookie_args
+            and result is not None
+            and result.returncode != 0
+            and _youtube_source(video.get("url", ""))
+            and _cookie_related_failure(result)
+        ):
+            try:
+                if os.path.exists(tmp):
+                    os.remove(tmp)
+            except OSError:
+                pass
+            result = _run_yt_dlp(public_dl_cmd)
     except (OSError, subprocess.SubprocessError):
         result = None
     finally:
