@@ -1,5 +1,3 @@
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): இந்தியா தேசிய கிரிக்கெட் அணி - இலங்கை தேசிய கிரிக்", "ts": "2026-12-25T00:02:21Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation side hustles", "ts": "2026-12-25T00:02:43Z"}
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-25T00:02:44Z"}
 {"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: இந்தியா தேசிய கிரிக்கெட் அணி - இலங்கை தேசிய கிரிக்கெட் அணி) - post BLOCK", "ts": "2026-12-25T00:02:52Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): இந்தியா தேசிய கிரிக்கெட் அணி - இலங்கை தேசிய கிரிக்", "ts": "2026-12-25T00:02:52Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-25T03:54:56Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T03:55:14Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-25T03:55:14Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T03:55:36Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-25T03:55:36Z"}
