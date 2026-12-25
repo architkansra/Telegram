@@ -32,11 +32,11 @@
   "last_commit": "4a9e89b5d5598abd72812af8a3958bad53af838c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "an-ai-powered-tool-that-analyzes-bluesky-engagement-patterns-to-suggest-optimal-",
+    "topic": "A n8n workflow that reads your Gmail for unpaid invoices older than 14 days, dra",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "hashnode",
     "used_by": [
-      "bluesky"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -176,7 +176,9 @@
     "weather-at-my-location": 1798163364.2340639,
     "stock-market-holidays": 1798163745.7349603,
     "agent-pipelines": 1798164030.0092409,
-    "an-ai-powered-tool-that-analyzes-bluesky-engagement-patterns": 1798164332.3804939
+    "an-ai-powered-tool-that-analyzes-bluesky-engagement-patterns": 1798164332.3804939,
+    "revision-0-is-not-an-address-a-react-race-in-browser-tools-r": 1798165854.1681027,
+    "a-n8n-workflow-that-reads-your-gmail-for-unpaid-invoices-old": 1798165938.1783886
   },
   "warmup": {
     "last_run": "2026-12-25 02:05",

@@ -1,55 +1,50 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building a Lean Workflow Without Burning Cash
+# Zero-Cost Automation: The Free Stack I Use Every Day
 
-I used to think that if I wanted my business to run on autopilot, I needed to subscribe to three different SaaS platforms, each costing between $50 and $200 a month. I was wrong. You don’t need a budget to automate; you need logic and the right free tools.
+I automate three repetitive tasks before I check email each morning. None of them cost money.
 
-Here is how I built a fully functional lead capture and notification system for zero dollars, using tools that don’t expire and don’t hide behind a paywall for basic features.
+The setup runs on a combination of free tiers and self-hosted tools I already own. Here is exactly what I use, what it costs, and how I put it together.
 
-### The Stack: What I Use
+## The tools
 
-1.  **Zapier (Free Tier):** For connecting apps. The free plan allows 100 tasks per month, which is enough for most small workflows.
-2.  **Google Sheets:** As the database. It’s free, reliable, and easy to query.
-3.  **Telegram Bot:** For instant notifications. It’s faster than email and free.
-4.  **GitHub Actions:** For scheduled tasks (like daily backups or data cleaning).
+I rely on four pieces:
 
-### The Workflow: From Form to Notification
+- **GitHub Actions**: 2,000 free minutes per month for public repositories, enough to run scheduled scripts and deploy small jobs.
+- **n8n**: Self-hosted on a Raspberry Pi I already use for other things. The community edition is free, and I run it in Docker with a simple `docker-compose.yml`.
+- **Google Apps Script**: Free with a Google account. Good for reading and writing Google Sheets, sending Gmail, and triggering on time-based triggers.
+- **Cron + Python**: A basic Linux box (an old laptop running Ubuntu) handles local file backups and log rotation with standard cron entries.
 
-Let’s say you have a simple contact form on your website (built with HTML/CSS or a free builder like Carrd). When someone submits their email, you want that data saved to a spreadsheet and a notification sent to your phone.
+Total cash spent: zero.
 
-#### Step 1: Set Up the Trigger
-I use **Zapier** as the central hub. I create a new Zap and select "Webhooks by Zapier" as the trigger. I choose the "Catch Hook" event. Zapier gives me a unique URL. I paste this URL into the `action` attribute of my HTML form.
+## A concrete workflow: price monitoring
 
-```html
-<form action="https://hooks.zapier.com/hooks/catch/12345/abcde/" method="POST">
-  <input type="email" name="email" placeholder="Enter your email" required>
-  <button type="submit">Subscribe</button>
-</form>
+The automation I trust most is a price monitor for a product page I check regularly. Instead of visiting the site manually, a Python script runs every six hours and emails me if the price drops below a threshold.
+
+Here is the step-by-step:
+
+1. **Write the scraper.** A 40-line Python script uses `requests` and `BeautifulSoup` to pull the price element from the page and compare it to a number stored in a JSON file.
+2. **Store credentials.** I keep the email password in GitHub Secrets, never in the code itself.
+3. **Create the workflow.** A `.github/workflows/price-check.yml` file tells GitHub Actions to run the script on a `schedule` cron: `0 */6 * * *`.
+4. **Send the alert.** If the condition is met, the script sends an email through SendGrid’s free tier (100 emails per day). I could also use Gmail via Apps Script if I preferred.
+5. **Commit and push.** Once the workflow file is in the repository, GitHub handles the rest. I only open the email when the price actually changes.
+
+The entire setup took about 90 minutes the first time. After that, it runs without intervention unless the website changes its HTML structure.
+
+## Another example: daily backup
+
+On the old laptop, a cron job runs at 2:00 AM every day:
+
+```
+0 2 * * * /home/user/scripts/backup.sh >> /home/user/logs/backup.log 2>&1
 ```
 
-#### Step 2: Process the Data
-In Zapier, I add an action: "Create Spreadsheet Row in Google Sheets." I connect my Google account, select the spreadsheet, and map the "email" field from the webhook to the corresponding column in the sheet.
+The bash script compresses my documents folder with `tar`, copies the archive to an external drive, and deletes backups older than 30 days. It costs nothing beyond the electricity the laptop already draws.
 
-#### Step 3: Notify Yourself
-Next, I add another action: "Send a Message in Telegram." I create a bot via BotFather on Telegram, get the chat ID, and configure the message template. Now, every time someone submits the form, I get a Telegram message with their email, and it’s also logged in Google Sheets.
+## The honest limitation
 
-### The Limitation: Rate Limits
+Free tiers come with trade-offs. The biggest one I have hit is reliability without support. When GitHub Actions changes its runner image or a website updates its markup, my scraper breaks silently. I do not get an alert unless I build one, so I have learned to add a heartbeat email—even when nothing changes—so I know the automation is still alive. The other trade-off is time: zero-cost automation usually means spending more of your own time debugging instead of paying for a managed service.
 
-The catch with free tiers is volume. Zapier’s free plan limits you to 100 tasks per month. If you get a viral post and 200 people sign up in an hour, your automation will pause until the next month. For most small businesses or solo creators, this is rarely an issue. But if you scale, you’ll eventually need to upgrade or switch to a more robust platform like Make.com (which also has a generous free tier) or build a custom solution using GitHub Actions and Python scripts.
+## What to automate first
 
-### Why This Works
-
-This setup costs $0 because:
--   **Zapier** handles the logic.
--   **Google Sheets** stores the data.
--   **Telegram** delivers the alert.
-
-No credit card required. No trial period expiring. Just pure automation.
-
-### Pro Tip: Use GitHub Actions for Scheduled Tasks
-
-If you need to run a script every day (e.g., cleaning up old rows in your spreadsheet), you can use **GitHub Actions**. It’s free for public repositories and offers 2,000 minutes per month for private repos. You can write a simple Python script that connects to your Google Sheets API, filters data, and updates the sheet. This is far more powerful than Zapier’s free tier for complex data manipulation.
-
-### Final Thoughts
-
-Automation doesn’t have to be expensive. Start small. Use free tools to solve one problem. Once you understand the flow, you can expand. The key is to not let the fear of cost stop you from starting. Build it, test it, and iterate.
+Start with a task you do manually at least twice a week. If it takes five minutes each time and you do it 10 times a month, that is 50 minutes you can reclaim. Pick one tool from the list above, write a script that handles the repetitive part, and put it on a schedule. You do not need a budget to remove drudgery from your workflow; you just need a repeatable trigger and a place to run the code for free.
