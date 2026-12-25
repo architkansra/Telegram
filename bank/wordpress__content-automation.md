@@ -1,45 +1,41 @@
 # Content automation
 
-# The Content Automation Stack I Run on 4 Hours a Week
+# My Content Automation System for Affiliate Sites
 
-I publish a blog post, a newsletter issue, and three social variants from a single idea, and the whole loop takes me about four hours a week. The rest is plumbing. I did not get there by buying a “content robot.” I got there by writing down every step I took from idea to publish, then automating only the boring ones.
+I run a few small affiliate sites that monetize through product reviews and comparisons. I do not write every post by hand. My automation pipeline takes a keyword list and publishes a formatted draft to WordPress without me opening the editor.
 
-## Step 1: Map the pipeline before touching any tool
+## What I automate and what I do not
 
-I listed 17 distinct steps from “topic idea” to “published and measured.” Nine of them were mechanical: collecting ideas, tagging them, drafting from a brief, formatting, scheduling, cross-posting, appending UTM parameters, exporting analytics, and sending a performance digest. Eight stayed human: choosing the angle, writing the hook, deciding what to cut, and anything with an opinion.
+I automate the blank-page part: research structure, first draft, H2 headers, and basic formatting. I do not automate fact-checking, affiliate link placement, or final publishing. Every draft sits in WordPress as a draft post until I review it.
 
-That split is the whole strategy. Automate the 9, protect the 8.
+## The tool stack I use
 
-## Step 2: The stack I actually use
+- **Airtable:** keyword queue with fields for target keyword, product name, affiliate program, and status.
+- **Make.com:** watches the Airtable view and runs the scenario when a record moves to "To Write."
+- **OpenAI API:** generates the article body from a saved prompt template.
+- **WordPress REST API:** creates the draft post with title, content, categories, and tags.
+- **Email:** sends me a notification when a new draft is ready for review.
 
-- **Idea bank:** a Notion database with columns for pillar, search intent, stage, and source. Every idea enters here first.
-- **Draft generation:** I feed a structured brief — audience, angle, three key points, CTA — into an LLM and ask for an outline plus a rough draft. The brief is the secret; the model fills in prose, not thinking.
-- **Editing:** a grammar checker for typos, then a manual read for voice. I always read aloud.
-- **Scheduling:** the blog goes out through WordPress’s built-in scheduler. Social variants queue in Buffer.
-- **Cross-posting:** a Make.com scenario watches the RSS feed. On new publish, it creates a newsletter draft in Mailchimp and drops three caption variants into a Google Sheet for review.
-- **Analytics:** Make pulls GA4 and Search Console data into a Google Sheet weekly, then posts a short digest to a Slack channel.
+## My monthly numbers
 
-Total tooling cost: about $45 a month. The hours saved are worth far more than that.
+I queue 40 keywords per month across my sites. Each draft costs roughly $0.10 to $0.15 in API tokens. Building the scenario took two weekends. I spend about 90 minutes per week reviewing and scheduling drafts. Without automation, writing 40 posts at that length would take me roughly 20 to 25 hours.
 
-## Step 3: The brief template that makes drafts usable
+## The workflow, step by step
 
-The model is only as good as the input. My brief is six lines:
+1. I add a row to Airtable with the keyword, product name, and affiliate program. The status defaults to "To Write."
+2. Make.com polls that Airtable view every hour. When it finds a new record, it triggers the scenario.
+3. The scenario sends a prompt to the OpenAI API. The prompt asks for an 800-word review with an introduction, three H2 sections, a pros-and-cons list, a verdict, and a bracketed placeholder where the affiliate link goes.
+4. Make.com receives the response, strips markdown that WordPress does not need, and formats the text as HTML.
+5. The scenario calls the WordPress REST API to create a post with the status set to "draft." It assigns the category based on the product niche.
+6. Make.com sends me an email with the post title and a link to the WordPress draft.
+7. I open the draft, insert the affiliate link, verify product claims, adjust the tone, and click publish or schedule.
 
-1. Audience and their problem
-2. One sentence angle
-3. Three supporting points, each with a specific example or number
-4. One honest limitation or trade-off to include
-5. Target length and format
-6. CTA
+## The honest trade-off
 
-Without line 4, the output sounds like a brochure. With it, the draft already contains the “real practitioner” texture I want, and my editing pass shrinks from an hour to about fifteen minutes.
+The automation saves me from staring at a blank screen, but it does not remove editing work. The drafts often contain generic phrasing and occasional factual errors about product specs. I spend nearly as much time fact-checking and rewriting as I save on initial drafting. If you publish without reviewing, your site will read like every other automated affiliate site, and readers will leave without clicking.
 
-## Step 4: The human pass I never skip
+## How I keep it sustainable
 
-Automation handles volume; it does not handle judgment. Every post gets a fifteen-minute human edit where I check three things: does the opening sound like me, are the numbers real and sourced, and is there at least one point I would push back on. If a draft has no pushback, I rewrite until it does.
+I batch keywords by product category so the tone stays consistent across a group of posts. I keep a library of prompt templates—one for product reviews, one for comparisons, one for listicles—so I am not rewriting instructions every time. I also set a hard cap of 40 posts per month per site. More than that, and the review queue becomes a bottleneck instead of a backup.
 
-## The trade-off I live with
-
-Speed costs nuance. Automated drafts are competent and flat. They will never produce the weird specific anecdote that makes a post memorable, and they will happily hallucinate a plausible statistic. My rule: the model writes scaffolding; I write the load-bearing walls. When I violate that rule — usually when I am tired and accept a draft as-is — the post underperforms and I can always tell which one it was.
-
-If you try this, start with one piece of the pipeline, not all nine. Automate scheduling first. Then cross-posting. Then drafting. Each layer you add should buy back time you spend on the writing itself, not replace it.
+Content automation works best when it handles volume while you handle quality. The system publishes the drafts; you decide which ones deserve to go live.
