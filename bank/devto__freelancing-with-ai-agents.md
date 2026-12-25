@@ -1,11 +1,62 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# How I Use AI Agents to Run a Solo Freelance Practice
 
-I use a suite of AI agents to handle repetitive client tasks, from data entry to draft generation. The core agent runs on LangChain with OpenAI's GPT‑4, connected via the official API. I feed it structured prompts that include CSV templates, and it returns formatted markdown within seconds. In my workflow, the agent processes a typical batch of about 12 client requests, cutting my manual effort by roughly 15 %. I track the output in a Notion database that logs prompt version, response time, and revision count; the average response time is under 3 seconds per request.
+I run a one-person freelance development practice, and I use AI agents as a very small, very obedient operations team. Not as a developer replacement. They handle the boring, repeatable parts of client work so I can spend my hours on architecture, edge cases, and the conversations that actually win trust.
 
-For project management, I rely on GitHub Projects with issue templates that automatically create a new issue when a client message is posted to a designated Slack channel. A webhook triggers a Zapier step that assigns the issue, sets the due date, and notifies me via email. This automation has reduced the time I spend on admin overhead by approximately 20 %. I also use Stripe to generate invoices directly from the AI‑generated summary of work completed; the integration saves me about 5 minutes per invoice.
+My typical project range is $1,200 to $4,000. Before I added agents, I was spending 10 to 14 hours per week on intake, scoping, status updates, and invoice chasing. That number is now closer to 4 hours. The agents did not make me faster at writing code. They made the business around the code cheaper to run.
 
-Prompt engineering is a concrete skill I have honed. I maintain a library of 200+ reusable prompts, each stored as a JSON file with a clear description, input schema, and expected output format. Before deploying a new prompt, I run a quick validation script that checks for required fields and sanitizes any user‑provided data. This practice has increased the consistency of AI output, allowing me to deliver a higher‑quality product with fewer revisions.
+## What I delegate
 
-A realistic limitation I have encountered is the need for human oversight. While the agents can generate large volumes of content quickly, the output often lacks the nuanced voice that my clients expect. I must spend additional time editing and polishing each piece, which re‑introduces a manual step that offsets some of the time saved. Balancing automation speed with quality control remains the key trade‑off in my freelancing practice.
+I only delegate tasks with a clear input, a clear output, and an obvious failure mode.
+
+- **Lead triage.** Inbound messages get scored from 1 to 5 based on budget, timeline, and whether the requested stack matches what I actually do. A score of 3 or lower gets a polite decline drafted for my approval. A score of 4 or 5 gets a reply with two or three clarifying questions.
+- **Proposal drafting.** After a call, I paste my notes into a prompt with a fixed template: scope, milestones, exclusions, assumptions, price. The agent produces a first draft. I still rewrite the pricing logic and the exclusions section every time.
+- **Status summaries.** At the end of a work session, I feed the agent a git log and task list. It produces a client-friendly update with completed items, blockers, and next steps.
+- **Invoice follow-up.** Unpaid invoices older than 14 days trigger a reminder draft. Nothing is sent without my click.
+- **Test scaffolding.** I ask for unit tests around existing functions, then review them line by line. This is the only code-generation task I let an agent touch, and only because tests are easy to verify.
+
+## What I do not delegate
+
+I do not let an agent write production business logic, touch deployment pipelines, or make architectural decisions. I also do not let it reply to clients without approval. The agent is an assistant with a keyboard, not a partner with authority.
+
+## My setup
+
+The stack is intentionally boring:
+
+- A self-hosted n8n instance for workflow orchestration
+- Python 3.11 for small glue scripts
+- PostgreSQL for storing leads, proposals, and invoice state
+- The OpenAI API for language tasks
+- GitHub Actions for running tests and linting
+- Stripe for billing
+
+Monthly cost for the agent layer is roughly $40 in API usage plus a few hours of maintenance. The return is about 6 to 10 hours of administrative time per week, which at my rates is worth far more than the cost.
+
+## A concrete example
+
+A client wants a small internal dashboard. My old process looked like this:
+
+1. Read the email.
+2. Reply with questions.
+3. Wait.
+4. Write a proposal from scratch.
+5. Build the app.
+6. Manually write status emails.
+7. Chase the invoice.
+
+My current process:
+
+1. The lead triage agent scores the email and drafts my reply.
+2. I answer the client's follow-up questions.
+3. The proposal agent turns my call notes into a structured scope document.
+4. I adjust milestones and price, then send.
+5. I build the app, with the agent generating tests around utility functions.
+6. The status agent turns my end-of-day notes into a client update.
+7. The billing agent drafts reminders if payment is late.
+
+The code work is the same. The difference is that I am not also acting as my own receptionist, copywriter, and bookkeeper.
+
+## Guardrails that keep this safe
+
+Agents are confident in
