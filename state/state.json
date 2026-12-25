@@ -32,11 +32,11 @@
   "last_commit": "aa2f7a97e039668ce45bf63c4436e4b5b622796a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Close Your Eyes to Take a Photo With Your Eyes Open [devchallenge]",
+    "topic": "\u092d\u093e\u0930\u0924 \u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f \u0915\u094d\u0930\u093f\u0915\u0947\u091f \u0938\u0902\u0918",
     "until": 0,
-    "started_by": "stars_paid_media",
+    "started_by": "devto",
     "used_by": [
-      "stars_paid_media"
+      "devto"
     ]
   },
   "topic_blocklist": {
