@@ -1,24 +1,3 @@
-{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2026-12-24T21:51:58Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T21:52:26Z"}
-{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-24T21:52:26Z"}
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-24T21:53:48Z"}
-{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-24T21:53:48Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T21:54:13Z"}
-{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-24T21:54:13Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T21:54:37Z"}
-{"type": "survival_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2026-12-24T21:54:37Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-24T21:54:37Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-24T21:54:37Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T21:54:37Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-24T21:54:38Z"}
-{"type": "topic_refetch", "id": "telegraph", "work": "telegraph", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-24T21:54:38Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Google AI lead resigns, calls for development slow - 6h window, sab content works isko use karenge", "ts": "2026-12-24T21:54:38Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T21:55:58Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-24T21:55:58Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Google AI lead resigns, calls for development slowdown to st) - post BLOCK", "ts": "2026-12-24T21:55:58Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Google AI lead resigns, calls for development slow", "ts": "2026-12-24T21:55:58Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Google AI lead resigns, calls for development slow", "ts": "2026-12-24T21:55:58Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-24T21:56:22Z"}
 {"type": "survival_bake_reject", "id": "telegraph", "work": "telegraph", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2026-12-24T21:56:22Z"}
 {"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: BJP MP Baijayant Panda introduces Bills on AI deep - 6h window, sab content works isko use karenge", "ts": "2026-12-24T21:56:22Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 23/40, queue total 7, bank total 5", "ts": "2026-12-24T21:56:43Z"}
@@ -398,3 +377,24 @@
 {"type": "approval_needed", "id": "hashnode", "work": "hashnode", "detail": "poster: ⚠️ Post FAIL (agle run me retry): Hashnode article: A Sonnet for Another Machine", "ts": "2026-12-25T00:34:34Z"}
 {"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 1/6", "ts": "2026-12-25T00:34:34Z"}
 {"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 2/6", "ts": "2026-12-25T00:34:44Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-25T00:41:47Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-25T00:41:47Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-25T00:41:47Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-25T00:41:47Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Backdoor in upstream anacron since Dec 2025 - 6h window, sab content works isko use karenge", "ts": "2026-12-25T00:41:56Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-25T00:42:04Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: Backdoor in upstream anacron since Dec 2025) - post BLOCK", "ts": "2026-12-25T00:42:05Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Backdoor in upstream anacron since Dec 2025", "ts": "2026-12-25T00:42:05Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Backdoor in upstream anacron since Dec 2025", "ts": "2026-12-25T00:42:05Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI tools for passive income", "ts": "2026-12-25T00:42:07Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-25T00:42:07Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-25T00:42:07Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-25T00:42:07Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-25T00:42:07Z"}
+{"type": "brain_topic_gen", "id": "hashnode", "work": "hashnode", "detail": "brain ne bilkul naye topics bane: an-automated-portfolio-rebalancer-that-executes-tr", "ts": "2026-12-25T00:42:08Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: an-automated-portfolio-rebalancer-that-executes-tr - 6h window, sab content works isko use karenge", "ts": "2026-12-25T00:42:08Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-25T00:42:10Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: an-automated-portfolio-rebalancer-that-executes-trades-when-) - post BLOCK", "ts": "2026-12-25T00:42:10Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: an-automated-portfolio-rebalancer-that-executes-tr", "ts": "2026-12-25T00:42:10Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): an-automated-portfolio-rebalancer-that-executes-tr", "ts": "2026-12-25T00:42:10Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2026-12-25T00:42:12Z"}

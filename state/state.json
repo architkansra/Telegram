@@ -32,7 +32,7 @@
   "last_commit": "4a9e89b5d5598abd72812af8a3958bad53af838c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0b87\u0ba8\u0bcd\u0ba4\u0bbf\u0baf\u0bbe \u0ba4\u0bc7\u0b9a\u0bbf\u0baf \u0b95\u0bbf\u0bb0\u0bbf\u0b95\u0bcd\u0b95\u0bc6\u0b9f\u0bcd \u0b85\u0ba3\u0bbf - \u0b87\u0bb2\u0b99\u0bcd\u0b95\u0bc8 \u0ba4\u0bc7\u0b9a\u0bbf\u0baf \u0b95\u0bbf\u0bb0\u0bbf\u0b95\u0bcd\u0b95\u0bc6\u0b9f\u0bcd \u0b85\u0ba3\u0bbf",
+    "topic": "an-automated-portfolio-rebalancer-that-executes-trades-when-gumroad-sales-drop-1",
     "until": 0,
     "started_by": "hashnode",
     "used_by": [
@@ -176,7 +176,9 @@
     "google-bets-big-on-chips-with-search-revenue-under-pressure-": 1798154757.227798,
     "earthquake-today-kangra-himachal-pradesh": 1798154784.7491443,
     "how-i-made-a-python-file-locker-that-fights-back-python": 1798154865.5174208,
-    "the-bizarre-wedding-where-ai-agents-kissed-danced-and-got-ba": 1798157715.5641556
+    "the-bizarre-wedding-where-ai-agents-kissed-danced-and-got-ba": 1798157715.5641556,
+    "backdoor-in-upstream-anacron-since-dec-2025": 1798159325.3615263,
+    "an-automated-portfolio-rebalancer-that-executes-trades-when-": 1798159330.8186195
   },
   "warmup": {
     "last_run": "2026-12-25 00:12",
