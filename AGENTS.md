@@ -6,6 +6,16 @@
 3. `git status` + latest commits dekh — repo ka real state hi source of truth hai,
    chat history NAHI
 
+## Spec Kit mandatory coding rule
+Har code, config, test, ya bot-workflow change me installed Spec Kit ka relevant
+`/speckit-*` skill use karna mandatory hai. Feature ke liye
+`/speckit-specify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement` →
+`/speckit-converge` use karo. Chhoti fix ke liye bhi lightweight spec + ordered
+tasks record karo, phir implement aur converge karo; sirf code likhkar skip mat karo.
+Ambiguity ya quality risk ho to `/speckit-clarify`, `/speckit-checklist`, aur
+`/speckit-analyze` bhi use karo. Skill unavailable ho to pehle use install/enable
+karo; user ki explicit exception ke bina Spec Kit skip mat karo.
+
 ## Root-cause chain rule
 Koi bhi fix karne se pehle asli failure dekho (log/test/repro), guessed symptom fix
 mat karo. Har fix ke baad wahi failing check dobara chalao.
