@@ -32,12 +32,11 @@
   "last_commit": "46d8e95d35b9f47c9973a991934c9c133ef7a479",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Hyderabad medical college student booked for allegedly creating AI-morphed images of female students - The South First",
+    "topic": "Safety tests for powerful models, role-based duties, liabilities among AI consultation agenda - ET Enterprise AI",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "hashnode",
     "used_by": [
-      "wordpress",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -91,7 +90,8 @@
     "ai-talent-in-india-to-grow-to-over-12-50-lakh-professionals-": 1798262946.1428757,
     "i-was-learning-programming-wrong-for-4-years-productivity": 1798266689.0903578,
     "it-looks-like-a-game-but-it-s-an-experiment-interviewing-my-": 1798267210.0990605,
-    "hyderabad-medical-college-student-booked-for-allegedly-creat": 1798268464.0354824
+    "hyderabad-medical-college-student-booked-for-allegedly-creat": 1798268464.0354824,
+    "safety-tests-for-powerful-models-role-based-duties-liabiliti": 1798268739.3216476
   },
   "warmup": {
     "last_run": "2026-12-26 06:44",
