@@ -1,50 +1,56 @@
 # Automation merch quote
 
-## Automation Merch Quote: A Step‑by‑Step Guide
+# Automation Merch Quote Design Guide
 
-I create automation merch quotes for an online‑earning system that sells designs on Pinterest. The process is repeatable and can be executed at any time without relying on trends.
+## Overview  
+I design automation merch quotes for Pinterest pins using a repeatable workflow that balances visual impact with brand consistency. The process works whether the pin is created today or months later, because it relies on timeless tools and principles.
 
-### 1. Define the product and canvas size  
-I start with a standard 1080 × 1080 px square canvas in Canva (free version). This size works for both t‑shirt mockups and square pin images.
+## Step‑by‑Step Process  
 
-### 2. Choose a color palette  
-I use a limited palette to keep the design cohesive:  
-- Dark navy: **#2C3E50**  
-- Accent red: **#E74C3C**  
-- Light background: **#F5F5F5**  
+1. **Set Up the Canvas**  
+   - Open Canva (or Adobe Photoshop) and create a custom size of **1080 × 1920 px**. This vertical ratio fits Pinterest’s recommended pin dimensions without cropping.  
 
-Selecting these colors in Canva’s “Brand Kit” ensures consistency across all products.
+2. **Choose a Quote**  
+   - I select a concise statement that conveys the core benefit of automation, typically **8–12 words**.  
+   - Example: “Automate Your Income, Multiply Your Freedom.”  
 
-### 3. Write the quote text  
-I craft a short, memorable line that conveys the automation theme. Example:  
+3. **Select Typography**  
+   - Font: **Montserrat Bold** for the main quote, **Montserrat Regular** for any subtitle.  
+   - Size: **48 pt** for the primary text, **28 pt** for secondary lines.  
+   - Line spacing: **1.2** to keep the text airy.  
 
-> “Work smarter, earn faster – automation is the new hustle.”  
+4. **Apply Brand Colors**  
+   - Primary color (hex #0A74DA) for the main quote.  
+   - Secondary color (hex #F5A623) for the subtitle or accent underline.  
+   - Background: pure white (#FFFFFF) to ensure high contrast on all devices.  
 
-I keep the text under 30 characters so it remains legible on small items like mugs.
+5. **Add Visual Elements**  
+   - Insert a simple line graphic (2 px thickness) in the secondary color, positioned 100 px below the quote.  
+   - Optional: a small icon of a gear (SVG format) placed in the top‑right corner, sized at **80 × 80 px**.  
 
-### 4. Set the profit margin  
-My standard profit margin is **35 %** of the base cost. For a t‑shirt that costs **$8** to produce, the selling price becomes **$10.80**. I calculate this in a simple spreadsheet:  
+6. **Fine‑Tune Alignment**  
+   - Center the quote horizontally.  
+   - Align the subtitle left‑justified with a 150 px margin from the left edge.  
+   - Use Canva’s “Position” tool to ensure the gear icon sits exactly **30 px** from the top and right edges.  
 
-| Item | Base Cost | Profit Margin | Sale Price |
-|------|-----------|---------------|------------|
-| T‑shirt | $8 | 35 % | $10.80 |
-| Mug | $5 | 35 % | $6.75 |
-| Tote | $6 | 35 % | $8.10 |
+7. **Export Settings**  
+   - Download as **PNG** with “Transparent background” disabled.  
+   - Ensure the file size stays under **2 MB** for quick loading on Pinterest.  
 
-### 5. Apply the design elements  
-- **Font**: Roboto Bold, size 48 pt, centered.  
-- **Background**: Light gray (#F5F5F5) with a subtle texture.  
-- **Accent**: The word “automation” is highlighted in the accent red (#E74C3C).  
+## Concrete Tools & Numbers  
 
-I spend roughly **15 minutes** on this stage, adjusting spacing until the layout feels balanced.
+| Tool | Purpose | Specific Settings |
+|------|---------|-------------------|
+| Canva | Canvas creation & layout | 1080 × 1920 px, 300 dpi |
+| Montserrat Font | Typography | Bold 48 pt, Regular 28 pt |
+| Hex #0A74DA | Primary text color | RGB 10,116,219 |
+| Hex #F5A623 | Accent color | RGB 245,166,35 |
+| PNG export | Final file | <2 MB, 8‑bit color depth |
 
-### 6. Export and test  
-I export the final design as a PNG with a transparent background. I then upload the file to a mockup generator (Placeit) to preview it on a t‑shirt, mug, and tote. The preview confirms that the text remains crisp at 1080 × 1080 px.
+## Honest Limitation / Trade‑Off  
 
-### 7. Publish the pin  
-I create a Pinterest pin using the same 1080 × 1080 px image, add a concise description (“Automation merch quote for passive income”), and schedule it for publishing. The pin can be reused months later without any loss of relevance.
+The main trade‑off is **space versus readability**. Because the pin must remain visually clean, longer quotes risk crowding the design, which can diminish legibility on mobile screens. I therefore keep the quote short and rely on supporting graphics to convey additional context.
 
----
+## Closing Note  
 
-#### Honest limitation / trade‑off  
-The main trade‑off is the **manual proof step**: I must verify each design for brand consistency, which adds about **5 minutes** per item. This extra time reduces overall throughput but ensures the quote looks professional across all product types.
+By following these exact steps — canvas size, font choices, color codes, and alignment rules — I produce automation merch quotes that stay effective regardless of when the pin is viewed. The workflow is repeatable, requires only free or widely available tools, and delivers a professional look that aligns with brand standards while acknowledging the practical limitation of text length.
