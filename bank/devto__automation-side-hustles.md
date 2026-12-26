@@ -1,85 +1,64 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Selling Small Automations: Three Side Hustles I Actually Built
 
-I have built several automation side hustles that generate steady extra income. Below is a practical guide that shows what I did, the tools I used, and the results I achieved.
+The first automation I sold was a 12-line Python script that renamed and resized 4,000 product images for an Etsy shop owner. I charged $300. It took me three hours to write and two weeks to find the client.
 
-## Choosing a Viable Idea  
+That project taught me something useful: people do not pay for code. They pay for the removal of a repetitive, annoying task. Since then, I have run three automation side hustles using mostly no-code tools and a few custom scripts. Here is what each one looked like, what I charged, and where they broke down.
 
-The first step was to find a niche where repetitive manual work existed. I looked for tasks that required copying data from one site and pasting it into another, or for content that needed to be posted on a regular schedule. One of my early projects involved extracting product listings from an e‑commerce site and inserting them into a Shopify store. Another project was creating a Twitter bot that posted curated articles at set intervals.
+## 1. Productized Lead Enrichment for Agencies
 
-## Setting Up the Automation  
+I built this for boutique marketing agencies that buy lead lists but still have to manually find decision-maker emails.
 
-### 1. Define the workflow  
+**Stack:** n8n (self-hosted on a $6/mo VPS), Apollo.io API, Google Sheets, Slack
 
-- **Extract data** from a source webpage.  
-- **Transform** the data into the required format.  
-- **Insert** the data into a target platform (e.g., a store, a spreadsheet, a social‑media account).  
+**Workflow:**
+1. A sales rep adds a company domain to a Google Sheet.
+2. n8n watches the sheet for new rows.
+3. It calls Apollo to enrich the domain and pull employee names.
+4. It filters for job titles containing "Founder," "Marketing," or "Growth."
+5. It posts the result to a Slack channel and writes the email back to the sheet.
 
-### 2. Choose a programming language  
+**Pricing:** $400 setup fee, $120/mo per client for maintenance and API credits.
 
-I selected Python because of its extensive libraries for web scraping and API interaction.  
+**Build time:** About 10 hours total, mostly debugging Apollo rate limits.
 
-### 3. Install required packages  
+**Outcome:** I signed two clients at one point, giving me $240 in monthly recurring revenue. The setup fee covered my time; the monthly fee covered the VPS and API costs with a small margin.
 
-```bash
-pip install requests beautifulsoup4 pandas
-```
+## 2. Automated Client Reporting for Freelancers
 
-- **requests** handles HTTP requests.  
-- **beautifulsoup4** parses HTML and extracts elements.  
-- **pandas** formats data for insertion into spreadsheets or databases.  
+I sold this to freelance SEOs and paid media managers who spent Friday afternoons copying numbers into slide decks.
 
-### 4. Write the scraping script  
+**Stack:** Google Looker Studio, Google Sheets, Make.com, Gmail API
 
-```python
-import requests
-from bs4 import BeautifulSoup
-import pandas as pd
+**Workflow:**
+1. Make pulls data from Google Search Console and Facebook Ads every Monday morning.
+2. It aggregates the metrics into a Google Sheet.
+3. Looker Studio reads the sheet and renders a dashboard.
+4. Make generates a PDF snapshot and emails it to the client with a personalized subject line.
 
-url = "https://example.com/products"
-response = requests.get(url)
-soup = BeautifulSoup(response.text, "html.parser")
-items = []
+**Pricing:** $350 one-time implementation, $60/mo hosting and email delivery.
 
-for product in soup.select(".product-card"):
-    name = product.select_one(".product-title").get_text(strip=True)
-    price = float(product.select_one(".price").get_text(strip="$"))
-    items.append({"name": name, "price": price})
+**Build time:** Roughly 8 hours, plus 2 hours per client to connect their ad accounts.
 
-df = pd.DataFrame(items)
-df.to_csv("products.csv", index=False)
-```
+**Outcome:** Three clients paid the setup fee. Two stayed on the monthly plan. This was the easiest to sell because the deliverable felt tangible—a PDF report landing in their inbox—but it required the most hand-holding during onboarding.
 
-The script pulls product names and prices, stores them in a CSV file, and can be run on a schedule using a simple cron job (or any task scheduler).
+## 3. Cross-Posting Automation for Creators
 
-### 5. Automate insertion  
+I built this for a small group of newsletter writers who wanted to publish once and appear on Twitter, LinkedIn, and Threads without logging into each platform.
 
-For the Shopify integration I used the official Shopify Python API client:
+**Stack:** Make.com, RSS feeds, Twitter API v2, LinkedIn API, Threads API, Airtable
 
-```python
-from shopify import ShopifyResource, Session
+**Workflow:**
+1. A new item hits the creator's RSS feed.
+2. Make parses the title, link, and excerpt.
+3. It checks Airtable to see which platforms are enabled for that creator.
+4. It formats platform-specific versions (thread vs. single post vs. long-form) and schedules them.
 
-session = Session("YOUR_API_KEY", "YOUR_PASSWORD", "YOUR_STORE_NAME.myshopify.com")
-product = ShopifyResource("Product")
-product.create({"Title": "Extracted Product", "BodyHtml": "Price: $12.34", "Vendor": "Automated"})
-```
+**Pricing:** $250 setup, $40/mo per creator.
 
-I set the script to run nightly, so new listings appear automatically in the store without any manual effort.
+**Build time:** About 15 hours, mostly because LinkedIn's API approval process is slow.
 
-## Results  
+**Outcome:** I had four creators on this at its peak. It generated $160/mo, but platform API changes broke the LinkedIn connection twice, requiring emergency fixes.
 
-- **Time saved:** The manual process previously took about 6 hours each week; after automation it dropped to less than 30 minutes of oversight per week.  
-- **Revenue generated:** The product‑listing automation contributed $350 in the first month, and the Twitter bot added $200 in the same period.  
-- **Scalability:** Adding a new source required only a few lines of code; the same workflow handled multiple sources simultaneously.
-
-## Tools and Platforms I Use  
-
-- **Python 3.11** – the core language.  
-- **GitHub Actions** – for continuous integration and automated deployment of scripts.  
-- **Zapier** – for connecting the CSV output to a Google Sheet without writing additional code.  
-- **Make.com** – for visual workflow automation when linking APIs.  
-
-## One Honest Limitation  
-
-The biggest trade‑off is the initial learning curve. Setting up reliable web scrapers requires
+## The Hon
