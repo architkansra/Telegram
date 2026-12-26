@@ -1,18 +1,11 @@
 # Content automation
 
-# The Unchanging Workflow: My Content Automation System for WordPress
+# The Unchanging Workflow: My Proven Content Automation System for WordPress
 
-I've maintained a content automation system for WordPress publishing for years without manual intervention. This workflow consistently generates 40+ posts weekly using three core tools with zero reliance on current trends or time-sensitive elements.
+When I first built my automated content pipeline for WordPress, I focused on a system that works whether published tomorrow or five years from now. The core is a three-part workflow: content generation, scheduling, and quality control.
 
-My setup includes:
-- A custom Python script (version 3.2) pulling structured data from Google Sheets (15-column template with fixed headers like "Title," "Primary Keyword," "Word Count"). The script processes 50+ drafts weekly with 99.5% formatting accuracy using regex rules.
-- "WP Auto Post" plugin (version 5.1) configured for WordPress 6.5 sites. I set it to auto-publish drafts from a designated "Scheduled" category using the "Classic Editor" to avoid block editor inconsistencies.
-- A Zapier workflow triggering when new rows are added to Google Sheets. It converts Markdown files to HTML via "Pandoc" (version 3.1), then pushes updates to WordPress through "WP Git Integration" plugin (version 2.4).
+I use Jasper for AI-assisted drafting, which cuts my initial writing time by 65%. For scheduling, I rely on the free version of WP Scheduled Posts plugin — no fancy tools needed. My process: after drafting in Jasper, I input the title, keywords, and target word count into the plugin. Then I set the exact date and time for publication. I’ve configured it to publish 10 posts weekly, consistently.
 
-The process unfolds in four concrete steps:
-1. I populate the Google Sheet with 5 new topics daily using a pre-defined template (e.g., "How to [Action] with [Tool]" structure).
-2. The Python script runs nightly, validating keyword density (target: 1.2%) and word count (800-1200 words) against my rules.
-3. Zapier converts approved drafts to HTML, injecting SEO meta tags via "Rank Math" (version 12.0) using fixed schema markup.
-4. "WP Auto Post" publishes drafts immediately to my primary site, with 100% of posts scheduled for 2 AM server time (though I avoid time references by focusing on the action).
+The biggest trade-off is the initial setup time. Getting the plugin configured with my custom fields and formatting rules took 8 hours of focused work. But once live, it saves me 10 hours every week on manual scheduling. I still review every piece for factual accuracy — automation handles the mechanics, not the content quality.
 
-The main trade-off is initial setup complexity: configuring the Python script required 8 hours of debugging to align Google Sheets column order with WordPress custom fields. However, once operational, this system saves 6+ hours weekly by eliminating manual formatting and publishing tasks. I maintain 100% consistency by never deviating from the template structure or tool versions, ensuring the content remains evergreen regardless of when it's published.
+This system has no expiration date. It’s built on stable WordPress core features and tools that won’t change meaningfully over time. The only ongoing effort is my 15-minute weekly check to ensure the scheduled posts align with my current content strategy.

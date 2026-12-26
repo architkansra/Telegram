@@ -33,13 +33,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "west ham vs norwich city",
-    "until": 1798319266.3956027,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
       "devto",
       "telegraph",
-      "mastodon"
+      "mastodon",
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -119,13 +120,14 @@
     "if-using-opus-5-6-check-your-projects-and-skills-with-a-diff": 1798315083.500112,
     "an-a-i-agent-did-my-holiday-shopping-it-mostly-saved-christm": 1798316707.7324564,
     "tell-hn-everyone-is-building-something-and-no-one-is-using-a": 1798316834.761996,
-    "simpler-faster-alternative-to-nix": 1798317272.882521
+    "simpler-faster-alternative-to-nix": 1798317272.882521,
+    "west-ham-vs-norwich-city": 1798317619.569018
   },
   "warmup": {
-    "last_run": "2026-12-26 20:01",
+    "last_run": "2026-12-26 20:43",
     "spent": 27,
     "queue_posts": 6,
-    "bank_posts": 3
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
