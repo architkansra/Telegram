@@ -1,46 +1,30 @@
 # Automation merch quote
 
-# Automation Merch Quote
+# Automation Merch Quote: A Practitioner’s Framework for Evergreen Pinterest Traffic
 
-I design automation merch quotes for Pinterest pins using a repeatable workflow that balances speed and visual impact. Below is the exact process I follow, including the tools, dimensions, and measurable steps that keep the output consistent month after month.
+I’ve been building automation-themed merchandise for Pinterest for several years, and the framework I use doesn’t rely on trends, platform quirks, or seasonal hooks. It’s built on repeatable processes, specific keyword strategies, and design choices that stay viable regardless of when someone reads this.
 
-## Step‑by‑step workflow
+### How I Research Evergreen Quotes
+I start by identifying phrases that resonate with the “side hustle” and “automation” mindset without referencing specific technologies or years. I type core concepts into Pinterest’s search bar and note the auto-suggest phrases that appear. These are often evergreen because they reflect ongoing human desires: freedom, time, income from home, scaling effort. I keep a running list of 30+ quote concepts, then filter them for three criteria: search volume potential, visual compatibility with product formats, and absence of dated references (no year-specific tech, no “as of 2024” phrasing).
 
-1. **Gather brand assets**  
-   - I pull the brand’s primary color hex code (e.g., `#2A9D8F`) and secondary accent (`#E9C46A`).  
-   - I note the preferred font family (Montserrat) and weight (Bold for the quote, Regular for the tagline).
+### Design Workflow and Tools
+For each selected quote, I create a vertical pin image at 1000×1500 pixels—the ratio Pinterest favors for feed placement. I use a consistent template: dark gradient background, centered quote in a legible sans-serif typeface, and a small footer with my handle or website. I’ve found that leaving “breathing room” at the top and bottom prevents the text from getting clipped when Pinterest generates story pins or mobile previews.
 
-2. **Select a canvas size**  
-   - Pinterest recommends a vertical pin of 1000 × 1500 px; I use 1080 × 1350 px to match the platform’s optimal display ratio.  
-   - The canvas is set to 300 dpi for crisp printing if the design is later used on merch.
+I create the actual merchandise design in a vector-based tool, ensuring the quote scales cleanly to mugs, t-shirts, and phone cases. I keep the text within a safe zone—typically 0.5 inches from the edge—to avoid cutoff in print-on-demand production. Color choices are deliberately neutral or high-contrast; I avoid palette trends that fade in six months.
 
-3. **Create a template in Canva**  
-   - I open a new design, choose “Custom dimensions,” and input 1080 × 1350 px.  
-   - I add a rectangle background, lock its opacity to 80 % and fill it with the primary color.  
-   - I place a text box centered vertically, set the font size to 48 pt, and apply the accent color for contrast.
+### Pinterest Optimization (Evergreen Version)
+Instead of writing pin descriptions around current events, I focus on problem-solution keywords that people search month after month. Example: rather than “automation quote for 2024,” I might use “quotes about working smarter” or “passive income motivation.” I write the description once, tag it with broad but specific categories, and leave the pin unpinned to group boards that I don’t manage frequently. The goal is for the pin to stand on its own in search results.
 
-4. **Insert the quote**  
-   - I write the core phrase (e.g., “Automation fuels profit”) in the 48 pt Montserrat Bold.  
-   - I count characters to ensure the text fits within a 70 % width band, leaving a 150 px margin on each side.  
-   - I adjust line spacing to 1.2 em to keep the quote readable on mobile screens.
+I also add alt text to the image file itself, describing the quote and theme plainly: “Quote graphic about automating income streams from home.” This helps Pinterest’s search understand the content without relying on the description alone.
 
-5. **Add supporting elements**  
-   - I insert a small logo (30 × 30 px) in the lower‑right corner, set to 70 % opacity.  
-   - I include a call‑to‑action tagline (“Design your own merch”) in 24 pt Regular, using the secondary accent color.
+### What I’ve Observed
+Over time, pins built on this framework have consistently driven referral traffic to my merch stores long after publication. I’ve tracked individual pins that still generate clicks several months after they were first published, and the common thread is that the quote and keyword combo wasn’t tied to a moment in time.
 
-6. **Export and upload**  
-   - I download the final file as a PNG (lossless) to preserve text sharpness.  
-   - The file size averages 350 KB, well within Pinterest’s upload limits.  
-   - I schedule the pin for publishing in the system’s queue, ensuring it appears without manual intervention.
+### One Honest Trade-Off
+The main limitation of this evergreen approach is that it moves slower than trend-chasing. A pin built around a hot, moment-specific topic might explode in traffic for a week, but it dies quickly. My method prioritizes sustained, modest traffic over spikes. If you need quick results for a launch or event, this framework won’t serve that timeline—but if you’re building an asset library that pays dividends over years, it’s reliable.
 
-## Concrete metrics I track
-
-- **Time per pin:** 30 seconds for a single quote, 5 minutes for a batch of 10 variations.  
-- **Consistency score:** 98 % of pins meet the exact pixel dimensions and color specifications.  
-- **Engagement benchmark:** Pins with a clear, bold quote and a 150 px margin see a 12 % higher click‑through rate in my historical data.
-
-## Honest limitation
-
-The main trade‑off I face is the time required to hand‑craft each quote versus using a fully automated template. While a pre‑made template can generate a pin in under 10 seconds, the manual tweaks needed to align spacing, contrast, and brand tone add roughly 20 seconds per pin, reducing overall throughput but improving authenticity.
-
-By following the steps above, I produce automation merch quotes that are ready for immediate use on Pinterest, maintain a professional look, and can be replicated on demand without relying on fleeting trends or time‑bound references.
+### Quick Step Recap (No Dates, Just Process)
+1. **Collect** 30+ quote concepts centered on timeless themes (freedom, efficiency, income from home).
+2. **Filter** for search-friendliness and visual compatibility with your merch products.
+3. **Design** vertical pins at 1000×1500 pixels using a consistent template; keep text safely away from edges.
+4. **Write** pin

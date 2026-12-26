@@ -32,13 +32,11 @@
   "last_commit": "d3b702fe4127ae58266be6f182a24a2a6657bf8a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Iran threatens US AI infrastructure if war resumes. What is at stake? - Al Jazeera",
+    "topic": "AI talent in India to grow to over 12.50 lakh professionals by 2027, IT sector remains net hirer - cfo.economictimes.indiatimes.com",
     "until": 0,
-    "started_by": "telegram_channel",
+    "started_by": "bluesky",
     "used_by": [
-      "telegram_channel",
-      "devto",
-      "hashnode"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -89,13 +87,16 @@
     "pyaar-ka-pressure-cooker": 1798252338.313536,
     "nagaland-lottery-result": 1798253669.548294,
     "free-coffee-for-anyone-who-doesn-t-ask-discuss": 1798257525.9085908,
-    "iran-threatens-us-ai-infrastructure-if-war-resumes-what-is-a": 1798262373.3445628
+    "iran-threatens-us-ai-infrastructure-if-war-resumes-what-is-a": 1798262373.3445628,
+    "ai-girlfriends-vs-sophie-rain-after-earning-121m-onlyfans-cr": 1798262632.4958613,
+    "ai-threats-reshape-cyber-insurance-as-banks-seek-wider-cover": 1798262856.1098776,
+    "ai-talent-in-india-to-grow-to-over-12-50-lakh-professionals-": 1798262946.1428757
   },
   "warmup": {
-    "last_run": "2026-12-26 04:43",
-    "spent": 3,
-    "queue_posts": 2,
-    "bank_posts": 0
+    "last_run": "2026-12-26 05:32",
+    "spent": 27,
+    "queue_posts": 8,
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,

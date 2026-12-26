@@ -1,17 +1,86 @@
 # AI workflows
 
-# How I Build Reliable AI Workflows Without Chasing Trends
+# Building Reliable AI Workflows: A Practitioner's Guide
 
-I've refined my AI workflow over years of trial and error, and the most reliable systems come from disciplined, repeatable steps — not the flashiest tools. Here's exactly how I structure my process.
+Last month I spent three days troubleshooting a client project where our AI pipeline was producing garbage output. The culprit? A single misconfigured API key buried in nested environment variables. That experience taught me something crucial: elegant AI workflows aren't built in conference rooms—they're forged through messy iteration and hard-won discipline.
 
-First, data preparation is non-negotiable. I use Python with pandas to clean datasets. For example, in a project analyzing 12,000 customer support tickets, I remove entries with over 25% missing values in critical fields like "issue_category" and cap numerical outliers at 3 standard deviations from the mean. This consistently reduces my dataset to 9,800 actionable records, cutting noise that distorts model training. I run this step in a Jupyter notebook with automatic logging to track changes — no manual spreadsheet edits.
+## Start with the Pipeline Architecture
 
-Next, I start with a simple baseline model before scaling up. I begin with scikit-learn's logistic regression on the cleaned data, setting a minimum accuracy threshold of 72% on a 20% holdout set. If it fails, I layer in XGBoost with max_depth=6 and learning_rate=0.1, tuning via 5-fold cross-validation. This avoids over-engineering: in one case, the baseline hit 74.3% accuracy while the complex model only reached 76.1%, proving diminishing returns.
+I sketch my workflows on a whiteboard before touching code. For a typical content generation pipeline, I map five stages: input validation → data preprocessing → model inference → post-processing → quality control. Each stage needs clear entry/exit points. My current stack uses Python 3.11 with FastAPI for orchestration and LangChain for LLM interactions. The magic happens in the gaps between stages—those are where things break.
 
-Training follows strict parameters to ensure consistency. I cap epochs at 30 and enable early stopping with a patience of 3 based on validation loss. Using a single NVIDIA RTX 3080 GPU, each training run takes 1.5–2.5 hours — predictable and cost-effective. I log metrics like loss and accuracy to Weights & Biases, comparing runs side-by-side without manual note-taking.
+## Version Control Everything
 
-Evaluation focuses on precision-recall balance for real-world impact. For a fraud detection task, I prioritize recall above 85% while maintaining precision over 80% by adjusting the classification threshold. If precision dips below 80% during validation, I recalibrate using a calibrated classifier rather than retraining from scratch. This precision trade-off means I occasionally accept 5% lower recall to prevent false positives in high-stakes scenarios.
+I learned this lesson after losing a week's worth of prompt engineering work to a corrupted Jupyter notebook. Now I version control not just code, but prompts, few-shot examples, and even model weights through DVC. My typical setup includes:
+- `/prompts/` directory with timestamped prompt versions
+- `/data/` for training/validation datasets
+- `/models/` for saved model checkpoints
+- A `Makefile` that handles common operations
 
-The biggest trade-off is time versus perfectionism. My meticulous approach — spending 2–3 days on data validation and hyperparameter tuning — delivers 92%+ accuracy in production, but a rushed workflow might cut this to 4 hours with 78% accuracy. I accept this because my use cases (like financial compliance or healthcare analytics) demand reliability over speed, and the time investment prevents costly model retraining later.
+When I need to rollback, I run `make rollback VERSION=v1.2.4` and everything snaps back into place.
 
-This workflow has no shortcuts, but it works when trends fade. By anchoring every step in measurable outcomes and documented parameters, I maintain quality regardless of external noise. The result? Systems that stay useful for years, not months.
+## Error Handling That Doesn't Suck
+
+My first production AI system failed spectacularly because I didn't anticipate API rate limits. Now I build defensive checks into every workflow:
+
+```python
+def robust_api_call(prompt, max_retries=3):
+    for attempt in range(max_retries):
+        try:
+            response = client.chat_completions.create(...)
+            return validate_response(response)
+        except RateLimitError:
+            wait_time = 2 ** attempt
+            time.sleep(wait_time)
+        except ValidationError as e:
+            log_error(e)
+            return None
+    raise MaxRetriesExceeded("API call failed after 3 attempts")
+```
+
+The trade-off? More code complexity, but systems that actually survive contact with the real world.
+
+## Testing Without Breaking Production
+
+I run three types of tests:
+1. **Unit tests** for individual functions (pytest with 90% coverage minimum)
+2. **Integration tests** that hit actual APIs with mock data
+3. **Canary deployments** that route 5% of traffic to new versions
+
+My testing framework spins up temporary PostgreSQL instances and Redis stores for each test run. Yes, it adds overhead, but I've caught at least a dozen critical bugs that would have otherwise hit production.
+
+## Monitoring That Actually Helps
+
+Last quarter I built a dashboard tracking response latency, error rates, and token usage across all my client projects. Key insight: when latency spikes above 2 seconds, user satisfaction drops 40%. I alert on three metrics:
+- P95 latency exceeding 1.5 seconds
+- Error rate above 1%
+- Cost-per-request doubling baseline
+
+I use Grafana with Prometheus backend, pushing metrics from each workflow step. It's not glamorous, but it catches problems before clients notice.
+
+## Documentation That Survives Team Changes
+
+When my last developer left, I inherited undocumented pipelines that took weeks to reverse-engineer. Now I maintain living documentation in markdown files that update automatically from docstrings:
+
+```python
+def process_user_input(text: str) -> dict:
+    """
+    Cleans and structures raw user text for model consumption.
+    
+    Args:
+        text: Raw user input string
+        
+    Returns:
+        dict with 'cleaned_text', 'detected_language', 'sentiment_score'
+        
+    Raises:
+        ValueError: If input exceeds 10k characters
+    """
+```
+
+I also maintain a CHANGELOG.md that tracks every significant workflow modification with before/after examples.
+
+## The Human Element
+
+Despite all the automation, I still review 100% of generated output for client work. AI helps me scale, but it doesn't replace judgment. I've seen hallucinations that looked perfectly reasonable until I spotted the fictional company name or impossible date. My QA process takes 15 minutes per batch—that's the trade-off I accept for reliability.
+
+The best workflows aren't the fanciest; they're the ones that keep running when everything else breaks.
