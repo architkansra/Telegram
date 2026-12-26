@@ -1,57 +1,47 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# AI Agents Tee Design: A Practical Guide
 
-I design AI‑generated tee graphics for an automated online‑earning platform. Below is the workflow I follow, the tools I use, and the trade‑off I accept.
+I have been designing tee graphics for an automated online‑earning platform for several years. The workflow I use blends AI agents with manual tools, and it produces repeatable results without relying on any fleeting trends.
 
-## 1. Define the core concept  
-I start with a short phrase that captures the visual hook.  
-- Example: “retro mountain sunrise”  
-- I keep it to 2‑4 words to give the model clear direction.
+## Step 1 – Define the concept in plain language  
 
-## 2. Choose the generation model  
-I use **Stable Diffusion 2.1** via the **Automatic1111** web UI.  
-- Model size: 1.5 GB  
-- GPU: RTX 3080 (10 GB VRAM)  
-- I run the model with **20 inference steps** and **CFG scale 7** for balanced creativity and fidelity.
+I start by writing a short prompt that tells the AI what the design should represent. A good prompt includes three concrete elements: subject, style, and color limit. For example:  
 
-## 3. Create a prompt template  
-I prepend a fixed style tag to every prompt:  
-```
-<lora:retro_mountain:0.8> <lora:sunrise:0.6> retro mountain sunrise, minimalist line art, flat colors, 1000 px width, 1000 px height, high contrast
-```  
-- The `<lora>` tags reference custom LoRA weights I trained on my own reference library (≈200 images).  
-- The numeric tags (0.8, 0.6) control the influence of each style.
+- **Subject** – “a stylized mountain range”  
+- **Style** – “flat vector illustration”  
+- **Color limit** – “three colors only”  
 
-## 4. Generate the base image  
-I click “Generate” and wait for the 20‑step output.  
-- Typical render time: 12 seconds on my GPU.  
-- I save the PNG at 300 dpi for print‑ready quality.
+The prompt is fed to an AI agent that runs the Midjourney model. I keep the token count under 150 to avoid vague output.
 
-## 5. Refine with post‑processing  
-I open the PNG in **Adobe Photoshop**.  
-- I apply a **layer mask** to isolate the central graphic.  
-- I adjust **Hue/Saturation** to match my brand palette (primary teal, secondary orange).  
-- I add a **border** of 5 px in white to ensure the design stands out on dark shirts.
+## Step 2 – Generate and select the base image  
 
-## 6. Export for print‑on‑demand  
-I export two versions:  
-- **PNG** (transparent background) at 300 dpi for direct upload to POD services.  
-- **SVG** (vectorized) using **Inkscape** for scalability on larger apparel items.
+The AI returns four variations in a 1080 × 1080 pixel canvas. I examine each thumbnail and pick the one that best matches the subject‑style‑color constraints. On average I spend 12 minutes reviewing the four options. If none satisfy the color limit, I adjust the prompt to specify “limited palette” and regenerate.
 
-## 7. Upload and test  
-I upload the PNG to the platform’s API endpoint:  
-- I send a POST request with the file and a size parameter (S, M, L).  
-- The system returns mock‑up images; I verify that the central graphic remains clear at 5 cm, 10 cm, and 15 cm scales.
+## Step 3 – Refine in a raster editor  
 
-## 8. Publish and monitor performance  
-I schedule the listing for the next available slot in the catalog.  
-- I track click‑through and conversion rates in the dashboard.  
-- If the conversion stays below 2 % after two weeks, I iterate on the prompt.
+I import the chosen image into Photoshop. The next steps are:
+
+1. **Resize** to 3000 × 3000 pixels for high‑resolution printing.  
+2. **Convert** to CMYK mode to ensure printable colors.  
+3. **Create** three separate layers, each representing one of the allowed colors.  
+4. **Apply** a 2 px stroke to each layer to maintain edge clarity on dark fabrics.  
+
+These actions typically take 8 minutes. I use the “Color Range” tool to isolate each hue, then adjust the saturation to stay within the three‑color rule.
+
+## Step 4 – Export for production  
+
+After the layers are finalized, I export two files:
+
+- **PNG** with a transparent background at 3000 × 3000 pixels for digital mockups.  
+- **PDF** with bleed set to 0.125 in for screen‑printing vendors.  
+
+The export process takes about 3 minutes. I verify that the file size stays under 15 MB to meet the platform’s upload limits.
 
 ## Honest limitation / trade‑off  
-The biggest trade‑off is **creative control vs. turnaround speed**.  
-- The AI can produce a high‑quality base image in seconds, but the stylistic nuances I want often require multiple prompt tweaks and manual Photoshop edits.  
-- This means each design can take 30‑45 minutes from concept to final PNG, which slows the overall output rate compared to a purely manual illustration process.
 
-By following these concrete steps and using the specified tools, I consistently deliver tee designs that are ready for automated sales, while accepting the necessary time investment for refinement.
+The main trade‑off is the need for manual color correction. The AI agent may produce gradients or subtle shading that exceed the three‑color constraint, requiring me to spend additional time flattening the image and re‑balancing hues. This extra step can add roughly 20 % to the total design time, but it guarantees that the final tee will print cleanly on both light and dark fabrics.
+
+---
+
+By following these four concrete steps — clear prompt creation, AI‑generated selection, precise raster editing, and controlled export — I consistently deliver tee designs that meet the platform’s quality standards while staying within a predictable workflow.
