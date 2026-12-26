@@ -1,8 +1,3 @@
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (Ab_bbDEjlDc): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-25T10:33:20Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (1bNaPA4HQVs): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-25T10:33:38Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-25T10:52:41Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-25T10:52:42Z"}
-{"type": "error", "work": "brain", "detail": "nim: HTTP 404", "heal": "", "ts": "2026-12-25T10:54:42Z"}
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-25T11:20:31Z"}
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-25T11:20:31Z"}
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-25T11:20:31Z"}
@@ -398,3 +393,8 @@
 {"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-26T11:37:10Z"}
 {"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-26T11:37:10Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: DGrid AI price today, DGAI to USD live price, marketcap and ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T11:38:02Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (q6rbMy4LRmg): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T11:47:45Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (7XgYUc7ThCM): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T11:47:53Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (9nehP0MMuwM): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T11:47:57Z"}
+{"type": "error", "work": "yt_poster", "detail": "verify fail: YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN missing ya invalid", "heal": "refresh token/client creds re-check — agli run me dobara", "ts": "2026-12-26T11:47:57Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (bxTuy7vFFGQ): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T11:48:21Z"}
