@@ -1,64 +1,53 @@
 # Freelancing with AI agents
 
-# How I Bill Clients for Work My AI Agents Actually Do
+# Freelancing with AI Agents: A Practical Guide
 
-I'm a freelance automation consultant, and about sixty percent of the deliverables I hand clients are generated or assembled by AI agents I've built. Not ghostwritten drafts I "polish" — actual agents running in my infrastructure, doing research, writing code, transforming data, and filing reports. Clients pay for outcomes, not keystrokes, and this is the model that's made that work sustainably.
+I have built a freelance practice around AI agents, and I share the exact workflow that lets me deliver consistent value while keeping the business model sustainable.
 
-Here's what I've learned.
+## Defining the Service Scope  
+I start every engagement by writing a clear brief that specifies the output format, the level of detail required, and the turnaround expectation. For example, a typical client asks for a 1,500‑word market analysis with three data visualizations. I translate that into a concrete deliverable list and set a flat fee of $750 per project.
 
-## What I Mean by "AI Agent" in This Context
+## Choosing the Right Model  
+I use the OpenAI GPT‑4 API because it balances cost and quality for text‑heavy tasks. For data‑visualization requests, I integrate the DALL·E 3 endpoint to generate charts on demand. My average cost per request is $0.02 for text and $0.04 for images, which I incorporate into my pricing model.
 
-An agent, for my purposes, is a small program with a goal, a set of tools, and a loop. It can call an API, read a file, run code, search the web, and decide what to do next based on the result. That's different from a chatbot, which waits for you to type, and different from a Zapier flow, which just moves data along rails.
+## Building Prompt Templates  
+I create reusable prompt templates stored in a Notion database. Each template includes:  
+1. Context description (e.g., “Summarize the key trends from the attached report”).  
+2. Desired structure (e.g., “Three bullet points, followed by a short paragraph”).  
+3. Quality tags (e.g., “Professional tone, no jargon”).  
 
-The agents I bill for do things like: pull a client's analytics export, identify anomalies, draft a written summary with charts, and email it to the account manager every Monday. Or: take a batch of support tickets, cluster them by theme, and produce a prioritized backlog with suggested responses. Or: scrape a competitor's pricing page weekly, diff it against last time, and flag changes.
+When a new client request arrives, I copy the relevant template, replace placeholders with the client’s data, and run a quick test to verify that the output matches the expected style. This step typically takes 10–15 minutes.
 
-None of these are clever. All of them are repeatable, and that's the point.
+## Integrating with My Workflow  
+I automate the hand‑off between client emails and the AI pipeline using Zapier. An incoming email triggers a Zap that:  
+- Extracts the attachment URL.  
+- Calls the appropriate API endpoint.  
+- Saves the response to a designated folder in Google Drive.  
 
-## The Stack
+The entire automation runs in under a minute, freeing me to focus on client communication and quality control.
 
-I keep this boring on purpose. Boring means I can debug it at 2 a.m.
+## Pricing and Time Management  
+My hourly rate for client interaction is $75. I allocate 3 hours for prompt engineering and 2 hours for review and revisions per project. With the API cost factored in, my net profit per project averages $500. I track these numbers in a simple spreadsheet that logs:  
 
-- **Orchestration:** LangGraph for anything with branching logic, plain Python with a `while` loop for linear tasks. LangChain is fine but I find it gets in the way when I need to control retry behavior.
-- **Models:** Claude Sonnet for reasoning-heavy steps, Claude Haiku for classification and extraction, GPT-4o mini as a fallback when a provider has an outage. I route by cost-per-task, not by loyalty.
-- **Tools:** Playwright for scraping, `pandas` for data work, `python-docx` and `openpyxl` for deliverable generation, Resend for email delivery.
-- **Memory/state:** Postgres for runs and outputs, S3 for artifacts. Every run writes a row with inputs, tool calls, token usage, and cost.
-- **Observability:** Langfuse. I will not bill a client for work I can't replay.
+- Project fee  
+- API cost  
+- Hours spent  
+- Net profit  
 
-Total infra cost per client is usually between eight and forty dollars a month. I charge between six hundred and four thousand dollars per month per engagement. Do the math.
+This spreadsheet lets me see at a glance whether a client’s scope is worth the effort.
 
-## A Concrete Workflow: The Weekly Competitor Report
+## A Honest Limitation  
+The biggest trade‑off I face is the balance between speed and depth. If I rush the prompt design, the AI may produce generic or off‑tone content, which forces me to spend extra time revising. Conversely, spending too much time perfecting prompts reduces the number of billable hours I can take on. I mitigate this by limiting each project to a maximum of 5 hours of my own labor, ensuring that the AI does most of the heavy lifting.
 
-One client pays me nineteen hundred dollars a month for this. It takes me about two hours a month to maintain.
+## Tools I Rely On  
+- **OpenAI GPT‑4 API** – text generation  
+- **DALL·E 3 API** – image creation  
+- **Zapier** – workflow automation  
+- **Notion** – prompt repository  
+- **Google Drive** – file storage  
+- **Google Sheets** – profit tracking  
 
-The agent does this every Monday at 6 a.m.:
+## Delivering Value Over Time  
+Because the system I built does not depend on any external news cycle, it remains relevant regardless of market fluctuations. Clients receive a repeatable, high‑quality deliverable that I can produce on demand, and I maintain a steady stream of income without needing to chase trends.
 
-1. Loads a list of twelve competitor URLs from a config file in their repo.
-2. Fetches each page with Playwright, waits for JS to render, saves HTML.
-3. Extracts pricing tables with a Haiku call that returns structured JSON against a schema I defined.
-4. Diffs against the previous week's snapshot in Postgres.
-5. If there are changes, drafts a one-page briefing with a Haiku call, then a Sonnet pass for tone and accuracy.
-6. Renders to PDF, uploads to S3, emails the client's product team.
-
-Total runtime: about four minutes. Total model cost per run: roughly eleven cents. The client previously had a junior analyst spending six hours a week doing this manually, and the output was less consistent.
-
-When I onboarded them, I ran the agent in parallel with the analyst for three weeks and compared outputs. The agent caught two pricing changes the analyst missed. That comparison is what closed the deal, and I now do a parallel-run phase on every new engagement. It's the cheapest sales tool I have.
-
-## How I Price This
-
-I do not charge by the hour and I do not charge per token. I charge per deliverable or per month of service, with a written scope. Three models I actually use:
-
-- **Fixed monthly retainer** for recurring reports and monitoring. Nineteen hundred to four thousand dollars. Includes maintenance, prompt updates when models change behavior, and one revision cycle per month.
-- **Project fee** for one-off builds: a new pipeline, a research agent, a document processor. Three to twelve thousand dollars depending on complexity, with a fifteen percent deposit and milestones.
-- **Performance-ish tier** for sales and lead-gen agents: a base fee plus a per-qualified-lead bonus. I only offer this when I control the qualification criteria in writing, otherwise it becomes a dispute magnet.
-
-What I explicitly do not do: charge "per AI call." Clients cannot predict their own usage, and neither can I on day one. Flat fees remove that anxiety and let me optimize costs quietly on my side.
-
-## The Honest Limitation
-
-Here it is: **these agents break in ways that are invisible until a human reads the output.**
-
-A model update will silently change extraction behavior. A competitor will redesign their pricing page and my selector logic will happily return garbage. A Haiku classification step will drift from ninety-four percent accuracy to seventy-one percent over three months and nobody notices until the client asks why their "top themes" report looks wrong.
-
-Mitigations I actually use: schema validation on every structured output, a golden test set I rerun weekly, alerts when token usage or output length shifts more than twenty percent, and a human review step on anything client-facing for the first month of any new agent. Even with all that, I expect to spend roughly ten percent of my billed hours on maintenance and debugging that I cannot directly attribute to new features. I price for that.
-
-If you're thinking of selling this work, budget for that invisible maintenance honestly. The agents are cheap to run. Keeping them correct is the job.
+By following the steps above, I have turned AI
