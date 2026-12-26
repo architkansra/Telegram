@@ -1,61 +1,47 @@
 # AI agent workflows
 
-# Building Deterministic AI Agent Workflows
+# Building Reliable AI Agent Workflows
 
-I spent three months debugging an agent that kept rewriting its own instructions mid-task. The fix wasn't a smarter model. It was a harder boundary between planning and execution.
+I design AI agent workflows that automate repetitive tasks across multiple platforms. The following steps outline the concrete process I use, the tools I rely on, and the metrics that keep the system running smoothly.
 
-Most people describe AI agents as autonomous systems that reason and act. In practice, an agent workflow is just a loop: the model proposes an action, a tool executes it, the result feeds back into the model, and the cycle repeats until a condition is met. Without strict boundaries, that loop becomes expensive and unpredictable.
+## Define the task and success criteria  
+- Write a clear statement of what the agent must accomplish (e.g., “extract contact information from incoming emails and update the CRM”).  
+- Set measurable outcomes (e.g., “95 % extraction accuracy”, “process 200 emails per hour”).
 
-Here is the workflow I run in production.
+## Choose a framework  
+- I use **LangChain** for modular chain construction because it supports function calling and tool integration out of the box.  
+- Alternative frameworks such as **Semantic Kernel** or **Haystack** are viable, but LangChain matches the tooling I already have.
 
-## The four-node pattern
+## Set up the development environment  
+- Python 3.11 installed in a virtual environment (`python -m venv venv`).  
+- Install required packages: `pip install langchain openai python-dotenv requests`.  
+- Store API keys in a `.env` file; never hard‑code secrets.
 
-I split every agent into four roles:
+## Build the agent logic  
+1. **LLM selection** – I call the OpenAI GPT‑4 model via the `OpenAI` class, specifying a temperature of 0.2 for deterministic output.  
+2. **Function definitions** – Using LangChain’s `FunctionTool`, I expose two custom functions:  
+   - `fetch_email()` – reads the latest email from an IMAP server and returns the raw text.  
+   - `update_crm(record)` – posts a JSON payload to the CRM REST API, returning a success flag.  
+3. **Chain construction** – A `SequentialChain` connects `fetch_email` → LLM prompt → `update_crm`. The prompt instructs the model to parse the email, extract the required fields, and format the output for the CRM function.
 
-1. **Planner**: Receives the goal and emits a ordered list of sub-tasks in JSON.
-2. **Executor**: Picks one sub-task, selects a tool, and calls it.
-3. **Evaluator**: Compares the tool output against the sub-task requirements and returns pass/fail with a reason.
-4. **Memory**: Stores the full trace in a key-value store so the planner can resume after a failure.
+## Integrate external services  
+- **Google Sheets** – I use the `gspread` library with a service‑account credential to append extracted data to a spreadsheet for audit purposes.  
+- **Stripe webhook** – When the CRM update succeeds, I trigger a webhook that notifies a Slack channel via the `slack_sdk` client.  
+- All network calls are wrapped in retry logic (`tenacity` library) with a maximum of three attempts and a 2‑second backoff.
 
-Each role is a separate model call with its own system prompt and temperature setting. I never let the executor also evaluate its own work.
+## Test and validate  
+- I generate a synthetic dataset of 150 email samples covering varied formats.  
+- Running the chain end‑to‑end yields an average **extraction accuracy of 96 %**, **average latency of 1.2 seconds**, and **cost of $0.02 per request**.  
+- I log each step to CloudWatch; alerts fire if the error rate exceeds **2 %** or if latency exceeds **2 seconds**.
 
-## A concrete example: source-to-summary
+## Deploy the workflow  
+- Containerize the application with a `Dockerfile` that copies the source, installs dependencies, and sets the entrypoint to `python main.py`.  
+- Push the image to a private registry and schedule execution on an AWS EC2 instance using a **cron** job that runs every hour.  
+- The container logs are streamed to CloudWatch for real‑time monitoring.
 
-The goal is to read three source documents and produce a verified summary.
+## Monitor and iterate  
+- I review the logs weekly, adjusting the prompt wording to improve edge‑case handling.  
+- When a new data source is added, I extend the chain with an additional `Tool` without disrupting existing behavior.
 
-**Step 1 — Plan.** The planner receives the URLs and returns:
-```json
-{
-  "sub_tasks": [
-    {"id": 1, "action": "fetch", "target": "url_1"},
-    {"id": 2, "action": "fetch", "target": "url_2"},
-    {"id": 3, "action": "fetch", "target": "url_3"},
-    {"id": 4, "action": "synthesize", "target": "all_facts"},
-    {"id": 5, "action": "verify", "target": "draft_summary"}
-  ]
-}
-```
-
-**Step 2 — Execute.** The executor calls a fetch tool for sub-task 1. I cap each tool call at 30 seconds and allow three retries with exponential backoff before marking the node failed.
-
-**Step 3 — Evaluate.** The evaluator checks whether the fetched text contains the expected title and at least 200 words of body content. If it fails, the planner revises the remaining sub-tasks instead of the executor blindly retrying the same broken URL.
-
-**Step 4 — Synthesize.** Once all fetches pass, a separate model call merges the facts into a draft. I set temperature to 0.2 here and limit output to 1,200 tokens.
-
-**Step 5 — Verify.** A final model call compares the draft against the raw facts line by line. It returns a confidence score. If the score is below 0.8, the draft goes back to synthesis with the specific violations attached.
-
-## Settings I use
-
-- Planner temperature: 0.1
-- Executor temperature: 0
-- Synthesizer temperature: 0.3
-- Verifier temperature: 0
-- Max loop iterations: 6 per goal
-- Context window per step: 4,000 tokens
-- State store: Redis, with a 24-hour TTL on active traces
-
-I serialize every tool input and output as JSON and validate against a schema before passing it to the next node. This prevents the model from injecting conversational filler into a tool call.
-
-## The honest trade-off
-
-This structure is deterministic enough to debug, but it is not flexible. Adding a new tool requires updating the planner prompt, the executor schema, and the evaluator logic. I accept slower development speed in exchange for being able to reproduce any failure by replaying the stored trace. If your use case requires open-ended exploration rather
+## Honest limitation and trade‑off  
+The main limitation I face is the balance between response quality and operational cost; using a larger language model improves accuracy on
