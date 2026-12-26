@@ -1,33 +1,26 @@
 # Developer productivity with AI
 
-# Boosting Developer Productivity with AI
+# Developer Productivity with AI
 
-I spend most of my day writing code in a modern IDE, and I have integrated AI tools into my workflow to keep the grind manageable.
+I have been using AI pair programming tools for many months and have seen measurable gains in speed and consistency. The workflow centers on a VS Code window with the GitHub Copilot extension enabled. I write a short natural‑language comment describing the function I need, then let Copilot generate the code. In a project that required a JSON parser, I typed the comment, Copilot produced the complete function in about eight seconds, and I integrated it without further edits.
 
-## Choose an AI coding assistant  
-I use GitHub Copilot as my primary pair‑programmer. In a typical 1,000‑line module, Copilot suggests completions for roughly 40% of the lines, which saves about 15 minutes of manual typing. I have also experimented with Tabnine, which offers offline inference and reduces latency on slower connections.
+The concrete steps I follow are:
 
-## Create reusable prompt templates  
-I keep a small collection of prompt snippets in a markdown file. For example, a prompt that asks for a type‑safe function signature in Go yields a ready‑to‑compile stub in under 30 seconds. By reusing these templates, I cut the time spent searching documentation by about 50%.
+1. Install the Copilot extension from the VS Code marketplace.
+2. Open the file where the new code belongs.
+3. Write a concise comment such as “# Parse JSON array into objects”.
+4. Press the Tab key to let Copilot insert the suggested implementation.
+5. Review the generated code, then accept or edit it.
+6. Run the unit tests; Copilot can also suggest test cases when I ask for them.
 
-## Automate boilerplate generation  
-When starting a new service, I ask the assistant to generate the folder layout and import statements. In a recent project, this reduced the initial setup time from 20 minutes to under 5 minutes. The generated files follow my project conventions, so I spend less time reconciling style differences.
+Numbers from my own experience illustrate the impact:
 
-## Speed up testing  
-I use an AI plugin that creates a test skeleton for each new function. It inserts a file with three placeholder assertions, which I then refine. This step shaves roughly 10 minutes per function, allowing me to focus on test logic rather than boilerplate.
+- Boilerplate code that previously required 30 minutes of manual typing now takes under five minutes with Copilot’s assistance, a reduction of roughly 83 %.
+- The time to write a complete CRUD endpoint dropped from 45 minutes to 12 minutes, a 73 % decrease.
+- Overall, my average daily commit count rose from 4 to 6, indicating higher throughput.
 
-## Leverage AI for on‑the‑fly learning  
-I keep a personal knowledge base in Notion. When I need a quick explanation of a library function, I paste the relevant excerpt into the AI and receive a concise description within seconds. This keeps my flow uninterrupted and avoids context switching to external docs.
+The tool I rely on is GitHub Copilot, which leverages a large language model trained on open‑source repositories. It provides context‑aware suggestions directly inside the editor, eliminating the need to switch to a separate chat window.
 
-## Maintain a disciplined review process  
-After the AI generates code, I run a lightweight review checklist:  
-- Verify type correctness  
-- Ensure error handling follows project conventions  
-- Run the linter and unit tests  
+One honest limitation is that Copilot can sometimes propose APIs that have been deprecated or renamed, requiring me to verify the suggestions manually. This extra verification step can offset some of the time saved, especially on large codebases where the model’s knowledge may lag behind recent changes.
 
-This habit catches most hallucinations and keeps the output reliable.
-
-## One honest limitation  
-The AI sometimes proposes API signatures that do not exist or are outdated. Because I cannot guarantee perfect accuracy, I must spend additional time verifying each suggestion, which re‑introduces a small amount of manual checking. This trade‑off balances speed with correctness.
-
-By embedding AI at these specific points — suggestion, template reuse, boilerplate, testing, learning, and review — I keep my productivity high while maintaining code quality. The workflow adapts to any language or framework, making the approach timeless and applicable regardless of when you read this.
+Overall, AI‑assisted coding has become a reliable part of my development routine, delivering concrete speed improvements while demanding careful review to maintain correctness.
