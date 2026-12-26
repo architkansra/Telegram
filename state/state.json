@@ -4,13 +4,13 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798249751.8130684,
-    "article": 1798249886.9020367,
+    "social": 1798271424.4034138,
+    "article": 1798271533.4147913,
     "devto": 1798261789.5170805,
     "bluesky": 1798261789.5170805,
     "hashnode": 1798255812.928416,
     "mastodon": 1798263164.396175,
-    "nostr": 1798255812.928416,
+    "nostr": 1798271765.2029173,
     "pinterest": 1798254129.7858038,
     "medium": 1798254129.7884195,
     "telegram_channel": 1798258876.973471,
@@ -29,19 +29,17 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "46d8e95d35b9f47c9973a991934c9c133ef7a479",
+  "last_commit": "f64e6bd0552f38715dc99f5f2cd349053567bb00",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "If you fear AI will kill arts degrees, you\u2019ll hate what\u2019s happening in China - CNN",
-    "until": 1798292030.6180692,
-    "started_by": "devto",
+    "topic": "Earning online",
+    "until": 0,
+    "started_by": "nostr",
     "used_by": [
-      "devto",
-      "hashnode"
+      "nostr"
     ]
   },
   "topic_blocklist": {
-    "a-sonnet-for-another-machine-openai": 1798183145.3810182,
     "ai-in-india-why-the-humanities-must-shape-its-future-frontli": 1798187645.148132,
     "nagaland-state-lottery-result": 1798187731.3676841,
     "opus-had-silently-removed-full-protein-sequences-from-our-mu": 1798191713.730453,
@@ -94,7 +92,12 @@
     "hyderabad-medical-college-student-booked-for-allegedly-creat": 1798268464.0354824,
     "safety-tests-for-powerful-models-role-based-duties-liabiliti": 1798268739.3216476,
     "hyundai-ioniq-p-cabin-spotted": 1798269145.139387,
-    "indian-national-cricket-team": 1798269466.612429
+    "indian-national-cricket-team": 1798269466.612429,
+    "if-you-fear-ai-will-kill-arts-degrees-you-ll-hate-what-s-hap": 1798271569.1387398,
+    "the-third-cup-stop-motion-all-nighters-vs-chapter-3-programm": 1798271614.2269046,
+    "ai-agents": 1798271683.1223457,
+    "automation-tips": 1798271717.183428,
+    "earning-online": 1798271765.2011418
   },
   "warmup": {
     "last_run": "2026-12-26 07:43",
@@ -200,8 +203,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "129b6a5b63f27aee",
-      "3b1222385572ea1f",
       "5580765a459b9cb9",
       "a8e1897fdc22ecca",
       "4e715444143278cd",
@@ -219,7 +220,9 @@
       "bc4327cadb6f8718",
       "f10fbb3277f5e0ab",
       "c67bca3892801229",
-      "9a6a4504ce4dd8b7"
+      "9a6a4504ce4dd8b7",
+      "2785206df1ffb13c",
+      "1c10331aeb6487e9"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -349,30 +352,28 @@
   "today": {
     "date": "2026-12-26",
     "counts": {
-      "social": 1,
-      "article": 1,
+      "social": 2,
+      "article": 2,
       "pinterest": 1,
-      "medium": 1
+      "medium": 1,
+      "nostr": 1
     },
     "posted": {
-      "article": 1
+      "article": 2
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-26T01:51:26Z"
+      "article": "2026-12-26T07:52:12Z"
     }
   },
-  "heartbeat": 1798264305.40615,
+  "heartbeat": 1798271024.8970468,
   "pending_reminders": {},
   "retry_after": {
-    "nostr": 1798254849.795289,
     "telegraph": 1798210305.4570854,
     "stars_paid_media": 1798213378.7358007,
     "bluesky": 1798216422.0201545,
-    "telegram_channel": 1798257903.694978,
-    "social": 1798265077.213637,
-    "article": 1798265535.2143426
+    "telegram_channel": 1798257903.694978
   }
 }

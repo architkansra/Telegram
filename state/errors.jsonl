@@ -1,15 +1,3 @@
-{"type": "error", "work": "brain", "detail": "nim: HTTP 404", "heal": "", "ts": "2026-12-25T04:53:41Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: rrb ntpc ug exam city intimation slip) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-25T04:53:51Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-25T04:53:52Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-25T04:54:04Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-25T04:54:04Z"}
-{"type": "error", "work": "brain", "detail": "github_models: JSONDecodeError", "heal": "", "ts": "2026-12-25T04:54:05Z"}
-{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-25T05:08:08Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-25T05:08:08Z"}
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-25T05:08:08Z"}
-{"type": "error", "work": "brain", "detail": "sarvam: HTTP 402", "heal": "", "ts": "2026-12-25T05:10:42Z"}
-{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-25T05:10:43Z"}
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-25T05:10:43Z"}
 {"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-25T05:10:43Z"}
 {"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-25T05:10:44Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-25T05:39:17Z"}
@@ -398,3 +386,15 @@
 {"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-26T07:34:00Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-26T07:42:08Z"}
 {"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-26T07:42:19Z"}
+{"type": "error", "work": "source_capture", "detail": "instagram https://www.instagram.com/lacy.himself: p/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n", "heal": "agle run me dobara try hoga", "ts": "2026-12-26T07:44:07Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (7XgYUc7ThCM): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T07:44:12Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (jKdiQ2VcdPg): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T07:44:16Z"}
+{"type": "error", "work": "yt_poster", "detail": "verify fail: YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN missing ya invalid", "heal": "refresh token/client creds re-check — agli run me dobara", "ts": "2026-12-26T07:44:45Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (pv3qP2B845Q): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T07:45:05Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (rGTaAQV4Oek): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T07:45:09Z"}
+{"type": "error", "work": "social", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-26T07:50:24Z"}
+{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: If you fear AI will kill arts degrees, you’ll hate what’s ha) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T07:52:49Z"}
+{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: The Third Cup: Stop-Motion All-Nighters vs. Chapter 3 [progr) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T07:53:34Z"}
+{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: AI agents) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T07:54:43Z"}
+{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: Automation tips) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T07:55:17Z"}
+{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: Earning online) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T07:56:05Z"}
