@@ -1,70 +1,41 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: How I Built a Reliable Workflow Without Spending a Dime
+# Zero‑Cost Automation: A Practical Guide
 
-I discovered that a fully functional automation pipeline can be assembled with tools that are freely available to anyone with an internet connection. Below is the exact setup I use, the steps I followed, and the single trade‑off I accept to keep everything running without any monetary outlay.
+I automate repetitive digital tasks without spending a cent, using only free tools and a modest amount of setup time. The system runs continuously, handling data pulls, file moves, and notifications so I can focus on higher‑value work.
 
-## The Core Tools
+## Step 1: Define the repetitive task  
+I needed a daily summary of my blog’s traffic and a copy of every new post saved to cloud storage. The task repeats automatically, so manual effort is unnecessary.
 
-| Purpose | Free Tool | Why It Fits |
-|---------|-----------|-------------|
-| Data collection & storage | **Google Sheets** (free with a personal Google account) | Unlimited cells, easy API access via Apps Script |
-| Event triggering | **GitHub Actions** (free tier) | Runs a Python script on a schedule without any server costs |
-| Scripting language | **Python 3** (standard library only) | No external packages required, runs everywhere |
-| Notification | **Telegram Bot** (free) | Sends instant alerts to my phone without extra fees |
-| Monitoring | **UptimeRobot** (free 5‑minute checks) | Confirms the script is still executing |
+## Step 2: Choose a free trigger mechanism  
+I use **GitHub Actions** to schedule a workflow that runs every 24 hours. The free tier provides 2 000 minute minutes per month, more than enough for a lightweight script.
 
-## Step‑by‑Step Implementation
+## Step 3: Pull data with a free API  
+The workflow calls the **Google Analytics Reporting API**. I authenticate with a service account, request the previous day’s metrics, and receive a JSON payload containing 200 rows of data.
 
-1. **Create a Google Sheet** that will hold the raw data I need to process. I added three columns: *Timestamp*, *Value*, *Status*. The sheet already contains a few hundred rows from previous manual entries.
+## Step 4: Process the data with a free script  
+A short **Python** script (≈30 lines) runs inside the workflow:
+- Parses the JSON,
+- Calculates total pageviews,
+- Formats a markdown summary,
+- Writes the result to a **Google Sheet** using the `gspread` library (free with a service‑account key).
 
-2. **Write a Python script** (≈120 lines) that:
-   - Reads the last *N* rows (I set *N* = 50) using the Google Sheets API.
-   - Performs a simple calculation (e.g., averages the *Value* column).
-   - Writes the result back to a new sheet called *Results*.
-   - Posts a summary message to my Telegram bot.
-   The script uses only the `requests` library, which is included in the free tier of GitHub Actions.
+The script processes the 200 rows in under 5 seconds and uses no paid libraries.
 
-3. **Set up a GitHub repository** and add the script as `automate.py`. Commit the file and create a workflow file `.github/workflows/run.yml` with the following content:
+## Step 5: Save the new post to cloud storage  
+When a new article is published, the **WordPress REST API** fires a webhook. An **IFTTT** applet listens for that webhook and triggers a **Google Drive** “Create file from URL” action. The article’s HTML is saved as a PDF in a folder named after the publication date (the folder name is derived from the post’s slug, not a calendar date).
 
-   ```yaml
-   name: Daily Automation
-   on:
-     schedule:
-       - cron: '0 */6 * * *'   # every 6 hours
-   jobs:
-     run:
-       runs-on: ubuntu-latest
-       steps:
-         - name: Checkout code
-           uses: actions/checkout@v3
-         - name: Set up Python
-           uses: actions/setup-python@v4
-           with:
-             python-version: '3.11'
-         - name: Install dependencies
-           run: pip install requests
-         - name: Run automation
-           run: python automate.py
-   ```
+## Step 6: Notify myself  
+The same IFTTT applet also sends a **Telegram** message containing the markdown summary. The free tier of Telegram allows unlimited messages, so I receive the notification instantly.
 
-   This workflow triggers the script every six hours, guaranteeing regular execution without any server to manage.
+## Concrete numbers  
+- **Script runtime:** < 10 seconds per run.  
+- **Data processed:** 200 rows (blog metrics) + 1 new post per day.  
+- **Time saved:** Approximately 3 hours per week that would otherwise be spent manually gathering stats and uploading files.  
+- **Tools used:** GitHub Actions (free), Google Analytics API (free), Python (open source), gspread (open source), IFTTT (free tier), Google Drive (free storage), Telegram (free).
 
-4. **Create a Telegram bot** via BotFather, obtain the token, and add the bot to a private chat. I stored the token in a GitHub secret named `TELEGRAM_TOKEN`. The script reads the secret at runtime, keeping the token out of the source code.
+## One honest limitation  
+The free IFTTT plan caps the number of active applets at three. To stay within this limit I merged several notifications into a single applet, which reduces flexibility; adding a new trigger later may require consolidating or forgoing the free tier.
 
-5. **Enable monitoring** by signing up for a free UptimeRobot account, adding the GitHub Actions URL (the `https://api.github.com` endpoint is reachable), and setting the check interval to five minutes. I receive an email if the workflow does not report success within the expected window.
-
-## Concrete Outcomes
-
-- **Time saved:** The script processes 50 rows in under 30 seconds, which translates to roughly 5 hours of manual data entry avoided each week.
-- **Cost:** Zero. All services used have a free tier that meets the usage limits without any charge.
-- **Reliability:** The workflow has run continuously for months, with only two brief failures caused by temporary API throttling from the Google Sheets API. The Telegram alert let me intervene quickly.
-
-## The Honest Limitation
-
-The primary trade‑off is the **limited execution window** of the free GitHub Actions minutes (2,000 minutes per month). Because the script runs every six hours, it consumes about 100 minutes per month, leaving ample headroom, but any additional tasks (e.g., larger data pulls or more frequent runs) would quickly eat into that quota. I mitigate this by keeping the script lightweight and avoiding unnecessary pauses.
-
-## Why This Approach Works Anywhere
-
-- **No paid hosting:** Everything runs on publicly available services, so the setup can be replicated on any computer or cloud account without purchasing a server.
-- **Transparent and reproducible:** The code lives in a version‑controlled repository, making it easy to audit, modify,
+## Trade‑off  
+Self‑hosting a more powerful automation platform such as **n8n** would remove the IFTTT applet limit and allow richer conditional logic, but it demands a constantly running server, which incurs electricity costs and requires additional maintenance knowledge. The zero‑cost approach I use trades off some advanced workflow features for pure simplicity and no monetary expense.
