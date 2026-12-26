@@ -1,47 +1,47 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Workflow
+# How I Freelance With AI Agents
 
-I started using AI agents in my freelance work after a client asked me to scrape, enrich, and format 2,000 company profiles every month. Doing it manually took me two full weekends. I built an agent that does it in about 20 minutes, with me spending five minutes reviewing the output before I send it over.
+I run a solo freelance practice building internal automation for small marketing and operations teams. My core offer used to be writing standard operating procedures and setting up Zapier chains. Now I sell agent-based workflows: small, autonomous programs that take a client’s raw input, process it through several reasoning steps, and return a finished deliverable.
 
-Here is how I structure freelance work around AI agents, what I charge, and where the system still needs me.
+The shift changed what I can charge and how fast I deliver. Here is how I actually do it.
 
-## What I mean by an AI agent
+## The stack I use
 
-To me, an agent is not just a chatbot. It is a scripted sequence that can take an input, make decisions, use external tools, and produce a deliverable without me clicking through every step. A typical agent in my stack does three things:
+I keep the toolset small so I can support it without a dedicated engineer.
 
-1. Reads a source (a spreadsheet, a website, or an email).
-2. Processes that data through an LLM API with specific instructions.
-3. Writes the result somewhere useful (a Google Sheet, a Notion database, or a PDF).
+- **Orchestration:** CrewAI. I define roles, give each agent a backstory, and wire them together in a sequential process.
+- **Reasoning model:** Anthropic Claude via API. I use it for most writing and classification tasks because it follows long-form constraints well.
+- **Workflow glue:** n8n self-hosted on a cheap VPS. It catches webhooks from client forms, kicks off the agent crew, and pushes results back to a Google Sheet.
+- **Prompt versioning:** A private GitHub repository. Every prompt lives in a `.txt` file with a changelog, so I can roll back when an edit breaks output quality.
+- **Billing:** Flat project fees plus a monthly maintenance retainer for monitoring agent logs.
 
-I glue these steps together with Python, Playwright for browser automation, and n8n for workflow orchestration. I version-control the scripts in GitHub and invoice through Stripe.
+## A real project example
 
-## The client workflow
+A client needed 200 product descriptions rewritten for SEO. Doing it manually would have taken roughly 20 hours. Instead, I built a three-agent pipeline:
 
-When a new client wants an agent-based solution, I follow the same five-step process.
+1. **Research agent:** Pulled existing product specs and competitor pages from a CSV, extracted key features, and flagged missing data.
+2. **Writer agent:** Turned the research into 150-word descriptions following a strict tone guide and keyword list.
+3. **Reviewer agent:** Checked each output against a style sheet, caught keyword stuffing, and returned a pass/fail score.
 
-**Step 1: Define the manual task first**
-I ask the client to show me exactly how they do the work now. I record a Loom video of them performing the task once, then I break it into discrete steps. If a step requires human judgment that cannot be codified, I mark it as a checkpoint where I will review the output.
+Total API cost: about $12. Wall-clock time: 90 minutes, most of it spent reviewing failures. I charged the client a flat $2,000. The margin came from not selling hours.
 
-**Step 2: Build a manual version**
-Before writing any agent code, I do the task myself two or three times using the tools the client already uses. This catches edge cases. For example, one client’s target website sometimes returns a CAPTCHA. I discovered that during the manual phase, so I built a fallback that alerts me instead of failing silently.
+## My standard delivery process
 
-**Step 3: Scope and price**
-I price by outcome, not by hour. A simple data-enrichment agent that runs once a week usually quotes between $600 and $1,200. A multi-step outreach agent that finds prospects, drafts personalized messages, and logs replies typically ranges from $1,500 to $3,000. I include one month of maintenance in the price. After that, I charge a monthly retainer—usually $100 to $250 depending on how often the agent runs and how brittle the source systems are.
+When a new client asks for an agent workflow, I follow the same six steps.
 
-**Step 4: Build and test**
-I build the agent in a staging environment using dummy data. I run it at least ten times with different inputs to check for failure modes. If the agent scrapes a website, I test what happens when a page loads slowly or when a field is missing. I only deliver after the agent produces correct results five times in a row without intervention.
+**Step 1: Draw the boundary.** I decide what the agent owns and what a human must touch. Agents handle drafting, enrichment, and formatting. Humans handle final approval, pricing decisions, and anything that touches legal or financial data.
 
-**Step 5: Handoff with a runbook**
-I give the client a one-page runbook that explains what the agent does, where it runs, what to do if it stops, and how to contact me. I also record a short video showing them where to find the output and how to spot-check it.
+**Step 2: Map the data inputs.** I list every source the agent needs: a Typeform submission, a Notion database, an email inbox, or an exported CSV. If the data is messy, I clean it before giving it to the agent rather than hoping the model will figure it out.
 
-## A concrete example
+**Step 3: Write system prompts with constraints.** Each agent gets a role, a goal, strict output formatting (usually JSON or Markdown), and a list of things it is not allowed to do. For example: “Do not invent phone numbers. If a contact detail is missing, return the string NOT_FOUND.”
 
-One client runs a niche job board. They needed weekly summaries of new hiring trends from five different career pages. I built an agent that:
+**Step 4: Connect the orchestration layer.** In CrewAI, I set up a sequential process so Agent B only starts after Agent A finishes. I add error handling so a failed API call retries twice before alerting me in Slack.
 
-- Opens each career page with Playwright.
-- Extracts job titles, dates, and departments.
-- Sends the raw text to an LLM API with a prompt to categorize trends and flag unusual hiring spikes.
-- Writes a formatted summary to a shared Notion page every Monday morning.
+**Step 5: Run human-in-the-loop review.** The first ten outputs always go through me. I check them against the client’s actual requirements, not just the agent’s self-reported pass/fail score.
 
-The client pays me $900 upfront
+**Step 6: Log and iterate.** I save every input and output to a database. After a week of production use, I review the failures and rewrite the prompts that caused them.
+
+## Pricing how I charge
+
+I do not bill by the hour for agent work. Hourly billing punishes
