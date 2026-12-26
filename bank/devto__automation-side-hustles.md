@@ -1,74 +1,78 @@
 # Automation side hustles
 
-# I Built 3 Automation Side Hustles That Actually Earn — Here's the Honest Math
+# I Built 3 Automation Side Hustles That Still Generate Income — Here's What Actually Works
 
-I run three small automation businesses. None of them are "passive income" in the way people sell it on YouTube. Two require me about 4 hours a week each. The third requires me maybe 8 hours a week. Between them they bring in roughly $3,200/month, which is meaningful but not life-changing after costs and taxes.
+I've been running automated income streams for about 4 years now. Not the "passive income" fantasy version where you do nothing. The real version where you build a system, babysit it for 3 months, then spend maybe 2 hours a week maintaining it.
 
-I want to walk through exactly what each one does, what it costs to run, and what broke along the way — because the gap between "automation side hustle" as a concept and as a lived reality is wider than most content suggests.
+Here are three automation side hustles I've built, tested, and kept running — with the actual numbers, tools, and one that completely flopped.
 
-## Hustle 1: Automated Invoice Chasing for Freelancers
+## 1. Automated SEO Content Sites (The Slow Grind That Pays)
 
-I built a system that sends polite, sequenced payment reminders to freelancers' clients on their behalf. The freelancer connects their accounting tool (I support FreshBooks, Wave, and QuickBooks), sets a few rules — tone, frequency, escalation — and the system handles the awkward follow-up emails.
+I run 2 niche sites targeting long-tail keywords with low competition. The automation comes in layers:
 
-**Stack:** Python backend on a $12/month DigitalOcean droplet, PostgreSQL for state, SendGrid for email delivery (free tier up to 100 emails/day, then $15/month), Stripe for billing my clients ($29/month flat).
+**The setup:**
 
-**How I got customers:** I posted in three freelancer subreddits and a Slack community for freelance designers. Not a sales pitch — I offered the first 20 users free access for 3 months in exchange for feedback. 14 signed up. 9 stayed paid after the trial. 2 churned. Currently at 31 paying users.
+- Programmatic page generation using a Python script that pulls from a structured data file (CSV with ~200 rows per site)
+- Each row maps to a specific keyword + intent combination
+- Articles are generated via API calls to GPT-4, then I manually edit 15-20% before publishing
+- WordPress REST API handles auto-publishing on a schedule (3 posts per week per site)
 
-**Real numbers:**
-- Revenue: 31 × $29 = $899/month
-- Costs: ~$30/month (server + email overage)
-- Stripe fees: ~$26/month
-- Net: ~$843/month
-- Time: roughly 3-4 hours/week, mostly bug fixes and support emails
+**The tools:**
 
-**What broke:** QuickBooks changed their OAuth flow without warning and every QuickBooks-connected user got disconnected for 6 hours. I spent an entire Saturday debugging it. The lesson: if you build on someone else's API, you inherit their breaking changes whether you get notice or not.
+- Python + `python-wordpress-xmlrpc` for publishing
+- Ahrefs API for keyword data and difficulty scoring
+- Google Search Console API to identify pages needing refreshes
+- A cron job that flags posts with declining impressions and queues them for content updates
 
-## Hustle 2: Automated Content Repurposing for Podcasters
+**The income:** Roughly $400-$700/month per site from display ads and affiliate links. Took 8 months to hit that level. The sites aren't massive — around 60-80 indexed pages each.
 
-This one takes a podcast episode's audio, generates a transcript, and produces a batch of derivative content: 3-5 Twitter/X posts, a blog post draft, timestamps, and a newsletter blurb. The podcaster reviews and publishes.
+**What broke:** Google's algorithm updates periodically nuke a chunk of pages. When that happens, my monitoring script catches the traffic drop within 48 hours and flags which pages need deeper edits. The automation can't fix a bad algorithm update. I still have to read the updates and adjust strategy.
 
-I built this because I was doing it manually for a friend's podcast and realized the workflow was 80% mechanical.
+## 2. Automated Social Media Scheduling Reseller (The Boring One)
 
-**Stack:** OpenAI API for transcription (Whisper) and draft generation, Node.js worker queue using BullMQ, a simple Next.js dashboard for review and editing, Vercel for hosting the frontend, Railway for the backend.
+I white-label a scheduling tool, resell it to small local businesses, and automate the entire onboarding and billing pipeline.
 
-**Pricing:** $49/month per show. That includes up to 8 episodes/month. Overages are $8 per extra episode.
+**The setup:**
 
-**How I got customers:** I did it the slow way — I found 5 mid-size podcasts (under 2,000 downloads per episode) and cold-emailed them with a free repurposed sample of their most recent episode. Three responded positively. Two became paying customers. One ghosted. From there, referrals did most of the work — podcasters talk to each other.
+- White-label platform: $49/month unlimited (I use Buffer's white-label program, but there are others)
+- Stripe for billing — automated subscriptions at $29-$79/month depending on tier
+- A Typeform for client onboarding that triggers a Zapier workflow
+- The Zapier workflow: creates their Buffer account via API, adds their social profiles, sends a welcome email with login credentials, and schedules a 15-minute onboarding call
 
-**Real numbers:**
-- Revenue: 11 shows × $49 = $539/month, plus about $80 in overages = ~$619/month
-- Costs: OpenAI API runs me about $0.40-0.60 per episode to transcribe and generate. At roughly 50 episodes/month across all clients, that's ~$25-30/month. Hosting ~$10/month.
-- Net: ~$575/month
-- Time: 3-4 hours/week, but this one is spikier. When someone reports a bad transcript or weird formatting, it eats an hour fast.
+**The numbers:** 23 active clients. Average revenue per client: $45/month. That's ~$1,035/month gross. My costs are $49 (platform) + ~$30 in Zapier/API fees. So roughly $950/month net for maybe 3 hours of work per month.
 
-**What broke:** The AI-generated blog post drafts were consistently too long and too generic. Podcasters were editing them so heavily that the value proposition felt weak. I added a "custom instructions" field where users can set tone, length, and things to avoid. That cut editing time in half and reduced churn significantly.
+**The clients:** Local restaurants, real estate agents, dentists. People who know they should post on social media but won't think about it. I pre-build their content calendar templates based on their industry, so they just need to confirm or tweak.
 
-## Hustle 3: Automated Social Proof Collection
+**The limitation:** Client churn. About 2-3 clients leave per quarter. My automation handles the billing and offboarding, but I can't automate retention. I send a monthly performance report automatically, which helps, but if someone's not posting consistently, they'll cancel regardless of how good my system is.
 
-This is the simplest of the three. A small SaaS company sends me their customer list (or connects their tool), and my system sends a timed email sequence asking for reviews or testimonials at the moment of highest satisfaction — usually right after a successful support interaction or milestone.
+## 3. Automated Print-on-Demand Pipeline (The One I Almost Quit On)
 
-**Stack:** Google Apps Script (yes, really) for the core logic, Google Sheets as the database, Gmail API for sending. Total infrastructure cost: $0. I pay $20/month for a Google Workspace account that I already had.
+This one took the longest to build and almost didn't work.
 
-**Pricing:** $19/month for up to 200 review requests/month. $99/month for up to 1,000.
+**The setup:**
 
-**How I got customers:** Upwork. Someone posted a job looking for exactly this. I quoted $500 to build it custom, delivered the system, then pivoted the conversation to "or you can just subscribe to my hosted version for $19/month." They subscribed. Two other clients came through that first one via the same job board.
+- A Python script that generates design concepts by combining public-domain patterns with text hooks pulled from Google Trends data
+- Designs are rendered as PNGs using Pillow (PIL) — simple typography-based designs, not complex artwork
+- Bulk upload to Merch by Amazon and Redbubble via their respective APIs or browser automation (Selenium for Redbubble since they don't have a public API)
+- Pricing and keyword optimization handled by a script that researches competitor listings
 
-**Real numbers:**
-- Revenue: 14 clients, mix of $19 and $99 tiers = ~$460/month
-- Costs: effectively $0 incremental
-- Net: ~$460/month
-- Time: 1-2 hours/week, mostly sending new clients through onboarding
+**Why it almost failed:** My first 100 designs made $12 in 4 months. The designs were generic garbage — algorithm-generated combinations that no human would want to wear. I had to go back and build a quality filter layer.
 
-**Why Google Apps Script and not something "proper":** Because the clients don't care about my architecture. They care that review requests go out on time and look professional. Apps Script is ugly, slow, and has a terrible debugger. But it's free, it works, and I can make changes in minutes without deploying anything. Over-engineering would have added zero value here.
+**What fixed it:**
 
-## The Honest Limitations
+- Added a "trend validation" step: only designs where the keyword shows 3+ months of sustained search interest
+- Added manual review: every design gets 30 seconds of my eyeball check before publishing
+- Killed the volume approach. Now I publish 5-8 designs per week instead of 50 per week
+- Focused on specific niches where I understand the audience (hobby communities, pet breeds, occupational humor)
 
-**These don't scale without me.** All three businesses hit a ceiling where support requests, edge cases, and new client onboarding eat my time linearly with customers. I'm at roughly 56 paying customers total across all three. Getting to 200 would mean either hiring help or rebuilding everything to be more self-serve, which would take months of unpaid work.
+**The income now:** About $200-$350/month from ~180 live listings. Not life-changing. But the system runs on maybe 45 minutes of actual work per week (mostly the review step).
 
-**Churn is constant.** Average monthly churn across my products is about 4-5%. That means I need to add 3-4 new customers per month just to stay flat. I'm not doing aggressive acquisition — mostly referrals and the occasional cold email — so growth is slow and somewhat unpredictable.
+## What I'd Tell Someone Starting Today
 
-**The "automation" is never fully automated.** Invoice chasing works well because the logic is simple. Content repurposing requires human review on every output. Social proof collection occasionally hits a weird edge case (someone replies with a legal threat, someone's email bounces in a way that breaks my sequence logic). Calling these "automated" businesses overstates how hands-off they are.
+**Pick one, not three.** I built these sequentially over years. Trying to run all three simultaneously while building them would have burned me out.
 
-**Income variance is real.** Some months a client churns and it stings. Some months a bug causes a wave of support tickets. The $3,200 average is that — an average. I've had months at $2,400 and months at $3,900.
+**The automation is never 100%.** Every single one of these has a maintenance layer that requires human judgment. The script that publishes content still needs someone to decide what content to publish. The reseller business still needs someone to handle the occasional angry client email.
 
-## What I'd
+**Start with the boring stuff.** The social media reseller (#2) was the fastest to revenue and the most predictable. The print-on-demand (#3) was the most exciting to build and the slowest to pay off. If you want income fast, start with service arbitrage wrapped in automation. If you want an asset that compounds, start with content.
+
+**The real cost is the first 90 days.** Every one of these took roughly 3 months of mostly unpaid work before the automation actually worked. The Python scripts need debugging. The APIs change. The integrations break. Budget for that upfront grind or you'll quit before the curve turns.
