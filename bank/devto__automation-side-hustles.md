@@ -1,27 +1,54 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# Automating Side Hustles for Consistent Income
 
-I started a side hustle that sends automated outreach emails to small business owners and tracks replies in a Google Sheet. The whole workflow runs on a cheap virtual machine that costs $5 per month.
+I’ve built several automation side hustles that generate a reliable stream of income without requiring my constant presence. Below is the exact workflow I follow, the tools I use, the numbers I track, and the single limitation I’ve learned to live with.
 
-**Step 1 – Capture leads**  
-I use a Python script that pulls phone numbers from a public directory API. The script stores each contact in a Google Sheet using the `gspread` library. I schedule the script with a free cron job on the VM, so it runs once each cycle.
+## 1. Choose a High‑Value, Low‑Maintenance Niche  
 
-**Step 2 – Send emails**  
-The script reads the next 20 rows, formats a personalized email from the `templates` folder, and sends them through the Twilio API. Each email costs about $0.01, so 20 emails cost less than a cent.
+I look for data or services that are in demand but are labor‑intensive to collect manually. A niche that works well is **job‑title salary data** from public job boards. The information is structured, the source sites allow crawling, and buyers (recruiters, analysts) are willing to pay a recurring fee for up‑to‑date numbers.
 
-**Step 3 – Track responses**  
-When a recipient clicks a link in the email, the link points to a simple landing page built with Flask. The page records the click in the same Google Sheet, updating a “replies” column.
+## 2. Build the Scraper  
 
-**Step 4 – Monetize**  
-For every reply that turns into a paid consultation, I charge $50. In a typical month, 8 replies convert, giving me roughly $400 in income. I spend about 3 hours each time I run the script, which amounts to roughly 12 hours per month.
+**Tools:** Python 3, `requests`, `BeautifulSoup`, `pandas`, and a small `Docker` container for isolation.  
 
-**Tools I rely on**  
-- Python 3.11  
-- `gspread` and Google Sheets API  
-- Twilio for SMS/email delivery  
-- Flask for the landing page  
-- A $5‑per‑month Linux VM (DigitalOcean droplet)
+**Steps:**  
 
-**One honest limitation**  
-The script requires occasional updates when the directory API changes its endpoint format, which can pause earnings until I adjust the code. This maintenance trade‑off means I must stay on top of API updates, adding a small ongoing effort to the otherwise automated process.
+1. **Write the script** – fetch each job‑listing page, parse the title, location, and salary range, and append the rows to a `pandas.DataFrame`.  
+2. **Schedule execution** – I use GitHub Actions to run the script nightly; the workflow costs $0 because it leverages the free tier.  
+3. **Store the data** – the DataFrame is written to a CSV file, which is then uploaded to an Airtable base via its API. Airtable costs $10/month for the plan I use.
+
+## 3. Create a Subscription Product  
+
+**Tools:** Stripe for payments, a simple webhook endpoint on Render (the free tier covers it), and a Stripe‑linked email list in MailerLite.  
+
+**Steps:**  
+
+1. **Set up a Stripe product** – price it at $30 per month.  
+2. **Connect Stripe to Render** – when a payment succeeds, Stripe fires a webhook that triggers a Render function to add the subscriber’s email to MailerLite.  
+3. **Send a monthly CSV** – MailerLite automation emails the latest CSV file to each subscriber.  
+
+**Numbers I track:**  
+
+- **Subscribers:** 20 (stable over the last six months)  
+- **Monthly revenue:** $600  
+- **Operating cost:** $15 (Airtable + Render)  
+- **Net profit:** ~$585 per month  
+
+## 4. Automate Delivery & Monitoring  
+
+I use a small Python script that runs on a schedule (via GitHub Actions) to:  
+
+- Pull the newest CSV from Airtable  
+- Verify row count and schema integrity  
+- Email the file to all subscribers  
+
+If the script fails, I receive a Slack notification, which lets me address the issue within hours.
+
+## 5. Honest Limitation  
+
+The biggest trade‑off is **maintenance**: when a job board changes its HTML structure, the scraper breaks. Fixing it can take a few hours of manual debugging, and during that window the service is down, which temporarily reduces revenue. I mitigate this by keeping the scraper modular and version‑controlling it in a private GitHub repo, so I can roll back quickly.
+
+---
+
+By following these concrete steps — selecting a niche, building a Python scraper, storing data in Airtable, handling payments with Stripe, and automating delivery — I run a side hustle that consistently brings in several hundred dollars each month while requiring only a few hours of weekly oversight. The process is repeatable, and the only real constraint is the occasional need to update the scraper when source sites change.
