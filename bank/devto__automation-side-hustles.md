@@ -1,31 +1,61 @@
 # Automation side hustles
 
-# Automating Side Hustles: A Hands‑On Guide
+# Automating Side Income: A Step‑by‑Step Playbook
 
-I discovered a side hustle that runs on its own while I sleep. Below is the exact workflow I follow, the tools I rely on, and the honest limitation that shapes the trade‑off.
+I start by picking a repetitive task that can be turned into a paid service. One niche I’ve explored is price monitoring for e‑commerce products. Sellers need up‑to‑date pricing data to stay competitive, and they’re willing to pay for an automated feed.
 
-## Pick a repeatable micro‑task  
-I focus on tasks that require little human judgment but deliver clear value, such as extracting contact information from public directories, converting Word documents to PDF, or generating SEO‑friendly meta tags. The key is that the output can be delivered in a standard format (CSV, PDF, JSON) that clients can consume instantly.
+**Step 1 – Define the workflow**  
+I set up a Google Sheet that pulls the product URL, current price, and timestamp from a supplier’s site. The sheet is the central data hub.
 
-## Write a small script  
-I code in Python 3.11. The core libraries are `requests` for HTTP calls, `BeautifulSoup` for HTML parsing, and `pandas` for data organization. For PDF conversion I use `pdfkit` with wkhtmltopdf installed on the server. The script is under 150 lines, making it easy to maintain.
+**Step 2 – Choose the automation tool**  
+I use Zapier (free tier) to connect the sheet to a Python script hosted on a cheap VPS (DigitalOcean droplet, $5/month). The script runs a headless Chrome instance with Selenium to scrape the price, then writes the result back to the sheet via the Google Sheets API.
 
-## Test locally  
-I run the script against a sample set of 200 URLs and check that the CSV output contains the expected columns with no missing values. I also verify that the PDF conversion preserves formatting for a handful of documents.
+**Step 3 – Build the script**  
+```python
+import gspread
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
 
-## Set up a low‑cost server  
-I rent a $5‑per‑month droplet from a cloud provider. The server runs Ubuntu 22.04, and I install Python, the required libraries, and a cron job that executes the script hourly. The cron entry looks like `0 * * * * /usr/bin/python3 /home/ubuntu/hustle.py`.
+# Google Sheets auth
+gc = gspread.service_account(filename='service_account.json')
+sh = gc.open_by_key('YOUR_SHEET_ID')
+worksheet = sh.sheet1
 
-## Find clients  
-I list the service on freelance marketplaces and in niche forums where small business owners discuss workflow automation. My profile highlights the price per run: $5 for a CSV extraction of up to 500 rows, $10 for a PDF conversion of up to 20 pages. Clients typically place orders through a simple Google Form that feeds directly into my order queue.
+# Selenium setup
+options = Options()
+options.add_argument('--headless')
+driver = webdriver.Chrome(options=options)
 
-## Automate delivery  
-When a new order arrives, a webhook triggers a Python routine that runs the appropriate script, writes the output to a designated folder, and emails the file to the client using the `smtplib` library. I configure the email template once and reuse it for every delivery, which eliminates manual steps.
+def get_price(url):
+    driver.get(url)
+    # simple CSS selector – adjust per site
+    price_elem = driver.find_element('css selector', '.price')
+    return price_elem.text.strip()
 
-## Monitor and iterate  
-I check the server logs once a day to ensure the cron job completed without errors. If a site changes its HTML structure, I update the parsing logic and redeploy the script. The entire cycle from order to delivery takes less than five minutes of active work each week.
+# Process rows
+for row in range(2, worksheet.row_count + 1):
+    url = worksheet.cell(row, 1).value
+    price = get_price(url)
+    worksheet.update_cell(row, 2, price)
 
-## Honest limitation  
-The main trade‑off is ongoing maintenance. The scripts must be tweaked whenever the source websites change their layout or when a client requests a new output format. This requires a modest time commitment each week, and occasional downtime can affect cash flow.
+driver.quit()
+```
+The script runs once a day (cron job) and returns the updated price in column 2.
 
-By following these concrete steps, I run a side hustle that generates recurring income with minimal day‑to‑day effort, while accepting the responsibility of keeping the automation up to date. The framework works for anyone willing to write a short script, host it cheaply, and market a clear, repeatable service.
+**Step 4 – Monetize**  
+I offer a subscription of $10 per month for access to the live sheet. Payment is handled through Stripe; the webhook confirms receipt and adds the subscriber’s email to a Google Group.
+
+**Step 5 – Maintain**  
+I spend about 4 hours each month updating site‑specific selectors when a supplier changes its HTML layout. The ongoing effort is low because the script runs automatically.
+
+**Limitation**  
+The biggest trade‑off is the initial setup time. Building the first version took roughly 8 hours of coding and debugging, which delayed the first payment by a week. Once running, the automation requires only occasional tweaks.
+
+**Tools Summary**  
+- Google Sheets (data storage)  
+- Zapier (trigger‑action bridge)  
+- DigitalOcean droplet (hosting)  
+- Python 3 + Selenium (scraping)  
+- Stripe (payment processing)
+
+By following these concrete steps, you can create an automation side hustle that generates recurring income with minimal daily oversight. The upfront investment is the main hurdle, but the scalability and low maintenance make it a viable long‑term option.
