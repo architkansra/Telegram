@@ -1,28 +1,58 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# How I Run an Automation Side Hustle Without Building Software
 
-I have built several automation side hustles that generate steady supplemental income without requiring my constant presence. The core idea is to replace manual, repetitive tasks with scripts or no‑code workflows that run on a schedule or trigger automatically.
+The first automation I sold cost me forty dollars and took three hours to build. A local marketing agency needed someone to manually copy lead details from a Typeform into a Google Sheet, then send a welcome email. I connected the two with Make, added a Gmail module, and handed them a link. They paid me $300. I have been doing this on the side ever since.
 
-**Data scraping for niche insights**  
-I created a Python script that pulls product pricing data from a publicly listed e‑commerce site using the `requests` library and parses the HTML with `BeautifulSoup`. The script extracts price, stock status, and rating for 200 items per run and writes the results to a Google Sheet via the `gspread` API. I charge $75 per month to a small client who uses the sheet to track price trends for their own inventory. Each execution takes under three minutes and costs me $5 in cloud compute, yielding a net profit of $70 per cycle.
+I do not build apps. I do not write production code for clients. I move data between tools that already exist, and I charge for the time it saves them.
 
-**Workflow automation for social media**  
-Using Make.com, I connected a RSS feed from a industry blog to a Twitter account and a Buffer queue. When a new article appears, Make creates a short teaser, adds a link, and schedules the post for the next available slot. I bill $30 per month per client for this service. The entire flow runs automatically; I only intervene when the blog changes its RSS format, which happens infrequently.
+## What I Actually Sell
 
-**Micro SaaS built on API integration**  
-I developed a lightweight Node.js service that consumes the OpenWeatherMap API, aggregates hourly forecasts for three cities, and delivers a daily email summary to subscribers via SendGrid. The service runs on a free tier of AWS Lambda, costing less than $1 per month. I charge $15 per month per subscriber, and currently have 40 active users, producing $600 in monthly recurring revenue.
+Most small businesses run on spreadsheets, email, and memory. Someone copies a customer's name from a website form into an invoice tool, then copies that same name into a mailing list, then copies it again into a project board. That repetition is my product.
 
-**Steps I follow for each new automation**  
-1. Identify a repetitive task that a third party would pay to avoid.  
-2. Choose the simplest tool: a script for data extraction, a no‑code workflow for posting, or a serverless function for API aggregation.  
-3. Prototype the flow on a small data set to confirm accuracy.  
-4. Set up a trigger: cron job on a VPS, Make.com schedule, or Lambda event source.  
-5. Test the end‑to‑end process for at least 48 continuous hours.  
-6. Package the solution with clear documentation and a pricing model.  
-7. Automate invoicing through Stripe or PayPal to eliminate manual billing.
+The workflows I build usually follow this shape:
 
-**Honest limitation**  
-The trade‑off is maintenance: when the source website updates its layout or the API changes its response structure, the script or workflow breaks and requires manual adjustment. This means I must allocate time each month to monitor and fix failures, which can temporarily halt revenue until the issue is resolved.
+- Trigger: a form submission, a new row in a spreadsheet, or an email with a specific subject
+- Action: create a record in a database, send a notification, generate a document, or charge a card
+- Condition: only do X if the client paid a deposit, or only notify the team if the lead budget is over $2,000
 
-Overall, automation lets me turn a few hours of initial development into ongoing, low‑maintenance income streams. By focusing on reliable data sources, simple integration tools, and clear billing, I can scale the side hustle without needing to be online at all times.
+My pricing is flat-fee per setup plus an optional monthly retainer. Simple two-step automations start at $250. Multi-tool workflows with conditional logic and document generation run between $600 and $1,200. If the client wants me to monitor it and fix broken connections, that is $75 to $150 per month.
+
+## My Stack
+
+I keep the tool list short so I am not supporting ten different platforms at 10 p.m.
+
+- **Make.com**: the orchestration layer. I prefer it over Zapier for side-hustle work because the operations pricing scales better when a workflow runs hundreds of times a month.
+- **Airtable**: acts as the database for clients who outgrow Google Sheets but do not need SQL.
+- **Google Sheets**: the default for simple clients who want to see their data in a grid.
+- **Gmail and Slack**: notification and approval channels.
+- **Stripe**: payment collection inside the workflow.
+- **DocuSign**: contract generation when a deal moves to a certain stage.
+
+I avoid custom Python scripts unless there is no other option. Maintaining a server for a side hustle defeats the purpose.
+
+## A Workflow I Built Last Month
+
+A freelance copywriter was onboarding clients by hand. Every time someone paid a deposit, she opened three browser tabs, typed the same details into three tools, and sent a welcome email from memory.
+
+Here is the automation I built for her:
+
+1. A Stripe payment triggers the scenario in Make.
+2. Make looks up the client email in an Airtable base called "Clients."
+3. If the client does not exist, Make creates a new record and generates a folder in Google Drive.
+4. Make sends a Gmail welcome message with the client's contract link attached.
+5. Make posts a message to a Slack channel so the copywriter knows work can begin.
+
+Build time: four hours. Fee: $450. The copywriter told me she reclaims about five hours per month that she used to spend on admin.
+
+## Finding the Work
+
+I do not advertise on billboards. I look for businesses that are already paying for two or three SaaS tools and doing manual data entry between them.
+
+My best sources have been:
+
+- Upwork clients posting "Zapier expert" or "Make automation" jobs
+- Small creative agencies that need client onboarding cleaned up
+- Niche forums where service business owners complain about repeating the same tasks
+
+When I reach out, I do not say
