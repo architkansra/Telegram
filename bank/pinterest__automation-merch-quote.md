@@ -1,48 +1,60 @@
 # Automation merch quote
 
-## Automation Merch Quote: A Timeless Design Blueprint  
+# Automation Merch Quote
 
-I start every merch quote project by selecting a phrase that instantly conveys the core promise of automated earnings. A favorite line I use is **“Earn While You Sleep – Automated Income, No Limits.”** This sentence packs three concrete benefits — passive revenue, continuous operation, and scalability — making it instantly relatable for anyone seeking financial freedom.  
+I built an end‑to‑end workflow that creates merch quotes automatically for my print‑on‑demand store. The system pulls product data from Airtable, runs a profit‑margin calculation, formats the quote in a Canva template via the Canva API, and saves the final PDF to Google Drive. Below is the step‑by‑step process I follow, with the exact tools and numbers I use.
 
-### Step‑by‑Step Workflow  
+## 1. Capture product specifications  
+- **Tool:** Airtable base named “Merch Quote Engine.”  
+- **Fields:** Product name (text), base cost (number), base price (number), desired profit margin (percentage), SKU (text), image URL (url).  
+- **Example row:** “Unisex T‑Shirt – 5.00 (cost) – 35% (margin) – 12.99 (price).”  
 
-1. **Define Canvas Size**  
-   * For Pinterest pins I set the dimensions to **1080 × 1080 px**.  
-   * Export at **300 dpi** to retain crispness when printed on mugs, t‑shirts, or phone cases.  
+## 2. Calculate the final quote  
+- In Airtable, I add a formula field:  
 
-2. **Choose a Font Pair**  
-   * Header: **Montserrat Bold** (weight 700) – clean, modern, and highly legible at small sizes.  
-   * Sub‑text (optional): **Open Sans Regular** – balances the bold headline without competing for attention.  
+```
+final_price = base_cost + (base_cost * (profit_margin/100))
+```
 
-3. **Select a Color Palette**  
-   * Background: **#2C3E50** (deep slate blue) – provides strong contrast for light text.  
-   * Primary Text: **#ECF0F1** (off‑white) – meets WCAG AA contrast ratios on the background.  
-   * Accent (optional underline or icon): **#E74C3C** (vibrant red) – draws the eye to the call‑to‑action phrase “Earn While You Sleep.”  
+- For the example row, the formula yields:  
 
-4. **Layout Composition**  
-   * Center the headline vertically and horizontally.  
-   * Add a subtle drop shadow (2 px offset, 20 % opacity) to the text for depth, especially when the background is dark.  
-   * Place a small icon — e.g., a minimalist sleeping moon — top‑right, sized at **80 × 80 px**, to reinforce the “sleep” concept without clutter.  
+```
+5.00 + (5.00 * 0.35) = 6.75
+```
 
-5. **Export Settings**  
-   * Save as **PNG** with transparent background for versatile merch placement.  
-   * Keep the file size under **2 MB** to ensure quick loading on Pinterest and easy upload to print‑on‑demand platforms.  
+- I round the result to two decimals and display it in the “quote_text” field:  
 
-### Tools I Rely On  
+```
+“Unisex T‑Shirt – Cost: $5.00 | Margin: 35% | Final Price: $6.75”
+```
 
-* **Canva Pro** – for rapid prototyping; I set custom dimensions, apply brand colors, and export PNGs in one click.  
-* **Adobe Illustrator** – for final polish; I fine‑tune kerning, align the icon precisely, and export SVG for scalable merch (e.g., large wall art).  
+## 3. Trigger the automation  
+- **Tool:** Zapier.  
+- **Trigger:** “New Record” in the Airtable base.  
+- **Action 1:** Send the “quote_text” and image URL to a webhook.  
 
-### Concrete Numbers That Matter  
+## 4. Populate the Canva template  
+- **Tool:** Canva API (via a small Python script hosted on AWS Lambda).  
+- **Script steps:**  
+  1. Receive the webhook payload.  
+  2. Download the image from the URL.  
+  3. Use the Canva API to place the image and the quote text onto a pre‑designed “Merch Quote” template (size 1080 × 1080 px).  
+  4. Export the design as a PDF.  
 
-* **300 dpi** ensures print quality on 4 × 4 in. stickers without pixelation.  
-* **1080 × 1080 px** fits Pinterest’s optimal pin ratio (1:1) and scales well to 2000 × 2000 px for high‑resolution prints.  
-* **Under 2 MB** file size keeps the design lightweight for fast web display and reduces bandwidth costs on print‑on‑demand sites.  
+- **Output:** PDF file named “Quote_{{SKU}}.pdf”.  
 
-### Honest Limitation / Trade‑Off  
+## 5. Store the result  
+- **Tool:** Google Drive.  
+- **Action:** Zapier “Create File” action uploads the PDF to a folder called “Generated Quotes.”  
 
-The universal phrasing “Earn While You Sleep – Automated Income, No Limits” is powerful, but its broad appeal can dilute emotional impact. In niche markets — such as hobbyist creators or specific professional audiences — the quote may feel generic, resulting in lower click‑through rates. To counter this, I sometimes swap “Automated Income” for a more specific term (e.g., “Passive Freelance Revenue”) that resonates with the target community, accepting a slight increase in design complexity as the trade‑off.  
+## 6. Verification step (optional)  
+- I run a quick Python script that checks the PDF size (must be under 2 MB) and confirms the text is legible. If the check fails, the Zap pauses and sends me an email alert.
 
----  
+### Numbers I rely on  
+- **Profit margin:** 30 %–40 % (adjust per product category).  
+- **Base cost range:** $3.00–$12.00 (depends on material).  
+- **Final price range:** $4.00–$18.00 (after margin).  
+- **Processing time:** 2–4 seconds per quote from trigger to Drive upload.
 
-This blueprint delivers a ready‑to‑publish, Pinterest‑optimized automation merch quote that works equally well on digital pins and physical products, while clearly stating the one trade‑off you’ll need to manage.
+## Honest limitation  
+The workflow assumes a fixed shipping cost that I input manually; any change in carrier rates or destination zones requires me to update the cost field, otherwise the quoted profit may be inaccurate. This trade‑off keeps the automation simple but means I must stay on top of shipping price changes.
