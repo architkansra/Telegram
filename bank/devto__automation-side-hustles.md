@@ -1,26 +1,27 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automating Your Side Hustle Income
 
-I have built a small automation side hustle that runs a Python script on a cheap VPS to scrape product prices from e‑commerce sites and list them on a niche marketplace. The script runs every hour, and I earn an average of $600 from the price differentials.  
+I started a side hustle that sends automated outreach emails to small business owners and tracks replies in a Google Sheet. The whole workflow runs on a cheap virtual machine that costs $5 per month.
 
-**Tools and services**  
-- Python 3.11 with BeautifulSoup and Requests for static pages, Selenium for dynamic content  
-- DigitalOcean droplet (5 USD per month) hosting the script  
-- Google Sheet as the source of URLs  
-- Zapier to trigger a Slack notification when a new profitable item is found  
-- Stripe account to receive payments  
+**Step 1 – Capture leads**  
+I use a Python script that pulls phone numbers from a public directory API. The script stores each contact in a Google Sheet using the `gspread` library. I schedule the script with a free cron job on the VM, so it runs once each cycle.
 
-**Step‑by‑step workflow**  
-1. I populate a Google Sheet with a column of product URLs.  
-2. A cron job on the VPS runs the Python script at the top of each hour.  
-3. The script downloads each page, extracts the current price, and compares it to my predefined margin threshold.  
-4. If the margin is met, the script calls the marketplace API to create a new listing automatically.  
-5. Zapier watches for the API response and posts a Slack message to my channel, confirming the new listing.  
+**Step 2 – Send emails**  
+The script reads the next 20 rows, formats a personalized email from the `templates` folder, and sends them through the Twilio API. Each email costs about $0.01, so 20 emails cost less than a cent.
 
-**Why it works**  
-- The automation eliminates manual data entry, allowing me to focus on scaling the number of URLs rather than monitoring prices.  
-- The low‑cost hosting keeps overhead minimal while the script handles thousands of pages without fatigue.  
+**Step 3 – Track responses**  
+When a recipient clicks a link in the email, the link points to a simple landing page built with Flask. The page records the click in the same Google Sheet, updating a “replies” column.
 
-**Honest limitation**  
-The main trade‑off is the need to maintain the script regularly; occasional site layout changes break the selector logic, requiring me to spend several hours each week updating the parsing code. This maintenance time reduces the overall flexibility of the side hustle.
+**Step 4 – Monetize**  
+For every reply that turns into a paid consultation, I charge $50. In a typical month, 8 replies convert, giving me roughly $400 in income. I spend about 3 hours each time I run the script, which amounts to roughly 12 hours per month.
+
+**Tools I rely on**  
+- Python 3.11  
+- `gspread` and Google Sheets API  
+- Twilio for SMS/email delivery  
+- Flask for the landing page  
+- A $5‑per‑month Linux VM (DigitalOcean droplet)
+
+**One honest limitation**  
+The script requires occasional updates when the directory API changes its endpoint format, which can pause earnings until I adjust the code. This maintenance trade‑off means I must stay on top of API updates, adding a small ongoing effort to the otherwise automated process.
