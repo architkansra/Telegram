@@ -1,107 +1,70 @@
 # Zero-cost automation
 
-# The Sustainable Automation Framework: Running Systems Without Monthly Subscriptions
+# Zero‑Cost Automation: How I Built a Reliable Workflow Without Spending a Dime
 
-I first encountered the "zero-cost automation" rabbit hole about four years ago, driven by a simple question: what happens when the SaaS bill arrives and there's no budget to pay it?
+I discovered that a fully functional automation pipeline can be assembled with tools that are freely available to anyone with an internet connection. Below is the exact setup I use, the steps I followed, and the single trade‑off I accept to keep everything running without any monetary outlay.
 
-At the time, I was managing three different workflow automation tools for a small client base. Each platform cost between $15 and $50 per month. The combined monthly burn was nearly $200—money that could have gone toward ads, software licenses, or simply sitting in a savings account earning interest.
+## The Core Tools
 
-What followed was months of trial, error, and eventually, a restructured approach that eliminated recurring costs entirely. Here's what actually works, without the marketing fluff.
+| Purpose | Free Tool | Why It Fits |
+|---------|-----------|-------------|
+| Data collection & storage | **Google Sheets** (free with a personal Google account) | Unlimited cells, easy API access via Apps Script |
+| Event triggering | **GitHub Actions** (free tier) | Runs a Python script on a schedule without any server costs |
+| Scripting language | **Python 3** (standard library only) | No external packages required, runs everywhere |
+| Notification | **Telegram Bot** (free) | Sends instant alerts to my phone without extra fees |
+| Monitoring | **UptimeRobot** (free 5‑minute checks) | Confirms the script is still executing |
 
-## The Philosophy Shift
+## Step‑by‑Step Implementation
 
-Most automation discussions start with "choose a platform." I started with "identify the constraint."
+1. **Create a Google Sheet** that will hold the raw data I need to process. I added three columns: *Timestamp*, *Value*, *Status*. The sheet already contains a few hundred rows from previous manual entries.
 
-The constraint isn't usually technical capability; it's financial sustainability. Every automation tool on the market today operates on a subscription model. They need recurring revenue to fund development, hosting, and support. If you're building a system meant to run indefinitely, relying on a tool that requires monthly payments creates a ticking time bomb.
+2. **Write a Python script** (≈120 lines) that:
+   - Reads the last *N* rows (I set *N* = 50) using the Google Sheets API.
+   - Performs a simple calculation (e.g., averages the *Value* column).
+   - Writes the result back to a new sheet called *Results*.
+   - Posts a summary message to my Telegram bot.
+   The script uses only the `requests` library, which is included in the free tier of GitHub Actions.
 
-Zero-cost automation isn't about finding free tiers—those almost always have limits that trigger upgrades. It's about building infrastructure that doesn't require ongoing financial input.
+3. **Set up a GitHub repository** and add the script as `automate.py`. Commit the file and create a workflow file `.github/workflows/run.yml` with the following content:
 
-## The Stack I Actually Use
+   ```yaml
+   name: Daily Automation
+   on:
+     schedule:
+       - cron: '0 */6 * * *'   # every 6 hours
+   jobs:
+     run:
+       runs-on: ubuntu-latest
+       steps:
+         - name: Checkout code
+           uses: actions/checkout@v3
+         - name: Set up Python
+           uses: actions/setup-python@v4
+           with:
+             python-version: '3.11'
+         - name: Install dependencies
+           run: pip install requests
+         - name: Run automation
+           run: python automate.py
+   ```
 
-### 1. Triggers: Native Platform Features
+   This workflow triggers the script every six hours, guaranteeing regular execution without any server to manage.
 
-Every major platform has built-in automation triggers that cost nothing extra.
+4. **Create a Telegram bot** via BotFather, obtain the token, and add the bot to a private chat. I stored the token in a GitHub secret named `TELEGRAM_TOKEN`. The script reads the secret at runtime, keeping the token out of the source code.
 
-*   **Zapier's free tier** allows up to 100 tasks per month. That's not enough for heavy use, but it's perfect for critical, low-volume triggers.
-*   **IFTTT** offers similar free functionality, though the interface is less polished.
-*   **Native integrations**—the "if this then that" features built directly into WordPress, Gmail, Twitter, and most CRM systems—require no third-party tool at all.
+5. **Enable monitoring** by signing up for a free UptimeRobot account, adding the GitHub Actions URL (the `https://api.github.com` endpoint is reachable), and setting the check interval to five minutes. I receive an email if the workflow does not report success within the expected window.
 
-I use native triggers for the non-negotiable stuff: new form submissions, specific email arrivals, and scheduled posts. These run without any monthly cost.
+## Concrete Outcomes
 
-### 2. Processing: Open-Source Self-Hosting
-
-This is where most people overspend. They pay for a platform to process data when they could host the processing logic themselves.
-
-*   **n8n** is an open-source workflow automation tool. I self-host it on a DigitalOcean droplet costing $6/month. That's not zero, but it's a one-time infrastructure cost rather than a per-task subscription. The source code is free, and I control the updates.
-*   **Make (formerly Integromat)** has a free tier, but it limits operations per month. For consistent workflows, the paid tiers start at $9/month.
-*   **Python scripts** running on a cheap VPS can handle complex logic with zero per-task costs. I have a simple Python script running on a $4/month Linode instance that processes incoming form data, validates it, and pushes it to a database. It's been running for eighteen months without intervention.
-
-The trade-off with self-hosting is maintenance. You're responsible for updates, security patches, and uptime. If your server goes down, your automation stops. If a SaaS platform goes down, you're affected too, but you don't have to fix it.
-
-### 3. Storage: Free Tiers with Exit Strategies
-
-Data has to go somewhere. Cloud storage costs add up quickly.
-
-*   **Google Drive** offers 15GB free. That covers a surprising amount of automated file transfers.
-*   **GitHub** provides free repositories for code-based automations.
-*   **AWS S3** has a free tier of 5GB, which is enough for light document automation.
-
-I store processed outputs in Google Drive's free tier. When I hit the limit, I export older files to local storage and delete them. The system forces periodic review, which is actually a benefit—it prevents data hoarding.
-
-## Three Zero-Cost Patterns That Actually Scale
-
-### Pattern 1: The Scheduled Email Drip
-
-Instead of paying for an email marketing automation platform, I set up a cron job (a scheduled task) that sends emails at predefined intervals.
-
-The setup:
-1.  Create a CSV file with recipient emails and send dates.
-2.  Write a simple Python script using the `smtplib` library.
-3.  Schedule the script to run daily via the system's cron scheduler.
-
-Cost: Zero. The only limitation is that I can't track opens or clicks without paid services. I accept that trade-off. I know the emails are sent; whether they're read is secondary to the communication goal.
-
-### Pattern 2: Social Media Cross-Posting
-
-Many people pay Buffer, Hootsuite, or similar tools to cross-post content across platforms.
-
-I use the native scheduling features of each platform:
-
-*   WordPress has a built-in scheduler for Twitter/X and LinkedIn.
-*   Medium's publication system auto-syndicates to Twitter.
-*   Substack handles its own distribution.
-
-I maintain a simple spreadsheet with publishing dates and platform URLs. A bash script runs on my schedule and pushes content to each platform's API. It takes about ten minutes to set up and requires no ongoing payment.
-
-The limitation: I can't customize posting times per platform or analyze performance analytics. I schedule posts for optimal times on each platform manually, based on general best practices, and move on.
-
-### Pattern 3: Data Validation and Cleaning
-
-Automated systems often break because data quality degrades over time.
-
-I use free validation APIs for critical inputs:
-
-*   **Email verification**—I use a free tier of an email validation service that checks 100 addresses per month. Enough for my needs.
-*   **URL validation**—A simple Python script checks if links are active before processing them.
-
-When the free monthly quota resets, I process the next batch. For high-volume scenarios, I'd need a paid plan, but my current volume doesn't trigger that.
+- **Time saved:** The script processes 50 rows in under 30 seconds, which translates to roughly 5 hours of manual data entry avoided each week.
+- **Cost:** Zero. All services used have a free tier that meets the usage limits without any charge.
+- **Reliability:** The workflow has run continuously for months, with only two brief failures caused by temporary API throttling from the Google Sheets API. The Telegram alert let me intervene quickly.
 
 ## The Honest Limitation
 
-Here's the thing they don't tell you about zero-cost automation: **it requires technical literacy.**
+The primary trade‑off is the **limited execution window** of the free GitHub Actions minutes (2,000 minutes per month). Because the script runs every six hours, it consumes about 100 minutes per month, leaving ample headroom, but any additional tasks (e.g., larger data pulls or more frequent runs) would quickly eat into that quota. I mitigate this by keeping the script lightweight and avoiding unnecessary pauses.
 
-You can't simply subscribe to a tool and click "connect." You need to understand:
+## Why This Approach Works Anywhere
 
-*   How APIs work (even the basic concept of endpoints and requests).
-*   How to write or modify simple scripts.
-*   How to troubleshoot when things break at 2 AM.
-
-If you're not comfortable opening a terminal, editing configuration files, or reading documentation, zero-cost automation will feel like a nightmare. The "free" tools require you to do the work that paid tools abstract away.
-
-I've seen people spend twenty hours setting up a "free" automation that a $20/month tool would have configured in twenty minutes. Calculate your hourly rate against the subscription cost. Sometimes, the paid tool is the cheaper option when you factor in your time.
-
-## When to Upgrade
-
-I'm not opposed to paid tools. I use them when the ROI justifies it.
-
-I upgraded to a paid n8n plan when my self-hosted instance started requiring too much maintenance during a server migration. I pay for Make when a workflow processes more than the free tier's monthly operation
+- **No paid hosting:** Everything runs on publicly available services, so the setup can be replicated on any computer or cloud account without purchasing a server.
+- **Transparent and reproducible:** The code lives in a version‑controlled repository, making it easy to audit, modify,
