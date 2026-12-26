@@ -1,17 +1,25 @@
 # AI workflows
 
-# How I Automated My Research With an AI Workflow
+# My AI Workflow System: Tools, Steps, and the Trade-Off
 
-I used to spend four hours every Monday copying research notes into a spreadsheet, then drafting summaries by hand. Now I do it in twenty minutes. The difference is a three-step AI workflow I built myself.
+I used to spend Tuesday mornings copying data from form submissions into a spreadsheet, then drafting follow-up emails by hand. It took four hours. I hated it. So I built a system that does it for me.
 
-Here is how it works.
+Here is how it works, tool by tool.
 
-**Step 1: Capture.** I drop raw notes into a Notion database. Each entry has a title, a source URL, and a text block for the material I want processed.
+**Step 1: Capture**
+A visitor fills out a form on my site. I use Tally because it is free and sends webhooks. The submission triggers a scenario in Make.com.
 
-**Step 2: Trigger and process.** I use Make.com to watch that database. When a new entry appears, the scenario sends the text block to the Anthropic Claude API with a prompt I wrote once and saved as a template. The prompt asks for a 150-word summary, three key takeaways, and a confidence score from one to ten.
+**Step 2: Enrich**
+Make sends the name and email address to Perplexity via API. Perplexity searches for the person’s company and recent public projects, then returns a one-paragraph summary.
 
-**Step 3: Distribution.** Make.com writes the summary back into the same Notion page and sends me a Slack notification with a link. I open it, read the confidence score, and decide whether to publish or rewrite.
+**Step 3: Draft**
+That summary and the original form answers go into Claude. I give it a strict prompt: write a 120-word reply, mention one specific detail from the research, and end with a Calendly link. Claude outputs the draft.
 
-The stack costs me about $18 a month in API credits plus the Make.com subscription. Before I set this up, I was paying myself roughly $60 a week in lost time to do the same work manually.
+**Step 4: Review and send**
+The draft lands in a Notion database with a status of “Pending.” I open it, change one sentence if the tone feels off, and click send through Gmail. The whole chain runs in under two minutes.
 
-There is one trade-off I cannot ignore: the model occasionally invents a source or misreads a detail, so I still proofread every output before it goes live. The workflow saves hours, but it does not remove the need for a human editor.
+I run three versions of this workflow. The second handles content research: I drop a topic into Notion, Make pulls competing articles via RSS, Perplexity extracts the main arguments, and Claude assembles an outline with H2 headings and word-count targets. The third processes invoices: Gmail forwards PDFs to Make, an AI model reads the totals and vendor names, and the data populates a Google Sheet for my accountant.
+
+The numbers are real. Before automation, I spent roughly six hours a week on intake, research, and admin. Now I spend about forty-five minutes, mostly reviewing outputs. My output has not dropped; I publish the same number of articles and answer the same number of leads.
+
+There is one honest limitation. The system saves time, but it creates a new bottleneck: my attention. I still have to read every AI-generated draft before it goes out. If I skip that step, the model invents client details, confuses two companies with similar names, or writes a follow-up that sounds robotic. Automation handles the grunt work, but it does not remove the need for a human gatekeeper.
