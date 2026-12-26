@@ -1,18 +1,68 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Scale My Freelance Work Without Burning Out
+# How I Use AI Agents to Handle Freelance Client Work
 
-I’ve integrated AI agents into my freelance workflow for over two years, and they’ve fundamentally changed how I deliver value to clients. Forget the hype—this isn’t about replacing humans but about augmenting my capabilities in ways that feel sustainable. Here’s exactly how I do it, with concrete details that work regardless of when you read this.
+I use AI agents to execute repeatable parts of my freelance projects. An agent, in my setup, is not just a chat window. It is a system that receives a goal, breaks it into steps, uses tools to complete those steps, and checks its own output before I see it.
 
-My core toolchain is simple but powerful: I use LangChain as the orchestrator, connect to OpenAI’s API for language tasks, and store client context in Pinecone for vector-based recall. The initial setup took 15 hours—I built a custom agent that handles research, drafting, and basic revisions. Now, I spend less than 2 hours monthly maintaining it. For example, when a client needed a 2,000-word technical guide last month, I fed the agent 3 past project briefs from Pinecone. It generated a 90% accurate first draft in 12 minutes. I then spent 50 minutes refining the tone and adding niche industry examples they’d specified. Without the agent, that research phase alone would’ve taken 4+ hours.
+Here is the workflow I have run for clients across content, data, and light development projects.
 
-The workflow is rigidly structured to avoid chaos:  
-1. **Prompt engineering**: I use fixed templates like "Write a concise explanation of [TOPIC] for [AUDIENCE] using 2 real-world analogies. Cite 1 industry statistic."  
-2. **Context injection**: I limit context to 400 words max (stored in Pinecone) to prevent the agent from veering off-track.  
-3. **Human-in-the-loop review**: Every output gets scanned for factual errors—I’ve found agents miss 15% of technical inaccuracies in niche fields like blockchain development.  
+## 1. Pick tasks with clear inputs and outputs
 
-The biggest trade-off? Time versus precision. Agents accelerate drafting but require 20-30% more review time for high-stakes work. For a recent fintech client, I had the agent draft a compliance document, but verifying regulatory nuances took 3 hours instead of the 1.5 hours I’d estimated. That’s a tangible cost: I now charge 15% more for "AI-augmented" projects to cover the extra validation time.  
+I do not use agents for strategy calls, contract negotiation, or anything that requires nuanced judgment. I use them for work where success is easy to verify.
 
-What stays constant? The human element. I never let agents handle client communication or final strategic decisions. My edge isn’t the AI—it’s using it to free up mental bandwidth for creative problem-solving. When I handle 3-4 projects simultaneously now (up from 1-2 pre-agent), I’m not working longer hours—I’m working smarter. The agent handles the grunt work, so I focus on what only humans do: understanding unspoken client needs and crafting unique value.  
+Examples I have automated:
 
-This isn’t a shortcut. It’s a discipline. And that’s why it works.
+- Building SEO content briefs from a list of competitor URLs
+- Cleaning and formatting client spreadsheets before analysis
+- Drafting first versions of product documentation from API specs
+- Generating outreach lists from public directories
+
+Each task starts with a structured input and ends with a file or text block I can review in under ten minutes.
+
+## 2. Assemble a simple agent stack
+
+My stack has four layers:
+
+- **Model:** A large language model accessed through an API
+- **Tools:** A headless browser, a Python interpreter, and a file reader
+- **Orchestrator:** A script that loops through steps until the goal is met or a step limit is reached
+- **Memory:** A local vector store or a set of markdown files the agent can read and write
+
+I keep the stack small. Complex frameworks add debugging time that erodes the savings from automation.
+
+## 3. Run a repeatable workflow: SEO briefs
+
+This is my most common agent job. A client sends me five competitor URLs and a target keyword.
+
+**Step 1: Crawl.** The agent visits each URL, extracts the main headings, word count, and internal links.
+
+**Step 2: Analyze.** It compares the structures and identifies gaps, such as missing sections or weak calls to action.
+
+**Step 3: Draft.** It writes a brief with a recommended outline, target word count, and a list of keywords to include.
+
+**Step 4: Verify.** It checks that every suggested heading maps to a competitor section or an identified gap.
+
+The whole run takes about eight minutes. Doing it manually took me roughly ninety minutes.
+
+## 4. Keep a human in the loop
+
+I never send agent output directly to a client. My rule is: agent drafts, human signs.
+
+Before delivery I check:
+
+- All facts against the source material
+- Links to make sure they resolve
+- Tone against the client's style guide
+- Brand names and spelling
+
+This review adds five to ten minutes per task, but it prevents the kind of subtle errors that damage client trust.
+
+## 5. Price for value, not for hours
+
+When a task drops from two hours to twenty minutes, hourly billing punishes efficiency. I switched to project-based pricing for agent-assisted work.
+
+If a content brief is worth $200 to the client, I charge $200 whether it takes two hours or twenty minutes. The client pays for the outcome, and I keep the time saved as capacity for higher-value work or additional clients.
+
+## The honest trade-off
+
+Agents are nondeterministic. The same input can produce a different output on a second run, which means I cannot fully delegate without a verification step. The time I save on execution is partially reinvested in reviewing and standardizing the agent's work.
