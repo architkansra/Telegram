@@ -32,20 +32,14 @@
   "last_commit": "62e47baab48990e5e99ea77fc2e396cc00b9ad3c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "west ham vs norwich city",
+    "topic": "McKinsey Cracks Down on AI Use by Its Consultants - Futurism",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode",
-      "devto",
-      "telegraph",
-      "mastodon",
-      "wordpress"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "open-source-ai-backers-are-organizing-for-a-washington-fight": 1798232029.7894444,
-    "found-a-backdoor-on-my-nixos-laptop": 1798232682.104993,
     "coinbase-hack-80m-stolen": 1798234372.2073479,
     "ask-hn-does-anthropic-use-opted-out-claude-traces-to-build-r": 1798234653.285861,
     "ask-hn-christmas-hn-edition": 1798234753.0126705,
@@ -121,7 +115,8 @@
     "an-a-i-agent-did-my-holiday-shopping-it-mostly-saved-christm": 1798316707.7324564,
     "tell-hn-everyone-is-building-something-and-no-one-is-using-a": 1798316834.761996,
     "simpler-faster-alternative-to-nix": 1798317272.882521,
-    "west-ham-vs-norwich-city": 1798317619.569018
+    "west-ham-vs-norwich-city": 1798317619.569018,
+    "mckinsey-cracks-down-on-ai-use-by-its-consultants-futurism": 1798319111.4543486
   },
   "warmup": {
     "last_run": "2026-12-26 20:43",
