@@ -32,11 +32,11 @@
   "last_commit": "62e47baab48990e5e99ea77fc2e396cc00b9ad3c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Passive income systems",
+    "topic": "Content automation",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -121,7 +121,8 @@
     "banking-cyber-attacks": 1798324729.463987,
     "the-bitter-lesson-of-biology-compute-doesn-t-always-win": 1798326230.0756972,
     "the-3-200-month-side-hustle-how-a-python-script-scraped-link": 1798326695.748045,
-    "passive-income-systems": 1798327150.8590076
+    "passive-income-systems": 1798327150.8590076,
+    "content-automation": 1798327334.3971312
   },
   "warmup": {
     "last_run": "2026-12-26 22:41",
