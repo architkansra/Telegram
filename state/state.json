@@ -37,7 +37,8 @@
     "started_by": "telegram_channel",
     "used_by": [
       "telegram_channel",
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
