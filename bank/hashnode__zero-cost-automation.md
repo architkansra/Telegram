@@ -1,56 +1,52 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Blueprint
+# Zero-Cost Automation
 
-I have built a system that moves data, triggers actions, and syncs services without spending a dime. The following steps describe the exact workflow I use, the tools I rely on, and the limits I have to accept.
+I have built a fully automated workflow without spending a dime, using only free services and a little self‑hosted software.
 
-## 1. Define the repetitive task  
-I start by listing any manual step that occurs at least once a day. Common examples are:  
-- Adding new leads from a web form to a spreadsheet  
-- Sending a daily summary email to my team  
-- Moving files from a cloud folder to a backup location  
+## Pick a trigger
 
-## 2. Choose a free automation platform  
-I have tried three platforms and settled on the one that matches my technical comfort level:  
+I start with a free source that generates an event. Common choices are:
 
-| Platform | Free tier limits | Why I use it |
-|----------|------------------|--------------|
-| **GitHub Actions** | 2,000 free minutes per month, 6 h max per job | Runs directly from my repository, no extra account needed |
-| **n8n (self‑hosted)** | Unlimited workflows on a free community Docker image; only the host costs | Full control, can run Python or JavaScript nodes |
-| **Google Apps Script** | 90 min of execution per day, unlimited triggers | Ideal for Google‑centric tasks (Sheets, Gmail) |
+- A new response in a Google Form.
+- An email arriving in a Gmail inbox.
+- A new item in an RSS feed.
 
-For this guide I use **GitHub Actions** because it requires no credit card and integrates with the code repository I already maintain.
+Each of these services offers a free tier with no usage limits for typical personal or small‑team workloads.
 
-## 3. Set up the trigger  
-I create a workflow file `.github/workflows/automation.yml` that listens for a specific event. In my case, a new row added to a Google Sheet via the Google Sheets API triggers the job. The relevant snippet:
+## Capture the event
 
-```yaml
-name: Sync New Leads
-on:
-  workflow_dispatch:   # manual start
-  schedule:
-    - cron: '0 9 * * *'   # runs daily at 09:00 (no calendar reference, just a pattern)
-  repository_dispatch:
-    types: [new_lead]
-```
+For the Google Form route I use **Google Apps Script**. I open the script editor attached to the Form, write a short function that fires on form submit, reads the payload, and posts it to a webhook URL. The script runs on Google’s free servers, so there is no cost.
 
-The `repository_dispatch` event is sent from a small Python script that watches the web form endpoint and fires the event whenever a new lead appears.
+If I prefer email, I create a Gmail filter that forwards matching messages to a dedicated label, then use a simple **Zapier** free applet (or the newer **IFTTT** free plan) to watch that label and invoke a webhook.
 
-## 4. Build the processing steps  
-Inside the workflow I add a job that runs a Python script. The script:
+## Orchestrate the steps
 
-1. Pulls the new row data (JSON) from the GitHub event payload.  
-2. Writes the data to a Google Sheet using the `gspread` library (authorized with a service‑account key stored as a secret).  
-3. Sends a confirmation email via Gmail using the `smtplib` library (credentials also stored as secrets).  
+I run **n8n** on a free‑tier cloud instance (the free tier of Railway or Fly.io gives me a small VM with enough resources for light automation). n8n is open source, so the software itself costs nothing. In n8n I:
 
-The script runs for about 30 seconds and uses roughly 150 MB of RAM. Because the free minute quota is generous, a single run consumes less than 1 % of the monthly allowance.
+1. Add an “Webhook” node that receives the payload from the trigger.
+2. Connect a “Google Sheets” node to write the data to a spreadsheet I own.
+3. Add a “Slack” node (free tier) to post a notification.
+4. Optionally insert a “Delay” node if I need a pause between steps.
 
-## 5. Test and monitor  
-I run the workflow manually once, verify that the sheet entry appears, and check the email inbox. After confirming, I enable the scheduled trigger to run automatically each day. I monitor usage through the **Actions** tab, which shows the exact minute count consumed.
+All nodes are free; the only limitation is the compute quota of the underlying VM, which the free tier of the provider supplies.
 
-## 6. Optimize for zero cost  
-- **Batch processing**: I group multiple leads into a single run when the event rate is low, reducing the number of separate jobs.  
-- **Resource limits**: I keep the script lightweight and avoid heavy libraries that would increase execution time.  
-- **Self‑hosted alternatives**: If the free minutes ever become a bottleneck, I can switch to the n8n Docker image on a free tier of Render, which still costs nothing beyond the optional paid plan.
+## Schedule recurring work
 
-## 7. Honest limitation /
+For tasks that must run on a regular basis (e.g., pulling analytics data), I use **GitHub Actions**. I create a workflow file in a repository that contains a cron‑style trigger (e.g., “at 02:00 UTC”). The workflow runs a Python script stored in the repo; the script fetches data from a public API and writes the result to a Google Sheet via the Apps Script endpoint I built earlier. GitHub Actions provides 2,000 minutes of execution time per month at no charge, which is sufficient for most lightweight jobs.
+
+## Verify and monitor
+
+I set up a simple health check in n8n: a “No Op” node that runs every hour and sends a ping to a free uptime monitoring service (UptimeRobot free tier). If the workflow stops, I receive an email alert. All monitoring tools listed have free plans that cover basic usage.
+
+## One honest limitation
+
+The free tier of GitHub Actions caps total execution minutes per month. If my scheduled jobs exceed that limit, the workflow will pause until the next month’s quota resets. To avoid this, I keep each run under a few minutes and split long processes into multiple steps.
+
+## Trade‑off
+
+Running n8n on a free‑tier VM means I must manage the server’s uptime and occasional restarts. While this keeps costs at zero, it adds a small operational overhead compared with a fully managed, paid service.
+
+---
+
+With these tools — Google Apps Script, n8n, GitHub Actions, and free webhook services — I have a zero‑cost automation pipeline that handles form submissions, email processing, data logging, and scheduled reports. The setup is reproducible, transparent, and works whenever the underlying services remain available.
