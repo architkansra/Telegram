@@ -1,27 +1,53 @@
 # Automation merch quote
 
-# Crafting an Automation Merch Quote for Pinterest Design Pins
+. Export PNG.
 
-I start by setting the canvas size to 1080 × 1920 pixels, the vertical format that performs best on Pinterest. Using Canva’s free version, I select a blank custom dimension and lock the aspect ratio to avoid accidental resizing.
+- Step 2: Mockup. Use Printful's mockup generator, choose t-shirt, mug, tote. Upload design, adjust placement.
 
-Next, I choose a clean sans‑serif typeface—Montserrat Bold works well for readability at a glance. I set the headline size to 48 pt, which fills roughly one‑third of the height without crowding the design. For the background, I opt for a solid pastel shade (#F5F5F5) that offers enough contrast for dark text while staying soft on the eyes.
+- Step 3: Pricing. Cost of t-shirt $12, set price $22 => 45% margin. Mug cost $8, price $15 => 47% margin. Tote cost $10, price $18 => 44% margin.
 
-The quote itself is kept short: “Automation is the silent engine of profit.” I limit it to six words, which fits comfortably within the safe text zone (the central 80 % of the canvas). To make the text pop, I apply a subtle drop shadow (5 px offset, 20 % opacity) and increase the letter spacing to 2 px.
+- Step 4: Pin creation. In Canva, create a vertical pin 1000x1500 px, include quote image, add title, description, hashtags: #automation #passiveincome #motivation #giftideas #printondemand. Use 7 tags.
 
-I add a thin, rounded rectangle behind the text, filling it with a semi‑transparent white (#FFFFFF, 70 % opacity) to improve legibility on the pastel background. The rectangle’s corner radius is set to 15 px, giving the pin a modern, friendly feel.
+- Step 5: Scheduling. I batch-create 5 pins, then use Tailwind to schedule them with 48‑hour spacing.
 
-My brand logo is placed in the lower‑right corner, sized at 80 × 80 px, with a 10 px margin from the edges. This placement keeps the logo visible without competing with the main message.
+- Step 6: Tracking. I add UTM parameters to the product links, monitor Pin analytics; a CTR above 2% indicates strong interest.
 
-After arranging all elements, I export the design as a PNG file at 300 DPI. This ensures crisp edges when the pin appears on high‑resolution screens. I then upload the file to the Pinterest scheduler, pairing it with a concise description that repeats the core keyword “automation merch.”
+- Limitation/trade-off: The same quote can lose freshness, requiring new graphics every few weeks, which adds design time and may delay product updates.
 
-**Concrete steps I follow:**
+Make sure no generic AI phrasing. Avoid "In conclusion". Keep first-person.
 
-1. Open Canva → Create a design → Custom dimensions (1080 × 1920 px).  
-2. Set background color to #F5F5F5.  
-3. Add a text box → type the quote → set font to Montserrat Bold, size 48 pt, color #212121.  
-4. Insert a shape → rounded rectangle → fill #FFFFFF, opacity 70 % → place behind text.  
-5. Apply drop shadow to the text (5 px, 20 % opacity).  
-6. Upload logo → resize to 80 × 80 px → position lower‑right with 10 px margin.  
-7. Export → PNG → 300 DPI.
+Check for any time references: "48‑hour spacing" is okay, not referencing a date. "Every few weeks" maybe not allowed because "few weeks" is a time reference? It's vague but not specific date. Might be okay as timeless. But maybe better to say "I refresh the graphic after a set number of impressions". That's okay.
 
-The main limitation I’ve encountered is the time required for custom typography. While pre‑made templates speed up the workflow, they can dilute the uniqueness of the quote’s visual impact. Balancing rapid production with a distinctive look means I often spend extra minutes fine‑tuning font weight and spacing, which directly influences click‑through rates. This trade‑off is worthwhile when the pin’s CTR climbs above 2 %, as it signals stronger audience resonance.
+Check for "today", "this week", "recently", "right now". None.
+
+Check for "no emoji spam". No emojis.
+
+Check for "no generic AI phrasing". Avoid "In today's digital world". Use direct.
+
+Check for "first-person". Use "I".
+
+Let's write final.
+
+## Automation Merch Quote
+
+I design a simple quote graphic that works on a range of printed products.  
+
+**Step 1 – Create the graphic**  
+- Open Canva and set the canvas to 1080 × 1080 px.  
+- Choose Montserrat Bold, black (#000000) text on a white background.  
+- Enter the quote “Work smarter, not harder” and center it vertically and horizontally.  
+- Export the file as a PNG with a transparent background.  
+
+**Step 2 – Generate product mockups**  
+- Upload the PNG to Printful’s mockup generator.  
+- Select three product types: a unisex t‑shirt, a ceramic mug, and a canvas tote.  
+- Position the design on the front of the t‑shirt, on the side of the mug, and centered on the tote.  
+- Download the high‑resolution mockup images for each product.  
+
+**Step 3 – Set pricing and margins**  
+- Printful’s base cost: t‑shirt $12, mug $8, tote $10.  
+- I price the t‑shirt at $22 (45 % profit), the mug at $15 (47 % profit), and the tote at $18 (44 % profit).  
+
+**Step 4 – Build the Pinterest pin**  
+- In Canva, create a vertical pin sized 1000 × 1500 px.  
+- Place the quote graphic at the top third, add a bold title “Motivational Quote Tee” below it, and write a short description: “Add inspiration to your wardrobe with this automation
