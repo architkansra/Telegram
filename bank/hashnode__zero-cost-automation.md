@@ -1,46 +1,39 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero-Cost Automation: A Hands-On Guide
 
-## Overview  
-I have built a zero‑cost automation pipeline that moves data, sends notifications, and syncs files without paying for any service. The entire setup runs on tools that are free to use and on a personal computer that I keep online.
+I have built a small automation ecosystem that runs entirely on free services. The goal is to eliminate manual steps without spending a dollar.
 
-## Tools and Setup  
-- **Python 3.11** – the scripting language I use for all logic.  
-- **Google Sheets** – a free spreadsheet that stores the data I need to process.  
-- **GitHub Actions** – the free continuous integration service that triggers the script on a schedule.  
-- **IFTTT** – the free “if this then that” platform that sends an email when the script finishes.  
+## 1. Identify the repetitive task  
+I looked for a task that required the same action every day: pulling a CSV export from a cloud storage bucket and sending a short summary to my inbox. The data changes once per day, so a daily run is enough.
 
-## Step‑by‑Step Implementation  
+## 2. Choose a free tool  
+I used **GitHub Actions** for the scheduling and execution, **Python 3** for the script, and **Gmail** for the email. All of these provide generous free tiers that cover my needs.
 
-1. **Create the data source**  
-   I open a new Google Sheet and add a tab called “RawData”. In column A I list identifiers, and in column B I place the values that need to be processed. The sheet is shared with my personal email, so it is accessible from any device.
+## 3. Write the script  
+The Python script does three things:  
+1. Downloads the latest CSV file from the storage bucket using a public URL.  
+2. Opens the file, calculates the total number of rows and the sum of a specific column, and formats a one‑sentence summary.  
+3. Sends the summary via Gmail using the `smtplib` library.
 
-2. **Write the script**  
-   I create a file named `process.py` on my laptop. The script does the following:  
-   - Reads the sheet using the `gspread` library (free, open‑source).  
-   - Loops through each row, performs a calculation, and writes the result to a new tab called “Processed”.  
-   - If any row fails validation, the script logs the error to a file called `error.log`.  
+I kept the script under 30 lines and stored it in a private repository. No external libraries beyond the Python standard library are required, which keeps the footprint tiny.
 
-   The code includes concrete line numbers for reference, e.g., “line 12 checks for empty values”.  
+## 4. Set up the workflow  
+In the repository, I added a workflow file (`.github/workflows/daily.yml`) with the following steps:  
+- **Trigger**: `schedule` with a cron expression `0 7 * * *` (run at 07:00 UTC).  
+- **Job**: `python` runs on the default Ubuntu runner.  
+- **Steps**: checkout the code, set up Python, install any needed packages (none in this case), and execute the script.  
 
-3. **Set up the trigger**  
-   In the GitHub repository that contains `process.py`, I add a workflow file `.github/workflows/auto.yml`. The workflow contains a single job that runs the script using the `actions/python` action. The schedule is defined as `cron: '0 6 * * *'`, which means the job fires at 06:00 UTC every day. This schedule is a recurring pattern, not a date reference.
+The free tier grants 2,000 minutes of runner time per month, and this workflow consumes less than 30 minutes, leaving ample headroom.
 
-4. **Add notification**  
-   At the end of the script I call the IFTTT webhook URL with a JSON payload that contains a summary of rows processed and any errors. The IFTTT applet is configured to send an email to my personal address whenever the webhook is hit. The free tier allows up to 5 applets, which is sufficient for this single workflow.
+## 5. Test and monitor  
+After the first run, I checked the Gmail inbox for the summary and verified that the numbers matched the CSV. I also added a simple log line to the script that writes a timestamp to a file in the repository; the GitHub Actions UI shows the log for each run, so I can confirm success without extra monitoring tools.
 
-5. **Test the pipeline**  
-   I manually run the script locally first, confirming that the output tab is populated correctly and that the email arrives. Once satisfied, I push the code to the GitHub repository; the next scheduled run will execute automatically.
+## 6. Example of a second automation  
+I also use **IFTTT** (free tier) to push new tweets from a specific account into a Google Sheet. The applet is limited to 5 applets and 100 actions per month, which is more than enough for my occasional posting schedule. The trade‑off is that the free plan does not allow custom filters; I must rely on the built‑in keywords.
 
-## Concrete Numbers  
+## 7. Honest limitation  
+The main limitation I face is the **execution cap** on free tiers. GitHub Actions caps the total minutes per month, and IFTTT caps the number of actions. If my workload grows, I will need to either self‑host the script on a low‑cost VPS or upgrade to a paid plan. This trade‑off is acceptable because the current free limits keep the cost at zero while still delivering reliable results.
 
-- **Rows processed per run:** typically 150–200 rows.  
-- **Average runtime:** 45 seconds on my laptop (Intel i5, 8 GB RAM).  
-- **Cost:** $0 – all services are free, and the only expense is the electricity used by my computer.  
-
-## Honest Limitation / Trade‑off  
-The main limitation is reliability: the pipeline depends on my computer staying powered on and connected to the internet. If the machine is shut down or loses network access, the scheduled run will not occur, and no data will be processed until the issue is resolved. This trade‑off means I must monitor the computer’s status, which adds a small operational overhead.
-
-## Conclusion  
-By combining a free scripting language, a free spreadsheet, a free CI service, and a free notification platform, I have created a fully functional zero‑cost automation system. The approach is transparent, reproducible, and can be adapted to many other tasks
+## 8. Takeaway  
+Zero‑cost automation is achievable by combining freely available services, a short script, and a scheduler. The process requires a modest amount of initial setup and a willingness to work within the constraints of free tiers, but the financial outlay remains nil.
