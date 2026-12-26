@@ -1,78 +1,76 @@
 # Automation side hustles
 
-# I Built 3 Automation Side Hustles That Still Generate Income — Here's What Actually Works
+# Three Automation Side Hustles That Actually Pay (And One That Didn't)
 
-I've been running automated income streams for about 4 years now. Not the "passive income" fantasy version where you do nothing. The real version where you build a system, babysit it for 3 months, then spend maybe 2 hours a week maintaining it.
+I maintain automation scripts for a living — web scrapers, data pipelines, API integrations. At some point I realized the same skills I use at work could generate income outside of it. Not "passive income" in the motivational-poster sense, but real money from automations that solve specific, boring problems for people who'd rather pay $50–$500 than deal with them.
 
-Here are three automation side hustles I've built, tested, and kept running — with the actual numbers, tools, and one that completely flopped.
+Here's what worked, what didn't, and the numbers behind each.
 
-## 1. Automated SEO Content Sites (The Slow Grind That Pays)
+## 1. Custom Scrapers and Data Extraction
 
-I run 2 niche sites targeting long-tail keywords with low competition. The automation comes in layers:
-
-**The setup:**
-
-- Programmatic page generation using a Python script that pulls from a structured data file (CSV with ~200 rows per site)
-- Each row maps to a specific keyword + intent combination
-- Articles are generated via API calls to GPT-4, then I manually edit 15-20% before publishing
-- WordPress REST API handles auto-publishing on a schedule (3 posts per week per site)
-
-**The tools:**
-
-- Python + `python-wordpress-xmlrpc` for publishing
-- Ahrefs API for keyword data and difficulty scoring
-- Google Search Console API to identify pages needing refreshes
-- A cron job that flags posts with declining impressions and queues them for content updates
-
-**The income:** Roughly $400-$700/month per site from display ads and affiliate links. Took 8 months to hit that level. The sites aren't massive — around 60-80 indexed pages each.
-
-**What broke:** Google's algorithm updates periodically nuke a chunk of pages. When that happens, my monitoring script catches the traffic drop within 48 hours and flags which pages need deeper edits. The automation can't fix a bad algorithm update. I still have to read the updates and adjust strategy.
-
-## 2. Automated Social Media Scheduling Reseller (The Boring One)
-
-I white-label a scheduling tool, resell it to small local businesses, and automate the entire onboarding and billing pipeline.
+I built a small gig listing where clients describe what data they need extracted from a website, and I deliver a working script plus documentation.
 
 **The setup:**
 
-- White-label platform: $49/month unlimited (I use Buffer's white-label program, but there are others)
-- Stripe for billing — automated subscriptions at $29-$79/month depending on tier
-- A Typeform for client onboarding that triggers a Zapier workflow
-- The Zapier workflow: creates their Buffer account via API, adds their social profiles, sends a welcome email with login credentials, and schedules a 15-minute onboarding call
+- Stack: Python with Scrapy or Playwright, depending on how hostile the target site is
+- Delivery: A single `.py` file with requirements.txt, plus a 1-page README explaining how to schedule it (cron, Task Scheduler, or a simple Docker container)
+- Pricing: I charge $75 for a straightforward single-page scrape, $150–$300 for multi-page or authenticated flows
 
-**The numbers:** 23 active clients. Average revenue per client: $45/month. That's ~$1,035/month gross. My costs are $49 (platform) + ~$30 in Zapier/API fees. So roughly $950/month net for maybe 3 hours of work per month.
+**Where clients come from:** Upwork (still alive for this), but mostly I get repeat clients through a simple landing page with two examples and a contact form. I rank on page one of Google for long-tail searches like "extract product prices from [specific site] script."
 
-**The clients:** Local restaurants, real estate agents, dentists. People who know they should post on social media but won't think about it. I pre-build their content calendar templates based on their industry, so they just need to confirm or tweak.
+**The honest trade-off:** Maintenance requests. Sites change their structure. Every scraper I deliver will break within 30–90 days. I charge a $25/month retainer per scraper for fixes, and about 60% of clients take it. That retainer is where the real recurring revenue lives — the initial build is almost break-even once you account for the back-and-forth.
 
-**The limitation:** Client churn. About 2-3 clients leave per quarter. My automation handles the billing and offboarding, but I can't automate retention. I send a monthly performance report automatically, which helps, but if someone's not posting consistently, they'll cancel regardless of how good my system is.
+## 2. Automated Report Generation for Local Businesses
 
-## 3. Automated Print-on-Demand Pipeline (The One I Almost Quit On)
+This one came from a neighbor who runs a small landscaping company. He spent 4 hours a month compiling client reports in Google Sheets. I built him a script that pulls data from his invoicing tool (FreshBooks API), formats a branded PDF, and emails it to each client on the 1st of the month.
 
-This one took the longest to build and almost didn't work.
+He paid $400 for the build and $30/month to keep it running.
 
-**The setup:**
+**I then packaged this into a service:** "I'll automate your monthly client report." The target market is any service business that bills recurring clients — landscapers, tutors, cleaning services, freelance designers.
 
-- A Python script that generates design concepts by combining public-domain patterns with text hooks pulled from Google Trends data
-- Designs are rendered as PNGs using Pillow (PIL) — simple typography-based designs, not complex artwork
-- Bulk upload to Merch by Amazon and Redbubble via their respective APIs or browser automation (Selenium for Redbubble since they don't have a public API)
-- Pricing and keyword optimization handled by a script that researches competitor listings
+**The process per client:**
 
-**Why it almost failed:** My first 100 designs made $12 in 4 months. The designs were generic garbage — algorithm-generated combinations that no human would want to wear. I had to go back and build a quality filter layer.
+1. 30-minute call to understand their invoicing tool and report format
+2. 4–6 hours of development (API integration, PDF templating with WeasyPrint, email delivery via SMTP or the client's existing email tool)
+3. One revision round
+4. Handoff with a monitoring script that alerts me if the job fails
 
-**What fixed it:**
+**Revenue:** I've done 14 of these over the past year. Roughly $7,000 in build fees plus about $380/month in recurring maintenance. Not life-changing, but it required zero ongoing client interaction after delivery.
 
-- Added a "trend validation" step: only designs where the keyword shows 3+ months of sustained search interest
-- Added manual review: every design gets 30 seconds of my eyeball check before publishing
-- Killed the volume approach. Now I publish 5-8 designs per week instead of 50 per week
-- Focused on specific niches where I understand the audience (hobby communities, pet breeds, occupational humor)
+**The limitation:** Every invoicing tool has its own API quirks. FreshBooks and QuickBooks are well-documented. But when a client uses something niche like Zoho Books or a spreadsheet-based system, development time doubles. I now only take clients on tools I've already worked with, or I charge more.
 
-**The income now:** About $200-$350/month from ~180 live listings. Not life-changing. But the system runs on maybe 45 minutes of actual work per week (mostly the review step).
+## 3. Workflow Automations for Small Teams (Zapier/Make Consultant)
 
-## What I'd Tell Someone Starting Today
+This is the least technically interesting but most reliably profitable. Small businesses — real estate agents, e-commerce stores, recruiting firms — have manual processes that Zapier or Make can handle, but the owners don't have time to configure them.
 
-**Pick one, not three.** I built these sequentially over years. Trying to run all three simultaneously while building them would have burned me out.
+**My rate:** $100 per automation workflow. A typical project involves 3–5 workflows, so $300–$500 per engagement.
 
-**The automation is never 100%.** Every single one of these has a maintenance layer that requires human judgment. The script that publishes content still needs someone to decide what content to publish. The reseller business still needs someone to handle the occasional angry client email.
+**What I automate most often:**
 
-**Start with the boring stuff.** The social media reseller (#2) was the fastest to revenue and the most predictable. The print-on-demand (#3) was the most exciting to build and the slowest to pay off. If you want income fast, start with service arbitrage wrapped in automation. If you want an asset that compounds, start with content.
+- Lead capture from web forms → CRM → automated follow-up email sequence
+- Order confirmation flows (purchase → inventory update → shipping notification → review request)
+- Internal notifications (new hire onboarded → Slack message to IT → calendar invite for training → task assignment in project tool)
 
-**The real cost is the first 90 days.** Every one of these took roughly 3 months of mostly unpaid work before the automation actually worked. The Python scripts need debugging. The APIs change. The integrations break. Budget for that upfront grind or you'll quit before the curve turns.
+**Where the work comes from:** I post in local business Facebook groups offering a free 15-minute audit of their workflow. About 1 in 5 audits converts to a paid project. The audit itself is just me watching them describe their process and identifying the 3 most automatable steps.
+
+**The honest trade-off:** Zapier's pricing model eats into client value. If a client's plan limits them to 500 tasks/month, I have to design workflows that minimize "tasks" (Zapier's billing unit). Sometimes this means recommending Make instead, which is cheaper but requires the client to be slightly more technical. I've lost a few clients because I recommended switching platforms.
+
+## What Didn't Work: Selling Pre-Built Automation Templates
+
+I spent about 60 hours building a library of 20 pre-made automation templates — things like "auto-post RSS feeds to Twitter and LinkedIn" or "sync Typeform responses to a Google Sheet with conditional formatting." I listed them on Gumroad at $15–$30 each.
+
+Total revenue after 8 months: $210.
+
+The problem is that pre-built templates have infinite competition and zero differentiation. Anyone can find a free YouTube tutorial for most of these. The templates that sell are the ones solving a problem so specific that the buyer can't easily replicate it — which is exactly what custom work provides.
+
+If I were to try again, I'd only offer templates for platforms with poor native integration options (e.g., niche project management tools, industry-specific CRMs). But even then, the support burden would likely outweigh the revenue.
+
+## The Pattern
+
+Every automation side hustle that worked had three things in common:
+
+1. **Specificity** — not "I automate things" but "I extract data from real estate listing sites" or "I automate monthly reports for service businesses"
+2. **Recurring component** — either a maintenance retainer or a platform subscription that keeps the client dependent on you
+3. **Low acquisition cost** — all three came from either existing work (neighbor), SEO on long-tail keywords, or free audits in communities where the target clients already hang out
+
+The work isn't passive. Each project requires 4–15 hours of active development and communication. But the hourly effective rate ($50–$120/hour depending on the project) is significantly above what I'd earn doing generic freelance development, because I'm not competing on price — I'm competing on knowing exactly which automation solves their specific bottleneck.
