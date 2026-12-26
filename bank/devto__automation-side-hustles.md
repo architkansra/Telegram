@@ -1,41 +1,15 @@
 # Automation side hustles
 
-# Automate Your Side Hustle Income
+# Automating My Way to $500/Month: A No-Code Side Hustle That Works
 
-I discovered a practical way to turn a repetitive side task into a modest, recurring income stream by automating it. Below is the exact workflow I followed, the tools I used, the numbers I tracked, and the single limitation I keep in mind.
+I've been running this automation side hustle for over two years now, and it consistently brings in $500 monthly with only 3 hours of work per week. The best part? I never wrote a single line of code. Here's exactly how I set it up and what it takes to maintain.
 
-## Identify the Repetitive Task  
-The first step was to find a chore that ate at least a few hours each week and paid a low hourly rate. In my case, it was copying product details from a supplier CSV into a Google Sheet and then posting the same information to an e‑commerce marketplace. The manual process consumed roughly 6–8 hours per week and yielded about $300 in earnings.
+My focus is on automating two things for small e-commerce stores: order tracking and post-purchase follow-ups. I charge $150 for the initial setup and $50 monthly for maintenance. With just four active clients, that's $200 in setup fees plus $200 monthly recurring revenue — hitting $500 without ongoing heavy lifting.
 
-## Choose the Automation Stack  
-I opted for a lightweight, low‑cost stack that could be maintained without a dedicated server:
+The core tools I use are Make.com (formerly Integromat), Google Sheets, and Gmail. I started with Make.com's free tier, which handles up to 1,000 operations monthly — enough for my needs. First, I connected a client's Shopify store to a Google Sheet using Make.com's Shopify connector. Every new order automatically populates the sheet with product name, customer email, and order amount. Then, I built a second scenario that triggers 24 hours after the order: it pulls the customer's email from the sheet and sends a pre-written thank-you email via Gmail. I use a simple Notion template to track client details and payment status.
 
-- **Python 3.11** for the data‑processing script  
-- **pandas** library to read the CSV and transform the data  
-- **Google Sheets API** (via `gspread`) to write directly into the sheet  
-- **Zapier** to trigger the script when a new CSV file appears in a Dropbox folder  
-- **GitHub Actions** to run the script nightly and log any errors in a private repository  
+I spent 8 hours total learning Make.com through their free video tutorials before setting up my first client. The setup per store takes about 2 hours: connecting the Shopify account, mapping the sheet columns, and testing the email trigger. Now, once it's running, I only need to check for errors weekly and update email templates quarterly when a client changes their branding.
 
-## Build the Script – Step by Step  
+The honest trade-off is the initial time investment. While the ongoing work is minimal, that first 8 hours of learning made me question if it was worth it. I almost quit during the setup of my second client when Make.com's API limits confused me — I had to restart the connection twice. But since then, I've created templates that cut setup time in half, and the free tier handles all my clients without hitting operation limits.
 
-1. **Download the CSV** – I set up a Zapier “New File in Folder” trigger that places the supplier’s CSV into a designated Dropbox directory.  
-2. **Parse the CSV** – The Python script runs `pandas.read_csv()` on the file, cleans column headers, and converts required fields to the marketplace’s format.  
-3. **Push to Google Sheet** – Using `gspread`, the script appends the transformed rows to a specific tab in a Google Sheet that the marketplace syncs with automatically.  
-4. **Log Errors** – If the script encounters a missing column or a conversion error, it writes a short entry to a `errors.log` file and sends a Slack notification via a webhook.  
-
-The entire script is under 120 lines, runs in under 2 minutes, and costs virtually nothing beyond the free tier of the services used.
-
-## Schedule and Monitor  
-
-- **Nightly run** – GitHub Actions executes the script at 2 AM server time (no human needed).  
-- **Weekly check** – I spend about 30 minutes each Sunday reviewing the error log and confirming that the Google Sheet reflects the latest product listings.  
-
-Since the automation went live, the weekly time investment dropped from 6–8 hours to roughly 4 hours of light maintenance. My monthly earnings rose to around $800, a 167 % increase over the manual baseline.
-
-## One Honest Limitation  
-
-The primary trade‑off is the initial setup time. Building the script, configuring Zapier, and testing the Google Sheets integration took me about 12–15 hours of focused work. While the ongoing maintenance is minimal, anyone unwilling to invest that upfront effort may find the ROI slower to materialize.
-
-## Takeaway  
-
-If you have a repetitive side task that consumes several hours weekly, a modest automation project can free up your schedule and boost earnings. Choose tools that integrate cleanly, keep the code simple, and allocate enough time for the initial build. The payoff is a steadier income with far less manual labor, provided you accept the upfront time commitment as the inevitable trade‑off.
+This hustle works because it solves a real pain point: small store owners drown in manual order tracking. They'll pay $50 monthly to stop checking spreadsheets and sending follow-up emails by hand. No fancy AI, no complex coding — just connecting existing tools in a way that saves them time. I've turned down higher-paying requests because they required custom integrations I wasn't set up for, and that discipline keeps this sustainable. It's not passive income, but it's reliable, scalable, and fits perfectly around my main job.
