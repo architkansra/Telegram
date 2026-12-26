@@ -1,35 +1,39 @@
 # Developer productivity with AI
 
-# Leveraging AI to Boost Developer Productivity
+# How I Use AI to Ship Code Faster Without Losing Context
 
-I use AI pair‑programming tools to accelerate my development workflow. The setup is straightforward and the impact is measurable.
+I used to spend entire mornings staring at a blank test file, trying to remember the exact mock setup for a payment gateway we built months ago. Now I open the editor, paste the existing service file into the chat window, and ask for test cases that match our current patterns. The first draft is rarely perfect, but it is never blank.
 
-## Toolchain
+Here is the workflow I have settled on, and where it still breaks down.
 
-- **Editor:** Visual Studio Code with the official GitHub Copilot extension.
-- **IDE Integration:** The Copilot chat pane is pinned on the right side, allowing inline suggestions while I type.
-- **Language Support:** Works with JavaScript, TypeScript, Python, Go, and Rust, automatically detecting the active file’s language.
+## The Setup
 
-## Concrete Workflow
+I run an AI pair programmer inside my editor. It does not replace my IDE; it lives beside it. I keep three windows open during a session: the source file I am editing, the test file I am writing, and the AI chat pane where I paste context.
 
-1. **Define the goal** – I write a short comment describing the function I need, for example `# calculate factorial of n`.
-2. **Trigger suggestion** – I press `Alt+Space` (or the default shortcut) and Copilot proposes a complete function body.
-3. **Review and refine** – I examine the generated code, adjust variable names, and add error handling as needed.
-4. **Accept** – I press `Enter` to insert the suggestion, then run the built‑in test suite to verify correctness.
-5. **Iterate** – If the first suggestion is incomplete, I add a follow‑up comment such as `add memoization` and request another draft.
+I do not ask the AI to "build a feature." That prompt is too vague and produces code that compiles but does not fit the repository. Instead, I feed it constraints: the framework version, the naming convention, the error-handling standard, and the location of similar examples in the codebase.
 
-## Measurable Gains
+## The Workflow
 
-- **Function output:** In a typical two‑week sprint I increased the number of functions shipped from 12 to 17, a 42% rise.
-- **Lines of code per hour:** My editor shows roughly 15% more lines written per hour compared with manual coding sessions.
-- **Bug count:** The frequency of runtime errors dropped by about one‑third after adopting AI‑assisted drafting.
+Step one: gather context. I copy the interface I am implementing, the nearest sibling component, and the relevant test file into the chat. Without this, the AI guesses at import paths and invents helper functions that do not exist.
 
-## Honest Limitation
+Step two: define the contract. Before asking for implementation, I describe the inputs, outputs, and edge cases in plain language. I write this as if I were handing the task to a junior developer who has never seen the project.
 
-The AI sometimes proposes code that violates the project’s architectural conventions, such as importing unused libraries or breaking module boundaries. I must spend additional time aligning suggestions with the existing codebase, which offsets part of the speed gain.
+Step three: generate in small units. I ask for one function at a time, not an entire module. A single function is easier to verify, easier to reject, and easier to integrate. If the AI returns fifty lines, I ask it to split the response into three smaller pieces.
 
-## Trade‑off
+Step four: verify immediately. I paste the suggestion into a scratch file, run the type checker, and execute the existing test suite. If the new code breaks a passing test, I discard it and rewrite the prompt with stricter constraints.
 
-While AI accelerates boilerplate generation, it can reduce opportunities for deep design thinking. I balance this by allocating dedicated “no‑AI” periods for high‑level architecture work, ensuring that the overall system design remains intentional and clean.
+Step five: refactor manually. I never commit AI-generated code without reading it line by line. I rename variables to match our style, remove unused imports, and add comments where the logic is non-obvious.
 
-By integrating these concrete steps and tools, I consistently achieve higher output without sacrificing code quality, making AI an indispensable part of my development toolkit.
+## A Concrete Example
+
+I recently needed to add input validation to a form that submits user preferences. The old approach took me about three hours: reading the validation library documentation, writing the schema, connecting it to the form state, and writing four test cases.
+
+Using the workflow above, I spent twenty minutes prompting. The AI produced a validation schema and three test cases in one response. I spent another forty minutes adjusting error messages, adding a missing edge case for empty strings, and running the full test suite. Total time: one hour. The code passed review and has not required a hotfix.
+
+## The Limitation
+
+The AI writes code that looks correct but sometimes calls internal APIs that do not exist in our version of the library. It hallucinates method names with confidence. I have learned to treat every suggestion as a draft that requires integration testing, not as a finished pull request. The time I save on typing is partially re-spent on verification.
+
+## What I Keep in Mind
+
+AI is a force multiplier for existing skill, not a substitute for it. It accelerates boilerplate, test generation, and refactoring, but it does not understand the business logic unless I explain it. The developer who knows the system best still gets the best results.
