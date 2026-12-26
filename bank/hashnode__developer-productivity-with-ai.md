@@ -1,71 +1,64 @@
 # Developer productivity with AI
 
-# How AI Changed My Daily Workflow as a Developer — 18 Months of Real Numbers
+# How I Cut My PR Cycle Time in Half With AI (Without Shipping Worse Code)
 
-I started using AI assistants for coding in a serious way when I moved to a small team building a SaaS product. No dedicated tooling budget, no enterprise license — just me, trying to figure out whether these tools actually make me faster or just make me feel faster.
+I've been writing production code for over a decade, and for most of that time my bottleneck wasn't typing speed. It was context switching: reading unfamiliar code, writing boilerplate tests, drafting PR descriptions, and digging through logs. None of that requires deep thinking, but it all consumes the same mental energy as the hard parts.
 
-Here is what happened after 18 months of daily use, with specific workflows, tools, and the honest costs.
+About a year ago I started treating AI as a pair programmer rather than a code generator. The difference matters. A code generator writes code you accept. A pair programmer proposes, you review, and you own the result. That shift is what actually moved my metrics.
 
-## Where AI Genuinely Saves Me Time
+Here's the concrete setup and the numbers behind it.
 
-### Boilerplate and scaffolding
+## The stack I actually use
 
-I build in TypeScript and Node. For any new service or endpoint, I still need the same structural code — route handlers, input validation schemas, error wrappers, config loaders. I used to copy-paste from my last project and adapt. Now I describe what I need in plain language and get a working skeleton in one pass.
+I keep it boring on purpose. Three tools cover 90% of my workflow:
 
-Concretely: I asked for a new webhook handler with signature verification, retry logic, and a dead-letter queue pattern. What I got took about 4 minutes to review, 2 minutes to adapt to our internal types, and saved me roughly 45 minutes of manual writing. That is a real 8x speedup for this category of work.
+1. **Cursor** as my editor, with the codebase indexed so the model has full repo context. Generic chat without repo context gives you generic answers; indexed context gives you answers that reference your actual modules, conventions, and existing patterns.
+2. **Aider** for terminal-based refactors across multiple files. It's slower than Cursor for single-file edits but better when I'm renaming a concept across 40 files and want a diff I can review before applying.
+3. **GitHub Copilot** in my IDE as the fast autocomplete layer for the repetitive stuff: import statements, test fixtures, docstrings, type annotations.
 
-I run this through the Claude API directly using a small script rather than a chat interface. The prompt lives in a file called `prompts/scaffold.md` in my repo, and I pass in context like our naming conventions and error-handling patterns.
+I don't use five tools. I tried that phase. Tool fatigue is real, and the switching cost ate the time I was saving.
 
-### Code review before I open a PR
+## The workflow that changed my cycle time
 
-Before submitting any pull request, I paste the diff into an AI assistant and ask for a review focused on three things: logic errors, missing edge cases, and naming clarity. It catches maybe 60% of what a human reviewer would catch on the first pass — not security vulnerabilities or architectural concerns, but the kind of thing like an off-by-one error in a pagination loop or a variable named `data` that holds something entirely different.
+My before: average PR from first commit to merge was about 2.5 days. Most of that was waiting — waiting for me to finish tests, waiting for me to write the description, waiting for review feedback, waiting for me to address it.
 
-This has reduced my first-round review comments from reviewers by about 40%. My teammates notice fewer trivial issues in my PRs now.
+After building a habit around a specific sequence, I got it to roughly 1.1 days. Here's the sequence:
 
-### Debugging unfamiliar codebases
+**Step 1: I write the skeleton by hand.** Function signatures, module boundaries, the public API. This is where design happens and I don't want a model making those calls. Takes 15-30 minutes. Always.
 
-When I join a codebase I have never seen — or return to after weeks away — I use AI to explain specific functions or trace logic flow. I paste a function and ask "what happens if the input array is empty?" or "where does this value originate?" It is not always correct, but it gets me 80% of the way to understanding a code path in a fraction of the time it would take me to trace manually.
+**Step 2: I hand the skeleton to the model with a specific prompt.** Something like: "Implement `calculateInvoiceTotal` following the pattern in `billing/legacy_invoice.py`. Match the error handling style. Add type hints. Do not change the function signatures." The constraint "do not change the signatures" is the most important line. Without it, models happily rewrite your API.
 
-I measured this informally: tasks that used to take me a full afternoon of reading and testing now take me about 3 hours. Not a dramatic reduction, but enough to matter over a week of work.
+**Step 3: I review the diff like a junior's PR.** Line by line. This is non-negotiable and it's where most people lose the benefit — they accept diffs they haven't read. I reject roughly 30% of the generated code on first pass. Common rejects: over-engineered abstractions, missing edge cases on null inputs, tests that assert implementation details instead of behavior.
 
-## Where AI Does Not Help (or Makes Things Worse)
+**Step 4: Tests are generated, then rewritten.** I ask the model to draft tests, then I rewrite the assertions to test behavior I actually care about. The model is good at scaffolding (setup, teardown, fixtures) and bad at knowing what's worth testing. Splitting the work this way keeps both parts fast.
 
-### Architecture decisions
+**Step 5: The PR description is drafted by AI, edited by me.** The model summarizes the diff accurately but writes like a robot. I spend 3 minutes editing it into something a human reviewer will actually read. Good descriptions cut review turnaround time because reviewers don't have to reverse-engineer intent.
 
-I asked an AI to evaluate two approaches for handling real-time notifications — WebSocket vs. SSE with polling fallback. The response was technically competent but generic. It described trade-offs that any documentation would describe. It did not account for our specific infrastructure, our team's familiarity, or our operational constraints. I wasted 20 minutes reading a well-written answer that did not actually help me decide.
+**Step 6: Review comments get a first draft from AI.** When a reviewer leaves a comment, I paste it into the model with the relevant code and ask for a proposed fix. I don't apply it blindly — I use it to reduce the time I spend staring at a comment deciding what to do. About half the time the proposed fix is right and I apply it with edits. The other half, the model misunderstood the feedback and I write the fix myself, but I still saved the "what were they asking for?" parsing time.
 
-Architecture requires context that lives in people's heads, in Slack threads, and in production incidents. AI does not have access to that.
+## Where the time actually went
 
-### Complex multi-file refactors
+Breaking down the 2.5 → 1.1 day improvement:
 
-I tried using AI to help with a refactor that touched 14 files — renaming a domain concept and updating all usages, including tests, type definitions, and migration scripts. The AI handled individual file changes reasonably well but missed cross-file dependencies. It updated a type definition but did not notice that three test files constructed mock objects using the old shape. I spent more time verifying its changes than I would have spent doing the refactor myself with good find-and-replace tooling.
+- Test scaffolding and boilerplate: ~40% of the saving
+- PR descriptions and review comment triage: ~25%
+- Reading unfamiliar code in the repo (the model summarizes a module in seconds): ~20%
+- The remaining 15% is harder to attribute — it's mostly fewer "stuck" moments where I'd previously rabbit-hole for an hour
 
-### Anything involving our proprietary logic
+Notice what's not on that list: writing the actual core logic. That part is roughly the same speed. The AI doesn't make me smarter at design; it removes the tax around it.
 
-The more specific and internal a problem is, the less useful AI becomes. Our billing calculation engine has business rules that no training data could contain. I stopped asking AI about our domain-specific logic early on because the responses were confidently wrong in ways that took time to catch.
+## The honest limitation
 
-## My Current Setup
+Here's the trade-off nobody puts in the marketing: **my code review load went up, not down.** I'm reviewing more code per day because I'm producing more. The model writes fast; I read slow. If I'm not careful, I trade "writing" fatigue for "reviewing" fatigue, and reviewing fatigue is sneakier because it feels like productivity.
 
-Here is what I actually run day-to-day:
+The failure mode I've hit twice: accepting a plausible-looking diff that introduced a subtle bug, because I was tired and the code "looked right." Both times the bug was in error handling on a rare path. Both times it took a production incident to find.
 
-- **Inline code suggestions:** GitHub Copilot for autocompletion within my editor. This is the highest ROI tool in my stack — small, constant improvements that compound. I accept roughly 30% of suggestions, but even the ones I modify save keystrokes.
+My mitigation: I have a hard rule that any AI-assisted code touching payments, auth, or data deletion gets a second human review regardless of size. And I run the full test suite locally before pushing, not just the touched tests. That costs me about 8 minutes per PR. Cheap insurance.
 
-- **Chat-based assistance:** Claude via API for scaffolding, review, and debugging. I use a custom script rather than the web interface because I can pipe in file contents directly and keep prompts version-controlled.
+## What I'd tell someone starting
 
-- **Documentation generation:** I use AI to generate JSDoc comments and README sections from function signatures and usage examples. I review every line before committing, but it removes the "I know what this does but writing it down feels tedious" friction.
+Don't adopt everything at once. Pick one bottleneck — for most people it's tests or PR descriptions — and build the habit there for two weeks. Measure your cycle time before and after with actual numbers from your issue tracker, not vibes. If it doesn't move, your bottleneck is somewhere else and the tool isn't the fix.
 
-- **Test generation:** For utility functions with clear inputs and outputs, AI generates test cases that cover edge cases I might not think of. I typically get 5-8 test cases from a prompt, use 3-4 of them, and add 1-2 domain-specific cases myself.
+Also: index your repo context before you do anything. A model that can't see your codebase is a model that hallucinates your codebase. That single change — going from generic chat to repo-aware chat — was worth more than every prompt engineering trick I've tried.
 
-## The Honest Trade-Off
-
-My raw output has increased — I ship more code per day than I did before. But my depth of understanding in some areas has decreased. I used to read every line I wrote carefully because I was writing slowly. Now I move fast enough that I sometimes merge code without fully internalizing what it does. Twice now I have had to debug issues in code I wrote with AI assistance 30 minutes earlier and could not explain from memory.
-
-The mitigation I found: after merging any AI-assisted PR, I spend 5 minutes reading through the diff again without the AI in context. Just me and the code. This catches the cases where I accepted something I did not truly understand.
-
-## What I Would Tell Someone Starting Now
-
-Start with inline suggestions (Copilot or equivalent) because the learning curve is near zero and the time savings are immediate. Add chat-based assistance for scaffolding and review once you are comfortable with the inline tool. Do not expect AI to replace your judgment — it replaces your typing, not your thinking.
-
-Keep prompts in version control. Treat AI outputs like code from a junior developer: useful, fast, and in need of review before they go to production.
-
-The productivity gain is real. It is not magic. It comes from removing specific categories of friction — and being honest about which categories those are for your particular work.
+The AI didn't make me a 10x developer. It made the boring 60% of my job take 20% of the time, which freed up the 40% that actually needs a human. That's the realistic ceiling, and it's worth chasing.
