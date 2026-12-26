@@ -1,33 +1,67 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# How I Use AI Agents to Ship Freelance Work Without Pretending They Do It All
 
-I have been offering AI‑augmented services to clients for several years, and I’ve built a repeatable workflow that lets me deliver results without needing to be online at a specific hour. Below is the exact process I follow, the tools I use, the numbers that guide my pricing, and the honest limitation that shapes every engagement.
+I take small automation and data-delivery gigs: CSV cleanup, API-to-spreadsheet syncs, internal dashboards, and one-off reporting scripts. The work is repetitive enough that an agent can help, but specific enough that a blind “generate everything” approach usually creates a mess.
 
-## 1. Pick the model and API  
+My rule is simple: the agent drafts, I own the result.
 
-I start by selecting a large‑language model that balances capability and cost. My default is **GPT‑4** via the OpenAI API because it consistently handles reasoning tasks with low latency. The pricing model is $0.03 per 1,000 tokens for input and $0.06 per 1,000 tokens for output, which translates to roughly $0.09 per 1,000 tokens of total traffic. For a typical 5‑minute request that uses 2,000 tokens, the cost is about $0.18.  
+## The only scope I accept
 
-If a client needs a more specialized tone, I sometimes switch to **Claude 3** (Anthropic) which costs $0.02 per 1,000 tokens for input and $0.05 for output, giving a lower per‑token price but a slightly higher latency.
+I do not accept “build me an app.” I accept a one-paragraph brief with three things:
 
-## 2. Set up the development environment  
+1. Input format
+2. Output format
+3. Acceptance criteria
 
-- **Python 3.11** (installed via pyenv)  
-- **Virtual environment** created with `python -m venv .venv` and activated  
-- **Package versions**: `langchain==0.2.5`, `openai==1.5.0`, `notion-client==2.2.12`, `pydantic==2.5.2`  
+A real example: a client sends a messy vendor CSV every Monday, needs a cleaned file with normalized emails, deduplicated rows, and a summary tab. My brief is one paragraph, and the acceptance criteria are five bullet points. That is enough for both the agent and me to know when the job is done.
 
-I keep a `requirements.txt` file in the project root so the environment can be reproduced instantly.
+## The workflow I actually use
 
-## 3. Design the agent workflow  
+I keep a private template repository with the boring parts already solved: logging, config loading, a small CLI, and a standard output folder. The agent does not invent the project. It fills in the gaps.
 
-1. **Task definition** – Write a short brief (1‑2 sentences) that describes the client’s goal. Example: “Generate a 500‑word SEO‑optimized blog post about sustainable home gardening.”  
-2. **Prompt template** – I store the template in a separate `.py` file, using placeholders like `{topic}` and `{word_count}`. The template includes system instructions, few‑shot examples, and a clear “stop” condition.  
-3. **Chain construction** – Using LangChain, I build a `SequentialChain` that first validates the input, then calls the LLM, then runs a post‑processing step (e.g., word‑count check, plagiarism scan).  
-4. **State storage** – All intermediate results are written to a **Notion** database via the `notion-client` library. This gives me a searchable log that I can share with the client.  
-5. **Loop control** – The chain runs until the post‑processing step returns a success flag, or until a pre‑set token limit (e.g., 8,000 tokens) is reached, at which point the agent raises a “needs human review” flag.  
+Here is the sequence:
 
-## 4. Pricing and billing  
+1. **Plan.** I ask the agent to turn the brief into a task list with file names, function signatures, and test cases. I edit that list before any code is written.
+2. **Scaffold.** The agent creates the functions and tests inside my template. It is not allowed to add dependencies without asking.
+3. **Run locally.** I execute the CLI against a sample input and inspect the output. This catches the usual issues: wrong date parsing, invented columns, and overconfident assumptions about empty values.
+4. **Test.** I run the test suite and add at least one edge-case test the agent missed. Empty input, duplicate headers, and malformed rows are common.
+5. **Package.** I write the README by hand, include a sample input and output, and deliver a zip plus a short setup note.
 
-I charge a **flat fee** based on an estimated token budget. For a 500‑word post (≈2,500 tokens), I estimate a total cost of $0.23 for API usage plus $0.10 for my time (setup, debugging). I round this to a **$150** flat fee, which covers the API expense and leaves a $50 margin for my expertise.  
+A recent-ish job took roughly 8 hours before I started using agents. With this workflow, the same shape of job usually takes about 2.5 hours of my time. Most of the saved time is not typing; it is avoiding blank-page paralysis and boilerplate.
 
-If the client prefers an hourly rate, I quote **$50 per hour**. I track actual time spent in a Google
+## The stack
+
+Nothing exotic:
+
+- Python 3.11
+- FastAPI for small internal endpoints
+- pandas for tabular work
+- pytest and ruff for tests and linting
+- GitHub Actions for basic CI
+- A task-planning agent that produces structured plans before code
+
+I do not let the agent commit directly. It writes to a branch, and I review the diff line by line. The review is where most of the real engineering happens.
+
+## Pricing and scope control
+
+I price these jobs as fixed-scope deliverables, not hourly. A typical CSV/reporting automation lands between $600 and $1,200, depending on edge cases and number of inputs.
+
+I include one revision round in the price. Additional changes are scoped as a new task. That protects me from the classic problem: the client keeps adding “small” requirements because the first version arrived quickly.
+
+The agent makes the first version fast. Fast delivery can accidentally train the client to expect unlimited iteration. Fixed scope prevents that.
+
+## What still breaks
+
+Here is the honest limitation: agents are good at plausible code and bad at remembering constraints. They will write a function that looks right, passes a happy-path test, and silently mishandles a null value from a real client file.
+
+My mitigation is boring but effective:
+
+- I require sample data before writing code.
+- I add tests for ugly input, not just clean input.
+- I inspect generated diffs instead of trusting summaries.
+- I never let the agent talk to production systems.
+
+The trade-off is that I spend more time reviewing than generating. That is still a win for me, but it means “AI freelancer” is not the same as “automatic freelancer.” The human judgment moves from typing to verification.
+
+##
