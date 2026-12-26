@@ -33,17 +33,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Nobody Talks About How Lonely It Feels to Build Something From Nothing [buildinpublic]",
-    "until": 1798341668.7770572,
+    "until": 0,
     "started_by": "wordpress",
     "used_by": [
-      "wordpress"
+      "wordpress",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "coinbase-hack-80m-stolen": 1798234372.2073479,
-    "ask-hn-does-anthropic-use-opted-out-claude-traces-to-build-r": 1798234653.285861,
-    "ask-hn-christmas-hn-edition": 1798234753.0126705,
-    "punjab-congress-candidates": 1798234898.1714993,
     "ladybird-2026-52-0-alpha-password-manager-improvements-among": 1798237884.8466458,
     "dev-opportunity-radar-31-50k-nebius-ai-hackathon-hack-nation": 1798241103.334658,
     "anthropic-employee-confirms-opus-5-6-s-paranoia-about-rules-": 1798241524.712773,
@@ -118,7 +115,8 @@
     "west-ham-vs-norwich-city": 1798317619.569018,
     "mckinsey-cracks-down-on-ai-use-by-its-consultants-futurism": 1798319111.4543486,
     "show-hn-touch-screens-for-home-assistant-esphome-lvgl": 1798319432.4384067,
-    "matias-fernandez-pardo": 1798319849.921575
+    "matias-fernandez-pardo": 1798319849.921575,
+    "nobody-talks-about-how-lonely-it-feels-to-build-something-fr": 1798321569.2891848
   },
   "warmup": {
     "last_run": "2026-12-26 21:24",
