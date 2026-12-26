@@ -99,10 +99,10 @@
     "kerala-lottery-results-suvarna-keralam": 1798243985.7354076
   },
   "warmup": {
-    "last_run": "2026-12-25 23:36",
-    "spent": 31,
+    "last_run": "2026-12-26 00:18",
+    "spent": 28,
     "queue_posts": 6,
-    "bank_posts": 5
+    "bank_posts": 11
   },
   "posting_pause": false,
   "initial_fill_done": true,
