@@ -125,10 +125,10 @@
     "content-automation": 1798327334.3971312
   },
   "warmup": {
-    "last_run": "2026-12-26 22:41",
-    "spent": 26,
+    "last_run": "2026-12-26 23:22",
+    "spent": 31,
     "queue_posts": 6,
-    "bank_posts": 3
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
