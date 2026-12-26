@@ -1,13 +1,40 @@
 # Automation merch quote
 
-# The Timeless Power of Automation Merch Quotes for Pinterest Design
+## Automation Merch Quote
 
-I've relied on automation merch quotes for my Pinterest design business for years, and they remain a steady driver of traffic without seasonal shifts or fleeting trends. The magic lies in pairing a concise, value-driven phrase with a clean visual—no need for constant updates or chasing algorithms.
+I design automation merch quotes for Pinterest pins that drive traffic to an automated online‑earning system. Below is the exact workflow I follow, with the tools, dimensions, and numbers that keep the process consistent.
 
-My workflow starts with crafting the quote in Canva. I use a 1000x1500px template, keeping text under 15 words for optimal readability. Examples I've tested include "Automate your income stream" and "Passive earnings, zero effort," all designed in a minimalist sans-serif font with ample negative space. I avoid color clashes by sticking to black text on white or soft beige backgrounds, which consistently performs well in Pinterest's algorithm.
+### Choose the Quote
+- Pick a short, punchy phrase that conveys the benefit of automation, such as **“Automate to Elevate”** or **“Work Smarter, Earn More.”**
+- Keep the text under 8 words; this ensures readability on mobile screens.
 
-Next, I automate the pin's publication using Zapier. I connect my Canva account to Google Drive, then set up a workflow: when a new design is saved to my "Pinterest Designs" folder, Zapier triggers a pin to my target boards (e.g., "Passive Income Ideas" and "Digital Products"). I schedule pins to post at 2 AM UTC—chosen because it aligns with peak global engagement without referencing current events. This setup requires zero manual effort after initial configuration.
+### Set Up the Canvas
+- Open Canva (or Photoshop/GIMP) and create a new design with **1080 × 1920 px** dimensions for a vertical pin.
+- If you prefer a square pin, use **1080 × 1080 px**; the same layout rules apply.
 
-The results speak for themselves: pins with these quotes average 28% higher save rates than my standard designs. I track this via Pinterest Analytics, and the numbers remain stable across all seasons. For instance, a single pin I created in 2021 still generates 150+ saves monthly, proving its timeless appeal.
+### Typography
+- **Headline font:** Montserrat Bold, 80 pt, all caps.
+- **Sub‑text font (optional):** Montserrat Regular, 30 pt, sentence case.
+- Set line spacing to 1.2 × font size for a clean look.
 
-The only trade-off I accept is the 4-hour initial setup time to build the Zapier workflow and test the pin. It’s a small investment compared to the hours saved weekly on manual posting. Once live, the system runs autonomously, freeing me to focus on creating new designs rather than managing pins. This balance of effort and reward makes automation merch quotes a reliable cornerstone of my Pinterest strategy.
+### Color Palette
+- Background: #0A0A0A (deep charcoal) for maximum contrast.
+- Primary text: #FFFFFF (pure white) to stand out on dark backgrounds.
+- Accent color (optional): #FF6F61 (coral) for a small icon or underline.
+
+### Layout Steps
+1. Add the headline text centered at the top third of the canvas.
+2. Place the optional sub‑text below the headline, left‑aligned with a 20 px margin.
+3. Insert a simple gear icon (size 150 × 150 px) positioned in the lower right corner; color it with the accent #FF6F61.
+4. Apply a subtle drop shadow to the headline (5 px offset, 20 % opacity) to improve legibility on mobile.
+
+### Export Settings
+- Export as PNG with a transparent background.
+- Ensure the file size stays under 2 MB for fast loading on Pinterest.
+
+### Upload and Description
+- Upload the PNG to your Pinterest board.
+- Write a concise description that repeats the quote and includes a call‑to‑action, such as “Discover how to automate your income streams.”
+
+### Honest Limitation / Trade‑off
+- The high‑contrast design can appear harsh on small mobile screens, which may lower click‑through rates; balancing bold text with a softer background mitigates this issue.
