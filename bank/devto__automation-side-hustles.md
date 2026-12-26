@@ -1,13 +1,26 @@
 # Automation side hustles
 
-# Automating My Side Hustle Income
+# Automation Side Hustles
 
-I've built several automated side hustles that generate consistent passive income without requiring daily attention. One that delivers reliable results is a price monitoring system for e-commerce products. It scrapes daily prices from five major online retailers and alerts me via email when profit margins shift. This system now runs completely hands-off, saving me approximately 15 hours weekly while generating about $300 monthly from affiliate links on the price change notifications.
+I discovered automation side hustles while looking for ways to turn repetitive tasks into income. The first project I built was a Python script that pulls weekly SEO data from Google Analytics, formats it into a PDF using ReportLab, and emails it to a small agency via SendGrid. I scheduled the script with GitHub Actions to run every Monday at 02:00 UTC, which costs $0 because the free tier covers the required minutes.
 
-The setup required specific technical steps. First, I wrote a Python script using the requests and BeautifulSoup libraries to extract product prices from retailer websites. I handled login sessions for sites requiring authentication by storing credentials securely in environment variables. The script processes all five sites in under 12 minutes and runs daily at 3 AM through a cron job on a low-cost VPS. When price changes exceed 2% margins, it triggers an email via SMTP with the new pricing data and calculated profit impact. I initially spent 8 hours debugging rate limits and authentication issues, but the system now requires zero maintenance beyond monthly checks for site structure changes.
+To trigger the script, I used Zapier: a Google Sheet row entry creates a Zap that runs the script via a webhook. The Zap costs $19.99 per month, and each PDF is billed at $15. With 50 PDFs generated per week, the gross revenue is $750 weekly, or about $3,000 monthly. After subtracting the Zapier fee and a small cost for a domain and SSL certificate (roughly $10 per month), the net profit sits around $2,970 per month.
 
-Another automation handles my social media content scheduling. I created a Google Sheets template where I input weekly content ideas. A Google Apps Script pulls these entries every Monday morning, formats them for Twitter and LinkedIn APIs, and schedules posts through Buffer. This eliminates 5 hours weekly of manual planning and posting. The script runs reliably, though I occasionally adjust formatting when platforms update their APIs.
+**Step‑by‑step outline**
 
-The main trade-off involves initial time investment versus long-term gain. Setting up the price monitoring system consumed 8 hours of focused work, which felt substantial when I was just starting. If you lack basic coding literacy or API experience, this upfront barrier could outweigh the benefits. However, once operational, the system generates income while I sleep with minimal ongoing effort.
+1. **Identify a niche** – I chose weekly SEO reports because the data is readily available and agencies need regular updates.  
+2. **Gather tools** – Google Analytics API, Python, ReportLab, SendGrid, Zapier, a Google Sheet for triggers, and a free GitHub account.  
+3. **Write the script** – The Python code authenticates with the Analytics API, pulls the required metrics, builds a PDF layout, and sends the file via SendGrid’s API.  
+4. **Set up automation** – In Zapier, create a “New Row in Google Sheet” trigger, add a “Webhooks by Zapier” action that POSTs to the GitHub Actions endpoint, and configure the workflow to run on a schedule.  
+5. **Price and invoice** – I use Stripe to collect $15 per PDF. The Stripe fee is 2.9 % + $0.30 per transaction, which is factored into the pricing.  
+6. **Monitor and iterate** – I check the GitHub Actions logs each week; if a metric endpoint changes, I update the script and redeploy.
 
-These automations prove that consistent, scalable side income is achievable without constant presence. The tools are accessible—Python, free APIs, and low-cost servers cost less than $15 monthly total. The real value lies in reclaiming time for high-impact activities, not just the dollar amount.
+**Honest limitation**
+
+The main trade‑off is maintenance. When Google updates its API, the script can break, requiring me to debug and redeploy. This occasional manual effort reduces the “set‑and‑forget” appeal, but it also keeps the system reliable and prevents stale data from reaching clients.
+
+**Why it works**
+
+Automation removes the time‑intensive manual step, letting a single script serve many clients without extra labor. The cost structure stays low because the primary tools have modest monthly fees, and the revenue scales with the number of PDFs generated. The side hustle fits into a few hours of weekly oversight, making it sustainable alongside a full‑time job.
+
+I continue to explore other niches — such as automated invoice generation for freelancers using Airtable and Integromat — applying the same pattern: identify a repeatable task, write a small script, connect it through an automation platform, and price the output. The model remains timeless, and the only constant requirement is staying on top of API changes.
