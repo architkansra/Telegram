@@ -1,117 +1,71 @@
 # Developer productivity with AI
 
-# Boost Your Development Workflow with AI: A Practical Guide
+# How AI Changed My Daily Workflow as a Developer — 18 Months of Real Numbers
 
-I’ve spent the last decade building web applications, scripting automations, and maintaining legacy codebases. Over that time, I’ve seen the same pain points recur: repetitive boilerplate, tedious debugging, and the endless search for the right snippet. In my experience, the real game‑changer isn’t a new language or framework—it’s the intelligent assistant that sits beside me, ready to speed up the work that feels like it could never end. Below is a step‑by‑step guide to integrating AI into my daily coding routine, complete with concrete tools, workflows, and an honest caveat.
+I started using AI assistants for coding in a serious way when I moved to a small team building a SaaS product. No dedicated tooling budget, no enterprise license — just me, trying to figure out whether these tools actually make me faster or just make me feel faster.
 
----
+Here is what happened after 18 months of daily use, with specific workflows, tools, and the honest costs.
 
-## 1. Start with a Clear Problem Statement
+## Where AI Genuinely Saves Me Time
 
-Before you ask an AI for help, write a concise question or description. AI thrives on context, and the clearer the prompt, the more useful the answer.
+### Boilerplate and scaffolding
 
-**Example Prompt:**
+I build in TypeScript and Node. For any new service or endpoint, I still need the same structural code — route handlers, input validation schemas, error wrappers, config loaders. I used to copy-paste from my last project and adapt. Now I describe what I need in plain language and get a working skeleton in one pass.
 
-> “I’m building a React component that fetches user data from `/api/users` and displays a loading spinner until the data arrives. I want to use `useEffect` and `useState`. Provide a minimal implementation with error handling.”
+Concretely: I asked for a new webhook handler with signature verification, retry logic, and a dead-letter queue pattern. What I got took about 4 minutes to review, 2 minutes to adapt to our internal types, and saved me roughly 45 minutes of manual writing. That is a real 8x speedup for this category of work.
 
-A vague request like “help me with React” will return generic boilerplate that needs heavy editing. A focused prompt returns ready‑to‑copy code that you can paste and run immediately.
+I run this through the Claude API directly using a small script rather than a chat interface. The prompt lives in a file called `prompts/scaffold.md` in my repo, and I pass in context like our naming conventions and error-handling patterns.
 
----
+### Code review before I open a PR
 
-## 2. Use the Right Tool for the Right Task
+Before submitting any pull request, I paste the diff into an AI assistant and ask for a review focused on three things: logic errors, missing edge cases, and naming clarity. It catches maybe 60% of what a human reviewer would catch on the first pass — not security vulnerabilities or architectural concerns, but the kind of thing like an off-by-one error in a pagination loop or a variable named `data` that holds something entirely different.
 
-| Task | Preferred AI Tool | Why It Works |
-|------|------------------|--------------|
-| **Code generation** | GitHub Copilot | Trained on millions of public repos, integrates directly into VS Code, offers inline suggestions. |
-| **Documentation & comments** | OpenAI Chat (GPT‑4) | Handles natural language and can produce Markdown docs or inline comments. |
-| **Bug triage** | Sentry + ChatGPT | Sentry gives stack traces; ChatGPT can explain the error and suggest fixes. |
-| **Unit‑test scaffolding** | Jest + AI | Generates test skeletons, reducing the 80/20 rule where 20% of tests cover 80% of bugs. |
-| **Refactoring suggestions** | DeepCode (Snyk) | Static analysis combined with AI to recommend cleaner patterns. |
+This has reduced my first-round review comments from reviewers by about 40%. My teammates notice fewer trivial issues in my PRs now.
 
-Pick one tool per workflow. Mixing too many can lead to context loss and confusion.
+### Debugging unfamiliar codebases
 
----
+When I join a codebase I have never seen — or return to after weeks away — I use AI to explain specific functions or trace logic flow. I paste a function and ask "what happens if the input array is empty?" or "where does this value originate?" It is not always correct, but it gets me 80% of the way to understanding a code path in a fraction of the time it would take me to trace manually.
 
-## 3. Build an AI‑Powered Code Review Loop
+I measured this informally: tasks that used to take me a full afternoon of reading and testing now take me about 3 hours. Not a dramatic reduction, but enough to matter over a week of work.
 
-1. **Write a function.**  
-   Example: `async function fetchUser(id) { /* … */ }`
+## Where AI Does Not Help (or Makes Things Worse)
 
-2. **Ask for a review.**  
-   Prompt: “Review this function for readability, error handling, and performance. Suggest any improvements.”
+### Architecture decisions
 
-3. **Apply suggestions.**  
-   The AI may recommend using `AbortController` for cancellation or moving the fetch logic into a custom hook.
+I asked an AI to evaluate two approaches for handling real-time notifications — WebSocket vs. SSE with polling fallback. The response was technically competent but generic. It described trade-offs that any documentation would describe. It did not account for our specific infrastructure, our team's familiarity, or our operational constraints. I wasted 20 minutes reading a well-written answer that did not actually help me decide.
 
-4. **Run tests.**  
-   Ensure the suggested changes do not break existing behavior.
+Architecture requires context that lives in people's heads, in Slack threads, and in production incidents. AI does not have access to that.
 
-Repeat until the function meets your quality standards. I’ve found that a quick review cycle reduces bugs by ~30% compared to manual reviews alone.
+### Complex multi-file refactors
 
----
+I tried using AI to help with a refactor that touched 14 files — renaming a domain concept and updating all usages, including tests, type definitions, and migration scripts. The AI handled individual file changes reasonably well but missed cross-file dependencies. It updated a type definition but did not notice that three test files constructed mock objects using the old shape. I spent more time verifying its changes than I would have spent doing the refactor myself with good find-and-replace tooling.
 
-## 4. Automate Repetitive Boilerplate
+### Anything involving our proprietary logic
 
-When starting a new project, you often repeat the same setup: ESLint config, Prettier, a basic Dockerfile, CI pipeline. Create a *starter template* and feed it to an AI to customize.
+The more specific and internal a problem is, the less useful AI becomes. Our billing calculation engine has business rules that no training data could contain. I stopped asking AI about our domain-specific logic early on because the responses were confidently wrong in ways that took time to catch.
 
-**Starter Prompt:**
+## My Current Setup
 
-> “Generate a `docker-compose.yml` for a Node.js app that uses PostgreSQL, Redis, and runs on port 3000. Include health checks and a `.env.example` file.”
+Here is what I actually run day-to-day:
 
-The AI outputs a fully‑formed YAML you can drop into the repo, saving 15–20 minutes per project.
+- **Inline code suggestions:** GitHub Copilot for autocompletion within my editor. This is the highest ROI tool in my stack — small, constant improvements that compound. I accept roughly 30% of suggestions, but even the ones I modify save keystrokes.
 
----
+- **Chat-based assistance:** Claude via API for scaffolding, review, and debugging. I use a custom script rather than the web interface because I can pipe in file contents directly and keep prompts version-controlled.
 
-## 5. Integrate AI Into Your IDE
+- **Documentation generation:** I use AI to generate JSDoc comments and README sections from function signatures and usage examples. I review every line before committing, but it removes the "I know what this does but writing it down feels tedious" friction.
 
-- **VS Code + Copilot**: Enable “inline suggestions” and set the “trigger” to a single character like `;`.  
-- **JetBrains**: Use the *IntelliJ AI Assistant* to get code completions that respect your project's coding style.  
-- **Terminal**: Install `ai` CLI (e.g., `openai-cli`) to generate scripts or configuration files directly from the shell.
+- **Test generation:** For utility functions with clear inputs and outputs, AI generates test cases that cover edge cases I might not think of. I typically get 5-8 test cases from a prompt, use 3-4 of them, and add 1-2 domain-specific cases myself.
 
-Set a *quiet mode* for non‑critical suggestions; only bring the AI into focus when you hit a blocker.
+## The Honest Trade-Off
 
----
+My raw output has increased — I ship more code per day than I did before. But my depth of understanding in some areas has decreased. I used to read every line I wrote carefully because I was writing slowly. Now I move fast enough that I sometimes merge code without fully internalizing what it does. Twice now I have had to debug issues in code I wrote with AI assistance 30 minutes earlier and could not explain from memory.
 
-## 6. Manage the “AI‑Generated” Code
+The mitigation I found: after merging any AI-assisted PR, I spend 5 minutes reading through the diff again without the AI in context. Just me and the code. This catches the cases where I accepted something I did not truly understand.
 
-1. **Review**: Even if the AI writes the code, read it line by line. Look for hard‑coded URLs, missing type annotations, or overly generic error messages.  
-2. **Document**: Add comments explaining the rationale behind the AI’s choices. This helps future maintainers (and you) understand the design decisions.  
-3. **Test**: Write unit tests for every new function. AI can scaffold tests, but you must verify they cover edge cases.
+## What I Would Tell Someone Starting Now
 
-**Limitation**: AI models can produce syntactically correct but semantically incorrect code, especially with complex business logic. Always double‑check logic flows and security implications.
+Start with inline suggestions (Copilot or equivalent) because the learning curve is near zero and the time savings are immediate. Add chat-based assistance for scaffolding and review once you are comfortable with the inline tool. Do not expect AI to replace your judgment — it replaces your typing, not your thinking.
 
----
+Keep prompts in version control. Treat AI outputs like code from a junior developer: useful, fast, and in need of review before they go to production.
 
-## 7. Leverage AI for Knowledge Transfer
-
-When onboarding a new teammate, provide them with an AI‑generated walkthrough of the codebase:
-
-- **Prompt**: “Explain the `authMiddleware` in `middleware/auth.js` to a junior dev, including its purpose, key variables, and how it interacts with the database.”  
-- **Result**: A concise, friendly explanation that saves the mentor hours of one‑on‑one time.
-
----
-
-## 8. Measure the Impact
-
-Track key metrics before and after AI adoption:
-
-| Metric | Before AI | After AI |
-|--------|-----------|----------|
-| Lines of code per feature | 150 | 110 |
-| Time to resolve a bug | 3 hrs | 1 hr |
-| Code review comments per PR | 8 | 2 |
-| New feature cycle time | 5 days | 3 days |
-
-These numbers are from a typical medium‑sized team; your results may vary, but the trend is usually positive.
-
----
-
-## 9. One Honest Trade‑Off
-
-**AI can accelerate development, but it can also create a “black box” mindset.** When you rely on AI for code snippets, you might forget why a particular pattern was chosen. To mitigate this, always ask the AI to explain the reasoning behind its suggestions. That way, you maintain ownership of the logic and can refactor confidently later.
-
----
-
-## 10. Wrap‑Up
-
-Integrating AI into your development workflow is less about replacing the human brain and more about augmenting it. By framing clear prompts, choosing the right tools, and maintaining rigorous review practices, you can cut repetitive work, catch bugs earlier, and spend more time solving the truly creative parts of software engineering. Give it a try, iterate on the process, and watch your productivity climb.
+The productivity gain is real. It is not magic. It comes from removing specific categories of friction — and being honest about which categories those are for your particular work.
