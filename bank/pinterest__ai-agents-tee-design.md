@@ -1,28 +1,50 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# How I Use AI Agents to Design T-Shirts for Print-on-Demand
 
-I create tee designs by pairing a clear visual concept with an AI agent that generates vector‑ready artwork. The process is repeatable and can be documented for future reference without relying on any temporal markers.
+I spend most of my design time staring at a grid of AI-generated t-shirt mockups rather than drawing vectors. Over the last few years, I built a small pipeline where AI agents handle the repetitive parts of tee design—niche research, prompt writing, image generation, and mockup placement—while I make the final calls on what actually gets listed.
 
-## Step 1 – Define the brief  
-I start with a concise description of the theme, target audience, and color palette. For example, a “minimalist mountain silhouette in teal and charcoal” gives the AI a precise direction. I note the intended print size (typically 12 × 12 inches) and the required resolution (300 dpi, 3600 × 3600 pixels).
+Here is the exact workflow I use, with the tools and numbers I rely on.
 
-## Step 2 – Choose the AI tool  
-I use Midjourney 5.2 for its stylized output and built‑in upscaling. The prompt format I employ is:  
-`/imagine prompt: minimalist mountain silhouette, teal and charcoal, vector style, clean lines, high contrast --ar 1:1 --v 5.2`  
+## What I mean by "AI agents" for tee design
 
-If I need a raster base for further editing, I switch to Stable Diffusion 2.1 with a 512 × 512 seed and a CFG scale of 7.
+An AI agent, in my setup, is not a single chatbot. It is a chained workflow. One agent scans low-competition niches, another writes image prompts based on those niches, a third generates the artwork, and a fourth strips backgrounds and drops the design onto a blank tee mockup. I trigger the chain manually or through a no-code automation tool, then review the output.
 
-## Step 3 – Generate and iterate  
-I run 10 variations for each prompt. Each generation takes roughly 30 seconds on a mid‑range GPU. I keep the three strongest candidates and note their aspect ratios and color balances. This iterative loop ensures I have options without manual sketching.
+I do not let the agents publish anything. They produce candidates. I decide what becomes a product.
 
-## Step 4 – Refine in vector software  
-I import the selected PNGs into Adobe Illustrator. Using the “Image Trace” function, I convert the raster image to a vector path. I adjust anchor points to clean up any stray pixels, and I lock the color swatches to the exact hex values (e.g., #008080 for teal, #333333 for charcoal). The final file is saved as an SVG for scalability and as a PDF for print‑ready output.
+## Step 1: Pick a narrow niche
 
-## Step 5 – Test the design on a mockup  
-I place the SVG onto a mockup template in Placeit, adjusting the size to fit a standard unisex tee. I verify that the design remains crisp at 100 % scale and that the color contrast meets the 4.5:1 accessibility ratio required for printed fabric.
+Broad categories like "funny t-shirts" are saturated. I target micro-niches with specific visual language. Examples that have worked for me:
 
-## Honest limitation  
-A trade‑off I accept is that AI‑generated illustrations may contain subtle copyright‑related elements that require manual verification. Even though the tools are powerful, I must spend additional time reviewing the output to ensure the final tee design is legally safe for commercial distribution.
+- Vintage trail markers for Pacific Northwest hikes
+- Minimalist botanical line drawings of houseplants
+- Retro 1970s typography for coffee roasters
 
-By following these concrete steps—defining a brief, selecting a specific AI engine, iterating a set number of times, converting to vector, and testing on a mockup—I produce tee designs that remain viable regardless of when the content is accessed. The workflow balances automation with human oversight, delivering a reliable product while acknowledging the necessary manual checks.
+I validate a niche by searching the marketplace and checking how many results appear for the core keyword. If I see fewer than 2,000 listings with under 500 reviews on the top sellers, I treat it as worth testing.
+
+## Step 2: Run the design agent chain
+
+My current stack looks like this:
+
+1. **Niche angle generator:** I use a large language model to turn a niche into 10 visual concepts. For "Pacific Northwest hiking," it might suggest weathered trail signs, moss-covered pinecones, and topographic contour lines.
+2. **Image generator:** I feed those concepts into Midjourney with settings I keep constant: `--ar 4:5 --stylize 250 --v 6`. I generate 50 variations per concept and keep the five that read clearly at thumbnail size.
+3. **Background removal:** I run the selected images through Remove.bg or Photoshop’s select-subject tool to isolate the artwork on a transparent background.
+4. **Mockup placement:** I place the cleaned artwork on a blank tee template in Canva or Photoshop. I size the design to 12 inches wide at 300 DPI, which is the standard print area for most direct-to-garment providers.
+
+## Step 3: Design the Pinterest pin
+
+Pinterest is a vertical discovery engine, so my pins are built for a 2:3 aspect ratio. I export images at 1000 x 1500 pixels.
+
+Each pin contains three layers:
+
+- **Hero image:** A close-up of the tee mockup, centered in the upper two-thirds.
+- **Text overlay:** A short, high-contrast phrase in a bold sans-serif font. I keep it under five words. Example: "TRAIL MARKER TEE."
+- **Brand mark:** A small logo or shop name in the bottom corner, opacity set to 40 percent so it does not compete with the design.
+
+I save the pin as a PNG and upload it to the board that matches the niche. I link the pin directly to the product listing, not to a general shop page.
+
+## Step 4: List and fulfill
+
+I connect my store to a print-on-demand provider such as Printful or Printify. When an order comes in, the provider prints and ships the tee. I do not hold inventory.
+
+My pricing rule: I set the
