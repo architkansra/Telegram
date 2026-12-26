@@ -1,4 +1,3 @@
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-26T06:29:58Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-26T06:30:02Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T06:30:37Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5311 -> 3470 chars)", "ts": "2026-12-26T06:30:37Z"}
@@ -398,3 +397,4 @@
 {"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: mahadev betting app case", "ts": "2026-12-26T09:42:16Z"}
 {"type": "approval_needed", "id": "telegraph", "work": "telegraph", "detail": "poster: ✅ Posted: Telegraph article: mahadev betting app case", "ts": "2026-12-26T09:42:18Z"}
 {"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 1/6", "ts": "2026-12-26T09:42:18Z"}
+{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 2/6", "ts": "2026-12-26T09:42:26Z"}

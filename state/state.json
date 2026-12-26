@@ -9,7 +9,7 @@
     "devto": 1798276593.6077607,
     "bluesky": 1798276593.6077607,
     "hashnode": 1798275871.123579,
-    "mastodon": 1798263164.396175,
+    "mastodon": 1798278136.6093602,
     "nostr": 1798271799.154569,
     "pinterest": 1798271799.154569,
     "medium": 1798271799.154569,
@@ -32,11 +32,13 @@
   "last_commit": "46d8e95d35b9f47c9973a991934c9c133ef7a479",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "western sydney wanderers fc vs newcastle jets",
-    "until": 1798299694.5893786,
+    "topic": "trending tool: alma \u2014 AI agent harness and the GUI client for herdr on macOS, Windows, Linux",
+    "until": 0,
     "started_by": "wordpress",
     "used_by": [
-      "wordpress"
+      "wordpress",
+      "bluesky",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -94,15 +96,13 @@
     "the-third-cup-stop-motion-all-nighters-vs-chapter-3-programm": 1798272916.7974656,
     "trending-tool-mitnc-mit-no-claude-license-mitnc-1-0-mit-styl": 1798273106.6067126,
     "if-you-fear-ai-will-kill-arts-degrees-you-ll-hate-what-s-hap": 1798273480.2554483,
-    "trending-tool-alma-ai-agent-harness-and-the-gui-client-for-h": 1798277020.5955565,
-    "fear-among-doctors-after-ai-found-to-abandon-medical-advice-": 1798277420.318161,
-    "cybersecurity-stocks-rally-up-to-72-in-a-month-on-ai-threat-": 1798277889.6719446
+    "trending-tool-alma-ai-agent-harness-and-the-gui-client-for-h": 1798277020.5955565
   },
   "warmup": {
-    "last_run": "2026-12-26 09:41",
-    "spent": 30,
+    "last_run": "2026-12-26 08:33",
+    "spent": 28,
     "queue_posts": 8,
-    "bank_posts": 5
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,
