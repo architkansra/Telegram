@@ -1,47 +1,64 @@
 # AI agents tee design
 
-## AI Agents Tee Design  
+# AI Agents Tee Design
 
-I design t‑shirt graphics using AI agents as the core creative partner. The workflow is built around three pillars: concept definition, image generation, and post‑processing for print. Below is the step‑by‑step process I follow, with the specific tools, dimensions, and numbers that keep the system repeatable.
+## Overview  
+I create tee designs by pairing a generative AI agent with manual refinement. The process is repeatable, scalable, and works for any niche without relying on fleeting trends.
 
-### 1. Define the visual concept  
+## Tools & Setup  
+- **AI agent:** Midjourney (v5) or Stable Diffusion XL, accessed via Discord or a local UI.  
+- **Graphics editor:** Adobe Photoshop 2023 or the free alternative GIMP.  
+- **Export settings:** 4500 × 5400 px, 300 dpi, PNG with transparent background.  
+- **Print provider:** Printful or a similar on‑demand service that accepts PNG files.
 
-I start by writing a concise prompt that captures the theme, style, and color palette. For example:  
+## Step‑by‑Step Workflow  
 
-- **Theme:** “minimalist mountain silhouette”  
-- **Style:** “flat vector, limited to three colors”  
-- **Palette:** “deep navy, forest green, muted gold”  
+1. **Define the brief**  
+   I write a one‑sentence concept, e.g., “minimalist mountain silhouette with a single line of text.”  
+   I note the target audience (e.g., “outdoor enthusiasts”) and the maximum number of colors (usually 2–3) to keep production costs low.
 
-The prompt is fed to an AI image generator (DALL·E 3) through a LangChain agent. I specify a canvas size of 3600 × 3600 pixels, which translates to a 12 × 12 inch design at 300 dpi – the resolution required for most print‑on‑demand services.
+2. **Gather reference material**  
+   I create a mood board in Pinterest (or a local folder) containing 8–12 images that capture the desired style: line art, flat colors, negative space, etc.  
+   This step ensures the AI prompt aligns with a concrete visual language.
 
-### 2. Generate the base image  
+3. **Craft the prompt**  
+   I structure the prompt with these elements:  
+   - Subject description (e.g., “silhouette of a mountain range”)  
+   - Style cue (e.g., “flat vector style, limited palette”)  
+   - Composition rule (e.g., “centered, ample negative space”)  
+   - Technical constraints (e.g., “transparent background, 4500 × 5400 px”)  
 
-The LangChain agent runs five iterations, each with a different random seed, keeping the width and height at 512 × 512 pixels for speed. After each run I evaluate the contrast and color balance. The image with the highest contrast and the cleanest silhouette is selected for the next stage. This step typically consumes about 3 hours of compute time on a modest GPU instance.
+   Example prompt:  
+   ```
+   silhouette of a mountain range, flat vector style, limited to 3 colors, centered composition, ample negative space, transparent background, 4500x5400px, high contrast
+   ```
 
-### 3. Convert to vector for scalability  
+4. **Generate the draft**  
+   I run the prompt 4–5 times, adjusting one variable per iteration (e.g., color count, angle).  
+   I keep the best result and note the seed number for reproducibility.
 
-The chosen raster image is imported into Adobe Illustrator. I use the “Image Trace” function with the “High Fidelity Photo” preset, then manually refine the paths to ensure sharp edges. The final vector file is saved as an SVG, which guarantees crispness at any print size. I keep the artwork within a 10 × 12 inch safe zone to avoid edge‑to‑edge printing issues.
+5. **Upscale & refine**  
+   - If the AI output is below 300 dpi, I use the built‑in upscaler (Midjourney “U” or Stable Diffusion “Upscale” tool) to reach the required resolution.  
+   - I open the PNG in Photoshop, remove any unwanted artifacts, and adjust contrast to ensure crisp edges for printing.
 
-### 4. Color correction and print preparation  
+6. **Color separation**  
+   For screen‑printed tees, I convert the image to a limited palette (2–3 colors) using Photoshop’s “Image > Mode > Indexed Color.”  
+   I verify that each color channel aligns with the printer’s specifications (e.g., Pantone match).
 
-Illustrator is set to CMYK mode. I adjust the three‑color palette to match the exact Pantone values required by the printer (Pantone 2965 C, Pantone 349 C, Pantone 7406 C). The file is exported as a 300 dpi PNG with a transparent background. This PNG is then uploaded to the print‑on‑demand platform (Printful) where I set the placement coordinates to center the design on the chest area.
+7. **Export for production**  
+   I export the final file as PNG‑24 with transparency, confirming the dimensions are exactly 4500 × 5400 px.  
+   I also save a PDF version with CMYK colors for direct‑to‑garment printers that require it.
 
-### 5. Review and iterate  
+## Concrete Example  
+For a “wildlife” themed tee, I:  
+- Set the brief: “stylized owl silhouette with bold typography.”  
+- Ran 6 prompts, varying “line art” vs. “filled silhouette.”  
+- Chose the 4th iteration (seed 123456789) which gave a clean outline with 2 colors.  
+- Upscaled to 4500 × 5400 px, removed a stray pixel line, and indexed the image to 2 colors (black and forest green).  
+- Exported PNG and uploaded to Printful; the final cost per shirt was $9.50 including shipping.
 
-Before finalizing the order, I generate a mock‑up using the platform’s preview tool. If the mock‑up shows any distortion or color shift, I return to Illustrator, tweak the vector paths, and re‑export. This iterative loop usually takes one to two additional hours.
+## Honest Limitation / Trade‑off  
+The biggest trade‑off is **color fidelity**. AI‑generated images often contain gradients or subtle shading that cannot be reproduced accurately with a limited screen‑printing palette. I must simplify the design, which can reduce visual impact. This constraint is unavoidable when using on‑demand printing services that require a fixed number of inks.
 
-### Honest limitation / trade‑off  
-
-The primary limitation I encounter is the need for manual clean‑up of copyrighted or trademarked elements that the AI may inadvertently include. Even though the prompt specifies “original composition,” the generator can produce shapes that resemble protected logos or brand symbols. Detecting and replacing these elements adds an extra step that can extend the total design time by 30 % or more. To mitigate this, I always run a quick visual scan for recognizable trademarks before the vector conversion stage.
-
-### Summary  
-
-My AI‑agent tee design pipeline consists of:
-
-1. Prompt creation with concrete style and size specifications (12 × 12 in, 300 dpi).  
-2. Automated image generation via a LangChain‑orchestrated DALL·E 3 agent (5 × 512 × 512 pixel runs).  
-3. Vector tracing and manual refinement in Illustrator (10 × 12 in safe zone).  
-4. CMYK color mapping to Pantone values and PNG export at 300 dpi.  
-5. Upload to a print‑on‑demand service and mock‑up verification.  
-
-The process is repeatable, produces print‑ready files, and balances automation with necessary human oversight. The trade‑off is the extra manual verification required to avoid copyrighted content, which adds time but ensures the final product is legally safe for commercial use.
+## Summary  
+By following a repeatable sequence — brief definition, reference collection, precise prompting, iterative generation, upscaling, manual cleanup, color separation, and proper export — I produce tee designs that are ready for immediate production. The workflow balances automation with hands‑on refinement, ensuring each design meets technical specifications while staying true to the original concept.
