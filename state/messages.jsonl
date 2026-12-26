@@ -1,17 +1,3 @@
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T09:40:17Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-26T09:40:17Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T09:40:37Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2026-12-26T09:40:37Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T09:41:05Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-26T09:41:05Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T09:41:31Z"}
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2026-12-26T09:41:31Z"}
-{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: western sydney wanderers fc vs newcastle jets - 6h window, sab content works isko use karenge", "ts": "2026-12-26T09:41:34Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 30/40, queue total 8, bank total 5", "ts": "2026-12-26T09:41:37Z"}
-{"type": "ready_queue_pop", "id": "telegraph", "work": "telegraph", "detail": "pre-gated content instant publish (zero brains wait): mahadev betting app case", "ts": "2026-12-26T09:42:16Z"}
-{"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: mahadev betting app case", "ts": "2026-12-26T09:42:16Z"}
-{"type": "approval_needed", "id": "telegraph", "work": "telegraph", "detail": "poster: ✅ Posted: Telegraph article: mahadev betting app case", "ts": "2026-12-26T09:42:18Z"}
-{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 1/6", "ts": "2026-12-26T09:42:18Z"}
 {"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 2/6", "ts": "2026-12-26T09:42:26Z"}
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-26T10:01:02Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-26T10:01:02Z"}
@@ -398,3 +384,17 @@
 {"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-26T12:30:50Z"}
 {"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "23 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 15, 'twitch': 1}, searches=1", "ts": "2026-12-26T12:31:00Z"}
 {"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-26T12:31:15Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-26T12:31:53Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-26T12:31:53Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T12:31:53Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T12:31:53Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T12:34:00Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T12:34:19Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3158 -> 3357 chars)", "ts": "2026-12-26T12:34:19Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: 🔮 Why AI might reverse the science slowdown - Exponential Vi) - post BLOCK", "ts": "2026-12-26T12:34:44Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): 🔮 Why AI might reverse the science slowdown - Expo", "ts": "2026-12-26T12:34:44Z"}
+{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "dolphin-mistral:7b cached — offline tank ready", "ts": "2026-12-26T12:34:45Z"}
+{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2026-12-26T12:34:55Z"}
+{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-26T12:34:59Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T12:35:09Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-26T12:35:09Z"}

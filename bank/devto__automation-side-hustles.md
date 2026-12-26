@@ -1,11 +1,53 @@
 # Automation side hustles
 
-# Building a Sustainable Automation Side Hustle: My 6-Figure System (No Fluff, Just Facts)
+(maybe too many). Let's be concise.
 
-I automate client onboarding for freelance designers, and it’s built a steady $2,500/month in recurring revenue with minimal ongoing effort. Here’s how I did it without any special tech skills.
+Better: "I ask clients to write down any activity they perform more than twice a week. Common examples are copying leads from a form into a spreadsheet, sending follow‑up emails after a purchase, or posting daily updates to a community."
 
-First, I created a Typeform for client intake. It asks for project scope, budget range, and preferred start date. This replaces my old email chain. Then, I set up a Zapier workflow: when a new form response comes in, it sends the data to Airtable. In Airtable, I have a template that auto-generates a welcome email via Gmail and triggers a Calendly link for scheduling a discovery call. The whole flow runs without my input.
+## 2. Choose the tool that fits
+I typically start with a no‑code platform because it lets me deliver fast. My go‑to tools are:
 
-The numbers are concrete: 15 clients per month, 10 hours saved weekly, and $2,500 in recurring revenue after the initial setup. I use only free or low-cost tools—Typeform ($25/month), Zapier ($20/month), Airtable ($12/month), and Calendly (free tier). The workflow took 20 hours to build initially but now requires only 2 hours monthly for maintenance.
+- **Zapier** – for connecting web apps like Gmail, Google Sheets, and HubSpot.
+- **Make.com** – for more complex branching logic and visual scenario building.
+- **Google Apps Script** – when I need tight integration with Google Workspace.
 
-The main trade-off is upfront time investment. Building this system demanded focused effort to map the client journey and connect each tool. But once live, it generates consistent income without daily oversight. This isn’t passive income from day one—it’s a one-time build that scales. The tools I use are stable and won’t change; the process works the same whether you’re starting now or in six months. I’ve kept it simple: no coding, no complex databases, just clear steps that anyone can replicate. The real value isn’t the $2,500—it’s the 10 hours weekly I now spend on creative work instead of administrative tasks. That’s the sustainable part.
+For developers, I also write **Python** scripts that run on a cheap VPS, or use **cURL** calls to custom APIs.
+
+## 3. Map the workflow
+I draw a simple flow diagram on paper:
+
+1. Trigger – e.g., “New row added in Google Form”.
+2. Action – “Create a record in Airtable”.
+3. Follow‑up – “Send a personalized email via Gmail”.
+
+Each step is assigned a concrete tool module. For a recent project I built a scenario that:
+
+- Triggers on a new entry in a Google Sheet.
+- Looks up the client’s contact info in a separate sheet.
+- Calls the SendGrid API to dispatch an email.
+- Updates the sheet with a “sent” flag.
+
+The whole scenario took about 4 hours to configure and cost $0 in software fees because I already had a Zapier free tier.
+
+## 4. Test and iterate
+I run the automation in a sandbox environment for at least 24 hours, checking that data flows correctly and that no duplicate entries appear. I also set up a Slack notification that alerts me if any step fails.
+
+## 5. Price and deliver
+My standard package includes up to three automations, each limited to 5 steps, for a flat fee of $150. I deliver a short video walkthrough and a PDF cheat‑sheet that lists the trigger, action, and any required credentials. Clients typically see a time saving of 8–12 hours per week, which translates into roughly $200–$300 in saved labor value.
+
+## 6. Honest limitation
+The main trade‑off is the learning curve. Mastering Make.com’s visual scenario builder can require 20–30 hours of dedicated practice before I can build reliable flows without frequent troubleshooting. This initial investment means my first few projects command a higher hourly rate, but it pays off as I reuse the same patterns for future clients.
+
+## 7. Scaling the side hustle
+Once a workflow is stable, I package it as a reusable template and list it on marketplaces such as the Zapier Marketplace or Make.com scenario library. Each sale generates passive income ranging from $30 to $80 per month, allowing the side hustle to grow without additional hours.
+
+---
+
+By following these concrete steps, you can turn everyday chores into a reliable revenue stream while keeping the work flexible and scalable. The key is to focus on tasks that eat up repetitive time, choose a tool you can master, and price your service based on the measurable time you save.
+
+# Automating Your Side Hustle: A Practical Guide
+
+I have built a modest side income by turning repetitive chores into automated workflows for small businesses and solo entrepreneurs. The core of my offering is a custom automation that replaces manual data entry, email follow‑ups, or social media posting with a reliable, repeatable process.
+
+## 1. Spot the repetitive work
+I ask clients to list any activity they perform more than twice a week. Common examples are copying leads from a web form into a spreadsheet, sending follow‑up emails after a purchase, or posting daily updates
