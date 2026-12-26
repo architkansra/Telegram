@@ -33,14 +33,13 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Fear among doctors after AI found to abandon medical advice as patients push back - The Guardian",
-    "until": 1798300875.6640658,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto"
     ]
   },
   "topic_blocklist": {
-    "opus-had-silently-removed-full-protein-sequences-from-our-mu": 1798191713.730453,
     "south-korea-says-suspected-ai-hack-exposes-data-of-860-000-t": 1798197795.2769248,
     "amazon-opens-door-to-ai-shopping-assistants-despite-ad-reven": 1798207564.8691492,
     "think-that-earworm-of-a-song-might-be-ai-here-are-4-ways-to-": 1798208052.539833,
@@ -94,7 +93,8 @@
     "the-third-cup-stop-motion-all-nighters-vs-chapter-3-programm": 1798272916.7974656,
     "trending-tool-mitnc-mit-no-claude-license-mitnc-1-0-mit-styl": 1798273106.6067126,
     "if-you-fear-ai-will-kill-arts-degrees-you-ll-hate-what-s-hap": 1798273480.2554483,
-    "trending-tool-alma-ai-agent-harness-and-the-gui-client-for-h": 1798277020.5955565
+    "trending-tool-alma-ai-agent-harness-and-the-gui-client-for-h": 1798277020.5955565,
+    "fear-among-doctors-after-ai-found-to-abandon-medical-advice-": 1798280768.967373
   },
   "warmup": {
     "last_run": "2026-12-26 10:11",
