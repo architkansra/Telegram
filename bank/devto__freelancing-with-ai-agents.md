@@ -1,34 +1,45 @@
 # Freelancing with AI agents
 
-## Freelancing with AI Agents
+# How I Freelance Using AI Agents
 
-I started freelancing with AI agents after realizing that repetitive tasks could be automated while still delivering client‑facing value. In my practice, I use a combination of LangChain, OpenAI GPT‑4, and a custom pricing spreadsheet to turn prompts into billable work.
+I run a freelance business building landing pages and email automation for SaaS clients. For a long time, I wrote every draft and wired every integration myself. Then I started handing off the repetitive pieces to AI agents. Now I run a small crew of agents that draft copy, summarize client briefs, and generate starter code before I ever open a text editor.
 
-### Define the service scope  
-I focus on three core deliverables: short‑form copy (up to 500 words), data‑analysis scripts, and simple workflow automations. Each deliverable has a fixed word or line count, which lets me estimate effort in minutes. For example, a 500‑word blog post typically requires 45 minutes of prompt engineering, 30 minutes of AI output review, and 15 minutes of final formatting.
+Here is how the system works, what I charge, and where it breaks down.
 
-### Choose an agent framework  
-I built my agent on LangChain because it lets me chain prompts, call APIs, and store intermediate results without writing extensive glue code. The agent receives a concise instruction, runs the OpenAI API, and returns the raw text. I keep the token budget at 800 tokens per request; at the current rate of $0.0008 per 1,000 tokens, the cost per request is roughly $0.64. I factor this cost into my rates to ensure profitability.
+## The Setup
 
-### Build reusable prompt templates  
-I write templates that include placeholders for client‑specific details (e.g., brand voice, target keyword). A typical copy prompt looks like:
+I use four main pieces:
 
-```
-You are a marketing copywriter. Produce a 500‑word blog introduction for a SaaS product that helps freelancers manage invoices. Use a conversational tone, include the phrase "streamline your workflow", and avoid jargon. Output only the text.
-```
+- **CrewAI** to orchestrate the agents
+- **Make.com** to move data between my inbox, Notion, and the agents
+- **Slack** as the control panel where I approve or reject outputs
+- **Stripe** for invoicing once a project is marked complete
 
-I store these templates in a Git repository, version them, and retrieve them with a single command. This reduces setup time to under two minutes per new client.
+I do not let agents talk directly to clients. They talk to me, and I talk to clients.
 
-### Set pricing and billing  
-My base rate for a 500‑word piece is $150, which translates to an effective hourly rate of $120 after accounting for the AI cost and my time. For data‑analysis scripts, I charge $200 per script that processes up to 10,000 rows. I invoice through a simple spreadsheet that auto‑calculates the total, includes a line for AI expenses, and sends the PDF to the client via email.
+## My Agent Crew
 
-### Market and client acquisition  
-I list my services on freelance platforms that allow custom proposals, and I also reach out directly to small business owners through LinkedIn messages that highlight the speed of AI‑augmented work. In my outreach, I mention concrete outcomes: “I can deliver a polished blog post in under an hour, cutting your content creation time by 70%.” The specificity helps set expectations and justifies the rates.
+I run four agents on repeat:
 
-### Workflow and delivery  
-After the agent returns the raw text, I run a quick quality check: verify factual accuracy, adjust tone if needed, and ensure the word count matches the brief. This review step typically adds 10‑20% extra time to each deliverable. I deliver the final file in Google Docs or a Markdown attachment, depending on the client’s preference.
+1. **Brief Reader** – Reads a new client intake form in Notion and writes a one-page project summary with scope, deadlines, and red flags.
+2. **Copy Drafting** – Takes the project summary and writes three variations of hero copy and a five-email nurture sequence.
+3. **Starter Code** – Writes a basic Next.js page structure and connects placeholder form endpoints so I am not starting from a blank file.
+4. **QA Review** – Reads my final draft and flags broken links, missing alt text, or inconsistent tone.
 
-### Honest limitation  
-The trade‑off is that AI‑generated content often requires a human review step, adding 10‑20% extra time to each deliverable. While the speed gain is substantial, the need for supervision means I cannot fully automate high‑stakes work such as legal contracts or medical summaries without risking accuracy.
+When a new client submits a brief, Make.com triggers the crew. Within about twenty minutes, I have a Slack message with the project summary, draft copy, and code scaffold. I spend thirty minutes editing, send it to the client, and mark the job complete in Notion, which triggers the Stripe invoice.
 
-By combining clear scope definition, reusable prompt engineering, and transparent pricing, I have built a sustainable freelance practice that leverages AI agents without compromising quality. The model scales easily: adding a new template or adjusting a rate takes minutes, and the same workflow
+## Pricing and Numbers
+
+I charge $900 for a landing page with email sequence. Before using agents, that same project took me roughly sixteen hours and I charged $1,400. With agents handling the first draft, I spend about four hours per project and keep the same effective hourly rate while delivering faster. The client pays less, I finish sooner, and I can take on more projects without burning out.
+
+I currently run three to four of these projects per month. The agent subscription and API costs run about $60 per month, which is less than one hour of my billed time.
+
+## One Honest Limitation
+
+Agents are bad at nuance. A client might say they want something "premium but not corporate," and the agent will produce generic luxury clichés because it does not know the client's brand voice. I have to rewrite the tone almost every time. If I skip my review pass and send agent output straight to a client, the project usually comes back with edits. The agents handle structure and volume; I handle judgment and taste.
+
+## What I Would Do Differently
+
+If I were starting over, I would build the Brief Reader agent first. Everything else flows from understanding the client's actual request. I spent too much time automating code generation before I had a reliable way to capture project requirements, which meant my agents were solving the wrong problems.
+
+If you freelance in any service with repeatable deliverables, start with one agent that summarizes the brief. Everything else is optional.
