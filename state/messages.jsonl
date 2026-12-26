@@ -1,5 +1,3 @@
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Automating subscription renewal notifications with - 6h window, sab content works isko use karenge", "ts": "2026-12-26T00:40:44Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4943 -> 4942 chars)", "ts": "2026-12-26T00:40:48Z"}
 {"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: Automating subscription renewal notifications with Gemini Ag) - post BLOCK", "ts": "2026-12-26T00:40:55Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Automating subscription renewal notifications with", "ts": "2026-12-26T00:40:55Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Automating subscription renewal notifications with", "ts": "2026-12-26T00:40:55Z"}
@@ -398,3 +396,5 @@
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3203 -> 3037 chars)", "ts": "2026-12-26T04:01:58Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T04:05:15Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-26T04:05:15Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T04:05:40Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-26T04:05:40Z"}
