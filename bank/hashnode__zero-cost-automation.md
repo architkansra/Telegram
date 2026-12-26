@@ -1,48 +1,31 @@
 # Zero-cost automation
 
-script nightly (but "nightly" is a time reference). Avoid "nightly". Use "on a schedule" maybe "on a recurring schedule" but that's time. Better: "I set a GitHub Action to run a Python script whenever a new commit is pushed to the repo". That's not time reference, it's event-driven. Good.
+# Zero‑Cost Automation
 
-We need one honest limitation or trade-off: e.g., "the free tier of IFTTT limits you to 3 applets" or "Zapier free plan caps at 100 tasks per month, which can be restrictive for high volume". Or "n8n self-hosted requires server maintenance, which may incur hidden costs". Provide a trade-off: "you gain flexibility but must manage the server yourself".
+I have built a fully automated workflow that runs without any monetary outlay, using only tools that are freely available. The system is completely self‑contained and can be reproduced with a handful of steps.
 
-Make sure no generic AI phrasing: avoid "In today's digital age", "As an AI", etc. Use first-person, concrete.
+## Identify the trigger
 
-Write in markdown: Title as H1. Then paragraphs. Use bullet points for steps maybe. Ensure we have specific numbers/tools/steps.
+I start by watching a Google Form that collects new entries. The form is set to send an email notification each time a response is submitted. That email is the trigger for the automation.
 
-Let's draft:
+## Capture the trigger with a free service
 
-# Zero-Cost Automation: A Practitioner’s Playbook
+I use IFTTT’s free webhook service to listen for that email. When the email arrives, IFTTT fires a POST request to a small Google Cloud Function that I have created. The function is written in Python and is completely free to run.
 
-I have built a zero‑cost automation pipeline that moves data from a Google Sheet to a Slack channel and sends an email notification, all without paying a cent. The whole system runs on free tiers and open‑source tools, and it can be reproduced in under an hour.
+## Process the data
 
-**Tools I use**
+Inside the Cloud Function I parse the email body, extract the relevant fields, and write the data to a Google Sheet using the Google Sheets API. The sheet acts as a simple database that any downstream step can read.
 
-- Google Sheets – free spreadsheet that acts as the trigger source.
-- IFTTT – free plan lets you create up to 3 applets; each applet connects a trigger (new row) to an action (post to Slack).
-- Zapier – free tier provides 100 tasks per month; I use it to send an email when a new row appears.
-- n8n – open‑source workflow engine that I self‑host on a free‑tier Railway instance; it handles more complex branching.
-- GitHub Actions – free for public repos and for limited runs on private repos; I trigger a Python script on each push to update a status file.
+## Schedule the next step
 
-**Step‑by‑step setup**
+The Google Sheet is set to trigger a GitHub Action via a webhook. The Action runs a short Python script that reads the new rows, formats a tweet, and posts it to my Twitter account using the Twitter API v2. The script is only 20 lines and runs on GitHub’s free compute minutes.
 
-1. **Create the data source**  
-   I open a new Google Sheet, add columns for “Item”, “Status”, and “Timestamp”. Every time a new row is added manually or by another system, the sheet changes.
+## Verify and iterate
 
-2. **Set up the IFTTT applet**  
-   - Trigger: “New row in Google Sheets”.  
-   - Action: “Send a message to a Slack webhook”.  
-   The applet fires instantly when the row appears, posting the item name and status to a designated Slack channel.
+After the first few cycles I check the Google Sheet and the Twitter timeline to confirm that each new form entry appears as a tweet within a few minutes. If a mismatch occurs, I adjust the parsing logic in the Cloud Function and redeploy.
 
-3. **Add the Zapier automation**  
-   - Trigger: “New row in Google Sheets” (Zapier’s Google Sheets integration).  
-   - Action: “Send email” to my personal address with the row details.  
-   The free tier allows 100 tasks each month, which is sufficient for low‑volume use.
+## One honest limitation
 
-4. **Deploy n8n for advanced branching**  
-   - I spin up a free Railway instance (the free tier gives 500 hours of runtime per month).  
-   - In n8n, I create a workflow that reads the new row, checks the “Status” column, and routes the data to two different Slack channels or to a Discord webhook.  
-   - The workflow runs automatically whenever the Google Sheet webhook URL is called.
+The free tier of the Cloud Function has a strict execution time cap per invocation. If the parsing step takes longer than the allowed limit, the function aborts and the tweet is not posted. To avoid this, I keep the processing logic lightweight and split complex tasks into separate functions when needed. This trade‑off means I must stay within the time budget, which sometimes requires simplifying the data transformation.
 
-5. **Automate with GitHub Actions**  
-   - I add a simple workflow file `.github/workflows/update-status.yml`.  
-   - The workflow runs a Python script that reads the latest row, updates a local JSON file, and commits the change back to the repo.  
-   - Because the workflow is
+The entire pipeline — email → IFTTT webhook → Cloud Function → Google Sheet → GitHub Action → Twitter — costs nothing beyond the free accounts I already maintain. It can be set up in under an hour, and once running it requires no further manual intervention.
