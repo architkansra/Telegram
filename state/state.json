@@ -33,7 +33,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Iran threatens US AI infrastructure if war resumes. What is at stake? - Al Jazeera",
-    "until": 1798279125.912236,
+    "until": 0,
     "started_by": "telegram_channel",
     "used_by": [
       "telegram_channel",
@@ -42,7 +42,6 @@
     ]
   },
   "topic_blocklist": {
-    "rrb-ntpc-ug-exam-city-intimation-slip": 1798174431.8741555,
     "mahadev-betting-app-case": 1798177157.4787982,
     "openai-reveals-details-about-wedding-organised-by-its-ai-age": 1798181288.0938365,
     "bank-of-maharashtra-cyberattack": 1798181643.4573746,
@@ -89,7 +88,8 @@
     "c-portify-usb-b-to-usb-c-conversion-kit": 1798251882.7599945,
     "pyaar-ka-pressure-cooker": 1798252338.313536,
     "nagaland-lottery-result": 1798253669.548294,
-    "free-coffee-for-anyone-who-doesn-t-ask-discuss": 1798257525.9085908
+    "free-coffee-for-anyone-who-doesn-t-ask-discuss": 1798257525.9085908,
+    "iran-threatens-us-ai-infrastructure-if-war-resumes-what-is-a": 1798262373.3445628
   },
   "warmup": {
     "last_run": "2026-12-26 04:43",
