@@ -32,11 +32,11 @@
   "last_commit": "46d8e95d35b9f47c9973a991934c9c133ef7a479",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Cybersecurity Stocks Rally Up to 72% in a Month on AI Threat Fears, but Quick Heal Slips 22% in a Week - Kotak Neo",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "western sydney wanderers fc vs newcastle jets",
+    "until": 1798299694.5893786,
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -99,10 +99,10 @@
     "cybersecurity-stocks-rally-up-to-72-in-a-month-on-ai-threat-": 1798277889.6719446
   },
   "warmup": {
-    "last_run": "2026-12-26 08:33",
-    "spent": 28,
+    "last_run": "2026-12-26 09:41",
+    "spent": 30,
     "queue_posts": 8,
-    "bank_posts": 8
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
