@@ -1,5 +1,3 @@
-{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2026-12-26T12:52:39Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 16/40, queue total 7, bank total 1", "ts": "2026-12-26T12:52:42Z"}
 {"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-26T12:53:27Z"}
 {"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 1/6", "ts": "2026-12-26T12:53:27Z"}
 {"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-26T12:53:34Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2026-12-26T15:35:23Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T15:35:46Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2026-12-26T15:35:46Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: west ham vs norwich city", "ts": "2026-12-26T15:35:49Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 20/40, queue total 7, bank total 3", "ts": "2026-12-26T15:36:27Z"}
