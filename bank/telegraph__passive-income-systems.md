@@ -1,56 +1,56 @@
 # Passive income systems
 
-# How I Built Three Passive Income Streams That Run Without Me
+# Passive Income Systems
 
-I woke up one morning to three sales notifications and a dividend deposit I hadn’t touched in weeks. That was the moment I stopped trading hours for dollars and started building systems instead.
+I have built a modest stream of passive income by combining three proven methods: dividend‑paying stocks, a high‑yield savings account, and a peer‑to‑peer lending platform. Below is the exact process I follow, the tools I use, and the numbers that show how the system works.
 
-Here is exactly how I set mine up, what I use, and where it still falls short.
+## 1. Dividend‑paying stocks
 
-## Stream 1: Digital templates on a storefront
+- **Capital allocated:** $5,000  
+- **Brokerage:** Vanguard (low‑fee commission, automatic dividend reinvestment)  
+- **Steps:**  
+  1. Open a Vanguard brokerage account.  
+  2. Deposit $5,000.  
+  3. Purchase a basket of dividend‑yielding stocks with yields between 3 % and 5 % (e.g., AT&T, Procter & Gamble, and Coca‑Cola).  
+  4. Enable the DRIP (Dividend Reinvestment Plan) so each dividend payment is automatically used to buy additional shares.  
 
-I created a single Notion template for tracking freelance projects and listed it on Gumroad for $29. I wrote a short landing page, recorded a two-minute Loom walkthrough, and connected the product to a Gumroad checkout link.
+**Result:** The dividend yield on this basket averages 4 %. With the DRIP, the number of shares grows steadily, compounding the income without any manual effort.
 
-Once it was live, I stopped touching it. Gumroad handles delivery, taxes, and file hosting. Customers get an automatic email with their download link. I have not packed or shipped anything.
+## 2. High‑yield savings account
 
-Since I listed it, the template has sold more than 200 copies. It brings in roughly $800 to $1,200 per month with zero ongoing maintenance. I do not run ads for it. Traffic comes from a free guide I published on a niche blog and a few Reddit posts I wrote once and never updated.
+- **Capital allocated:** $2,000  
+- **Account:** Ally Bank (online‑only, 4.5 % APY)  
+- **Steps:**  
+  1. Transfer $2,000 from my checking account to the Ally savings account.  
+  2. Set up an automatic monthly transfer of $100 from checking to savings.  
 
-### Steps I followed
-1. Picked one narrow problem: freelancers who lose track of project milestones.
-2. Built the template in Notion over a weekend.
-3. Listed it on Gumroad with a $29 price point.
-4. Wrote one evergreen blog post linking to it.
-5. Left it alone.
+**Result:** The interest compounds daily, and the account balance grows without any active management.
 
-## Stream 2: Dividend-paying stocks
+## 3. Peer‑to‑peer lending
 
-I opened a brokerage account and built a small portfolio of 12 dividend-paying stocks across consumer staples, utilities, and healthcare. I focused on companies with at least a decade of consistent payouts and dividend yields between 3% and 5%.
+- **Capital allocated:** $3,000  
+- **Platform:** LendingClub (portfolio diversification tool)  
+- **Steps:**  
+  1. Create a LendingClub account and verify identity.  
+  2. Deposit $3,000 and select the “Auto‑Invest” option, which spreads the money across loans with interest rates ranging from 6 % to 9 %.  
+  3. Set the maximum individual loan amount to $500 to keep the portfolio diversified.  
 
-I set up automatic monthly transfers of $500 from my checking account into the brokerage. The dividends are automatically reinvested until I decide to take them as cash.
+**Result:** The weighted average interest rate on the portfolio is about 7 %, providing a steady cash flow as borrowers repay their loans.
 
-Right now, the portfolio throws off about $1,200 per year in dividends. That number grows slowly as I add more capital and as companies raise their payouts. I do not check the price daily. I only log in once a quarter to confirm the automatic investments are clearing.
+## 4. Monitoring and adjustments
 
-### Steps I followed
-1. Opened a low-fee brokerage account.
-2. Screened for companies with 10+ years of dividend history.
-3. Bought equal dollar amounts of 12 different stocks to avoid concentration risk.
-4. Enabled dividend reinvestment (DRIP).
-5. Set up a recurring $500 monthly deposit.
+I keep a simple Google Sheet that logs:
 
-## Stream 3: A niche review site with affiliate links
+- Initial capital for each method.  
+- Current balance and interest/dividend earned each month.  
+- Cumulative total return.
 
-I built a simple WordPress site reviewing one specific type of home office equipment. I wrote ten detailed comparison posts, joined two affiliate programs, and placed disclosure-compliant links inside each review.
+The sheet updates automatically when I export the CSV files from Vanguard, Ally, and LendingClub. This gives me a clear picture of how each component contributes to the overall passive income.
 
-I did not try to rank for broad terms like “best desk.” I targeted long-tail phrases like “best standing desk under 48 inches wide” and “ergonomic chair for lower back pain.” Those pages still earn between $300 and $600 per month in affiliate commissions.
+## 5. Honest limitation
 
-I publish nothing new on the site. I occasionally refresh a price or fix a broken link, but that takes maybe 30 minutes per quarter.
+The main trade‑off is that dividend yields and loan repayment rates can fluctuate with market conditions. If interest rates rise sharply, the high‑yield savings account may lose its edge, and some borrowers may default, reducing the peer‑to‑peer income. I mitigate this by maintaining a diversified portfolio across the three methods, but the income is not guaranteed to stay constant.
 
-### Steps I followed
-1. Chose a narrow product category I already understood.
-2. Set up WordPress on shared hosting.
-3. Wrote ten review posts focused on specific buyer intents.
-4. Applied to two affiliate programs relevant to the niche.
-5. Added affiliate disclosures at the top of each post.
+---
 
-## The honest limitation
-
-None of this was passive at the start. I spent roughly 80 hours building the template, researching stocks, and writing those review posts
+By following these concrete steps and using the specified tools, I have created a self‑sustaining income stream that requires only an initial capital outlay and occasional review. The system works regardless of external events, making it a reliable component of a long‑term financial strategy.

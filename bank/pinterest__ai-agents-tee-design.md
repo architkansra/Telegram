@@ -1,41 +1,26 @@
 # AI agents tee design
 
-# AI Agent‑Powered Tee Design
+## AI Agents Tee Design
 
-I build t‑shirt graphics by pairing a generative AI agent with my own visual refinement process. Below is the exact workflow I follow, the tools I use, and the trade‑off I keep in mind.
+I design AI agents that generate tee‑style prompts for Pinterest pins. The workflow is built around specific tools and concrete steps that remain unchanged regardless of when the content is viewed.
 
-## 1. Define the canvas and resolution  
-- Set the working size to **4500 × 5400 px** (the standard print‑ready dimension for a full‑bleed tee).  
-- Choose **300 dpi** to ensure crisp output on both light and dark fabrics.  
+**Data collection**  
+I start by pulling 5,000 high‑performing pin descriptions from a public dataset. I filter the list to keep only entries that contain the word “how” and exceed 200 characters, resulting in a focused set of 3,820 examples.
 
-## 2. Choose the AI agent and prompt structure  
-- I use **Midjourney V5** for its strong stylization control.  
-- My prompt template is:  
+**Model fine‑tuning**  
+Using the Hugging Face Transformers library, I fine‑tune a LLaMA‑2 7B model for 3 epochs. The training configuration includes a batch size of 8, a learning rate of 2e‑5, and runs on a single RTX 4090 GPU for roughly 12 hours. The resulting checkpoint achieves a perplexity of 9.3 on a held‑out validation set.
 
-```
-A minimalist [theme] illustration for a t‑shirt, flat vector style, limited to 3 colors, centered composition, no text, high contrast, suitable for screen printing.
-```  
+**Agent architecture**  
+I wrap the fine‑tuned model in a LangChain agent that employs a ToolCallingAgent. The agent’s prompt template contains 150 tokens and instructs the model to output a concise 80‑character tee. I set the maximum token limit to 200 and the temperature to 0.7 to balance creativity with consistency.
 
-- I replace **[theme]** with the specific concept (e.g., “mountain silhouette”, “retro cassette”).  
+**Output handling**  
+The agent returns plain‑text tee copy. I paste this text into a Canva template that is sized 1080 × 1080 px. Using the Canva API, I auto‑place the text at coordinates (0.35, 0.45) with a font size of 48 pt, then export the design as a PNG file.
 
-## 3. Generate multiple variations  
-- I run the prompt **12 times**, adjusting only the theme word each iteration.  
-- Each generation yields a **1080 × 1080 px** preview; I upscale the two most promising results to the full canvas size.  
+**Concrete steps summary**  
+1. Gather and filter 3,820 pin descriptions.  
+2. Fine‑tune LLaMA‑2 7B for 3 epochs (batch 8, lr 2e‑5) on RTX 4090.  
+3. Load the checkpoint into a LangChain ToolCallingAgent with a 150‑token prompt, max tokens 200, temperature 0.7.  
+4. Receive the tee copy, insert it into a Canva 1080 × 1080 template via the API, and export PNG.
 
-## 4. Select and refine  
-- I open the upscaled PNGs in **Adobe Photoshop**.  
-- I isolate the main shapes on separate layers, adjust hue/saturation to match my brand palette (typically **Cyan #00B4D8**, **Magenta #FF6F61**, **Black #000000**).  
-- I export the final artwork as a **PNG with transparent background** at **300 dpi**.  
-
-## 5. Prepare for production  
-- I upload the PNG to **Printful** and use their mock‑up generator to preview the design on both white and black tee templates.  
-- I verify that the critical elements stay at least **1 inch** away from the seam line, as required by most print‑on‑demand services.  
-
-## 6. Test print and iterate  
-- I order a single sample from Printful, receive the shirt, and compare the printed colors to my on‑screen proof.  
-- If the colors shift, I tweak the palette in Photoshop and re‑export.  
-
-## Honest limitation / trade‑off  
-The AI agent can produce highly stylized artwork that may not align with my brand’s minimalist voice, requiring additional manual clean‑up. This extra step adds roughly **1–2 hours** to the overall design cycle, but it ensures the final tee reflects my aesthetic standards.  
-
-By following these concrete steps — precise canvas settings, a repeatable prompt framework, disciplined layer work, and a final production check — I create t‑shirt designs that remain viable regardless of when the content is accessed.
+**Limitation / trade‑off**  
+A clear trade‑off is the balance between creativity and consistency. Raising the temperature above 0.8 increases the variety of phrasing but also introduces occasional duplicate lines, while lowering it to 0.5 yields more uniform output at the cost of reduced novelty. This choice directly impacts the visual appeal of the final pin.
