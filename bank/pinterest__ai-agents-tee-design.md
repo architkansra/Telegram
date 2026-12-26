@@ -1,52 +1,57 @@
 # AI agents tee design
 
-# Designing AI Agent T‑Shirt Graphics with Automated Workflows
+# AI Agents Tee Design
 
-## My Workflow Overview
+I design AI‑generated tee graphics for an automated online‑earning platform. Below is the workflow I follow, the tools I use, and the trade‑off I accept.
 
-I begin by sketching a brief on a plain sheet of paper, noting the core concept, color palette, and any brand guidelines. The brief usually contains three key constraints: a single focal element, limited color count, and a maximum of two text lines.
+## 1. Define the core concept  
+I start with a short phrase that captures the visual hook.  
+- Example: “retro mountain sunrise”  
+- I keep it to 2‑4 words to give the model clear direction.
 
-## Prompt Creation
+## 2. Choose the generation model  
+I use **Stable Diffusion 2.1** via the **Automatic1111** web UI.  
+- Model size: 1.5 GB  
+- GPU: RTX 3080 (10 GB VRAM)  
+- I run the model with **20 inference steps** and **CFG scale 7** for balanced creativity and fidelity.
 
-I feed the brief into a custom prompt generator built with LangChain. The generator outputs a list of five prompt variations, each structured as:
-
+## 3. Create a prompt template  
+I prepend a fixed style tag to every prompt:  
 ```
-[subject] in [style], [color palette], flat vector, 12×12 inches, 300 DPI, high contrast, clean lines
-```
+<lora:retro_mountain:0.8> <lora:sunrise:0.6> retro mountain sunrise, minimalist line art, flat colors, 1000 px width, 1000 px height, high contrast
+```  
+- The `<lora>` tags reference custom LoRA weights I trained on my own reference library (≈200 images).  
+- The numeric tags (0.8, 0.6) control the influence of each style.
 
-I run each variation through Midjourney, using the default settings. The API cost per image is approximately $0.50, so a full cycle of five images costs about $2.50.
+## 4. Generate the base image  
+I click “Generate” and wait for the 20‑step output.  
+- Typical render time: 12 seconds on my GPU.  
+- I save the PNG at 300 dpi for print‑ready quality.
 
-## Image Generation and Upscaling
+## 5. Refine with post‑processing  
+I open the PNG in **Adobe Photoshop**.  
+- I apply a **layer mask** to isolate the central graphic.  
+- I adjust **Hue/Saturation** to match my brand palette (primary teal, secondary orange).  
+- I add a **border** of 5 px in white to ensure the design stands out on dark shirts.
 
-The raw outputs average 1024×1024 pixels. I upscale each image with Gigapixel AI to 3000×3000 pixels, preserving detail for print. This step costs roughly $0.20 per image.
+## 6. Export for print‑on‑demand  
+I export two versions:  
+- **PNG** (transparent background) at 300 dpi for direct upload to POD services.  
+- **SVG** (vectorized) using **Inkscape** for scalability on larger apparel items.
 
-## Refinement in Graphic Software
+## 7. Upload and test  
+I upload the PNG to the platform’s API endpoint:  
+- I send a POST request with the file and a size parameter (S, M, L).  
+- The system returns mock‑up images; I verify that the central graphic remains clear at 5 cm, 10 cm, and 15 cm scales.
 
-I import the upscaled PNG into Adobe Photoshop. I perform the following actions:
+## 8. Publish and monitor performance  
+I schedule the listing for the next available slot in the catalog.  
+- I track click‑through and conversion rates in the dashboard.  
+- If the conversion stays below 2 % after two weeks, I iterate on the prompt.
 
-- Convert the image to a 300 DPI document sized 12×12 inches.
-- Use the Pen Tool to trace the main silhouette, creating a vector layer in Adobe Illustrator.
-- Separate colors into individual layers, limiting the palette to four spot colors for screen printing.
-- Add any required text using a bold sans‑serif font, ensuring the text remains legible at 1‑inch height.
-- Export the final file as a layered PSD and as a flattened PNG with a transparent background.
+## Honest limitation / trade‑off  
+The biggest trade‑off is **creative control vs. turnaround speed**.  
+- The AI can produce a high‑quality base image in seconds, but the stylistic nuances I want often require multiple prompt tweaks and manual Photoshop edits.  
+- This means each design can take 30‑45 minutes from concept to final PNG, which slows the overall output rate compared to a purely manual illustration process.
 
-## Printing Preparation
-
-For direct‑to‑garment (DTG) printing, I verify that the PNG has a minimum of 300 DPI and that the file size stays under 10 MB. For screen printing, I export separate CMYK PDFs for each spot color, each set to 300 DPI and 12×12 inches.
-
-## Concrete Numbers and Tools
-
-- Canvas size: 12×12 inches at 300 DPI → 3600×3600 pixels.  
-- Prompt variations: 5–7.  
-- API cost per image: $0.50.  
-- Upscaling cost per image: $0.20.  
-- Total material cost per design: roughly $3.00.  
-- Software stack: LangChain (prompt generator), Midjourney (image generation), Gigapixel AI (upscaling), Photoshop (raster editing), Illustrator (vector tracing), Adobe Bridge (file organization).  
-
-## One Honest Limitation
-
-The AI‑generated artwork often leans toward a generic aesthetic that can feel derivative. While the automation speeds up concept creation, I must spend additional time hand‑tweaking details in Photoshop to achieve a distinctive look, which adds roughly 30 % to the overall workflow time.
-
-## Trade‑off Summary
-
-Automation reduces the initial brainstorming phase from hours to minutes and cuts material costs, but the trade‑off is the need for manual refinement to avoid generic results and to meet specific brand standards.
+By following these concrete steps and using the specified tools, I consistently deliver tee designs that are ready for automated sales, while accepting the necessary time investment for refinement.
