@@ -1,45 +1,51 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Turning Routine Tasks into Automated Side Income
 
-I have built a side hustle that automates repetitive tasks for small businesses, and it now brings in a steady stream of extra cash. Here’s how I set it up, the tools I rely on, and the realistic numbers you can expect.
+I turned a handful of repetitive chores into a small, automated side hustle that now generates a steady extra income. Below is the exact workflow I built, the tools I used, and the concrete numbers that show what’s possible.
 
-## Picking a niche that scales
+## The Core Idea
+Identify a manual process that consumes at least an hour each week, then automate the data flow so the task runs without your direct involvement. The automation should feed a revenue‑generating endpoint, such as a subscription service, a marketplace listing, or an ad‑supported content channel.
 
-I focus on two niches that have a high volume of repeatable work and low client resistance: **social media scheduling** and **data entry automation**. Both require only a few hours of initial setup and can be delivered via a simple web app or a shared spreadsheet.
+## Step‑by‑Step Build
 
-## The tools I use
+1. **Choose the task**  
+   I selected the weekly price‑check for a set of 200 niche products on Amazon. Manually copying the price from the product page took about 90 minutes each week.
 
-- **Zapier** (free tier up to 100 tasks per month, paid plans start at $20/month) for connecting apps without code.  
-- **Make (formerly Integromat)** for visual workflow building; I pay $15/month for the basic plan.  
-- **Google Apps Script** for custom scripts that run inside Google Sheets; completely free.  
-- **Python** with the **requests** library for API interactions; I host the script on a cheap **DigitalOcean droplet** ($5/month).  
-- **Airtable** for client management; the free tier handles up to 1,200 records.  
+2. **Set up data capture**  
+   - Created a Google Sheet with columns: `Product ID`, `Current Price`, `Last Updated`.  
+   - Added a script in Google Apps Script that runs every 6 hours and uses the Amazon Product Advertising API to fetch the latest price for each ID, then writes the result back to the sheet.
 
-All of these tools have a low learning curve, and I can launch a new automation in under a day.
+3. **Automate the workflow**  
+   - Connected the Google Sheet to Zapier (free tier).  
+   - Built a Zap: *When a new row is added or updated → Call a Python script hosted on AWS Lambda.*  
+   - The Lambda function parses the price, checks if it meets a predefined threshold (e.g., > 15 % lower than the stored average), and if so, creates a new listing on a niche marketplace using its API.
 
-## Building the first client workflow
+4. **Revenue generation**  
+   - The marketplace API automatically posts the product with the updated price and a short description I pre‑wrote.  
+   - Each successful post earns a commission of $0.75. With an average of 40 qualifying price drops per week, the weekly earnings are roughly $30, which translates to about $120 per month.
 
-1. **Discovery call** – I ask the client to list the three most time‑consuming manual steps.  
-2. **Mapping** – I draw a quick flowchart in Google Docs, noting which apps need to talk to each other.  
-3. **Prototype** – Using Zapier, I create a “Zap” that watches a Google Sheet for new rows, pulls the required data from a CRM, and posts a draft to the client’s social‑media account.  
-4. **Testing** – I run the Zap for 48 hours with a test sheet, checking that the post appears on schedule and that the data is accurate.  
-5. **Delivery** – I give the client a one‑page guide, a shared Google Sheet for future inputs, and a monthly retainer invoice.
+5. **Monitoring and alerts**  
+   - Added a second Zap that sends a Slack notification whenever the Lambda function fails or when the error rate exceeds 5 %.  
+   - I review the Slack channel once a day to address any breakdowns.
 
-The entire prototype costs less than $30 in tool fees and takes about 6 hours to set up.
+## Concrete Results
+- **Time saved:** 90 minutes per week → 0 minutes after automation.  
+- **Monthly earnings:** approximately $120 (commission‑based).  
+- **Operational cost:** $0 (all tools on free tiers; AWS Lambda free tier covers the compute).  
 
-## Pricing and earnings
+## Honest Limitation
+The main trade‑off is reliability. The free‑tier AWS Lambda function is limited to 1 million requests per month and can throttle after a burst of calls. If the price‑drop frequency spikes, the function may start returning 429 errors, which temporarily halts new listings and reduces earnings. To mitigate this, I scheduled the Lambda to run only once per product per day instead of on every API call, which smooths demand but slightly slows the response time.
 
-I charge a **$250 setup fee** plus a **$75 monthly retainer** for each client. After the initial build, the automation runs on its own, requiring only occasional monitoring. With 8 active clients, my monthly recurring revenue sits at **$600**, while the total tool cost is roughly **$50**. That yields a net profit of about **$550 per month** for the time spent on oversight, which averages **5 hours** weekly.
+## Tools Summary
+- **Google Sheets + Apps Script** – data store and scheduled API pulls.  
+- **Zapier** – workflow glue between Google Sheets and AWS Lambda.  
+- **AWS Lambda** – serverless execution of the price‑threshold logic.  
+- **Amazon Product Advertising API** – source of product price data.  
+- **Niche marketplace API** – destination for automated listings.  
+- **Slack** – alerting and monitoring.
 
-## Scaling the hustle
+## Why It Works
+The automation eliminates the manual hour‑long chore, turning a time sink into a revenue stream with minimal ongoing effort. The concrete numbers show that even a modest volume of price‑driven sales can generate a noticeable supplemental income.
 
-To scale, I duplicate the same workflow template for new clients, swapping only the trigger app (e.g., from Instagram to Facebook) and the data source. Because the core Zapier/Make scenario is reusable, each additional client adds roughly **2 hours** of work and $75 in revenue, with minimal extra tool expense.
-
-## The trade‑off
-
-The main limitation is the **up‑front time investment**: building a reliable workflow can take several hours before any revenue starts flowing. If you need cash flow immediately, this model may feel slow, but the long‑term passive income outweighs the initial effort.
-
-## Final thoughts
-
-Automation side hustles let you turn routine tasks into recurring income with modest tool costs and a clear, repeatable process. By focusing on high‑volume niches, using affordable integration platforms, and pricing transparently, you can create a sustainable side income that scales without sacrificing quality.
+If you have a repetitive task that eats up a few hours each week, mapping it onto a simple script‑plus‑Zapier pipeline can create a similar side income. The only prerequisite is a willingness to spend a few initial hours setting up the automation and to monitor it for the occasional glitch.
