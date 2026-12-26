@@ -1,25 +1,26 @@
 # Passive income systems
 
-# Crafting a Reliable Passive Income System
+# Building a Quiet Stream of Income That Keeps Working While You Sleep
 
-I have built a passive income system that runs on autopilot, requiring only occasional check‑ins. The following steps detail the exact actions, tools, and numbers I use, so you can replicate the process without relying on fleeting market trends.
+I have built a portfolio of passive income streams that require minimal ongoing effort. The system is based on three core pillars: dividend investing, royalty publishing, and display advertising on niche sites.
 
-## 1. Choose a low‑maintenance asset class  
-I start with dividend‑paying stocks because they generate cash flow without daily attention. I allocate **$10,000** to a broad‑market dividend ETF that historically yields **3.5 %** annually. The ETF is purchased through a low‑fee brokerage such as Vanguard or Fidelity, which handles dividend reinvestment automatically.
+**1. Dividend investing**  
+I opened an account with M1 Finance and deposited $1,000. I selected a mix of high‑yield dividend ETFs (e.g., VYM) and individual stocks with a dividend yield of 4% or higher. The platform automatically reinvests dividends, compounding the returns without any manual action. I monitor the portfolio quarterly using the built‑in dashboard, which shows the total dividend income and the growth of the reinvested balance.
 
-## 2. Automate dividend reinvestment  
-Within the brokerage platform, I enable the “DRIP” (Dividend Reinvestment Plan) feature. Each dividend payment is used to buy additional shares, compounding the income without any manual trades. This step removes the need to monitor market timing.
+**2. Royalty publishing**  
+I write short guides in a niche area such as “budget home office setups.” After completing a manuscript of about 30,000 words, I upload it to Amazon Kindle Direct Publishing. The book is priced at $4.99, and the royalty rate is set to 70%. Once the book is live, Amazon handles sales, royalties, and distribution, so I earn a steady $2–$5 per sale without further work. I also use a simple spreadsheet to track sales and adjust pricing as needed.
 
-## 3. Add a secondary cash‑flow source  
-To diversify, I invest **$15,000** as a down payment on a small rental duplex. The property is financed with a **4 %** mortgage, and the monthly rent covers the mortgage payment plus a modest cash surplus. I use a property‑management service to handle tenant communication and maintenance scheduling, keeping my involvement minimal.
+**3. Display advertising**  
+I purchased a domain name and installed WordPress on a low‑cost shared host. I chose a niche with steady search traffic, such as “indoor plant care.” I publish evergreen articles that rank in search results, then apply for a Media.net account to display contextual ads. The ad network pays per click, typically around $0.15 per click. By using a free SEO plugin and scheduling one article per week, the site generates an average of $150 per month after the initial three‑month ramp‑up period.
 
-## 4. Set up a peer‑to‑peer loan portfolio (optional)  
-If you prefer a fully digital approach, I allocate **$5,000** across a selection of loans on a platform like LendingClub. The selected loans average **6 %** interest, and the platform automates repayment collection. This option requires only an initial funding step and then runs continuously.
+**Tools and numbers**  
+- Brokerage: M1 Finance (automatic dividend reinvestment)  
+- Publishing platform: Amazon Kindle Direct Publishing (70% royalty)  
+- Website host: WordPress on a $5 per month shared plan  
+- Ad network: Media.net (≈ $0.15 per click)  
+- Tracking spreadsheet: Google Sheets with formulas for revenue per sale and per click
 
-## 5. Track performance with a simple spreadsheet  
-I maintain a Google Sheet that pulls dividend totals, rental cash flow, and loan interest via API links. The sheet calculates the overall cash‑on‑cash return and flags any anomalies. By reviewing the sheet **when the quarterly statements arrive**, I stay informed without constant manual updates.
+**One honest limitation**  
+The trade‑off is that the initial setup demands a few hours of work to research suitable dividend stocks, format the manuscript, and configure the website. While the ongoing maintenance is low, the upfront learning curve can delay the start of earnings, especially if you are unfamiliar with the chosen tools.
 
-## 6. Honest limitation and trade‑off  
-The primary trade‑off is the need for **substantial upfront capital** to achieve meaningful cash flow. While the system is designed to be hands‑off, market volatility can lower dividend yields or cause rental vacancies, reducing overall income. I accept this risk because the long‑term compounding effect outweighs short‑term fluctuations.
-
-By following these concrete steps—selecting dividend ETFs, enabling automatic reinvestment, adding a rental property or peer‑to‑peer loans, and tracking everything in a single spreadsheet—you can create a resilient passive income stream that operates independently of daily market noise.
+When you follow these steps, the income streams continue to generate money even when you are not actively working, providing a reliable financial cushion that persists over the long term.
