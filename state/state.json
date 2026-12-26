@@ -5,7 +5,7 @@
   "last_run": {
     "report": 1797733484.4035747,
     "social": 1798293929.9801204,
-    "article": 1798280325.9245746,
+    "article": 1798300825.5296779,
     "devto": 1798292244.7130675,
     "bluesky": 1798292244.7130675,
     "hashnode": 1798296339.6798122,
@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "0d3370aeb63e6e10c13f6d75a1d607c07ab11aec",
+  "last_commit": "c0db207b13842f1ae8abb450ad346dbc3a2480bb",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "west ham vs norwich city",
@@ -186,7 +186,8 @@
       "8125452b1ba477b7",
       "66a7f8ee4e6d18d6",
       "f6d777070d9feb34",
-      "e2aadac70da77488"
+      "e2aadac70da77488",
+      "57adebd6a689ef70"
     ],
     "wordpress": [
       "3d9c5b2bc1def06a"
@@ -222,8 +223,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "5580765a459b9cb9",
-      "a8e1897fdc22ecca",
       "4e715444143278cd",
       "c5068ff144b140a8",
       "64489e836b043b0c",
@@ -241,7 +240,9 @@
       "c67bca3892801229",
       "9a6a4504ce4dd8b7",
       "61aff9404225b2b2",
-      "fdd3618ffc432432"
+      "fdd3618ffc432432",
+      "d2ce7b53bf35a290",
+      "fabb37919cee5dc2"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -279,7 +280,8 @@
       "asian-equities-mixed-as-investors-weigh-sustainability-of-ai",
       "i-m-going-on-parental-leave-devjournal",
       "india-u-s-and-eight-other-nations-sign-declaration-to-safegu",
-      "thailand-vs-uzbekistan"
+      "thailand-vs-uzbekistan",
+      "mahadev-betting-app-case"
     ],
     "wordpress": [
       "creator-economy"
@@ -352,13 +354,7 @@
         "slug": "asian-equities-mixed-as-investors-weigh-sustainability-of-ai"
       }
     ],
-    "telegraph": [
-      {
-        "topic": "mahadev betting app case",
-        "content": "# Mahadev Betting App Case: What Happened and Why It Matters  \n\n**TL;DR:** Indian police uncovered an illegal betting network called Mahadev, seizing about **\u20b92,000\u202fcrore** (\u2248\u202f$270\u202fmillion) and arresting **45** people in **12** states. The app pretended to be a lottery game, used cryptocurrency and fake \u201cdraws\u201d to evade India\u2019s fragmented gambling rules.  \n\n---  \n\n## Overview  \n\nIn early\u202f2024, Maharashtra police dismantled the **largest online betting operation in India**. The Mahadev app was not a typical sports\u2011betting site; it masqueraded as a lottery platform and attracted users through WhatsApp groups, giving the impression of a personal, trustworthy service.  \n\n### Key figures  \n\n- **\u20b92,000\u202fcrore** ($270\u202fmillion) seized in the initial raids  \n- **45** arrests across **12** states  \n- **18,000+** active users  \n- **\u2248\u202f70\u202f%** of the money moved via cryptocurrency  \n- Average user loss: **\u20b91.8\u202flakh** ($2,200)  \n\n---  \n\n## How the App Operated  \n\n### 1. Front\u2011end design  \nThe app used bright graphics, \u201cdaily results,\u201d and a layout that mimicked legitimate lottery websites, creating a false sense of legitimacy.  \n\n### 2. Payment system  \n- **Cryptocurrency** \u2013 the main channel, allowing anonymous transfers.  \n- **Bank transfers through shell companies** \u2013 hidden behind layers of corporate entities.  \n- **Cash collected at partner shops** \u2013 a small, offline component.  \n\n### 3. Server infrastructure  \nServers were hosted in multiple countries, making it hard for a single raid to shut the whole service down.  \n\n### 4. User acquisition  \nPeople were invited via **WhatsApp groups**, which gave the operation a \u201cfriend\u2011to\u2011friend\u201d feel and helped it evade detection.  \n\n---  \n\n## Legal Challenges  \n\nIndia does not have a single national gambling law; each state creates its own regulations. This patchwork allowed the operators to:\n\n- Set up servers in jurisdictions with weaker oversight.  \n- Route users from stricter states (e.g., Maharashtra, Karnataka) through those safe harbors.  \n- Rename bets as \u201clottery draws\u201d to claim they were not offering gambling services.  \n\n---  \n\n## Why This Case Matters  \n\n- **Public safety:** The scale of the operation exposed how illegal betting can thrive online, leading to significant financial loss for users.  \n- **Regulatory gap:** The lack of a unified gambling framework hampers enforcement and highlights the need for clearer national rules.  \n- **Financial crime:** The use of cryptocurrency and shell companies illustrates emerging methods for laundering money in the digital age.  \n\n---  \n\n*Prepared for clear, concise communication.*",
-        "slug": "mahadev-betting-app-case"
-      }
-    ],
+    "telegraph": [],
     "wordpress": [],
     "bluesky": [],
     "buttondown": [],
@@ -368,31 +364,30 @@
     "date": "2026-12-26",
     "counts": {
       "social": 3,
-      "article": 2,
+      "article": 3,
       "pinterest": 1,
       "medium": 1,
       "mastodon": 1
     },
     "posted": {
-      "article": 2
+      "article": 3
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-26T10:18:45Z"
+      "article": "2026-12-26T16:00:24Z"
     }
   },
-  "heartbeat": 1798297687.9622486,
+  "heartbeat": 1798300623.2782257,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798254849.795289,
-    "telegraph": 1798210305.4570854,
+    "telegraph": 1798301545.5761898,
     "stars_paid_media": 1798213378.7358007,
     "bluesky": 1798216422.0201545,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
-    "affiliate_deals": 1798295375.2897444,
-    "article": 1798298450.3911955
+    "affiliate_deals": 1798295375.2897444
   }
 }
