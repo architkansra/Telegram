@@ -32,12 +32,11 @@
   "last_commit": "46d8e95d35b9f47c9973a991934c9c133ef7a479",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "hyundai ioniq p cabin spotted",
+    "topic": "indian national cricket team",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "bluesky",
     "used_by": [
-      "telegraph",
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -93,7 +92,8 @@
     "it-looks-like-a-game-but-it-s-an-experiment-interviewing-my-": 1798267210.0990605,
     "hyderabad-medical-college-student-booked-for-allegedly-creat": 1798268464.0354824,
     "safety-tests-for-powerful-models-role-based-duties-liabiliti": 1798268739.3216476,
-    "hyundai-ioniq-p-cabin-spotted": 1798269145.139387
+    "hyundai-ioniq-p-cabin-spotted": 1798269145.139387,
+    "indian-national-cricket-team": 1798269466.612429
   },
   "warmup": {
     "last_run": "2026-12-26 06:44",
