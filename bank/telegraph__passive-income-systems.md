@@ -1,25 +1,47 @@
 # Passive income systems
 
-# Building a Sustainable Passive Income Stream
+# Building a Passive Income System That Stands the Test of Time
 
-I start by mapping out three pillars: cash‑equivalent savings, dividend equities, and real‑asset leasing.
+I have built a diversified passive income system that generates cash flow without active involvement. The foundation is a dividend‑focused portfolio, a rental property, and a high‑yield savings account. Each component is described below with the concrete details I use, so the model can be replicated at any time.
 
-## Cash‑equivalent savings  
-I keep an emergency fund in an online high‑yield savings account that offers an APY of 4.5%. I deposit $5,000 and let the interest compound automatically. The platform provides daily compounding and no withdrawal penalties, so the balance grows without any active management.
+## Dividend Portfolio
 
-## Dividend equities  
-I allocate $7,500 to a low‑cost dividend‑focused ETF (Vanguard High‑Dividend Yield ETF, ticker VYM). The ETF holds a basket of large‑cap stocks that pay quarterly dividends averaging 4.2% annually. I purchase the shares through a brokerage that offers commission‑free trades and automatic dividend reinvestment. The reinvested dividends buy additional shares, accelerating the compounding effect.
+1. **Capital allocation** – I invest $10,000 in a mix of low‑expense dividend ETFs.  
+   * 60 % in Vanguard High‑Dividend Yield ETF (VYM)  
+   * 30 % in iShares Select Dividend ETF (DVY)  
+   * 10 % in a small‑cap dividend fund (SCHD)  
 
-## Peer‑to‑peer lending  
-I commit $2,500 to a peer‑to‑peer lending platform (LendingClub). I spread the amount across 50 loan grades, each with interest rates ranging from 5.5% to 12.0%. The platform handles loan servicing, collections, and disbursements, so I receive monthly interest payments directly into my bank account. The average yield on the portfolio is about 7.8% after platform fees.
+2. **Brokerage setup** – I open an account with M1 Finance, which allows fractional shares and automatic dividend reinvestment (DRIP).  
 
-## Real‑asset leasing  
-I invest $5,000 in a fractional ownership of a rental property through a reputable property‑management service (Fundrise). The service pools capital from multiple investors and handles tenant screening, maintenance, and rent collection. My share of the monthly rent is deposited into my account, providing a steady cash flow that currently yields roughly 6.0% annually.
+3. **Execution** – I place a single order for each ETF, specifying the dollar amount. The platform executes the trade instantly and then reinvests every dividend payment back into the same ETFs, compounding the balance.
 
-### How I monitor and rebalance  
-I review the performance of each pillar quarterly using a spreadsheet that tracks balance, yield, and dividend reinvestment. If an ETF’s dividend yield falls below 3.5%, I shift a portion of that allocation to a higher‑yielding dividend fund. If the peer‑to‑peer portfolio’s default rate exceeds 2%, I reallocate to lower‑risk loan grades. The spreadsheet also records the platform fees for each vehicle, ensuring the net yield stays above my target of 5% per annum.
+4. **Metrics I monitor** –  
+   * Dividend yield average: ~3.5 %  
+   * Payout ratio target: below 60 % to ensure sustainability  
+   * Quarterly cash flow: I track the actual dividend deposits in the M1 dashboard.
 
-### Honest limitation  
-The main trade‑off is the need for upfront capital and the risk of reduced cash flow if a tenant vacates the property or a loan defaults. While the diversified approach mitigates single‑point failures, a significant downturn in the real‑estate market can lower the overall yield, requiring occasional adjustments to maintain the desired income level.
+## Rental Property
 
-By combining these four concrete steps — high‑yield savings, dividend ETFs, peer‑to‑peer loans, and fractional property leasing — I have built a system that generates a reliable supplemental income without daily involvement. The structure is scalable; additional capital can be allocated to any pillar as opportunities arise, and the automated components keep the workload minimal.
+1. **Acquisition** – I purchase a single‑family home for $150,000 with a 20 % down payment ($30,000). The mortgage is a 30‑year fixed loan at 4.25 % interest, resulting in a monthly payment of roughly $720.
+
+2. **Cash flow calculation** – After accounting for property tax ($150/month), insurance ($80/month), maintenance ($100/month), and vacancy reserve (5 % of rent), the net monthly cash flow is about $350.
+
+3. **Management tool** – I use the Stessa app to record rent payments, expenses, and to generate monthly profit statements automatically.
+
+4. **Long‑term benefit** – The property appreciates over time, and the mortgage balance gradually declines, increasing equity and future cash flow potential.
+
+## High‑Yield Savings Account
+
+1. **Account choice** – I keep $5,000 in an online high‑yield savings account offering a 4.5 % annual percentage yield (APY).  
+
+2. **Automation** – I set up an automatic monthly transfer of $200 from my checking account, which compounds interest daily.
+
+3. **Liquidity** – The balance is fully accessible at any moment, providing a safety net without penalties.
+
+## One Honest Limitation
+
+The primary trade‑off is liquidity. While the rental property and dividend portfolio generate reliable cash flow, converting them into cash quickly may require selling shares or the property itself, both of which can take weeks to months and may incur transaction costs. This illiquidity means the system is best suited for individuals who can tolerate a longer horizon for cash conversion.
+
+---
+
+By following these concrete steps — selecting dividend ETFs, using a brokerage with DRIP, acquiring a modest rental property, and maintaining a high‑yield savings account — I have created a passive income system that continues to operate without daily oversight. The structure is flexible, scalable, and designed to persist regardless of short‑term market fluctuations.
