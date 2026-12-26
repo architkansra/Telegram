@@ -119,10 +119,10 @@
     "ipswich-town-vs-brentford": 1798296056.5862274
   },
   "warmup": {
-    "last_run": "2026-12-26 13:58",
-    "spent": 3,
-    "queue_posts": 2,
-    "bank_posts": 0
+    "last_run": "2026-12-26 14:45",
+    "spent": 15,
+    "queue_posts": 6,
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
