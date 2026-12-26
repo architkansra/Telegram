@@ -1,53 +1,35 @@
 # Developer productivity with AI
 
-# Developer Productivity with AI
+# How I Use AI to Ship Code Faster Without Losing Control
 
-I write code every day and rely on AI tools to keep my workflow tight. Below is the exact setup I use, the steps I follow, and the trade‑off I accept.
+I used to spend Friday afternoons writing unit tests for data transformers. Now I spend that time refactoring the transformers themselves. The difference is not because I became faster at typing. It is because I stopped treating every blank file as a cold start.
 
-## Tools I use
+My setup is simple. I use GitHub Copilot for inline suggestions inside VS Code, Cursor when I need to refactor across multiple files at once, and Ollama running locally on my machine for any code I cannot send to a cloud API. I accept roughly one in three inline suggestions. The rest I reject or rewrite. I never commit AI-generated code without reading it first.
 
-- **GitHub Copilot** – the extension lives in Visual Studio Code and suggests whole functions, lines, and boilerplate.
-- **Tabnine** – a local model that works offline; I run it in a Docker container with 2 GB RAM allocated.
-- **VS Code** – version 1.85, with the “Python” and “Node.js” extensions enabled.
-- **Docker** – for isolating the Tabnine service and keeping my host clean.
-- **pytest** – for automated testing of AI‑generated snippets.
+Here is the workflow I follow, and where it still falls short.
 
-## Step‑by‑step workflow
+## 1. Explain legacy code before touching it
 
-1. **Install the extensions**  
-   I open VS Code, go to the Extensions view, search for “GitHub Copilot” and “Tabnine”, then click *Install*. The Tabnine Docker image pulls automatically; I start it with `docker run -p 9000:9000 tabnine/tabnine`.
+When I inherit a module I did not write, I paste the file into the chat and ask: "What does this function do, and where are the edge cases?" The AI usually identifies the happy path and flags obvious gaps, such as missing null checks or unhandled API error codes. I verify those claims against the actual logic, then write down the behavior in plain English before I change anything.
 
-2. **Configure suggestions**  
-   In Copilot settings I set *Maximum suggestions per line* to 3 and enable *Inline completion*. For Tabnine I turn on *Context‑aware caching* so it learns my naming conventions.
+This step used to take me an hour of tracing variables by hand. Now it takes ten minutes, but I still treat the AI's explanation as a hypothesis, not documentation.
 
-3. **Start a new function**  
-   I place the cursor at the end of a docstring and type a brief description, e.g., “# Return the factorial of n”. Copilot immediately proposes a recursive implementation. I press <kbd>Tab</kbd> to accept the top suggestion.
+## 2. Generate test skeletons, not final assertions
 
-4. **Validate with tests**  
-   I write a quick pytest case:  
+I ask the AI to write test scaffolding for a specific function. For example: "Write Jest tests for this validation function. Cover valid input, empty strings, and strings longer than 255 characters."
 
-   ```python
-   def test_factorial():
-       assert factorial(5) == 120
-   ```  
+The AI produces the `describe` and `it` blocks, but I write every assertion myself. I have caught too many cases where the AI-generated test passed for the wrong reason—checking that a function returns an object instead of checking that the object contains the right keys. The AI gives me structure; I provide the correctness.
 
-   I run `pytest -q` and see a passing result. If the suggestion fails, I revert the change and try a different proposal.
+## 3. Refactor across files in one pass
 
-5. **Refactor and clean**  
-   After the function works, I run the built‑in *Format Document* command (Shift+Alt+F). I then look for duplicated logic and extract it into a helper, using Copilot’s *Refactor* command.
+For larger changes, I open the folder in Cursor and ask it to extract a repeated pattern into a shared utility. If I have the same date-formatting logic in three services, I highlight all three files and request the extraction. The AI proposes the new file, updates the imports, and highlights the changed lines.
 
-6. **Commit and push**  
-   I stage the file with `git add`, commit with a concise message, and push to the remote repository. The PR process remains unchanged; the AI‑generated code is treated like any other contribution.
+I review each file individually. A multi-file refactor that used to take two hours of careful find-and-replace now takes twenty minutes, but only because I am willing to revert the entire change if one import path breaks.
 
-## Concrete impact
+## 4. Draft commit messages and pull request descriptions
 
-- **Speed**: In my recent project, the average time to write a new utility function dropped from roughly 12 minutes to 8 minutes, a 33 % reduction.
-- **Error rate**: The number of immediate syntax errors fell by about 20 % because Copilot flags missing imports and mismatched parentheses before I even hit *Run*.
+After I finish a feature, I paste the diff summary into the chat and ask for a conventional commit message and a short changelog entry. I edit the output heavily. The AI tends to be vague—"fix bug" or "update logic"—so I force it to include the specific file names and the behavioral change.
 
-## Honest limitation / trade‑off
+## The trade-off
 
-The main trade‑off is the extra time I spend reviewing each AI suggestion. While the initial draft is faster, I must read through the generated code line by line to ensure correctness and security. This review step can add 2–3 minutes per function, which balances the speed gain but means I’m not purely “hands‑off”.
-
----
-
-By keeping the setup concrete, the steps explicit, and the limitation transparent, this guide stays useful whether it’s read tomorrow or years from now.
+The honest limitation is trust. AI-generated code looks confident, but it can fail on an edge case I did not think to test. I have merged subtle off-by-one errors because I trusted a suggestion too much and skipped a manual trace. I now treat every AI-generated block as code written by a junior developer who needs a thorough code review. The speed gain is real, but it comes with the cost of sustained vigilance. If you stop reviewing, the productivity boost turns into technical debt.
