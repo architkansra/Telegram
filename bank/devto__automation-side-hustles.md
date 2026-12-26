@@ -1,53 +1,31 @@
 # Automation side hustles
 
-(maybe too many). Let's be concise.
+# Automating Side Hustles: A Hands‑On Guide
 
-Better: "I ask clients to write down any activity they perform more than twice a week. Common examples are copying leads from a form into a spreadsheet, sending follow‑up emails after a purchase, or posting daily updates to a community."
+I discovered a side hustle that runs on its own while I sleep. Below is the exact workflow I follow, the tools I rely on, and the honest limitation that shapes the trade‑off.
 
-## 2. Choose the tool that fits
-I typically start with a no‑code platform because it lets me deliver fast. My go‑to tools are:
+## Pick a repeatable micro‑task  
+I focus on tasks that require little human judgment but deliver clear value, such as extracting contact information from public directories, converting Word documents to PDF, or generating SEO‑friendly meta tags. The key is that the output can be delivered in a standard format (CSV, PDF, JSON) that clients can consume instantly.
 
-- **Zapier** – for connecting web apps like Gmail, Google Sheets, and HubSpot.
-- **Make.com** – for more complex branching logic and visual scenario building.
-- **Google Apps Script** – when I need tight integration with Google Workspace.
+## Write a small script  
+I code in Python 3.11. The core libraries are `requests` for HTTP calls, `BeautifulSoup` for HTML parsing, and `pandas` for data organization. For PDF conversion I use `pdfkit` with wkhtmltopdf installed on the server. The script is under 150 lines, making it easy to maintain.
 
-For developers, I also write **Python** scripts that run on a cheap VPS, or use **cURL** calls to custom APIs.
+## Test locally  
+I run the script against a sample set of 200 URLs and check that the CSV output contains the expected columns with no missing values. I also verify that the PDF conversion preserves formatting for a handful of documents.
 
-## 3. Map the workflow
-I draw a simple flow diagram on paper:
+## Set up a low‑cost server  
+I rent a $5‑per‑month droplet from a cloud provider. The server runs Ubuntu 22.04, and I install Python, the required libraries, and a cron job that executes the script hourly. The cron entry looks like `0 * * * * /usr/bin/python3 /home/ubuntu/hustle.py`.
 
-1. Trigger – e.g., “New row added in Google Form”.
-2. Action – “Create a record in Airtable”.
-3. Follow‑up – “Send a personalized email via Gmail”.
+## Find clients  
+I list the service on freelance marketplaces and in niche forums where small business owners discuss workflow automation. My profile highlights the price per run: $5 for a CSV extraction of up to 500 rows, $10 for a PDF conversion of up to 20 pages. Clients typically place orders through a simple Google Form that feeds directly into my order queue.
 
-Each step is assigned a concrete tool module. For a recent project I built a scenario that:
+## Automate delivery  
+When a new order arrives, a webhook triggers a Python routine that runs the appropriate script, writes the output to a designated folder, and emails the file to the client using the `smtplib` library. I configure the email template once and reuse it for every delivery, which eliminates manual steps.
 
-- Triggers on a new entry in a Google Sheet.
-- Looks up the client’s contact info in a separate sheet.
-- Calls the SendGrid API to dispatch an email.
-- Updates the sheet with a “sent” flag.
+## Monitor and iterate  
+I check the server logs once a day to ensure the cron job completed without errors. If a site changes its HTML structure, I update the parsing logic and redeploy the script. The entire cycle from order to delivery takes less than five minutes of active work each week.
 
-The whole scenario took about 4 hours to configure and cost $0 in software fees because I already had a Zapier free tier.
+## Honest limitation  
+The main trade‑off is ongoing maintenance. The scripts must be tweaked whenever the source websites change their layout or when a client requests a new output format. This requires a modest time commitment each week, and occasional downtime can affect cash flow.
 
-## 4. Test and iterate
-I run the automation in a sandbox environment for at least 24 hours, checking that data flows correctly and that no duplicate entries appear. I also set up a Slack notification that alerts me if any step fails.
-
-## 5. Price and deliver
-My standard package includes up to three automations, each limited to 5 steps, for a flat fee of $150. I deliver a short video walkthrough and a PDF cheat‑sheet that lists the trigger, action, and any required credentials. Clients typically see a time saving of 8–12 hours per week, which translates into roughly $200–$300 in saved labor value.
-
-## 6. Honest limitation
-The main trade‑off is the learning curve. Mastering Make.com’s visual scenario builder can require 20–30 hours of dedicated practice before I can build reliable flows without frequent troubleshooting. This initial investment means my first few projects command a higher hourly rate, but it pays off as I reuse the same patterns for future clients.
-
-## 7. Scaling the side hustle
-Once a workflow is stable, I package it as a reusable template and list it on marketplaces such as the Zapier Marketplace or Make.com scenario library. Each sale generates passive income ranging from $30 to $80 per month, allowing the side hustle to grow without additional hours.
-
----
-
-By following these concrete steps, you can turn everyday chores into a reliable revenue stream while keeping the work flexible and scalable. The key is to focus on tasks that eat up repetitive time, choose a tool you can master, and price your service based on the measurable time you save.
-
-# Automating Your Side Hustle: A Practical Guide
-
-I have built a modest side income by turning repetitive chores into automated workflows for small businesses and solo entrepreneurs. The core of my offering is a custom automation that replaces manual data entry, email follow‑ups, or social media posting with a reliable, repeatable process.
-
-## 1. Spot the repetitive work
-I ask clients to list any activity they perform more than twice a week. Common examples are copying leads from a web form into a spreadsheet, sending follow‑up emails after a purchase, or posting daily updates
+By following these concrete steps, I run a side hustle that generates recurring income with minimal day‑to‑day effort, while accepting the responsibility of keeping the automation up to date. The framework works for anyone willing to write a short script, host it cheaply, and market a clear, repeatable service.
