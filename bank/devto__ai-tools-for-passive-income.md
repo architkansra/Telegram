@@ -1,36 +1,51 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income: A Hands‑On Guide
+# Building a Passive Income System With AI Tools
 
-I built a system that creates and publishes articles automatically, turning a modest initial effort into a stream of recurring revenue. The process is fully reproducible and relies on specific tools, numbers, and steps that can be replicated by anyone with basic coding experience.
+I started using AI to remove the production bottleneck from my side projects. Not because I wanted to replace creativity, but because I was spending ten hours a week on drafts that earned the same as drafts I could produce in two hours.
 
-## 1. Define the niche and gather data  
-I chose a set of evergreen finance questions that attract steady search traffic. From a public forum I collected the 200 most‑viewed questions using a Python script with **BeautifulSoup**. The script saved the data to a CSV file with two columns: `question` and `answer`. The final file contained 1,842 rows.
+Here is the system I run, the tools I use, and the one trade-off I had to accept.
 
-## 2. Fine‑tune a language model  
-I used **Hugging Face Transformers** to fine‑tune a **GPT‑Neo 1.3B** model on the CSV. The training ran on a free Google Colab session; the only cost was the compute time, which was under 4 hours. After training, the model could generate a concise 500‑word article for any given question in under a second.
+## What I mean by passive income
 
-## 3. Containerize and schedule generation  
-I packaged the model in a **Docker** image and deployed it on a **DigitalOcean** droplet priced at $5 per month. A **cron** job inside the container runs hourly, selects a random question from the CSV, prompts the model, and writes the result to an **Amazon S3** bucket. The S3 bucket stores each article as a separate Markdown file.
+I build digital products that sell repeatedly without fulfillment: short ebooks, Notion templates, printable planners, and niche PDF guides. The work happens once. The delivery is automated. My job is to keep the product visible long enough for it to compound.
 
-## 4. Automate publication  
-A **Zapier** workflow watches the S3 bucket. When a new file appears, Zapier calls the dev.to API to create a new post, sets the appropriate tags, and schedules the article for immediate publishing. The entire pipeline requires no manual intervention after the initial setup.
+## The stack I actually use
 
-## 5. Monetize the content  
-I enabled dev.to’s built‑in monetization program, which pays per view. After three months of automated posting, the collection of articles generated $120 in revenue, covering the droplet fee and delivering a modest surplus.
+I do not chase every new release. I stick to a small set of tools that have been stable long enough to build a workflow around:
 
-## 6. Honest limitation  
-The main trade‑off is that the generated articles occasionally contain outdated terminology or minor factual errors. Each post needs a brief manual review — typically 2–3 minutes — before it goes live, which reduces the degree of true hands‑off operation.
+- **ChatGPT** for outlining, drafting, and rewriting product descriptions
+- **Midjourney** for cover art and interior illustrations
+- **Canva** for assembling PDFs and social images
+- **Gumroad** for hosting files and processing payments
 
----
+The specific brands matter less than the function: a writing assistant, an image generator, a layout tool, and a checkout page.
 
-### Quick checklist for replication  
+## The repeatable process
 
-- **Data**: 200+ questions → CSV (1,842 rows)  
-- **Model**: GPT‑Neo 1.3B, fine‑tuned on Hugging Face, trained on free Colab  
-- **Compute**: Docker container on $5/month droplet, hourly cron job  
-- **Storage**: Amazon S3 bucket for Markdown files  
-- **Automation**: Zapier → dev.to API for posting and scheduling  
-- **Revenue**: dev.to monetization, $120 after three months  
+I follow the same steps for every product. The goal is to ship one new item every two weeks.
 
-By following these concrete steps, you can create a repeatable passive‑income pipeline that leverages AI without relying on fleeting trends or time‑bound references. The system scales with the number of questions you feed it, and the only ongoing effort is a short manual check to ensure accuracy.
+**Step 1: Pick a narrow topic.**  
+I avoid broad subjects like "productivity" or "fitness." Instead, I target something specific with search demand but low competition, such as "Notion dashboard for freelance copywriters" or "packing checklist for one-week business trips." Narrow topics convert better because the buyer feels the product was made for them.
+
+**Step 2: Outline with AI, write with my voice.**  
+I ask the writing assistant to generate a detailed outline based on the topic. Then I draft each section myself, using the AI output only as a skeleton. I rewrite every paragraph. If I publish raw AI text, the product sounds generic and refund requests increase. My rule is: AI builds the frame, I hang the drywall.
+
+**Step 3: Generate visuals.**  
+I use Midjourney to create a cover image and three to five interior illustrations. I keep the style consistent across a single product so it looks like a real book or template, not a collage of random images. I assemble everything in Canva and export a PDF.
+
+**Step 4: Price and list.**  
+I price most products between $9 and $27. Low enough to be an impulse buy, high enough to feel valuable. I write the sales page using a simple structure: problem, outcome, what is inside, and a guarantee. I upload the PDF to Gumroad, which handles file delivery and tax collection automatically.
+
+**Step 5: Build evergreen traffic.**  
+I create three Pinterest pins per product and one short blog post that answers a related question. I use AI to draft the pin descriptions and blog intro, then edit them for tone. Pinterest and search traffic take time to build, but they keep sending visitors months after the product launches.
+
+## The numbers I track
+
+Before I used AI, a single product took me about 20 hours from idea to listing. Now the same product takes roughly six hours. I measure success by revenue per product after 90 days. My target is $100 to $300 per month per item. Not every product hits that target. Some make nothing. The ones that do tend to keep selling with zero additional work.
+
+I also track landing page conversion. A healthy page converts between 2% and 4% of visitors into buyers. If a page falls below 1%, I rewrite the headline and the first paragraph.
+
+## The honest limitation
+
+The trade-off is that AI
