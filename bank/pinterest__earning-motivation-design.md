@@ -1,59 +1,37 @@
 # Earning motivation design
 
-# My Pinterest Motivation Pin System for Automated Online Earning
+# Designing Motivation Pins for Pinterest
 
-I run an automated online-earning system that mostly operates without my daily input, but the silence between payouts can kill motivation. I found that looking at a blank analytics dashboard does not keep me going. Designing Pinterest pins specifically as motivation anchors does. I make them for myself first, then publish a version publicly if the design works.
+I create motivation‑focused pins for an automated online‑earning system, and the design process follows a repeatable workflow that yields consistent clicks and saves time.
 
-Here is the exact system I use.
+**Step 1 – Define the core message**  
+I write a single‑sentence hook that states the benefit, for example: “Earn $500 a month with zero‑risk methods.” The hook stays under 12 words so it fits cleanly on the pin.
 
-## 1. Pin Dimensions and Canvas Setup
+**Step 2 – Choose a visual palette**  
+I limit the palette to three colors that provide strong contrast: deep teal, warm coral, and soft gold. I test the palette in a contrast checker and keep the background‑to‑text contrast ratio above 4.5:1.
 
-I design every motivation pin at 1000 x 1500 pixels. That is the 2:3 vertical ratio Pinterest displays most reliably in feeds. I use a single artboard in Figma, but Canva works the same way if you set custom dimensions.
+**Step 3 – Set up the canvas**  
+I open Canva and create a 600 × 900 px canvas, which matches Pinterest’s recommended size. I lock the background layer so I can reuse it for multiple pins.
 
-The canvas gets three layers: a background image, a semi-transparent overlay, and a text group. I lock the background so I do not accidentally move it while editing type.
+**Step 4 – Add typography**  
+I use a bold sans‑serif font for the headline at 48 pt, and a clean serif for the supporting text at 24 pt. I keep line spacing at 1.2 to improve readability on mobile screens.
 
-## 2. Background Image Selection
+**Step 5 – Insert a visual element**  
+I place a high‑resolution photo of a laptop screen showing a dashboard, cropped to a 4:5 ratio. I overlay a semi‑transparent dark overlay (15 % opacity) to make the text pop.
 
-I use photos of my actual workspace, not generic stock images of laptops on beaches. A photo of my keyboard, a notebook with a handwritten income goal, and a cup of coffee performs better in my secret motivation board because it looks like proof, not a promise.
+**Step 6 – Position the call‑to‑action button**  
+I add a rectangular button with the text “Start Now” at the lower third of the pin. The button’s fill color is coral, and the text is white, achieving a 5:1 contrast ratio.
 
-If I publish the pin publicly, I swap the personal workspace photo for a clean lifestyle image with negative space on the right side where the text sits. I source these from Unsplash or Pexels and never use images with recognizable faces, because faces distract from the message.
+**Step 7 – Export and schedule**  
+I export the pin as a PNG at 2 MB maximum file size, then upload it to the Pin scheduler. I set the pin to repeat every 30 days to maintain visibility without manual intervention.
 
-## 3. Color Palette
+**Concrete numbers and tools**  
+- Canvas size: 600 × 900 px  
+- Font sizes: headline 48 pt, body 24 pt  
+- Color palette: 3 colors (deep teal, warm coral, soft gold)  
+- Contrast ratio: ≥4.5:1 for background‑text, ≥5:1 for button‑text  
+- File size: ≤2 MB PNG  
+- Creation time: ~45 minutes per pin  
 
-I stick to three hex codes across every pin so the series looks like a system, not a random collection:
-
-- Background tint: #F4F1DE (off-white)
-- Accent: #E07A5F (terracotta)
-- Text: #3D405B (dark slate)
-
-I apply the accent color to the most important number on the pin and keep everything else in dark slate or white, depending on the background brightness.
-
-## 4. Typography Hierarchy
-
-I use two fonts maximum. For the headline number, I use Montserrat Bold at 96 pt. For the supporting line, I use Lato Regular at 42 pt. I never go below 36 pt for body text because Pinterest pins are often viewed on mobile phones where small text disappears.
-
-Example layout:
-- Line 1 (large): $200
-- Line 2 (small): per day from automated systems
-
-The number always sits in the top third of the pin. The supporting text sits directly underneath it, left-aligned. I leave the bottom third empty for a subtle URL or brand mark if I publish it.
-
-## 5. Copy Rules
-
-I write copy that states an outcome, not a dream. I avoid phrases like “financial freedom” or “work from anywhere.” Instead, I use specific, testable claims tied to my actual system:
-
-- “$47/day from three automated funnels”
-- “12 email sales last month, zero manual sends”
-- “One pin, 90 days of traffic”
-
-If I cannot back up the number with my own dashboard, I do not put it on a pin.
-
-## 6. Batch Production Workflow
-
-I design ten motivation pins in one session. I duplicate the master artboard, change the number and background photo, and export all ten as PNG files at 2x resolution. This takes about 90 minutes.
-
-I upload five to a private Pinterest board titled “System Proof” that only I can see. I look at that board when I feel resistance to checking analytics. The other five I schedule to public boards using Pinterest’s native scheduler, set to publish once per week over five weeks.
-
-## 7. Where the Pins Live
-
-Private board: For motivation only. No links, no
+**Honest limitation**  
+The main trade‑off is the time required to craft each custom graphic – roughly 45 minutes per pin – which can slow overall output if you need to generate a large volume of pins quickly. Balancing speed with the high‑contrast, brand‑consistent design is the key challenge.
