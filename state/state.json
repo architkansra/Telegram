@@ -33,14 +33,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "nagaland lottery result",
-    "until": 1798274152.8798673,
+    "until": 0,
     "started_by": "wordpress",
     "used_by": [
-      "wordpress"
+      "wordpress",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "thailand-vs-uzbekistan": 1798166604.1204205,
     "galaxy-s27-pro-specs-leak": 1798167836.3418677,
     "tool-recommendations": 1798168508.3250725,
     "a-telegram-bot-that-monitors-local-classifieds-for-underpric": 1798168537.0144992,
@@ -93,7 +93,8 @@
     "an-ai-coding-agent-was-asked-to-debug-a-failing-ruby-test-it": 1798249449.1354363,
     "ask-hn-what-fiction-books-have-you-been-reading-in-2026": 1798251839.3022547,
     "c-portify-usb-b-to-usb-c-conversion-kit": 1798251882.7599945,
-    "pyaar-ka-pressure-cooker": 1798252338.313536
+    "pyaar-ka-pressure-cooker": 1798252338.313536,
+    "nagaland-lottery-result": 1798253669.548294
   },
   "warmup": {
     "last_run": "2026-12-26 02:43",
