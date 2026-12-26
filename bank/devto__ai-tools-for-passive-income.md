@@ -1,34 +1,39 @@
 # AI tools for passive income
 
-**Unlocking the Power of AI for Passive Income**
+# Building a Hands-Off Digital Product With AI Tools
 
-As a developer, I've always been fascinated by the potential of artificial intelligence to automate tasks and generate passive income. Over the years, I've experimented with various AI tools and strategies, and I'm excited to share my findings with you.
+I sell a Notion workspace template for freelance developers. It nets between $150 and $300 per month, and I did not write most of the sales copy myself. The entire system runs on a handful of AI tools connected to a payment processor and a file host. Here is how I built it, what it actually earns, and where it still requires my attention.
 
-**The Concept of Passive Income**
+## The stack I use
 
-Before we dive into the AI tools, let's define what passive income means to me. Passive income is the earnings generated from assets or investments that require minimal effort to maintain, such as a rental property or a mobile app. The idea is to create something that can generate revenue without requiring direct involvement.
+- **Writing:** a general-purpose LLM for drafting product descriptions, email sequences, and help documentation.
+- **Images:** Midjourney for the preview graphics and social cards.
+- **Automation:** Make (formerly Integromat) to move data between the store, the email list, and the delivery page.
+- **Payments and delivery:** Gumroad for checkout and file distribution.
+- **Traffic:** a simple three-page website with search-optimized articles that link to the product.
 
-**AI Tools for Passive Income**
+I chose Gumroad because it handles VAT collection and file hosting without requiring me to maintain a server. Make handles the post-purchase logic: when a sale completes, it adds the buyer to a MailerLite sequence and tags them in a Google Sheet for my own records.
 
-There are several AI tools that can help you create passive income streams. Here are some of the most promising ones:
+## The build process
 
-* **Content Generation**: AI-powered content generation tools like WordLift and Content Blossom can help you create high-quality content for your blog or website without requiring manual effort.
-* **Affiliate Marketing**: AI-driven affiliate marketing tools like Refersion and ShareASale can help you optimize your affiliate links and earn commissions without actively promoting products.
-* **E-commerce**: AI-powered e-commerce tools like Algopix and Sellics can help you automate product research, optimization, and inventory management for your online store.
-* **Investment Analysis**: AI-driven investment analysis tools like Quantopian and Zipline can help you analyze financial data and make data-driven investment decisions.
+Step one was picking a narrow product. I did not try to build "an AI business." I built one template that solves one problem: tracking billable hours, client deliverables, and invoice status inside Notion. Narrow products convert better than broad ones because the search intent is obvious.
 
-**My Experience with AI Tools**
+Step two was drafting the product itself. I used the LLM to write the onboarding guide inside the template, the FAQ section, and the five-email nurture sequence that goes out after purchase. I then rewrote about 70 percent of it. AI gives me a structure and rough phrasing, but it does not know my voice or the specific complaints my target customers have. The final copy sounds like me because I edited every paragraph.
 
-I've personally experimented with several AI tools for passive income, and I've seen remarkable results. For example, using WordLift, I was able to create over 100 high-quality blog posts in a single month, without requiring any manual effort.
+Step three was the visual layer. I generated four preview images in Midjourney: a clean dashboard view, a mobile screenshot, a dark-mode variant, and a social card. I spent roughly two hours iterating on prompts until the lighting and typography matched the Notion aesthetic I wanted.
 
-However, I've also encountered some limitations. One major trade-off is that these AI tools require significant upfront effort to set up and customize. For instance, configuring WordLift to generate high-quality content for my blog took several hours and required a good understanding of the tool's capabilities.
+Step four was the storefront. I wrote a landing page with three sections: the problem, what the template includes, and the price. I listed it at $19. Gumroad handles the checkout page, so my website only needs a "Buy" button that links out.
 
-**Key Takeaways**
+Step five was automation. I set up a Make scenario that triggers on a successful Gumroad sale. It creates a row in Google Sheets, sends a welcome email through MailerLite, and pings me in Slack so I know a sale happened without logging into Gumroad.
 
-In conclusion, AI tools can be a powerful way to create passive income streams. Here are some key takeaways to keep in mind:
+## What it actually earns
 
-* **Start small**: Don't try to automate everything at once. Start with a single AI tool and experiment with it before scaling up.
-* **Understand the limitations**: Be aware of the limitations of AI tools, including the time required to set them up and customize them.
-* **Focus on high-impact areas**: Identify areas where AI can have the greatest impact on your business and focus on those areas.
+In the first full month after launch, the template sold eight copies. That was $152 in revenue for roughly twelve hours of total build time. The second month it sold four copies. Now it averages three to five sales per month with almost no maintenance. The traffic comes almost entirely from two long-form articles I wrote about freelance finances. Those articles rank for specific phrases like "Notion invoice tracker for freelancers" and bring in visitors who are already looking for the kind of tool I sell.
 
-By following these tips and leveraging AI tools, you can unlock the potential for passive income and achieve financial freedom.
+I do not run ads. I do not post daily on social media. The product sits there, and people find it through search.
+
+## The honest limitation
+
+AI can build the product and the sales page, but it will not find customers for you. I still spend about two hours every month refreshing the two traffic articles, checking internal links, and answering the occasional support email. If I stop maintaining those pages, sales taper off after roughly sixty days. The income is passive relative to client work, but it is not passive relative to doing nothing.
+
+If you
