@@ -1,61 +1,73 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation  
+# Zero-Cost Automation: My Free-Tier Stack for Hands-Off Workflows
 
-I’ve built a reliable zero‑cost automation system that runs continuously without any subscription fees. The following steps detail the exact tools, settings, and numbers I use, so you can replicate the setup today and have it work months or years later.  
+I stopped paying for automation when a platform asked me $29 per month to run a workflow that took ninety seconds and executed twice a day. At that price, the tool cost more than the value it saved. I rebuilt the same logic using only free tiers, open-source software, and hardware I already owned, and it has run without a subscription ever since.
 
-## Choose a free trigger service  
+Here is the stack I use, a concrete example of how I put it together, and the one trade-off you should accept before you start.
 
-I use **Google Drive** as the source trigger because it is free, widely accessible, and requires no paid plan. When a new file appears in a specific folder, a **Google Apps Script** attached to the folder fires automatically.  
+## The zero-cost stack
 
-- I created a folder called *AutomationInbox* in my Drive.  
-- I opened the script editor (Extensions → Apps Script) linked to that folder.  
-- The script contains a simple `onInstall` trigger that calls `checkForNewFiles`.  
+I combine four categories of tools. None of them require a credit card to get started.
 
-## Write the core script  
+| Layer | Tool | Free limit I work within |
+|-------|------|--------------------------|
+| Scheduling and orchestration | GitHub Actions | 2,000 build minutes per month |
+| Self-hosted workflow engine | n8n | Runs on my own hardware; no seat licenses |
+| Scripting language | Python 3 | Pre-installed on most Linux systems |
+| Lightweight database | SQLite | Single file; no server to manage |
+| Notifications | Telegram Bot API | Unlimited messages for personal bots |
+| Hosting | Oracle Cloud Always Free | 1 ARM instance with up to 24 GB RAM and 4 OCPUs |
 
-The script below scans the folder for files added since the last run and logs their names. It runs in under 2 seconds per execution.  
+If you do not have a spare server, you can run n8n on a Raspberry Pi or an old laptop. If you do not want to manage a server at all, GitHub Actions can trigger scripts on a cron schedule without any infrastructure on your end.
 
-```javascript
-function checkForNewFiles() {
-  var folder = DriveApp.getFolderById('YOUR_FOLDER_ID');
-  var files = folder.getFiles();
-  while (files.hasNext()) {
-    var file = files.next();
-    // Example action: send an email with the file name
-    MailApp.sendEmail('myemail@example.com', 'New file detected', file.getName());
-  }
-}
-```  
+## Walkthrough: A price-change monitor that costs nothing
 
-- I set the trigger to run **every 15 minutes** (the smallest free interval).  
-- Each run processes an average of 12 files, so the total time per execution stays well below the 90‑second limit for free Google Apps Script.  
+I use this exact pattern to watch product pages and restock alerts. It checks a target page once per hour, compares the current price to the last known price, and sends me a Telegram message when it changes.
 
-## Add a secondary action with IFTTT  
+### Step 1: Write the check script
 
-For actions that go beyond email, I use **IFTTT** (free tier). I created an applet that watches the same Google Drive folder and, when a new file appears, posts the file name to a **Slack** channel I own.  
+I keep a single Python file called `check_price.py`. It uses `requests` to fetch the page and `BeautifulSoup` to extract the price element.
 
-- IFTTT applet: **If** “New file in folder *AutomationInbox*” **then** “Post a message to Slack”.  
-- I limited the applet to fire only once per file, avoiding duplicate notifications.  
+```python
+import requests
+from bs4 import BeautifulSoup
+import sqlite3
+import os
 
-## Monitor execution counts  
+URL = "https://example-shop.com/product/12345"
+SELECTOR = ".price-current"
+DB_FILE = "state.db"
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
-I track the number of runs using **GitHub Actions** (free for public and private repos). A workflow triggers on a schedule (cron syntax `*/15 * * * *`) and simply pings a webhook that increments a counter stored in a text file on my GitHub repo.  
+def get_current_price():
+    headers = {"User-Agent": "Mozilla/5.0"}
+    response = requests.get(URL, headers=headers, timeout=15)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    element = soup.select_one(SELECTOR)
+    return element.get_text(strip=True) if element else None
 
-- The counter currently shows **3 200** total executions since I started.  
-- Each ping takes less than 1 second, so the free tier never hits the usage ceiling.  
+def get_stored_price():
+    conn = sqlite3.connect(DB_FILE)
+    cursor = conn.cursor()
+    cursor.execute("CREATE TABLE IF NOT EXISTS prices (id INTEGER PRIMARY KEY, value TEXT)")
+    cursor.execute("SELECT value FROM prices WHERE id = 1")
+    row = cursor.fetchone()
+    conn.close()
+    return row[0] if row else None
 
-## Concrete numbers and tools  
+def save_price(price):
+    conn = sqlite3.connect(DB_FILE)
+    cursor = conn.cursor()
+    cursor.execute("INSERT OR REPLACE INTO prices (id, value) VALUES (1, ?)", (price,))
+    conn.commit()
+    conn.close()
 
-- **Trigger**: Google Drive folder + Google Apps Script (free)  
-- **Primary action**: Email via Gmail (free) – 12 files per run, 2 seconds average runtime  
-- **Secondary action**: IFTTT → Slack (free) – 1 notification per file  
-- **Monitoring**: GitHub Actions workflow (free) – 3 200 runs recorded  
-
-## One honest limitation  
-
-The free tier of IFTTT caps the number of active applets to **three**. When I needed to add a fourth workflow (e.g., a Telegram notification), I had to delete an existing applet, which means losing a previously automated step. This trade‑off forces me to keep the automation list concise, but it does not affect the core Google‑Drive‑to‑email process, which remains fully functional without any paid upgrade.  
-
-## Summary  
-
-By chaining a free Google Drive trigger, a lightweight
+def send_telegram(message):
+    if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
+        print("Telegram credentials missing")
+        return
+    api_url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    payload = {"chat_id": TELEGRAM_CHAT_ID, "
