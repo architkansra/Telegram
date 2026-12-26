@@ -1,21 +1,13 @@
 # AI agents tee design
 
-# Designing AI Agent Tee Prints with Pinterest‑Ready Pins
+# AI Agents Tee Design
 
-I start by sketching the concept on paper, then digitize it in Procreate at 300 DPI. The canvas size I choose is 1080 × 1080 px, which matches Pinterest’s optimal pin dimensions. I use a limited palette of five colors to keep the design bold and printable on fabric.
+I start by defining the visual theme, often a simple icon or phrase that can be reproduced at small scale. My workflow uses three main tools: Midjourney for initial concept generation, Adobe Photoshop for detailed editing, and a free mockup generator for final presentation.
 
-**Step 1 – Generate the base illustration**  
-I open Stable Diffusion with the “photorealistic illustration” checkpoint and run the prompt: “minimalist AI agent wearing a circuit board shirt, flat vector style, high contrast, solid background”. I set the steps to 30 and the CFG scale to 7. The output is saved at 2048 × 2048 px, then I crop it to 1080 × 1080 px.
+First, I craft a prompt that specifies the style, color palette, and composition. For example, I ask Midjourney for "minimalist line art of a coffee cup, black on white, 2:3 aspect ratio, clean vector style". The service returns four variations, each 1024×1536 pixels. I select the one with the strongest silhouette.
 
-**Step 2 – Refine the vector edges**  
-I import the PNG into Adobe Illustrator and use the Image Trace function with the “high fidelity photo” preset. I set the threshold to 128 and the paths to 100, which gives clean line work. I delete any unwanted background pixels and simplify the shapes to reduce file size.
+Next, I import the chosen image into Photoshop. I convert it to a smart object, then adjust the contrast to 15% and the brightness to 5% to sharpen edges without losing softness. I apply a 5% noise filter to reduce any banding that appears after scaling. The file is saved as a layered PSD, keeping the original vector shape on a separate layer for later tweaks.
 
-**Step 3 – Add text and branding**  
-I choose Montserrat Bold for the phrase “AI AGENT” and set the size to 120 pt. I place the text on a separate layer, align it to the center, and apply a slight drop shadow (5 px, 30 % opacity) to improve readability on dark fabrics.
+To ensure print readiness, I export the final design as a PNG at 300 DPI with dimensions of 12×14 inches. I then upload the PNG to a mockup generator that places the design on a standard unisex tee template, adjusting the placement to center the graphic 2 inches from the collar. The mockup is rendered in a single click, giving a realistic preview for clients.
 
-**Step 4 – Export for print**  
-I export the final artwork as a PDF with CMYK colors at 300 DPI. The file size stays under 5 MB, which is easy to upload to the online‑earning platform’s print‑on‑demand service.
-
-One honest trade‑off: the automated prompt often produces extra details that I have to manually prune, which adds about an hour of cleanup per design. This slows the overall workflow but ensures the final tee graphic looks crisp on fabric.
-
-I also keep a folder structure that tags each element (character, background, text) so I can reuse assets for future pins without starting from scratch. The entire process, from concept to export, typically takes 2–3 hours, allowing me to maintain a steady output of new designs.
+One honest limitation I face is that the AI tends to simplify intricate details, so I spend extra time hand‑tuning line thickness in Photoshop. This trade‑off means the initial generation saves time, but the final polish requires manual refinement to maintain the intended level of detail.
