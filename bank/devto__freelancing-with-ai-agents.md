@@ -1,55 +1,65 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Actual Workflow
+# Freelancing with AI Agents: A Practical Workflow
 
-I started using AI agents for client work after I missed a deadline on a content project. I was doing all the research, outlining, and drafting myself, and the administrative overhead was eating my billable hours. I built a small agent system that now handles the repetitive parts of my freelance workflow. I still do the client-facing work and final quality control, but the agents do the first pass.
+I use AI agents to handle the repetitive parts of my freelance work so I can focus on client strategy.
 
-By agent I mean an LLM wrapped in a loop that can use tools—search, database lookup, file writing—without me clicking "continue" after every paragraph.
+When I say agents, I mean autonomous workflows that can plan steps, call tools, and correct themselves without me clicking through every prompt. I do not mean a single chat window where I paste text and hope for the best.
 
-Here is the stack I run:
+Here is how I have structured my freelance practice around them.
 
-- **n8n** for orchestrating the workflow
-- **Anthropic Claude** via API as the model
-- **Serper.dev** for web search
-- **Supabase** for storing project context and client briefs
-- **GitHub** for version-controlling agent prompts
+## 1. Pick tasks with clear inputs and outputs
 
-My typical project flow looks like this.
+I only delegate work to agents when the input is structured and the output is verifiable. Good candidates:
 
-## Step 1: Client intake
+- Researching a prospect’s tech stack before a discovery call
+- Turning a recorded client interview into a blog outline and three social posts
+- Reconciling line items from a vendor invoice against my contract terms
+- Generating boilerplate code for a standard CRUD feature
 
-When a client submits a brief through Typeform, n8n creates a project row in Supabase and drops the brief into a shared folder. I review it manually to confirm scope, then trigger the first agent.
+Bad candidates: open-ended creative direction, high-stakes legal analysis, or anything where a wrong answer costs me a client relationship.
 
-## Step 2: Research agent
+## 2. My stack
 
-I give the agent the project brief and a list of constraints: target word count, tone, and any forbidden topics. The agent queries Serper.dev, pulls the top results, and writes a source summary with citations. It saves that summary back to Supabase.
+I keep the tooling boring so I spend time on client work, not infrastructure.
 
-This step used to take me two to three hours. The agent finishes it in about twenty minutes. I still read every source it pulls before I approve the summary.
+- **Orchestration:** n8n or Make for visual workflows; LangChain or AutoGen when I need code-level control
+- **Models:** API access to a general-purpose model and a smaller, cheaper model for classification tasks
+- **Memory:** Supabase or Airtable to store client context and past deliverables
+- **Authentication:** OAuth flows so agents can read Google Docs, Slack, or Notion without me handing over passwords
 
-## Step 3: Outline and drafting agent
+A typical agent costs me between $2 and $12 per project in API tokens, depending on document length.
 
-Once I approve the research, a second agent builds a detailed outline. It checks the outline against the client brief for gaps, then writes a first draft section by section. After each section, it saves the text to a GitHub repository so I have version history.
+## 3. A concrete example: prospect research
 
-I review the draft in a code editor, not a chat window. I make structural edits, cut fluff, and rewrite anything that sounds generic. The agent’s draft usually covers about 60 to 70 percent of the final piece.
+Before a discovery call, I used to spend forty-five minutes manually scanning a prospect’s website, LinkedIn, and GitHub. Now I run an agent that:
 
-## Step 4: Review agent
+1. Accepts a domain name as input
+2. Scrapes the homepage and pricing page
+3. Queries public job postings for technology mentions
+4. Cross-references the founder’s LinkedIn for recent posts
+5. Outputs a one-page brief with talking points and a risk assessment
 
-Before I send anything to the client, I run a third agent over the draft. Its only job is fact-checking against the research summary and flagging unsupported claims. It outputs a list of issues, which I fix manually.
+The agent takes about four minutes. I spend two minutes reviewing it before the call. I bill the research as part of a $350 strategy package, so the agent effectively increases my effective hourly rate without raising the client’s price.
 
-## Step 5: Delivery
+## 4. Pricing with agents
 
-I export the final document from GitHub, convert it to the client’s preferred format, and send it through email. I do not let agents send client messages directly.
+I do not charge by the hour for agent-assisted work. Hourly pricing penalizes efficiency. Instead, I use flat project fees based on the value to the client.
 
-## Pricing changed because the work changed
+- Content repurposing package: $500
+- Lead research and outreach drafts: $400
+- Code boilerplate and setup: $750
 
-I used to bill hourly. Now I bill per project because the agent handles the time-intensive research and first draft. If I charged by the hour, I would be penalizing myself for being faster.
+The client pays for the outcome, not my keystrokes. If an agent cuts my delivery time from eight hours to two, my margin improves while the client’s cost stays the same.
 
-For a 1,500-word B2B article, I used to quote $600 and spend eight hours on it. Now I quote $900, spend about three hours on review and edits, and deliver in two days instead of five. Clients pay for the outcome, not my keystrokes.
+## 5. Client disclosure
 
-## The honest trade-off
+I tell clients when I use agents, but I do not lead with it. The conversation goes like this:
 
-The agents save time on the first 80 percent of a project, but the last 20 percent still requires me. I spend as much time editing agent output as I used to spend writing from scratch on some jobs. There is also an upfront cost: building and debugging the agent workflow took me roughly forty hours before I trusted it with a paying client. If you only take one or two projects a month, the setup may not pay off.
+> “I use automated research and drafting tools to speed up the preparatory work. You will always review and approve the final deliverable before I submit it.”
 
-## What I would tell a freelancer starting out
+This sets expectations without making the client feel like they are buying a robot instead of a freelancer. Some clients ask to see the agent’s raw output; most only care about the finished file.
 
-Pick one repeatable task in your workflow—research, transcription, first-d
+## 6. The honest limitation
+
+Agents hallucinate. They will invent a feature that does not exist, misattribute a quote, or generate code that references a deprecated library. I never send agent output directly to a client. Every deliverable gets a human review pass, which adds 15 to 30 minutes to the project but prevents costly mistakes. If you are not
