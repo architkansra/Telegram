@@ -1,48 +1,13 @@
 # AI agents tee design
 
-# AI Agent Tee Design: A Practical Workflow
+## AI Agents Tee Design
 
-I design tee graphics using AI agents, and here's how I do it.
+I create tee designs by pairing a generative AI agent with a few manual steps. First, I select a theme that translates well to a garment silhouette, such as a minimalist mountain range or a stylized typographic quote. Then I gather five reference images that capture the core visual elements; each image is resized to 500 px width to keep the prompt concise.
 
-## 1. Define the visual requirements  
-I decide on a theme that works for both Pinterest pins and print‑on‑demand tees. Typical specifications:  
-- Canvas size: 1080 × 1080 px (1:1) for Pinterest, 4500 × 5400 px for high‑resolution print.  
-- Color palette: limited to three colors to keep printing costs low.  
-- Style: flat vector, bold outlines, negative space for easy printing.
+Next, I open Stable Diffusion XL and enter a prompt that combines the theme with style cues. For example: “minimalist mountain silhouette, flat vector style, limited to three colors, high contrast, suitable for screen printing on a cotton tee”. I set the sampler to Euler a, steps to 30, and CFG scale to 7. The output is a 1200 × 1200 px PNG with a transparent background, which I verify at 300 dpi in Photoshop.
 
-## 2. Choose the AI agent and toolset  
-I use Midjourney accessed through Discord because it produces clean vector‑like results with minimal post‑processing.  
-- Prompt syntax: `/imagine prompt: <description> --ar 1:1 --v 5`.  
-- I allocate 15 API credits per design (≈ $0.15).  
+After the initial generation, I iterate four times, adjusting the prompt each round. I might add “sunset gradient” or “negative space” to explore variations. Each iteration yields a new PNG that I save with a sequential filename (design_01.png, design_02.png, etc.). Once I have four options, I import them into Photoshop, align the layers to a 12‑inch canvas, and add a 0.5‑inch bleed margin.
 
-## 3. Craft the prompt with concrete details  
-I embed measurable attributes to reduce ambiguity:  
-- “A stylized pine tree silhouette, two‑tone green and white, centered, negative space around the trunk, flat vector style, 300 dpi, suitable for screen printing.”  
+The final step is uploading the selected PNG to a print‑on‑demand platform such as Printful. I choose a unisex tee, set the print area to 10 × 12 inches, and confirm the color profile matches the sRGB setting used by the AI. The platform prints a single sample, and I inspect the color fidelity; the AI’s flat colors translate well, but subtle gradients can appear banded.
 
-## 4. Generate multiple variations  
-I run the prompt ten times, adjusting only one variable per batch (e.g., color swap, line thickness). This yields 10 distinct concepts without rewriting the entire prompt.
-
-## 5. Select and refine the best candidate  
-I pick the variation with the highest visual balance. Using Adobe Illustrator, I:  
-- Vectorizes the image (Image Trace, 5‑point tolerance).  
-- Adjusts line weight to 2 pt for print clarity.  
-- Saves the final file as SVG and PNG (300 dpi).
-
-## 6. Prepare for print‑on‑demand  
-I upload the SVG to Printful, set the product to a unisex tee, and choose a white base fabric. Printful’s mockup generator shows the design at 100 % scale, allowing me to verify placement.
-
-## 7. Publish the Pinterest pin  
-I create a pin using Canva:  
-- Canvas: 1000 × 1500 px.  
-- Add the tee mockup centered, overlay the tagline “Minimal Pine Tee”.  
-- Export as PNG (72 dpi) for fast loading.
-
-## 8. Monitor performance  
-I track impressions and saves in Pinterest Analytics, aiming for a 3 % save‑through rate. The design consistently reaches the target because the vector style scales cleanly across devices.
-
-## 9. One honest limitation  
-The trade‑off is that AI‑generated vector art can lack the subtle hand‑drawn nuance that a human illustrator provides. To compensate, I always perform a manual vector cleanup, which adds roughly 30 minutes of post‑processing per design.
-
----
-
-By following these concrete steps—choosing a specific AI agent, setting precise canvas and color parameters, generating multiple variations, and performing a brief manual refinement—I create tee designs that are ready for both Pinterest promotion and print‑on‑demand sales, without relying on any time‑bound references.
+**Limitation:** The trade‑off is that AI‑generated artwork may unintentionally incorporate copyrighted motifs, requiring me to review each element manually before publishing. This extra verification step adds about 10 minutes per design, but it protects against legal issues.
