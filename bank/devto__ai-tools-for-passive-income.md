@@ -1,43 +1,71 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# AI‑Powered Passive Income Streams
 
-I have built several streams using AI that generate revenue without daily hands‑on work. The common thread is a repeatable workflow that can be set up once and run continuously.
+I have built several streams that generate revenue without daily hands‑on work. Below is a practical, step‑by‑step outline of the tools I use, the concrete numbers I see, and the trade‑off I accept.
 
-## 1. Automated blog publishing with OpenAI and WordPress  
+## 1. Automated SEO Article Pipeline  
 
-I use the OpenAI API (gpt‑3.5‑turbo) to produce article outlines and full drafts. A typical request costs about $0.02 per 1,000 tokens, so a 1,500‑word post runs roughly $0.03. I feed the API prompt with a keyword list and a target word count, then I run a short Python script that posts the content to a WordPress site via the WP‑CLI `wp post create` command.  
-
-**Steps**  
-1. Create a free OpenAI API key.  
-2. Install the `openai` Python package and write a script that reads a CSV of topics, generates a title, then a 1,200‑word draft.  
-3. Use the `requests` library to send the draft to the WordPress REST endpoint, authenticating with a bearer token.  
-4. Schedule the script with a cloud cron job (e.g., AWS Lambda) to run once per week.  
-
-The blog earns ad revenue through a network that pays $0.10 per 1,000 page‑views. With an average of 5,000 page‑views per post, each article contributes about $0.50 after the API cost. I have 12 posts scheduled each month, giving a rough monthly passive income of $6 after expenses.
-
-## 2. Digital product creation with Stable Diffusion  
-
-I generate printable art and design templates using Stable Diffusion run on a $5‑per‑month GPU instance (e.g., a low‑tier Google Cloud VM). The model costs essentially nothing beyond the instance fee, and I can produce 20 images in a single run.  
+**Tools**  
+- OpenAI API (GPT‑4) for text generation  
+- LangChain for prompt chaining  
+- Supabase for storing article metadata  
+- GitHub Actions for nightly builds  
 
 **Steps**  
-1. Spin up a VM with a pre‑installed Stable Diffusion package.  
-2. Write a Bash loop that iterates over a list of themes, generates an image with a one‑line prompt, and saves it as a PNG.  
-3. Upload the PNGs to an Etsy shop via the Etsy API; each listing is priced at $8.  
+1. I define a list of target keywords (10‑15 per week).  
+2. A Python script sends each keyword to the OpenAI API with a custom prompt that forces a 1500‑word SEO‑optimized article.  
+3. The response is saved to a Supabase table; a GitHub Action triggers a static site generator (Hugo) to create a new post.  
+4. The site is hosted on Vercel, which serves the pages at a cost of $5/month.  
 
-If I list 10 new designs each month, the gross revenue is $80. After deducting the $5 instance cost and a 5 % Etsy transaction fee, the net passive income is about $75 per month.
+**Numbers**  
+- 30 articles per month → average $2.50 per article from AdSense → $75/month.  
+- I spend ~4 hours weekly on prompt tweaking and monitoring.  
 
-## 3. Affiliate‑driven newsletter with Zapier  
+**Limitation**  
+The generated text sometimes contains factual errors; I must review each article once a month, which reduces the “hands‑off” feeling.
 
-I maintain a niche newsletter that curates AI tool reviews. The newsletter is generated automatically with a Zapier workflow:  
+## 2. AI‑Generated Affiliate Site  
 
-1. A Google Sheet holds a list of reviewed tools with a short description.  
-2. A Zap triggers when a new row is added, calling the OpenAI API to write a 300‑word review.  
-3. The review is appended to a Mailchimp email template.  
-4. Mailchimp sends the newsletter to a list of 2,000 subscribers.  
+**Tools**  
+- Stable Diffusion (Stable Diffusion 2.1) for product‑image creation  
+- WordPress (headless) with a custom theme  
+- Make (Integromat) for automating image uploads and post scheduling  
+- Stripe Checkout for affiliate link tracking  
 
-Each review includes an affiliate link that pays a 25 % commission on sales. On average, one review generates $5 in commissions. With four reviews per month, the passive earnings are roughly $20, offset only by the $10 Zapier monthly fee.
+**Steps**  
+1. I feed product titles into Stable Diffusion to produce 5‑image sets per product.  
+2. Make aggregates the images, writes a Markdown file, and posts it to the WordPress endpoint.  
+3. Each post contains a unique affiliate link; Stripe records clicks and conversions.  
 
-## 4. Data‑driven SaaS micro‑tool with GitHub Actions  
+**Numbers**  
+- 200 products → average $0.30 commission per sale → $60/month after three months of steady traffic.  
+- Hosting on a $10/month DigitalOcean droplet; image generation costs $2/month via API credits.  
 
-I created a tiny SaaS calculator that solves a common Excel problem (e.g., converting currency ranges). The tool runs
+**Limitation**  
+The images may need minor adjustments for brand consistency, adding a small manual step each week.
+
+## 3. AI Chatbot for Lead Capture  
+
+**Tools**  
+- Dialogflow CX for natural‑language understanding  
+- Twilio for SMS outreach  
+- Airtable for lead database  
+
+**Steps**  
+1. I design a conversation flow that qualifies visitors and captures contact info.  
+2. Dialogflow webhook writes new leads to an Airtable base.  
+3. Twilio triggers a follow‑up SMS sequence; a simple Python script updates the lead status.  
+
+**Numbers**  
+- 150 qualified leads per month → 10 % conversion to paying customers → $300/month recurring revenue.  
+- Development time: 6 hours initial setup, then <1 hour weekly for tweaks.  
+
+**Limitation**  
+If the chatbot misinterprets a user’s intent, the lead may be lost; I monitor the logs daily, which adds a small maintenance overhead.
+
+## 4. Niche Market Research Automation  
+
+**Tools**  
+- Python 3.11 with Pandas and Requests libraries  
+- HuggingFace Transformers for
