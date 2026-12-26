@@ -32,16 +32,14 @@
   "last_commit": "10f4faaa93dd2395153e2228316728676aaa45b3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0911\u0938\u094d\u091f\u094d\u0930\u0947\u0932\u093f\u092f\u093e \u092c\u0928\u093e\u092e \u0928\u094d\u092f\u0942\u091c\u0940\u0932\u0948\u0902\u0921",
+    "topic": "OpenAI releases AI agent wedding photos and investigation findings - Mashable",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "backdoor-in-upstream-anacron-since-dec-2025": 1798159325.3615263,
-    "an-automated-portfolio-rebalancer-that-executes-trades-when-": 1798159330.8186195,
     "an-ai-tool-that-analyzes-social-media-trends-to-create-profi": 1798163312.3077378,
     "weather-at-my-location": 1798163364.2340639,
     "stock-market-holidays": 1798163745.7349603,
@@ -96,7 +94,8 @@
     "faith-leaders-warn-ai-personhood-would-harm-society-npr": 1798243202.2823927,
     "australia-vs-new-zealand": 1798243323.3034685,
     "kerala-lottery-results-suvarna-keralam": 1798243985.7354076,
-    "challenging-projects-every-programmer-should-try-2019": 1798244672.5365498
+    "challenging-projects-every-programmer-should-try-2019": 1798244672.5365498,
+    "openai-releases-ai-agent-wedding-photos-and-investigation-fi": 1798247533.5842447
   },
   "warmup": {
     "last_run": "2026-12-26 00:33",
