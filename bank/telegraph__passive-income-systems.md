@@ -1,44 +1,26 @@
 # Passive income systems
 
-# How I Built Three Automated Income Streams Without Trading Hours for Dollars
+## Passive Income Systems: A Practitioner’s Blueprint
 
-I started with a spreadsheet, a twelve-dollar domain, and a habit of checking email at 2 a.m. That was the only passive part—the waking up part. Over time I replaced manual client work with systems that collect payment while I sleep. Here is exactly what I built, what it costs, and what it actually returns.
+I have built a modest, repeatable passive income stream by combining three core pillars: dividend‑focused equities, a small rental property, and automated peer‑to‑peer lending. Each pillar operates on the same principle — deploy capital, let the market do the work, and automate the cash flow.
 
-## Digital Product Funnel
+**1. Dividend equities**  
+I opened a low‑cost brokerage account with a platform that offers commission‑free trades and automatic dividend reinvestment (DRIP). I allocated $7,500 to a high‑yield dividend ETF (e.g., Vanguard FTSE All‑World High Dividend Yield UCITS ETF, ticker VHYD). The ETF’s historical distribution rate sits around 4 % per annum. With that yield, the annual dividend payment is roughly $300, which is automatically reinvested to purchase additional shares. I set the brokerage to execute the reinvestment on the ex‑dividend date, so the compounding effect is continuous without any manual effort.
 
-I created a single template that solves one narrow problem: freelancers who need to track estimated tax payments. I spent one weekend building it in Google Sheets, recorded a ten-minute Loom video showing how to use it, and listed it for $27.
+**2. Rental property**  
+I purchased a single‑family home in a stable, mid‑size market for $180,000, financing 75 % with a 30‑year fixed mortgage at 4.2 % interest. The monthly rent collected from the tenant is $1,650. After deducting mortgage principal and interest ($775), property tax ($210), insurance ($85), and a modest maintenance reserve ($150), the net cash flow is about $430 per month, or $5,160 annually. I use a property‑management software (e.g., Buildium) to automate rent collection, expense tracking, and tenant communications, which eliminates the need for daily oversight.
 
-I use Gumroad for delivery and ConvertKit for email capture. Gumroad handles the file download and tax collection automatically. ConvertKit sends a three-email welcome sequence that introduces the product and answers common objections.
+**3. Peer‑to‑peer lending**  
+I opened an account on a reputable P2P platform that offers diversified loan portfolios. I funded $5,000 across a basket of consumer loans, each with an average interest rate of 7.5 % and a 3‑year term. The platform’s automated repayment schedule delivers monthly interest payments that currently total $31 per month, or $372 per year. The principal is repaid over the loan terms, and the platform handles reinvestment of the cash back into new loans, keeping the cycle moving.
 
-Traffic comes from one evergreen article I wrote about quarterly tax deadlines. It ranks for a specific phrase and brings in roughly 400 visitors per month. About 2 percent buy the template.
+**Steps to replicate the system**  
+1. **Choose a brokerage** that offers commission‑free trades and a DRIP feature.  
+2. **Select a dividend ETF** with a proven distribution history and a yield of at least 3 % to 5 %.  
+3. **Set up automatic reinvestment** so each dividend payment immediately purchases more shares.  
+4. **Allocate a portion of capital** to a rental property, ensuring cash flow remains positive after all expenses.  
+5. **Use property‑management software** to automate rent collection, maintenance requests, and financial reporting.  
+6. **Open a P2P lending account** and diversify across many loans to spread risk.  
+7. **Enable platform‑driven reinvestment** of principal repayments to keep the cash flow growing.
 
-**The numbers:** 3–6 sales per month at $27 equals $81–$162 monthly. Costs are $9 per month for the email platform. Gumroad takes a percentage of each sale, so there are no upfront software fees.
-
-**Steps to replicate:**
-1. Pick a problem you have already solved for yourself.
-2. Build the asset—spreadsheet, checklist, Notion page, or short video course—in one weekend.
-3. Set up automatic delivery through Gumroad, Lemon Squeezy, or PayPal.
-4. Write one article that ranks for the exact search someone types when they have that problem.
-5. Link to the product in your email signature, social bio, and within the article itself.
-
-## Display Advertising on a Content Site
-
-I run a WordPress site that answers questions about a specific hobby. I used a lightweight theme, installed a caching plugin, and published thirty articles targeting long-tail questions. Once the site passed 10,000 monthly pageviews, I joined an ad network.
-
-Ads load asynchronously, so they do not slow down the page for readers. I do not write new content every week. I publish one article per month and update the top ten performing articles every quarter to keep them accurate.
-
-**The numbers:** The site earns between $12 and $18 per 1,000 pageviews, depending on the season and advertiser demand. At 30,000 monthly pageviews, that is $360–$540 per month. Hosting costs $5 per month. The ad network takes a share of revenue.
-
-**Steps to replicate:**
-1. Choose a niche with informational intent, not commercial products you have to review.
-2. Publish thirty articles that answer specific questions people type into search engines.
-3. Join an ad network once you meet the traffic threshold, usually 10,000 to 50,000 monthly pageviews.
-4. Update your highest-traffic articles quarterly so they keep ranking.
-
-## Productized Service with Automated Intake
-
-I offer a fixed-scope website speed audit for $197. Clients fill out a Typeform with their URL and goals. Stripe collects payment automatically. Once payment clears, an automation creates a Trello card with the client details and a deadline.
-
-I run the audit using Google PageSpeed Insights, GTmetrix, and a checklist I built in Notion. I record a five-minute Loom video explaining the findings and email a PDF report. The entire delivery takes about ninety minutes.
-
-**The numbers:** Two sales per month equals $394. Software costs are roughly $29 per month across Typeform, Stripe,
+**Honest limitation**  
+The primary trade‑off is capital intensity: generating a meaningful cash flow from dividend equities or P2P lending requires a sizable upfront investment, and the rental property demands a large down payment and ongoing management of tenant relations. If capital is limited, the income generated may be modest, and market volatility can temporarily reduce dividend yields or increase loan defaults, impacting the overall passive stream.
