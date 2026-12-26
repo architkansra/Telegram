@@ -33,10 +33,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "An AI coding agent was asked to debug a failing Ruby test \u2014 it debugged the wrong program instead - The New Stack",
-    "until": 1798270530.4007123,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -96,7 +97,8 @@
     "kerala-lottery-results-suvarna-keralam": 1798243985.7354076,
     "challenging-projects-every-programmer-should-try-2019": 1798244672.5365498,
     "openai-releases-ai-agent-wedding-photos-and-investigation-fi": 1798247533.5842447,
-    "sabarimala-darshan-ticket": 1798248423.439013
+    "sabarimala-darshan-ticket": 1798248423.439013,
+    "an-ai-coding-agent-was-asked-to-debug-a-failing-ruby-test-it": 1798249449.1354363
   },
   "warmup": {
     "last_run": "2026-12-26 01:31",
