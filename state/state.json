@@ -32,11 +32,11 @@
   "last_commit": "62e47baab48990e5e99ea77fc2e396cc00b9ad3c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Show HN: Touch screens for Home Assistant \u2013 esphome / lvgl",
+    "topic": "matias fernandez-pardo",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -117,7 +117,8 @@
     "simpler-faster-alternative-to-nix": 1798317272.882521,
     "west-ham-vs-norwich-city": 1798317619.569018,
     "mckinsey-cracks-down-on-ai-use-by-its-consultants-futurism": 1798319111.4543486,
-    "show-hn-touch-screens-for-home-assistant-esphome-lvgl": 1798319432.4384067
+    "show-hn-touch-screens-for-home-assistant-esphome-lvgl": 1798319432.4384067,
+    "matias-fernandez-pardo": 1798319849.921575
   },
   "warmup": {
     "last_run": "2026-12-26 20:43",

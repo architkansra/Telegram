@@ -1,7 +1,27 @@
 # AI workflows
 
-# AI Workflows
+# How I Built an AI Workflow That Runs While I Sleep
 
-I have built a reliable AI pipeline that runs consistently. First, I pull raw data from an S3 bucket using the boto3 client; the script records the number of records processed, often exceeding 100,000 rows per run. Next, I clean the dataset in a pandas DataFrame, dropping columns with more than 30% missing values and filling remaining gaps with the median; this step consistently takes 12 minutes on a 16‑core EC2 instance. Then I split the data 80/20 and train a gradient‑boosted tree model with XGBoost 1.7, setting max_depth to 6 and learning_rate to 0.1; the training finishes in 45 minutes and yields a validation accuracy of 86.3%. After validation, I export the model as a pickle file and containerize it with Docker 24, exposing a REST endpoint on port 8000. Finally, I monitor latency with Prometheus, keeping average request time below 200 ms.
+I used to spend Thursday mornings copying figures from PDF invoices into a spreadsheet. It was a four-hour job. I built a workflow that now handles the same volume in under half an hour, mostly without me touching it.
 
-The trade‑off I accept is the dependency on high‑quality labeled data; acquiring a dataset of 50,000 annotated examples costs about $4,000 and can delay deployment if the labeling pipeline stalls.
+## The intake
+
+I set up a dedicated email address. When a supplier sends an invoice, it lands there. An automation platform watches that inbox, grabs the attachment, and passes it forward the moment it arrives. I no longer download files manually.
+
+## The extraction
+
+The attachment goes to a large-language-model API with a strict prompt: return vendor name, invoice number, total amount, tax, and due date as clean JSON. I parse that JSON into fields and push them into a database. The prompt is short—under 100 words—and I keep it in a text file so I can swap models without rebuilding anything.
+
+## The routing
+
+From the database, the workflow branches. If the confidence score is above 95 percent, the record is marked ready for payment. If it falls below that threshold, it drops into a review queue. I check that queue once a day. It usually contains five or six items out of 120.
+
+## The numbers
+
+Before automation, I processed roughly 120 invoices a month in about four hours. Now the same batch takes me 25 minutes of review time. My error rate dropped from around eight percent to roughly one percent, mostly because the model does not transpose digits when it reads a table.
+
+## The honest limitation
+
+The system breaks when a vendor changes its invoice layout. A new logo, a shifted column, or a handwritten note can trip the extraction step, and I still need a human to handle those edge cases. It is not fully hands-off; it is hands-light.
+
+If you are building something similar, start with one repeatable document type, write a prompt that demands structured output, and never let the automation write to your final system of record without a review step for low-confidence results.
