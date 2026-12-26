@@ -105,10 +105,10 @@
     "monetizing-model-context-protocol-mcp-how-to-build-and-sell-": 1798284189.9005082
   },
   "warmup": {
-    "last_run": "2026-12-26 11:03",
-    "spent": 6,
-    "queue_posts": 2,
-    "bank_posts": 0
+    "last_run": "2026-12-26 11:26",
+    "spent": 23,
+    "queue_posts": 8,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
