@@ -32,11 +32,11 @@
   "last_commit": "10f4faaa93dd2395153e2228316728676aaa45b3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "What was your win this week!? [weeklyretro]",
+    "topic": "australia vs new zealand",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "hashnode",
     "used_by": [
-      "wordpress"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -93,7 +93,9 @@
     "ladybird-2026-52-0-alpha-password-manager-improvements-among": 1798237884.8466458,
     "dev-opportunity-radar-31-50k-nebius-ai-hackathon-hack-nation": 1798241103.334658,
     "anthropic-employee-confirms-opus-5-6-s-paranoia-about-rules-": 1798241524.712773,
-    "what-was-your-win-this-week-weeklyretro": 1798241658.747572
+    "what-was-your-win-this-week-weeklyretro": 1798241658.747572,
+    "faith-leaders-warn-ai-personhood-would-harm-society-npr": 1798243202.2823927,
+    "australia-vs-new-zealand": 1798243323.3034685
   },
   "warmup": {
     "last_run": "2026-12-25 23:36",
