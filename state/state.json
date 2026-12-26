@@ -43,7 +43,6 @@
     ]
   },
   "topic_blocklist": {
-    "suspected-ai-hack-compromises-data-of-860-000-travellers-to-": 1798225980.9274085,
     "pope-leo-laments-darkness-of-wars-and-warns-of-ai-risks-in-c": 1798228810.0318284,
     "an-a-i-agent-did-my-holiday-shopping-it-mostly-saved-christm": 1798229101.3746634,
     "open-source-ai-backers-are-organizing-for-a-washington-fight": 1798232029.7894444,
@@ -114,13 +113,14 @@
     "if-ai-is-so-good-why-is-no-one-using-it-eduardo-porter-the-g": 1798309565.224645,
     "6-39-crore-salary-hundreds-of-applicants-a-week-yet-these-ai": 1798309856.6935537,
     "world-leaders-sound-the-alarm-on-ai-risks-advanced-tech-in-c": 1798309990.8202622,
-    "india-ai-impact-summit-2026-showcases-youth-led-ai-innovatio": 1798311674.0795712
+    "india-ai-impact-summit-2026-showcases-youth-led-ai-innovatio": 1798311674.0795712,
+    "ai-shopping-agents-set-to-reshape-consumer-buying-forcing-br": 1798312741.725673
   },
   "warmup": {
-    "last_run": "2026-12-26 18:40",
-    "spent": 13,
+    "last_run": "2026-12-26 19:19",
+    "spent": 19,
     "queue_posts": 6,
-    "bank_posts": 1
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
