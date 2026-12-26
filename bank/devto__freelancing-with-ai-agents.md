@@ -1,68 +1,60 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle Freelance Client Work
+# I Let AI Agents Handle My Freelance Admin Work
 
-I use AI agents to execute repeatable parts of my freelance projects. An agent, in my setup, is not just a chat window. It is a system that receives a goal, breaks it into steps, uses tools to complete those steps, and checks its own output before I see it.
+The first time I billed a client for work an AI agent did, I felt like I was cheating. It wasn’t. I had spent six hours building a pipeline that reads incoming briefs, researches competitors, and drafts a first version of a landing page. The client paid $800. The agent’s API calls cost me $4.12.
 
-Here is the workflow I have run for clients across content, data, and light development projects.
+I’m not talking about pasting prompts into a chat window. I mean an agent: a system that takes an input, decides which tools to use, executes them, checks the result, and loops until the task is done. For freelancers, that changes the math of what you can sell and how fast you can deliver it.
 
-## 1. Pick tasks with clear inputs and outputs
+## What I actually delegate
 
-I do not use agents for strategy calls, contract negotiation, or anything that requires nuanced judgment. I use them for work where success is easy to verify.
+I split my freelance work into three buckets:
 
-Examples I have automated:
+1. **Work only I can do:** strategy calls, final creative direction, complex architecture decisions.
+2. **Work an agent can draft:** first-pass copy, competitor summaries, SEO outlines, code scaffolding, email responses.
+3. **Work an agent can do end-to-end:** formatting CSVs, enriching lead lists, transcribing and summarizing call notes, scheduling follow-ups.
 
-- Building SEO content briefs from a list of competitor URLs
-- Cleaning and formatting client spreadsheets before analysis
-- Drafting first versions of product documentation from API specs
-- Generating outreach lists from public directories
+I never send raw agent output to a client. The agent produces a draft. I review it, edit it, and take responsibility for it. That distinction protects my reputation and justifies my rate.
 
-Each task starts with a structured input and ends with a file or text block I can review in under ten minutes.
+## The stack I run
 
-## 2. Assemble a simple agent stack
+This is the setup I use. You can swap the brands, but the pattern stays the same.
 
-My stack has four layers:
+- **LLM provider:** API access to a large model (I use Anthropic and OpenAI interchangeably depending on the task).
+- **Orchestration:** n8n for visual workflows, with a LangChain fallback for more complex logic.
+- **Memory:** a local Postgres database with pgvector so the agent remembers client preferences across projects.
+- **Triggers:** webhooks from Typeform, Trello, or Gmail.
+- **Actions:** web scraping, Google Sheets, Slack, and email via SMTP.
 
-- **Model:** A large language model accessed through an API
-- **Tools:** A headless browser, a Python interpreter, and a file reader
-- **Orchestrator:** A script that loops through steps until the goal is met or a step limit is reached
-- **Memory:** A local vector store or a set of markdown files the agent can read and write
+A typical client onboarding flow looks like this:
 
-I keep the stack small. Complex frameworks add debugging time that erodes the savings from automation.
+1. Client submits a brief through a form.
+2. Webhook triggers the agent.
+3. Agent extracts budget, timeline, and deliverables into my CRM.
+4. Agent searches the client’s domain and three competitor domains for public pricing and messaging.
+5. Agent drafts a project proposal in my Notion workspace.
+6. I get a Slack notification: “Proposal ready. Review before sending.”
 
-## 3. Run a repeatable workflow: SEO briefs
+Total setup time for that flow: about four hours. It now runs in under two minutes per client.
 
-This is my most common agent job. A client sends me five competitor URLs and a target keyword.
+## Pricing with agents in the mix
 
-**Step 1: Crawl.** The agent visits each URL, extracts the main headings, word count, and internal links.
+I stopped billing purely by the hour for routine deliverables. If I charge $100 per hour and a landing page draft takes me three hours, that’s $300. If an agent produces the draft in twenty minutes and I spend forty minutes editing, the client still receives the same value.
 
-**Step 2: Analyze.** It compares the structures and identifies gaps, such as missing sections or weak calls to action.
+I now use hybrid pricing:
 
-**Step 3: Draft.** It writes a brief with a recommended outline, target word count, and a list of keywords to include.
+- **Fixed project fee** for the deliverable.
+- **Hourly rate** for strategy, calls, and revisions.
+- **Monthly retainer** for ongoing agent-maintained tasks like lead enrichment or social listening.
 
-**Step 4: Verify.** It checks that every suggested heading maps to a competitor section or an identified gap.
+This means I’m not penalized for being faster. The client pays for the outcome, and I keep the efficiency gain.
 
-The whole run takes about eight minutes. Doing it manually took me roughly ninety minutes.
+## Step-by-step: your first agent
 
-## 4. Keep a human in the loop
+If you want to try this, start small. Do not automate your entire business in one weekend.
 
-I never send agent output directly to a client. My rule is: agent drafts, human signs.
+**Step 1:** Pick one repetitive task. Something with clear inputs and outputs. Examples: turning call notes into action items, or converting a brief into a project timeline.
 
-Before delivery I check:
+**Step 2:** Map the manual steps. Write them down as if you were training a junior assistant. “Open email. Copy attachment. Read page one. Summarize in three bullets. Post to Slack.”
 
-- All facts against the source material
-- Links to make sure they resolve
-- Tone against the client's style guide
-- Brand names and spelling
-
-This review adds five to ten minutes per task, but it prevents the kind of subtle errors that damage client trust.
-
-## 5. Price for value, not for hours
-
-When a task drops from two hours to twenty minutes, hourly billing punishes efficiency. I switched to project-based pricing for agent-assisted work.
-
-If a content brief is worth $200 to the client, I charge $200 whether it takes two hours or twenty minutes. The client pays for the outcome, and I keep the time saved as capacity for higher-value work or additional clients.
-
-## The honest trade-off
-
-Agents are nondeterministic. The same input can produce a different output on a second run, which means I cannot fully delegate without a verification step. The time I save on execution is partially reinvested in reviewing and standardizing the agent's work.
+**Step 3:**

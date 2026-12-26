@@ -32,17 +32,14 @@
   "last_commit": "f368d7b53ec42a02327eee933ab0aa947cdaa463",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Monetizing Model Context Protocol (MCP): How to build and sell paid private tool",
+    "topic": "DGrid AI price today, DGAI to USD live price, marketcap and chart - CoinMarketCap",
     "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto",
-      "hashnode",
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "south-korea-says-suspected-ai-hack-exposes-data-of-860-000-t": 1798197795.2769248,
     "amazon-opens-door-to-ai-shopping-assistants-despite-ad-reven": 1798207564.8691492,
     "think-that-earworm-of-a-song-might-be-ai-here-are-4-ways-to-": 1798208052.539833,
     "ai-regulation-paper-industry-analysts-have-mixed-reactions-b": 1798210172.108708,
@@ -102,7 +99,8 @@
     "h-1b-registrations-plunge-infosys-tcs": 1798281795.1106389,
     "still-no-signs-of-the-great-ai-job-apocalypse-forbes": 1798283403.796964,
     "sydney-sixers-vs-brisbane-heat-standings": 1798283681.2402093,
-    "monetizing-model-context-protocol-mcp-how-to-build-and-sell-": 1798284189.9005082
+    "monetizing-model-context-protocol-mcp-how-to-build-and-sell-": 1798284189.9005082,
+    "dgrid-ai-price-today-dgai-to-usd-live-price-marketcap-and-ch": 1798285082.9009235
   },
   "warmup": {
     "last_run": "2026-12-26 11:26",
