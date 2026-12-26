@@ -1,36 +1,46 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing with AI Agents: My Workflow and the Trade-Offs
 
-I have been offering AI‑driven services on freelance platforms for several years. The work revolves around designing prompts, connecting language models to external tools, and delivering finished outputs to clients who need repetitive or data‑intensive tasks automated.
+I used to bill 40 hours for a competitor research report. Now I bill 8. The difference is not that I work faster; it is that I delegate the repetitive legs of the project to AI agents and spend my hours on judgment, editing, and client communication.
 
-## Choosing a Service
+An AI agent, in my setup, is not just a chat window. It is a system that can take a goal, break it into subtasks, and use tools—such as a web browser, a code interpreter, or a document parser—to complete them with minimal hand-holding. I run three types in my freelance practice: a browser agent that navigates sites and extracts data, a coding agent that writes and executes scripts to clean that data, and a research agent that reads long PDFs and summarizes findings.
 
-I start by picking a narrow service that can be expressed as a repeatable prompt. Examples include generating SEO‑friendly blog outlines, summarizing legal documents, creating product descriptions, or building simple chatbot interactions. By focusing on a single deliverable I can price the work clearly and avoid scope creep.
+Here is the workflow I use for a typical client project.
 
-## Building the Agent
+## Step 1: Define the output manually
 
-1. **Select a model** – I use the OpenAI GPT‑4 API because it offers a reliable balance of quality and cost.  
-2. **Create a prompt template** – I write a system message that defines the role (e.g., “You are a concise marketing copywriter”) and a user message that outlines the input format. The prompt includes placeholders such as {{topic}} and {{word_count}}.  
-3. **Test with sample inputs** – I run 20‑30 test cases and record the average token usage and output quality. For a typical blog outline I see about 150 tokens in and 300 tokens out.  
-4. **Integrate with a tool** – I wrap the API call in a small Python script using the `openai` library and expose a simple HTTP endpoint with `FastAPI`. This lets me send JSON payloads from a client‑side script or a web form.  
-5. **Set pricing** – I charge $1 per 1,000 tokens for output plus a $15 flat fee for prompt engineering and testing. For a 500‑word blog outline (≈750 tokens) my typical invoice is $11.25 plus the flat fee, rounding to $20.  
-6. **Create a client workflow** – I give clients a short Google Form that captures the required inputs, then I run the agent and return a downloadable Markdown file. This reduces back‑and‑forth and speeds delivery.
+Before any agent touches a project, I write a one-page brief with the client. It specifies the exact deliverable, the sources they trust, and the format they expect. Agents are good at execution, but they are bad at figuring out what a client actually wants. I never skip this step.
 
-## Marketing the Service
+## Step 2: Give the agent a plan, not a wish
 
-I list the offering on platforms such as Upwork and Fiverr, using keywords like “AI content generation,” “automated copywriting,” and “prompt engineering.” My profile includes a short video that demonstrates the agent in action, showing a live request for a product description and the instant return of a polished paragraph. I also share a free sample output on a public GitHub repository, which serves as a proof of capability and drives traffic.
+Instead of saying "research my competitors," I give the agent a structured plan:
 
-## Managing the Business
+1. Visit the websites of the five competitors listed in the brief.
+2. Extract their pricing tiers, feature lists, and customer testimonials.
+3. Save each page as a markdown file in a shared folder.
+4. Flag any pricing page that requires a login or a demo request.
 
-- **Invoicing** – I use the `stripe` API to generate recurring invoices for retainer clients, setting a weekly billing cycle.  
-- **Version control** – All prompt files live in a private Git repository, allowing me to track changes and revert if a new prompt degrades quality.  
-- **Automation** – A scheduled GitHub Action runs a sanity check on the API every 24 hours, alerting me via Slack if response latency exceeds 2 seconds.  
+I set a budget for the agent run—usually a maximum number of steps or a dollar cap on API calls—so a misconfigured loop does not burn through my margin.
 
-## One Honest Limitation
+## Step 3: Run with checkpoints
 
-The primary trade‑off is the cost of API calls versus the speed of delivery. Heavy‑weight tasks that require many sequential queries can quickly exceed my budget, forcing me to either raise prices or limit the scope of work. This means I must carefully balance client expectations with the number of tokens processed, which sometimes results in longer delivery times for complex projects.
+I let the agent work, but I review its output at two points: after the data collection phase and after the synthesis phase. If the browser agent missed a page or pulled the wrong pricing table, I catch it before the coding agent builds a spreadsheet on bad data.
 
-## Conclusion
+For coding agents, I require that every script prints its assumptions. If a script says "assumed all prices are in USD" but the client operates in euros, I fix the prompt and rerun rather than editing the output by hand.
 
-Freelancing with AI agents lets me turn a one‑time prompt investment into a scalable service. By selecting a focused niche, building reliable prompts, and integrating the model through a simple API wrapper, I can deliver consistent results while maintaining transparent pricing. The main constraint is managing API expense, which
+## Step 4: Human QA and delivery
+
+I read every line of the final deliverable. Agents hallucinate. They will confidently invent a competitor's enterprise tier or misread a footnote. My job is the editor, not the typist. Once I approve the draft, I deliver it in the client's preferred format—usually a Google Doc, a Notion page, or a PDF.
+
+## The numbers
+
+On a standard market-analysis project, my old process took about 12 hours: four hours of searching, four hours of copying and pasting, and four hours of writing. With agents, the same project takes three hours of agent supervision and two hours of editing. I charge a flat project fee, so my effective hourly rate has roughly doubled.
+
+I keep agent-related costs under 15 percent of project revenue. That includes API fees and compute time. If a project is small enough that agent costs would eat 30 percent of the fee, I do the work manually.
+
+## The honest limitation
+
+Agents fail silently and at scale. A tired human might miss one competitor; an agent can miss all five and present a polished report that looks complete. Because agents work fast, they generate a lot of plausible-sounding wrong information quickly. I spend more time verifying agent output than I used to spend doing the initial research myself. The trade-off is speed for vigilance.
+
+If you are considering this model, start with one repeatable task—such as pulling
