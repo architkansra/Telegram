@@ -1,17 +1,31 @@
 # Passive income systems
 
-# Building a Passive Income System That Stands the Test of Time
+# The Passive Income Systems That Actually Survive a Bad Month
 
-I have built a passive income system that relies on three pillars: dividend stocks, a digital product, and a high‑yield savings account.
+I have tried most of them. The ones that still pay me while I am asleep share one trait: they were boring to build and unglamorous to maintain.
 
-**Dividend stocks**  
-I opened an account with a broker that offers zero‑commission trades. I allocated $10,000 across four blue‑chip companies with dividend yields ranging from 3% to 5%. The annual dividend per share is known, and the payout schedule is quarterly. I set up an automatic reinvestment plan so each dividend payment buys additional shares without manual intervention. After the first payout, the number of shares increased by 120, and the next payout grew by roughly 3%.
+Here is what has worked for me, with the actual numbers and tools, and the one trade-off nobody mentions.
 
-**Digital product**  
-I created a concise guide on a niche topic and listed it on a self‑publishing platform. The price is set at $27, and the platform handles file delivery automatically. I connected the platform to an automation tool that emails purchasers a download link instantly, eliminating any manual fulfillment step. In the first six months, the guide generated 150 sales, producing $4,050 in revenue. I allocated 40% of that amount to a high‑yield savings account that offers a 4.5% annual percentage yield, compounding the earnings.
+## 1. A small digital product with one automated funnel
 
-**High‑yield savings account**  
-The savings account is held with a fintech provider that requires no minimum balance and offers a 4.5% annual percentage yield. I deposit the 40% of digital product revenue each time a payout is received, allowing the balance to grow without additional effort. The compounding effect adds roughly $180 per year to the account based on the current balance.
+I sell a $19 Notion template. It earns between $400 and $1,100 a month. The funnel is three emails in ConvertKit, a checkout in Gumroad, and a single landing page. Setup took a weekend. Maintenance is roughly two hours a month answering support emails and fixing broken links.
 
-**One honest limitation**  
-The main trade‑off is the need for substantial initial capital to achieve meaningful returns from the dividend portion; with a smaller amount the dividend income is modest and may take years to grow.
+The system works because the product is narrow. "A budget template for freelancers with irregular income" beats "a productivity system" every time. Specificity lowers refund rates and raises conversion.
+
+## 2. Index funds on autopilot
+
+I contribute a fixed amount on the first of every month into a broad market index fund. I do not pick stocks. I do not time the market. The dividend reinvestment is automatic. Over a long horizon this is the most genuinely passive entry on the list, but it is also the slowest to feel meaningful. Expect years, not weeks.
+
+## 3. Licensing work I already made
+
+I have a small library of stock photos and two audio tracks that I licensed through a marketplace. Together they bring in $80 to $220 a month. The trick was uploading consistently for six months before anything sold. Most people quit at month two.
+
+## The honest limitation
+
+Every system above required upfront work that felt unpaid. The digital product took three weekends. The index fund took years of contributions before the dividends mattered. The licensing took six months of silence.
+
+Passive income is not income with no effort. It is effort that gets front-loaded and then amortised across time. If you are not willing to work for free for a season, none of these will hold.
+
+## What I would start with
+
+If I had to begin again with $200 and ten hours a week, I would build the digital product first. It is the only one where the feedback loop is short enough to keep you going. Index funds come second, once the product revenue covers the contribution. Licensing last, because it rewards patience that most beginners do not have yet.
