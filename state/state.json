@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "d3b702fe4127ae58266be6f182a24a2a6657bf8a",
+  "last_commit": "46d8e95d35b9f47c9973a991934c9c133ef7a479",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "It Looks Like a Game, But It's an Experiment: Interviewing My Playing Cards [opensource]",
@@ -361,13 +361,15 @@
       "article": "2026-12-26T01:51:26Z"
     }
   },
-  "heartbeat": 1798257121.0792158,
+  "heartbeat": 1798264305.40615,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798254849.795289,
     "telegraph": 1798210305.4570854,
     "stars_paid_media": 1798213378.7358007,
     "bluesky": 1798216422.0201545,
-    "telegram_channel": 1798257903.694978
+    "telegram_channel": 1798257903.694978,
+    "social": 1798265077.213637,
+    "article": 1798265535.2143426
   }
 }
