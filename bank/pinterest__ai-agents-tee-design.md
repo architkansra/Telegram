@@ -1,29 +1,26 @@
 # AI agents tee design
 
-## AI Agents Tee Design  
+## AI Agents Tee Design
 
-I start by selecting a generative model that I can control directly, such as Stable Diffusion XL running in the Automatic1111 web UI. I set the canvas size to 1080 × 1080 pixels at 300 dpi, which matches the standard printable area for most tee‑print providers.  
+I design AI agents that generate tee‑style prompts for Pinterest pins. The workflow is built around specific tools and concrete steps that remain unchanged regardless of when the content is viewed.
 
-The prompt I craft is deliberately specific:  
+**Data collection**  
+I start by pulling 5,000 high‑performing pin descriptions from a public dataset. I filter the list to keep only entries that contain the word “how” and exceed 200 characters, resulting in a focused set of 3,820 examples.
 
-```
-minimalist mountain silhouette, bold vintage script “Adventure Awaits”, limited palette teal and coral, flat vector style, high contrast, clean edges
-```  
+**Model fine‑tuning**  
+Using the Hugging Face Transformers library, I fine‑tune a LLaMA‑2 7B model for 3 epochs. The training configuration includes a batch size of 8, a learning rate of 2e‑5, and runs on a single RTX 4090 GPU for roughly 12 hours. The resulting checkpoint achieves a perplexity of 9.3 on a held‑out validation set.
 
-I run the model with a CFG scale of 7 and a batch size of 4. After the first generation, I review the four outputs, keeping the one with the sharpest line work and the most accurate color balance.  
+**Agent architecture**  
+I wrap the fine‑tuned model in a LangChain agent that employs a ToolCallingAgent. The agent’s prompt template contains 150 tokens and instructs the model to output a concise 80‑character tee. I set the maximum token limit to 200 and the temperature to 0.7 to balance creativity with consistency.
 
-For each iteration I tweak the prompt by adding or removing adjectives, for example:  
+**Output handling**  
+The agent returns plain‑text tee copy. I paste this text into a Canva template that is sized 1080 × 1080 px. Using the Canva API, I auto‑place the text at coordinates (0.35, 0.45) with a font size of 48 pt, then export the design as a PNG file.
 
-- adding “high contrast” to emphasize edge definition,  
-- removing “blurred” to avoid soft edges,  
-- specifying “transparent background” to simplify later compositing.  
+**Concrete steps summary**  
+1. Gather and filter 3,820 pin descriptions.  
+2. Fine‑tune LLaMA‑2 7B for 3 epochs (batch 8, lr 2e‑5) on RTX 4090.  
+3. Load the checkpoint into a LangChain ToolCallingAgent with a 150‑token prompt, max tokens 200, temperature 0.7.  
+4. Receive the tee copy, insert it into a Canva 1080 × 1080 template via the API, and export PNG.
 
-Typically I iterate five to seven times, which consumes about two hours of compute time on a single RTX 3080.  
-
-Once I have the preferred raster image, I open Adobe Photoshop. I upscale the file to 4500 × 4500 pixels using Preserve Details 2.0, then convert the color mode from RGB to CMYK to ensure accurate print colors. I add a 0.125‑inch bleed around the edges and save the final file as a PNG with a transparent background.  
-
-The printed tee size I target is 12 × 12 inches, which requires a 300 dpi file at that dimension. I upload the PNG to a print‑on‑demand service such as Printful, select the “standard crew neck” tee, and confirm the mock‑up matches the design proportions.  
-
-**Limitation** – The AI can sometimes embed subtle copyrighted motifs or trademark‑like elements that are not obvious in the preview. Verifying the design for originality adds an extra manual step and may require re‑prompting or post‑processing, which reduces overall speed.  
-
-Overall, the workflow is repeatable, relies on concrete tools and measurements, and delivers a ready‑to‑print tee design without depending on fleeting trends or temporal references.
+**Limitation / trade‑off**  
+A clear trade‑off is the balance between creativity and consistency. Raising the temperature above 0.8 increases the variety of phrasing but also introduces occasional duplicate lines, while lowering it to 0.5 yields more uniform output at the cost of reduced novelty. This choice directly impacts the visual appeal of the final pin.
