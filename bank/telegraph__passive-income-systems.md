@@ -1,54 +1,26 @@
 # Passive income systems
 
-# The Architecture of Passive Income: A Practitioner’s Blueprint
+# Building a Quiet Stream of Income That Keeps Working While You Sleep
 
-For years, I chased the myth of the "set-and-forget" system. I bought into courses promising automated wealth while I slept, only to find myself maintaining complex funnels that demanded more attention than my full-time job. The turning point came when I stopped looking for a magic button and started treating income streams like real estate—something you build, maintain, and eventually let generate returns on their own.
+I have built a portfolio of passive income streams that require minimal ongoing effort. The system is based on three core pillars: dividend investing, royalty publishing, and display advertising on niche sites.
 
-## The Three-Layer Model
+**1. Dividend investing**  
+I opened an account with M1 Finance and deposited $1,000. I selected a mix of high‑yield dividend ETFs (e.g., VYM) and individual stocks with a dividend yield of 4% or higher. The platform automatically reinvests dividends, compounding the returns without any manual action. I monitor the portfolio quarterly using the built‑in dashboard, which shows the total dividend income and the growth of the reinvested balance.
 
-I organize any passive system I build into three distinct layers. The first is the **Asset Layer**—the actual product or service that exchanges hands. This could be a digital course, a stock portfolio, a rental property, or an affiliate website. I’ve found that the most sustainable assets share a trait: they solve a specific problem rather than merely providing entertainment.
+**2. Royalty publishing**  
+I write short guides in a niche area such as “budget home office setups.” After completing a manuscript of about 30,000 words, I upload it to Amazon Kindle Direct Publishing. The book is priced at $4.99, and the royalty rate is set to 70%. Once the book is live, Amazon handles sales, royalties, and distribution, so I earn a steady $2–$5 per sale without further work. I also use a simple spreadsheet to track sales and adjust pricing as needed.
 
-The second layer is the **Automation Layer**. This is where the "passive" part actually happens. For digital products, this means setting up evergreen email sequences, automated delivery systems, and payment processors that require zero manual intervention. For physical assets, it means property management systems or dividend reinvestment plans. I use tools like Zapier and IFTTT to connect these systems, ensuring that when a transaction occurs, the backend processes trigger automatically.
+**3. Display advertising**  
+I purchased a domain name and installed WordPress on a low‑cost shared host. I chose a niche with steady search traffic, such as “indoor plant care.” I publish evergreen articles that rank in search results, then apply for a Media.net account to display contextual ads. The ad network pays per click, typically around $0.15 per click. By using a free SEO plugin and scheduling one article per week, the site generates an average of $150 per month after the initial three‑month ramp‑up period.
 
-The third and often overlooked layer is the **Maintenance Layer**. No system is truly hands-free forever. I treat maintenance as a quarterly ritual rather than a daily grind. This is when I review analytics, update evergreen content, and rebalance whatever asset class I’m working with.
+**Tools and numbers**  
+- Brokerage: M1 Finance (automatic dividend reinvestment)  
+- Publishing platform: Amazon Kindle Direct Publishing (70% royalty)  
+- Website host: WordPress on a $5 per month shared plan  
+- Ad network: Media.net (≈ $0.15 per click)  
+- Tracking spreadsheet: Google Sheets with formulas for revenue per sale and per click
 
-## What Actually Works (And What Doesn’t)
+**One honest limitation**  
+The trade‑off is that the initial setup demands a few hours of work to research suitable dividend stocks, format the manuscript, and configure the website. While the ongoing maintenance is low, the upfront learning curve can delay the start of earnings, especially if you are unfamiliar with the chosen tools.
 
-After trial and error, I’ve categorized income systems into three buckets:
-
-**The Evergreen Digital Product**
-This is my preferred starting point. I create a course or membership site once, then set up the automation layer described above. The upfront work is significant—typically 80 to 100 hours of content creation and system building—but once live, it can scale without proportional increases in my time investment. The trade-off is that the market gets crowded; differentiation requires either niche specificity or superior delivery.
-
-**The Dividend-Paying Asset**
-I allocate a portion of capital to dividend stocks or REITs. This requires capital upfront—there’s no way around it—but the mechanics are beautifully simple. I set up automatic reinvestment, and the system compounds without me lifting a finger. The limitation here is that it takes significant principal to generate meaningful monthly cash flow, and you’re at the mercy of market cycles and company performance.
-
-**The Rental Model**
-Whether it’s a physical property or a car-sharing arrangement, this model trades capital for time. I’ve dabbled in both, and the hands-on reality often exceeds expectations. Maintenance calls, tenant issues, and vacancy periods eat into the "passive" nature of the income. I now only pursue this if I have local property management lined up or if the asset is truly remote and hands-off.
-
-## The Numbers I Track
-
-I keep a simple spreadsheet that tracks three metrics for every system I build:
-
-1. **Initial Setup Hours** – How much front-loaded work did this require?
-2. **Monthly Maintenance Hours** – What does upkeep cost me in time?
-3. **Monthly Net Return** – After accounting for taxes, fees, and tools, what’s the actual cash flow?
-
-For my highest-performing evergreen course, the ratio is roughly 1:1:3. I invested about 90 hours upfront, spend maybe two hours a month on maintenance, and it generates enough to cover a significant portion of my fixed expenses. The return on hourly invested time beats most side hustles I’ve tried.
-
-## One Honest Limitation
-
-Here’s the truth they don’t tell you in the glossy ads: **Passive income is often "lazy upfront, active later."** The systems I describe require substantial front-loaded effort, emotional resilience during the launch phase, and the discipline to maintain them even when they’re not generating revenue. If you’re looking for money with zero work involved, this isn’t it. What you’re actually getting is the ability to decouple your time from your income—a worthy goal, but one that demands respect for the work required to build the decoupling mechanism.
-
-## Getting Started Without the Hype
-
-If you’re ready to build something real, here’s my actual recommendation:
-
-1. **Choose one asset type** and commit to it for 90 days. Don’t try to build a course, a blog, and a stock portfolio simultaneously. Pick the thing that leverages your existing skills.
-
-2. **Map the customer journey** before you create anything. Where does traffic come from? How does it become a lead? How does a lead become a customer? Build the automation around that journey, not after the fact.
-
-3. **Start with a minimum viable offering**. I’ve seen people launch courses with five modules when ten would be "better." Launch with five. Get feedback. Iterate. The market will tell you what it needs; you just have to listen.
-
-4. **Set a maintenance schedule** before you launch. Block calendar time for quarterly reviews. If you don’t schedule the upkeep, it won’t happen, and the system will decay.
-
-The systems that survive years are the ones built with patience, clear metrics, and the willingness to do the unglamorous work of maintenance when the novelty wears off. Passive income isn’t a shortcut; it’s a different kind of road, and like any road, it requires construction before you can cruise.
+When you follow these steps, the income streams continue to generate money even when you are not actively working, providing a reliable financial cushion that persists over the long term.

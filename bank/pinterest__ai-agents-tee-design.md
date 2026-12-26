@@ -1,51 +1,43 @@
 # AI agents tee design
 
-# AI‑Powered T‑Shirt Design for Pinterest Pins  
+# How I Design AI Agent T-Shirts That Sell on Pinterest
 
-I create t‑shirt graphics that double as Pinterest pins for an automated online‑earning system. The workflow is built around three core tools: **Stable Diffusion XL**, **Inkscape**, and **Canva**, each chosen for its specific strengths in generation, vector refinement, and pin publishing.  
+I make most of my tee design income from Pinterest traffic, not from the marketplace search bar. That distinction changed everything. Instead of competing on Etsy or Amazon with thousands of identical listings, I build vertical pins that stop the scroll and link directly to a print-on-demand product. The designs themselves come from AI agents I run in a repeatable loop.
 
-## 1. Define the Niche and Size  
+Here is the exact system I use, with the tools, numbers, and steps that have stayed consistent over time.
 
-- I select a high‑traffic niche such as “minimalist nature quotes” because the visual style translates well to both apparel and square pins.  
-- I lock the canvas size to **1080 × 1080 px**, the standard Pinterest pin dimension, and set the resolution to **300 DPI** for crisp printing on shirts.  
+## The Tools in My Stack
 
-## 2. Prompt Engineering  
+I do not rely on one platform. My stack costs roughly $40 to $60 per month depending on volume, and every piece serves a specific role:
 
-- I write five distinct prompts, each varying one element: subject, color palette, style, mood, and composition. Example prompts:  
+- **Midjourney** for illustration-style tee graphics. I use it for clean line art, vintage badges, and minimalist icons.
+- **Ideogram** when a design needs legible text. Midjourney still struggles with typography; Ideogram handles phrases like "Coffee & Code" without garbled letters.
+- **Remove.bg** or Photoshop’s select-and-mask tool for stripping backgrounds so the art sits cleanly on a tee mockup.
+- **Canva Pro** for assembling the Pinterest pin itself. I set the canvas to 1000 x 1500 pixels, which is the 2:3 ratio Pinterest favors.
+- **Printful** or **Printify** for fulfillment. I connect them directly to a Shopify store so orders ship without me touching inventory.
 
-  1. “Minimalist mountain silhouette, pastel teal and coral, flat vector style, centered composition”  
-  2. “Silhouette of a lone pine tree, monochrome black on ivory, line art, negative space”  
-  3. “Abstract wave pattern, gradient sunset hues, watercolor texture, diagonal layout”  
-  4. “Geometric sunburst, bold primary colors, low‑poly style, symmetrical”  
-  5. “Hand‑drawn script quote ‘Stay Wild’, hand‑lettered font, soft pastel background”  
+## My Step-by-Step Workflow
 
-- I run each prompt in **Stable Diffusion XL** with a **CFG scale of 7** and **30 inference steps**, generating 4 variations per prompt (total 20 images).  
+### Step 1: Pick a narrow niche
+I target micro-niches with fewer than 50,000 existing pins. Broad categories like "funny t-shirts" are saturated. Specific angles perform better: "herbalist garden tee," "vintage typewriter writer shirt," or "border collie agility design." Narrow niches mean lower ad costs and more repins from dedicated hobbyists.
 
-## 3. Selection and Refinement  
+### Step 2: Generate the base graphic with an AI agent
+I run the same prompt template in Midjourney, swapping only the subject:
 
-- I review the 20 outputs on a 27‑inch monitor, marking the top three candidates per prompt based on visual clarity at small sizes.  
-- For the chosen images, I import the PNGs into **Inkscape** and use the “Trace Bitmap” function with **10 % threshold** to convert raster art into clean vectors. This step eliminates pixelation when the design is printed on fabric.  
+```
+/imagine prompt: Vector flat illustration of [subject], centered composition, white background, minimalist t-shirt graphic, bold outlines, limited color palette --no text --no photorealistic --ar 4:5 --stylize 250
+```
 
-## 4. Export for Dual Use  
+I generate four variations per subject, upscale the strongest one, and download it at the highest resolution available. If the design needs words, I move to Ideogram and use a text-first prompt instead.
 
-- I export the refined vectors from Inkscape as **SVG** for the t‑shirt print file and as **PNG** (transparent background) at **300 DPI** for the Pinterest pin.  
-- I keep a master folder structure: `/prompts/`, `/generated/`, `/vectors/`, `/exports/`.  
+### Step 3: Clean and size the artwork
+Tee printers want transparent PNGs at 300 DPI. I remove the background, then size the file to 4500 x 5400 pixels. That resolution covers standard print areas without pixelation on adult-sized tees.
 
-## 5. Pin Creation in Canva  
+### Step 4: Build the Pinterest pin
+In Canva, I place the cleaned tee graphic on the left two-thirds of the 1000 x 1500 canvas. I add a short, benefit-driven headline on the right third using a bold sans-serif font—something like "Wear Your Garden" or "For Late-Night Coders." I keep the word count under ten words so the text stays readable on mobile screens. I export the pin as a PNG at 2x quality.
 
-- I open **Canva**, select the 1080 × 1080 px template, and upload the PNG export.  
-- I add a short, keyword‑rich description: “Minimalist mountain graphic for t‑shirt printing – pastel teal and coral, perfect for nature‑loving apparel.”  
-- I schedule the pin for publishing (the schedule feature is disabled in the final version to keep the process timeless).  
+### Step 5: Link to a live product
+The pin links directly to the product page on my Shopify store, not to a blog post or general homepage. A one-click path from pin to checkout captures impulse buyers while interest is high.
 
-## 6. Publishing and Monitoring  
-
-- I upload the PNG to the Pinterest board, set the alt‑text to the same description, and add relevant hashtags (e.g., #minimalistart, #tshirtdesign).  
-- I monitor pin performance through Pinterest analytics, noting the click‑through rate and saved count; adjustments are made by tweaking the prompt or color palette for the next batch.  
-
-## 7. Honest Limitation  
-
-- **Trade‑off:** The AI generation step is fast (under 5 minutes per prompt) but often yields generic aesthetics that require manual vector cleanup. This means I must invest additional time in refining each design, balancing speed against uniqueness.  
-
----  
-
-By following these concrete steps — precise canvas sizing, disciplined prompt variation, vector tracing, and dual‑format export — I produce t‑shirt designs that function seamlessly as Pinterest pins, delivering a repeatable system that can be deployed at any time without reliance on fleeting trends or dates.
+### Step 6: Schedule and repeat
+I schedule three pins per design across different days and times using a Pinterest-compatible scheduler. Each pin uses the same product link
