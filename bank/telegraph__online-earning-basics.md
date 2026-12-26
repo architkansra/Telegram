@@ -1,28 +1,53 @@
 # Online earning basics
 
-# Online Earning Basics  
+# How I Built a Baseline Online Income From Scratch
 
-I discovered online earning by setting a clear financial target and following a simple, repeatable process.  
+I started my first online earning experiment with a blank Google Sheet, a free Canva account, and a $40 Upwork Connects package. I had no audience, no email list, and no prior clients. What I had was one sellable skill—basic transcription—and about ten hours a week to spend on it.
 
-First, I identified a marketable skill: freelance writing. I signed up on a reputable platform, created a concise profile highlighting my experience, and uploaded a portfolio of three sample articles.  
+Here is the framework I still use, stripped down to the parts that actually produced money.
 
-Second, I set a concrete income goal of $300 per month. To reach this, I allocated five hours each week to complete short projects, each paying $15 per hour on average. I tracked time in a Google Sheets table, which showed exactly how many tasks were needed to meet the target.  
+## Pick one skill and one platform
 
-Third, I used PayPal for secure payments. After each completed project, the platform released funds to my PayPal account, allowing me to withdraw to my bank without delay.  
+I made the mistake of signing up for five marketplaces at once. My attention split, my profiles stayed empty, and I earned nothing. When I narrowed it to Upwork for services and Gumroad for digital templates, everything changed.
 
-The steps I follow are:  
+Choose one skill you can deliver without learning new software. Examples I have used personally: data entry, audio transcription, simple logo resizing, and Notion template creation. List it in exactly one place first. A focused profile beats five mediocre ones.
 
-1. Choose a skill that matches market demand and my strengths.  
-2. Register on a trusted platform such as Upwork or Fiverr.  
-3. Optimize the profile with a clear headline, a short bio, and samples of work.  
-4. Set a realistic income goal and calculate the number of billable hours required.  
-5. Use a spreadsheet to log each task, the hourly rate, and the total earnings.  
-6. Deliver work on time, request feedback, and repeat the cycle.  
+## Set a rate and stick to it
 
-A concrete tool I rely on is the timer app Toggl, which lets me record the exact minutes spent on each assignment and generate weekly reports.  
+My first transcription job paid $18 for 45 minutes of work. That worked out to $24 per hour, which was below my floor but acceptable for a portfolio piece. After three five-star reviews, I raised my baseline to $35 per hour for new clients.
 
-The main limitation I face is the platform fee: most sites retain 10‑20 % of each payment, which reduces net earnings and forces me to adjust my rates or seek higher‑paying gigs.  
+Concrete numbers I track:
 
-Despite this trade‑off, the process remains straightforward, requires only an internet connection and a few dedicated hours, and can be scaled up or down based on availability.  
+- Minimum acceptable hourly rate: $35
+- Platform fee: 10% to 20%, depending on the marketplace
+- Payment hold: up to 14 days after a client releases funds
+- Weekly time cap: 8 to 12 hours, so the side work does not consume my main job
 
-By following these concrete steps and monitoring progress with simple tools, anyone can build a reliable stream of online income without relying on fleeting trends or time‑bound events.
+## Build a simple tracking stack
+
+I run the business side with free or low-cost tools:
+
+- **Notion**: client list, project status, and deliverable links
+- **Toggl**: time tracking so I know exactly what each hour earned
+- **Google Sheets**: monthly income log with columns for date, client, platform, gross pay, fee, and net pay
+- **PayPal / Stripe**: payout destinations, depending on what the platform supports
+
+Every Friday I spend 20 minutes updating the sheet. If a project earned less than $25 per hour after fees, I either raise the price or stop offering that service.
+
+## Create one repeatable offer
+
+Custom proposals eat time. I now use a fixed service description with a set scope and price. For example: "I will transcribe up to 30 minutes of clear audio and deliver a timestamped Google Doc within 48 hours for $45." Clients know exactly what they are buying, and I know exactly how long it should take.
+
+If you sell digital products instead of services, the same rule applies. One template, one price, one Gumroad link. Drive traffic to that single link rather than building a full storefront.
+
+## The honest limitation
+
+Income arrives in waves. A strong month might bring in $900, while the next brings in $110 because a client paused their account or a platform held a payment for review. I do not rely on this money for rent or essential bills. It functions as a buffer and a skill-building lab, not a guaranteed salary. The trade-off is flexibility in exchange for unpredictability.
+
+## A weekly rhythm that works
+
+- Monday: Send three personalized proposals or messages to potential clients
+- Tuesday through Thursday: Deliver client work and log hours
+- Friday: Update the income sheet, chase unpaid invoices, and plan next week’s availability
+
+I have repeated that cycle for more than a year. The amounts are modest, but the pattern is consistent, and the skills transfer to higher-paying work over time.
