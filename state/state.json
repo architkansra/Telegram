@@ -29,26 +29,17 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "08abb87206815b26d9c8834b6e91e0745694b1ca",
+  "last_commit": "d3b702fe4127ae58266be6f182a24a2a6657bf8a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Free Coffee for Anyone Who Doesn't Ask [discuss]",
-    "until": 1798275347.2732286,
-    "started_by": "hashnode",
+    "topic": "Iran threatens US AI infrastructure if war resumes. What is at stake? - Al Jazeera",
+    "until": 1798279125.912236,
+    "started_by": "telegram_channel",
     "used_by": [
-      "hashnode",
-      "nostr",
-      "devto"
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
-    "galaxy-s27-pro-specs-leak": 1798167836.3418677,
-    "tool-recommendations": 1798168508.3250725,
-    "a-telegram-bot-that-monitors-local-classifieds-for-underpric": 1798168537.0144992,
-    "a-telegram-bot-that-scans-local-classifieds-for-underpriced-": 1798168559.2595532,
-    "building-a-telegram-bot-that-scans-local-classifieds-for-und": 1798168584.6468794,
-    "bench-whiskers-02-how-circuits-remember-latches-flip-flops-t": 1798168585.4105484,
-    "close-your-eyes-to-take-a-photo-with-your-eyes-open-devchall": 1798168585.694303,
     "rrb-ntpc-ug-exam-city-intimation-slip": 1798174431.8741555,
     "mahadev-betting-app-case": 1798177157.4787982,
     "openai-reveals-details-about-wedding-organised-by-its-ai-age": 1798181288.0938365,
@@ -95,7 +86,8 @@
     "ask-hn-what-fiction-books-have-you-been-reading-in-2026": 1798251839.3022547,
     "c-portify-usb-b-to-usb-c-conversion-kit": 1798251882.7599945,
     "pyaar-ka-pressure-cooker": 1798252338.313536,
-    "nagaland-lottery-result": 1798253669.548294
+    "nagaland-lottery-result": 1798253669.548294,
+    "free-coffee-for-anyone-who-doesn-t-ask-discuss": 1798257525.9085908
   },
   "warmup": {
     "last_run": "2026-12-26 03:51",
@@ -365,12 +357,13 @@
       "article": "2026-12-26T01:51:26Z"
     }
   },
-  "heartbeat": 1798254056.154161,
+  "heartbeat": 1798257121.0792158,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798254849.795289,
     "telegraph": 1798210305.4570854,
     "stars_paid_media": 1798213378.7358007,
-    "bluesky": 1798216422.0201545
+    "bluesky": 1798216422.0201545,
+    "telegram_channel": 1798257903.694978
   }
 }
