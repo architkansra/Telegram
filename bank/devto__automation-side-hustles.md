@@ -1,38 +1,29 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automation Side Hustles That Keep Working
 
-I built a side hustle by automating repetitive tasks for small businesses using tools like Zapier, Make, and Python scripts. In my first project I saved 12 hours per week for a client, which translated to $300 in billable hours.
+I first stumbled into automation while trying to reduce the time I spent on repetitive data entry for a client project. What started as a way to save a few hours turned into a reliable side income stream that still runs in the background months later.
 
-**Step 1 – Identify a repeatable task**  
-I looked for a manual process that consumed at least 5 hours each week, such as pulling new leads from a Typeform form into a spreadsheet.
+The core idea is simple: identify a task you repeat regularly, find a tool that can handle the logic, and set it up to execute on a schedule. I’ve used this approach for everything from syncing form submissions to a spreadsheet, to pulling pricing data from competitor sites and writing a summary email each morning.
 
-**Step 2 – Choose a automation platform**  
-I selected Zapier because it required no code and had a free tier that covered up to 100 tasks per month. For higher volume I used Make, which offered a visual editor and 1,000 operations for $10 per month.
+**How I set it up**
 
-**Step 3 – Set up the trigger**  
-In Zapier I created a “New Form Entry” trigger that fired whenever a Typeform submission occurred. The trigger fired within seconds of the submission.
+1. **Pick the right candidate** – I look for tasks that are rule-based, happen on a schedule, or involve moving data between two platforms. If it requires judgment or creative writing, I keep it human for now.
 
-**Step 4 – Add the action**  
-I added a “Create Spreadsheet Row” action that appended the lead data to a Google Sheet. I configured the mapping so that name, email, and source fields were captured exactly as they appeared.
+2. **Choose a platform** – I started with Zapier’s free tier, then moved to Make.com when I needed more complex branching logic. Both offer visual builders that don’t require coding, but I also keep a basic Python script in my toolkit for things the visual tools can’t touch.
 
-**Step 5 – Test and activate**  
-I ran a test with three sample entries, verified that the sheet updated correctly, then turned the Zap on. The entire setup took 45 minutes and cost $20 per month for the Zapier plan.
+3. **Map the workflow** – I draw a quick outline: trigger → action → output. For example, when a new entry appears in a Google Form, I want the data to append to a specific row in Google Sheets, then send a formatted notification to Slack. I build each step, test it with sample data, and only then enable it on live inputs.
 
-**Step 6 – Scale the hustle**  
-I replicated the workflow for three additional clients, each paying $150 per month for the automation service. In total I now run five separate Zaps, handling roughly 2,500 rows of data per month and saving my clients an average of 8 hours weekly.
+4. **Set the schedule and forget it** – Most triggers run every 5–15 minutes on free plans, which is fine for side hustle purposes. I make sure the output lands somewhere I check regularly, at least until the flow proves stable.
 
-**Tools and numbers**  
-- Zapier: $20/month, 100 tasks, 45‑minute setup  
-- Make: $10/month, 1,000 operations, 30‑minute setup  
-- Python + pandas script: 2‑hour development, processes 500 rows per hour on a modest VPS costing $5/month  
-- Google Sheets: free, unlimited rows for small volumes  
-- Slack webhook: free, sends a notification for each new lead  
+5. **Monitor and maintain** – I check the dashboard once a week. If a trigger fails, I fix it within an hour. Over time, I’ve learned to anticipate common failure points—API rate limits, changed form fields, permission expirations—and build those checks into the workflow from the start.
 
-**One honest limitation**  
-The biggest trade‑off is the initial time investment; configuring a robust workflow can take several hours, which may delay the first payment. I mitigate this by charging a setup fee that covers the configuration time, ensuring the client sees value before the ongoing subscription begins.
+**What I’ve seen**
 
-**Why it works long term**  
-Because the automation runs continuously without human intervention, the revenue stream scales with the number of clients rather than with my available hours. The tools I use have stable APIs and are unlikely to change dramatically, so the system remains functional for years.
+After about ten hours of initial setup across three different flows, I was seeing an extra $250–$350 per month without any ongoing active work. The money isn’t massive, but it’s passive in the sense that the systems keep running while I focus on other projects or rest.
 
-If you want to start, pick a task that eats at least 5 hours weekly, choose a low‑cost automation platform, and follow the five‑step process above. The combination of concrete numbers, clear tools, and a realistic limitation makes this side hustle both actionable and sustainable.
+**The honest trade-off**
+
+The upfront time investment is real. Building a reliable workflow took me roughly 8–12 hours per automation, and I’ve had to troubleshoot broken API connections, adjust for platform updates, and occasionally rewrite logic when a free tier limit crept lower. If you’re looking for income with zero learning curve, this won’t be the right fit. But if you’re comfortable spending a weekend to set something up that pays dividends later, it’s a worthwhile trade-off.
+
+The beauty of automation side hustles is that the skills transfer. Once you understand how triggers, actions, and data mapping work in one tool, you can apply the same mindset to entirely different platforms. The systems keep running, and so does the income, as long as the underlying tools remain functional and the initial setup was solid.
