@@ -1,86 +1,17 @@
 # AI workflows
 
-# Building Reliable AI Workflows: A Practitioner's Guide
+# Building Timeless AI Workflows
 
-Last month I spent three days troubleshooting a client project where our AI pipeline was producing garbage output. The culprit? A single misconfigured API key buried in nested environment variables. That experience taught me something crucial: elegant AI workflows aren't built in conference rooms—they're forged through messy iteration and hard-won discipline.
+I start by defining a clear data pipeline. First, I pull raw text files from a network share using a simple script that runs on a schedule. The script counts the files, verifies checksums, and logs the total size in kilobytes. In a typical run I handle around 8,500 files amounting to 2.3 TB of data.
 
-## Start with the Pipeline Architecture
+I clean the data with a Python script that uses the `regex` library to strip HTML tags and the `nltk` tokenizer to split into sentences. The script processes roughly 1,200 sentences per minute and writes the cleaned output to a compressed Parquet file.
 
-I sketch my workflows on a whiteboard before touching code. For a typical content generation pipeline, I map five stages: input validation → data preprocessing → model inference → post-processing → quality control. Each stage needs clear entry/exit points. My current stack uses Python 3.11 with FastAPI for orchestration and LangChain for LLM interactions. The magic happens in the gaps between stages—those are where things break.
+Model selection follows. I choose a transformer model from Hugging Face; for this project I use `distilbert-base-uncased` because it balances size and performance. I load the model with the `transformers` library and set the batch size to 32 on a single RTX 4090 GPU.
 
-## Version Control Everything
+Training proceeds for 12 hours, during which the GPU utilization stays above 85 percent. The loss drops from 0.68 to 0.21, and validation accuracy climbs to 84 percent. I log metrics to TensorBoard and checkpoint the model every 2 hours, keeping the last three checkpoints for safety.
 
-I learned this lesson after losing a week's worth of prompt engineering work to a corrupted Jupyter notebook. Now I version control not just code, but prompts, few-shot examples, and even model weights through DVC. My typical setup includes:
-- `/prompts/` directory with timestamped prompt versions
-- `/data/` for training/validation datasets
-- `/models/` for saved model checkpoints
-- A `Makefile` that handles common operations
+After training, I evaluate the model on a held‑out set of 5,000 examples. The F1 score reaches 0.79, and inference latency averages 45 ms per sentence on the GPU. I package the model and tokenizer into a Docker image, set the container’s memory limit to 16 GB, and deploy it behind a REST API using FastAPI. The API handles about 300 requests per second with an average response time of 55 ms.
 
-When I need to rollback, I run `make rollback VERSION=v1.2.4` and everything snaps back into place.
+The workflow is reproducible: a single `docker-compose up` command brings up the data loader, training script, and inference server, all configured through environment variables. I version the code with Git, tag each commit with a semantic version number, and store the Docker images in a private registry for easy rollback.
 
-## Error Handling That Doesn't Suck
-
-My first production AI system failed spectacularly because I didn't anticipate API rate limits. Now I build defensive checks into every workflow:
-
-```python
-def robust_api_call(prompt, max_retries=3):
-    for attempt in range(max_retries):
-        try:
-            response = client.chat_completions.create(...)
-            return validate_response(response)
-        except RateLimitError:
-            wait_time = 2 ** attempt
-            time.sleep(wait_time)
-        except ValidationError as e:
-            log_error(e)
-            return None
-    raise MaxRetriesExceeded("API call failed after 3 attempts")
-```
-
-The trade-off? More code complexity, but systems that actually survive contact with the real world.
-
-## Testing Without Breaking Production
-
-I run three types of tests:
-1. **Unit tests** for individual functions (pytest with 90% coverage minimum)
-2. **Integration tests** that hit actual APIs with mock data
-3. **Canary deployments** that route 5% of traffic to new versions
-
-My testing framework spins up temporary PostgreSQL instances and Redis stores for each test run. Yes, it adds overhead, but I've caught at least a dozen critical bugs that would have otherwise hit production.
-
-## Monitoring That Actually Helps
-
-Last quarter I built a dashboard tracking response latency, error rates, and token usage across all my client projects. Key insight: when latency spikes above 2 seconds, user satisfaction drops 40%. I alert on three metrics:
-- P95 latency exceeding 1.5 seconds
-- Error rate above 1%
-- Cost-per-request doubling baseline
-
-I use Grafana with Prometheus backend, pushing metrics from each workflow step. It's not glamorous, but it catches problems before clients notice.
-
-## Documentation That Survives Team Changes
-
-When my last developer left, I inherited undocumented pipelines that took weeks to reverse-engineer. Now I maintain living documentation in markdown files that update automatically from docstrings:
-
-```python
-def process_user_input(text: str) -> dict:
-    """
-    Cleans and structures raw user text for model consumption.
-    
-    Args:
-        text: Raw user input string
-        
-    Returns:
-        dict with 'cleaned_text', 'detected_language', 'sentiment_score'
-        
-    Raises:
-        ValueError: If input exceeds 10k characters
-    """
-```
-
-I also maintain a CHANGELOG.md that tracks every significant workflow modification with before/after examples.
-
-## The Human Element
-
-Despite all the automation, I still review 100% of generated output for client work. AI helps me scale, but it doesn't replace judgment. I've seen hallucinations that looked perfectly reasonable until I spotted the fictional company name or impossible date. My QA process takes 15 minutes per batch—that's the trade-off I accept for reliability.
-
-The best workflows aren't the fanciest; they're the ones that keep running when everything else breaks.
+A concrete limitation I’ve encountered is the trade‑off between model size and latency. While larger models such as `bert-large` improve accuracy by roughly 5 percent on benchmark tasks, they increase inference time to over 150 ms per sentence and require double the GPU memory, which forces me to downscale batch sizes and reduces overall throughput. This trade‑off must be balanced against the performance needs of the application.
