@@ -2,46 +2,39 @@
 
 # Building Reliable AI Agent Workflows
 
-I design AI agent workflows that automate repetitive tasks across multiple platforms. The following steps outline the concrete process I use, the tools I rely on, and the metrics that keep the system running smoothly.
+I started automating repetitive research tasks by chaining language model calls together. What began as a single prompt evolved into a workflow where one agent drafts, another reviews, and a third decides whether the output is ready to ship.
 
-## Define the task and success criteria  
-- Write a clear statement of what the agent must accomplish (e.g., “extract contact information from incoming emails and update the CRM”).  
-- Set measurable outcomes (e.g., “95 % extraction accuracy”, “process 200 emails per hour”).
+An AI agent workflow is not just one model responding to one prompt. It is a directed sequence of model calls, each with a specific role, access to tools, and the ability to pass context—or hand off control—to the next step. In practice, this looks less like a chatbot and more like a small assembly line where language models are the workers.
 
-## Choose a framework  
-- I use **LangChain** for modular chain construction because it supports function calling and tool integration out of the box.  
-- Alternative frameworks such as **Semantic Kernel** or **Haystack** are viable, but LangChain matches the tooling I already have.
+## The pattern I use
 
-## Set up the development environment  
-- Python 3.11 installed in a virtual environment (`python -m venv venv`).  
-- Install required packages: `pip install langchain openai python-dotenv requests`.  
-- Store API keys in a `.env` file; never hard‑code secrets.
+For most of my workflows, I follow a five-step pattern:
 
-## Build the agent logic  
-1. **LLM selection** – I call the OpenAI GPT‑4 model via the `OpenAI` class, specifying a temperature of 0.2 for deterministic output.  
-2. **Function definitions** – Using LangChain’s `FunctionTool`, I expose two custom functions:  
-   - `fetch_email()` – reads the latest email from an IMAP server and returns the raw text.  
-   - `update_crm(record)` – posts a JSON payload to the CRM REST API, returning a success flag.  
-3. **Chain construction** – A `SequentialChain` connects `fetch_email` → LLM prompt → `update_crm`. The prompt instructs the model to parse the email, extract the required fields, and format the output for the CRM function.
+1. **Planner** — Breaks the goal into 3 to 7 discrete sub-tasks.
+2. **Worker** — Executes each sub-task using tools such as web search, a calculator, or a database query.
+3. **Memory layer** — Stores retrieved facts in a vector store so later steps can reference them without re-fetching.
+4. **Critic** — Reviews the worker's output against the original constraints and flags errors.
+5. **Router** — Sends the output back to the worker if the critic finds issues, or forwards it to the final step if it passes.
 
-## Integrate external services  
-- **Google Sheets** – I use the `gspread` library with a service‑account credential to append extracted data to a spreadsheet for audit purposes.  
-- **Stripe webhook** – When the CRM update succeeds, I trigger a webhook that notifies a Slack channel via the `slack_sdk` client.  
-- All network calls are wrapped in retry logic (`tenacity` library) with a maximum of three attempts and a 2‑second backoff.
+I write the orchestration in Python. I use a vector store for short-term memory and a search API for grounding. Each model call has a hard timeout—usually 30 seconds—and I cap retries at four loops to prevent runaway cost.
 
-## Test and validate  
-- I generate a synthetic dataset of 150 email samples covering varied formats.  
-- Running the chain end‑to‑end yields an average **extraction accuracy of 96 %**, **average latency of 1.2 seconds**, and **cost of $0.02 per request**.  
-- I log each step to CloudWatch; alerts fire if the error rate exceeds **2 %** or if latency exceeds **2 seconds**.
+## A concrete example
 
-## Deploy the workflow  
-- Containerize the application with a `Dockerfile` that copies the source, installs dependencies, and sets the entrypoint to `python main.py`.  
-- Push the image to a private registry and schedule execution on an AWS EC2 instance using a **cron** job that runs every hour.  
-- The container logs are streamed to CloudWatch for real‑time monitoring.
+Here is a workflow I run for technical research:
 
-## Monitor and iterate  
-- I review the logs weekly, adjusting the prompt wording to improve edge‑case handling.  
-- When a new data source is added, I extend the chain with an additional `Tool` without disrupting existing behavior.
+- **Planner**: Given a topic, generate five sub-questions. Output format: JSON list.
+- **Researcher**: For each sub-question, fetch three sources and extract the most relevant paragraph. Assign a relevance score from 0 to 10.
+- **Filter**: Discard any source scored below 7. Keep the top two sources per sub-question.
+- **Writer**: Draft a short briefing using only the kept sources. Include inline citations with URLs.
+- **Critic**: Compare every factual claim in the draft against the cited URLs. Flag mismatches.
+- **Router**: If the critic flags more than one issue, return the draft to the writer with the critic's notes. Otherwise, mark the briefing complete.
 
-## Honest limitation and trade‑off  
-The main limitation I face is the balance between response quality and operational cost; using a larger language model improves accuracy on
+I set the writer temperature to 0.7 and the critic temperature to 0.3. The critic needs to be deterministic; the writer needs room to synthesize.
+
+A typical run touches about twelve model calls and completes in under four minutes. If I skip the critic and router, the same pipeline finishes in under sixty seconds, but the error rate roughly doubles.
+
+## One honest limitation
+
+Debugging agent loops is difficult. When a critic rejects a draft and the router sends it back, the writer can produce a slightly different version that the critic rejects again. I once spent an afternoon tracing a loop where two agents disagreed with each other on alternating iterations. Without detailed trace logging—recording which agent spoke, what tools it called, and why the router made its decision—I would not have found the cause. The trade-off is clear: more agents mean better quality, but they also mean more failure modes and higher latency. I only add agents when accuracy matters more than speed.
+
+If you are building your first workflow, start with two agents: one to generate, one to verify. Add memory and tools only after the basic loop is stable.
