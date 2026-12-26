@@ -1,54 +1,45 @@
 # Automation side hustles
 
-# Automating Side Hustles for Consistent Income
+# Automation Side Hustles
 
-I’ve built several automation side hustles that generate a reliable stream of income without requiring my constant presence. Below is the exact workflow I follow, the tools I use, the numbers I track, and the single limitation I’ve learned to live with.
+I have built a side hustle that automates repetitive tasks for small businesses, and it now brings in a steady stream of extra cash. Here’s how I set it up, the tools I rely on, and the realistic numbers you can expect.
 
-## 1. Choose a High‑Value, Low‑Maintenance Niche  
+## Picking a niche that scales
 
-I look for data or services that are in demand but are labor‑intensive to collect manually. A niche that works well is **job‑title salary data** from public job boards. The information is structured, the source sites allow crawling, and buyers (recruiters, analysts) are willing to pay a recurring fee for up‑to‑date numbers.
+I focus on two niches that have a high volume of repeatable work and low client resistance: **social media scheduling** and **data entry automation**. Both require only a few hours of initial setup and can be delivered via a simple web app or a shared spreadsheet.
 
-## 2. Build the Scraper  
+## The tools I use
 
-**Tools:** Python 3, `requests`, `BeautifulSoup`, `pandas`, and a small `Docker` container for isolation.  
+- **Zapier** (free tier up to 100 tasks per month, paid plans start at $20/month) for connecting apps without code.  
+- **Make (formerly Integromat)** for visual workflow building; I pay $15/month for the basic plan.  
+- **Google Apps Script** for custom scripts that run inside Google Sheets; completely free.  
+- **Python** with the **requests** library for API interactions; I host the script on a cheap **DigitalOcean droplet** ($5/month).  
+- **Airtable** for client management; the free tier handles up to 1,200 records.  
 
-**Steps:**  
+All of these tools have a low learning curve, and I can launch a new automation in under a day.
 
-1. **Write the script** – fetch each job‑listing page, parse the title, location, and salary range, and append the rows to a `pandas.DataFrame`.  
-2. **Schedule execution** – I use GitHub Actions to run the script nightly; the workflow costs $0 because it leverages the free tier.  
-3. **Store the data** – the DataFrame is written to a CSV file, which is then uploaded to an Airtable base via its API. Airtable costs $10/month for the plan I use.
+## Building the first client workflow
 
-## 3. Create a Subscription Product  
+1. **Discovery call** – I ask the client to list the three most time‑consuming manual steps.  
+2. **Mapping** – I draw a quick flowchart in Google Docs, noting which apps need to talk to each other.  
+3. **Prototype** – Using Zapier, I create a “Zap” that watches a Google Sheet for new rows, pulls the required data from a CRM, and posts a draft to the client’s social‑media account.  
+4. **Testing** – I run the Zap for 48 hours with a test sheet, checking that the post appears on schedule and that the data is accurate.  
+5. **Delivery** – I give the client a one‑page guide, a shared Google Sheet for future inputs, and a monthly retainer invoice.
 
-**Tools:** Stripe for payments, a simple webhook endpoint on Render (the free tier covers it), and a Stripe‑linked email list in MailerLite.  
+The entire prototype costs less than $30 in tool fees and takes about 6 hours to set up.
 
-**Steps:**  
+## Pricing and earnings
 
-1. **Set up a Stripe product** – price it at $30 per month.  
-2. **Connect Stripe to Render** – when a payment succeeds, Stripe fires a webhook that triggers a Render function to add the subscriber’s email to MailerLite.  
-3. **Send a monthly CSV** – MailerLite automation emails the latest CSV file to each subscriber.  
+I charge a **$250 setup fee** plus a **$75 monthly retainer** for each client. After the initial build, the automation runs on its own, requiring only occasional monitoring. With 8 active clients, my monthly recurring revenue sits at **$600**, while the total tool cost is roughly **$50**. That yields a net profit of about **$550 per month** for the time spent on oversight, which averages **5 hours** weekly.
 
-**Numbers I track:**  
+## Scaling the hustle
 
-- **Subscribers:** 20 (stable over the last six months)  
-- **Monthly revenue:** $600  
-- **Operating cost:** $15 (Airtable + Render)  
-- **Net profit:** ~$585 per month  
+To scale, I duplicate the same workflow template for new clients, swapping only the trigger app (e.g., from Instagram to Facebook) and the data source. Because the core Zapier/Make scenario is reusable, each additional client adds roughly **2 hours** of work and $75 in revenue, with minimal extra tool expense.
 
-## 4. Automate Delivery & Monitoring  
+## The trade‑off
 
-I use a small Python script that runs on a schedule (via GitHub Actions) to:  
+The main limitation is the **up‑front time investment**: building a reliable workflow can take several hours before any revenue starts flowing. If you need cash flow immediately, this model may feel slow, but the long‑term passive income outweighs the initial effort.
 
-- Pull the newest CSV from Airtable  
-- Verify row count and schema integrity  
-- Email the file to all subscribers  
+## Final thoughts
 
-If the script fails, I receive a Slack notification, which lets me address the issue within hours.
-
-## 5. Honest Limitation  
-
-The biggest trade‑off is **maintenance**: when a job board changes its HTML structure, the scraper breaks. Fixing it can take a few hours of manual debugging, and during that window the service is down, which temporarily reduces revenue. I mitigate this by keeping the scraper modular and version‑controlling it in a private GitHub repo, so I can roll back quickly.
-
----
-
-By following these concrete steps — selecting a niche, building a Python scraper, storing data in Airtable, handling payments with Stripe, and automating delivery — I run a side hustle that consistently brings in several hundred dollars each month while requiring only a few hours of weekly oversight. The process is repeatable, and the only real constraint is the occasional need to update the scraper when source sites change.
+Automation side hustles let you turn routine tasks into recurring income with modest tool costs and a clear, repeatable process. By focusing on high‑volume niches, using affordable integration platforms, and pricing transparently, you can create a sustainable side income that scales without sacrificing quality.
