@@ -1,122 +1,3 @@
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T14:11:24Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:11:40Z"}
-{"type": "brain_topic_gen", "id": "hashnode", "work": "hashnode", "detail": "brain ne bilkul naye topics bane: How a solo creator used AI-powered micro SaaS tool", "ts": "2026-12-26T14:11:40Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: How a solo creator used AI-powered micro SaaS tool - 6h window, sab content works isko use karenge", "ts": "2026-12-26T14:11:40Z"}
-{"type": "reserve_bank2_used", "id": "anyapi", "work": "anyapi", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2026-12-26T14:14:08Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: How a solo creator used AI-powered micro SaaS tools to gener) - post BLOCK", "ts": "2026-12-26T14:14:08Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How a solo creator used AI-powered micro SaaS tool", "ts": "2026-12-26T14:14:08Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How a solo creator used AI-powered micro SaaS tool", "ts": "2026-12-26T14:14:08Z"}
-{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-26T14:14:08Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-26T14:14:08Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-26T14:14:08Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T14:14:09Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T14:14:09Z"}
-{"type": "topic_refetch", "id": "hashnode", "work": "hashnode", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-26T14:14:09Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: king movie sequence removed - 6h window, sab content works isko use karenge", "ts": "2026-12-26T14:14:09Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:15:00Z"}
-{"type": "runs", "id": "tick budget se kata (420s): hashnode — 299s retry backoff", "work": "tick budget se kata (420s): hashnode — 299s retry backoff", "detail": "", "ts": "2026-12-26T14:17:35Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:18:59Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:19:27Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2966 -> 2966 chars)", "ts": "2026-12-26T14:19:27Z"}
-{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: king movie sequence removed) - post BLOCK", "ts": "2026-12-26T14:19:28Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: king movie sequence removed", "ts": "2026-12-26T14:19:28Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): king movie sequence removed", "ts": "2026-12-26T14:19:28Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-26T14:19:28Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-26T14:19:28Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-26T14:19:28Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T14:19:28Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T14:19:28Z"}
-{"type": "topic_refetch", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-26T14:19:28Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:20:25Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:20:50Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2817 -> 2754 chars)", "ts": "2026-12-26T14:20:50Z"}
-{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: The Pillars of Cryptographic Security [cybersecurity]) - post BLOCK", "ts": "2026-12-26T14:20:50Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): The Pillars of Cryptographic Security [cybersecuri", "ts": "2026-12-26T14:20:50Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-26T14:20:50Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-26T14:20:50Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-26T14:20:51Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T14:20:51Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T14:20:51Z"}
-{"type": "evergreen_topic", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "work ke evergreen topics me se naya: Best AI tools deals", "ts": "2026-12-26T14:20:51Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:21:18Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:21:42Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3535 -> 2803 chars)", "ts": "2026-12-26T14:21:42Z"}
-{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: Book deals for creators) - post BLOCK", "ts": "2026-12-26T14:21:42Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Book deals for creators", "ts": "2026-12-26T14:21:42Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-26T14:21:42Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-26T14:21:42Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-26T14:21:42Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T14:21:42Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T14:21:43Z"}
-{"type": "evergreen_topic", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "work ke evergreen topics me se naya: Best AI tools deals", "ts": "2026-12-26T14:21:43Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:22:42Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:23:06Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3922 -> 2826 chars)", "ts": "2026-12-26T14:23:06Z"}
-{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: Automation gear picks) - post BLOCK", "ts": "2026-12-26T14:23:06Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Automation gear picks", "ts": "2026-12-26T14:23:06Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-26T14:23:06Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-26T14:23:06Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-26T14:23:06Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T14:23:06Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T14:23:06Z"}
-{"type": "topic_refetch", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-26T14:23:07Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:24:03Z"}
-{"type": "runs", "id": "tick budget se kata (420s): affiliate_deals — 299s retry backoff", "work": "tick budget se kata (420s): affiliate_deals — 299s retry backoff", "detail": "", "ts": "2026-12-26T14:24:35Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-26T14:25:08Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-26T14:25:08Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T14:25:08Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T14:25:08Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: everton vs sunderland - 6h window, sab content works isko use karenge", "ts": "2026-12-26T14:25:19Z"}
-{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-26T14:25:26Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:26:15Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:27:12Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3317 -> 3016 chars)", "ts": "2026-12-26T14:27:12Z"}
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: everton vs sunderland) - post BLOCK", "ts": "2026-12-26T14:27:12Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: everton vs sunderland", "ts": "2026-12-26T14:27:12Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): everton vs sunderland", "ts": "2026-12-26T14:27:12Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:27:34Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-26T14:27:34Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:28:06Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-26T14:28:06Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:29:05Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-26T14:29:05Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:30:07Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-26T14:30:07Z"}
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-26T14:34:22Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-26T14:34:22Z"}
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-26T14:35:09Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-26T14:35:09Z"}
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-26T14:35:57Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-26T14:35:57Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:36:55Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-26T14:36:55Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: ipswich town vs brentford - 6h window, sab content works isko use karenge", "ts": "2026-12-26T14:36:58Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:37:19Z"}
-{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2026-12-26T14:40:56Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-26T14:40:56Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: ipswich town vs brentford) - post BLOCK", "ts": "2026-12-26T14:40:56Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: ipswich town vs brentford", "ts": "2026-12-26T14:40:56Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ipswich town vs brentford", "ts": "2026-12-26T14:40:56Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:41:22Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2026-12-26T14:41:22Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:42:23Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-26T14:42:23Z"}
-{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2026-12-26T14:43:02Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:43:21Z"}
-{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2026-12-26T14:43:21Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:43:50Z"}
-{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-26T14:43:50Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:44:22Z"}
-{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2026-12-26T14:44:22Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T14:44:52Z"}
-{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2026-12-26T14:44:52Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 15/40, queue total 6, bank total 1", "ts": "2026-12-26T14:45:08Z"}
-{"type": "ready_slot_stale", "id": "hashnode", "work": "hashnode", "detail": "slot content purana ho chuka - discard, fresh generate: Free Coffee for Anyone Who Doesn't Ask [discuss]", "ts": "2026-12-26T14:45:39Z"}
-{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 1/6", "ts": "2026-12-26T14:45:39Z"}
-{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 2/6", "ts": "2026-12-26T14:45:50Z"}
-{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 3/6", "ts": "2026-12-26T14:45:53Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-26T14:58:05Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-26T14:58:06Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T14:58:06Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T14:58:06Z"}
 {"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Your AI Agent Isn’t Working for You - The Atlantic - 6h window, sab content works isko use karenge", "ts": "2026-12-26T14:58:13Z"}
@@ -398,3 +279,122 @@
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:34:39Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-26T17:34:39Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/30, queue total 0, bank total 0", "ts": "2026-12-26T17:38:42Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "21 campaigns live, 0 naye, 16 bade-budget", "ts": "2026-12-26T17:38:50Z"}
+{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-26T17:38:56Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "23 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 15, 'twitch': 1}, searches=1", "ts": "2026-12-26T17:39:07Z"}
+{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-26T17:39:25Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-26T17:39:26Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-26T17:39:26Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T17:39:26Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T17:39:26Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:39:47Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-26T17:44:26Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-26T17:44:30Z"}
+{"type": "campaign_join", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "campaign topic: west ham vs norwich city", "ts": "2026-12-26T17:45:10Z"}
+{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; embed-video-dl https://skills.sh/bearmancer/skills/e", "ts": "2026-12-26T17:45:10Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:45:31Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:45:48Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2758 -> 2671 chars)", "ts": "2026-12-26T17:45:48Z"}
+{"type": "gate_reject", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "final gate reject (topic: west ham vs norwich city) - post BLOCK", "ts": "2026-12-26T17:45:48Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: west ham vs norwich city", "ts": "2026-12-26T17:45:48Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): west ham vs norwich city", "ts": "2026-12-26T17:45:48Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: If AI is so good, why is no one using it? | Eduard - 6h window, sab content works isko use karenge", "ts": "2026-12-26T17:45:49Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:46:45Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:47:02Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2776 -> 2692 chars)", "ts": "2026-12-26T17:47:02Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: If AI is so good, why is no one using it? | Eduardo Porter -) - post BLOCK", "ts": "2026-12-26T17:47:02Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: If AI is so good, why is no one using it? | Eduard", "ts": "2026-12-26T17:47:02Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): If AI is so good, why is no one using it? | Eduard", "ts": "2026-12-26T17:47:02Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-26T17:47:02Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: GMP AI in 2026: The Rulebook Started to Arrive and - 6h window, sab content works isko use karenge", "ts": "2026-12-26T17:47:02Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:47:56Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:48:19Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2865 -> 2688 chars)", "ts": "2026-12-26T17:48:19Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: GMP AI in 2026: The Rulebook Started to Arrive and the First) - post BLOCK", "ts": "2026-12-26T17:48:19Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: GMP AI in 2026: The Rulebook Started to Arrive and", "ts": "2026-12-26T17:48:19Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): GMP AI in 2026: The Rulebook Started to Arrive and", "ts": "2026-12-26T17:48:19Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-26T17:48:19Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: The Grug Brained Developer (2022) - 6h window, sab content works isko use karenge", "ts": "2026-12-26T17:48:19Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:49:11Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:49:35Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3032 -> 2865 chars)", "ts": "2026-12-26T17:49:35Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: The Grug Brained Developer (2022)) - post BLOCK", "ts": "2026-12-26T17:49:35Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: The Grug Brained Developer (2022)", "ts": "2026-12-26T17:49:35Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): The Grug Brained Developer (2022)", "ts": "2026-12-26T17:49:35Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-26T17:49:35Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Everyone is building something and no one is using - 6h window, sab content works isko use karenge", "ts": "2026-12-26T17:49:35Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:50:32Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:51:01Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2877 -> 2841 chars)", "ts": "2026-12-26T17:51:01Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: Everyone is building something and no one is using anything) - post BLOCK", "ts": "2026-12-26T17:51:01Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Everyone is building something and no one is using", "ts": "2026-12-26T17:51:01Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Everyone is building something and no one is using", "ts": "2026-12-26T17:51:01Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-26T17:51:01Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: charalampos kostoulas - 6h window, sab content works isko use karenge", "ts": "2026-12-26T17:51:01Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:51:25Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:51:47Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3670 -> 3426 chars)", "ts": "2026-12-26T17:51:47Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: charalampos kostoulas) - post BLOCK", "ts": "2026-12-26T17:51:47Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: charalampos kostoulas", "ts": "2026-12-26T17:51:47Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): charalampos kostoulas", "ts": "2026-12-26T17:51:47Z"}
+{"type": "gate_bridge_stop", "id": "devto", "work": "devto", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-26T17:51:47Z"}
+{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: Nobody Talks About How Lonely It Feels to Build So - 6h window, sab content works isko use karenge", "ts": "2026-12-26T17:51:47Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:52:15Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:52:33Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2864 -> 2856 chars)", "ts": "2026-12-26T17:52:33Z"}
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: Nobody Talks About How Lonely It Feels to Build Something Fr) - post BLOCK", "ts": "2026-12-26T17:52:33Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Nobody Talks About How Lonely It Feels to Build So", "ts": "2026-12-26T17:52:33Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Nobody Talks About How Lonely It Feels to Build So", "ts": "2026-12-26T17:52:33Z"}
+{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-26T17:52:33Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-26T17:52:33Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-26T17:52:33Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T17:52:33Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T17:52:33Z"}
+{"type": "evergreen_topic", "id": "bluesky", "work": "bluesky", "detail": "work ke evergreen topics me se naya: AI agents", "ts": "2026-12-26T17:52:33Z"}
+{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: AI agents - 6h window, sab content works isko use karenge", "ts": "2026-12-26T17:52:33Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:53:24Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:53:46Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2890 -> 2835 chars)", "ts": "2026-12-26T17:53:46Z"}
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: AI agents) - post BLOCK", "ts": "2026-12-26T17:53:46Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI agents", "ts": "2026-12-26T17:53:46Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI agents", "ts": "2026-12-26T17:53:46Z"}
+{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-26T17:53:46Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-26T17:53:47Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-26T17:53:47Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T17:53:47Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T17:53:47Z"}
+{"type": "evergreen_topic", "id": "bluesky", "work": "bluesky", "detail": "work ke evergreen topics me se naya: Automation tips", "ts": "2026-12-26T17:53:47Z"}
+{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: Automation tips - 6h window, sab content works isko use karenge", "ts": "2026-12-26T17:53:47Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:54:11Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:55:04Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3249 -> 3219 chars)", "ts": "2026-12-26T17:55:04Z"}
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: Automation tips) - post BLOCK", "ts": "2026-12-26T17:55:04Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Automation tips", "ts": "2026-12-26T17:55:04Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Automation tips", "ts": "2026-12-26T17:55:04Z"}
+{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-26T17:55:04Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-26T17:55:04Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-26T17:55:04Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T17:55:04Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T17:55:04Z"}
+{"type": "evergreen_topic", "id": "bluesky", "work": "bluesky", "detail": "work ke evergreen topics me se naya: Earning online", "ts": "2026-12-26T17:55:05Z"}
+{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: Earning online - 6h window, sab content works isko use karenge", "ts": "2026-12-26T17:55:05Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:55:31Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:56:25Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3190 -> 3158 chars)", "ts": "2026-12-26T17:56:25Z"}
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: Earning online) - post BLOCK", "ts": "2026-12-26T17:56:25Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Earning online", "ts": "2026-12-26T17:56:25Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Earning online", "ts": "2026-12-26T17:56:25Z"}
+{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-26T17:56:25Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-26T17:56:25Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-26T17:56:25Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T17:56:25Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T17:56:25Z"}
+{"type": "topic_refetch", "id": "bluesky", "work": "bluesky", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-26T17:56:26Z"}
+{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: ₹6.39 crore salary, hundreds of applicants a week; - 6h window, sab content works isko use karenge", "ts": "2026-12-26T17:56:26Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:56:49Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T17:57:03Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2384 -> 2342 chars)", "ts": "2026-12-26T17:57:03Z"}
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: ₹6.39 crore salary, hundreds of applicants a week; yet these) - post BLOCK", "ts": "2026-12-26T17:57:03Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: ₹6.39 crore salary, hundreds of applicants a week;", "ts": "2026-12-26T17:57:03Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ₹6.39 crore salary, hundreds of applicants a week;", "ts": "2026-12-26T17:57:03Z"}
+{"type": "gate_bridge_stop", "id": "bluesky", "work": "bluesky", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-26T17:57:03Z"}

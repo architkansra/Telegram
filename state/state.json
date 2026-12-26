@@ -4,10 +4,10 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798293929.9801204,
+    "social": 1798307110.5036986,
     "article": 1798300825.5296779,
-    "devto": 1798292244.7130675,
-    "bluesky": 1798292244.7130675,
+    "devto": 1798307507.7657056,
+    "bluesky": 1798307823.693595,
     "hashnode": 1798296339.6798122,
     "mastodon": 1798294235.244628,
     "nostr": 1798302520.3732474,
@@ -16,7 +16,7 @@
     "telegram_channel": 1798296339.6798122,
     "affiliate_deals": 1798296339.6798122,
     "telegraph": 1798302520.3732474,
-    "stars_paid_media": 1798284426.3396204,
+    "stars_paid_media": 1798307148.9460735,
     "wordpress": 1798261789.5170805,
     "buttondown": 1798261789.5170805,
     "star_subscriptions": 1798255812.928416,
@@ -29,22 +29,17 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "0840316fcfd6b8edac9956d31be902939c76871a",
+  "last_commit": "7775990364a0c37625d47e49b9af419ffff63736",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "west ham vs norwich city",
-    "until": 1798319266.3956027,
-    "started_by": "hashnode",
+    "topic": "\u20b96.39 crore salary, hundreds of applicants a week; yet these AI jobs still can\u2019t find enough takers \u2014 Here\u2019s why - Livemint",
+    "until": 0,
+    "started_by": "bluesky",
     "used_by": [
-      "hashnode",
-      "devto",
-      "telegraph"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
-    "opus-disagreed-with-my-decisions-changed-my-project-and-lied": 1798220477.8583696,
-    "the-grug-brained-developer-2022": 1798220763.3123107,
-    "ai-santa-chatbots-becoming-a-holiday-trend-nbc-news": 1798221421.6408513,
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798224908.967719,
     "suspected-ai-hack-compromises-data-of-860-000-travellers-to-": 1798225980.9274085,
     "pope-leo-laments-darkness-of-wars-and-warns-of-ai-risks-in-c": 1798228810.0318284,
@@ -112,7 +107,18 @@
     "everton-vs-sunderland": 1798295232.9349558,
     "your-ai-agent-isn-t-working-for-you-the-atlantic": 1798297273.0282176,
     "meta-spends-over-100-million-a-year-on-news-for-ai-what-is-j": 1798298739.0507264,
-    "a-small-sporting-goods-company-embraces-an-ai-first-culture-": 1798304762.571536
+    "a-small-sporting-goods-company-embraces-an-ai-first-culture-": 1798304762.571536,
+    "west-ham-vs-norwich-city": 1798307148.9438927,
+    "if-ai-is-so-good-why-is-no-one-using-it-eduardo-porter-the-g": 1798307222.646558,
+    "gmp-ai-in-2026-the-rulebook-started-to-arrive-and-the-first-": 1798307299.88925,
+    "the-grug-brained-developer-2022": 1798307375.0425754,
+    "everyone-is-building-something-and-no-one-is-using-anything": 1798307461.3823483,
+    "charalampos-kostoulas": 1798307507.7519836,
+    "nobody-talks-about-how-lonely-it-feels-to-build-something-fr": 1798307553.1967058,
+    "ai-agents": 1798307626.9951482,
+    "automation-tips": 1798307704.149978,
+    "earning-online": 1798307785.601192,
+    "6-39-crore-salary-hundreds-of-applicants-a-week-yet-these-ai": 1798307823.691301
   },
   "warmup": {
     "last_run": "2026-12-26 17:38",
@@ -360,11 +366,14 @@
   "today": {
     "date": "2026-12-26",
     "counts": {
-      "social": 3,
+      "social": 4,
       "article": 3,
       "pinterest": 1,
       "medium": 1,
-      "mastodon": 1
+      "mastodon": 1,
+      "stars_paid_media": 1,
+      "devto": 1,
+      "bluesky": 1
     },
     "posted": {
       "article": 3
@@ -376,13 +385,11 @@
       "article": "2026-12-26T16:00:24Z"
     }
   },
-  "heartbeat": 1798303847.0472162,
+  "heartbeat": 1798306724.5969634,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798254849.795289,
     "telegraph": 1798301545.5761898,
-    "stars_paid_media": 1798213378.7358007,
-    "bluesky": 1798216422.0201545,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444
