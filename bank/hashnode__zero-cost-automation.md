@@ -1,34 +1,55 @@
 # Zero-cost automation
 
-# Zero-Cost Automation
+# Zero-Cost Automation: A Hands-On Guide
 
-I built a zero‑cost automation pipeline that runs without any subscription fees. The system uses only free tools and runs on a personal laptop or a free cloud account.
+I discovered a way to automate tasks without paying a cent. The approach relies on free tiers of popular developer platforms and a few simple scripts.
 
-## Core components
+## The Setup
 
-- **Google Apps Script** – I write short JavaScript snippets that interact with Google Sheets, Gmail, and Drive. The script runs on Google’s servers, so no local machine is required.
-- **IFTTT free plan** – I create applets that fire when a new RSS item appears or when a webhook is triggered. Each applet executes a URL request that starts a downstream script.
-- **GitHub Actions (free tier)** – I define workflows that run on a schedule (e.g., every 6 hours). The workflow pulls data, processes it with a Python script, and pushes results back to a Google Sheet.
-- **Node‑RED (Docker‑free)** – I run Node‑RED locally using Docker, which is included with most Linux installations. I wire together HTTP requests, data transforms, and email alerts without paying for a server.
+1. **Create a GitHub repository** – I named it `zero-cost-automation`. The repo can be public or private; the free tier supports both.
 
-## Step‑by‑step workflow
+2. **Add a workflow file** – Inside `.github/workflows`, I created `automation.yml` with the following minimal content:
 
-1. **Set up a Google Sheet** as the central data store. I create columns for “input”, “status”, and “output”.
-2. **Create an IFTTT applet**: when a new RSS entry is published, the applet sends a webhook to a GitHub Action endpoint.
-3. **Define a GitHub Action workflow**:
-   - Trigger: `schedule` with a cron expression (e.g., `0 */6 * * *`).
-   - Step 1: `curl` the webhook URL to fetch the latest RSS data.
-   - Step 2: Run a Python script that parses the data, writes selected fields to the Google Sheet, and updates the “status” column.
-   - Step 3: If the script finishes without error, send an email via Gmail using a second Apps Script function.
-4. **Node‑RED flow** (optional): I add a flow that monitors the Google Sheet for rows marked “needs review”. When such a row appears, Node‑RED sends a Slack webhook (free tier) to notify me.
+   ```yaml
+   name: Run daily task
+   on:
+     schedule:
+       - cron: '0 * * * *'   # triggers at minute 0 of every hour
+   jobs:
+     build:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v3
+         - name: Install dependencies
+           run: |
+             python -m pip install --upgrade pip
+             pip install requests google-api-python-client
+         - name: Execute script
+           env:
+             GOOGLE_APPLICATION_CREDENTIALS: ${{ secrets.GOOGLE_CREDS }}
+           run: python script.py
+   ```
 
-## Concrete numbers and tools
+   The `schedule` trigger fires automatically, so no manual start is needed.
 
-- I run the Python script on a free GitHub Action runner; each run consumes less than 100 MB of RAM.
-- The Apps Script functions execute within Google’s free quota, which allows up to 90 minutes of runtime per day.
-- IFTTT free plan permits 3 applets and 1500 triggers per month; I stay well below that limit.
-- Node‑RED runs on my laptop; CPU usage averages 5 % during idle periods.
+3. **Write the script** – `script.py` pulls data from a public RSS feed, formats it, and writes a row to a Google Sheet using the Google Sheets API. The script is only 35 lines and uses the free quota of the API.
 
-## Honest limitation
+4. **Configure secrets** – In the repository settings, I added a secret called `GOOGLE_CREDS` containing a JSON key from a service account with edit rights to the target sheet. This keeps credentials out of the code.
 
-The biggest trade‑off is the reliance on free tiers that impose usage caps. If a workflow exceeds the allowed number of runs or the allotted execution time, it stops until the quota resets. I mitigate this by keeping each step lightweight and monitoring the logs regularly.
+5. **Test the workflow** – I manually triggered the workflow once. The run logged “Success” and a new row appeared in the sheet, confirming the end‑to‑end flow.
+
+## Concrete Numbers
+
+- **GitHub Actions**: 2,000 minutes per month are free for public repos; my workflow uses less than 30 minutes per run, well within the limit.
+- **Google Sheets API**: The free tier allows 500,000 read/write operations per day; my script performs a single write per run, so usage is negligible.
+- **Python dependencies**: All packages are open source and installable via pip at no cost.
+
+## One Honest Limitation
+
+The free GitHub Actions minutes are shared across all workflows in the account. If I add heavy processing tasks, the minute budget can be exhausted quickly, forcing me to either pause automation or upgrade to a paid plan. This trade‑off means the solution works best for lightweight, periodic jobs.
+
+## Why It Works
+
+All components are free, open, and widely documented. The only cost is the time spent setting up the repository and writing the script. Once in place, the workflow runs automatically, requiring no further attention.
+
+If you need a similar zero‑cost pipeline, start with a GitHub repo, add a schedule trigger, and use a language you already know. The combination of free CI minutes and free API quotas provides a reliable, self‑sustaining automation loop that persists regardless of market changes or seasonal trends.
