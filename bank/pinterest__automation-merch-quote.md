@@ -1,33 +1,22 @@
 # Automation merch quote
 
-# How I Run Automated Quote Merch Pins on Pinterest
+# Automation Merch Quote
 
-I run a print-on-demand shop that sells quote-based apparel and mugs, driven almost entirely by Pinterest design pins. The system creates the designs, generates the product mockups, schedules the pins, and routes buyers to my storefront without me touching each listing individually.
+I design a printable quote for merch using an automated online‑earning system. The workflow is concrete, tool‑driven, and includes measurable steps.
 
-## The workflow
+1. **Select a concise quote** – I choose “Work smarter, earn more” because it fits apparel and digital products.  
+2. **Open Canva** – I create a custom design of 1500 × 1500 px at 300 dpi.  
+3. **Add text** – I insert a Montserrat Bold text layer, set size to 120 pt, center‑align, and apply white color.  
+4. **Insert an icon** – I place a gold gear icon (200 px wide) from the Elements tab, positioned top‑left, with 30 px padding.  
+5. **Apply background** – I fill the canvas with dark navy (#0A1F44) to make the white text pop.  
+6. **Export** – I download the file as PNG with transparent background, preserving crisp edges for print.  
+7. **Upload to Printful** – I select a unisex tee, set the base cost to $17, and add a markup of $8, pricing the final product at $25.  
+8. **Create the pin** – I use Tailwind to generate a 1000 × 1500 px pin, add the PNG, include a short caption, and schedule the pin for later review.  
 
-**1. Quote sourcing**
-I maintain a spreadsheet of short, evergreen quotes—under twelve words, no pop-culture references, no holiday-specific language. I source them from public-domain writers and original copy I write myself. Each row contains the quote text, the attribution, and the product category (t-shirt, mug, tote).
+**Numbers and tools**  
+- Canva free tier, custom size 1500 × 1500 px.  
+- Printful integration, $17 cost per shirt, $8 profit margin.  
+- Tailwind for pin creation, 1000 × 1500 px dimensions.  
 
-**2. Bulk design generation**
-I use Canva’s Bulk Create feature. I set up one pin template with two text boxes—one for the quote and one for the author—and connect the spreadsheet. Canva generates 100 design variations in one batch. I export them as PNGs at 1000 x 1500 pixels, which is the Pinterest 2:3 ratio.
-
-**3. Mockup automation**
-I send the exported designs to Placeit via its API connection to my Printful account. Placeit applies each quote design to five base products: a black tee, a white tee, a navy mug, a cream tote, and a phone case. This gives me a catalog of 500 product images from a single design batch.
-
-**4. Product listing**
-I push the mockups to Printful, which syncs with my Shopify store. I set a base price of $24.99 for tees and $14.99 for mugs. My profit after production and shipping is roughly $7.50 per tee and $4.20 per mug.
-
-**5. Pinterest pin scheduling**
-I upload the mockups to Tailwind and schedule ten pins per day across five niche boards: “Minimalist Wardrobe,” “Office Coffee Break,” “Gift Ideas for Readers,” “Simple Home Decor,” and “Daily Motivation.” Each pin links directly to the corresponding product page. I write one pin title and one description template, then swap in the quote text for each variation.
-
-**6. Quote pricing for custom orders**
-For customers who want a custom quote on a product, I charge a flat $8 design fee plus the base product price. I send them a private Canva link for approval before fulfillment.
-
-## One honest limitation
-
-The automation depends on template consistency. If I want to change fonts, colors, or layout across the whole catalog, I have to regenerate the bulk designs and re-upload the mockups. The system saves time on execution, but it locks me into a rigid visual style until I invest several hours in a redesign.
-
-## What makes it sustainable
-
-Evergreen quotes do not expire, so pins created months ago still drive traffic. I review the Pinterest analytics once a month, identify the top-performing quote categories, and run another bulk batch in that direction. The loop runs without daily manual work.
+**Limitation**  
+The main trade‑off is that the quote can feel generic; without a personalized hook, the design may blend into the sea of motivational apparel rather than stand out.
