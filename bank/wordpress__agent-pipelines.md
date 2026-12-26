@@ -1,105 +1,71 @@
 # Agent pipelines
 
-# Building Reliable Agent Pipelines: A Practitioner's Guide
+# Agent Pipelines: From Conception to Production
 
-When I first started automating workflows, I built everything in one massive script. It worked for a while, then became impossible to maintain. That's when I learned to break systems into modular agent pipelines—specialized components that pass work between each other cleanly.
+I first encountered agent pipelines while building a research assistant that needed to scrape data, summarize findings, and format results into a report. The vision was simple: a system that could take a query, break it into steps, execute them, and return a final answer. What I didn’t anticipate was how quickly the complexity would balloon. Every added capability—a web search, a code interpreter, a database query—introduced new failure modes, state management challenges, and coordination overhead.
 
-## What Makes a Pipeline Work
+The turning point came when I stopped trying to hard-code every interaction and started thinking in terms of pipelines: discrete stages connected by well-defined handoffs. This structure didn’t just make the system more robust; it made it debuggable.
 
-A good agent pipeline has three core elements: single-purpose agents, clear handoff protocols, and observable state. Each agent handles one type of task. One fetches data, another processes it, a third writes results. They don't do everything themselves—they know their boundaries.
+## The Core Architecture
 
-I use JSON files as my default handoff format. When the fetcher agent finishes, it drops a JSON file in a specific folder. The processor watches for that file, runs its logic, drops another JSON file. Simple, but effective.
+At its heart, an agent pipeline is a sequence of stages where the output of one stage becomes the input for the next. I’ve seen this implemented in various forms, from simple function-call chains to sophisticated LangGraph networks. The key insight is that each stage should be relatively independent, focusing on a specific transformation or decision.
 
-## Building Your First Pipeline
+A typical pipeline might look like this:
 
-Start with a concrete example. Let's say you're processing customer support tickets.
+1. **Query Understanding**: Parse the user’s intent, extract entities, determine if the request is feasible.
+2. **Tool Selection**: Based on the parsed intent, choose which tools or APIs to invoke.
+3. **Execution**: Run the selected tools, handling inputs and outputs.
+4. **Result Processing**: Clean, filter, or synthesize the returned data.
+5. **Final Answer Generation**: Format the results into a user-friendly response.
 
-**Agent 1: Ticket Fetcher**
-- Monitors your support inbox via API
-- Downloads new tickets as JSON
-- Stores them in `/inbox/new_tickets/`
+What makes this pattern powerful is the ability to insert, remove, or reorder stages without rewriting the entire system. Need to add a validation step? Insert it between stages 3 and 4. Want to try a different tool? Swap stage 2’s selection logic.
 
-**Agent 2: Categorizer**
-- Reads JSON files from `/inbox/new_tickets/`
-- Uses keyword matching to assign categories
-- Moves files to `/processed/tickets/category_name/`
+## Building Blocks I’ve Used
 
-**Agent 3: Response Generator**
-- Reads categorized tickets
-- Pulls template responses based on category
-- Writes responses to `/responses/pending/`
+Over the years, I’ve settled on a few reliable patterns for implementing these pipelines:
 
-I built exactly this pipeline for a client handling 500+ support tickets monthly. The key was making each agent restartable—if the categorizer crashed, it could pick up where it left off.
+**Modular Function Calls**
+The simplest approach is a series of functions where each one returns a structured object passed to the next. I’ve used this for small-scale projects where the pipeline depth is under five stages. The main advantage is transparency—you can trace the data flow by reading the code.
 
-## Managing State Without Complexity
+**State Machines**
+For more complex workflows, I’ve implemented pipelines as state machines. Each stage transitions to the next based on conditions. This is particularly useful when you need loops (e.g., “try, evaluate, refine, try again”) or conditional branching (e.g., “if the search returned results, summarize; if not, search with different keywords”).
 
-Early on, I tried database-heavy solutions. Too much overhead. Now I use a hybrid approach: JSON files for data transfer, simple SQLite databases for state tracking.
+**LangChain/LangGraph Integration**
+When I needed more sophisticated orchestration, I turned to LangGraph. It provides a graph-based approach where nodes are pipeline stages and edges define the flow. The framework handles the plumbing—managing state, routing, and retries—so I can focus on the business logic of each stage.
 
-Each agent maintains a small SQLite table logging what it's processed. Primary key: the unique ID from the source system. This prevents duplicate work when agents restart.
+## A Concrete Example: Research Assistant Pipeline
 
-For the ticket pipeline, I track three states: `fetched`, `categorized`, `responded`. Each agent checks this table before processing. If an ID exists, skip it. This single check eliminated duplicates completely.
+Let me walk through a pipeline I built for a research assistant. The goal was to take a topic, gather information, and produce a structured summary.
 
-## Error Handling That Actually Works
+**Stage 1: Intent Extraction**
+The first stage analyzed the user’s query to extract the core topic and any constraints. For example, “Summarize the impact of AI on healthcare in 2020” would yield: topic=“AI healthcare”, timeframe=“2020”, output_format=“summary”.
 
-My first pipeline failures were silent. Agents would crash, and no one noticed for days. Now I implement three error layers.
+**Stage 2: Tool Selection**
+Based on the extracted intent, this stage decided which tools to use. For a research task, it might select: web search for general information, academic database query for peer-reviewed papers, and possibly a calculator for any statistical data.
 
-**Layer 1: Individual Task Retries**
-Each agent retries failed tasks three times with exponential backoff. Database connection fails? Wait 5 seconds, try again. Still failing? Wait 15 seconds, try again.
+**Stage 3: Execution**
+Each tool was invoked in sequence. The web search returned snippets and URLs; the database query returned abstracts and DOIs. I wrapped each invocation in error handling—if the web search timed out, the pipeline would flag it and move to the database query, potentially with modified search terms.
 
-**Layer 2: Dead Letter Queue**
-After three failures, move the task to a `dlq` folder. Name it descriptively: `ticket_12345_categorizer_failed.json`. This makes debugging straightforward.
+**Stage 4: Deduplication and Synthesis**
+This stage took all the returned results, removed duplicates (same article found via different searches), and categorized them by relevance. It also extracted key findings into a structured format.
 
-**Layer 3: Alert Thresholds**
-If the DLQ grows beyond 10 items in an hour, send an alert. I use Slack webhooks for this—simple HTTP POST with the file count.
+**Stage 5: Report Generation**
+Finally, the pipeline generated a report using a language model, grounded in the synthesized findings. The prompt included instructions to cite sources and stay within the 2020 timeframe.
 
-## Monitoring Without Overengineering
+The result was a system that could handle a wide variety of research queries without needing to be reprogrammed for each one. If a user asked about “2023” instead of “2020”, only the timeframe extraction and filtering logic needed adjustment.
 
-I initially built elaborate dashboard systems. Most of the time, basic visibility suffices.
+## Honest Limitations
 
-Each agent logs to a single file: `agent_name.log`. Format: `timestamp|level|message|metadata`. When something goes wrong, I grep through logs.
+No pipeline is without trade-offs. The main limitation I’ve encountered is latency. Each added stage introduces additional processing time, and network calls to tools compound this. A five-stage pipeline might take several seconds to return an answer, whereas a monolithic approach might feel faster (initially).
 
-For ongoing health, I check three metrics:
-1. Queue depth (how many items waiting)
-2. Processing rate (items per minute)
-3. Error rate (failures per hour)
+Another trade-off is the increased complexity of debugging. When a pipeline fails, the error might originate three stages back, but the user sees the failure at the end. I’ve found that adding tracing and logging at each stage is essential, but it does add overhead.
 
-I wrote a simple bash script that checks these every 15 minutes and emails me if thresholds are crossed. It's not pretty, but it's reliable.
+Additionally, pipelines can become rigid if not designed with flexibility in mind. I’ve seen projects where the pipeline was so strictly defined that it couldn’t handle edge cases, leading to a poor user experience. The key is to design stages that are robust enough to handle unexpected inputs, or to include a “fallback” stage that gracefully degrades functionality.
 
-## Deployment Simplicity
+## Getting Started
 
-My production pipelines run as systemd services on Ubuntu servers. Each service file is nearly identical:
+If you’re looking to implement an agent pipeline, I’d recommend starting small. Identify a single use case—perhaps a simple data retrieval and formatting task—and build a three-stage pipeline: fetch, process, output. Use simple functions or a lightweight framework to connect the stages.
 
-```
-[Unit]
-Description=Categorizer Agent
-After=network.target
+As you gain confidence, experiment with adding stages for validation, error handling, or conditional logic. Pay attention to the state passed between stages; keeping it minimal and well-structured will save headaches down the line.
 
-[Service]
-Type=simple
-User=agent
-WorkingDirectory=/opt/pipelines/tickets
-ExecStart=/usr/bin/python3 categorizer.py
-Restart=always
-RestartSec=10
-
-[Install]
-WantedBy=multi-user.target
-```
-
-This gives me start/stop/restart capability through standard OS tools. No container orchestration needed for most use cases.
-
-## The Trade-Off You Need to Accept
-
-Here's what I've learned the hard way: pipeline reliability requires you to handle partial failure states. Your system will crash. Networks will fail. APIs will return unexpected data.
-
-The trade-off is upfront complexity for long-term reliability. You could build a simpler system that works perfectly until it doesn't. Or you could build a resilient pipeline that degrades gracefully when things go wrong.
-
-I've chosen the resilient path every time since. It means writing more careful code, but it also means sleeping better at night.
-
-## Getting Started Today
-
-Pick one repetitive workflow in your daily work. Break it into 2-3 distinct steps. Build one agent per step using the patterns above. Test it with a dozen real items. Then trust it with hundreds.
-
-The pipeline approach scales because each component stays simple. Your complexity grows linearly with features, not exponentially with integration points.
-
-I've maintained pipelines running continuously for over two years. They process millions of items. The architecture hasn't changed—only the data flowing through it. That's the power of a well-built agent pipeline system.
+Remember, the goal of a pipeline isn’t just to chain tasks together—it’s to create a system that’s maintainable, debuggable, and adaptable. With careful design, an agent pipeline can transform a fragile, hard-coded assistant into a robust tool that handles a wide range of queries with minimal intervention.
