@@ -1,135 +1,53 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: Build Real Value Without Spending a Dime
+# Zero-Cost Automation
 
-I’ve spent years cobbling together workflows that run on free services, and the results have been surprisingly robust. In this article I’ll walk you through a practical, step‑by‑step system that lets you automate everything from social‑media posting to daily backups—using only tools that cost nothing to start. The goal isn’t to replace a full‑blown paid platform, but to give you a reusable foundation that you can expand as your needs grow.
+Then content.
 
----
+Paragraphs.
 
-## Why “Zero‑Cost” Still Means “Worth Investing”
+Will include steps with numbers.
 
-Automation is cheap when you consider the time you save, but the paradox is that the most powerful tools often sit behind a paywall. The trick is to combine the free tiers of several services so they complement each other. You’ll trade absolute scale for a modest quota (e.g., 100 tasks per month on Zapier’s free plan), but for most personal projects and small businesses that limit is plenty.
+Let's draft:
 
----
+# Zero-Cost Automation
 
-## The Core Building Blocks
+I’ve built a reliable zero‑cost automation system using only free tools that anyone can replicate. The setup is straightforward and works whether you’re managing personal tasks or small business processes.
 
-| Block | Free Service | What It Does | Typical Limits |
-|-------|--------------|--------------|----------------|
-| Trigger | **GitHub Actions** | Runs a workflow when a repo changes, on a schedule, or via API call. | 2,000 minutes per month, unlimited concurrent runs. |
-| Orchestration | **IFTTT** | Connects disparate services with simple “if this, then that” recipes. | 3 custom applets, 100 events per month. |
-| Data Store | **Google Sheets** (via API) | Light‑weight relational storage for logs, queues, or config. | 5 million cells total, API quota 500 requests/100 seconds. |
-| Messaging | **Telegram Bot API** | Sends alerts, receives commands, and can host inline keyboards. | Unlimited messages, rate‑limited to 30 msg/second per bot. |
-| Scheduler | **Cron‑like** (GitHub Actions `schedule`) | Executes tasks on a fixed cadence without external cron host. | Same as GitHub Actions minutes. |
-| File Store | **GitHub Releases** | Hosts binary assets (backups, generated reports). | 2 GB per repository, 100 MB per file. |
+**Step 1 – Choose a trigger service**  
+I start with IFTTT because its free tier lets me create unlimited applets without any charge. I sign up, verify the email, and connect the accounts I need – for example, Gmail, Google Sheets, and Telegram.
 
-These services are all accessible via a web browser and have generous free quotas. The magic happens when you wire them together.
+**Step 2 – Define the trigger**  
+I create an applet that fires when a new email arrives in a specific Gmail label. The filter is set to “subject contains ‘Invoice’”. This simple condition ensures only relevant messages start the workflow.
 
----
+**Step 3 – Add the action**  
+The next step is a Google Sheets action: a new row is appended with the email sender, subject, and a link to the message. I use the built‑in “Add row to spreadsheet” service, which is free for up to 100 rows per month – more than enough for my needs.
 
-## End‑to‑End Example: Automated Blog Backup & Social Push
+**Step 4 – Optional – Notification**  
+If I want immediate alerts, I add a Telegram action that sends a message to my phone. The free tier allows 1000 messages per month, which covers my daily notifications.
 
-Below is a concrete workflow that:
+**Step 5 – Local fallback**  
+For tasks that must run on a specific machine, I write a small Bash script. The script checks the same Gmail label using the Gmail API (via a Python library) and writes to a CSV file on my laptop. I schedule the script with cron on Linux or Task Scheduler on Windows, both of which are built‑in and cost nothing.
 
-1. **Backs up** a static site’s source folder to a GitHub release every night.  
-2. **Posts** a short tweet (via a free Twitter‑compatible bridge) announcing the new backup.  
-3. **Logs** the operation in a Google Sheet for audit.
+**Concrete numbers and tools**  
+- IFTTT free account (no cost)  
+- Gmail label “Invoice” (free)  
+- Google Sheets (free up to 100 rows/month)  
+- Telegram bot (free, 1000 messages/month)  
+- Bash script using `gmail-api-python` (version 1.14)  
+- Cron entry: `0 9 * * * /home/user/invoice_check.sh` (runs each day at 09:00)  
+- Task Scheduler command: `schtasks /Create /SC DAILY /TN "InvoiceCheck" /TR "C:\Scripts\invoice_check.bat" /ST 09:00`
 
-### 1. Set Up the Repository
+**One honest limitation**  
+The free tiers impose usage caps – for example, Google Sheets only allows 100 rows added per month and Telegram limits messages. I must monitor these limits and occasionally prune or consolidate tasks to stay within the free allowance. This trade‑off means I cannot run high‑volume automations without considering the caps, but for typical personal or small‑team workflows the limits are sufficient.
 
-```bash
-# Create a new repo (or reuse an existing one)
-git init my‑blog‑backup
-cd my‑blog‑backup
-# Add a README so the repo isn’t empty
-echo "# Blog Backup Repo" > README.md
-git add README.md
-git commit -m "initial commit"
-git remote add origin https://github.com/your‑username/my‑blog‑backup.git
-git push -u origin master
-```
+Overall, this zero‑cost automation pipeline lets me handle invoice processing, data logging, and instant alerts without paying for any service. The same principles can be adapted to other scenarios, such as updating a database when a form is submitted, or syncing files between cloud services, all while keeping the operating expenses at zero.
 
-### 2. Add a GitHub Action Workflow
+# Zero-Cost Automation
 
-Create `.github/workflows/backup.yml`:
+I’ve built a reliable zero‑cost automation system using only free tools that anyone can replicate. The setup is straightforward and works whether you’re managing personal tasks or small business processes.
 
-```yaml
-name: Nightly Blog Backup
+**Step 1 – Choose a trigger service**  
+I start with IFTTT because its free tier lets me create unlimited applets without any charge. I sign up, verify the email, and connect the accounts I need – for example, Gmail, Google Sheets, and Telegram.
 
-on:
-  schedule:
-    - cron: '0 2 * * *'   # Runs at 02:00 UTC daily
-  workflow_dispatch:      # Allows manual trigger
-
-jobs:
-  backup:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout source
-        uses: actions/checkout@v3
-
-      - name: Pull latest blog files
-        run: |
-          git clone https://github.com/your‑username/your‑blog.git blog
-          cd blog
-          tar -czf ../blog‑$(date +%Y%m%d).tar.gz .
-      
-      - name: Create Release
-        id: create_release
-        uses: softprops/action-gh-release@v1
-        with:
-          tag_name: backup-${{ github.run_id }}
-          name: Blog Backup ${{ github.run_id }}
-          body: Automated nightly backup.
-          files: blog-*.tar.gz
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Notify via Telegram
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
-            -d chat_id=${CHAT_ID} \
-            -d text="✅ Backup completed: $(date +%Y-%m-%d). Release: ${{ steps.create_release.outputs.url }}"
-
-      - name: Log to Google Sheets
-        uses: google-github-actions/sheets@v0
-        with:
-          spreadsheet_id: ${{ secrets.SHEET_ID }}
-          range: A:D
-          values: |
-            ${{ github.run_id }},$(date +%Y-%m-%d %H:%M:%S),${{ steps.create_release.outputs.url }},Success
-        env:
-          GOOGLE_APPLICATION_CREDENTIALS: ${{ secrets.GOOGLE_CREDS }}
-```
-
-**Key points:**
-
-- The `cron` expression triggers at a fixed time without any external server.
-- The `softprops/action-gh-release` action publishes the backup as a release asset.
-- Telegram receives a real‑time alert.
-- A single row is appended to Google Sheets for historical tracking.
-
-### 3. Bridge to Twitter (Free Alternative)
-
-Since Twitter’s API now requires a paid tier for most use cases, we’ll use **IFTTT** with a free “Twitter” applet that posts via a connected account:
-
-1. In IFTTT, create a new applet: **If webhook request → Then post a tweet**.  
-2. Set the webhook URL to `https://maker.ifttt.com/trigger/blog_backup/with/key/<YOUR_IFTTT_KEY>`.  
-3. In the GitHub Action, add a final step:
-
-```yaml
-      - name: Trigger IFTTT Tweet
-        run: |
-          curl -X POST "https://maker.ifttt.com/trigger/blog_backup/with/key/${{ secrets.IFTTT_KEY }}" \
-            -H "Content-Type: application/json" \
-            -d '{"value1":"Backup completed for $(date +%Y-%m-%d)"}'
-```
-
-Now the tweet goes out automatically after the backup finishes.
-
-### 4. Secrets Management
-
-All tokens (`TELEGRAM_TOKEN`, `CHAT_ID`, `GOOGLE_CREDS`, `S
+**Step

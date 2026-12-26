@@ -32,12 +32,11 @@
   "last_commit": "86d92e7e6530eef573d3178da83828c280fbbce6",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "el ni\u00f1o\u2013southern oscillation",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "nothing phone 4c india launch",
+    "until": 1798308487.2853596,
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode",
-      "devto"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -102,13 +101,14 @@
     "sydney-sixers-vs-brisbane-heat-standings": 1798283681.2402093,
     "monetizing-model-context-protocol-mcp-how-to-build-and-sell-": 1798284189.9005082,
     "dgrid-ai-price-today-dgai-to-usd-live-price-marketcap-and-ch": 1798285082.9009235,
-    "el-ni-o-southern-oscillation": 1798285833.946834
+    "el-ni-o-southern-oscillation": 1798285833.946834,
+    "isomorphic-labs-has-5-billion-to-prove-ai-can-discover-bette": 1798286306.360213
   },
   "warmup": {
-    "last_run": "2026-12-26 11:46",
-    "spent": 9,
-    "queue_posts": 2,
-    "bank_posts": 0
+    "last_run": "2026-12-26 12:09",
+    "spent": 24,
+    "queue_posts": 8,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,

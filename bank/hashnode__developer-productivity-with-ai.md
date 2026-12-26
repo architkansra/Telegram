@@ -1,39 +1,64 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Context
+# How I Use AI to Ship More Code Without Losing My Mind
 
-I used to spend entire mornings staring at a blank test file, trying to remember the exact mock setup for a payment gateway we built months ago. Now I open the editor, paste the existing service file into the chat window, and ask for test cases that match our current patterns. The first draft is rarely perfect, but it is never blank.
+I have been writing software for over a decade, and for the last couple of years AI has been part of my daily toolkit. Not as a magic button, but as a very fast, occasionally wrong junior developer sitting next to me. This is what actually stuck.
 
-Here is the workflow I have settled on, and where it still breaks down.
+## The honest starting point
 
-## The Setup
+I did not get a 10x boost. Anyone promising that is selling something. What I got was roughly a 30 to 40 percent reduction in time spent on the boring parts of the job: scaffolding, repetitive tests, boilerplate CRUD, and first drafts of documentation. The interesting parts, architecture and debugging subtle state bugs, still take the same time they always did. Sometimes longer, because I have to verify what the assistant produced.
 
-I run an AI pair programmer inside my editor. It does not replace my IDE; it lives beside it. I keep three windows open during a session: the source file I am editing, the test file I am writing, and the AI chat pane where I paste context.
+## Where AI earns its keep
 
-I do not ask the AI to "build a feature." That prompt is too vague and produces code that compiles but does not fit the repository. Instead, I feed it constraints: the framework version, the naming convention, the error-handling standard, and the location of similar examples in the codebase.
+Three places, consistently.
 
-## The Workflow
+**1. Scaffolding and glue code.** When I start a new endpoint or a new React component with a form, the shape is predictable. I write a one-line comment describing the contract and let the assistant fill the rest.
 
-Step one: gather context. I copy the interface I am implementing, the nearest sibling component, and the relevant test file into the chat. Without this, the AI guesses at import paths and invents helper functions that do not exist.
+```ts
+// POST /users/:id/verify-email
+// body: { token: string }, response: { verified: boolean }
+// uses existing userService and emailService
+```
 
-Step two: define the contract. Before asking for implementation, I describe the inputs, outputs, and edge cases in plain language. I write this as if I were handing the task to a junior developer who has never seen the project.
+I get a handler skeleton in about two seconds. I then spend thirty seconds fixing the import paths and the error handling. Net win: five minutes per endpoint.
 
-Step three: generate in small units. I ask for one function at a time, not an entire module. A single function is easier to verify, easier to reject, and easier to integrate. If the AI returns fifty lines, I ask it to split the response into three smaller pieces.
+**2. Tests I would otherwise skip.** I am honest about this. Without AI I wrote fewer tests than I should have. Now I paste a function and ask for edge cases, specifically boundary values and null inputs. I do not trust the generated tests blindly. I run them, watch them fail, and check whether the failure is in my code or in the test. Roughly one in five generated tests asserts something wrong, usually an invented contract. Still, having 80 percent of a test suite appear in seconds changes my behavior for the better.
 
-Step four: verify immediately. I paste the suggestion into a scratch file, run the type checker, and execute the existing test suite. If the new code breaks a passing test, I discard it and rewrite the prompt with stricter constraints.
+**3. Explaining unfamiliar code.** I keep a habit of asking the assistant to summarize a file I did not write before I touch it. "What does this function assume about its inputs?" is a question it answers well and cheaply. It saves me from reading 400 lines to find the three that matter.
 
-Step five: refactor manually. I never commit AI-generated code without reading it line by line. I rename variables to match our style, remove unused imports, and add comments where the logic is non-obvious.
+## The prompt habits that mattered
 
-## A Concrete Example
+Vague prompts produce vague code. These patterns worked for me:
 
-I recently needed to add input validation to a form that submits user preferences. The old approach took me about three hours: reading the validation library documentation, writing the schema, connecting it to the form state, and writing four test cases.
+- State the contract first, then the implementation. Input, output, side effects, failure mode.
+- Name the framework and version. "React 18, TypeScript strict, no external state library" beats "React".
+- Ask for one thing at a time. A prompt that says "add validation, loading state, error toast, and tests" gets a bloated answer. Four separate prompts get four reviewable pieces.
+- Include a snippet of existing code for style matching. The assistant copies your conventions when you show them, and invents its own when you do not.
 
-Using the workflow above, I spent twenty minutes prompting. The AI produced a validation schema and three test cases in one response. I spent another forty minutes adjusting error messages, adding a missing edge case for empty strings, and running the full test suite. Total time: one hour. The code passed review and has not required a hotfix.
+I keep a small text file of prompts that worked and reuse them. That file is worth more than any new tool.
 
-## The Limitation
+## The tools I actually use
 
-The AI writes code that looks correct but sometimes calls internal APIs that do not exist in our version of the library. It hallucinates method names with confidence. I have learned to treat every suggestion as a draft that requires integration testing, not as a finished pull request. The time I save on typing is partially re-spent on verification.
+I have tried most of them. My daily setup:
 
-## What I Keep in Mind
+- GitHub Copilot inside VS Code for inline completion during typing. Best for small, local edits.
+- Claude or ChatGPT in a browser tab for larger reasoning tasks: refactoring plans, test generation, explaining logs.
+- Cursor when I want the model to operate across multiple files, which inline tools cannot do well.
 
-AI is a force multiplier for existing skill, not a substitute for it. It accelerates boilerplate, test generation, and refactoring, but it does not understand the business logic unless I explain it. The developer who knows the system best still gets the best results.
+I do not use AI for anything touching money, auth, or data deletion without reading every line. That is the rule.
+
+## Measuring whether it is worth it
+
+I tracked my own time for a month on a mid-size feature. Without AI: about 22 hours from branch to merged PR. With AI in my normal flow: about 15 hours. The saving came almost entirely from tests, scaffolding, and documentation. The review and debug time was identical. So the real gain is roughly one third of implementation time, not the whole task.
+
+Your number will differ. Measure two or three features before claiming a win.
+
+## The trade-off nobody mentions
+
+The cost is cognitive. When I accept generated code too quickly, I lose my mental model of the codebase. Two weeks later I cannot explain why a function is shaped the way it is, because I did not shape it. That is a real liability during incidents.
+
+My countermeasure is simple: if I cannot explain a block in one sentence, I rewrite it by hand before merging. That rule has saved me more than once.
+
+## Closing
+
+AI is a multiplier on whatever you already are. If you write careful code, it helps you write more of it. If you write sloppy code, it helps you write more slop, faster. The tool is not the differentiator. The review habit is.
