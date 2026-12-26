@@ -1,27 +1,26 @@
 # AI agents tee design
 
-# AI Agents Tee Design: A Practical Guide
+# AI Agent T‑Shirt Design: A Step‑by‑Step Guide
 
-I start by writing a concise design brief that captures the visual goal. For example, I describe a minimalist mountain sunrise with bold typography and specify a target audience of young adults who prefer streetwear aesthetics.
+I start every AI‑agent tee design by defining the core visual concept. The goal is to translate a digital personality into a graphic that works on fabric, so I focus on simplicity, scalability, and brand‑friendly color palettes.
 
-**Prompt engineering**  
-- I use Midjourney with the parameters `--v 5 --ar 1:1 --q 2 --style 4c`.  
-- I run 40 iterations, keeping the five images that show the strongest color contrast and clear silhouette.  
+**1. Choose a reference style**  
+I select a clean, vector‑friendly illustration approach. Using Adobe Illustrator, I create a new document sized 3000 × 3000 px at 300 dpi. This resolution ensures crisp printing on both small and large tee sizes while keeping the file manageable for web uploads.
 
-**Generation settings**  
-- In Stable Diffusion I set the sampler to Euler a, steps to 30, and CFG scale to 7.  
-- I request a 300 DPI output at 12 × 12 inches, which matches the standard printable area for most tee platforms.  
+**2. Sketch the agent silhouette**  
+I draw a stylized outline of the AI agent using the Pen tool. The silhouette is kept to a single solid shape to maximize contrast on dark and light fabrics. I limit the number of anchor points to under 150 to maintain a lightweight file.
 
-**Selection and refinement**  
-- I open the chosen image in Photoshop.  
-- I adjust the levels, increasing contrast by 12 % and sharpening the edges with a 0.5 px unsharp mask.  
-- I add a 2 px white stroke around the main graphic to ensure visibility on dark shirt colors.  
+**3. Add distinctive features**  
+Key details such as a glowing eye, a circuit‑pattern collar, or a minimalist data‑stream banner are added as separate layers. Each element is built with basic shapes and the Shape Builder tool, which lets me adjust proportions without redrawing.
 
-**Export and upload**  
-- I export the final file as a PNG with a transparent background, keeping the file size under 2 MB.  
-- I upload the PNG to Printful, select a unisex white tee, and use the platform’s preview tool to confirm placement.  
+**4. Define the color scheme**  
+I choose a three‑color palette: a primary hue (e.g., electric blue), a secondary accent (e.g., bright teal), and a neutral background (white or charcoal). The colors are set in CMYK values that reproduce well on both cotton and polyester blends. I test the palette on a 12‑inch mockup to verify contrast on dark versus light shirts.
 
-**One honest limitation**  
-The trade‑off is that AI‑generated colors can shift during the printing process; the on‑screen RGB values may not translate exactly to the CMYK output, so I always request a physical proof before committing to a larger batch.  
+**5. Prepare the print‑ready file**  
+All layers are merged into a single vector PDF for the printer, and a PNG export at 2 MB maximum is generated for the online storefront. I double‑check that the PNG uses a transparent background, which allows the tee’s base color to show through.
 
-By following these concrete steps — defined brief, precise prompt parameters, iterative generation, targeted Photoshop adjustments, and verified upload — I create AI‑driven tee designs that are ready for immediate publication and reliable for future use.
+**6. Upload and tag for Pinterest**  
+When I upload the design to the Pinterest‑linked marketplace, I write a concise title that includes “AI Agent T‑Shirt” and relevant keywords such as “digital illustration,” “vector art,” and “tech apparel.” I add five descriptive tags, each limited to 20 characters, to improve discoverability without clutter.
+
+**Honest limitation**  
+The main trade‑off I face is the balance between detail and production speed. Highly intricate vector work looks striking on screen but can increase printing costs and lead times, especially for larger order quantities. To mitigate this, I keep the design’s intricate elements to a minimum while preserving the agent’s recognizable identity.
