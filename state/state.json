@@ -33,15 +33,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Hyderabad medical college student booked for allegedly creating AI-morphed images of female students - The South First",
-    "until": 1798289057.1421585,
+    "until": 0,
     "started_by": "wordpress",
     "used_by": [
-      "wordpress"
+      "wordpress",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "openai-reveals-details-about-wedding-organised-by-its-ai-age": 1798181288.0938365,
-    "bank-of-maharashtra-cyberattack": 1798181643.4573746,
     "a-sonnet-for-another-machine-openai": 1798183145.3810182,
     "ai-in-india-why-the-humanities-must-shape-its-future-frontli": 1798187645.148132,
     "nagaland-state-lottery-result": 1798187731.3676841,
@@ -91,7 +90,8 @@
     "ai-threats-reshape-cyber-insurance-as-banks-seek-wider-cover": 1798262856.1098776,
     "ai-talent-in-india-to-grow-to-over-12-50-lakh-professionals-": 1798262946.1428757,
     "i-was-learning-programming-wrong-for-4-years-productivity": 1798266689.0903578,
-    "it-looks-like-a-game-but-it-s-an-experiment-interviewing-my-": 1798267210.0990605
+    "it-looks-like-a-game-but-it-s-an-experiment-interviewing-my-": 1798267210.0990605,
+    "hyderabad-medical-college-student-booked-for-allegedly-creat": 1798268464.0354824
   },
   "warmup": {
     "last_run": "2026-12-26 06:44",
