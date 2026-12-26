@@ -1,61 +1,55 @@
 # AI agents tee design
 
-# The Low-Maintenance Tee System: How to Run an AI Agent-Driven Design Workflow That Sells
+# Designing AI Agent Tees: A Designer’s Guide to Visualizing the Invisible
 
-I spent years staring at blank Photoshop canvases, trying to force trends that died before I finished the first draft. About 18 months ago, I built an AI agent workflow that now generates roughly 12 to 18 sellable designs per week with about 90 minutes of my time total. This isn't magic; it's a specific process I use to bridge the gap between automated generation and actual market demand.
+I’ve been designing apparel for about five years, and the shift toward "AI agent" themed merchandise has been one of the most fascinating challenges I’ve faced. Unlike a band tee or a sports logo, you can’t just draw a face. You have to visualize a process. You have to make the abstract concept of an autonomous software agent feel tangible, cool, and wearable.
 
-## The Setup: What I Use
+When I sit down to create a design for an AI agent tee, I’m not just drawing a robot. I’m trying to capture the essence of *agency*—the idea that this code is acting on its own, making decisions, and interacting with the world. Here is exactly how I approach it, the tools I use, and the one trade-off that always catches me off guard.
 
-I run everything through a combination of three tools that talk to each other via API:
+## 1. Conceptualizing the "Agent"
 
-*   **ChatGPT (4o or Claude Sonnet 3.5)** for the heavy lifting—concept generation and code output.
-*   **Midjourney** for the initial image assets (I use the `--v 6.0` model for better text handling and texture).
-*   **Canva** (the free version is fine) for the final assembly and export.
+The first step is deciding what kind of agent this is. Is it a helpful assistant? A chaotic creative? A data-crunching powerhouse? I usually start with a mood board, but instead of just looking at robots, I look at **network topologies** and **flowcharts**.
 
-I don't use expensive design software. I use tools that have a low learning curve so the automation stays sustainable.
+*   **The Node Network:** I love using interconnected dots and lines. It represents the agent’s ability to connect disparate pieces of information. I’ll sketch a central node (the agent’s core) with branches extending outward, symbolizing its reach into different APIs or data sources.
+*   **The Circuit Board:** This is a classic for a reason. It grounds the "digital" in the "physical." I often use a clean, minimalist circuit pattern as a background texture. It says, "This is technology," without being overly complex.
+*   **The Eye or Lens:** If the agent is focused on vision or data analysis, I’ll use a stylized eye or a camera lens aperture. It suggests perception and awareness.
 
-## The Workflow: Step by Step
+## 2. Color Palette: Beyond the Matrix Green
 
-### 1. The Niche Brainstorm
-I start with a list of evergreen categories: hobbies, personality traits, retro aesthetics, and "dad joke" styles. I avoid anything date-specific. My current rotation includes:
-*   "Mildly Inconvenient Facts"
-*   Vintage travel destinations
-*   Personality archetypes (e.g., "I'm not arguing, I'm just explaining why I'm right")
+A lot of AI tees fall into the trap of using only black, white, and neon green. I try to avoid that unless it’s a specific retro-futurism piece. Instead, I lean into **cool tones** that suggest intelligence and calm:
 
-I keep a running text file of about 50 prompts. I never write these from scratch each time; I edit the file.
+*   **Deep Blues and Purples:** These colors feel trustworthy and deep, like a database.
+*   **Cyan and Teal:** These are energetic but clean, perfect for a "smart" assistant vibe.
+*   **Monochrome with Accent:** I often use a black or navy tee with a white or light gray design, and then add a single pop of color (like orange or yellow) to highlight a specific part of the agent, like a "thinking" node.
 
-### 2. The Prompt Structure
-I feed a structured prompt to the AI. Here is a template I use, slightly modified for each run:
+## 3. Typography and Layout
 
-> "Act as a textile designer. Create a single, square, vector-style illustration for a t-shirt. The theme is [INSERT THEME]. The style is minimal line art with flat color blocking. No shading. The design should be centered, suitable for a 12x12 inch print area. Output the description in this exact format: [IMAGE PROMPT] | [HEX CODE 1] | [HEX CODE 2] | [HEX CODE 3]. Do not include any text or slogans in the image itself."
+The font choice is critical. I avoid overly decorative scripts. I prefer **monospaced fonts** (like Courier or Fira Code) to give it a coding feel, or **clean sans-serifs** (like Helvetica or Roboto) for a modern, sleek look.
 
-I run this prompt three times per session to get three distinct directions.
+*   **Minimalist Text:** I usually keep text to a minimum. Maybe just the word "AGENT" in a bold, sans-serif font, or a small line of code like `if (action) { execute(); }`.
+*   **Placement:** I often place the design on the back of the tee, with a small logo on the front left chest. This creates a "reveal" effect. When someone turns around, they see the full complexity of the agent.
 
-### 3. Image Generation
-I take the `[IMAGE PROMPT]` output and put it into Midjourney. I use the `/blend` command occasionally if I like elements from two different runs, but usually, I just upscale the one I like best.
+## 4. Tools of the Trade
 
-**The trade-off:** AI-generated art can sometimes have wonky proportions or text that looks like gibberish. I accept that I will have to clean up about 20% of the outputs in Canva. I don't fight it; I just budget that 20% into my time expectation.
+I do most of my initial sketching in **Adobe Illustrator** because of its vector precision. It allows me to create clean lines and shapes that will print well on fabric. For more organic, textured elements, I use **Procreate** on my iPad. It feels more like drawing and less like engineering, which helps me add hand-drawn touches to the digital designs.
 
-### 4. Assembly in Canva
-Once I have the PNG or SVG from Midjourney, I drop it into a Canva template. I have a set of about five templates saved: one for a centered graphic, one for a pocket placement, one for an all-over repeat, etc.
+*   **Vector vs. Raster:** I always start with vectors. When you print on a tee, you want crisp edges. Raster images (like JPEGs) can get pixelated if you scale them up too much.
+*   **Color Separation:** I’m careful about how many colors I use in the design. If I’m going for a screen print, I try to limit it to 2-3 colors to keep costs down and the design clean. If I’m using DTG (Direct-to-Garment), I have more freedom with gradients and full-color prints.
 
-I add a simple tagline if the design calls for it, using a font like "Montserrat" or "Nunito." I keep the typography sans-serif and large. Readability on a t-shirt is non-negotiable.
+## 5. The One Honest Limitation: The "Uncanny Valley" of Abstraction
 
-### 5. Export and Upload
-I export the final design as a high-quality PNG with a transparent background. Then I upload it to my print-on-demand account (I use Printful integrated with Etsy). I write the tags and description last, using keywords that describe the *visual* rather than the trend. For example: "minimalist line art cat," "vintage travel map illustration," "simple geometric face."
+Here’s the trade-off I always face: **If the design is too abstract, people don’t get it. If it’s too literal, it looks cheesy.**
 
-## The Numbers Game
+I’ve had designs where I drew a complex neural network, and the wearer had to explain to everyone, "Oh, this represents the agent’s decision-making process." That’s a lot of explaining for a t-shirt. On the flip side, if I draw a robot with a smiley face, it looks like a kids’ birthday party tee.
 
-This system works because I treat it like a numbers game, not an art competition.
+My solution is to find the **middle ground**. I use symbols that are *almost* recognizable but not quite. A stylized brain made of circuit lines, or a hand reaching out to touch a digital sphere. It invites curiosity without requiring a lecture.
 
-*   **Time investment:** 90 minutes per week. That's roughly 15 minutes a day, or one longer session on a weekend.
-*   **Output:** Roughly 12–18 finished, upload-ready designs per week.
-*   **Sell-through rate:** This varies by niche, but I've found that evergreen styles (simple line art, wordplay, retro maps) have a longer shelf life than "trendy" styles that peak and vanish in two weeks.
+## 6. Final Checklist Before Printing
 
-I don't expect every design to be a bestseller. I expect the volume to even out the odds. If I upload 520 designs in a year, and 50 of them take off, that's a meaningful side income without me burning out.
+Before I send the file to print, I check these three things:
 
-## One Honest Limitation
+1.  **Contrast:** Does the design stand out against the fabric color? I always print a small test square on the actual fabric to check.
+2.  **Scalability:** Does the design look good small (on a tag) and large (on the back)? I zoom out to 10% size to check.
+3.  **Emotional Resonance:** Does it feel cool? Does it make me want to wear it? If I wouldn’t wear it, neither will anyone else.
 
-The system requires a tolerance for "good enough." The AI will not produce museum-quality art. It will produce serviceable, sellable graphics. If you are a trained designer looking to automate your high-end portfolio, this workflow will likely frustrate you. It is built for the market demand of simple, graphic tees, not fine art.
-
-I check my shop once a month to see what's selling and adjust the prompt file accordingly. Maybe I notice "travel maps" are getting more clicks than "personality archetypes," so I shift the prompt ratio. That's the only active management the system requires.
+Designing for AI agents is about making the invisible visible. It’s about taking the cold logic of code and wrapping it in warmth and style. It’s a challenge, but when it works, it’s magic.
