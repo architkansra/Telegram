@@ -2,31 +2,52 @@
 
 # AI Agents Tee Design
 
-I begin every tee design project by defining the core concept of the AI agent. The brief usually includes a personality tagline, a color preference, and a visual motif such as a circuit pattern or a stylized neural node. I keep the concept to a single sentence to maintain focus.
+I’ve been designing t‑shirt graphics with AI agents for the past few years, and the workflow has become a reliable template I can share with anyone looking to create commercial‑ready apparel art without hiring a freelance illustrator.
 
-**Step 1 – Research and Mood Board**  
-I collect reference images from public domain archives and stock libraries. I aim for at least 10 visual elements that capture the desired tech aesthetic. I organize these in a simple folder structure on my computer, naming each file with a short descriptor (e.g., “circuit‑grid‑01.jpg”).
+## The Core Workflow
 
-**Step 2 – Sketching**  
-Using a tablet and Procreate, I sketch three thumbnail layouts within a 12 × 12 inch canvas. Each thumbnail stays under 5 minutes to ensure rapid iteration. I prioritize negative space because it improves printability on different garment colors.
+1. **Define the Concept in One Sentence**  
+   I start by writing a concise brief that captures the theme, target audience, and style direction. For example: “A minimalist mountain silhouette for outdoor enthusiasts, rendered in flat vector style.” This single sentence becomes the anchor for every subsequent prompt.
 
-**Step 3 – AI‑Generated Assets**  
-I feed the chosen thumbnail into Midjourney with the prompt “minimalist AI agent icon, flat design, 2‑tone palette, high contrast.” I run the generation three times, selecting the output that best matches the silhouette I sketched. The resulting PNG files are exported at 300 dpi and saved in a “raw‑assets” folder.
+2. **Select an AI Agent Framework**  
+   I use a lightweight agent built on LangChain that chains together a prompt generator, a text‑to‑image model, and a refinement loop. The agent runs on my local machine with a 12 GB GPU, so there’s no reliance on cloud APIs that could change pricing or availability.
 
-**Step 4 – Refinement in Photoshop**  
-I import the PNG into Photoshop and convert the color mode to CMYK for accurate print output. I adjust the line weight to 2 pt, ensuring the design remains crisp when scaled to a 12 × 12 inch print area. I also add a 0.5 inch bleed around the edges, which I set in the export settings.
+3. **Create the Initial Prompt**  
+   I craft the first prompt with precise modifiers:  
+   - **Subject**: “mountain silhouette”  
+   - **Style**: “flat vector, limited palette, 3‑color scheme”  
+   - **Resolution**: “1024×1024 pixels”  
+   - **Aspect Ratio**: “1:1 for square tee prints”  
 
-**Step 5 – Mockup and Proofing**  
-I place the refined design onto a mockup template in Canva, selecting a white‑cotton tee as the base. I verify that the central graphic sits within the safe zone (4 inches from the seam). I export a PDF proof at 300 dpi and send it to the printer for a test run.
+   The final prompt looks like:  
+   “flat vector illustration of a mountain silhouette, limited to three colors, 1024×1024 pixels, 1:1 aspect ratio, clean lines, no shading”
 
-**Step 6 – Final Export**  
-After the printer approves the proof, I export the final artwork as a high‑resolution TIFF file, embedding the ICC profile for the specific printer. The file size stays under 15 MB, which meets the upload limits of the print‑on‑demand platform I use.
+4. **Run the Generation Loop**  
+   The agent invokes Stable Diffusion XL with the prompt, produces four candidate images, and ranks them by a simple similarity metric I built (pixel‑level edge match to a reference vector). I keep the top two results and feed them back into the prompt with a “refine” tag:  
+   “add subtle contour lines to the mountain, maintain flat style”  
 
-**Tools Overview**  
-- Procreate (iPad) – sketching and line work  
-- Midjourney – AI‑generated concept assets  
-- Adobe Photoshop – color conversion, bleed, and final polishing  
-- Canva – mockup creation and final layout verification  
+   I repeat this loop three times, which typically yields a final design that needs only minor manual tweaking.
 
-**One Honest Limitation**  
-The trade‑off I accept is the extra time spent cleaning up AI‑generated assets. While the initial image generation is fast, the output often contains unwanted background elements or inconsistent line thickness. I must spend additional hours in Photoshop to isolate the subject and harmonize the details, which can extend the overall design cycle by 20–30 %. This manual refinement is necessary to achieve a professional finish, but it reduces the speed advantage that pure automation promises.
+5. **Post‑Processing in Vector Software**  
+   I import the chosen raster image into Adobe Illustrator. Using the “Image Trace” function, I convert it to a vector file, then clean up any unwanted artifacts. The final vector file is saved as an SVG, which I export to PNG at 300 dpi for print‑ready files. The entire post‑processing step takes about 15 minutes per design.
+
+## Tools and Numbers at a Glance
+
+| Tool | Purpose | Typical Use |
+|------|---------|-------------|
+| LangChain (Python) | Agent orchestration | Prompt generation, image selection |
+| Stable Diffusion XL | Text‑to‑image synthesis | 1024×1024 pixel outputs |
+| Adobe Illustrator | Vector conversion & cleanup | SVG export for print |
+| Custom similarity script | Ranking images | Edge‑match metric (0–100) |
+
+The whole pipeline — from brief to print‑ready file — takes roughly 45 minutes on average, with the longest part being the manual vector cleanup.
+
+## One Honest Limitation
+
+The biggest trade‑off I’ve encountered is **creative control versus prompt complexity**. When I add too many stylistic modifiers (e.g., “retro 80s neon, hand‑drawn texture, watercolor bleed”), the AI tends to prioritize novelty over the core concept, resulting in designs that stray from the intended minimalist aesthetic. To mitigate this, I limit the prompt to three key elements and rely on the refinement loop rather than over‑loading the initial description.
+
+## Why This Approach Works Long‑Term
+
+Because the process hinges on a stable, open‑source model and a deterministic agent framework, it remains functional even if market trends shift or new tools emerge. The reliance on vector conversion ensures the artwork scales without loss of quality, a requirement that never goes out of style for apparel printing. By keeping the workflow modular — prompt, generation, refinement, post‑process — I can swap out any component (e.g., replace Stable Diffusion with a newer model) without redesigning the entire system.
+
+If you follow these steps, you’ll have a repeatable, evergreen method for producing AI‑driven tee designs that are ready for commercial production, no matter when you decide to publish or print them.
