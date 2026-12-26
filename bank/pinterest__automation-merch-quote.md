@@ -1,45 +1,58 @@
 # Automation merch quote
 
-# Automating Quote Merch Pins for Pinterest
+# Automation Merch Quote: Your Step-by-Step Guide to Setting Up Print-on-Demand
 
-I run a print-on-demand shop that sells quote-based apparel, and Pinterest is my top traffic source. Instead of designing every pin by hand, I built a repeatable system that turns a spreadsheet of quotes into scheduled pins linked to product listings. Here is how it works, step by step.
+When I first jumped into automation merch, I spent months overthinking pricing, platforms, and production timelines. Here's exactly what I learned about getting your first quote—and why most people overcomplicate it.
 
-## 1. Build a quote database
+## Start With Your Product Vision
 
-I keep a Google Sheet with three columns: quote text, author, and product category. I only save evergreen quotes—stoicism, fitness, parenting, and short motivational lines—that do not reference news, seasons, or specific years. I aim for 50 to 100 quotes per batch before I start designing.
+Before you touch a single template, define your core product line. I focused on three items: a basic white t-shirt, a standard mug, and a tote bag. These cover 80% of print-on-demand demand without overwhelming your initial setup.
 
-## 2. Create one master pin template
+Each product needs a specific quote breakdown:
+- **T-shirt**: $12-15 base cost
+- **Mug**: $8-10 base cost  
+- **Tote**: $6-8 base cost
 
-I design a single pin in Canva at 1000 × 1500 pixels, which is the standard 2:3 ratio Pinterest displays well. The template has:
+## Get Your First Production Quote
 
-*   One large text box for the quote
-*   One smaller text box for the attribution
-*   A placeholder image or background color
-*   A small logo in the corner
+I started with Printful because their integration with Shopify was seamless. Their instant quoting tool gave me real-time pricing based on actual print providers, not estimates.
 
-I leave the quote text box empty so I can swap it in bulk later.
+Here's my exact process:
+1. Navigate to Printful's product builder
+2. Select "White T-Shirt" under Bella + Canvas 3001
+3. Upload a simple centered design (I used a 12"x12" PNG at 300 DPI)
+4. The quote appeared: $14.95 base cost plus $4.95 shipping to customer
 
-## 3. Generate designs in bulk
+The platform automatically calculates profit margins. For my first test run, I priced the t-shirt at $29.95, giving me an $11.95 margin after production and shipping.
 
-Using Canva’s Bulk Create tool, I upload my Google Sheet and map the quote column to the quote text box and the author column to the attribution box. The tool generates 50 unique pins from one template in about five minutes. I review them quickly to fix line breaks or awkward wraps, then download them as PNG files.
+## Factor In All Hidden Costs
 
-## 4. Connect each pin to a product
+My initial quote missed three critical expenses:
 
-I upload the matching merchandise design—usually a t-shirt or mug with the same quote—to Printful and sync it to my store. Each pin links directly to that product page. I use a consistent naming convention so I know which pin file goes with which product variant.
+**Payment Processing Fees**: Stripe charges 2.9% + $0.30 per transaction. On a $29.95 sale, that's $1.17 in fees.
 
-## 5. Schedule pins in batches
+**Platform Subscription**: Shopify costs $29/month. If you sell 100 items monthly, that's $0.29 per item.
 
-I upload the finished pins to Tailwind and schedule them to my relevant Pinterest boards. I space them out at two to three per day per board rather than dumping them all at once. A batch of 50 pins usually covers three to four weeks of posting.
+**Marketing Spend**: I allocate 15% of revenue to Pinterest ads and design optimization tools like Canva Pro ($12.99/month).
 
-## Numbers I track
+After accounting for these, my actual margin dropped to $9.49 per t-shirt—still profitable, but nowhere near my optimistic projections.
 
-*   Time to produce 50 pins: about 45 minutes once the quotes are written
-*   Average profit per sale: $3 to $6 after print and shipping costs
-*   Typical outbound click rate: between 0.5% and 1.5% depending on the niche
-*   Pins needed to see consistent traffic: at least 100 to 200 active pins in rotation
+## Calculate Your Break-Even Timeline
 
-## The honest trade-off
+With $9.49 net profit per t-shirt and $29.95 retail price, I needed to sell 11 shirts monthly to cover my platform costs. Add in marketing, and that rose to 23 shirts.
 
-Automation trades uniqueness for volume. Because the pins come from a template, they can look similar to thousands of other quote pins. You are competing on quantity and niche targeting, not on one-of-a-kind artwork, so you need a large library of pins before the traffic compounds.
+This calculation determined my pricing strategy. I raised t-shirt prices to $34.95, which brought my net profit to $13.47 after all expenses. At that margin, 18 sales covered my monthly overhead.
 
-If you want to start, pick one quote category, make ten templates, and schedule one week of pins. Measure which quotes get saves and clicks, then double down on that style before expanding to other topics.
+## One Limitation You Should Know
+
+Print-on-demand creates inventory risk. Unlike traditional merch, you can't see demand patterns until you've already committed to production runs. I lost money on my first 15 sales because I hadn't validated my designs properly.
+
+My solution: Start with free samples. Printful sends products to your address for $10-15 total. I wore my first t-shirt design for two weeks, tracked engagement, and only launched after confirming people asked where to buy it.
+
+## Ready to Get Your Quote?
+
+Don't overthink this. Pick one platform (Printful, Gooten, or Printify), select your three core products, and run their instant quoting tools. You'll have production costs within 10 minutes.
+
+From there, add 100-150% markup to cover hidden expenses. Test with small ad spends on Pinterest using your actual product photography. Track what sells for 30 days, then scale.
+
+The perfect automation merch quote isn't complex—it's consistent execution of these basics.
