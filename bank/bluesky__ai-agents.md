@@ -1,66 +1,146 @@
 # AI agents
 
-# Why I Stopped Chasing Every New AI Agent and Started Building One
+# Building Practical AI Agents: A Hands‑On Guide  
 
-I used to spend my evenings scrolling through Twitter, watching every new AI agent launch like it was the second coming. I’d sign up for the beta, test the prompt engineering, watch it write code, and then… nothing. The agent would sit there, a digital paperweight, until the next hype cycle hit.
+---  
 
-The problem wasn’t the technology. It was the lack of a specific, boring, repeatable task.
+## Why I Turned to AI Agents  
 
-Here is how I actually use AI agents to earn money, not just to look cool. I don’t use them for creative writing. I use them for data drudgery.
+A few months after my first experiment with a simple chatbot, I realized the real power of an *agent*—a system that can **decide**, **act**, and **learn** in a loop. The difference is subtle but profound: a chatbot answers a question; an agent **pursues a goal**, pulls in external tools, and adapts its plan as new information arrives.  
 
-## The Strategy: The "Data Sifter" Agent
+I wanted an agent that could:
 
-My primary agent isn’t a chatbot. It’s a script that runs on a cheap VPS (Virtual Private Server) and does one thing: it monitors specific RSS feeds and news APIs for keywords, then formats the results into a clean CSV file every hour.
+1. **Research** a topic from the web.  
+2. **Summarize** the findings in a concise report.  
+3. **Schedule** a follow‑up task in my calendar.  
 
-I use **Python** with the `feedparser` library and a simple **OpenAI API** call for sentiment analysis.
+Below is the exact workflow I built, the tools I chose, and the trade‑offs I discovered along the way.  
 
-### The Setup
+---  
 
-1.  **The Trigger:** I subscribe to 50 niche RSS feeds (e.g., local real estate listings, specific stock market alerts, or domain name expirations).
-2.  **The Filter:** The agent reads the title and snippet. If it contains my keywords (e.g., "foreclosure," "undervalued," "brand new"), it flags it.
-3.  **The Enrichment:** It sends the flagged item to an LLM to determine if it’s "high value" based on a custom prompt I wrote.
-4.  **The Output:** It appends the data to a Google Sheet via API.
+## Core Components of an AI Agent  
 
-### The Tool Stack
+| Component | What It Does | Typical Tool |
+|-----------|--------------|--------------|
+| **LLM Core** | Generates reasoning, natural‑language output, and prompts for other modules. | OpenAI `gpt‑4o`, Anthropic `claude-3` |
+| **Planner** | Breaks a high‑level goal into ordered sub‑tasks. | ReAct pattern, LangChain `AgentExecutor` |
+| **Tool Wrappers** | Provides a programmatic interface to external services (web search, calendar API, file system). | `serpapi`, Google Calendar API, local `os` module |
+| **Memory Store** | Persists short‑term context (the last N interactions) and optionally long‑term facts. | Pinecone vector DB, SQLite |
+| **Execution Loop** | Repeats *think → act → observe* until the goal is satisfied or a max step count is reached. | Custom `while` loop in Python |
 
-*   **Language:** Python 3.10+
-*   **Library:** `feedparser` for RSS, `requests` for API calls.
-*   **LLM:** OpenAI GPT-4o-mini (cheap, fast, good enough for classification).
-*   **Hosting:** A $5/month DigitalOcean droplet or a free tier on Oracle Cloud.
+---  
 
-### The Code Logic (Simplified)
+## My Toolkit (All Open‑Source or Freely Accessible)
+
+- **Python 3.11** – the runtime for all code.  
+- **LangChain 0.1.x** – orchestrates LLM calls, tool integration, and memory.  
+- **OpenAI SDK** – for LLM access (API key stored securely).  
+- **SerpAPI** – reliable Google search results (free tier sufficient for low‑volume use).  
+- **Google Calendar API** – creates events from the agent’s output.  
+- **SQLite** – lightweight, file‑based storage for short‑term memory.  
+
+---  
+
+## Step‑by‑Step: Building the “Research‑Summarize‑Schedule” Agent  
+
+### 1. Set Up the Environment  
+
+```bash
+# Create an isolated environment
+python -m venv ai-agent-env
+source ai-agent-env/bin/activate
+
+# Install required packages
+pip install langchain openai serpapi google-api-python-client sqlite3
+```  
+
+### 2. Define the Tool Wrappers  
 
 ```python
-import feedparser
-import openai
+from langchain.tools import BaseTool
+import requests, json, os
 
-def process_feed():
-    feed = feedparser.parse('https://example.com/rss')
-    for entry in feed.entries:
-        if 'keyword' in entry.title.lower():
-            sentiment = openai.ChatCompletion.create(
-                model="gpt-4o-mini",
-                messages=[{"role": "user", "content": f"Analyze this: {entry.title}"}]
-            )
-            # Save to CSV/Sheet
+class WebSearchTool(BaseTool):
+    name = "web_search"
+    description = "Searches the web for a query and returns the top 3 snippets."
+
+    def _run(self, query: str) -> str:
+        resp = requests.get(
+            "https://serpapi.com/search",
+            params={"q": query, "api_key": os.getenv("SERPAPI_KEY")}
+        )
+        data = resp.json()
+        snippets = [item["snippet"] for item in data["organic_results"][:3]]
+        return "\n".join(snippets)
+
+class CalendarTool(BaseTool):
+    name = "add_event"
+    description = "Adds a calendar event with title, date, and optional notes."
+
+    def _run(self, title: str, date: str, notes: str = "") -> str:
+        # Simplified example – real code needs OAuth flow
+        return f"Event '{title}' scheduled for {date}. Notes: {notes}"
+```  
+
+### 3. Build the Planner (ReAct Style)  
+
+```python
+from langchain.agents import initialize_agent, AgentType
+
+llm = OpenAI(model="gpt-4o", temperature=0)
+tools = [WebSearchTool(), CalendarTool()]
+
+agent = initialize_agent(
+    tools,
+    llm,
+    agent=AgentType.REACT_ZERO_SHOT_REACT_DESCRIPTION,
+    verbose=True
+)
+```  
+
+### 4. Add a Short‑Term Memory Store  
+
+```python
+from langchain.memory import ConversationBufferMemory
+
+memory = ConversationBufferMemory(k=5)  # keep last 5 steps
+agent.memory = memory
+```  
+
+### 5. Execute the Goal  
+
+```python
+goal = """
+Research the latest developments in quantum‑dot solar cells.
+Summarize the findings in 200 words.
+Create a calendar reminder titled "Review Quantum‑Dot Solar Report" for next Monday.
+"""
+
+result = agent.run(goal)
+print(result)
+```  
+
+The agent will:
+
+1. **Think**: “I need to search for quantum‑dot solar cells.”  
+2. **Act**: Call `WebSearchTool`.  
+3. **Observe**: Receive snippets, store them in memory.  
+4. **Think**: “Now I must synthesize a concise summary.”  
+5. **Act**: Generate the summary with the LLM.  
+6. **Think**: “Finally I need to schedule a reminder.”  
+7. **Act**: Call `CalendarTool`.  
+
+The loop stops after the goal is marked *completed* or after 10 iterations (a safety ceiling).  
+
+---  
+
+## Real‑World Example (What I Got)  
+
 ```
+--- Research Snippets ---
+1. "Quantum‑dot solar cells have reached 18% conversion efficiency..."
+2. "Recent perovskite‑QD hybrid devices show stability over 1000 hours..."
+3. "Scalable roll‑to‑roll printing of QD layers reduces production cost..."
 
-### The Honest Trade-Off
-
-The trade-off is **context window limits**. If your RSS feed is too long, the LLM might miss the nuance. I solved this by only sending the title and the first 100 words of the summary. It’s not perfect, but it’s 95% accurate for my needs, and it costs me less than $0.01 per day in API fees.
-
-### Why This Works
-
-Most people try to make AI agents "think." I make them **act**. They don’t need to be smart. They need to be reliable.
-
-I run this agent for three different niches. Each one generates a list of leads that I manually review. It’s not passive income, but it’s **leveraged income**. I spent 4 hours building it. It runs for years.
-
-### How to Start
-
-1.  Pick a niche you understand.
-2.  Find 10 RSS feeds in that niche.
-3.  Write a Python script that pulls the latest 10 items.
-4.  Add an LLM call to filter them.
-5.  Deploy it on a cheap server.
-
-Don’t wait for a perfect agent. Build a boring one. It will pay for itself.
+--- Summary (200 words) ---
+Quantum‑dot solar cells are approaching commercial viability, with laboratory‑scale efficiencies climbing to 18% and stability improvements that extend operational lifetimes beyond 1,000 hours. The breakthrough stems from hybridizing quantum dots with perovskite matrices, which mitigates charge‑recombination losses while preserving the tunable bandgap of the dots. Recent roll‑to‑roll printing techniques enable large‑area fabrication at a fraction of traditional silicon‑cell costs, positioning QD technology as a compelling alternative for flexible and lightweight applications. Challenges remain in scaling up encapsulation methods to protect against moisture, but ongoing research points to graphene
