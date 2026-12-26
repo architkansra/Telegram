@@ -1,37 +1,44 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automating Your Side Hustle Income
 
-I have turned repetitive digital tasks into a steady side income by building custom automations for small businesses and solopreneurs. My work revolves around three core tools: Zapier, Make (formerly Integromat), and n8n, each chosen for its balance of ease of use and depth of control. Below is a snapshot of how I structure a typical gig, the concrete results I have delivered, and the trade‑off I manage.
+I started my automation side hustle by turning a repetitive data‑gathering task into a revenue stream. The core of the system is a Python script that pulls product information from three e‑commerce sites, normalizes the data, and posts listings on a niche marketplace. Below is the exact workflow I use, the tools involved, and the numbers that show how it works.
 
-## Identifying the Opportunity  
+## 1. Define the niche and data sources
+- Choose a product category with steady demand but limited competition.
+- Identify the three public websites that list the products you want to monitor. Verify that the sites allow programmatic access (terms of service compliance is essential).
 
-1. **Spot the repetitive task** – I ask clients to list the manual steps they perform daily, such as copying new form submissions into a spreadsheet, posting updates to multiple social platforms, or syncing inventory data between an e‑commerce store and a bookkeeping system.  
-2. **Choose the right platform** – For simple spreadsheet updates I use Google Apps Script or n8n; for multi‑app workflows I rely on Make because its visual scenario builder handles dozens of modules without code.  
-3. **Sketch the flow** – I draw a quick diagram showing triggers (e.g., new row in Google Sheets), actions (e.g., create a post on Instagram via a webhook), and any transformations (e.g., format dates).  
+## 2. Build the data‑scraping script
+- **Language:** Python 3.9  
+- **Libraries:** `requests`, `BeautifulSoup`, `pandas`  
+- **Steps:**  
+  1. Write a function for each site that requests the product page, parses the HTML, and extracts price, title, and URL.  
+  2. Append each record to a `pandas.DataFrame`.  
+  3. Run the script on a schedule using **cron** (or a cloud scheduler) so it executes automatically once per day.
 
-## Building the Automation  
+## 3. Store the data
+- **Tool:** Google Sheets via the `gspread` library.  
+- **Process:** Authenticate with a service account, open the target spreadsheet, and replace the existing sheet with the new DataFrame using `worksheet.update('A1', df.to_json(orient='split'))`.  
+- This gives me a live view that can be accessed from any device without building a custom UI.
 
-- **Set up a free tier** – I start with the free plan of Make to avoid upfront costs; the limits are generous enough for a pilot project.  
-- **Create the scenario** – I add a “Watch Records” module for the trigger, then a “Formatter” module to clean data, followed by an “HTTP Request” to call a social media API.  
-- **Test with sample data** – I feed a CSV file with ten rows and verify that each step runs without error.  
-- **Deploy and document** – I enable the scenario, share a short screen‑recorded walkthrough, and provide a one‑page PDF that lists the trigger, actions, and how to adjust parameters.  
+## 4. Create the marketplace listings
+- **Platform:** A small‑scale marketplace that supports API posting (e.g., a custom Shopify app or a niche forum with an open API).  
+- **Automation:** Use **Zapier** to watch the Google Sheet for new rows. When a row appears, Zapier triggers a web request that creates a listing with the extracted fields.  
+- **Payment handling:** Connect Stripe to the marketplace; Zapier also posts the payment link to the listing automatically.
 
-## Concrete Results  
+## 5. Monitor and maintain
+- **Dashboard:** A simple Notion page that embeds the Google Sheet view and includes a checklist for weekly health checks.  
+- **Alerts:** Set up a Slack webhook in Zapier to notify me when a row fails to post (e.g., due to a change in the source site’s HTML).  
+- **Maintenance time:** Roughly 2 hours per month to update selectors when a site redesigns its page layout.
 
-- **Clients served** – I have completed 18 automation projects for freelancers, coaches, and boutique retailers.  
-- **Time saved for clients** – One client reduced manual data entry from 4 hours per week to under 15 minutes, freeing time for content creation.  
-- **Revenue generated** – My standard rate is $60 per workflow; I have invoiced $1,080 in the past three months, which translates to roughly $360 per month without a full‑time commitment.  
-- **Tools in use** – Zapier (Free plan for simple triggers), Make (Free tier for up to 1,000 operations), n8n (self‑hosted Docker container on a low‑cost VPS).  
+## Results
+- **Revenue:** Approximately $300 per month after platform fees and Stripe transaction costs.  
+- **Effort:** Less than 5 hours of weekly oversight, most of which is automated.  
+- **Scalability:** Adding a fourth data source only requires another parsing function and a new Zapier trigger, increasing potential earnings without proportional increase in labor.
 
-## The Honest Limitation  
+## Honest limitation
+The biggest trade‑off is the initial development effort: building the three parsing functions and configuring Zapier took about 15 hours. Ongoing site‑layout changes can require additional hours each month, which reduces the net profit margin. If you are looking for a truly hands‑off income stream, you must allocate time for periodic updates, or accept the risk of listings becoming outdated.
 
-The biggest trade‑off I manage is the initial learning curve. Mastering Make’s scenario logic and n8n’s API nodes required dozens of hours of video tutorials and hands‑on experimentation. While the financial outlay is low, the time investment to become proficient can delay the first paid delivery, especially if you are new to low‑code automation.  
+---
 
-## Why It Works Long‑Term  
-
-Because the workflows run independently of any seasonal market fluctuation, they continue to deliver value months after launch. The underlying platforms are stable, and the code‑free nature means clients can update triggers without hiring a developer. This durability makes the side hustle resilient to economic shifts and allows you to scale by adding more scenarios or moving to higher‑tier plans as demand grows.  
-
----  
-
-If you enjoy turning repetitive digital chores into automated solutions, this path offers a concrete way to monetize a skill set that only requires a modest toolset and a willingness to iterate on real
+This workflow demonstrates that a modest amount of code, a few third‑party automation tools, and disciplined monitoring can turn a repetitive task into a sustainable side income. The process is repeatable, and the same pattern can be adapted to other niches with different data sources and marketplace APIs.
