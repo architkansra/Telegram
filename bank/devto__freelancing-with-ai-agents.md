@@ -2,34 +2,56 @@
 
 # Freelancing with AI Agents
 
-I freelance with AI agents by building custom pipelines that turn language models into task‑oriented assistants. My typical workflow starts with a prompt template stored in a Git repository; I use LangChain to chain a retrieval step with a vector store (FAISS) and the OpenAI GPT‑4 API for generation. I spend roughly 8 hours configuring the agent for a new client, then I package the service as a fixed‑price offering on platforms such as Upwork.
+I have built a steady stream of AI‑driven freelance work by treating each project as a modular service rather than a one‑off task. My core workflow starts with a clear scope definition, followed by prompt engineering, API integration, and a final quality check.
 
-**Step 1 – Define the scope**  
-I write a clear brief that lists the deliverables, for example “generate weekly sales summaries from CRM data.” I translate each deliverable into a separate agent task, assigning a unique identifier.
+## Scope Definition  
+I ask the client to describe the desired output in plain language. Typical requests include:  
+- A 1,200‑word blog post on a niche topic  
+- A Python script that automates data cleaning for a CSV file  
+- A set of email templates for a marketing campaign  
 
-**Step 2 – Build the prompt**  
-I create a prompt that includes system instructions, few‑shot examples, and a JSON schema for the output. The prompt lives in a markdown file and is version‑controlled.
+I translate this description into measurable deliverables, such as “1,200 words, SEO‑optimized” or “script that reduces processing time by 30 %”.
 
-**Step 3 – Set up the toolchain**  
-- Python 3.11  
-- LangChain 0.0.312  
-- OpenAI GPT‑4 API (cost $0.03 per 1 000 tokens)  
-- FAISS index for vector storage (free)  
-- Stripe for invoicing (2.9 % + 30¢ per transaction)
+## Prompt Engineering  
+I spend roughly 4–6 hours per client refining the prompt. My toolkit includes:  
+- **LangChain** for chaining prompts and memory  
+- **OpenAI GPT‑4** API (cost per 1,000 tokens)  
+- A personal **prompt library** stored in a Git repository, where each entry is version‑controlled  
 
-I run a local test using a sandbox API key; the agent returns a structured JSON object that matches the schema. I verify the output against a small set of manual checks, noting any deviations.
+I test the prompt with sample inputs, adjust temperature and max‑tokens settings, and iterate until the output meets the client’s style guide. This step often determines the quality of the final product.
 
-**Step 4 – Deploy and monitor**  
-I host the agent on a modest Docker container on a cloud VM (2 vCPU, 8 GB RAM). Monitoring is done with a simple Prometheus metrics endpoint that tracks request latency and error rate. I set alerts for latency > 2 seconds or failure rate > 5 %.
+## API Integration  
+Once the prompt is stable, I embed it in a lightweight Python script using the **requests** library. Example code snippet:
 
-**Step 5 – Invoice and iterate**  
-After delivery, I send an invoice via Stripe and request feedback. If the client requests revisions, I adjust the prompt or add a new retrieval index, then redeploy. This cycle typically consumes 2–3 hours per revision.
+```python
+import os
+import openai
 
-**Tools I rely on**  
-- GitHub for source control  
-- VS Code with the Python extension  
-- Postman for API testing  
-- Notion for client communication and task tracking  
+openai.api_key = os.getenv("OPENAI_API_KEY")
 
-**One honest limitation**  
-The main trade‑off is that AI agents can hallucinate details, especially when the prompt is ambiguous. I must allocate additional time for manual verification, which reduces the net time saved compared with a purely human workflow. This limitation means I price my services to cover the extra review effort.
+def generate_text(prompt):
+    response = openai.Completion.create(
+        engine="gpt-4",
+        prompt=prompt,
+        max_tokens=1500,
+        temperature=0.7,
+        top_p=0.9,
+        stop=None,
+        presence_penalty=0.0,
+        frequency_penalty=0.0,
+    )
+    return response.choices[0].text.strip()
+```
+
+I wrap this function in a CLI tool using **Click**, allowing the client to run the script locally or via a web interface I host on **Render**.
+
+## Delivery and Invoicing  
+I deliver the final files via a shared **Google Drive** folder and send an invoice through **Wave** or **PayPal**. My rates are project‑based, typically ranging from $150 for a short blog post to $2,500 for a full‑stack automation solution. I track hours in a **Notion** database, which helps me see the true cost of each engagement.
+
+## Honest Limitation  
+The primary trade‑off is the upfront time required for prompt tuning. While the actual API calls are fast, crafting a prompt that consistently produces high‑quality, on‑brand content can take several hours. This initial investment means I cannot start a project instantly, and clients should budget for a brief setup period.
+
+## Real‑World Example  
+For a recent client, I built a content‑generation pipeline that produces weekly blog drafts. The client pays $300 per month, and the pipeline saves them approximately 12 hours of writing work each week. The break‑even point is reached after three months, considering the setup cost and my hourly rate.
+
+By structuring my work around repeatable components, I can scale the volume of projects without sacrificing quality, and I maintain a reliable income stream that does not depend on fleeting market trends.
