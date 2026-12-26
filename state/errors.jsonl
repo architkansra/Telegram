@@ -1,5 +1,3 @@
-{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: How I made a Python file locker that fights back [python]) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T23:27:45Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: இந்தியா தேசிய கிரிக்கெட் அணி - இலங்கை தேசிய கிரிக்கெட் அணி) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T23:28:53Z"}
 {"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-24T23:30:50Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: இந்தியா தேசிய கிரிக்கெட் அணி - இலங்கை தேசிய கிரிக்கெட் அணி) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T23:33:28Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: இந்தியா தேசிய கிரிக்கெட் அணி - இலங்கை தேசிய கிரிக்கெட் அணி) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T23:38:44Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (Dcfc4CezDy0): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T03:02:58Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout;step-5-preview:ReadTimeout;inkli", "heal": "", "ts": "2026-12-26T03:12:26Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-26T03:25:01Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_HXGK4pybHb", "heal": "agle run me auto-retry", "ts": "2026-12-26T03:30:44Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-26-033102-free-coffee-for-anyone-who-doesn-t-ask-discuss.md", "heal": "", "ts": "2026-12-26T03:31:04Z"}

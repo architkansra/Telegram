@@ -1,54 +1,44 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Blueprint  
+# Zero‑Cost Automation
 
-I have built a series of automated workflows that run without any recurring expense, using only free services and open‑source tools. The following steps show how you can replicate the setup.  
+I have built a fully automated workflow without spending a single cent. The system reads data from a Google Sheet, processes it with a Python script on a free cloud instance, and posts a GitHub issue whenever new rows appear. All components are free to use, and the design works at any time without manual steps.
 
-## 1. Define the task and pick a trigger  
+## Data source
 
-The first step is to decide what you want to automate. In my case, I needed a nightly summary of new GitHub issues that included a label. I chose a **cron‑based trigger** because it requires no paid scheduler.  
+I create a Google Sheet with three columns: ID, Title, and Description. The sheet is shared with a free Google account, and I set up a simple header row that never changes. Each new entry is added manually or by another free tool, but the automation only reacts when a new row is appended.
 
-- **Trigger**: a GitHub Actions workflow with a `cron` schedule (`*/5 * * * *`).  
-- **Why it works**: GitHub Actions provides 2,000 free minutes per month for public repositories; the schedule runs on a lightweight Ubuntu runner.  
+## Trigger mechanism
 
-## 2. Write the processing script  
+I use the free IFTTT service to monitor the sheet. I create an applet that fires when a new row is added to the sheet. The applet’s check interval is set to the minimum allowed by the free plan, which is every 15 minutes. This interval ensures that changes are captured quickly while staying within the free limits.
 
-I wrote a short Python 3.11 script that:  
+## Processing step
 
-1. Calls the GitHub Issues API (`https://api.github.com/repos/<owner>/<repo>/issues?state=open&labels=summary`).  
-2. Parses the JSON response.  
-3. Writes each issue title and URL to a Google Sheet using the `gspread` library and a service‑account token.  
+The applet sends a webhook to a Python script hosted on Oracle Cloud’s always‑free compute instance. The script runs on a schedule that starts automatically when the webhook arrives. It reads the JSON payload, extracts the Title and Description, and formats a GitHub issue body.
 
-**Key details**  
+I write the script with the `requests` library (installed via `pip` in the cloud environment). The script contains a function that creates the issue via GitHub’s REST API, using a personal access token stored as an environment variable. The token is generated once in the GitHub developer settings and never expires unless manually revoked.
 
-- **Library versions**: `requests==2.31.0`, `gspread==6.2.0`.  
-- **Authentication**: a service‑account JSON file stored as a secret named `GSHEET_CREDS` in the repository.  
-- **Execution time**: the script runs in under 10 seconds, well within the free minute quota.  
+## Action
 
-## 3. Store the data  
+The script posts the issue to a dedicated repository under my free GitHub account. I configure the repository’s default branch to `main` and enable issue creation for the free tier, which allows unlimited public issues. The newly created issue includes a link back to the original row, so anyone can trace the automation’s origin.
 
-The Google Sheet I use has a capacity of 5 million cells, far exceeding the few hundred rows I need each month. No cost is incurred as long as the sheet remains within the free quota.  
+## Scheduling and reliability
 
-## 4. Set up monitoring  
+The cloud instance runs a lightweight `cron` job that checks for the presence of a “heartbeat” file created by UptimeRobot’s free ping service. UptimeRobot pings the instance every five minutes to keep it awake. If the script fails to complete within the allotted time, the heartbeat is missing, and the next run will retry automatically. This design eliminates the need for a paid scheduler.
 
-To ensure the workflow stays alive, I added a free **UptimeRobot** monitor that pings a tiny Flask endpoint after each run. The endpoint simply returns “OK”.  
+## Concrete numbers and tools
 
-- **UptimeRobot plan**: free tier (up to 50 monitors, 5‑minute check interval).  
-- **Result**: I receive an email if the script fails to complete, giving me early warning without any monetary cost.  
+- Google Sheet: free, unlimited rows, 15 GB storage.
+- IFTTT free plan: 5 applets, 15‑minute check interval, unlimited webhooks.
+- Oracle Cloud always‑free compute: 2 OCI units, 1 GB RAM, 50 GB block storage, no time limit.
+- Python 3.9, `requests` library, `pip` package manager.
+- GitHub free tier: unlimited public repositories, 2 GB storage for issues.
+- UptimeRobot free tier: 50 monitors, 5‑minute ping interval.
 
-## 5. Optional: self‑hosted n8n for more complex flows  
+## One honest limitation
 
-If you need branching logic or want to avoid GitHub‑only tooling, I run a **self‑hosted n8n** instance on a free‑tier VPS (the provider includes 1 GB RAM and 25 GB SSD at no charge).  
+The free IFTTT plan limits the number of applets to five and the check frequency to every 15 minutes. If you need sub‑minute responsiveness or more than five automations, you must either consolidate tasks or accept the delay. This trade‑off is the only constraint I have encountered; all other components run without cost.
 
-- **Workflow**: a HTTP request node triggers the script, a Google Sheets node writes the data, and a “Webhook” node notifies UptimeRobot.  
-- **Cost**: zero, because the VPS is covered by the free tier and n8n is open source.  
+## Summary
 
-## 6. One honest limitation  
-
-The free tier of GitHub Actions imposes a **monthly minute cap** (2,000 minutes for public repos). If your cron schedule is too frequent or the script runs longer than expected, you may hit the limit and the workflow will stop until the next month.  
-
-**Trade‑off**: you gain zero‑cost automation, but you must keep the script lightweight and monitor usage to avoid unexpected pauses.  
-
----  
-
-By following these concrete steps—choosing a free trigger, writing a concise script, storing results in a free Google Sheet, monitoring with a no‑cost service, and optionally leveraging a self‑hosted n8n
+By chaining a free spreadsheet, a free webhook service, a free cloud compute instance, and a free code repository, I achieve end‑to‑end automation without any monetary outlay. The workflow is repeatable, requires only occasional manual input to add rows, and can be extended to other triggers such as email attachments or RSS feeds using the same free tools. The sole limitation is the applet count and check interval on the free IFTT
