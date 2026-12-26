@@ -1,51 +1,47 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Run a One-Person Freelance Business
+# Freelancing with AI Agents: My Workflow
 
-I have been freelancing full-time for about four years, and for the first two of them I was the classic one-person bottleneck. Every proposal, every piece of research, every draft, every client update flowed through me. I billed maybe 18 to 22 hours a week of actual work and spent the rest of my time on overhead that nobody pays for. Adding an AI agent to my workflow changed that ratio, but not in the magic way that posts on this topic usually describe. Here is what actually worked, what did not, and the one trade-off I live with.
+I started using AI agents in my freelance work after a client asked me to scrape, enrich, and format 2,000 company profiles every month. Doing it manually took me two full weekends. I built an agent that does it in about 20 minutes, with me spending five minutes reviewing the output before I send it over.
 
-## What I Mean by "Agent"
+Here is how I structure freelance work around AI agents, what I charge, and where the system still needs me.
 
-I am not talking about chatbots. A chatbot answers a question. An agent takes a goal, breaks it into steps, calls tools, and comes back with a result or a question. The difference that matters for freelancing is delegation. I can hand an agent a task with a clear definition of done and go do something else.
+## What I mean by an AI agent
 
-My current setup uses three agents wired together:
+To me, an agent is not just a chatbot. It is a scripted sequence that can take an input, make decisions, use external tools, and produce a deliverable without me clicking through every step. A typical agent in my stack does three things:
 
-1. A research agent that reads websites, PDFs, and search results, then produces a structured brief.
-2. A drafting agent that writes from that brief in my voice, using a folder of past work as style reference.
-3. A QA agent that checks drafts against a checklist: facts cited, tone consistent, no placeholder text, word count in range.
+1. Reads a source (a spreadsheet, a website, or an email).
+2. Processes that data through an LLM API with specific instructions.
+3. Writes the result somewhere useful (a Google Sheet, a Notion database, or a PDF).
 
-I run them through an orchestration layer I built myself, but you can get most of the way there with off-the-shelf tools like LangChain or CrewAI. The point is not the framework. The point is that each agent has a narrow job and a clear output format.
+I glue these steps together with Python, Playwright for browser automation, and n8n for workflow orchestration. I version-control the scripts in GitHub and invoice through Stripe.
 
-## Where It Actually Saves Time
+## The client workflow
 
-**Proposals.** I used to spend 45 minutes per proposal. Now I feed the research agent a client's website and the job description, and it returns a brief with their pain points, likely budget range, and three angles I could take. The drafting agent then writes a first proposal. I edit it for 10 minutes. Net: 15 minutes per proposal, and I send more of them.
+When a new client wants an agent-based solution, I follow the same five-step process.
 
-**Research-heavy deliverables.** I do a lot of market analysis work. A typical report used to take 12 hours of reading and synthesizing. With the research agent pulling and summarizing sources, I am down to about 4 hours, mostly spent verifying its claims and adding judgment. That verification step is not optional. I will get to that.
+**Step 1: Define the manual task first**
+I ask the client to show me exactly how they do the work now. I record a Loom video of them performing the task once, then I break it into discrete steps. If a step requires human judgment that cannot be codified, I mark it as a checkpoint where I will review the output.
 
-**Client updates.** I keep a running log of project notes. Every Friday the drafting agent turns the week's notes into a client update email. I review and send. Ten minutes instead of thirty.
+**Step 2: Build a manual version**
+Before writing any agent code, I do the task myself two or three times using the tools the client already uses. This catches edge cases. For example, one client’s target website sometimes returns a CAPTCHA. I discovered that during the manual phase, so I built a fallback that alerts me instead of failing silently.
 
-**Admin.** Invoice reminders, expense categorization, scheduling. Nothing clever here, just automating the boring parts so I can bill more hours.
+**Step 3: Scope and price**
+I price by outcome, not by hour. A simple data-enrichment agent that runs once a week usually quotes between $600 and $1,200. A multi-step outreach agent that finds prospects, drafts personalized messages, and logs replies typically ranges from $1,500 to $3,000. I include one month of maintenance in the price. After that, I charge a monthly retainer—usually $100 to $250 depending on how often the agent runs and how brittle the source systems are.
 
-Across a typical week I estimate I reclaim about 12 to 15 hours. Some of that goes to more client work, some to rest, which honestly matters more than the money.
+**Step 4: Build and test**
+I build the agent in a staging environment using dummy data. I run it at least ten times with different inputs to check for failure modes. If the agent scrapes a website, I test what happens when a page loads slowly or when a field is missing. I only deliver after the agent produces correct results five times in a row without intervention.
 
-## The Workflow That Keeps It Honest
+**Step 5: Handoff with a runbook**
+I give the client a one-page runbook that explains what the agent does, where it runs, what to do if it stops, and how to contact me. I also record a short video showing them where to find the output and how to spot-check it.
 
-The biggest mistake I made early on was treating agent output as finished work. It is not. Agents hallucinate, they miss nuance, they produce confident nonsense. My fix was to make the QA agent adversarial. Its job is to find problems, not to approve. It checks every factual claim against a source in the research brief. If a claim has no source, it flags it. I then decide whether to find a source or cut the claim.
+## A concrete example
 
-I also keep a "voice file": a document of phrases I use, phrases I avoid, and three sample paragraphs I consider representative. The drafting agent gets this every time. Without it, drafts sound generic. With it, they sound like me about 80 percent of the time, which is enough that editing is fast.
+One client runs a niche job board. They needed weekly summaries of new hiring trends from five different career pages. I built an agent that:
 
-## The Money Part
+- Opens each career page with Playwright.
+- Extracts job titles, dates, and departments.
+- Sends the raw text to an LLM API with a prompt to categorize trends and flag unusual hiring spikes.
+- Writes a formatted summary to a shared Notion page every Monday morning.
 
-Agents changed my pricing power in a way I did not expect. I used to charge hourly because that was honest. Now I charge per deliverable, because I know roughly how long each one takes me with the agent assist. Clients do not care how I produce the work. They care about the outcome and the deadline. Deliverable pricing lets me capture the efficiency gain instead of giving it away as fewer billable hours.
-
-I also take on smaller projects I would have declined before, because the overhead is low enough to make them profitable. That expanded my client base without expanding my hours.
-
-## The One Honest Limitation
-
-Here is the trade-off. Agents make me faster at producing work, but they make me slower at understanding it deeply. When I used to read every source myself, I built intuition about a market that I could draw on in conversations with clients. Now the agent summarizes and I verify. I know more facts and have less feel. For reports, that is fine. For strategic advice, where a client is paying for judgment, I still do the reading myself. I have started blocking out two hours a week of "unassisted" research just to keep that muscle working. If I ever stop, I worry I will become a very efficient producer of shallow work, which is a real business risk in a field where clients hire you for your brain.
-
-## If You Want to Try This
-
-Start small. Pick one repetitive task you do at least twice a week and give an agent a narrow version of it. Write down what "done" looks like before you start. Build a verification step into the workflow from day one, not after the first mistake. Keep your voice file updated as your style evolves. And track your hours honestly for a month so you know whether you are actually saving time or just moving it around.
-
-The tools will keep getting better. The skill that matters is knowing which parts of your work to delegate and which parts to protect. That judgment is the thing no agent has yet figured out how to do for me.
+The client pays me $900 upfront
