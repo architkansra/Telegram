@@ -32,11 +32,11 @@
   "last_commit": "62e47baab48990e5e99ea77fc2e396cc00b9ad3c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Semiconductor and AI Revolution - Press Information Bureau",
+    "topic": "Pill designed to remove radioactive metals well tolerated in first human trial",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -120,7 +120,8 @@
     "the-3-200-month-side-hustle-how-a-python-script-scraped-link": 1798326695.748045,
     "passive-income-systems": 1798327150.8590076,
     "content-automation": 1798327334.3971312,
-    "semiconductor-and-ai-revolution-press-information-bureau": 1798328715.9666939
+    "semiconductor-and-ai-revolution-press-information-bureau": 1798328715.9666939,
+    "pill-designed-to-remove-radioactive-metals-well-tolerated-in": 1798328943.8145077
   },
   "warmup": {
     "last_run": "2026-12-26 23:22",
