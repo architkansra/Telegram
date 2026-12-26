@@ -32,11 +32,11 @@
   "last_commit": "9e4a183f38b6969138bd84888e1ed893a0ead8f5",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Your AI Agent Isn\u2019t Working for You - The Atlantic",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "west ham vs norwich city",
+    "until": 1798319266.3956027,
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -117,9 +117,9 @@
     "your-ai-agent-isn-t-working-for-you-the-atlantic": 1798297273.0282176
   },
   "warmup": {
-    "last_run": "2026-12-26 13:58",
-    "spent": 3,
-    "queue_posts": 2,
+    "last_run": "2026-12-26 15:08",
+    "spent": 8,
+    "queue_posts": 1,
     "bank_posts": 0
   },
   "posting_pause": false,
