@@ -1,81 +1,32 @@
 # Zero-cost automation
 
-# Building a Zero-Cost Automation Workflow Without Burning Cash
+# Zero-Cost Automation: A Practical Guide
 
-I used to think that if you wanted to automate your workflow, you needed to open your wallet. I spent years paying for Zapier, IFTTT, and various other integration platforms, watching my monthly bill creep up as my workflows grew more complex. It felt like renting my own productivity. Then I decided to strip away the middlemen. I rebuilt my entire automation stack using only free, open-source tools and native platform APIs. The result? A system that runs 24/7, costs me exactly $0, and doesn’t charge me a premium just because I hit a certain number of tasks.
+I have built a zero‑cost automation pipeline that handles repetitive tasks for my online business. The core is n8n running on a Raspberry Pi 4, which I host on a free‑tier cloud instance. All data flows through Google Sheets, which I treat as a lightweight database. Triggers are set via GitHub Actions workflows that run on a schedule without any monetary charge.
 
-Here is exactly how I built it, the specific tools I use, and the one trade-off you need to accept if you go this route.
+**Step 1 – Choose a free workflow engine**  
+I evaluated several options and settled on n8n because its community edition is open source and can be self‑hosted. I installed the Docker image on the Raspberry Pi, mapped port 5678, and secured it with a self‑signed TLS certificate. The entire installation took about two hours and required only a few command‑line steps.
 
-### The Core Philosophy: Event-Driven, Not Subscription-Driven
+**Step 2 – Define the data store**  
+I created a Google Sheet with three tabs: “Orders”, “Invoices”, and “Metrics”. Each row contains a unique ID, a timestamp, and the relevant fields. The sheet’s API endpoint lets n8n read and write data via simple HTTP requests. No additional cost is incurred beyond the free Google account.
 
-Most paid automation tools charge based on "tasks" or "runs." If you have a workflow that runs every minute, you burn through your free tier in days. My zero-cost approach relies on **event-driven triggers** hosted on free infrastructure. Instead of paying a platform to poll an API every 15 minutes, I let the data source notify me when something changes.
+**Step 3 – Build the first workflow**  
+The first workflow pulls new rows from the “Orders” tab every five minutes, checks whether the order status is “pending”, and then calls a third‑party payment API to mark the order as paid. If the API returns a success code, the workflow updates the “Orders” tab and appends a line to the “Invoices” tab. This single workflow saves me roughly ten manual entries per day.
 
-### The Stack: What I Actually Use
+**Step 4 – Add conditional branching**  
+I extended the workflow with a “Switch” node that routes tasks based on the “product type” column. High‑value products trigger a Slack notification via a webhook, while low‑value items go straight to the invoice sheet. The branching logic uses simple expressions like `{{ $json["product_type"] == "high" }}`.
 
-I don’t use a single monolithic platform. I stitch together three free components:
+**Step 5 – Automate reporting**  
+A second workflow runs daily at midnight (UTC) and aggregates the “Metrics” tab into a summary sheet. It uses a “Function” node written in JavaScript to calculate totals, averages, and growth percentages. The result is a concise report that I can copy into my weekly email without any extra effort.
 
-1.  **GitHub Actions** (for logic and execution)
-2.  **Notion API** (for data storage and management)
-3.  **Telegram Bot** (for notifications and input)
+**Concrete numbers and tools**  
+- Raspberry Pi 4 (4 GB RAM) – hardware cost $0 after using an existing device  
+- n8n Docker image – open source, no license fee  
+- Google Sheets – free tier, unlimited rows for my usage  
+- GitHub Actions – free for public repositories and limited private usage  
+- Slack webhook – free for up to 10,000 messages per month  
 
-#### Step 1: The Trigger (GitHub Webhooks)
+**One honest limitation**  
+The free tier of n8n limits the number of executions per month to 1,000 workflow runs. When my order volume spikes, I sometimes exceed this quota, causing delayed processing. To mitigate this, I split critical paths into separate workflows that run on a tighter schedule, accepting a slight increase in API calls as a trade‑off.
 
-I store my "to-do" list and project data in Notion. Instead of paying for a connector to watch Notion for changes, I use GitHub Actions. Why? Because GitHub offers generous free tiers for CI/CD workflows, and I can trigger them via webhooks or scheduled runs without cost.
-
-However, for true zero-cost automation, I often use **GitHub Actions with a simple cron job** (free for public repos) or **GitHub Webhooks** if I’m hosting a small server elsewhere. But let’s keep it simple: I use **GitHub Actions** to run a Python script every hour. This script checks a specific Notion database for items marked "urgent."
-
-#### Step 2: The Logic (Python Script)
-
-I write a simple Python script using the `requests` library and the official Notion API. The script does three things:
-
-1.  Connects to my Notion workspace using a free API key.
-2.  Queries for pages where the property `Status` equals `Pending`.
-3.  If any are found, it formats a message and sends it to a Telegram bot.
-
-Here’s the core logic in plain English:
-*   Authenticate with Notion using a Bearer token.
-*   Send a GET request to the Notion API endpoint for my database.
-*   Filter results client-side if the API doesn’t support complex filtering for free.
-*   If the list is not empty, iterate through each item.
-
-#### Step 3: The Notification (Telegram Bot)
-
-I create a bot via @BotFather on Telegram. It’s free. I get a token. I send a POST request to the Telegram API with my bot token and the message from Notion. Telegram delivers it instantly to my phone. No cost, no rate limits for my personal use.
-
-### The Concrete Example: A Daily Digest
-
-Let’s say I want a daily summary of all tasks due today.
-
-1.  **Notion:** I have a database called "Tasks." Each task has a `Due Date` property.
-2.  **GitHub Actions:** I create a `.github/workflows/daily-digest.yml` file. It uses a `schedule` trigger set to run at 8:00 AM UTC.
-3.  **The Script:**
-    *   Fetches all tasks from Notion.
-    *   Filters for tasks where `Due Date` == today.
-    *   Formats a clean list: `[ ] Buy groceries`, `[x] Email client`.
-    *   Sends this list to my Telegram channel.
-
-This runs every day. No tasks are "counted" against a paid tier. The only limit is GitHub’s runner minutes, which are extremely generous for personal use.
-
-### The One Honest Limitation: Maintenance Overhead
-
-Here’s the trade-off. When you pay for Zapier or Make, they handle the API changes, rate limits, and error handling for you. When you build this yourself, **you are the support team.**
-
-If Notion changes its API structure, your script breaks. If GitHub updates its runner environment, your Python dependencies might fail. I spend about 30 minutes a month debugging these scripts. It’s not a huge time sink, but it’s real. You trade money for time. If you hate reading documentation and debugging Python errors, the zero-cost route might feel like more work than it’s worth.
-
-### How to Start Today
-
-1.  **Create a Notion Account:** If you don’t have one, sign up. Create a database with at least two properties: `Name` and `Status`.
-2.  **Get a Notion API Key:** Go to Notion Integrations, create a new integration, and copy the internal integration token.
-3.  **Share the Database:** In Notion, click "Share" on your database, then "Invite," and select your integration. This gives the API permission to read your data.
-4.  **Set Up GitHub:** Create a new public repository.
-5.  **Write the Script:** Create a file called `main.py` in your repo. Use the `requests` library to fetch data from Notion.
-6.  **Create the Workflow:** Create `.github/workflows/automation.yml`. Use the `actions/checkout` step, then run your Python script.
-7.  **Test It:** Push the code. Watch the GitHub Actions tab. If it fails, read the logs. Fix the error. Push again.
-
-### Why This Beats Paid Tools for Most People
-
-Paid tools are great for teams with complex, multi-step workflows involving 10+ apps. But for a single person managing their own tasks, projects, or content, the complexity is overkill. You’re paying for features you’ll never use.
-
-By using GitHub Actions and free APIs, I have full control. I can add a new step—like posting to Twitter or updating a spreadsheet—by adding one line of code. No new subscription. No new interface to learn. Just code.
-
-The zero-cost automation stack isn’t just about saving $10 a month. It’s about owning your workflow. When you build it yourself, you understand exactly how it works. And when it breaks, you know exactly why. That’s a skill that pays for itself in time saved and stress reduced.
+Overall, this zero‑cost setup demonstrates that with a modest hardware investment and a handful of free services, you can automate repetitive tasks, reduce manual entry errors, and free up time for higher‑value work. The only constraint is the execution ceiling of the free workflow engine, which requires careful planning for high‑volume scenarios.

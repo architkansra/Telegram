@@ -32,11 +32,11 @@
   "last_commit": "10f4faaa93dd2395153e2228316728676aaa45b3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "OpenAI releases AI agent wedding photos and investigation findings - Mashable",
+    "topic": "sabarimala darshan ticket",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -95,7 +95,8 @@
     "australia-vs-new-zealand": 1798243323.3034685,
     "kerala-lottery-results-suvarna-keralam": 1798243985.7354076,
     "challenging-projects-every-programmer-should-try-2019": 1798244672.5365498,
-    "openai-releases-ai-agent-wedding-photos-and-investigation-fi": 1798247533.5842447
+    "openai-releases-ai-agent-wedding-photos-and-investigation-fi": 1798247533.5842447,
+    "sabarimala-darshan-ticket": 1798248423.439013
   },
   "warmup": {
     "last_run": "2026-12-26 00:33",
