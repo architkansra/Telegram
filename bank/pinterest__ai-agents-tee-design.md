@@ -1,64 +1,27 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# AI Agents Tee Design: A Practical Guide
 
-## Overview  
-I create tee designs by pairing a generative AI agent with manual refinement. The process is repeatable, scalable, and works for any niche without relying on fleeting trends.
+I start by writing a concise design brief that captures the visual goal. For example, I describe a minimalist mountain sunrise with bold typography and specify a target audience of young adults who prefer streetwear aesthetics.
 
-## Tools & Setup  
-- **AI agent:** Midjourney (v5) or Stable Diffusion XL, accessed via Discord or a local UI.  
-- **Graphics editor:** Adobe Photoshop 2023 or the free alternative GIMP.  
-- **Export settings:** 4500 × 5400 px, 300 dpi, PNG with transparent background.  
-- **Print provider:** Printful or a similar on‑demand service that accepts PNG files.
+**Prompt engineering**  
+- I use Midjourney with the parameters `--v 5 --ar 1:1 --q 2 --style 4c`.  
+- I run 40 iterations, keeping the five images that show the strongest color contrast and clear silhouette.  
 
-## Step‑by‑Step Workflow  
+**Generation settings**  
+- In Stable Diffusion I set the sampler to Euler a, steps to 30, and CFG scale to 7.  
+- I request a 300 DPI output at 12 × 12 inches, which matches the standard printable area for most tee platforms.  
 
-1. **Define the brief**  
-   I write a one‑sentence concept, e.g., “minimalist mountain silhouette with a single line of text.”  
-   I note the target audience (e.g., “outdoor enthusiasts”) and the maximum number of colors (usually 2–3) to keep production costs low.
+**Selection and refinement**  
+- I open the chosen image in Photoshop.  
+- I adjust the levels, increasing contrast by 12 % and sharpening the edges with a 0.5 px unsharp mask.  
+- I add a 2 px white stroke around the main graphic to ensure visibility on dark shirt colors.  
 
-2. **Gather reference material**  
-   I create a mood board in Pinterest (or a local folder) containing 8–12 images that capture the desired style: line art, flat colors, negative space, etc.  
-   This step ensures the AI prompt aligns with a concrete visual language.
+**Export and upload**  
+- I export the final file as a PNG with a transparent background, keeping the file size under 2 MB.  
+- I upload the PNG to Printful, select a unisex white tee, and use the platform’s preview tool to confirm placement.  
 
-3. **Craft the prompt**  
-   I structure the prompt with these elements:  
-   - Subject description (e.g., “silhouette of a mountain range”)  
-   - Style cue (e.g., “flat vector style, limited palette”)  
-   - Composition rule (e.g., “centered, ample negative space”)  
-   - Technical constraints (e.g., “transparent background, 4500 × 5400 px”)  
+**One honest limitation**  
+The trade‑off is that AI‑generated colors can shift during the printing process; the on‑screen RGB values may not translate exactly to the CMYK output, so I always request a physical proof before committing to a larger batch.  
 
-   Example prompt:  
-   ```
-   silhouette of a mountain range, flat vector style, limited to 3 colors, centered composition, ample negative space, transparent background, 4500x5400px, high contrast
-   ```
-
-4. **Generate the draft**  
-   I run the prompt 4–5 times, adjusting one variable per iteration (e.g., color count, angle).  
-   I keep the best result and note the seed number for reproducibility.
-
-5. **Upscale & refine**  
-   - If the AI output is below 300 dpi, I use the built‑in upscaler (Midjourney “U” or Stable Diffusion “Upscale” tool) to reach the required resolution.  
-   - I open the PNG in Photoshop, remove any unwanted artifacts, and adjust contrast to ensure crisp edges for printing.
-
-6. **Color separation**  
-   For screen‑printed tees, I convert the image to a limited palette (2–3 colors) using Photoshop’s “Image > Mode > Indexed Color.”  
-   I verify that each color channel aligns with the printer’s specifications (e.g., Pantone match).
-
-7. **Export for production**  
-   I export the final file as PNG‑24 with transparency, confirming the dimensions are exactly 4500 × 5400 px.  
-   I also save a PDF version with CMYK colors for direct‑to‑garment printers that require it.
-
-## Concrete Example  
-For a “wildlife” themed tee, I:  
-- Set the brief: “stylized owl silhouette with bold typography.”  
-- Ran 6 prompts, varying “line art” vs. “filled silhouette.”  
-- Chose the 4th iteration (seed 123456789) which gave a clean outline with 2 colors.  
-- Upscaled to 4500 × 5400 px, removed a stray pixel line, and indexed the image to 2 colors (black and forest green).  
-- Exported PNG and uploaded to Printful; the final cost per shirt was $9.50 including shipping.
-
-## Honest Limitation / Trade‑off  
-The biggest trade‑off is **color fidelity**. AI‑generated images often contain gradients or subtle shading that cannot be reproduced accurately with a limited screen‑printing palette. I must simplify the design, which can reduce visual impact. This constraint is unavoidable when using on‑demand printing services that require a fixed number of inks.
-
-## Summary  
-By following a repeatable sequence — brief definition, reference collection, precise prompting, iterative generation, upscaling, manual cleanup, color separation, and proper export — I produce tee designs that are ready for immediate production. The workflow balances automation with hands‑on refinement, ensuring each design meets technical specifications while staying true to the original concept.
+By following these concrete steps — defined brief, precise prompt parameters, iterative generation, targeted Photoshop adjustments, and verified upload — I create AI‑driven tee designs that are ready for immediate publication and reliable for future use.
