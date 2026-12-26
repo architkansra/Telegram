@@ -2,32 +2,10 @@
 
 # Automation Merch Quote
 
-I found a concise phrase that resonates with people who love the idea of earning money without a traditional job: **“Earn While You Sleep.”**  
+I design a simple yet powerful quote for merch using an automated online-earning system. First, I open Canva and set the canvas to 1080 × 1080 px, which matches the standard Pinterest pin size. I choose a bold sans‑serif font such as Montserrat Bold, set the text size to 80 pt, and center the line vertically and horizontally. I add a subtle drop shadow to improve readability on both light and dark backgrounds.
 
-**Step 1 – Choose the exact wording**  
-I kept the quote to four words so it stays legible on small items like pins, mugs, and t‑shirts.  
+The quote itself reads: “Automation turns repetitive work into profit‑driven momentum.” I keep the wording under 12 words so it fits cleanly on a t‑shirt front, a mug side, or a tote bag. After typing the text, I duplicate the layer, change the color to white, and place it behind the black version to create a two‑tone effect that works on both white and black apparel. I export the final design as a PNG with a transparent background and upload it to the merch platform’s bulk upload tool.
 
-**Step 2 – Pick a font that reads well at any size**  
-I used Montserrat Bold, 24 pt, with a line‑height of 1.2. The font is free in Canva and prints cleanly on both light and dark fabrics.  
+I follow a three‑step workflow: (1) create the pin in Canva, (2) export the PNG, (3) upload the file to the automated fulfillment service, which then prints the design on demand and ships it to the buyer. This process eliminates manual handling, reduces turnaround time, and lets me scale the product line without additional labor.
 
-**Step 3 – Set the canvas size for Pinterest**  
-The standard pin size is 1080 × 1080 px. I created the canvas at 300 dpi, which gives a file ready for high‑quality print on merch platforms such as Printful or Redbubble.  
-
-**Step 4 – Layout the text**  
-I centered the quote both horizontally and vertically. A 10 px margin around the edges prevents the text from being cut off during the printing process.  
-
-**Step 5 – Add a subtle visual element**  
-I inserted a tiny dollar‑sign icon (vector, 30 px tall) placed just below the word “Sleep.” The icon uses the same black (#0A0A0A) color, keeping the design minimal and versatile.  
-
-**Step 6 – Export**  
-After a quick 5‑second alignment check, I exported the file as a PNG (2.3 MB) with a transparent background. This format works for both light‑colored and dark‑colored apparel; for dark items I simply change the background to white and re‑export.  
-
-**Tool checklist**  
-- Canva (free version) for canvas setup and text editing  
-- Montserrat Bold (Google Fonts) for typography  
-- PNG export at 300 dpi  
-
-**One honest limitation**  
-The high‑contrast black‑on‑white design looks striking on light merch, but on dark‑colored apparel it can appear flat unless a reversed version (white text on a dark background) is created, which adds an extra step to the workflow.  
-
-Overall, this straightforward quote, paired with a clean layout and the right export settings, delivers a ready‑to‑use design that can be published on Pinterest now and remain effective months later.
+One honest limitation is the contrast trade‑off: the high‑contrast black‑on‑white version looks crisp on a computer screen but can appear harsh on fabric textures, especially on dark‑colored shirts where the white text may blend into the background. To mitigate this, I sometimes switch to a navy‑blue text on a light‑gray shirt, which preserves readability while maintaining visual impact. This adjustment shows that a single design choice can limit versatility, requiring a small tweak for each product color.
