@@ -32,11 +32,11 @@
   "last_commit": "86d92e7e6530eef573d3178da83828c280fbbce6",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Isomorphic Labs has $5 billion to prove AI can discover better drugs - Drug Discovery News",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "nothing phone 4c india launch",
+    "until": 1798308487.2853596,
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -105,10 +105,10 @@
     "isomorphic-labs-has-5-billion-to-prove-ai-can-discover-bette": 1798286306.360213
   },
   "warmup": {
-    "last_run": "2026-12-26 11:46",
-    "spent": 9,
-    "queue_posts": 2,
-    "bank_posts": 0
+    "last_run": "2026-12-26 12:09",
+    "spent": 24,
+    "queue_posts": 8,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
