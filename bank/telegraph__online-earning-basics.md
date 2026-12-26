@@ -1,13 +1,19 @@
 # Online earning basics
 
-## Online Earning Basics: A Practical Guide
+## Foundations of Sustainable Online Earning
 
-I have built a reliable online income by treating each task as a small business transaction. My starting point was a freelance writing gig on a well‑known marketplace, where I set my rate at $12 per 500 words and used the platform’s built‑in invoicing tool.
+I have built a modest online income that covers a portion of my living expenses.  
 
-First, I created profiles on three platforms: Upwork, Fiverr, and a niche marketplace for graphic design. For each profile I verified my email, uploaded a clear headshot, and wrote a concise description that listed my skills and the specific services I offered. I defined my rates: $15 per hour on Upwork, $30 per logo on Fiverr, and $200 per custom illustration on the niche site. I also linked a PayPal account to each platform to receive payments directly.
+First, I select a marketable skill that I can deliver digitally, such as copywriting, graphic design, or basic web development. I create a simple portfolio on a free website built with WordPress, using a theme that showcases my best work in a clean layout.  
 
-Second, I set up a simple workflow. I manage all client communication through a dedicated Gmail address, schedule appointments in Google Calendar, and track every invoice, payment method, and net earnings in a Google Sheet. The sheet includes columns for project title, platform, rate, hours worked, fees deducted, and final payout. I allocate five hours each weekday to browse new listings, submit tailored proposals, and deliver completed work within the agreed deadline.
+Next, I set up a payment account. I link a PayPal account to the website and enable Stripe for credit‑card transactions. This allows clients to pay via the method they prefer, and I receive funds directly to my bank within a few days.  
 
-Third, the numbers speak to the sustainability of this model. In a typical month I complete eight projects: three writing assignments, two logo designs, two illustrations, and one translation job. After platform fees, my net earnings average around $400, which covers my essential expenses while allowing me to reinvest in skill development.
+To find work, I maintain active profiles on two freelance platforms. On Upwork I submit proposals to projects that match my skill set, customizing each pitch with a brief sample and a clear outline of my process. On Fiverr I offer three tiered packages, each defined by word count, delivery time, and revision level, which helps me attract a range of budgets.  
 
-The main limitation I have encountered is the fluctuation of client demand. During slower periods the flow of new gigs decreases, causing my income to dip. To mitigate this, I diversify across platforms and keep a reserve of savings to bridge gaps, accepting that short‑term earnings may be lower than the average.
+I track every transaction in a Google Sheet that contains columns for client name, service description, amount earned, payment method, and date received. This spreadsheet lets me see monthly totals at a glance; for example, in the most recent month I recorded $275 earned from five clients.  
+
+I allocate a consistent block of time each week to grow the business. My routine includes three hours of client outreach, two hours of content creation or project work, and one hour of administrative tasks such as invoicing and updating the spreadsheet. This schedule helps me maintain steady progress without overwhelming my other commitments.  
+
+The main limitation I have encountered is income variability. While some weeks bring several new contracts, others see a drop in demand, which means my earnings can fluctuate and may not fully replace a traditional salary. To mitigate this, I keep a small reserve and continuously seek new opportunities through networking and platform updates.  
+
+By following these concrete steps, using specific tools, and maintaining disciplined tracking, I have established a reliable online earning foundation that can be sustained over time.
