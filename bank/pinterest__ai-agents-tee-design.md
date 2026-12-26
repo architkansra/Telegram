@@ -1,61 +1,33 @@
 # AI agents tee design
 
-# The Low-Maintenance Tee System: How to Run an AI Agent-Driven Design Workflow That Sells
+# How I Build AI Agent Workflows for T-Shirt Design Automation
 
-I spent years staring at blank Photoshop canvases, trying to force trends that died before I finished the first draft. About 18 months ago, I built an AI agent workflow that now generates roughly 12 to 18 sellable designs per week with about 90 minutes of my time total. This isn't magic; it's a specific process I use to bridge the gap between automated generation and actual market demand.
+I sell print-on-demand shirts, and for a long time my bottleneck was not design skill — it was throughput. I could make one decent design in an evening, but I needed dozens of variations to find the three that actually sold. So I built a small agent workflow that turns a niche keyword into a batch of finished, listing-ready shirt designs. Here is exactly how it works, what it costs, and where it breaks.
 
-## The Setup: What I Use
+## The Stack I Actually Use
 
-I run everything through a combination of three tools that talk to each other via API:
+- **Agent framework:** LangGraph (Python). I chose it over AutoGen because the state graph model maps cleanly to my stages: research → prompt → generate → critique → export.
+- **Image generation:** Midjourney via Discord API wrapper for hero art; SDXL on a local RTX 4090 for fast iterations and background variants.
+- **Text/typography:** Claude for taglines and niche phrasing; Canva API for compositing text over art at print resolution.
+- **Listing export:** a small script that writes title, tags, and description into a CSV formatted for Merch by Amazon and Redbubble.
+- **Cost per batch of 20 designs:** roughly $4 in Midjourney credits plus electricity. Under $0.25 a design.
 
-*   **ChatGPT (4o or Claude Sonnet 3.5)** for the heavy lifting—concept generation and code output.
-*   **Midjourney** for the initial image assets (I use the `--v 6.0` model for better text handling and texture).
-*   **Canva** (the free version is fine) for the final assembly and export.
+## The Workflow Step by Step
 
-I don't use expensive design software. I use tools that have a low learning curve so the automation stays sustainable.
+**1. Niche input.** I give the agent a single phrase — say, "fly fishing dad" — plus a target buyer (gift-giver, self-purchase, humor angle). The agent expands this into 8 sub-niches: "fly fishing dad who ties his own flies," "fly fishing dad retirement," and so on.
 
-## The Workflow: Step by Step
+**2. Prompt generation.** For each sub-niche, the agent writes three Midjourney prompts: one graphic-only, one typographic, one combo. Prompts include explicit negative prompts ("no watermarks, no text artifacts, no photorealistic faces") and a fixed aspect ratio of 4:5 for shirt front printing.
 
-### 1. The Niche Brainstorm
-I start with a list of evergreen categories: hobbies, personality traits, retro aesthetics, and "dad joke" styles. I avoid anything date-specific. My current rotation includes:
-*   "Mildly Inconvenient Facts"
-*   Vintage travel destinations
-*   Personality archetypes (e.g., "I'm not arguing, I'm just explaining why I'm right")
+**3. Generation and critique loop.** The agent fires prompts in parallel, downloads results, and runs a vision model over each image scoring it on: print clarity at small thumbnail, text legibility, and brand-safety (no accidental profanity in lettering). Anything scoring below 7/10 gets re-prompted once with modified instructions. One retry only — I cap it there to control cost.
 
-I keep a running text file of about 50 prompts. I never write these from scratch each time; I edit the file.
+**4. Compositing.** Approved art goes through Canva API templates: front placement at 14.5" wide, safe-zone padding of 1.5" from hem, text overlay at 48pt minimum. Exported as 4500x5400 PNG with transparent background.
 
-### 2. The Prompt Structure
-I feed a structured prompt to the AI. Here is a template I use, slightly modified for each run:
+**5. Listing copy.** The agent writes title (under 200 chars), 5 backend tags, and a 150-word description. I review these before upload — this is the one step I do not fully automate.
 
-> "Act as a textile designer. Create a single, square, vector-style illustration for a t-shirt. The theme is [INSERT THEME]. The style is minimal line art with flat color blocking. No shading. The design should be centered, suitable for a 12x12 inch print area. Output the description in this exact format: [IMAGE PROMPT] | [HEX CODE 1] | [HEX CODE 2] | [HEX CODE 3]. Do not include any text or slogans in the image itself."
+## The Honest Limitation
 
-I run this prompt three times per session to get three distinct directions.
+The agent is bad at humor timing. It can generate a shirt that says "I'd rather be fly fishing" a thousand times, but the jokes that actually sell — the ones with a specific, slightly off-kilter observation — still come from me. I estimate the agent handles 70% of the work and I handle the creative 30%. If I let it run fully autonomous, my designs drift toward generic, and conversion rate drops. So I treat it as a drafting tool, not a designer.
 
-### 3. Image Generation
-I take the `[IMAGE PROMPT]` output and put it into Midjourney. I use the `/blend` command occasionally if I like elements from two different runs, but usually, I just upscale the one I like best.
+## What I Would Change
 
-**The trade-off:** AI-generated art can sometimes have wonky proportions or text that looks like gibberish. I accept that I will have to clean up about 20% of the outputs in Canva. I don't fight it; I just budget that 20% into my time expectation.
-
-### 4. Assembly in Canva
-Once I have the PNG or SVG from Midjourney, I drop it into a Canva template. I have a set of about five templates saved: one for a centered graphic, one for a pocket placement, one for an all-over repeat, etc.
-
-I add a simple tagline if the design calls for it, using a font like "Montserrat" or "Nunito." I keep the typography sans-serif and large. Readability on a t-shirt is non-negotiable.
-
-### 5. Export and Upload
-I export the final design as a high-quality PNG with a transparent background. Then I upload it to my print-on-demand account (I use Printful integrated with Etsy). I write the tags and description last, using keywords that describe the *visual* rather than the trend. For example: "minimalist line art cat," "vintage travel map illustration," "simple geometric face."
-
-## The Numbers Game
-
-This system works because I treat it like a numbers game, not an art competition.
-
-*   **Time investment:** 90 minutes per week. That's roughly 15 minutes a day, or one longer session on a weekend.
-*   **Output:** Roughly 12–18 finished, upload-ready designs per week.
-*   **Sell-through rate:** This varies by niche, but I've found that evergreen styles (simple line art, wordplay, retro maps) have a longer shelf life than "trendy" styles that peak and vanish in two weeks.
-
-I don't expect every design to be a bestseller. I expect the volume to even out the odds. If I upload 520 designs in a year, and 50 of them take off, that's a meaningful side income without me burning out.
-
-## One Honest Limitation
-
-The system requires a tolerance for "good enough." The AI will not produce museum-quality art. It will produce serviceable, sellable graphics. If you are a trained designer looking to automate your high-end portfolio, this workflow will likely frustrate you. It is built for the market demand of simple, graphic tees, not fine art.
-
-I check my shop once a month to see what's selling and adjust the prompt file accordingly. Maybe I notice "travel maps" are getting more clicks than "personality archetypes," so I shift the prompt ratio. That's the only active management the system requires.
+I would add a sales-feedback loop: pull which designs sold in the last cycle and feed those titles back as few-shot examples into the prompt generator. Right now it is open-loop. That is the next build, and I expect it to double the hit rate without changing the tooling.
