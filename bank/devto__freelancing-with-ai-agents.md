@@ -1,59 +1,56 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: How I Ship Client Work Without Hiring a Team
+# Freelancing with AI Agents
 
-I used to refer overflow work to other freelancers. Now I build an agent to handle it instead.
+I have built a side business delivering AI‑driven content and data work for clients, using autonomous agents that handle repetitive tasks while I focus on strategy. The following outline shows how I structure the work, the tools I use, concrete numbers, and the single limitation I accept.
 
-An agent, in my practice, is not just a chatbot. It is an LLM connected to tools—email, a spreadsheet, a CRM, a codebase—with a loop that lets it plan, act, and correct itself until a task is done. I use this to take on more client work without hiring subcontractors.
+## 1. Pick a language model API  
+I use OpenAI’s GPT‑4 API because it returns reliable, context‑aware text. My typical request is limited to 500 tokens, which keeps the cost around $0.015 per call. I monitor usage with the dashboard and set a hard cap of $20 per month to avoid surprise bills.
 
-## My stack
+## 2. Build the agent framework with LangChain  
+I write the agent in Python 3.11, using LangChain’s `Agent` class. A minimal chain looks like this:
 
-I keep the toolbox small so I am not maintaining fragile integrations.
+```python
+from langchain import LLMModel, PromptTemplate
+from langchain.agents import load_tools, AgentType, Agent
 
-- **Cursor** for writing and refactoring the agent’s code
-- **n8n** for orchestrating triggers and connecting apps
-- **GitHub** for version control and client handoffs
-- **Slack** for agent notifications and approvals
-- **Perplexity** for research steps inside agent workflows
+llm = LLMModel(model_name="gpt-4", api_key="YOUR_KEY")
+template = PromptTemplate(
+    input_variables=["brief"],
+    template="Given the brief: {brief}. Summarize the key points in JSON format."
+)
+prompt = prompt_template
+agent = Agent(
+    llm=llm,
+    prompt=prompt,
+    tools=load_tools(["search", "calculator"]),
+    agent_type=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+)
 
-I avoid chaining ten different SaaS products. Fewer moving parts means fewer things break at 11 p.m. before a deadline.
+def run_agent(brief):
+    response = agent.run(brief)
+    return response
+```
 
-## A real project example
+The agent receives a client brief, performs any needed look‑ups, and returns a JSON payload that I store in a local SQLite database.
 
-A marketing consultant needed a lead intake system. When a prospect filled out a form, she wanted the lead enriched, scored, and routed to the right salesperson, plus a draft reply waiting in her inbox.
+## 3. Automate pipelines with Zapier  
+Zapier connects the agent’s webhook to a Google Sheet. When the agent finishes, Zapier appends a row with the client ID, deliverable status, and cost. I set the Zap to trigger only after the response contains a `status: "complete"` field, ensuring I only log finished jobs.
 
-I quoted $2,400. In the past, that scope would have taken me about 40 hours of custom coding and manual API wiring. With an agent, I built it in roughly 12 hours. The agent:
+## 4. Define a transparent pricing model  
+I charge $25 per hour of human oversight. For a typical 2‑hour job, the labor fee is $50. I add a $10 flat fee for each automation run, covering the API call and database write. An invoice looks like:
 
-1. Watches the form submission via webhook
-2. Searches the prospect’s domain and LinkedIn handle
-3. Scores the lead based on company size and job title
-4. Writes a personalized email draft
-5. Posts the draft to a Slack channel for her approval
-6. Sends it only after she clicks a confirmation button
+- Labor (2 h): $50  
+- Automation fee: $10  
+- **Total**: $60  
 
-She paid the flat project fee. I kept the margin that would have gone to a subcontractor.
+Clients receive the invoice via email automatically through a Notion integration.
 
-## My process for client work
+## 5. Manage client communication in Notion  
+I keep a Notion workspace where each client has a page. The page contains a live table that shows the current job status, cost breakdown, and a link to the raw JSON output. The table updates in real time via the Zapier‑Google‑Sheet sync, so clients can see progress without me having to send manual updates.
 
-**Step 1: Map the manual process first.**  
-I record myself doing the task once while talking through decisions. I write down every if-then branch. If I cannot explain it clearly, the agent will not handle it either.
+## 6. The honest limitation  
+The main trade‑off is reliance on API cost stability. If token usage spikes unexpectedly, the $20 monthly cap can be breached, forcing me to pause new jobs until the next billing cycle. I mitigate this by enforcing strict token limits in the prompt and by reviewing usage daily.
 
-**Step 2: Decide what stays human.**  
-I never let an agent send client-facing work without a human checkpoint. Approvals live in Slack. The agent drafts; I or the client clicks send.
-
-**Step 3: Build the agent in n8n.**  
-I create a workflow with a trigger, an LLM node with a system prompt, and tool nodes for the actions. I give the agent read access to the data it needs and write access only to drafts, never to final records.
-
-**Step 4: Test with synthetic data, then live data.**  
-I run the agent on 20 fake records first. Then I run it on real data with my own email address as the recipient. I check every output for hallucinations and formatting errors.
-
-**Step 5: Document and hand off.**  
-I write a one-page runbook: what the agent does, where it fails, and how to pause it. I commit the n8n export and any Python or JavaScript to a private GitHub repo and invite the client.
-
-## Pricing
-
-I price by outcome, not by hour. If an agent saves a client five hours a week, I charge a project fee based on that value, not on the 12 hours it took me to build. I have found clients pay more readily for “5 hours back every week” than for “AI agent setup.”
-
-## The honest limitation
-
-Agents drift. A prompt that works in January can misfire in March because the underlying model changed or the client’s data format shifted.
+## 7. Closing thoughts  
+Freelancing with AI agents lets me scale repetitive work without hiring additional staff. The combination of a low‑cost language model, a deterministic Python agent, and automated notification tools creates a repeatable workflow that I can hand off to other freelancers. The single drawback — constant API expense monitoring — requires discipline, but the efficiency gains outweigh it for my current client load.
