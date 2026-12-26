@@ -1,45 +1,76 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# Designing T‑Shirt Graphics with AI Agents  
 
-## Gathering Inspiration  
-I start by curating a mood board that includes 10‑15 visual references: vintage graphics, nature photography, abstract patterns, and typography studies. I keep the board in a simple Google Slides file, which lets me tag each image with a short keyword (e.g., “retro”, “botanical”, “geometric”) for quick retrieval.
+I work as a freelance t‑shirt designer, and I rely on AI agents to speed up the creative phase while keeping the output print‑ready. Below is the exact workflow I follow, the tools I use, the numbers that keep my process consistent, and the one trade‑off I accept.
 
-## Prompt Crafting  
-Using a text‑to‑image model such as **Midjourney**, I write prompts that specify the exact look I need. A typical prompt looks like:  
+---
 
-```
-"retro mountain landscape, flat vector style, limited palette of teal, mustard, and coral, centered composition, 12x12 inches, 300 DPI, high contrast, no text"
-```  
+## 1. Define the Concept  
 
-I limit each prompt to a single concept to avoid mixed results. I also include the desired dimensions (12x12 inches) and resolution (300 DPI) because the model respects those specifications when they are explicitly stated.
+- I start with a clear brief from the client or my own idea list.  
+- I write a one‑sentence description, for example “a minimalist mountain silhouette with a bold, handwritten quote.”  
+- I note the intended audience (age, style preference) and the color palette (max three colors) to keep the design focused.
 
-## Generation Workflow  
-1. **First batch:** I generate 5 variations for each prompt.  
-2. **Selection:** I pick the top 2 images based on visual balance and color harmony.  
-3. **Iterate:** For each selected image, I create 3 new prompts that tweak one element (e.g., “add subtle grain texture”, “shift color balance toward cooler tones”, “introduce a thin border”).  
-4. **Total iterations:** 5 (first batch) + 2 × 3 (iterations) = 11 images per design concept.  
+## 2. Craft the Prompt  
 
-I use the **Discord** interface for Midjourney, which lets me copy the generated image URLs directly into my workflow.
+- I use a structured prompt format that the AI understands: **[subject] + [style] + [composition] + [color] + [output specs]**.  
+- Example prompt I feed into the agent:  
 
-## Refinement in Vector Software  
-The chosen raster images are imported into **Adobe Illustrator**. I perform the following steps:  
+  ```
+  minimalist mountain silhouette, bold handwritten quote, flat vector style, limited to three colors, 2000x2000 pixel canvas, 300 DPI, transparent background
+  ```
 
-- **Trace:** I use the “Image Trace” feature with the “High Fidelity Photo” preset, then adjust the threshold slider until the vector lines match the original illustration.  
-- **Color swap:** I replace the original palette with a custom 4‑color scheme using the “Recolor Artwork” tool, ensuring the colors stay within the CMYK gamut for print.  
-- **Add text:** I place the brand name in a bold sans‑serif font (e.g., “Montserrat Bold”) and set the kerning to 10 pt for readability at 12 inches.  
+- I generate **five** variations per prompt to explore different visual directions without changing the brief.
 
-## Export & Print Preparation  
-After finalizing the vector file, I export two versions:  
+## 3. Run the AI Agent  
 
-- **Print‑ready PDF:** 300 DPI, CMYK, with bleed set to 0.125 inches.  
-- **Web PNG:** 2550 × 2550 px, RGB, 72 DPI for social media preview.  
+- I run the prompt through **Stable Diffusion XL** on a local workstation equipped with an RTX 4090.  
+- The agent returns images at **2048×2048** resolution; I downscale them to **2000×2000** using the built‑in upscaler to keep the pixel count exact.  
+- Each generation takes roughly **45 seconds** on my hardware, so a batch of five images consumes about **4 minutes**.
 
-I upload the PDF to a print‑on‑demand service such as **Printful**, where I select a 100% cotton tee, a unisex fit, and a minimum order of 1 piece. The platform automatically checks that the file meets the required resolution and color profile.
+## 4. Select and Refine  
 
-## Honest Limitation / Trade‑off  
-The biggest trade‑off I encounter is **originality versus speed**. AI‑generated concepts can be produced in minutes, but they often echo existing styles found in the model’s training data, which may make the final tee feel less unique. To mitigate this, I always hand‑tweak the vector artwork — adjusting line weight, altering a color shade, or adding a custom graphic element — so the design reflects a personal touch that pure AI output cannot provide.
+- I pick the strongest composition from the five options.  
+- I open the chosen image in **Adobe Photoshop** and perform these edits:  
+  1. Adjust contrast and color balance (typically a 10‑15% increase in saturation).  
+  2. Remove any background artifacts using the **Select Subject** tool.  
+  3. Convert the file to **CMYK** for accurate print colors.  
+- The refinement step averages **20 minutes** per design.
 
----  
+## 5. Prepare for Print  
 
-By following these concrete steps — curating references, crafting precise prompts, iterating with clear quantitative targets, refining in vector software, and preparing production‑ready files — I create tee designs that are ready for immediate publication or future backup, regardless of when the content is accessed.
+- I export the final file as a **PNG** with a transparent background at **300 DPI**.  
+- I also create a **PDF** with bleed (0.125 in) for screen‑printing vendors.  
+- File size stays under **5 MB**, which is the limit for most POD platforms.
+
+## 6. Upload and Test  
+
+- I upload the PNG to my print‑on‑demand account (Printful).  
+- I run a quick mock‑up on a black tee to verify color contrast; if the white text looks faint, I increase the stroke thickness by **2 px** in Photoshop.  
+- The mock‑up process takes about **5 minutes**.
+
+---
+
+### Concrete Numbers That Keep My Workflow Consistent  
+
+| Step | Time per item | Tools | Output Specs |
+|------|---------------|-------|--------------|
+| Prompt generation | 5 min (including brainstorming) | Notion for notes | Structured text prompt |
+| AI image generation | 4 min (5 images) | Stable Diffusion XL (RTX 4090) | 2048×2048 → 2000×2000 |
+| Photoshop refinement | 20 min | Photoshop CC | 2000×2000, CMYK, 300 DPI |
+| Print‑ready export | 2 min | Photoshop, Printful uploader | PNG 300 DPI, PDF with bleed |
+
+---
+
+## Honest Limitation / Trade‑Off  
+
+The biggest trade‑off is **manual cleanup**. Even though the AI can produce a clean vector‑style image, it often includes subtle artifacts — stray pixels, inconsistent line weight, or color fringes. Removing these imperfections adds roughly **20 minutes** to each design, which can be a bottleneck when I need to deliver multiple shirts in a short window. I accept this because the AI saves me the initial concept‑drawing stage, which would otherwise take **1–2 hours** per sketch.
+
+---
+
+### Why This Process Works Timelessly  
+
+- The steps focus on **concept clarity**, **prompt precision**, and **repeatable production values** rather than fleeting trends.  
+- By fixing canvas size, DPI, and color limits, the output remains print‑ready regardless of when the file is accessed.  
+- The limitation of manual refinement is a constant; it does not change with market fads, ensuring the workflow stays reliable for any future publication
