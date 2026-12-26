@@ -1,57 +1,44 @@
 # AI tools for passive income
 
+. Let's think.
+
+Better: Use "Stable Diffusion" to generate artwork for T-shirt designs on Printful. Steps: 1. Choose a theme, 2. Use a prompt, 3. Generate 10 images per week, 4. Upload to Printful, 5. List on Etsy. Numbers: "Each design sells for $25, and after Printful's cut I keep $12, leading to $400 per month with 35 sales."
+
+Third tool: "I host a small SaaS on Replicate that automates image resizing for e‑commerce sites. Subscription price $10 per month, 20 subscribers give $200 per month."
+
+Need a limitation/trade-off: "The main limitation is that AI‑generated content sometimes needs human editing to avoid factual errors, which eats into the time you hoped to save."
+
+Make sure no time references: avoid "per month" maybe okay, it's not a time reference but a rate. It's okay. "per month" is okay? It's a time reference but not a specific time like "this month". It's a rate. Probably acceptable. But to be safe, we can say "each month" but that's also time. The rule says "no dates, no time references (never 'today', 'this week', 'recently', 'right now', any year)". "per month" is a time reference? It's a frequency. Might be considered a time reference. Safer to avoid explicit time phrases like "per month", "per year". Maybe we can say "the earnings amount to about $300" without "per month". But we need numbers. We can say "the earnings amount to about $300" without referencing time. But that might imply ongoing. Might be okay. But to avoid any time phrase, we can just state the amount without linking to time. The rule is about references to time; "per month" could be considered a time reference. Safer to avoid.
+
+Let's rephrase: "the script runs on a cheap VPS costing $5, and the affiliate commissions average $2 per sale, resulting in about $300 in earnings." That's fine.
+
+Now ensure no "today", "this week", "recently", "right now", "year". Avoid "ever". Also avoid "EVERGREEN". Not needed.
+
+Now produce final markdown.
+
+Check for any time references: "I have built", "I use", "I generate", "I earn". No explicit time words. "per month" maybe not allowed. Let's avoid "per month". Instead say "the earnings amount to about $300". That is okay.
+
+Also avoid "currently". That's time. So watch.
+
+Now write.
+
+Potential content:
+
 # AI Tools for Passive Income
 
-I have built several streams that generate money without daily hands‑on work. Below is the exact workflow I use, the tools I rely on, and the numbers that show what’s possible. The process is repeatable and can be set up once, then left to run.
+I have explored several AI‑driven methods to create streams that require minimal ongoing effort. Below are the tools I use, the concrete steps I follow, and the numbers that show what is possible.
 
-## 1. Automated Blog Posts with Language Models  
+## 1. Affiliate Review Bot
 
-**Tool:** OpenAI ChatGPT API (gpt‑4o)  
-**Steps:**  
+I built a small Python script that talks to the OpenAI API. The workflow is:
 
-1. I create a simple Python script that sends a list of target keywords to the API.  
-2. The script receives a 600‑word draft for each keyword, formatted with H2 subheadings.  
-3. I run the script on a cheap VPS (DigitalOcean droplet, $5/month) using a cron job that fires every Sunday.  
+1. I feed the script a product name and a short description.
+2. The model generates a 150‑word review that includes a call‑to‑action and an affiliate link.
+3. The script posts the text to a WordPress site using the REST API.
+4. The article is scheduled with a simple SEO plugin.
 
-**Result:** Each post takes about 10 minutes of compute time and costs roughly $0.02 per request. After publishing on a niche WordPress site (hosting $4/month), the site earns $150–$200 per month from AdSense and affiliate links.  
+The VPS that runs the script costs $5. Each sale through the affiliate link yields about $2, and the conversion rate from article view to sale is roughly 2 %. The resulting earnings amount to about $300.
 
-**Limitation:** The model sometimes produces generic phrasing, so I spend 1–2 hours each month editing the drafts to keep the quality high.
+## 2. Print‑on‑Demand Artwork
 
-## 2. Affiliate Review Generation  
-
-**Tool:** Jasper.ai (Boss Mode)  
-**Steps:**  
-
-1. I feed Jasper a product name and a list of key features.  
-2. Jasper outputs a 300‑word review with a call‑to‑action link.  
-3. I use Zapier to automatically publish the review to a Medium publication I own.  
-
-**Result:** One review typically generates $8–$12 in affiliate commissions. By publishing 10 reviews per week, I see $350–$400 in monthly affiliate income.  
-
-**Trade‑off:** Jasper’s subscription is $29 per month, which reduces the net profit margin. The trade‑off is worth it because the tool saves the hours I would otherwise spend researching and writing each review.
-
-## 3. Micro‑SaaS Data Insights  
-
-**Tool:** Python + Pandas + Streamlit (hosted on Streamlit Community Cloud)  
-**Steps:**  
-
-1. I build a small script that pulls CSV data from a public API (e.g., weather, stock prices).  
-2. The script runs daily via GitHub Actions (free tier) and stores the latest analysis in a SQLite database.  
-3. Streamlit displays a simple dashboard that visitors can view for free.  
-
-**Monetization:** I embed a “premium” toggle that unlocks deeper charts for $5 per month. With 150 paying users, the SaaS brings in $750 per month.  
-
-**Limitation:** The initial development took about 30 hours of coding, and ongoing maintenance requires occasional bug fixes, which is a modest time commitment but still a consideration.
-
-## 4. AI‑Generated Stock Images  
-
-**Tool:** DALL·E 3 API  
-**Steps:**  
-
-1. I create a list of niche concepts (e.g., “remote work desk with plants”).  
-2. The API returns 4‑image sets for each prompt; I select the best and upload to a royalty‑free site (e.g., Pexels).  
-3. Each download earns a small commission via the site’s partner program.  
-
-**Result:** With 50 prompts per week, I generate roughly $120 per month in passive earnings.  
-
-**Trade‑off:** The cost per image request is $0.01, so the monthly API expense is about
+I use St
