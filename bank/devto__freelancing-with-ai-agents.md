@@ -1,31 +1,49 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# How I Freelance with AI Agents
 
-I started freelancing with AI agents by treating them as a specialized subcontractor that I could delegate repetitive knowledge‑work to. The workflow is built around three core tools: a large‑language‑model API (GPT‑4), a framework for orchestration (LangChain), and a simple billing system (Stripe).  
+My first agent-based freelance project paid $900 for two weeks of setup. The client paid for the output, not my hours, and the agent still runs every Monday morning without me touching it.
 
-**1. Define the service niche**  
-I focused on short‑form content generation for SaaS blogs. The niche is narrow enough that the prompts stay consistent, yet broad enough to attract multiple clients.  
+I do not sell prompts. I sell small autonomous workflows that take a repetitive client task off their plate: lead research, content first drafts, support ticket triage, or invoice matching. Here is how I structure the work, the tools I actually use, and where it breaks down.
 
-**2. Build the agent**  
-- **Framework**: I used LangChain to chain together a prompt, a memory store (Pinecone), and a call to the LLM.  
-- **Prompt design**: I wrote a 250‑word instruction set that tells the model to adopt the brand voice, stay within a 600‑word limit, and include a call‑to‑action.  
-- **Testing**: I fed 20 sample briefs through the agent and measured output quality with a 1‑5 rubric. The average score was 4.2, which gave me confidence to charge a premium.  
+## What I mean by an agent
 
-**3. Set pricing**  
-My rate is $30 per hour of client‑facing work, but I bill per piece. A typical blog post (800 words) takes the agent about 30 minutes of processing time, which translates to $15 per article after accounting for API costs.  
+To me, an agent is a language model connected to tools and given a goal. It is not a chatbot. It does not wait for me to type a message. It receives an input, decides which tool to call, acts on the result, and repeats until the task is done or it hits a stop condition.
 
-**4. Automate client intake**  
-- **Form**: A Google Form captures brief requirements, brand guidelines, and deadline.  
-- **Zapier**: The form triggers a Zap that creates a Notion task, adds the client’s details to a Stripe invoice, and sends a confirmation email.  
+For freelance work, that means I can build something once, hand the client a simple interface (a form, a Slack command, or a spreadsheet), and charge for the system rather than the time I spend clicking buttons.
 
-**5. Manage delivery**  
-I use a shared Google Doc for version control. The agent drafts the article, the doc logs the timestamp, and I review the output for factual accuracy. In my experience, the agent gets the structure right 95% of the time, but occasional hallucinations appear in data‑heavy sections, requiring a quick manual edit (usually 5–10 minutes).  
+## The stack I use
 
-**6. Scale with additional agents**  
-For higher‑volume projects I spin up separate agents for research, writing, and editing. Each runs in its own Docker container on a modest VM (2 CPU, 4 GB RAM). The containers are orchestrated via a simple bash script that restarts failed jobs automatically.  
+I keep the stack boring so I do not spend my billable time debugging infrastructure.
 
-**Limitation / trade‑off**  
-The biggest trade‑off is the cost of API calls versus turnaround speed. When I push the token limit to reduce per‑article cost, the latency spikes and the quality of the generated text dips, leading to more revisions. Balancing cheap runs with client satisfaction means I must monitor token usage closely and occasionally accept higher fees for faster delivery.  
+- **Orchestration:** CrewAI or LangGraph, depending on whether I need a fixed sequence or a more flexible loop.
+- **Language model:** A frontier model accessed via API. I do not hardcode a specific version because clients upgrade their own accounts, but I default to a capable reasoning model for planning and a faster, cheaper model for extraction.
+- **Search and browsing:** Serper.dev for Google search results, Browserbase for headless browsing when I need to fill forms or scrape JavaScript-heavy sites.
+- **Storage and state:** Supabase. I save every agent run so I can audit what happened if a client disputes an output.
+- **Delivery:** n8n or Make to move data between the agent and the client’s existing tools (Google Sheets, Airtable, HubSpot, Gmail).
+- **Authentication:** OAuth or API keys managed through the client’s own accounts where possible. I do not want to own their credentials.
 
-By treating the AI as a reliable teammate that handles the bulk of drafting, I can focus on strategy, client communication, and quality control, turning a solo freelance practice into a repeatable, scalable service.
+## A real project: B2B lead enrichment
+
+A consulting client needed a list of 500 potential prospects enriched with company size, recent funding news, and a personalized first-line for outreach. Doing this manually would have taken them roughly 40 hours.
+
+I built an agent that did the following:
+
+1. Accepted a CSV of company domains.
+2. Searched each domain for a funding announcement or press release from the last 18 months.
+3. Scraped the company’s About page to estimate employee count.
+4. Wrote a one-sentence icebreaker referencing the funding or company mission.
+5. Wrote the result back to a Google Sheet with a confidence score.
+
+I set a rule: if the agent’s confidence score was below 0.7, it flagged the row for manual review instead of guessing. Out of 500 rows, about 120 needed a human second look. I reviewed those in two hours.
+
+I billed $1,800 for the build and $300 per month for maintenance and monitoring. The client estimated they saved roughly 30 hours per month on research.
+
+## Pricing: value, not hours
+
+When you sell agent work, hourly billing works against you. If an agent does in ten minutes what used to take ten hours, billing by the hour punishes you for being efficient.
+
+I use three models:
+
+- **Build fee:** A flat project price for designing and deploying the agent. Range: $1,000 to $5,000 depending on complexity and number of integrations.
+- **Retainer:** Monthly monitoring, prompt tuning, and error handling. Usually $250 to $
