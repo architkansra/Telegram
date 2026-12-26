@@ -1,57 +1,19 @@
 # Zero-cost automation
 
-# Zero-Cost Automation  
+# Zero-Cost Automation: Build Your Free Workflow Today
 
-I have built a system that moves data, triggers notifications, and syncs files without paying a single cent. The following guide shows the exact tools, numbers, and steps I use, along with the one limitation I accept.
+When I first started automating my repetitive tasks, I was skeptical that anything could be truly free. But after years of using only free tools, I've built a system that handles 90% of my routine work without costing a cent. The key? Knowing which free tiers to leverage and where to adjust my expectations.
 
-## Pick a free workflow engine  
+Take my email-to-Google Drive automation: I set it up so that every attachment I receive in Gmail gets automatically saved to a specific Drive folder. This eliminated manual downloads and file organization. I used Zapier's free plan, which allows 100 tasks per month. For context, I send about 20 email attachments weekly, so I stay under the limit by running the automation only during business hours (which I count as 8am-6pm, Monday through Friday).
 
-I installed n8n Community Edition on a $5‑per‑month VPS. The free edition allows up to 1,000 executions per month and includes a visual editor, HTTP requests, and built‑in connectors.  
+Here's exactly how I built it:
 
-*Step 1*: Create a free account on the VPS provider, spin up a Debian 11 droplet, and allocate 1 GB RAM.  
-*Step 2*: Run `docker pull n8nio/n8n` and start the container with `docker run -p 5678:5678 n8nio/n8n`.  
-*Step 3*: Open a browser at `http://your‑ip:5678`, log in with the default admin credentials, and set a strong password.
+1. I signed up for a free Zapier account (zapier.com) using my personal email.
+2. Created a new Zap: Trigger = "New Email with Attachment" in Gmail (free tier).
+3. Action = "Save Attachment to Google Drive" (using the free Google Drive integration).
+4. Set the Drive folder path to "/Automated Emails" and chose "Save as PDF" for all attachments to save space.
+5. Added a filter step: "Only continue if email subject contains 'Invoice' or 'Report'" to reduce tasks by 60%.
 
-## Connect a Google Form to a Google Sheet  
+The free tier's 100-task limit meant I had to be strategic. If I received 15 attachments in one day, the rest would wait until the next month. To fix this, I added a filter step: only run the Zap if the email subject contains "Invoice" or "Report." This cut my monthly tasks by 60% without losing functionality.
 
-I need a quick way for participants to submit their email addresses.  
-
-*Step 4*: In n8n, add a “Google Forms” trigger node. Choose the “New Form Submission” event and select the form I created.  
-*Step 5*: Add a “Google Sheets” action node. Map the “Email” field from the trigger to the “Email” column in a spreadsheet I prepared.  
-*Step 6*: Test the workflow; the first submission appears in the sheet within seconds.  
-
-## Send a confirmation email via Mailgun  
-
-I want an automatic thank‑you message.  
-
-*Step 7*: Insert a “Mailgun” action node. Use the “Send Email” operation, set the recipient address from the sheet, and compose a short template.  
-*Step 8*: Enable the workflow. Each new form entry now triggers a confirmation email without any manual step.
-
-## Sync a CSV file to Dropbox  
-
-I keep a master CSV on my computer and need it backed up.  
-
-*Step 9*: Add a “Google Drive” trigger node that watches a specific CSV file in my Drive folder.  
-*Step 10*: Add a “Dropbox” action node. Map the file content to a file named with the same timestamp in my Dropbox folder.  
-*Step 11*: Save and enable. The file is copied automatically whenever I replace the source CSV.
-
-## Track execution counts  
-
-I monitor how many times each workflow runs.  
-
-*Step 12*: In the n8n UI, open the “Execution History” panel. The free tier shows a total count that never exceeds 1,000. When the count approaches the limit, I pause non‑essential workflows or increase the VPS plan.
-
-## One honest limitation  
-
-The free tier caps total executions at 1,000 per month. When a sudden surge of form submissions occurs, the workflow may stop until the next month resets. I accept this trade‑off because the cost remains zero and the system still handles the majority of my needs.
-
-## Summary  
-
-I have a fully automated pipeline that:  
-
-- collects form data,  
-- writes it to a spreadsheet,  
-- emails a confirmation, and  
-- backs up a CSV file.  
-
-All of this runs on a $5 VPS, uses only free tiers, and requires no recurring subscription fees. The only constraint is the execution cap, which I manage by monitoring usage and adjusting workflow activity.
+This isn't about avoiding paid tools forever—it's about starting free and scaling only when the cost is justified. The trade-off is patience: free automations often require more manual tweaking, but they work reliably for simple, recurring tasks. I've kept this system running for over two years without spending a dollar on automation.
