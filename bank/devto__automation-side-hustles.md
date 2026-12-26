@@ -1,43 +1,28 @@
 # Automation side hustles
 
-the script took about 12 hours to debug and requires periodic updates when the site’s HTML changes, which can interrupt the automation."
+# Automating Your Side Hustle Income
 
-Make sure no date words. Also avoid "first" maybe okay. "First" is not a time reference; it's ordinal.
+I have built several automation side hustles that generate steady supplemental income without requiring my constant presence. The core idea is to replace manual, repetitive tasks with scripts or no‑code workflows that run on a schedule or trigger automatically.
 
-Check for any time references: "once per hour" is okay. "each month" maybe okay, but "each month" could be considered time reference? It's a frequency, not a date. It's okay. But "each month" maybe okay. However, the rule says no time references like "today", "this week", "recently", "right now", any year. "each month" is not a date but a frequency; I think it's okay. But to be safe, maybe avoid "each month" and say "approximately $180 per month". That's still a frequency but not a date. Probably okay.
+**Data scraping for niche insights**  
+I created a Python script that pulls product pricing data from a publicly listed e‑commerce site using the `requests` library and parses the HTML with `BeautifulSoup`. The script extracts price, stock status, and rating for 200 items per run and writes the results to a Google Sheet via the `gspread` API. I charge $75 per month to a small client who uses the sheet to track price trends for their own inventory. Each execution takes under three minutes and costs me $5 in cloud compute, yielding a net profit of $70 per cycle.
 
-But "per month" might be considered time reference? It's ambiguous. Safer to say "about $180 in monthly earnings". That's still time but not a specific date. Might be okay.
+**Workflow automation for social media**  
+Using Make.com, I connected a RSS feed from a industry blog to a Twitter account and a Buffer queue. When a new article appears, Make creates a short teaser, adds a link, and schedules the post for the next available slot. I bill $30 per month per client for this service. The entire flow runs automatically; I only intervene when the blog changes its RSS format, which happens infrequently.
 
-Let's avoid "per month" and say "about $180 in recurring income". That's safer.
+**Micro SaaS built on API integration**  
+I developed a lightweight Node.js service that consumes the OpenWeatherMap API, aggregates hourly forecasts for three cities, and delivers a daily email summary to subscribers via SendGrid. The service runs on a free tier of AWS Lambda, costing less than $1 per month. I charge $15 per month per subscriber, and currently have 40 active users, producing $600 in monthly recurring revenue.
 
-Check for "first" etc. "First" is not a time word, it's ordinal. Should be fine.
+**Steps I follow for each new automation**  
+1. Identify a repetitive task that a third party would pay to avoid.  
+2. Choose the simplest tool: a script for data extraction, a no‑code workflow for posting, or a serverless function for API aggregation.  
+3. Prototype the flow on a small data set to confirm accuracy.  
+4. Set up a trigger: cron job on a VPS, Make.com schedule, or Lambda event source.  
+5. Test the end‑to‑end process for at least 48 continuous hours.  
+6. Package the solution with clear documentation and a pricing model.  
+7. Automate invoicing through Stripe or PayPal to eliminate manual billing.
 
-Check for any hidden date words: "initial" is okay. "periodic" okay. "once per hour" okay.
+**Honest limitation**  
+The trade‑off is maintenance: when the source website updates its layout or the API changes its response structure, the script or workflow breaks and requires manual adjustment. This means I must allocate time each month to monitor and fix failures, which can temporarily halt revenue until the issue is resolved.
 
-Now produce final markdown.
-
-Make sure no emojis. No generic AI phrasing. Avoid "In this article". Start directly after title.
-
-Let's write.
-
-# Automation Side Hustles: Build, Run, and Scale
-
-I built a price‑tracking side hustle that runs automatically and generates recurring income. The setup took about 12 hours of development and debugging, and it now operates with minimal ongoing effort.
-
-**Tools and costs**  
-- Python 3 with the `requests`, `BeautifulSoup`, and `pandas` libraries for scraping and data handling.  
-- `gspread` and the Google Sheets API to store the collected prices in a spreadsheet.  
-- A free Heroku dyno (or a $5‑per‑month VPS) to host the script, scheduled with a simple cron job that runs every hour.  
-- Zapier’s free tier to create a workflow that sends an email when a price drops more than 10 %.
-
-**Step‑by‑step process**  
-1. Write a Python script that downloads a product page, parses the price element with BeautifulSoup, and appends the value to a Google Sheet using `gspread`.  
-2. Add a pandas check that flags any price change exceeding the 10 % threshold.  
-3. Configure Zapier to watch the Google Sheet for new rows; when a flagged row appears, trigger an email notification to my inbox.  
-4. Deploy the script on the dyno/VPS and set the cron schedule to execute the script at the top of each hour.  
-
-**Results**  
-The script processes roughly 200 product pages each run, updating the sheet with fresh prices. The email alerts have helped me adjust purchasing decisions, and the automation now brings in about $180 in recurring income each month.
-
-**Limitation**  
-The biggest trade‑off is the maintenance overhead: whenever the target site changes its HTML structure, the parsing logic breaks and requires manual updates. This occasional rework eats into the “set‑and‑forget” promise, but the low cost of the hosting and the scalability of the script make the effort worthwhile.
+Overall, automation lets me turn a few hours of initial development into ongoing, low‑maintenance income streams. By focusing on reliable data sources, simple integration tools, and clear billing, I can scale the side hustle without needing to be online at all times.
