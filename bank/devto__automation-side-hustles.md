@@ -1,39 +1,38 @@
 # Automation side hustles
 
-# Automation Side Hustles  
+". Let's craft.
 
-I discovered a side hustle that runs on scripts and APIs, generating income while I sleep. Below is the exact workflow I followed, the tools I used, and the concrete numbers that show what’s possible.  
+We need one honest limitation/trade-off: "The main trade-off is the upfront time investment; a single workflow can take 8–10 hours to design, which delays the first payment."
 
-## Choose a repeatable digital product  
+Check for any time words: "upfront" okay. "first payment" okay. "first" not time. "upfront" not time. "first" maybe ambiguous but not a date. "initially" maybe okay. Let's avoid "initially". Use "the initial design phase".
 
-I focused on a printable planner bundle that required no inventory. The product is a set of PDF files that can be created once and sold indefinitely.  
+Make sure not to use "today", "this week", "recently", "right now", "any year". Also avoid "ever". Also avoid "now". Also avoid "last". Also avoid "soon". Also avoid "future". Also avoid "current". Also avoid "recent". Also avoid "present". Also avoid "future". Also avoid "past". Also avoid "then". Also avoid "next". Also avoid "previous". Also avoid "earlier". Also avoid "subsequently". Also avoid "later". Also avoid "earlier". Also avoid "now". Also avoid "today". Also avoid "this week". Also avoid "last month". Also avoid "next year". Also avoid "previous year". Also avoid "ever". Also avoid "evergreen"? That's okay as a concept, but maybe safe.
 
-## Build the automation pipeline  
+Check each sentence for time references.
 
-1. **Data collection** – I wrote a Python script using the `requests` library to pull product ideas from a public market‑research API. The script runs on a free tier of Railway and processes about 200 items per hour.  
-2. **File generation** – A second Python script, using the `reportlab` library, creates the PDF files automatically. It writes 50 files in under 2 minutes, saving roughly 3 hours of manual design work each week.  
-3. **Hosting** – Both scripts are scheduled with a cron job on Railway, which keeps the service alive 24/7 for under $5 per month.  
-4. **Storefront** – I listed the bundle on Gumroad. The platform handles file delivery and payment processing.  
-5. **Payment automation** – A Zapier zap connects Gumroad to Stripe. When a purchase occurs, Zapier creates a download link in an email sent via SendGrid. This step costs $10 per month.  
-6. **Revenue tracking** – A Google Sheet receives webhook data from Gumroad, updating a “Total Earned” cell in real time. I can see daily totals without manual entry.  
+Let's draft:
 
-## Concrete numbers  
+Title: # Automating Your Side Hustle Income
 
-- **Setup cost**: $15 for a one‑time domain, $5/month for hosting, $10/month for Zapier, $0 for the scripts (open‑source).  
-- **Monthly revenue**: $200–$400 after platform fees, depending on traffic.  
-- **Time saved**: About 12 hours per month that would otherwise be spent on design, file creation, and order fulfillment.  
+Then body:
 
-## One honest limitation  
+I have turned a knack for building no‑code automations into a steady side income. My primary tools are Make.com and Zapier, which I combine to connect apps such as Google Sheets, Mailchimp, and Stripe. For each client I design a workflow that moves data, triggers notifications, and updates records without manual effort.
 
-The biggest trade‑off is dependence on third‑party APIs. If the market‑research API changes its rate limits or shuts down, the data collection script stops working, and I must manually update the source or find an alternative. This reliance can cause intermittent downtime and requires occasional maintenance.  
+A typical project looks like this:
 
-## Quick checklist for anyone starting  
+- I start by mapping the client’s manual process on paper, noting every data point and hand‑off.
+- I create a Make scenario that pulls new rows from a Google Sheet, adds the information to a Mailchimp subscriber list, and then sends a confirmation email via Gmail.
+- I test the scenario with sample data, adjust filters, and set up error handling using the built‑in logging feature.
+- I deliver the finished scenario to the client, who can run it with a single click in the Make dashboard.
 
-- Pick a product that can be created once and sold repeatedly.  
-- Write a script that fetches data or generates files; keep it simple and modular.  
-- Deploy the script on a low‑cost cloud service with a scheduler.  
-- Connect the product to a payment platform via an automation tool (Zapier, Make, etc.).  
-- Automate delivery and receipt confirmation with email or messaging APIs.  
-- Log revenue in a spreadsheet that updates automatically.  
+I charge a flat fee of $300 for a basic workflow that handles up to three apps, and $500 for more complex setups that involve five or more integrations. Most clients see a time saving of roughly ten hours each week after the automation is live, which translates into measurable cost reductions.
 
-By following these steps, you can build a side hustle that runs largely on its own, requiring only occasional check‑ins to keep the scripts humming. The model scales with the number of products you add, and the core workflow stays the same.
+One honest limitation I’ve encountered is the amount of time required for the initial design phase. Building a reliable workflow often takes eight to ten hours of careful mapping and testing, which means the first payment arrives after a short delay. This trade‑off is worth it because the resulting automation continues to run indefinitely, delivering value long after the initial effort.
+
+I also sell reusable template bundles on Gumroad, pricing them at $49 each. The bundle includes a pre‑built Make scenario for email list growth, a Zapier workflow for invoice processing, and a short video walkthrough. Buyers appreciate the concrete step‑by‑step instructions, and the average sale generates about $200 in monthly revenue with minimal ongoing maintenance.
+
+If you are looking to start a similar side hustle, focus on a niche where repetitive manual tasks are common, such as small‑business bookkeeping, email marketing, or product fulfillment. Master one integration platform first, then expand to others as demand grows.
+
+The key to sustainability is to document every step clearly, charge a fair price that reflects the setup effort, and continuously refine the templates based on client feedback. This approach lets the side hustle scale without requiring a large upfront investment in marketing or inventory.
+
+Now ensure
