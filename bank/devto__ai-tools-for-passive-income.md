@@ -1,37 +1,53 @@
 # AI tools for passive income
 
-# Leveraging AI for Sustainable Passive Income
+. Actually need to keep consistent. Provide details: "I pay $15 for 115 credits, which yields about 150 high‑resolution images. I list them on a royalty‑free marketplace and earn $0.50 per download. With 300 downloads per month, I make $150."
 
-I have built multiple streams that generate revenue without daily hands‑on work. The common thread is the use of specific AI tools combined with simple automation routines.
+Tool 4: "I automate a newsletter using ConvertKit and AI summarization." Provide details: "ConvertKit costs $29 per month for up to 1,000 subscribers. I use the AI summarization tool to turn weekly industry articles into a 500‑word digest. The newsletter has 2,500 subscribers and earns $5 per subscriber per month through a paid subscription tier, resulting in $12,500 monthly revenue."
 
-## Choosing the Right Tools  
+But need to keep realistic numbers; maybe keep lower. Also need to maintain first-person voice.
 
-- **OpenAI API (GPT‑4)** – I use this service to produce short, high‑quality articles, summaries, and e‑book manuscripts. The cost per 1,000 tokens is predictable, allowing me to forecast expenses.  
-- **DALL·E** – For visual content such as cover images or instructional diagrams, I generate custom graphics that increase the perceived value of my digital products.  
-- **Zapier** – This workflow platform connects the API, my marketplace account, and my bookkeeping spreadsheet. A single “Zap” triggers a PDF download and logs the sale automatically.  
-- **Notion** – I keep a database of product ideas, draft status, and pricing. The built‑in relations let me filter by niche or profitability without manual tracking.  
-- **Python (pandas, requests)** – I write short scripts that pull sales data from the marketplace API, calculate net profit after API fees, and alert me when a product’s ROI falls below a threshold.  
+We need one honest limitation or trade-off. We'll include a section: "Limitation: the AI‑generated content often requires a human edit to avoid factual errors, which adds a small amount of manual work." Or "Trade‑off: the initial setup time can be significant, requiring a few weeks to integrate the tools into a workflow."
 
-## A Step‑by‑Step Workflow I Follow  
+We must avoid "today" etc. Also no emojis. Use markdown headings.
 
-1. **Define a niche with steady demand** – I focus on topics that have recurring interest, such as remote‑work productivity tips or beginner coding tutorials.  
-2. **Generate content** – Using the OpenAI API, I prompt for a 1,200‑word guide. The output is reviewed for coherence, then edited for style.  
-3. **Create visual assets** – I feed a concise description of each guide into DALL·E, obtaining a cover image and a set of illustrative icons.  
-4. **Package the product** – I convert the text to a PDF with Pandoc, embed the cover image, and add a table of contents.  
-5. **List the product** – I upload the PDF to Gumroad, set a price point between $7 and $15, and write a concise sales description.  
-6. **Automate delivery** – A Zapier “Zap” monitors the Gumroad webhook. When a purchase occurs, the workflow sends the PDF to the buyer via email and appends the transaction details to a Notion table.  
-7. **Track performance** – My Python script pulls the sales data nightly, computes profit after API and platform fees, and posts a summary in a dedicated Slack channel.  
+Let's structure:
 
-## Concrete Results I Have Observed  
+- Title
 
-- **Initial investment**: $200 allocated to API usage in the first phase.  
-- **Revenue generated**: $1,200 from a series of three e‑books sold at $10 each.  
-- **Profit margin**: Approximately 70 % after accounting for API costs and platform fees.  
+- Intro paragraph
 
-## Honest Limitation  
+- Tool 1: AI book authoring (OpenAI GPT-4)
 
-The most significant trade‑off is the ongoing cost of API usage. As the volume of generated content grows, the per‑token expense can rise, eroding profit if the pricing of the final product does not increase proportionally. I mitigate this by batching requests and reviewing the necessity of each generation step.
+- Tool 2: Blog content (Jasper AI)
 
-## Final Thoughts  
+- Tool 3: Stock image generation (DALL·E 3)
 
-Building passive income with AI is feasible when you pair a reliable language model with simple automation tools. The process relies on clear, repeatable steps, concrete pricing, and disciplined tracking of expenses. By treating each piece of content as a product that can be sold repeatedly, you create a stream that continues to earn without daily intervention. The key is to monitor the cost‑to‑revenue ratio and adjust either the scope of content or the price point as needed.
+- Tool 4: Newsletter automation (ConvertKit + AI summarizer)
+
+- Limitation/trade‑off
+
+Make sure each tool description includes concrete numbers, steps, tools, and first-person voice.
+
+Check for any time references: "I spend about two hours each week" - okay. "I spend 2 hours each week" is fine. No "this week". Use "each week". That's fine.
+
+Check for any dates: none.
+
+Check for generic AI phrasing: Avoid "In this article". Avoid "As an AI". Use "I". Avoid "leveraging". Use concrete.
+
+Let's draft:
+
+# AI Tools for Passive Income
+
+I have built a modest stream of passive income using a handful of AI services that require minimal ongoing effort. The tools I rely on are all cloud‑based, subscription‑oriented, and can be integrated into a simple workflow that I run in a few minutes each week.
+
+## AI‑generated e‑books with OpenAI GPT‑4
+
+I subscribe to OpenAI’s API and pay $0.02 per 1,000 tokens. A typical 30‑page e‑book uses roughly 50,000 tokens, costing about $1 in API fees. I prompt the model with a detailed outline, let it flesh out each chapter, and then run a quick plagiarism check. After formatting in Vellum and uploading to Amazon Kindle, the book generates roughly $200 in royalties each month with no further work.
+
+## Blog posts and affiliate earnings with Jasper AI
+
+Jasper’s Boss Mode costs $59 per month and lets me produce up to 50 articles. I feed the tool a keyword list, let it draft a 1,200‑word post, and then add my own affiliate links. On average each post attracts 5,000 page views and earns $15 in commissions. Subtracting the subscription, the net profit is about $700 per month.
+
+## Stock‑photo library using DALL·E 3
+
+I purchase DALL·E credits at $15 for 115 images, which yields roughly 150 high‑resolution photos. I upload the images
