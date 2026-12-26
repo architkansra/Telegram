@@ -1,46 +1,58 @@
 # AI agent workflows
 
-# AI Agent Workflows
+# Building Deterministic AI Agent Workflows That Actually Run
 
-I have built a reliable AI agent workflow that runs continuously, handling tasks from data scraping to report generation. The system is designed to be self‑contained, modular, and easy to reproduce on any machine with modest resources.
+The first agent I built looped for forty minutes and cost twelve dollars before I killed the process. It had no stop condition, no budget check, and no way to tell when it was stuck. Since then, I have rebuilt my agent workflows as finite state machines with hard limits, and they run unattended for weeks.
 
-## Core Components
+An AI agent workflow is not a single prompt. It is a graph of nodes where a model decides which tool to call, observes the result, and decides again—until a goal is met or a limit is hit. The difference between a demo and a production workflow is guardrails.
 
-- **Python 3.11** as the runtime environment.  
-- **LangChain** for chaining together prompts, memory, and tools.  
-- **Chroma** vector database for storing context snippets.  
-- **OpenAI API** (or any compatible LLM endpoint) for reasoning.  
-- **Llama 2 7B** running locally for low‑latency inference when internet access is limited.  
-- **16 GB RAM** and a **1 TB SSD** to keep loading times under 250 ms per step.
+## The stack I use
 
-## Step‑by‑Step Implementation
+I write these workflows in Python using LangGraph for state management, with PostgreSQL for checkpoints and Redis for short-term memory. For model access, I route through a lightweight proxy so I can swap providers without rewriting nodes. My default tools are:
 
-1. **Ingest data**  
-   I scrape a list of URLs, download the HTML, extract the main text with BeautifulSoup, and store each chunk (≈200 words) in a Chroma collection. This step usually takes 2–3 minutes for a batch of 200 pages.
+- A web search tool with a ten-second timeout
+- A SQL read-only tool against a reporting database
+- A PDF parser that extracts text into chunks of 1,000 characters
+- A Slack notification tool with rate limiting
 
-2. **Load context**  
-   When a user request arrives, I query Chroma for the top‑5 most relevant chunks using a similarity score threshold of 0.78. The retrieved context is concatenated into a single prompt.
+I set the model temperature to 0.1 for routing decisions and 0.4 for generative steps. Every LLM call has a maximum of three retries with exponential backoff, and the entire agent is capped at eight tool-calling iterations.
 
-3. **Define the reasoning prompt**  
-   I use a structured template that includes:  
-   - A clear role (“You are a concise analyst”)  
-   - The user question  
-   - The retrieved context (max 1500 tokens)  
-   - An instruction to output a JSON object with keys `summary`, `action_items`, and `confidence`.  
+## A concrete workflow: support ticket triage
 
-   The prompt template is stored as a JSON file and loaded at startup.
+Here is the exact flow I run for inbound support tickets.
 
-4. **Invoke the LLM**  
-   I send the assembled prompt to the LLM with a temperature of 0.2 and a timeout of 2 seconds. For local Llama 2 7B, I run the inference on a single GPU core, achieving an average latency of 600 ms.
+**State schema**  
+Each node reads and writes the same state object:
+- `ticket_id`: string
+- `raw_text`: string
+- `category`: string or null
+- `confidence`: float or null
+- `suggested_reply`: string or null
+- `escalate`: boolean
+- `attempts`: integer
 
-5. **Post‑process output**  
-   The raw LLM response is parsed with a regex that extracts the JSON fields. If parsing fails, I fall back to a simple heuristic that trims the first line and re‑tries. This step takes <50 ms.
+**Node 1: Classifier**  
+The model reads `raw_text` and outputs a category and confidence score. I use a few-shot prompt with ten examples from historical tickets. If confidence is below 0.75, the router sends the ticket to Node 2. Otherwise, it skips to Node 4.
 
-6. **Return the result**  
-   The final JSON is sent back to the caller, and a short human‑readable summary is displayed in the UI.
+**Node 2: Retrieval**  
+The agent queries the internal knowledge base using semantic search. It pulls the three most relevant articles and appends them to the state as context. This step always runs; it is not optional.
 
-## Limitations and Trade‑offs
+**Node 3: Re-classifier**  
+With the retrieved articles in context, the model attempts classification again. Confidence usually rises. If it still stays below 0.75 after this pass, `escalate` is set to true.
 
-The primary trade‑off is the need for careful prompt engineering. Crafting a prompt that reliably yields the desired JSON format can require several hours of iteration, and any change in the LLM model may break the parser. To mitigate this, I version the prompt files and include automated tests that verify the JSON schema after each model upgrade.
+**Node 4: Draft generator**  
+If not escalated, the model drafts a reply using the ticket text and the winning category's template. The draft is saved to a database table, not sent automatically.
 
-Overall, the workflow delivers consistent results, runs on modest hardware, and can be adapted to many domains without rewriting core logic. The system’s durability makes it a solid emergency backup for any online‑earning operation.
+**Node 5: Auditor**  
+A second model call checks the draft for hallucinated policy claims. If it finds any, it flags the draft for human review and sets `escalate` to true.
+
+**Termination**  
+The graph ends after Node 4 or Node 5. There is no loop back to Node 1. A cron job picks up drafts marked ready and sends them during business hours.
+
+## How I debug these workflows
+
+LangGraph checkpoints save the full state after every node. When a ticket misroutes, I replay the checkpoint and inspect exactly what the model saw and what it returned. I also log token counts per node. If one node consistently uses 40 percent of the total tokens, I rewrite its prompt to be more constrained.
+
+## The honest limitation
+
+The biggest trade-off is cost variability. Because the model chooses the path, the same input can take three tool calls one time and seven
