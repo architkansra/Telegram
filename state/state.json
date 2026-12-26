@@ -32,11 +32,11 @@
   "last_commit": "62e47baab48990e5e99ea77fc2e396cc00b9ad3c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "matias fernandez-pardo",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "Nobody Talks About How Lonely It Feels to Build Something From Nothing [buildinpublic]",
+    "until": 1798341668.7770572,
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -121,8 +121,8 @@
     "matias-fernandez-pardo": 1798319849.921575
   },
   "warmup": {
-    "last_run": "2026-12-26 20:43",
-    "spent": 27,
+    "last_run": "2026-12-26 21:24",
+    "spent": 32,
     "queue_posts": 6,
     "bank_posts": 5
   },
