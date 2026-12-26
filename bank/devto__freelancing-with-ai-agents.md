@@ -1,53 +1,52 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practical Guide
+# How I Freelance With AI Agents
 
-I have built a freelance practice around AI agents, and I share the exact workflow that lets me deliver consistent value while keeping the business model sustainable.
+I charge $1,200 to build a lead-qualification agent for a solo consultant. The agent reads inbound form submissions, researches the company domain, scores the lead against a rubric I help the client define, drafts a personalized outreach email, and logs everything in a spreadsheet. I do not write the emails myself. I design the system that does it.
 
-## Defining the Service Scope  
-I start every engagement by writing a clear brief that specifies the output format, the level of detail required, and the turnaround expectation. For example, a typical client asks for a 1,500‑word market analysis with three data visualizations. I translate that into a concrete deliverable list and set a flat fee of $750 per project.
+Here is how I structure the work, the tools I use, and where it breaks down.
 
-## Choosing the Right Model  
-I use the OpenAI GPT‑4 API because it balances cost and quality for text‑heavy tasks. For data‑visualization requests, I integrate the DALL·E 3 endpoint to generate charts on demand. My average cost per request is $0.02 for text and $0.04 for images, which I incorporate into my pricing model.
+## What I mean by an agent
 
-## Building Prompt Templates  
-I create reusable prompt templates stored in a Notion database. Each template includes:  
-1. Context description (e.g., “Summarize the key trends from the attached report”).  
-2. Desired structure (e.g., “Three bullet points, followed by a short paragraph”).  
-3. Quality tags (e.g., “Professional tone, no jargon”).  
+To me, an agent is not a chatbot. It is a scripted loop that takes an input, calls a language model to decide what to do next, executes a tool, observes the result, and repeats until a condition is met. The model does not just answer questions. It chooses actions.
 
-When a new client request arrives, I copy the relevant template, replace placeholders with the client’s data, and run a quick test to verify that the output matches the expected style. This step typically takes 10–15 minutes.
+A typical agent I build has three parts:
+- A trigger (new row in Google Sheets, new email in an inbox, webhook from a website)
+- A reasoning loop (language model plus tool definitions)
+- A destination (Slack message, email draft, database record, calendar event)
 
-## Integrating with My Workflow  
-I automate the hand‑off between client emails and the AI pipeline using Zapier. An incoming email triggers a Zap that:  
-- Extracts the attachment URL.  
-- Calls the appropriate API endpoint.  
-- Saves the response to a designated folder in Google Drive.  
+## My stack
 
-The entire automation runs in under a minute, freeing me to focus on client communication and quality control.
+I keep the stack boring so clients can maintain it without me.
 
-## Pricing and Time Management  
-My hourly rate for client interaction is $75. I allocate 3 hours for prompt engineering and 2 hours for review and revisions per project. With the API cost factored in, my net profit per project averages $500. I track these numbers in a simple spreadsheet that logs:  
+- **n8n**: workflow orchestration and the agent loop. It self-hosts or runs in the cloud, and it connects to almost any API.
+- **OpenAI API**: the reasoning engine. I use function calling so the model can request specific actions instead of just generating text.
+- **Supabase**: short-term memory and state storage. The agent writes conversation history and task status here so it does not repeat steps if it restarts.
+- **Slack API**: notifications and manual approval checkpoints. The agent posts a draft and waits for a reaction before sending.
 
-- Project fee  
-- API cost  
-- Hours spent  
-- Net profit  
+I avoid proprietary agent frameworks that lock me into a single vendor’s abstraction layer. If a tool changes its API, I want to rewrite one HTTP node, not relearn a framework.
 
-This spreadsheet lets me see at a glance whether a client’s scope is worth the effort.
+## A standard project workflow
 
-## A Honest Limitation  
-The biggest trade‑off I face is the balance between speed and depth. If I rush the prompt design, the AI may produce generic or off‑tone content, which forces me to spend extra time revising. Conversely, spending too much time perfecting prompts reduces the number of billable hours I can take on. I mitigate this by limiting each project to a maximum of 5 hours of my own labor, ensuring that the AI does most of the heavy lifting.
+1. **Discovery.** I record a 30-minute call where the client shows me the manual process they want to offload. I ask for three examples of completed work and three examples of rejected work. I need to see both the happy path and the edge cases.
 
-## Tools I Rely On  
-- **OpenAI GPT‑4 API** – text generation  
-- **DALL·E 3 API** – image creation  
-- **Zapier** – workflow automation  
-- **Notion** – prompt repository  
-- **Google Drive** – file storage  
-- **Google Sheets** – profit tracking  
+2. **Tool inventory.** I list every tool the agent needs access to: Gmail, Google Sheets, LinkedIn, Stripe, etc. I check API documentation for rate limits and authentication requirements before I promise anything.
 
-## Delivering Value Over Time  
-Because the system I built does not depend on any external news cycle, it remains relevant regardless of market fluctuations. Clients receive a repeatable, high‑quality deliverable that I can produce on demand, and I maintain a steady stream of income without needing to chase trends.
+3. **Rubric design.** I write a one-page scoring rubric with the client. For a lead agent, it might be: company size over 10 employees, uses a custom domain, decision-maker email found, budget signal present. The model scores each lead from 0 to 100 based on these rules.
 
-By following the steps above, I have turned AI
+4. **Build the loop in n8n.**
+   - Trigger: new Google Sheet row.
+   - AI node: “Decide the next action. Available tools: search_domain, draft_email, log_result, ask_human.”
+   - Tool node: executes the chosen action via HTTP request.
+   - Condition: if confidence below 0.8, route to Slack for human approval; otherwise continue.
+   - Loop: repeat until task marked complete or max five iterations reached.
+
+5. **Edge-case testing.** I run the agent against 20 historical records. I intentionally break inputs: missing email fields, fake domains, out-of-office replies. I fix the prompts and tool descriptions until the failure rate drops below 5 percent.
+
+6. **Handoff.** I deliver a Loom walkthrough, a read-only n8n export, and a one-page runbook explaining how to pause the agent, rotate API keys, and read the Supabase logs.
+
+## Pricing and positioning
+
+I sell outcomes, not hours.
+
+- **Build fee:** $8
