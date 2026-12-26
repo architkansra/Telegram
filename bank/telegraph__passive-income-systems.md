@@ -2,57 +2,38 @@
 
 # How I Built Three Passive Income Systems That Run Without Me
 
-I built my first passive income system after I got tired of trading hours for dollars. It was a simple PDF checklist I sold for $17. I spent about fifteen hours creating it, set up a landing page, and connected it to an email sequence. It now generates between $300 and $500 a month, and I spend roughly two hours a month on upkeep.
+I used to trade hours for dollars. Now I run three automated income streams that collect payments while I sleep. They are not "set it and forget it" miracles, but they are close enough that I only spend about five hours a week on maintenance.
 
-Over time, I added two more systems. One is a niche review site that earns affiliate commissions. The other is an automatic monthly deposit into a broad-market index fund. Together, they cover my baseline expenses without requiring a daily login.
+Here is exactly how I built them, what tools I use, and what the numbers actually look like.
 
-Here is how I put them together, the tools I use, and the trade-off I accept.
+## System 1: Digital Templates on Gumroad
 
-## System 1: A Digital Product Sold on Autopilot
+I create one specific digital product—a Notion dashboard, a spreadsheet, or a PDF checklist—and list it on Gumroad. Gumroad handles payment processing, file delivery, and tax collection. I do not ship anything. I do not answer customer support tickets at 2 a.m.
 
-This is the system I recommend starting with because the upfront cost is low and the feedback loop is fast.
+The setup took one weekend. I built the product in Notion, exported it as a template link, wrote a simple sales page, and connected my Stripe account. Gumroad takes 10 percent per sale. I price the product at $19.
 
-**The setup:**
-- **Product:** A short guide or template that solves one specific problem. Mine was a 12-page PDF. Yours can be a spreadsheet, a Notion template, or a 20-minute video.
-- **Landing page:** I used Carrd for a one-page site, but WordPress works just as well. The page has a headline, three bullet points, and a buy button.
-- **Payment:** Gumroad handles checkout and file delivery. Stripe deposits the money into my bank account.
-- **Email:** ConvertKit sends a welcome sequence to buyers. If they don’t purchase immediately, they get three follow-up emails over ten days.
+To drive traffic, I publish one search-optimized article per month on a simple WordPress site that links to the product. I also pin the product to Pinterest using Canva templates. From roughly 400 visitors per month, I typically sell between 8 and 12 units. That works out to roughly $150 to $200 per month from this system alone.
 
-**The numbers:**
-- Price: $17–$49
-- Conversion rate from email list to sale: roughly 2–3%
-- Monthly revenue: $300–$500
-- Ongoing time: about two hours per month, mostly answering customer emails and checking that the download link still works
+## System 2: Niche Affiliate Site
 
-**Steps to launch:**
-1. Pick one problem you have already solved for yourself or someone else.
-2. Create the asset. A Google Doc exported as PDF is enough to start.
-3. Build a one-page site with a clear offer and an email capture form.
-4. Connect the payment processor so delivery happens automatically after purchase.
-5. Write a three-email sequence that delivers the product and asks for a review.
+I run a single-topic WordPress site reviewing software tools for freelancers. I use SiteGround for hosting and the Kadence theme for speed. For keyword research, I use Ahrefs to find terms with a keyword difficulty under 20 and at least 300 monthly searches.
 
-## System 2: A Niche Review Site With Affiliate Links
+Each article follows the same structure: problem, three tool options, comparison table, and affiliate links. I joined the affiliate programs directly through the software companies rather than through a network, which gives me higher commission rates—usually 20 to 30 percent recurring.
 
-My second system took longer to build but requires less customer support. I write reviews of tools I actually use, include affiliate links, and earn a commission when someone buys through my link.
+I publish one article every two weeks. Once an article ranks, it requires almost no work. My top three articles generate about 1,200 visitors per month combined. At a 4 percent click-through rate and a 10 percent conversion rate, that produces roughly 4 to 6 signups per month. With an average commission of $35 per signup, this system brings in approximately $140 to $210 monthly.
 
-**The setup:**
-- **Platform:** WordPress with a lightweight theme
-- **Hosting:** Shared hosting costs me about $5–$10 per month
-- **Affiliate programs:** I joined programs directly through companies I trust, plus one large affiliate network
-- **Traffic source:** Search engine traffic from long-tail queries like “[tool name] alternative” or “how to [specific task]”
+## System 3: Automated Email Funnel
 
-**The numbers:**
-- Articles published: 24 core reviews, plus a few updates
-- Monthly revenue: $400–$700, fluctuating with traffic
-- Ongoing time: four to six hours per month, mostly refreshing outdated links and adding one new article per quarter
+I use ConvertKit to run an evergreen email sequence. Visitors enter their email address on my WordPress site to download a free guide. Immediately after opting in, they receive a five-email sequence spaced two days apart. The final email pitches a $49 video course hosted on Teachable.
 
-**Steps to launch:**
-1. Choose a narrow topic you know well—something narrower than “software” but broader than “one brand.”
-2. Write ten reviews comparing specific products. Include pros, cons, pricing, and who each tool is best for.
-3. Apply to affiliate programs for those products.
-4. Publish and wait. Search traffic usually takes three to six months to appear.
-5. Update articles when products change pricing or features.
+ConvertKit handles the automation. Teachable handles course delivery and payments. I do not send live broadcasts. I do not launch.
 
-## System 3: Automatic Index Fund Investing
+The funnel converts at roughly 1.5 percent from email subscriber to course buyer. With 300 new subscribers per month, that produces about 4 to 5 sales. After Teachable’s fees, I net roughly $200 to $250 per month from this system.
 
-This system is not a
+## Combined Numbers
+
+Across all three systems, I typically net between $500 and $650 per month. None of these systems required a large upfront investment. My monthly overhead is roughly $45 for hosting, email marketing, and course platform fees.
+
+## The Honest Limitation
+
+The biggest trade-off is the front-loaded work. I spent roughly 40 hours building the first template, setting up the affiliate site, and writing the email sequence before I made a single dollar. Passive income is not passive at the start. It is heavily front-loaded labor that pays out over time. If you are not willing to work without immediate
