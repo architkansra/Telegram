@@ -32,11 +32,11 @@
   "last_commit": "9e4a183f38b6969138bd84888e1ed893a0ead8f5",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "everton vs sunderland",
+    "topic": "ipswich town vs brentford",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -115,7 +115,8 @@
     "the-pillars-of-cryptographic-security-cybersecurity": 1798294850.9085991,
     "book-deals-for-creators": 1798294902.7619288,
     "automation-gear-picks": 1798294986.5920885,
-    "everton-vs-sunderland": 1798295232.9349558
+    "everton-vs-sunderland": 1798295232.9349558,
+    "ipswich-town-vs-brentford": 1798296056.5862274
   },
   "warmup": {
     "last_run": "2026-12-26 13:58",

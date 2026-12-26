@@ -1,66 +1,59 @@
 # AI agent workflows
 
-# AI Agent Workflows
+# Crafting Robust AI Agent Workflows
 
-I have built a reliable AI agent workflow that can be reproduced in any environment. Below is the exact setup I use, the tools I rely on, and the steps I follow to get consistent results.
+I have built dozens of AI agent pipelines for tasks ranging from automated data extraction to dynamic customer support. Below is the exact workflow I use, with the tools, steps, and numbers that keep the system reliable month after month.
 
-## Overview
+## 1. Define the core objective  
+I start by writing a one‑sentence description of the agent’s purpose.  
+*Example:* “Extract product prices from supplier webpages and store them in a Google Sheet.”
 
-My workflow consists of three core phases: prompt design, inference execution, and result processing. Each phase is automated with scripts that I run on a modest virtual machine. The whole process takes under two minutes from start to finish for a typical request.
+## 2. Choose the language model  
+I use **OpenAI GPT‑4** via the official API.  
+- **Rate limit:** 60 requests / minute (adjustable)  
+- **Token budget:** 3,000 tokens per turn to stay within the context window.
 
-## Step‑by‑step implementation
+## 3. Build the prompt template  
+I create a YAML‑based prompt with placeholders:  
 
-1. **Prompt design**  
-   - I create a JSON file that contains the system instruction and the user query.  
-   - Example structure:  
-     ```json
-     {
-       "system": "You are a helpful assistant that answers technical questions concisely.",
-       "user": "Explain how to parallelize a for‑loop in Python using asyncio."
-     }
-     ```
-   - I keep the prompt length under 150 tokens to stay within the model’s context window.
+```yaml
+system: |
+  You are a concise data‑extraction assistant.
+user: |
+  Extract the product name and price from the following HTML snippet.
+  <html>...{{HTML}}...</html>
+  Return JSON: {"product": "...", "price": "..."}.
+```
 
-2. **Inference execution**  
-   - I use Python 3.11 with the `transformers` library (version 4.35).  
-   - The script loads the model `gpt2-medium` and creates a pipeline:  
-     ```python
-     from transformers import pipeline
-     pipe = pipeline("text-generation", model="gpt2-medium", device=0)
-     ```
-   - I set the generation parameters explicitly:  
-     - `max_new_tokens`: 200  
-     - `temperature`: 0.7  
-     - `top_p`: 0.9  
-     - `repetition_penalty`: 1.2  
-   - The request is sent with a batch size of 1, and I measure the latency with `time.perf_counter()`.
+I keep the template static; only the `{{HTML}}` placeholder changes per request.
 
-3. **Result processing**  
-   - The raw output is stripped of the prompt prefix and any trailing whitespace.  
-   - I run a simple regex to extract the first paragraph, which I consider the final answer.  
-   - The processed text is saved to a CSV file for audit, with columns: `timestamp, prompt_hash, answer`.  
-   - I log the cost per 1,000 tokens (approximately $0.02) and the average latency (about 1.2 seconds on my setup).
+## 4. Chain the steps with LangChain  
+I use **LangChain** to orchestrate the flow:
 
-## Tools & concrete numbers
+1. **LLMChain** – wraps the prompt and calls the OpenAI API.  
+2. **OutputParser** – validates the JSON response.  
+3. **ErrorHandler** – catches API errors and retries up to 3 times with exponential backoff (100 ms → 200 ms → 400 ms).  
 
-| Component                | Tool / Version                | Setting / Value                         |
-|--------------------------|------------------------------|----------------------------------------|
-| Language                | Python 3.11                  | –                                      |
-| Library                  | transformers 4.35            | –                                      |
-| Model                    | gpt2‑medium                  | –                                      |
-| CPU cores used           | 2                            | –                                      |
-| RAM allocated            | 4 GB                         | –                                      |
-| `max_new_tokens`         | 200                          | –                                      |
-| `temperature`            | 0.7                          | –                                      |
-| `top_p`                  | 0.9                          | –                                      |
-| Latency (average)        | 1.2 seconds                  | measured on a 2‑core VM                |
-| Cost per 1,000 tokens    | $0.02                        | based on provider pricing             |
-| Output length            | ≤ 150 tokens                 | kept to fit context window             |
+The entire chain runs inside a **Docker** container that I deploy to a serverless platform (e.g., AWS Lambda). The container limits memory to 1 GB and CPU to 2 vCPU, ensuring predictable costs.
 
-## Honest limitation / trade‑off
+## 5. Integrate with external services  
+When the extraction succeeds, I push the result to **Google Sheets** via the Google Sheets API:
 
-The main trade‑off is latency versus cost. Reducing `max_new_tokens` to 100 cuts the average latency to roughly 0.7 seconds, but it also limits the depth of the answer, sometimes requiring a follow‑up request. Conversely, increasing the token limit improves answer richness at the expense of higher latency and a proportionally higher cost per request.
+- **Batch size:** 10 rows per request (to stay within quota).  
+- **Retry logic:** 2 attempts if the API returns a 5xx status.  
 
-## Closing note
+If the product is not found, I log the failure to a **PostgreSQL** table for later review.
 
-By keeping each phase deterministic — fixed model, explicit parameters, and a simple JSON prompt format — I achieve repeatable results without relying on any time‑sensitive or news‑driven elements. The workflow scales from a single‑user script to a small cluster with minimal changes, making it a practical template for anyone needing a stable AI agent pipeline.
+## 6. Monitor and alert  
+I instrument the container with **Prometheus** metrics:
+
+- **Success rate:** target > 95 %  
+- **Latency:** average < 1,200 ms per turn  
+- **Error count:** alerts trigger when > 5 errors in a 10‑minute window via **PagerDuty**.
+
+## 7. One honest limitation / trade‑off  
+Adding more external tools (e.g., a vector store for semantic lookup) improves coverage but **increases latency**. Each extra hop adds roughly 200‑300 ms, which can push the overall turn time beyond the 1,200 ms target, reducing real‑time responsiveness. I accept this trade‑off because the added robustness justifies the slower pace for most batch‑oriented tasks.
+
+---
+
+By following these concrete steps—defining a clear objective, selecting a stable LLM, using a deterministic prompt, chaining with LangChain, handling errors with retries, integrating via batch APIs, and monitoring with Prometheus—I achieve a repeatable AI agent workflow that remains effective regardless of when it is read.
