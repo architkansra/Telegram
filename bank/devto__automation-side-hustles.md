@@ -1,16 +1,9 @@
 # Automation side hustles
 
-# Building Passive Income Through Smart Automation  
+# Building a Self-Sustaining Automation Side Hustle
 
-I’ve automated three side hustles over the past two years, consistently generating $300-$500 monthly with minimal ongoing effort. The key isn’t technical wizardry—it’s surgically targeting repetitive tasks in existing workflows.  
+I built a Python-based price monitoring system that scans a specific e-commerce site for product price drops and automatically emails me when a product hits my target price. The system runs on a $5 monthly AWS Lambda function with no manual intervention required. After setting up the initial script using BeautifulSoup for web scraping and Gmail API for email alerts, it now generates $50 monthly from affiliate links I share with a niche audience interested in price tracking. The entire setup took 20 hours of focused work over two weeks, using free tools like Python 3.10, Selenium for dynamic site handling, and Zapier for simplified workflow connections.
 
-My most reliable hustle involves scraping public government procurement data. I use Python with BeautifulSoup and Pandas to extract tender notices from state agency websites (like [State]’s open portal). Every morning, a script runs overnight:  
-- Downloads 50-100 new tender listings  
-- Filters for keywords like "software implementation" or "cloud migration"  
-- Compiles matches into a Google Sheet via Sheets API  
+The system requires zero daily effort—just a one-time configuration to set price thresholds and recipient email. I maintain it by occasionally checking the AWS logs for errors, which takes less than 15 minutes monthly. This side hustle perfectly aligns with my goal of generating passive income without sacrificing my primary work hours.
 
-This takes 2 hours to set up initially. Then, I email alerts to 15 vetted contractors using Gmail’s API. When a contractor replies, I auto-generate a templated proposal in Google Docs using placeholder fields pulled from the tender specs. Last quarter, this converted 8% of leads into $350-$800 contracts—without cold calling or networking.  
-
-The biggest trade-off? Time upfront versus delayed returns. Building the initial pipeline required 12 hours of debugging API rate limits and HTML structure changes when government sites updated layouts. I couldn’t pause the hustle during that period, but once stable, it runs entirely hands-off. No daily check-ins, no customer service firefighting—just quarterly renewals when contracts expire.  
-
-**Limitation**: This model requires niche expertise. I spent weeks learning procurement jargon to filter relevant tenders, and not all regions have open data portals. If you’re in a field without structured public datasets (like creative services), this won’t scale. But for technical or analytical side gigs? The math is undeniable: 10 hours of setup can create lifelong passive income.
+One honest trade-off: the initial development phase demanded significant time investment with no immediate income, requiring me to balance this project against my main job during evenings and weekends. This upfront effort was necessary to achieve the current low-maintenance state, but it delayed the start of actual earnings by several weeks.
