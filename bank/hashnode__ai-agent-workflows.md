@@ -1,20 +1,42 @@
 # AI agent workflows
 
-# AI Agent Workflows: A Practitioner's Guide
+# Running AI Agent Workflows Without Babysitting Them
 
-Building reliable AI agent workflows demands a focus on resilience over speed. In my experience, the most robust systems are those designed to adapt without constant manual intervention. One workflow I developed handles client onboarding across three platforms, eliminating 12 manual steps per client and saving approximately 1.5 hours of work weekly. Here's how I structured it:
+I built my first autonomous agent workflow because I was tired of copying data between three tools by hand. It started as a script that read a spreadsheet, asked a model to summarize each row, and wrote the results back. That worked for fifty rows. It broke at five hundred because the model hit rate limits, one row had malformed JSON, and no one was watching the logs.
 
-**Core Workflow Structure**  
-I use n8n as the central orchestrator, connecting Gmail, Airtable, and SendGrid via their official APIs. The process begins with a Gmail trigger: when an email containing "onboarding" in the subject line arrives, the workflow extracts client details using a regex pattern that identifies names, email addresses, and account types. Next, the Airtable node creates a new record with these parsed fields, followed by the SendGrid node dispatching a personalized welcome email. Each step includes error handling: if the Gmail API returns a 429 rate limit error, the workflow pauses for 60 seconds before retrying up to three times with exponential backoff. This design reduced data entry errors by 92% and cut processing time from 12 minutes to 3.5 minutes per client.
+What follows is how I structure agent workflows so they can run unattended, fail safely, and stay cheap enough to justify.
 
-**Tools and Specifics**  
-- n8n v0.215.0 (self-hosted on a Raspberry Pi 4)  
-- Gmail API: OAuth 2.0 authentication with read-only scope  
-- Regex pattern: `\b([A-Za-z ]+)\s+([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})\b` for name and email extraction  
-- Airtable: Base "Onboarding" with fields "Name," "Email," "Account Type" (all required)  
-- SendGrid: API key stored as a secret in n8n's environment variables  
+## The pattern I use
 
-**Critical Limitation**  
-The primary trade-off is workflow fragility when third-party APIs change. For instance, when Gmail updated its API response structure in a minor version, my regex pattern failed to parse new email formats, causing 100% of onboarding attempts to break until I adjusted the pattern. While I added validation checks that log failed payloads to a separate Airtable table for review, this requires manual intervention to update the regex. This necessitates ongoing maintenance, which contradicts the "set and forget" expectation of automated systems. The time saved per client is valuable, but the need for periodic recalibration means this workflow isn't truly autonomous—it demands a practitioner who monitors API changes and updates the logic proactively.  
+I think of an agent workflow as a directed graph, not a chat. Each node does one thing: fetch, transform, decide, or act. Edges carry state. I keep the graph small—usually four to six nodes—because every extra hop multiplies the chance of a silent failure.
 
-This approach prioritizes stability through deliberate error handling and modular design, but it requires balancing automation with the reality that external systems evolve. The workflow functions reliably when APIs remain consistent, yet its longevity depends on continuous human oversight—a necessary compromise for enduring usefulness.
+I also separate planning from execution. One agent decides what needs to happen; different, narrower agents carry out the steps. A general-purpose model is too expensive and too unpredictable to be inside every node.
+
+## A concrete workflow: processing inbound support messages
+
+Here is a workflow I run to triage incoming messages. It is linear with one branch and one safety gate.
+
+1. **Ingest.** A poller checks an inbox every ten minutes and pulls messages older than five minutes. This delay prevents racing with messages still being composed by the sender.
+2. **Classify.** A classifier reads the subject and body and outputs one label: billing, technical, or spam. I force JSON output and set temperature to zero. One LLM call per message.
+3. **Route.** Billing messages go to a refund-checker that queries a payment database. Technical messages go to a docs-search node that pulls three relevant articles from a vector index. Spam goes straight to archive.
+4. **Draft.** A writer agent composes a reply using the retrieved context. It must cite at least one source for technical replies, or it fails validation.
+5. **Gate.** If the classifier’s confidence score is below 0.85, or if the draft contains a refusal phrase, the message queues for human review. Otherwise, it sends automatically.
+
+## Tools and numbers I actually set
+
+- **Language:** Python. The workflow logic is plain functions; the agents are thin wrappers around an LLM API.
+- **State store:** Redis. Each run gets a UUID key with a 24-hour TTL. If a node crashes, the next run can resume from the last completed step instead of starting over.
+- **Queue:** A simple FIFO queue with a visibility timeout of 120 seconds. If a worker does not acknowledge a message within that window, the message reappears for another worker.
+- **Retries:** Maximum three retries per node, with exponential backoff starting at two seconds. After three failures, the item moves to a dead-letter queue for manual inspection.
+- **Timeouts:** Each LLM call has a hard 30-second timeout. The full workflow must finish within ten minutes or it is aborted.
+- **Cost guardrail:** I set a daily dollar cap per workflow. Once hit, new instances pause until the next day.
+
+## Error handling is the product
+
+Most of my time goes into handling what happens when things go wrong, not into the happy path.
+
+- **Malformed JSON:** The classifier wrapper retries with a stricter system prompt on the second attempt. On the third, it falls back to a keyword-based rule engine.
+- **Empty results:** If docs-search returns nothing, the draft writer is instructed to say “I could not find relevant documentation” instead of hallucinating an answer.
+- **Partial sends:** The email sender is idempotent. It checks whether a message ID has already been delivered before sending, so a retry never duplicates a reply.
+
+I log every transition
