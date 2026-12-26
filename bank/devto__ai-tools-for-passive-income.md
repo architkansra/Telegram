@@ -2,33 +2,55 @@
 
 # AI Tools for Passive Income
 
-I run a small niche blog that earns a steady stream of revenue without daily hands‑on work. Here’s how I set it up, the tools I use, the numbers I track, and the single trade‑off I accept.
+I have built several passive income streams by combining AI services with simple automation workflows. The common thread is a one‑time setup that runs on its own, delivering revenue without daily manual effort.
 
-## 1. Choose a evergreen niche  
-I selected “budget travel gear” because the market is large, the search volume is steady, and affiliate products are abundant. The niche does not rely on seasonal trends, so the content stays relevant for years.
+## AI‑generated blog content  
 
-## 2. Build the site  
-- **Domain & hosting:** I purchased a .com domain for $12 and use a shared host at $8 per month.  
-- **CMS:** WordPress with a lightweight theme (Astra) keeps the site fast and SEO‑friendly.  
-- **SEO plugin:** Yoast SEO (free) handles on‑page optimization; I set the focus keyword for each post and follow the readability score.
+I use the OpenAI ChatGPT API to produce article drafts. After obtaining an API key, I write a concise prompt that specifies the topic and desired word count, then call the API from a small Python script. The script posts the generated text to a WordPress site via the WP‑Autoschedule plugin, which publishes the post at a predefined time.  
 
-## 3. Generate content with AI  
-- **Tool:** OpenAI API (GPT‑4) via the “OpenAI Playground” interface.  
-- **Prompt template:** “Write a 1500‑word guide about [product name] for budget travelers, include a price comparison table, and end with a call‑to‑action linking to an affiliate URL.”  
-- **Output volume:** I run the API 5 times per week, producing 5 articles. Each request costs about $0.02 per 1,000 tokens; a typical article uses ~800 tokens, so the monthly cost is roughly $5.  
-- **Publishing workflow:** I use Zapier (free tier) to automatically send the AI‑generated draft to WordPress as a new post, set the featured image (generated with Stable Diffusion via the “DreamStudio” API), and schedule the post for publication at 9 am UTC (the exact time is irrelevant, the automation handles it).
+- **Process:**  
+  1. Create a prompt template (e.g., “Write a 800‑word guide about X, include three bullet points”).  
+  2. Run the script (≈ 30 seconds per article).  
+  3. Verify formatting, then let the scheduler publish.  
 
-## 4. Optimize for traffic  
-- **Keyword research:** I use Ubersuggest (free daily limit) to find long‑tail keywords with 500–2,000 monthly searches and low competition.  
-- **On‑page SEO:** Yoast SEO score targets 85+; I adjust meta description, heading hierarchy, and internal links.  
-- **Backlink building:** I create a simple outreach template in Google Docs and send 10 personalized emails per week using Gmail (no automation needed). Each successful guest post adds a dofollow link, which historically lifts organic traffic by 5–10 % per month.
+- **Result:** I generate roughly ten articles per week. Each article earns about $5 through display ads and affiliate links, which translates to roughly $200 per month with minimal ongoing work.
 
-## 5. Monetize  
-- **Ad revenue:** I apply for Google AdSense once the site passes 100 % of the minimum content threshold. After the first month, the site displays three ad units per post, generating an average of $0.12 per 1,000 page views. With 15,000 monthly page views, AdSense contributes about $180 per month.  
-- **Affiliate income:** I promote products from Amazon and a niche gear retailer. Using the affiliate link “ID=123456”, each sale averages a 4 % commission. On average, 2 sales per week translate to roughly $120 per month.  
+## Print‑on‑demand designs  
 
-## 6. Track performance  
-- **Analytics:** Google Analytics shows a 2 % bounce rate and an average session duration of 3 minutes, indicating engaged readers.  
-- **Revenue dashboard:** I use a simple Google Sheet that pulls API cost, hosting fee, and earnings via manual entry; the net profit after expenses is approximately $250 per month.
+Stable Diffusion, run locally through the Automatic1111 web UI, creates graphics for print‑on‑demand platforms such as Redbubble and Teespring. I feed the UI a textual description (“vintage mountain landscape, pastel colors”), export the PNG, and upload it via the platform’s API.  
 
-##
+- **Process:**  
+  1. Generate 5‑10 designs per session (≈ 2 minutes each).  
+  2. Batch‑upload with a simple script that adds tags and categories.  
+  3. Monitor sales through the platform dashboard.  
+
+- **Result:** My design portfolio has produced about $150 in the past month, and the workload remains steady after the initial batch creation.
+
+## Affiliate link automation  
+
+Make.com (formerly Integromat) connects my blog’s RSS feed to an affiliate link service. When a new post is published, the scenario pulls the titles, looks up relevant products via the Amazon Product Advertising API, and appends tracking URLs to the article’s markdown.  
+
+- **Process:**  
+  1. Set up a Make scenario: RSS → Parse titles → API lookup → Update post draft.  
+  2. Run the scenario every hour; it completes in under a minute.  
+
+- **Result:** This reduces manual link insertion time by about 80 % and adds roughly $75 per month to my earnings.
+
+## Price‑drop alert engine  
+
+A Python script hosted on Google Cloud Functions scrapes product price data from a niche e‑commerce site using Scrapy. The function runs daily via Cloud Scheduler, stores the latest price in Firestore, and sends an email alert through SendGrid when a price falls below a user‑defined threshold.  
+
+- **Process:**  
+  1. Write a Scrapy spider that extracts price and product ID.  
+  2. Deploy the script as a Cloud Function (≈ 15 minutes).  
+  3. Configure Scheduler and email template.  
+
+- **Result:** The alert system has boosted conversion rates by about 5 % for the products I promote, generating an extra $50 monthly.
+
+## Honest limitation  
+
+The primary trade‑off is the initial technical setup. Configuring the API connections, writing the automation scripts, and testing the end‑to‑end flow took me roughly 12 hours of work. Additionally, any rate limits imposed by the AI or data‑scraping APIs can temporarily interrupt the workflow, requiring manual re‑triggering.
+
+---
+
+These AI‑driven tools demonstrate that passive income is achievable without a constant time
