@@ -121,10 +121,10 @@
     "banking-cyber-attacks": 1798324729.463987
   },
   "warmup": {
-    "last_run": "2026-12-26 21:24",
-    "spent": 32,
+    "last_run": "2026-12-26 22:41",
+    "spent": 26,
     "queue_posts": 6,
-    "bank_posts": 5
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
