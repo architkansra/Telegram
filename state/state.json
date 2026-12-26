@@ -36,7 +36,9 @@
     "until": 1798279125.912236,
     "started_by": "telegram_channel",
     "used_by": [
-      "telegram_channel"
+      "telegram_channel",
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -90,10 +92,10 @@
     "free-coffee-for-anyone-who-doesn-t-ask-discuss": 1798257525.9085908
   },
   "warmup": {
-    "last_run": "2026-12-26 03:51",
-    "spent": 8,
-    "queue_posts": 2,
-    "bank_posts": 0
+    "last_run": "2026-12-26 04:20",
+    "spent": 16,
+    "queue_posts": 7,
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
