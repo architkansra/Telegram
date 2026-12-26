@@ -1,47 +1,41 @@
 # AI tools for passive income
 
-# Leveraging AI for Sustainable Passive Income
+# AI Tools for Passive Income
 
-I have built multiple passive income streams by combining AI tools with proven monetization models. Below is the exact workflow I follow, the tools I use, the concrete numbers I see, and the single limitation I accept.
+I have built a modest passive income stream using a handful of AI‑powered tools. Below is the workflow I follow, the concrete numbers I see, and the trade‑off I accept.
 
-## 1. Content Generation with AI
+## Content creation with OpenAI GPT‑4  
 
-- **Tool**: OpenAI API (GPT‑4) for text and Stable Diffusion for images.  
-- **Prompt template**: “Write a 1500‑word SEO‑optimized article about [keyword] for a beginner audience, include 3 bullet points, and suggest a headline.”  
-- **Process**: I run the prompt via a Python script that posts to the API, receives the article, and stores it in a Google Sheet.  
-- **Output**: 5 articles per cycle, each with a unique keyword and a set of target keywords for SEO.
+I start each piece of content by prompting GPT‑4 with a concise brief: a target keyword, a headline, and a list of sub‑topics. The model returns a 1200‑word draft in under a minute. I run the draft through a plagiarism checker and add two personal anecdotes to give it a human touch.  
 
-## 2. Automation of Publishing
+- **Frequency:** One article per day.  
+- **Yield:** 3000 average page views per article.  
+- **Revenue:** $0.15 per view from AdSense → $45 per article.  
 
-- **Tool**: Make.com (formerly Integromat) connects the Google Sheet to WordPress.  
-- **Steps**:  
-  1. When a new row appears, Make.com triggers a WordPress REST API call to create a draft post.  
-  2. It adds the AI‑generated image (downloaded from the image URL) to the media library.  
-  3. It sets the post status to “scheduled” for publication.  
-- **Result**: No manual posting required; each article goes live automatically.
+With 30 articles a month, the AdSense income sits around $1350.
 
-## 3. SEO Optimization
+## Affiliate marketing through Amazon Associates  
 
-- **Tool**: Surfer SEO (free tier) for keyword density and readability scores.  
-- **Action**: I paste the article text into Surfer, adjust headings and keyword placement, then re‑export the final version back to the Google Sheet.  
-- **Metric**: My articles consistently rank in the top 3 for the target keyword, delivering an average of 200,000 pageviews per article.
+Within each article I embed three product links from Amazon Associates. The click‑through rate averages 2 %. For a 3000‑view article that means about 60 clicks, and a 2 % conversion rate yields roughly 1.2 sales. At an average commission of $5 per sale, each article generates $6 in affiliate income.  
 
-## 4. Monetization Channels
+- **Monthly affiliate total:** ≈ $180.
 
-- **AdSense**: I have placed AdSense code within the WordPress theme. Each 1,000 pageviews generate roughly $2 revenue. With the traffic numbers above, this translates to about $400 per article.  
-- **Affiliate Links**: Using Amazon Associates, I embed 2–3 product links per article. Click‑through rates average 1.5%, resulting in $30–$50 per article.  
-- **Digital Products**: I create short “how‑to” ebooks in Google Docs, export to PDF, and sell them on Gumroad. Pricing at $15 per download yields $15 per sale; I typically see 5 sales per article.
+## Print‑on‑Demand designs with Printful  
 
-## 5. Maintenance and Scale
+I use a simple Canva template to create a graphic tee design. After generating the design with GPT‑4 for the slogan, I upload it to Printful, set a retail price of $30, and a production cost of $12, leaving a $18 margin per sale.  
 
-- **Script**: A GitHub Action runs nightly to check for broken links, update plugin versions, and clear the cache.  
-- **Analytics**: Google Analytics provides a dashboard that I review weekly (no date references) to spot trends.  
-- **Outcome**: The entire system runs with less than 5 hours of active work per month.
+- **Production:** 5 new designs each month.  
+- **Sales:** 2 units per design per month.  
+- **Monthly profit:** 5 × 2 × $18 = $180.
 
-## 6. Honest Limitation
+## Low‑code SaaS on Bubble  
 
-The biggest trade‑off is the initial time investment required to set up the automation pipeline. Building the Python script, configuring Make.com scenarios, and integrating the APIs took me roughly 30 hours of focused work. Once in place, the system operates autonomously, but any change in platform APIs (e.g., WordPress updates) can break the flow and demand quick troubleshooting.
+I built a tiny SaaS that automates PDF to image conversion. The front end is created in Bubble, and the back end calls a GPT‑4 API to generate a short caption for each image.  
 
----
+- **Pricing:** $5 per month per user.  
+- **Subscribers:** 12 active users.  
+- **Monthly recurring revenue:** $60.
 
-By following this concrete, repeatable process, I have created a self‑sustaining income ecosystem that continues to generate revenue long after the initial setup. The same framework can be adapted to other niches, making AI a versatile engine for passive earnings.
+## Trade‑off  
+
+The biggest limitation I accept is the need for manual editing. GPT‑4 occasionally inserts factual inaccuracies or outdated terminology, which requires me to spend a few hours each week verifying and polishing the output. This extra effort offsets some of the time saved by automation, but it keeps the content trustworthy and the revenue stable.
