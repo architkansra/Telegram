@@ -1,4 +1,3 @@
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (8hCbSO2FJs0): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-25T06:33:09Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (O3kmBrimcNw): i/Extractors#exporting-youtube-cookies .\nERROR: [youtube] O3kmBrimcNw: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-25T06:33:10Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (nocaLkCRk_M): i/Extractors#exporting-youtube-cookies .\nERROR: [youtube] nocaLkCRk_M: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-25T06:33:14Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: OpenAI reveals details about ‘wedding’ organised by its AI a) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-25T06:48:08Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-26T10:33:47Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-26T10:33:47Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: 'Slowing It Is Extremely Naive, Won't Ever Work': Expert On ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T10:39:19Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: h-1b registrations plunge infosys tcs) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T10:43:15Z"}

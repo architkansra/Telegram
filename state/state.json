@@ -32,11 +32,11 @@
   "last_commit": "51d0bf3fe16e7fcaff4c480a20fd9f69486d1fa1",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "'Slowing It Is Extremely Naive, Won't Ever Work': Expert On AI Threats - NDTV",
+    "topic": "h-1b registrations plunge infosys tcs",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -96,7 +96,8 @@
     "trending-tool-alma-ai-agent-harness-and-the-gui-client-for-h": 1798277020.5955565,
     "fear-among-doctors-after-ai-found-to-abandon-medical-advice-": 1798280768.967373,
     "cybersecurity-stocks-rally-up-to-72-in-a-month-on-ai-threat-": 1798281068.4654226,
-    "slowing-it-is-extremely-naive-won-t-ever-work-expert-on-ai-t": 1798281559.5794597
+    "slowing-it-is-extremely-naive-won-t-ever-work-expert-on-ai-t": 1798281559.5794597,
+    "h-1b-registrations-plunge-infosys-tcs": 1798281795.1106389
   },
   "warmup": {
     "last_run": "2026-12-26 10:11",

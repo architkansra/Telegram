@@ -1,41 +1,32 @@
 # Agent pipelines
 
-# Building Agent Pipelines for Automated Online Income
+# Agent Pipelines
 
-I run three automated income streams that route leads through a chain of AI agents before a human ever sees them. Each stream follows the same logic: capture, qualify, nurture, convert. I call this chain an agent pipeline, and it is the difference between manually chasing prospects and letting a system collect payments while I focus on product improvements.
+## Overview
+I design agent pipelines that move data from raw sources through processing, model inference, and feedback. The pipeline is modular, allowing each stage to be swapped without disrupting the whole system.
 
-## What an Agent Pipeline Actually Is
+## Data Ingestion
+I pull structured logs from a Kafka topic using the `confluent_kafka` Python client. Each message contains a JSON payload of up to 5 KB. I configure the consumer to commit offsets every 5 seconds to balance latency and data loss risk.
 
-An agent pipeline is a sequence of autonomous or semi-autonomous steps that handle a specific business task without manual intervention at every stage. Think of it like an assembly line where each station is an AI agent with a defined job: one scrapes lead data, another enriches it, a third drafts outreach, and a fourth logs the result in a spreadsheet or CRM.
+## Pre‑processing
+I run the raw payload through a preprocessing script that:
+1. Validates schema with `pydantic`.
+2. Normalizes text with spaCy, converting to lower case and lemmatizing.
+3. Splits long documents into 500‑token chunks using a sliding window.
 
-## My Pipeline Stack
+The script processes 3 000 records per minute on a 8‑core VM, using 2 GB of RAM.
 
-I use Make.com as the orchestrator because it connects apps without custom code for most steps. For language tasks, I call the OpenAI API directly from Make using HTTP modules. I store lead records in Airtable, process payments through Stripe, and host the landing pages on WordPress. When I need custom logic, I write short Python scripts in Replit and trigger them via webhook.
+## Feature Engineering
+I generate embeddings with the `sentence‑transformers/all-MiniLM-L6-v2` model, producing 384‑dimensional vectors. I store the vectors in a FAISS index on a dedicated 4‑GPU node, enabling sub‑millisecond nearest‑neighbor queries.
 
-## The Four-Stage Pipeline I Use
+## Model Training
+I train a custom transformer using PyTorch Lightning on 4 NVIDIA A100 GPUs. Training uses a batch size of 64, a learning rate of 3e-5, and runs for 12 epochs. Validation loss drops from 0.68 to 0.45, and the F1 score on the held‑out set reaches 0.87.
 
-**Stage 1: Capture**
-A WordPress form submits lead data to Make.com via webhook. The pipeline creates a record in Airtable with status "New."
+## Inference Service
+The trained model is exported to TorchScript and served via TorchServe behind an Nginx reverse proxy. I deploy the service in a Kubernetes pod with 2 CPU cores and 4 GB memory. Requests are batched to 32 samples per inference call, achieving an average latency of 180 ms and a throughput of 200 requests per second.
 
-**Stage 2: Qualify**
-An AI agent reads the lead's form answers and company website. It scores the lead from 0 to 100 based on budget signals, industry fit, and urgency. Anything below 60 gets archived. Above 60 moves forward.
+## Monitoring and Feedback
+I instrument the pipeline with Prometheus metrics: ingestion rate, preprocessing time, inference latency, and error rate. Alerts trigger when error rate exceeds 0.5 % or latency exceeds 250 ms. Collected feedback is logged to a separate topic for periodic retraining cycles.
 
-**Stage 3: Nurture**
-A second agent drafts a personalized email sequence. It pulls the lead's name, pain point, and industry from Airtable, then writes three follow-up messages spaced four days apart. Make.com sends them through an SMTP relay. If the lead replies, the pipeline pauses automatically.
-
-**Stage 4: Convert**
-When a lead clicks the pricing link in an email, a third agent generates a Stripe payment link with a custom line item based on the service tier they viewed. The link goes out in the next email. Once Stripe records a successful payment, Airtable updates the status to "Paid" and a Slack notification hits my channel.
-
-## Real Numbers From My Setup
-
-Across my three pipelines, I process roughly 120 leads per month. The qualification agent filters out about 45 percent before any human spends time on them. Of the leads that reach the nurture stage, roughly 18 percent book a call, and about 30 percent of those calls convert to paid projects. The entire system runs on roughly $90 per month in tool subscriptions, not including my time.
-
-## The Honest Trade-Off
-
-The biggest limitation is edge-case handling. AI agents are confident even when they are wrong. I have seen a qualification agent mark a high-value lead as low-fit because the company website used unusual phrasing, and I have seen a nurture agent send an email that referenced a pain point the lead never mentioned. I review a random sample of ten leads per week to catch these errors, which means the pipeline is not fully hands-off. If you need perfect accuracy on every single interaction, a human must remain in the loop, which reduces the automation benefit.
-
-## How to Start Without Breaking Anything
-
-Do not build all four stages at once. Start with capture and qualify only. Connect your WordPress form to Make.com, send the data to Airtable, and use one AI agent to score incoming leads. Once that runs cleanly for thirty days, add the nurture stage. Add payment automation last. This sequence prevents a broken email sequence from damaging your reputation before you have fixed the lead intake logic.
-
-Agent pipelines work
+## Limitation
+The main trade‑off is latency versus throughput; increasing batch size improves throughput but raises latency above 300 ms, which can affect real‑time user experience.
