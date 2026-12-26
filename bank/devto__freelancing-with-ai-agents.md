@@ -1,52 +1,61 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practical Guide
+# Freelancing with AI Agents: My Setup for Automating Client Work
 
-I have built a freelance practice around AI agents, and I want to share the exact workflow that lets me deliver client projects reliably without relying on human assistants.
+I used to spend six hours every Monday turning client call transcripts into project briefs, task lists, and follow-up emails. It was billable work, but it felt like assembly-line admin. I built an agent that handles the first draft of that entire pipeline. I still review everything before it reaches a client, but the agent cuts my intake time from six hours to about forty-five minutes.
 
-## Defining the Service
+Here is how I did it, what I charge, and where the system breaks down.
 
-I offer a “AI‑driven research and writing” service. Clients give me a brief, and I produce a polished report or article in a few hours. My rate is $75 per hour, and I typically spend 8–10 hours on a standard project, netting $600–$750 per engagement.
+## What I mean by an agent
 
-## Choosing the Toolset
+A chatbot answers questions. An agent takes input, decides which tools to use, executes steps, and returns a finished artifact. In my freelance practice, the agent does not chat with clients. It works behind the scenes:
 
-- **Programming language:** Python 3.11  
-- **AI model access:** OpenAI GPT‑4 API (pay‑per‑token)  
-- **Orchestration framework:** LangChain 0.0.312  
-- **Prompt management:** Custom YAML files stored in a Git repository  
-- **Testing environment:** Docker container with a SQLite database for storing prompt versions  
+1. Receives a new client intake form submission.
+2. Pulls the transcript from the discovery call.
+3. Researches the client’s website and public pricing pages.
+4. Drafts a project brief, a task breakdown, and a follow-up email.
+5. Saves the draft to my project folder and notifies me.
 
-I keep the stack lightweight so that the cost per request stays predictable. A typical request costs about $0.02 in API fees, and I limit the number of calls to under 150 per project.
+The client never knows an agent was involved. They see a polished brief delivered faster than usual.
 
-## Building the Agent
+## The stack I use
 
-1. **Scope the task** – I write a one‑sentence description of the deliverable, e.g., “Summarize the latest market trends for renewable energy in Europe.”  
-2. **Select the model** – I lock the model version to GPT‑4‑preview to avoid unexpected upgrades.  
-3. **Create the prompt template** – I use a YAML file with placeholders for context and output format. Example snippet:
+I keep the stack small so I can debug it myself. My current setup runs on:
 
-   ```yaml
-   system: You are a research assistant.
-   user: {{query}}
-   output_format: markdown with headings and bullet points.
-   ```
+- **n8n** for workflow orchestration and API connections
+- **OpenAI API** (GPT models) for reasoning and drafting
+- **Supabase** for storing client records and conversation memory
+- **SerpAPI** for lightweight web research
+- **Google Drive** for saving final drafts
 
-4. **Chain the steps** – I chain three agents:  
-   - *Retriever* (uses FAISS vector store to fetch relevant snippets)  
-   - *Synthesizer* (calls GPT‑4 to combine retrieved material)  
-   - *Editor* (calls GPT‑4 again to polish language and verify word count)  
+Monthly API and tooling costs run between $40 and $90 depending on volume. I factor that into my project pricing as overhead, not as a separate line item.
 
-5. **Test iteratively** – I run the chain on 20 sample queries, record latency (average 1.8 seconds) and token usage (average 250 tokens). I adjust the retriever’s similarity threshold until the success rate climbs above 92 %.
+## A repeatable workflow: intake to brief
 
-6. **Deploy** – The Docker image is pushed to a private registry, and I spin up a small EC2 instance that exposes a REST endpoint. Clients can trigger the agent via a simple curl command or through a Zapier webhook.
+This is the exact sequence I use for new web development clients.
 
-## Pricing the Work
+**Step 1: Trigger**
+When a client submits my intake form, n8n captures the form fields: company name, project type, budget range, and call recording link.
 
-I calculate my price by estimating the total token count and the expected runtime. For a 5 000‑word report, I anticipate 7 500 tokens, which at $0.02 per token equals $150 in API costs. Adding my time (8 hours × $75) gives $600, and I add a 20 % buffer for unexpected token usage, arriving at a final quote of $720.
+**Step 2: Transcript processing**
+I download the call recording, run it through a transcription service, and feed the text into the agent with this system prompt:
 
-## Honest Limitation
+> You are a senior project manager. Convert the discovery call transcript and intake form into a structured project brief. Include: objectives, deliverables, technical constraints, timeline assumptions, and out-of-scope items. Flag any contradictions between what the client said verbally and what they wrote in the form.
 
-The biggest trade‑off is the reliance on API latency. If the provider experiences a slowdown, the total project time can increase by 30 % or more, forcing me to either absorb the extra cost or renegotiate the deadline with the client. I mitigate this by caching frequent query results and by setting a maximum token budget per step, but occasional delays remain an inherent risk.
+**Step 3: Research**
+The agent queries the client’s domain and competitor sites via SerpAPI, then summarizes their tech stack and positioning. I use this to catch claims like “we need a custom enterprise platform” when the client actually runs a five-page WordPress site.
 
-## Real‑World Example
+**Step 4: Draft generation**
+A second prompt turns the research and transcript into three documents:
+- Project brief (Markdown)
+- Task list with estimated hours
+- Follow-up email template
 
-A client asked for a 3 000‑word market analysis
+**Step 5: Review and delivery**
+The agent drops the files into a Google Drive folder named after the client and sends me a Slack message. I read the draft, fix hallucinations, and send it myself. Total agent runtime: about three minutes.
+
+## Pricing and positioning
+
+I do not charge by the hour for this work anymore. If a project brief used to take six hours at $100 per hour, that was $600 of admin. Now I charge a flat $1,200 for discovery and scoping. The client pays for the outcome, not my typing speed. The agent handles the first draft, but my expertise is in the review: I know which assumptions are risky, which timeline estimates are optimistic, and which client statements need clarification.
+
+For retainer clients, I use
