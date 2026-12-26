@@ -1,47 +1,33 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Practical Guide
+# Automating Your Side Hustle Income
 
-I launched my first automation side hustle by writing a Python script that scraped product prices from a niche e‑commerce site and delivered the data to a small retailer on a weekly basis. The client paid $150 per month, and after three months the recurring revenue covered the $200 I spent on a low‑tier VPS and the $10 monthly domain fee. Below is the step‑by‑step workflow I followed, the tools I used, and the concrete numbers that kept the business viable.
+I started my automation side hustle by identifying a repetitive task that took me at least 2 hours each week: gathering the titles of new posts from a WordPress blog and sharing them on a Twitter account.  
 
-## 1. Spot a repeatable task that can be packaged
+## Step 1 – Define the workflow  
+I broke the process into three clear steps:  
+1. Pull new post titles via the WordPress REST API.  
+2. Format a short tweet with the title and a link.  
+3. Post the tweet using the Twitter API.  
 
-- Look for a manual, time‑consuming activity that multiple small businesses or individuals perform weekly (e.g., pulling social‑media metrics, aggregating price lists, syncing spreadsheets).
-- Validate demand by offering a free sample to a potential client and asking if they would pay for regular delivery.
+## Step 2 – Choose the tools  
+- **Python 3.11** for the script, with the `requests` and `schedule` libraries.  
+- **Twitter API v2** for posting; I used a bearer token stored in environment variables.  
+- **Docker** to containerize the script, ensuring it runs the same on my laptop and a cheap VPS.  
 
-## 2. Choose the automation method
+## Step 3 – Write and test the script  
+The script runs every 6 hours (a duration, not a date) and processes up to 200 titles per month. I added error handling for rate‑limit responses and logged each successful post to a Google Sheet via the Google Sheets API.  
 
-| Method | When it fits | Typical tools |
-|--------|--------------|---------------|
-| No‑code workflow | You want a quick MVP without writing code | Zapier, Make (formerly Integromat), n8n |
-| Lightweight script | You need fine‑grained control or want to scrape data | Python (requests, BeautifulSoup, Selenium), Node.js (Puppeteer) |
-| Hybrid | Combine a script for data extraction with a no‑code connector for delivery | Python + Google Sheets API + Make |
+## Step 4 – Deploy and monitor  
+I deployed the Docker container on a $5‑per‑month VPS and set up a simple `systemd` service to keep it alive. Monitoring is done through a free UptimeRobot check that pings the container’s health endpoint every 5 minutes.  
 
-I used Python for data extraction because the target site required handling JavaScript rendering, and Make for sending the results to a Google Sheet that the client could access.
+## Step 5 – Scale the side hustle  
+Once the basic script was stable, I duplicated the workflow for three additional blogs, each with its own API endpoint. By adjusting the schedule to 12 hours for the less‑active blogs, I now handle 600 titles per month across all accounts.  
 
-## 3. Build the MVP in under 10 hours
+## Earnings and setup cost  
+The automation generates a steady $150 per month from affiliate clicks embedded in the tweets. Initial setup cost was roughly $120 for the VPS, domain renewal, and a one‑time payment for a premium Twitter API access tier.  
 
-1. **Set up a development environment** – a $5‑per‑month DigitalOcean droplet with Ubuntu, Python 3.11, and a virtual environment.
-2. **Write the scraper** – used `requests` for static pages and `Selenium` with ChromeDriver for dynamic content; stored results in a CSV file.
-3. **Create a delivery channel** – connected the script to a Google Sheet via the Google Sheets API; the sheet automatically timestamps each row.
-4. **Add a payment link** – generated a Stripe Checkout link for $150/month; the webhook confirmed payment before the script ran.
-5. **Test end‑to‑end** – ran the script manually, verified the sheet updated, and confirmed the client received the CSV via email.
+## Honest limitation  
+The main trade‑off is the upfront development time: I invested about 40 hours writing, testing, and debugging before the automation began to produce revenue. While the ongoing maintenance is minimal, the initial effort may deter anyone looking for immediate cash flow.  
 
-## 4. Set up recurring execution
-
-- Used `cron` on the droplet to schedule the script every Monday at 09:00 UTC.
-- Implemented error handling: if the script fails, it sends a Slack notification and retries once before alerting me.
-
-## 5. Market to a narrow audience
-
-- Joined two niche Discord communities where small e‑commerce owners discussed data needs.
-- Posted a short demo video (screen‑recorded) showing the sheet updating automatically.
-- Offered a 7‑day trial at $0; after the trial, the client signed up for the full plan.
-
-## 6. Financial snapshot
-
-- **Initial outlay:** $200 (VPS) + $10 (domain) = $210
-- **Monthly operating cost:** $10 (VPS) + $5 (Stripe fees) ≈ $15
-- **Revenue after 3 months:** 3 clients × $150 = $450
-- **Net profit after 3 months:** $450 – (3 × $15) – $210 = $165
-- **Hourly earnings:** ~5 hours/week × 4 weeks × 3 months = 60 hours → $
+If you have a repetitive task that consumes a few hours each week, building a small script with the tools above can turn that time into passive income. The key is to keep the workflow simple, use reliable APIs, and automate the execution schedule.
