@@ -1,33 +1,67 @@
 # AI agents tee design
 
-# How I Build AI Agent Workflows for T-Shirt Design Automation
+# AI Agents Tee Design: A Print-on-Demand Workflow That Actually Sells
 
-I sell print-on-demand shirts, and for a long time my bottleneck was not design skill — it was throughput. I could make one decent design in an evening, but I needed dozens of variations to find the three that actually sold. So I built a small agent workflow that turns a niche keyword into a batch of finished, listing-ready shirt designs. Here is exactly how it works, what it costs, and where it breaks.
+I design t-shirt graphics around AI agent concepts for print-on-demand stores, and the ones that move are rarely the flashy "robot brain" illustrations. The best sellers look like clean, slightly nerdy diagrams that a developer would actually wear to a meetup. Here is the workflow I use end to end, plus the one mistake I kept repeating until I fixed it.
 
-## The Stack I Actually Use
+## The Concept Layer
 
-- **Agent framework:** LangGraph (Python). I chose it over AutoGen because the state graph model maps cleanly to my stages: research → prompt → generate → critique → export.
-- **Image generation:** Midjourney via Discord API wrapper for hero art; SDXL on a local RTX 4090 for fast iterations and background variants.
-- **Text/typography:** Claude for taglines and niche phrasing; Canva API for compositing text over art at print resolution.
-- **Listing export:** a small script that writes title, tags, and description into a CSV formatted for Merch by Amazon and Redbubble.
-- **Cost per batch of 20 designs:** roughly $4 in Midjourney credits plus electricity. Under $0.25 a design.
+An AI agent tee works when the graphic communicates one idea in under two seconds. My most consistent performers fall into three buckets:
 
-## The Workflow Step by Step
+- **Loop diagrams** — a simple circle with nodes labeled Plan, Act, Observe, Reflect. Four nodes, one arrow direction, no gradients.
+- **Tool-use icons** — a small agent figure (I use a rounded square with eyes) holding or pointing at icons for browser, code, search, memory. Five icons max.
+- **Prompt-style text** — a single line like `agent.run(task)` in a monospace font, sometimes with a blinking cursor block.
 
-**1. Niche input.** I give the agent a single phrase — say, "fly fishing dad" — plus a target buyer (gift-giver, self-purchase, humor angle). The agent expands this into 8 sub-niches: "fly fishing dad who ties his own flies," "fly fishing dad retirement," and so on.
+I avoid photorealistic robots, glowing brains, and anything that reads as "AI hype." Those get likes on social media and almost zero purchases.
 
-**2. Prompt generation.** For each sub-niche, the agent writes three Midjourney prompts: one graphic-only, one typographic, one combo. Prompts include explicit negative prompts ("no watermarks, no text artifacts, no photorealistic faces") and a fixed aspect ratio of 4:5 for shirt front printing.
+## Tools and Specs
 
-**3. Generation and critique loop.** The agent fires prompts in parallel, downloads results, and runs a vision model over each image scoring it on: print clarity at small thumbnail, text legibility, and brand-safety (no accidental profanity in lettering). Anything scoring below 7/10 gets re-prompted once with modified instructions. One retry only — I cap it there to control cost.
+I build everything in Figma for layout, then export to Affinity Designer for cleanup. The print file spec I stick to:
 
-**4. Compositing.** Approved art goes through Canva API templates: front placement at 14.5" wide, safe-zone padding of 1.5" from hem, text overlay at 48pt minimum. Exported as 4500x5400 PNG with transparent background.
+- Canvas: 4500 × 5400 px (15 × 18 inches at 300 DPI)
+- Color mode: sRGB for the upload, with a manual check against the printer's ICC profile
+- Bleed: 0.25 inch on all sides, kept clear of critical text
+- Safe zone: 12 × 14 inch inner rectangle for anything important
+- Font minimum: 18 pt at final print size, which is roughly 75 px at 300 DPI
 
-**5. Listing copy.** The agent writes title (under 200 chars), 5 backend tags, and a 150-word description. I review these before upload — this is the one step I do not fully automate.
+For the monospace look, I use JetBrains Mono at 600 weight. For diagram labels, Inter at 500. Both are free and have clean commercial licenses.
+
+## Color Strategy That Prints Reliably
+
+I limit every design to three colors: one background (usually a garment-matched mockup, never printed), one primary ink, one accent. On dark tees (black, navy, charcoal), I print white plus one accent — electric cyan or warm amber. On light tees, I print deep navy plus one accent. Going beyond three colors adds cost on screen-print and muddies DTG output.
+
+A trick that saved me reprints: I convert the final design to grayscale and check that every element still reads. If two colors collapse into the same gray value, they will clash on certain fabric blends.
+
+## The Layout Pass
+
+Before exporting, I run through this checklist:
+
+1. Squint test — can I read the main word or shape from arm's length?
+2. Mirror flip — flip horizontal; text still legible means composition is balanced.
+3. Edge check — nothing important within 0.5 inch of the print boundary.
+4. Garment context — mockup on at least three body types and two sizes (S and 2XL) to catch stretching.
+5. Tagline decision — if I add a tagline, it stays under 6 words and sits at least 1 inch below the main graphic.
+
+## Mockups and Listing Images
+
+I generate mockups in Printify's mockup generator, then refine lighting in Photoshop with a subtle shadow layer at 15% opacity. Each listing gets five images: front, back, detail, lifestyle, and a flat graphic on white. The flat graphic on white is the one Pinterest pins pick up best, so I make it the first image in the carousel.
+
+## Pinterest Pin Design
+
+For the pin itself, I use 1000 × 1500 px (2:3 ratio). The pin shows the flat graphic occupying the top two-thirds and a short text overlay at the bottom: the product name and one benefit, never more than 8 words. I use the same monospace font from the tee so the pin and product feel connected. Background is a solid brand color, not a photo, because photos compete with the graphic.
 
 ## The Honest Limitation
 
-The agent is bad at humor timing. It can generate a shirt that says "I'd rather be fly fishing" a thousand times, but the jokes that actually sell — the ones with a specific, slightly off-kilter observation — still come from me. I estimate the agent handles 70% of the work and I handle the creative 30%. If I let it run fully autonomous, my designs drift toward generic, and conversion rate drops. So I treat it as a drafting tool, not a designer.
+My biggest ongoing problem is sizing the graphic for women's fitted cuts. A design that looks centered on a unisex large can ride up and distort on a women's small due to the curved side seams. I now keep the main graphic inside a 10 × 10 inch square on the chest rather than using the full 12 × 14 safe zone, and I accept that the graphic looks slightly smaller on larger sizes. There is no single placement that flatters every cut, so I optimize for the median fit and document the compromise in my product notes.
 
-## What I Would Change
+## Quick Start Sequence
 
-I would add a sales-feedback loop: pull which designs sold in the last cycle and feed those titles back as few-shot examples into the prompt generator. Right now it is open-loop. That is the next build, and I expect it to double the hit rate without changing the tooling.
+If I were starting fresh this month, the order would be:
+
+1. Pick one concept from the three buckets above.
+2. Sketch it on paper at thumbnail size first — if it fails small, it fails large.
+3. Build in Figma, export, test on three garment colors.
+4. Create five listing images plus one pin.
+5. Launch with two colorways of the same graphic before designing anything new.
+
+The discipline of repeating one graphic across colorways before inventing new ones is what keeps the catalog from bloating and keeps the Pinterest board looking cohesive.
