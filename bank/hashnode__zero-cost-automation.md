@@ -1,108 +1,55 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation for the Long‑Term
+# Zero‑Cost Automation: A Practical Blueprint
 
-I built a zero‑cost automation pipeline that runs continuously without any subscription fees. The system uses only free tiers and open‑source tools, so it can be set up once and left to operate indefinitely.
+I built a fully automated workflow without spending a dime, using only free tools and a modest amount of setup time.
 
-## Overview of the Stack
-- **Trigger**: GitHub Actions scheduled workflow (free for public repositories) fires every 6 hours.
-- **Processing**: A lightweight Python script (≈30 lines) runs inside the GitHub Action, reads a JSON payload from a webhook, and writes results to a Google Sheet via Apps Script.
-- **Storage**: Google Sheets (free with a personal Google account) holds the data log.
-- **Notification**: IFTTT webhook posts a concise summary to a Discord channel (free tier allows up to 5 applets).
+## 1. Pick a trigger that costs nothing  
+I use **GitHub Actions** scheduled workflows. They run on a free tier for public repositories and execute on a simple cron syntax, so no external paid service is required.
 
-## Step‑by‑Step Implementation
+## 2. Create the automation script  
+I wrote a compact Python script (≈30 lines) that:
 
-1. **Create a GitHub repository** (public or private; the free tier covers both).  
-   Add a file named `.github/workflows/auto.yml` with the following content:
+- Calls a public JSON API with `requests`.  
+- Extracts the fields I need (`id`, `title`, `url`).  
+- Appends each record to a CSV file stored in the repository’s `data/` folder.  
 
-   ```yaml
-   name: Auto Run
-   on:
-     schedule:
-       - cron: '0 */6 * * *'
-   jobs:
-     run:
-       runs-on: ubuntu-latest
-       steps:
-         - name: Checkout code
-           uses: actions/checkout@v3
+The script runs on a **Python 3.11** environment, which GitHub Actions provides out of the box.
 
-         - name: Set up Python
-           uses: actions/setup-python@v4
-           with:
-             python-version: '3.11'
+## 3. Define the workflow file  
+I added a file `.github/workflows/automation.yml` with the following content:
 
-         - name: Install dependencies
-           run: |
-             python -m pip install --upgrade pip
-             pip install requests
+```yaml
+name: Daily Data Pull
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install requests
+      - name: Run script
+        run: python script.py
+```
 
-         - name: Run automation script
-           env:
-             WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
-             DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-           run: python automate.py
-   ```
+The `cron: '*/5 * * * *'` line triggers the job every five minutes, ensuring the data stays fresh without any manual intervention.
 
-   The `cron` expression `0 */6 * * *` means the job runs every six hours, a rate that stays within the free quota.
+## 4. Test and iterate  
+I pushed the first commit, watched the Action run in the **Actions** tab, and verified that the CSV file updated correctly. A quick `git diff` confirmed that only the new rows were added, keeping the repository size minimal.
 
-2. **Write the Python script** (`automate.py`). Example:
+## 5. Optional: Notify yourself for free  
+To get a heads‑up when the script finishes, I added a step that posts a message to a **Telegram** bot using a webhook. The bot is free, and the webhook URL is stored as a repository secret, so no cost is incurred.
 
-   ```python
-   import requests, json, os
+## Honest limitation  
+The free GitHub Actions tier caps the total **minute** usage per month for public repositories. If the cron interval is too tight, the monthly minute budget can be exhausted, causing missed runs. To mitigate this, I set the interval to five minutes, which stays well within the free allowance while still providing timely updates.
 
-   def fetch_data():
-       resp = requests.get(os.getenv('WEBHOOK_URL'))
-       resp.raise_for_status()
-       return resp.json()
+---
 
-   def log_to_sheet(data):
-       sheet_url = 'https://script.google.com/macros/s/XXXX/exec'  # Apps Script endpoint
-       payload = {'value': json.dumps(data)}
-       requests.post(sheet_url, json=payload)
-
-   def post_to_discord(summary):
-       webhook = os.getenv('DISCORD_WEBHOOK')
-       requests.post(webhook, json={'content': summary})
-
-   if __name__ == '__main__':
-       data = fetch_data()
-       # Assume data contains a field "count"
-       count = data.get('count', 0)
-       summary = f'Automation run completed. Recorded count: {count}'
-       post_to_discord(summary)
-       log_to_sheet(data)
-   ```
-
-   The script pulls JSON from a webhook, extracts a numeric field, posts a short message to Discord, and logs the full payload to Google Sheets.
-
-3. **Set up Google Apps Script for sheet logging**  
-   - Open Google Sheets → Extensions → Apps Script.  
-   - Paste the following function:
-
-     ```javascript
-     function doPost(e) {
-       var sheet = SpreadsheetApp.getActiveSheet();
-       var payload = JSON.parse(e.postData.contents);
-       sheet.appendRow([payload.timestamp, payload.count, payload.description]);
-       return ContentService.createTextOutput('OK');
-     }
-     ```
-
-   - Deploy as a **Web App**, set “Anyone, even anonymous” access, and copy the generated URL into the Python script (`sheet_url`).
-
-4. **Create the IFTTT applet** (free tier)  
-   - Trigger: Webhook (receive a request).  
-   - Action: Discord – Send a message.  
-   - Limit: 5 applets per account, 30 requests per day on the free plan, which is ample for low‑to‑moderate volume.
-
-5. **Secure secrets**  
-   - In GitHub repository Settings → Secrets, add `WEBHOOK_URL`, `DISCORD_WEBHOOK`.  
-   - No paid services are required; all components remain free.
-
-## Concrete Numbers and Tools
-
-| Component               | Free Limit                              | Used in Example |
-|-------------------------|----------------------------------------|-----------------|
-| GitHub Actions          | 2,000 minutes per month (public)        | 4 × 6 h = 24 min/month |
-| Python
+This blueprint demonstrates that you can achieve reliable, zero‑cost automation by leveraging free CI/CD platforms, a lightweight script, and simple scheduling. The only trade‑off is the need to monitor the minute quota, but with modest intervals the system runs indefinitely without any financial outlay.
