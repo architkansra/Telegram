@@ -1,52 +1,33 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# Freelancing with AI Agents
 
-I started outsourcing repetitive parts of my freelance work to AI agents. The shift changed how I price projects, how I scope client work, and where my actual profit comes from.
+I have been offering AI‑augmented services to clients for several years, and I’ve built a repeatable workflow that lets me deliver results without needing to be online at a specific hour. Below is the exact process I follow, the tools I use, the numbers that guide my pricing, and the honest limitation that shapes every engagement.
 
-Here is how I do it, what I charge, and where it breaks down.
+## 1. Pick the model and API  
 
-## What I mean by an agent
+I start by selecting a large‑language model that balances capability and cost. My default is **GPT‑4** via the OpenAI API because it consistently handles reasoning tasks with low latency. The pricing model is $0.03 per 1,000 tokens for input and $0.06 per 1,000 tokens for output, which translates to roughly $0.09 per 1,000 tokens of total traffic. For a typical 5‑minute request that uses 2,000 tokens, the cost is about $0.18.  
 
-I do not mean a chatbot that answers questions. I mean a system that takes a goal, plans steps, uses tools, and delivers output without me clicking through every prompt. In my stack, that looks like:
+If a client needs a more specialized tone, I sometimes switch to **Claude 3** (Anthropic) which costs $0.02 per 1,000 tokens for input and $0.05 for output, giving a lower per‑token price but a slightly higher latency.
 
-- **LangChain** or **CrewAI** for planning and tool use
-- **OpenAI API** or **Anthropic API** for reasoning
-- **n8n** or **Make** for orchestrating triggers between apps
-- **Supabase** or **PostgreSQL** for short-term memory and state
+## 2. Set up the development environment  
 
-An agent, in my practice, is a script that receives a client brief, researches or drafts, calls an external tool (a CMS API, a spreadsheet, a scraper), and returns a finished artifact for my review.
+- **Python 3.11** (installed via pyenv)  
+- **Virtual environment** created with `python -m venv .venv` and activated  
+- **Package versions**: `langchain==0.2.5`, `openai==1.5.0`, `notion-client==2.2.12`, `pydantic==2.5.2`  
 
-## How I price agent-based work
+I keep a `requirements.txt` file in the project root so the environment can be reproduced instantly.
 
-I stopped billing purely by the hour for deliverables that an agent produces. Instead, I use a flat project fee plus a monthly maintenance retainer.
+## 3. Design the agent workflow  
 
-Typical numbers from my own invoices:
+1. **Task definition** – Write a short brief (1‑2 sentences) that describes the client’s goal. Example: “Generate a 500‑word SEO‑optimized blog post about sustainable home gardening.”  
+2. **Prompt template** – I store the template in a separate `.py` file, using placeholders like `{topic}` and `{word_count}`. The template includes system instructions, few‑shot examples, and a clear “stop” condition.  
+3. **Chain construction** – Using LangChain, I build a `SequentialChain` that first validates the input, then calls the LLM, then runs a post‑processing step (e.g., word‑count check, plagiarism scan).  
+4. **State storage** – All intermediate results are written to a **Notion** database via the `notion-client` library. This gives me a searchable log that I can share with the client.  
+5. **Loop control** – The chain runs until the post‑processing step returns a success flag, or until a pre‑set token limit (e.g., 8,000 tokens) is reached, at which point the agent raises a “needs human review” flag.  
 
-- **Discovery and agent build:** $800–$1,500 flat
-- **Monthly agent upkeep and monitoring:** $150–$300 per month
-- **Hourly strategy and review:** $120 per hour
+## 4. Pricing and billing  
 
-If a client needs 20 product descriptions per week, I do not charge 20 hours of writing. I charge for building the agent once, then a monthly fee to keep it running. My effective hourly rate rises because the marginal cost of each additional output is mostly API tokens—usually under $5 per client per month at my volume.
+I charge a **flat fee** based on an estimated token budget. For a 500‑word post (≈2,500 tokens), I estimate a total cost of $0.23 for API usage plus $0.10 for my time (setup, debugging). I round this to a **$150** flat fee, which covers the API expense and leaves a $50 margin for my expertise.  
 
-## A concrete workflow I repeat
-
-This is the exact flow I use for a content-research freelance gig:
-
-1. **Intake:** Client fills a Typeform with topic, target audience, and word count.
-2. **Trigger:** n8n catches the submission and passes the payload to a Python script.
-3. **Research agent:** The agent queries a search API, summarizes the top five sources, and saves citations to Supabase.
-4. **Drafting agent:** A second agent writes a first draft based on the research summary and client tone guidelines.
-5. **Review agent:** A third agent checks the draft against a style checklist (no passive voice, max two sentences per paragraph, claims backed by citations).
-6. **Human gate:** I open the draft in Google Docs, make edits, and click approve.
-7. **Delivery:** n8n pushes the approved text to the client’s CMS or emails it as a Google Doc.
-
-Total hands-on time for me: about 20 minutes per article after the initial setup. Without the agent, the same article takes me roughly 90 minutes.
-
-## The honest limitation
-
-Agents are brittle when the environment changes. If a client’s website updates its form fields, or an API changes its response schema, the agent breaks and produces empty or malformed output. I have to monitor logs and fix prompts or tool mappings. That means I cannot set an agent loose and forget it. The trade-off is upfront engineering time for ongoing efficiency; it only pays off on repeatable, high-volume tasks. For one-off projects, building an agent usually costs more than doing the work manually.
-
-## Getting started
-
-If you want to try this, pick one freelance task you do at least four times a month. Map every step you take, including the decisions. Replace the steps that are deterministic—formatting, data entry, API calls—with tool calls in an agent framework. Keep the steps that
+If the client prefers an hourly rate, I quote **$50 per hour**. I track actual time spent in a Google
