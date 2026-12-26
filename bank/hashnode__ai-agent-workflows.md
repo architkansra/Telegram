@@ -1,40 +1,33 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# Designing Timeless AI Agent Workflows
 
-I started automating repetitive research tasks by chaining language model calls together. What began as a single prompt evolved into a workflow where one agent drafts, another reviews, and a third decides whether the output is ready to ship.
+I have built dozens of AI agent pipelines for small businesses, and here is the process I follow each time.
 
-An AI agent workflow is not just one model responding to one prompt. It is a directed sequence of model calls, each with a specific role, access to tools, and the ability to pass context—or hand off control—to the next step. In practice, this looks less like a chatbot and more like a small assembly line where language models are the workers.
+## 1. Choose a clear trigger
 
-## The pattern I use
+I start with a simple, reliable source. In my recent projects I use Gmail as the entry point because it delivers new messages instantly. I create a Make scenario that watches the inbox for messages that have the label **“Agent‑Task”**.
 
-For most of my workflows, I follow a five-step pattern:
+## 2. Extract the relevant data
 
-1. **Planner** — Breaks the goal into 3 to 7 discrete sub-tasks.
-2. **Worker** — Executes each sub-task using tools such as web search, a calculator, or a database query.
-3. **Memory layer** — Stores retrieved facts in a vector store so later steps can reference them without re-fetching.
-4. **Critic** — Reviews the worker's output against the original constraints and flags errors.
-5. **Router** — Sends the output back to the worker if the critic finds issues, or forwards it to the final step if it passes.
+The Make scenario calls a Python script via a webhook. The script uses the built‑in `email` library to pull the subject and body, then applies a regular expression to pull out the order number (e.g., `ORD‑12345`). I log the extracted fields to a JSON payload that will be sent to the next step.
 
-I write the orchestration in Python. I use a vector store for short-term memory and a search API for grounding. Each model call has a hard timeout—usually 30 seconds—and I cap retries at four loops to prevent runaway cost.
+## 3. Call the language model
 
-## A concrete example
+I send the JSON payload to the OpenAI API with a temperature of 0.7 and a maximum token limit of 3,000. The request includes a short prompt that asks the model to identify the action required (approve, reject, or forward). I set a timeout of 15 seconds to keep the workflow responsive.
 
-Here is a workflow I run for technical research:
+## 4. Route the response
 
-- **Planner**: Given a topic, generate five sub-questions. Output format: JSON list.
-- **Researcher**: For each sub-question, fetch three sources and extract the most relevant paragraph. Assign a relevance score from 0 to 10.
-- **Filter**: Discard any source scored below 7. Keep the top two sources per sub-question.
-- **Writer**: Draft a short briefing using only the kept sources. Include inline citations with URLs.
-- **Critic**: Compare every factual claim in the draft against the cited URLs. Flag mismatches.
-- **Router**: If the critic flags more than one issue, return the draft to the writer with the critic's notes. Otherwise, mark the briefing complete.
+Based on the model’s output, I branch the workflow:
 
-I set the writer temperature to 0.7 and the critic temperature to 0.3. The critic needs to be deterministic; the writer needs room to synthesize.
+- **Approve** → Create a Trello card in the “To‑Do” list, assign it to the operations team, and post a summary to a Slack channel.
+- **Reject** → Send an email reply using Gmail’s API, attaching a brief explanation.
+- **Forward** → Update a Google Sheet that tracks pending tasks, then trigger a Zapier webhook that notifies a secondary system.
 
-A typical run touches about twelve model calls and completes in under four minutes. If I skip the critic and router, the same pipeline finishes in under sixty seconds, but the error rate roughly doubles.
+## 5. Monitor and log
 
-## One honest limitation
+I add a final step that writes the entire transaction (timestamp, input, model response, action taken) to a PostgreSQL table. This audit log lets me review performance later without relying on any external time‑based metrics.
 
-Debugging agent loops is difficult. When a critic rejects a draft and the router sends it back, the writer can produce a slightly different version that the critic rejects again. I once spent an afternoon tracing a loop where two agents disagreed with each other on alternating iterations. Without detailed trace logging—recording which agent spoke, what tools it called, and why the router made its decision—I would not have found the cause. The trade-off is clear: more agents mean better quality, but they also mean more failure modes and higher latency. I only add agents when accuracy matters more than speed.
+## Honest limitation
 
-If you are building your first workflow, start with two agents: one to generate, one to verify. Add memory and tools only after the basic loop is stable.
+The biggest trade‑off I’ve observed is latency versus reliability. Adding more decision branches increases the chance that a single API timeout will break the whole chain, so I keep the number of steps under five and insert a manual approval checkpoint when the stakes are high. This design speeds up execution but requires a human to intervene in edge cases.
