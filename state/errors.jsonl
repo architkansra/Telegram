@@ -1,5 +1,3 @@
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout", "heal": "", "ts": "2026-12-25T07:31:15Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: AI in India: Why the Humanities Must Shape Its Future - Fron) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-25T08:34:05Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: nagaland state lottery result) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-25T08:35:31Z"}
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-25T08:37:06Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Opus had silently removed full protein sequences from our mu) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-25T09:41:53Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (VryRUMU9YTE): i/Extractors#exporting-youtube-cookies .\nERROR: [youtube] VryRUMU9YTE: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T11:03:54Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (yxNvw4J80Q8): i/Extractors#exporting-youtube-cookies .\nERROR: [youtube] yxNvw4J80Q8: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T11:04:16Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (X2Txmd3EZGU): i/Extractors#exporting-youtube-cookies .\nERROR: [youtube] X2Txmd3EZGU: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T11:04:17Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-26T11:06:56Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Still No Signs of The Great AI Job Apocalypse - Forbes) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T11:10:03Z"}
