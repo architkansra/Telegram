@@ -1,130 +1,49 @@
 # Automation side hustles
 
-# Automation Side Hustles: Turning Repetitive Tasks into Reliable Income
+# Selling Small Automations as a Side Hustle
 
-I’ve spent the last few years turning everyday chores into steady streams of revenue, and the pattern that emerged was simple: automate what you can, and let the machine do the heavy lifting. Below is a playbook that has worked for me, and it can work for anyone who wants to build a side hustle that requires minimal daily effort.
+I sell small automations to small businesses. Not enterprise AI platforms or complex RPA suites. Just scripts and no-code flows that move data from one place to another so a person doesn’t have to copy-paste it manually. Over the last few years, this side hustle has consistently brought in between $800 and $1,500 per month with roughly five to eight active clients at any time.
 
----
+Here is how I do it, what I charge, and where it breaks down.
 
-## 1. Identify Repetitive, High‑Demand Tasks
+## What I actually sell
 
-The first step is to list tasks that you or others perform repeatedly and that have a clear market. I usually start with a spreadsheet and flag items that:
+Most of my revenue comes from four repeatable automation types:
 
-- **Take longer than 30 minutes a week**  
-- **Can be broken into discrete steps**  
-- **Have a measurable outcome** (e.g., a report, an email, a graphic)  
-- **Are not overly technical** (so you can outsource or automate)
+1. **Lead capture.** A service business gets inquiries through a website contact form, Facebook, and Instagram. Instead of someone typing each lead into a spreadsheet or CRM, I route them all into one Google Sheet or Airtable base with a Slack or email notification.
+2. **Invoice and receipt parsing.** A freelancer or e-commerce seller downloads PDF invoices from a vendor portal, then manually enters line items into QuickBooks or Xero. I build a script that watches an inbox folder, extracts the relevant fields, and creates a CSV ready for import.
+3. **Price and stock monitoring.** A small reseller checks competitor websites daily to see if prices changed or an item came back in stock. I run a scheduled scraper that sends an alert when a threshold is hit.
+4. **Cross-posting.** A content creator publishes to one platform and wants the same caption and media posted to three others without logging into each account separately.
 
-Typical examples I’ve turned into side hustles:
+None of these require custom machine learning or a mobile app. They are boring, repetitive, and valuable because they save a business owner two to five hours every week.
 
-| Task | Why It Works | Typical Client |
-|------|--------------|----------------|
-| Social media posting | 9‑5 companies need daily updates | Small businesses |
-| Invoice generation | Invoices are repetitive, data‑driven | Freelancers, consultants |
-| Data entry for surveys | Surveys produce large spreadsheets | Market research firms |
-| Basic graphic design (logos, thumbnails) | Templates can be reused | YouTubers, podcasters |
-| Email newsletter creation | Content can be templated | Bloggers, newsletters |
+## The stack I use
 
----
+I keep the toolbox small so I am not maintaining ten different frameworks:
 
-## 2. Build a Standard Operating Procedure (SOP)
+- **Python** for scraping and data transformation (BeautifulSoup, Playwright, pandas).
+- **Google Sheets API** and **Airtable API** as lightweight databases that clients can still edit manually.
+- **Gmail SMTP** and **SendGrid** for notifications.
+- **Make.com** or **Zapier** when the client needs something they can tweak themselves without touching code.
+- A **$5–$10 monthly VPS** or PythonAnywhere to run scheduled scripts.
 
-An SOP turns a task into a repeatable recipe. I draft one page per task, covering:
+If a task can be done in Zapier in under an hour, I build it in Zapier. If it needs conditional logic, API authentication, or runs more than a few times a day, I write a Python script.
 
-1. **Tools** – What software or scripts you’ll use.  
-2. **Step‑by‑step instructions** – Precise commands, URLs, or code snippets.  
-3. **Quality checks** – How to verify the output.  
-4. **Delivery format** – PDF, PNG, CSV, etc.  
-5. **Turnaround time** – How long it should take.
+## How I find clients
 
-Example: *Automated Social Media Post Scheduler*
+I do not run ads. My pipeline comes from three sources:
 
-| Tool | Step | Action |
-|------|------|--------|
-| Buffer | 1 | Create a new campaign |
-| Zapier | 2 | Connect Buffer to Google Sheets |
-| Google Sheets | 3 | Input post text, image URL, schedule time |
-| Buffer | 4 | Auto‑publish at scheduled time |
+- **Local outreach.** I email or visit small businesses in my city—real estate offices, cleaning companies, auto detailers—and ask what they do every Monday morning that feels like waste. I offer a free 15-minute audit.
+- **Niche forums and Facebook groups.** I search for people complaining about manual data entry in groups for Etsy sellers, Shopify store owners, or freelance bookkeepers. I reply with a specific observation, not a generic pitch.
+- **Referrals.** One happy client usually knows another business owner with the same spreadsheet problem.
 
-Save the SOP as a Google Doc and share it with any virtual assistant or freelancer you hire.
+My first client came from a local Chamber of Commerce directory. I sent ten emails and got one reply. That one client paid $250 for a lead-capture setup and then signed up for $40/month maintenance.
 
----
+## Pricing and packaging
 
-## 3. Automate with No‑Code Platforms
+I charge in two parts:
 
-The beauty of modern automation is that you don’t need to write code. I use a blend of the following tools:
+- **Setup fee:** $200–$600 depending on complexity. This covers building, testing, and documenting the automation.
+- **Maintenance fee:** $30–$80 per month. This covers monitoring, fixing breaks when a website changes its layout, and minor tweaks.
 
-| Tool | What It Does | Why I Love It |
-|------|--------------|---------------|
-| **Zapier** | Connects apps via triggers and actions | 2,000+ integrations |
-| **Integromat (Make)** | More complex workflows, built‑in logic | Visual editor, cheaper |
-| **Buffer / Hootsuite** | Social media scheduling | Native API |
-| **Canva Pro** | Templates & bulk export | Drag‑and‑drop designer |
-| **Google Sheets + Apps Script** | Lightweight data manipulation | Free, custom scripts |
-| **PDFShift / DocRaptor** | Convert HTML to PDF | Fast, API‑driven |
-
-A typical workflow:  
-1. **Trigger**: New row added to a Google Sheet.  
-2. **Action**: Zapier pulls data, formats it, and sends it to Canva for template rendering.  
-3. **Delivery**: Canva exports the file to a Dropbox folder, where I email it to the client automatically.
-
----
-
-## 4. Outsource the Human Touch
-
-Automation handles the heavy lifting, but a human review keeps quality high. I keep a small pool of freelancers on Upwork and Fiverr who:
-
-- Verify the final output against the SOP.  
-- Make minor tweaks (e.g., branding colors, typo fixes).  
-- Send the file to the client via a shared folder or email.
-
-I pay them **$8–$12 per hour** for 30‑minute review sessions, which translates to a **$3–$4 margin** on a $50 job. This model scales because the hourly cost stays constant while the volume grows.
-
----
-
-## 5. Pricing Your Service
-
-Price based on the *time you spend reviewing* plus a small markup for the automation setup. Here’s a template:
-
-| Service | Setup Cost | Ongoing Cost (per unit) | Total |
-|---------|------------|------------------------|-------|
-| Social media post (5 posts) | $20 | $10 | $30 |
-| Invoice batch (10 invoices) | $15 | $5 | $20 |
-| Data table (500 rows) | $25 | $8 | $33 |
-
-Adjust the numbers based on your local market rates and the complexity of the task. Keep an eye on the **break‑even point**: automation should reduce your labor hours to a few minutes per job.
-
----
-
-## 6. Deliver and Scale
-
-1. **Create a simple landing page** with a form that collects the required data (e.g., a Google Form).  
-2. **Connect the form to Google Sheets** via Zapier.  
-3. **Trigger your automation** – the workflow runs automatically.  
-4. **Send the output** to a shared folder or email the client.  
-5. **Collect feedback** – a short survey to improve the SOP.
-
-Once the pipeline is stable, you can:
-
-- **Add new services** by reusing the same automation stack.  
-- **Upsell** premium versions (e.g., faster delivery, custom branding).  
-- **Automate the sales funnel** itself – use an email sequence to nurture leads.
-
----
-
-## 7. One Honest Limitation
-
-Automation can’t replace **creative judgment**. If a client wants a brand‑new design or a strategy shift, the machine will stall. In those cases, you’ll need to step in and either:
-
-- Charge a higher rate for the creative work, or  
-- Pass the task to a specialist who can handle the nuance.
-
-So, while the workflow can run 24/7, it’s still essential to reserve a few hours per week for “human‑only” tasks.
-
----
-
-## 8. Final Thoughts
-
-By turning repetitive tasks into automated pipelines, I’ve freed up over **15 hours a week** that I now spend on learning new tools, exploring new markets, and, occasionally, enjoying a coffee break. The key is to start small, document everything, and then let the system do the heavy lifting. If you’re ready to turn your spare time into steady income, give this framework a try. The first step is simply: pick a task you hate doing and ask, “Can I automate it?”
-
-Happy automating!
+I do not charge hourly for the build. If a script takes me four hours or fourteen
