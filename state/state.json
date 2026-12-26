@@ -32,11 +32,11 @@
   "last_commit": "62e47baab48990e5e99ea77fc2e396cc00b9ad3c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Pill designed to remove radioactive metals well tolerated in first human trial",
+    "topic": "Roughly Here: Finds where you are from network delay alone",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -121,7 +121,8 @@
     "passive-income-systems": 1798327150.8590076,
     "content-automation": 1798327334.3971312,
     "semiconductor-and-ai-revolution-press-information-bureau": 1798328715.9666939,
-    "pill-designed-to-remove-radioactive-metals-well-tolerated-in": 1798328943.8145077
+    "pill-designed-to-remove-radioactive-metals-well-tolerated-in": 1798328943.8145077,
+    "roughly-here-finds-where-you-are-from-network-delay-alone": 1798329336.8987403
   },
   "warmup": {
     "last_run": "2026-12-26 23:22",
