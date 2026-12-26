@@ -32,13 +32,11 @@
   "last_commit": "46d8e95d35b9f47c9973a991934c9c133ef7a479",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "It Looks Like a Game, But It's an Experiment: Interviewing My Playing Cards [opensource]",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "Hyderabad medical college student booked for allegedly creating AI-morphed images of female students - The South First",
+    "until": 1798289057.1421585,
+    "started_by": "wordpress",
     "used_by": [
-      "devto",
-      "hashnode",
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -96,10 +94,10 @@
     "it-looks-like-a-game-but-it-s-an-experiment-interviewing-my-": 1798267210.0990605
   },
   "warmup": {
-    "last_run": "2026-12-26 05:51",
-    "spent": 1,
-    "queue_posts": 2,
-    "bank_posts": 0
+    "last_run": "2026-12-26 06:44",
+    "spent": 32,
+    "queue_posts": 8,
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
