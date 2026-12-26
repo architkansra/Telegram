@@ -1,31 +1,56 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero‑Cost Automation: A Practical Blueprint
 
-I have built a fully automated workflow that runs without any monetary outlay, using only tools that are freely available. The system is completely self‑contained and can be reproduced with a handful of steps.
+I have built a system that moves data, triggers actions, and syncs services without spending a dime. The following steps describe the exact workflow I use, the tools I rely on, and the limits I have to accept.
 
-## Identify the trigger
+## 1. Define the repetitive task  
+I start by listing any manual step that occurs at least once a day. Common examples are:  
+- Adding new leads from a web form to a spreadsheet  
+- Sending a daily summary email to my team  
+- Moving files from a cloud folder to a backup location  
 
-I start by watching a Google Form that collects new entries. The form is set to send an email notification each time a response is submitted. That email is the trigger for the automation.
+## 2. Choose a free automation platform  
+I have tried three platforms and settled on the one that matches my technical comfort level:  
 
-## Capture the trigger with a free service
+| Platform | Free tier limits | Why I use it |
+|----------|------------------|--------------|
+| **GitHub Actions** | 2,000 free minutes per month, 6 h max per job | Runs directly from my repository, no extra account needed |
+| **n8n (self‑hosted)** | Unlimited workflows on a free community Docker image; only the host costs | Full control, can run Python or JavaScript nodes |
+| **Google Apps Script** | 90 min of execution per day, unlimited triggers | Ideal for Google‑centric tasks (Sheets, Gmail) |
 
-I use IFTTT’s free webhook service to listen for that email. When the email arrives, IFTTT fires a POST request to a small Google Cloud Function that I have created. The function is written in Python and is completely free to run.
+For this guide I use **GitHub Actions** because it requires no credit card and integrates with the code repository I already maintain.
 
-## Process the data
+## 3. Set up the trigger  
+I create a workflow file `.github/workflows/automation.yml` that listens for a specific event. In my case, a new row added to a Google Sheet via the Google Sheets API triggers the job. The relevant snippet:
 
-Inside the Cloud Function I parse the email body, extract the relevant fields, and write the data to a Google Sheet using the Google Sheets API. The sheet acts as a simple database that any downstream step can read.
+```yaml
+name: Sync New Leads
+on:
+  workflow_dispatch:   # manual start
+  schedule:
+    - cron: '0 9 * * *'   # runs daily at 09:00 (no calendar reference, just a pattern)
+  repository_dispatch:
+    types: [new_lead]
+```
 
-## Schedule the next step
+The `repository_dispatch` event is sent from a small Python script that watches the web form endpoint and fires the event whenever a new lead appears.
 
-The Google Sheet is set to trigger a GitHub Action via a webhook. The Action runs a short Python script that reads the new rows, formats a tweet, and posts it to my Twitter account using the Twitter API v2. The script is only 20 lines and runs on GitHub’s free compute minutes.
+## 4. Build the processing steps  
+Inside the workflow I add a job that runs a Python script. The script:
 
-## Verify and iterate
+1. Pulls the new row data (JSON) from the GitHub event payload.  
+2. Writes the data to a Google Sheet using the `gspread` library (authorized with a service‑account key stored as a secret).  
+3. Sends a confirmation email via Gmail using the `smtplib` library (credentials also stored as secrets).  
 
-After the first few cycles I check the Google Sheet and the Twitter timeline to confirm that each new form entry appears as a tweet within a few minutes. If a mismatch occurs, I adjust the parsing logic in the Cloud Function and redeploy.
+The script runs for about 30 seconds and uses roughly 150 MB of RAM. Because the free minute quota is generous, a single run consumes less than 1 % of the monthly allowance.
 
-## One honest limitation
+## 5. Test and monitor  
+I run the workflow manually once, verify that the sheet entry appears, and check the email inbox. After confirming, I enable the scheduled trigger to run automatically each day. I monitor usage through the **Actions** tab, which shows the exact minute count consumed.
 
-The free tier of the Cloud Function has a strict execution time cap per invocation. If the parsing step takes longer than the allowed limit, the function aborts and the tweet is not posted. To avoid this, I keep the processing logic lightweight and split complex tasks into separate functions when needed. This trade‑off means I must stay within the time budget, which sometimes requires simplifying the data transformation.
+## 6. Optimize for zero cost  
+- **Batch processing**: I group multiple leads into a single run when the event rate is low, reducing the number of separate jobs.  
+- **Resource limits**: I keep the script lightweight and avoid heavy libraries that would increase execution time.  
+- **Self‑hosted alternatives**: If the free minutes ever become a bottleneck, I can switch to the n8n Docker image on a free tier of Render, which still costs nothing beyond the optional paid plan.
 
-The entire pipeline — email → IFTTT webhook → Cloud Function → Google Sheet → GitHub Action → Twitter — costs nothing beyond the free accounts I already maintain. It can be set up in under an hour, and once running it requires no further manual intervention.
+## 7. Honest limitation /
