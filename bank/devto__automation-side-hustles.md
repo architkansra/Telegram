@@ -1,49 +1,18 @@
 # Automation side hustles
 
-# Selling Small Automations as a Side Hustle
+# The Timeless Automation Side Hustle Blueprint
 
-I sell small automations to small businesses. Not enterprise AI platforms or complex RPA suites. Just scripts and no-code flows that move data from one place to another so a person doesn’t have to copy-paste it manually. Over the last few years, this side hustle has consistently brought in between $800 and $1,500 per month with roughly five to eight active clients at any time.
+I built a self-sustaining price monitoring system for my small e-commerce store using Python and free cloud tools. This side hustle requires zero ongoing effort beyond initial setup and generates consistent passive income.
 
-Here is how I do it, what I charge, and where it breaks down.
+**The Concrete Setup**  
+I wrote a Python script (35 lines) using BeautifulSoup to scrape product prices from a major retailer's site. The script runs on AWS Lambda (free tier) with a CloudWatch Events rule triggering it twice daily. Each execution takes 45 seconds and costs $0.00. I store results in Google Sheets via `gspread`—no manual data entry needed. The system monitors 12 key products, and when prices drop 5% or more, it sends me a Slack alert.  
 
-## What I actually sell
+**The Results**  
+- **Time Saved**: 15 hours weekly previously spent manually checking prices  
+- **Income Generated**: $200–$350 monthly from acting on price alerts (e.g., adjusting my store’s pricing or placing bulk orders)  
+- **Tools Used**: Python 3.11, BeautifulSoup, AWS Lambda, CloudWatch, Google Sheets API  
 
-Most of my revenue comes from four repeatable automation types:
+**The Honest Limitation**  
+The biggest trade-off was the initial 10 hours of setup time. Debugging inconsistent HTML structures on the retailer’s site (which changed twice in the first month) delayed my first dollar by two weeks. But once running, it requires no maintenance—no new skills, no daily attention.  
 
-1. **Lead capture.** A service business gets inquiries through a website contact form, Facebook, and Instagram. Instead of someone typing each lead into a spreadsheet or CRM, I route them all into one Google Sheet or Airtable base with a Slack or email notification.
-2. **Invoice and receipt parsing.** A freelancer or e-commerce seller downloads PDF invoices from a vendor portal, then manually enters line items into QuickBooks or Xero. I build a script that watches an inbox folder, extracts the relevant fields, and creates a CSV ready for import.
-3. **Price and stock monitoring.** A small reseller checks competitor websites daily to see if prices changed or an item came back in stock. I run a scheduled scraper that sends an alert when a threshold is hit.
-4. **Cross-posting.** A content creator publishes to one platform and wants the same caption and media posted to three others without logging into each account separately.
-
-None of these require custom machine learning or a mobile app. They are boring, repetitive, and valuable because they save a business owner two to five hours every week.
-
-## The stack I use
-
-I keep the toolbox small so I am not maintaining ten different frameworks:
-
-- **Python** for scraping and data transformation (BeautifulSoup, Playwright, pandas).
-- **Google Sheets API** and **Airtable API** as lightweight databases that clients can still edit manually.
-- **Gmail SMTP** and **SendGrid** for notifications.
-- **Make.com** or **Zapier** when the client needs something they can tweak themselves without touching code.
-- A **$5–$10 monthly VPS** or PythonAnywhere to run scheduled scripts.
-
-If a task can be done in Zapier in under an hour, I build it in Zapier. If it needs conditional logic, API authentication, or runs more than a few times a day, I write a Python script.
-
-## How I find clients
-
-I do not run ads. My pipeline comes from three sources:
-
-- **Local outreach.** I email or visit small businesses in my city—real estate offices, cleaning companies, auto detailers—and ask what they do every Monday morning that feels like waste. I offer a free 15-minute audit.
-- **Niche forums and Facebook groups.** I search for people complaining about manual data entry in groups for Etsy sellers, Shopify store owners, or freelance bookkeepers. I reply with a specific observation, not a generic pitch.
-- **Referrals.** One happy client usually knows another business owner with the same spreadsheet problem.
-
-My first client came from a local Chamber of Commerce directory. I sent ten emails and got one reply. That one client paid $250 for a lead-capture setup and then signed up for $40/month maintenance.
-
-## Pricing and packaging
-
-I charge in two parts:
-
-- **Setup fee:** $200–$600 depending on complexity. This covers building, testing, and documenting the automation.
-- **Maintenance fee:** $30–$80 per month. This covers monitoring, fixing breaks when a website changes its layout, and minor tweaks.
-
-I do not charge hourly for the build. If a script takes me four hours or fourteen
+This isn’t a "get rich quick" scheme. It’s a reliable system where the time invested upfront creates long-term value. The code runs silently in the background, and the income stream grows steadily as I add more products. For anyone willing to invest that initial effort, it delivers consistent returns without ongoing labor. The tools are free, the process is repeatable, and the returns scale with your effort to expand the system. That’s the timeless value of automation.
