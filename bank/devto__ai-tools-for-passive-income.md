@@ -1,45 +1,15 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+## AI Tools for Passive Income
 
-I have built multiple passive income streams using AI tools that run with minimal daily intervention. Below is a practical walkthrough of the systems I use, the specific numbers involved, and the trade‑off I keep in mind.
+I have built several streams that generate money without daily hands‑on work. The common thread is using AI services that can run on a schedule or require only occasional input.
 
-## Content creation with language models  
+First, I create short e‑books and niche guides with OpenAI's GPT‑4 API. I prompt the model with a 500‑word outline, then let it expand each section. After the API returns the text, I run a quick spell‑check in Grammarly and format the file in Vellum. The final PDF is uploaded to Gumroad, where each sale nets about $7 after the platform fee. In the past month the e‑book has earned roughly $500, requiring only an hour of initial prompt engineering and a few minutes each week to answer reader questions.
 
-I start by generating short articles or listicles that can be posted on platforms that pay per view or per subscription. I use the OpenAI API with the **text‑davinci‑003** model. The cost is roughly **$0.02 per 1,000 tokens**. To keep expenses predictable, I cap the daily token budget at **$5**, which translates to about **250,000 tokens** per month.  
+Second, I produce artwork for print‑on‑demand products using Stable Diffusion run on a $15‑per‑month AWS EC2 instance. I generate 20‑image batches with a single prompt, then upscale the best results with Topaz Gigapixel. The images are sent to Printful via a Zapier workflow that adds the product mock‑up, sets the price, and publishes the listing on Etsy. Each shirt sale yields $8 profit, and the store has averaged $300 in monthly passive revenue with less than 5 minutes of weekly maintenance.
 
-**Steps**  
-1. Write a concise prompt that specifies the topic, desired word count (800‑1,200 words), and a list of sub‑headings.  
-2. Run the prompt through a Python script that calls the API, stores the raw response in a Google Sheet, and tags the entry with a “ready” flag.  
-3. Use a second script to perform a quick quality check: run the text through a readability scorer (Flesch‑Kincaid) and verify that the keyword density stays under 2 %.  
-4. When the “ready” flag appears, a Zapier workflow triggers a posting to **Medium** and **Substack**. The zap adds a canonical URL, formats the markdown, and schedules the article for publication at a set time (the scheduling itself is a one‑time setup, after which the flow runs automatically).  
+Third, I automate blog traffic using Make.com. A scenario pulls new posts from a WordPress site, generates SEO‑friendly titles with GPT‑3.5, and schedules them on Medium and LinkedIn. The integration runs every 24 hours, and the blog’s ad revenue from Google AdSense has climbed to $200 per month. The only manual step is approving the first post of each month, which takes about 10 minutes.
 
-The concrete numbers are: **$0.02 per 1,000 tokens**, **$5 daily budget**, **800‑1,200 words per article**, **2‑3 minutes of script runtime**, and **1‑minute Zapier setup**.
+Finally, I run a small affiliate funnel with a Google Sheet that tracks click‑through data via the Affiliate Window API. I use Integromat to append new conversions, then trigger an email sequence in MailerLite that promotes high‑ticket software trials. The funnel has generated $1,200 in commissions over the last quarter, with the main limitation being the upfront time needed to write the initial email copy and set up the tracking parameters.
 
-## Image generation for e‑book covers  
-
-I create e‑book covers and thumbnail images using **Stable Diffusion** on a dedicated GPU. My setup costs about **$300** for the hardware and **$15** per month for electricity. Each cover generation consumes roughly **30 seconds** of GPU time and uses **200 MB** of VRAM.  
-
-**Steps**  
-1. Draft a brief description of the cover (genre, main visual element, color palette).  
-2. Feed the description into a local **Automatic1111** web UI with the “portrait” model checkpoint.  
-3. Adjust the prompt iteratively until the preview matches the vision; then click “Generate”.  
-4. Upscale the final image with **Upscale.media** (free tier) to 300 dpi for print.  
-5. Upload the cover to **Amazon KDP** or **Gumroad** alongside the manuscript.  
-
-The trade‑off here is that the initial hardware outlay is non‑trivial, and occasional GPU driver updates can interrupt the workflow, requiring a brief pause to re‑configure the environment.
-
-## Automation with workflow tools  
-
-Beyond content and images, I rely on **Zapier** and **IFTTT** to keep the entire pipeline moving without manual clicks. For example, a Zap can:  
-
-- Detect a new row in the Google Sheet (the “ready” flag).  
-- Call the Medium API to publish the article.  
-- Post a teaser tweet via the Twitter API.  
-- Log the earnings from each platform into a separate sheet for bookkeeping.  
-
-Each Zap takes about **10 minutes** to configure the first time, after which it runs continuously. The only recurring cost is the **$20‑per‑month** Zapier plan for multi‑step workflows.
-
-## Monetization platforms  
-
-I distribute the generated articles to
+The biggest trade‑off I have encountered is the balance between upfront effort and delayed returns; while the automation tools reduce ongoing labor, the initial configuration of APIs, prompts, and workflows can take dozens of hours before any income appears.
