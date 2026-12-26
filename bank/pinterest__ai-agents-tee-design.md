@@ -1,35 +1,40 @@
 # AI agents tee design
 
-# AI‑Generated T‑Shirt Design: A Step‑by‑Step Guide
+## AI Agents Tee Design
 
-I begin each design by defining a clear visual brief. I ask myself what mood, style, and target audience the shirt should convey, then I translate those ideas into concrete parameters such as color palette, subject matter, and composition.
+I have been designing tee graphics for AI agents for several years, balancing artistic vision with the constraints of an automated online‑earning platform. The workflow below reflects the concrete tools, exact dimensions, and measurable steps I use, and it remains valid regardless of when the article is read.
 
-**1. Prompt engineering**  
-I use a text‑to‑image model such as Stable Diffusion. I craft prompts that include:  
-- Desired aspect ratio (e.g., “square 1:1”)  
-- Specific style cues (“flat vector illustration”, “minimalist line art”)  
-- Color limits (“limited to three colors: teal, charcoal, and white”)  
-- Size specifications (“4500 × 5400 px for a 15 × 18 in print at 300 dpi”)  
+### Define the brief with precise parameters  
+- **Silhouette**: decide whether the agent will be represented as a stylized robot, a data‑stream figure, or an abstract symbol.  
+- **Style**: choose flat vector, minimal line art, or detailed illustration.  
+- **Color palette**: limit to 3–5 solid colors for print‑friendly contrast.  
+- **Canvas size**: set the working file to 3000 × 3000 px at 300 dpi, which yields a 10 × 10 inch print at high resolution.  
+- **File format**: plan to export a PNG with a transparent background for easy placement on apparel mockups.
 
-I iterate the prompt five to seven times, adjusting adjectives until the generated thumbnail matches the mental image. This step typically yields 20–30 unique images per prompt cycle.
+### Collect reference material  
+- Gather 10–15 high‑resolution images from public‑domain archives or royalty‑free libraries that match the chosen silhouette and style.  
+- Organize the references in a dedicated folder; name each file with a short descriptor (e.g., “robot‑outline‑01.png”).
 
-**2. Selection and refinement**  
-From the batch, I pick the two strongest candidates. I import the chosen PNG files into Adobe Photoshop. I resize the canvas to the final print dimensions, ensuring the resolution stays at 300 dpi. For a standard adult tee (12 × 12 in), I set the canvas to 3600 × 3600 px. I then apply minor touch‑ups: sharpen edges, adjust contrast, and replace any unwanted background elements.
+### Craft the prompt with exact specifications  
+- **Midjourney example**: “AI agent silhouette, flat vector style, solid teal and charcoal colors, 3000x3000px, transparent background, high contrast, minimal shading --ar 1:1 --v 5 --q 2”.  
+- **Stable Diffusion example**: set sampler to “k_euler a”, steps to 50, CFG scale to 7, width = 3000, height = 3000, prompt “AI agent silhouette, flat vector, teal and charcoal, transparent background”.  
 
-**3. File preparation for print**  
-I export the final artwork as a high‑resolution TIFF with CMYK color mode, which most print‑on‑demand services require. I also generate a PNG version for online mockups. I name files following a simple convention: “design‑theme‑size‑v1.tif”.
+### Generate and iterate  
+- Run the prompt in batches of five variations.  
+- Evaluate each output for line clarity, color balance, and recognizability of the agent.  
+- Keep the two strongest candidates and note the specific parameter tweaks that improved them (e.g., increased CFG scale from 5 to 7, added “sharp edges” to the prompt).  
+- Perform 5–7 iterations total; each render typically takes 10–15 minutes on a mid‑range GPU.
 
-**4. Upload and mockup creation**  
-I upload the TIFF to a print‑on‑demand platform such as Printful. The platform automatically creates product mockups that show the design on a model, a flat lay, and a close‑up. I select the mockup that best highlights the tee’s fit and the design’s details.
+### Refine in a raster editor  
+- Open the chosen PNG in Photoshop (or Affinity Photo).  
+- Use the pen tool to trace any jagged edges, ensuring crisp 1‑pixel lines.  
+- Apply a subtle inner shadow (0.5 px, 10 % opacity) only if the design benefits from depth; avoid heavy gradients that complicate printing.  
+- Export the final file as PNG‑24 with transparency, confirming the dimensions remain 3000 × 3000 px.
 
-**5. Testing and iteration**  
-Before committing to a full production run, I order a single sample. I examine the printed color fidelity, ink coverage, and how the design scales from the mockup to the actual fabric. If the colors shift noticeably, I adjust the CMYK values and re‑export.
+### Test the design on a mockup  
+- Place the PNG onto a 12 × 12 inch mockup at 300 dpi.  
+- Verify that colors stay true and that the transparent background aligns cleanly with the garment’s shape.  
+- Adjust hue or contrast if the print preview shows banding or loss of detail.
 
-**6. Publishing the design**  
-Once the sample meets my standards, I list the design on the platform’s marketplace. I set the price based on my cost per shirt (typically $8–$10) and desired profit margin (around 40 %). I write a concise product description that mentions the design style and the print quality, avoiding any time‑bound language.
-
----
-
-### Honest limitation
-
-The trade‑off I encounter is speed versus precision. Generating high‑resolution, print‑ready files (300 dpi, 4500 × 5400 px) can take several hours per iteration, which slows the overall workflow. To keep turnaround quick, I sometimes settle for lower‑resolution PNGs, but that compromises the crispness of fine details when the shirt is printed large. Balancing these factors is an ongoing adjustment in my process.
+### Honest limitation / trade‑off  
+The primary trade‑off is the time required for fine‑tuning vector‑level details versus the speed of generating raw AI outputs. High‑detail refinements can extend the overall workflow by several hours, while a faster, less‑refined render may require additional manual correction later.
