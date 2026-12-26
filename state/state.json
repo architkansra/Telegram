@@ -117,10 +117,10 @@
     "ai-shopping-agents-set-to-reshape-consumer-buying-forcing-br": 1798312741.725673
   },
   "warmup": {
-    "last_run": "2026-12-26 18:40",
-    "spent": 13,
+    "last_run": "2026-12-26 19:19",
+    "spent": 19,
     "queue_posts": 6,
-    "bank_posts": 1
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
