@@ -1,76 +1,41 @@
 # AI agents tee design
 
-# Designing T‑Shirt Graphics with AI Agents  
+# AI Agent‑Powered Tee Design
 
-I work as a freelance t‑shirt designer, and I rely on AI agents to speed up the creative phase while keeping the output print‑ready. Below is the exact workflow I follow, the tools I use, the numbers that keep my process consistent, and the one trade‑off I accept.
+I build t‑shirt graphics by pairing a generative AI agent with my own visual refinement process. Below is the exact workflow I follow, the tools I use, and the trade‑off I keep in mind.
 
----
+## 1. Define the canvas and resolution  
+- Set the working size to **4500 × 5400 px** (the standard print‑ready dimension for a full‑bleed tee).  
+- Choose **300 dpi** to ensure crisp output on both light and dark fabrics.  
 
-## 1. Define the Concept  
+## 2. Choose the AI agent and prompt structure  
+- I use **Midjourney V5** for its strong stylization control.  
+- My prompt template is:  
 
-- I start with a clear brief from the client or my own idea list.  
-- I write a one‑sentence description, for example “a minimalist mountain silhouette with a bold, handwritten quote.”  
-- I note the intended audience (age, style preference) and the color palette (max three colors) to keep the design focused.
+```
+A minimalist [theme] illustration for a t‑shirt, flat vector style, limited to 3 colors, centered composition, no text, high contrast, suitable for screen printing.
+```  
 
-## 2. Craft the Prompt  
+- I replace **[theme]** with the specific concept (e.g., “mountain silhouette”, “retro cassette”).  
 
-- I use a structured prompt format that the AI understands: **[subject] + [style] + [composition] + [color] + [output specs]**.  
-- Example prompt I feed into the agent:  
+## 3. Generate multiple variations  
+- I run the prompt **12 times**, adjusting only the theme word each iteration.  
+- Each generation yields a **1080 × 1080 px** preview; I upscale the two most promising results to the full canvas size.  
 
-  ```
-  minimalist mountain silhouette, bold handwritten quote, flat vector style, limited to three colors, 2000x2000 pixel canvas, 300 DPI, transparent background
-  ```
+## 4. Select and refine  
+- I open the upscaled PNGs in **Adobe Photoshop**.  
+- I isolate the main shapes on separate layers, adjust hue/saturation to match my brand palette (typically **Cyan #00B4D8**, **Magenta #FF6F61**, **Black #000000**).  
+- I export the final artwork as a **PNG with transparent background** at **300 dpi**.  
 
-- I generate **five** variations per prompt to explore different visual directions without changing the brief.
+## 5. Prepare for production  
+- I upload the PNG to **Printful** and use their mock‑up generator to preview the design on both white and black tee templates.  
+- I verify that the critical elements stay at least **1 inch** away from the seam line, as required by most print‑on‑demand services.  
 
-## 3. Run the AI Agent  
+## 6. Test print and iterate  
+- I order a single sample from Printful, receive the shirt, and compare the printed colors to my on‑screen proof.  
+- If the colors shift, I tweak the palette in Photoshop and re‑export.  
 
-- I run the prompt through **Stable Diffusion XL** on a local workstation equipped with an RTX 4090.  
-- The agent returns images at **2048×2048** resolution; I downscale them to **2000×2000** using the built‑in upscaler to keep the pixel count exact.  
-- Each generation takes roughly **45 seconds** on my hardware, so a batch of five images consumes about **4 minutes**.
+## Honest limitation / trade‑off  
+The AI agent can produce highly stylized artwork that may not align with my brand’s minimalist voice, requiring additional manual clean‑up. This extra step adds roughly **1–2 hours** to the overall design cycle, but it ensures the final tee reflects my aesthetic standards.  
 
-## 4. Select and Refine  
-
-- I pick the strongest composition from the five options.  
-- I open the chosen image in **Adobe Photoshop** and perform these edits:  
-  1. Adjust contrast and color balance (typically a 10‑15% increase in saturation).  
-  2. Remove any background artifacts using the **Select Subject** tool.  
-  3. Convert the file to **CMYK** for accurate print colors.  
-- The refinement step averages **20 minutes** per design.
-
-## 5. Prepare for Print  
-
-- I export the final file as a **PNG** with a transparent background at **300 DPI**.  
-- I also create a **PDF** with bleed (0.125 in) for screen‑printing vendors.  
-- File size stays under **5 MB**, which is the limit for most POD platforms.
-
-## 6. Upload and Test  
-
-- I upload the PNG to my print‑on‑demand account (Printful).  
-- I run a quick mock‑up on a black tee to verify color contrast; if the white text looks faint, I increase the stroke thickness by **2 px** in Photoshop.  
-- The mock‑up process takes about **5 minutes**.
-
----
-
-### Concrete Numbers That Keep My Workflow Consistent  
-
-| Step | Time per item | Tools | Output Specs |
-|------|---------------|-------|--------------|
-| Prompt generation | 5 min (including brainstorming) | Notion for notes | Structured text prompt |
-| AI image generation | 4 min (5 images) | Stable Diffusion XL (RTX 4090) | 2048×2048 → 2000×2000 |
-| Photoshop refinement | 20 min | Photoshop CC | 2000×2000, CMYK, 300 DPI |
-| Print‑ready export | 2 min | Photoshop, Printful uploader | PNG 300 DPI, PDF with bleed |
-
----
-
-## Honest Limitation / Trade‑Off  
-
-The biggest trade‑off is **manual cleanup**. Even though the AI can produce a clean vector‑style image, it often includes subtle artifacts — stray pixels, inconsistent line weight, or color fringes. Removing these imperfections adds roughly **20 minutes** to each design, which can be a bottleneck when I need to deliver multiple shirts in a short window. I accept this because the AI saves me the initial concept‑drawing stage, which would otherwise take **1–2 hours** per sketch.
-
----
-
-### Why This Process Works Timelessly  
-
-- The steps focus on **concept clarity**, **prompt precision**, and **repeatable production values** rather than fleeting trends.  
-- By fixing canvas size, DPI, and color limits, the output remains print‑ready regardless of when the file is accessed.  
-- The limitation of manual refinement is a constant; it does not change with market fads, ensuring the workflow stays reliable for any future publication
+By following these concrete steps — precise canvas settings, a repeatable prompt framework, disciplined layer work, and a final production check — I create t‑shirt designs that remain viable regardless of when the content is accessed.
