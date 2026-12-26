@@ -1,31 +1,13 @@
 # Passive income systems
 
-# The Passive Income Systems That Actually Survive a Bad Month
+# How I Built a Passive Income System That Pays in the Background
 
-I have tried most of them. The ones that still pay me while I am asleep share one trait: they were boring to build and unglamorous to maintain.
+I keep three income streams running that I touch for less than two hours a week combined. None of them required a big audience or a rented office. All of them required something harder: a boring spreadsheet, a documented process, and the willingness to ship before I felt ready.
 
-Here is what has worked for me, with the actual numbers and tools, and the one trade-off nobody mentions.
+Here is the stack, the numbers, and the part that still annoys me.
 
-## 1. A small digital product with one automated funnel
+## Stream one: a single digital product
 
-I sell a $19 Notion template. It earns between $400 and $1,100 a month. The funnel is three emails in ConvertKit, a checkout in Gumroad, and a single landing page. Setup took a weekend. Maintenance is roughly two hours a month answering support emails and fixing broken links.
+I sell one Notion template for freelance project tracking. It is priced at £19. It took me about 35 hours to build, document, and record a four-minute Loom walkthrough. I host it on Gumroad, which handles VAT and card payments. In one three-month stretch it sold 127 copies. After Gumroad's cut and transaction fees I kept roughly £1,900.
 
-The system works because the product is narrow. "A budget template for freelancers with irregular income" beats "a productivity system" every time. Specificity lowers refund rates and raises conversion.
-
-## 2. Index funds on autopilot
-
-I contribute a fixed amount on the first of every month into a broad market index fund. I do not pick stocks. I do not time the market. The dividend reinvestment is automatic. Over a long horizon this is the most genuinely passive entry on the list, but it is also the slowest to feel meaningful. Expect years, not weeks.
-
-## 3. Licensing work I already made
-
-I have a small library of stock photos and two audio tracks that I licensed through a marketplace. Together they bring in $80 to $220 a month. The trick was uploading consistently for six months before anything sold. Most people quit at month two.
-
-## The honest limitation
-
-Every system above required upfront work that felt unpaid. The digital product took three weekends. The index fund took years of contributions before the dividends mattered. The licensing took six months of silence.
-
-Passive income is not income with no effort. It is effort that gets front-loaded and then amortised across time. If you are not willing to work for free for a season, none of these will hold.
-
-## What I would start with
-
-If I had to begin again with $200 and ten hours a week, I would build the digital product first. It is the only one where the feedback loop is short enough to keep you going. Index funds come second, once the product revenue covers the contribution. Licensing last, because it rewards patience that most beginners do not have yet.
+The reason it works is not the template. It is the search traffic. I wrote one long tutorial post about how I track client work, linked to the template in three places, and let Google do the rest. The post took a weekend. The product took
