@@ -33,11 +33,12 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "If you fear AI will kill arts degrees, you\u2019ll hate what\u2019s happening in China - CNN",
-    "until": 1798292030.6180692,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
-      "hashnode"
+      "hashnode",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -95,7 +96,8 @@
     "hyundai-ioniq-p-cabin-spotted": 1798269145.139387,
     "indian-national-cricket-team": 1798269466.612429,
     "the-third-cup-stop-motion-all-nighters-vs-chapter-3-programm": 1798272916.7974656,
-    "trending-tool-mitnc-mit-no-claude-license-mitnc-1-0-mit-styl": 1798273106.6067126
+    "trending-tool-mitnc-mit-no-claude-license-mitnc-1-0-mit-styl": 1798273106.6067126,
+    "if-you-fear-ai-will-kill-arts-degrees-you-ll-hate-what-s-hap": 1798273480.2554483
   },
   "warmup": {
     "last_run": "2026-12-26 07:43",
