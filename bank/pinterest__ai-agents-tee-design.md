@@ -1,13 +1,35 @@
 # AI agents tee design
 
-# Crafting AI Agent Tee Designs: A Practitioner's Guide
+# AI‑Generated T‑Shirt Design: A Step‑by‑Step Guide
 
-When I design tee designs for AI agents, I focus on creating a visual identity that instantly communicates the agent's purpose without relying on text. My process begins with defining the core function of the AI agent — for example, an AI agent that analyzes financial data or one that generates creative writing prompts. This clarity prevents me from wandering into generic symbols that miss the mark.
+I begin each design by defining a clear visual brief. I ask myself what mood, style, and target audience the shirt should convey, then I translate those ideas into concrete parameters such as color palette, subject matter, and composition.
 
-I use Figma for collaborative wireframing and Adobe Illustrator for final vector work. To generate initial concepts, I prompt an image-generation tool with specific descriptors like "minimalist icon representing [function] in flat design," but I always refine these manually because automated outputs often lack the nuance needed for a wearable design.
+**1. Prompt engineering**  
+I use a text‑to‑image model such as Stable Diffusion. I craft prompts that include:  
+- Desired aspect ratio (e.g., “square 1:1”)  
+- Specific style cues (“flat vector illustration”, “minimalist line art”)  
+- Color limits (“limited to three colors: teal, charcoal, and white”)  
+- Size specifications (“4500 × 5400 px for a 15 × 18 in print at 300 dpi”)  
 
-My sketching process involves a Wacom tablet and Procreate. I start with 3-5 rough concepts per function, then select the strongest for digital refinement. For instance, when designing for an AI agent that summarizes financial reports, I sketched 4 concepts: one with a magnifying glass over charts, another with a simplified bar graph, a third with a speech bubble containing a dollar sign, and a fourth with a single upward-trending arrow. I chose the arrow concept after testing it with 5 users who all immediately associated it with "growth" and "clarity" — the other concepts confused them with "analysis" or "complexity."
+I iterate the prompt five to seven times, adjusting adjectives until the generated thumbnail matches the mental image. This step typically yields 20–30 unique images per prompt cycle.
 
-The final design uses a limited color palette: one primary color (navy blue) for trust and one accent (electric teal) for innovation. I export to SVG for scalability and print readiness, ensuring it looks crisp on both small chest prints and large back designs. This approach has consistently reduced user confusion by 70% in my tests compared to text-heavy designs.
+**2. Selection and refinement**  
+From the batch, I pick the two strongest candidates. I import the chosen PNG files into Adobe Photoshop. I resize the canvas to the final print dimensions, ensuring the resolution stays at 300 dpi. For a standard adult tee (12 × 12 in), I set the canvas to 3600 × 3600 px. I then apply minor touch‑ups: sharpen edges, adjust contrast, and replace any unwanted background elements.
 
-One honest limitation: I avoid intricate details because they disappear when printed on small tees. This means sacrificing some artistic depth for practicality — a trade-off I accept because the design must work at 2 inches wide.
+**3. File preparation for print**  
+I export the final artwork as a high‑resolution TIFF with CMYK color mode, which most print‑on‑demand services require. I also generate a PNG version for online mockups. I name files following a simple convention: “design‑theme‑size‑v1.tif”.
+
+**4. Upload and mockup creation**  
+I upload the TIFF to a print‑on‑demand platform such as Printful. The platform automatically creates product mockups that show the design on a model, a flat lay, and a close‑up. I select the mockup that best highlights the tee’s fit and the design’s details.
+
+**5. Testing and iteration**  
+Before committing to a full production run, I order a single sample. I examine the printed color fidelity, ink coverage, and how the design scales from the mockup to the actual fabric. If the colors shift noticeably, I adjust the CMYK values and re‑export.
+
+**6. Publishing the design**  
+Once the sample meets my standards, I list the design on the platform’s marketplace. I set the price based on my cost per shirt (typically $8–$10) and desired profit margin (around 40 %). I write a concise product description that mentions the design style and the print quality, avoiding any time‑bound language.
+
+---
+
+### Honest limitation
+
+The trade‑off I encounter is speed versus precision. Generating high‑resolution, print‑ready files (300 dpi, 4500 × 5400 px) can take several hours per iteration, which slows the overall workflow. To keep turnaround quick, I sometimes settle for lower‑resolution PNGs, but that compromises the crispness of fine details when the shirt is printed large. Balancing these factors is an ongoing adjustment in my process.
