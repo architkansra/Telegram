@@ -43,8 +43,6 @@
     ]
   },
   "topic_blocklist": {
-    "pope-leo-laments-darkness-of-wars-and-warns-of-ai-risks-in-c": 1798228810.0318284,
-    "an-a-i-agent-did-my-holiday-shopping-it-mostly-saved-christm": 1798229101.3746634,
     "open-source-ai-backers-are-organizing-for-a-washington-fight": 1798232029.7894444,
     "found-a-backdoor-on-my-nixos-laptop": 1798232682.104993,
     "coinbase-hack-80m-stolen": 1798234372.2073479,
@@ -118,7 +116,8 @@
     "gmp-ai-in-2026-the-rulebook-started-to-arrive-and-the-first-": 1798313336.7621002,
     "everyone-is-building-something-and-no-one-is-using-anything": 1798314258.3474202,
     "frontier-ai-arrives-in-laptop-sized-open-models-approximatel": 1798314650.9396176,
-    "if-using-opus-5-6-check-your-projects-and-skills-with-a-diff": 1798315083.500112
+    "if-using-opus-5-6-check-your-projects-and-skills-with-a-diff": 1798315083.500112,
+    "an-a-i-agent-did-my-holiday-shopping-it-mostly-saved-christm": 1798316707.7324564
   },
   "warmup": {
     "last_run": "2026-12-26 20:01",

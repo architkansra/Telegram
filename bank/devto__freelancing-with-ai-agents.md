@@ -1,37 +1,48 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# How I Freelance Using AI Agents
 
-I have been freelancing for over a decade, and in the past two years I have integrated AI agents into my workflow to handle repetitive coding tasks, documentation, and data processing. By delegating these steps to well‑crafted prompts and tooling, I can take on more clients without sacrificing quality.
+The first client I billed for agent work was a logistics company that needed invoice data pulled from PDFs and matched against purchase orders. I quoted $1,200 for the project. It took me four hours to build the system, and another forty-five minutes to review the output. I still charged the full amount because I was selling the result, not my time.
 
-**Setting up the agent**  
-I start by selecting a large language model via the OpenAI API, using the GPT‑4 endpoint. My typical prompt template includes a clear role description, a concise task statement, and a list of required output formats. For example:  
+That is the core shift. When you freelance with AI agents, you stop selling hours and start selling outcomes. An agent is just a loop: it takes a goal, selects a tool, checks the result, and repeats until the goal is met or it hits a preset limit.
 
-- **Role**: “You are a senior full‑stack developer with 10 years of experience in Node.js and PostgreSQL.”  
-- **Task**: “Generate a REST endpoint that accepts JSON input, validates it with Joi, and returns a 200 response with the processed data.”  
-- **Format**: “Return only the code in a single markdown block, no explanations.”  
+## My stack
 
-I run the prompt through a LangChain agent that chains the LLM with a Python script for unit testing. The script executes `pytest` on the generated code and returns a pass/fail flag. If the test fails, I adjust the prompt and retry, iterating until the agent produces a passing suite.
+I keep the toolbox small so I do not spend my billable time maintaining infrastructure.
 
-**Tools and rates**  
-My toolkit includes:  
+- **CrewAI** for orchestrating multiple agents with different roles.
+- **LangChain** for chaining calls to language models and external APIs.
+- **Supabase** for storing job state and client files.
+- **n8n** for triggering agents when a client uploads a file to a shared folder.
+- **Postman** for testing API connections before I wire them into an agent.
 
-- **GitHub Copilot** for inline suggestions, reducing manual typing by roughly 30 % on average.  
-- **Postman** for manual API testing of the agent’s output, consuming about 2 hours per client project.  
-- **Docker** containers that isolate the agent’s execution environment, ensuring consistent behavior across client machines.  
+My LLM API budget is usually $20 to $40 per client project. I bill the client a flat project fee and treat the API cost as my overhead.
 
-I bill $55 per hour for my services, and I typically allocate 15 hours per week to client work, 5 hours to prompt refinement, and 3 hours to quality assurance. This workflow lets me deliver a full stack application in under three weeks, which translates to roughly $9,900 per project.
+## A typical engagement
 
-**Concrete steps I follow**  
+Step 1: Discovery call. I ask for the exact input and the exact output. Example: “Turn 500 supplier invoices into a reconciliation spreadsheet that flags any line item missing a purchase-order number.”
 
-1. **Gather requirements** – I request a brief specification from the client, usually a 200‑word description.  
-2. **Define the prompt** – I write a concise prompt that tells the agent the desired language, framework, and output format.  
-3. **Run the agent** – Using a LangChain script, I send the prompt to the LLM, capture the code, and store it in a Git repository.  
-4. **Automated testing** – A Python script compiles the code, runs unit tests, and reports coverage. I accept the output only if coverage exceeds 85 % and all tests pass.  
-5. **Review and refine** – I manually inspect the generated code for logical errors, then request a refined prompt if needed.  
-6. **Deploy** – I containerize the application with Docker, push the image to a client‑provided registry, and provide deployment instructions.
+Step 2: I map the steps on paper before writing code.
+- Agent A reads the PDF and extracts vendor name, date, total, and line items.
+- Agent B cross-references each invoice against the client’s purchase-order database.
+- Agent C writes mismatches to a review queue and logs clean records to a spreadsheet.
 
-**Limitation and trade‑off**  
-The main trade‑off is the need for human oversight: AI agents can generate syntactically correct but logically flawed code, especially when dealing with edge cases or unfamiliar libraries. I must spend additional time reviewing and correcting the output, which reduces the net billable hours. Balancing speed and accuracy means I often charge a premium for the extra verification step.
+Step 3: I build a prototype with five to ten sample invoices. I run it myself and check every output. If the error rate is above 5 percent, I tighten the prompts or add a validation step before showing anything to the client.
 
-By treating AI agents as collaborative partners rather than replacements, I have expanded my service offerings while maintaining the high standards my clients expect. The process is repeatable, scalable, and, most importantly, timeless.
+Step 4: I hand off a private dashboard where the client can upload new files and download results. I include a “human review” button so a person can override the agent before data is finalized.
+
+Step 5: I invoice a flat fee. For the invoice-matching project, that was $1,200. For a content-research agent that scraped competitor pages and summarized pricing, I charged $900. The client does not see my hourly rate because there is no hourly rate.
+
+## What I tell clients
+
+I am transparent that agents do the first pass and I do the final review. I phrase it like this: “I use automated agents to handle the repetitive extraction and matching. I review every output before it reaches you, and you can flag anything that looks wrong.”
+
+This manages expectations. Clients understand they are paying for accuracy and speed, not for me to type every line item by hand.
+
+## The honest limitation
+
+Agents are bad at edge cases they have never seen. If a client sends an invoice in a format the parser has never encountered, the agent may hallucinate a total or skip a line item entirely. I have to build a manual review queue and spend time fixing exceptions, which means the system is never fully hands-off. I bill for that review time as part of the project fee, not as an open-ended support contract.
+
+## Getting started
+
+If you want to try this, pick one repetitive task you already do for clients. It should have clear inputs and clear outputs. Build a single agent that handles that task, run it on ten samples, and check the results yourself. Charge a flat fee for the outcome. Once that works, add a second agent for the next
