@@ -1,53 +1,55 @@
 # Zero-cost automation
 
-# Zero-Cost Automation
+# Zero‑Cost Automation: A Practical Blueprint
 
-Then content.
+I have built a system that moves data, sends notifications, and syncs services without spending a single cent. The following steps show exactly how I do it, the tools I use, the numbers that matter, and the one trade‑off I accept.
 
-Paragraphs.
+## 1. Define the workflow
 
-Will include steps with numbers.
+I start by listing every manual step I perform repeatedly. Typical tasks include:
 
-Let's draft:
+- Adding a new row to a Google Sheet when a form is submitted.
+- Posting that row’s data to a Slack channel.
+- Triggering an email reminder after a set number of days.
 
-# Zero-Cost Automation
+I write these steps on a simple diagram. This list becomes the blueprint for every automation I create.
 
-I’ve built a reliable zero‑cost automation system using only free tools that anyone can replicate. The setup is straightforward and works whether you’re managing personal tasks or small business processes.
+## 2. Choose a free trigger mechanism
 
-**Step 1 – Choose a trigger service**  
-I start with IFTTT because its free tier lets me create unlimited applets without any charge. I sign up, verify the email, and connect the accounts I need – for example, Gmail, Google Sheets, and Telegram.
+For most of my triggers I use **Google Apps Script** because it is free, runs on Google’s infrastructure, and requires only a spreadsheet as the data source. I create a script that watches the sheet for the `onEdit` event. The script fires instantly whenever a new row appears, eliminating any need for a paid webhook service.
 
-**Step 2 – Define the trigger**  
-I create an applet that fires when a new email arrives in a specific Gmail label. The filter is set to “subject contains ‘Invoice’”. This simple condition ensures only relevant messages start the workflow.
+If the trigger lives outside Google, I turn to **GitHub Actions** (the free tier allows up to 2,000 minutes of runtime per month). I set up a workflow that runs on a schedule (e.g., every hour) and checks a small JSON file stored in a repository. When the file changes, the workflow calls a webhook that I host on a free tier of **n8n Cloud** (the free plan permits 1,000 executions per month).
 
-**Step 3 – Add the action**  
-The next step is a Google Sheets action: a new row is appended with the email sender, subject, and a link to the message. I use the built‑in “Add row to spreadsheet” service, which is free for up to 100 rows per month – more than enough for my needs.
+## 3. Connect the steps with a free orchestrator
 
-**Step 4 – Optional – Notification**  
-If I want immediate alerts, I add a Telegram action that sends a message to my phone. The free tier allows 1000 messages per month, which covers my daily notifications.
+I use **n8n Cloud** (free tier) to string together the actions. A typical workflow looks like this:
 
-**Step 5 – Local fallback**  
-For tasks that must run on a specific machine, I write a small Bash script. The script checks the same Gmail label using the Gmail API (via a Python library) and writes to a CSV file on my laptop. I schedule the script with cron on Linux or Task Scheduler on Windows, both of which are built‑in and cost nothing.
+1. **Trigger** – the `onEdit` script posts a JSON payload to the n8n webhook URL.
+2. **Parser** – an “Set” node extracts the row values into variables.
+3. **Filter** – a “Condition” node checks if the “status” column equals “pending”.
+4. **Action** – a “Slack” node posts a message to a channel.
+5. **Delay** – a “Delay” node waits 7 days (the free tier allows up to 15 minutes per execution, so I split the delay into multiple hourly runs).
+6. **Email** – after the delay, a “Gmail” node sends a reminder email.
 
-**Concrete numbers and tools**  
-- IFTTT free account (no cost)  
-- Gmail label “Invoice” (free)  
-- Google Sheets (free up to 100 rows/month)  
-- Telegram bot (free, 1000 messages/month)  
-- Bash script using `gmail-api-python` (version 1.14)  
-- Cron entry: `0 9 * * * /home/user/invoice_check.sh` (runs each day at 09:00)  
-- Task Scheduler command: `schtasks /Create /SC DAILY /TN "InvoiceCheck" /TR "C:\Scripts\invoice_check.bat" /ST 09:00`
+All nodes are configured with the free limits listed above. The total monthly execution count stays well below the 1,000‑execution ceiling, leaving room for additional workflows.
 
-**One honest limitation**  
-The free tiers impose usage caps – for example, Google Sheets only allows 100 rows added per month and Telegram limits messages. I must monitor these limits and occasionally prune or consolidate tasks to stay within the free allowance. This trade‑off means I cannot run high‑volume automations without considering the caps, but for typical personal or small‑team workflows the limits are sufficient.
+## 4. Store results without cost
 
-Overall, this zero‑cost automation pipeline lets me handle invoice processing, data logging, and instant alerts without paying for any service. The same principles can be adapted to other scenarios, such as updating a database when a form is submitted, or syncing files between cloud services, all while keeping the operating expenses at zero.
+For persistent storage I rely on **Google Sheets** again. Each completed task writes a timestamp and a status flag to a separate sheet. This sheet is also the source for a monthly summary that I generate with a simple Apps Script that runs on a 30‑day trigger. The script copies the data into a read‑only sheet that I share with stakeholders. No external database, no hosting fees.
 
-# Zero-Cost Automation
+## 5. Monitor and maintain
 
-I’ve built a reliable zero‑cost automation system using only free tools that anyone can replicate. The setup is straightforward and works whether you’re managing personal tasks or small business processes.
+I set up a lightweight health check using **UptimeRobot** (free tier monitors up to 50 URLs). The endpoint is a tiny “ping” route in n8n that returns a 200 status when the workflow finishes without error. If the monitor reports a downtime, I receive a Slack alert and can investigate the logs directly in n8n’s UI.
 
-**Step 1 – Choose a trigger service**  
-I start with IFTTT because its free tier lets me create unlimited applets without any charge. I sign up, verify the email, and connect the accounts I need – for example, Gmail, Google Sheets, and Telegram.
+## 6. Honest limitation / trade‑off
 
-**Step
+The free tier of n8n imposes a **15‑minute execution limit per run**. Complex workflows that need longer processing must be broken into multiple smaller runs, which adds a small amount of latency and requires extra condition nodes to manage state across runs. I accept this trade‑off because it keeps the entire system zero‑cost, and the occasional delay is far cheaper than a paid plan.
+
+## 7. Recap of concrete tools and numbers
+
+| Component                | Free tier limit                              | What I use                     |
+|--------------------------|---------------------------------------------|--------------------------------|
+| Google Apps Script       | Unlimited executions, 100 MB storage        | `onEdit` trigger, email alerts |
+| GitHub Actions           | 2,000 minutes/month, 500 MB storage         | Hourly checks, webhook calls   |
+| n8n Cloud                | 1,000 executions/month, 15 min per run      | Full workflow orchestration    |
+| Slack API                | 1 mill
