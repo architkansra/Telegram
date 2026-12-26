@@ -4,8 +4,8 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798217710.2432973,
-    "article": 1798223497.8789644,
+    "social": 1798249751.8130684,
+    "article": 1798249886.9020367,
     "devto": 1798246830.6191056,
     "bluesky": 1798246830.6191056,
     "hashnode": 1798237421.8082907,
@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "10f4faaa93dd2395153e2228316728676aaa45b3",
+  "last_commit": "ec417b64d2dbf22516876631122665ade58d0843",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "An AI coding agent was asked to debug a failing Ruby test \u2014 it debugged the wrong program instead - The New Stack",
@@ -204,8 +204,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "f613b2949346ebce",
-      "852fb499d46037bc",
       "129b6a5b63f27aee",
       "3b1222385572ea1f",
       "5580765a459b9cb9",
@@ -223,7 +221,9 @@
       "7da5ee48725f8a70",
       "7b6429f3b2c18e51",
       "bc4327cadb6f8718",
-      "f10fbb3277f5e0ab"
+      "f10fbb3277f5e0ab",
+      "c67bca3892801229",
+      "9a6a4504ce4dd8b7"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -340,35 +340,22 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "counts": {
-      "social": 3,
-      "pinterest": 3,
-      "medium": 3,
-      "star_subscriptions": 1,
-      "teepublic": 1,
-      "telegram_channel": 1,
-      "stars_paid_media": 1,
-      "article": 2
+      "social": 1,
+      "article": 1
     },
     "posted": {
-      "social": 1,
-      "article": 2
+      "article": 1
     },
     "failed": {},
-    "draft": {
-      "teepublic": 1
-    },
-    "last_link": {
-      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n5iqb2lj5i2e"
-    },
+    "draft": {},
+    "last_link": {},
     "last_result_ts": {
-      "teepublic": "2026-12-25T03:14:32Z",
-      "social": "2026-12-25T13:46:46Z",
-      "article": "2026-12-25T18:31:37Z"
+      "article": "2026-12-26T01:51:26Z"
     }
   },
-  "heartbeat": 1798223016.9471257,
+  "heartbeat": 1798249520.5457904,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798224239.2966943,

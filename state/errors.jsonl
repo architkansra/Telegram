@@ -1,10 +1,3 @@
-{"type": "error", "work": "brain", "detail": "nim: HTTP 404", "heal": "", "ts": "2026-12-24T22:17:05Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: OpenAI Codex now refuses to compose original music via MIDI,) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T22:42:24Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Semiconductor and AI Revolution - Press Information Bureau) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T22:46:23Z"}
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: jake paul vs cedric doumbe) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T22:57:51Z"}
-{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-24T23:07:53Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-24T23:07:53Z"}
-{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-24T23:07:54Z"}
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-24T23:07:54Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: $0.99 per Bluesky mention auto-converted to Gumroad product ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T23:08:31Z"}
 {"type": "error", "work": "brain", "detail": "sarvam: HTTP 402", "heal": "", "ts": "2026-12-24T23:09:51Z"}
@@ -398,3 +391,10 @@
 {"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-26T01:36:02Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-26T01:44:08Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: An AI coding agent was asked to debug a failing Ruby test — ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T01:44:09Z"}
+{"type": "error", "work": "campaign_radar", "detail": "digest send fail (-1005736439307): BadRequest: Can't parse inlinekeyboardbutton: text buttons are not allowed in the inline key", "heal": "agle run me dobara try hoga", "ts": "2026-12-26T01:45:27Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (iaFfa7DCGU4): hem\nERROR: [youtube] iaFfa7DCGU4: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T01:46:39Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (QG5ZvAVtPgw): hem\nERROR: [youtube] QG5ZvAVtPgw: Requested format is not available. Use --list-formats for a list of available formats\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T01:48:29Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (NNd_ufPG3x4): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T01:49:04Z"}
+{"type": "error", "work": "brain", "detail": "github_models: JSONDecodeError", "heal": "", "ts": "2026-12-26T01:49:11Z"}
+{"type": "error", "work": "clip_pipeline", "detail": "download fail (srmjYsM6nmw): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-26T01:50:00Z"}
+{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-26T01:50:41Z"}
