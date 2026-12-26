@@ -1,25 +1,53 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# AI Agent Workflows
 
-I design AI agent workflows that automate repetitive tasks across multiple services without relying on any temporal markers. The process is structured in five concrete steps that I follow each time a new task is introduced.
+I have built dozens of automated pipelines that handle everything from data ingestion to report generation. The following describes the exact workflow I use, the tools I rely on, and the trade‑offs I have observed.
 
-## 1. Define the trigger and desired outcome  
-I start by mapping the exact input that starts the workflow and the final result I need. For example, a webhook receives a new draft in a Notion page, and the agent must generate a concise summary, post it to LinkedIn, and record the action in a Google Sheet.
+## 1. Define the trigger
 
-## 2. Choose an orchestration framework  
-I use LangChain to chain LLM calls because it offers clear node‑based composition. For asynchronous execution, I run Celery workers on a small Docker container, which lets me scale the number of concurrent agents up to 10 without manual intervention.
+I start by selecting an event that initiates the agent. Common triggers include:
 
-## 3. Implement data handling and persistence  
-I pull the draft from Notion via its REST API, store intermediate results in a local SQLite database, and apply a retry logic that attempts the LLM call up to three times with exponential backoff (1 s, 2 s, 4 s). This approach keeps the workflow resilient to temporary API throttling.
+- A new file landing in an S3 bucket (I use the **AWS S3** event notification).
+- A webhook payload arriving from a third‑party service (I configure **Zapier** or **Make** webhook URLs).
+- A scheduled cron expression (I set it in **GitHub Actions** or **cron** on a Linux VM).
 
-## 4. Integrate external services  
-For text generation I call the OpenAI API; the cost is $0.02 per 1,000 tokens, which I budget at $0.05 per article. After generating the summary, I send a POST request to Zapier’s webhook endpoint, which then triggers a LinkedIn publishing step via its native connector. I also log the final URL and timestamp in a Google Sheet using its API, which updates a row count of 42 entries per week.
+Each trigger is recorded as a single node in the diagram, which keeps the logic easy to follow.
 
-## 5. Monitor and iterate  
-I built a Grafana dashboard that queries the SQLite database for success rates and average latency. The current success rate sits at 96 % and the average latency stays below 2 seconds. When a failure occurs, I review the logs, adjust the prompt template, and redeploy the updated chain.
+## 2. Choose the orchestration platform
 
-## Honest limitation  
-A key trade‑off I accept is cost versus quality: using a smaller language model for the summarization step reduces expense (down to $0.006 per 1,000 tokens) but lowers the readability score by roughly 8 % as measured by the Hemingway Editor. I balance this by switching models only for high‑volume tasks where a slight dip in quality is acceptable.
+For most projects I use **n8n** because it is open source, self‑hosted, and supports unlimited workflows on a single server. When the team prefers a SaaS solution, I switch to **Make** (formerly Integromat) for its visual editor and built‑in templates.
 
-By following these steps, I maintain a repeatable, measurable, and adaptable AI agent workflow that can be stored as an emergency backup and published months later without losing relevance.
+- **n8n**: runs in a Docker container, 1‑CPU, 2 GB RAM, cost ≈ $5 per month for the host.
+- **Make**: tiered pricing, 1,000 operations per month on the free plan, $9 per 1,000 operations thereafter.
+
+Both platforms let me embed **Python** code nodes, which I use for custom logic that the visual UI cannot express.
+
+## 3. Build the core steps
+
+My typical workflow contains five core steps:
+
+1. **Fetch data** – I use an HTTP request node to call a REST endpoint. The request includes an API key stored in the platform’s secret manager; the call returns JSON with 50–200 records per request.
+2. **Transform** – A **Python** code node parses the JSON, filters fields, and adds a calculated column. I keep the script under 30 lines, using the `pandas` library for data‑frame operations.
+3. **Enrich** – An **OpenAI** API call node sends the transformed rows to a language model for summarization. I limit the payload to 1,000 tokens per request to stay within the $0.02 per 1,000‑token usage rate.
+4. **Store result** – The final output is written to a PostgreSQL table via a **PostgreSQL** node. I set the write‑concern to `COMMIT` to ensure durability.
+5. **Notify** – A **Slack** webhook node posts a concise summary to a channel, including a link to the full report stored in an S3 bucket.
+
+Each node is connected by directed edges, and I name them consistently (e.g., “Fetch data”, “Transform”, “Enrich”, “Store result”, “Notify”). This naming convention reduces confusion during debugging.
+
+## 4. Test and iterate
+
+Before deploying to production, I run the workflow in **test mode** for three consecutive cycles. I verify:
+
+- The number of records processed matches the expected range.
+- The total execution time stays under 30 seconds per cycle (measured with the platform’s built‑in timer).
+- No API rate‑limit errors appear; if they do, I add a **retry** node with exponential back‑off.
+
+If any step fails, the workflow logs the error to a **CloudWatch** log group, and I receive an email alert via **SES**.
+
+## 5. Deploy and monitor
+
+Once the test cycles pass, I push the workflow to the production environment using **Git** version control. The repository contains:
+
+- A `README.md` with step‑by‑step instructions.
+- A `
