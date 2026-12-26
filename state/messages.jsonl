@@ -1,5 +1,3 @@
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T00:40:55Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-26T00:40:55Z"}
 {"type": "brain_topic_gen", "id": "devto", "work": "devto", "detail": "brain ne bilkul naye topics bane: AI-powered freelance client acquisition system tha", "ts": "2026-12-26T00:41:53Z"}
 {"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: AI-powered freelance client acquisition system tha - 6h window, sab content works isko use karenge", "ts": "2026-12-26T00:41:53Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6567 -> 5735 chars)", "ts": "2026-12-26T00:44:48Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-26T04:07:31Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T04:07:49Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-26T04:07:49Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-26T04:08:20Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-26T04:08:20Z"}
