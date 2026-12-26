@@ -16,7 +16,7 @@
     "telegram_channel": 1798258876.973471,
     "affiliate_deals": 1798255812.928416,
     "telegraph": 1798255812.928416,
-    "stars_paid_media": 1798237421.8082907,
+    "stars_paid_media": 1798260602.2312005,
     "wordpress": 1798173652.8690546,
     "buttondown": 1798173652.8690546,
     "star_subscriptions": 1798255812.928416,
@@ -29,20 +29,17 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "d3b702fe4127ae58266be6f182a24a2a6657bf8a",
+  "last_commit": "81c75d96d61d2d020f03f79d26162a6a288aa086",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Iran threatens US AI infrastructure if war resumes. What is at stake? - Al Jazeera",
-    "until": 1798279125.912236,
-    "started_by": "telegram_channel",
+    "topic": "\u0ab6\u0acd\u0ab0\u0ac0\u0ab2\u0a82\u0a95\u0abe \u0ab0\u0abe\u0ab7\u0acd\u0a9f\u0acd\u0ab0\u0ac0\u0aaf \u0a95\u0acd\u0ab0\u0abf\u0a95\u0ac7\u0a9f \u0a9f\u0ac0\u0aae",
+    "until": 1798282966.268975,
+    "started_by": "buttondown",
     "used_by": [
-      "telegram_channel",
-      "devto",
-      "hashnode"
+      "buttondown"
     ]
   },
   "topic_blocklist": {
-    "rrb-ntpc-ug-exam-city-intimation-slip": 1798174431.8741555,
     "mahadev-betting-app-case": 1798177157.4787982,
     "openai-reveals-details-about-wedding-organised-by-its-ai-age": 1798181288.0938365,
     "bank-of-maharashtra-cyberattack": 1798181643.4573746,
@@ -89,7 +86,10 @@
     "c-portify-usb-b-to-usb-c-conversion-kit": 1798251882.7599945,
     "pyaar-ka-pressure-cooker": 1798252338.313536,
     "nagaland-lottery-result": 1798253669.548294,
-    "free-coffee-for-anyone-who-doesn-t-ask-discuss": 1798257525.9085908
+    "free-coffee-for-anyone-who-doesn-t-ask-discuss": 1798257525.9085908,
+    "iran-threatens-us-ai-infrastructure-if-war-resumes-what-is-a": 1798260602.2217197,
+    "ai-threats-reshape-cyber-insurance-as-banks-seek-wider-cover": 1798261295.927457,
+    "us-markets-could-slowing-down-ai-make-anthropic-billions-why": 1798261366.266781
   },
   "warmup": {
     "last_run": "2026-12-26 04:43",
@@ -118,7 +118,8 @@
       "ai-workflows"
     ],
     "wordpress": [
-      "creator-economy"
+      "creator-economy",
+      "agent-pipelines"
     ],
     "bluesky": [
       "micro-automation-tips"
@@ -162,7 +163,8 @@
       "e2aadac70da77488"
     ],
     "wordpress": [
-      "3d9c5b2bc1def06a"
+      "3d9c5b2bc1def06a",
+      "62ff122543171b0b"
     ],
     "bluesky": [
       "733bd8ba0bb027bf",
@@ -254,7 +256,8 @@
       "thailand-vs-uzbekistan"
     ],
     "wordpress": [
-      "creator-economy"
+      "creator-economy",
+      "agent-pipelines"
     ],
     "bluesky": [
       "micro-automation-tips-small-scripts-big-hours-saved"
@@ -347,7 +350,8 @@
       "social": 1,
       "article": 1,
       "pinterest": 1,
-      "medium": 1
+      "medium": 1,
+      "stars_paid_media": 1
     },
     "posted": {
       "article": 1
@@ -359,13 +363,15 @@
       "article": "2026-12-26T01:51:26Z"
     }
   },
-  "heartbeat": 1798257121.0792158,
+  "heartbeat": 1798260212.7914858,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798254849.795289,
     "telegraph": 1798210305.4570854,
-    "stars_paid_media": 1798213378.7358007,
     "bluesky": 1798216422.0201545,
-    "telegram_channel": 1798257903.694978
+    "telegram_channel": 1798257903.694978,
+    "wordpress": 1798261453.8458278,
+    "buttondown": 1798261873.8713746,
+    "itchio": 1798262051.9546254
   }
 }
