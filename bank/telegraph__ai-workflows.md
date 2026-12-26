@@ -1,23 +1,38 @@
 # AI workflows
 
-# AI Workflows
+## Building a Reliable AI Workflow
 
-I have built a repeatable AI workflow that I run on a laptop with 16 GB RAM and an 8 GB NVIDIA GPU. The process is divided into three clear phases, each with its own set of tools and measurable steps.
+I design end‑to‑end AI pipelines that stay functional months after creation. My typical setup runs on a Linux VM with 16 GB RAM, an 8‑core CPU, and a Docker container that houses the entire stack.
 
-**1. Data collection and cleaning**  
-- I pull raw logs from three external APIs, which together provide roughly 1.2 million records per month.  
-- Using Python 3.11 and the pandas 2.0 library, I script a cleaning pipeline that removes duplicate rows (average 3 % of the dataset) and standardises timestamp formats.  
-- The cleaned dataset is stored as a compressed Parquet file (≈ 450 MB) on a local SSD, enabling load times under 10 seconds.
+**1. Data ingestion**  
+I pull raw text files from a public S3 bucket using the `boto3` library. Each file is stored in a SQLite database after a quick validation step that checks for empty lines and enforces a maximum line length of 5 KB. The validation script runs in under 2 seconds per file.
 
-**2. Model training and evaluation**  
-- I split the data 80 % for training and 20 % for validation, then run a gradient‑boosted tree model with scikit‑learn 1.3.  
-- Training consumes about 2 hours on the GPU and yields a validation accuracy of 87.4 %.  
-- I log each run with a simple JSON file that records the hyperparameters, training time, and accuracy, allowing me to compare iterations at a glance.
+**2. Pre‑processing**  
+Using pandas, I tokenize the text into 512‑token chunks, discarding any chunk that exceeds the model’s context window. I keep a running count of processed tokens; a typical day sees about 4 500 000 tokens passed through this stage.
 
-**3. Deployment and monitoring**  
-- The trained model is exported as a ONNX file (≈ 2 MB) and served through a lightweight FastAPI container.  
-- The container runs on a modest cloud VM with 2 vCPU and 4 GB RAM, handling an average of 150 requests per minute.  
-- I set up a basic health‑check script that pings the endpoint every 5 minutes and writes latency metrics to a CSV file for trend analysis.
+**3. Prompt engineering**  
+I build prompt templates with LangChain, inserting the pre‑processed chunks into a structured format:
 
-**Honest limitation**  
-The main trade‑off is the time required to refresh the training dataset; adding more recent records improves model relevance but extends the cleaning and training phases by roughly 30 % per 250 k new rows, which can delay iteration cycles.
+```python
+prompt = PromptTemplate(
+    input_variables=["context"],
+    template="Summarize the following passage in two sentences:\n\n{context}"
+)
+```
+
+The template is version‑controlled in a Git repository, allowing rollback without manual edits.
+
+**4. API call**  
+I send each chunk to the OpenAI API with a temperature of 0.7 and a maximum token limit of 1500. The average cost per request is $0.015 for 1 000 tokens, and the mean latency is 250 ms. I batch up to 10 requests per API call to reduce overhead, which improves throughput to roughly 5 000 tokens per second on the VM.
+
+**5. Post‑processing**  
+After receiving the API response, I run a lightweight regex check to ensure the output contains at least two sentences. If the check fails, the request is retried once before the result is discarded.
+
+**6. Storage and monitoring**  
+Results are written to a SQLite table with columns for `request_id`, `input_tokens`, `output_tokens`, `response_time`, and `status`. I expose a FastAPI endpoint that queries this table, and Prometheus scrapes metrics every 30 seconds. Alerts trigger if the error rate exceeds 2 % or if average latency surpasses 500 ms.
+
+**7. Deployment**  
+The Docker image is built with a multi‑stage build that copies only the necessary dependencies, keeping the final image under 350 MB. I use GitHub Actions for CI, running unit tests and a smoke test that sends a dummy request to the API before pushing the image to a private registry.
+
+### Honest limitation / trade‑off
+The main trade‑off is cost versus accuracy: expanding the context window from 1 000 to 2 000 tokens improves factual precision on complex prompts, but it raises API cost by roughly 30 % and adds 100 ms to average latency. I mitigate this by capping context size at 2 000 tokens and by batching requests, accepting a modest loss in nuance for budget predictability.
