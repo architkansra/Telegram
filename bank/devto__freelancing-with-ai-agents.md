@@ -1,13 +1,40 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Proven Workflow for Consistent Output
+# Freelancing with AI Agents
 
-I've built a reliable freelance business around AI agents that handles 70% of my client workflow without compromising quality. The core of my system runs on LangChain for custom agent development and GPT-4 for reasoning tasks, with Zapier connecting to client CRM tools.
+I specialize in using AI agents to deliver freelance services for SaaS blogs, marketing newsletters, and product documentation. My workflow centers on three pillars: a curated prompt library, a lightweight Python automation script, and a client‑facing delivery pipeline.
 
-For lead generation, I deploy an agent that scans LinkedIn profiles and company websites to generate personalized outreach templates. This cuts my initial client contact time by 60%. I tested this with 15 clients last quarter, and the conversion rate from inquiry to contract stayed at 45% — matching my pre-AI performance.
+## Prompt Library
 
-When creating content, I use an agent that drafts blog posts from keyword briefs. It pulls data from SEO tools like Ahrefs, structures headings using the target keyword density, and outputs a first draft in 20 minutes. I then spend 15 minutes editing for brand voice, which is 40% less time than writing from scratch. My client retention rate remains at 85% because the drafts require minimal revisions.
+I keep every prompt template in a private GitHub repository, organized by project type. Each template lives in a separate Markdown file, making it easy to version‑control and share. For example, a “blog intro” template might look like:
 
-The main limitation I accept is the need for constant output verification. Every generated response — whether for copywriting or data analysis — requires me to run it through a fact-checking agent before delivery. This adds 15 minutes per project, but skipping it causes hallucinations in 20% of cases, which damages client trust. I've found no way to eliminate this step without sacrificing reliability.
+```
+You are a seasoned tech writer. Write a 300‑word introduction for a SaaS product that solves X problem. Use a conversational tone, include a hook in the first sentence, and end with a clear call‑to‑action.
+```
 
-My agent setup costs $120 monthly for API usage and tool subscriptions. It handles repetitive tasks like report formatting and basic research, freeing me to focus on strategy sessions that command higher rates. The workflow has stayed consistent through market shifts because it centers on human oversight of AI outputs, not the AI itself.
+I store the token count for each template (average 1,200 tokens) and track usage in a simple CSV. This approach lets me reuse proven structures without reinventing the wheel for each new client.
+
+## Automation Script
+
+I run a Python script on a modest virtual machine (4 vCPU, 8 GB RAM). The script:
+
+1. Reads a CSV of client briefs (each row contains topic, word count, and tone preferences).
+2. Selects the appropriate template from the repository.
+3. Fills placeholders (e.g., {topic}, {word_count}) using Python’s `str.format`.
+4. Calls the OpenAI API with a token budget of 500 requests per day.
+5. Writes the raw response to a Markdown file and then pushes it to a Google Doc via the Docs API.
+
+The script processes an average of 30 briefs per day, which translates to roughly 1,500 API calls weekly. My cost per request is $0.02, so my monthly API expense stays under $30.
+
+## Delivery & Pricing
+
+I deliver the final drafts in Google Docs, then convert them to the client’s preferred format (PDF, HTML, or plain text). My pricing model is straightforward:
+
+- **$30 per hour** of client‑facing work (e.g., revisions, feedback incorporation).
+- **$50 setup fee** for custom prompt engineering when a client requests a specialized voice or structure.
+
+A typical project (2,000‑word article) takes about 4 hours of my time, resulting in a $120 fee plus the $50 setup, for a total of $170 per deliverable.
+
+## Honest Limitation
+
+The biggest trade‑off is the upfront investment in prompt engineering. Crafting a reliable prompt can require 20‑30 hours of iteration, testing, and fine‑tuning before it consistently produces high‑quality output. While this initial effort pays off with fewer revisions later, it does delay the start of billable work for new clients. Balancing this setup time against the speed of delivery is the key challenge I manage daily.
