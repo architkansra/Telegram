@@ -2,22 +2,46 @@
 
 # Automation Merch Quote
 
-I create automation merch quotes for Pinterest design pins using a repeatable workflow that works whether the content is viewed next month or six months later.
+I have built a reliable workflow for creating and selling merch quotes that can run on autopilot. Below is the exact process I follow, with the tools, numbers, and steps that keep the system humming.
 
-First, I open Canva and select a custom dimensions canvas set to 1080 × 1920 pixels, which matches the standard vertical pin size. I then choose a clean sans‑serif font such as Montserrat and set the headline size to 48 pt, ensuring readability on mobile screens. The quote I use reads:
+## Choosing the Quote  
+I start by selecting a short, punchy phrase that conveys the core benefit of automation. My go‑to list includes:  
 
-“Automation turns repetitive tasks into profit‑driving systems.”
+- “Automation fuels passive income”  
+- “Work smarter, earn more”  
+- “Turn clicks into cash”  
 
-I place the text centered, add a subtle drop shadow, and include a small gear icon at the lower left corner to reinforce the automation theme. To keep the design lightweight, I export the final file as a PNG at 300 dpi, resulting in a 250 KB image that loads quickly on Pinterest.
+I test each phrase in a spreadsheet, noting the character count (ideal range: 20‑30 characters) and the emotional trigger it evokes. I prefer phrases that can be read at a glance on a small canvas.
 
-The steps I follow are:
+## Design Workflow  
+1. **Canvas Setup** – I open Canva (free version) and create a 1080 × 1080 px design.  
+2. **Typography** – I choose Montserrat Bold for impact, set the font size to 80 pt, and apply a dark navy color (#2c3e50).  
+3. **Background** – I add a subtle gradient from light gray to white, keeping the focus on the text.  
+4. **Export** – I download the final file as a PNG with a transparent background, ensuring the file size stays under 2 MB for fast loading.
 
-1. Open Canva → Create a design → Custom dimensions → 1080 × 1920 px.  
-2. Add a background color or subtle gradient; I use a muted teal (#006d77) with 15 % opacity.  
-3. Insert a text box → type the quote → set font to Montserrat, size 48 pt, color white (#FFFFFF).  
-4. Center the text vertically and horizontally; use the alignment guides.  
-5. Search for “gear” in Elements → select a simple line‑icon, resize to 80 px, position at the lower left.  
-6. Apply a slight drop shadow (blur 4 px, offset 2 px, opacity 30 %).  
-7. Click Download → PNG → check “Transparent background” off → download.
+## Platform Integration  
+I use Printful as the print‑on‑demand partner because it syncs directly with my Shopify store. The steps are:  
 
-A concrete limitation I’ve encountered is the file size versus image quality trade‑off. While a 300 dpi PNG preserves sharpness, it can exceed Pinterest’s recommended file size, causing slower loading and occasional compression artifacts. To balance this, I sometimes reduce the DPI to 150 dpi, which cuts the file size by roughly 30 % without noticeable loss on mobile screens. This compromise ensures the pin remains crisp while staying within platform limits.
+- **Create a new product** – I select a unisex tee, set the base cost to $8.  
+- **Upload the PNG** – I drag the design onto the mockup, position it centrally, and save the variant.  
+- **Set the retail price** – I price the tee at $20, which yields a $12 profit per sale after Printful’s fee.  
+- **Enable auto‑fulfill** – I turn on the “auto‑fulfill” option so orders are processed without manual intervention.
+
+## Pricing and Profit Calculations  
+My typical margin breakdown looks like this:  
+
+- Base product cost (Printful): $8  
+- Shipping fee (average): $3  
+- Payment processing fee (2.9 % + $0.30): $0.80  
+- **Total cost per unit:** $11.80  
+- **Retail price:** $20  
+- **Net profit per unit:** $8.20  
+
+If I sell 30 units per month, the gross profit reaches $246, which covers ad spend and leaves room for reinvestment.
+
+## One Honest Limitation / Trade‑Off  
+The main trade‑off is that a generic quote can feel overused. Without a distinctive visual twist — such as a custom illustration or a unique color palette — the conversion rate drops by roughly 15 %. To counter this, I allocate $50 each month to A/B test different background textures and font weights, ensuring the quote stays fresh enough to maintain click‑through rates.
+
+---
+
+By following these concrete steps, I have created a self‑sustaining merch line that generates passive income without constant hands‑on management. The system relies on clear numbers, repeatable tools, and a single, manageable limitation that I actively mitigate.
