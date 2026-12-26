@@ -37,7 +37,8 @@
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
-      "nostr"
+      "nostr",
+      "devto"
     ]
   },
   "topic_blocklist": {
