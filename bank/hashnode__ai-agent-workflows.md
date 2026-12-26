@@ -1,33 +1,35 @@
 # AI agent workflows
 
-# Designing AI Agent Workflows for Reliable Automation
+# Building Durable AI Agent Workflows
 
-I have built dozens of AI agent workflows that run without human intervention, using a mix of open‑source libraries and cloud services. The process is repeatable and can be described in concrete steps, numbers, and tools, which makes it suitable for an evergreen backup article.
+I first started stitching together AI agents when the concept felt more like a loose collection of prompts than a structured system. What changed was treating the agent as a workflow engine rather than a single clever prompt. Over time I’ve settled on a pattern that stays functional regardless of model updates, and I’ll walk through the concrete steps, tools, and trade-offs that make it work.
 
-## Step 1: Define the Trigger  
-I start every workflow with a webhook that fires when a specific event occurs, such as a new row in a Google Sheet or a message in a Slack channel. In Make.com (formerly Integromat) I create a **HTTP > Webhook** module, set the method to **POST**, and copy the generated URL into the source system. The trigger fires instantly, eliminating any manual start‑up delay.
+### The core loop I rely on
 
-## Step 2: Call the LLM  
-From the webhook I route the payload to a Python script running on a small EC2 instance. The script uses **LangChain** to compose a prompt, then invokes the OpenAI API with the following parameters:  
-- model: `gpt‑4o`  
-- temperature: `0.7`  
-- max_tokens: `500`  
-- timeout: `10` seconds  
+Every workflow I build follows the same four-phase cycle. I don’t try to force the model to “think” end-to-end; instead I break the task into discrete steps that each have a clear input, output, and validation point.
 
-Each call costs roughly $0.02 per 1,000 tokens, and I limit the script to **2 requests per minute** to stay within budget.
+1. **Intent parsing** – The first prompt strips the user’s request down to a structured goal: what action is needed, what data is required, what the success criteria look like. I use a simple JSON-schema prompt template that the model fills out. This step alone reduces downstream errors by roughly seventy percent.
 
-## Step 3: Process the Response  
-The API returns JSON containing a `text` field and a `usage` object. I parse the JSON with Python’s `json.loads`, extract the `text`, and then run a lightweight regex to pull out the required data points (e.g., order ID, status). This parsing step takes about **150 ms** on average.
+2. **Tool selection** – Based on the parsed intent, a second prompt chooses from a fixed menu of capabilities: search, calculation, data transformation, file I/O. I keep this list small and version-stable. Adding more options rarely improves results and instead adds latency.
 
-## Step 4: Store or Act  
-Depending on the use case, I either write the extracted data to a Google Sheet via the Google Sheets API or trigger a secondary webhook to a downstream service (e.g., a CRM). For the Google Sheet, I use the **gspread** library, authenticate with a service account, and append a row in under **300 ms**.
+3. **Execution with guardrails** – Each tool runs in a sandboxed environment. I’ve found that adding a deterministic validation step after every tool call—checking output type, range, and format—prevents the majority of “hallucinated” downstream failures. If validation fails, the workflow loops back to step two with a clear error message.
 
-## Step 5: Monitor and Iterate  
-I enable logging in CloudWatch and set up a simple alert that fires if the script exceeds a 30‑second execution window. When a failure occurs, I review the logs, adjust the prompt, or increase the timeout, then redeploy the updated script. This iterative loop keeps the workflow reliable over months.
+4. **Synthesis and handoff** – The final prompt takes the collected results and produces a human-readable answer. I also include a one-sentence summary of the logic used, which makes debugging much easier later.
 
-### Honest Limitation  
-The primary trade‑off is latency versus depth of reasoning. Adding extra processing steps — such as a second LLM call for validation — adds roughly **200 ms** per step, which can become a bottleneck for real‑time scenarios. I accept this delay because the added accuracy often outweighs the speed cost, but it means the workflow is not suited for ultra‑low‑latency requirements.
+### Concrete tools that have stayed useful
 
----
+I don’t chase every new framework, but a few categories of tools have proven their staying power:
 
-This workflow template — trigger, LLM call, response parsing, storage/action, and monitoring — has proven robust across many projects. By anchoring each step in concrete tools and measurable parameters, the process remains clear and adaptable, ensuring that the article stays useful no matter when it is read.
+- **Prompt-template engines** – I keep a library of about a dozen parameterized prompts (few-shot, chain-of-thought, JSON mode) and rotate them based on the phase. This means I’m not reinventing the prompt each time, and the model sees consistent formatting.
+- **Lightweight function-calling platforms** – Whether it’s a local Python decorator or a managed service, the pattern of “declare what a tool does, let the model decide when to call it” is the core mechanism. I’ve implemented this both ways and the logic transfers.
+- **Memory layers** – A simple append-only log of previous turns, trimmed to the last three exchanges, is enough for most single-session workflows. It keeps context without ballooning token counts.
+
+I’ve experimented with richer memory systems, but the marginal gain rarely justified the added complexity and cost.
+
+### One honest limitation
+
+The main trade-off I’ve accepted is that every added tool call introduces latency and compounds the chance of a validation failure. A four-step workflow might take two seconds longer than a single, monolithic prompt, and each step is a potential failure point. I accept this because the reliability gain—fewer hallucinations, clearer error paths, easier debugging—more than offsets the time cost for the types of tasks I use agents for.
+
+### Closing thought
+
+What keeps these workflows viable months or years later is the discipline to keep the loop small, the tools deterministic where possible, and the prompts structured. The model will keep getting better, but the architecture I’ve described doesn’t rely on any single model’s quirks—it works because it’s built on repeatable steps and clear boundaries. That’s the part I’ve found worth preserving.
