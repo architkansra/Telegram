@@ -1,87 +1,56 @@
 # Automation side hustles
 
-# How I Built a Quiet Income Stream With No-Code Automation
+# Three Automation Side Hustles I Actually Run (And What They Pay)
 
-I used to think automation meant writing complex Python scripts or managing a server rack in my garage. It didn’t. For me, it meant connecting digital tools so they could talk to each other without me holding the phone.
+The first automation I sold was a Google Apps Script that copied Typeform submissions into a Google Sheet and posted a summary to a Slack channel. I charged $150. It took me four hours to build, and the client paid me within two days of delivery. That was the moment I stopped treating automation as a hobby and started treating it as a service.
 
-The result? A side hustle that runs while I sleep, requiring maybe twenty minutes of maintenance a week. It’s not a get-rich-quick scheme. It’s a get-steady-income-slowly scheme. But it works.
+Over time, I narrowed my side hustle down to three repeatable offerings. Each one solves a boring, repetitive problem that small business owners are willing to pay to remove. Here is how I build them, what I charge, and where the catches are.
 
-Here is exactly how I set it up, the tools I use, and the one annoying limitation that keeps me from scaling it up to millions.
+## 1. The Lead Router
 
-## The Core Idea: The "Digital Middleman"
+Small businesses often collect leads through a form, but someone still has to copy-paste those leads into a CRM or email them to a salesperson. I automate that hand-off.
 
-The basic concept is simple: find a repetitive task that businesses hate doing, and automate it.
+**Tools:** Typeform (or Tally), Google Sheets, Google Apps Script, Slack incoming webhooks.
 
-I started with **lead generation**. Small local businesses (dentists, plumbers, roofers) need new customers. They often have websites but bad at capturing leads from social media or search results.
+**Steps:**
+1. Build a form that captures name, email, company, and budget.
+2. Connect the form to a Google Sheet as the destination.
+3. Write an Apps Script trigger that fires on every new form submission.
+4. In the script, append the row to a "Leads" tab, then send a formatted message to a Slack channel using the webhook URL.
+5. Add a second tab that logs whether the lead was contacted, so the client has a lightweight CRM without paying for Salesforce.
 
-My job wasn’t to do the marketing. My job was to build the pipe that moves the lead from "interested" to "booked appointment" automatically.
+**Pricing:** $250 flat setup fee. Optional $40/month for monitoring and minor tweaks.
 
-## The Stack: No-Code, Low-Complexity
+## 2. The Invoice Follow-Up Bot
 
-I didn’t hire a developer. I used three tools that anyone can learn in a weekend.
+Freelancers and agencies often forget to chase unpaid invoices. I built a script that scans a spreadsheet of outstanding invoices and sends polite reminder emails automatically.
 
-1.  **Make (formerly Integromat):** This is the brain. It connects different apps. It’s visual, like drawing a flowchart.
-2.  **Google Sheets:** This is the memory. It stores the leads, tracks their status, and acts as a simple database.
-3.  **Twilio (SMS API):** This is the voice. It sends text messages.
+**Tools:** Google Sheets, Gmail API (via Apps Script), Google Calendar for date tracking.
 
-I chose these because they have free tiers that are generous enough to start, and they integrate easily.
+**Steps:**
+1. Maintain a sheet with columns: client email, invoice number, amount due, due date, last reminder sent, status.
+2. Write an Apps Script that runs daily at 9:00 AM.
+3. The script filters rows where `due date < today` and `status != paid`.
+4. It sends a Gmail draft using the GmailApp service, cc’ing the business owner.
+5. After sending, it updates the "last reminder sent" column so the same client does not get spammed twice in one week.
 
-## Step-by-Step: Building the Automation
+**Pricing:** $350 setup fee. $60/month if I host the script and monitor delivery errors.
 
-### Step 1: Capture the Lead
+## 3. The Scheduled Social Cross-Poster
 
-I set up a simple form on a landing page (using Carrd, which costs $19/year). When someone filled out the form, Make detected the new entry.
+Some clients want the same short update posted to LinkedIn, X (Twitter), and a Facebook page without logging into three accounts every morning. I wrote a scraper-style bot that handles the publishing.
 
-*   **Trigger:** New row in Google Sheets.
-*   **Action:** Send an SMS via Twilio.
+**Tools:** Python, Playwright, AWS Lambda (or a $6/month VPS), environment variables for credentials.
 
-### Step 2: The Immediate Follow-Up
+**Steps:**
+1. Store the text and optional image URL in a JSON file or Airtable base.
+2. Write a Python script using Playwright to launch a headless browser, log into each platform with session cookies, and publish the post.
+3. Wrap the script in a Lambda function triggered by CloudWatch Events, or run it via cron on a small VPS.
+4. Add error logging to a file or SNS topic so I know immediately if a login selector changes.
+5. Rotate session cookies monthly to avoid triggering platform security flags.
 
-The moment a lead came in, the automation sent a pre-written text message:
+**Pricing:** $500–$800 depending on how many platforms. $80/month for hosting and maintenance.
 
-> "Hi [Name], thanks for your interest in [Business Name]. We’re currently busy, but I’ve booked you a spot on our calendar for a quick 10-minute call. Click here to confirm: [Link]"
+## How I Find Clients
 
-This happened within 30 seconds. Human response time for cold leads is often 4–24 hours. I was beating them by hours.
-
-### Step 3: The Nurturing Sequence
-
-If the user clicked the link and booked, the status in Google Sheets changed to "Booked." If they didn’t click, the automation waited 24 hours and sent a second message:
-
-> "Hi [Name], just checking in. Still interested in [Business Name]? Reply YES to stay on the list."
-
-This is where the money is made. Most people don’t buy on the first touch. They need 3–5 touches. My automation handled touches 1, 2, and 3 while I was at my day job.
-
-## The Numbers: What It Actually Earns
-
-Let’s talk concrete numbers.
-
-*   **Cost:** Make free tier + Carrd ($19/year) + Twilio pay-as-you-go (about $0.0075 per SMS).
-*   **Revenue Model:** I charge the business a flat fee of $200/month per client for this service.
-*   **Profit Margin:** If a client has 10 leads a month, that’s roughly $0.75 in SMS costs. My profit is ~$199.25 per client per month.
-
-I started with one client. Within six months, I had five clients. That’s $1,000/month in recurring revenue. Not life-changing, but it’s pure profit for about 2 hours of work per month.
-
-## The One Honest Limitation
-
-Here’s the trade-off: **You are dependent on the platforms.**
-
-If Twilio changes its pricing, your margins shrink. If Make changes its API limits, your automation breaks. If Google changes how Sheets works, your database might glitch.
-
-You don’t own the infrastructure. You are renting it.
-
-This means you can’t scale to 10,000 clients without spending real money on enterprise plans. For a side hustle, this is fine. For a startup, it’s risky. But for me, it’s perfect. I don’t need to scale to millions. I need to scale to $2,000/month.
-
-## How to Start Today
-
-1.  **Pick a niche:** Don’t try to automate for everyone. Pick dentists. Or real estate agents. Or gyms.
-2.  **Build the flow in Make:** Use their visual builder. Connect Google Sheets to Twilio.
-3.  **Test with a friend:** Have them fill out a form. See if the text arrives.
-4.  **Pitch one business:** Show them the demo. Say, "I’ll do this for you for free for one week. If you get more bookings, we’ll talk about a monthly fee."
-
-## Final Thought
-
-Automation isn’t about replacing humans. It’s about removing the friction between interest and action.
-
-I didn’t become a millionaire. I became free. I have a quiet income stream that doesn’t demand my attention every hour. And that’s worth more than any trending app.
-
-Start small. Keep it simple. Let the tools do the heavy lifting.
+I do not run ads. I post screenshots of the output (with client names blurred) on my personal site and in niche Slack communities where small
