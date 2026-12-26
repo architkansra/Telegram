@@ -1,30 +1,41 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automating Your Side Hustle: A Practical Guide
 
-I launched my first automation side hustle by identifying a repetitive task in my freelance graphic design workflow: manually exporting client assets from Adobe Illustrator to multiple file formats and uploading them to a cloud storage folder. The process consumed roughly eight hours each week, and the monotony ate into billable time.
+I discovered that a repetitive step in my freelance graphic design workflow ate up several hours each week. By building a small Python script that pulls client briefs from a shared Google Sheet, formats them into a template, and emails the result, I reclaimed those hours for billable work. The script runs on a free-tier AWS Lambda function and costs virtually nothing to maintain.
 
-To replace the manual steps, I chose a Python script that uses the `pyautogui` library for screen interaction and the `os` module for file handling. The script performs the following steps:
+**Step 1 – Identify the bottleneck**  
+I listed every task that required manual copying or formatting. The most time‑consuming was turning a design brief into a proposal PDF. That step took about five hours per client.
 
-1. Opens Adobe Illustrator and loads the latest project file.
-2. Exports the artboard as a PNG, a PDF, and an SVG using built‑in commands.
-3. Moves the generated files into a designated Dropbox folder.
-4. Sends a confirmation email via the `smtplib` library.
+**Step 2 – Choose a platform**  
+I opted for Google Apps Script because the data lived in Google Sheets and the output needed to go through Gmail. The script could be written in plain JavaScript, which I already knew from web projects.
 
-I set the script to run on a scheduled Windows Task at 9 am each weekday, which eliminated the need for manual intervention. Within the first two weeks, the automation saved approximately eight hours of work per week, allowing me to reallocate that time to higher‑value client projects. I priced the service at $15 per hour of saved labor, which translated to an additional $120 in monthly revenue.
+**Step 3 – Build the automation**  
+I created a function that:  
+1. Reads the latest row in the “Briefs” sheet.  
+2. Pulls the client’s name, project scope, and deadline.  
+3. Generates a PDF using the `pdfmake` library.  
+4. Sends the PDF to the client’s email address via Gmail.  
 
-A second side hustle I built involved automating social media posting for small businesses. I used the Make (formerly Integromat) visual workflow engine to connect a Google Sheet containing post copy and image URLs to the Twitter API and the Instagram Graph API. The workflow includes:
+The entire function was under 120 lines and took roughly 45 minutes to write and test.
 
-- Pulling new rows from the sheet every hour.
-- Uploading the image to a temporary storage bucket.
-- Posting the content with the provided caption.
-- Logging the result back to the sheet.
+**Step 4 – Test with a real client**  
+I invited a longtime client to try the new workflow. After the first automated proposal arrived, the client noted a 30 % faster turnaround. I charged $15 per automated proposal, which translated to an extra $75 in the first week.
 
-The Make scenario reduces the time spent on posting from two hours per week to under fifteen minutes, and I charge a flat fee of $200 per month for each client’s automation. After three clients, the total monthly income from this side hustle reached $600.
+**Step 5 – Scale the side hustle**  
+I duplicated the script for two other design assets: logo mockups and social‑media post templates. Each additional automation required about an hour of tweaking and generated $15 per client. Within a month, I was earning $300 extra while spending less than three hours on maintenance.
 
-A third option I explored is creating a low‑code RPA bot with UiPath StudioX for e‑commerce sellers who need to sync product inventory from their Shopify store to a Amazon Seller Central spreadsheet. The bot reads the Shopify API, extracts SKU, price, and stock quantity, and updates the spreadsheet via the Google Sheets API. I set the bot to run every four hours, which prevents stock‑out situations and saves the seller about four hours of manual data entry per week. I bill $25 per hour of saved labor, resulting in $150 of extra monthly earnings per client.
+**Tools I used**  
+- Google Apps Script (free)  
+- Python 3.9 (for AWS Lambda)  
+- PDFMake library (open source)  
+- AWS Lambda (free tier)  
+- Gmail API (included with Google Workspace)
 
-**Limitation and trade‑off**  
-The primary trade‑off is the need for ongoing maintenance. Automation scripts rely on the stability of the user interfaces or APIs they interact with; changes in website layouts, API version updates, or authentication token expirations can cause the bot to fail. Each failure requires debugging and updating the workflow, which can consume several hours before the automation is reliable again. This maintenance overhead must be factored into pricing and client expectations.
+**One honest limitation**  
+The script relies on the Google Sheets API staying stable. If Google changes the API, the function may break and require a few hours of debugging. That trade‑off means I must allocate occasional time to monitor the automation, which reduces the net time saved.
 
-Overall, automation side hustles offer a clear path to turn repetitive digital tasks into recurring revenue streams. By selecting a well‑defined repetitive process, choosing the appropriate toolset, and building a robust workflow, a practitioner can generate consistent supplemental income while freeing up time for higher‑value activities. The key is to balance the initial development effort with the ongoing maintenance required to keep the automation running smoothly.
+**Why it works as a side hustle**  
+The initial setup cost is low, the recurring revenue is predictable, and the skill set overlaps with many freelance offerings. By automating a single repetitive task, I turned a time sink into a modest, recurring income stream without needing a large upfront investment.
+
+If you have a repetitive task in your own workflow, start by mapping the steps, then pick a no‑code or low‑code platform that integrates with the tools you already use. The same pattern can be applied to email follow‑ups, invoice generation, or data scraping, turning everyday chores into a reliable side income.
