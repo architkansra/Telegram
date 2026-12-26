@@ -1,104 +1,74 @@
 # Automation side hustles
 
-# Five Automation Side Hustles That Actually Pay — and What They Really Earn
+# I Built 3 Automation Side Hustles That Actually Earn — Here's the Honest Math
 
-I've spent the better part of three years building and selling automated systems for small businesses and individual clients. Not the "passive income on autopilot" fantasy — real automation work that requires maintenance, client communication, and occasional firefighting. But the numbers work out well enough that I'm writing this to save you the six months of scattered experimentation I went through before finding what sticks.
+I run three small automation businesses. None of them are "passive income" in the way people sell it on YouTube. Two require me about 4 hours a week each. The third requires me maybe 8 hours a week. Between them they bring in roughly $3,200/month, which is meaningful but not life-changing after costs and taxes.
 
-Here's what I run, what each one earns, and where the friction lives.
+I want to walk through exactly what each one does, what it costs to run, and what broke along the way — because the gap between "automation side hustle" as a concept and as a lived reality is wider than most content suggests.
 
----
+## Hustle 1: Automated Invoice Chasing for Freelancers
 
-## 1. Automated Invoice Chasing for Freelancers and Agencies
+I built a system that sends polite, sequenced payment reminders to freelancers' clients on their behalf. The freelancer connects their accounting tool (I support FreshBooks, Wave, and QuickBooks), sets a few rules — tone, frequency, escalation — and the system handles the awkward follow-up emails.
 
-**The pitch:** Small agencies and solo consultants lose thousands to unpaid invoices. They hate sending follow-ups. I build a system that sends a sequence of polite but escalating payment reminders via email and SMS until the invoice is marked paid.
+**Stack:** Python backend on a $12/month DigitalOcean droplet, PostgreSQL for state, SendGrid for email delivery (free tier up to 100 emails/day, then $15/month), Stripe for billing my clients ($29/month flat).
 
-**The stack:**
+**How I got customers:** I posted in three freelancer subreddits and a Slack community for freelance designers. Not a sales pitch — I offered the first 20 users free access for 3 months in exchange for feedback. 14 signed up. 9 stayed paid after the trial. 2 churned. Currently at 31 paying users.
 
-- Stripe or QuickBooks API for invoice status webhooks
-- Make.com (formerly Integromat) or n8n for the sequence logic
-- Twilio for SMS, Mailgun for email
-- A simple Airtable base as the client-facing dashboard
+**Real numbers:**
+- Revenue: 31 × $29 = $899/month
+- Costs: ~$30/month (server + email overage)
+- Stripe fees: ~$26/month
+- Net: ~$843/month
+- Time: roughly 3-4 hours/week, mostly bug fixes and support emails
 
-**Setup time per client:** roughly 4–6 hours the first time, about 30 minutes for each subsequent client once your templates and Make scenarios are cloned.
+**What broke:** QuickBooks changed their OAuth flow without warning and every QuickBooks-connected user got disconnected for 6 hours. I spent an entire Saturday debugging it. The lesson: if you build on someone else's API, you inherit their breaking changes whether you get notice or not.
 
-**Pricing:** I charge $150 setup plus $49/month. I currently have 14 clients on this, which puts me at $686/month recurring plus roughly one new client per month from referrals.
+## Hustle 2: Automated Content Repurposing for Podcasters
 
-**The honest trade-off:** Every client wants a custom email tone. Some want it to sound like a friendly colleague. Others want corporate firmness. You end up maintaining 14 slightly different copy decks, and when someone's Stripe webhook format changes (it happens), you're debugging at odd hours. I've mitigated this by creating a 15-question onboarding form that forces clients to pick from three pre-written tone templates instead of writing their own.
+This one takes a podcast episode's audio, generates a transcript, and produces a batch of derivative content: 3-5 Twitter/X posts, a blog post draft, timestamps, and a newsletter blurb. The podcaster reviews and publishes.
 
----
+I built this because I was doing it manually for a friend's podcast and realized the workflow was 80% mechanical.
 
-## 2. Review Management Automation for Local Businesses
+**Stack:** OpenAI API for transcription (Whisper) and draft generation, Node.js worker queue using BullMQ, a simple Next.js dashboard for review and editing, Vercel for hosting the frontend, Railway for the backend.
 
-**The pitch:** Restaurants, salons, dentists, and gyms live and die by Google and Yelp reviews. Most have no system for requesting them. I build an automated post-visit flow: a triggered SMS asking for a review, with a direct link to the correct Google review page based on their specific listing.
+**Pricing:** $49/month per show. That includes up to 8 episodes/month. Overages are $8 per extra episode.
 
-**The stack:**
+**How I got customers:** I did it the slow way — I found 5 mid-size podcasts (under 2,000 downloads per episode) and cold-emailed them with a free repurposed sample of their most recent episode. Three responded positively. Two became paying customers. One ghosted. From there, referrals did most of the work — podcasters talk to each other.
 
-- Zapier or n8n connected to the client's POS or booking system (Square, Calendly, Vagaro, etc.)
-- Typeform or a simple web form for a fallback manual trigger
-- Google Places API to generate the correct review deep-link
-- A monthly report sent via email showing review count, average rating, and response rate
+**Real numbers:**
+- Revenue: 11 shows × $49 = $539/month, plus about $80 in overages = ~$619/month
+- Costs: OpenAI API runs me about $0.40-0.60 per episode to transcribe and generate. At roughly 50 episodes/month across all clients, that's ~$25-30/month. Hosting ~$10/month.
+- Net: ~$575/month
+- Time: 3-4 hours/week, but this one is spikier. When someone reports a bad transcript or weird formatting, it eats an hour fast.
 
-**Setup time per client:** 3–5 hours.
+**What broke:** The AI-generated blog post drafts were consistently too long and too generic. Podcasters were editing them so heavily that the value proposition felt weak. I added a "custom instructions" field where users can set tone, length, and things to avoid. That cut editing time in half and reduced churn significantly.
 
-**Pricing:** $200 setup plus $79/month for the automation plus monthly report. I have 9 clients, earning $711/month recurring.
+## Hustle 3: Automated Social Proof Collection
 
-**The honest trade-off:** API access to some POS systems is gated behind higher-tier plans, and you can't always get the client's cooperation to upgrade. I've lost two prospects because they refused to move off a legacy system that doesn't expose a webhook. You need to qualify hard on this during the sales call — ask what system they use before you ever pitch.
+This is the simplest of the three. A small SaaS company sends me their customer list (or connects their tool), and my system sends a timed email sequence asking for reviews or testimonials at the moment of highest satisfaction — usually right after a successful support interaction or milestone.
 
----
+**Stack:** Google Apps Script (yes, really) for the core logic, Google Sheets as the database, Gmail API for sending. Total infrastructure cost: $0. I pay $20/month for a Google Workspace account that I already had.
 
-## 3. Automated Content Repurposing for Podcasters
+**Pricing:** $19/month for up to 200 review requests/month. $99/month for up to 1,000.
 
-**The pitch:** Podcasters record 60-minute episodes and then struggle to turn them into social content. I build a pipeline: upload the episode to a shared Drive folder, and within hours they get a newsletter draft, 5 tweet-sized quotes, 3 LinkedIn posts, and a YouTube-short-ready transcript clip — all auto-generated and delivered to Notion or their email.
+**How I got customers:** Upwork. Someone posted a job looking for exactly this. I quoted $500 to build it custom, delivered the system, then pivoted the conversation to "or you can just subscribe to my hosted version for $19/month." They subscribed. Two other clients came through that first one via the same job board.
 
-**The stack:**
+**Real numbers:**
+- Revenue: 14 clients, mix of $19 and $99 tiers = ~$460/month
+- Costs: effectively $0 incremental
+- Net: ~$460/month
+- Time: 1-2 hours/week, mostly sending new clients through onboarding
 
-- Google Drive folder trigger
-- Whisper API (or Deepgram) for transcription
-- GPT-4 API for summarization and content generation
-- Notion API to push formatted output into a client workspace
-- Make.com for orchestration
+**Why Google Apps Script and not something "proper":** Because the clients don't care about my architecture. They care that review requests go out on time and look professional. Apps Script is ugly, slow, and has a terrible debugger. But it's free, it works, and I can make changes in minutes without deploying anything. Over-engineering would have added zero value here.
 
-**Setup time per client:** 6–8 hours for the first build. After that, about 1 hour per new client to configure their brand voice instructions and Notion template.
+## The Honest Limitations
 
-**Pricing:** $300 setup plus $99/month. I have 6 clients here, earning $594/month recurring.
+**These don't scale without me.** All three businesses hit a ceiling where support requests, edge cases, and new client onboarding eat my time linearly with customers. I'm at roughly 56 paying customers total across all three. Getting to 200 would mean either hiring help or rebuilding everything to be more self-serve, which would take months of unpaid work.
 
-**The honest trade-off:** API costs eat into margin. GPT-4 calls for a 60-minute transcription and content generation run me about $1.80–$2.50 per episode. If a client publishes daily, that's $60–$75/month in raw API costs before you've done any work. I pass this through as a line item ("usage-based API fee, approximately $X/month") rather than absorbing it. Some clients balk. The ones who don't are the ones publishing weekly or less, which is fine.
+**Churn is constant.** Average monthly churn across my products is about 4-5%. That means I need to add 3-4 new customers per month just to stay flat. I'm not doing aggressive acquisition — mostly referrals and the occasional cold email — so growth is slow and somewhat unpredictable.
 
----
+**The "automation" is never fully automated.** Invoice chasing works well because the logic is simple. Content repurposing requires human review on every output. Social proof collection occasionally hits a weird edge case (someone replies with a legal threat, someone's email bounces in a way that breaks my sequence logic). Calling these "automated" businesses overstates how hands-off they are.
 
-## 4. Automated Lead Qualification for Real Estate Agents
+**Income variance is real.** Some months a client churns and it stings. Some months a bug causes a wave of support tickets. The $3,200 average is that — an average. I've had months at $2,400 and months at $3,900.
 
-**The pitch:** Real estate agents get leads from Zillow, Realtor.com, and Facebook ads. Most respond within hours, not days. I build an instant-response system: when a lead fills a form, they get an SMS within 60 seconds with qualifying questions (budget, timeline, pre-approved?), and the agent gets a notification with the answers structured in a dashboard.
-
-**The stack:**
-
-- Tally or Typeform for the intake form
-- Twilio for instant SMS
-- Airtable as the lead database
-- Zapier or n8n for routing logic
-- A simple follow-up sequence for unqualified leads (nurture drip)
-
-**Setup time per client:** 5–7 hours.
-
-**Pricing:** $250 setup plus $129/month. I have 4 agents on this, earning $516/month recurring.
-
-**The honest trade-off:** Twilio requires A2P 10DLC registration in the United States, which takes days to approve and sometimes gets rejected without explanation. Each client needs their own brand registration. I've had leads stuck for a week because a client didn't complete the registration steps. I now make A2P registration the first onboarding task — before anything else gets built — and I walk them through it on a screen-share call.
-
----
-
-## 5. Automated Social Proof Widgets for E-commerce Stores
-
-**The pitch:** Shopify store owners want to show recent purchases ("Someone in Austin just bought this") but don't want to pay $30/month for FOMO-type apps that look generic. I build a custom widget that pulls from their Shopify orders API, filters for recency and geography, and displays a clean notification popup styled to their brand.
-
-**The stack:**
-
-- Shopify Admin API (custom app with read orders scope)
-- A lightweight JavaScript widget (I use a shared codebase with per-client CSS overrides)
-- Cloudflare Workers for the serverless endpoint that queries orders and serves the JSON
-- Client uploads their brand colors and positioning preferences via a simple form
-
-**Setup time per client:** 4–5 hours the first time. Subsequent clients: under 2 hours since the codebase is shared.
-
-**Pricing:** $200 flat fee, no monthly charge. I've done 11 of these, earning $2,200 total with no recurring revenue. This one is purely project-based.
-
-**The honest trade-off:** No recurring revenue means you're constantly prospecting. The work is satisfying and technically interesting, but it doesn't compound. I keep a few of these in my pipeline specifically because they're easy to demo (I show the widget live on my
+## What I'd
