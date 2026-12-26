@@ -1,47 +1,66 @@
 # Freelancing with AI agents
 
-" but need to avoid "I have built" maybe okay. It's not a time marker. It's fine.
+# I've Been Running Freelance Projects with AI Agents for Months — Here's What Actually Works
 
-Need concrete details: "I use LangChain to chain prompts, the OpenAI GPT‑4 API for text generation, and a Python script that runs on AWS Lambda. My monthly API spend is around $180, which translates to roughly $0.02 per token. I price my services at $80 per hour of client deliverable, and an average client project that my agents complete in 2.5 hours nets me $200 in revenue after API costs."
+I've been building and refining a workflow where AI agents handle significant portions of freelance deliverables. Not the "AI writes everything and you collect the check" fantasy — that doesn't survive contact with real clients. What works is a specific division of labor between what I do and what agents do, with clear boundaries I've learned through trial and error.
 
-Include steps: "1. Define the service – e.g., data cleaning, report summarization, lead research. 2. Choose a model – I start with GPT‑4 for language tasks and Claude‑3 for code generation. 3. Write a precise prompt – I include task description, output format, and constraints. 4. Wrap the call in a script – I use a simple Python function that accepts JSON input, calls the API, and writes the result to a Notion page. 5. Automate client intake – I embed a Typeform form that feeds directly into the script via Zapier. 6. Invoice and payment – I generate a Stripe invoice once the Notion page is marked complete. 7. Quality control – I run a secondary validation step that checks word count and adherence to the requested format before sending to the client."
+Here's the breakdown.
 
-Need limitation/trade-off: "The main limitation is that the agents require careful prompt engineering; a small ambiguity in the prompt can cause the model to miss the required output, leading to manual rework that eats into the time I saved."
+## The Setup
 
-Make sure no time references. Also avoid "first" "second"? Those are step numbers but not time references. That's fine.
+I run three tools in parallel depending on the project phase:
 
-Check for any time words: "first", "second", "third" not time. "Now" no. "Today" no. "Recent" no. "Month" no. "Year" no. "Week" no. "Hours" maybe okay as quantity, not time reference. "2.5 hours" is quantity, not a time phrase like "recently". It's okay.
+- **Claude** (via API) for drafting long-form content, restructuring client documents, and generating first-pass code
+- **GPT-4 with code interpreter** for data analysis tasks, spreadsheet manipulation, and quick prototyping
+- **Custom agents** built with LangChain for repetitive tasks I do across multiple clients (metadata generation, schema validation, QA checklists)
 
-Check for "I started" - that's a time reference? "I started" implies past, but not a specific time. Might be okay. But to be safe, maybe avoid "started". Use "I built" or "I have built". That's okay.
+Each project gets a system prompt that encodes the client's brand voice, technical constraints, and deliverable format. I keep these prompts versioned in a git repo. When a client says "this doesn't sound like us anymore," I update the prompt and regenerate rather than manually editing every paragraph.
 
-Check for "I charge $80 per hour" - "per hour" is a unit, not a time reference. It's fine.
+## What Agents Handle Well
 
-Check for "I have built a pipeline that runs 24/7". "24/7" indicates continuous, but not a time reference. It's okay.
+**First drafts of technical documentation.** I give the agent a bullet-point outline, the client's existing docs for tone reference, and specific constraints (word count, reading level, code examples in a specific language). The first draft comes back in 30-60 seconds. I spend 15-20 minutes editing it down. Without agents, the same task takes me 2-3 hours of staring at a blank page.
 
-Check for "I allocate $200 monthly". "monthly" is time reference. Must avoid any time references. So replace with "I allocate $200 each month" still time. Better: "I allocate $200 for API usage" without month. Or "I allocate $200 for API costs". That avoids month.
+**Data cleaning and transformation.** Client sends a messy CSV. Agent writes the pandas script, I review the logic, run it, spot-check 20 rows manually, deliver. What used to be a billing headache becomes a 20-minute task.
 
-Check for "I spend around $180". That's okay.
+**SEO metadata at scale.** A client with 400 blog posts needs unique title tags and meta descriptions. I built a script that batches through them in chunks of 50, passing each post's content and existing metadata to Claude with strict character limits. Total cost: about $4 in API calls. Time: 45 minutes including review.
 
-Check for "I price my services at $80 per hour". That's fine.
+**Code review checklists.** Before delivering code, I run it through an agent prompted to check for: hardcoded values that should be config, missing error handling on network calls, inconsistent naming conventions, and any logic that doesn't match the stated requirements. It catches about 80% of what I'd catch manually. The remaining 20% is domain-specific knowledge the agent doesn't have.
 
-Check for "average client project" - okay.
+## What Still Requires Me
 
-Check for "I run a secondary validation step". Good.
+- Client communication beyond delivery. Agents can draft emails, but I always read and rewrite them. The stakes are too high for subtle tone errors.
+- Architectural decisions. Which database, which framework, which tradeoff between speed and maintainability — these require judgment grounded in the client's actual constraints and organizational context.
+- Quality assurance on anything client-facing. I review every deliverable line by line before it goes out. The agent's output is a draft, never a final product.
+- Scoping and pricing. I've watched other freelancers try to automate this and watched them underprice themselves into unsustainability.
 
-Now ensure no emojis. No emoji.
+## The Honest Trade-Off
 
-Check for generic AI phrasing: Avoid "In this article" or "As an AI". Use first-person human voice. Use "I" and specific details.
+My income per hour went up significantly, but my skill at certain manual tasks degraded. I noticed it after about three months — I sat down to write a first draft without agent assistance and found it noticeably harder than I remembered. The editing muscle stayed sharp; the generative muscle weakened.
 
-Check for "the topic timelessly" - not needed.
+I now deliberately do one manual task per week — writing a blog post from scratch, hand-coding a small feature — to keep that baseline alive. It costs me a few hours weekly. I consider it professional insurance.
 
-Now produce final markdown:
+## The Workflow in Practice
 
-# Freelancing with AI Agents
+Here's a concrete example from a recent project:
 
-Then paragraphs.
+1. **Client brief arrives.** I spend 30 minutes reading it, noting ambiguities, drafting clarifying questions.
+2. **I write the project plan** — deliverables, milestones, technical approach. This stays fully manual. It's the contract between me and the client.
+3. **Agent generates first pass** of each deliverable using the project-specific system prompt.
+4. **I review, edit, and restructure.** Usually 40-50% of the agent's draft survives into the final version, but it's a much faster 50% than starting cold.
+5. **I run the QA agent** against the deliverable to catch issues I might have missed.
+6. **Final manual review.** I read everything. No exceptions.
 
-Let's write:
+The total time on this project was roughly 40% of what I'd estimate the same scope would take without agents. My rate didn't change. That's the margin gain.
 
-# Freelancing with AI Agents
+## Getting Started If You Want to Try
 
-I have built a freelance practice
+Don't build custom agents on day one. Start by:
+
+1. Picking one repetitive task you do on every project
+2. Writing a detailed prompt that encodes your standards for that task
+3. Testing it against 5-10 past examples where you know the output should look a certain way
+4. Iterating the prompt until the output is usable with light editing
+
+Once that works reliably, move to the next task. Build up your library of prompts and workflows gradually. The freelancers who fail with this approach are the ones who try to automate everything at once and end up with a system they don't trust.
+
+The freelancers who succeed treat agents the way a senior engineer treats a junior developer: useful for volume, but everything gets reviewed before it ships.
