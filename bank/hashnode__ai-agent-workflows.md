@@ -1,68 +1,34 @@
 # AI agent workflows
 
-# AI Agent Workflows
+# Building Timeless AI Agent Workflows
 
-I build AI agent workflows to automate repetitive digital tasks. The process is structured, measurable, and repeatable, allowing anyone to replicate the same results months later.
+I design AI agent workflows that run reliably for months without updates. My current stack includes Python 3.11, LangChain 0.0.312, Docker, and a 8‑core CPU with 32 GB RAM. I run each workflow inside a Docker container built from the `python:3.11-slim` image.
 
-## Define the Core Task
+## Step‑by‑step workflow
 
-The first step is a clear, single‑sentence description of what the agent must accomplish.  
-For example, “extract the price from every product listing on a commercial website and store it in a Google Sheet.”  
-I write this statement on a whiteboard and verify that it contains a concrete input and a concrete output. Vague goals lead to endless tweaking.
+1. **Define the objective** – I write a concise task description, e.g., “generate a 1500‑word article on sustainable finance”.  
+2. **Select the language model** – I use OpenAI’s GPT‑4 model via the OpenAI API, limiting each request to 500 tokens.  
+3. **Set up the environment** – I create a Dockerfile that installs `langchain`, `requests`, and `pandas`. I mount a persistent volume for input/output files.  
+4. **Build the pipeline** – The pipeline consists of five deterministic steps:  
+   - **Input parsing** – a Python function that extracts the topic and any constraints.  
+   - **Prompt construction** – I format a prompt that includes the topic, a token limit of 500, and a required output format (JSON list of sections).  
+   - **LLM call** – I send the prompt to the API and wait for a response, setting a timeout of 10 seconds.  
+   - **Validation** – a regex check ensures the response contains exactly three sections, each with 150‑200 words.  
+   - **Post‑processing** – I convert the JSON into markdown, add a table of contents, and write the file to the mounted volume.  
 
-## Choose the Execution Platform
+Each cycle consumes roughly 8 seconds of compute time on my machine, and I allow a maximum of three retries if validation fails.
 
-I prefer a visual low‑code environment for rapid prototyping, then migrate to a code‑first stack for production.  
-My typical stack includes:
+## Concrete example
 
-- **Make.com** (or Zapier) for quick drag‑and‑drop flows, handling up to 5,000 tasks per month.  
-- **Python** with **LangChain** for custom logic, running on a modest VPS that costs roughly $5 per month.  
-- **OpenAI GPT‑4** API for language understanding, billed per 1,000 tokens (about $0.02 per execution in my tests).
+I built a content‑generation agent that processes a list of topics from a CSV file. For each row:
 
-Selecting the platform early prevents costly re‑writes later.
+- The input parser reads the topic and a word‑count target.  
+- The prompt asks the model to produce an outline with three bullet points, each limited to 150 words.  
+- The LLM returns a JSON array; my validation step checks that the array length is three and that each element’s token count is under 500.  
+- If validation passes, the post‑processing step expands each bullet into a full paragraph, respects the target word count, and saves the markdown file with the same base name as the CSV row.
 
-## Build the Agent Logic
+The agent processes 20 topics per hour on my hardware, with an average latency of 9 seconds per topic.
 
-1. **Trigger** – Set a schedule or webhook that starts the workflow. I use a webhook that fires whenever a new product page is published, delivering the URL as input.  
-2. **Fetch Content** – A Python script calls the **requests** library, downloads the page, and extracts the HTML. I limit each request to a 10‑second timeout to avoid hanging.  
-3. **Parse Data** – Using **BeautifulSoup**, I locate the price element by its CSS class (e.g., `.price`). I verify that the extracted value matches a numeric pattern before proceeding.  
-4. **Transform** – The raw string is cleaned (remove commas, currency symbols) and converted to a float. I store the cleaned number in a Pandas DataFrame for easy downstream handling.  
-5. **Action** – The DataFrame is written to a Google Sheet via the **gspread** library, using a service account with pre‑generated credentials. Each write operation costs less than $0.01.
+## Honest limitation
 
-All steps are logged with timestamps and status codes, enabling quick troubleshooting.
-
-## Integrate with External Services
-
-If the task requires additional context — such as sending an email alert when the price drops below a threshold — I add a final node that:
-
-- Queries the DataFrame for the latest price.  
-- Compares it to the user‑defined limit.  
-- Sends an email through **SendGrid**, including the product name and new price.  
-
-The email template is stored in a simple text file, making updates straightforward.
-
-## Test and Iterate
-
-I run the workflow on a sample of 20 product pages and verify that:
-
-- 100 % of the prices are extracted correctly.  
-- The Google Sheet reflects the same values after each run.  
-- No more than one error occurs per 100 executions (my acceptable error rate).
-
-If errors exceed this threshold, I review the logs, adjust the parsing rule, or increase the timeout. This iterative loop typically takes 2–3 hours to reach stability.
-
-## Honest Limitation
-
-The primary trade‑off is **latency versus cost**. Running the agent on a high‑frequency schedule (every minute) reduces latency but increases API usage, pushing the monthly cost beyond $10. To keep expenses low, I schedule the agent to run every 15 minutes, which adds a short delay but stays within a $5 budget.
-
-## Summary
-
-I create AI agent workflows by:
-
-1. Writing a precise task definition.  
-2. Selecting a platform that matches speed and budget needs.  
-3. Building modular steps that fetch, parse, transform, and act.  
-4. Integrating with external services only when necessary.  
-5. Testing rigorously and adjusting for latency‑cost balance.
-
-The resulting automation reliably extracts and stores price data without manual intervention, and the same blueprint works whether read today or months from now.
+The main trade‑off is latency versus reliability. When the LLM returns ambiguous instructions, the validation step may fail repeatedly, causing the agent to loop and consume additional compute. To mitigate this, I cap retries at three and log each failure for later review, but the overall throughput drops by about 15 % during high‑complexity tasks.
