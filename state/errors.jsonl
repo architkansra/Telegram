@@ -1,4 +1,3 @@
-{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-25T06:12:16Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: கார்த்திக் சுப்புராஜ்) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-25T06:12:19Z"}
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-25T06:12:49Z"}
 {"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-25T06:12:49Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-26-090448-free-coffee-for-anyone-who-doesn-t-ask-discuss.md", "heal": "", "ts": "2026-12-26T09:04:49Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-26T09:23:09Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: trending tool: alma — AI agent harness and the GUI client fo) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T09:23:40Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Fear among doctors after AI found to abandon medical advice ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T09:30:20Z"}

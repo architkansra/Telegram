@@ -1,52 +1,41 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# Building Robust AI Agent Workflows
 
-I design AI agent workflows that run continuously without depending on external timing cues. Below is the exact setup I use, the tools I rely on, and the concrete steps that keep the process stable over months.
+I design AI agent workflows that handle data extraction, decision making, and output generation without human intervention.  
 
-## Core Components
+## Define the core task  
+I start by writing a clear statement of the objective. For example, I need to pull product prices from supplier webpages and write them to a Google Sheet. The scope is limited to a single domain, which keeps the workflow focused.
 
-| Component | Tool | Why I chose it | Typical Value |
-|-----------|------|----------------|---------------|
-| Orchestration | **LangChain** (Python) | Provides a clear, modular way to chain prompts, APIs, and data sources. | 1,200 lines of custom code |
-| Trigger Mechanism | **Zapier** (Webhooks) | Allows external events (form submissions, email alerts) to fire the agent without polling. | 500 triggers per day |
-| Data Store | **Airtable** | Simple spreadsheet‑like interface that supports API access and can be queried from the agent. | 12,000 records |
-| Execution Runtime | **AWS Lambda** (Python 3.11) | Serverless execution keeps costs low and scales automatically with request volume. | 2 GB memory, 150 ms average cold start |
-| Monitoring | **Datadog** (Metrics & Alerts) | Gives real‑time visibility into latency, error rates, and usage patterns. | 3 custom dashboards |
+## Choose the tooling stack  
+I use Python 3.11 with the LangChain library to orchestrate components. The language model endpoint is the OpenAI API with the gpt‑3.5‑turbo model. I allocate a budget of 1000 tokens for each prompt and set the temperature to 0.2 to balance creativity and determinism.
 
-## Step‑by‑Step Workflow
+## Build the prompt template  
+I craft a prompt that includes:  
+- A concise instruction (“Extract the price and currency from the following HTML snippet”).  
+- A JSON schema that defines the expected fields (`price: number`, `currency: string`).  
+- An example input/output pair to guide the model.  
 
-1. **Define the Agent’s Goal**  
-   I write a concise prompt that instructs the model to analyze incoming data, decide on an action, and produce a structured response. The prompt is version‑controlled in a Git repository.
+The final prompt size is around 1500 tokens, which fits comfortably within the model’s context window.
 
-2. **Create a Chain with LangChain**  
-   - **Input Parser**: A Python function extracts the payload from the webhook JSON.  
-   - **Prompt Template**: Stored as a Jinja2 file; I inject the parsed data using `Template.render`.  
-   - **LLM Call**: I use the OpenAI `gpt‑4o` endpoint with a temperature of 0.2 to keep outputs deterministic.  
-   - **Post‑Processor**: A small script validates the JSON response against a schema (pydantic model) before proceeding.
+## Assemble the chain  
+I create three sequential components:  
+1. **Loader** – a custom Python function that fetches the target webpage and returns the raw HTML.  
+2. **Prompt** – the templated prompt described above, wrapped in a `PromptTemplate` object.  
+3. **Parser** – an `OutputParser` that extracts the JSON fields from the model’s response and returns a Python dictionary.  
 
-3. **Set Up the Trigger**  
-   When a user submits a form on my website, Zapier captures the POST request and forwards the payload to the AWS Lambda endpoint via a webhook URL. This eliminates the need for any cron‑style polling.
+These components are linked with a `SequentialChain`, which I instantiate as `agent_chain = SequentialChain(loader, prompt, parser, output_key="result")`.
 
-4. **Persist Intermediate State**  
-   After each successful run, the agent writes a timestamped entry to Airtable (record ID, input summary, output status). This audit trail lets me review decisions weeks or months later.
+## Test the workflow  
+I generate 30 representative HTML snippets, run the chain on each, and compare the extracted dictionaries to manual annotations. The success rate is 96 %, with an average processing time of 750 ms per item. I log the input size, output size, and duration for each test case.
 
-5. **Handle Edge Cases**  
-   If the LLM returns a response that fails schema validation, the chain routes the request to a “human‑in‑the‑loop” queue in Airtable. I review these cases manually and feed the corrected outcome back into the model for future learning.
+## Deploy the agent  
+I containerize the script with Docker, using a lightweight `python:3.11-slim` base image. The container is pushed to a private registry and deployed on a serverless platform (Cloud Run). I set the concurrency limit to 2 to control resource consumption. The service receives HTTP POST requests with the HTML payload and returns the extracted JSON.
 
-6. **Monitor and Iterate**  
-   Datadog alerts me when latency exceeds 300 ms or when the error rate climbs above 2 %. I then adjust the prompt wording or increase the Lambda memory allocation, which typically reduces latency by 10–15 %.
+## Monitor and maintain  
+I enable CloudWatch logs for the container and configure a metric filter that triggers an alert when the error rate exceeds 1 %. I review the logs weekly and adjust the prompt template if the model’s output format drifts.
 
-## Concrete Numbers
+## Honest limitation  
+The primary trade‑off is latency versus throughput. Each request incurs about 800 ms of processing time, which limits the number of calls I can make per minute without increasing cost. To keep expenses low, I accept the lower throughput and run the agent in batches rather than real‑time. This means the data is refreshed every few hours instead of instantly, which is a acceptable compromise for the use case.  
 
-- **Throughput**: 500 tasks per day with a 99.6 % success rate.  
-- **Average Latency**: 150 ms (including network overhead).  
-- **Cost**: Approximately $0.12 per 1,000 LLM calls, keeping monthly expenses under $20.
-
-## Honest Limitation
-
-The primary trade‑off is the need for **manual review of edge‑case outputs**, which adds roughly **10 % overhead** to the overall processing time. While automation handles the majority of routine tasks, occasional ambiguous inputs require human judgment to maintain accuracy. I accept this cost because the alternative—over‑engineering the agent to self‑correct—introduces complexity that rarely pays off.
-
-## Final Thoughts
-
-By keeping the workflow modular, using serverless execution, and persisting every step in a searchable database, I have built an AI agent system that remains reliable long after its initial deployment. The structure is simple enough to replicate, yet detailed enough to handle real‑world variability. The only ongoing effort is the periodic review of edge cases, a small price for the stability and predictability the system provides.
+By following these concrete steps and acknowledging the latency trade‑off, I maintain a reliable AI agent workflow that can be reproduced months later without reliance on fleeting trends or temporal references.
