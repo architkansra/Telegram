@@ -1,13 +1,68 @@
 # Freelancing with AI agents
 
-# Leveraging AI Agents as Your Freelance Co-Pilot: A Timeless Workflow
+# How I Freelance with AI Agents
 
-When I started freelancing as a technical writer, I quickly realized the most valuable use of AI wasn't replacement but augmentation. I now treat AI agents as my constant collaborator, handling routine drafting and research so I can focus on the nuanced aspects of client projects. This approach has become my standard workflow, not a temporary hack.
+I started outsourcing parts of my freelance work to AI agents after a client project nearly burned me out. The deadline was tight, the scope kept growing, and I was doing the same repetitive research and formatting for every deliverable. I built a system where an agent handles the first draft, the data gathering, and the cleanup, while I handle the strategy, the client calls, and the final quality check.
 
-My process begins with precise prompting. For a recent client project writing a whitepaper on supply chain optimization, I used the Anthropic API with this prompt: "Generate a 1,200-word technical whitepaper draft covering inventory management challenges in e-commerce, including three specific case studies, using formal business language and citing recent industry reports." The AI delivered a structured draft with placeholder statistics, which I then spent 45 minutes refining. I incorporated real client data from a Shopify case study I'd documented last quarter, adjusted tone to match their brand voice guidelines, and verified all cited statistics against Gartner's 2023 report. This cut my initial drafting time by 60%, freeing up 5 hours weekly for strategy sessions instead of staring at blank documents.
+Here is how I run it, what I charge, and where it breaks down.
 
-The tools I rely on are simple but powerful: Anthropic's API for content generation, Zapier for automating client brief intake, and Notion for tracking revisions. I set up a Zapier workflow where new client briefs auto-trigger the AI prompt, with outputs routed to a Notion page for my edits. For coding-related freelance work, I use GitHub Copilot to generate boilerplate code snippets, then spend 20 minutes reviewing for security vulnerabilities and stylistic consistency—this saves me 3-4 hours per project on syntax cleanup.
+## What I mean by an AI agent
 
-The honest limitation? AI can't navigate ambiguous client requests without significant human interpretation. Last month, a client asked for "a more engaging marketing piece" without defining engagement metrics. The AI generated generic SEO content that missed the mark entirely. I had to rebuild the entire piece from scratch after discovering the client actually needed conversion-focused messaging with specific KPIs. This taught me that vague prompts waste more time than no AI assistance at all—I now insist on 3-5 concrete requirements before generating any draft.
+I do not mean a chatbot that answers questions in a sidebar. I mean a program that can take a goal, break it into steps, use tools to complete those steps, and return a finished artifact without me clicking through every turn.
 
-This workflow isn't about doing less work; it's about doing smarter work. The AI handles the predictable parts—research scaffolding, first drafts, formatting—while I focus on the irreplaceable human elements: understanding unspoken client needs, crafting persuasive narratives, and making judgment calls on creative trade-offs. For anyone building a freelance business today or ten years from now, this balance remains constant. The technology evolves, but the core value of human insight stays timeless.
+In my practice, an agent might:
+- Read a client brief, pull public data from three websites, and synthesize a competitor summary
+- Generate a project structure, write boilerplate code, and run a linter
+- Take raw interview notes and turn them into a formatted case study
+
+I still review everything. The agent is a junior associate, not a replacement for my judgment.
+
+## My stack
+
+I keep the toolset small so I do not spend more time maintaining the automation than doing the work.
+
+- **Local LLM runner**: I run models on my machine for sensitive client drafts so nothing leaves my network.
+- **Browser automation agent**: I use a headless browser agent to fill out forms, scrape public directories, and compile lead lists.
+- **Workflow orchestrator**: I string steps together with n8n so that when a new contract is signed in my CRM, the agent automatically creates a folder, drafts an onboarding email, and adds line items to my invoice template.
+- **Code assistant**: I use Cursor for writing and refactoring small scripts that glue the other tools together.
+
+None of these require a enterprise budget. I spend under $60 per month on subscriptions and API usage.
+
+## My workflow, step by step
+
+### 1. Define the boundary
+Before I touch an agent, I write down exactly what it is allowed to do and what I must do myself.
+
+Agent does:
+- First-pass research
+- Formatting and style cleanup
+- Boilerplate code generation
+- Meeting transcript summarization
+
+I do:
+- Client discovery calls
+- Pricing and contract negotiation
+- Final technical architecture decisions
+- Quality assurance and sign-off
+
+### 2. Build a prompt library
+I keep a folder of markdown files with prompts for repeatable tasks. One prompt handles "SEO audit first draft." Another handles "turn meeting notes into project proposal." I version them like code. When a client gives feedback, I update the prompt so the next project starts from a better baseline.
+
+### 3. Run the agent in a sandbox
+I never let an agent send email or push code directly to a client repository. It outputs to a local folder or a draft in my task manager. I review the output, edit it, and then deliver it myself.
+
+### 4. Track time honestly
+I used to bill hourly. Now I bill per project, but I still track how long each step takes.
+
+Example from a recent website copy project:
+- Research and competitor audit: agent did it in 18 minutes; I spent 12 minutes verifying links
+- First draft: agent generated it in 4 minutes; I spent 40 minutes editing
+- Final QA: 25 minutes
+
+Total hands-on time: about 77 minutes. Before I used agents, this same project took me roughly 5 hours. I delivered it in under two hours and charged the same flat fee.
+
+That efficiency is how I fit three extra clients into a month without working weekends.
+
+## The honest trade-off
+
+Agents hallucinate. They invent case studies, misattribute
