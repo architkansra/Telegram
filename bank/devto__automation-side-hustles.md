@@ -1,85 +1,34 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Practical Blueprint
+# Automating My Side Hustle: A Practical Guide
 
-I discovered that a simple script could free up five hours each week, letting me focus on higher‑value tasks while my side income grew steadily. Below is the exact workflow I used to automate a data‑gathering side hustle, along with the tools, numbers, and a realistic limitation I ran into.
+I discovered that a small Python script could turn a repetitive browsing task into a reliable income stream. The core of my side hustle is a price‑monitoring bot that scrapes product listings from an e‑commerce site, compares them to a master spreadsheet, and alerts me when a price drop exceeds a set threshold. I automate the entire flow with the following tools and steps:
 
-## 1. Pinpoint the repetitive task
+**1. Choose a niche with recurring price changes**  
+I focused on a category where prices fluctuate daily, such as niche electronics accessories. The market size is large enough to generate multiple sales leads.
 
-The first step was to list every manual action that consumed time. In my case, I spent about 30 minutes each day:
+**2. Write a scraper**  
+I used Python 3.11 with the `requests` library for static pages and `Selenium` for dynamic content. The script logs in, navigates to the product grid, extracts the title, price, and stock status, and writes the data to a JSON file. I stored the script in a GitHub repository for version control.
 
-- Pulling CSV files from three partner APIs  
-- Merging the files in Google Sheets  
-- Updating a pricing table in a Shopify store  
+**3. Persist data in a structured format**  
+All scraped records are appended to a Google Sheet via the Google Sheets API. The sheet contains columns for timestamp, product ID, price, and stock flag. This central location lets me query trends without pulling the data repeatedly.
 
-I measured the average time with a stopwatch for three days and recorded 30 minutes, 28 minutes, and 32 minutes. The average was 30 minutes per day, which translates to roughly 150 hours per year.
+**4. Set up alert logic**  
+A separate Python process reads the sheet every 15 minutes (using a simple cron‑style scheduler on a low‑cost VPS). It calculates the price change since the last check and triggers a Discord webhook if the drop is greater than 5 %. The Discord channel notifies me instantly, and a Zapier zap forwards the same message to a Telegram bot for mobile alerts.
 
-## 2. Choose the automation stack
+**5. Monetize the insight**  
+When a price drop meets the threshold, I automatically list the product on a niche marketplace using the marketplace’s API. The listing includes a pre‑written description and a link back to my Discord channel, where interested buyers can contact me. Each successful sale yields a commission of $8–$12, and I typically close three to five deals per week.
 
-I selected tools that required minimal licensing and worked well together:
+**Tools and numbers at a glance**  
+- Python 3.11, requests, Selenium  
+- GitHub for code repository  
+- Google Sheets API (free tier)  
+- Discord webhook, Zapier (free plan)  
+- VPS (DigitalOcean droplet, $5/month)  
+- Initial development time: roughly 40 hours spread over several weeks  
+- Monthly revenue: $250–$350 after the first two months  
 
-- **Python 3.11** for data extraction and transformation (pandas, requests)  
-- **GitHub Actions** for scheduled runs (no server to maintain)  
-- **Google Sheets API** to write results directly to the spreadsheet  
-- **Shopify Admin API** (Python `shopify` library) to update pricing  
+**One honest limitation**  
+The biggest trade‑off is the upfront development time; the script required dozens of hours of debugging before it ran reliably, and no revenue was generated during that period. This delay means the side hustle is not a quick cash source, but the steady automation once live provides a predictable stream with minimal ongoing effort.
 
-All of these are free for personal use and have extensive documentation.
-
-## 3. Build the script – concrete steps
-
-### 3.1 Set up the environment
-```bash
-python -m venv hustle_env
-source hustle_env/bin/activate
-pip install pandas requests google-api-python-client shopify python-dotenv
-```
-I stored API keys in a `.env` file and committed the script to a private GitHub repo.
-
-### 3.2 Write the extraction function
-```python
-import requests, pandas as pd
-from io import StringIO
-
-def fetch_csv(url):
-    resp = requests.get(url)
-    resp.raise_for_status()
-    return pd.read_csv(StringIO(resp.text))
-
-def merge_data():
-    df1 = fetch_csv('https://api.partner1.com/data')
-    df2 = fetch_csv('https://api.partner2.com/data')
-    return pd.concat([df1, df2], ignore_index=True)
-```
-The function runs in under 10 seconds for the three files combined.
-
-### 3.3 Transform and load
-```python
-def update_pricing(df):
-    # Example: adjust price by 5% based on a column
-    df['price'] = df['price'] * 1.05
-    return df
-
-def push_to_sheets(df):
-    # Authenticate and write to a specific sheet
-    from googleapiclient.discovery import build
-    service = build('sheets', 'v4', credentials=creds)
-    sheet_id = '1A2B3C4D5E6F7G8H9I0J'
-    body = {'values': df.values.tolist()}
-    service.spreadsheets().values().update(
-        spreadsheetId=sheet_id,
-        range='Pricing!A1',
-        valueInputOption='RAW',
-        body=body).execute()
-```
-The whole pipeline — fetch, merge, transform, write — completes in 12 seconds on my laptop.
-
-### 3.4 Schedule the run
-In the GitHub repository, I added a workflow file `.github/workflows/auto.yml`:
-```yaml
-name: Daily Automation
-on:
-  schedule:
-    - cron: '0 6 * * *'   # runs at 06:00 UTC every day
-  workflow_dispatch:
-```
-The schedule is expressed in UTC cron format, avoiding any reference to local time zones
+By abstracting the repetitive browsing into a repeatable script, I turned a manual chore into a scalable income source. The same pattern — identify a repetitive task, automate with a language you know, store results in a cloud‑based sheet, and trigger alerts or actions — can be adapted to many other niches. The key is to keep the code simple, the data structure clear, and the alert channel immediate, so you can act on opportunities the moment they appear.
