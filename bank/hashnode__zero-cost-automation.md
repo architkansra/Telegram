@@ -1,79 +1,66 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: A Hands-On Guide
+# Zero‑Cost Automation
 
-I’ve built several zero‑cost automation pipelines that run entirely on free tiers. Below is a step‑by‑step walkthrough using tools that require no subscription fees and can be assembled in under an hour.
+I’ve built a reliable zero‑cost automation system that runs entirely on free services and a modest home server. Below is the exact setup I use, with the tools, steps, and numbers that keep everything running without spending a cent.
 
-## 1. Define the Trigger
+## Tools I Use
 
-Pick a simple, repeatable event that can be monitored for free.
+| Purpose | Free Tool | Why It Fits |
+|---------|-----------|-------------|
+| Workflow engine | **n8n** (self‑hosted) | Open‑source, runs on a Raspberry Pi or any Linux box, no subscription needed |
+| Trigger source | **GitHub** (public repo) | Free for public repositories, provides webhook events |
+| Data store | **Google Sheets** | Free with a personal Google account, simple API access |
+| Notification | **Discord** (free server) | Free webhook endpoint, no cost for messages |
+| Scheduler (optional) | **GitHub Actions** (cron) | Free for public repos, runs on a schedule without extra hosting |
 
-- **Google Sheets** – add a new row when a form is submitted or when a value changes.
-- **GitHub** – a new issue comment, a push to a specific branch, or a release.
-- **Webhooks** – a POST request from any service that offers a free webhook endpoint.
+## Step‑by‑Step Implementation
 
-*Example*: I trigger the workflow when a new row appears in a Google Sheet called “Leads”. The sheet has columns for *Name*, *Email*, and *Source*.
+1. **Provision a Raspberry Pi**  
+   - I bought a Raspberry Pi 4 (2 GB RAM) and installed Raspberry Pi OS.  
+   - The device stays powered on 24/7, so the only ongoing cost is electricity, which is negligible.
 
-## 2. Choose a Free Automation Engine
-
-| Engine | Free Tier Limits | Why I Use It |
-|--------|------------------|--------------|
-| **n8n** (self‑hosted) | Unlimited workflows, 1 000 executions/month on the hosted free plan | Open source, runs on a cheap VPS or locally, supports HTTP requests, Google Sheets, and more |
-| **Zapier** | 100 tasks/month | No setup required, but limited to 100 runs |
-| **IFTTT** | 3 applets, 15 minute check interval | Very simple, but fewer app integrations |
-
-I opted for **n8n** because it gives me full control and unlimited runs on a personal server. The only cost is the tiny VPS (often free on tier‑1 cloud providers) or a local machine.
-
-## 3. Set Up the Workflow in n8n
-
-1. **Install n8n**  
+2. **Install n8n**  
    ```bash
-   docker run -p 5678:5678 n8nio/n8n
-   ```
-   The service becomes reachable at `http://localhost:5678`.
+   sudo apt update
+   sudo apt install -y docker.io
+   docker run -d --name n8n \
+     -p 5678:5678 \
+     -v ~/.n8n:/root/.n8n \
+     n8nio/n8n
+   ```  
+   - Access the UI at `http://<pi‑ip>:5678`.  
+   - Log in with the default admin credentials and set a strong password.
 
-2. **Add a Google Sheets Trigger**  
-   - Click “+” → “Google Sheets” → “Watch Rows”.  
-   - Connect your Google account (OAuth).  
-   - Select the spreadsheet and worksheet.  
-   - Set the trigger to fire on “Added Row”.
+3. **Create a Flow**  
+   - **Trigger**: “Google Sheets – Watch for New Rows”. I connect my Google account, select the spreadsheet, and choose the worksheet.  
+   - **Action 1**: “Webhook – Respond”. This returns a URL that Discord will call.  
+   - **Action 2**: “Discord – Send Message”. I paste the webhook URL from Discord’s channel settings.  
+   - **Settings**: I limit the flow to run only when the “status” column equals “ready”. This prevents unnecessary executions.
 
-3. **Add a Google Mail Action**  
-   - Click “+” → “Google Mail” → “Send Email”.  
-   - Map fields:  
-     - *To*: `{{$json[\"Email\"]}}`  
-     - *Subject*: `"New Lead from {{$json[\"Source\"]}}" `  
-     - *Body*: `"Name: {{$json[\"Name\"]}}\nEmail: {{$json[\"Email\"]}}\nSource: {{$json[\"Source\"]}}"`  
+4. **Set Up the Google Sheet**  
+   - I create a sheet with columns: `id`, `title`, `status`, `payload`.  
+   - I add a simple script that appends a new row whenever I want to trigger the automation (e.g., via a bookmarklet or a manual entry).
 
-4. **Optional – Log to a Free Logging Service**  
-   - Use the “Webhook” node to POST a JSON payload to a free Logpush endpoint (e.g., a free Google Cloud Logging sink).  
+5. **Add a GitHub Webhook (Optional Scheduler)**  
+   - In the same GitHub repo, I create a file `.github/workflows/cron.yml`:  
+   ```yaml
+   name: Daily Sync
+   on:
+     schedule:
+       - cron: '0 6 * * *'   # runs at 06:00 UTC every day
+     workflow_dispatch:
+   jobs:
+     sync:
+       runs-on: ubuntu-latest
+       steps:
+         - name: Call n8n webhook
+           run: curl -X POST https://<pi‑ip>:5678/webhook/flow-id
+   ```  
+   - This gives me a daily backup run without any extra cost.
 
-5. **Save and Activate**  
-   - Click “Save Workflow”, give it a name, then toggle “Active”.
+6. **Test the Whole Chain**  
+   - I add a row to the Google Sheet, set `status` to “ready”, and watch n8n execute the flow.  
+   - Within seconds, a message appears in the Discord channel with the title and payload.  
 
-## 4. Test the Flow
-
-- Submit a test row in the Google Sheet.  
-- Within seconds, you should receive an email with the lead details.  
-- Verify the log entry appears in your chosen logging service.
-
-## 5. Concrete Numbers & Tools Used
-
-- **n8n**: 1 000 free executions per month, 0 $ cost.  
-- **Google Sheets**: Unlimited rows for personal use, no charge.  
-- **Google Mail**: 1 500 free emails per day per account (more than enough for lead notifications).  
-- **VPS**: A $5/month plan on a low‑tier provider (optional; can run locally for $0).  
-
-## 6. One Honest Limitation
-
-The free tier of n8n caps workflow executions at 1 000 per month. If you anticipate more than that, you’ll need to either self‑host on a machine with no limits or split the process into multiple smaller workflows. This trade‑off means you must monitor usage to avoid sudden pauses.
-
-## 7. Recap of Steps
-
-1. Identify a free, repeatable trigger (Google Sheets, GitHub, webhook).  
-2. Deploy n8n on a free or low‑cost host.  
-3. Connect the trigger and the desired action (email, Slack, log).  
-4. Map data fields accurately.  
-5. Test, activate, and monitor execution count.
-
-By following these concrete steps, you can create a fully automated, zero‑cost system that runs indefinitely without any paid subscription. The only constraint is the monthly execution ceiling, which you can manage by scaling the workflow or using a self‑hosted instance.
+## Numbers That Prove It
