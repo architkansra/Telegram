@@ -1,5 +1,3 @@
-{"type": "error", "work": "radar", "detail": "source fetch fail: ConnectTimeout: ", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-25T06:32:42Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (bJBR8h2nZ9o): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-25T06:32:56Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (8CYuiLcnwtk): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-25T06:32:57Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (8hCbSO2FJs0): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-25T06:33:09Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (O3kmBrimcNw): i/Extractors#exporting-youtube-cookies .\nERROR: [youtube] O3kmBrimcNw: Video unavailable. This content isn’t available.\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-25T06:33:10Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Fear among doctors after AI found to abandon medical advice ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T10:26:08Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Cybersecurity Stocks Rally Up to 72% in a Month on AI Threat) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T10:31:08Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-26T10:31:56Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-26T10:33:47Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-26T10:33:47Z"}

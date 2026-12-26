@@ -1,42 +1,51 @@
 # Earning motivation design
 
-.
+# Designing a Workspace That Keeps You Earning
 
-Make sure to include a limitation/trade-off: "The trade-off is that I must spend extra time on image sourcing, which reduces the number of pins I can produce each week."
+I built an automated earning system, but the money didn’t start flowing until I changed what I looked at every morning. Most people treat motivation as a feeling. I treat it as layout.
 
-Also ensure no time references: avoid "each week", "each day"? "Each day" might be considered time reference. Better to say "I allocate 90 minutes per pin" which is okay (a duration). "Each week" is not allowed. So avoid "each week". Use "per pin" etc.
+Here is the system I use, broken into concrete steps.
 
-Also avoid "then" maybe okay but it's not time reference; it's sequence. But we can avoid "then". Use "I create". Let's avoid "then". Use "I create" and "I test".
+## 1. Pick one number and make it unavoidable
 
-Check for any time references: "first", "next", "later", "soon", "today", "this week", "recently", "right now", "year", "month", "monthly"? "Monthly" might be considered time reference. The instruction says no time references, but "monthly" implies a time period. Safer to avoid months. Use "per month" maybe okay? It's a time reference. Safer to avoid "monthly". Use "target of $5,000" without "per month". Just "target of $5,000". Avoid "per". Could say "target of $5,000 in earnings". That's fine.
+Choose a single metric that proves the system is working. For me, it is daily net profit after ad spend. I display that number on a 10-inch tablet mounted at eye level, directly above my keyboard. The screen shows nothing else. No email. No social feeds. Just one number in large type.
 
-Avoid "each". "Each" could be considered time. Safer to avoid "each". Use "per pin" is okay (duration). "Per pin" is okay.
+If you work primarily in a browser, pin a Google Sheet to your bookmarks bar. Set the cell with your earnings to a bright green fill and 24-point font. The goal is to remove the friction between sitting down and seeing progress.
 
-Check for "first-person" voice: use "I", "my". Good.
+## 2. Build a motivation board in Canva
 
-Now ensure no emojis, no generic AI phrasing. Avoid "In conclusion", "Overall". Use direct statements.
+Since this is for Pinterest design pin work, use Canva to create a vertical motivation board at 1000 x 1500 pixels. Include three elements:
 
-Now produce final markdown.
+- A photo of the workspace where you want to be working six months from now
+- A text box with your target monthly earnings in bold type
+- A screenshot of your best-performing Pinterest pin to date
 
-# Earning Motivation Design
+Export it as a PNG and set it as your desktop wallpaper. Rotate the image whenever the target number changes. A static wallpaper becomes wallpaper. A changing one stays a reminder.
 
-I design Pinterest pins that drive traffic to an automated online‑earning system. My process is built around concrete numbers, specific tools, and repeatable steps, and it includes a clear limitation I accept as part of the workflow.
+## 3. Separate execution from inspiration
 
-**1. Define the earning target**  
-I set a concrete income goal of $5,000 from pin‑generated traffic. This figure guides every design decision I make.
+My desk has two monitors. The left monitor runs the automation: the scheduler, the ad dashboard, and the store backend. The right monitor shows only the Canva board and the earnings tablet feed. I never mix them. When I need to design a new Pinterest pin, I move to the right monitor. When I need to check orders, I look left. This physical separation stops me from tweaking designs when I should be monitoring performance.
 
-**2. Keyword research**  
-I use Ahrefs (or the free version of Ubersuggest) to pull 20 high‑volume keywords related to “passive income,” “side hustle,” and “make money online.” I copy the top 10 into a Google Sheet, noting search volume and competition scores.
+## 4. Use a corkboard for analog backup
 
-**3. Pin template creation**  
-I open Canva and start a new design with dimensions 1000 × 1500 px. I apply a consistent style: teal background (#008080), white headline text, orange call‑to‑action button (#FF6F00). The font stack is Montserrat Bold for the headline (size 48) and Montserrat Regular for the subheadline (size 32). I add a small dollar‑sign icon from the Canva library, placed in the lower‑right corner.
+Digital screens fail. Browsers crash. I keep a physical corkboard beside my desk with three pinned items:
 
-**4. Design workflow**  
-I allocate 90 minutes per pin. The steps are:
-- Choose a royalty‑free photo from Unsplash that visually represents the earnings theme.
-- Drag the photo onto the canvas, apply a subtle dark overlay (opacity 30 %) to improve text contrast.
-- Insert the headline text, using the chosen keyword as the core phrase.
-- Add a subheadline that states a specific benefit, such as “Earn $200 daily with zero upfront cost.”
-- Place the orange CTA button with the text “Learn More” and link it to the landing page URL.
+- A printed screenshot of my highest-earning day
+- A handwritten note with the exact next milestone
+- A printed Pinterest pin template I am currently beating
 
-**5.
+The corkboard takes up two square feet. It costs under twenty dollars. It works when the power is out.
+
+## One honest limitation
+
+A beautiful dashboard will not fix a broken offer. You can stare at a motivating screen all day, but if the automation is not converting traffic into sales, the motivation eventually feels like noise. Design the space first, then test the offer. If the numbers do not move after thirty days, change the product before you change the wallpaper.
+
+## The daily routine
+
+1. Sit down.
+2. Read the number on the tablet.
+3. Open the left monitor and check for errors.
+4. Open the right monitor and design one Pinterest pin.
+5. Close everything else.
+
+Repeat. The environment does the reminding. You do the work.
