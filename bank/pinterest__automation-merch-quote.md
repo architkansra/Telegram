@@ -1,31 +1,42 @@
 # Automation merch quote
 
-. Use specific numbers.
+# Crafting an Automation Merch Quote for Pinterest Pins
 
-Let's write:
+I begin by selecting a concise automation‑focused quote that can be read at a glance on a mobile screen. A good target length is **8 words or fewer**, for example:  
 
-I start by selecting the product I want to sell, such as a 100% cotton t‑shirt or a 11‑oz ceramic mug. For a standard unisex tee, the printable area is 12 × 16 inches; for a mug, the wrap‑around width is 8 inches and the height is 3.5 inches. I use a spreadsheet to calculate the base cost: the shirt costs $7.50 per unit from the supplier, the mug $5.20, and the printing service adds $2.00 per item. I apply a 45 % profit margin, which means I add $4.05 to the shirt cost and $2.34 to the mug cost, resulting in a final price of $11.55 and $7.54 respectively.
+*“Automate income, live freedom.”*  
 
-Then steps:
+### Step‑by‑step workflow  
 
-Step 1: Define the product and its printable dimensions. I record the exact measurements in a Google Sheet, noting the 12 × 16 inches for the shirt and 8 × 3.5 inches for the mug.
+1. **Canvas setup** – Open Canva (free tier) and create a custom design sized **1080 × 1920 px**. This matches the standard Pinterest pin ratio (9:16) and ensures the pin displays correctly in feeds.  
 
-Step 2: Choose a design tool. I prefer Adobe Illustrator for vector work because it exports SVG files that stay crisp at any size. For quick mockups I use Canva’s free version, which lets me set custom dimensions and download PNG files at 300 dpi.
+2. **Background** – Fill the canvas with a solid **dark navy (#0A1F44)**. Add a subtle shape (a rounded rectangle) behind the text, set to **30 % opacity** in **teal (#00BFA6)**. This creates contrast without overwhelming the headline.  
 
-Step 3: Create the artwork. I spend roughly 2–3 hours crafting a single design, using a limited color palette of three shades to keep printing costs low. I also embed a small QR code that links to my affiliate program; the code is generated with QR Code Generator and measures 0.8 inches square.
+3. **Typography** –  
+   * Headline: **Montserrat Bold**, 80 pt, white (#FFFFFF).  
+   * Sub‑text (optional): **Open Sans Regular**, 36 pt, light gray (#CCCCCC).  
 
-Step 4: Input the numbers into a pricing calculator. I use a simple formula: Base cost + (Base cost × Desired margin) = Final price. For the shirt: $7.50 + ($7.50 × 0.45) = $10.88, rounded to $11.55 to cover platform fees. For the mug: $5.20 + ($5.20 × 0.45) = $7.54, already within the platform’s fee structure.
+   I keep the font pair limited to two families to maintain visual harmony.  
 
-Step 5: Review the quote with the supplier. I verify that the minimum order quantity is 12 units for the shirt and 6 units for the mug, as stated in the supplier’s terms. I confirm that the file format is PNG with a transparent background for the mug and SVG for the shirt.
+4. **Text placement** – Center the headline vertically and horizontally. Use the alignment tools to set a **10 % margin** on all sides, ensuring the text never touches the edge of the canvas.  
 
-One honest limitation: the biggest trade‑off I face is the time required to produce custom vector artwork, which can delay the launch of a new design by several days compared to using a ready‑made template.
+5. **Icon accent** – Insert a small **gear icon** (from Canva’s free elements) positioned to the left of the headline. Resize to **15 % of the headline height** and color it **teal** to tie the palette together.  
 
-I also mention tools: I rely on Printful for on‑demand fulfillment, which integrates directly with my Shopify store, and I use Zapier to automate the order notification process, sending a Slack message each time a sale is made.
+6. **Export** – Click “Download,” choose **PNG**, and enable “Transparent background” if you plan to layer the pin over other images.  
 
-Make sure no date references. Check: I used "2–3 hours" which is a time reference but not a date; it's a duration, okay. "Several days" is also a duration, okay. No "today", "this week", "recently", "right now", "year". "2023" not present. "this year" not present. Good.
+### Concrete details & tools  
 
-Check for any time references: "2–3 hours", "several days", "minimum order quantity". Those are durations, not date references. Acceptable.
+| Element | Specification | Tool |
+|---------|----------------|------|
+| Canvas size | 1080 × 1920 px | Canva |
+| Background color | #0A1F44 | Canva color picker |
+| Accent shape opacity | 30 % | Canva transparency slider |
+| Headline font | Montserrat Bold, 80 pt | Canva text editor |
+| Sub‑text font | Open Sans Regular, 36 pt | Canva text editor |
+| Icon size | 15 % of headline height | Canva elements resize handle |
 
-Check for "today": none. "this week": none. "recently": none. "right now": none. "year": none.
+### One honest limitation  
 
-Check for "
+The primary trade‑off is **readability on small screens**: the quote must stay under eight words to remain legible when the pin is viewed on a phone. Longer phrases force a smaller font size, which can make the message hard to read and reduce engagement.  
+
+By adhering to the steps above, you can produce a repeatable, evergreen Pinterest pin that promotes automation merch without relying on fleeting trends or time‑bound references. The design is ready for immediate upload and will remain effective months later.
