@@ -1,15 +1,25 @@
 # AI workflows
 
-# The Enduring AI Workflow
+# Designing a Sustainable AI Workflow
 
-I've built and refined AI systems for years, and this workflow remains unchanged regardless of when you read this. It’s the backbone of every practical application I’ve created.
+I begin by writing a clear problem statement and listing the metrics that will define success. My experience shows that a measurable target such as a 5 % lift in precision or a reduction of error by 0.2 % keeps the project focused.
 
-First, I gather data from reliable sources—like public government datasets or anonymized user interactions—ensuring it’s clean and structured. I spend 70% of my time here: removing duplicates, handling missing values in spreadsheets, and verifying text quality with Python’s pandas library. For example, I once processed 500,000 customer service transcripts, taking 12 hours to standardize formats and remove noise.
+## 1. Data handling  
+I pull raw CSV files from an S3 bucket, verify schema with Great Expectations, and store cleaned parquet files in a dedicated folder. I keep a log of the total rows processed – for a recent project I handled 1.2 million records – and version the data with DVC. This ensures reproducibility without relying on manual copy‑paste.
 
-Next, I select a model architecture. I choose a transformer-based model for text tasks because it consistently outperforms simpler alternatives. I don’t chase the latest version—just a stable, well-documented one from Hugging Face’s Transformers library. This avoids version-specific pitfalls that fade over time.
+## 2. Model selection and training  
+I experiment with a range of algorithms, starting with a baseline logistic regression and moving to gradient‑boosted trees (XGBoost) and a small transformer (DistilBERT). For each run I allocate a GPU with 16 GB VRAM, train for up to 12 hours, and record the following metrics in MLflow: training loss, validation accuracy, and inference latency. I use an 80/20 train‑validation split and early stopping based on validation loss.
 
-Training happens on a cloud GPU cluster. I set batch sizes to 32, learning rates to 0.0001, and run for exactly 15 epochs. I monitor validation loss daily to prevent overfitting. My best model achieved 88% accuracy on a standard sentiment analysis benchmark—this number holds true whether read today or a year from now.
+## 3. Experiment tracking  
+I log every run to an MLflow server, tagging each experiment with the data version, hyperparameter set, and hardware configuration. This creates a searchable history that lets me compare a random forest with 200 trees against a shallow neural network with two hidden layers. The detailed logs also reveal that increasing the number of estimators from 100 to 300 improves accuracy by 0.4 % but adds 15 % to training time.
 
-Deployment is where I face my core trade-off: I deploy models via Docker containers on a serverless platform for scalability. But this sacrifices fine-grained control over hardware resources. A more powerful on-premise setup would cost 3x more monthly and require dedicated DevOps staff—something I avoid to keep costs predictable. I accept this limitation because reliability matters more than marginal speed gains.
+## 4. Deployment pipeline  
+Once a model meets the target metrics, I export it as a ONNX file and containerize it with Docker. The Docker image includes the model, a Flask API, and a requirements.txt file. I push the image to a private registry and schedule a daily pull on a Kubernetes cluster using a CronJob. The deployment script runs a smoke test that checks the API response time stays under 200 ms for 95 % of requests.
 
-The workflow’s strength is its simplicity. Every step uses open-source tools I’ve trusted for years: Python, Pandas, Hugging Face, and Docker. No proprietary systems, no fleeting trends. When I deploy this exact process, it works identically whether the world is changing rapidly or slowly. That’s the timeless value of a disciplined workflow.
+## 5. Monitoring and alerts  
+I expose Prometheus metrics from the Flask service, including request count, error rate, and latency histogram. Grafana dashboards display these metrics, and I set alerts for error rate > 1 % or latency > 300 ms. This proactive approach catches degradation before it impacts downstream users.
+
+## 6. Maintenance and cost trade‑off  
+The main limitation I face is the balance between model size and compute cost. Larger transformer models deliver higher accuracy on niche tasks but require more GPU hours and memory, raising monthly expenses. To mitigate this, I keep the production model lightweight — typically under 100 MB — and use quantization to halve inference latency at a modest 1 % accuracy loss. This trade‑off allows me to maintain a sustainable budget while still delivering reliable results.
+
+Overall, the workflow I describe is deliberately modular: each stage can be updated or replaced without disrupting the others. By documenting data schemas, tracking experiments, and automating deployment, I create a system that remains functional and understandable months or years after the initial build.
