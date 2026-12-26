@@ -1,58 +1,61 @@
 # AI agent workflows
 
-# Building Deterministic AI Agent Workflows That Actually Run
+# Building Deterministic AI Agent Workflows
 
-The first agent I built looped for forty minutes and cost twelve dollars before I killed the process. It had no stop condition, no budget check, and no way to tell when it was stuck. Since then, I have rebuilt my agent workflows as finite state machines with hard limits, and they run unattended for weeks.
+I spent three months debugging an agent that kept rewriting its own instructions mid-task. The fix wasn't a smarter model. It was a harder boundary between planning and execution.
 
-An AI agent workflow is not a single prompt. It is a graph of nodes where a model decides which tool to call, observes the result, and decides again—until a goal is met or a limit is hit. The difference between a demo and a production workflow is guardrails.
+Most people describe AI agents as autonomous systems that reason and act. In practice, an agent workflow is just a loop: the model proposes an action, a tool executes it, the result feeds back into the model, and the cycle repeats until a condition is met. Without strict boundaries, that loop becomes expensive and unpredictable.
 
-## The stack I use
+Here is the workflow I run in production.
 
-I write these workflows in Python using LangGraph for state management, with PostgreSQL for checkpoints and Redis for short-term memory. For model access, I route through a lightweight proxy so I can swap providers without rewriting nodes. My default tools are:
+## The four-node pattern
 
-- A web search tool with a ten-second timeout
-- A SQL read-only tool against a reporting database
-- A PDF parser that extracts text into chunks of 1,000 characters
-- A Slack notification tool with rate limiting
+I split every agent into four roles:
 
-I set the model temperature to 0.1 for routing decisions and 0.4 for generative steps. Every LLM call has a maximum of three retries with exponential backoff, and the entire agent is capped at eight tool-calling iterations.
+1. **Planner**: Receives the goal and emits a ordered list of sub-tasks in JSON.
+2. **Executor**: Picks one sub-task, selects a tool, and calls it.
+3. **Evaluator**: Compares the tool output against the sub-task requirements and returns pass/fail with a reason.
+4. **Memory**: Stores the full trace in a key-value store so the planner can resume after a failure.
 
-## A concrete workflow: support ticket triage
+Each role is a separate model call with its own system prompt and temperature setting. I never let the executor also evaluate its own work.
 
-Here is the exact flow I run for inbound support tickets.
+## A concrete example: source-to-summary
 
-**State schema**  
-Each node reads and writes the same state object:
-- `ticket_id`: string
-- `raw_text`: string
-- `category`: string or null
-- `confidence`: float or null
-- `suggested_reply`: string or null
-- `escalate`: boolean
-- `attempts`: integer
+The goal is to read three source documents and produce a verified summary.
 
-**Node 1: Classifier**  
-The model reads `raw_text` and outputs a category and confidence score. I use a few-shot prompt with ten examples from historical tickets. If confidence is below 0.75, the router sends the ticket to Node 2. Otherwise, it skips to Node 4.
+**Step 1 — Plan.** The planner receives the URLs and returns:
+```json
+{
+  "sub_tasks": [
+    {"id": 1, "action": "fetch", "target": "url_1"},
+    {"id": 2, "action": "fetch", "target": "url_2"},
+    {"id": 3, "action": "fetch", "target": "url_3"},
+    {"id": 4, "action": "synthesize", "target": "all_facts"},
+    {"id": 5, "action": "verify", "target": "draft_summary"}
+  ]
+}
+```
 
-**Node 2: Retrieval**  
-The agent queries the internal knowledge base using semantic search. It pulls the three most relevant articles and appends them to the state as context. This step always runs; it is not optional.
+**Step 2 — Execute.** The executor calls a fetch tool for sub-task 1. I cap each tool call at 30 seconds and allow three retries with exponential backoff before marking the node failed.
 
-**Node 3: Re-classifier**  
-With the retrieved articles in context, the model attempts classification again. Confidence usually rises. If it still stays below 0.75 after this pass, `escalate` is set to true.
+**Step 3 — Evaluate.** The evaluator checks whether the fetched text contains the expected title and at least 200 words of body content. If it fails, the planner revises the remaining sub-tasks instead of the executor blindly retrying the same broken URL.
 
-**Node 4: Draft generator**  
-If not escalated, the model drafts a reply using the ticket text and the winning category's template. The draft is saved to a database table, not sent automatically.
+**Step 4 — Synthesize.** Once all fetches pass, a separate model call merges the facts into a draft. I set temperature to 0.2 here and limit output to 1,200 tokens.
 
-**Node 5: Auditor**  
-A second model call checks the draft for hallucinated policy claims. If it finds any, it flags the draft for human review and sets `escalate` to true.
+**Step 5 — Verify.** A final model call compares the draft against the raw facts line by line. It returns a confidence score. If the score is below 0.8, the draft goes back to synthesis with the specific violations attached.
 
-**Termination**  
-The graph ends after Node 4 or Node 5. There is no loop back to Node 1. A cron job picks up drafts marked ready and sends them during business hours.
+## Settings I use
 
-## How I debug these workflows
+- Planner temperature: 0.1
+- Executor temperature: 0
+- Synthesizer temperature: 0.3
+- Verifier temperature: 0
+- Max loop iterations: 6 per goal
+- Context window per step: 4,000 tokens
+- State store: Redis, with a 24-hour TTL on active traces
 
-LangGraph checkpoints save the full state after every node. When a ticket misroutes, I replay the checkpoint and inspect exactly what the model saw and what it returned. I also log token counts per node. If one node consistently uses 40 percent of the total tokens, I rewrite its prompt to be more constrained.
+I serialize every tool input and output as JSON and validate against a schema before passing it to the next node. This prevents the model from injecting conversational filler into a tool call.
 
-## The honest limitation
+## The honest trade-off
 
-The biggest trade-off is cost variability. Because the model chooses the path, the same input can take three tool calls one time and seven
+This structure is deterministic enough to debug, but it is not flexible. Adding a new tool requires updating the planner prompt, the executor schema, and the evaluator logic. I accept slower development speed in exchange for being able to reproduce any failure by replaying the stored trace. If your use case requires open-ended exploration rather
