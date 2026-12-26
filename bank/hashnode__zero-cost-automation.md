@@ -1,33 +1,20 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Blueprint
+# Zero‑Cost Automation
 
-I started automating repetitive chores without spending a dime. The core idea is to stitch together free services that already exist, then let them run on a schedule that costs nothing.
+I have built a system that moves data, sends notifications, and syncs files without paying a single cent.
 
-## 1. Pick a free trigger
-- I created a GitHub repository and added a simple **cron** workflow file (`.github/workflows/daily.yml`).  
-- The file contains a single line: `on: schedule: - cron: '0 0 * * *'` which fires at midnight UTC every day.  
-- No paid scheduler is needed; GitHub Actions provides unlimited public runs for free.
+## Set up the trigger  
+I monitor a Google Sheet for new rows. In the sheet I add a column named **Processed** and set its default value to **FALSE**. Whenever a new row is added, I manually change **Processed** to **TRUE** to signal that the row has been handled.
 
-## 2. Write the automation script
-- I wrote a Python script (`fetch_data.py`) that pulls data from a public API, processes it, and appends a row to a Google Sheet.  
-- The script uses the `requests` library (installed via `pip`) and the Google Sheets API accessed through a service‑account JSON key stored as a GitHub secret named `GSHEET_KEY`.  
-- The script runs in under 5 seconds on the free GitHub runner.
+## Create the automation script  
+I wrote a short Google Apps Script that runs **on edit**. The script checks the edited row’s **Processed** value. If it is **TRUE**, the script reads the row’s data, formats it into a JSON payload, and posts it to a free webhook endpoint (for example, a Discord webhook or a free IFTTT applet). The script is less than 30 lines and uses only built‑in services, so no external hosting is required.
 
-## 3. Connect the pieces
-- In the workflow, the first step checks out the repository.  
-- The second step sets up Python (`actions/setup-python`).  
-- The third step installs dependencies (`pip install -r requirements.txt`).  
-- The fourth step runs the script (`python fetch_data.py`).  
-- The final step writes the result to the sheet using a small helper that authenticates with the secret key.
+## Connect the action  
+The webhook I use is free and accepts JSON. When the script posts the payload, the webhook forwards the data to a chosen destination – I have it deliver a message to a Discord channel, create a new entry in a free Notion database, or trigger a GitHub Action. Because the webhook is open to any URL, I can swap the destination at any time without changing the script.
 
-## 4. Verify and iterate
-- After the first run, I inspected the Google Sheet and confirmed the row was added correctly.  
-- I added a simple log line (`print("Run completed")`) to the script so I can see execution status in the GitHub Actions logs.  
-- The whole setup cost $0 and required only a few minutes to configure.
+## Verify and iterate  
+After the first successful run I check the destination to confirm the data arrived correctly. I repeat the process for additional rows, adjusting the formatting as needed. The whole workflow runs entirely on free Google services and the external webhook, so the ongoing cost remains **$0**.
 
-## 5. One honest limitation
-- The free GitHub Actions tier caps the total number of minutes per month for public repositories; high‑frequency tasks may hit this ceiling, forcing a trade‑off between frequency and reliability.  
-
-## Conclusion
-Zero‑cost automation is achievable by leveraging openly available tools, a free code host, and a lightweight script. The approach scales as long as you stay within the free limits, and the only real constraint is the modest runtime quota provided by the free tier. This blueprint lets anyone automate without spending money, using concrete steps and tools that remain effective regardless of when the article is read.
+### One honest limitation  
+The free webhook service I use caps the number of posts per minute. When I send many rows in a short burst, some posts are dropped. To avoid this I batch the data, sending a maximum of five rows per minute, which adds a small delay but keeps the system reliable without any expense.
