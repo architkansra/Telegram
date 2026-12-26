@@ -33,10 +33,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "el ni\u00f1o\u2013southern oscillation",
-    "until": 1798306900.6013768,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -100,7 +101,8 @@
     "still-no-signs-of-the-great-ai-job-apocalypse-forbes": 1798283403.796964,
     "sydney-sixers-vs-brisbane-heat-standings": 1798283681.2402093,
     "monetizing-model-context-protocol-mcp-how-to-build-and-sell-": 1798284189.9005082,
-    "dgrid-ai-price-today-dgai-to-usd-live-price-marketcap-and-ch": 1798285082.9009235
+    "dgrid-ai-price-today-dgai-to-usd-live-price-marketcap-and-ch": 1798285082.9009235,
+    "el-ni-o-southern-oscillation": 1798285833.946834
   },
   "warmup": {
     "last_run": "2026-12-26 11:46",
