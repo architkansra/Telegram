@@ -32,11 +32,11 @@
   "last_commit": "62e47baab48990e5e99ea77fc2e396cc00b9ad3c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The $3,200/month side hustle: how a Python script scraped LinkedIn job posts, au",
+    "topic": "Passive income systems",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -120,7 +120,8 @@
     "ask-hn-what-is-with-the-whole-stop-reading-code-posts": 1798324342.501642,
     "banking-cyber-attacks": 1798324729.463987,
     "the-bitter-lesson-of-biology-compute-doesn-t-always-win": 1798326230.0756972,
-    "the-3-200-month-side-hustle-how-a-python-script-scraped-link": 1798326695.748045
+    "the-3-200-month-side-hustle-how-a-python-script-scraped-link": 1798326695.748045,
+    "passive-income-systems": 1798327150.8590076
   },
   "warmup": {
     "last_run": "2026-12-26 22:41",
