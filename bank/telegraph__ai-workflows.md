@@ -1,25 +1,18 @@
 # AI workflows
 
-# My AI Workflow System: Tools, Steps, and the Trade-Off
+# My AI Workflow: From Data to Deployment
 
-I used to spend Tuesday mornings copying data from form submissions into a spreadsheet, then drafting follow-up emails by hand. It took four hours. I hated it. So I built a system that does it for me.
+I begin by gathering a representative dataset. Using a Python script I pull 10,000 images from a public API, verify each file with Pillow, and store the collection in an S3 bucket. The script logs the total size (≈ 12 GB) and the number of files processed.
 
-Here is how it works, tool by tool.
+Next, I preprocess the images. I resize every picture to 256 × 256 pixels with OpenCV, convert them to RGB, and apply mean‑std normalization. The cleaned dataset is written to TFRecord files, which together occupy about 9 GB and enable efficient streaming during training.
 
-**Step 1: Capture**
-A visitor fills out a form on my site. I use Tally because it is free and sends webhooks. The submission triggers a scenario in Make.com.
+For model selection I choose a pretrained ResNet‑50 from the Hugging Face Hub. I load the weights in PyTorch 2.0, replace the final classification layer to match my number of classes, and freeze the early layers. This gives me a baseline that already understands general visual features.
 
-**Step 2: Enrich**
-Make sends the name and email address to Perplexity via API. Perplexity searches for the person’s company and recent public projects, then returns a one-paragraph summary.
+Training is orchestrated inside a Docker container that includes PyTorch 2.0, CUDA 12, and cuDNN 8. I allocate a single GPU with 16 GB of VRAM. The training loop runs for 30 epochs with a batch size of 64, a base learning rate of 0.001, and cosine annealing for the learning rate schedule. I monitor the loss and accuracy in TensorBoard; after 30 epochs the top‑1 accuracy on a held‑out set of 2,000 images reaches 87 %.
 
-**Step 3: Draft**
-That summary and the original form answers go into Claude. I give it a strict prompt: write a 120-word reply, mention one specific detail from the research, and end with a Calendly link. Claude outputs the draft.
+Once training is complete I export the model to ONNX format. The ONNX file is then packaged into a lightweight Docker image based on the official FastAPI image. I deploy the container to a Kubernetes cluster, exposing the model through a REST endpoint. The service scales horizontally, and I configure horizontal pod autoscaling based on CPU utilization.
 
-**Step 4: Review and send**
-The draft lands in a Notion database with a status of “Pending.” I open it, change one sentence if the tone feels off, and click send through Gmail. The whole chain runs in under two minutes.
+Monitoring follows deployment. I log each request’s latency and record an average of 120 ms with a 99.5 % success rate. Errors are captured in a Prometheus alert that triggers if the error rate exceeds 0.5 % over a five‑minute window.
 
-I run three versions of this workflow. The second handles content research: I drop a topic into Notion, Make pulls competing articles via RSS, Perplexity extracts the main arguments, and Claude assembles an outline with H2 headings and word-count targets. The third processes invoices: Gmail forwards PDFs to Make, an AI model reads the totals and vendor names, and the data populates a Google Sheet for my accountant.
-
-The numbers are real. Before automation, I spent roughly six hours a week on intake, research, and admin. Now I spend about forty-five minutes, mostly reviewing outputs. My output has not dropped; I publish the same number of articles and answer the same number of leads.
-
-There is one honest limitation. The system saves time, but it creates a new bottleneck: my attention. I still have to read every AI-generated draft before it goes out. If I skip that step, the model invents client details, confuses two companies with similar names, or writes a follow-up that sounds robotic. Automation handles the grunt work, but it does not remove the need for a human gatekeeper.
+**Limitation and trade‑off**  
+Fine‑tuning the ResNet‑50 improves accuracy but adds roughly 15 % latency compared to the untuned model. This trade‑off forces me to balance response time against predictive performance when deciding whether to deploy the model in latency‑critical applications.
