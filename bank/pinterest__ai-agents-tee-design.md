@@ -1,39 +1,45 @@
 # AI agents tee design
 
-# How I Design AI Agent T-Shirts for Print-on-Demand
+# AI Agents Tee Design
 
-I run a print-on-demand tee shop, and for the last two years I have used AI agents to handle the design loop instead of redrawing every revision by hand. The system below is the exact workflow I use to take a concept from prompt to a listed product with a Pinterest pin ready to drive traffic.
+## Gathering Inspiration  
+I start by curating a mood board that includes 10‑15 visual references: vintage graphics, nature photography, abstract patterns, and typography studies. I keep the board in a simple Google Slides file, which lets me tag each image with a short keyword (e.g., “retro”, “botanical”, “geometric”) for quick retrieval.
 
-## The tools I use
+## Prompt Crafting  
+Using a text‑to‑image model such as **Midjourney**, I write prompts that specify the exact look I need. A typical prompt looks like:  
 
-- **Midjourney** or **Ideogram** for image generation. Ideogram handles text inside the image better; Midjourney wins on texture and style consistency.
-- **Kittl** or **Canva** for layout, mockups, and print-ready file setup.
-- **Remove.bg** for quick background cleanup when the generator leaves a white box around the art.
-- **Printful** or **Printify** for fulfillment and shipping.
-- **Etsy** or **Shopify** as the storefront where orders actually land.
+```
+"retro mountain landscape, flat vector style, limited palette of teal, mustard, and coral, centered composition, 12x12 inches, 300 DPI, high contrast, no text"
+```  
 
-## My step-by-step process
+I limit each prompt to a single concept to avoid mixed results. I also include the desired dimensions (12x12 inches) and resolution (300 DPI) because the model respects those specifications when they are explicitly stated.
 
-**1. Pick a narrow niche.**  
-I do not design "funny shirts." I design shirts for specific micro-audiences, such as weekend beekeepers, night-shift nurses, or vintage camera collectors. Narrow niches convert better on Pinterest because the pinner sees themselves in the design.
+## Generation Workflow  
+1. **First batch:** I generate 5 variations for each prompt.  
+2. **Selection:** I pick the top 2 images based on visual balance and color harmony.  
+3. **Iterate:** For each selected image, I create 3 new prompts that tweak one element (e.g., “add subtle grain texture”, “shift color balance toward cooler tones”, “introduce a thin border”).  
+4. **Total iterations:** 5 (first batch) + 2 × 3 (iterations) = 11 images per design concept.  
 
-**2. Prompt the AI agent.**  
-I write a prompt that specifies subject, art style, composition, and shirt color. Example: "flat vector illustration of a beekeeper holding a smoker, minimalist lines, sunset orange background, centered composition, no text, white space around edges for t-shirt print." I generate 20 to 30 variations and upscale the three strongest candidates.
+I use the **Discord** interface for Midjourney, which lets me copy the generated image URLs directly into my workflow.
 
-**3. Prep the file for print.**  
-I export at **4500 x 5400 pixels at 300 DPI**, which is the standard safe zone for most POD providers. I run the image through a background remover, save it as a transparent PNG, and check the edges for stray pixels.
+## Refinement in Vector Software  
+The chosen raster images are imported into **Adobe Illustrator**. I perform the following steps:  
 
-**4. Build the mockup.**  
-Inside Kittl or Canva, I place the PNG on a unisex cotton tee template. I match the shirt color to the background I prompted so the design looks intentional, not slapped on. I export a lifestyle mockup and a flat lay.
+- **Trace:** I use the “Image Trace” feature with the “High Fidelity Photo” preset, then adjust the threshold slider until the vector lines match the original illustration.  
+- **Color swap:** I replace the original palette with a custom 4‑color scheme using the “Recolor Artwork” tool, ensuring the colors stay within the CMYK gamut for print.  
+- **Add text:** I place the brand name in a bold sans‑serif font (e.g., “Montserrat Bold”) and set the kerning to 10 pt for readability at 12 inches.  
 
-**5. Design the Pinterest pin.**  
-Pinterest favors vertical images, so I build the pin at **1000 x 1500 pixels**. The product mockup sits in the center third. I add a short, bold text overlay—no more than four words—using a high-contrast font. I pin it to a board dedicated to that niche, with the link pointing directly to the product page.
+## Export & Print Preparation  
+After finalizing the vector file, I export two versions:  
 
-**6. List and price.**  
-I upload the design to Printful or Printify, connect it to my storefront, and write a title that includes the niche keyword plus "t-shirt." I keep the base cost around **$12 to $18** and set the retail price to land a **25 to 35 percent** margin after platform fees.
+- **Print‑ready PDF:** 300 DPI, CMYK, with bleed set to 0.125 inches.  
+- **Web PNG:** 2550 × 2550 px, RGB, 72 DPI for social media preview.  
 
-## One honest limitation
+I upload the PDF to a print‑on‑demand service such as **Printful**, where I select a 100% cotton tee, a unisex fit, and a minimum order of 1 piece. The platform automatically checks that the file meets the required resolution and color profile.
 
-AI image generators still struggle with hands, small text, and consistent lettering. If a design depends on a slogan or a detailed hand gesture, I spend as much time fixing the output as I would drawing it myself, so I mostly stick to icon-based or illustration-heavy designs where minor imperfections read as style.
+## Honest Limitation / Trade‑off  
+The biggest trade‑off I encounter is **originality versus speed**. AI‑generated concepts can be produced in minutes, but they often echo existing styles found in the model’s training data, which may make the final tee feel less unique. To mitigate this, I always hand‑tweak the vector artwork — adjusting line weight, altering a color shade, or adding a custom graphic element — so the design reflects a personal touch that pure AI output cannot provide.
 
-This setup lets me test new tee ideas without holding inventory, and the Pinterest pin does the discovery work while the POD system handles fulfillment after the sale.
+---  
+
+By following these concrete steps — curating references, crafting precise prompts, iterating with clear quantitative targets, refining in vector software, and preparing production‑ready files — I create tee designs that are ready for immediate publication or future backup, regardless of when the content is accessed.
