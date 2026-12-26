@@ -1,54 +1,34 @@
 # AI agents tee design
 
-**Designing AI Agents in Tee Design: A Timeless Approach**
-===========
+# AI Agents Tee Design
 
-As a designer, I've always been fascinated by the intersection of technology and creativity. One of the most exciting areas of design is the world of AI agents in tee design. In this article, I'll share my approach to designing AI agents in tee design, highlighting the key principles, tools, and techniques that can help you create stunning and unique designs.
+I begin by defining the core visual metaphor: a stylized robot arm forming a neural network node, with a bold “AI” lettering beneath. The design must be instantly recognizable at small sizes and scalable for larger prints.
 
-**Understanding AI Agents in Tee Design**
-----------------------------------------
+**Step 1 – Reference gathering**  
+I collect 12 vector icons of robot arms, circuit traces, and abstract node shapes from open‑source libraries. I keep the set to a maximum of 5 distinct shapes to avoid visual clutter.
 
-AI agents, also known as generative models, can be used to create visually striking designs by generating patterns, textures, and shapes. In tee design, AI agents can be used to create unique and dynamic designs that can be easily produced on various types of fabric.
+**Step 2 – Rough sketch**  
+On a 12 × 12 inch sheet, I draw the layout with a pencil, allocating roughly 90 minutes. I aim for a central silhouette that occupies about 60 % of the canvas width.
 
-**Key Principles for Designing AI Agents in Tee Design**
----
+**Step 3 – Digitization**  
+I open Figma and create a 3000 × 3000 px artboard set to 300 dpi. I import the vector icons, align them to a 2‑column grid, and lock the background layer.
 
-When designing AI agents in tee design, there are several key principles to keep in mind. These include:
+**Step 4 – Color palette**  
+I select three Pantone colors: 286 C (deep blue), 186 C (vivid red), and 354 C (soft green). I apply the blue to the robot arm, red to the neural node, and green to accent lines. This limited palette keeps production costs low while preserving contrast.
 
-*   **Simplification**: AI agents can be used to create complex patterns, but sometimes simplicity is the best approach. Focus on a few key elements and use the AI agent to enhance them.
-*   **Contrast**: Contrast is key in tee design. Use AI agents to create contrasting colors, textures, and patterns to create visual interest.
-*   **Repetition**: Repetition can be used to create a sense of unity and cohesion in your design. Use AI agents to repeat patterns and textures to create a sense of rhythm.
+**Step 5 – Typography**  
+I choose Montserrat Bold for the “AI” text, setting the point size to 150 pt. I kern the letters to 10 % of the default spacing, ensuring legibility at 2 × 2 inch prints.
 
-**Tools and Techniques for Designing AI Agents in Tee Design**
----------
+**Step 6 – Refinement**  
+I adjust stroke weights: 4 pt for the arm outline, 2 pt for node connections. I run a contrast check using the WCAG 2.1 algorithm; the final palette meets a 4.5:1 ratio on white and black backgrounds.
 
-There are several tools and techniques that can be used to design AI agents in tee design. Some of the most popular tools include:
+**Step 7 – Export**  
+I export a PNG at 5000 × 5000 px with a transparent background for web use, and an SVG file for the print shop. I also generate a CMYK PDF with a 0.125 in bleed.
 
-*   **Adobe Illustrator**: A powerful vector graphics editor that can be used to create complex designs and patterns.
-*   **AI Design Software**: Specialized software that can be used to generate AI agents and designs.
-*   **Textile Simulation Software**: Software that can be used to simulate the appearance of designs on various types of fabric.
+**Step 8 – Print preparation**  
+I verify that all elements stay at least 0.25 in away from the trim line, and I confirm that the file size is under 25 MB, the limit for most online‑earning print‑on‑demand platforms.
 
-Some of the techniques include:
+**Limitation / trade‑off**  
+The main trade‑off is that a minimalist three‑color scheme reduces ink usage and shipping weight, but it also limits the ability to depict the intricate layers of AI circuitry; a more detailed illustration would require additional colors and higher production costs. 
 
-*   **Pattern Making**: Create patterns and textures using AI agents and then use them to create a design.
-*   **Texture Generation**: Use AI agents to generate textures and then use them to create a design.
-*   **Color Generation**: Use AI agents to generate colors and then use them to create a design.
-
-**Limitation and Trade-off**
--------------------------
-
-One limitation of using AI agents in tee design is that they can sometimes produce designs that are too complex or overwhelming. To avoid this, it's essential to use AI agents as a tool, rather than relying solely on them. This means that the designer needs to have a clear vision and understanding of the design, and then use AI agents to enhance and refine it.
-
-**Conclusion**
-----------
-
-Designing AI agents in tee design is a powerful tool that can be used to create unique and stunning designs. By understanding the key principles, using the right tools and techniques, and being aware of the limitations and trade-offs, designers can create designs that are both visually striking and effective.
-
-**References**
---------------
-
-*   [AI Design Software](https://www.ai-design-software.com/)
-*   [Textile Simulation Software](https://www.textilesimulationsoftware.com/)
-*   [Adobe Illustrator](https://www.adobe.com/products/illustrator.html)
-
-Note: This content can be used as a template for creating evergreen content, and can be published at any time.
+I upload the final assets to the Pinterest design pin queue, where the automated system schedules the pin for future publication. The design remains effective regardless of when it is viewed, because the visual language is clear, the file specifications are optimal for both digital and print, and the single‑color constraint keeps the workflow efficient.
