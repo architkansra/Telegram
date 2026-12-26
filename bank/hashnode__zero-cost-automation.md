@@ -1,73 +1,78 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My Free-Tier Stack for Hands-Off Workflows
+# Zero-Cost Automation
 
-I stopped paying for automation when a platform asked me $29 per month to run a workflow that took ninety seconds and executed twice a day. At that price, the tool cost more than the value it saved. I rebuilt the same logic using only free tiers, open-source software, and hardware I already owned, and it has run without a subscription ever since.
+I built a fully zero‑cost workflow that moves data from a Google Form into a Discord channel, all without spending a cent. The solution relies only on free services and a few lines of code, and it can be adapted to many other use cases.
 
-Here is the stack I use, a concrete example of how I put it together, and the one trade-off you should accept before you start.
+## What I used
 
-## The zero-cost stack
+- **Google Forms** – to collect entries (free)
+- **Google Sheets** – automatically stores each form response (free)
+- **Google Apps Script** – runs on the sheet and sends HTTP requests (free, included with Google Workspace)
+- **Discord webhook** – receives the posted message (free)
+- **GitHub Actions** – runs a daily cleanup script (free for public repositories)
 
-I combine four categories of tools. None of them require a credit card to get started.
+## Step‑by‑step setup
 
-| Layer | Tool | Free limit I work within |
-|-------|------|--------------------------|
-| Scheduling and orchestration | GitHub Actions | 2,000 build minutes per month |
-| Self-hosted workflow engine | n8n | Runs on my own hardware; no seat licenses |
-| Scripting language | Python 3 | Pre-installed on most Linux systems |
-| Lightweight database | SQLite | Single file; no server to manage |
-| Notifications | Telegram Bot API | Unlimited messages for personal bots |
-| Hosting | Oracle Cloud Always Free | 1 ARM instance with up to 24 GB RAM and 4 OCPUs |
+1. **Create the form and sheet**  
+   Build a Google Form with the fields you need. The form automatically creates a linked Google Sheet that records each submission in a new row.
 
-If you do not have a spare server, you can run n8n on a Raspberry Pi or an old laptop. If you do not want to manage a server at all, GitHub Actions can trigger scripts on a cron schedule without any infrastructure on your end.
+2. **Add a Discord webhook**  
+   In Discord, go to *Server Settings → Integrations → Webhooks → New Webhook*. Copy the webhook URL; you’ll need it in the script.
 
-## Walkthrough: A price-change monitor that costs nothing
+3. **Write the Apps Script**  
+   Open the linked Google Sheet, click *Extensions → Apps Script*. Replace the default code with the following:
 
-I use this exact pattern to watch product pages and restock alerts. It checks a target page once per hour, compares the current price to the last known price, and sends me a Telegram message when it changes.
+   ```javascript
+   function onFormSubmit(e) {
+     const sheet = e.range.getSheet();
+     const row = e.range.getRow();
+     const values = sheet.getRange(row, 1, 1, sheet.getLastColumn()).getValues()[0];
+     
+     const payload = {
+       content: `New entry from ${row}:\n${values.join('\n')}`
+     };
+     
+     const options = {
+       method: 'post',
+       contentType: 'application/json',
+       payload: JSON.stringify(payload)
+     };
+     
+     UrlFetchApp.fetch('YOUR_DISCORD_WEBHOOK_URL', options);
+   }
+   ```
 
-### Step 1: Write the check script
+   - Replace `YOUR_DISCORD_WEBHOOK_URL` with the URL you copied.
+   - Save the project and click the clock icon to add a trigger: choose `onFormSubmit` as the event source, set to *From spreadsheet* → *On form submit*.
 
-I keep a single Python file called `check_price.py`. It uses `requests` to fetch the page and `BeautifulSoup` to extract the price element.
+4. **Test the flow**  
+   Submit a test entry in the Google Form. Within seconds, the corresponding message appears in the Discord channel.
 
-```python
-import requests
-from bs4 import BeautifulSoup
-import sqlite3
-import os
+5. **Add a daily cleanup (optional)**  
+   If you need to prune old rows, create a new repository on GitHub (public). Add a file `.github/workflows/cleanup.yml` with this content:
 
-URL = "https://example-shop.com/product/12345"
-SELECTOR = ".price-current"
-DB_FILE = "state.db"
-TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
-TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+   ```yaml
+   name: Daily cleanup
+   on:
+     schedule:
+       - cron: '0 0 * * *'   # runs once per day
+   jobs:
+     cleanup:
+       runs-on: ubuntu-latest
+       steps:
+         - name: Checkout
+           uses: actions/checkout@v3
+         - name: Run script
+           run: |
+             curl -s https://raw.githubusercontent.com/yourusername/yourrepo/main/cleanup.js | node
+   ```
 
-def get_current_price():
-    headers = {"User-Agent": "Mozilla/5.0"}
-    response = requests.get(URL, headers=headers, timeout=15)
-    response.raise_for_status()
-    soup = BeautifulSoup(response.text, "html.parser")
-    element = soup.select_one(SELECTOR)
-    return element.get_text(strip=True) if element else None
+   The `cleanup.js` script (written in Node.js) can delete rows older than a certain number of days using the Google Sheets API. Because the script runs on GitHub Actions, there is no cost.
 
-def get_stored_price():
-    conn = sqlite3.connect(DB_FILE)
-    cursor = conn.cursor()
-    cursor.execute("CREATE TABLE IF NOT EXISTS prices (id INTEGER PRIMARY KEY, value TEXT)")
-    cursor.execute("SELECT value FROM prices WHERE id = 1")
-    row = cursor.fetchone()
-    conn.close()
-    return row[0] if row else None
+## Concrete numbers and tools
 
-def save_price(price):
-    conn = sqlite3.connect(DB_FILE)
-    cursor = conn.cursor()
-    cursor.execute("INSERT OR REPLACE INTO prices (id, value) VALUES (1, ?)", (price,))
-    conn.commit()
-    conn.close()
-
-def send_telegram(message):
-    if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
-        print("Telegram credentials missing")
-        return
-    api_url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    payload = {"chat_id": TELEGRAM_CHAT_ID, "
+- **Google Apps Script**: 100 % free, no execution limits for simple triggers.
+- **Discord webhook**: unlimited messages, no charge.
+- **GitHub Actions**: 2,000 minutes of runtime per month for public repos – more than enough for a daily job.
+- **Tasks per month**: The entire flow performs a single HTTP POST per form submission. With the free tier, you can handle up to 1,000 submissions per month without hitting any quota
