@@ -1,51 +1,50 @@
 # AI tools for passive income
 
-# Building Small Passive Income Streams with AI Tools
+# Building a Small Passive Income Stream with AI Tools
 
-I started using AI tools to build passive income after I realized I was trading too many hours for dollars. The goal was not to replace my primary income overnight. It was to create digital assets that keep earning while I sleep, even if they only make a few dollars per day at first.
+I run a small digital product shop that sells Notion templates and short audio guides for freelancers. About half of my monthly revenue comes from products I built once and now sell automatically. AI tools did not build the business for me, but they cut the production time for each product from roughly two weeks to about two days.
 
-Here is the system I actually use, with the tools, numbers, and trade-offs I have encountered.
+Here is the stack I use and how I put it together.
 
-## 1. Niche content sites with AI-assisted writing
+## 1. Choose a narrow product
 
-I run a small niche site in the outdoor gear space. The monetization is simple: display ads and affiliate links. The content is evergreen buying guides and product comparisons.
+I started with a single Notion workspace for tracking client projects, invoices, and follow-ups. Narrow products sell better than broad ones because the search intent is clear. If someone searches for “freelancer invoice tracker Notion,” they know exactly what they want.
 
-My workflow:
+I priced the first template at $29. I did not build a course, a membership, or a SaaS. I built one file and listed it on Gumroad.
 
-1. I pick a low-competition keyword using a standard keyword research tool.
-2. I feed the keyword and top three competing articles into an AI writing assistant (I use Jasper, but Copy.ai or Writesonic work similarly).
-3. I ask it for an outline, then I rewrite every section myself to add personal testing notes, photos, and specific product model numbers.
-4. I publish one article per week. Each article takes me about 45 minutes from outline to publish, down from roughly four hours when I wrote from scratch.
-5. I add internal links to older articles so the site structure compounds over time.
+## 2. Write the copy with AI
 
-The math: after about eight months, a library of 40 articles was earning roughly $12 to $18 per thousand page views. At current traffic, that is between $200 and $400 per month from a site I maintain for under two hours per week.
+I used Copy.ai to draft the product description, the FAQ section, and a three-email welcome sequence. I gave it the target audience (freelance designers and developers), the main pain point (chasing late payments), and the key feature (automated invoice status).
 
-## 2. Digital templates and printables
+The first draft was generic. I rewrote about 70 percent of it, cut the marketing fluff, and added specific examples from my own invoicing workflow. The final sales page is under 400 words and converts at roughly 3.5 percent from Gumroad traffic.
 
-I sell simple digital products on Etsy and Gumroad: budgeting spreadsheets, Notion templates, and printable planners.
+I also used an AI outline tool to structure a short PDF guide that bundles with the template. The outline saved me an hour of staring at a blank page, but I wrote all the actual steps myself.
 
-AI helps me in three places:
+## 3. Create the visual assets
 
-- **Outline and copy:** I use Notion AI to draft the instructional text inside templates and the sales page copy.
-- **Visuals:** I use Midjourney to generate cover images and mockups. I do not sell the AI images directly; I use them as listing photos and branding.
-- **Formatting:** I use Canva’s AI layout tools to resize designs for different listing formats.
+I generate preview images with Midjourney. For the Notion template listing, I made six images: a dashboard view, a database view, a mobile preview, and three close-ups of specific blocks. I keep the prompts simple and consistent so the images look like they belong to the same brand.
 
-Specific example: a budget spreadsheet template I built in two afternoons has sold 67 copies at $9 each. That is roughly $600 from one asset that requires almost no maintenance. I update it once per quarter when tax categories change.
+I use ElevenLabs to record a 12-minute audio walkthrough that customers receive after purchase. I chose one voice, set the stability to 40 percent, and recorded the script in one session. I edit the audio in Audacity to remove long pauses. The whole production took about 90 minutes.
 
-## 3. Tiny software tools and browser extensions
+## 4. Automate delivery
 
-If you can write basic JavaScript, AI coding assistants make it practical to build micro-products without a full development team.
+The payment and delivery pipeline is fully automated:
 
-I built a browser extension that highlights price-history data on shopping sites. I used GitHub Copilot to write the content scripts and manifest file. I did not write every line from scratch; I described the feature in plain English, reviewed the generated code, and fixed the bugs it missed.
+- Customer buys on Gumroad.
+- Gumroad triggers a Zapier zap.
+- Zapier adds the customer’s email to a Notion database.
+- Zapier sends the download link and audio file via email.
 
-The extension is free with a $2.99 premium tier for price-drop alerts. It took about 20 hours to build and launch. It now earns between $80 and $120 per month with almost zero ongoing work, aside from occasional Chrome Web Store policy updates.
+I do not manually send anything. Stripe handles payouts to my bank account on a weekly schedule. I check the dashboard once a day to make sure the zap did not fail.
 
-## 4. Maintenance and the “passive” myth
+## 5. Drive traffic with evergreen content
 
-Nothing I have built is truly passive on day one. The honest reality is that AI removes the blank-page problem, but it does not remove the maintenance problem.
+I write 12 short articles per year that rank for specific problems my template solves. I use SurferSEO to generate content briefs and AI to draft the first version of each article. Each article takes me about 45 minutes to edit and publish instead of three hours.
 
-My honest limitation: AI-generated drafts often sound generic unless I heavily edit them. If I publish raw AI output, traffic drops after the first few weeks because readers bounce and search engines deprioritize thin content. I treat AI as a first-draft engine, not a publisher. That editing step is what makes the income durable, but it also means the work is front-loaded rather than effortless.
+The articles link to the Gumroad product page. Some of them bring in five to ten visitors per day consistently. At a 3.5 percent conversion rate, that traffic alone covers the cost of my AI subscriptions.
 
-## What I would do if starting over
+## The honest limitation
 
-I would
+This is not passive in the sense of “set it and forget it.” AI tools reduce production time, but they do not remove maintenance. I still answer customer questions, update the Notion template when Notion changes its API, and rewrite articles when search rankings drop. The income is recurring, but the work is front-loaded and then spread out in small maintenance tasks.
+
+If you expect to press a button and make money while sleeping, you will be disappointed.
