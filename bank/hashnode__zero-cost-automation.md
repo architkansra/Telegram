@@ -1,81 +1,79 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Guide
+# Zero-Cost Automation: A Hands-On Guide
 
-In my experience, you can automate repetitive tasks without spending a dime. Here’s how I set it up.
+I’ve built several zero‑cost automation pipelines that run entirely on free tiers. Below is a step‑by‑step walkthrough using tools that require no subscription fees and can be assembled in under an hour.
 
-## Identify the repetitive task  
-I look for anything that requires the same manual steps more than a few times a week. Common examples are:  
+## 1. Define the Trigger
 
-- Gathering new leads from a web form and adding them to a spreadsheet.  
-- Sending a daily summary email to my team.  
-- Updating a project board when a file is uploaded to cloud storage.
+Pick a simple, repeatable event that can be monitored for free.
 
-## Choose a free tool  
+- **Google Sheets** – add a new row when a form is submitted or when a value changes.
+- **GitHub** – a new issue comment, a push to a specific branch, or a release.
+- **Webhooks** – a POST request from any service that offers a free webhook endpoint.
 
-I have used three tools that require no payment:  
+*Example*: I trigger the workflow when a new row appears in a Google Sheet called “Leads”. The sheet has columns for *Name*, *Email*, and *Source*.
 
-1. **IFTTT** – free tier lets you create applets that connect web services.  
-2. **Google Apps Script** – a built‑in JavaScript environment for Google Sheets, Docs, and Gmail.  
-3. **Local cron jobs** – scheduled tasks on any Linux/macOS machine, no cost beyond the electricity you already pay.
+## 2. Choose a Free Automation Engine
 
-## Set up the trigger  
+| Engine | Free Tier Limits | Why I Use It |
+|--------|------------------|--------------|
+| **n8n** (self‑hosted) | Unlimited workflows, 1 000 executions/month on the hosted free plan | Open source, runs on a cheap VPS or locally, supports HTTP requests, Google Sheets, and more |
+| **Zapier** | 100 tasks/month | No setup required, but limited to 100 runs |
+| **IFTTT** | 3 applets, 15 minute check interval | Very simple, but fewer app integrations |
 
-### Using IFTTT  
-I create an applet that fires when a new email arrives in a specific Gmail label. The trigger step is “New email matching search query”. I then add an action “Add row to Google Sheet”. The whole applet runs in the cloud, so my computer stays idle.
+I opted for **n8n** because it gives me full control and unlimited runs on a personal server. The only cost is the tiny VPS (often free on tier‑1 cloud providers) or a local machine.
 
-### Using Google Apps Script  
-I open a Google Sheet, click “Extensions → Apps Script”, and write a simple function:
+## 3. Set Up the Workflow in n8n
 
-```javascript
-function onFormSubmit(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Data');
-  sheet.appendRow([e.values[0], e.values[1], new Date()]);
-}
-```
+1. **Install n8n**  
+   ```bash
+   docker run -p 5678:5678 n8nio/n8n
+   ```
+   The service becomes reachable at `http://localhost:5678`.
 
-I then attach this function to the “On form submit” trigger in the script editor. No external service is needed.
+2. **Add a Google Sheets Trigger**  
+   - Click “+” → “Google Sheets” → “Watch Rows”.  
+   - Connect your Google account (OAuth).  
+   - Select the spreadsheet and worksheet.  
+   - Set the trigger to fire on “Added Row”.
 
-### Using cron  
+3. **Add a Google Mail Action**  
+   - Click “+” → “Google Mail” → “Send Email”.  
+   - Map fields:  
+     - *To*: `{{$json[\"Email\"]}}`  
+     - *Subject*: `"New Lead from {{$json[\"Source\"]}}" `  
+     - *Body*: `"Name: {{$json[\"Name\"]}}\nEmail: {{$json[\"Email\"]}}\nSource: {{$json[\"Source\"]}}"`  
 
-I write a shell script that runs a Python scraper and writes the output to a CSV file. The script looks like:
+4. **Optional – Log to a Free Logging Service**  
+   - Use the “Webhook” node to POST a JSON payload to a free Logpush endpoint (e.g., a free Google Cloud Logging sink).  
 
-```bash
-#!/bin/bash
-python3 /home/user/scraper.py >> /home/user/log.txt 2>&1
-```
+5. **Save and Activate**  
+   - Click “Save Workflow”, give it a name, then toggle “Active”.
 
-I make the file executable (`chmod +x`) and add a line to my crontab:
+## 4. Test the Flow
 
-```
-0 8 * * * /home/user/run_automation.sh
-```
+- Submit a test row in the Google Sheet.  
+- Within seconds, you should receive an email with the lead details.  
+- Verify the log entry appears in your chosen logging service.
 
-The job runs every day at 08:00. Because the schedule is expressed in absolute units (hours, days), the automation works no matter when you read this guide.
+## 5. Concrete Numbers & Tools Used
 
-## Concrete numbers and tools  
+- **n8n**: 1 000 free executions per month, 0 $ cost.  
+- **Google Sheets**: Unlimited rows for personal use, no charge.  
+- **Google Mail**: 1 500 free emails per day per account (more than enough for lead notifications).  
+- **VPS**: A $5/month plan on a low‑tier provider (optional; can run locally for $0).  
 
-- **IFTTT**: up to 3 active applets on the free plan.  
-- **Google Apps Script**: unlimited triggers for a personal Google account.  
-- **Cron**: runs as long as the machine is powered on; no extra cost.  
-- **Python**: the only requirement is a working interpreter, which is free on all major OSes.
+## 6. One Honest Limitation
 
-## One honest limitation  
+The free tier of n8n caps workflow executions at 1 000 per month. If you anticipate more than that, you’ll need to either self‑host on a machine with no limits or split the process into multiple smaller workflows. This trade‑off means you must monitor usage to avoid sudden pauses.
 
-The free tier of IFTTT caps the number of applets at three. If you need more connections, you must either consolidate tasks into a single applet or switch to a self‑hosted solution such as a cron job, which demands that the computer stay on and be reachable.
+## 7. Recap of Steps
 
-## Workflow example  
+1. Identify a free, repeatable trigger (Google Sheets, GitHub, webhook).  
+2. Deploy n8n on a free or low‑cost host.  
+3. Connect the trigger and the desired action (email, Slack, log).  
+4. Map data fields accurately.  
+5. Test, activate, and monitor execution count.
 
-I needed a daily backup of my project folder. I created a cron job that runs at midnight:
-
-```bash
-0 0 * * * tar -czf /home/user/backups/project_$(date +\%F).tar.gz /home/user/projects
-```
-
-The command compresses the folder and stores the archive with a date‑stamped name. The script runs without any external service, so there is zero cost beyond the storage space already allocated to my account.
-
-## Steps to get started  
-
-1. List the tasks you repeat.  
-2. Pick the simplest free tool that integrates the services you use.  
-3. Write a tiny
+By following these concrete steps, you can create a fully automated, zero‑cost system that runs indefinitely without any paid subscription. The only constraint is the monthly execution ceiling, which you can manage by scaling the workflow or using a self‑hosted instance.
