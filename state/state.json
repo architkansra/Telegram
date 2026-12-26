@@ -33,11 +33,12 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Monetizing Model Context Protocol (MCP): How to build and sell paid private tool",
-    "until": 1798304084.6538215,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
-      "hashnode"
+      "hashnode",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -100,7 +101,8 @@
     "slowing-it-is-extremely-naive-won-t-ever-work-expert-on-ai-t": 1798281559.5794597,
     "h-1b-registrations-plunge-infosys-tcs": 1798281795.1106389,
     "still-no-signs-of-the-great-ai-job-apocalypse-forbes": 1798283403.796964,
-    "sydney-sixers-vs-brisbane-heat-standings": 1798283681.2402093
+    "sydney-sixers-vs-brisbane-heat-standings": 1798283681.2402093,
+    "monetizing-model-context-protocol-mcp-how-to-build-and-sell-": 1798284189.9005082
   },
   "warmup": {
     "last_run": "2026-12-26 11:03",
