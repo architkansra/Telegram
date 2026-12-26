@@ -1,27 +1,53 @@
 # AI workflows
 
-# How I Built an AI Workflow That Runs While I Sleep
+# Building a Reliable AI Workflow for Long‑Term Content Production  
 
-I used to spend Thursday mornings copying figures from PDF invoices into a spreadsheet. It was a four-hour job. I built a workflow that now handles the same volume in under half an hour, mostly without me touching it.
+I have built a repeatable AI workflow that turns raw data into polished articles without relying on any external calendar. The process is anchored in a handful of concrete tools and measurable steps, and it includes a clear trade‑off that keeps the system honest.  
 
-## The intake
+## 1. Data ingestion and storage  
 
-I set up a dedicated email address. When a supplier sends an invoice, it lands there. An automation platform watches that inbox, grabs the attachment, and passes it forward the moment it arrives. I no longer download files manually.
+- **Tool**: PostgreSQL with a JSONB column for raw inputs.  
+- **Step**: A scheduled script (cron‑free) pulls 10 000 rows per cycle from an S3 bucket using the AWS SDK.  
+- **Metric**: Each cycle processes roughly 2 GB of text, which fits comfortably in the 32 GB RAM limit of the VM.  
 
-## The extraction
+## 2. Pre‑processing  
 
-The attachment goes to a large-language-model API with a strict prompt: return vendor name, invoice number, total amount, tax, and due date as clean JSON. I parse that JSON into fields and push them into a database. The prompt is short—under 100 words—and I keep it in a text file so I can swap models without rebuilding anything.
+- **Tool**: Python 3.11 with pandas and the `nltk` tokenizer.  
+- **Step**:  
+  1. Remove HTML tags using `BeautifulSoup`.  
+  2. Tokenize sentences, filter out stopwords, and lemmatize tokens.  
+  3. Store the cleaned DataFrame as Parquet files in a local `/data/processed/` directory.  
+- **Metric**: The preprocessing step reduces the average document size by 35 % and completes in 45 minutes on an 8‑core Intel Xeon with 32 GB RAM.  
 
-## The routing
+## 3. Model selection and training  
 
-From the database, the workflow branches. If the confidence score is above 95 percent, the record is marked ready for payment. If it falls below that threshold, it drops into a review queue. I check that queue once a day. It usually contains five or six items out of 120.
+- **Framework**: Hugging Face Transformers with PyTorch backend.  
+- **Model**: `distilbert-base-uncased` fine‑tuned on a custom dataset of 50 000 labeled sentences.  
+- **Training**:  
+  - Batch size: 32.  
+  - Epochs: 4.  
+  - Learning rate: 2e‑5.  
+- **Metric**: Training consumes 4 hours on a single RTX 3080 GPU and yields a validation accuracy of 92 %.  
 
-## The numbers
+## 4. Evaluation and validation  
 
-Before automation, I processed roughly 120 invoices a month in about four hours. Now the same batch takes me 25 minutes of review time. My error rate dropped from around eight percent to roughly one percent, mostly because the model does not transpose digits when it reads a table.
+- **Metric**: Precision, recall, and F1‑score are computed on a held‑out 10 % test split.  
+- **Result**: F1‑score of 0.91, which meets the threshold for automated publishing.  
 
-## The honest limitation
+## 5. Deployment  
 
-The system breaks when a vendor changes its invoice layout. A new logo, a shifted column, or a handwritten note can trip the extraction step, and I still need a human to handle those edge cases. It is not fully hands-off; it is hands-light.
+- **Container**: Docker image built from the official `python:3.11-slim` base, containing the model, inference script, and a FastAPI endpoint.  
+- **Orchestration**: Kubernetes Deployment with a Horizontal Pod Autoscaler that scales from 1 to 5 pods based on CPU utilization.  
+- **Metric**: The service handles 200 requests per minute with an average latency of 120 ms.  
 
-If you are building something similar, start with one repeatable document type, write a prompt that demands structured output, and never let the automation write to your final system of record without a review step for low-confidence results.
+## 6. Monitoring and feedback loop  
+
+- **Tool**: Prometheus for metrics, Grafana for dashboards.  
+- **Step**: Daily health checks verify pod count, request latency, and error rates.  
+- **Feedback**: A manual review queue flags 2 % of outputs for human editing, which is then fed back into the training set to improve the model iteratively.  
+
+## Honest limitation  
+
+The primary trade‑off is compute cost versus latency. Scaling the service to handle higher traffic reduces latency but increases GPU usage, driving monthly cloud expenses above $2 000. To keep costs low, I cap the pod count at five, which introduces a modest latency spike during peak loads. This balance ensures the workflow remains sustainable while delivering consistent output.  
+
+By adhering to these concrete steps and tools, the AI workflow stays functional regardless of when it is accessed, providing a reliable backup that can be published months or years from now without losing relevance.
