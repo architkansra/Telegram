@@ -1,15 +1,13 @@
 # Online earning basics
 
-# Online Earning Basics
+## Online Earning Basics: A Practical Guide
 
-I started by setting up a simple spreadsheet to log every dollar I make, using Google Sheets to track clicks, sign‑ups, and payouts.  
+I have built a reliable online income by treating each task as a small business transaction. My starting point was a freelance writing gig on a well‑known marketplace, where I set my rate at $12 per 500 words and used the platform’s built‑in invoicing tool.
 
-My first income source is Amazon Associates. I write niche blog posts and embed product links. Each sale brings about $0.15 on average, and I aim for at least 20 sales a month.  
+First, I created profiles on three platforms: Upwork, Fiverr, and a niche marketplace for graphic design. For each profile I verified my email, uploaded a clear headshot, and wrote a concise description that listed my skills and the specific services I offered. I defined my rates: $15 per hour on Upwork, $30 per logo on Fiverr, and $200 per custom illustration on the niche site. I also linked a PayPal account to each platform to receive payments directly.
 
-I also take freelance writing gigs on Upwork. I charge $15 per 500‑word article and typically complete four pieces a week, which adds roughly $60 to my monthly total.  
+Second, I set up a simple workflow. I manage all client communication through a dedicated Gmail address, schedule appointments in Google Calendar, and track every invoice, payment method, and net earnings in a Google Sheet. The sheet includes columns for project title, platform, rate, hours worked, fees deducted, and final payout. I allocate five hours each weekday to browse new listings, submit tailored proposals, and deliver completed work within the agreed deadline.
 
-On the micro‑task side, I use Amazon Mechanical Turk. I complete 100 tasks daily that pay $0.02 each, netting around $2 per day. I receive all payments through PayPal and withdraw to my bank every two weeks.  
+Third, the numbers speak to the sustainability of this model. In a typical month I complete eight projects: three writing assignments, two logo designs, two illustrations, and one translation job. After platform fees, my net earnings average around $400, which covers my essential expenses while allowing me to reinvest in skill development.
 
-The main trade‑off is income variability. Some weeks I earn more than $100, while others fall below $20, so I must budget carefully and rely on the spreadsheet to smooth cash flow.  
-
-These concrete steps — tracking in a spreadsheet, leveraging affiliate links, setting clear rates on freelance platforms, and completing consistent micro‑tasks — form a reliable foundation for anyone starting out with online earnings.
+The main limitation I have encountered is the fluctuation of client demand. During slower periods the flow of new gigs decreases, causing my income to dip. To mitigate this, I diversify across platforms and keep a reserve of savings to bridge gaps, accepting that short‑term earnings may be lower than the average.
