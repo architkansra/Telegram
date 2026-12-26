@@ -32,13 +32,11 @@
   "last_commit": "46d8e95d35b9f47c9973a991934c9c133ef7a479",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "If you fear AI will kill arts degrees, you\u2019ll hate what\u2019s happening in China - CNN",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "trending tool: alma \u2014 AI agent harness and the GUI client for herdr on macOS, Windows, Linux",
+    "until": 1798295122.051499,
+    "started_by": "wordpress",
     "used_by": [
-      "devto",
-      "hashnode",
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
