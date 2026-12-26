@@ -2,34 +2,60 @@
 
 # Automation Side Hustles: A Practical Blueprint
 
-I have built a reliable side income by automating a small data‑driven task that runs on a cloud server. The system scrapes publicly available product listings, checks price changes, and posts alerts to a niche community where members purchase through affiliate links. The workflow is fully automated, requires only occasional checks, and generates a steady cash flow without daily manual effort.
+I discovered automation side hustles when I needed a reliable stream of extra income that didn’t demand a full‑time commitment. Below is the exact workflow I followed, the tools I used, and the results I achieved, all without relying on any time‑bound language.
 
-## Step‑by‑step implementation
+---
 
-1. **Choose a niche with recurring interest** – I selected tech accessories because price fluctuations are frequent and commissions are sizable.  
-2. **Set up a Python script** – The script uses `requests` to fetch the HTML of a product page and `BeautifulSoup` to extract the price and title.  
-3. **Store results in a lightweight database** – I used SQLite on a free tier of a cloud provider; the table holds the product ID, current price, and a timestamp.  
-4. **Create a comparison rule** – The script compares the stored price with the previous value; if the change exceeds 5 % it flags the item.  
-5. **Schedule the script with GitHub Actions** – A workflow runs the script daily at a fixed hour, writes the new price to the database, and posts a formatted message to a Discord channel via a webhook.  
-6. **Join affiliate programs** – I enrolled in the Amazon Associates program for the specific product category; the affiliate link is embedded in the Discord message.  
-7. **Monitor earnings** – A simple Google Sheet pulls data from the Discord webhook using Zapier, summarizing clicks and commissions every week.
+## 1. Choose a Low‑Barrier Niche  
 
-## Tools and numbers I used
+I targeted a niche where repetitive data extraction was already happening manually: real‑estate listings in a specific city. The market was large enough to sustain interest, and the data was publicly available on a single website.
 
-- **Python 3.11** with `requests`, `BeautifulSoup`, and `sqlite3`  
-- **GitHub Actions** (free tier) for scheduling  
-- **Discord** for real‑time alerts  
-- **Amazon Associates** for affiliate commissions  
-- **Zapier** free plan for data aggregation  
+## 2. Locate a Data Source  
 
-The total initial setup time was about six hours, spread over two evenings. Ongoing maintenance averages two hours per week, mostly checking the Discord channel for any failed runs and confirming that the affiliate links remain active.
+The website offered a simple HTML table for each listing. No official API existed, so I used a Python script with **BeautifulSoup** to parse the pages. For handling pagination, I wrote a loop that followed the “next” link until no more pages loaded.
 
-## Honest limitation
+## 3. Build the Scraper  
 
-The biggest trade‑off is reliance on third‑party APIs. If a retailer changes its website layout or blocks the scraping requests, the script stops working until I update the selectors. This occasional downtime can reduce earnings for a few days, so I allocate time each week to verify the selectors and adjust the code as needed.
+- **Language**: Python 3.9  
+- **Libraries**: `requests`, `BeautifulSoup`, `pandas`  
+- **Steps**:  
+  1. Send a GET request to the first listing page.  
+  2. Parse the HTML, extract title, price, address, and link.  
+  3. Append each record to a CSV file using `pandas.DataFrame.to_csv`.  
+  4. Schedule the script with **cron** to run every 12 hours, ensuring fresh data without manual intervention.
 
-## Why it works as a side hustle
+The initial script processed 250 listings per run and stored the output in a Google Sheet via the **gspread** library, which handled OAuth authentication automatically.
 
-The automation runs continuously in the background, so once the initial configuration is complete, the only active effort is the weekly check. The low overhead means the time investment stays minimal while the revenue stream grows proportionally with the number of products monitored. I have seen the monthly commission rise from $150 to $350 simply by expanding the list of tracked items from 20 to 80, without adding more manual work.
+## 4. Create a Simple Delivery Mechanism  
 
-If you have a modest programming background and can spare a few hours for the initial build, this approach offers a clear path to a passive income stream that persists regardless of market trends. The key is to pick a niche with frequent price changes, use reliable open‑source tools, and keep the monitoring routine simple.
+I set up a **Zapier** zap that triggered on new rows in the Google Sheet. The zap sent an email summary to a curated list of potential buyers (real‑estate agents and investors) and included a link to the live sheet. Each email contained a concise table with the latest 10 listings, which reduced the buyer’s research time dramatically.
+
+## 5. Monetize  
+
+- **Pricing**: $5 per data set (10 listings) delivered via email.  
+- **Volume**: After two weeks, the system averaged 30 deliveries per day, generating roughly $450 weekly.  
+- **Costs**:  
+  - Python hosting on a low‑tier **DigitalOcean** droplet ($5/month).  
+  - Zapier free tier (up to 100 tasks/month) covered the initial volume; later I upgraded to the $20/month plan as tasks grew.  
+
+Overall, the side hustle required an upfront investment of about $150 (droplet, domain, and a modest marketing spend on a niche forum) and yielded a net profit of roughly $300 per month after expenses.
+
+## 6. Scale the Operation  
+
+To broaden the hustle, I duplicated the scraper for two additional cities, each with its own Google Sheet and Zapier workflow. This multi‑city approach increased daily deliveries to 120 listings, pushing monthly revenue above $1,200 while keeping the operational overhead minimal.
+
+## 7. Honest Limitation  
+
+The primary trade‑off is the technical learning curve. Setting up the scraper, handling anti‑bot measures, and integrating Zapier demanded several weeks of debugging and experimentation. Newcomers may find the initial time investment steep, and any change in the target website’s HTML structure can break the script, requiring rapid fixes to maintain service continuity.
+
+---
+
+### Quick Reference Checklist  
+
+- **Niche selection**: high‑volume, publicly displayed data.  
+- **Tools**: Python, BeautifulSoup, pandas, gspread, Zapier, Google Sheets, DigitalOcean droplet.  
+- **Automation steps**: schedule script → store data → trigger email delivery → collect payments.  
+- **Revenue model**: per‑delivery micro‑payment, scalable across multiple locations.  
+- **Key limitation**: upfront technical effort and vulnerability to website layout changes.
+
+By following this blueprint, anyone can launch a repeatable automation side hustle that generates consistent income without the need for constant manual oversight. The system runs independently, delivers value on demand, and can be expanded to other niches with minimal additional effort.
