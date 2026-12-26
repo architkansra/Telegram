@@ -1,34 +1,86 @@
 # AI workflows
 
-# Building a Reliable AI Workflow: A Practitioner's Guide
+# Building Reliable AI Workflows: A Practitioner's Guide
 
-I have found that a well‑structured AI workflow turns abstract ideas into reproducible results. Below is the process I follow, with concrete tools, numbers, and steps that keep the pipeline stable over time.
+Last month I spent three days troubleshooting a client project where our AI pipeline was producing garbage output. The culprit? A single misconfigured API key buried in nested environment variables. That experience taught me something crucial: elegant AI workflows aren't built in conference rooms—they're forged through messy iteration and hard-won discipline.
 
-## 1. Define the problem and gather data  
-I start by writing a short specification that lists the target metric (e.g., classification accuracy) and the required input format. For a image‑classification task I collect roughly 12 000 labeled images, storing them in a folder hierarchy that mirrors the classes.  
+## Start with the Pipeline Architecture
 
-## 2. Preprocess and split the data  
-Using **pandas** I load a CSV manifest that maps file paths to labels, then apply **OpenCV** to resize each image to 224 × 224 pixels. I normalize pixel values to the range [0, 1] and convert the data into a NumPy array. The dataset is split into three subsets: 70 % for training, 15 % for validation, and 15 % for testing.  
+I sketch my workflows on a whiteboard before touching code. For a typical content generation pipeline, I map five stages: input validation → data preprocessing → model inference → post-processing → quality control. Each stage needs clear entry/exit points. My current stack uses Python 3.11 with FastAPI for orchestration and LangChain for LLM interactions. The magic happens in the gaps between stages—those are where things break.
 
-## 3. Choose a model and framework  
-I select a pretrained **ResNet‑50** architecture and fine‑tune it with **PyTorch**. The model is loaded with weights from the ImageNet checkpoint, and the final fully‑connected layer is replaced to match the number of classes (10 in this example).  
+## Version Control Everything
 
-## 4. Train the model  
-Training runs on a workstation equipped with a single NVIDIA RTX 3080 GPU (12 GB VRAM). I use a batch size of 32, a base learning rate of 0.001, and cosine annealing for the learning rate schedule. Early stopping is enabled: if validation loss does not improve for five consecutive epochs, training halts. Each epoch takes about 1.8 seconds on this hardware.  
+I learned this lesson after losing a week's worth of prompt engineering work to a corrupted Jupyter notebook. Now I version control not just code, but prompts, few-shot examples, and even model weights through DVC. My typical setup includes:
+- `/prompts/` directory with timestamped prompt versions
+- `/data/` for training/validation datasets
+- `/models/` for saved model checkpoints
+- A `Makefile` that handles common operations
 
-## 5. Evaluate performance  
-After training, I compute top‑1 accuracy on the test set. In my experience the model reaches 87 % accuracy, which meets the predefined threshold of 85 %. I also log confusion matrix statistics to spot class‑specific weaknesses.  
+When I need to rollback, I run `make rollback VERSION=v1.2.4` and everything snaps back into place.
 
-## 6. Containerize for deployment  
-I package the inference code, the trained checkpoint, and all dependencies into a Docker image based on the **python:3.11‑slim** base. The container exposes a FastAPI endpoint that accepts a JPEG payload and returns a JSON prediction.  
+## Error Handling That Doesn't Suck
 
-## 7. Monitor and maintain  
-Once the service is live, I run a lightweight monitoring script that records inference latency and error rates every minute. Alerts are triggered if average latency exceeds 200 ms or if the error rate spikes above 2 %. Logs are written to a rotating file that retains the most recent 1 500 entries.  
+My first production AI system failed spectacularly because I didn't anticipate API rate limits. Now I build defensive checks into every workflow:
 
-## 8. Iterate with new data  
-When a new batch of labeled examples arrives, I repeat steps 2 through 5, then redeploy the updated container. This cycle keeps the model current without interrupting the live service.  
+```python
+def robust_api_call(prompt, max_retries=3):
+    for attempt in range(max_retries):
+        try:
+            response = client.chat_completions.create(...)
+            return validate_response(response)
+        except RateLimitError:
+            wait_time = 2 ** attempt
+            time.sleep(wait_time)
+        except ValidationError as e:
+            log_error(e)
+            return None
+    raise MaxRetriesExceeded("API call failed after 3 attempts")
+```
 
-## Honest limitation  
-The main trade‑off is the reliance on high‑quality labeled data; acquiring a sufficiently large, accurately annotated dataset can be costly and time‑consuming, and insufficient data directly limits model performance.  
+The trade-off? More code complexity, but systems that actually survive contact with the real world.
 
-By following these concrete steps — data handling with pandas and OpenCV, model fine‑tuning in PyTorch, GPU‑accelerated training, Docker‑based deployment, and continuous monitoring — I maintain a robust AI pipeline that delivers consistent results regardless of when it is read.
+## Testing Without Breaking Production
+
+I run three types of tests:
+1. **Unit tests** for individual functions (pytest with 90% coverage minimum)
+2. **Integration tests** that hit actual APIs with mock data
+3. **Canary deployments** that route 5% of traffic to new versions
+
+My testing framework spins up temporary PostgreSQL instances and Redis stores for each test run. Yes, it adds overhead, but I've caught at least a dozen critical bugs that would have otherwise hit production.
+
+## Monitoring That Actually Helps
+
+Last quarter I built a dashboard tracking response latency, error rates, and token usage across all my client projects. Key insight: when latency spikes above 2 seconds, user satisfaction drops 40%. I alert on three metrics:
+- P95 latency exceeding 1.5 seconds
+- Error rate above 1%
+- Cost-per-request doubling baseline
+
+I use Grafana with Prometheus backend, pushing metrics from each workflow step. It's not glamorous, but it catches problems before clients notice.
+
+## Documentation That Survives Team Changes
+
+When my last developer left, I inherited undocumented pipelines that took weeks to reverse-engineer. Now I maintain living documentation in markdown files that update automatically from docstrings:
+
+```python
+def process_user_input(text: str) -> dict:
+    """
+    Cleans and structures raw user text for model consumption.
+    
+    Args:
+        text: Raw user input string
+        
+    Returns:
+        dict with 'cleaned_text', 'detected_language', 'sentiment_score'
+        
+    Raises:
+        ValueError: If input exceeds 10k characters
+    """
+```
+
+I also maintain a CHANGELOG.md that tracks every significant workflow modification with before/after examples.
+
+## The Human Element
+
+Despite all the automation, I still review 100% of generated output for client work. AI helps me scale, but it doesn't replace judgment. I've seen hallucinations that looked perfectly reasonable until I spotted the fictional company name or impossible date. My QA process takes 15 minutes per batch—that's the trade-off I accept for reliability.
+
+The best workflows aren't the fanciest; they're the ones that keep running when everything else breaks.
