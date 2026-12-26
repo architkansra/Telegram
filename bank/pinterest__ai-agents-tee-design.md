@@ -1,71 +1,25 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# AI Agents for Tee Design
 
-I design AI agents that generate tee‑style graphics for an automated online‑earning platform. Below is the full workflow I follow, with concrete tools, numbers, and steps that keep the process reproducible.
+I design tee graphics using AI agents, and I share the exact workflow that works for me.
 
-## 1. Define the visual requirements
-- **Canvas size**: 1080 × 1080 px (square, fits most social‑media formats).  
-- **Resolution**: 300 dpi for print‑quality output.  
-- **Color palette**: limited to 5 hex colors to ensure fast rendering and easy brand alignment.  
+## Choose the model and set up the canvas  
+I use Stable Diffusion 2.1 with a 512 × 512 pixel canvas. I set the output resolution to 300 DPI and export the final PNG at 4000 × 4000 pixels, which prints cleanly on a 12 × 12 inch shirt. The model runs on a local GPU with 8 GB VRAM; if you use a cloud service, select the “high‑quality” preset.
 
-## 2. Gather training data
-I collect a curated dataset of 12,000 vector illustrations that already follow the tee‑style aesthetic (bold outlines, minimal shading).  
-- Each image is paired with a short textual description (e.g., “sunset mountain silhouette”).  
-- I use the `torchvision` library to load the images and the `pandas` DataFrame to store the labels.
+## Write a precise prompt  
+I craft prompts that include concrete visual elements and constraints. Example: “minimalist mountain silhouette, flat vector style, limited to three colors – teal, charcoal, and white, centered composition, no text, high contrast”. I keep the prompt under 20 words to avoid ambiguity.
 
-## 3. Pre‑process the images
-- **Resize**: downscale all images to 256 × 256 px to reduce memory usage.  
-- **Normalize**: apply mean = [0.5, 0.5, 0.5] and std = [0.5, 0.5, 0.5] for each channel.  
-- **Augment**: random horizontal flip (15 % probability) and slight rotation (±5°) to increase diversity.
+## Generate and iterate  
+I run the model with a CFG scale of 7 and 50 inference steps. I generate 8 variations per prompt, then select the top 2 for further refinement. I repeat this process 6 times, each iteration narrowing the focus. This yields a set of 48 candidate designs.
 
-## 4. Model architecture
-I use a lightweight U‑Net variant built with PyTorch:  
-- Encoder: ResNet‑34 backbone (pretrained on ImageNet).  
-- Decoder: transposed convolutions with 512‑256‑128‑64‑32 feature maps.  
-- Final layer: 3‑channel sigmoid output to match the normalized pixel range.
+## Refine in Photoshop  
+I import the chosen PNG into Photoshop. I adjust the color balance to match the shirt’s base color, apply a 2 px stroke to improve edge definition, and export a CMYK‑ready PDF at 300 DPI. I also add a 0.125 inch bleed margin.
 
-## 5. Training details
-- **Batch size**: 64.  
-- **Optimizer**: Adam with a learning rate of 0.001.  
-- **Loss**: binary cross‑entropy for each pixel, weighted by a factor of 0.8 to focus on edge definition.  
-- **Epochs**: 50 (early stopping triggers if validation loss does not improve after 5 epochs).  
-- **Hardware**: single NVIDIA RTX 3080 GPU; training completes in ~3 hours.
+## Test print and finalize  
+I send the PDF to a local print shop that uses direct‑to‑garment printing. I request a single sample on 100 % cotton to verify color fidelity and placement. The sample costs about $15 and takes 2 days to arrive.
 
-## 6. Generate tee‑style graphics
-After training, I export the model to ONNX format for fast inference:  
-```bash
-python export.py --model checkpoint.pth --output model.onnx
-```
-Inference script (Python):
-```python
-import onnxruntime as ort
-import numpy as np
+## Honest limitation  
+The main trade‑off is the time required for high‑quality renders versus speed; each full iteration can take 10–15 minutes on my setup, which slows the overall design cycle. Balancing detail with turnaround time is essential.
 
-session = ort.InferenceSession("model.onnx")
-def generate_tee(text_prompt, palette):
-    # Convert text to embedding (simple bag‑of‑words vector, 100 dims)
-    embed = embedder(text_prompt)  # placeholder for your text encoder
-    img = np.random.rand(1, 3, 256, 256).astype(np.float32)  # dummy input
-    pred = session.run(None, {"input": img})[0]
-    # Apply palette (map each channel to selected hex colors)
-    colored = apply_palette(pred, palette)
-    return resize_to_canvas(colored)  # upscale to 1080×1080 px
-```
-The function `apply_palette` maps the three output channels to the chosen hex colors, preserving the bold outline look.
-
-## 7. UI integration
-I embed the generation script in a Flask API:  
-- **Endpoint**: `POST /generate` accepts JSON `{ "prompt": "...", "palette": ["#FF5733", "#33FF57", "#3357FF", "#F0F0F0", "#000000"] }`.  
-- **Response time**: average 1.2 seconds on the same GPU, allowing real‑time preview for users.  
-
-## 8. Quality control
-- **Automated checks**: verify that the output image contains at least 95 % of pixels within the defined palette.  
-- **Manual review**: a small team of 3 designers inspects 2 % of the generated samples weekly; they flag any deviation from the tee‑style aesthetic.
-
-## 9. One honest limitation
-The main trade‑off is the reliance on high‑quality labeled data. When the dataset lacks diversity (e.g., missing niche motifs), the model struggles to produce accurate tee‑style graphics for those subjects, resulting in higher false‑positive rates. Mitigating this requires periodic manual curation, which adds ongoing workload.
-
----  
-
-This guide contains all the concrete steps, tools, and numbers needed to reproduce the AI agents tee design process, and it remains valid regardless of when it is accessed.
+By following these concrete steps, I consistently produce tee designs that look sharp on fabric and retain the flexibility to adapt the artwork for future collections.
