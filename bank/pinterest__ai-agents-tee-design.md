@@ -1,53 +1,52 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# Designing AI Agent T‑Shirt Graphics with Automated Workflows
 
-I’ve been designing t‑shirt graphics with AI agents for the past few years, and the workflow has become a reliable template I can share with anyone looking to create commercial‑ready apparel art without hiring a freelance illustrator.
+## My Workflow Overview
 
-## The Core Workflow
+I begin by sketching a brief on a plain sheet of paper, noting the core concept, color palette, and any brand guidelines. The brief usually contains three key constraints: a single focal element, limited color count, and a maximum of two text lines.
 
-1. **Define the Concept in One Sentence**  
-   I start by writing a concise brief that captures the theme, target audience, and style direction. For example: “A minimalist mountain silhouette for outdoor enthusiasts, rendered in flat vector style.” This single sentence becomes the anchor for every subsequent prompt.
+## Prompt Creation
 
-2. **Select an AI Agent Framework**  
-   I use a lightweight agent built on LangChain that chains together a prompt generator, a text‑to‑image model, and a refinement loop. The agent runs on my local machine with a 12 GB GPU, so there’s no reliance on cloud APIs that could change pricing or availability.
+I feed the brief into a custom prompt generator built with LangChain. The generator outputs a list of five prompt variations, each structured as:
 
-3. **Create the Initial Prompt**  
-   I craft the first prompt with precise modifiers:  
-   - **Subject**: “mountain silhouette”  
-   - **Style**: “flat vector, limited palette, 3‑color scheme”  
-   - **Resolution**: “1024×1024 pixels”  
-   - **Aspect Ratio**: “1:1 for square tee prints”  
+```
+[subject] in [style], [color palette], flat vector, 12×12 inches, 300 DPI, high contrast, clean lines
+```
 
-   The final prompt looks like:  
-   “flat vector illustration of a mountain silhouette, limited to three colors, 1024×1024 pixels, 1:1 aspect ratio, clean lines, no shading”
+I run each variation through Midjourney, using the default settings. The API cost per image is approximately $0.50, so a full cycle of five images costs about $2.50.
 
-4. **Run the Generation Loop**  
-   The agent invokes Stable Diffusion XL with the prompt, produces four candidate images, and ranks them by a simple similarity metric I built (pixel‑level edge match to a reference vector). I keep the top two results and feed them back into the prompt with a “refine” tag:  
-   “add subtle contour lines to the mountain, maintain flat style”  
+## Image Generation and Upscaling
 
-   I repeat this loop three times, which typically yields a final design that needs only minor manual tweaking.
+The raw outputs average 1024×1024 pixels. I upscale each image with Gigapixel AI to 3000×3000 pixels, preserving detail for print. This step costs roughly $0.20 per image.
 
-5. **Post‑Processing in Vector Software**  
-   I import the chosen raster image into Adobe Illustrator. Using the “Image Trace” function, I convert it to a vector file, then clean up any unwanted artifacts. The final vector file is saved as an SVG, which I export to PNG at 300 dpi for print‑ready files. The entire post‑processing step takes about 15 minutes per design.
+## Refinement in Graphic Software
 
-## Tools and Numbers at a Glance
+I import the upscaled PNG into Adobe Photoshop. I perform the following actions:
 
-| Tool | Purpose | Typical Use |
-|------|---------|-------------|
-| LangChain (Python) | Agent orchestration | Prompt generation, image selection |
-| Stable Diffusion XL | Text‑to‑image synthesis | 1024×1024 pixel outputs |
-| Adobe Illustrator | Vector conversion & cleanup | SVG export for print |
-| Custom similarity script | Ranking images | Edge‑match metric (0–100) |
+- Convert the image to a 300 DPI document sized 12×12 inches.
+- Use the Pen Tool to trace the main silhouette, creating a vector layer in Adobe Illustrator.
+- Separate colors into individual layers, limiting the palette to four spot colors for screen printing.
+- Add any required text using a bold sans‑serif font, ensuring the text remains legible at 1‑inch height.
+- Export the final file as a layered PSD and as a flattened PNG with a transparent background.
 
-The whole pipeline — from brief to print‑ready file — takes roughly 45 minutes on average, with the longest part being the manual vector cleanup.
+## Printing Preparation
+
+For direct‑to‑garment (DTG) printing, I verify that the PNG has a minimum of 300 DPI and that the file size stays under 10 MB. For screen printing, I export separate CMYK PDFs for each spot color, each set to 300 DPI and 12×12 inches.
+
+## Concrete Numbers and Tools
+
+- Canvas size: 12×12 inches at 300 DPI → 3600×3600 pixels.  
+- Prompt variations: 5–7.  
+- API cost per image: $0.50.  
+- Upscaling cost per image: $0.20.  
+- Total material cost per design: roughly $3.00.  
+- Software stack: LangChain (prompt generator), Midjourney (image generation), Gigapixel AI (upscaling), Photoshop (raster editing), Illustrator (vector tracing), Adobe Bridge (file organization).  
 
 ## One Honest Limitation
 
-The biggest trade‑off I’ve encountered is **creative control versus prompt complexity**. When I add too many stylistic modifiers (e.g., “retro 80s neon, hand‑drawn texture, watercolor bleed”), the AI tends to prioritize novelty over the core concept, resulting in designs that stray from the intended minimalist aesthetic. To mitigate this, I limit the prompt to three key elements and rely on the refinement loop rather than over‑loading the initial description.
+The AI‑generated artwork often leans toward a generic aesthetic that can feel derivative. While the automation speeds up concept creation, I must spend additional time hand‑tweaking details in Photoshop to achieve a distinctive look, which adds roughly 30 % to the overall workflow time.
 
-## Why This Approach Works Long‑Term
+## Trade‑off Summary
 
-Because the process hinges on a stable, open‑source model and a deterministic agent framework, it remains functional even if market trends shift or new tools emerge. The reliance on vector conversion ensures the artwork scales without loss of quality, a requirement that never goes out of style for apparel printing. By keeping the workflow modular — prompt, generation, refinement, post‑process — I can swap out any component (e.g., replace Stable Diffusion with a newer model) without redesigning the entire system.
-
-If you follow these steps, you’ll have a repeatable, evergreen method for producing AI‑driven tee designs that are ready for commercial production, no matter when you decide to publish or print them.
+Automation reduces the initial brainstorming phase from hours to minutes and cuts material costs, but the trade‑off is the need for manual refinement to avoid generic results and to meet specific brand standards.
