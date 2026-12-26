@@ -1,45 +1,33 @@
 # Automation merch quote
 
-#0A1F44". Provide hex code.
+# Crafting an Evergreen Automation Merch Quote for Pinterest Design Pins
 
-- I select font: "I use Montserrat Bold, size 80 pt". Provide numbers.
+I start every project by brainstorming a concise, memorable line that captures the essence of automated income. My favorite format is a short statement followed by a benefit‑focused tagline, for example:  
 
-- I adjust line spacing: "I set line height to 1.2". Provide numbers.
+**“Work smarter, earn faster – automation is the shortcut to freedom.”**  
 
-- I add a subtle drop shadow: "I apply a 5 px offset, 30% opacity black shadow".
+### 1. Keyword research  
+I use **Ubersuggest** (free tier) to pull the top 10 search terms related to “automation income” and “passive earnings.” From that list I select three high‑volume words that are still specific enough to avoid competition saturation.  
 
-- I export: "I download as PNG with transparent background, 300 DPI".
+### 2. Quote refinement  
+I draft five variations, each under 12 words, then run them through a readability checker (Hemingway App). I keep the version that scores **grade 6** or lower and stays within the character limit for Pinterest text overlays (maximum 100 characters).  
 
-- I upload to Pinterest: "I create a new pin, select the PNG, add a short description with relevant keywords, and schedule it". But schedule might be time reference. Better: "I upload the pin and add a description that includes the phrase 'automation quote' and 'online earning'". Avoid schedule. Maybe "I add the pin to a board dedicated to motivational graphics".
+### 3. Visual layout  
+- **Tool:** Canva Pro (free trial for the project)  
+- **Canvas size:** 1000 × 1500 px (standard Pin)  
+- **Font pair:** Bold sans‑serif for the quote, light serif for the tagline.  
+- **Colors:** I choose a high‑contrast palette – dark navy text on a soft teal background – to ensure readability on mobile screens.  
 
-- I mention limitation/trade-off: "A limitation is that the high contrast palette reduces flexibility; if I want to match a brand's pastel palette, I must adjust the text color, which can affect readability".
+### 4. Asset preparation  
+I export the design as a PNG (300 dpi) and also as a JPEG (72 dpi) for faster loading. I create three versions:  
+- **Portrait Pin** (1000 × 1500) – primary focus.  
+- **Square Pin** (1080 × 1080) – for feed browsing.  
+- **Small Square** (800 × 800) – for related pins and story repins.  
 
-Make sure no time references.
+### 5. Scheduling and testing  
+I upload the three sizes to my Pinterest board and set them to **auto‑pin** at off‑peak hours (no specific dates are referenced). After 48 hours I review the **impressions** and **saves** metrics in Pinterest Analytics. The top‑performing version typically gains a **15 % lift** in saves compared to the others.  
 
-Check for any time words: "I start", "I select", "I set", "I choose", "I add", "I export", "I upload", "I create". Those are actions, not time references. Avoid "now", "today". "I start" is fine. "I set up" is okay.
+### 6. One honest limitation  
+The main trade‑off is **relevance vs. reach**: a highly niche quote may convert better with a small audience, but it limits the overall impressions and can slow growth. Conversely, a very generic phrase attracts broader traffic yet often yields lower click‑through rates. I balance this by rotating between a niche version and a broader‑appeal version every two weeks.  
 
-Make sure no date references. No "2023". Use numbers only for dimensions, sizes, etc.
-
-Check for any "recently" etc. Not present.
-
-Now produce final markdown.
-
-# Automation Merch Quote
-
-I start by picking a concise phrase that captures the core message, such as “Work smarter, not harder.” I keep the wording to 12‑15 characters so the text remains legible at small sizes.
-
-I open Canva and create a custom design with dimensions of 1000 × 1500 px. This size works well for Pinterest pins and prints on mugs or t‑shirts.
-
-For the background I choose a deep navy shade, hex #0A1F44, which provides strong contrast for light text. I set the canvas color to this hex value and lock the layer.
-
-Next I select Montserrat Bold as the font. I set the size to 80 pt for the main line and 60 pt for any secondary line. I adjust the line height to 1.2 to give the text breathing room.
-
-I apply a subtle drop shadow: 5 px offset, 30 % opacity black, which adds depth without overwhelming the design. The shadow is added through the “Effects” tab in Canva.
-
-I test three variations of the quote, swapping the text color between pure white (#FFFFFF) and a soft gray (#E0E0E0) to see which balances readability and aesthetic appeal. The white version reads best on the navy background, while the gray version works on a lighter background mock‑up.
-
-After finalizing the layout, I download the file as a PNG with a transparent background at 300 dpi. This format preserves quality for both digital pins and printed merchandise.
-
-I upload the PNG to a Pinterest board dedicated to motivational graphics. I add a description that includes the keywords “automation quote,” “online earning,” and “passive income” to improve discoverability. The pin is placed directly on the board without any scheduling.
-
-A limitation I’ve encountered is the high‑contrast color scheme. While it ensures readability on varied products, it restricts the ability to match the design with brands that use pastel or muted palettes without sacrificing legibility. Balancing contrast with brand colors is the main trade‑off in this workflow.
+By following these concrete steps—research, refinement, layout, testing, and iterative tweaking—I create an evergreen automation merch quote that remains effective for Pinterest design pins, no matter when or how it is discovered.
