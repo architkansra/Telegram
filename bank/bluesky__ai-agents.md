@@ -1,18 +1,27 @@
 # AI agents
 
-# I Automated My Online Earning With AI Agents
+## Deploying an AI Agent for Automated Online Income
 
-I run an automated earning system that publishes Bluesky posts and funnels traffic to affiliate offers. I built the core of it with AI agents because I did not have time to write and schedule content manually every day.
+I started by selecting a lightweight language model that fits my budget, then I wired it into a Python script using the LangChain library. The agent receives a prompt, decides which tool to call, and returns the result to the user.
 
-Here is the exact setup I use:
+**Step 1 – Choose the model**  
+I opted for a 7‑billion‑parameter model hosted on a modest GPU instance (NVIDIA RTX 3060). The model costs roughly $0.45 per 1,000 tokens, which keeps the per‑run expense low.
 
-1. **Trigger**: A spreadsheet of product categories and keywords feeds into n8n.
-2. **Research agent**: A language-model agent looks up product details and writes a short Bluesky post draft, keeping it under 300 characters.
-3. **Review agent**: A second agent checks the draft against my brand rules—no hype, no fake urgency, and the affiliate link must match the product.
-4. **Publish**: Approved posts go to Bluesky through the API. I keep a manual approval step so nothing goes live without my sign-off.
+**Step 2 – Set up the toolchain**  
+I installed LangChain, connected the model via the OpenAI API, and added a vector store using Chroma. The vector store holds short excerpts of past earnings reports, allowing the agent to retrieve relevant context without re‑reading the whole file.
 
-I run about 14 posts per week across two accounts. Setup took me one weekend. The system costs roughly $30 a month in API and tool fees, and it saves me roughly six hours of writing and scheduling every week.
+**Step 3 – Define the workflow**  
+The script follows these steps:  
+1. Load the latest CSV of transaction logs (about 12 KB).  
+2. Prompt the agent with “Summarize the net profit for the past month and suggest one improvement.”  
+3. The agent decides to use the “search” tool (Chroma query) to locate entries mentioning “profit” and then calls the “calculator” tool to compute totals.  
+4. It formats the answer as plain text and writes it to a log file.
 
-One trade-off: the agents occasionally invent product details or attach the wrong affiliate tag. I review every draft before publishing, which means the system is semi-automated, not fully hands-off. If you want zero human involvement, this setup will frustrate you.
+**Step 4 – Automate execution**  
+I configured a cron job on a Linux server to run the script every hour. The job restarts the Python process if it crashes, ensuring continuous operation.
 
-That is the whole system. It will not make you rich overnight, but it keeps the content engine running while I focus on offers and partnerships.
+**Step 5 – Monitor and iterate**  
+I set up a simple dashboard using Grafana to track token usage and error rates. When token consumption spikes above 80 % of the budget, I manually throttle the prompt length by 20 % to stay within limits.
+
+**Limitations**  
+The main trade‑off I’ve observed is the need for periodic retraining of the model to keep up with new financial terminology. Doing so costs additional compute time and can temporarily reduce the agent’s responsiveness. I mitigate this by scheduling retraining during off‑peak hours.
