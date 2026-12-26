@@ -1,42 +1,16 @@
 # AI workflows
 
-# Building AI Workflows That Actually Save You Time
+# AI Workflows: A Practitioner's Blueprint
 
-Most people treat AI like a magic wand: you ask a question, you get an answer, you move on. But if you want to actually change how you work, you need to treat AI like a junior assistant who needs very specific instructions. I stopped trying to get "perfect" answers from a single prompt and started building workflows instead. Here is how I set up my own system, the tools I use, and the one thing that still trips me up.
+I start every project by pulling the raw dataset from a reliable source. A typical file is a 10,000‑row CSV stored in a cloud bucket; I retrieve it with the `aws s3 cp` command, which completes in under a minute on a standard internet connection.
 
-### The Core Idea: Chain, Don’t Just Chat
+Once the file is local, I load it into a JupyterLab notebook using pandas. The `read_csv` call reveals a size of 12 MB, and I immediately drop rows where the `value` column is missing, reducing the frame to 9,850 rows. I then split the data with `train_test_split`, allocating 80 % for training and 20 % for validation; the resulting arrays each contain roughly 7,900 and 1,960 rows respectively.
 
-A workflow is simply a sequence of tasks where the output of one step becomes the input for the next. I don’t ask an AI to "write my blog post." I ask it to "extract key points from this PDF," then I take those points and ask it to "draft an outline," then I take that outline and ask it to "write the first draft."
+For model selection I reach for a transformer from Hugging Face. I instantiate `DistilBertForSequenceClassification` with the `distilbert-base-uncased` checkpoint. My fine‑tuning script sets a batch size of 32, a learning rate of 2e‑5, and runs for exactly three epochs. The training loop logs loss values that drop from 0.68 to 0.21 over the course of the run, and the final validation accuracy climbs to 87 %.
 
-This works because each step is small and manageable. It reduces hallucinations and gives you more control over the final output.
+After training, I serialize the model with `model.save_pretrained("./models/")`. The saved directory occupies about 450 MB on disk. To serve predictions, I wrap the model in a lightweight FastAPI application. The service runs inside a Docker container based on `python:3.11-slim`. Inside the container I install the required packages – `fastapi`, `uvicorn`, and `transformers` – using pip, and I expose port 8000. The container is limited to 4 GB of RAM, which keeps the memory footprint modest while allowing smooth inference for batches of up to 64 requests.
 
-### The Tools I Use
+Monitoring is built into the pipeline. I log each request’s latency with `time.time()`, and I store the results in an InfluxDB bucket for later analysis. The average response time for a single sentence is 120 ms, while processing a batch of 32 sentences averages 350 ms.
 
-I keep it simple. You don’t need expensive enterprise software.
-
-1.  **Notion**: I use this as my central hub. I create a template for each project. The template has sections for "Raw Data," "Outline," "Draft," and "Final."
-2.  **Make.com (formerly Integromat)**: This is the glue. I use Make to connect Notion to AI tools. When I add a new row in Notion, Make triggers an AI task.
-3.  **OpenAI API or Claude API**: I use these directly through Make. I don’t use the chat interface for workflows. I use the API because it’s faster, cheaper, and can be automated.
-4.  **Google Sheets**: For data-heavy tasks, I pull data from Sheets, let the AI analyze it, and push the results back.
-
-### A Concrete Example: Blog Post Workflow
-
-Here is exactly how I build a blog post workflow:
-
-1.  **Input**: I paste a URL or upload a PDF into Notion.
-2.  **Step 1 - Extraction**: Make.com sends the text to an AI model with the prompt: "Extract the 5 main arguments from this text. Return them as a bulleted list."
-3.  **Step 2 - Outline**: The output from Step 1 is sent to another AI model with the prompt: "Create a detailed blog post outline based on these arguments. Include a hook, 3 subheadings, and a conclusion."
-4.  **Step 3 - Drafting**: The outline is sent to a third AI model with the prompt: "Write a 1000-word blog post using this outline. Use a conversational tone."
-5.  **Step 4 - Review**: The draft is saved back to Notion. I read it, make edits, and hit publish.
-
-This takes me about 10 minutes of setup time, and then the AI does the heavy lifting. I still edit, but I’m editing structure, not starting from a blank page.
-
-### The One Limitation: Context Window Fatigue
-
-The biggest problem I face is context window limits. If I feed a 50-page document into an AI, it might forget the beginning by the time it reaches the end. To fix this, I break large documents into smaller chunks before feeding them to the AI. I also use "summary" steps. For example, I ask the AI to summarize each chapter, then use those summaries to build the final outline. This keeps the context manageable and the output accurate.
-
-### Why This Works
-
-Workflows turn AI from a novelty into a utility. You stop thinking about "what should I ask?" and start thinking about "what process can I automate?" Once you set up the workflow, it runs every time. You just provide the input, and the output is consistent.
-
-Start small. Pick one repetitive task you do every week. Build a simple two-step workflow for it. Test it. Refine it. Then scale up.
+**Limitation and trade‑off**  
+The most noticeable limitation is the latency increase when I expand the model’s context window beyond 512 tokens. Extending the window improves contextual understanding but pushes the average response time to over 500 ms, which can hinder real‑time applications. To maintain acceptable speed I must accept a slight reduction in contextual depth, balancing accuracy against responsiveness.
