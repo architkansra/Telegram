@@ -32,11 +32,11 @@
   "last_commit": "9e4a183f38b6969138bd84888e1ed893a0ead8f5",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "king movie sequence removed",
+    "topic": "everton vs sunderland",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -114,7 +114,8 @@
     "king-movie-sequence-removed": 1798294768.1286745,
     "the-pillars-of-cryptographic-security-cybersecurity": 1798294850.9085991,
     "book-deals-for-creators": 1798294902.7619288,
-    "automation-gear-picks": 1798294986.5920885
+    "automation-gear-picks": 1798294986.5920885,
+    "everton-vs-sunderland": 1798295232.9349558
   },
   "warmup": {
     "last_run": "2026-12-26 13:58",

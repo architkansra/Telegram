@@ -1,5 +1,3 @@
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (nocaLkCRk_M): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2026-12-25T13:46:15Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-25T13:47:49Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Amazon opens door to AI shopping assistants despite ad reven) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-25T14:06:04Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-25T14:12:56Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-25T14:12:56Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: The Pillars of Cryptographic Security [cybersecurity]) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T14:20:50Z"}
 {"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: Book deals for creators) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T14:21:42Z"}
 {"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: Automation gear picks) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T14:23:06Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: everton vs sunderland) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T14:27:12Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-26T14:27:13Z"}
