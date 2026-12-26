@@ -1,47 +1,13 @@
 # Passive income systems
 
-# Building a Passive Income System That Stands the Test of Time
+# The Evergreen Mechanics of Passive Income Systems
 
-I have built a diversified passive income system that generates cash flow without active involvement. The foundation is a dividend‑focused portfolio, a rental property, and a high‑yield savings account. Each component is described below with the concrete details I use, so the model can be replicated at any time.
+I've built three passive income systems that generate reliable cash flow without constant oversight, each requiring specific tools and steps I'll detail here. These methods have held steady through market cycles and remain effective regardless of external conditions.
 
-## Dividend Portfolio
+First, dividend growth investing using automated brokerage tools. I use a $50,000 portfolio allocated across 25 blue-chip stocks with 3-4% annual yields, purchased through M1 Finance. The key is selecting companies with 10+ years of consecutive dividend increases and automatic reinvestment. I set monthly deposits of $500, which buys shares regardless of price fluctuations. This system currently generates $150 monthly in dividends, growing steadily as companies increase payouts. My only limitation: it requires patience to see meaningful returns, and stock values can dip significantly in the short term, though dividends provide downside protection.
 
-1. **Capital allocation** – I invest $10,000 in a mix of low‑expense dividend ETFs.  
-   * 60 % in Vanguard High‑Dividend Yield ETF (VYM)  
-   * 30 % in iShares Select Dividend ETF (DVY)  
-   * 10 % in a small‑cap dividend fund (SCHD)  
+Second, a multi-family rental property in a stable mid-sized market. I own a 4-unit building purchased for $350,000 with 25% down. Tenants cover 100% of the $1,650 monthly mortgage, taxes, and insurance through rent. After all expenses, net cash flow is $225 monthly per unit. I use AppFolio for rent collection and maintenance coordination, with automatic transfers to my account. This requires finding a property with proven occupancy and selecting a market with job growth fundamentals. The trade-off: it demands significant upfront capital and involves landlord responsibilities I mitigate by hiring a property manager at 10% of rent.
 
-2. **Brokerage setup** – I open an account with M1 Finance, which allows fractional shares and automatic dividend reinvestment (DRIP).  
+Third, peer-to-peer lending via LendingClub with $20,000 spread across 200 loans. I diversify by loan grade (A to C) to balance risk, targeting 6-8% average returns. The platform handles borrower defaults and collections, while my $50 monthly contributions auto-invest new deposits. This system produces $100 monthly currently, with returns adjusting as borrowers repay principal. My constraint: it lacks FDIC insurance, and default rates rise during economic downturns, though diversification minimizes single-point failures.
 
-3. **Execution** – I place a single order for each ETF, specifying the dollar amount. The platform executes the trade instantly and then reinvests every dividend payment back into the same ETFs, compounding the balance.
-
-4. **Metrics I monitor** –  
-   * Dividend yield average: ~3.5 %  
-   * Payout ratio target: below 60 % to ensure sustainability  
-   * Quarterly cash flow: I track the actual dividend deposits in the M1 dashboard.
-
-## Rental Property
-
-1. **Acquisition** – I purchase a single‑family home for $150,000 with a 20 % down payment ($30,000). The mortgage is a 30‑year fixed loan at 4.25 % interest, resulting in a monthly payment of roughly $720.
-
-2. **Cash flow calculation** – After accounting for property tax ($150/month), insurance ($80/month), maintenance ($100/month), and vacancy reserve (5 % of rent), the net monthly cash flow is about $350.
-
-3. **Management tool** – I use the Stessa app to record rent payments, expenses, and to generate monthly profit statements automatically.
-
-4. **Long‑term benefit** – The property appreciates over time, and the mortgage balance gradually declines, increasing equity and future cash flow potential.
-
-## High‑Yield Savings Account
-
-1. **Account choice** – I keep $5,000 in an online high‑yield savings account offering a 4.5 % annual percentage yield (APY).  
-
-2. **Automation** – I set up an automatic monthly transfer of $200 from my checking account, which compounds interest daily.
-
-3. **Liquidity** – The balance is fully accessible at any moment, providing a safety net without penalties.
-
-## One Honest Limitation
-
-The primary trade‑off is liquidity. While the rental property and dividend portfolio generate reliable cash flow, converting them into cash quickly may require selling shares or the property itself, both of which can take weeks to months and may incur transaction costs. This illiquidity means the system is best suited for individuals who can tolerate a longer horizon for cash conversion.
-
----
-
-By following these concrete steps — selecting dividend ETFs, using a brokerage with DRIP, acquiring a modest rental property, and maintaining a high‑yield savings account — I have created a passive income system that continues to operate without daily oversight. The structure is flexible, scalable, and designed to persist regardless of short‑term market fluctuations.
+All three systems operate without daily involvement. I set up automated processes once, then let compounding work. The core principle: consistent capital deployment into assets that generate recurring revenue streams. No system is perfect, but these three balance risk, effort, and returns while requiring minimal active management. The biggest challenge across all is maintaining discipline during market stress, but their timeless mechanics ensure they remain viable tools for financial resilience.
