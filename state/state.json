@@ -4,8 +4,8 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798249751.8130684,
-    "article": 1798249886.9020367,
+    "social": 1798280270.9844189,
+    "article": 1798280325.9245746,
     "devto": 1798276593.6077607,
     "bluesky": 1798276593.6077607,
     "hashnode": 1798275871.123579,
@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "46d8e95d35b9f47c9973a991934c9c133ef7a479",
+  "last_commit": "51d0bf3fe16e7fcaff4c480a20fd9f69486d1fa1",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Fear among doctors after AI found to abandon medical advice as patients push back - The Guardian",
@@ -200,8 +200,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "129b6a5b63f27aee",
-      "3b1222385572ea1f",
       "5580765a459b9cb9",
       "a8e1897fdc22ecca",
       "4e715444143278cd",
@@ -219,7 +217,9 @@
       "bc4327cadb6f8718",
       "f10fbb3277f5e0ab",
       "c67bca3892801229",
-      "9a6a4504ce4dd8b7"
+      "9a6a4504ce4dd8b7",
+      "61aff9404225b2b2",
+      "fdd3618ffc432432"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -349,30 +349,28 @@
   "today": {
     "date": "2026-12-26",
     "counts": {
-      "social": 1,
-      "article": 1,
+      "social": 2,
+      "article": 2,
       "pinterest": 1,
       "medium": 1
     },
     "posted": {
-      "article": 1
+      "article": 2
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-26T01:51:26Z"
+      "article": "2026-12-26T10:18:45Z"
     }
   },
-  "heartbeat": 1798264305.40615,
+  "heartbeat": 1798279864.7175333,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798254849.795289,
     "telegraph": 1798210305.4570854,
     "stars_paid_media": 1798213378.7358007,
     "bluesky": 1798216422.0201545,
-    "telegram_channel": 1798257903.694978,
-    "social": 1798265077.213637,
-    "article": 1798265535.2143426
+    "telegram_channel": 1798257903.694978
   }
 }
