@@ -36,7 +36,8 @@
     "until": 1798295122.051499,
     "started_by": "wordpress",
     "used_by": [
-      "wordpress"
+      "wordpress",
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -98,10 +99,10 @@
     "if-you-fear-ai-will-kill-arts-degrees-you-ll-hate-what-s-hap": 1798273480.2554483
   },
   "warmup": {
-    "last_run": "2026-12-26 07:43",
-    "spent": 8,
-    "queue_posts": 2,
-    "bank_posts": 0
+    "last_run": "2026-12-26 08:33",
+    "spent": 28,
+    "queue_posts": 8,
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,
