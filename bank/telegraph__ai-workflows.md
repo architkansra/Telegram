@@ -1,15 +1,26 @@
 # AI workflows
 
-## Building Reliable AI Workflows
+# Designing Robust AI Workflows
 
-I begin each project by writing a clear problem statement in a Jupyter notebook, using pandas for data exploration and matplotlib for quick visual checks. I keep the notebook organized with markdown cells that explain each step, and I version the whole directory with Git, committing after each functional milestone.
+I build AI workflows that move data from raw files to production models with repeatable steps.
 
-For model selection I browse the Hugging Face hub, often picking a transformer such as "distilbert-base-uncased". I clone the repository, install the 🤗 Transformers and Datasets libraries, and create a requirements.txt file that pins versions 4.35.0 and 2.14.0 respectively. I then write a training script in Python that uses the 🤗 Trainer API, sets a batch size of 32, a learning rate of 5e-5, and runs for 3 epochs. To cut training time I enable mixed‑precision with the `--fp16` flag, which on my four A100 GPUs reduces wall‑clock time by roughly 40 % while keeping memory usage under 12 GB per GPU.
+## Data ingestion  
+I write Python scripts that use pandas to read CSV files from an S3 bucket, drop rows with missing values, and write the cleaned data to a PostgreSQL table. A typical run processes 150,000 rows in under 30 seconds and writes to a table with 200 columns.
 
-After training I evaluate the model on a held‑out validation set, recording metrics such as accuracy 0.87 and F1‑score 0.84. I log these numbers to a CSV file and also push them to a lightweight monitoring dashboard built with Grafana and Prometheus, which queries the metrics every 30 seconds. To ensure reproducibility I containerize the inference service with Docker, using a base image of python:3.11‑slim, copying the model directory, installing the pinned dependencies, and exposing port 8000. The Dockerfile includes a HEALTHCHECK that pings the /health endpoint; if the response latency exceeds 200 ms the container is automatically restarted by the orchestrator.
+## Feature engineering  
+I apply scikit‑learn’s ColumnTransformer inside a Docker container to encode categorical columns with one‑hot encoding and scale numeric columns with StandardScaler. The transformer is serialized with joblib and versioned alongside the code.
 
-Deployment follows a CI/CD pipeline defined in GitHub Actions. On each push I run linting with flake8, execute unit tests with pytest, and build the Docker image. The image is then pushed to a private registry, and a Kubernetes manifest applies the deployment to a namespace with resource limits: 2 CPU cores and 8 GiB RAM. I configure horizontal pod autoscaling based on CPU utilization, targeting a 70 % average load.
+## Model training  
+I train an XGBoost model with a maximum depth of 8, using 80% of the cleaned data for training and 20% for validation. Training time on a single GPU node is about 5 minutes for the full dataset. I log each experiment’s parameters and metrics in MLflow, which stores them in a remote PostgreSQL database.
 
-A concrete limitation I accept is the trade‑off between model size and compute cost. Larger transformer variants give higher accuracy but require up to 8 GPU‑hours per epoch, driving cloud expenses above my budget. To stay within financial constraints I deliberately cap model parameters at 125 million, which reduces inference latency to under 150 ms per request while still delivering satisfactory performance for most use cases.
+## Model registration  
+After training, I export the model as an ONNX file, tag the Git commit with a version number, and push the artifact to a model registry. The registry maintains a JSON manifest that maps version numbers to the ONNX file location.
 
-Overall, the workflow hinges on disciplined version control, reproducible containerization, automated testing, and continuous monitoring. By adhering to these concrete steps and being honest about the cost‑performance trade‑off, I produce AI services that remain reliable long after the initial launch.
+## Deployment  
+I containerize the inference service with FastAPI and expose it via a Kubernetes Deployment. Concurrency limits are set to 100 requests per second, and horizontal pod autoscaling scales the pods based on CPU usage. Latency is monitored with Prometheus; the target 95th‑percentile latency is 200 ms per request.
+
+## Automation  
+Apache Airflow DAGs orchestrate each step, triggering the ingestion script, the feature‑engineering container, the training job, and the deployment pipeline. Each DAG task logs its start and end timestamps to a central log store for auditability.
+
+## Limitation  
+The primary trade‑off is latency versus accuracy: optimizing for lower latency often requires simplifying the model or reducing feature complexity, which can degrade predictive performance. Balancing these competing goals demands careful tuning and manual oversight.
