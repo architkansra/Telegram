@@ -2,25 +2,36 @@
 
 # Freelancing with AI Agents
 
-I run a solo freelance practice that leverages AI agents to handle repetitive client work. By automating tasks such as data entry, draft generation, and basic customer support, I can focus on higher‑value activities like strategy and creative design.
+I have been freelancing for over a decade, and in the past two years I have integrated AI agents into my workflow to handle repetitive coding tasks, documentation, and data processing. By delegating these steps to well‑crafted prompts and tooling, I can take on more clients without sacrificing quality.
 
-## Choosing the right toolset  
+**Setting up the agent**  
+I start by selecting a large language model via the OpenAI API, using the GPT‑4 endpoint. My typical prompt template includes a clear role description, a concise task statement, and a list of required output formats. For example:  
 
-I built my primary agent on the LangChain framework using Python 3.11. The agent runs inside a 4‑vCPU cloud VM with 16 GB RAM, and I store its memory in a PostgreSQL database. For communication, I use Notion for task tracking, Stripe for invoicing, and Zapier to connect the agent to email and Slack channels.
+- **Role**: “You are a senior full‑stack developer with 10 years of experience in Node.js and PostgreSQL.”  
+- **Task**: “Generate a REST endpoint that accepts JSON input, validates it with Joi, and returns a 200 response with the processed data.”  
+- **Format**: “Return only the code in a single markdown block, no explanations.”  
 
-## Defining the workflow  
+I run the prompt through a LangChain agent that chains the LLM with a Python script for unit testing. The script executes `pytest` on the generated code and returns a pass/fail flag. If the test fails, I adjust the prompt and retry, iterating until the agent produces a passing suite.
 
-1. **Identify repeatable tasks** – I list every activity that takes under 30 minutes and occurs more than five times per month. Examples include drafting proposal outlines, summarizing meeting notes, and updating spreadsheets.  
-2. **Create a prompt template** – I write a concise system prompt that tells the agent to “respond in a professional tone, limit replies to 150 words, and ask clarifying questions when needed.” I store the template in a version‑controlled file.  
-3. **Integrate tools** – Using LangChain’s OpenAI API wrapper, I connect the agent to the OpenAI GPT‑4 model. I also add a Python script that pulls client data from a Google Sheet, processes it, and pushes the result back to the sheet.  
-4. **Test with sample clients** – I run the agent on three mock projects, logging each request and response. I verify that the output meets quality standards before offering it to real clients.  
+**Tools and rates**  
+My toolkit includes:  
 
-## Pricing and scaling  
+- **GitHub Copilot** for inline suggestions, reducing manual typing by roughly 30 % on average.  
+- **Postman** for manual API testing of the agent’s output, consuming about 2 hours per client project.  
+- **Docker** containers that isolate the agent’s execution environment, ensuring consistent behavior across client machines.  
 
-I charge $45 per hour for the human oversight portion of each project, while the AI‑driven work is billed at a flat rate of $15 per 100 tasks completed. In the first month, the agent handled 1,200 tasks, which translated to an additional $180 in revenue without extra hours logged. My overall weekly workload dropped by roughly eight hours, allowing me to take on two more clients without increasing my total billable time.
+I bill $55 per hour for my services, and I typically allocate 15 hours per week to client work, 5 hours to prompt refinement, and 3 hours to quality assurance. This workflow lets me deliver a full stack application in under three weeks, which translates to roughly $9,900 per project.
 
-## One honest limitation  
+**Concrete steps I follow**  
 
-The main trade‑off is the need for careful prompt engineering; the agent can misinterpret ambiguous client requests, resulting in occasional corrections that consume manual time. To mitigate this, I set a rule that any response flagged as “needs review” must be examined by a human before delivery.
+1. **Gather requirements** – I request a brief specification from the client, usually a 200‑word description.  
+2. **Define the prompt** – I write a concise prompt that tells the agent the desired language, framework, and output format.  
+3. **Run the agent** – Using a LangChain script, I send the prompt to the LLM, capture the code, and store it in a Git repository.  
+4. **Automated testing** – A Python script compiles the code, runs unit tests, and reports coverage. I accept the output only if coverage exceeds 85 % and all tests pass.  
+5. **Review and refine** – I manually inspect the generated code for logical errors, then request a refined prompt if needed.  
+6. **Deploy** – I containerize the application with Docker, push the image to a client‑provided registry, and provide deployment instructions.
 
-By following these concrete steps and using the specific tools listed, freelancers can integrate AI agents into their practice while maintaining quality and profitability.
+**Limitation and trade‑off**  
+The main trade‑off is the need for human oversight: AI agents can generate syntactically correct but logically flawed code, especially when dealing with edge cases or unfamiliar libraries. I must spend additional time reviewing and correcting the output, which reduces the net billable hours. Balancing speed and accuracy means I often charge a premium for the extra verification step.
+
+By treating AI agents as collaborative partners rather than replacements, I have expanded my service offerings while maintaining the high standards my clients expect. The process is repeatable, scalable, and, most importantly, timeless.
