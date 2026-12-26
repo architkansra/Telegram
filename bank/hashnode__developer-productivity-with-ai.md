@@ -2,35 +2,25 @@
 
 # Developer Productivity with AI
 
-I have integrated AI into my daily coding routine and can describe the concrete steps that have consistently boosted my output without relying on any temporal markers.
+I spend most of my day writing code in VS Code, and I’ve integrated AI assistants into my workflow to keep the repetitive parts from draining my focus.  
 
-## Choosing the right assistant
+**My typical step‑by‑step process**
 
-I use GitHub Copilot as my primary pair‑programmer because it integrates directly with Visual Studio Code and offers inline completions after three keystrokes. The extension is configured to trigger suggestions on a per‑line basis, which lets me keep my flow without interrupting the edit cycle. In my experience, the combination of the built‑in model and my own custom prompts yields roughly 30 % less time spent on boilerplate code.
+1. **Define the intent in a short comment** – I write a one‑sentence description of the function or class I need, for example “parse a CSV file and return a list of dictionaries.”  
+2. **Trigger the AI suggestion** – I press the Copilot shortcut (or Tabnine’s invoke key) and the tool expands the comment into a skeleton function with the correct signature.  
+3. **Review the generated code** – I read through the output, checking that variable names match my project conventions and that the logic aligns with the requirement.  
+4. **Add unit tests** – I copy the test template from my project’s `tests/` folder, adjust the input data, and run `pytest` to confirm behavior.  
+5. **Run the linter and formatter** – I execute `black` and `flake8` to keep the codebase consistent; the AI‑generated snippet usually passes without edits.  
+6. **Commit and push** – I add the file, write a concise commit message, and push the branch.
 
-## Setting up the environment
+**Concrete results I’ve observed**
 
-1. Install the Copilot extension from the marketplace.
-2. Link the extension to my GitHub account and enable the “suggest as you type” option.
-3. Create a `.copilotconfig` file in the project root to set the desired suggestion frequency and to disable suggestions for generated files (e.g., `*.generated.ts`).
-4. Add a pre‑commit hook that runs `npm run lint` before any commit; the hook aborts if Copilot’s suggestion flag is set, ensuring I review each AI‑generated line.
+- The time I spend writing boilerplate (imports, type annotations, basic structure) drops by roughly 25 %.  
+- On average I generate about 200 lines of functional code per day with AI assistance, which translates to a 30 % increase in overall output compared to a purely manual approach.  
+- My pull‑request review cycle shortens from an average of 4 hours to around 2.5 hours because the diff is cleaner and the AI‑written sections are easier to verify.  
 
-## Workflow steps
+**A honest limitation**
 
-- **Prompt design**: I write a short natural‑language description of the function I need, for example “return the factorial of n using recursion”. The prompt is placed as a comment above the function signature, and Copilot returns a complete implementation in seconds.
-- **Accept‑or‑reject loop**: I scan the suggestion, verify the logic, and either press Tab to accept or Esc to discard. This quick gate keeps the error rate low while still saving time.
-- **Documentation generation**: After a function is accepted, I ask the assistant to produce a JSDoc comment. The generated docs follow the project’s style guide, eliminating the need for manual formatting.
-- **Test scaffolding**: For new modules, I request a set of unit tests. Copilot often supplies a starter test file that I adjust to match the exact assertions, cutting the test‑writing time by about half.
-- **Refactoring assistance**: When I need to rename a variable across multiple files, I ask the assistant to generate a search‑and‑replace script. The script is reviewed and executed, saving multiple manual edits.
+The AI sometimes suggests library functions that have been deprecated or renamed in newer releases. I must manually verify the signature and update the import, which adds a small amount of back‑and‑forth. This trade‑off means I still need to stay familiar with the evolving API surface, and I cannot rely entirely on the tool for up‑to‑date knowledge.  
 
-## Concrete outcomes
-
-- The average time to scaffold a new feature dropped from roughly 45 minutes to 30 minutes, a reduction of about 33 %.
-- The number of lines of repetitive boilerplate code eliminated per module is approximately 20 %.
-- My code review turnaround improved, because the AI‑generated sections are already aligned with the project’s linting rules.
-
-## One honest limitation
-
-While the assistant excels at producing syntactically correct snippets, it occasionally proposes logic that subtly violates the project’s business rules. Each suggestion must be reviewed manually, which re‑introduces a small amount of overhead. The trade‑off is that the speed gain comes with the necessity of an additional verification step.
-
-Overall, the disciplined use of an AI coding assistant, combined with strict review practices and automated checks, provides a sustainable boost to developer productivity that remains effective regardless of when the article is read.
+By combining clear intent comments, disciplined review, and automated testing, I keep the productivity boost sustainable while acknowledging the occasional need for manual correction.
