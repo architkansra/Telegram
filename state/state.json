@@ -32,11 +32,11 @@
   "last_commit": "d3b702fe4127ae58266be6f182a24a2a6657bf8a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI girlfriends vs Sophie Rain: After earning $121m, OnlyFans creator blames artificial intelligence for losing revenue - Livemint",
+    "topic": "AI threats reshape cyber insurance as banks seek wider cover - The New Indian Express",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -88,7 +88,8 @@
     "nagaland-lottery-result": 1798253669.548294,
     "free-coffee-for-anyone-who-doesn-t-ask-discuss": 1798257525.9085908,
     "iran-threatens-us-ai-infrastructure-if-war-resumes-what-is-a": 1798262373.3445628,
-    "ai-girlfriends-vs-sophie-rain-after-earning-121m-onlyfans-cr": 1798262632.4958613
+    "ai-girlfriends-vs-sophie-rain-after-earning-121m-onlyfans-cr": 1798262632.4958613,
+    "ai-threats-reshape-cyber-insurance-as-banks-seek-wider-cover": 1798262856.1098776
   },
   "warmup": {
     "last_run": "2026-12-26 04:43",
