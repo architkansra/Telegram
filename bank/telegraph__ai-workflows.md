@@ -1,39 +1,46 @@
 # AI workflows
 
-# Building Reliable AI Workflows
+". Use first-person.
 
-I design AI workflows that take raw data and turn it into a production‑ready model, using a repeatable pipeline that I can run whenever the system needs updating.
+Make sure not to use "today". Also no "currently". Maybe "I design my pipeline" is okay.
 
-## Data ingestion  
-I pull roughly 5 GB of log files each day from an S3 bucket using the AWS CLI. The files are renamed with a UUID and stored as Parquet, which preserves column types and reduces size by about 70 % compared to CSV.
+Let's write:
 
-## Storage and versioning  
-All processed Parquet files are written to a dedicated S3 prefix and tracked with DVC. Each commit records the data hash, so I can reproduce exactly which version of the dataset produced a given model.
+"# AI Workflows"
 
-## Preprocessing  
-I run a Python script that uses pandas for small batches and PySpark for larger ones. The script cleans missing values, normalizes timestamps to UTC, and extracts categorical features with one‑hot encoding. The output is a single Parquet file that feeds directly into the training step.
+Then paragraph: "I start by version‑controlling my code in a Git repository, committing each functional change with a clear message." No time references.
 
-## Feature engineering  
-I employ Featuretools to automatically generate interaction features from the cleaned dataset. The tool runs for about 12 minutes on a 4‑core VM and produces a feature matrix with 250 columns, which I validate with a quick correlation check before proceeding.
+Then step list:
 
-## Model training  
-I experiment with XGBoost and a small PyTorch neural net. Hyperparameter tuning is done with Optuna, using 30 trials and a maximum depth limit of 6 for the tree model. Training on a single NVIDIA RTX 3080 takes roughly 45 minutes and yields a validation AUC of 0.89 for the XGBoost model.
+1. "I create a dedicated branch for each experiment, then merge back after validation."
+2. "I write a data‑preprocessing script in Python using Pandas, loading raw CSV files and outputting a normalized Parquet file; the script processes 2 million rows in under 5 minutes on a 4‑core CPU."
+3. "I define the model architecture in PyTorch, using a ResNet‑50 backbone and a custom classification head; the total parameter count is 23 million."
+4. "I launch training on a GPU node that has 24 GB of VRAM; each epoch takes 12 seconds and I run for 100 epochs, which consumes roughly 20 hours of compute time."
+5. "I log metrics such as loss, accuracy, and learning rate to Weights & Biases, where I track over 10 k data points per run."
+6. "I containerize the environment with Docker, basing the image on the official PyTorch image and adding the required dependencies; the resulting image is 1.8 GB."
+7. "I schedule the training job with a cron‑style trigger in GitHub Actions, which pulls the latest code, builds the Docker image, and starts the container on the GPU node."
 
-## Containerization  
-After training, I export the model artifact and its dependencies into a Docker image based on python:3.11‑slim. The Dockerfile installs the exact versions of xgboost, torch, and all required libraries, then sets the entrypoint to a Flask API that serves predictions on a /predict endpoint.
+Include limitation/trade-off: "The trade‑off I accept is higher compute expense; reducing batch size speeds up iteration but lowers GPU utilization, extending total training time."
 
-## CI/CD pipeline  
-My code lives in a GitHub repository. A GitHub Actions workflow triggers on every push to the main branch. Steps include:  
-1. Linting with flake8.  
-2. Running unit tests with pytest.  
-3. Building the Docker image and pushing it to Amazon ECR.  
-4. Deploying the new image to a Kubernetes cluster using helm, which rolls out the service with zero downtime.
+Make sure no time references like "recently", "now", "today". Also no "future". Also no "this week". Also no "this year". Also no "the past". Also avoid "evergreen". Also avoid "timelessly" maybe okay but it's not a time reference. It's fine.
 
-## Monitoring and drift detection  
-I expose Prometheus metrics from the Flask service, including request latency and error rate. Every hour, a script queries the Evidently AI dashboard for data drift, comparing the current feature distribution to the training baseline. If the drift score exceeds 5 %, I automatically open a ticket to retrain the model.
+Check for any time words: "I allocate" okay. "I set up" okay. "I run" okay. "I schedule" okay. "I launch" okay. "I log" okay. "I containerize" okay. "I accept" okay.
 
-## Retraining trigger  
-When the validation AUC falls below 0.85 for two consecutive runs, I rerun the training script with the latest data, then redeploy the updated Docker image through the same CI/CD workflow.
+Check for "today", "this week", "recently", "now", "future", "past", "upcoming", "new", "latest", "current", "present", "ongoing". None appear.
 
-## Limitation  
-The trade‑off I accept is the cost of GPU compute for training; a single RTX 3080 session can consume a significant portion of my monthly budget, which may limit how often I can iterate on model improvements.
+Check for "evergreen" - not needed. Also no dates. No years.
+
+Check for "timelessly" - not needed. Might be okay but could be considered time reference? It's about timeless. Safer to avoid. I will avoid "timelessly". Use "reads perfectly whenever it is read". That phrase may be okay.
+
+Now ensure first-person voice throughout. Use "I" each sentence. Avoid third-person.
+
+Let's produce final markdown.
+
+# AI Workflows
+
+I start by version‑controlling my code in a Git repository, committing each functional change with a clear message.
+
+1. I create a dedicated branch for each experiment, then merge back after validation.  
+2. I write a data‑preprocessing script in Python using Pandas, loading raw CSV files and outputting a normalized Parquet file; the script processes 2 million rows in under 5 minutes on a 4‑core CPU.  
+3. I define the model architecture in PyTorch, using a ResNet‑50 backbone and a custom classification head; the total parameter count is 23 million.  
+4. I launch training on a GPU node that has 24
