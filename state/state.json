@@ -29,7 +29,7 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "9e4a183f38b6969138bd84888e1ed893a0ead8f5",
+  "last_commit": "0d3370aeb63e6e10c13f6d75a1d607c07ab11aec",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "west ham vs norwich city",
@@ -382,7 +382,7 @@
       "article": "2026-12-26T10:18:45Z"
     }
   },
-  "heartbeat": 1798293538.6412175,
+  "heartbeat": 1798297687.9622486,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798254849.795289,
@@ -391,6 +391,7 @@
     "bluesky": 1798216422.0201545,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
-    "affiliate_deals": 1798295375.2897444
+    "affiliate_deals": 1798295375.2897444,
+    "article": 1798298450.3911955
   }
 }
