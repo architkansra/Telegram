@@ -36,7 +36,8 @@
     "until": 1798308487.2853596,
     "started_by": "telegraph",
     "used_by": [
-      "telegraph"
+      "telegraph",
+      "devto"
     ]
   },
   "topic_blocklist": {
