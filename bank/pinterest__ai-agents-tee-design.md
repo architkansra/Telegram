@@ -1,41 +1,29 @@
 # AI agents tee design
 
-# AI Agent‑Powered Tee Design
+## AI Agents Tee Design  
 
-I build t‑shirt graphics by pairing a generative AI agent with my own visual refinement process. Below is the exact workflow I follow, the tools I use, and the trade‑off I keep in mind.
+I start by selecting a generative model that I can control directly, such as Stable Diffusion XL running in the Automatic1111 web UI. I set the canvas size to 1080 × 1080 pixels at 300 dpi, which matches the standard printable area for most tee‑print providers.  
 
-## 1. Define the canvas and resolution  
-- Set the working size to **4500 × 5400 px** (the standard print‑ready dimension for a full‑bleed tee).  
-- Choose **300 dpi** to ensure crisp output on both light and dark fabrics.  
-
-## 2. Choose the AI agent and prompt structure  
-- I use **Midjourney V5** for its strong stylization control.  
-- My prompt template is:  
+The prompt I craft is deliberately specific:  
 
 ```
-A minimalist [theme] illustration for a t‑shirt, flat vector style, limited to 3 colors, centered composition, no text, high contrast, suitable for screen printing.
+minimalist mountain silhouette, bold vintage script “Adventure Awaits”, limited palette teal and coral, flat vector style, high contrast, clean edges
 ```  
 
-- I replace **[theme]** with the specific concept (e.g., “mountain silhouette”, “retro cassette”).  
+I run the model with a CFG scale of 7 and a batch size of 4. After the first generation, I review the four outputs, keeping the one with the sharpest line work and the most accurate color balance.  
 
-## 3. Generate multiple variations  
-- I run the prompt **12 times**, adjusting only the theme word each iteration.  
-- Each generation yields a **1080 × 1080 px** preview; I upscale the two most promising results to the full canvas size.  
+For each iteration I tweak the prompt by adding or removing adjectives, for example:  
 
-## 4. Select and refine  
-- I open the upscaled PNGs in **Adobe Photoshop**.  
-- I isolate the main shapes on separate layers, adjust hue/saturation to match my brand palette (typically **Cyan #00B4D8**, **Magenta #FF6F61**, **Black #000000**).  
-- I export the final artwork as a **PNG with transparent background** at **300 dpi**.  
+- adding “high contrast” to emphasize edge definition,  
+- removing “blurred” to avoid soft edges,  
+- specifying “transparent background” to simplify later compositing.  
 
-## 5. Prepare for production  
-- I upload the PNG to **Printful** and use their mock‑up generator to preview the design on both white and black tee templates.  
-- I verify that the critical elements stay at least **1 inch** away from the seam line, as required by most print‑on‑demand services.  
+Typically I iterate five to seven times, which consumes about two hours of compute time on a single RTX 3080.  
 
-## 6. Test print and iterate  
-- I order a single sample from Printful, receive the shirt, and compare the printed colors to my on‑screen proof.  
-- If the colors shift, I tweak the palette in Photoshop and re‑export.  
+Once I have the preferred raster image, I open Adobe Photoshop. I upscale the file to 4500 × 4500 pixels using Preserve Details 2.0, then convert the color mode from RGB to CMYK to ensure accurate print colors. I add a 0.125‑inch bleed around the edges and save the final file as a PNG with a transparent background.  
 
-## Honest limitation / trade‑off  
-The AI agent can produce highly stylized artwork that may not align with my brand’s minimalist voice, requiring additional manual clean‑up. This extra step adds roughly **1–2 hours** to the overall design cycle, but it ensures the final tee reflects my aesthetic standards.  
+The printed tee size I target is 12 × 12 inches, which requires a 300 dpi file at that dimension. I upload the PNG to a print‑on‑demand service such as Printful, select the “standard crew neck” tee, and confirm the mock‑up matches the design proportions.  
 
-By following these concrete steps — precise canvas settings, a repeatable prompt framework, disciplined layer work, and a final production check — I create t‑shirt designs that remain viable regardless of when the content is accessed.
+**Limitation** – The AI can sometimes embed subtle copyrighted motifs or trademark‑like elements that are not obvious in the preview. Verifying the design for originality adds an extra manual step and may require re‑prompting or post‑processing, which reduces overall speed.  
+
+Overall, the workflow is repeatable, relies on concrete tools and measurements, and delivers a ready‑to‑print tee design without depending on fleeting trends or temporal references.
