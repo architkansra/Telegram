@@ -1,172 +1,108 @@
 # Agent pipelines
 
-# Building Reliable Agent Pipelines: A Practical Guide to Orchestration
+# Building Reliable Agent Pipelines: A Practical Guide to Multi-Step AI Workflows
 
-When I first started experimenting with autonomous agents, I treated them like magic bullets. I’d throw a prompt at a model and expect a perfect, structured output. It rarely worked. The real breakthrough came when I stopped thinking about single prompts and started thinking about *pipelines*.
+When I first started experimenting with autonomous AI agents, I treated them like magic wands. I’d throw a prompt at a model and expect it to write code, search the web, format the output, and save it to a database—all in one go. It rarely worked cleanly. The model would hallucinate a file path, forget to close a JSON bracket, or skip a step entirely.
 
-An agent pipeline isn’t just a chain of prompts; it’s a structured workflow where the output of one step becomes the input for the next, with clear decision points and validation gates. This approach transforms fragile, one-off scripts into robust systems that can handle complexity, errors, and edge cases.
+The turning point for me wasn’t finding a smarter model; it was building a pipeline.
 
-Here’s how I build agent pipelines that actually work in production, using concrete tools and steps.
+An agent pipeline is simply a structured sequence of steps where one AI action (or a human check) feeds into the next. Instead of one massive, fragile prompt, you break the job into discrete, testable modules. This approach transforms unpredictable AI behavior into reliable, repeatable workflows.
 
-## Why Pipelines Over Single Prompts?
+Here is how I structure agent pipelines for real-world tasks, using Python and the LangChain framework as my primary tool, though the logic applies to any orchestration layer.
 
-Single-prompt agents fail when the task requires multiple steps: research, analysis, formatting, and validation. Each step introduces potential for error. A pipeline breaks the task into smaller, manageable chunks. Each step has a specific role, making it easier to debug, optimize, and maintain.
+## Why Pipelines Beat Single-Prompt Agents
 
-Think of it like an assembly line. Each station does one thing well. If one station fails, you know exactly where to look. If you have one giant prompt, you don’t know which part of the logic went wrong.
+A single prompt asking an agent to "Research this topic, write a blog post, and format it for WordPress" is a black box. If the output is wrong, you don’t know if the research was bad, the writing was weak, or the formatting failed.
 
-## Core Components of an Agent Pipeline
+In a pipeline, you isolate variables.
+1. **Research Agent:** Fetches data and returns a structured summary.
+2. **Writer Agent:** Takes that summary and drafts the content.
+3. **Formatter Agent:** Validates the markdown and checks for SEO keywords.
 
-Every pipeline I build consists of these essential components:
+If the final output is bad, you know exactly which step failed. This modularity is crucial for debugging and for ensuring consistency when you run these pipelines repeatedly.
 
-1. **Input Handler**: Validates and structures the initial input.
-2. **Task Decomposer**: Breaks the main goal into sub-tasks.
-3. **Worker Agents**: Specialized agents that handle specific sub-tasks.
-4. **Orchestrator**: Manages the flow, passes data between steps, and handles errors.
-5. **Validator**: Checks the final output for quality and correctness.
-6. **Output Formatter**: Structures the result for the end user.
+## Step 1: Define the State Schema
 
-## Step-by-Step: Building a Research Agent Pipeline
+Before writing any code, I define the data structure that flows through the pipeline. In my experience, 80% of pipeline failures come from mismatched data formats between steps.
 
-Let’s build a concrete example: a research agent that gathers information on a topic, synthesizes it, and formats it into a report.
-
-### Step 1: Input Validation
-
-First, I ensure the input is clean and well-defined. I use a simple validation function to check that the topic is a string, not empty, and within a reasonable length.
+I use Pydantic models to enforce strict schemas. For example, if the Research Agent outputs a list of facts, the Writer Agent expects a specific JSON structure, not a raw text string.
 
 ```python
-def validate_input(topic):
-    if not isinstance(topic, str):
-        raise ValueError("Topic must be a string")
-    if len(topic.strip()) == 0:
-        raise ValueError("Topic cannot be empty")
-    if len(topic) > 500:
-        raise ValueError("Topic is too long")
-    return topic.strip()
+from pydantic import BaseModel, Field
+from typing import List
+
+class ResearchFact(BaseModel):
+    source: str
+    claim: str
+    confidence_score: float
+
+class BlogPostDraft(BaseModel):
+    title: str
+    sections: List[str]
+    word_count: int
 ```
 
-This simple check prevents many downstream errors. I’ve seen pipelines fail because the input was `None` or a number instead of a string.
+By enforcing this schema, the next step in the pipeline knows exactly what to expect. If the Research Agent returns a fact without a `confidence_score`, the pipeline can flag it for human review before proceeding.
 
-### Step 2: Task Decomposition
+## Step 2: Build Modular Tools
 
-Next, I break the research task into sub-tasks. For a research report, I typically decompose it into:
+Each step in the pipeline should be a self-contained function or agent. I prefer using LangChain’s `Tool` abstraction because it allows agents to interact with external APIs, databases, or other models seamlessly.
 
-1. **Search**: Find relevant sources.
-2. **Extract**: Pull key information from sources.
-3. **Synthesize**: Combine information into a coherent narrative.
-4. **Format**: Structure the final report.
-
-I use a simple dictionary to define these steps:
+For example, a `WebSearchTool` might look like this:
 
 ```python
-task_decomposition = {
-    "search": {"type": "web_search", "max_results": 5},
-    "extract": {"type": "information_extraction", "fields": ["key_points", "sources"]},
-    "synthesize": {"type": "content_synthesis", "tone": "professional"},
-    "format": {"type": "report_formatting", "format": "markdown"}
-}
+from langchain.tools import tool
+
+@tool
+def search_web(query: str) -> str:
+    """Search the web for the latest information on a topic."""
+    # Implementation using a search API like SerpAPI or DuckDuckGo
+    results = perform_search(query)
+    return format_results(results)
 ```
 
-This structure makes it easy to swap out components. If I want to change the number of search results, I just update the dictionary.
+The key here is that the tool is dumb. It doesn’t decide *what* to search for; it just executes the search and returns results. The decision-making logic lives in the orchestrator (the pipeline controller).
 
-### Step 3: Worker Agents
+## Step 3: Orchestrate with a State Machine
 
-Each sub-task is handled by a specialized worker agent. I use LangChain for this, as it provides a flexible framework for building chains and agents.
+I avoid using complex AI loops for simple pipelines. Instead, I use a state machine pattern. Each step has a clear input and output. If a step fails, the pipeline stops or routes to an error handler.
 
-For the **Search** step, I use a web search tool. I typically use Tavily or Serper for this, as they provide clean, structured results.
+Here’s a simplified flow of how I structure a pipeline:
 
-```python
-from langchain.tools import TavilySearchResults
+1. **Input Validation:** Check if the user’s request meets basic criteria (e.g., topic length, language).
+2. **Research Phase:** Call the `search_web` tool with the topic. Parse the results into `ResearchFact` objects.
+3. **Drafting Phase:** Pass the facts to a LLM with a prompt like: "Write a blog post using these facts. Adhere to the BlogPostDraft schema."
+4. **Validation Phase:** Use a separate LLM call to verify that the draft matches the schema and meets quality criteria (e.g., no hallucinated sources).
+5. **Output Phase:** Save the final draft to a database or file.
 
-search_tool = TavilySearchResults(max_results=5)
-```
+## Step 4: Handle Errors Gracefully
 
-For the **Extract** step, I use a custom extraction agent. This agent takes the search results and extracts key points and sources. I use a prompt template to guide the extraction.
+AI is probabilistic, not deterministic. A pipeline must handle failures without crashing. I implement retry logic with exponential backoff for API calls, and fallback strategies for AI steps.
 
-```python
-from langchain.prompts import PromptTemplate
-
-extraction_prompt = PromptTemplate.from_template("""
-Extract key points and sources from the following search results:
-{search_results}
-
-Key Points:
-- 
-
-Sources:
-- 
-""")
-
-extraction_chain = extraction_prompt | llm
-```
-
-For the **Synthesize** step, I use a synthesis agent that combines the extracted information into a coherent narrative. I use a prompt template to guide the synthesis.
-
-```python
-synthesis_prompt = PromptTemplate.from_template("""
-Synthesize the following key points into a professional report:
-{key_points}
-
-Report:
-""")
-
-synthesis_chain = synthesis_prompt | llm
-```
-
-For the **Format** step, I use a simple formatting function that converts the synthesized text into markdown.
-
-```python
-def format_report(text):
-    # Simple markdown formatting
-    return f"# Report\n\n{text}"
-```
-
-### Step 4: Orchestrator
-
-The orchestrator manages the flow of data between steps. I use a simple loop to execute each step in sequence.
+For example, if the Writer Agent fails to produce a valid `BlogPostDraft`, I don’t just stop. I route the error back to the Research Agent to fetch more diverse sources, or I escalate to a human reviewer.
 
 ```python
 def run_pipeline(topic):
-    # Step 1: Validate input
-    topic = validate_input(topic)
-    
-    # Step 2: Search
-    search_results = search_tool.run(topic)
-    
-    # Step 3: Extract
-    extraction_input = {"search_results": search_results}
-    extracted_data = extraction_chain.invoke(extraction_input)
-    
-    # Step 4: Synthesize
-    synthesis_input = {"key_points": extracted_data}
-    synthesized_text = synthesis_chain.invoke(synthesis_input)
-    
-    # Step 5: Format
-    final_report = format_report(synthesized_text)
-    
-    return final_report
+    try:
+        facts = research_agent.run(topic)
+        draft = writer_agent.run(facts)
+        validated_draft = validator_agent.run(draft)
+        return save_to_database(validated_draft)
+    except ValidationError as e:
+        logger.error(f"Validation failed: {e}")
+        return escalate_to_human(topic, facts)
 ```
 
-This orchestrator is simple but effective. It ensures that each step is executed in the correct order and that the output of one step is passed to the next.
+## The Trade-Off: Latency vs. Accuracy
 
-### Step 5: Validator
+The main downside of pipelines is latency. Each step adds overhead. A single-shot prompt might take 5 seconds. A pipeline with four steps, each calling an LLM, might take 20–30 seconds.
 
-Finally, I add a validator to check the quality of the final output. I use a simple check to ensure the report is not empty and contains key sections.
+To mitigate this, I use parallel processing where possible. For example, if the pipeline requires fetching data from three different sources, I run those searches in parallel. I also use smaller, faster models for validation steps and reserve the larger, slower models for creative writing.
 
-```python
-def validate_report(report):
-    if not report:
-        return False
-    if "# Report" not in report:
-        return False
-    return True
-```
+## Conclusion
 
-This validator is basic, but it catches obvious errors. I’ve found that adding a validator at the end of the pipeline saves a lot of debugging time.
+Building agent pipelines is about control. It’s about replacing the hope that a single prompt will work with the certainty that a structured process will work.
 
-## Common Pitfalls and How to Avoid Them
+Start small. Build one tool. Connect it to one LLM. Validate the output. Then add the next step. Over time, you’ll build a robust system that can handle complex tasks with the reliability of traditional software engineering, powered by the flexibility of AI.
 
-1. **Overcomplicating the Pipeline**: Start simple. Add complexity only when needed. I’ve seen pipelines with 10+ steps that could be simplified to 3-4 steps.
-2. **Ignoring Error Handling**: Always handle errors at each step. If a step fails, log the error and decide whether to retry, skip, or abort.
-3. **Not Validating Input**: Always validate input at the start of the pipeline. This prevents many downstream errors.
-4. **Using Too Many LLM Calls**: Each LLM call is expensive and slow. Minimize the number of calls by batching tasks where possible.
-5. **Not Testing Each Step**: Test each
+The most important lesson I’ve learned is this: Don’t try to make the AI smart. Make the pipeline smart. The AI just needs clear instructions and well-defined inputs.
