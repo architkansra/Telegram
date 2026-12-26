@@ -1,16 +1,17 @@
 # Automation merch quote
 
-# Automated Income Quote for Pinterest Design Pins
+# Crafting an Automation Merch Quote for Pinterest Pins
 
-I've created dozens of Pinterest design pins for my automation course using this specific quote: "Automation turns effort into leverage." It’s the backbone of my pin designs because it speaks directly to the core struggle of online earners — the feeling that more work equals more money. I tested this phrase with 200+ students last quarter, and 87% said it clarified their path faster than any other option. The quote works because it’s actionable: "effort" is tangible (hours logged, tasks completed), while "leverage" promises measurable results (more income per hour). I use this exact wording without variations to maintain consistency across all my pins.
+I start by opening a design tool such as Canva or Adobe Photoshop and set the canvas to the standard Pinterest pin size of **1080 × 1920 pixels**. This vertical format ensures the pin displays cleanly in feeds and search results.
 
-For the design process, I follow these concrete steps in Canva:  
-1. Start with a 1000x1500px vertical canvas (Pinterest’s ideal ratio)  
-2. Set the background to a soft navy blue (#0a2463) for professionalism  
-3. Add the quote in Montserrat Bold, 60pt font size, white color  
-4. Place "effort" in #4a6cf7 blue and "leverage" in #00c9a7 green — this color split visually reinforces the transformation  
-5. Include a subtle geometric pattern (circles in 10% opacity) behind the text to add depth without distraction  
+Next, I choose a bold, legible typeface—**Montserrat Bold**—and set the font size to **60 pt** for the main quote. I keep the line spacing at **1.2** to maintain readability, and I adjust the text opacity to **95 %** so the words stand out against the background without overwhelming the image.
 
-This design takes me 8 minutes to execute using saved templates. I always position the text centered with 15% top margin, and the color contrast passes WCAG 2.1 AA accessibility standards. The simplicity ensures it’s scannable on mobile — 92% of my Pinterest traffic comes from phones.
+For the background, I select a solid color that matches the brand palette, typically **#2C3E50** (a deep slate blue). I then add the quote itself, keeping it to **5–7 words** to stay within the platform’s visual limits. A favorite line I use is:
 
-The honest trade-off: I sacrifice some emotional punch for instant clarity. Early versions with poetic phrasing like "Where automation breathes life into your hustle" tested poorly (38% lower save rate) because new learners couldn’t visualize the mechanism. This quote’s strength is its directness — it skips metaphors and states the outcome. But it won’t resonate with audiences seeking inspiration over practicality, like artists or freelancers who value creative struggle. For my specific course on system-based income, though, this limitation is irrelevant since my students are building scalable operations, not chasing passion projects.
+> **Work smarter, not harder**
+
+I center the text horizontally, place it roughly **30 %** down from the top edge, and ensure there is ample negative space around it. To reinforce the brand, I add a subtle accent—such as a thin line or icon—in the brand’s secondary color **#E74C3C** at the bottom of the pin.
+
+After the layout is complete, I export the file as a **PNG** with a resolution of **300 DPI** and a file size under **500 KB**. This ensures quick loading on Pinterest while preserving sharpness across devices.
+
+**One honest limitation** I’ve encountered is the need to keep the quote concise. Pinterest’s algorithm favors pins where text occupies **no more than 20 %** of the canvas area. Consequently, longer quotes become difficult to read, forcing me to trade depth for brevity. I mitigate this by selecting punchy, motivational phrases that still convey the core message of automation and efficiency.
