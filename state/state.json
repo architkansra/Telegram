@@ -32,11 +32,11 @@
   "last_commit": "10f4faaa93dd2395153e2228316728676aaa45b3",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "sabarimala darshan ticket",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "An AI coding agent was asked to debug a failing Ruby test \u2014 it debugged the wrong program instead - The New Stack",
+    "until": 1798270530.4007123,
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
