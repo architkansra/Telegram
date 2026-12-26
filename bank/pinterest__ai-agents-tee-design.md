@@ -1,47 +1,46 @@
 # AI agents tee design
 
-# AI Agents Tee Design: A Practical Guide
+# How I Use AI Agents to Design and Sell T-Shirts Without Holding Inventory
 
-I have been designing tee graphics for an automated online‑earning platform for several years. The workflow I use blends AI agents with manual tools, and it produces repeatable results without relying on any fleeting trends.
+I start with a prompt, not a sketch. My best-selling shirt began as a single sentence about vintage trail markers and ended up on a heather navy cotton blend that ships automatically when someone buys it. I do not keep stock. I do not run a heat press. I use AI agents to generate the art, clean the files, and push them to print-on-demand fulfillment, then I collect the margin.
 
-## Step 1 – Define the concept in plain language  
+Here is the exact workflow I run, with the tools and numbers I actually use.
 
-I start by writing a short prompt that tells the AI what the design should represent. A good prompt includes three concrete elements: subject, style, and color limit. For example:  
+## 1. Pick an evergreen niche, not a trend
 
-- **Subject** – “a stylized mountain range”  
-- **Style** – “flat vector illustration”  
-- **Color limit** – “three colors only”  
+I avoid anything tied to a holiday, a sports season, or a meme. Instead, I target permanent interests: backcountry camping, specific dog breeds, black coffee, night-shift nursing, and vintage typography. Before I generate anything, I check that the niche has at least 5,000 monthly searches on Etsy and that the top listings have 200+ reviews. That tells me people are already buying, so I am not gambling on a fad.
 
-The prompt is fed to an AI agent that runs the Midjourney model. I keep the token count under 150 to avoid vague output.
+## 2. Generate the base art with an AI image agent
 
-## Step 2 – Generate and select the base image  
+I use Midjourney for illustration-heavy designs and Ideogram when the design needs legible text inside the image. A typical prompt looks like this:
 
-The AI returns four variations in a 1080 × 1080 pixel canvas. I examine each thumbnail and pick the one that best matches the subject‑style‑color constraints. On average I spend 12 minutes reviewing the four options. If none satisfy the color limit, I adjust the prompt to specify “limited palette” and regenerate.
+```
+minimalist vector illustration of a pine tree inside a compass circle, flat colors, no gradients, white background, t-shirt graphic design, centered composition --ar 4:5 --no photorealistic, shading, text
+```
 
-## Step 3 – Refine in a raster editor  
+I generate four variations, upscale the one with the cleanest lines, and download it at the highest resolution the tool allows. If the AI adds random letters or garbled text, I discard it and re-roll rather than trying to fix gibberish in post.
 
-I import the chosen image into Photoshop. The next steps are:
+## 3. Prep the file for print
 
-1. **Resize** to 3000 × 3000 pixels for high‑resolution printing.  
-2. **Convert** to CMYK mode to ensure printable colors.  
-3. **Create** three separate layers, each representing one of the allowed colors.  
-4. **Apply** a 2 px stroke to each layer to maintain edge clarity on dark fabrics.  
+AI output is rarely print-ready straight out of the box. I open the upscaled image in Photoshop (or GIMP if I am working free) and do three things:
 
-These actions typically take 8 minutes. I use the “Color Range” tool to isolate each hue, then adjust the saturation to stay within the three‑color rule.
+- Convert to RGB color mode.
+- Resize to 4500 x 5400 pixels at 300 DPI. This is the standard sweet spot for direct-to-garment printing on most POD platforms.
+- Remove the background and save as a transparent PNG.
 
-## Step 4 – Export for production  
+If the design has fine lines, I run it through a vector tracer in Illustrator or Inkscape so it does not look fuzzy on a large shirt print.
 
-After the layers are finalized, I export two files:
+## 4. Build the mockup
 
-- **PNG** with a transparent background at 3000 × 3000 pixels for digital mockups.  
-- **PDF** with bleed set to 0.125 in for screen‑printing vendors.  
+I do not photograph shirts. I use Placeit or Canva Smartmockups to drop my PNG onto a blank apparel template. I choose one unisex heather gray tee and one women's fitted tee, because those two cover most of my sales. I export the mockups as JPEGs under 2 MB so they load fast on marketplace listing pages.
 
-The export process takes about 3 minutes. I verify that the file size stays under 15 MB to meet the platform’s upload limits.
+## 5. List through print-on-demand
 
-## Honest limitation / trade‑off  
+I connect Printful to an Etsy shop, though Printify and Shopify work the same way. For each design I:
 
-The main trade‑off is the need for manual color correction. The AI agent may produce gradients or subtle shading that exceed the three‑color constraint, requiring me to spend additional time flattening the image and re‑balancing hues. This extra step can add roughly 20 % to the total design time, but it guarantees that the final tee will print cleanly on both light and dark fabrics.
-
----
-
-By following these four concrete steps — clear prompt creation, AI‑generated selection, precise raster editing, and controlled export — I consistently deliver tee designs that meet the platform’s quality standards while staying within a predictable workflow.
+1. Upload the PNG to the product generator.
+2. Select a Gildan Heavy Cotton tee as the base product.
+3. Set the print area to 11 x 11 inches, centered.
+4. Write a title using the formula: `[Niche] + [Style] + Gift for [Audience]`. Example: `Vintage Camping Tee, Minimalist Pine Tree Shirt, Gift for Hikers`.
+5. Add 13 tags mixing broad and specific terms.
+6. Price the shirt at $28.00. My base cost is roughly $12.50, Etsy takes about $3.50 in fees and transaction costs, and shipping is paid by the buyer. That leaves me around $
