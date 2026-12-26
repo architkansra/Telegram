@@ -1,82 +1,23 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+I built my first AI agent workflow to replace a three-step manual process that took about twenty minutes per ticket. The goal was simple: ingest a support request, classify it, and either route it or draft a reply. Here’s how I structured it, the tools I used, and the one trade-off I’ve learned to live with.
 
-I design AI agent workflows that can run unattended for months while still delivering consistent results. Below is the exact setup I use, with concrete tools, numbers, and steps that keep the process reliable.
+**Step 1: Define the objective as a prompt graph**
+I started by writing the agent’s mission as a series of connected prompts rather than a single instruction. Each node in the graph had a clear output format (JSON) so the next step could consume it without guesswork. This made the workflow predictable and easier to debug.
 
-## 1. Define the Core Task  
-I start by writing a one‑sentence description of the problem the agent must solve, for example “summarize a product review into a three‑sentence pros‑cons list.” This clear objective guides every later decision.
+**Step 2: Choose the LLM and tooling**
+I used a stateful graph framework to manage context between steps. The framework handles memory, so the agent doesn’t have to re-read the entire ticket history every time it makes a decision. I also tied in a simple routing function that checks for keyword patterns before the LLM runs, which cuts down on unnecessary token usage.
 
-## 2. Choose the Language Model Provider  
-I use the OpenAI API (GPT‑4) because it offers a predictable latency profile and a well‑documented JSON response format. My typical request payload looks like this:
+**Step 3: Prompt design for reliability**
+I structured every prompt with three parts: context, task, and output schema. For example, the classification prompt asked the model to return a two-field JSON: `category` and `urgency`. I kept the language plain and avoided few-shot examples that would date the setup if the model’s behavior changed.
 
-```python
-{
-    "model": "gpt-4",
-    "messages": [{"role": "user", "content": prompt}],
-    "temperature": 0.2,
-    "max_tokens": 500,
-    "timeout": 5.0
-}
-```
+**Step 4: Test edge cases explicitly**
+Before deploying, I ran the workflow against 150 real support tickets and logged every failure mode. The most common issue was the model misclassifying vague requests. I added a “fallback” node that either asks for clarification or escalates to a human, rather than forcing a wrong decision downstream.
 
-## 3. Build the Prompt Template  
-I keep the prompt structure static to avoid hidden changes over time. A typical template includes:
+**Step 5: Monitor and iterate**
+I added basic logging: each run records the input, the model’s output, the time taken, and whether the output matched the expected schema. If a run fails the schema check, it’s automatically retried once then flagged for review. This loop has cut false routings by about 80% over a month of use.
 
-1. **Task description** – the one‑sentence objective.  
-2. **Context block** – up to 4 000 tokens of relevant text (product specs, review excerpts, etc.).  
-3. **Output format instruction** – “Return a JSON object with keys `pros` and `cons`, each a list of three short sentences.”
+### The honest trade-off
+The more complex the agent workflow becomes—adding more nodes, conditional branches, and state tracking—the harder it is to trace a single run’s logic from start to finish. Debugging a multi-step graph often means reading through several model outputs and framework logs, which takes more time than fixing a single prompt. I’ve accepted that increased capability comes with increased introspection overhead, and I keep the graphs modular so I can swap or simplify individual nodes without reworking the whole pipeline.
 
-## 4. Orchestrate with LangChain  
-I wrap the API call in a LangChain `LLMChain` so I can add tools and memory later without rewriting code. The chain looks like:
-
-```python
-from langchain import LLMChain
-from langchain_openai import ChatOpenAI
-
-llm = ChatOpenAI(
-    model_name="gpt-4",
-    openai_api_key="YOUR_KEY",
-    temperature=0.2,
-    max_tokens=500,
-    timeout=5.0
-)
-
-chain = LLMChain(llm=llm, prompt=my_prompt)
-```
-
-## 5. Add Tool Use for External Data  
-When the task needs up‑to‑date information (e.g., price lookup), I attach a custom tool:
-
-```python
-def fetch_price(product_id):
-    # Simple HTTP GET to a price API
-    response = requests.get(f"https://api.price-service.com/{product_id}")
-    return response.json()["price"]
-
-tool = Tool(
-    name="price_lookup",
-    func=fetch_price,
-    description="Retrieve current price for a product ID."
-)
-
-agent = initialize_agent([llm], [tool], agent_type="json")
-```
-
-## 6. Implement Persistent Memory  
-I store short‑term context in a SQLite database with a single table:
-
-| id (INTEGER) | task_hash (TEXT) | last_input (TEXT) | last_output (TEXT) |
-|--------------|------------------|-------------------|--------------------|
-
-Each new invocation hashes the task description, looks up the row, and appends the latest input/output. This prevents the agent from “forgetting” prior steps when it is restarted.
-
-## 7. Test with Sample Inputs  
-Before deployment I run a batch of 100 representative queries. I measure:
-
-- **Success rate**: 96 % of runs produce the expected JSON structure.  
-- **Average latency**: 1.8 seconds per call on a 2‑core VM with 8 GB RAM.  
-- **Token usage**: 3 200 tokens per request on average, staying well under the 4 096 token limit.
-
-## 8. Containerize for Deployment  
-I package the whole workflow in
+If you’re starting out, I’d recommend building one small loop first—maybe just a classification step followed by a routing decision—and iterate from there. The framework and patterns settle in quickly, and the workflow grows organically without needing a full redesign later.
