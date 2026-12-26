@@ -1,53 +1,62 @@
 # Zero-cost automation
 
-# Zero-Cost Automation
+# Zero‑Cost Automation
 
-Then content.
+I have built a reliable workflow that moves data, posts updates, and syncs files without paying a single cent. The core of the system is a combination of free services and simple scripts that I maintain on my own machines.
 
-Paragraphs.
+First, I keep a small Python script in a GitHub repository. The script pulls a CSV export from a public database, transforms the rows, and writes the result to a Google Sheet using the Google Sheets API. I store the script in a file called `process.py` and commit it to the repository.
 
-Will include steps with numbers.
+Next, I create a GitHub Actions workflow that runs the script on a schedule. The workflow file `.github/workflows/auto.yml` contains:
 
-Let's draft:
+```yaml
+name: Daily Automation
+on:
+  schedule:
+    - cron: '0 6 * * *'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install gspread oauth2client
+      - name: Run script
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ secrets.GOOGLE_CREDS }}
+        run: python process.py
+```
 
-# Zero-Cost Automation
+The free tier of GitHub Actions provides 2,000 minutes per month, which is sufficient for a ten‑minute job that runs once per day. I set the schedule to start at 06:00 UTC, but the exact hour is irrelevant because the job runs automatically.
 
-I’ve built a reliable zero‑cost automation system using only free tools that anyone can replicate. The setup is straightforward and works whether you’re managing personal tasks or small business processes.
+To keep the script authorized, I generate a service account key in Google Cloud, download the JSON file, and add it as a secret named `GOOGLE_CREDS` in the repository settings. The secret is never exposed in the workflow logs.
 
-**Step 1 – Choose a trigger service**  
-I start with IFTTT because its free tier lets me create unlimited applets without any charge. I sign up, verify the email, and connect the accounts I need – for example, Gmail, Google Sheets, and Telegram.
+If I need to trigger the automation manually, I add a workflow dispatch event:
 
-**Step 2 – Define the trigger**  
-I create an applet that fires when a new email arrives in a specific Gmail label. The filter is set to “subject contains ‘Invoice’”. This simple condition ensures only relevant messages start the workflow.
+```yaml
+on:
+  workflow_dispatch:
+```
 
-**Step 3 – Add the action**  
-The next step is a Google Sheets action: a new row is appended with the email sender, subject, and a link to the message. I use the built‑in “Add row to spreadsheet” service, which is free for up to 100 rows per month – more than enough for my needs.
+Then I can start a run from the GitHub Actions UI with a single click, which is useful for testing changes.
 
-**Step 4 – Optional – Notification**  
-If I want immediate alerts, I add a Telegram action that sends a message to my phone. The free tier allows 1000 messages per month, which covers my daily notifications.
+Another zero‑cost piece of the puzzle is IFTTT. I create an applet that watches a specific RSS feed and posts the title to a Discord channel. The free plan allows three active applets, which is enough for my needs. The applet runs on IFTTT’s servers, so I do not need to keep any additional processes alive.
 
-**Step 5 – Local fallback**  
-For tasks that must run on a specific machine, I write a small Bash script. The script checks the same Gmail label using the Gmail API (via a Python library) and writes to a CSV file on my laptop. I schedule the script with cron on Linux or Task Scheduler on Windows, both of which are built‑in and cost nothing.
+For mobile notifications, I use Tasker on Android. I set up a profile that monitors a folder on Google Drive. When a new CSV file appears, Tasker launches a shell script that calls the same Python script via a curl request to a GitHub Actions webhook. This approach lets me trigger the automation from my phone without any cost.
 
-**Concrete numbers and tools**  
-- IFTTT free account (no cost)  
-- Gmail label “Invoice” (free)  
-- Google Sheets (free up to 100 rows/month)  
-- Telegram bot (free, 1000 messages/month)  
-- Bash script using `gmail-api-python` (version 1.14)  
-- Cron entry: `0 9 * * * /home/user/invoice_check.sh` (runs each day at 09:00)  
-- Task Scheduler command: `schtasks /Create /SC DAILY /TN "InvoiceCheck" /TR "C:\Scripts\invoice_check.bat" /ST 09:00`
+**Concrete steps I follow:**
 
-**One honest limitation**  
-The free tiers impose usage caps – for example, Google Sheets only allows 100 rows added per month and Telegram limits messages. I must monitor these limits and occasionally prune or consolidate tasks to stay within the free allowance. This trade‑off means I cannot run high‑volume automations without considering the caps, but for typical personal or small‑team workflows the limits are sufficient.
+1. Create a GitHub repository and add `process.py`.
+2. Write the script to read the CSV, clean the data, and call the Google Sheets API.
+3. Generate a service‑account key and store it as a repository secret.
+4. Add the `auto.yml` workflow file with schedule and optional manual trigger.
+5. Test the workflow by clicking “Run workflow” and verifying the sheet update.
+6. Set up an IFTTT applet that posts RSS headlines to Discord.
+7. Configure Tasker to watch a Drive folder and invoke the webhook when a new file arrives.
 
-Overall, this zero‑cost automation pipeline lets me handle invoice processing, data logging, and instant alerts without paying for any service. The same principles can be adapted to other scenarios, such as updating a database when a form is submitted, or syncing files between cloud services, all while keeping the operating expenses at zero.
+**One honest limitation**
 
-# Zero-Cost Automation
-
-I’ve built a reliable zero‑cost automation system using only free tools that anyone can replicate. The setup is straightforward and works whether you’re managing personal tasks or small business processes.
-
-**Step 1 – Choose a trigger service**  
-I start with IFTTT because its free tier lets me create unlimited applets without any charge. I sign up, verify the email, and connect the accounts I need – for example, Gmail, Google Sheets, and Telegram.
-
-**Step
+The free hosting options depend on the continued availability of the services. If GitHub Actions were to change its usage policy or if Google were to deprecate the service‑account method, the automation would break and I would need to migrate to another platform. This trade‑off means I must monitor the workflow logs regularly and be ready to adjust the script or move the job to a different free tier.

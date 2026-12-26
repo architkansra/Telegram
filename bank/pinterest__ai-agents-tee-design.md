@@ -1,45 +1,41 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# AI Agent‑Powered Tee Design
 
-## Gathering Inspiration  
-I start by curating a mood board that includes 10‑15 visual references: vintage graphics, nature photography, abstract patterns, and typography studies. I keep the board in a simple Google Slides file, which lets me tag each image with a short keyword (e.g., “retro”, “botanical”, “geometric”) for quick retrieval.
+I build t‑shirt graphics by pairing a generative AI agent with my own visual refinement process. Below is the exact workflow I follow, the tools I use, and the trade‑off I keep in mind.
 
-## Prompt Crafting  
-Using a text‑to‑image model such as **Midjourney**, I write prompts that specify the exact look I need. A typical prompt looks like:  
+## 1. Define the canvas and resolution  
+- Set the working size to **4500 × 5400 px** (the standard print‑ready dimension for a full‑bleed tee).  
+- Choose **300 dpi** to ensure crisp output on both light and dark fabrics.  
+
+## 2. Choose the AI agent and prompt structure  
+- I use **Midjourney V5** for its strong stylization control.  
+- My prompt template is:  
 
 ```
-"retro mountain landscape, flat vector style, limited palette of teal, mustard, and coral, centered composition, 12x12 inches, 300 DPI, high contrast, no text"
+A minimalist [theme] illustration for a t‑shirt, flat vector style, limited to 3 colors, centered composition, no text, high contrast, suitable for screen printing.
 ```  
 
-I limit each prompt to a single concept to avoid mixed results. I also include the desired dimensions (12x12 inches) and resolution (300 DPI) because the model respects those specifications when they are explicitly stated.
+- I replace **[theme]** with the specific concept (e.g., “mountain silhouette”, “retro cassette”).  
 
-## Generation Workflow  
-1. **First batch:** I generate 5 variations for each prompt.  
-2. **Selection:** I pick the top 2 images based on visual balance and color harmony.  
-3. **Iterate:** For each selected image, I create 3 new prompts that tweak one element (e.g., “add subtle grain texture”, “shift color balance toward cooler tones”, “introduce a thin border”).  
-4. **Total iterations:** 5 (first batch) + 2 × 3 (iterations) = 11 images per design concept.  
+## 3. Generate multiple variations  
+- I run the prompt **12 times**, adjusting only the theme word each iteration.  
+- Each generation yields a **1080 × 1080 px** preview; I upscale the two most promising results to the full canvas size.  
 
-I use the **Discord** interface for Midjourney, which lets me copy the generated image URLs directly into my workflow.
+## 4. Select and refine  
+- I open the upscaled PNGs in **Adobe Photoshop**.  
+- I isolate the main shapes on separate layers, adjust hue/saturation to match my brand palette (typically **Cyan #00B4D8**, **Magenta #FF6F61**, **Black #000000**).  
+- I export the final artwork as a **PNG with transparent background** at **300 dpi**.  
 
-## Refinement in Vector Software  
-The chosen raster images are imported into **Adobe Illustrator**. I perform the following steps:  
+## 5. Prepare for production  
+- I upload the PNG to **Printful** and use their mock‑up generator to preview the design on both white and black tee templates.  
+- I verify that the critical elements stay at least **1 inch** away from the seam line, as required by most print‑on‑demand services.  
 
-- **Trace:** I use the “Image Trace” feature with the “High Fidelity Photo” preset, then adjust the threshold slider until the vector lines match the original illustration.  
-- **Color swap:** I replace the original palette with a custom 4‑color scheme using the “Recolor Artwork” tool, ensuring the colors stay within the CMYK gamut for print.  
-- **Add text:** I place the brand name in a bold sans‑serif font (e.g., “Montserrat Bold”) and set the kerning to 10 pt for readability at 12 inches.  
+## 6. Test print and iterate  
+- I order a single sample from Printful, receive the shirt, and compare the printed colors to my on‑screen proof.  
+- If the colors shift, I tweak the palette in Photoshop and re‑export.  
 
-## Export & Print Preparation  
-After finalizing the vector file, I export two versions:  
+## Honest limitation / trade‑off  
+The AI agent can produce highly stylized artwork that may not align with my brand’s minimalist voice, requiring additional manual clean‑up. This extra step adds roughly **1–2 hours** to the overall design cycle, but it ensures the final tee reflects my aesthetic standards.  
 
-- **Print‑ready PDF:** 300 DPI, CMYK, with bleed set to 0.125 inches.  
-- **Web PNG:** 2550 × 2550 px, RGB, 72 DPI for social media preview.  
-
-I upload the PDF to a print‑on‑demand service such as **Printful**, where I select a 100% cotton tee, a unisex fit, and a minimum order of 1 piece. The platform automatically checks that the file meets the required resolution and color profile.
-
-## Honest Limitation / Trade‑off  
-The biggest trade‑off I encounter is **originality versus speed**. AI‑generated concepts can be produced in minutes, but they often echo existing styles found in the model’s training data, which may make the final tee feel less unique. To mitigate this, I always hand‑tweak the vector artwork — adjusting line weight, altering a color shade, or adding a custom graphic element — so the design reflects a personal touch that pure AI output cannot provide.
-
----  
-
-By following these concrete steps — curating references, crafting precise prompts, iterating with clear quantitative targets, refining in vector software, and preparing production‑ready files — I create tee designs that are ready for immediate publication or future backup, regardless of when the content is accessed.
+By following these concrete steps — precise canvas settings, a repeatable prompt framework, disciplined layer work, and a final production check — I create t‑shirt designs that remain viable regardless of when the content is accessed.

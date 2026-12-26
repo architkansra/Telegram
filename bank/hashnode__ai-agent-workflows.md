@@ -1,47 +1,46 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# Designing Enduring AI Agent Workflows
 
-I design AI agent workflows that automate repetitive tasks across multiple platforms. The following steps outline the concrete process I use, the tools I rely on, and the metrics that keep the system running smoothly.
+I build AI agent workflows that remain reliable long after the tools evolve. The process starts with a clear map of each agent’s purpose, followed by concrete tool choices, measurable parameters, and a single honest trade‑off.
 
-## Define the task and success criteria  
-- Write a clear statement of what the agent must accomplish (e.g., “extract contact information from incoming emails and update the CRM”).  
-- Set measurable outcomes (e.g., “95 % extraction accuracy”, “process 200 emails per hour”).
+## Define Agent Roles
 
-## Choose a framework  
-- I use **LangChain** for modular chain construction because it supports function calling and tool integration out of the box.  
-- Alternative frameworks such as **Semantic Kernel** or **Haystack** are viable, but LangChain matches the tooling I already have.
+I assign distinct responsibilities to each agent. In my current setup I use three agents:
 
-## Set up the development environment  
-- Python 3.11 installed in a virtual environment (`python -m venv venv`).  
-- Install required packages: `pip install langchain openai python-dotenv requests`.  
-- Store API keys in a `.env` file; never hard‑code secrets.
+1. **Retriever** – pulls relevant documents from a vector store using a similarity search. I configure it to return the top 5 results, each limited to 300 tokens.
+2. **Synthesizer** – combines the retrieved snippets into a concise answer. I cap its output at 200 tokens and set the temperature to 0.6 to balance creativity and determinism.
+3. **Validator** – checks the final response against a set of simple rules (e.g., no profanity, correct format). It returns a binary pass/fail flag.
 
-## Build the agent logic  
-1. **LLM selection** – I call the OpenAI GPT‑4 model via the `OpenAI` class, specifying a temperature of 0.2 for deterministic output.  
-2. **Function definitions** – Using LangChain’s `FunctionTool`, I expose two custom functions:  
-   - `fetch_email()` – reads the latest email from an IMAP server and returns the raw text.  
-   - `update_crm(record)` – posts a JSON payload to the CRM REST API, returning a success flag.  
-3. **Chain construction** – A `SequentialChain` connects `fetch_email` → LLM prompt → `update_crm`. The prompt instructs the model to parse the email, extract the required fields, and format the output for the CRM function.
+Each role is implemented as a separate Python function, making the pipeline easy to test and replace.
 
-## Integrate external services  
-- **Google Sheets** – I use the `gspread` library with a service‑account credential to append extracted data to a spreadsheet for audit purposes.  
-- **Stripe webhook** – When the CRM update succeeds, I trigger a webhook that notifies a Slack channel via the `slack_sdk` client.  
-- All network calls are wrapped in retry logic (`tenacity` library) with a maximum of three attempts and a 2‑second backoff.
+## Choose Tooling and Parameters
 
-## Test and validate  
-- I generate a synthetic dataset of 150 email samples covering varied formats.  
-- Running the chain end‑to‑end yields an average **extraction accuracy of 96 %**, **average latency of 1.2 seconds**, and **cost of $0.02 per request**.  
-- I log each step to CloudWatch; alerts fire if the error rate exceeds **2 %** or if latency exceeds **2 seconds**.
+I rely on the LangChain framework for orchestration, the OpenAI API for language generation, and Pinecone for vector storage. The specific parameters I lock in are:
 
-## Deploy the workflow  
-- Containerize the application with a `Dockerfile` that copies the source, installs dependencies, and sets the entrypoint to `python main.py`.  
-- Push the image to a private registry and schedule execution on an AWS EC2 instance using a **cron** job that runs every hour.  
-- The container logs are streamed to CloudWatch for real‑time monitoring.
+- **Context window:** 1024 tokens per agent call.  
+- **Temperature:** 0.6 for the Synthesizer, 0.2 for the Validator.  
+- **Rate limit:** 20 requests per minute per API key to control cost.  
+- **Cost estimate:** 1 token ≈ $0.00002, so a typical end‑to‑end run costs roughly $0.01.
 
-## Monitor and iterate  
-- I review the logs weekly, adjusting the prompt wording to improve edge‑case handling.  
-- When a new data source is added, I extend the chain with an additional `Tool` without disrupting existing behavior.
+These numbers give me predictable performance and budgeting.
 
-## Honest limitation and trade‑off  
-The main limitation I face is the balance between response quality and operational cost; using a larger language model improves accuracy on
+## Implement Concurrency and Logging
+
+I launch the agents concurrently using asyncio, allowing up to 8 simultaneous requests. In tests, this configuration yields an average end‑to‑end latency of 250 ms per query. I log every step with structured JSON output, including:
+
+- Agent name  
+- Input token count  
+- Output token count  
+- Duration (ms)  
+- Cost (USD)
+
+The logs are written to a rotating file that keeps the last 30 days of entries, ensuring I can trace issues without overwhelming storage.
+
+## One Honest Limitation / Trade‑Off
+
+The primary trade‑off is between latency and cost. Increasing concurrency reduces the time a user waits for a response, but it also raises the total token count and therefore the monetary expense. I accept a modest latency increase (up to 350 ms) to keep the average cost per request below $0.01, which is essential for scaling the system without frequent budget revisions.
+
+## Closing Note
+
+By anchoring the workflow in concrete numbers, explicit tool settings, and clear role definitions, I achieve a system that stays functional regardless of external changes. The only constraint I must manage is the balance between speed and expense, and I monitor that balance continuously.
