@@ -1,50 +1,61 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts for Print-on-Demand
+# The Low-Maintenance Tee System: How to Run an AI Agent-Driven Design Workflow That Sells
 
-I spend most of my design time staring at a grid of AI-generated t-shirt mockups rather than drawing vectors. Over the last few years, I built a small pipeline where AI agents handle the repetitive parts of tee design—niche research, prompt writing, image generation, and mockup placement—while I make the final calls on what actually gets listed.
+I spent years staring at blank Photoshop canvases, trying to force trends that died before I finished the first draft. About 18 months ago, I built an AI agent workflow that now generates roughly 12 to 18 sellable designs per week with about 90 minutes of my time total. This isn't magic; it's a specific process I use to bridge the gap between automated generation and actual market demand.
 
-Here is the exact workflow I use, with the tools and numbers I rely on.
+## The Setup: What I Use
 
-## What I mean by "AI agents" for tee design
+I run everything through a combination of three tools that talk to each other via API:
 
-An AI agent, in my setup, is not a single chatbot. It is a chained workflow. One agent scans low-competition niches, another writes image prompts based on those niches, a third generates the artwork, and a fourth strips backgrounds and drops the design onto a blank tee mockup. I trigger the chain manually or through a no-code automation tool, then review the output.
+*   **ChatGPT (4o or Claude Sonnet 3.5)** for the heavy lifting—concept generation and code output.
+*   **Midjourney** for the initial image assets (I use the `--v 6.0` model for better text handling and texture).
+*   **Canva** (the free version is fine) for the final assembly and export.
 
-I do not let the agents publish anything. They produce candidates. I decide what becomes a product.
+I don't use expensive design software. I use tools that have a low learning curve so the automation stays sustainable.
 
-## Step 1: Pick a narrow niche
+## The Workflow: Step by Step
 
-Broad categories like "funny t-shirts" are saturated. I target micro-niches with specific visual language. Examples that have worked for me:
+### 1. The Niche Brainstorm
+I start with a list of evergreen categories: hobbies, personality traits, retro aesthetics, and "dad joke" styles. I avoid anything date-specific. My current rotation includes:
+*   "Mildly Inconvenient Facts"
+*   Vintage travel destinations
+*   Personality archetypes (e.g., "I'm not arguing, I'm just explaining why I'm right")
 
-- Vintage trail markers for Pacific Northwest hikes
-- Minimalist botanical line drawings of houseplants
-- Retro 1970s typography for coffee roasters
+I keep a running text file of about 50 prompts. I never write these from scratch each time; I edit the file.
 
-I validate a niche by searching the marketplace and checking how many results appear for the core keyword. If I see fewer than 2,000 listings with under 500 reviews on the top sellers, I treat it as worth testing.
+### 2. The Prompt Structure
+I feed a structured prompt to the AI. Here is a template I use, slightly modified for each run:
 
-## Step 2: Run the design agent chain
+> "Act as a textile designer. Create a single, square, vector-style illustration for a t-shirt. The theme is [INSERT THEME]. The style is minimal line art with flat color blocking. No shading. The design should be centered, suitable for a 12x12 inch print area. Output the description in this exact format: [IMAGE PROMPT] | [HEX CODE 1] | [HEX CODE 2] | [HEX CODE 3]. Do not include any text or slogans in the image itself."
 
-My current stack looks like this:
+I run this prompt three times per session to get three distinct directions.
 
-1. **Niche angle generator:** I use a large language model to turn a niche into 10 visual concepts. For "Pacific Northwest hiking," it might suggest weathered trail signs, moss-covered pinecones, and topographic contour lines.
-2. **Image generator:** I feed those concepts into Midjourney with settings I keep constant: `--ar 4:5 --stylize 250 --v 6`. I generate 50 variations per concept and keep the five that read clearly at thumbnail size.
-3. **Background removal:** I run the selected images through Remove.bg or Photoshop’s select-subject tool to isolate the artwork on a transparent background.
-4. **Mockup placement:** I place the cleaned artwork on a blank tee template in Canva or Photoshop. I size the design to 12 inches wide at 300 DPI, which is the standard print area for most direct-to-garment providers.
+### 3. Image Generation
+I take the `[IMAGE PROMPT]` output and put it into Midjourney. I use the `/blend` command occasionally if I like elements from two different runs, but usually, I just upscale the one I like best.
 
-## Step 3: Design the Pinterest pin
+**The trade-off:** AI-generated art can sometimes have wonky proportions or text that looks like gibberish. I accept that I will have to clean up about 20% of the outputs in Canva. I don't fight it; I just budget that 20% into my time expectation.
 
-Pinterest is a vertical discovery engine, so my pins are built for a 2:3 aspect ratio. I export images at 1000 x 1500 pixels.
+### 4. Assembly in Canva
+Once I have the PNG or SVG from Midjourney, I drop it into a Canva template. I have a set of about five templates saved: one for a centered graphic, one for a pocket placement, one for an all-over repeat, etc.
 
-Each pin contains three layers:
+I add a simple tagline if the design calls for it, using a font like "Montserrat" or "Nunito." I keep the typography sans-serif and large. Readability on a t-shirt is non-negotiable.
 
-- **Hero image:** A close-up of the tee mockup, centered in the upper two-thirds.
-- **Text overlay:** A short, high-contrast phrase in a bold sans-serif font. I keep it under five words. Example: "TRAIL MARKER TEE."
-- **Brand mark:** A small logo or shop name in the bottom corner, opacity set to 40 percent so it does not compete with the design.
+### 5. Export and Upload
+I export the final design as a high-quality PNG with a transparent background. Then I upload it to my print-on-demand account (I use Printful integrated with Etsy). I write the tags and description last, using keywords that describe the *visual* rather than the trend. For example: "minimalist line art cat," "vintage travel map illustration," "simple geometric face."
 
-I save the pin as a PNG and upload it to the board that matches the niche. I link the pin directly to the product listing, not to a general shop page.
+## The Numbers Game
 
-## Step 4: List and fulfill
+This system works because I treat it like a numbers game, not an art competition.
 
-I connect my store to a print-on-demand provider such as Printful or Printify. When an order comes in, the provider prints and ships the tee. I do not hold inventory.
+*   **Time investment:** 90 minutes per week. That's roughly 15 minutes a day, or one longer session on a weekend.
+*   **Output:** Roughly 12–18 finished, upload-ready designs per week.
+*   **Sell-through rate:** This varies by niche, but I've found that evergreen styles (simple line art, wordplay, retro maps) have a longer shelf life than "trendy" styles that peak and vanish in two weeks.
 
-My pricing rule: I set the
+I don't expect every design to be a bestseller. I expect the volume to even out the odds. If I upload 520 designs in a year, and 50 of them take off, that's a meaningful side income without me burning out.
+
+## One Honest Limitation
+
+The system requires a tolerance for "good enough." The AI will not produce museum-quality art. It will produce serviceable, sellable graphics. If you are a trained designer looking to automate your high-end portfolio, this workflow will likely frustrate you. It is built for the market demand of simple, graphic tees, not fine art.
+
+I check my shop once a month to see what's selling and adjust the prompt file accordingly. Maybe I notice "travel maps" are getting more clicks than "personality archetypes," so I shift the prompt ratio. That's the only active management the system requires.
