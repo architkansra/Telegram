@@ -11,8 +11,8 @@
     "hashnode": 1798237421.8082907,
     "mastodon": 1798246830.6191056,
     "nostr": 1798239393.8926125,
-    "pinterest": 1798235827.0361521,
-    "medium": 1798235827.0361521,
+    "pinterest": 1798254129.7858038,
+    "medium": 1798254129.7884195,
     "telegram_channel": 1798239393.8926125,
     "affiliate_deals": 1798237421.8082907,
     "telegraph": 1798233552.5671206,
@@ -29,14 +29,15 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "ec417b64d2dbf22516876631122665ade58d0843",
+  "last_commit": "08abb87206815b26d9c8834b6e91e0745694b1ca",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Free Coffee for Anyone Who Doesn't Ask [discuss]",
     "until": 1798275347.2732286,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "nostr"
     ]
   },
   "topic_blocklist": {
@@ -338,7 +339,9 @@
     "date": "2026-12-26",
     "counts": {
       "social": 1,
-      "article": 1
+      "article": 1,
+      "pinterest": 1,
+      "medium": 1
     },
     "posted": {
       "article": 1
@@ -350,10 +353,10 @@
       "article": "2026-12-26T01:51:26Z"
     }
   },
-  "heartbeat": 1798249520.5457904,
+  "heartbeat": 1798254056.154161,
   "pending_reminders": {},
   "retry_after": {
-    "nostr": 1798224239.2966943,
+    "nostr": 1798254849.795289,
     "telegraph": 1798210305.4570854,
     "stars_paid_media": 1798213378.7358007,
     "bluesky": 1798216422.0201545
