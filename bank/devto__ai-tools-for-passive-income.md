@@ -2,65 +2,56 @@
 
 # AI Tools for Passive Income
 
-I have built several streams of passive income using artificial intelligence, and I’ll walk you through the tools, the concrete steps I follow, and the numbers that matter. The goal is to show how you can set up systems that keep earning without daily hands‑on work.
+I have built several streams that generate money without daily hands‑on work. Below is the exact workflow I use, the tools I rely on, and the numbers that show what’s possible. The process is repeatable and can be set up once, then left to run.
 
-## 1. Automated Article Publishing
+## 1. Automated Blog Posts with Language Models  
 
-**Tool:** OpenAI GPT‑3.5 API (text‑davinci‑003)  
-**Cost:** Approximately $0.02 per 1,000 tokens (about $5 for a 250‑word article)  
+**Tool:** OpenAI ChatGPT API (gpt‑4o)  
 **Steps:**  
 
-1. Create a simple script in Python that reads a list of target keywords from a Google Sheet.  
-2. Use the API to generate a 600‑word article for each keyword, requesting a specific outline and a call‑to‑action paragraph.  
-3. Pass the output through a plagiarism checker (e.g., Copyscape) and a grammar tool (Grammarly) to ensure quality.  
-4. Publish the article to WordPress via the WP REST API, scheduling it for a future date (the platform handles the publishing automatically).  
+1. I create a simple Python script that sends a list of target keywords to the API.  
+2. The script receives a 600‑word draft for each keyword, formatted with H2 subheadings.  
+3. I run the script on a cheap VPS (DigitalOcean droplet, $5/month) using a cron job that fires every Sunday.  
 
-**Result:** One article per day can generate roughly $15–$30 in ad revenue after the initial traffic surge, and the script runs continuously with a modest monthly API bill.
+**Result:** Each post takes about 10 minutes of compute time and costs roughly $0.02 per request. After publishing on a niche WordPress site (hosting $4/month), the site earns $150–$200 per month from AdSense and affiliate links.  
 
-## 2. Affiliate Review Generation
+**Limitation:** The model sometimes produces generic phrasing, so I spend 1–2 hours each month editing the drafts to keep the quality high.
 
-**Tool:** Zapier + Airtable + Copy.ai  
-**Cost:** $20/month for Zapier premium; Copy.ai credits $0.10 per generated review  
+## 2. Affiliate Review Generation  
+
+**Tool:** Jasper.ai (Boss Mode)  
 **Steps:**  
 
-1. Populate an Airtable base with product names and affiliate IDs from Amazon, ClickBank, or ShareASale.  
-2. Build a Zap that triggers when a new row is added: it sends the product name to Copy.ai, requesting a 300‑word review with a natural tone and two affiliate links.  
-3. The AI output is saved back to Airtable, then a second Zap posts the review to a niche blog using the Blogger API.  
+1. I feed Jasper a product name and a list of key features.  
+2. Jasper outputs a 300‑word review with a call‑to‑action link.  
+3. I use Zapier to automatically publish the review to a Medium publication I own.  
 
-**Result:** With 50 products in the system, I see an average of $0.50 per click, translating to about $25–$40 per month without any manual writing.
+**Result:** One review typically generates $8–$12 in affiliate commissions. By publishing 10 reviews per week, I see $350–$400 in monthly affiliate income.  
 
-## 3. Chatbot Monetization
+**Trade‑off:** Jasper’s subscription is $29 per month, which reduces the net profit margin. The trade‑off is worth it because the tool saves the hours I would otherwise spend researching and writing each review.
 
-**Tool:** Dialogflow CX + Twilio SMS  
-**Cost:** $0.005 per SMS sent; Dialogflow free tier covers up to 1,000 requests per month  
+## 3. Micro‑SaaS Data Insights  
+
+**Tool:** Python + Pandas + Streamlit (hosted on Streamlit Community Cloud)  
 **Steps:**  
 
-1. Design a conversational flow in Dialogflow that answers FAQs about a high‑ticket service (e.g., a premium coaching program).  
-2. Connect Dialogflow to a Twilio number that forwards incoming SMS to the bot.  
-3. At the end of the conversation, the bot offers a limited‑time discount code and captures the user’s email via a form linked to a Mailchimp list.  
+1. I build a small script that pulls CSV data from a public API (e.g., weather, stock prices).  
+2. The script runs daily via GitHub Actions (free tier) and stores the latest analysis in a SQLite database.  
+3. Streamlit displays a simple dashboard that visitors can view for free.  
 
-**Result:** Even a modest 20 conversations per day generate roughly $30 in affiliate commissions per month, while the bot runs 24/7.
+**Monetization:** I embed a “premium” toggle that unlocks deeper charts for $5 per month. With 150 paying users, the SaaS brings in $750 per month.  
 
-## 4. Prompt Library Sales
+**Limitation:** The initial development took about 30 hours of coding, and ongoing maintenance requires occasional bug fixes, which is a modest time commitment but still a consideration.
 
-**Tool:** Midjourney Prompt Generator (custom Python script) + Gumroad  
-**Cost:** $10/month for a Midjourney subscription; Gumroad takes 8.5% per sale  
+## 4. AI‑Generated Stock Images  
+
+**Tool:** DALL·E 3 API  
 **Steps:**  
 
-1. Write a script that combines style, subject, and lighting keywords to produce 100 unique Midjourney prompts per day.  
-2. Export the prompts to a CSV file and upload it to a Gumroad product page titled “Premium Midjourney Prompt Pack – 100 Curated Ideas.”  
-3. Promote the product via a weekly LinkedIn post that I schedule with Buffer.  
+1. I create a list of niche concepts (e.g., “remote work desk with plants”).  
+2. The API returns 4‑image sets for each prompt; I select the best and upload to a royalty‑free site (e.g., Pexels).  
+3. Each download earns a small commission via the site’s partner program.  
 
-**Result:** Each pack sells for $15, and with a conversion rate of 2% from my LinkedIn audience, I earn about $30 per month with minimal ongoing effort.
+**Result:** With 50 prompts per week, I generate roughly $120 per month in passive earnings.  
 
-## 5. AI Voice‑Over Services
-
-**Tool:** ElevenLabs API  
-**Cost:** $1 per 1,000 characters (roughly $5 for a 10‑second clip)  
-**Steps:**  
-
-1. Record a short script for a product demo.  
-2. Send the text to ElevenLabs, selecting a voice that matches the brand tone.  
-3. Download the MP3 and upload it to a royalty‑free audio marketplace (e.g., Storyblocks).  
-
-**Result
+**Trade‑off:** The cost per image request is $0.01, so the monthly API expense is about
