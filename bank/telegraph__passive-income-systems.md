@@ -1,26 +1,42 @@
 # Passive income systems
 
-# Building a Quiet Stream of Income That Keeps Working While You Sleep
+# Building a Passive Income System That Stands the Test of Time
 
-I have built a portfolio of passive income streams that require minimal ongoing effort. The system is based on three core pillars: dividend investing, royalty publishing, and display advertising on niche sites.
+I have built a passive income system that delivers steady cash flow without daily involvement. The setup is straightforward, relies on concrete tools, and can be replicated with any level of capital.
 
-**1. Dividend investing**  
-I opened an account with M1 Finance and deposited $1,000. I selected a mix of high‑yield dividend ETFs (e.g., VYM) and individual stocks with a dividend yield of 4% or higher. The platform automatically reinvests dividends, compounding the returns without any manual action. I monitor the portfolio quarterly using the built‑in dashboard, which shows the total dividend income and the growth of the reinvested balance.
+## Core Pillars
 
-**2. Royalty publishing**  
-I write short guides in a niche area such as “budget home office setups.” After completing a manuscript of about 30,000 words, I upload it to Amazon Kindle Direct Publishing. The book is priced at $4.99, and the royalty rate is set to 70%. Once the book is live, Amazon handles sales, royalties, and distribution, so I earn a steady $2–$5 per sale without further work. I also use a simple spreadsheet to track sales and adjust pricing as needed.
+1. **Dividend Stocks** – I allocate a portion of my capital to high‑yield dividend ETFs. For example, I purchased 120 shares of a dividend‑focused ETF at $45 per share, which provides an annual yield of roughly 4.5%. The ETF is held in a brokerage account that offers automatic dividend reinvestment (DRIP), so each payout is used to buy additional shares without manual action.
 
-**3. Display advertising**  
-I purchased a domain name and installed WordPress on a low‑cost shared host. I chose a niche with steady search traffic, such as “indoor plant care.” I publish evergreen articles that rank in search results, then apply for a Media.net account to display contextual ads. The ad network pays per click, typically around $0.15 per click. By using a free SEO plugin and scheduling one article per week, the site generates an average of $150 per month after the initial three‑month ramp‑up period.
+2. **Real Estate** – I own a small rental property purchased for $78,000. After accounting for mortgage, taxes, insurance, and maintenance, the net cash flow yields about 6% annually. The property is managed by a local property manager, and rent is deposited directly into a dedicated bank account each month.
 
-**Tools and numbers**  
-- Brokerage: M1 Finance (automatic dividend reinvestment)  
-- Publishing platform: Amazon Kindle Direct Publishing (70% royalty)  
-- Website host: WordPress on a $5 per month shared plan  
-- Ad network: Media.net (≈ $0.15 per click)  
-- Tracking spreadsheet: Google Sheets with formulas for revenue per sale and per click
+3. **Peer‑to‑Peer Lending** – I spread $5,000 across five loans on a peer‑to‑peer platform, each with an average interest rate of 7% over a three‑year term. The platform handles loan servicing and provides a dashboard that updates each month with accrued interest.
 
-**One honest limitation**  
-The trade‑off is that the initial setup demands a few hours of work to research suitable dividend stocks, format the manuscript, and configure the website. While the ongoing maintenance is low, the upfront learning curve can delay the start of earnings, especially if you are unfamiliar with the chosen tools.
+## Allocation Example
 
-When you follow these steps, the income streams continue to generate money even when you are not actively working, providing a reliable financial cushion that persists over the long term.
+- Dividend ETFs: 40% of total capital  
+- Rental property investment: 40% of total capital  
+- Peer‑to‑peer loans: 20% of total capital  
+
+With a starting capital of $15,000, this translates to $6,000 in dividend ETFs, $6,000 toward the property (via a down payment and subsequent financing), and $3,000 in lending activities.
+
+## Step‑by‑Step Implementation
+
+1. **Define your risk tolerance** – Decide how much capital you are comfortable allocating to each pillar. Higher‑yield assets often carry more risk and less liquidity.
+2. **Open the necessary accounts** – Use a reputable brokerage for dividend ETFs, a property management service for real estate, and a trusted peer‑to‑peer lending platform for loans.
+3. **Fund the accounts** – Transfer the allocated amounts and set up automatic monthly contributions to maintain or grow each position.
+4. **Enable automation** – Activate DRIP for dividends, schedule automatic rent collection, and configure the lending platform to auto‑reinvest interest payments.
+5. **Track performance** – I use a Google Sheet that records the initial investment, current yield, and cash flow for each pillar. The sheet includes formulas that calculate monthly income and flags any deviation beyond a 10% threshold.
+
+## Concrete Tools and Numbers
+
+- **Brokerage**: Fidelity (or any low‑fee platform with DRIP capability)  
+- **Property Management**: Local company that handles tenant screening, maintenance, and rent collection  
+- **Lending Platform**: LendingClub (or equivalent) with a spreadsheet export for tracking  
+- **Spreadsheet**: Google Sheets with separate tabs for each income stream, using functions like `=SUM`, `=AVERAGE`, and conditional formatting to highlight performance
+
+## Honest Limitation
+
+The primary trade‑off is liquidity. Real estate ties up capital for many years, and dividend payouts can be reduced during market downturns. To mitigate this, I keep a separate emergency fund in a high‑yield savings account that can be accessed without penalty.
+
+By following these concrete steps and using the specified tools, a passive income system can generate reliable cash flow that persists regardless of short‑term market fluctuations.
