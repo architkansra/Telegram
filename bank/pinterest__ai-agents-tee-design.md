@@ -1,64 +1,26 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# AI Agent T‑Shirt Design: A Step‑by‑Step Guide
 
-## Overview  
-I create tee designs by pairing a generative AI agent with manual refinement. The process is repeatable, scalable, and works for any niche without relying on fleeting trends.
+I start every AI‑agent tee design by defining the core visual concept. The goal is to translate a digital personality into a graphic that works on fabric, so I focus on simplicity, scalability, and brand‑friendly color palettes.
 
-## Tools & Setup  
-- **AI agent:** Midjourney (v5) or Stable Diffusion XL, accessed via Discord or a local UI.  
-- **Graphics editor:** Adobe Photoshop 2023 or the free alternative GIMP.  
-- **Export settings:** 4500 × 5400 px, 300 dpi, PNG with transparent background.  
-- **Print provider:** Printful or a similar on‑demand service that accepts PNG files.
+**1. Choose a reference style**  
+I select a clean, vector‑friendly illustration approach. Using Adobe Illustrator, I create a new document sized 3000 × 3000 px at 300 dpi. This resolution ensures crisp printing on both small and large tee sizes while keeping the file manageable for web uploads.
 
-## Step‑by‑Step Workflow  
+**2. Sketch the agent silhouette**  
+I draw a stylized outline of the AI agent using the Pen tool. The silhouette is kept to a single solid shape to maximize contrast on dark and light fabrics. I limit the number of anchor points to under 150 to maintain a lightweight file.
 
-1. **Define the brief**  
-   I write a one‑sentence concept, e.g., “minimalist mountain silhouette with a single line of text.”  
-   I note the target audience (e.g., “outdoor enthusiasts”) and the maximum number of colors (usually 2–3) to keep production costs low.
+**3. Add distinctive features**  
+Key details such as a glowing eye, a circuit‑pattern collar, or a minimalist data‑stream banner are added as separate layers. Each element is built with basic shapes and the Shape Builder tool, which lets me adjust proportions without redrawing.
 
-2. **Gather reference material**  
-   I create a mood board in Pinterest (or a local folder) containing 8–12 images that capture the desired style: line art, flat colors, negative space, etc.  
-   This step ensures the AI prompt aligns with a concrete visual language.
+**4. Define the color scheme**  
+I choose a three‑color palette: a primary hue (e.g., electric blue), a secondary accent (e.g., bright teal), and a neutral background (white or charcoal). The colors are set in CMYK values that reproduce well on both cotton and polyester blends. I test the palette on a 12‑inch mockup to verify contrast on dark versus light shirts.
 
-3. **Craft the prompt**  
-   I structure the prompt with these elements:  
-   - Subject description (e.g., “silhouette of a mountain range”)  
-   - Style cue (e.g., “flat vector style, limited palette”)  
-   - Composition rule (e.g., “centered, ample negative space”)  
-   - Technical constraints (e.g., “transparent background, 4500 × 5400 px”)  
+**5. Prepare the print‑ready file**  
+All layers are merged into a single vector PDF for the printer, and a PNG export at 2 MB maximum is generated for the online storefront. I double‑check that the PNG uses a transparent background, which allows the tee’s base color to show through.
 
-   Example prompt:  
-   ```
-   silhouette of a mountain range, flat vector style, limited to 3 colors, centered composition, ample negative space, transparent background, 4500x5400px, high contrast
-   ```
+**6. Upload and tag for Pinterest**  
+When I upload the design to the Pinterest‑linked marketplace, I write a concise title that includes “AI Agent T‑Shirt” and relevant keywords such as “digital illustration,” “vector art,” and “tech apparel.” I add five descriptive tags, each limited to 20 characters, to improve discoverability without clutter.
 
-4. **Generate the draft**  
-   I run the prompt 4–5 times, adjusting one variable per iteration (e.g., color count, angle).  
-   I keep the best result and note the seed number for reproducibility.
-
-5. **Upscale & refine**  
-   - If the AI output is below 300 dpi, I use the built‑in upscaler (Midjourney “U” or Stable Diffusion “Upscale” tool) to reach the required resolution.  
-   - I open the PNG in Photoshop, remove any unwanted artifacts, and adjust contrast to ensure crisp edges for printing.
-
-6. **Color separation**  
-   For screen‑printed tees, I convert the image to a limited palette (2–3 colors) using Photoshop’s “Image > Mode > Indexed Color.”  
-   I verify that each color channel aligns with the printer’s specifications (e.g., Pantone match).
-
-7. **Export for production**  
-   I export the final file as PNG‑24 with transparency, confirming the dimensions are exactly 4500 × 5400 px.  
-   I also save a PDF version with CMYK colors for direct‑to‑garment printers that require it.
-
-## Concrete Example  
-For a “wildlife” themed tee, I:  
-- Set the brief: “stylized owl silhouette with bold typography.”  
-- Ran 6 prompts, varying “line art” vs. “filled silhouette.”  
-- Chose the 4th iteration (seed 123456789) which gave a clean outline with 2 colors.  
-- Upscaled to 4500 × 5400 px, removed a stray pixel line, and indexed the image to 2 colors (black and forest green).  
-- Exported PNG and uploaded to Printful; the final cost per shirt was $9.50 including shipping.
-
-## Honest Limitation / Trade‑off  
-The biggest trade‑off is **color fidelity**. AI‑generated images often contain gradients or subtle shading that cannot be reproduced accurately with a limited screen‑printing palette. I must simplify the design, which can reduce visual impact. This constraint is unavoidable when using on‑demand printing services that require a fixed number of inks.
-
-## Summary  
-By following a repeatable sequence — brief definition, reference collection, precise prompting, iterative generation, upscaling, manual cleanup, color separation, and proper export — I produce tee designs that are ready for immediate production. The workflow balances automation with hands‑on refinement, ensuring each design meets technical specifications while staying true to the original concept.
+**Honest limitation**  
+The main trade‑off I face is the balance between detail and production speed. Highly intricate vector work looks striking on screen but can increase printing costs and lead times, especially for larger order quantities. To mitigate this, I keep the design’s intricate elements to a minimum while preserving the agent’s recognizable identity.
