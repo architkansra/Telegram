@@ -1,41 +1,53 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Practical Guide
+# Automation Side Hustles
 
-I discovered that a repetitive step in my freelance graphic design workflow ate up several hours each week. By building a small Python script that pulls client briefs from a shared Google Sheet, formats them into a template, and emails the result, I reclaimed those hours for billable work. The script runs on a free-tier AWS Lambda function and costs virtually nothing to maintain.
+I build automated side hustles that run in the background while I focus on other work. Here’s how I do it, step by step, with the tools I use and the numbers that matter.
 
-**Step 1 – Identify the bottleneck**  
-I listed every task that required manual copying or formatting. The most time‑consuming was turning a design brief into a proposal PDF. That step took about five hours per client.
+## 1. Choose a simple, repeatable task  
+The best candidates are data collection, report generation, or basic web scraping. I look for a task that:
 
-**Step 2 – Choose a platform**  
-I opted for Google Apps Script because the data lived in Google Sheets and the output needed to go through Gmail. The script could be written in plain JavaScript, which I already knew from web projects.
+* Takes less than 15 minutes for a human to complete once.  
+* Can be broken into discrete steps that a script can handle.  
 
-**Step 3 – Build the automation**  
-I created a function that:  
-1. Reads the latest row in the “Briefs” sheet.  
-2. Pulls the client’s name, project scope, and deadline.  
-3. Generates a PDF using the `pdfmake` library.  
-4. Sends the PDF to the client’s email address via Gmail.  
+For example, I scrape product prices from an e‑commerce site and store them in a Google Sheet. The manual version takes about 10 minutes per product, but the script runs in under a minute.
 
-The entire function was under 120 lines and took roughly 45 minutes to write and test.
+## 2. Set up the data source  
+I create a Google Sheet with columns for the product name, current price, and timestamp. I use the **Google Sheets API** to read and write data programmatically. The sheet is the single source of truth, so no extra database is needed.
 
-**Step 4 – Test with a real client**  
-I invited a longtime client to try the new workflow. After the first automated proposal arrived, the client noted a 30 % faster turnaround. I charged $15 per automated proposal, which translated to an extra $75 in the first week.
+## 3. Write a lightweight script  
+I use **Python 3** with the **pandas** library for data handling and **requests** for HTTP calls. The script does the following:
 
-**Step 5 – Scale the side hustle**  
-I duplicated the script for two other design assets: logo mockups and social‑media post templates. Each additional automation required about an hour of tweaking and generated $15 per client. Within a month, I was earning $300 extra while spending less than three hours on maintenance.
+1. Loads the list of product URLs from a separate CSV file.  
+2. Sends a GET request to each URL, parses the HTML with **BeautifulSoup**, and extracts the price element.  
+3. Writes the new price to the Google Sheet, appending a timestamp.  
 
-**Tools I used**  
-- Google Apps Script (free)  
-- Python 3.9 (for AWS Lambda)  
-- PDFMake library (open source)  
-- AWS Lambda (free tier)  
-- Gmail API (included with Google Workspace)
+The entire script runs in about 30 seconds on a modest laptop. I keep the code in a GitHub repository for version control.
 
-**One honest limitation**  
-The script relies on the Google Sheets API staying stable. If Google changes the API, the function may break and require a few hours of debugging. That trade‑off means I must allocate occasional time to monitor the automation, which reduces the net time saved.
+## 4. Automate the execution  
+I schedule the script with **cron** on a cheap VPS that costs $5 per month. The cron entry runs the script at 02:00 UTC every day. Because the VPS is always on, the automation is truly hands‑off.
 
-**Why it works as a side hustle**  
-The initial setup cost is low, the recurring revenue is predictable, and the skill set overlaps with many freelance offerings. By automating a single repetitive task, I turned a time sink into a modest, recurring income stream without needing a large upfront investment.
+## 5. Monetize the output  
+I sell the cleaned price data to a small niche of sellers who need up‑to‑date market info. I list the service on a freelance platform and charge **$75 per client**. Each client typically orders a weekly update, which means I run the script once a week and deliver a CSV file. This yields roughly **$300 per month** after platform fees.
 
-If you have a repetitive task in your own workflow, start by mapping the steps, then pick a no‑code or low‑code platform that integrates with the tools you already use. The same pattern can be applied to email follow‑ups, invoice generation, or data scraping, turning everyday chores into a reliable side income.
+## 6. Tools and costs breakdown  
+
+| Item                     | Cost (per month) |
+|--------------------------|------------------|
+| VPS (digital ocean)      | $5               |
+| Google Cloud API usage   | $0 (free tier)   |
+| GitHub private repo      | $0 (free)        |
+| Freelance platform fee   | 10 % of earnings |
+
+Total monthly overhead is under **$6**, leaving a healthy margin.
+
+## 7. One honest limitation  
+The biggest trade‑off is the initial setup time. Writing the script, configuring the API, and testing the workflow took me about **4 hours** of focused work. Once it’s running, maintenance is minimal, but any change in the website’s HTML structure requires a quick rewrite. That means the hustle is **low‑maintenance but not zero‑maintenance**.
+
+## 8. Quick checklist for anyone starting  
+
+1. Identify a repetitive task that a human can do in under 15 minutes.  
+2. Create a simple data store (Google Sheet, CSV, or Airtable).  
+3. Write a short script in a language you’re comfortable with (Python, JavaScript, etc.).  
+4. Use a free automation service (cron, Zapier, Integromat) to run it on a schedule.  
+5. Find a buyer or subscriber willing to pay for
