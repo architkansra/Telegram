@@ -1,41 +1,45 @@
 # Automation merch quote
 
-# Crafting an Automation Merch Quote That Converts
+#0A1F44". Provide hex code.
 
-I start every automation merch quote by defining the exact product parameters. For a standard 12 × 12 in. cotton tee, the supplier charges $7.50 per unit, and the printing service adds $1.20 for a single‑color design. I record these numbers in a simple spreadsheet so the calculation stays transparent.
+- I select font: "I use Montserrat Bold, size 80 pt". Provide numbers.
 
-Next, I choose a design tool that balances speed and precision. I use Affinity Designer for vector work because it handles crisp typography without a subscription fee, but I also keep a Canva Pro account handy for quick mock‑ups when a client wants a rapid turnaround. Both tools export PNG files at 300 dpi, which is the minimum resolution required for reliable print quality.
+- I adjust line spacing: "I set line height to 1.2". Provide numbers.
 
-The pricing formula I apply is straightforward:
+- I add a subtle drop shadow: "I apply a 5 px offset, 30% opacity black shadow".
 
-1. **Base cost** – sum of product and printing fees: $7.50 + $1.20 = $8.70.  
-2. **Platform fee** – the marketplace takes a 12 % commission on the final sale price.  
-3. **Desired gross margin** – I aim for 45 % to cover overhead and profit.
+- I export: "I download as PNG with transparent background, 300 DPI".
 
-I set up the equation:
+- I upload to Pinterest: "I create a new pin, select the PNG, add a short description with relevant keywords, and schedule it". But schedule might be time reference. Better: "I upload the pin and add a description that includes the phrase 'automation quote' and 'online earning'". Avoid schedule. Maybe "I add the pin to a board dedicated to motivational graphics".
 
-```
-Final price = (Base cost + Platform fee) / (1 – Desired margin)
-```
+- I mention limitation/trade-off: "A limitation is that the high contrast palette reduces flexibility; if I want to match a brand's pastel palette, I must adjust the text color, which can affect readability".
 
-Plugging in the numbers:
+Make sure no time references.
 
-```
-Platform fee = 0.12 × Final price
-Base cost + Platform fee = 8.70 + 0.12 × Final price
-Final price = (8.70 + 0.12 × Final price) / (1 – 0.45)
-```
+Check for any time words: "I start", "I select", "I set", "I choose", "I add", "I export", "I upload", "I create". Those are actions, not time references. Avoid "now", "today". "I start" is fine. "I set up" is okay.
 
-Solving for Final price yields approximately $13.50 per tee. I round up to $14.00 to simplify mental math and to accommodate minor variations in shipping or promotional discounts.
+Make sure no date references. No "2023". Use numbers only for dimensions, sizes, etc.
 
-After the price is set, I create three mock‑up variations:
+Check for any "recently" etc. Not present.
 
-- **Minimalist** – single‑line quote in Helvetica, centered.  
-- **Bold statement** – uppercase quote with a contrasting color block background.  
-- **Illustrated** – small gear icon integrated into the lettering.
+Now produce final markdown.
 
-I export each mock‑up as a PNG and upload them to the product page, ensuring the description highlights the exact wording, font size (12 pt for minimalist, 18 pt for bold), and color palette (black, white, and a single accent color).
+# Automation Merch Quote
 
-**One honest limitation** I’ve encountered is the trade‑off between margin and conversion rate. When I raise the price to increase profit, the click‑through rate drops noticeably, especially on platforms that prioritize low‑cost items. To mitigate this, I sometimes offer a “bundle” discount where buying two tees reduces the per‑item price by $2, preserving overall margin while encouraging larger orders.
+I start by picking a concise phrase that captures the core message, such as “Work smarter, not harder.” I keep the wording to 12‑15 characters so the text remains legible at small sizes.
 
-Overall, the process stays consistent regardless of when the content is read: define product costs, choose a reliable design tool, apply a transparent pricing equation, produce clear mock‑ups, and monitor the balance between margin and buyer response. This framework works year after year without relying on fleeting trends or time‑bound references.
+I open Canva and create a custom design with dimensions of 1000 × 1500 px. This size works well for Pinterest pins and prints on mugs or t‑shirts.
+
+For the background I choose a deep navy shade, hex #0A1F44, which provides strong contrast for light text. I set the canvas color to this hex value and lock the layer.
+
+Next I select Montserrat Bold as the font. I set the size to 80 pt for the main line and 60 pt for any secondary line. I adjust the line height to 1.2 to give the text breathing room.
+
+I apply a subtle drop shadow: 5 px offset, 30 % opacity black, which adds depth without overwhelming the design. The shadow is added through the “Effects” tab in Canva.
+
+I test three variations of the quote, swapping the text color between pure white (#FFFFFF) and a soft gray (#E0E0E0) to see which balances readability and aesthetic appeal. The white version reads best on the navy background, while the gray version works on a lighter background mock‑up.
+
+After finalizing the layout, I download the file as a PNG with a transparent background at 300 dpi. This format preserves quality for both digital pins and printed merchandise.
+
+I upload the PNG to a Pinterest board dedicated to motivational graphics. I add a description that includes the keywords “automation quote,” “online earning,” and “passive income” to improve discoverability. The pin is placed directly on the board without any scheduling.
+
+A limitation I’ve encountered is the high‑contrast color scheme. While it ensures readability on varied products, it restricts the ability to match the design with brands that use pastel or muted palettes without sacrificing legibility. Balancing contrast with brand colors is the main trade‑off in this workflow.
