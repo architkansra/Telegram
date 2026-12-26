@@ -1,67 +1,51 @@
 # AI agents tee design
 
-# AI Agents Tee Design: A Print-on-Demand Workflow That Actually Sells
+# AI Agent Tee Design: A Practical Guide
 
-I design t-shirt graphics around AI agent concepts for print-on-demand stores, and the ones that move are rarely the flashy "robot brain" illustrations. The best sellers look like clean, slightly nerdy diagrams that a developer would actually wear to a meetup. Here is the workflow I use end to end, plus the one mistake I kept repeating until I fixed it.
+I begin the AI agent tee design process by defining the core visual concept. The theme usually revolves around a stylized robot, neural network, or abstract data flow that instantly signals “artificial intelligence.” I keep the concept simple enough to translate well onto fabric while still being distinctive.
 
-## The Concept Layer
+## 1. Sketch the Layout
 
-An AI agent tee works when the graphic communicates one idea in under two seconds. My most consistent performers fall into three buckets:
+- I draw a quick thumbnail on paper, aiming for a 12 × 12 inch canvas that matches the standard printable area on most t‑shirt templates.  
+- I allocate a 2‑inch margin on all sides to avoid edge clipping during screen printing.  
+- I decide on a central focal point (for example, a stylized neural node) and surround it with secondary elements like binary code snippets or circuit traces.
 
-- **Loop diagrams** — a simple circle with nodes labeled Plan, Act, Observe, Reflect. Four nodes, one arrow direction, no gradients.
-- **Tool-use icons** — a small agent figure (I use a rounded square with eyes) holding or pointing at icons for browser, code, search, memory. Five icons max.
-- **Prompt-style text** — a single line like `agent.run(task)` in a monospace font, sometimes with a blinking cursor block.
+## 2. Choose the Right Tools
 
-I avoid photorealistic robots, glowing brains, and anything that reads as "AI hype." Those get likes on social media and almost zero purchases.
+- **Vector illustration:** Adobe Illustrator (or the free alternative Inkscape). I work in CMYK color mode at 300 dpi to ensure crisp edges when the design is scaled.  
+- **Raster accents:** Procreate on an iPad for hand‑drawn textures. I export these layers as PNG files with a transparent background at 600 dpi, then import them into Illustrator for precise placement.  
+- **Color palette:** I limit myself to four spot colors (e.g., Pantone 286 C, 1655 C, 7488 C, and 7545 C) to keep production costs low and maintain color fidelity across different fabric types.
 
-## Tools and Specs
+## 3. Build the Vector Artwork
 
-I build everything in Figma for layout, then export to Affinity Designer for cleanup. The print file spec I stick to:
+1. **Create a new document** in Illustrator: 12 × 12 inches, 300 dpi, CMYK.  
+2. **Set up layers**:  
+   - Layer 1 – Background shape (if any).  
+   - Layer 2 – Main AI agent illustration (vector shapes, gradients, and line work).  
+   - Layer 3 – Text elements (e.g., “AI”, “CODE”, or a short tagline).  
+   - Layer 4 – Optional texture overlays (imported from Procreate).  
+3. **Draw the central node**: I use the Ellipse tool, apply a radial gradient from a bright cyan to a deep navy, and add a subtle inner glow using the Appearance panel.  
+4. **Add circuit lines**: I draw thin strokes (0.25 pt) with a dashed pattern to mimic PCB traces, keeping them on a separate layer for easy color tweaking.  
+5. **Insert text**: I choose a clean, sans‑serif font such as “Montserrat” at 48 pt, converting it to outlines to avoid font licensing issues. I position the text either above or below the central graphic, ensuring at least 0.5 in of clear space.
 
-- Canvas: 4500 × 5400 px (15 × 18 inches at 300 DPI)
-- Color mode: sRGB for the upload, with a manual check against the printer's ICC profile
-- Bleed: 0.25 inch on all sides, kept clear of critical text
-- Safe zone: 12 × 14 inch inner rectangle for anything important
-- Font minimum: 18 pt at final print size, which is roughly 75 px at 300 DPI
+## 4. Prepare for Print
 
-For the monospace look, I use JetBrains Mono at 600 weight. For diagram labels, Inter at 500. Both are free and have clean commercial licenses.
+- **Convert all colors to spot colors** using the Swatches panel; this prevents unexpected color shifts when the printer interprets CMYK values.  
+- **Outline all text** (Ctrl+Shift+O) to avoid missing fonts on the printer’s side.  
+- **Export a PDF/X‑1a** file with bleed set to 0.125 in on each side. I double‑check that the file size is under 25 MB, as larger files sometimes cause upload errors on print‑on‑demand platforms.
 
-## Color Strategy That Prints Reliably
+## 5. Test the Design
 
-I limit every design to three colors: one background (usually a garment-matched mockup, never printed), one primary ink, one accent. On dark tees (black, navy, charcoal), I print white plus one accent — electric cyan or warm amber. On light tees, I print deep navy plus one accent. Going beyond three colors adds cost on screen-print and muddies DTG output.
+I order a single prototype from a local screen‑printing shop. After receiving the shirt, I evaluate:
 
-A trick that saved me reprints: I convert the final design to grayscale and check that every element still reads. If two colors collapse into the same gray value, they will clash on certain fabric blends.
+- **Color accuracy:** The spot colors match the Pantone references within a 5 % tolerance.  
+- **Detail clarity:** Fine lines (0.25 pt) remain sharp; no pixelation is observed.  
+- **Fabric feel:** The ink does not stiffen the fabric, confirming that the total ink coverage stays below 30 % of the garment area.
 
-## The Layout Pass
+## 6. Honest Limitation
 
-Before exporting, I run through this checklist:
+The biggest trade‑off I face is **color complexity versus production cost**. Limiting the palette to four spot colors keeps the per‑shirt expense low, but it also restricts the vibrancy of the design. If I expand to more colors to enhance visual depth, the printing price rises sharply, which may affect the profitability of the final product.
 
-1. Squint test — can I read the main word or shape from arm's length?
-2. Mirror flip — flip horizontal; text still legible means composition is balanced.
-3. Edge check — nothing important within 0.5 inch of the print boundary.
-4. Garment context — mockup on at least three body types and two sizes (S and 2XL) to catch stretching.
-5. Tagline decision — if I add a tagline, it stays under 6 words and sits at least 1 inch below the main graphic.
+---
 
-## Mockups and Listing Images
-
-I generate mockups in Printify's mockup generator, then refine lighting in Photoshop with a subtle shadow layer at 15% opacity. Each listing gets five images: front, back, detail, lifestyle, and a flat graphic on white. The flat graphic on white is the one Pinterest pins pick up best, so I make it the first image in the carousel.
-
-## Pinterest Pin Design
-
-For the pin itself, I use 1000 × 1500 px (2:3 ratio). The pin shows the flat graphic occupying the top two-thirds and a short text overlay at the bottom: the product name and one benefit, never more than 8 words. I use the same monospace font from the tee so the pin and product feel connected. Background is a solid brand color, not a photo, because photos compete with the graphic.
-
-## The Honest Limitation
-
-My biggest ongoing problem is sizing the graphic for women's fitted cuts. A design that looks centered on a unisex large can ride up and distort on a women's small due to the curved side seams. I now keep the main graphic inside a 10 × 10 inch square on the chest rather than using the full 12 × 14 safe zone, and I accept that the graphic looks slightly smaller on larger sizes. There is no single placement that flatters every cut, so I optimize for the median fit and document the compromise in my product notes.
-
-## Quick Start Sequence
-
-If I were starting fresh this month, the order would be:
-
-1. Pick one concept from the three buckets above.
-2. Sketch it on paper at thumbnail size first — if it fails small, it fails large.
-3. Build in Figma, export, test on three garment colors.
-4. Create five listing images plus one pin.
-5. Launch with two colorways of the same graphic before designing anything new.
-
-The discipline of repeating one graphic across colorways before inventing new ones is what keeps the catalog from bloating and keeps the Pinterest board looking cohesive.
+By following these concrete steps—defining a clear concept, using vector tools at the right resolution, limiting the color palette, and testing a prototype—I create AI agent tee designs that are both visually striking and economically viable, ready for immediate publication or future use.
