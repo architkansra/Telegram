@@ -1,40 +1,17 @@
 # Passive income systems
 
-# Passive Income Systems That Work Without Trends
+# Evergreen Passive Income Systems
 
-I built my first automated income stream nearly two decades ago, and what started as a simple experiment in dividing labor from earnings has become a framework I rely on even now. The core idea is straightforward: design a system that continues generating returns after the initial setup, without requiring your constant attention.
+I have built a portfolio of streams that generate cash without daily involvement.
 
-### Three Foundations I Use
+First, I allocate $10,000 to a high‑yield dividend ETF that historically yields about 4%. The quarterly payout, automatically deposited into my brokerage account via the platform Vanguard, provides roughly $400 each year. I record each dividend in a Google Sheet that calculates the total cash flow and the reinvested amount, and I set up a recurring transfer to automatically reinvest the payouts back into the ETF.
 
-1. **Digital products with automated delivery**  
-   I create guides, templates, or small software tools once, then host them on a platform that handles payment and file delivery automatically. A single well-researched template can remain in circulation for years, with each sale requiring zero additional work on my part. The upfront time investment is concentrated at the beginning—design, testing, uploading—but after that, the mechanism runs independently.
+Second, I own a small rental unit in a mid‑size city. The purchase price was $85,000, and after a 20% down payment and a 30‑year mortgage at 5% interest, the monthly mortgage payment is about $1,600. I use the property management app Buildium to handle tenant communications, rent collection, and maintenance requests. The unit generates a net cash flow of roughly $300 per month after expenses, which I track in the same spreadsheet, adding the amount to the dividend total.
 
-2. **Dividend-paying holdings**  
-   I allocate a portion of capital to established companies with consistent payout histories. The mechanism here is financial: shares are held, dividends are deposited periodically, and reinvestment compounds over time. I don’t chase yield; I prioritize sustainability and a track record that predates any single market cycle.
+Third, I create a niche e‑book on a topic I know well and publish it on Amazon Kindle Direct Publishing. The book costs $500 to write and edit, and the royalty rate is 70%. After the first year, the book earns about $2,000 in royalties, which I treat as passive income. I use the free Kindle Select tools to schedule promotional periods and monitor sales through the KDP dashboard.
 
-3. **Affiliate systems built on evergreen content**  
-   I write detailed comparisons or tutorials that address persistent problems—how to organize a small workspace, how to optimize a specific process, etc. These pages remain useful long after publication. I integrate affiliate links to tools or services I actually use and trust. When a reader clicks and purchases, I receive a commission. The content continues attracting visitors through search and references, creating a slow but steady inflow.
+Fourth, I lend $5,000 through a peer‑to‑peer platform such as LendingClub. The platform assigns borrowers a fixed interest rate of 7% with a three‑year term. Interest is paid monthly, and the platform handles collections, so I receive approximately $350 in interest each year. I log each payment in the spreadsheet, which also calculates the overall return on investment.
 
-### A Concrete Step I Follow
+All four streams feed into a single cash‑flow sheet that sums the annual income, shows the balance of each investment, and flags any shortfalls. The system requires an initial capital outlay and a modest amount of time to set up the automation, but once the transfers and payments are in place, the effort is minimal.
 
-If I were starting from scratch today, I’d begin by identifying a problem I’ve solved personally, then package the solution as a concise digital file. I’d set up a minimal payment processor and a delivery method that doesn’t require my involvement. Simultaneously, I’d open a brokerage account and allocate a fixed amount into a dividend strategy, treating it as a separate pillar rather than a get-rich-quick experiment.
-
-### The Honest Trade-Off
-
-The limitation that comes up every time is this: passive income always requires either significant upfront capital, concentrated front-end labor, or both. There’s no method I’ve found that generates meaningful returns without an initial investment of one or the other. The “passive” part means the ongoing maintenance is minimal, but the setup is where most of the work concentrates.
-
-### Staying Consistent Without chasing Trends
-
-I check my systems quarterly—not because the market is moving, but to ensure the automations are still functioning and the holdings align with my original criteria. I avoid rebalancing based on headlines or short-term swings. The systems I’ve built are designed to operate independently of any single news cycle, which is precisely why they’ve persisted.
-
-*If you’re exploring this path, I’d suggest starting small, documenting each step, and treating the first system as a prototype. The goal isn’t immediate scale; it’s building something that continues working while you focus on what comes next.*
-# Passive Income Systems That Work Without Trends
-
-I built my first automated income stream nearly two decades ago, and what started as a simple experiment in dividing labor from earnings has become a framework I rely on even now. The core idea is straightforward: design a system that continues generating returns after the initial setup, without requiring your constant attention.
-
-### Three Foundations I Use
-
-1. **Digital products with automated delivery**  
-   I create guides, templates, or small software tools once, then host them on a platform that handles payment and file delivery automatically. A single well-researched template can remain in circulation for years, with each sale requiring zero additional work on my part. The upfront time investment is concentrated at the beginning—design, testing, uploading—but after that, the mechanism runs independently.
-
-2. **Dividend-paying
+The main trade‑off is liquidity: the real‑estate asset and the peer‑to‑peer loan are not easily converted to cash without penalty, and their values can fluctuate with market conditions. This means I must be comfortable keeping a portion of my capital tied up for several years.
