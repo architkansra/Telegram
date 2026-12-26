@@ -1,73 +1,47 @@
 # AI agents
 
-# Building Autonomous AI Agents That Actually Work
+# How I Use AI Agents to Automate My Freelance Workflow (And What Actually Works)
 
-I used to think AI agents were just fancy chatbots with a memory. I was wrong. An agent is a system that perceives its environment, makes a decision, and takes an action to achieve a goal—without constant human hand-holding. When I first built my first autonomous agent for automating data entry, I didn’t just want it to talk; I wanted it to *do*.
+I used to spend half my day just moving data between apps. If a lead came in via email, I had to copy their info into a CRM, then manually create a task in my project management tool, and finally send a confirmation email. It was repetitive, boring, and prone to human error.
 
-Here is exactly how I structure an agent that works reliably, not just in a demo, but in production.
+Then I started building simple AI agents to handle the heavy lifting. I’m not talking about complex, enterprise-grade software. I’m talking about lightweight, rule-based agents that connect specific triggers to specific actions.
 
-### 1. Define the Goal, Not Just the Task
+Here is exactly how I set them up, the tools I use, and one major limitation I’ve had to accept.
 
-Most beginners start with a prompt like "Summarize this email." That’s a task. An agent needs a goal: "Read incoming emails, extract the invoice amount and date, and add it to the spreadsheet."
+## The Setup: Trigger-Action Logic
 
-The distinction matters because it dictates the agent’s loop. A task ends when the text is generated. A goal ends when the spreadsheet is updated. I always start by writing the success criteria in plain English. If the agent can’t measure success, it can’t iterate.
+The core of my system is built on **Zapier** and **Make.com**. These platforms allow me to create "if this, then that" logic without writing code.
 
-### 2. Choose the Right Tools (The "Hands")
+For example, my primary agent monitors my Gmail. When an email arrives with the subject line "New Project Inquiry," the agent:
+1. Extracts the sender’s name and email address.
+2. Creates a new contact in **HubSpot**.
+3. Sends a personalized welcome email using a template I pre-wrote.
+4. Creates a task in **Asana** for my team to review the inquiry within 24 hours.
 
-An agent needs tools to interact with the world. In my workflow, I use a combination of:
+This single agent saves me about 15 minutes per lead. If I get 10 leads a day, that’s 2.5 hours of reclaimed time.
 
-*   **APIs:** For structured data (e.g., Google Sheets API, Slack API).
-*   **Web Scraping:** For unstructured data (e.g., BeautifulSoup or Playwright for reading web pages).
-*   **Databases:** For memory (e.g., PostgreSQL or Redis).
+## The Tools I Rely On
 
-I avoid over-engineering. For my first agent, I used Python with the `requests` library for APIs and `pandas` for data manipulation. It was simple, transparent, and easy to debug. More complex frameworks like LangChain or AutoGen are powerful, but they add layers of abstraction that can make debugging a nightmare if something goes wrong. Start simple.
+*   **Zapier:** Best for simple, linear workflows. It’s intuitive and has a huge library of pre-built integrations.
+*   **Make.com:** Better for complex, multi-step workflows with branching logic. If you need to check a condition (e.g., "If the lead’s budget is over $5,000, assign to senior staff"), Make handles it better.
+*   **Notion:** I use Notion as the central database. My agents push data here, and I use Notion’s API to pull that data into other tools if needed.
+*   **Python (for custom agents):** When Zapier and Make can’t handle a specific task, I write a simple Python script using the `requests` library to interact with APIs directly. This is more flexible but requires more technical skill.
 
-### 3. The Perception-Action Loop
+## One Honest Limitation: The "Context" Problem
 
-The core of any agent is its loop. It’s a simple cycle:
+AI agents are great at following rules, but they are terrible at understanding nuance.
 
-1.  **Perceive:** The agent gathers information (e.g., reads an email, checks a database).
-2.  **Think:** The agent decides what to do next based on its goal and current state.
-3.  **Act:** The agent performs an action (e.g., sends a message, updates a record).
-4.  **Observe:** The agent checks the result of its action.
+My first agent was supposed to categorize incoming emails. It worked perfectly for obvious cases ("Invoice" -> Finance, "Support" -> Support). But it struggled with ambiguous messages. For example, an email saying, "Can we schedule a call next week?" could be a sales inquiry, a support request, or a partnership proposal.
 
-I implement this loop using a simple `while` loop in Python. Inside the loop, I use an LLM to decide the next step. For example:
+I had to add a manual review step for these ambiguous cases. The agent handles 80% of the work, but I still need to handle the 20% that requires human judgment. Don’t expect AI agents to replace your brain entirely; they replace your hands.
 
-```python
-while not goal_achieved:
-    state = get_current_state()
-    decision = llm.decide(state)
-    action = perform_action(decision)
-    result = observe_result(action)
-    update_state(result)
-```
+## How to Start
 
-This loop allows the agent to recover from errors. If an API call fails, the agent can retry or try a different approach.
+1. **Identify a repetitive task:** Look for something you do more than three times a week.
+2. **Map the steps:** Write down every action you take.
+3. **Choose a platform:** Start with Zapier if you’re new to automation.
+4. **Build a simple workflow:** Connect two apps first (e.g., Gmail to Slack).
+5. **Test thoroughly:** Make sure the agent doesn’t send duplicate emails or create duplicate contacts.
+6. **Iterate:** Add more steps as you become comfortable.
 
-### 4. Memory is Critical
-
-An agent without memory is just a stateless function. I use a combination of short-term memory (the current conversation context) and long-term memory (a database).
-
-For short-term memory, I keep the last few interactions in the context window. For long-term memory, I store key facts in a vector database or a simple SQL table. This allows the agent to remember past interactions and learn from them.
-
-I once built an agent that forgot it had already processed an email because it didn’t have persistent memory. It ended up processing the same email multiple times. Adding a simple "processed IDs" table solved the problem instantly.
-
-### 5. Error Handling and Fallbacks
-
-Agents will fail. APIs will timeout. LLMs will hallucinate. I always build in fallbacks.
-
-*   **Retry Logic:** If an API call fails, retry it a few times with exponential backoff.
-*   **Human-in-the-Loop:** For critical actions (e.g., sending an email to a client), I add a step where the agent asks for human confirmation.
-*   **Logging:** I log every decision and action. This is invaluable for debugging. If an agent goes rogue, I can trace its steps and see where it went wrong.
-
-### The Trade-off: Complexity vs. Control
-
-The biggest trade-off with AI agents is complexity. The more autonomous the agent, the harder it is to predict its behavior. I’ve seen agents get stuck in loops or take unexpected actions because the prompt wasn’t specific enough.
-
-To mitigate this, I keep the agent’s scope narrow. Instead of one agent doing everything, I use a multi-agent system where each agent has a specific role. For example, one agent reads emails, another extracts data, and a third updates the database. This makes each agent easier to test and debug.
-
-### Final Thoughts
-
-Building AI agents is less about writing complex code and more about designing a robust system. Start with a clear goal, use simple tools, implement a solid loop, and always have a fallback. The best agents are not the most intelligent; they are the most reliable.
-
-If you’re just starting out, I recommend using a framework like LangChain or AutoGen to get started quickly. But don’t be afraid to drop down to raw Python if you need more control. The key is to keep it simple and test thoroughly.
+The key is to start small. Don’t try to automate your entire business on day one. Automate one small task, see how it feels, and then build from there.
