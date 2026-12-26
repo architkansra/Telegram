@@ -1,34 +1,47 @@
 # Automation side hustles
 
-# Automating My Side Hustle: A Practical Guide
+# My Automation Side Hustle Blueprint
 
-I discovered that a small Python script could turn a repetitive browsing task into a reliable income stream. The core of my side hustle is a price‑monitoring bot that scrapes product listings from an e‑commerce site, compares them to a master spreadsheet, and alerts me when a price drop exceeds a set threshold. I automate the entire flow with the following tools and steps:
+I have built a reliable side income by automating repetitive client tasks. Below is the exact workflow I use, with the tools, numbers, and steps that keep the cash flowing without constant manual effort.
 
-**1. Choose a niche with recurring price changes**  
-I focused on a category where prices fluctuate daily, such as niche electronics accessories. The market size is large enough to generate multiple sales leads.
+## Choose a micro‑service with steady demand
+I focus on small, high‑volume tasks such as:
+- cleaning CSV files for e‑commerce sellers
+- generating LinkedIn lead lists for consultants
+- formatting PDF invoices for freelancers
 
-**2. Write a scraper**  
-I used Python 3.11 with the `requests` library for static pages and `Selenium` for dynamic content. The script logs in, navigates to the product grid, extracts the title, price, and stock status, and writes the data to a JSON file. I stored the script in a GitHub repository for version control.
+Each of these can be delivered in under an hour per client, which makes automation worthwhile.
 
-**3. Persist data in a structured format**  
-All scraped records are appended to a Google Sheet via the Google Sheets API. The sheet contains columns for timestamp, product ID, price, and stock flag. This central location lets me query trends without pulling the data repeatedly.
+## Set up the automation pipeline
+1. **Form capture** – I embed a Typeform on my landing page. When a prospect submits their data, the form triggers a Zapier zap.
+2. **Webhook execution** – The zap sends a POST request to a small Flask app hosted on a $5 DigitalOcean droplet. The app runs a Python script using pandas to process the incoming data.
+3. **Result storage** – The processed file is saved to a Google Sheet via the Google Sheets API. The sheet is shared with the client, giving them instant access.
+4. **Notification** – A Slack webhook posts a short message in a private channel, confirming that the work is complete.
 
-**4. Set up alert logic**  
-A separate Python process reads the sheet every 15 minutes (using a simple cron‑style scheduler on a low‑cost VPS). It calculates the price change since the last check and triggers a Discord webhook if the drop is greater than 5 %. The Discord channel notifies me instantly, and a Zapier zap forwards the same message to a Telegram bot for mobile alerts.
+## Pricing and volume
+I charge $30 per cleaned CSV file. A typical client sends three files per week, which translates to $90 weekly. After covering the $5 droplet cost and a $10 subscription for Zapier, my net profit is roughly $75 per week.
 
-**5. Monetize the insight**  
-When a price drop meets the threshold, I automatically list the product on a niche marketplace using the marketplace’s API. The listing includes a pre‑written description and a link back to my Discord channel, where interested buyers can contact me. Each successful sale yields a commission of $8–$12, and I typically close three to five deals per week.
+## Time investment
+The initial setup took about six hours. Ongoing maintenance is limited to a 30‑minute check each week to verify that the webhook and API keys are still active.
 
-**Tools and numbers at a glance**  
-- Python 3.11, requests, Selenium  
-- GitHub for code repository  
-- Google Sheets API (free tier)  
-- Discord webhook, Zapier (free plan)  
-- VPS (DigitalOcean droplet, $5/month)  
-- Initial development time: roughly 40 hours spread over several weeks  
-- Monthly revenue: $250–$350 after the first two months  
+## One honest limitation
+The trade‑off is that the Flask app must be kept alive; if the droplet sleeps or the API key expires, the pipeline breaks and I lose a few hours of income until I restart it. This requires a small but regular attention window that can cut into other free time.
 
-**One honest limitation**  
-The biggest trade‑off is the upfront development time; the script required dozens of hours of debugging before it ran reliably, and no revenue was generated during that period. This delay means the side hustle is not a quick cash source, but the steady automation once live provides a predictable stream with minimal ongoing effort.
+## Tools you can replicate
+- **Zapier** (free tier for up to 100 tasks per month)
+- **Typeform** (free plan for simple forms)
+- **DigitalOcean** (droplets start at $5)
+- **Python** with **pandas** for data cleaning
+- **Google Sheets API** for result storage
+- **Slack** for alerts
 
-By abstracting the repetitive browsing into a repeatable script, I turned a manual chore into a scalable income source. The same pattern — identify a repetitive task, automate with a language you know, store results in a cloud‑based sheet, and trigger alerts or actions — can be adapted to many other niches. The key is to keep the code simple, the data structure clear, and the alert channel immediate, so you can act on opportunities the moment they appear.
+## Steps to launch your own
+1. Pick a micro‑service you can automate with a short script.
+2. Build a simple web form (Typeform, Google Forms, or a custom landing page).
+3. Create a Zapier zap that forwards form data to a webhook.
+4. Write a lightweight Flask or Node.js script that processes the data and returns a file.
+5. Connect the script to Google Sheets or another storage service.
+6. Set up a Slack or email notification for completion.
+7. Price the deliverable, launch, and monitor the weekly profit.
+
+By following these concrete steps, you can create a side hustle that runs largely on autopilot, delivering consistent earnings without needing to be online constantly. The only ongoing effort is a brief weekly sanity check to keep the automation humming.
