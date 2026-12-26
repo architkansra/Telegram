@@ -32,11 +32,12 @@
   "last_commit": "46d8e95d35b9f47c9973a991934c9c133ef7a479",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Safety tests for powerful models, role-based duties, liabilities among AI consultation agenda - ET Enterprise AI",
+    "topic": "hyundai ioniq p cabin spotted",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph",
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -91,7 +92,8 @@
     "i-was-learning-programming-wrong-for-4-years-productivity": 1798266689.0903578,
     "it-looks-like-a-game-but-it-s-an-experiment-interviewing-my-": 1798267210.0990605,
     "hyderabad-medical-college-student-booked-for-allegedly-creat": 1798268464.0354824,
-    "safety-tests-for-powerful-models-role-based-duties-liabiliti": 1798268739.3216476
+    "safety-tests-for-powerful-models-role-based-duties-liabiliti": 1798268739.3216476,
+    "hyundai-ioniq-p-cabin-spotted": 1798269145.139387
   },
   "warmup": {
     "last_run": "2026-12-26 06:44",
