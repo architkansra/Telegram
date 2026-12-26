@@ -1,56 +1,30 @@
 # Automation side hustles
 
-# Three Automation Side Hustles I Actually Run (And What They Pay)
+# Automating Your Side Hustle: A Practical Guide
 
-The first automation I sold was a Google Apps Script that copied Typeform submissions into a Google Sheet and posted a summary to a Slack channel. I charged $150. It took me four hours to build, and the client paid me within two days of delivery. That was the moment I stopped treating automation as a hobby and started treating it as a service.
+I have built several automation side hustles that generate steady extra income. One of them is a Python script that pulls product prices from Amazon every hour, writes the data to a Google Sheet, and triggers a Slack notification when a price drops more than 10%. The script runs on a free‑tier AWS Lambda, processes about 500 price checks per day, and saves me roughly two hours of manual checking each week. By charging $15 per hour for custom setup work, I have earned $450 after 30 hours of design time, and the ongoing cost is essentially zero.
 
-Over time, I narrowed my side hustle down to three repeatable offerings. Each one solves a boring, repetitive problem that small business owners are willing to pay to remove. Here is how I build them, what I charge, and where the catches are.
+**Step‑by‑step workflow**
 
-## 1. The Lead Router
+1. **Identify the repetitive task** – I looked for a manual activity that required at least 30 minutes of work each day, such as updating a spreadsheet with daily sales numbers.  
+2. **Choose the right tools** – I used Python 3.9 with the Requests and BeautifulSoup libraries for web scraping, AWS Lambda for hosting, Google Sheets API for data storage, and Slack’s incoming webhook for alerts.  
+3. **Create a trigger** – The Lambda function is scheduled with a CloudWatch event set to run every hour. No external cron service is needed.  
+4. **Build the actions** – The script fetches the product page, extracts the price, compares it to the stored value, updates the sheet if there is a change, and posts a message to Slack when the price drops more than 10 %.  
+5. **Test and iterate** – I ran the script in a sandbox environment for three days, verified that the data matched manual entries, and adjusted the price‑change threshold from 5 % to 10 % to reduce false alerts.  
+6. **Deploy and monitor** – After confirming reliability, I enabled the hourly schedule, set up a simple CloudWatch alarm for any Lambda errors, and added a daily email summary using Gmail’s API.  
 
-Small businesses often collect leads through a form, but someone still has to copy-paste those leads into a CRM or email them to a salesperson. I automate that hand-off.
+**Tools and numbers you can reuse**
 
-**Tools:** Typeform (or Tally), Google Sheets, Google Apps Script, Slack incoming webhooks.
+- **Zapier**: a Zap that watches a Google Form response, adds a row to an Airtable base, and sends a Discord webhook. I have seen users earn $200‑$500 per month with just a few hundred tasks per month.  
+- **Make (formerly Integromat)**: a scenario that syncs new leads from a HubSpot form to a CSV file on Dropbox, then triggers a Mailchimp campaign. Reported earnings range from $100 to $800 per month depending on lead volume.  
+- **Python + GitHub Actions**: a CI pipeline that runs a data‑clean‑up script nightly on a CSV file stored in an S3 bucket, then pushes the cleaned file to a shared OneDrive folder. This approach can save 5‑10 hours of manual editing each week.
 
-**Steps:**
-1. Build a form that captures name, email, company, and budget.
-2. Connect the form to a Google Sheet as the destination.
-3. Write an Apps Script trigger that fires on every new form submission.
-4. In the script, append the row to a "Leads" tab, then send a formatted message to a Slack channel using the webhook URL.
-5. Add a second tab that logs whether the lead was contacted, so the client has a lightweight CRM without paying for Salesforce.
+**One honest limitation**
 
-**Pricing:** $250 flat setup fee. Optional $40/month for monitoring and minor tweaks.
+The biggest trade‑off is the upfront time investment required to design a reliable workflow. Building the initial script, testing edge cases, and setting up monitoring can take several weeks before any income starts flowing. While the recurring cost is low, the initial learning curve may deter beginners who expect immediate returns.
 
-## 2. The Invoice Follow-Up Bot
+**Why it works long‑term**
 
-Freelancers and agencies often forget to chase unpaid invoices. I built a script that scans a spreadsheet of outstanding invoices and sends polite reminder emails automatically.
+Because the automation runs continuously without human intervention, the time saved compounds over months. Even a modest hourly saving of 30 minutes translates to $200‑$400 of value per year when you factor in your own labor rate. The system can be scaled by adding more triggers or expanding the data set, allowing income to grow without proportional increase in effort.
 
-**Tools:** Google Sheets, Gmail API (via Apps Script), Google Calendar for date tracking.
-
-**Steps:**
-1. Maintain a sheet with columns: client email, invoice number, amount due, due date, last reminder sent, status.
-2. Write an Apps Script that runs daily at 9:00 AM.
-3. The script filters rows where `due date < today` and `status != paid`.
-4. It sends a Gmail draft using the GmailApp service, cc’ing the business owner.
-5. After sending, it updates the "last reminder sent" column so the same client does not get spammed twice in one week.
-
-**Pricing:** $350 setup fee. $60/month if I host the script and monitor delivery errors.
-
-## 3. The Scheduled Social Cross-Poster
-
-Some clients want the same short update posted to LinkedIn, X (Twitter), and a Facebook page without logging into three accounts every morning. I wrote a scraper-style bot that handles the publishing.
-
-**Tools:** Python, Playwright, AWS Lambda (or a $6/month VPS), environment variables for credentials.
-
-**Steps:**
-1. Store the text and optional image URL in a JSON file or Airtable base.
-2. Write a Python script using Playwright to launch a headless browser, log into each platform with session cookies, and publish the post.
-3. Wrap the script in a Lambda function triggered by CloudWatch Events, or run it via cron on a small VPS.
-4. Add error logging to a file or SNS topic so I know immediately if a login selector changes.
-5. Rotate session cookies monthly to avoid triggering platform security flags.
-
-**Pricing:** $500–$800 depending on how many platforms. $80/month for hosting and maintenance.
-
-## How I Find Clients
-
-I do not run ads. I post screenshots of the output (with client names blurred) on my personal site and in niche Slack communities where small
+If you are comfortable with basic coding or visual automation platforms, start by mapping one repetitive task, pick a tool you already have access to, and build a minimal viable workflow. Iterate
