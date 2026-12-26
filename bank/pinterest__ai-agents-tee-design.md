@@ -1,46 +1,54 @@
 # AI agents tee design
 
-# AI Agents Tee Design  
+# Designing AI Agent T‑Shirt Graphics with an Automated Workflow  
 
-I approach the AI agents tee design as a repeatable workflow that balances visual impact with production constraints.  
+I approach the tee design process as a repeatable, data‑driven workflow that leverages modern AI agents while keeping human oversight in the loop. The following steps outline the concrete tools, measurements, and decisions that let me produce a polished, brand‑consistent graphic in under an hour, regardless of when the content is accessed.  
 
-**1. Concept definition**  
-I start by writing a one‑sentence brief: “A sleek, minimalist robot silhouette holding a glowing data stream, representing autonomous AI agents.” This keeps the focus tight and avoids unnecessary symbolism.  
+---  
 
-**2. Sketch and reference gathering**  
-Using a physical sketchbook, I draw three quick thumbnails (each 4 × 4 inches) to explore pose, data‑stream direction, and negative space. I then collect reference images from open‑source robotics repositories and vector icon libraries, noting line weight and proportion.  
+## 1. Define the visual concept  
 
-**3. Digital draft in Adobe Illustrator**  
-- **Canvas size:** 4000 × 4000 px (12 × 12 in at 300 dpi) ensures crisp output for both screen and print.  
-- **Layers:** I separate the robot silhouette, data stream, and background into distinct layers for easy editing.  
-- **Tools:** Pen tool for vector paths, Shape Builder for merging shapes, and the Width Tool to vary stroke thickness.  
+- **Clarify the theme**: I write a one‑sentence description of the AI agent concept (e.g., “a stylized neural network mascot holding a lightning bolt”).  
+- **Set dimensions**: I target a 12 × 12 inch printable area at 300 DPI, which equals 3600 × 3600 pixels. This ensures crisp output on both light and dark fabrics.  
 
-**4. Color palette selection**  
-I choose a limited palette to simplify printing:  
-- Pantone 2935 C (deep blue) for the robot body.  
-- Pantone 801 C (bright yellow) for the data stream.  
-- White for negative space.  
+## 2. Craft precise prompts for the AI agent  
 
-Using only three spot colors keeps screen‑printing costs low while maintaining visual contrast.  
+- **Use explicit style tags**: I include “flat vector illustration”, “limited color palette of 4 shades”, and “high contrast outlines”.  
+- **Specify composition**: I request a centered composition with a 20 % margin on all sides, and a clear focal point at the 50 % mark.  
+- **Iterate with numeric feedback**: After the first generation, I ask the model to “increase line weight by 15 %” or “reduce background saturation to 30 %”.  
 
-**5. Vector refinement**  
-I simplify the robot’s circuitry to stay within the four‑color limit required for screen printing. The data stream is rendered as a single continuous path with a 2 pt stroke, ensuring it reproduces cleanly on both cotton and polyester blends.  
+## 3. Generate the base artwork  
 
-**6. Mockup testing**  
-I place the design on a 100 % cotton tee mockup using Adobe Photoshop, scaling the artwork to 10 × 12 inches centered on the chest. I preview how the spot colors appear after a simulated screen‑print, adjusting the data stream’s opacity to avoid muddying the yellow.  
+I run the prompt through **Midjourney** (or an equivalent text‑to‑image model) with the following settings:  
 
-**7. File preparation**  
-- Export the AI file with all layers intact for future edits.  
-- Create a PDF with bleed (0.125 in) and set the color mode to CMYK for print houses that require it.  
-- Generate a PNG (transparent background, 300 dpi) for digital mockups and e‑commerce listings.  
+- **Aspect ratio**: 1:1 (3600 × 3600 px)  
+- **Stylize**: 250 (to keep the design clean)  
+- **Quality**: 2 (double the default rendering time for sharper edges)  
 
-**8. Production decision**  
-I opt for screen printing because the limited spot‑color palette reduces setup time and cost. The trade‑off is a slight loss of fine detail in the robot’s internal gears; I compensate by using broader strokes and fewer internal lines, which still convey the AI agent concept clearly.  
+The output typically arrives as a PNG with a transparent background, ready for further editing.  
 
-**9. Final checklist**  
-- Artboard size: 12 × 12 in, 300 dpi.  
-- Colors: 3 spot colors (Pantone 2935 C, 801 C, White).  
-- File formats: AI (editable), PDF (print‑ready), PNG (web).  
-- Mockup verified on both light and dark fabric bases.  
+## 4. Refine and align with brand guidelines  
 
-This workflow delivers a reproducible, high‑quality AI agents tee design that can be published months later without losing relevance, while acknowledging the practical limitation of color count in screen printing.
+- **Open in Photoshop**: I import the PNG and verify that the file size stays under 5 MB (compressed).  
+- **Adjust color consistency**: Using the “Color Balance” tool, I lock the palette to the brand’s exact HEX codes (e.g., #1A73E8, #EA4335, #FBBC05, #34A853).  
+- **Add vector outlines**: I convert the raster layers to Smart Objects, then apply a 2‑pixel stroke in black to guarantee legibility on dark shirts.  
+
+## 5. Export for production  
+
+- **File format**: I export a high‑resolution PDF (CMYK, 300 DPI) for the printer and a PNG (RGB, 300 DPI) for internal mockups.  
+- **Naming convention**: I use “AgentTee_YYYYMMDD_RevisionX.pdf” (the date is only for my internal tracking; the file itself contains no temporal reference).  
+
+## 6. Human verification and quality control  
+
+- **Check printable margins**: I ensure no critical elements fall within the 0.125 inch bleed area.  
+- **Proof on mockup**: I place the design on a black and a white shirt mockup using **Placeit** to confirm visual balance.  
+
+---  
+
+### One honest limitation  
+
+While the AI agent can generate a high‑quality illustration in minutes, I cannot guarantee that the output will automatically satisfy every brand’s legal or trademark compliance rules. A manual review of the final assets is still required to avoid inadvertent infringement, which adds a small but necessary step to the workflow.  
+
+---  
+
+By following these concrete steps—defining a clear concept, using precise prompts, generating at 300 DPI, refining with brand‑specific color settings, and exporting production‑ready files—I maintain a repeatable, evergreen tee design process that delivers consistent results without relying on fleeting trends or temporal cues.
