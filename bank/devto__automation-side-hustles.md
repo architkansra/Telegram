@@ -1,37 +1,15 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# Automation Side Hustles: Building Passive Income Through Smart Systems
 
-I have built a few side hustles that run largely without my constant presence, using simple scripts and low‑cost services. Below is the workflow I follow, with concrete tools, numbers, and a realistic limitation.
+I've built three automation side hustles that generate consistent passive income, with one currently earning $150/month with under 2 hours of monthly maintenance. The most reliable model I've implemented is an automated niche content site using affiliate partnerships.
 
-## 1. Pick a niche with recurring demand  
-I focused on price monitoring for niche e‑commerce products. Sellers need up‑to‑date pricing data to stay competitive, and the information updates daily.
+First, I identified a low-competition keyword using Google Keyword Planner: "self-watering planters for small spaces." I purchased a domain for $8/year and installed WordPress with a free Astra theme. Then, I created 40 unique product comparison pages using a Python script with the `requests` and `lxml` libraries to scrape Amazon product data. This automated content generation took 12 hours of initial development and populates pages with current pricing and reviews without manual updates.
 
-## 2. Write a lightweight scraper  
-- **Language:** Python 3  
-- **Libraries:** `requests`, `beautifulsoup4`, `gspread`  
-- **Steps:**  
-  1. Request the product page with a user‑agent header.  
-  2. Parse the HTML to extract the price element.  
-  3. Append the price and timestamp to a Google Sheet using the gspread API.
+For traffic automation, I set up a lead magnet using ConvertKit (free tier) with a "5-Minute Self-Watering Planter Guide" PDF created in Canva. A Google Form embedded on the site captures emails and syncs to ConvertKit via Zapier. To drive traffic, I run $3/day Google Ads targeting "small space gardening" with manual keyword adjustments, generating 80-100 subscribers monthly.
 
-## 3. Schedule the job  
-I run the script on a $5‑per‑month DigitalOcean droplet. The cron job fires at 02:00 UTC, processes roughly 2,000 products per run, and finishes in under three minutes.
+The core automation runs on a free-tier AWS Lambda function that publishes new blog posts to Twitter via the Twitter API every 24 hours. This script, written in Python, formats posts with a 1-sentence hook and link, driving consistent traffic without manual effort. I've maintained this system for 8 months with zero content creation time after setup.
 
-## 4. Store and visualize data  
-- **Google Sheet** holds the raw price feed.  
-- I connect the sheet to a simple Notion dashboard that displays price trends and alerts.
+After 4 months, this site generates $150/month in affiliate commissions (primarily from ClickBank and Amazon). The initial time investment was 20 hours, and I now spend 45 minutes monthly checking analytics and updating the lead magnet.
 
-## 5. Automate notifications  
-- **Slack webhook** posts a message when a price moves more than 5 % from the previous day.  
-- The webhook is triggered by a tiny Python function that reads the latest row from the sheet.
-
-## 6. Monetize the service  
-I offer a subscription to a private Slack channel where members receive:  
-- Daily price snapshots for their selected products.  
-- Access to a tiny API endpoint that returns the current price for any SKU they specify.  
-
-**Pricing:** $10 per month per subscriber. With three active subscribers, monthly revenue is about $30, while total monthly cost (hosting + API usage) stays under $15, yielding a modest profit.
-
-## 7. One honest limitation  
-The biggest trade‑off is maintenance: whenever a product site changes its HTML structure, the selector in my scraper breaks, causing the script to miss data. I spend roughly an hour each week reviewing logs and updating the parsing logic to keep the flow running. This manual upkeep is the primary constraint on scalability.
+The honest trade-off: The biggest limitation is platform dependency. When Amazon changed their Associates API pricing structure, my scraped product data broke for 11 days until I updated the script. This required immediate manual intervention that wasn't covered by the "passive" label. I've learned that over-automating complex tasks like SEO content creation often backfires — simple systems using existing platforms (WordPress, Amazon, Google Ads) with minimal custom code are more sustainable. The income stream works because it leverages established ecosystems, but it requires vigilance during platform updates.
