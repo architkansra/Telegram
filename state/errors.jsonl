@@ -1,4 +1,3 @@
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: भारत राष्ट्रीय क्रिकेट संघ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-25T03:52:54Z"}
 {"type": "error", "work": "brain", "detail": "nim: HTTP 404", "heal": "", "ts": "2026-12-25T04:53:41Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: rrb ntpc ug exam city intimation slip) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-25T04:53:51Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-25T04:53:52Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: indian national cricket team) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T07:17:46Z"}
 {"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-26T07:34:00Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-26T07:42:08Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-26T07:42:19Z"}
