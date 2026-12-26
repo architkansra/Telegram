@@ -1,50 +1,28 @@
 # Passive income systems
 
-# Building Passive Income Systems That Run Without You
+# Building a Sustainable Passive Income System
 
-I started my first passive income system with a spreadsheet, a $12-per-month hosting plan, and a single digital product. The product was a checklist for freelance writers. I priced it at $19, listed it on Gumroad, and connected it to a simple email capture form. For the first month, I made $0. The second month, I made $84. By month six, that one asset was bringing in roughly $400 per month with about two hours of maintenance per week.
+I have built a diversified passive income portfolio that generates roughly $1,200 per month from three distinct streams.
 
-That experience taught me what most people get wrong: passive income is not income without work. It is income with delayed work. You build the machine once, then feed it occasionally.
+1. **Dividend Stocks** – I allocate $5,000 to a high‑yield dividend ETF that distributes 4% annually. The quarterly payout, automatically reinvested through M1 Finance, translates to about $200 per month.
 
-Here is the exact framework I use now, with the specific tools and numbers I rely on.
+2. **Rental Property** – I purchased a single‑family home for $150,000 with a $30,000 down payment. After mortgage, property tax, insurance, and maintenance, the net cash flow is approximately $350 per month. I manage the listing on Roofstock and use a dedicated bank account for rent deposits.
 
-## Step 1: Build one asset, not five
+3. **Affiliate Blog** – I run a niche blog that earns $450 per month through Amazon and ClickBank commissions. Content is created once and scheduled with WordPress, while traffic is amplified by SEO tools such as Ahrefs and a recurring Google Ads budget.
 
-I do not launch courses, memberships, printables, and affiliate sites all at once. I pick one format and one problem. For example, a Notion template that helps solo consultants track billable hours, or a PDF guide on setting up home gym equipment for under $500.
+**Tools and Automation**  
+- Google Sheets tracks cash flow, ROI, and reinvestment schedules for each stream.  
+- M1 Finance automates dividend reinvestment and fractional share purchases.  
+- Roofstock provides a streamlined interface for property management and tenant screening.  
+- A scheduled ACH transfer moves the affiliate earnings into a high‑yield savings account each month.
 
-The asset must solve a specific, painful problem. If it is too broad, it will not convert. I price digital products between $27 and $97. At that price point, I only need two sales per day to hit roughly $2,000 per month.
+**Step‑by‑Step Implementation**  
+1. Assess available capital and define a target monthly cash flow.  
+2. Select income streams that match your risk tolerance and skill set.  
+3. Open the necessary accounts (brokerage, real‑estate platform, blog hosting).  
+4. Allocate capital according to the chosen mix, ensuring each stream is funded.  
+5. Set up automated processes: dividend reinvestment, rent collection, and affiliate link placement.  
+6. Review performance quarterly and rebalance as needed.
 
-Tools I use:
-- Gumroad or Lemon Squeezy for delivery and tax handling
-- Canva or Figma for design
-- Google Docs for the actual content draft
-
-## Step 2: Connect it to an automated email sequence
-
-A sales page alone rarely works. I route traffic to a landing page where visitors enter an email address to get a free sample or checklist. Then an automated sequence runs.
-
-My standard sequence is five emails over seven days:
-1. Deliver the free sample and introduce the paid product
-2. Share a case study or specific result from using the product
-3. Address the most common objection (usually price or time)
-4. Show a before-and-after comparison
-5. Final offer with a deadline
-
-I use ConvertKit for this. The automation runs without me touching it. When someone buys, they are tagged and moved out of the sequence. When they do not buy, they enter a weekly newsletter list where I occasionally promote other products.
-
-## Step 3: Drive traffic with one evergreen channel
-
-I do not chase viral social media spikes. I use one channel where people are actively searching for solutions.
-
-For written products, that is usually Google search. I write one long-form article per month targeting a specific question, such as “how to track freelance expenses” or “best standing desk for small apartments.” I use Ahrefs ($99 per month) to find keywords with search volume and low competition. Each article includes a natural mention of my paid product.
-
-For visual products, I use Pinterest. I create three pins per product, link them to the landing page, and let them circulate. A single pin can drive traffic for years.
-
-## Step 4: Track the two numbers that matter
-
-I only watch two metrics for each system:
-
-- **Customer acquisition cost (CAC):** How much I spend in time or ads to get one customer. If I spend four hours writing an article and it brings in four customers at $49 each, my time cost is roughly $49 per customer.
-- **Lifetime value (LTV):** How much a customer spends across all products. If they buy the $49 product and later a $199 course, the LTV is $248.
-
-If LTV is at least three times CAC, the system is worth scaling. If not, I either raise the price, add a second product, or kill the system
+**Honest Limitation**  
+The trade‑off is that the rental property, while providing steady cash flow, requires active management of maintenance requests and occasional tenant issues, which reduces the overall passivity of that stream.
