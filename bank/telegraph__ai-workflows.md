@@ -1,56 +1,81 @@
 # AI workflows
 
-.
+# How I Actually Use AI Workflows to Get Real Work Done
 
-4. Model serving: containerize the model with FastAPI, expose /predict endpoint, configure gunicorn workers (4). Use Docker Compose to orchestrate the service.
+I spent the first three months of using AI tools treating them like search engines with better grammar. Ask a question, get an answer, move on. The results were fine. Nothing changed in how I worked. Then I stopped using AI for answers and started using it for workflows — chained steps where the output of one prompt becomes the input of the next. That shift took my effective output from maybe 10% faster to roughly double, and it did not require learning to code or buying anything beyond subscriptions I already had.
 
-5. Monitoring: log prediction latency (average 120 ms) and error rate (<0.5%) to a Prometheus endpoint.
+Here is the exact stack and the three workflows I run every week.
 
-Trade-off: "The main limitation is the need to balance model complexity with interpretability; more complex models boost accuracy but reduce explainability, making it harder to justify decisions to stakeholders."
+## The Stack
 
-Make sure no time references: avoid "first", "then"? "First" might be considered a step but not time. It's okay. But "first" may imply sequence, but not time. It's fine.
+- **Claude** (Pro tier) for writing, editing, and analysis
+- **ChatGPT** (Plus tier) for quick drafts and brainstorming
+- **Notion** for storing prompt templates and final outputs
+- **Zapier** (free tier, 100 tasks/month) for connecting steps
+- **Google Sheets** as the glue between tools
 
-Check for any time phrase: "I have built", "I use", "I allocate", "I run", "I containerize", "I configure". All okay. "over time" maybe not needed.
+Total monthly cost: roughly $45. I cancelled a $29/month content tool and a $15/month transcription service after building these workflows, so it netted out close to zero.
 
-We need to avoid "recently", "today", "this week", "now". Also avoid "evergreen" phrase maybe okay, but it's part of instruction; we can avoid "evergreen" phrase in content.
+## Workflow 1: Turning Raw Notes Into Client-Ready Summaries
 
-We need to keep human voice: first-person, concrete details, numbers, tools, steps. Include one honest limitation/trade-off. Use markdown.
+I take messy meeting notes — half sentences, bullet fragments, stray thoughts. Previously I spent 45 minutes cleaning them into something sendable. Now it takes about 6 minutes.
 
-Let's draft:
+**Step 1:** Paste raw notes into Claude with this prompt:
 
-# AI Workflows: A Practitioner’s Blueprint
+> "Below are my raw notes from a client meeting. Restructure them into: (1) Decisions Made, (2) Open Questions, (3) Action Items with owner and deadline placeholder, (4) Risks or concerns raised. Keep my exact wording where it matters. Flag anything ambiguous with [UNCLEAR]."
 
-I have built a repeatable AI pipeline that moves data from ingestion to deployment without manual hand‑offs. Below is the workflow I follow, with the tools, numbers, and steps that keep it reliable.
+**Step 2:** Review the output. Fill in the [UNCLEAR] flags. This is the only step where I apply judgment.
 
-## 1. Data ingestion
-- I write a Python script that uses **boto3** to pull daily CSV files from an S3 bucket.
-- The script saves each file to a local `data/raw/` folder.
-- I validate the schema with **Great Expectations**; a typical run processes **125,000 rows** and logs any schema violations.
+**Step 3:** Paste the cleaned summary into a Google Sheet template that auto-formats it for email. Zapier sends the formatted version to my inbox as a draft.
 
-## 2. Data preprocessing
-- Load the raw files into a **pandas** DataFrame.
-- Replace missing values: numeric columns get the median, categorical columns get a “missing” placeholder.
-- Encode categoricals using **OneHotEncoder**, then write the cleaned DataFrame to `data/processed/` as **parquet** files (compression `snappy`).
+The key insight: Claude is bad at guessing what I meant, but excellent at restructuring what I already wrote. The prompt forces it into that role.
 
-## 3. Model training
-- I run a training script inside a **Docker** container based on `python:3.9-slim`.
-- Dependencies installed via `pip install scikit-learn joblib`.
-- I split the data 80 %/20 % with `train_test_split`, then train a **GradientBoostingClassifier**.
-- Cross‑validated accuracy averages **0.87**; I persist the trained model with `joblib.dump`.
+## Workflow 2: Content Research to First Draft Pipeline
 
-## 4. Model serving
-- The model is wrapped in a **FastAPI** app; the Dockerfile exposes port **8000**.
-- I run the service with **gunicorn** (4 workers) behind **nginx** for production traffic.
-- Docker‑Compose coordinates the API container together with a **Prometheus** exporter for metrics.
+I write long-form articles and the research phase used to eat two hours per piece. Now I compress it to about 35 minutes.
 
-## 5. Monitoring & feedback
-- Each request logs latency; average response time is **120 ms**.
-- Error rate stays below **0.5 %**, and I trigger alerts if either metric deviates.
-- Model drift is checked weekly by comparing feature distributions of new data against the training baseline.
+**Step 1:** I feed Claude 3-5 source articles (pasted as text, not links) and ask:
 
-### Honest limitation
-The trade‑off I manage daily is between **model accuracy** and **interpretability**. Boosting accuracy with deeper trees improves performance but makes explanations harder to convey to business stakeholders, requiring extra effort in documentation and stakeholder communication.
+> "Extract the 8 strongest factual claims across these sources. For each, note which source it came from and whether any source contradicts it. Do not summarize. Extract claims only."
 
-This workflow has proven robust across multiple projects, and the same steps can be adapted to different domains while preserving reproducibility.
+**Step 2:** I review the claims, delete any that feel thin, and rearrange them into an outline in Notion.
 
-# AI Workflows: A Pract
+**Step 3:** I feed the outline back into Claude:
+
+> "Write a first draft based on this outline. Use only the claims provided. Do not add statistics or facts not in the source material. Tone: direct, practitioner, no filler."
+
+**Step 4:** I edit the draft. This usually takes 20 minutes and involves cutting, not adding.
+
+The honest limitation: Step 4 always takes longer than I expect. AI drafts have a specific flavor — sentences that sound complete but say nothing. I spend most of my editing time deleting those. The workflow saves me time overall, but I have learned to never skip the editing step. Publishing raw AI output has cost me credibility twice.
+
+## Workflow 3: The Weekly Review Automation
+
+Every Friday I used to spend an hour reviewing the week's tasks, expenses, and communications. Now a Zapier chain does most of it.
+
+**Step 1:** Zapier pulls completed tasks from my task manager into a Google Sheet.
+
+**Step 2:** Another Zap pulls expenses from my bank's CSV export (manual download, but automated processing).
+
+**Step 3:** A third Zap collects starred emails from the week.
+
+**Step 4:** All three feed into a single Claude prompt via a Zapier "Code" step (JavaScript, about 12 lines):
+
+> "Here is this week's completed tasks, expenses, and important emails. Write: (1) A 3-sentence week summary, (2) Top 3 priorities that carried over unfinished, (3) Any expense over $50 that seems unusual. Format as plain text."
+
+**Step 5:** The output lands in my inbox as a draft email to myself. I read it in 3 minutes, adjust priorities, and plan Monday.
+
+## What I Got Wrong Initially
+
+I tried to automate creative judgment. My first instinct was to build workflows that produced final outputs — finished articles, sent emails, published posts. That failed every time. AI is unreliable at the last 10% of quality that separates good from mediocre. The workflows that stuck all end with a human review step. The ones that tried to skip it got abandoned within a week.
+
+## The Trade-Off Nobody Mentions
+
+Prompt engineering is real work. Each workflow took me 4-6 hours to build and refine. The prompts I use today are version 8 or 9 of the originals. I spent a full weekend iterating the meeting-notes workflow before it stopped producing garbage. If you are not willing to treat prompts like small software projects — tested, versioned, refined — the workflows will frustrate you.
+
+Also, these tools change. A prompt that works perfectly in Claude today might produce different output after a model update. I re-test my three core workflows monthly and usually tweak one or two prompts. Budget 30 minutes per month for maintenance.
+
+## Where I Would Start If I Were Beginning Again
+
+Pick one repetitive task that takes 20-40 minutes and involves restructuring information you already have. Build one workflow around it. Test it for two weeks before adding a second. Most people try to automate everything at once, get overwhelmed, and conclude AI does not work for them. It does. It just requires the same discipline as any other productivity system.
+
+The meeting-notes workflow was my starting point. If you take nothing else from this, try that one prompt on your next set of messy notes. Six minutes instead of forty-five. The math sells itself.
