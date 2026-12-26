@@ -1,9 +1,3 @@
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-25T21:01:27Z"}
-{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2026-12-25T21:01:27Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Found a backdoor on my NixOS laptop - 6h window, sab content works isko use karenge", "ts": "2026-12-25T21:01:31Z"}
-{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare online brains fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-25T21:03:33Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-25T21:04:28Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3183 -> 2391 chars)", "ts": "2026-12-25T21:04:28Z"}
 {"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Found a backdoor on my NixOS laptop) - post BLOCK", "ts": "2026-12-25T21:04:42Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Found a backdoor on my NixOS laptop", "ts": "2026-12-25T21:04:42Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Found a backdoor on my NixOS laptop", "ts": "2026-12-25T21:04:42Z"}
@@ -398,3 +392,9 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-26T00:26:54Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-26T00:27:18Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-26T00:27:23Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: ऑस्ट्रेलिया बनाम न्यूजीलैंड - 6h window, sab content works isko use karenge", "ts": "2026-12-26T00:27:26Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2286 -> 2237 chars)", "ts": "2026-12-26T00:28:23Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: ऑस्ट्रेलिया बनाम न्यूजीलैंड) - post BLOCK", "ts": "2026-12-26T00:28:29Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: ऑस्ट्रेलिया बनाम न्यूजीलैंड", "ts": "2026-12-26T00:28:29Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ऑस्ट्रेलिया बनाम न्यूजीलैंड", "ts": "2026-12-26T00:28:29Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2026-12-26T00:29:02Z"}
