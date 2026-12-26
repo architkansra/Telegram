@@ -32,20 +32,14 @@
   "last_commit": "ec417b64d2dbf22516876631122665ade58d0843",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "An AI coding agent was asked to debug a failing Ruby test \u2014 it debugged the wrong program instead - The New Stack",
+    "topic": "C-Portify: USB-B to USB-C conversion kit",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto",
       "hashnode"
     ]
   },
   "topic_blocklist": {
-    "an-ai-tool-that-analyzes-social-media-trends-to-create-profi": 1798163312.3077378,
-    "weather-at-my-location": 1798163364.2340639,
-    "stock-market-holidays": 1798163745.7349603,
-    "agent-pipelines": 1798164030.0092409,
-    "an-ai-powered-tool-that-analyzes-bluesky-engagement-patterns": 1798164332.3804939,
     "revision-0-is-not-an-address-a-react-race-in-browser-tools-r": 1798165854.1681027,
     "a-n8n-workflow-that-reads-your-gmail-for-unpaid-invoices-old": 1798165938.1783886,
     "thailand-vs-uzbekistan": 1798166604.1204205,
@@ -98,7 +92,9 @@
     "challenging-projects-every-programmer-should-try-2019": 1798244672.5365498,
     "openai-releases-ai-agent-wedding-photos-and-investigation-fi": 1798247533.5842447,
     "sabarimala-darshan-ticket": 1798248423.439013,
-    "an-ai-coding-agent-was-asked-to-debug-a-failing-ruby-test-it": 1798249449.1354363
+    "an-ai-coding-agent-was-asked-to-debug-a-failing-ruby-test-it": 1798249449.1354363,
+    "ask-hn-what-fiction-books-have-you-been-reading-in-2026": 1798251839.3022547,
+    "c-portify-usb-b-to-usb-c-conversion-kit": 1798251882.7599945
   },
   "warmup": {
     "last_run": "2026-12-26 01:45",
