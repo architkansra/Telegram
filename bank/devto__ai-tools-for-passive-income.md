@@ -1,79 +1,43 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# Building Semi-Passive Income Streams with AI Tools
 
-## A first‑person look at three systems I run that generate cash while I sleep  
+I have three digital products that earn money while I sleep. None of them would exist without AI tools, but none of them run entirely on autopilot either. The difference between a hobby project and a revenue stream is a repeatable workflow, not the model you choose.
 
-I’ve built a handful of small, automated streams that keep paying without daily hands‑on work. Below is a concrete walk‑through of the tools, the numbers involved, and the trade‑off I accept for each.
+## What I build
 
----
+I create short digital products for narrow audiences: niche reference guides, template packs, and micro-courses delivered as PDFs or short video series. Each product targets a specific problem I have already solved in my own work. Examples include a spreadsheet template for freelance rate calculations, a 25-page guide on async documentation for remote teams, and a set of Notion dashboards for solo developers.
 
-### 1. AI‑generated blog posts + affiliate links (OpenAI API + WordPress)
+I do not try to build a software product. I sell information and templates through Gumroad and Amazon KDP. Delivery is automatic. My only recurring tasks are answering occasional customer emails and refreshing listings every few months.
 
-**What I do**  
-- I use the OpenAI API (gpt‑3.5‑turbo) to produce a 600‑word article each night.  
-- The prompt includes a target keyword, a list of sub‑headings, and a call to embed two affiliate links.  
-- The output is saved as a markdown file and posted automatically to a WordPress site via the WP‑CLI `wp post create` command.
+## The AI tools in my stack
 
-**Numbers & cost**  
-- API usage: 1,000 tokens per article → about $0.02 per article.  
-- WordPress hosting: $5 per month.  
-- Time to set up the pipeline: 3 hours (installing the CLI script, writing the prompt template, testing).  
-- Earnings: Each article contains two links that together generate roughly $30 in commissions per month, after a 30‑day lag.
+I use a small set of tools for specific jobs. I do not let any single tool write the final product end-to-end.
 
-**Why it works**  
-- The content is SEO‑friendly because I feed the model with a structure that includes H1, H2, and a short intro.  
-- The automation runs on a cheap VPS (1 CPU, 1 GB RAM) that costs $10 per month, leaving a net profit of about $20 per month after expenses.
+**Drafting and outlining:** I use a large language model (ChatGPT or Claude) to generate outlines, expand bullet points into full sections, and rewrite awkward paragraphs. I paste my own notes into the prompt first so the output is grounded in real experience rather than generic web text.
 
-**Limitation**  
-- The articles need a quick human review for factual accuracy; the model can hallucinate statistics, which reduces conversion rates if left unchecked.
+**Visual assets:** I use Midjourney for cover images and simple illustrations. I keep a consistent style by saving seed numbers and prompt fragments, so new products look like they belong to the same brand.
 
----
+**Audio versions:** I use ElevenLabs to narrate short guides. I sell the audiobook as a separate upsell or bundle it with the PDF at a higher price point.
 
-### 2. Print‑on‑Demand designs (Stable Diffusion + Etsy)
+**Automation:** I use Zapier to connect Gumroad to my email sequence. When someone buys, they get a welcome email, a download link, and a follow-up three days later asking for feedback. I do not touch the delivery pipeline after setup.
 
-**What I do**  
-- I run Stable Diffusion (v1.5) locally to create 2,000 × 2,000 px PNGs for t‑shirts and phone cases.  
-- Each design is uploaded to Etsy via the “Printful” integration, which handles production and shipping.  
-- I schedule a daily batch job that generates five new designs, tags them with niche keywords, and publishes them.
+## The workflow I follow
 
-**Numbers & cost**  
-- GPU time: 30 seconds per design on my RTX 3060, costing roughly $0.01 in electricity per month.  
-- Etsy listing fee: $0.20 per item; I keep 10 active listings, so $2 per month.  
-- Initial design time: 2 hours to learn the prompt syntax and set up the batch script.  
-- Revenue: Average order value $25, with a 15 % royalty to me → $3.75 per sale. At 8 sales per month, that’s $30 gross, $28 net after Etsy fees.
+1. **Pick a topic I can explain in twenty minutes.** If I cannot talk through the solution without notes, it is too broad.
+2. **Write the outline myself.** I list the problem, the failed attempts, the working method, and the checklist. AI fills in transitions and examples.
+3. **Draft section by section.** I prompt the model with one section at a time, paste my raw notes, and ask it to preserve my tone. I rewrite every paragraph that sounds like a textbook.
+4. **Design the cover and interior.** Midjourney for the cover; Canva or Google Docs for layout. I export as PDF.
+5. **Record the audio version.** I paste the final text into ElevenLabs, select a voice that matches the topic, and review the output for mispronunciations.
+6. **List and automate.** I upload to Gumroad, set the price, connect the email sequence in Zapier, and publish.
+7. **Drive traffic once.** I write one detailed article or record one short video about the problem the product solves. I link to the product in the description. After that, search and referrals handle the rest.
 
-**Why it works**  
-- The designs are niche‑specific (e.g., “retro sci‑fi cat”) which lowers competition and improves conversion.  
-- Printful’s fulfillment model means I never handle inventory or shipping.
+## What the numbers look like
 
-**Limitation**  
-- The upfront design time is significant; if the niche is oversaturated, the ROI drops quickly, making the trade‑off between creative effort and steady income less predictable.
+I spend roughly four to eight hours building each product, including AI editing time. After launch, maintenance averages under one hour per week.
 
----
+Pricing sits between $9 and $49 depending on depth. A typical product in my catalog earns between $50 and $400 per month, though some earn nothing and one outlier carries most of the revenue. Conversion on the email sequence hovers around 3 to 6 percent from visitor to buyer.
 
-### 3. Automated ebook sales (Gumroad + ChatGPT)
+I do not reinvest all of it into ads. I rely on organic search traffic to the supporting article and word-of-mouth from buyers.
 
-**What I do**  
-- I ask ChatGPT to outline a 15‑chapter guide on “minimalist budgeting” and then draft each chapter in 500‑word blocks.  
-- The drafts are merged, edited for style, and exported as a PDF.  
-- I upload the PDF to Gumroad, set a price of $9.99, and enable “pay‑what‑you‑want” promotions that run automatically every 30 days.
-
-**Numbers & cost**  
-- ChatGPT usage: 5,000 tokens per ebook → $0.10.  
-- Gumroad fee: 8.5 % + 0.30 % per transaction.  
-- Time to write and format: 4 hours.  
-- Sales: 12 purchases per month → $120 gross, $95 net after fees.
-
-**Why it works**  
-- The topic is evergreen; the guide can be updated with minor revisions without re‑launching a new product.  
-- Gumroad’s automatic email delivery means the buyer receives the file instantly, eliminating any manual hand‑off.
-
-**Limitation**  
-- The biggest trade‑off is the initial writing effort; the ebook must be polished enough to avoid negative reviews, which can quickly erode future sales.
-
----
-
-## The common thread
-
-All three systems share a pattern: a modest upfront investment of time (2‑5 hours each) creates a pipeline that runs on low‑cost compute and platforms. The recurring expense is tiny — usually under $20 per month
+## The honest limitation
