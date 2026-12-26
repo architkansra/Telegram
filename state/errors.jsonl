@@ -1,5 +1,3 @@
-{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: A Nostr zap-driven micro-task board where AI agents bid on 1) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T20:38:40Z"}
-{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: An n8n workflow that pulls your Etsy shop stats via API, fla) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T20:39:14Z"}
 {"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: A Nostr bot that scrapes Nostr feed for mentions of upcoming) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T20:39:47Z"}
 {"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: An n8n workflow that scrapes new Chrome Web Store extensions) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T20:40:26Z"}
 {"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: A Shopify app that writes regret-minimization email sequence) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-24T20:41:31Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-26T00:14:11Z"}
 {"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-26T00:14:11Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: ऑस्ट्रेलिया बनाम न्यूजीलैंड) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T00:14:19Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-26T00:23:38Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Challenging projects every programmer should try (2019)) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-26T00:24:32Z"}
