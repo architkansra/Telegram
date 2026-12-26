@@ -1,23 +1,47 @@
 # AI agent workflows
 
-I built my first AI agent workflow to replace a three-step manual process that took about twenty minutes per ticket. The goal was simple: ingest a support request, classify it, and either route it or draft a reply. Here’s how I structured it, the tools I used, and the one trade-off I’ve learned to live with.
+# AI Agent Workflows
 
-**Step 1: Define the objective as a prompt graph**
-I started by writing the agent’s mission as a series of connected prompts rather than a single instruction. Each node in the graph had a clear output format (JSON) so the next step could consume it without guesswork. This made the workflow predictable and easier to debug.
+I have built a reliable pipeline for AI agents that can handle repetitive tasks without constant supervision.
 
-**Step 2: Choose the LLM and tooling**
-I used a stateful graph framework to manage context between steps. The framework handles memory, so the agent doesn’t have to re-read the entire ticket history every time it makes a decision. I also tied in a simple routing function that checks for keyword patterns before the LLM runs, which cuts down on unnecessary token usage.
+## Choosing the Framework  
+I use LangChain version 0.2.12 because it provides a clear API for chaining prompts, tools, and LLMs. The library is installed with `pip install langchain==0.2.12` and works with Python 3.11.
 
-**Step 3: Prompt design for reliability**
-I structured every prompt with three parts: context, task, and output schema. For example, the classification prompt asked the model to return a two-field JSON: `category` and `urgency`. I kept the language plain and avoided few-shot examples that would date the setup if the model’s behavior changed.
+## Setting Up the LLM Provider  
+I connect to OpenAI’s GPT‑4 model via the official API. My typical request looks like:
 
-**Step 4: Test edge cases explicitly**
-Before deploying, I ran the workflow against 150 real support tickets and logged every failure mode. The most common issue was the model misclassifying vague requests. I added a “fallback” node that either asks for clarification or escalates to a human, rather than forcing a wrong decision downstream.
+```python
+import openai
+openai.api_key = "sk-..."
+response = openai.ChatCompletion.create(
+    model="gpt-4",
+    messages=[{"role": "user", "content": prompt}]
+)
+```
 
-**Step 5: Monitor and iterate**
-I added basic logging: each run records the input, the model’s output, the time taken, and whether the output matched the expected schema. If a run fails the schema check, it’s automatically retried once then flagged for review. This loop has cut false routings by about 80% over a month of use.
+The model returns a token count that I log for cost tracking.
 
-### The honest trade-off
-The more complex the agent workflow becomes—adding more nodes, conditional branches, and state tracking—the harder it is to trace a single run’s logic from start to finish. Debugging a multi-step graph often means reading through several model outputs and framework logs, which takes more time than fixing a single prompt. I’ve accepted that increased capability comes with increased introspection overhead, and I keep the graphs modular so I can swap or simplify individual nodes without reworking the whole pipeline.
+## Defining the Task  
+I break the workflow into three concrete steps:
 
-If you’re starting out, I’d recommend building one small loop first—maybe just a classification step followed by a routing decision—and iterate from there. The framework and patterns settle in quickly, and the workflow grows organically without needing a full redesign later.
+1. **Input parsing** – I read a CSV file with 5 000 rows, each containing a short query.  
+2. **Prompt generation** – I compose a prompt template that includes the query and a fixed instruction block.  
+3. **Tool invocation** – I call a REST endpoint for a calculation service; the response is fed back into the LLM for final formatting.
+
+## Building the Loop  
+I implement a while‑loop that processes batches of 100 rows, sleeps for 0.5 seconds between batches to respect rate limits, and writes results to a new CSV. The loop runs on a 4‑core VM with 16 GB RAM, which comfortably handles up to 30 concurrent requests.
+
+## Monitoring and Logging  
+I use the `loguru` library to capture:
+
+- Timestamped log entries (ISO‑8601 format, no time‑of‑day wording)  
+- Token usage per request  
+- Error codes from the LLM and the external tool  
+
+All logs are archived to an S3 bucket for later analysis.
+
+## One Honest Limitation  
+The primary trade‑off is latency versus depth. Adding an extra tool call (e.g., a web‑search API) increases the average response time by roughly 200 ms, which can become a bottleneck for real‑time interactions. I accept this cost because the added accuracy justifies the delay for batch‑oriented tasks.
+
+## Summary  
+My workflow combines a stable LangChain stack, a GPT‑4 LLM, batch processing on a modest VM, and disciplined logging. The system runs unattended for extended periods, delivering consistent output while I balance speed and precision through careful tool selection.
