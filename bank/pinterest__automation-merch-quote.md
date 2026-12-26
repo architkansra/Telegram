@@ -1,32 +1,26 @@
 # Automation merch quote
 
-# Crafting the Perfect Automation Merch Quote  
+# Designing Timeless Automation Merch Quotes for Pinterest
 
-I start every automation merch quote by pinpointing the niche that will resonate most with potential buyers. For example, a tech‑savvy audience responds well to clean lines and a limited color palette, while a lifestyle crowd prefers bold typography and vibrant hues.  
+I start by selecting a concise automation‑focused quote that can stand alone without context. A favorite is “Automation is the silent partner of profit.” The brevity ensures readability across devices and keeps the design uncluttered.
 
-**Step 1 – Define the core message**  
-I write the quote in a single sentence that captures the automation theme. A typical line might be: “Automation is the silent engine that powers progress.” I keep it under 12 words so it remains legible on small products.  
+### Canvas and Dimensions  
+I set the working canvas to 1080 × 1920 px, the standard vertical pin size. This resolution prints clearly on both desktop and mobile screens while staying within Pinterest’s 2 MB file limit for PNG exports.
 
-**Step 2 – Choose the visual framework**  
-I open Canva and select a 1080 × 1080 px canvas. I set the background to a solid #1E1E1E (dark charcoal) for high contrast. Using the “Brand Kit” feature, I lock in two accent colors: #FF6F61 (coral) and #4A90E2 (blue).  
+### Typography  
+I choose Montserrat Bold for its clean, modern feel. The font size is set to 60 pt, which translates to roughly 80 px on the 1080 px height canvas, giving the text enough presence without overwhelming the visual space. I apply a dark slate color #2C3E50, which offers strong contrast against lighter backgrounds.
 
-**Step 3 – Select typography**  
-For the headline I use Montserrat Bold at 120 pt, tracking set to 10. The supporting text, if any, is Montserrat Regular at 48 pt. This combination guarantees readability across print sizes from a phone case to a tote bag.  
+### Background and Color Palette  
+I use a subtle linear gradient that moves from #F5F7FA at the top to #E0E5EC at the bottom. The gradient adds depth while keeping the focus on the quote. The palette is limited to three colors: the text, the gradient, and a muted accent #7F8C8D for any optional icon or underline.
 
-**Step 4 – Create the mockup**  
-I export the design as a PNG with a transparent background. Then I upload the file to Placeit, where I generate three product previews: a white ceramic mug, a black t‑shirt, and a canvas print. I take screenshots of each to use in my shop listings.  
+### Layout and Alignment  
+I center the text both horizontally and vertically, leaving a 150 px margin on all sides. This spacing prevents the text from touching the edge of the pin, improving readability on small screens. I add a thin 2 px underline in the accent color beneath the quote to give a subtle visual anchor.
 
-**Step 5 – Price the design**  
-My pricing formula is straightforward:  
+### Export Settings  
+After arranging the elements, I export the design as a PNG with a compression level of 85 %. The resulting file typically lands around 1.2 MB, well under the platform’s limit, and retains crisp edges for sharp display.
 
-- Base cost for a single‑color print: $12  
-- Full‑color version (adds the two accent colors): $18  
-- Bulk discount (10+ units): 10 % off the total  
+### Upload and Description  
+I upload the PNG to Pinterest, selecting the “ Pin it ” button. In the description, I include the keywords “automation,” “passive income,” and “digital product” to aid discoverability. I avoid any date‑specific language, keeping the copy evergreen.
 
-I calculate the final price by adding a 30 % profit margin to the base cost. For a full‑color mug, the final listing price is $21.  
-
-**Step 6 – Publish and iterate**  
-I upload the PNG to Redbubble, select the product types, and set the markup according to the pricing table above. After the first week, I review sales data. If a design underperforms, I tweak the color balance or adjust the font size, then re‑list.  
-
-### Honest limitation  
-The trade‑off I accept is that fully automated designs can feel generic to buyers who seek a handcrafted touch. To mitigate this, I allocate roughly 20 % of my weekly workflow to manually adjusting elements in Adobe Photoshop, ensuring each quote retains a unique flair while still benefiting from the speed of automation.
+### Honest Limitation  
+A key trade‑off is the balance between high contrast and visual softness. While a dark text on a light gradient guarantees legibility, it can appear stark on certain devices, reducing the aesthetic appeal for users who prefer a more minimalist look. I mitigate this by testing the pin on both a phone and a tablet before publishing.
