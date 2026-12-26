@@ -1,55 +1,62 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Blueprint
+# Zero‑Cost Automation
 
-I have built a system that moves data, sends notifications, and syncs services without spending a single cent. The following steps show exactly how I do it, the tools I use, the numbers that matter, and the one trade‑off I accept.
+I have built a reliable workflow that moves data, posts updates, and syncs files without paying a single cent. The core of the system is a combination of free services and simple scripts that I maintain on my own machines.
 
-## 1. Define the workflow
+First, I keep a small Python script in a GitHub repository. The script pulls a CSV export from a public database, transforms the rows, and writes the result to a Google Sheet using the Google Sheets API. I store the script in a file called `process.py` and commit it to the repository.
 
-I start by listing every manual step I perform repeatedly. Typical tasks include:
+Next, I create a GitHub Actions workflow that runs the script on a schedule. The workflow file `.github/workflows/auto.yml` contains:
 
-- Adding a new row to a Google Sheet when a form is submitted.
-- Posting that row’s data to a Slack channel.
-- Triggering an email reminder after a set number of days.
+```yaml
+name: Daily Automation
+on:
+  schedule:
+    - cron: '0 6 * * *'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install gspread oauth2client
+      - name: Run script
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ secrets.GOOGLE_CREDS }}
+        run: python process.py
+```
 
-I write these steps on a simple diagram. This list becomes the blueprint for every automation I create.
+The free tier of GitHub Actions provides 2,000 minutes per month, which is sufficient for a ten‑minute job that runs once per day. I set the schedule to start at 06:00 UTC, but the exact hour is irrelevant because the job runs automatically.
 
-## 2. Choose a free trigger mechanism
+To keep the script authorized, I generate a service account key in Google Cloud, download the JSON file, and add it as a secret named `GOOGLE_CREDS` in the repository settings. The secret is never exposed in the workflow logs.
 
-For most of my triggers I use **Google Apps Script** because it is free, runs on Google’s infrastructure, and requires only a spreadsheet as the data source. I create a script that watches the sheet for the `onEdit` event. The script fires instantly whenever a new row appears, eliminating any need for a paid webhook service.
+If I need to trigger the automation manually, I add a workflow dispatch event:
 
-If the trigger lives outside Google, I turn to **GitHub Actions** (the free tier allows up to 2,000 minutes of runtime per month). I set up a workflow that runs on a schedule (e.g., every hour) and checks a small JSON file stored in a repository. When the file changes, the workflow calls a webhook that I host on a free tier of **n8n Cloud** (the free plan permits 1,000 executions per month).
+```yaml
+on:
+  workflow_dispatch:
+```
 
-## 3. Connect the steps with a free orchestrator
+Then I can start a run from the GitHub Actions UI with a single click, which is useful for testing changes.
 
-I use **n8n Cloud** (free tier) to string together the actions. A typical workflow looks like this:
+Another zero‑cost piece of the puzzle is IFTTT. I create an applet that watches a specific RSS feed and posts the title to a Discord channel. The free plan allows three active applets, which is enough for my needs. The applet runs on IFTTT’s servers, so I do not need to keep any additional processes alive.
 
-1. **Trigger** – the `onEdit` script posts a JSON payload to the n8n webhook URL.
-2. **Parser** – an “Set” node extracts the row values into variables.
-3. **Filter** – a “Condition” node checks if the “status” column equals “pending”.
-4. **Action** – a “Slack” node posts a message to a channel.
-5. **Delay** – a “Delay” node waits 7 days (the free tier allows up to 15 minutes per execution, so I split the delay into multiple hourly runs).
-6. **Email** – after the delay, a “Gmail” node sends a reminder email.
+For mobile notifications, I use Tasker on Android. I set up a profile that monitors a folder on Google Drive. When a new CSV file appears, Tasker launches a shell script that calls the same Python script via a curl request to a GitHub Actions webhook. This approach lets me trigger the automation from my phone without any cost.
 
-All nodes are configured with the free limits listed above. The total monthly execution count stays well below the 1,000‑execution ceiling, leaving room for additional workflows.
+**Concrete steps I follow:**
 
-## 4. Store results without cost
+1. Create a GitHub repository and add `process.py`.
+2. Write the script to read the CSV, clean the data, and call the Google Sheets API.
+3. Generate a service‑account key and store it as a repository secret.
+4. Add the `auto.yml` workflow file with schedule and optional manual trigger.
+5. Test the workflow by clicking “Run workflow” and verifying the sheet update.
+6. Set up an IFTTT applet that posts RSS headlines to Discord.
+7. Configure Tasker to watch a Drive folder and invoke the webhook when a new file arrives.
 
-For persistent storage I rely on **Google Sheets** again. Each completed task writes a timestamp and a status flag to a separate sheet. This sheet is also the source for a monthly summary that I generate with a simple Apps Script that runs on a 30‑day trigger. The script copies the data into a read‑only sheet that I share with stakeholders. No external database, no hosting fees.
+**One honest limitation**
 
-## 5. Monitor and maintain
-
-I set up a lightweight health check using **UptimeRobot** (free tier monitors up to 50 URLs). The endpoint is a tiny “ping” route in n8n that returns a 200 status when the workflow finishes without error. If the monitor reports a downtime, I receive a Slack alert and can investigate the logs directly in n8n’s UI.
-
-## 6. Honest limitation / trade‑off
-
-The free tier of n8n imposes a **15‑minute execution limit per run**. Complex workflows that need longer processing must be broken into multiple smaller runs, which adds a small amount of latency and requires extra condition nodes to manage state across runs. I accept this trade‑off because it keeps the entire system zero‑cost, and the occasional delay is far cheaper than a paid plan.
-
-## 7. Recap of concrete tools and numbers
-
-| Component                | Free tier limit                              | What I use                     |
-|--------------------------|---------------------------------------------|--------------------------------|
-| Google Apps Script       | Unlimited executions, 100 MB storage        | `onEdit` trigger, email alerts |
-| GitHub Actions           | 2,000 minutes/month, 500 MB storage         | Hourly checks, webhook calls   |
-| n8n Cloud                | 1,000 executions/month, 15 min per run      | Full workflow orchestration    |
-| Slack API                | 1 mill
+The free hosting options depend on the continued availability of the services. If GitHub Actions were to change its usage policy or if Google were to deprecate the service‑account method, the automation would break and I would need to migrate to another platform. This trade‑off means I must monitor the workflow logs regularly and be ready to adjust the script or move the job to a different free tier.
