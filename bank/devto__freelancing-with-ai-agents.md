@@ -1,28 +1,49 @@
 # Freelancing with AI agents
 
-## Freelancing with AI Agents
+# Freelancing with AI Agents: How I Ship Client Work Without Trading Hours for Dollars
 
-I started freelancing with AI agents by building a small Python service that uses the OpenAI API to handle client requests for data extraction and report generation. The service runs inside a Docker container on a modest VPS that costs $5 per month, and I manage it with GitHub Actions for automated testing.
+I stopped billing by the hour for a specific kind of client work after I built a small team of AI agents to handle the repetitive parts. The first time I did it, I charged a flat fee of $2,400 for a lead-generation workflow that took me six hours to set up and thirty minutes to maintain each month. The client paid for the outcome, not my typing speed.
 
-First, I chose a model that balances capability and cost. Using GPT‑4 via the OpenAI API, I pay roughly $0.02 per 1,000 tokens, which translates to about $5 for a typical 250,000‑token job. For lower‑volume tasks, I switch to GPT‑3.5, which costs about $0.002 per 1,000 tokens, keeping the per‑project expense under $1.
+That is the shift. AI agents let me sell results instead of time.
 
-Next, I set up a LangChain framework to orchestrate the workflow. I define a prompt template that takes the client’s brief, extracts key parameters, and calls a series of tools: a web‑scraping function, a spreadsheet parser, and a PDF generator. Each tool is wrapped in a Python class with a clear `run` method, and I inject the LLM response into the next step via a simple chain.
+## What I mean by AI agents
 
-Prompt engineering is the most iterative part. I start with a zero‑shot prompt that asks the model to “list the key data points from the provided website” and then feed that output into a structured parsing step. After a few rounds of testing, I add a few example inputs and expected outputs to reduce hallucinations and keep the formatting consistent. The final prompt looks like this:
+An agent is not just a chatbot. It is an autonomous loop: it plans steps, calls tools, checks its own output, and corrects course until a task is finished. I use agents to move data between applications, draft outreach messages, summarize research, and format final deliverables before I review them.
 
-```
-You are a data extraction assistant. Given the text below, extract the following fields in JSON format: {field_list}. 
-Text: {input_text}
-```
+## My stack
 
-I store the prompt in a separate YAML file and load it at runtime, making it easy to tweak without redeploying code.
+I work with three layers:
 
-Integrating external tools adds the most value for clients. For a marketing client, I built a scraper that pulls product titles and prices from a public e‑commerce site, passes the raw HTML to the LLM, and then uses a Pandas script to clean and aggregate the data. The whole pipeline runs in under two minutes on the VPS, and I package the result as a CSV file that I deliver via email.
+- **Orchestration:** CrewAI, configured with sequential and hierarchical processes
+- **Model layer:** OpenAI's API, using a mid-tier model for reasoning and a smaller model for simple classification
+- **Client tools:** Slack API, Notion API, Gmail API, and Google Sheets API
 
-Pricing my services involves a few concrete calculations. For a typical 5‑hour project, I estimate 150,000 tokens of LLM usage, which costs about $3. I add a 30 % markup for overhead and profit, arriving at a quoted price of $4.50. I present the estimate in a short proposal that lists the scope, the expected token count, and the total fee, so clients see the transparency up front.
+I keep the stack small. Every new integration adds maintenance, and maintenance eats the profit margin on a flat-fee project.
 
-One honest limitation I’ve encountered is context truncation. The model’s 8,192‑token window forces me to split long documents into chunks, and occasional loss of earlier context can cause the agent to miss important details. To mitigate this, I pre‑process the input by summarizing each chunk and feeding the summaries sequentially, but this adds extra processing time and sometimes reduces accuracy.
+## A real project walkthrough
 
-Another trade‑off is cost versus latency. Using the largest model yields higher quality but increases token cost and response time, which can affect client satisfaction for time‑sensitive tasks. I balance this by selecting the appropriate model per project and monitoring the average response time, which I keep under 10 seconds for most requests.
+A marketing consultant hired me to build a prospecting pipeline. The client had a list of 500 target companies and needed personalized outreach emails, LinkedIn connection notes, and a tracker showing which prospects had been contacted.
 
-Overall, freelancing with AI agents lets me deliver specialized, repeatable work at a fraction of the time traditional methods require. By keeping the technical stack simple, pricing transparently, and acknowledging the limits of context length, I can scale my services without compromising reliability.
+Here is how I built it:
+
+1. **Map the workflow.** I drew the process on paper: find company description → draft email → draft LinkedIn note → log to spreadsheet → send for approval.
+2. **Assign agents.** I created three agents: a researcher that pulled company summaries from public pages, a writer that generated email and LinkedIn variants, and a reviewer that checked tone and spam-trigger words.
+3. **Set tool permissions.** The researcher could read URLs and write to Notion. The writer could only draft text. The reviewer could flag issues but could not send anything.
+4. **Add a human gate.** Every draft went to a Notion database with a status field. I reviewed each one before the client ever saw it. This took about fifteen minutes per hundred prospects.
+5. **Deliver and document.** I handed over a Notion workspace, a short Loom video showing how to run the workflow, and a Slack channel for two weeks of support.
+
+Total build time: six hours. Flat fee: $2,400. Effective hourly rate: $400. The client received 500 personalized drafts in two days, which would have taken a virtual assistant two weeks.
+
+## How I price agent-based work
+
+I use value-based pricing for the build and a small monthly retainer for maintenance.
+
+- **Build fee:** Based on the complexity of the workflow and the money it saves the client. My range is $1,500 to $5,000 per workflow.
+- **Maintenance retainer:** $300 to $800 per month, covering API cost overruns, prompt tuning, and tool connection fixes.
+- **API costs:** I bill these separately or include a capped monthly allowance. A typical agent workflow costs me between $15 and $60 per month in API tokens, depending on volume.
+
+I never price by the hour anymore. If an agent does in ten minutes what used to take ten hours, hourly billing punishes me for being efficient.
+
+## The honest limitation
+
+Agents drift. A prompt that works perfectly in January can fail in March because a website changed its layout, an API updated its response format, or the model started refusing a specific type of request
