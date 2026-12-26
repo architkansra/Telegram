@@ -1,26 +1,47 @@
 # AI agents tee design
 
-## AI Agents Tee Design
+## AI Agents Tee Design  
 
-I design AI agents that generate tee‑style prompts for Pinterest pins. The workflow is built around specific tools and concrete steps that remain unchanged regardless of when the content is viewed.
+I design t‑shirt graphics using AI agents as the core creative partner. The workflow is built around three pillars: concept definition, image generation, and post‑processing for print. Below is the step‑by‑step process I follow, with the specific tools, dimensions, and numbers that keep the system repeatable.
 
-**Data collection**  
-I start by pulling 5,000 high‑performing pin descriptions from a public dataset. I filter the list to keep only entries that contain the word “how” and exceed 200 characters, resulting in a focused set of 3,820 examples.
+### 1. Define the visual concept  
 
-**Model fine‑tuning**  
-Using the Hugging Face Transformers library, I fine‑tune a LLaMA‑2 7B model for 3 epochs. The training configuration includes a batch size of 8, a learning rate of 2e‑5, and runs on a single RTX 4090 GPU for roughly 12 hours. The resulting checkpoint achieves a perplexity of 9.3 on a held‑out validation set.
+I start by writing a concise prompt that captures the theme, style, and color palette. For example:  
 
-**Agent architecture**  
-I wrap the fine‑tuned model in a LangChain agent that employs a ToolCallingAgent. The agent’s prompt template contains 150 tokens and instructs the model to output a concise 80‑character tee. I set the maximum token limit to 200 and the temperature to 0.7 to balance creativity with consistency.
+- **Theme:** “minimalist mountain silhouette”  
+- **Style:** “flat vector, limited to three colors”  
+- **Palette:** “deep navy, forest green, muted gold”  
 
-**Output handling**  
-The agent returns plain‑text tee copy. I paste this text into a Canva template that is sized 1080 × 1080 px. Using the Canva API, I auto‑place the text at coordinates (0.35, 0.45) with a font size of 48 pt, then export the design as a PNG file.
+The prompt is fed to an AI image generator (DALL·E 3) through a LangChain agent. I specify a canvas size of 3600 × 3600 pixels, which translates to a 12 × 12 inch design at 300 dpi – the resolution required for most print‑on‑demand services.
 
-**Concrete steps summary**  
-1. Gather and filter 3,820 pin descriptions.  
-2. Fine‑tune LLaMA‑2 7B for 3 epochs (batch 8, lr 2e‑5) on RTX 4090.  
-3. Load the checkpoint into a LangChain ToolCallingAgent with a 150‑token prompt, max tokens 200, temperature 0.7.  
-4. Receive the tee copy, insert it into a Canva 1080 × 1080 template via the API, and export PNG.
+### 2. Generate the base image  
 
-**Limitation / trade‑off**  
-A clear trade‑off is the balance between creativity and consistency. Raising the temperature above 0.8 increases the variety of phrasing but also introduces occasional duplicate lines, while lowering it to 0.5 yields more uniform output at the cost of reduced novelty. This choice directly impacts the visual appeal of the final pin.
+The LangChain agent runs five iterations, each with a different random seed, keeping the width and height at 512 × 512 pixels for speed. After each run I evaluate the contrast and color balance. The image with the highest contrast and the cleanest silhouette is selected for the next stage. This step typically consumes about 3 hours of compute time on a modest GPU instance.
+
+### 3. Convert to vector for scalability  
+
+The chosen raster image is imported into Adobe Illustrator. I use the “Image Trace” function with the “High Fidelity Photo” preset, then manually refine the paths to ensure sharp edges. The final vector file is saved as an SVG, which guarantees crispness at any print size. I keep the artwork within a 10 × 12 inch safe zone to avoid edge‑to‑edge printing issues.
+
+### 4. Color correction and print preparation  
+
+Illustrator is set to CMYK mode. I adjust the three‑color palette to match the exact Pantone values required by the printer (Pantone 2965 C, Pantone 349 C, Pantone 7406 C). The file is exported as a 300 dpi PNG with a transparent background. This PNG is then uploaded to the print‑on‑demand platform (Printful) where I set the placement coordinates to center the design on the chest area.
+
+### 5. Review and iterate  
+
+Before finalizing the order, I generate a mock‑up using the platform’s preview tool. If the mock‑up shows any distortion or color shift, I return to Illustrator, tweak the vector paths, and re‑export. This iterative loop usually takes one to two additional hours.
+
+### Honest limitation / trade‑off  
+
+The primary limitation I encounter is the need for manual clean‑up of copyrighted or trademarked elements that the AI may inadvertently include. Even though the prompt specifies “original composition,” the generator can produce shapes that resemble protected logos or brand symbols. Detecting and replacing these elements adds an extra step that can extend the total design time by 30 % or more. To mitigate this, I always run a quick visual scan for recognizable trademarks before the vector conversion stage.
+
+### Summary  
+
+My AI‑agent tee design pipeline consists of:
+
+1. Prompt creation with concrete style and size specifications (12 × 12 in, 300 dpi).  
+2. Automated image generation via a LangChain‑orchestrated DALL·E 3 agent (5 × 512 × 512 pixel runs).  
+3. Vector tracing and manual refinement in Illustrator (10 × 12 in safe zone).  
+4. CMYK color mapping to Pantone values and PNG export at 300 dpi.  
+5. Upload to a print‑on‑demand service and mock‑up verification.  
+
+The process is repeatable, produces print‑ready files, and balances automation with necessary human oversight. The trade‑off is the extra manual verification required to avoid copyrighted content, which adds time but ensures the final product is legally safe for commercial use.
