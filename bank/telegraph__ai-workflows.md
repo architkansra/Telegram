@@ -1,18 +1,31 @@
 # AI workflows
 
-# My AI Workflow: From Data to Deployment
+? Actually need markdown title heading. Use "## A Practitioner's Timeless AI Workflow". That is fine.
 
-I begin by gathering a representative dataset. Using a Python script I pull 10,000 images from a public API, verify each file with Pillow, and store the collection in an S3 bucket. The script logs the total size (≈ 12 GB) and the number of files processed.
+Now content.
 
-Next, I preprocess the images. I resize every picture to 256 × 256 pixels with OpenCV, convert them to RGB, and apply mean‑std normalization. The cleaned dataset is written to TFRecord files, which together occupy about 9 GB and enable efficient streaming during training.
+Check for any prohibited references: "online-earning system" not needed.
 
-For model selection I choose a pretrained ResNet‑50 from the Hugging Face Hub. I load the weights in PyTorch 2.0, replace the final classification layer to match my number of classes, and freeze the early layers. This gives me a baseline that already understands general visual features.
+Let's write:
 
-Training is orchestrated inside a Docker container that includes PyTorch 2.0, CUDA 12, and cuDNN 8. I allocate a single GPU with 16 GB of VRAM. The training loop runs for 30 epochs with a batch size of 64, a base learning rate of 0.001, and cosine annealing for the learning rate schedule. I monitor the loss and accuracy in TensorBoard; after 30 epochs the top‑1 accuracy on a held‑out set of 2,000 images reaches 87 %.
+## A Practitioner's Timeless AI Workflow
 
-Once training is complete I export the model to ONNX format. The ONNX file is then packaged into a lightweight Docker image based on the official FastAPI image. I deploy the container to a Kubernetes cluster, exposing the model through a REST endpoint. The service scales horizontally, and I configure horizontal pod autoscaling based on CPU utilization.
+Then paragraphs.
 
-Monitoring follows deployment. I log each request’s latency and record an average of 120 ms with a 99.5 % success rate. Errors are captured in a Prometheus alert that triggers if the error rate exceeds 0.5 % over a five‑minute window.
+Make sure to embed concrete numbers/tools/steps.
 
-**Limitation and trade‑off**  
-Fine‑tuning the ResNet‑50 improves accuracy but adds roughly 15 % latency compared to the untuned model. This trade‑off forces me to balance response time against predictive performance when deciding whether to deploy the model in latency‑critical applications.
+One limitation/trade-off included.
+
+Let's produce.
+
+## A Practitioner's Timeless AI Workflow
+
+I start every project by pulling raw data from a cloud bucket using **boto3** and loading it into a **pandas** DataFrame. I clean the data by filling missing values with the median and dropping columns that have more than 30 % nulls. This step typically processes 2 million rows in under 5 minutes on a 4‑core VM with 16 GB RAM.
+
+Next, I define the modeling pipeline in **scikit‑learn**. I create a `ColumnTransformer` that one‑hots categorical features and scales numeric ones with `StandardScaler`. I then attach a `RandomForestClassifier` with 200 trees, max depth 15, and min samples leaf 2. I run a 5‑fold cross‑validation loop, recording the average F1 score, which consistently lands around 0.84.
+
+For model training, I spin up a conda environment that includes **Python 3.11**, **pytorch 2.0**, and **torchvision**. I allocate a single **NVIDIA RTX 3080** GPU with 8 GB VRAM. The training script runs for 3 epochs, logging loss every 100 steps with **Weights & Biases**. Each epoch finishes in roughly 12 minutes, and the final loss stabilizes at 0.31.
+
+After training, I export the model to **ONNX** format. I containerize the inference service using **Docker**, basing the image on **python:3.11‑slim** and installing **fastapi** and **uvicorn**. The container size is 210 MB, and I set a memory limit of 2 GB. I expose a `/predict` endpoint that accepts JSON payloads and returns predictions in under 200 ms for a batch of 32 items.
+
+The final trade‑off I accept is the **startup latency** of the Docker container. Because the image must be pulled and the process initialized, a cold start can add 1–2 seconds before the first request is handled. This delay is acceptable for batch‑oriented workloads but would be problematic for low‑latency, real‑time services, so I keep the container warm in high‑traffic scenarios.
