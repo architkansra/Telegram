@@ -32,11 +32,11 @@
   "last_commit": "62e47baab48990e5e99ea77fc2e396cc00b9ad3c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Netflix at QCon AI NY 2026: One Infrastructure, Every Model - infoq.com",
+    "topic": "AI Is Killing Jobs, Just Not in the Way We Expected | Careers & Leadership for Dec. 23 - WSJ",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -116,7 +116,8 @@
     "show-hn-touch-screens-for-home-assistant-esphome-lvgl": 1798319432.4384067,
     "matias-fernandez-pardo": 1798319849.921575,
     "nobody-talks-about-how-lonely-it-feels-to-build-something-fr": 1798321569.2891848,
-    "netflix-at-qcon-ai-ny-2026-one-infrastructure-every-model-in": 1798321998.4008253
+    "netflix-at-qcon-ai-ny-2026-one-infrastructure-every-model-in": 1798321998.4008253,
+    "ai-is-killing-jobs-just-not-in-the-way-we-expected-careers-l": 1798323842.471928
   },
   "warmup": {
     "last_run": "2026-12-26 21:24",
