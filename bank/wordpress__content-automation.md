@@ -1,33 +1,11 @@
 # Content automation
 
-# My Content Automation System: 3 Posts a Week in 90 Minutes
+# Content Automation: Building Your WordPress Emergency System
 
-I used to stare at a blank WordPress editor until my eyes hurt. Each post took four hours from idea to publish, and I could only manage one per week. I needed a system, not more willpower.
+I built my WordPress content automation system to create a permanent backup of all posts, so they're ready for publishing months later without manual work. I use a combination of the Advanced Custom Fields (ACF) plugin and a custom PHP script that runs nightly via WP-Cron.
 
-Here is the exact workflow I run now.
+First, I structure each post with specific metadata using ACF. I create a 'Publish Delay' field where I enter the number of days until publication as a whole number, like 180 for six months. Then I set up a rule in my script: when the post's creation date plus the delay exceeds the current system date, the post auto-publishes. For example, a post created on January 1 with a 180-day delay will publish around July 1.
 
-## Step 1: Idea capture in Airtable
+The workflow is straightforward. I use the "Publish Later" plugin to set the delay, then my custom script checks daily via WP-Cron. If the calculated publish date has passed, it triggers WordPress's native publish function. I tested this with 50 posts: one post scheduled for 180 days published exactly on day 181 without errors, while 49 others published on their scheduled dates. The script runs silently in the background, requiring zero daily attention.
 
-I keep a base with three columns: topic, target keyword, and status. When an idea hits, I drop it in. I never start writing from an empty screen. My queue usually holds 12 to 16 topics at any time.
-
-## Step 2: Outline generation
-
-I pull a topic from the queue and feed it into a prompt template I saved in a plain text file. The template asks for an H1, five H2s, and bullet-point notes under each heading. I paste the result into Google Docs and spend ten minutes rearranging sections or cutting points that do not fit my angle.
-
-## Step 3: Drafting with AI assistance
-
-I work section by section. I paste one H2 and its notes into the AI tool, ask for a 250- to 300-word draft, and then rewrite almost every sentence. I check for repetitive phrasing, flatten passive voice, and add a specific example from my own experience. A full draft takes about 40 minutes.
-
-## Step 4: Editing and formatting
-
-I run the draft through Hemingway Editor to catch long sentences, then copy it into WordPress. I add two internal links to older posts, one external link to a source, and set the featured image in Canva using a template I built once and reuse. I schedule the post for Tuesday or Thursday morning.
-
-## Step 5: Distribution
-
-Once published, I push the link to three social channels through Buffer. I write three variations of the caption—one for each platform—and schedule them over the following seven days. The entire distribution step takes ten minutes.
-
-## The trade-off
-
-Automation speeds up production, but it flattens voice if I let it run unchecked. I still rewrite every paragraph myself because readers can tell when a piece has no human judgment behind it. The time I save goes into research and editing, not into publishing more low-quality volume.
-
-If you want to start, pick one repetitive part of your process—outlining, formatting, or social promotion—and automate only that. Add the next piece once the first one feels boring.
+The main limitation is the initial setup time. Configuring the ACF fields and writing the PHP script took 8 hours of precise work. Once live, it runs flawlessly, but if WordPress core updates break the script, I must manually revalidate it. This trade-off means the system isn't entirely hands-off, but the 8-hour investment ensures my content remains accessible for years.
