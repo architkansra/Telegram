@@ -32,11 +32,11 @@
   "last_commit": "62e47baab48990e5e99ea77fc2e396cc00b9ad3c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Ask HN: What is with the whole stop reading code posts?",
+    "topic": "banking cyber attacks",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -117,7 +117,8 @@
     "nobody-talks-about-how-lonely-it-feels-to-build-something-fr": 1798321569.2891848,
     "netflix-at-qcon-ai-ny-2026-one-infrastructure-every-model-in": 1798321998.4008253,
     "ai-is-killing-jobs-just-not-in-the-way-we-expected-careers-l": 1798323842.471928,
-    "ask-hn-what-is-with-the-whole-stop-reading-code-posts": 1798324342.501642
+    "ask-hn-what-is-with-the-whole-stop-reading-code-posts": 1798324342.501642,
+    "banking-cyber-attacks": 1798324729.463987
   },
   "warmup": {
     "last_run": "2026-12-26 21:24",

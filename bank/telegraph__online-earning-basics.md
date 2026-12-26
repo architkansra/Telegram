@@ -1,13 +1,11 @@
 # Online earning basics
 
-# Building Your Foundation: The Timeless Start to Online Earning
+# Online Earning Basics
 
-I began my online earning journey by focusing on a skill I already possessed: writing. After assessing my abilities, I chose to specialize in creating SEO-optimized blog posts for small businesses because the requirements were clear—specific word counts, target keywords, and measurable outcomes. This clarity made it easier to deliver value from day one.
+I start by selecting a platform that matches my skill set. I created a profile on Upwork, filling out the bio with a concise description of my services and uploading a portfolio of previous work. I set my hourly rate at $15 and listed three specific services: copywriting, data entry, and basic graphic design.
 
-To build credibility, I created five sample blog posts using Google Docs and the free version of Grammarly. Each sample was exactly 500 words, targeted at local service businesses like plumbers and florists, and included two primary keywords. I compiled these into a clean PDF portfolio using Canva, which took 12 hours of focused work over two weeks. This tangible proof of skill was crucial—without it, potential clients had no way to evaluate my capabilities.
+To receive payments, I linked a PayPal account to the platform. I verified the email address and enabled two‑factor authentication for security. Once the account was active, I began bidding on small projects. For a typical copywriting job, I submit a proposal that outlines the scope, the deliverable format (a 500‑word article), and the quoted price of $30. After the client accepts the bid, I complete the article within 3 hours, upload the file, and mark the project as finished.
 
-My first step was listing services on a general freelance platform. I crafted 15 personalized proposals for clients seeking blog content, each referencing specific details from their job descriptions. I priced my initial rate at $0.10 per word, calculating that a 500-word post would earn $50. This rate reflected my research into beginner-friendly pricing while ensuring I covered the time spent on research, drafting, and revisions.
+I track my earnings in a simple spreadsheet. The columns include the platform, the client name, the project type, the agreed price, the actual time spent, and the net amount after platform fees. In a typical month, I complete 8 projects, earning a total of $240 before fees. After the platform’s 10 % fee, my net income is $216.
 
-The first paid project came after three weeks of consistent effort. A client hired me for a $150 project requiring three 500-word posts. I delivered all pieces within 72 hours, meeting their exact keyword requirements and formatting needs. This success validated my approach, but the trade-off was stark: I earned $0 during the initial three weeks while building my portfolio. This period required dipping into personal savings to cover living costs, a reality many new earners face.
-
-Today, my process remains unchanged: I still create sample work to showcase adaptability, use free tools like Google Keyword Planner for research, and set rates based on clear value metrics. The core principle—that consistent, quality work attracts steady clients—hasn't wavered in over a decade of experience. The only constant is the need for patience when starting out, as building trust takes time that cannot be rushed.
+The main limitation I face is the need for consistent effort to secure new clients. Without a steady flow of assignments, my earnings can drop quickly. This trade‑off means I must allocate time each day to marketing my services and responding to inquiries, which reduces the time available for deeper, higher‑paying work.
