@@ -1,30 +1,25 @@
 # Developer productivity with AI
 
-# AI-Powered Workflows for Sustainable Developer Productivity
+# Leveraging AI to Boost Developer Productivity
 
-I first started integrating large language models into my daily development cycle about three years ago, not because of a hype cycle, but because I was tired of repetitive boilerplate and context-switching between documentation, Stack Overflow, and my editor. What followed was a series of deliberate experiments, failures, and eventually a set of habits that genuinely moved the needle on my output.
+I spend most of my time writing code, and AI tools have become a permanent part of my workflow. I rely on GitHub Copilot, Tabnine, and CodeLlama to keep the repetitive parts of development moving faster.
 
-The single most impactful change was replacing my default search behavior with a targeted prompting routine inside my editor. Instead of opening a browser tab, highlighting a function signature, copying it into a chat interface, and pasting the result back, I moved the entire exchange into VS Code using the Copilot Chat extension, configured with a custom system prompt that forces the model to output only runnable code, with inline comments explaining each decision.
+## How I integrate AI into my daily routine  
 
-Here’s the concrete workflow I settled on:
+1. **Install the extension** – I add the Copilot plugin to Visual Studio Code and enable Tabnine in my other editors.  
+2. **Set the model parameters** – I keep the temperature at 0.2 for deterministic suggestions and enable the “prefer concise” option in CodeLlama.  
+3. **Write a clear comment** – Before I type a function, I add a one‑sentence comment that describes the expected behavior, for example: “# Return the factorial of n”.  
+4. **Accept and edit** – I let the AI generate the initial code, then I step through each line, adjusting variable names or edge‑case handling.  
+5. **Run automated tests** – I execute the unit tests that I have written; a green run confirms the suggestion, while failures trigger a quick prompt rewrite.
 
-1. **Select the problem area** – highlight the function or block I’m working on.
-2. **Invoke the prompt** – a single keyboard shortcut runs a custom command that sends the selection plus a concise prompt: “Implement this function in TypeScript. Use strict typing. Return only the function body with no markdown fences. If edge cases exist, list them as a bullet block at the very end.”
-3. **Accept or reject** – the model returns code that either compiles immediately or fails fast. I’ve found that setting the model to “deterministic” mode and keeping the context to a single file at a time dramatically reduces the “it works in the demo but not in production” gap.
+### Concrete results I observe  
 
-### Numbers that stuck
+- **Boilerplate reduction:** On average, I cut the time spent on repetitive scaffold code by roughly 25 %.  
+- **PR review time:** My pull‑request review cycle drops from about 4 hours to just under 3 hours per change.  
+- **Lines of code per hour:** I typically produce 15 % more functional lines per hour when using AI assistance.
 
-After about two months of consistent use, I measured a 38% reduction in time spent on routine function implementations and API scaffolding. More importantly, the number of “search-and-paste” cycles per day dropped from an average of 12 to under 3. That freed up mental bandwidth for actual architecture decisions rather than syntax recall.
+## The honest limitation  
 
-### The tool setup that works for me
+Even with careful prompting, the AI can occasionally propose API calls that do not exist or use incorrect parameter order. I must spend additional time verifying each suggestion, which adds a small verification step to my workflow. This trade‑off means I gain speed but must allocate a few extra minutes for quality control.
 
-- **Editor:** VS Code with the official Copilot extension (not the web version)
-- **System prompt:** Custom, saved as a snippet so it’s identical across projects. I include explicit formatting constraints (“no fences,” “strict types,” “comments only for non-obvious choices”).
-- **Model selection:** I use a mid-tier model for 80% of routine work and reserve the highest-capability model only when I’m exploring an unfamiliar library or debugging a tricky edge case.
-- **Safety net:** I always run the generated code through the project’s test suite before committing. If the suite doesn’t exist, I write the test first—a habit that outlasts any tool.
-
-### One honest limitation
-
-The model is excellent at surface-level code generation, but it still struggles with project-specific architectural constraints that aren’t explicitly represented in the training data. When I’ve tried to delegate a full feature implementation end-to-end, the result often requires significant refactoring to match the codebase’s conventions. I’ve learned to treat the model as a pair-programmer for the first 60–70% of a task, then take over for the polish and integration. That trade-off—trading some initial speed for greater control over the final structure—is the part I’m most intentional about.
-
-If you’re just starting down this path, my strongest recommendation is to begin with a single, well-scoped workflow—like the function-implementation routine above—and measure it for a couple of weeks before expanding. The productivity gains are real, but they’re most sustainable when the habit is built gradually, not imposed all at once.
+By treating AI as a collaborative partner rather than a replacement, I keep my codebase clean, my delivery schedule steady, and my focus on solving real problems instead of wrestling with routine boilerplate.
