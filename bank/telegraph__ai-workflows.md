@@ -1,25 +1,42 @@
 # AI workflows
 
-# My AI Workflow for Building and Deploying Custom Models  
+# Building AI Workflows That Actually Save You Time
 
-I start every project by gathering raw text data from the sources I need to process. In my current use case I pull roughly **500,000** document snippets each month using a Python script that leverages **requests** and **BeautifulSoup**. The script writes the content to compressed **JSONL** files stored on a cloud bucket.
+Most people treat AI like a magic wand: you ask a question, you get an answer, you move on. But if you want to actually change how you work, you need to treat AI like a junior assistant who needs very specific instructions. I stopped trying to get "perfect" answers from a single prompt and started building workflows instead. Here is how I set up my own system, the tools I use, and the one thing that still trips me up.
 
-Next, I clean and structure the data. I use **pandas** to read the JSONL files, then apply a series of transformations:  
-- Remove HTML tags with **BeautifulSoup**.  
-- Normalize whitespace and lower‑case text.  
-- Tokenize with the **SentencePiece** tokenizer that matches the one used by the base model.  
+### The Core Idea: Chain, Don’t Just Chat
 
-After cleaning, I split the dataset: **80 %** for training and **20 %** for validation. Each split contains about **400,000** training examples and **100,000** validation examples. I shuffle the splits with a fixed random seed to ensure reproducibility.
+A workflow is simply a sequence of tasks where the output of one step becomes the input for the next. I don’t ask an AI to "write my blog post." I ask it to "extract key points from this PDF," then I take those points and ask it to "draft an outline," then I take that outline and ask it to "write the first draft."
 
-For model selection I choose a transformer architecture from the **Hugging Face** model hub. I typically start with **distilbert‑base‑uncased** because it offers a good balance between performance and resource consumption. When higher accuracy is required, I fine‑tune **roberta‑large** on my domain‑specific data.
+This works because each step is small and manageable. It reduces hallucinations and gives you more control over the final output.
 
-Fine‑tuning proceeds on a cluster of **8 × NVIDIA V100** GPUs. I set the batch size to **32** sequences, use a learning rate of **5 × 10⁻⁵**, and train for **12** epochs. Each epoch processes roughly **10,000** sequences per GPU, giving me a total throughput of about **80,000** sequences per hour. Validation loss plateaus after the ninth epoch, so I stop training early to save compute time.
+### The Tools I Use
 
-Once training completes, I evaluate the model on the held‑out validation set. I compute **accuracy**, **F1‑score**, and **perplexity**. In my latest run I achieved **92 %** accuracy and a perplexity of **12.4**, which meets the performance target for the downstream application.
+I keep it simple. You don’t need expensive enterprise software.
 
-Deployment is handled with **Docker** containers. I export the fine‑tuned model to the **ONNX** format, then build a lightweight inference service using **FastAPI**. The service runs on a single CPU instance with **4 vCPU** and **16 GB** RAM, handling up to **200** requests per second. I wrap the API behind **NGINX** for request routing and enable **HTTPS** for secure communication.
+1.  **Notion**: I use this as my central hub. I create a template for each project. The template has sections for "Raw Data," "Outline," "Draft," and "Final."
+2.  **Make.com (formerly Integromat)**: This is the glue. I use Make to connect Notion to AI tools. When I add a new row in Notion, Make triggers an AI task.
+3.  **OpenAI API or Claude API**: I use these directly through Make. I don’t use the chat interface for workflows. I use the API because it’s faster, cheaper, and can be automated.
+4.  **Google Sheets**: For data-heavy tasks, I pull data from Sheets, let the AI analyze it, and push the results back.
 
-Monitoring is essential. I instrument the service with **Prometheus** metrics that track request latency, error rates, and GPU utilization (when applicable). Alerts trigger if latency exceeds **200 ms** or if error rates rise above **1 %**.
+### A Concrete Example: Blog Post Workflow
 
-**Limitation and trade‑off**  
-The primary trade‑off I face is between model size and inference latency. Larger models such as **roberta‑large** deliver higher accuracy but increase response time, especially on CPU‑only deployments. To keep latency within acceptable limits, I cap the model size at **1.3 B** parameters and rely on quantization techniques that reduce the footprint by roughly **30 %** without a noticeable drop in accuracy. This compromise means I occasionally sacrifice a few percentage points of performance for faster response times.
+Here is exactly how I build a blog post workflow:
+
+1.  **Input**: I paste a URL or upload a PDF into Notion.
+2.  **Step 1 - Extraction**: Make.com sends the text to an AI model with the prompt: "Extract the 5 main arguments from this text. Return them as a bulleted list."
+3.  **Step 2 - Outline**: The output from Step 1 is sent to another AI model with the prompt: "Create a detailed blog post outline based on these arguments. Include a hook, 3 subheadings, and a conclusion."
+4.  **Step 3 - Drafting**: The outline is sent to a third AI model with the prompt: "Write a 1000-word blog post using this outline. Use a conversational tone."
+5.  **Step 4 - Review**: The draft is saved back to Notion. I read it, make edits, and hit publish.
+
+This takes me about 10 minutes of setup time, and then the AI does the heavy lifting. I still edit, but I’m editing structure, not starting from a blank page.
+
+### The One Limitation: Context Window Fatigue
+
+The biggest problem I face is context window limits. If I feed a 50-page document into an AI, it might forget the beginning by the time it reaches the end. To fix this, I break large documents into smaller chunks before feeding them to the AI. I also use "summary" steps. For example, I ask the AI to summarize each chapter, then use those summaries to build the final outline. This keeps the context manageable and the output accurate.
+
+### Why This Works
+
+Workflows turn AI from a novelty into a utility. You stop thinking about "what should I ask?" and start thinking about "what process can I automate?" Once you set up the workflow, it runs every time. You just provide the input, and the output is consistent.
+
+Start small. Pick one repetitive task you do every week. Build a simple two-step workflow for it. Test it. Refine it. Then scale up.
