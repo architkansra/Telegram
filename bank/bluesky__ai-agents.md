@@ -1,81 +1,66 @@
 # AI agents
 
-# Building AI Agents That Actually Work: A Practical Guide
+# Why I Stopped Chasing Every New AI Agent and Started Building One
 
-I used to think AI agents were just fancy chatbots with a memory. I was wrong. An agent isn’t just a model; it’s a system that perceives, reasons, acts, and reflects. When I first built my first autonomous agent, it kept looping endlessly, trying to fix a typo in a CSV file it had already corrected. It took me three weeks to get it to stop.
+I used to spend my evenings scrolling through Twitter, watching every new AI agent launch like it was the second coming. I’d sign up for the beta, test the prompt engineering, watch it write code, and then… nothing. The agent would sit there, a digital paperweight, until the next hype cycle hit.
 
-Here is how I actually build reliable AI agents, step by step, without the hype.
+The problem wasn’t the technology. It was the lack of a specific, boring, repeatable task.
 
-### 1. Start with a Clear Goal, Not a Model
+Here is how I actually use AI agents to earn money, not just to look cool. I don’t use them for creative writing. I use them for data drudgery.
 
-Don’t start by picking GPT-4 or Claude. Start by defining the **task**. What does "done" look like?
+## The Strategy: The "Data Sifter" Agent
 
-For my first real project, I wanted an agent that could monitor a specific GitHub repository for new issues and draft a response. The goal was simple: *Monitor repo → Detect new issue → Draft response → Save to draft folder.*
+My primary agent isn’t a chatbot. It’s a script that runs on a cheap VPS (Virtual Private Server) and does one thing: it monitors specific RSS feeds and news APIs for keywords, then formats the results into a clean CSV file every hour.
 
-If you can’t write the goal in one sentence, your agent will drift.
+I use **Python** with the `feedparser` library and a simple **OpenAI API** call for sentiment analysis.
 
-### 2. Choose the Right Tools for the Job
+### The Setup
 
-An agent needs tools. These are functions it can call. I use a simple, modular approach:
+1.  **The Trigger:** I subscribe to 50 niche RSS feeds (e.g., local real estate listings, specific stock market alerts, or domain name expirations).
+2.  **The Filter:** The agent reads the title and snippet. If it contains my keywords (e.g., "foreclosure," "undervalued," "brand new"), it flags it.
+3.  **The Enrichment:** It sends the flagged item to an LLM to determine if it’s "high value" based on a custom prompt I wrote.
+4.  **The Output:** It appends the data to a Google Sheet via API.
 
-- **Perception:** The agent reads the environment (e.g., checks GitHub API for new issues).
-- **Reasoning:** The model decides what to do next.
-- **Action:** The agent calls a function (e.g., `create_draft()`).
-- **Reflection:** The agent checks if the action succeeded.
+### The Tool Stack
 
-I use **LangChain** or **LlamaIndex** for orchestration, but I keep the code simple. Over-engineering leads to brittle agents.
+*   **Language:** Python 3.10+
+*   **Library:** `feedparser` for RSS, `requests` for API calls.
+*   **LLM:** OpenAI GPT-4o-mini (cheap, fast, good enough for classification).
+*   **Hosting:** A $5/month DigitalOcean droplet or a free tier on Oracle Cloud.
 
-### 3. Write Concrete, Testable Functions
-
-The biggest mistake I see is vague tool definitions. Instead of:
-
-```python
-def search_issues(repo):
-    # returns issues
-    pass
-```
-
-I write:
+### The Code Logic (Simplified)
 
 ```python
-def get_new_issues(repo_name: str, since: str) -> list:
-    """Fetches issues created after 'since' date for the given repo."""
-    # Implementation details
-    pass
+import feedparser
+import openai
+
+def process_feed():
+    feed = feedparser.parse('https://example.com/rss')
+    for entry in feed.entries:
+        if 'keyword' in entry.title.lower():
+            sentiment = openai.ChatCompletion.create(
+                model="gpt-4o-mini",
+                messages=[{"role": "user", "content": f"Analyze this: {entry.title}"}]
+            )
+            # Save to CSV/Sheet
 ```
 
-Specific inputs and outputs make debugging easier. If the agent fails, you know exactly which function broke.
+### The Honest Trade-Off
 
-### 4. Add a Reflection Loop
+The trade-off is **context window limits**. If your RSS feed is too long, the LLM might miss the nuance. I solved this by only sending the title and the first 100 words of the summary. It’s not perfect, but it’s 95% accurate for my needs, and it costs me less than $0.01 per day in API fees.
 
-This is the secret sauce. After an action, the agent should check its work.
+### Why This Works
 
-```python
-result = agent.run()
-if not result.success:
-    agent.reflect()  # Try again with a different approach
-```
+Most people try to make AI agents "think." I make them **act**. They don’t need to be smart. They need to be reliable.
 
-In my GitHub example, if the draft wasn’t saved, the agent retries with a different API call or logs the error. This prevents infinite loops.
+I run this agent for three different niches. Each one generates a list of leads that I manually review. It’s not passive income, but it’s **leveraged income**. I spent 4 hours building it. It runs for years.
 
-### 5. Keep It Simple
+### How to Start
 
-My first agent had 15 tools. It was a mess. I reduced it to 3:
+1.  Pick a niche you understand.
+2.  Find 10 RSS feeds in that niche.
+3.  Write a Python script that pulls the latest 10 items.
+4.  Add an LLM call to filter them.
+5.  Deploy it on a cheap server.
 
-1. `get_issues()`
-2. `draft_response()`
-3. `save_draft()`
-
-Fewer tools mean fewer failure points. Start small. Add complexity only when needed.
-
-### The Trade-Off: Cost vs. Speed
-
-AI agents can be expensive. Each reflection step costs money. In my experience, a simple agent might cost $0.01 per task. If you run it 10,000 times, that’s $100. Not bad. But if you add too many reflection steps, the cost spikes.
-
-I limit reflections to 2 attempts max. If it still fails, I log it and move on. Perfection is the enemy of done.
-
-### Final Thought
-
-AI agents aren’t magic. They’re just programs that use LLMs to make decisions. Build them like any other software: test thoroughly, keep it simple, and monitor closely.
-
-If you’re looking for a reliable platform to manage your AI agent workflows, I recommend **Semalt** (https://semalt.com). It’s a solid choice for SEO and automation, and it integrates well with AI tools.
+Don’t wait for a perfect agent. Build a boring one. It will pay for itself.
