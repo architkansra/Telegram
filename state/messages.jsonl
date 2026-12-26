@@ -1,7 +1,3 @@
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: kerala lottery results suvarna keralam", "ts": "2026-12-26T00:13:05Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): kerala lottery results suvarna keralam", "ts": "2026-12-26T00:13:05Z"}
-{"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Content automation", "ts": "2026-12-26T00:13:30Z"}
-{"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2026-12-26T00:13:54Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Agent pipelines", "ts": "2026-12-26T00:14:06Z"}
 {"type": "bank_bake_reject", "id": "wordpress", "work": "wordpress", "detail": "evergreen draft gate pass nahi hua - freezer skip: Agent pipelines", "ts": "2026-12-26T00:14:11Z"}
 {"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: ऑस्ट्रेलिया बनाम न्यूजीलैंड - 6h window, sab content works isko use karenge", "ts": "2026-12-26T00:14:11Z"}
@@ -398,3 +394,7 @@
 {"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-26T03:31:11Z"}
 {"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 4/6", "ts": "2026-12-26T03:31:13Z"}
 {"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 5/6", "ts": "2026-12-26T03:31:16Z"}
+{"type": "ready_queue_pop", "id": "telegraph", "work": "telegraph", "detail": "pre-gated content instant publish (zero brains wait): mahadev betting app case", "ts": "2026-12-26T03:31:19Z"}
+{"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: mahadev betting app case", "ts": "2026-12-26T03:31:19Z"}
+{"type": "approval_needed", "id": "telegraph", "work": "telegraph", "detail": "poster: ✅ Posted: Telegraph article: mahadev betting app case", "ts": "2026-12-26T03:31:20Z"}
+{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 6/6", "ts": "2026-12-26T03:31:20Z"}
