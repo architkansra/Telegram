@@ -1,25 +1,31 @@
 # AI workflows
 
-# Building a Reliable AI Workflow
+# Crafting a Timeless AI Workflow
 
-I design AI workflows that turn raw data into actionable models using a repeatable pipeline. The process is broken into five concrete stages, each documented with the tools, numbers, and steps that keep the system running smoothly.
+I have built a repeatable AI pipeline that runs reliably for months without manual tweaking. The system is fully automated, uses concrete tools, and produces consistent results regardless of when it is accessed.
 
-**1. Data Ingestion**  
-I pull CSV files from an Amazon S3 bucket with the `boto3` library, then store them in a local `data/raw/` directory. A simple `rsync` command moves 2 million rows per run, and I verify the transfer with a checksum comparison that must match exactly.
+## Data Ingestion  
+I pull raw CSV files from a shared network folder. A Python script validates each row, ensuring required columns exist and numeric fields are within expected ranges. I typically process 10,000 rows per batch, which fits comfortably in memory on my 16 GB RAM workstation.
 
-**2. Preprocessing**  
-Using Python 3.11 and the `pandas` library, I clean the data in a Jupyter notebook. I drop columns with more than 30 % missing values, fill remaining gaps with the median, and encode categorical fields with `OneHotEncoder`. The cleaned dataset, saved as `data/processed/clean.parquet`, occupies roughly 1.2 GB and can be loaded in under 12 seconds on my workstation.
+## Preprocessing  
+Using pandas 2.0, I clean the data: I drop rows with missing values, encode categorical variables with one‑hot encoding, and scale numeric features with sklearn’s `StandardScaler`. The cleaned data is saved as TFRecord files for efficient downstream loading.
 
-**3. Model Training**  
-I launch training on an NVIDIA RTX 4090 GPU using TensorFlow 2.15. The script runs for 5 hours, during which the GPU processes about 15 000 images per minute. I log metrics to TensorBoard, tracking loss and accuracy; the model typically reaches 0.94 validation accuracy after the full run.
+## Model Selection  
+I experiment with several transformer models hosted on Hugging Face. After testing, I select a model with 175 million parameters that balances accuracy and compute cost. I load it via the `transformers` library version 4.35, using the `AutoModelForSequenceClassification` class.
 
-**4. Evaluation & Packaging**  
-After training, I run a separate script that evaluates the model on a held‑out set of 500 000 records. I compute precision, recall, and F1‑score, storing the results in a JSON file. To ensure reproducibility, I wrap the entire environment in a Docker container based on the `tensorflow/tensorflow:2.15.0-runtime` image, and I push the image to Docker Hub with a tag that includes the model version number.
+## Training  
+Training runs on a single NVIDIA RTX 3080 GPU. I set the batch size to 32, the learning rate to 5e‑5, and train for 10 epochs. Each epoch completes in roughly 12 minutes, and I monitor loss with TensorBoard. Checkpoints are stored every 2 epochs to enable quick rollback if needed.
 
-**5. Deployment & Monitoring**  
-The container is deployed to a Kubernetes cluster using a Helm chart that specifies a replica count of 3. I expose the model through a FastAPI endpoint, which handles an average of 200 requests per minute. Prometheus collects latency metrics; if the 95th‑percentile response time exceeds 250 ms, an alert triggers a redeployment.
+## Evaluation  
+After training, I evaluate on a held‑out set of 2,000 samples. I compute overall accuracy, the F1 score, and a confusion matrix. Results are appended to a CSV log that I review weekly to spot drift.
 
-**Limitation and Trade‑off**  
-The main trade‑off is startup latency: building the Docker image and launching the pod adds roughly 30 seconds to each deployment. While this guarantees consistency across environments, it slows iterative testing, requiring me to balance the speed of experimentation against the reliability of a containerized setup.
+## Deployment  
+I export the trained model to ONNX format, then containerize the inference service with Docker using the `python:3.11-slim` image. The container exposes a REST endpoint on port 8000. I run the service on a modest VM with 2 CPU cores and 4 GB RAM, which keeps operating costs low while delivering sub‑second response times for typical payloads of up to 5 KB.
 
-Overall, the workflow remains effective regardless of when it is executed, because each step is defined by concrete tools, measurable quantities, and clear checkpoints. This structure lets me maintain a high‑quality AI pipeline without relying on transient trends or time‑bound references.
+## Monitoring and Maintenance  
+I set up a simple cron job that checks the health of the container every hour, restarting it if the process exits unexpectedly. Logs are rotated daily to avoid disk saturation. This routine ensures the workflow stays available without manual intervention.
+
+## Honest Limitation  
+I accept higher latency for greater model accuracy; the chosen transformer requires more computational cycles, which means inference takes longer than a lightweight logistic regression model. This trade‑off improves predictive power at the cost of speed, a decision I make deliberately based on the application’s priority.
+
+By following these concrete steps and using the specified tools, I maintain an AI workflow that remains functional and relevant regardless of when it is read or executed.

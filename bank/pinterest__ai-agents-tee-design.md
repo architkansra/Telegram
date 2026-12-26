@@ -1,51 +1,39 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# How I Design AI Agent T-Shirts for Print-on-Demand
 
-## A Practitioner’s Workflow
+I run a print-on-demand tee shop, and for the last two years I have used AI agents to handle the design loop instead of redrawing every revision by hand. The system below is the exact workflow I use to take a concept from prompt to a listed product with a Pinterest pin ready to drive traffic.
 
-I start every tee design by defining the core constraints. The printable area on most unisex tees is roughly 12 × 12 inches, so I set my canvas to 12 × 12 inches at 300 dpi, which yields a 3600 × 3600‑pixel file. I limit the color palette to four spot colors to keep production costs low and ensure color consistency across batches.
+## The tools I use
 
-### 1. Choose the AI engine
+- **Midjourney** or **Ideogram** for image generation. Ideogram handles text inside the image better; Midjourney wins on texture and style consistency.
+- **Kittl** or **Canva** for layout, mockups, and print-ready file setup.
+- **Remove.bg** for quick background cleanup when the generator leaves a white box around the art.
+- **Printful** or **Printify** for fulfillment and shipping.
+- **Etsy** or **Shopify** as the storefront where orders actually land.
 
-I use Midjourney V5 for its strong vector‑style output. I set the aspect ratio to 1:1, quality to 2, and request 300 iterations per prompt. This combination gives crisp edges while keeping render time reasonable.
+## My step-by-step process
 
-### 2. Craft the prompt
+**1. Pick a narrow niche.**  
+I do not design "funny shirts." I design shirts for specific micro-audiences, such as weekend beekeepers, night-shift nurses, or vintage camera collectors. Narrow niches convert better on Pinterest because the pinner sees themselves in the design.
 
-My prompt includes precise visual descriptors and technical limits:
+**2. Prompt the AI agent.**  
+I write a prompt that specifies subject, art style, composition, and shirt color. Example: "flat vector illustration of a beekeeper holding a smoker, minimalist lines, sunset orange background, centered composition, no text, white space around edges for t-shirt print." I generate 20 to 30 variations and upscale the three strongest candidates.
 
-```
-minimalist mountain silhouette, flat vector style, 4‑color limit, high contrast, clean lines, no gradients, suitable for screen printing on a 100% cotton tee
-```
+**3. Prep the file for print.**  
+I export at **4500 x 5400 pixels at 300 DPI**, which is the standard safe zone for most POD providers. I run the image through a background remover, save it as a transparent PNG, and check the edges for stray pixels.
 
-I add “--v 5 --ar 1:1 --q 2 --stylize 250” to enforce the version, aspect ratio, quality, and stylization I need.
+**4. Build the mockup.**  
+Inside Kittl or Canva, I place the PNG on a unisex cotton tee template. I match the shirt color to the background I prompted so the design looks intentional, not slapped on. I export a lifestyle mockup and a flat lay.
 
-### 3. Generate and select
+**5. Design the Pinterest pin.**  
+Pinterest favors vertical images, so I build the pin at **1000 x 1500 pixels**. The product mockup sits in the center third. I add a short, bold text overlay—no more than four words—using a high-contrast font. I pin it to a board dedicated to that niche, with the link pointing directly to the product page.
 
-I run the prompt with five different seed values to produce a set of variations. From the 15 resulting images, I pick the one with the strongest silhouette and the cleanest line work. This step typically yields a usable design within an hour.
+**6. List and price.**  
+I upload the design to Printful or Printify, connect it to my storefront, and write a title that includes the niche keyword plus "t-shirt." I keep the base cost around **$12 to $18** and set the retail price to land a **25 to 35 percent** margin after platform fees.
 
-### 4. Refine in Photoshop
+## One honest limitation
 
-Even though the AI output is vector‑friendly, I open the chosen PNG in Photoshop. I:
+AI image generators still struggle with hands, small text, and consistent lettering. If a design depends on a slogan or a detailed hand gesture, I spend as much time fixing the output as I would drawing it myself, so I mostly stick to icon-based or illustration-heavy designs where minor imperfections read as style.
 
-* Convert the image to CMYK color mode.
-* Verify that the resolution remains 300 dpi after any scaling.
-* Add a 0.125‑inch bleed around the edges.
-* Use the “Levels” adjustment to sharpen the black lines and ensure they stay solid when printed.
-
-### 5. Export for production
-
-I export two files:
-
-* **Print‑ready PDF** (300 dpi, CMYK, with bleed) for the POD service.
-* **Transparent PNG** (300 dpi) for mock‑up previews on my website.
-
-### 6. Upload and test
-
-I upload the PDF to Printful, select a 100 % cotton, 180 gsm unisex tee, and place the design centered on the chest. I order a single sample, wait for delivery, and then examine the print quality. The colors match the spot‑color limit, but the finest line details show slight softness.
-
-## Honest Limitation
-
-The main trade‑off I encounter is **line fidelity versus speed**. The AI can generate a complete design in minutes, but the smallest strokes may lack the razor‑sharp edge needed for high‑resolution screen printing. To compensate, I spend additional time cleaning up the vector paths manually, which adds roughly 15‑20 minutes per design. This extra step ensures the final tee looks as crisp as the original concept, but it does slow the overall turnaround.
-
-By following these concrete steps — setting exact dimensions, using a specific AI engine with defined parameters, refining in Photoshop, and testing a physical sample — I produce AI‑assisted tee designs that are ready for immediate publication, evergreen enough to remain relevant regardless of when the article is read.
+This setup lets me test new tee ideas without holding inventory, and the Pinterest pin does the discovery work while the POD system handles fulfillment after the sale.
