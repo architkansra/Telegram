@@ -36,7 +36,8 @@
     "until": 1798279125.912236,
     "started_by": "telegram_channel",
     "used_by": [
-      "telegram_channel"
+      "telegram_channel",
+      "devto"
     ]
   },
   "topic_blocklist": {
