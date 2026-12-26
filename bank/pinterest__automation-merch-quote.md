@@ -1,34 +1,33 @@
 # Automation merch quote
 
-# Automated Merch Quote System: Build, Price, and Ship Without Manual Steps
+# Automation Merch Quote
 
-I built an end‑to‑end automation that turns a customer request into a ready‑to‑ship merch quote with just a few clicks. The whole workflow runs on a handful of tools, each selected for reliability and ease of integration.
+I found a concise phrase that resonates with people who love the idea of earning money without a traditional job: **“Earn While You Sleep.”**  
 
-## 1. Capture the order  
-I use a Google Form that asks for design text, color preference, and product type (t‑shirt, hoodie, mug). The form is set to send responses to a Zapier “New Form Entry” trigger. Zapier then pushes the data into a Google Sheet that serves as a staging area for the next steps.
+**Step 1 – Choose the exact wording**  
+I kept the quote to four words so it stays legible on small items like pins, mugs, and t‑shirts.  
 
-## 2. Generate the design automatically  
-The sheet feeds a Canva template that I created in advance. The template is 1200 × 1800 px with placeholders for text and a background color swatch set to #2C3E50. Using Zapier’s Canva “Create Design from Template” action, the text from the form is inserted, and the final PNG is saved to a Dropbox folder. This step typically takes under 30 seconds per order.
+**Step 2 – Pick a font that reads well at any size**  
+I used Montserrat Bold, 24 pt, with a line‑height of 1.2. The font is free in Canva and prints cleanly on both light and dark fabrics.  
 
-## 3. Upload to the print provider  
-I have a Printful account linked to the same Zapier account. The “Upload File” action sends the PNG to Printful’s API, where I specify the product variant (e.g., unisex t‑shirt, SKU = PT‑SH‑001). Printful returns a product ID that I store back in the Google Sheet.
+**Step 3 – Set the canvas size for Pinterest**  
+The standard pin size is 1080 × 1080 px. I created the canvas at 300 dpi, which gives a file ready for high‑quality print on merch platforms such as Printful or Redbubble.  
 
-## 4. Calculate the quote  
-A short Python script, triggered by Zapier’s “Webhooks by Zapier” step, pulls the base cost from Printful’s API (e.g., $12.50 for the t‑shirt). The script adds a 30 % margin, calculates the retail price ($16.25), and writes the quote back to the sheet. The margin can be adjusted in a single variable, so I can test different pricing strategies without changing the code.
+**Step 4 – Layout the text**  
+I centered the quote both horizontally and vertically. A 10 px margin around the edges prevents the text from being cut off during the printing process.  
 
-## 5. Send the quote to the customer  
-Zapier’s “Send Email” action uses a Gmail template that includes the product image, the calculated price, and a Stripe Checkout payment link. Stripe is set up with a product price of $16.25, and the email is dispatched automatically once the webhook confirms the design has been uploaded.
+**Step 5 – Add a subtle visual element**  
+I inserted a tiny dollar‑sign icon (vector, 30 px tall) placed just below the word “Sleep.” The icon uses the same black (#0A0A0A) color, keeping the design minimal and versatile.  
 
-## 6. Fulfill the order  
-When Stripe confirms payment, another Zapier step triggers Printful’s “Create Order” API call, using the product ID and the customer’s shipping address (collected in the Google Form). Printful then handles production, packaging, and shipping, and sends a tracking number back to the sheet.
+**Step 6 – Export**  
+After a quick 5‑second alignment check, I exported the file as a PNG (2.3 MB) with a transparent background. This format works for both light‑colored and dark‑colored apparel; for dark items I simply change the background to white and re‑export.  
 
-## Numbers that matter  
-- I process roughly 120 orders per week with this system.  
-- Average end‑to‑end processing time is about 3 minutes from form submission to email delivery.  
-- Zapier runs approximately 5,000 tasks per month across all steps, staying well within the free tier limits.  
-- Printful’s API allows 100 requests per minute; my current traffic stays under 10 requests per minute, keeping the workflow smooth.
+**Tool checklist**  
+- Canva (free version) for canvas setup and text editing  
+- Montserrat Bold (Google Fonts) for typography  
+- PNG export at 300 dpi  
 
-## Honest limitation / trade‑off  
-The biggest trade‑off is the reliance on Printful’s API rate limit of 100 requests per minute. If a sudden surge of orders pushes me close to that ceiling, new quotes are temporarily queued, adding a few extra minutes to the processing time. To mitigate this, I batch the design uploads during low‑traffic periods, but that introduces a small delay between design creation and product listing.
+**One honest limitation**  
+The high‑contrast black‑on‑white design looks striking on light merch, but on dark‑colored apparel it can appear flat unless a reversed version (white text on a dark background) is created, which adds an extra step to the workflow.  
 
-Overall, this setup lets me offer
+Overall, this straightforward quote, paired with a clean layout and the right export settings, delivers a ready‑to‑use design that can be published on Pinterest now and remain effective months later.
