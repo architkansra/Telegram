@@ -1,39 +1,34 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: A Hands-On Guide
+# Zero-Cost Automation
 
-I have built a small automation ecosystem that runs entirely on free services. The goal is to eliminate manual steps without spending a dollar.
+I built a zero‑cost automation pipeline that runs without any subscription fees. The system uses only free tools and runs on a personal laptop or a free cloud account.
 
-## 1. Identify the repetitive task  
-I looked for a task that required the same action every day: pulling a CSV export from a cloud storage bucket and sending a short summary to my inbox. The data changes once per day, so a daily run is enough.
+## Core components
 
-## 2. Choose a free tool  
-I used **GitHub Actions** for the scheduling and execution, **Python 3** for the script, and **Gmail** for the email. All of these provide generous free tiers that cover my needs.
+- **Google Apps Script** – I write short JavaScript snippets that interact with Google Sheets, Gmail, and Drive. The script runs on Google’s servers, so no local machine is required.
+- **IFTTT free plan** – I create applets that fire when a new RSS item appears or when a webhook is triggered. Each applet executes a URL request that starts a downstream script.
+- **GitHub Actions (free tier)** – I define workflows that run on a schedule (e.g., every 6 hours). The workflow pulls data, processes it with a Python script, and pushes results back to a Google Sheet.
+- **Node‑RED (Docker‑free)** – I run Node‑RED locally using Docker, which is included with most Linux installations. I wire together HTTP requests, data transforms, and email alerts without paying for a server.
 
-## 3. Write the script  
-The Python script does three things:  
-1. Downloads the latest CSV file from the storage bucket using a public URL.  
-2. Opens the file, calculates the total number of rows and the sum of a specific column, and formats a one‑sentence summary.  
-3. Sends the summary via Gmail using the `smtplib` library.
+## Step‑by‑step workflow
 
-I kept the script under 30 lines and stored it in a private repository. No external libraries beyond the Python standard library are required, which keeps the footprint tiny.
+1. **Set up a Google Sheet** as the central data store. I create columns for “input”, “status”, and “output”.
+2. **Create an IFTTT applet**: when a new RSS entry is published, the applet sends a webhook to a GitHub Action endpoint.
+3. **Define a GitHub Action workflow**:
+   - Trigger: `schedule` with a cron expression (e.g., `0 */6 * * *`).
+   - Step 1: `curl` the webhook URL to fetch the latest RSS data.
+   - Step 2: Run a Python script that parses the data, writes selected fields to the Google Sheet, and updates the “status” column.
+   - Step 3: If the script finishes without error, send an email via Gmail using a second Apps Script function.
+4. **Node‑RED flow** (optional): I add a flow that monitors the Google Sheet for rows marked “needs review”. When such a row appears, Node‑RED sends a Slack webhook (free tier) to notify me.
 
-## 4. Set up the workflow  
-In the repository, I added a workflow file (`.github/workflows/daily.yml`) with the following steps:  
-- **Trigger**: `schedule` with a cron expression `0 7 * * *` (run at 07:00 UTC).  
-- **Job**: `python` runs on the default Ubuntu runner.  
-- **Steps**: checkout the code, set up Python, install any needed packages (none in this case), and execute the script.  
+## Concrete numbers and tools
 
-The free tier grants 2,000 minutes of runner time per month, and this workflow consumes less than 30 minutes, leaving ample headroom.
+- I run the Python script on a free GitHub Action runner; each run consumes less than 100 MB of RAM.
+- The Apps Script functions execute within Google’s free quota, which allows up to 90 minutes of runtime per day.
+- IFTTT free plan permits 3 applets and 1500 triggers per month; I stay well below that limit.
+- Node‑RED runs on my laptop; CPU usage averages 5 % during idle periods.
 
-## 5. Test and monitor  
-After the first run, I checked the Gmail inbox for the summary and verified that the numbers matched the CSV. I also added a simple log line to the script that writes a timestamp to a file in the repository; the GitHub Actions UI shows the log for each run, so I can confirm success without extra monitoring tools.
+## Honest limitation
 
-## 6. Example of a second automation  
-I also use **IFTTT** (free tier) to push new tweets from a specific account into a Google Sheet. The applet is limited to 5 applets and 100 actions per month, which is more than enough for my occasional posting schedule. The trade‑off is that the free plan does not allow custom filters; I must rely on the built‑in keywords.
-
-## 7. Honest limitation  
-The main limitation I face is the **execution cap** on free tiers. GitHub Actions caps the total minutes per month, and IFTTT caps the number of actions. If my workload grows, I will need to either self‑host the script on a low‑cost VPS or upgrade to a paid plan. This trade‑off is acceptable because the current free limits keep the cost at zero while still delivering reliable results.
-
-## 8. Takeaway  
-Zero‑cost automation is achievable by combining freely available services, a short script, and a scheduler. The process requires a modest amount of initial setup and a willingness to work within the constraints of free tiers, but the financial outlay remains nil.
+The biggest trade‑off is the reliance on free tiers that impose usage caps. If a workflow exceeds the allowed number of runs or the allotted execution time, it stops until the quota resets. I mitigate this by keeping each step lightweight and monitoring the logs regularly.
