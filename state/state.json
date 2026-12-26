@@ -32,12 +32,11 @@
   "last_commit": "ec417b64d2dbf22516876631122665ade58d0843",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "nagaland lottery result",
-    "until": 0,
-    "started_by": "wordpress",
+    "topic": "Free Coffee for Anyone Who Doesn't Ask [discuss]",
+    "until": 1798275347.2732286,
+    "started_by": "hashnode",
     "used_by": [
-      "wordpress",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
