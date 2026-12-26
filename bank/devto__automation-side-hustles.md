@@ -1,57 +1,33 @@
 # Automation side hustles
 
-# How I Built an Automation Side Hustle Selling Client Onboarding Systems
+# My Automated Side Hustle Blueprint
 
-I started selling automation setups after I spent three hours manually copying client information from a form into an invoice, a contract, and a welcome email. That afternoon, I decided to build a system that does it in thirty seconds. Six months later, I was selling that same system to other freelancers and small agencies.
+## Overview
+I run a small side hustle that creates custom automation workflows for freelancers and small businesses. The core of the business is a repeatable process that I have refined over months, turning a few hours of setup into recurring revenue.
 
-Here is exactly how I built it, what I charge, and where it falls short.
+## The Workflow
 
-## The Service I Sell
+1. **Identify the client need** – I ask prospects to describe a repetitive task (e.g., moving data from a CSV to a CRM, syncing email responses, posting updates).  
+2. **Choose the tool** – Most clients are comfortable with Zapier, Make (formerly Integromat), or n8n. I keep a spreadsheet of tool limits and pricing. For a typical workflow, Zapier’s free tier handles up to 100 tasks per month; I charge $15 per additional 1,000 tasks.  
+3. **Build the automation** – I start with a trigger app (Google Forms, Stripe webhook, etc.) and add actions (Create record in Airtable, Send email via Gmail, Update a Slack channel). I use pre‑made templates from the platform’s library, customizing only the field mappings.  
+4. **Test and document** – I run the workflow with a test submission, verify each step, and record a short 2‑minute video walkthrough stored in Google Drive.  
+5. **Deliver and invoice** – I send the client the live URL, the documentation, and an invoice via PayPal. The standard package costs $250 for a one‑time setup and $30 per month for monitoring.
 
-I build automated client onboarding systems for service businesses. When a new client signs a proposal or fills out an intake form, the automation handles the boring administrative work: creating a project folder, drafting a contract, sending an invoice, adding the client to a CRM, and notifying the team in Slack.
+## Concrete Numbers
 
-The stack I use:
+- **Setup time:** 3–4 hours per client, including discovery and testing.  
+- **Monthly recurring revenue:** $1,200 after six clients, each paying $30 for ongoing monitoring.  
+- **Tools used:** Zapier (free + paid), Airtable, Gmail, Slack, Google Drive, PayPal, Python for custom scripts.  
+- **Pricing example:** A client needing a CSV‑to‑CRM sync paid $250 upfront and $30/month for monitoring; the automation saves them roughly 5 hours of manual work each week.
 
-- **Make.com** (formerly Integromat) as the workflow engine
-- **Airtable** as the client database
-- **Google Forms** or **Tally** for intake
-- **Google Docs** for contract and welcome letter templates
-- **Gmail** for outgoing email
-- **Stripe** for invoicing
-- **Slack** for internal notifications
+## The Process in Detail
 
-## The Workflow I Built
+- **Step 1 – Discovery call (30 min):** I ask three questions: What task are you repeating? Which apps are involved? How much time does it currently take?  
+- **Step 2 – Tool selection (15 min):** I compare the client’s app list against platform limits. If the client uses a niche app, I opt for n8n, which offers unlimited workflows on a $20/month plan.  
+- **Step 3 – Build (2 hours):** I create a workflow that triggers on a new form entry, looks up the corresponding record in Airtable, and then updates a Google Sheet. I add error handling using “Filter” steps to skip malformed data.  
+- **Step 4 – Test (30 min):** I submit three dummy entries, check the Airtable updates, and verify the email notification. I note any “step limit” warnings in Zapier’s task history.  
+- **Step 5 – Documentation (15 min):** I write a one‑page PDF that lists the trigger, actions, and a screenshot of the workflow diagram. I also embed the video link.  
+- **Step 6 – Launch (10 min):** I share the workflow URL, enable the client’s API keys, and send the invoice.
 
-The scenario runs like this:
-
-1. **Trigger:** A new row is added to Airtable when someone submits the intake form.
-2. **Action 1:** Make looks up the client’s service tier in Airtable to determine the contract template and invoice amount.
-3. **Action 2:** It creates a Google Doc from the correct contract template, fills in the client name and project details, and saves it as a PDF in a client-specific folder on Google Drive.
-4. **Action 3:** It generates a Stripe invoice for the deposit amount and emails the PDF contract plus the payment link to the client.
-5. **Action 4:** It posts a message in a private Slack channel with the client’s name, project type, and a link to the Drive folder.
-6. **Action 5:** It moves the Airtable record to "Onboarding" status so the team knows work can begin.
-
-The entire chain takes under sixty seconds. The client receives a professional experience, and the business owner never has to copy-paste client details again.
-
-## How I Price It
-
-I charge a flat build fee plus a small recurring maintenance fee.
-
-- **Initial build:** $750 to $1,200, depending on how many apps are connected and how many conditional branches the workflow needs.
-- **Maintenance:** $100 recurring per client per month. This covers monitoring the scenario, fixing broken connections, and updating templates when the client changes their services.
-
-Most of my clients pay back the build fee within the first two projects they onboard, because they save five to eight hours of administrative work per client.
-
-## How I Find Clients
-
-I do not run ads. I post screenshots of my workflows on LinkedIn and Twitter with a short breakdown of how much time they save. I also offer a free audit: I record a five-minute video showing a business exactly where their onboarding leaks time, then I send them a quote to fix it.
-
-One audit turned into a $1,100 build and a $100 recurring agreement. That client referred me to two other agency owners, which is how most of my work arrives now.
-
-## The Honest Limitation
-
-These systems are fragile. A client renames a Slack channel, deletes a column in Airtable, or changes a field in their intake form, and the automation breaks. I spend roughly one day every two weeks repairing broken scenarios instead of building new ones. If you hate debugging API errors at midnight, this side hustle will frustrate you.
-
-## Getting Started
-
-If you want to try this, pick one repetitive process you already do for clients.
+## Honest Limitation
+The main trade‑off is maintenance: if the source app changes its API or UI, the workflow can break and may require a few hours of re‑configuration each month. I schedule a brief
