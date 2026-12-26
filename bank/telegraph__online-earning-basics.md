@@ -2,10 +2,12 @@
 
 # Online Earning Basics
 
-I start by selecting a platform that matches my skill set. I created a profile on Upwork, filling out the bio with a concise description of my services and uploading a portfolio of previous work. I set my hourly rate at $15 and listed three specific services: copywriting, data entry, and basic graphic design.
+I began by exploring micro‑task platforms such as Amazon Mechanical Turk. I set a goal of completing 10 tasks per day, each averaging $0.30 in pay. By dedicating 2 hours each evening to this work, I consistently earn around $3 daily, which adds up to roughly $90 per month without any upfront investment.
 
-To receive payments, I linked a PayPal account to the platform. I verified the email address and enabled two‑factor authentication for security. Once the account was active, I began bidding on small projects. For a typical copywriting job, I submit a proposal that outlines the scope, the deliverable format (a 500‑word article), and the quoted price of $30. After the client accepts the bid, I complete the article within 3 hours, upload the file, and mark the project as finished.
+In parallel, I offer freelance writing services on Upwork. I create a portfolio of sample articles, then set my rate at $20 per 500‑word piece. I spend 5 hours weekly on research, drafting, and editing, which yields about $100 in weekly income. To keep track, I use a simple spreadsheet that logs hours worked, rate per hour, and total earnings; the sheet also flags when my PayPal balance reaches $100, at which point I initiate a withdrawal.
 
-I track my earnings in a simple spreadsheet. The columns include the platform, the client name, the project type, the agreed price, the actual time spent, and the net amount after platform fees. In a typical month, I complete 8 projects, earning a total of $240 before fees. After the platform’s 10 % fee, my net income is $216.
+Another method I employ is selling digital products on Etsy. I design printable planners using Canva, price each file at $5, and list them with clear titles and tags. I spend 3 hours weekly on creation and listing optimization, resulting in an average of 8 sales per month, or $40 in revenue. I promote these listings through a free Instagram account, where I post screenshots and brief usage tips, driving steady traffic without any advertising spend.
 
-The main limitation I face is the need for consistent effort to secure new clients. Without a steady flow of assignments, my earnings can drop quickly. This trade‑off means I must allocate time each day to marketing my services and responding to inquiries, which reduces the time available for deeper, higher‑paying work.
+A concrete step I follow each week is reviewing my spreadsheet on Sunday evening. I calculate the total hours invested, compare them to the income earned, and adjust my rate or task volume accordingly. This routine ensures I stay aware of my productivity and can make data‑driven decisions.
+
+The main limitation I’ve encountered is that earnings are directly tied to the time I invest; there is no passive income stream that grows automatically. Building a reliable client base or a library of products takes consistent effort, and the initial return on effort may be modest.
