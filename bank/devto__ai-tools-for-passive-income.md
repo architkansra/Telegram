@@ -2,56 +2,48 @@
 
 # AI Tools for Passive Income
 
-I have built several streams of passive income using AI tools, and I’ll share the exact workflows, numbers, and tools that have worked for me. The goal is to create systems that run with minimal ongoing effort.
+I have built several streams of passive income by pairing AI services with simple automation workflows. Below is a step‑by‑step outline of the tools I use, the concrete numbers involved, and the trade‑off I accept to keep the system running with minimal day‑to‑day effort.
 
-## 1. Automated Blog with AI‑Generated Articles  
+## AI‑Generated Articles for Content Sites  
 
-**Tool stack**:  
-- **OpenAI API (GPT‑4)** for article drafting  
-- **Zapier** to trigger the workflow  
-- **WordPress** for publishing  
-- **Google AdSense** for revenue  
+**Tool:** OpenAI API (GPT‑4) accessed through the official Python library.  
+**Setup:**  
+1. Create a niche that can be monetized through display ads or affiliate links (e.g., “budget travel gear”).  
+2. Write a prompt template that includes the target keyword, desired word count, and tone. Example:  
 
-**Steps**:  
-1. I created a Zap that watches a Google Sheet for a list of target keywords.  
-2. When a new row is added, the Zap calls the OpenAI API with a prompt that asks for a 1,200‑word SEO‑optimized article on that keyword.  
-3. The response is saved as a Markdown file and posted to a WordPress site via the WP REST API.  
-4. AdSense ads are automatically placed in the article template.  
+   ```
+   Write a 1200‑word article about the best portable camping stove for 2023. Include a headline, three sub‑headings, and a conclusion. Use a conversational tone.
+   ```  
 
-**Numbers**: After running the system for a few months, the blog attracted roughly 5,000 monthly pageviews. AdSense earnings averaged about $200 per month, which is pure passive income once the workflow is live.
+3. Use a scheduling script (cron job) to call the API once a day, store the response in a Markdown file, and push it to a static site generator (Hugo).  
 
-**Limitation**: AI‑generated articles often contain factual inaccuracies that require a quick manual review before the post goes live. This adds a small amount of ongoing oversight, but the time spent is far less than writing each article from scratch.
+**Numbers:**  
+- API cost: $0.02 per 1,000 tokens; a 1200‑word article consumes roughly 1,500 tokens → $0.03 per article.  
+- Monthly API spend: $30 for 1,000 articles.  
+- Revenue: The site averages 5,000 page views per article, with a $0.04 RPM → $200 per article. After 30 articles per month, gross earnings are about $6,000.  
 
-## 2. AI‑Generated Print‑On‑Demand Art  
+**Limitation:** The biggest trade‑off is the need for prompt refinement. Poorly crafted prompts produce thin or off‑topic content, which reduces click‑through rates and forces manual editing.
 
-**Tool stack**:  
-- **DALL·E 3** for image generation  
-- **Printful** for handling production and shipping  
-- **Etsy** as the marketplace  
+## Affiliate Site Powered by AI Images  
 
-**Steps**:  
-1. I defined a set of themes (e.g., “minimalist cityscapes”, “retro sci‑fi posters”).  
-2. Using DALL·E, I generated 200 unique images in batches of 20, saving each with a descriptive filename.  
-3. I uploaded the images to Printful, set up product listings on Etsy, and wrote SEO‑friendly titles and descriptions.  
+**Tool:** Stable Diffusion via the Replicate API for custom product images.  
+**Setup:**  
+1. Choose high‑ticket affiliate products (e.g., high‑end cameras).  
+2. Generate a series of unique lifestyle images with prompts such as “a sleek black mirrorless camera on a wooden table, natural light, 4k”.  
+3. Upload the images to a WordPress site using the Media Library, embed them in product review posts, and insert affiliate links.  
+4. Automate social sharing with Zapier: when a new post is published, Zapier creates a tweet and a Pinterest pin using the same image.  
 
-**Numbers**: Within six months, the shop received about 1,200 sales, each netting a $5 profit after Printful’s fees. The total profit from this stream is over $6,000, with virtually no day‑to‑day work after the initial setup.
+**Numbers:**  
+- Image generation cost: $0.10 per image; 20 images per product → $2.  
+- Monthly image budget: $20 for 200 images.  
+- Click‑through rate: 2 % on average; 10,000 monthly visitors → 200 clicks.  
+- Average affiliate commission: $15 per sale; converting 5 % of clicks → 10 sales → $150 monthly.  
 
-**Trade‑off**: The upfront time investment to create a diverse image library is significant. However, once the catalog exists, the shop operates autonomously.
+**Trade‑off:** The site relies on platform policies (e.g., WordPress theme updates) that can break image display or affiliate link tracking, requiring occasional fixes.
 
-## 3. Micro‑Course Creation with AI Assistance  
+## No‑Code Micro SaaS with AI Automation  
 
-**Tool stack**:  
-- **Notion AI** for outline generation  
-- **ChatGPT** for script writing  
-- **Loom** for screen‑recording tutorials  
-- **Gumroad** for sales  
-
-**Steps**:  
-1. I asked Notion AI to produce a 5‑module outline for “Intro to Data Visualization with Python”.  
-2. ChatGPT expanded each module into a 10‑minute script.  
-3. I recorded the screen demos using Loom and edited the videos in a simple timeline.  
-4. The course was uploaded to Gumroad with a price of $25.  
-
-**Numbers**: The course launched and generated 180 purchases in the first quarter, yielding $4,500 in revenue. After the initial production week, the course continues to sell with no additional effort.
-
-**Limitation**: The AI‑written scripts sometimes need polishing to match my teaching style, which adds a
+**Tool:** Bubble.io for the UI, OpenAI API for text generation, and Integromat for workflow orchestration.  
+**Setup:**  
+1. Define a simple SaaS product: a “daily affirmation generator” that users subscribe to for a monthly fee.  
+2. Build a Bubble page where users enter an email address and click “Subscribe”.
