@@ -2,41 +2,35 @@
 
 # Freelancing with AI Agents
 
-I started freelancing with AI agents by building a small automated pipeline that handles client intake, prompt engineering, execution, and invoicing. Below is the exact workflow I use, the tools I rely on, and the concrete numbers that shape my business.
+I have been offering AI‑driven services on freelance platforms for several years. The work revolves around designing prompts, connecting language models to external tools, and delivering finished outputs to clients who need repetitive or data‑intensive tasks automated.
 
-## Client intake
+## Choosing a Service
 
-1. **Landing page** – I create a simple Notion form that captures the client’s problem statement, desired deliverable, and budget range.  
-2. **Automated triage** – The form feeds into a Zapier workflow that adds the entry to a Google Sheet and triggers a Slack notification to my inbox.  
-3. **Rate card** – I list my standard rates: $55 per hour for custom agent development and $250 for a ready‑made agent package. The average project I accept is $2,500, which translates to roughly 45 billable hours.
+I start by picking a narrow service that can be expressed as a repeatable prompt. Examples include generating SEO‑friendly blog outlines, summarizing legal documents, creating product descriptions, or building simple chatbot interactions. By focusing on a single deliverable I can price the work clearly and avoid scope creep.
 
-## Prompt engineering
+## Building the Agent
 
-1. **Template structure** – I design a prompt with five fixed sections: (a) context, (b) role definition, (c) task description, (d) output format, (e) validation rules.  
-2. **LangChain integration** – Using the LangChain library, I store the template as a Python class and inject client‑specific variables via a JSON payload.  
-3. **Testing** – Before sending the prompt to the LLM, I run a sandbox test with a fixed set of inputs and verify that the output matches a golden sample in 95 % of cases. This step takes about 10 minutes per new client.
+1. **Select a model** – I use the OpenAI GPT‑4 API because it offers a reliable balance of quality and cost.  
+2. **Create a prompt template** – I write a system message that defines the role (e.g., “You are a concise marketing copywriter”) and a user message that outlines the input format. The prompt includes placeholders such as {{topic}} and {{word_count}}.  
+3. **Test with sample inputs** – I run 20‑30 test cases and record the average token usage and output quality. For a typical blog outline I see about 150 tokens in and 300 tokens out.  
+4. **Integrate with a tool** – I wrap the API call in a small Python script using the `openai` library and expose a simple HTTP endpoint with `FastAPI`. This lets me send JSON payloads from a client‑side script or a web form.  
+5. **Set pricing** – I charge $1 per 1,000 tokens for output plus a $15 flat fee for prompt engineering and testing. For a 500‑word blog outline (≈750 tokens) my typical invoice is $11.25 plus the flat fee, rounding to $20.  
+6. **Create a client workflow** – I give clients a short Google Form that captures the required inputs, then I run the agent and return a downloadable Markdown file. This reduces back‑and‑forth and speeds delivery.
 
-## Execution
+## Marketing the Service
 
-1. **API call** – I use the OpenAI API (gpt‑4o) with a token budget of 2,000 tokens per request. The average token consumption for a full‑cycle task is 1,200 tokens, keeping my cost per project under $30.  
-2. **Human‑in‑the‑loop** – For high‑stakes deliverables, I schedule a 30‑minute review call where I verify the agent’s output against the client’s acceptance criteria.  
-3. **Version control** – All agent code lives in a GitHub repository. I tag each release with a semantic version (e.g., v1.2.0) and use GitHub Actions to run automated tests on every push.
+I list the offering on platforms such as Upwork and Fiverr, using keywords like “AI content generation,” “automated copywriting,” and “prompt engineering.” My profile includes a short video that demonstrates the agent in action, showing a live request for a product description and the instant return of a polished paragraph. I also share a free sample output on a public GitHub repository, which serves as a proof of capability and drives traffic.
 
-## Invoicing and payment
+## Managing the Business
 
-1. **Stripe integration** – The Zapier workflow creates a Stripe invoice automatically once the client signs off on the deliverable.  
-2. **Payment terms** – I require a 50 % upfront deposit and the remainder upon final approval. This approach gives me cash flow stability while keeping the client comfortable.
+- **Invoicing** – I use the `stripe` API to generate recurring invoices for retainer clients, setting a weekly billing cycle.  
+- **Version control** – All prompt files live in a private Git repository, allowing me to track changes and revert if a new prompt degrades quality.  
+- **Automation** – A scheduled GitHub Action runs a sanity check on the API every 24 hours, alerting me via Slack if response latency exceeds 2 seconds.  
 
-## Limitation / trade‑off
+## One Honest Limitation
 
-The biggest limitation I’ve encountered is that AI agents can misinterpret nuanced client requirements, especially when the problem involves ambiguous domain language. To mitigate this, I allocate an extra 2 hours per project for manual refinement, which reduces my effective hourly rate by about 4 %. This trade‑off between speed and precision is the only consistent compromise in my workflow.
+The primary trade‑off is the cost of API calls versus the speed of delivery. Heavy‑weight tasks that require many sequential queries can quickly exceed my budget, forcing me to either raise prices or limit the scope of work. This means I must carefully balance client expectations with the number of tokens processed, which sometimes results in longer delivery times for complex projects.
 
-## Summary of concrete numbers
+## Conclusion
 
-- **Rate:** $55 / hour (custom) / $250 / package  
-- **Average project size:** $2,500 (≈45 hours)  
-- **Token budget:** 2,000 tokens per request, average use 1,200 tokens → <$30 cost per project  
-- **Client onboarding time:** 2 hours (manual refinement)  
-- **Tools:** Notion, Zapier, Google Sheets, Slack, LangChain, OpenAI API, GitHub, GitHub Actions, Stripe  
-
-By following
+Freelancing with AI agents lets me turn a one‑time prompt investment into a scalable service. By selecting a focused niche, building reliable prompts, and integrating the model through a simple API wrapper, I can deliver consistent results while maintaining transparent pricing. The main constraint is managing API expense, which
