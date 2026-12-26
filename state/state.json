@@ -124,10 +124,10 @@
     "west-ham-vs-norwich-city": 1798317619.569018
   },
   "warmup": {
-    "last_run": "2026-12-26 20:01",
+    "last_run": "2026-12-26 20:43",
     "spent": 27,
     "queue_posts": 6,
-    "bank_posts": 3
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
