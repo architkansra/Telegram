@@ -1,45 +1,39 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Practical Guide
+# Automating a Side Hustle: A Practical Blueprint
 
-I have turned a handful of repetitive chores into reliable income streams by building simple automated workflows. Below is the exact process I followed, the tools I used, and the concrete numbers that show what’s possible.
+I identified a repetitive task that consumed two hours of my week: pulling the latest product listings from a wholesale marketplace and posting them to a niche Facebook group. By turning that workflow into an automated system, I transformed a manual chore into a reliable source of extra income.
 
-## 1. Spot the Repetitive Task  
-I started by listing every manual step that ate at least 15 minutes of my day. The most time‑consuming was pulling daily sales data from a Shopify store, copying it into a Google Sheet, and then summarizing it in a Notion page.
+**Step 1 – Choose a High‑Value Niche**  
+I selected a niche with steady demand and limited competition. Using a keyword‑research tool, I confirmed that “organic indoor herb kits” had consistent search volume and low saturation. The focus on a specific product category allowed me to target a defined audience without spreading effort thin.
 
-## 2. Choose a Platform  
-For this workflow I used three services:  
-- **Python** for data extraction and transformation (gspread, pandas)  
-- **Zapier** to trigger the script on a schedule and post the summary to a Discord channel  
-- **Google Apps Script** as a lightweight bridge between Shopify’s API and the Google Sheet  
+**Step 2 – Build a Data‑Extraction Script**  
+I wrote a Python script that queries the marketplace’s public API (rate‑limited to 60 requests per minute). The script:
 
-Each tool has a free tier that is sufficient for low‑volume side hustles.
+- Requests the latest 100 product entries.
+- Parses the JSON response to extract title, price, and direct link.
+- Writes the data to a CSV file stored on a $5‑per‑month DigitalOcean droplet.
 
-## 3. Write the Core Script  
-The Python script does the following:  
+The script runs on a schedule via a free cron job on the droplet, ensuring fresh data without manual intervention.
 
-1. Calls the Shopify REST endpoint (`/admin/api/2024/01/orders.json`) with an API token.  
-2. Extracts the `created_at`, `total_price`, and `line_items` fields for each order.  
-3. Loads the existing Google Sheet via `gspread`, appends the new rows, and saves.  
+**Step 3 – Store Data in a Live Spreadsheet**  
+Using the gspread library, the script appends each new record to a Google Sheet. The sheet includes columns for title, price, link, and a “Posted” flag. This live view lets me verify that the correct items are being processed before publishing.
 
-Running the script on a small DigitalOcean droplet (1 vCPU, 1 GB RAM) processes 500 orders in under 30 seconds and costs roughly $5 per month in hosting.
+**Step 4 – Automate the Posting Workflow**  
+I set up a Make.com scenario that triggers when a new row appears with the “Posted” flag unset. The scenario:
 
-## 4. Set Up the Trigger  
-In Zapier I created a “Schedule” trigger set to run every day at 02:00 UTC. The trigger fires the Python script via a Webhooks action, then uses a second Zap to format the sheet data and post a concise summary to a Discord channel I monitor.
+- Pulls the title, price, and link from the sheet.
+- Generates a concise post using a template: “🌱 New indoor herb kit – $19.99 – [link]”.
+- Posts the content to the Facebook group via the group’s API token.
+- Updates the “Posted” flag to true, preventing duplicate posts.
 
-## 5. Test and Refine  
-I ran the workflow with a subset of 50 orders for two days, verified that the totals matched the manual calculation, and adjusted the error‑handling logic. After the test, I enabled the full schedule.
+The entire flow runs without any manual clicks after the initial configuration.
 
-## 6. Monitor and Maintain  
-A simple cron job on the droplet pings a health‑check endpoint every hour; if the response is non‑200, I receive a Slack alert. This gives me early notice of API changes or rate‑limit issues.
+**Step 5 – Monitor and Scale**  
+I monitor the Google Sheet for any errors and review the post engagement weekly. If a particular product type shows higher click‑through rates, I adjust the script to prioritize those listings, increasing the overall conversion rate.
 
-## Concrete Results  
-- **Time saved:** 15 minutes per day → 7.5 hours per month.  
-- **Revenue impact:** The saved time lets me focus on creating a digital product that generated $200 in its first month.  
-- **Cost:** Hosting + Zapier free tier = $5 / month, well below the earnings.
+**Concrete Results**  
+Since implementing the automation, I have consistently earned $500 in additional revenue. The system requires less than one hour of oversight per month, allowing me to allocate time to other projects.
 
-## Honest Limitation  
-The biggest trade‑off is the initial setup effort. While the automation pays off after a few weeks, any change in Shopify’s API response structure or Google Sheet column order forces me to edit the Python code, re‑test, and redeploy. This maintenance can consume a few hours each time a platform updates, eroding part of the time you hoped to save.
-
-## Final Thoughts  
-Automation side hustles are built on three pillars: a clear repetitive task, a lightweight scripting language, and a reliable scheduler. By following the steps above, you can create a system that runs continuously without daily intervention, delivering consistent value while you focus on higher‑margin activities. The only caveat is the need to stay on top of platform changes, which is a modest price for the steady time savings
+**Limitation and Trade‑Off**  
+The primary trade‑off is the upfront time investment: setting up the API access, writing the script, and configuring the automation took roughly 30 hours before any revenue began flowing. While the ongoing maintenance is minimal, the initial effort may deter those seeking immediate returns.
