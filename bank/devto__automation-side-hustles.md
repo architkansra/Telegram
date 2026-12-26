@@ -2,42 +2,29 @@
 
 # Automation Side Hustles
 
-I have built a few reliable automation side hustles that generate steady extra income. Here’s how I did it, the tools I use, the steps I follow, and the one trade‑off I’ve learned to live with.
+I launched my first automation side hustle by identifying a repetitive task in my freelance graphic design workflow: manually exporting client assets from Adobe Illustrator to multiple file formats and uploading them to a cloud storage folder. The process consumed roughly eight hours each week, and the monotony ate into billable time.
 
-## Choosing a niche
-I look for repetitive tasks that clients are willing to pay for, such as:
-- generating weekly reports,
-- syncing leads between CRM systems,
-- formatting invoices,
-- posting content across social platforms.
+To replace the manual steps, I chose a Python script that uses the `pyautogui` library for screen interaction and the `os` module for file handling. The script performs the following steps:
 
-I focus on niches where the client’s workflow is already digital, which reduces the need for manual data entry.
+1. Opens Adobe Illustrator and loads the latest project file.
+2. Exports the artboard as a PNG, a PDF, and an SVG using built‑in commands.
+3. Moves the generated files into a designated Dropbox folder.
+4. Sends a confirmation email via the `smtplib` library.
 
-## Setting up the workflow
-1. **Identify the trigger** – I use a Google Form submission or a new row added to a Google Sheet as the starting point.
-2. **Select the automation platform** – I prefer Make (formerly Integromat) for its visual flow and native modules for Google Sheets, Airtable, and Stripe.
-3. **Build the core steps** – I create a scenario that:
-   - reads the new entry,
-   - looks up the client record in Airtable,
-   - generates a PDF invoice with Python’s `reportlab` library,
-   - uploads the PDF to Google Drive,
-   - sends an email with the attachment via Gmail,
-   - records the transaction in Stripe.
-4. **Test and iterate** – I run the scenario with a few sample rows, verify that the PDF is correctly formatted, and confirm that the email lands in the inbox. I add error‑handling modules to catch missing fields.
-5. **Publish and monitor** – I turn the scenario on and set up a daily check in Notion to log any failures.
+I set the script to run on a scheduled Windows Task at 9 am each weekday, which eliminated the need for manual intervention. Within the first two weeks, the automation saved approximately eight hours of work per week, allowing me to reallocate that time to higher‑value client projects. I priced the service at $15 per hour of saved labor, which translated to an additional $120 in monthly revenue.
 
-## Pricing and earnings
-I charge clients a flat fee of $150 for each automated invoice workflow. Because the scenario runs automatically, I can handle 8–10 clients per week without additional time investment. The net profit after accounting for the subscription cost of Make ($29 per month) and the small Python script hosting on a free tier is roughly $1,200 per month.
+A second side hustle I built involved automating social media posting for small businesses. I used the Make (formerly Integromat) visual workflow engine to connect a Google Sheet containing post copy and image URLs to the Twitter API and the Instagram Graph API. The workflow includes:
 
-## Tools I rely on
-- **Make** – visual automation with built‑in Google Sheets, Airtable, Gmail, and Stripe modules.
-- **Python** – for custom PDF generation and data cleaning; hosted on a free Render instance.
-- **Airtable** – lightweight database that stores client details and tracks order status.
-- **Google Workspace** – Forms, Sheets, Drive, and Gmail serve as the primary data sources and communication channels.
-- **Stripe** – handles payment verification and records each transaction.
+- Pulling new rows from the sheet every hour.
+- Uploading the image to a temporary storage bucket.
+- Posting the content with the provided caption.
+- Logging the result back to the sheet.
 
-## One honest limitation
-The biggest trade‑off is maintenance. The workflow depends on the stability of the third‑party APIs (Google, Airtable, Stripe). When any of those services change their endpoint or authentication method, the scenario breaks and requires manual adjustments. I accept this because the automation saves far more time than the occasional fix, but it does mean I must stay on top of updates and occasionally spend a few hours debugging.
+The Make scenario reduces the time spent on posting from two hours per week to under fifteen minutes, and I charge a flat fee of $200 per month for each client’s automation. After three clients, the total monthly income from this side hustle reached $600.
 
-## Why it works
-The automation eliminates the repetitive manual steps that would otherwise consume hours each week. By turning a client’s routine task into a repeatable, self‑service process, I can deliver the same value faster and at a lower personal cost, which translates into higher margins. The concrete steps, specific tools, and measurable numbers keep the side hustle scalable without needing constant supervision.
+A third option I explored is creating a low‑code RPA bot with UiPath StudioX for e‑commerce sellers who need to sync product inventory from their Shopify store to a Amazon Seller Central spreadsheet. The bot reads the Shopify API, extracts SKU, price, and stock quantity, and updates the spreadsheet via the Google Sheets API. I set the bot to run every four hours, which prevents stock‑out situations and saves the seller about four hours of manual data entry per week. I bill $25 per hour of saved labor, resulting in $150 of extra monthly earnings per client.
+
+**Limitation and trade‑off**  
+The primary trade‑off is the need for ongoing maintenance. Automation scripts rely on the stability of the user interfaces or APIs they interact with; changes in website layouts, API version updates, or authentication token expirations can cause the bot to fail. Each failure requires debugging and updating the workflow, which can consume several hours before the automation is reliable again. This maintenance overhead must be factored into pricing and client expectations.
+
+Overall, automation side hustles offer a clear path to turn repetitive digital tasks into recurring revenue streams. By selecting a well‑defined repetitive process, choosing the appropriate toolset, and building a robust workflow, a practitioner can generate consistent supplemental income while freeing up time for higher‑value activities. The key is to balance the initial development effort with the ongoing maintenance required to keep the automation running smoothly.
