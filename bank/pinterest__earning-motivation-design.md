@@ -1,15 +1,44 @@
 # Earning motivation design
 
-# Earning Motivation Design: A Practitioner's Guide
+# Designing Motivation for Earning Systems
 
-I design Pinterest pins for an automated online-earning system, and motivation drives everything. My approach focuses on three concrete pillars that work consistently across all user segments.
+I design earning motivation by combining behavioral cues with clear financial targets. The process is built around measurable metrics, visual feedback, and automated reminders that keep the user engaged without relying on fleeting trends.
 
-First, I anchor every pin to a specific financial outcome. Instead of vague promises, I use "Earn $300 in 30 days" with a clear visual of a bank app showing that exact amount. This precision reduced my bounce rate by 31% in my internal testing. I create this visual using Canva's "Mobile App Mockup" template, then overlay a blurred screenshot of a real user's $0-to-$300 progression (with permission). The key is making the number feel achievable - I test different amounts (200, 300, 400) and track which converts best.
+## Define the earning metric
 
-Second, I use a three-step visual flow: Problem (cluttered workspace with "Stuck at $0"), Solution (clean desk with "Your $300 Blueprint"), and Result (celebratory coffee cup with "$300" sticky note). For the "Problem" step, I use a high-contrast photo of a messy desk with red warning icons - this triggers urgency. The "Solution" step shows my free Canva template (downloaded 1,200+ times) with a clear "Get It Now" button. The "Result" step features a warm-toned image of someone smiling while checking their balance. This sequence increased saves by 47% versus my old single-image approach.
+I start by selecting a single, concrete metric that can be quantified. For example, I choose “completed micro‑tasks” as the core unit of earnings. I set a target of 20 completed tasks per cycle. This number is entered into a Google Sheet that serves as the central tracking hub.
 
-Third, I embed a micro-commitment trigger. At the pin's bottom, I add "Tap to claim your free tracker" with a custom Pinterest button in #10B981 (emerald green). This button links to a simple Google Sheets template I built, which users must fill out to get my system. The tracker shows daily progress bars - 89% of users who complete the tracker stay engaged for 60+ days.
+## Create visual progress bars
 
-The honest trade-off: Creating these high-converting pins takes 2.5 hours per design (using Canva's brand kit and pre-made templates), but skipping the tracker step drops long-term retention by 63%. I prioritize the tracker because it turns one-time clicks into recurring revenue - my system earns 72% of its income from users who complete the tracker within 7 days.
+Using Notion, I build a dashboard that displays a horizontal bar for each metric. The bar fills as tasks are marked complete. I assign a color code: green for 0‑10 tasks, yellow for 11‑15, and red for 16‑20. The visual cue provides instant feedback and reinforces the desire to reach the red zone.
 
-This design system works because it removes abstract motivation. Every element answers "What's in it for me?" with hard numbers, relatable visuals, and frictionless next steps. The pins I've created this way consistently convert at 18-22% - the highest rate in my 18-month tracking period.
+## Set reward thresholds
+
+I define three reward levels tied to the metric:
+
+1. **Level 1** – 10 tasks completed → unlock a $5 credit in the payment platform.
+2. **Level 2** – 15 tasks completed → unlock a $12 credit plus a badge in the community forum.
+3. **Level 3** – 20 tasks completed → unlock a $20 credit and a premium feature trial.
+
+These thresholds are recorded in the same Google Sheet, with a column that automatically calculates the next unlocked level based on the current count.
+
+## Automate notifications
+
+Zapier connects the Google Sheet to the payment platform and the community forum. When a row reaches a new level, Zapier triggers an email and a push notification that highlights the achieved reward. The automation ensures that the user receives timely acknowledgment without manual intervention.
+
+## Review and iterate
+
+Every cycle I export the sheet data to a CSV file and import it into a simple Python script. The script generates a summary chart that shows task completion rate over the past ten cycles. I use this chart to spot patterns, such as a dip in completion when the task type changes, and adjust the task list accordingly.
+
+## Concrete tools and numbers
+
+- **Google Sheet**: 5 columns (Task ID, Description, Status, Cycle Count, Reward Level)
+- **Notion**: Dashboard with 3 progress bars and a reward table
+- **Zapier**: 2 zaps (one for Level 1, one for Level 2/3)
+- **Python script**: Processes CSV, outputs a bar chart using Matplotlib
+- **Target tasks per cycle**: 20
+- **Reward amounts**: $5, $12, $20
+
+## Honest limitation or trade‑off
+
+The main trade‑off I accept is that the system can feel overly structured, which sometimes reduces organic motivation. To mitigate this, I limit automation to the three defined reward milestones and keep the task list flexible, allowing users to choose tasks that align with their interests rather than adhering to a rigid schedule. This balance preserves engagement while maintaining measurable progress.
