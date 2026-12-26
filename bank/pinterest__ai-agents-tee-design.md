@@ -1,44 +1,32 @@
 # AI agents tee design
 
-## AI Agents Tee Design
+# AI Agents Tee Design
 
-I design AI agents tee graphics for an automated online-earning platform, and the process is built around a repeatable workflow that delivers consistent results regardless of when the content is viewed.
+I begin every tee design project by defining the core concept of the AI agent. The brief usually includes a personality tagline, a color preference, and a visual motif such as a circuit pattern or a stylized neural node. I keep the concept to a single sentence to maintain focus.
 
-**1. Define the visual goal**  
-I start by writing a concise style brief that specifies the target audience, brand colors, and the primary message. For example, I aim for a minimalist tech vibe using a palette of deep navy, electric teal, and crisp white, with a focus on a stylized robot mascot that conveys automation.
+**Step 1 – Research and Mood Board**  
+I collect reference images from public domain archives and stock libraries. I aim for at least 10 visual elements that capture the desired tech aesthetic. I organize these in a simple folder structure on my computer, naming each file with a short descriptor (e.g., “circuit‑grid‑01.jpg”).
 
-**2. Gather reference assets**  
-I collect a dataset of 5,200 vector illustrations and 1,800 high‑resolution photographs that match the brief. The assets are organized in a dedicated folder on Google Drive, with subfolders for “mascots,” “backgrounds,” and “typography.”
+**Step 2 – Sketching**  
+Using a tablet and Procreate, I sketch three thumbnail layouts within a 12 × 12 inch canvas. Each thumbnail stays under 5 minutes to ensure rapid iteration. I prioritize negative space because it improves printability on different garment colors.
 
-**3. Choose the generative model**  
-I use Stable Diffusion 2.1, fine‑tuned on the collected vector data. The model runs on a workstation equipped with an NVIDIA RTX 4090 GPU, which allows me to generate a 1024×1024 image in roughly 30 seconds per iteration.
+**Step 3 – AI‑Generated Assets**  
+I feed the chosen thumbnail into Midjourney with the prompt “minimalist AI agent icon, flat design, 2‑tone palette, high contrast.” I run the generation three times, selecting the output that best matches the silhouette I sketched. The resulting PNG files are exported at 300 dpi and saved in a “raw‑assets” folder.
 
-**4. Set up the training pipeline**  
-I create a Python script that:
-- Loads the dataset using the `torchvision` library.
-- Applies a custom augmentation pipeline (random rotation ±10°, brightness adjustment ±15%).
-- Trains for 1,200 steps with a batch size of 16.
-- Saves checkpoint files every 200 steps to Google Cloud Storage for backup.
+**Step 4 – Refinement in Photoshop**  
+I import the PNG into Photoshop and convert the color mode to CMYK for accurate print output. I adjust the line weight to 2 pt, ensuring the design remains crisp when scaled to a 12 × 12 inch print area. I also add a 0.5 inch bleed around the edges, which I set in the export settings.
 
-**5. Generate variations**  
-After training, I run the model to produce 50 distinct tee designs. I adjust the prompt each time, varying the robot’s pose, the background pattern, and the placement of the brand name. The final set includes:
-- 20 designs with a solid background.
-- 15 designs with a subtle geometric pattern.
-- 15 designs featuring a gradient overlay.
+**Step 5 – Mockup and Proofing**  
+I place the refined design onto a mockup template in Canva, selecting a white‑cotton tee as the base. I verify that the central graphic sits within the safe zone (4 inches from the seam). I export a PDF proof at 300 dpi and send it to the printer for a test run.
 
-**6. Test for market fit**  
-I upload the designs to the platform’s A/B testing module, targeting a sample of 10,000 potential buyers. Over a two‑week window, the designs achieve an average conversion rate of 12.4%, with the gradient overlay set outperforming the solid background set by 3.2 percentage points.
+**Step 6 – Final Export**  
+After the printer approves the proof, I export the final artwork as a high‑resolution TIFF file, embedding the ICC profile for the specific printer. The file size stays under 15 MB, which meets the upload limits of the print‑on‑demand platform I use.
 
-**7. Optimize and iterate**  
-Based on the test data, I refine the prompt to emphasize the gradient effect and retrain the model for an additional 300 steps. The revised set shows a 1.8% lift in conversion, confirming the value of incremental adjustments.
+**Tools Overview**  
+- Procreate (iPad) – sketching and line work  
+- Midjourney – AI‑generated concept assets  
+- Adobe Photoshop – color conversion, bleed, and final polishing  
+- Canva – mockup creation and final layout verification  
 
-### Concrete tools and numbers
-- **Dataset size:** 5,200 vector illustrations, 1,800 photos  
-- **Training steps:** 1,500 total (1,200 initial + 300 refinement)  
-- **Batch size:** 16  
-- **GPU:** NVIDIA RTX 4090  
-- **Generation time:** ~30 seconds per image  
-- **Conversion lift:** 3.2% from baseline to gradient overlay  
-
-### Honest limitation / trade‑off
-The main trade‑off is speed versus detail. When I increase the number of training steps beyond 1,500 to capture finer line work, generation time rises to over a minute per image, which can slow the overall workflow. Balancing high‑resolution detail with rapid turnaround remains the key challenge.
+**One Honest Limitation**  
+The trade‑off I accept is the extra time spent cleaning up AI‑generated assets. While the initial image generation is fast, the output often contains unwanted background elements or inconsistent line thickness. I must spend additional hours in Photoshop to isolate the subject and harmonize the details, which can extend the overall design cycle by 20–30 %. This manual refinement is necessary to achieve a professional finish, but it reduces the speed advantage that pure automation promises.
