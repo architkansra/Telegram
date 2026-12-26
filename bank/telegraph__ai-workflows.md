@@ -1,11 +1,17 @@
 # AI workflows
 
-# Scaling AI Workflows with Proven Tools and Measurable Steps
+# How I Automated My Research With an AI Workflow
 
-I begin by pulling raw CSV files from an S3 bucket using boto3, then I run a pandas pipeline that splits the data into 80/20 train/validation sets, applies log transformation to skewed features, and caches the processed parquet files in the /tmp directory. I allocate 4 vCPU and 16 GB RAM per worker and use Dask to parallelize the preprocessing, cutting the total runtime from 45 minutes to 31 minutes on a 10‑node cluster.
+I used to spend four hours every Monday copying research notes into a spreadsheet, then drafting summaries by hand. Now I do it in twenty minutes. The difference is a three-step AI workflow I built myself.
 
-Next, I version the data with DVC and track experiment parameters in MLflow. My training script, containerized with Docker, runs on a Kubernetes cluster of three nodes, each provisioned with a single NVIDIA V100 GPU. I set the learning rate to 0.001, train for 12 epochs, and monitor loss with TensorBoard. The model reaches 92 % accuracy on the validation set and achieves inference latency under 100 ms for a 256‑dimensional embedding on a single CPU core.
+Here is how it works.
 
-After validation, I package the model as a FastAPI service behind an NGINX reverse proxy, deploy it with Helm, and expose it through a load‑balanced service mesh. I configure Prometheus to scrape request latency metrics and set alerts for p99 latency exceeding 150 ms. In production, I run A/B tests with 5 % traffic to compare the new model against the baseline, logging results in a PostgreSQL database for later analysis.
+**Step 1: Capture.** I drop raw notes into a Notion database. Each entry has a title, a source URL, and a text block for the material I want processed.
 
-The main trade‑off I encounter is model complexity versus latency. Adding a 200‑layer transformer improves accuracy by 3 % but raises inference time from 80 ms to 250 ms, which may not meet real‑time requirements for low‑latency applications. This limitation forces me to balance predictive performance against response speed when selecting architecture.
+**Step 2: Trigger and process.** I use Make.com to watch that database. When a new entry appears, the scenario sends the text block to the Anthropic Claude API with a prompt I wrote once and saved as a template. The prompt asks for a 150-word summary, three key takeaways, and a confidence score from one to ten.
+
+**Step 3: Distribution.** Make.com writes the summary back into the same Notion page and sends me a Slack notification with a link. I open it, read the confidence score, and decide whether to publish or rewrite.
+
+The stack costs me about $18 a month in API credits plus the Make.com subscription. Before I set this up, I was paying myself roughly $60 a week in lost time to do the same work manually.
+
+There is one trade-off I cannot ignore: the model occasionally invents a source or misreads a detail, so I still proofread every output before it goes live. The workflow saves hours, but it does not remove the need for a human editor.
