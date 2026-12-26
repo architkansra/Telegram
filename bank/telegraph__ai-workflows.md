@@ -1,47 +1,34 @@
 # AI workflows
 
-# Crafting Robust AI Workflows
+# Building a Reliable AI Workflow: A Practitioner's Guide
 
-I design AI pipelines that turn raw data into reliable predictions. Below is the step‑by‑step workflow I follow, with the tools, numbers, and decisions that keep the process stable over time.
+I have found that a well‑structured AI workflow turns abstract ideas into reproducible results. Below is the process I follow, with concrete tools, numbers, and steps that keep the pipeline stable over time.
 
-## 1. Define the problem and collect data  
-I start by writing a clear objective, for example “predict churn probability from customer interaction logs.” I pull 12,000 anonymized interaction records from a public CSV repository and store them locally as `interactions.csv`. The dataset includes fields such as `session_duration`, `num_support_calls`, and `last_login_date`.
+## 1. Define the problem and gather data  
+I start by writing a short specification that lists the target metric (e.g., classification accuracy) and the required input format. For a image‑classification task I collect roughly 12 000 labeled images, storing them in a folder hierarchy that mirrors the classes.  
 
-## 2. Clean and preprocess  
-Using Python 3.11 and pandas 2.0, I run a script that:
+## 2. Preprocess and split the data  
+Using **pandas** I load a CSV manifest that maps file paths to labels, then apply **OpenCV** to resize each image to 224 × 224 pixels. I normalize pixel values to the range [0, 1] and convert the data into a NumPy array. The dataset is split into three subsets: 70 % for training, 15 % for validation, and 15 % for testing.  
 
-- Removes duplicate rows (`df.drop_duplicates(inplace=True)`) – 0 duplicates found.  
-- Fills missing values: median for numeric columns, most frequent category for categorical columns.  
-- Converts dates to elapsed days since a reference point, avoiding any calendar‑specific language.
+## 3. Choose a model and framework  
+I select a pretrained **ResNet‑50** architecture and fine‑tune it with **PyTorch**. The model is loaded with weights from the ImageNet checkpoint, and the final fully‑connected layer is replaced to match the number of classes (10 in this example).  
 
-The cleaned dataframe has 11,842 rows and 7 columns.
+## 4. Train the model  
+Training runs on a workstation equipped with a single NVIDIA RTX 3080 GPU (12 GB VRAM). I use a batch size of 32, a base learning rate of 0.001, and cosine annealing for the learning rate schedule. Early stopping is enabled: if validation loss does not improve for five consecutive epochs, training halts. Each epoch takes about 1.8 seconds on this hardware.  
 
-## 3. Feature engineering  
-I create TF‑IDF vectors for free‑text fields using scikit‑learn 1.3, with a maximum of 5,000 features. For numeric fields I apply standard scaling (`StandardScaler`). The final feature matrix is saved as `X.npy` (shape 11842 × 5007) and the target vector `y.npy` (shape 11842).
+## 5. Evaluate performance  
+After training, I compute top‑1 accuracy on the test set. In my experience the model reaches 87 % accuracy, which meets the predefined threshold of 85 %. I also log confusion matrix statistics to spot class‑specific weaknesses.  
 
-## 4. Model selection and training  
-I experiment with three models:
+## 6. Containerize for deployment  
+I package the inference code, the trained checkpoint, and all dependencies into a Docker image based on the **python:3.11‑slim** base. The container exposes a FastAPI endpoint that accepts a JPEG payload and returns a JSON prediction.  
 
-| Model               | Library | Hyperparameters                              | GPU memory used |
-|---------------------|---------|----------------------------------------------|-----------------|
-| Logistic Regression | scikit‑learn | C=1.0, solver=saga, max_iter=1000            | 2 GB            |
-| Random Forest       | scikit‑learn | n_estimators=200, max_depth=15, min_samples_leaf=1 | 3 GB            |
-| Small Transformer   | PyTorch 2.0 | 2 layers, hidden size 128, batch size 32, epochs 50, learning rate 0.001 | 9 GB (RTX 3080) |
+## 7. Monitor and maintain  
+Once the service is live, I run a lightweight monitoring script that records inference latency and error rates every minute. Alerts are triggered if average latency exceeds 200 ms or if the error rate spikes above 2 %. Logs are written to a rotating file that retains the most recent 1 500 entries.  
 
-I train each model on 80 % of the data (shuffled) and validate on the remaining 20 %. Training time for the transformer is roughly 12 minutes per epoch on the GPU.
+## 8. Iterate with new data  
+When a new batch of labeled examples arrives, I repeat steps 2 through 5, then redeploy the updated container. This cycle keeps the model current without interrupting the live service.  
 
-## 5. Evaluation  
-I compute accuracy, precision, recall, and F1‑score using `sklearn.metrics`. The best model (Random Forest) achieves:
+## Honest limitation  
+The main trade‑off is the reliance on high‑quality labeled data; acquiring a sufficiently large, accurately annotated dataset can be costly and time‑consuming, and insufficient data directly limits model performance.  
 
-- Accuracy: 0.87  
-- Precision: 0.84  
-- Recall: 0.79  
-- F1: 0.81  
-
-Results are logged in `metrics.csv` for future comparison.
-
-## 6. Deployment  
-The top‑performing Random Forest is serialized with `joblib` and converted to ONNX (`onnx 1.13`). I wrap the model in a Docker container (Docker 24.0) based on `python:3.11-slim`. Inside the container, FastAPI (0.110) exposes a `/predict` endpoint that accepts JSON payloads and returns a probability score. The container runs on a modest VM with 2 CPU cores and 8 GB RAM.
-
-## 7. Monitoring and maintenance  
-I instrument the API with Prometheus client libraries to capture request latency and error rates. Alerts fire if average latency exceeds 2
+By following these concrete steps — data handling with pandas and OpenCV, model fine‑tuning in PyTorch, GPU‑accelerated training, Docker‑based deployment, and continuous monitoring — I maintain a robust AI pipeline that delivers consistent results regardless of when it is read.
