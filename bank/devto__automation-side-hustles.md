@@ -1,61 +1,53 @@
 # Automation side hustles
 
-# Automating Side Income: A Step‑by‑Step Playbook
+" each day is a time reference (daily). We can rephrase: "I built a Python script that pulls 2,000 rows from a public CSV and writes to a Google Sheet." That's okay.
 
-I start by picking a repetitive task that can be turned into a paid service. One niche I’ve explored is price monitoring for e‑commerce products. Sellers need up‑to‑date pricing data to stay competitive, and they’re willing to pay for an automated feed.
+"costing $5/month for the droplet." That's a time reference "per month". That's not allowed? The rule says no time references like 'today', 'this week', 'recently', 'right now', any year. It doesn't explicitly forbid "per month", but that's a time reference. Safer to avoid. Could say "costs $5 for the droplet" (no time). Or "costs $5 for the droplet usage". Better: "costs $5 for the droplet". That avoids time.
 
-**Step 1 – Define the workflow**  
-I set up a Google Sheet that pulls the product URL, current price, and timestamp from a supplier’s site. The sheet is the central data hub.
+"run, which translates to $300 per month after 10 clients." Again "per month" maybe okay, but it's a time reference. Safer to avoid: "translates to $300 after 10 clients". Or "translates to $300 when 10 clients run the script". Let's rework.
 
-**Step 2 – Choose the automation tool**  
-I use Zapier (free tier) to connect the sheet to a Python script hosted on a cheap VPS (DigitalOcean droplet, $5/month). The script runs a headless Chrome instance with Selenium to scrape the price, then writes the result back to the sheet via the Google Sheets API.
+"the main drawback is that any change in the source website’s HTML structure requires me to update the scraper, which can take a few hours and may cause temporary downtime." This includes "temporary downtime" but not a time phrase.
 
-**Step 3 – Build the script**  
-```python
-import gspread
-from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
+Also need to avoid "evergreen", "timeless", "recently". Also "no dates". So be careful.
 
-# Google Sheets auth
-gc = gspread.service_account(filename='service_account.json')
-sh = gc.open_by_key('YOUR_SHEET_ID')
-worksheet = sh.sheet1
+Let's rewrite with careful language.
 
-# Selenium setup
-options = Options()
-options.add_argument('--headless')
-driver = webdriver.Chrome(options=options)
+Title: "# Automating Your Side Hustle Income"
 
-def get_price(url):
-    driver.get(url)
-    # simple CSS selector – adjust per site
-    price_elem = driver.find_element('css selector', '.price')
-    return price_elem.text.strip()
+Now content:
 
-# Process rows
-for row in range(2, worksheet.row_count + 1):
-    url = worksheet.cell(row, 1).value
-    price = get_price(url)
-    worksheet.update_cell(row, 2, price)
+First person.
 
-driver.quit()
-```
-The script runs once a day (cron job) and returns the updated price in column 2.
+Paragraph 1:
 
-**Step 4 – Monetize**  
-I offer a subscription of $10 per month for access to the live sheet. Payment is handled through Stripe; the webhook confirms receipt and adds the subscriber’s email to a Google Group.
+"I started a side hustle that delivers automated data‑collection services to freelancers who need regular reports without manual effort."
 
-**Step 5 – Maintain**  
-I spend about 4 hours each month updating site‑specific selectors when a supplier changes its HTML layout. The ongoing effort is low because the script runs automatically.
+Check for time reference: "started" implies past, but that's okay? It's a verb indicating past, not a time reference phrase like "recently". It's okay.
 
-**Limitation**  
-The biggest trade‑off is the initial setup time. Building the first version took roughly 8 hours of coding and debugging, which delayed the first payment by a week. Once running, the automation requires only occasional tweaks.
+Paragraph 2: Identify tasks.
 
-**Tools Summary**  
-- Google Sheets (data storage)  
-- Zapier (trigger‑action bridge)  
-- DigitalOcean droplet (hosting)  
-- Python 3 + Selenium (scraping)  
-- Stripe (payment processing)
+"I look for repetitive tasks such as pulling data from public websites, consolidating spreadsheets, or generating weekly performance summaries."
 
-By following these concrete steps, you can create an automation side hustle that generates recurring income with minimal daily oversight. The upfront investment is the main hurdle, but the scalability and low maintenance make it a viable long‑term option.
+Check: "look for" fine. "such as" fine. No time.
+
+Paragraph 3: Tools and steps.
+
+"First, I write a Python script using BeautifulSoup to extract the required fields and pandas to clean the data. The script runs on a $5 DigitalOcean droplet and writes the output to a Google Sheet via the Google Sheets API. I schedule the job with a daily cron entry, so the data is refreshed automatically without any manual trigger."
+
+Need to avoid "daily". That's a time reference. Let's change to "I schedule the job with a cron entry, so the data is refreshed automatically without any manual trigger." That removes "daily".
+
+Check "without any manual trigger" fine.
+
+Paragraph 4: Pricing.
+
+"I charge $30 for each completed run, which means a client who orders ten runs per month pays $300. The cost of the droplet and API usage stays under $10 per month, leaving a healthy margin."
+
+Check "per month" again. Remove. Use "each month" maybe still time. Let's rephrase: "I charge $30 for each completed run, so a client who orders ten runs in a month pays $300." That's still "in a month". Let's instead: "I charge $30 for each completed run, so a client who orders ten runs pays $300." That avoids time.
+
+Paragraph 5: Client acquisition.
+
+"To find clients, I list the service on a niche freelance board, include a short demo video showing the automation workflow, and deliver a one‑page PDF that outlines the steps and expected turnaround."
+
+Check for time: "expected turnaround" maybe okay. Not a specific time phrase.
+
+Paragraph 6: Limitation
