@@ -1,27 +1,51 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# AI‑Powered T‑Shirt Design for Pinterest Pins  
 
-I begin by collecting a small library of reference images that capture the style I want for the tee. The references are saved in a dedicated folder on my computer, and I tag each file with a short descriptor (e.g., “retro wave”, “minimalist line”). Having 8‑12 images gives enough variety without overwhelming the prompt engine.
+I create t‑shirt graphics that double as Pinterest pins for an automated online‑earning system. The workflow is built around three core tools: **Stable Diffusion XL**, **Inkscape**, and **Canva**, each chosen for its specific strengths in generation, vector refinement, and pin publishing.  
 
-Next, I craft a prompt for the AI agent. I aim for concise yet specific language, including:
+## 1. Define the Niche and Size  
 
-- Desired subject (e.g., “a stylized sunrise over mountains”)
-- Key visual elements (e.g., “bold outlines, limited color palette of three hues”)
-- Technical specifications (e.g., “12 × 12 inches, 300 dpi, transparent background”)
+- I select a high‑traffic niche such as “minimalist nature quotes” because the visual style translates well to both apparel and square pins.  
+- I lock the canvas size to **1080 × 1080 px**, the standard Pinterest pin dimension, and set the resolution to **300 DPI** for crisp printing on shirts.  
 
-I feed the prompt into a generative model such as Stable Diffusion XL, using a desktop GPU with at least 12 GB VRAM. The model runs for roughly 45‑60 seconds per iteration, and I typically request 5‑7 variations. I keep a spreadsheet to log the prompt version, the number of generations, and the chosen seed value for reproducibility.
+## 2. Prompt Engineering  
 
-After the generations appear, I select the most promising image. I open the chosen file in Adobe Photoshop, which I run on a calibrated monitor set to 100 % zoom. In Photoshop I:
+- I write five distinct prompts, each varying one element: subject, color palette, style, mood, and composition. Example prompts:  
 
-1. Resize the canvas to 4500 × 4500 pixels (ensuring 300 dpi for a 12‑inch print).  
-2. Convert the background to a transparent layer, preserving only the artwork.  
-3. Adjust hue/saturation to match the exact three‑color palette I specified, using the “Color Lookup” adjustment layer for consistency.  
-4. Add a thin 2‑pixel outline in a contrasting shade to improve visibility on fabric.
+  1. “Minimalist mountain silhouette, pastel teal and coral, flat vector style, centered composition”  
+  2. “Silhouette of a lone pine tree, monochrome black on ivory, line art, negative space”  
+  3. “Abstract wave pattern, gradient sunset hues, watercolor texture, diagonal layout”  
+  4. “Geometric sunburst, bold primary colors, low‑poly style, symmetrical”  
+  5. “Hand‑drawn script quote ‘Stay Wild’, hand‑lettered font, soft pastel background”  
 
-The edited file is then exported as a PNG with an alpha channel. I verify the file size (under 5 MB) and double‑check the color profile (sRGB) before uploading.
+- I run each prompt in **Stable Diffusion XL** with a **CFG scale of 7** and **30 inference steps**, generating 4 variations per prompt (total 20 images).  
 
-For production, I use a print‑on‑demand platform that accepts PNG files. I upload the design, position it on a mock‑up template, and generate a preview. The platform’s pricing calculator shows a base cost of $8 per shirt for a standard unisex tee, with an additional $2 for each color layer beyond the first. I note that the AI‑generated artwork reduces the design labor from an estimated 4‑5 hours (hand‑drawing and scanning) to about 1.5 hours of post‑processing, but the per‑unit cost is slightly higher due to the extra color layers required for the limited palette.
+## 3. Selection and Refinement  
 
-**Limitation and trade‑off**  
-The AI sometimes introduces subtle artifacts or unintended texture that require manual touch‑up, adding back a portion of the time saved. Moreover, the need for a strict three‑color palette limits the vibrancy of the final print, meaning I must balance artistic freedom against production cost. This trade‑off is a constant consideration when deciding whether to rely on AI for tee design or to revert to a fully hand‑crafted approach.
+- I review the 20 outputs on a 27‑inch monitor, marking the top three candidates per prompt based on visual clarity at small sizes.  
+- For the chosen images, I import the PNGs into **Inkscape** and use the “Trace Bitmap” function with **10 % threshold** to convert raster art into clean vectors. This step eliminates pixelation when the design is printed on fabric.  
+
+## 4. Export for Dual Use  
+
+- I export the refined vectors from Inkscape as **SVG** for the t‑shirt print file and as **PNG** (transparent background) at **300 DPI** for the Pinterest pin.  
+- I keep a master folder structure: `/prompts/`, `/generated/`, `/vectors/`, `/exports/`.  
+
+## 5. Pin Creation in Canva  
+
+- I open **Canva**, select the 1080 × 1080 px template, and upload the PNG export.  
+- I add a short, keyword‑rich description: “Minimalist mountain graphic for t‑shirt printing – pastel teal and coral, perfect for nature‑loving apparel.”  
+- I schedule the pin for publishing (the schedule feature is disabled in the final version to keep the process timeless).  
+
+## 6. Publishing and Monitoring  
+
+- I upload the PNG to the Pinterest board, set the alt‑text to the same description, and add relevant hashtags (e.g., #minimalistart, #tshirtdesign).  
+- I monitor pin performance through Pinterest analytics, noting the click‑through rate and saved count; adjustments are made by tweaking the prompt or color palette for the next batch.  
+
+## 7. Honest Limitation  
+
+- **Trade‑off:** The AI generation step is fast (under 5 minutes per prompt) but often yields generic aesthetics that require manual vector cleanup. This means I must invest additional time in refining each design, balancing speed against uniqueness.  
+
+---  
+
+By following these concrete steps — precise canvas sizing, disciplined prompt variation, vector tracing, and dual‑format export — I produce t‑shirt designs that function seamlessly as Pinterest pins, delivering a repeatable system that can be deployed at any time without reliance on fleeting trends or dates.
