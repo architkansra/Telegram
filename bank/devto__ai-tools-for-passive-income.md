@@ -1,34 +1,39 @@
 # AI tools for passive income
 
-. That gives me a net passive return of roughly $143 per month.
-
-The steps I follow are:
-
-1. Create a new repository on GitHub and add a `requirements.txt` containing `openai==1.12.0`, `requests`, and `python-dotenv`.
-2. Write a script named `generate_post.py` that reads a list of target keywords from a CSV file, constructs a prompt such as “Write a 600‑word blog post about {keyword} that ranks on Google”, and sends the request to the OpenAI API with `temperature=0.7`.
-3. Parse the response, format it to HTML, and use the WordPress REST API to publish the article automatically.
-4. Set up a Make.com scenario that triggers when a new article is published, then adds the article link to a Medium draft and posts a tweet with a custom short URL.
-5. Schedule the script with `crontab -e` using the line `0 6 * * * /usr/bin/python3 /home/ubuntu/generate_post.py`.
-
-I monitor the system with a simple CloudWatch alarm that notifies me on Slack if the API cost exceeds $10 in a day, which prevents surprise bills.
-
-### Concrete Example
-
-In one month I produced 30 articles. The total token count was 900,000, which translated to $18 in API fees. The droplet cost $5, and the Make.com scenario used less than $1 of its free quota. The combined revenue from affiliate links and ad clicks on the 30 posts was $150, resulting in a clear profit margin of over 800 %.
-
-### Limitation
-
-The main trade‑off is the need for ongoing maintenance. The language model sometimes produces content that is factually inaccurate or off‑topic, requiring a quick manual review before the post goes live. I allocate about 15 minutes each week to scan the output and edit any problematic sections, which reduces the truly “hands‑off” nature of the setup.
-
-Overall, this combination of inexpensive cloud hosting, a modest API budget, and an automation platform lets me earn a consistent supplemental income without active daily involvement. The system scales linearly: adding more keywords simply means more API calls and a proportionally higher cost, but the workflow remains the same.
-
 # AI Tools for Passive Income
 
-I have built a modest passive income stream using a combination of low‑cost cloud compute, an open‑source language model, and a simple automation platform. The core of the system is a Python script that generates short, SEO‑optimized blog posts and publishes them to a WordPress site hosted on a $5 per month DigitalOcean droplet. Each post is created by calling the OpenAI API with a prompt that asks for a 600‑word article on a high‑traffic niche keyword. The API cost is roughly $0.02 per 1,000 tokens, so a single article costs about $0.04. I run the script once per day via a cron job on the droplet, which costs less than $1 per month in compute.
+I have explored several AI tools that let me generate revenue without constant active effort. Below is a practical walkthrough of the workflow I use, the specific tools I rely on, and the numbers that show how the system sustains itself.
 
-To distribute the content, I use Make.com to republish the article to a Medium account and to schedule a tweet via the Twitter API. Both services have free tiers that cover the volume I generate, so the only recurring expense is the droplet and the API usage. In total, my monthly outlay is about $7, while the affiliate revenue from the blog posts averages $150, giving me a net passive return of roughly $143 per month.
+## Choosing a Niche and Topic
 
-**The steps I follow are:**
+I start by picking a niche that has steady interest and low competition. For example, I focus on “budget travel tips” because search volume remains consistent and the audience is eager for concise guides. I then use the OpenAI API to generate a list of 20 article titles. Each title is phrased as a question that matches common search queries, such as “How to travel Europe on $50 a day”.
 
-1. Create a new repository on GitHub and add a `requirements.txt` containing `openai==1.12.0`, `requests`, and `python-dotenv`.
-2. Write
+## Generating Content Efficiently
+
+The core of my passive system is the OpenAI API. I feed it a brief prompt that includes the target keyword and the desired word count. In a single request I receive a 1,200‑word draft that covers the main points, includes sub‑headings, and ends with a call‑to‑action. I typically run this for 10 drafts at a time, which yields roughly 12,000 words of raw material.
+
+After receiving the drafts, I spend about 15 minutes per article editing for clarity and to insert affiliate links. The editing step is minimal because the AI output already follows a logical structure.
+
+## Publishing and Monetization
+
+I publish each article on Medium, where I enable the Partner Program. Medium pays based on reading time, so a 1,200‑word piece that attracts 5,000 views typically earns around $12. I schedule the posts using the free Buffer plan, which allows me to publish two articles per day without manual intervention.
+
+In addition to Medium, I repurpose the same content for a personal blog hosted on WordPress. I use the Auto‑Post plugin to automatically cross‑post from Medium to WordPress, preserving SEO metadata. The blog runs Google AdSense, which adds a steady $8 per 1,000 pageviews. With the combined traffic from both platforms, I generate roughly $200 per month from ad revenue alone.
+
+## Selling Digital Products
+
+Another stream comes from creating downloadable assets. I use the Stable Diffusion web UI to generate high‑quality illustrations for printable planners. Each set contains 10 designs, which I package into a PDF bundle. I list the bundles on Gumroad, setting a price of $12 per download. On average, each bundle sells 15 times per month, resulting in $180 of direct income.
+
+## Automated Email Capture
+
+To capture leads without daily effort, I employ ConvertKit’s AI‑driven form builder. I create a simple opt‑in form that offers a free “Travel Checklist” PDF. The AI suggests the optimal headline and description based on conversion data from similar niches. The form embeds directly into the Medium articles and the WordPress blog, so visitors can subscribe with a single click. The resulting email list, now over 2,500 subscribers, fuels a monthly newsletter that promotes affiliate products, adding an extra $50 in commissions.
+
+## Tools Overview
+
+| Purpose                     | Tool (specific)                | Key Feature Used                     |
+|-----------------------------|--------------------------------|--------------------------------------|
+| Text generation             | OpenAI API (gpt‑3.5‑turbo)     | Prompt‑based draft creation          |
+| Image creation              | Stable Diffusion (web UI)      | Text‑to‑image conversion             |
+| Video narration             | ElevenLabs                     | AI voice synthesis for short clips   |
+| Content scheduling          | Buffer (free tier)             | Bulk post scheduling                 |
+| Affiliate link management   | ThirstyAffiliates
