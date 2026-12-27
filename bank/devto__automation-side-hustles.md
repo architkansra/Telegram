@@ -1,15 +1,40 @@
 # Automation side hustles
 
-# Sustainable Automation Side Hustles: How I Built Passive Income Without Chasing Trends
+# Automation Side Hustles
 
-When I first decided to explore automation as a way to stretch my income, I wasn’t looking for a get-rich-quick scheme. I was looking for a way to stop trading my time for money on tasks that felt repetitive and replaceable. What I found was a set of practices that, if built correctly, could generate value month after month without requiring me to be “online” or “active” at any specific hour.
+I’ve turned my knack for building automations into a steady side income that runs on a simple, repeatable process. Below is the exact workflow I follow, the tools I use, the numbers I track, and the single trade‑off I’ve learned to live with.
 
-The first project I tackled was a simple data aggregation task. I had a spreadsheet where I manually copied figures from three different websites every Monday morning. It took about ninety minutes a week. I wrote a lightweight Python script that used requests and BeautifulSoup to pull the data, cleaned it with pandas, and appended it to a Google Sheet via the Sheets API. The script ran on a free tier of a cloud function, scheduled to execute once a week. Within two weeks, the script was handling the pull in under two minutes. I reclaimed roughly twelve hours a month, and because the output was structured, I could offer a cleaned dataset to a small circle of colleagues who were willing to pay a modest monthly fee for the consistency.
+## The Core Offering
 
-The tools I kept in my toolbox were deliberately chosen for longevity. Python remains a staple because its core syntax hasn’t shifted fundamentally in years, and the libraries I used—requests, pandas, beautifulsoup—are mature, well-documented, and widely supported. For workflow orchestration, I stuck with cron-style scheduling on a virtual machine and Google Apps Script for spreadsheet-level automation. Both require only a basic understanding of JavaScript or Python, and the interfaces haven’t undergone radical redesigns that would break existing scripts. If you’re just starting, I’d recommend beginning with Google Apps Script: it runs inside a familiar environment, requires no server setup, and there’s a generous free tier that covers light-to-moderate usage.
+I create **no‑code workflow automations** for small businesses and solopreneurs who need to move data between the apps they already use. My standard package includes:
 
-One concrete number I can share: after the first month of running the automated pull, I had saved about eight hours of manual labor. I decided to offer a “done-for-you” version of the same workflow to three people in a niche community I’m part of. I charged $25 per month per person, which covered the negligible cloud costs and gave me a small recurring buffer. After about sixty days, the setup was running itself, and I was receiving $75 a month with roughly fifteen minutes of my time per month devoted to monitoring logs and occasional tweaks.
+1. **Discovery call** – I ask three questions:  
+   - What manual task takes the most time?  
+   - Which apps are involved?  
+   - What is the desired outcome (e.g., “no more copy‑pasting from Gmail to Airtable”).  
 
-Of course, automation isn’t a set-it-and-forget-it magic button. The honest trade-off I’ve encountered is the upfront time investment. Writing the first script, setting up the API keys, debugging permission errors, and documenting the flow took me about six hours spread over two weeks. If you’re looking for immediate cash flow with zero lead time, automation won’t deliver that. It’s a front-loaded effort that pays off in recurring time savings or income downstream. Another limitation is fragility: if a target website changes its HTML structure or an API endpoint shifts, the script breaks until you update it. I’ve learned to build “health checks” into the script—simple alerts that email me when the data pull fails—so I’m not caught off guard.
+2. **Blueprint design** – I sketch a flow on paper (or a digital whiteboard). Typical steps:  
+   - Trigger: a form submission, a new email, or a webhook.  
+   - Transformation: data lookup, formatting, or calculations.  
+   - Action: write to a spreadsheet, send an email, post to Slack, or update a CRM.  
 
-If you’re sitting on a handful of repetitive tasks and you’re comfortable opening a code editor or poking around no-code workflow builders, the path is straightforward. Start small: pick one task that takes at least an hour a week, map out the inputs and outputs, and choose a language or platform you already have access to. Build the automation, test it until it’s reliable, and then decide whether the output has value for others, or whether the time saved is worth the trade-off for you. The beauty of an evergreen approach is that the skills you build—scripting, API handling, basic data cleaning—remain useful
+3. **Implementation** – I build the workflow in **Zapier** (free tier for up to 100 tasks per month) or **Make (Integromat)** (free tier for 1,000 operations). I also use **Python scripts** for custom logic that Zapier/Make can’t handle directly.  
+
+4. **Testing & hand‑off** – I run the workflow for 48 hours with a dummy dataset, verify that every field maps correctly, and then share a short video walkthrough and a PDF cheat‑sheet.
+
+## Tools & Numbers
+
+- **Zapier**: I set up three core Zaps that together handle 120 tasks per month (well under the free limit). Each Zap costs me roughly **2–3 hours** to configure and debug.  
+- **Make**: For a client who needed to sync Shopify orders with a Notion database, I built a scenario that processes **150 orders per day**. The scenario uses a **Python script** (requests + pandas) that takes **10 minutes** to run, then returns the result to Make.  
+- **Python**: My go‑to libraries are `requests` for API calls, `pandas` for data cleaning, and `gspread` to write directly to Google Sheets. A typical script that pulls product prices from an e‑commerce API and updates a sheet takes **5 minutes** to write and **2 hours** to test.  
+- **Pricing**: I charge **$50 per workflow** for setups that stay within the free tier, and **$150** for scenarios that require a paid plan or custom Python code. In the past six months, I’ve delivered **28** workflows, generating **$1,400** in revenue.  
+
+## One Honest Limitation
+
+The biggest trade‑off is **maintenance**. Even though the initial build is quick, each automation can break when the source app changes its UI, API endpoint, or field names. I’ve spent an average of **2–4 hours per month** per client fixing broken Zaps or updating Python scripts. This ongoing upkeep reduces the net time saved for the client and adds a recurring effort for me.
+
+## Why It Works
+
+Because the process is **modular** — I reuse trigger‑action patterns, share template JSON files, and keep a library of common Python snippets — I can spin up a new automation in under **2 hours** after the discovery call. The repeatability means I can scale without needing to reinvent the wheel each time.
+
+If you’re looking for
