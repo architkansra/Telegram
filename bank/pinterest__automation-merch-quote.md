@@ -1,9 +1,26 @@
 # Automation merch quote
 
-# Crafting Effective Automation Merch Quotes: A Practitioner's Guide
+## Automation Merch Quote: Turning Simple Scripts into Scalable Income  
 
-I learned early that a strong merch quote isn't just catchy—it's a silent salesperson. My first attempt, "Automation Nation," felt generic and barely moved units. Then I shifted tactics: I tested three specific phrases on identical t-shirts using Printful's sample service, costing $15 per unit. The winner? "Automate. Earn. Repeat." at 12 words. Why it worked: the period breaks created visual breathing room, and "Earn" directly tied to the core promise.
+I start every merch quote project by brainstorming a concise phrase that captures the core promise of automation. A favorite line I use is **“Automate. Earn. Repeat.”** – three short verbs that are easy to read on a shirt or mug.  
 
-I used Canva's free "Bold" font at 24pt size on a heather gray shirt—no background colors to distract. For testing, I printed 50 units ($625 total cost) and sold 48 at $29.99 each. Profit? $504 after shipping and platform fees. The key was measuring what mattered: 78% of buyers mentioned the phrase specifically in post-purchase surveys, not just "I like the shirt."
+**Design workflow**  
+1. **Canvas setup** – I open Canva (free version) and set the dimensions to 1080 × 1080 px, which matches the optimal size for Pinterest pins and most POD mockups.  
+2. **Typography** – I choose Montserrat Bold for the main text, set the font size to 120 pt, and apply a white fill (#FFFFFF) on a black background (#000000) for maximum contrast.  
+3. **Mockup creation** – Using Placeit, I upload the design to a plain white t‑shirt mockup, adjust the placement to center‑aligned, and export a PNG at 300 DPI.  
+4. **File preparation** – I open the PNG in Photoshop, verify that the file size stays under 5 MB (the limit for most POD platforms), and save a copy with the filename “automation_earn_repeat_01.png”.  
 
-My limitation? The phrase's simplicity backfired with beginners. Newcomers to automation asked, "What do you automate?" requiring me to add a 20-word description to every product page. That added 15 minutes per listing but clarified the value. I kept the quote intact—it's the foundation—while using the description as a bridge. The trade-off was worth it: clear messaging converted 22% more first-time buyers than vague slogans.
+**Upload and pricing**  
+- I log into Printful (free account) and create a new product: a unisex tee.  
+- I upload the PNG, position it on the chest area, and set the retail price to $24.  
+- My cost per shirt from Printful is $9, giving me a profit margin of $15 per sale.  
+
+**Promotion steps**  
+1. I schedule a pin on Pinterest using Tailwind, selecting the 1080 × 1080 px image, adding the hashtags #automation #sidehustle #printondemand.  
+2. I set the pin to link directly to the product page on the POD store, ensuring the URL stays static.  
+3. I monitor the pin’s performance in the Tailwind dashboard, noting the click‑through rate (CTR) and adjusting the pin description if needed.  
+
+**One honest limitation**  
+The trade‑off is that generic phrases like “Automate. Earn. Repeat.” can become oversaturated in the marketplace. Because the design is simple, it competes with thousands of similar listings, which can limit organic discovery. To counter this, I occasionally add a subtle secondary element – a small gear icon in the corner – which differentiates the design without extra cost.  
+
+Overall, the process is repeatable: I can produce a new design in roughly 30 minutes, upload it to Printful, and launch a pin within an hour. This workflow lets me scale the merch line without needing to redesign from scratch each time.
