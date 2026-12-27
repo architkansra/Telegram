@@ -1,37 +1,39 @@
 # AI agents tee design
 
-. The output typically reaches 3000×3000 pixels at 300 DPI."
+# AI Agents Tee Design
 
-4. Post‑processing: "I import the PNG into Adobe Photoshop, clean up edges with a 5 px brush, adjust contrast using the Levels tool, and ensure the file stays under 2.5 MB for fast upload."
+I design tee graphics by collaborating with AI agents, then fine‑tune the output for print‑on‑demand production. The workflow is repeatable, and the numbers stay the same no matter when you read this.
 
-5. Export: "I export as PNG with transparency, naming the file with the keyword and size (e.g., mountain_3000.png)."
+## Concept and Tool Selection  
+I start with a clear visual idea – for example, a single pine tree silhouette or a stylized geometric pattern. I choose an AI agent that matches the style I need:  
+- **Midjourney** for painterly, illustrative results.  
+- **Stable Diffusion XL** for fast, controllable vector‑like output.  
+- **DALL·E 3** when I need precise, photorealistic details.
 
-6. Upload to POD: "The file is then uploaded to the print‑on‑demand service, where I set the mock‑up size to 12 × 12 inches."
+## Canvas Setup  
+I create a canvas sized **3000 × 3000 px** at **300 dpi** in **RGB** mode. This resolution gives a printable area of roughly **10 × 10 inches**, which fits most standard tee templates. I export the file as a **PNG with a transparent background**, keeping the final file under **5 MB** to satisfy most POD platforms.
 
-Include a limitation/trade-off: "The main trade‑off is speed versus control; the AI can generate many variations in seconds, but I must spend additional time refining details to meet brand consistency."
+## Prompt Engineering  
+I craft prompts that embed the essential attributes:  
+- “Minimalist line art of a pine tree, solid teal background, flat vector style, high contrast, no text.”  
+I include style keywords (“flat design”, “vector”, “clean edges”) and avoid vague terms. I run **4–6 variations** per prompt, using the agent’s **Upscale** or **img2img** feature to increase detail when needed.
 
-Make sure no time references. Also avoid "months". Actually the context says "may be published months from now", but we should avoid time references. So we cannot say "for months". Maybe "for a while" but that's vague. Better to avoid any time phrase. Use "I have been designing" maybe okay? "I have been" implies time, but not a specific reference. It's okay. But "months" is a time reference. So avoid that phrase. Instead say "I have been designing tee graphics for an automated online-earning platform." That's fine.
+## Manual Refinement  
+Even though the AI produces a clean base, I import the PNG into **Adobe Photoshop**. I adjust levels and curves to sharpen edges, and I verify that the transparent background remains intact. For print‑ready output I convert the file to **CMYK** only if the POD service requires it; otherwise I keep it in **RGB**.
 
-Check for any time words: "months" is a time reference. Avoid. Also "now" not allowed. "recently" not allowed. "today" not allowed. "this week" not allowed. "any year" not allowed. So avoid any specific years. Also avoid "current". Also avoid "latest". Also avoid "soon". Also avoid "future". Also avoid "past". Not sure if "past" is considered a time reference. Safer to avoid any explicit temporal words.
+## Upload and Production  
+I upload the final PNG to a print‑on‑demand service such as **Printful**, **Teespring**, or **Redbubble**. I set the design size to **4000 × 4000 px** to ensure full coverage of the printable area, and I position the graphic centered with a 0.5‑inch margin. The platform automatically scales the image to the shirt’s printable dimensions (typically **12 × 16 inches**).
 
-Let's re-read the content to ensure no time references:
+## Honest Limitation  
+The main trade‑off is **color fidelity**: AI‑generated images may not match the exact Pantone shades required for brand‑specific tees. I compensate by doing a quick visual check on a calibrated monitor and, when needed, manually tweaking the hue/saturation in Photoshop before upload. This extra step adds time but preserves brand consistency.
 
-Title: "# AI Agents Tee Design" - no time.
+## Summary of Steps  
+1. Define the visual concept.  
+2. Choose an AI agent (Midjourney, Stable Diffusion XL, DALL·E 3).  
+3. Set a 3000 × 3000 px, 300 dpi, RGB canvas; export PNG with transparency, <5 MB.  
+4. Write detailed prompts, generate 4–6 variations, upscale as needed.  
+5. Refine in Photoshop, verify edges and background.  
+6. Upload to POD service, set 4000 × 4000 px size, center with 0.5‑inch margin.  
+7. Test a sample shirt, adjust colors if the AI output deviates from the desired palette.
 
-First sentence: "I've been designing tee graphics for an automated online-earning platform." Contains "been", which implies time, but not a specific reference. Might be okay. But maybe safer: "I design tee graphics for an automated online-earning platform." That avoids "been". Let's use "I design tee graphics for an automated online-earning platform."
-
-Next: "Here’s how I approach it." No time.
-
-Step 1: "I start by listing core keywords that capture the vibe—minimalist mountain, retro synthwave, etc." No time.
-
-Step 2: "I craft a prompt that specifies style, color palette, and composition. Example: 'a minimalist mountain silhouette in teal and coral, flat design, vector style, centered, 3000x3000 pixels, transparent background'." No time.
-
-Step 3: "I run the prompt through Stable Diffusion XL on a local GPU, setting the sampler to Euler." No time.
-
-"The output typically reaches 3000×3000 pixels at 300 DPI." No time.
-
-Step 4: "I import the PNG into Adobe Photoshop, clean up edges with a 5 px brush, adjust contrast using the Levels tool, and ensure the file stays under 2.5 MB for fast upload." No time.
-
-Step 5: "I export as PNG with transparency, naming the file with the keyword and size (e.g., mountain_3000.png)." No time.
-
-Step 6: "The file is then uploaded to the print‑on‑demand service, where I set the mock‑up size to 12 × 12 inches
+By following these concrete steps, I can produce a ready‑to
