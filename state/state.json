@@ -4,8 +4,8 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798389133.5512712,
-    "article": 1798377165.1007428,
+    "social": 1798403703.8467011,
+    "article": 1798403697.9964492,
     "devto": 1798400862.419888,
     "bluesky": 1798400862.419888,
     "hashnode": 1798387429.6881893,
@@ -30,7 +30,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798386129.777095
   },
-  "last_commit": "03e69e3d0370f4edb67239873dd98e610c0db330",
+  "last_commit": "9eac2789d9c9503e0836dba42da98f199ad54449",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "harry potter and the philosopher&apos;s stone 2026",
@@ -214,8 +214,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "56e55462e8e98b89",
-      "78e952d58458b36f",
       "a39cfbf903e582a2",
       "c13a5bc42f9da940",
       "926a389fda95267e",
@@ -233,7 +231,9 @@
       "b385aa120a60973a",
       "c892aae0bab05a72",
       "22e6854c7bc27239",
-      "73a1b302646f44bd"
+      "73a1b302646f44bd",
+      "074d1c82bdab9846",
+      "475da42904c62635"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -354,22 +354,22 @@
   "today": {
     "date": "2026-12-27",
     "counts": {
-      "article": 2,
-      "social": 3,
+      "article": 3,
+      "social": 4,
       "decepticon": 2,
       "mastodon": 1
     },
     "posted": {
-      "article": 2
+      "article": 3
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-27T13:12:44Z"
+      "article": "2026-12-27T20:34:57Z"
     }
   },
-  "heartbeat": 1798392984.387163,
+  "heartbeat": 1798403481.8323984,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798380536.8807578,
@@ -378,7 +378,6 @@
     "bluesky": 1798216422.0201545,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
-    "affiliate_deals": 1798295375.2897444,
-    "article": 1798393747.6495836
+    "affiliate_deals": 1798295375.2897444
   }
 }
