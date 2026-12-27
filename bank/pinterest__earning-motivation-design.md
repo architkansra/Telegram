@@ -1,68 +1,59 @@
 # Earning motivation design
 
-# Earning Motivation Design: How I Build Visual Progress Systems That Keep Income Goals Moving
+# Earning Motivation Design: How I Build Pinterest Pins That Make People Act
 
-I have stared at a blank spreadsheet with a single cell that said "Goal: $5,000 this month" and felt nothing. The number was correct. It was also completely useless at 11pm when I was deciding whether to close the laptop. What changed my behavior was not a better goal. It was designing the *motivation layer* around the goal: the visual, the cadence, the small wins, the feedback loop.
+I design pins for a faceless income brand, and the ones that actually move people to click aren't the prettiest ones. They're the ones that feel like a quiet shove. Over roughly 18 months of testing, the single change that lifted my save rate was treating every pin like a tiny motivation poster instead of a graphic.
 
-This is how I design earning motivation systems now. Not pretty posters. Systems.
+Here's the system I use.
 
-## The core problem I am solving
+## The 3-second rule for the thumbnail
 
-Income goals fail because the feedback is too slow. If I am paid per project, per sale, or per milestone, I might go two weeks with no signal that I am on track. Motivation decays in that gap. The design job is to create signals that are frequent, honest, and tied to actions I control, not outcomes I do not.
+Pinterest feeds move fast. I design for a 3-second decision: can a scroller understand the promise before they reach the next pin? My working spec:
 
-## The four layers I always build
+- Canvas: 1000 x 1500 px (2:3), exported as PNG under 2 MB
+- Title text occupies the top 30% of the frame
+- Contrast ratio of at least 4.5:1 between text and background
+- One focal image, no collages
 
-### Layer 1: A visible daily input metric
+I stopped using stock photos of people pointing at laptops. They tested flat. What works is a single object that implies progress: a half-filled notebook, a phone showing a notification, a receipt. The object does the emotional work. The text does the logical work.
 
-I separate *inputs* (things I do) from *outputs* (money that arrives). Outputs are lagging and noisy. Inputs are leading and controllable. I design the motivation system around inputs.
+## Text that earns the click
 
-For a freelance content business, my daily input metric might be "outreach messages sent" with a target of 8 per day. For a digital product business, "new pin drafts completed" with a target of 5. The metric is always a count of a single action, never a composite score. Composite scores feel smart and kill clarity.
+I write the headline before I open Canva. Three formulas that hold up across niches:
 
-I put this number somewhere I see without opening an app: a sticky note on the monitor, a single line in a notes widget. If I have to open a dashboard to see it, I will not see it.
+1. **Number + outcome + timeframe frame**: "3 Small Shifts That Made My First $500 Online" (note: no dates, the timeframe is implied by "first")
+2. **Contrast pair**: "What I Stopped Doing vs. What Actually Worked"
+3. **Question hook**: "Why Your Side Hustle Feels Like a Second Job"
 
-### Layer 2: A weekly revenue ladder, not a monthly target
+I keep headlines under 8 words. Anything longer and Pinterest truncates it on mobile, which kills the promise. Subtext goes to 12 words max, placed directly under the headline with 60% opacity so it reads as supporting, not competing.
 
-Monthly targets create a binary pass/fail on day 30. That is a motivation dead zone for the first 20 days. I replace it with a weekly ladder:
+## Color and type, kept boring on purpose
 
-- Week 1: $400
-- Week 2: $800
-- Week 3: $1,200
-- Week 4: $1,600
+My palette is deliberately limited: warm off-white background (#F7F4EE), charcoal text (#1F1F1F), and one accent color per board. I rotate the accent between terracotta, sage, and slate blue. Limiting myself to three accents forced consistency, and consistency is what makes a grid look like a brand instead of a mood board.
 
-The ladder is cumulative-ish but the psychological trick is that each week has its own finish line. Missing week 2 by $100 does not collapse the month. It just makes week 3 slightly steeper. I keep the ladder on one page, hand-drawn if possible, with a column for actuals filled in at the end of each week. Seeing the actual column fill in is the single most motivating part of the whole system.
+Fonts: a serif for headlines (I use Playfair Display at 56-64pt) and a sans-serif for body (Inter at 22-26pt). The serif adds weight. The sans adds clarity. I tried all-sans for three months and my click-through dropped; the serif headline apparently reads as "article worth saving."
 
-### Layer 3: Milestone rewards that are not money
+## The motivation layer most designers skip
 
-Money rewards are circular and slow. I design non-monetary rewards at specific thresholds:
+Here's the part I think actually matters. A motivational pin needs two signals working together: **proof** and **permission**.
 
-- First $100 of the month: a specific coffee order I do not normally buy
-- First $1,000: a 90-minute block of offline time, no screens
-- Halfway to target: a new notebook (I am a notebook person, this works for me)
+- Proof: a specific number. Not "earn more" but "I made $340 in week two." Specificity is what separates a real pin from a vibe pin. Vibe pins get saved; proof pins get clicked and followed.
+- Permission: language that removes the excuse. Phrases like "starting with 2 hours a week" or "no audience needed." These are the lines people screenshot and send to a friend.
 
-The rewards must be small, immediate, and earned. If the reward is "a vacation at $5,000" it is too far away to function as motivation. I keep reward cost under 2% of the milestone value so I am not eating my own margin.
+I place the proof number in the headline and the permission line in the subtext. Reversing them never tests as well. I don't fully know why. My guess is people need the reward before they'll accept the low barrier.
 
-### Layer 4: A loss-aversion trigger
+## My workflow, start to finish
 
-This is the layer most people skip and it is the one that actually moves me on bad days. I pre-commit a small amount to a "stake." Example: $20 per week that goes to an account I control only if I hit my weekly input metric 5 out of 7 days. If I miss, the $20 is pre-allocated to something I dislike paying for (a subscription I wanted to cancel, donated to a cause I am neutral on). The amount is small enough that losing it does not hurt financially. It hurts motivationally, which is the point.
+1. Write 5 headline candidates in a notes app. Pick one.
+2. Sketch the layout on paper in 60 seconds. If I can't, the idea isn't clear enough.
+3. Build in Canva using a saved template. 8 minutes max per pin.
+4. Export, then view it at 15% zoom on my phone. If the headline is still readable, ship it.
+5. Pin with a 150-200 word description that repeats the keyword naturally three times. Add 3-5 hashtags, never more.
 
-## The visual design rules I follow
+I batch 12 pins in one sitting, usually on a Sunday. Batching keeps the voice consistent; designing one pin at a time tends to drift the tone.
 
-- One page, one glance. If it needs scrolling, it will not be used.
-- Big numbers, small labels. The daily input count is the largest text on the page.
-- Progress fills left-to-right or bottom-to-top. Humans read completion better than depletion.
-- Color: one accent color for "on track," gray for "not yet." No traffic-light reds. Red reads as failure and I stop looking.
-- Physical beats digital for me. A printed page taped next to the monitor gets 4x the attention of the same layout in a notes app. I reprint when it gets messy, roughly every 10 days.
+## The honest trade-off
 
-## The honest limitation
+The limitation: this system optimizes for clicks and saves, not for deep trust. A pin designed to motivate will sometimes oversimplify the work involved. I've had comments from people who felt misled because the pin said "2 hours a week" and the linked content revealed it was really 2 hours a week *after* a month of setup. I now add a small "realistic timeline" line in the pin description, not on the image. It costs me a few clicks. It keeps my account honest, and honestly, the saves went up after I started doing it. People trust the friction.
 
-This system works for me when my income is variable and I have at least some control over daily inputs. It breaks down when income is purely passive or delayed by 60+ days, because the input metric becomes abstract and the milestones feel fake. I also over-engineer this during low-energy periods and end up with a beautiful tracker I do not use. The fix I have found is to rebuild only the daily input metric and the weekly ladder, and skip layers 3 and 4 until I am back on track. The minimum viable version is two numbers on a sticky note. Everything else is optional polish.
-
-## Quick build checklist
-
-1. Pick one daily input action and set a daily count target.
-2. Draw a 4-week revenue ladder with weekly sub-targets.
-3. Choose 3 milestone rewards under 2% of milestone value.
-4. Set a small weekly stake tied to the input metric.
-5. Print one page, tape it where you work, reprint every 10 days.
-
-If I had to keep only one element, it would be the daily input metric on a sticky note. It is the cheapest, fastest, and most honest piece of the whole design.
+If you take one thing from this: design the feeling first, then the graphic. The graphic is just packaging for a decision someone was already ready to make.
