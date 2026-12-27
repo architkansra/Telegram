@@ -3,22 +3,16 @@
 <!-- RESUME:AUTO:START -->
 # Auto resume snapshot
 
-Generated: 2026-12-27T11:21:17.431598+00:00
+Generated: 2026-12-27T13:27:47.024969+00:00
 
 ## Git
 
-- Branch: `vibe/state-sync-self-fix-4b469f`
-- HEAD: `0f53b7bce0ae4866537efca9c1524d5c3c9d1101`
+- Branch: `vibe/decepticon-fresh-reset-4b469f`
+- HEAD: `da6c3b29827df60cd4fbf1b31059882c8dd80b48`
 - Dirty: True
-- Status: M  RESTORE.md
-M  poster.py
-A  specs/004-state-sync-campaign-poster/plan.md
-A  specs/004-state-sync-campaign-poster/spec.md
-A  specs/004-state-sync-campaign-poster/tasks.md
-MM state_guard.py
-A  tests/test_poster.py
-MM tests/test_state_guard.py
-- Recent commits: 0f53b7b poster autocommit: affiliate_deals tick
+- Status: M state/messages.jsonl
+ M state/state.json
+- Recent commits: da6c3b2 warmup autocommit: telegraph bank+1 (spent 24); 58b6bfe warmup autocommit: telegraph bank+1 (spent 23); a4ce66c warmup autocommit: telegraph bank+1 (spent 22); b4f984f warmup autocommit: telegraph bank+1 (spent 21)
 
 ## Rules to apply
 
@@ -155,8 +149,8 @@ Sections: ## R291–R299 CLIP FACTORY end-to-end fix (2026-12-18/19) — join→
 
 - Resume next action: Review uncommitted changes before continuing; preserve unrelated user work.
 - Recorded next_action: Read CHECKPOINT.md pending section
-- Last run: {"report": 1797733484.4035747, "social": 1798336950.1994007, "article": 1798336633.5701659, "devto": 1798369444.81549, "bluesky": 1798369444.81549, "hashnode": 1798370102.942162, "mastodon": 1798356048.6023796, "nostr": 1798365222.8663156, "pinterest": 1798363417.760082, "medium": 1798363417.760082, "telegram_channel": 1798370102.942162, "affiliate_deals": 1798370102.942162, "telegraph": 1798349344.0963023, "stars_paid_media": 1798352337.97646, "wordpress": 1798349344.0963023, "buttondown": 1798349344.0963023, "star_subscriptions": 1798342362.0475028, "suggested_posts": 1797632563.9139946, "ads_revenue": 1797632563.9139946, "teepublic": 1798342362.0475028, "itchio": 1798349344.0963023, "apify": 1797635381.6259906, "rapidapi": 1797635381.6259906, "github_sponsors": 1797635381.6259906, "mini_app": 1797635381.6259906, "decepticon": 1798365222.8663156}
-- Retry after: {"nostr": 1798254849.795289, "telegraph": 1798348328.7807722, "stars_paid_media": 1798213378.7358007, "bluesky": 1798216422.0201545, "telegram_channel": 1798257903.694978, "hashnode": 1798294955.276434, "affiliate_deals": 1798295375.2897444, "mastodon": 1798356312.0978386, "social": 1798361916.6137648, "article": 1798362453.3711119}
+- Last run: {"report": 1797733484.4035747, "social": 1798377077.1381032, "article": 1798377165.1007428, "devto": 1798369444.81549, "bluesky": 1798369444.81549, "hashnode": 1798370102.942162, "mastodon": 1798373581.8755271, "nostr": 1798365222.8663156, "pinterest": 1798363417.760082, "medium": 1798363417.760082, "telegram_channel": 1798370102.942162, "affiliate_deals": 1798370102.942162, "telegraph": 1798373581.8755271, "stars_paid_media": 1798374241.0445983, "wordpress": 1798349344.0963023, "buttondown": 1798349344.0963023, "star_subscriptions": 1798342362.0475028, "suggested_posts": 1797632563.9139946, "ads_revenue": 1797632563.9139946, "teepublic": 1798342362.0475028, "itchio": 1798349344.0963023, "apify": 1797635381.6259906, "rapidapi": 1797635381.6259906, "github_sponsors": 1797635381.6259906, "mini_app": 1797635381.6259906}
+- Retry after: {"nostr": 1798254849.795289, "telegraph": 1798348328.7807722, "stars_paid_media": 1798213378.7358007, "bluesky": 1798216422.0201545, "telegram_channel": 1798257903.694978, "hashnode": 1798294955.276434, "affiliate_deals": 1798295375.2897444, "mastodon": 1798356312.0978386}
 - Pending proposals: []
 
 ## Tasks and pending work
