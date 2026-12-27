@@ -33,11 +33,11 @@
   "last_commit": "d4980c6224f1acedf22f63f433f38a7749df9d94",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI Adoption Speeds Up, Yet 67% Employers Have Trained Less Than A Quarter Of Their Staff In AI: Survey - NDTV Profit",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "Mistral Crash Dynamics (Crashtral): physics foundation model - Mistral AI",
+    "until": 1798397655.709656,
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {

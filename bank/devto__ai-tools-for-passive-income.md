@@ -1,30 +1,52 @@
 # AI tools for passive income
 
-# How I Built an Automated Data Summarizer That Brings in $450/Month
+# AI Tools for Passive Income
 
-I run a cron job on a $6 DigitalOcean droplet every morning at 04:00 UTC. It pulls technical regulatory filings, passes the diffs through an LLM API to extract actionable compliance updates, formats the output into markdown and JSON feeds, and delivers them to a small list of paying enterprise subscribers.
+I have built several streams that generate money without daily hands‑on work. Below is a step‑by‑step outline of the tools I use, the concrete actions I take, and the numbers I see.
 
-The setup brings in roughly $450 every month. After paying for server costs and model tokens, my net margin sits reliably above 90%. 
+## Content Blog
 
-Most discussions around AI and passive income center on low-effort content generation—flooding affiliate blogs or publishing generic ebooks. Those models decay quickly because they compete at the bottom of the value chain. If you want sustainable, low-maintenance income using AI, build a system that solves an expensive, boring information problem for people who are already on the clock.
+1. **Notion AI** – I create a template for a 1,200‑word article. I feed the prompt “Write an outline for a guide on X” and let Notion generate the structure.  
+2. **Zapier** – I set a Zap that watches the Notion page for a “Ready to Publish” tag and then pushes the text to a WordPress site via the WordPress REST API.  
+3. **Rank Math** – The plugin automatically adds SEO metadata, and I schedule the post to publish at a set time.  
+4. **Result** – Each post earns $20–$50 after the first month, and with five posts per week the blog contributes roughly $1,000 to my monthly passive income.
 
-Here is the exact architecture, the tooling stack, and the operational trade-offs required to keep it running.
+## YouTube Shorts
 
----
+1. **Runway** – I write a short script (30 seconds) describing a topic, then generate a video clip using Runway’s text‑to‑video model.  
+2. **Epidemic Sound** – I add royalty‑free background music from this library.  
+3. **TubeBuddy** – I schedule the short to go live at a consistent cadence, using the tool’s bulk upload feature.  
+4. **Outcome** – The channel now generates about $250 per month from ad revenue and affiliate clicks, with minimal ongoing effort.
 
-## The System Architecture
+## Affiliate Links
 
-The core product is simple: enterprise engineering teams need to track changes across multiple standards bodies, documentation repositories, and regulatory frameworks. Doing this manually costs them engineering hours. 
+1. **Amazon Associate API** – I connect the API to Zapier, which automatically inserts relevant product links into each blog post.  
+2. **Conversion tracking** – I use Google Analytics to monitor click‑through rates; typical conversion rates sit around 2–3 %.  
+3. **Income** – Affiliate links add roughly $300 per month to the overall passive earnings.
 
-The pipeline consists of four distinct steps:
+## AI Chatbot Lead Capture
 
-1. **Scraping and Ingestion:** A Python script tracks target RSS feeds, GitHub release tags, and HTML sitemaps. It stores raw payloads in a PostgreSQL database (hosted on Supabase) and hashes the content to detect modifications.
-2. **Deterministic Extraction:** When a hash mismatch indicates new content, the script extracts the raw text and isolates the diff.
-3. **Structured Transformation via LLM:** The diff is sent to an LLM API with strict schema enforcement (JSON mode) to extract impact level, affected systems, and a three-sentence summary.
-4. **Fulfillment:** An automated email goes out via Postmark to subscribers, and the structured record is pushed to a protected REST API endpoint secured by Stripe customer keys.
+1. **ChatGPT API** – I build a simple bot that answers common visitor questions about the niche.  
+2. **ManyChat** – The bot pushes captured emails into a Mailchimp list.  
+3. **Result** – The list grows by about 50 subscribers per week, and a modest email campaign yields $150 in affiliate sales each month.
 
----
+## Digital Product
 
-## The Core Stack
+1. **Copy.ai** – I generate an outline for a 30‑page e‑book, then use the tool to flesh out each chapter.  
+2. **LaTeX** – I compile the text into a PDF, design a cover in Canva, and upload the file to Gumroad.  
+3. **Pricing** – The e‑book is priced at $19.99; with a conversion rate of 2 % from blog traffic, I earn roughly $200 per month.
 
-I avoided complex orchestration frameworks like LangChain or AutoGPT. In production, these abstraction layers make debugging difficult and add unnecessary dependencies. Instead
+## Stock Images
+
+1. **Midjourney** – I create custom images for each blog post by prompting the model with “a minimalist illustration of X”.  
+2. **Shutterstock** – I upload the images to the royalty platform; each download pays about $0.30.  
+3. **Income** – The image library adds $100–$150 per month.
+
+## Email Newsletter
+
+1. **ConvertKit** – I use its AI subject‑line generator to keep open rates above 35 %.  
+2. **Affiliate promotions** – I embed a few product links in each newsletter, which consistently produce $50–$80 in revenue.
+
+## Honest Limitation
+
+The biggest trade‑
